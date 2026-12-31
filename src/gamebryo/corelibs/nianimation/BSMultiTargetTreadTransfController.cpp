@@ -117,10 +117,10 @@ void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, 
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiObjectCopyInfo* kCloning)
 {
     ContextSave context(0x74);
-    BSMultiTargetTreadTransfController* clone = new BSMultiTargetTreadTransfController();
-    NiInterpController_CopyMembers(source, clone, kCloning);
+    BSMultiTargetTreadTransfController* pkObject = new BSMultiTargetTreadTransfController();
+    NiInterpController_CopyMembers(source, pkObject, kCloning);
     context.Restore();
-    return clone;
+    return pkObject;
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_CreateClone
 
@@ -459,13 +459,13 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
   if (!active())
     return;
   NiQuatTransform kTransform;
-  for (int i = 0; i < interpolatorCount; ++i) {
-    if (!interpolators[i].methods->update(&interpolators[i], UpdateData, 0, &kTransform))
+  for (int us = 0; us < interpolatorCount; ++us) {
+    if (!interpolators[us].methods->update(&interpolators[us], UpdateData, 0, &kTransform))
       continue;
-    float t = interpolators[i].weight;
-    for (unsigned short j = 0; j < bindingCount; ++j) {
-      LinkAVObj &binding = *bindings[j];
-      if (i != binding.usBlendIdx || !binding.pTarget ||
+    float t = interpolators[us].weight;
+    for (unsigned short ul = 0; ul < bindingCount; ++ul) {
+      LinkAVObj &binding = *bindings[ul];
+      if (us != binding.usBlendIdx || !binding.pTarget ||
           !binding.pTarget->selective())
         continue;
       const NiQuatTransform *ends = binding.pLink;
@@ -474,13 +474,13 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
       const NiQuaternion startRot = binding.pLink[0].rotate;
       const NiQuaternion endRot = binding.pLink[1].rotate;
       float u = 1.0f - t;
-      NiPoint3 position = start;
-      position *= u;
-      position += finish * t;
+      NiPoint3 curPos = start;
+      curPos *= u;
+      curPos += finish * t;
       NiQuaternion curRot;
       curRot.Slerp(u, endRot, startRot);
-      bindings[j]->pTarget->translate = position;
-      curRot.ToRotation(bindings[j]->pTarget->rotate);
+      bindings[ul]->pTarget->translate = curPos;
+      curRot.ToRotation(bindings[ul]->pTarget->rotate);
     }
   }
 }
@@ -708,8 +708,8 @@ public:
 // src: RTTI (slot 61 of BSMultiTargetTreadTransfController's vtable) and a reasoned name. Passes the update on to every interpolator it holds.
 void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float afStartTime, float afEndTime)
 {
-    for (uint16_t i = 0; i < controller->interpolatorCount; ++i) {
-        controller->interpolators[i].Update(afStartTime, afEndTime);
+    for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
+        controller->interpolators[us].Update(afStartTime, afEndTime);
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange

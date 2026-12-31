@@ -251,11 +251,11 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* apCell)
     ScopedMemoryContext scope(0x22);
     if (apCell && apCell->HasWater())
     {
-        NiAVObject* pWater = (NiAVObject*)spDefaultCellWaterObject.m_pObject->Clone();
-        if (pWater)
+        NiAVObject* pgeom = (NiAVObject*)spDefaultCellWaterObject.m_pObject->Clone();
+        if (pgeom)
         {
             GenerateMultibounds(apCell);
-            GeneratePlaceableWater(apCell, pWater);
+            GeneratePlaceableWater(apCell, pgeom);
             BSTArray<NiPointer<BSMultiBoundAABB> >& array = MultiBoundsA;
             NiPointer<BSMultiBoundAABB>* items = (NiPointer<BSMultiBoundAABB>*)array.data;
             if (items)
@@ -809,15 +809,15 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
      pNode->m_kTranslate.Set(fX, fY, fHeight);
     pRef->kLocation.Set(fX, fY, fHeight);
 
-    BSMultiBoundAABB* pAABB = new BSMultiBoundAABB;
-    pAABB->SetCenter(NiPoint3_ZERO);
-    pAABB->kHalfExtents.x = 2048.0f;
-    pAABB->kHalfExtents.y = 2048.0f;
-    pAABB->kHalfExtents.z = 0.0f;
-    BSMultiBound* pBound = new BSMultiBound;
-    pBound->spShape = pAABB;
+    BSMultiBoundAABB* pmbshape = new BSMultiBoundAABB;
+    pmbshape->SetCenter(NiPoint3_ZERO);
+    pmbshape->kHalfExtents.x = 2048.0f;
+    pmbshape->kHalfExtents.y = 2048.0f;
+    pmbshape->kHalfExtents.z = 0.0f;
+    BSMultiBound* pmb = new BSMultiBound;
+    pmb->spShape = pmbshape;
     BSMultiBoundNode* pMBNode = new BSMultiBoundNode;
-    pMBNode->spMultiBound = pBound;
+    pMBNode->spMultiBound = pmb;
 
     pNode->AttachChild(pMBNode, true);
     pMBNode->AttachChild(apWater, true);

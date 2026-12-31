@@ -259,11 +259,11 @@ BSContainer::ForEachResult InitializeActorPackageLocation(
                     BSActorPathingMessageQueue* queue = storage ? BSActorPathingMessageQueue_ctor(storage) : nullptr;
                     data.queue = queue;
 
-                    bool runNow = true;
+                    bool bqueuePath = true;
                     if ((pPlayer->GetPositioningFlags() & 0x10) || (pPlayer->GetTransportFlags() & 8))
-                        runNow = BSPathManager::QInstance()->QIdle();
+                        bqueuePath = BSPathManager::QInstance()->QIdle();
 
-                    bool built = BSPathManager::QInstance()->BuildPath(PathingRequestPtr(sptr), data.queue, runNow);
+                    bool built = BSPathManager::QInstance()->BuildPath(PathingRequestPtr(sptr), data.queue, bqueuePath);
                     if (built)
                     {
                         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&PackageLocationsAwaitingPathsA);

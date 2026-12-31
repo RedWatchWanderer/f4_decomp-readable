@@ -680,7 +680,7 @@ int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode*
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
@@ -689,9 +689,9 @@ int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAV
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
                 }
             }

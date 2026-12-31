@@ -204,14 +204,14 @@ namespace {
                         AlignedPoint gridCenterTarget;
                         gridCenterTarget = type == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ?
                             static_cast<const PathingRequestFlyOrbit*>(sppathingRequest.pPtr)->center : sppathingRequest->goal.Location;
-                        bool custom = bUsePlayerFlyMountCellUpdateCustomGridCenter.uValue.b == true &&
+                        bool useCustomGridCenter = bUsePlayerFlyMountCellUpdateCustomGridCenter.uValue.b == true &&
                             (type == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ||
                              type == PathingRequestFlyLand_Type_PathingRequestFlyLand_GetClassType() ||
                              type == PathingRequestFlyHover_Type_PathingRequestFlyHover_GetClassType()) &&
                             XYDistance(gridCenterTarget - static_cast<const AlignedPoint&>(spflyingMount->data.Location)) <= (uGridsToLoad.uValue.u / 2) * 4096;
 
                         TESObjectCELL* next = 0;
-                        if (!custom) {
+                        if (!useCustomGridCenter) {
                             if (bUsePlayerFlyMountCellNextCellQueue.uValue.b == true) {
                                 // Keep the current node as the center and queue the first different cell.
                                 unsigned int index = query->FindLastCloserNode();
@@ -220,9 +220,9 @@ namespace {
                                 if (!cell)
                                     cell = pPlayer->pParentCell;
                                 for (++index; index < sppathingSolution->nodes.size && !next; ++index) {
-                                    TESObjectCELL* other = tes->GetCellForPoint(sppathingSolution->GetNode(index).location.Location);
-                                    if (other && other != cell)
-                                        next = other;
+                                    TESObjectCELL* pcellAtNodeLoc = tes->GetCellForPoint(sppathingSolution->GetNode(index).location.Location);
+                                    if (pcellAtNodeLoc && pcellAtNodeLoc != cell)
+                                        next = pcellAtNodeLoc;
                                 }
                                 if (next)
                                     gridCenterTarget = current.location.Location;
@@ -233,18 +233,18 @@ namespace {
                             }
                         }
 
-                        if (custom == true) {
+                        if (useCustomGridCenter == true) {
                             // Advance the grid center horizontally by at most one frame of travel.
                             center.z = 0.0f;
                             gridCenterTarget.z = 0.0f;
-                            float step = fPlayerFlyMountCellUpdateCustomGridCenterSpeed.Float() * appTimer_fDelta;
+                            float moveDist = fPlayerFlyMountCellUpdateCustomGridCenterSpeed.Float() * appTimer_fDelta;
                             // Q14: Normalize a three-component copy of the aligned displacement.
                             NiPoint3 vecToTarget(gridCenterTarget - center);
-                            if (sqrtf(vecToTarget.SqrXYLength()) < step) {
+                            if (sqrtf(vecToTarget.SqrXYLength()) < moveDist) {
                                 center = gridCenterTarget;
                             } else {
                                 vecToTarget.Unitize();
-                                Advance(center, vecToTarget, step);
+                                Advance(center, vecToTarget, moveDist);
                             }
                         } else {
                             center = gridCenterTarget;

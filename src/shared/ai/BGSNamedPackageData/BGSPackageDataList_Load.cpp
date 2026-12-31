@@ -245,17 +245,17 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
             }
         }
     }
-    uint32_t uiCount = pscrapDataA.size;
+    uint32_t uicount = pscrapDataA.size;
     if (pDataA) {
         DeleteData();
     }
-    if (uiCount) {
-        pDataA = new (MemoryManager_Instance_cbuffer) IPackageData*[uiCount];
-        for (uint32_t i = 0; i < uiCount; ++i) {
+    if (uicount) {
+        pDataA = new (MemoryManager_Instance_cbuffer) IPackageData*[uicount];
+        for (uint32_t i = 0; i < uicount; ++i) {
             pDataA[i] = pscrapDataA.GetData()[i];
         }
-        pUIDsA = new (MemoryManager_Instance_cbuffer) uint8_t[uiCount];
-        for (uint32_t i = 0; i < uiCount; ++i) {
+        pUIDsA = new (MemoryManager_Instance_cbuffer) uint8_t[uicount];
+        for (uint32_t i = 0; i < uicount; ++i) {
             if (apFile->GetTESChunk() == CHUNK_UNAM) {
                 uint8_t temp;
                 apFile->GetChunkData(&temp, 1);
@@ -267,7 +267,7 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
             }
         }
     }
-    uiDataSize = static_cast<uint16_t>(uiCount);
+    uiDataSize = static_cast<uint16_t>(uicount);
     if (apFile->GetTESChunk() == CHUNK_XNAM) {
         apFile->GetChunkData(&ucNextUID, 1);
         apFile->NextChunk();

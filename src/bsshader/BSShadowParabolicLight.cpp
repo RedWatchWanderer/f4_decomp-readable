@@ -216,14 +216,14 @@ void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ShadowMapData*
 // the second facing backwards, with the light's range published for the shaders while each is drawn.
 void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t auiIndexFlags)
 {
-    for (uint32_t i = 0; i < light->mapCount; ++i) {
-        if (auiIndexFlags & (1 << i)) {
+    for (uint32_t isplit = 0; isplit < light->mapCount; ++isplit) {
+        if (auiIndexFlags & (1 << isplit)) {
             BSShadowParabolicLight_fCurrentDir = -1.0f;
-            if (i != 1) {
+            if (isplit != 1) {
                 BSShadowParabolicLight_fCurrentDir = 1.0f;
             }
             BSShadowParabolicLight_fCurrentRenderRadius = light->params->m_kSpec_r;
-            BSShadowLight_RenderShadowMap(light, &light->maps[i]);
+            BSShadowLight_RenderShadowMap(light, &light->maps[isplit]);
             BSShadowParabolicLight_fCurrentRenderRadius = -1.0f;
         }
     }

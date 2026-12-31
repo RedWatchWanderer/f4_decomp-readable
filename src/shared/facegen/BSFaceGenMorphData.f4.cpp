@@ -308,17 +308,17 @@ extern void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape *);
 BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, const FffTriFileDataS &arData)
     : NiExtraData(BSFaceGenBaseMorphExtraData_sTag) {
     MemoryContext context(0x50);
-    BSDynamicTriShape *mesh = apMesh->vtable->AsDynamicTriShape(apMesh);
-    if (mesh) {
+    BSDynamicTriShape *pdtri = apMesh->vtable->AsDynamicTriShape(apMesh);
+    if (pdtri) {
         unsigned extra = arData.additionalCount;
-        iVertsModelCount = mesh->numVertices;
+        iVertsModelCount = pdtri->numVertices;
         iVertsCount = iVertsModelCount + extra;
         BSFaceGenBaseMorphExtraData_AllocateBaseVerts(this);
         CompactingStore::Accessor maccess;
         NiPoint3 *dest = pBaseVerts;
-        const unsigned short *vertices = static_cast<const unsigned short *>(BSDynamicTriShape_LockDynamicDataForRead(mesh));
-        BSGraphics_Utility_ConvertHALFToNiPoint3Stream(vertices, dest, iVertsCount, mesh->DynamicStride());
-        BSDynamicTriShape_UnlockDynamicData(mesh);
+        const unsigned short *ppositions = static_cast<const unsigned short *>(BSDynamicTriShape_LockDynamicDataForRead(pdtri));
+        BSGraphics_Utility_ConvertHALFToNiPoint3Stream(ppositions, dest, iVertsCount, pdtri->DynamicStride());
+        BSDynamicTriShape_UnlockDynamicData(pdtri);
         if (extra) {
             CompactingStore::Accessor accessor;
             CompactingStore::Accessor bvaccess;

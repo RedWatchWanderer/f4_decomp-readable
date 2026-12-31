@@ -50,14 +50,14 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
         ScatterKey k = aKey;
-        if (!slot->next) {
-            new (slot) ScatterEntry(k, aValue, sentinel);
+        if (!phead->next) {
+            new (phead) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -70,22 +70,22 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(this, entries);
-                if (spare) {
+                ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(this, entries);
+                if (pentry) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(aKey, aValue, slot->next);
-                        slot->next = spare;
+                    if (phead == home) {
+                        new (pentry) ScatterEntry(aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->next != slot) {
+                        while (prev->next != phead) {
                             prev = prev->next;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(aKey, aValue, sentinel);
+                        memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        prev->next = pentry;
+                        new (phead) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }

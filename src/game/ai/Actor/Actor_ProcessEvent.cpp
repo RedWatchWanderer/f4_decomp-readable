@@ -238,7 +238,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
   if (fabsf(arEventC.nimTransformC.m_Translate.x) > 1000.0f || fabsf(arEventC.nimTransformC.m_Translate.y) > 1000.0f ||
       fabsf(arEventC.nimTransformC.m_Translate.z) > 1000.0f)
     delta = NiPoint3::UNIT_Z;
-  bhkCharacterController *pcontroller = GetCharController(*AsActor());
+  bhkCharacterController *pcon = GetCharController(*AsActor());
   if (GetProcessLevel(*AsActor()) == PROCESS_TYPE_HIGH) {
     float fpitch = 0.0f;
     float froll = 0.0f;
@@ -262,9 +262,9 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     }
     delta = arEventC.nimTransformC.m_Translate;
     AIProcess_SetAnimationGraphDelta(AsActor()->pCurrentProcess, delta, ftimeDelta);
-    if (pcontroller && pcontroller->Flag(17)) {
+    if (pcon && pcon->Flag(17)) {
       AIProcess_SetAnimationGraphAngleMod(AsActor()->pCurrentProcess, niprotation);
-      pcontroller->iFlags |= 0x40;
+      pcon->iFlags |= 0x40;
     } else {
       AIProcess_SetAnimationHeadingMod(AsActor()->pCurrentProcess, niprotation.z);
       AIProcess_SetAnimationPitchMod(AsActor()->pCurrentProcess, fpitch);
@@ -289,17 +289,17 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     NiTransform newTransf = curTransf * arEventC.nimTransformC;
     NiPoint3 newRotEuler;
     newTransf.m_Rotate.ToEulerAnglesZXY(newRotEuler.z, newRotEuler.x, newRotEuler.y);
-    if (pcontroller) {
-      bhkCharacterController_SetPosition_NiPoint3(pcontroller, newTransf.m_Translate);
-      pcontroller->fPitchAngle = newRotEuler.x;
-      pcontroller->fRollAngle = newRotEuler.y;
+    if (pcon) {
+      bhkCharacterController_SetPosition_NiPoint3(pcon, newTransf.m_Translate);
+      pcon->fPitchAngle = newRotEuler.x;
+      pcon->fRollAngle = newRotEuler.y;
     }
     TESObjectREFR_SetAngleOnReferenceZ(AsActor(), newRotEuler.z);
     TESObjectREFR_SetLocationOnReference(AsActor(), newTransf.m_Translate);
   } else if (bgraphDrivenRotation && pmotionControl) {
-    if (nKnockState == 6 && pcontroller) {
+    if (nKnockState == 6 && pcon) {
       NiPoint3 pos;
-      bhkCharacterController_GetPosition_NiPoint3(pcontroller, pos);
+      bhkCharacterController_GetPosition_NiPoint3(pcon, pos);
       TESObjectREFR_SetLocationOnReference(AsActor(), pos);
     }
     // Each normalization updates delta and returns its previous length.

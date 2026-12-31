@@ -220,9 +220,9 @@ bool Script::ShowLightBounds(
         NiNode* parent = obj->m_parent;
         if (parent) {
             parent->DetachChild(obj);
-            BSFadeNode* fadeNode = BSFadeNode::FindParentFadeNode(parent);
-            if (fadeNode) {
-                fadeNode->UpdateGeomArray((unsigned int)-1);
+            BSFadeNode* pfn = BSFadeNode::FindParentFadeNode(parent);
+            if (pfn) {
+                pfn->UpdateGeomArray((unsigned int)-1);
             }
         }
     }

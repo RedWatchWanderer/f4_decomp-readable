@@ -473,9 +473,9 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x490, 16, true);
-      Actor *actor = memory ? Actor_ctor(memory, 0) : 0;
-      TESForm_SetTemporary(actor);
-      actor->methods->setBase(actor, base);
+      Actor *pactorRef = memory ? Actor_ctor(memory, 0) : 0;
+      TESForm_SetTemporary(pactorRef);
+      pactorRef->methods->setBase(pactorRef, base);
       void *data = apInstanceData ? apInstanceData->animationData() : 0;
       unsigned action;
       if (unsigned(int(arWeapon->WeaponData_eType) + 1) <= 7)
@@ -485,30 +485,30 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       else
         action = arWeapon->test<automatic>(apInstanceData) ? 116 : 113;
       arfAttackSeconds =
-          WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, action,
+          WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, action,
                         "finding length of attack animation", BSFixedString_QEmptyString());
       if (arWeapon->test<chargingAttack>(apInstanceData))
         action = 114;
       arfFireSeconds =
           (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) ||
                   (static_cast<unsigned char>(arWeapon->WeaponData_eType - 10) <= 1)
-              ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, action,
+              ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, action,
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
       reload = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
                        (apInstanceData ? apInstanceData->capacity : arWeapon->capacity)
-                   ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, 108,
+                   ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, 108,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
       bolt = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
                      (arWeapon->test<boltAction>(apInstanceData))
-                 ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, arWeapon, data, 109,
+                 ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, 109,
                                  "length of bolt charge animation",
                                  BSFixedString_QEmptyString())
                  : -1.0f;
       unsigned handle;
-      BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(TESObjectREFR_GetHandle(actor, &handle));
+      BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(TESObjectREFR_GetHandle(pactorRef, &handle));
     }
   }
   return arfAttackSeconds > 0 || arfFireSeconds >= 0 || reload > 0 || bolt > 0;

@@ -360,9 +360,9 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
     if (furniture) {
         TESObjectREFR_SetFirstFreeMarkerReserved(furniture, &arWearer, true);
         TESObjectARMO* armor = PowerArmor_GetPowerArmorArmorObject(arWearer, false);
-        ExtraDataList* stack = PowerArmor_GetInventoryObjectFirstStackExtra(arWearer, armor);
-        BGSObjectInstanceExtra* instance = stack ? ExtraDataList_GetExtraData(stack, 0x35) : nullptr;
-        if (!instance || !BGSObjectInstanceExtra_GetNumMods(instance, 0)) {
+        ExtraDataList* pframeExtra = PowerArmor_GetInventoryObjectFirstStackExtra(arWearer, armor);
+        BGSObjectInstanceExtra* pframeModExtra = pframeExtra ? ExtraDataList_GetExtraData(pframeExtra, 0x35) : nullptr;
+        if (!pframeModExtra || !BGSObjectInstanceExtra_GetNumMods(pframeModExtra, 0)) {
             TESBoundObject* battery = PowerArmor_GetBatteryObject(*furniture);
             if (battery) {
                 TESObjectREFR::RemoveItemData& data =

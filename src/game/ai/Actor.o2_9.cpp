@@ -151,11 +151,11 @@ void Actor::WaitforPlayerAtJailMarker(TESObjectREFR *apPrisonMarker, bool abSetW
     if (spinsideprison) {
       DoorTeleportData *pinside = spinsideprison->GetTeleport();
       if (pinside) {
-        TESObjectCELL *pcell = pinside->GetTeleportCell();
-        TESWorldSpace *pworld = pinside->GetTeleportWorldSpace();
+        TESObjectCELL *ptelcell = pinside->GetTeleportCell();
+        TESWorldSpace *ptelworld = pinside->GetTeleportWorldSpace();
         const NiPoint3 &rRotation = pinside->GetTeleportRotation();
         const NiPoint3 &rPosition = pinside->GetTeleportPosition();
-        WarpTo(rPosition, rRotation.z, 0.0f, pcell, pworld, true, false, false);
+        WarpTo(rPosition, rRotation.z, 0.0f, ptelcell, ptelworld, true, false, false);
         TESPackage *ppackage = pCurrentProcess->CurrentPackage.pPackage;
         if (ppackage) {
           if (abSetWaiting)

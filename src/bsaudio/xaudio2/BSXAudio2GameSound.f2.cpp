@@ -463,20 +463,20 @@ void BSXAudio2GameSound::UpdateFrequency()
 {
     if (sourceVoice)
     {
-        float ratio = BSGameSound_UpdateFrequencyModifier(this) * frequencyModifier;
+        float fmultiplier = BSGameSound_UpdateFrequencyModifier(this) * frequencyModifier;
         if (pitchSource && pitchSource->IsActive() && dopplerFactor > 0.0f)
         {
-            ratio *= dopplerFactor;
+            fmultiplier *= dopplerFactor;
         }
-        if (ratio > real_40000000)
+        if (fmultiplier > real_40000000)
         {
-            ratio = real_40000000;
+            fmultiplier = real_40000000;
         }
-        else if (ratio < real_3a800000)
+        else if (fmultiplier < real_3a800000)
         {
-            ratio = real_3a800000;
+            fmultiplier = real_3a800000;
         }
-        sourceVoice->SetFrequencyRatio(ratio, 0);
+        sourceVoice->SetFrequencyRatio(fmultiplier, 0);
     }
 }
 }   // namespace ns_BSXAudio2GameSound_DoApplyFrequency
@@ -1049,16 +1049,16 @@ public:
 // src: PC_PDB_2019 0x141afd890
 void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
 {
-    unsigned __int64 uiTick = GetTickCount64();
+    unsigned __int64 uicurrentTime = GetTickCount64();
     float fOldPositionX = Emitter.Position.x;
     float fOldPositionY = Emitter.Position.y;
     float fOldPositionZ = Emitter.Position.z;
 
-    float fDistance;
+    float fdist;
     if ((uiSoundTypeFlags & (1 << 10)) != 0 || ((uiSoundTypeFlags & 2) != 0 && (uiSoundTypeFlags & 4) == 0))
     {
         const X3DAUDIO_LISTENER* pListener = BSXAudio2GameSound_pXAudioListener;
-        fDistance = 69.99f;
+        fdist = 69.99f;
         memcpy(&Emitter.Position, &pListener->Position, sizeof(Emitter.Position));
     }
     else
@@ -1067,9 +1067,9 @@ void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
         Emitter.Position.y = arPosition.z;
         Emitter.Position.z = arPosition.y;
 
-        fDistance = (arPosition - BSAudioManager::QInstance().GetListenerPosition()).Length();
+        fdist = (arPosition - BSAudioManager::QInstance().GetListenerPosition()).Length();
     }
-    fDistanceToListener = fDistance;
+    fDistanceToListener = fdist;
 
     // Q14: whether a position was already set, kept for the bytes (502 B with it, 497 B without it in the same branch shape; the PDB lists no such local)
     bool bPositionSet = ((uiStateFlags >> 5) & 1) != 0;
@@ -1080,11 +1080,11 @@ void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
     }
     else if (pOutputModel && pOutputModel->GetUseDoppler())
     {
-        float fElapsedSeconds = (float)(uiTick - uiLastPositionSetTime) * fSecondsPerMillisecondC_BSXAudio2GameSound;
-        if (fElapsedSeconds > 0.0f)
+        float ftdelta = (float)(uicurrentTime - uiLastPositionSetTime) * fSecondsPerMillisecondC_BSXAudio2GameSound;
+        if (ftdelta > 0.0f)
         {
             NiPoint3 kNewVelocity = NiPoint3(Emitter.Position.x, Emitter.Position.y, Emitter.Position.z) - NiPoint3(fOldPositionX, fOldPositionY, fOldPositionZ);
-            kNewVelocity *= 1.0f / fElapsedSeconds;
+            kNewVelocity *= 1.0f / ftdelta;
             kNewVelocity += NiPoint3(Emitter.Velocity.x, Emitter.Velocity.y, Emitter.Velocity.z);
             kNewVelocity *= 0.5f;
             Emitter.Velocity.x = kNewVelocity.x;
@@ -1092,7 +1092,7 @@ void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
             Emitter.Velocity.z = kNewVelocity.z;
         }
     }
-    uiLastPositionSetTime = uiTick;
+    uiLastPositionSetTime = uicurrentTime;
 }
 }   // namespace ns_BSXAudio2GameSound_SetEmitterPositionImpl
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

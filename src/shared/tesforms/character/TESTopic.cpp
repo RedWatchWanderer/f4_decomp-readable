@@ -492,12 +492,12 @@ void TESTopic::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
         apOutGroupFORM->form = 0;
         if (apParentGroup)
         {
-            TESQuest* owner = ownerQuest;
-            if (owner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
+            TESQuest* powner = ownerQuest;
+            if (powner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 apOutGroupFORM->form = formEnumString_0_iFormString[2].recordCode;
                 apOutGroupFORM->formID = 10;
-                apOutGroupFORM->flags = owner->formID;
+                apOutGroupFORM->flags = powner->formID;
                 apOutGroupFORM->length = 0;
                 apOutGroupFORM->versionControl = 0;
             }
@@ -583,15 +583,15 @@ public:
 // src: PC_PDB_2019 0x140619640
 TESTopicInfo* TESTopic::GetInfoByID(unsigned int aiInfoID, bool abReverse)
 {
-    TESTopicInfo* found = 0;
+    TESTopicInfo* presult = 0;
     if (abReverse && GetInfoCount())
     {
         for (unsigned int i = GetInfoCount(); i; --i)
         {
-            TESTopicInfo* info = (*reinterpret_cast<TESTopicInfo***>(reinterpret_cast<char*>(this) + 80))[i - 1];
-            if (info && info->GetFormID() == aiInfoID)
+            TESTopicInfo* pInfo = (*reinterpret_cast<TESTopicInfo***>(reinterpret_cast<char*>(this) + 80))[i - 1];
+            if (pInfo && pInfo->GetFormID() == aiInfoID)
             {
-                found = info;
+                presult = pInfo;
                 i = 1;
             }
         }
@@ -600,15 +600,15 @@ TESTopicInfo* TESTopic::GetInfoByID(unsigned int aiInfoID, bool abReverse)
     {
         for (unsigned int i = 0; i < GetInfoCount(); ++i)
         {
-            TESTopicInfo* info = GetInfo(i);
-            if (info && info->GetFormID() == aiInfoID)
+            TESTopicInfo* pInfo = GetInfo(i);
+            if (pInfo && pInfo->GetFormID() == aiInfoID)
             {
-                found = info;
+                presult = pInfo;
                 i = GetInfoCount();
             }
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_TESTopic_GetInfoByID
 
@@ -646,20 +646,20 @@ struct TESTopic // src: reasoned
 TESTopicInfo* TESTopic::TESTopic_GetValidInfoByIndex( uint32_t auiInfoIndex ) // src: reasoned
 {
     TESTopicInfo* result      = nullptr;
-    uint32_t   activeIndex = 0;
+    uint32_t   uiinfoCursor = 0;
     uint32_t   totalCount  = arrayBase.size;
 
     for ( uint32_t i = 0; result == nullptr && i < totalCount; ++i )
     {
         TESTopicInfo** entries = static_cast<TESTopicInfo**>( allocator.data );
-        TESTopicInfo*  entry   = entries[activeIndex];
+        TESTopicInfo*  entry   = entries[uiinfoCursor];
         if ( entry != nullptr && !entry->IsFilteredOut() )
         {
-            if ( activeIndex == auiInfoIndex )
+            if ( uiinfoCursor == auiInfoIndex )
             {
                 result = static_cast<TESTopicInfo**>( allocator.data )[auiInfoIndex];
             }
-            ++activeIndex;
+            ++uiinfoCursor;
         }
     }
 
@@ -692,9 +692,9 @@ void TESTopic::ClearSaidOnceInfos()
 {
     for (uint32_t i = 0; i < uiNumTopicInfos; ++i)
     {
-        TESTopicInfo* item = pTopicInfosA[i];
-        if (item && item->IsBit2() && item->bSaidOnce)
-            TESTopicInfo_ResetSaidOnceFlags(item);
+        TESTopicInfo* pinfo = pTopicInfosA[i];
+        if (pinfo && pinfo->IsBit2() && pinfo->bSaidOnce)
+            TESTopicInfo_ResetSaidOnceFlags(pinfo);
     }
 }
 }   // namespace ns_TESTopic_ClearSaidOnceInfos
@@ -877,14 +877,14 @@ bool TESTopic::InsertInfo(TESTopicInfo *apInfo, unsigned auiPrevInfoID) {
     if (apInfo->iInfoIndex == 0xffff) {
 
       if (capacity) {
-        unsigned index = count;
-        while (index &&
-               (index - 1 >= count || !pTopicInfosA[index - 1].info))
-          --index;
-        TESTopicInfo_SetInfoIndex(apInfo, static_cast<unsigned short>(index));
-        if (index < count)
-          pTopicInfosA[index].info = apInfo;
-        else if (index < capacity) {
+        unsigned lastspot = count;
+        while (lastspot &&
+               (lastspot - 1 >= count || !pTopicInfosA[lastspot - 1].info))
+          --lastspot;
+        TESTopicInfo_SetInfoIndex(apInfo, static_cast<unsigned short>(lastspot));
+        if (lastspot < count)
+          pTopicInfosA[lastspot].info = apInfo;
+        else if (lastspot < capacity) {
           pTopicInfosA[count].info = apInfo;
           ++count;
         } else {
@@ -955,7 +955,7 @@ void TESTopicInfo_SetInfoIndex(SlotItem* item, uint16_t slot);
 void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* apInfo)
 {
     uint32_t zero = 0;
-    bool found = false;
+    bool bfound = false;
     uint32_t i = zero;
     uint32_t n = uiNumTopicInfos;
     if (n)
@@ -966,12 +966,12 @@ void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* apInfo)
             {
                 pTopicInfosA[i] = 0;
                 n = uiNumTopicInfos;
-                found = true;
+                bfound = true;
                 i = n;
             }
             ++i;
         } while (i < n);
-        if (found)
+        if (bfound)
         {
             TESTopic_Compact(this, 0);
             if (uiNumTopicInfos > zero)
@@ -1064,9 +1064,9 @@ bool TESTopic::CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUseP
     {
         if (abUsePriority)
         {
-            unsigned int cPri1 = apTopic1->m_uiPriorityAndJournalIndex >> 24;
-            unsigned int cPri2 = apTopic2->m_uiPriorityAndJournalIndex >> 24;
-            bRetVal = cPri2 > cPri1 || (cPri2 == cPri1 && _stricmp(apTopic1->GetFormEditorID(), apTopic2->GetFormEditorID()) > 0);
+            unsigned int uipri1 = apTopic1->m_uiPriorityAndJournalIndex >> 24;
+            unsigned int uipri2 = apTopic2->m_uiPriorityAndJournalIndex >> 24;
+            bRetVal = uipri2 > uipri1 || (uipri2 == uipri1 && _stricmp(apTopic1->GetFormEditorID(), apTopic2->GetFormEditorID()) > 0);
         }
         else
         {
@@ -1191,11 +1191,11 @@ TESTopicInfo* TESTopic::GetMatchingInfo(bool& abDispositionFailure, TESObjectREF
     abDispositionFailure = false;
     TESTopicInfo* result = 0;
     if (!IsDeleted() && pInfoTree) {
-        TESQuest* quest = pOwnerQuest;
-        if (quest && quest->IsRunning()) {
-            ConditionCheckParams conditionParams(apSpeaker, apTarget, quest);
-            if (m_Data.subtype == 17 || TESCondition_IsTrue_ConditionCheckParams(quest->methods->GetConditions(quest), conditionParams))
-                result = TESTopic_GetMatchingInfoHelper(this, quest, abDispositionFailure, apSpeaker, apTarget,
+        TESQuest* pquest = pOwnerQuest;
+        if (pquest && pquest->IsRunning()) {
+            ConditionCheckParams conditionParams(apSpeaker, apTarget, pquest);
+            if (m_Data.subtype == 17 || TESCondition_IsTrue_ConditionCheckParams(pquest->methods->GetConditions(pquest), conditionParams))
+                result = TESTopic_GetMatchingInfoHelper(this, pquest, abDispositionFailure, apSpeaker, apTarget,
                                        abIsConversation, apPreviousTopic, apConversationList, apAllowedInfoGroup);
         }
     }
@@ -1220,9 +1220,9 @@ unsigned int TESTopic::GetTopicChallangeSuccess() {
     int r = -1;
     for (unsigned int i = 0; i < uiNumTopicInfos; i++) {
         if (r == 0) break;
-        void* info = pTopicInfosA[i];
-        if (info && (r == -1 || (int)TESTopicInfo_GetSuccessLevel(info) != -1))
-            r = TESTopicInfo_GetSuccessLevel(info);
+        void* pinfo = pTopicInfosA[i];
+        if (pinfo && (r == -1 || (int)TESTopicInfo_GetSuccessLevel(pinfo) != -1))
+            r = TESTopicInfo_GetSuccessLevel(pinfo);
     }
     return r;
 }
@@ -1256,10 +1256,10 @@ void TESTopicInfo_SetHasPlayerHeardAlready(void* element, int arg);
 
 void TESTopic::TESTopic_ResetChallengeInfos() {
     for (uint32_t i = 0; i < uiNumTopicInfos; ++i) {
-        void* element = pTopicInfosA[i];
-        if (element) {
-            TESTopicInfo_SetSuccessLevel(element, CC_SUCCESS_NONE);
-            TESTopicInfo_SetHasPlayerHeardAlready(element, 0);
+        void* pinfo = pTopicInfosA[i];
+        if (pinfo) {
+            TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_NONE);
+            TESTopicInfo_SetHasPlayerHeardAlready(pinfo, 0);
         }
     }
 }
@@ -1717,11 +1717,11 @@ public:
 
 int CompareForms(const TESTopic* apForm1, const TESTopic* apForm2)
 {
-    uint32_t lhsKind = apForm1->GetKind();
-    uint32_t rhsKind = apForm2->GetKind();
-    if (lhsKind == rhsKind)
+    uint32_t uipri1 = apForm1->GetKind();
+    uint32_t uipri2 = apForm2->GetKind();
+    if (uipri1 == uipri2)
         return _stricmp(apForm1->GetSortName(), apForm2->GetSortName());
-    return rhsKind > lhsKind ? 1 : -1;
+    return uipri2 > uipri1 ? 1 : -1;
 }
 }   // namespace ns_QuickSortTopicCompareByPriority
 
@@ -1839,7 +1839,7 @@ typedef int (*ElementCompare)(void* left, void* right);
 // src: reasoned name
 void SiftDown(BSTArrayHeapAllocator* arArray, uint32_t auiStart, uint32_t auiEnd, ElementCompare arFunctor)
 {
-    void* item = ((void**)arArray->data)[auiStart];
+    void* start = ((void**)arArray->data)[auiStart];
     uint32_t parent = auiStart;
     uint32_t child = auiStart * 2 + 1;
     if (child < auiEnd)
@@ -1850,14 +1850,14 @@ void SiftDown(BSTArrayHeapAllocator* arArray, uint32_t auiStart, uint32_t auiEnd
             if (right < auiEnd && arFunctor(((void**)arArray->data)[child], ((void**)arArray->data)[right]) < 0)
                 child = right;
             void** base = (void**)arArray->data;
-            if (arFunctor((base + child)[0], item) < 0)
+            if (arFunctor((base + child)[0], start) < 0)
                 break;
             ((void**)arArray->data)[parent] = ((void**)arArray->data)[child];
             parent = child;
             child = child * 2 + 1;
         } while (child < auiEnd);
     }
-    ((void**)arArray->data)[parent] = item;
+    ((void**)arArray->data)[parent] = start;
 }
 }   // namespace ns_ArrayBuildHeap_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator
 
@@ -2053,15 +2053,15 @@ struct ScatterTable
 void ScatterTable::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer aFunctor, bool abFreeMemory)
 {
 	if (entries) {
-		TableEntry* entry = entries;
-		uint32_t remaining = capacity;
-		while (remaining) {
-			--remaining;
-			if (entry->next) {
-				aFunctor(entry->key, entry->value);
-				entry->next = 0;
+		TableEntry* pentry = entries;
+		uint32_t uisize = capacity;
+		while (uisize) {
+			--uisize;
+			if (pentry->next) {
+				aFunctor(pentry->key, pentry->value);
+				pentry->next = 0;
 			}
-			++entry;
+			++pentry;
 		}
 		if (abFreeMemory) {
 			PoolFree(entries);
@@ -2090,9 +2090,9 @@ void BSTScatterTableBase_KillTable_TESTopic_BGSScene(PoolOwner* owner, void (*aF
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -2161,32 +2161,32 @@ bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(HashTable* ta
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -2305,11 +2305,11 @@ InfoTree* InfoTree::TESTopic_InfoTree_ctor(Item** apInfoA, uint32_t auiNumTopicI
         if (!apInfoA[i])
             continue;
         TESTopicInfo* t = TESTopicInfo_GetParentInfoGroup(apInfoA[i]);
-        Node* l = t ? &links[t->iInfoIndex] : &Roots;
-        if (l->head == 0xffff) {
-            l->head = (uint16_t)i;
+        Node* proot = t ? &links[t->iInfoIndex] : &Roots;
+        if (proot->head == 0xffff) {
+            proot->head = (uint16_t)i;
         } else {
-            uint16_t cur = l->head;
+            uint16_t cur = proot->head;
             uint16_t nxt = links[cur].next;
             while (nxt != 0xffff) {
                 cur = nxt;
@@ -3782,7 +3782,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_TESTopic_uint() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -3804,19 +3804,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESTopic_uint() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_uint
@@ -4085,27 +4085,27 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(HashTable
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

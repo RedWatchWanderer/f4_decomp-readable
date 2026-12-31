@@ -942,9 +942,9 @@ void hknpRagdoll_getPoseWorldSpace(void* target, void* value);
 // there was an owner.
 bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
 {
-    void* owner = *reinterpret_cast<void* const*>(object + 0x18);
-    if (owner) {
-        hknpRagdoll_getPoseWorldSpace(owner, *hkaPose_accessUnsyncedPoseModelSpace(source));
+    void* pragdoll = *reinterpret_cast<void* const*>(object + 0x18);
+    if (pragdoll) {
+        hknpRagdoll_getPoseWorldSpace(pragdoll, *hkaPose_accessUnsyncedPoseModelSpace(source));
         return true;
     }
     return false;

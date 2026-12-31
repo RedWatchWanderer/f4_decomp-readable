@@ -560,9 +560,9 @@ void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, u
 {
     typedef BSTTuple<unsigned, unsigned> IndexPair;
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RWLock);
-    for (unsigned itemIndex = 0; itemIndex < DataA.size; ++itemIndex) {
+    for (unsigned ilistIndex = 0; ilistIndex < DataA.size; ++ilistIndex) {
         unsigned stackIndex = 0;
-        for (BGSInventoryItem::Stack* stack = DataA[itemIndex].spStackData.pPtr;
+        for (BGSInventoryItem::Stack* stack = DataA[ilistIndex].spStackData.pPtr;
              stack; stack = stack->spNextStack.pPtr, ++stackIndex) {
             if (stack->ShouldEquip()) {
                 unsigned flags = stack->usFlags & ~0x10u;
@@ -572,7 +572,7 @@ void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, u
                         BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arItemsToReEquipOUT),
                         arItemsToReEquipOUT.capacity, sizeof(IndexPair));
                     if (index != unsigned(-1)) {
-                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(itemIndex, stackIndex);
+                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(ilistIndex, stackIndex);
                     }
                 }
             }
@@ -1781,12 +1781,12 @@ uint32_t BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject*,
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSInventoryItem));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSInventoryItem));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSInventoryItem*>(data) + index) BGSInventoryItem(first, second, third);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BGSInventoryItem*>(data) + iindex) BGSInventoryItem(first, second, third);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ExtraDataList
 

@@ -368,22 +368,22 @@ void BSNiTriShapeConstructor::Flush()
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* scrap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        void* positions = ScrapHeap_Allocate(scrap, (unsigned __int64)uiVertexCount * 12, 8);
-        void* colors = ScrapHeap_Allocate(scrap, (unsigned __int64)uiVertexCount * 16, 8);
-        void* indices = ScrapHeap_Allocate(scrap, (unsigned __int64)uiIndicesCount * 2, 8);
-        memcpy_2(positions, pVertexArray, (unsigned __int64)uiVertexCount * 12);
-        memcpy_2(colors, pColorArray, (unsigned __int64)uiVertexCount * 16);
-        memcpy_2(indices, pIndicesArray, (unsigned __int64)uiIndicesCount * 2);
+        void* pscrapheap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* pvertices = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiVertexCount * 12, 8);
+        void* pcolors = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiVertexCount * 16, 8);
+        void* pnewIndicesArray = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiIndicesCount * 2, 8);
+        memcpy_2(pvertices, pVertexArray, (unsigned __int64)uiVertexCount * 12);
+        memcpy_2(pcolors, pColorArray, (unsigned __int64)uiVertexCount * 16);
+        memcpy_2(pnewIndicesArray, pIndicesArray, (unsigned __int64)uiIndicesCount * 2);
         void* mgr = IRendererResourceManager_pInstance;
-        void* shape = ((Obj1*)mgr)->vf1((int)(uiIndicesCount / 3u), indices, uiVertexCount, positions, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
+        void* ptriShape = ((Obj1*)mgr)->vf1((int)(uiIndicesCount / 3u), pnewIndicesArray, uiVertexCount, pvertices, 0, 0, 0, 0, 0, pcolors, 0, 0, 0, 0, 0, false);
         void* prop = ((Obj2*)IRendererResourceManager_pInstance)->vf42(0, 0);
-        BSGeometry_AttachProperty_NiShadeProperty(shape, prop);
-        ((Obj3*)spParentNode)->vf58(shape, true);
+        BSGeometry_AttachProperty_NiShadeProperty(ptriShape, prop);
+        ((Obj3*)spParentNode)->vf58(ptriShape, true);
         uiVertexCount = 0;
         uiIndicesCount = 0;
-        ScrapHeap_Deallocate(scrap, indices);
-        ScrapHeap_Deallocate(scrap, colors);
-        ScrapHeap_Deallocate(scrap, positions);
+        ScrapHeap_Deallocate(pscrapheap, pnewIndicesArray);
+        ScrapHeap_Deallocate(pscrapheap, pcolors);
+        ScrapHeap_Deallocate(pscrapheap, pvertices);
     }
 }

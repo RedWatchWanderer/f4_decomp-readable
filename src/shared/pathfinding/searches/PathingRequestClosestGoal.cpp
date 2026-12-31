@@ -1391,12 +1391,12 @@ extern "C" void BSPathingLocation_Read(Entry* pEntry, BSPathingStreamRead* pSour
 // Rebuilds every entry from the source.  src: reasoned name
 bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, EntryArray* arRetVal)
 {
-    uint32_t uiCount;
-    pSource->GetCount(&uiCount);
+    uint32_t isize;
+    pSource->GetCount(&isize);
 
-    BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(arRetVal, uiCount);
+    BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
-    for (uint32_t i = 0; i < uiCount; ++i)
+    for (uint32_t i = 0; i < isize; ++i)
         BSPathingLocation_Read(&arRetVal->m_pData[i], pSource);
 
     return true;
@@ -1448,7 +1448,7 @@ public:
 
 bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         PathingLocation* item = data;
@@ -1468,17 +1468,17 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
     }
     else if (aiNewSize == size)
     {
-        ok = true;
+        bres = true;
     }
     else
     {
         if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x30);
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x30);
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x30);
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x30);
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -1490,9 +1490,9 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize
 

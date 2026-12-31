@@ -800,12 +800,12 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
     Weapon = apEquippedItem->QItem();
     EquipIndex = spattacker.pActor->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
 
-    TESAmmo* const pAmmo =
+    TESAmmo* const pammo =
         static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
-    BGSProjectile* const pProjectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
-        Weapon.pObject, pAmmo, Weapon.spInstanceData.m_pObject));
+    BGSProjectile* const pprojectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
+        Weapon.pObject, pammo, Weapon.spInstanceData.m_pObject));
 
-    if (pProjectile != 0)
+    if (pprojectile != 0)
     {
         void* const pStorage = MemoryManager::GetSingleton().Allocate(
             sizeof(CombatProjectileAimController), 0, false);
@@ -815,7 +815,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         {
             const BGSEquipIndex kEquipIndex = EquipIndex;
             pAimController = new (pStorage) CombatProjectileAimController(
-                CombatBehaviorAccessors::GetCombatController(), pProjectile, Weapon,
+                CombatBehaviorAccessors::GetCombatController(), pprojectile, Weapon,
                 spattacker.pActor->GetFireNode(kEquipIndex), apEquippedItem->GetMaxRange(),
                 CombatAimController::PRIORITY_FIRE);
         }
@@ -866,7 +866,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         spSuppressionAimController.m_pObject->Flags.SetMask(0x2000);
         CombatProjectileAimController* const pRangeOwner = spSuppressionAimController.m_pObject;
         pRangeOwner->SetMaxRange(
-            CombatUtilities::GetProjectileMaximumRange(pProjectile, 0.0f));
+            CombatUtilities::GetProjectileMaximumRange(pprojectile, 0.0f));
         CombatProjectileAimController* const pSuppression = spSuppressionAimController.m_pObject;
         pSuppression->Flags.SetMask(2);
         pSuppression->ClearAim();

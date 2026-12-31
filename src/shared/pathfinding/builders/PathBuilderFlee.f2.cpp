@@ -101,8 +101,8 @@ namespace PathBuilderFlee {
 // src: PC_PDB_2019 0x14079aa80
 bool BuildFleePathNoNavMesh(const BSTSmartPointer<PathingRequestFlee> &aspRequest,const BSTSmartPointer<BSPathingSolution> &aspSolution) {
     const NiPoint3 &start=aspRequest->start.Location;
-    TESObjectCELL *cell=static_cast<PathingCell *>(aspRequest->start.GetCell().ptr)->GetCell();
-    TESWorldSpace *world=static_cast<PathingCell *>(aspRequest->start.GetCell().ptr)->GetWorldSpace();
+    TESObjectCELL *pcell=static_cast<PathingCell *>(aspRequest->start.GetCell().ptr)->GetCell();
+    TESWorldSpace *pworld=static_cast<PathingCell *>(aspRequest->start.GetCell().ptr)->GetWorldSpace();
     NiPoint3 fleeFromPoint,fleeToPoint;
     if (aspRequest->avoidNodes && aspRequest->avoidNodes->count) {
         aspRequest->avoidNodes->ComputeCenter(start,fleeFromPoint);
@@ -117,10 +117,10 @@ bool BuildFleePathNoNavMesh(const BSTSmartPointer<PathingRequestFlee> &aspReques
         fleeToPoint=fleeFromPoint+NiPoint3_UNIT_X*(cosf(angle)*distance)+NiPoint3_UNIT_Y*(sinf(angle)*distance);
     }
     float height;
-    if (cell && TESObjectCELL_GetLandHeight(cell,fleeToPoint,height)) fleeToPoint.z=height;
+    if (pcell && TESObjectCELL_GetLandHeight(pcell,fleeToPoint,height)) fleeToPoint.z=height;
     BSTSmartPointer<BSPathingCell> spstartCell,spfleeToCell;
-    bool success = BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(start,cell,world,spstartCell) &&
-        BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(fleeToPoint,cell,world,spfleeToCell);
+    bool success = BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(start,pcell,pworld,spstartCell) &&
+        BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(fleeToPoint,pcell,pworld,spfleeToCell);
     if (success) {
         BSPathingLocation startLoc(start,spstartCell),fleeToLoc(fleeToPoint,spfleeToCell);
         aspSolution->AddVirtual(startLoc);

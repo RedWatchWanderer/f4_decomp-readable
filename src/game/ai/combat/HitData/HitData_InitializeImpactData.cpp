@@ -289,11 +289,11 @@ void HitData::InitializeImpactData(TESObjectREFR*, Actor* apTarget, float afDama
         ImpactData.kLocation = NiPoint3(kTargetPos.x + kDelta.x, kTargetPos.y + kDelta.y, apImpactData->kLocation.z);
 
         NiPoint3 loc = apImpactData->kLocation;
-        NiNode* pClosestBone = apTarget->GetClosestBone(loc, apImpactData->kNormal);
-        if (pClosestBone)
+        NiNode* pclosestBone = apTarget->GetClosestBone(loc, apImpactData->kNormal);
+        if (pclosestBone)
         {
             ImpactData.kLocation = loc;
-            eDamageLimb = apTarget->GetDamageLocation(pClosestBone);
+            eDamageLimb = apTarget->GetDamageLocation(pclosestBone);
         }
     }
 

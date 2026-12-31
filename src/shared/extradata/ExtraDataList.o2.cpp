@@ -179,26 +179,26 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 BSCurrent::ActionArray* ExtraDataList::GetWaterCurrentActionArray(bool abCreate, unsigned int auiCreateSize)
 {
-    ExtraWaterData* water = reinterpret_cast<ExtraWaterData*>(ExtraDataList_GetExtraData(this, 0xaau));
+    ExtraWaterData* pextra = reinterpret_cast<ExtraWaterData*>(ExtraDataList_GetExtraData(this, 0xaau));
 
-    if (abCreate && !water)
+    if (abCreate && !pextra)
     {
         F4_UPDATE_INIT();
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraWaterData), 0u, false);
-        water = mem ? ExtraWaterData_ctor(mem, 0) : 0;
-        ExtraDataList_AddExtra(this, reinterpret_cast<BSExtraData*>(water));
+        pextra = mem ? ExtraWaterData_ctor(mem, 0) : 0;
+        ExtraDataList_AddExtra(this, reinterpret_cast<BSExtraData*>(pextra));
     }
 
-    if (water)
+    if (pextra)
     {
-        if (!water->pActionArray && abCreate)
+        if (!pextra->pActionArray && abCreate)
         {
             F4_UPDATE_INIT();
             void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSCurrent::ActionArray), 0u, false);
-            water->pActionArray = mem ? BSCurrent_ActionArray_ctor(mem, auiCreateSize) : 0;
+            pextra->pActionArray = mem ? BSCurrent_ActionArray_ctor(mem, auiCreateSize) : 0;
         }
     }
-    return water ? water->pActionArray : 0;
+    return pextra ? pextra->pActionArray : 0;
 }
 }   // namespace ns_ExtraDataList_GetWaterCurrentActionArray
 #pragma pop_macro("F4_UPDATE_INIT")
@@ -637,14 +637,14 @@ void ExtraDataList::SetInputEnableLayer(const InputEnableLayerPtr& apLayer)
     context.Enter(0x5e);
     if (apLayer.pObject)
     {
-        ExtraInputEnableLayer* extra = ExtraDataList_GetExtraData(this, 0xbd);
-        if (!extra)
+        ExtraInputEnableLayer* pextra = ExtraDataList_GetExtraData(this, 0xbd);
+        if (!pextra)
         {
             void* memory = AllocateExtra(0x20);
-            extra = memory ? ExtraInputEnableLayer_ctor(memory) : 0;
-            ExtraDataList_AddExtra(this, extra);
+            pextra = memory ? ExtraInputEnableLayer_ctor(memory) : 0;
+            ExtraDataList_AddExtra(this, pextra);
         }
-        BSTSmartPointer_operator_assign_BSInputEnableLayer(&extra->spLayer, apLayer);
+        BSTSmartPointer_operator_assign_BSInputEnableLayer(&pextra->spLayer, apLayer);
     }
     else
     {
@@ -1314,11 +1314,11 @@ bool TryGetFlagFromExtraData17(void* owner, bool* arEssential)
         value = extra[0x18];
 
     const uint8_t state = static_cast<uint8_t>(value);
-    const bool hasValue = state != 0;
-    if (hasValue)
+    const bool overridden = state != 0;
+    if (overridden)
         *arEssential = state == 1;
 
-    return hasValue;
+    return overridden;
 }
 }   // namespace ns_ExtraDataList_GetEssentialOverridden
 
@@ -1339,10 +1339,10 @@ bool ExtraDataList_GetProtectedOverridden(ExtraDataList* owner, bool* arProtecte
     Entry* entry = ExtraDataList_GetExtraData(owner, 0x17);
     uint64_t wide = entry ? entry->unk19 : 0;
     uint8_t state = (uint8_t)wide;
-    bool found = state != 0;
-    if (found)
+    bool overridden = state != 0;
+    if (overridden)
         *arProtected = state == 1;
-    return found;
+    return overridden;
 }
 }   // namespace ns_ExtraDataList_GetProtectedOverridden
 
@@ -2065,10 +2065,10 @@ void ExtraDataList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     NiPointer<TESObjectREFR> spActorRef;
     if (pRef) {
         if (apLoadGameBuffer->iChangeFlags & iExtraChangeFlags[0x38]) {
-            ExtraDroppedFrom* pDropped = (ExtraDroppedFrom*)GetExtraData(0x38);
-            if (pDropped) {
+            ExtraDroppedFrom* pextraItemDropper = (ExtraDroppedFrom*)GetExtraData(0x38);
+            if (pextraItemDropper) {
                 NiPointer<TESObjectREFR> spref;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pDropped->hOwner, spref);
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pextraItemDropper->hOwner, spref);
                 TESObjectREFR* pOwner = spref.m_pObject;
                 if (pOwner && !pOwner->IsDeleted()) {
                     pOwner->pExtraList->AddDroppedItem(pRef);
@@ -2087,14 +2087,14 @@ void ExtraDataList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 ExtraPackageData* pExtra = (ExtraPackageData*)GetExtraData(0x6c);
                 if (pExtra && pExtra->pData) {
                     IPackageData* pData = pExtra->pData;
-                    ExtraPackage* pPackage = (ExtraPackage*)GetExtraData(0x19);
-                    if (pPackage) {
+                    ExtraPackage* pextraPackage = (ExtraPackage*)GetExtraData(0x19);
+                    if (pextraPackage) {
                         const bool bFlag = apLoadGameBuffer->GetLoadFlag5();
                         apLoadGameBuffer->SetLoadFlag5(true);
-                        ActorPackageLoadFormBuffer loadGameBuffer(apLoadGameBuffer, pPackage->pPackage);
+                        ActorPackageLoadFormBuffer loadGameBuffer(apLoadGameBuffer, pextraPackage->pPackage);
                         pData->InitLoadGame(&loadGameBuffer);
-                        pPackage = (ExtraPackage*)GetExtraData(0x19);
-                        pData->vp08(pPackage ? pPackage->pPackage : 0);
+                        pextraPackage = (ExtraPackage*)GetExtraData(0x19);
+                        pData->vp08(pextraPackage ? pextraPackage->pPackage : 0);
                         apLoadGameBuffer->SetLoadFlag5(bFlag);
                     } else {
                         RemoveExtra(0x6c);
@@ -3917,26 +3917,26 @@ void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
 int BSTBTreePolicy_ClearNode_BSPointerHandle(Pool* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
-  Node* node = *appNode;
-  if (node != nullptr) {
-    unsigned int count = node->count_0x68;
-    if (count != 0) {
-      Node** cursor = node->children_0x20;
+  Node* pnode = *appNode;
+  if (pnode != nullptr) {
+    unsigned int uientry = pnode->count_0x68;
+    if (uientry != 0) {
+      Node** ppcurr = pnode->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_BSPointerHandle(pool, cursor, arFunctor, abFreeMemory);
-        ++cursor;
-      } while (--count != 0);
-      BSTBTreePolicy_ClearNode_BSPointerHandle(pool, cursor, arFunctor, abFreeMemory);
+        BSTBTreePolicy_ClearNode_BSPointerHandle(pool, ppcurr, arFunctor, abFreeMemory);
+        ++ppcurr;
+      } while (--uientry != 0);
+      BSTBTreePolicy_ClearNode_BSPointerHandle(pool, ppcurr, arFunctor, abFreeMemory);
     }
     if (abFreeMemory) {
-      BSTObjectArenaScrapAlloc_Deallocate(pool, node);
+      BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->used_bytes_0x0c -= 8;
       *appNode = nullptr;
       return 0;
     }
-    node->children_0x20[0] = pool->free_head_0x18;
-    node->count_0x68 = 0;
-    pool->free_head_0x18 = node;
+    pnode->children_0x20[0] = pool->free_head_0x18;
+    pnode->count_0x68 = 0;
+    pool->free_head_0x18 = pnode;
     *appNode = nullptr;
     return 0;
   }
@@ -6372,16 +6372,16 @@ void BSTScatterTableBase_KillTable_uint_BSTSetKeyValuePolicy(EntryTable* table, 
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6426,16 +6426,16 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_BSTSetKeyValuePolicy(EntryTable
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6482,17 +6482,17 @@ void BSTScatterTableBase_KillTable_BSCurrent(Table* table, void (*aFunctor)(uint
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->occupied) {
                     uint32_t key = entry->key;
                     aFunctor(&key, &entry->value);
                     entry->occupied = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             Entry* storage = table->entries;
@@ -6553,8 +6553,8 @@ int BSTScatterTableBase_KillTable_ExtraAnimSounds(MapTable* self, void (*aFuncto
     MapEntry* entry = self->entries;
     if (entry != nullptr)
     {
-        uint32_t remaining = self->count;
-        while (remaining--)
+        uint32_t uisize = self->count;
+        while (uisize--)
         {
             if (entry->unk10 != 0)
             {
@@ -6638,20 +6638,20 @@ typedef void (*ClearSlot)(const char** key, uint64_t* value);
 
 void BSTScatterTableBase_KillTable_BSFixedString_NiPoint3(HashTable* table, ClearSlot aFunctor, bool abFreeMemory)
 {
-    HashSlot* slot = table->slots;
-    if (slot)
+    HashSlot* pentry = table->slots;
+    if (pentry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining != 0)
+        uint32_t uisize = table->capacity;
+        while (uisize != 0)
         {
-            --remaining;
-            if (slot->next)
+            --uisize;
+            if (pentry->next)
             {
-                aFunctor(&slot->key, slot->value);
-                slot->next = 0;
-                BSFixedString_dtor(&slot->key);
+                aFunctor(&pentry->key, pentry->value);
+                pentry->next = 0;
+                BSFixedString_dtor(&pentry->key);
             }
-            ++slot;
+            ++pentry;
         }
 
         if (abFreeMemory)

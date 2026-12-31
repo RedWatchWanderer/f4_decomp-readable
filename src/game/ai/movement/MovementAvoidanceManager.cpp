@@ -353,10 +353,10 @@ void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* man
 {
     arRetPriority->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
     arRetPriority->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
-    AvoidanceForm* form = TESForm_GetFormByNumericID(aFormIDC);
-    if (form && form->formType == 0x41) {
-        IMovementState* values = reinterpret_cast<IMovementState*>(reinterpret_cast<char*>(form) + 0x128);
-        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, aFormIDC, values->DoGetMovementHeight(), values->DoGetMovementSpeed(), arRetPriority);
+    AvoidanceForm* pactorForm = TESForm_GetFormByNumericID(aFormIDC);
+    if (pactorForm && pactorForm->formType == 0x41) {
+        IMovementState* values = reinterpret_cast<IMovementState*>(reinterpret_cast<char*>(pactorForm) + 0x128);
+        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, pactorForm, aFormIDC, values->DoGetMovementHeight(), values->DoGetMovementSpeed(), arRetPriority);
     }
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority
@@ -384,9 +384,9 @@ void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManage
 {
     arRetPriority->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
     arRetPriority->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
-    AvoidanceForm* form = TESForm_GetFormByNumericID(aFormIDC);
-    if (form && form->formType == 0x41) {
-        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, aFormIDC, aHeightC, aSpeedC, arRetPriority);
+    AvoidanceForm* pactorForm = TESForm_GetFormByNumericID(aFormIDC);
+    if (pactorForm && pactorForm->formType == 0x41) {
+        MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, pactorForm, aFormIDC, aHeightC, aSpeedC, arRetPriority);
     }
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float
@@ -690,10 +690,10 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned int aiTh
     bool bResult = true;
     if (aiOtherActor == pPlayer_2->iFormID)
     {
-        TESForm* pForm = TESForm::GetFormByNumericID(aiThisActor);
-        if (pForm && pForm->cFormType == 0x41)
+        TESForm* pactorForm = TESForm::GetFormByNumericID(aiThisActor);
+        if (pactorForm && pactorForm->cFormType == 0x41)
         {
-            Actor* pActor = static_cast<Actor*>(pForm);
+            Actor* pActor = static_cast<Actor*>(pactorForm);
             bResult = pActor->QFlag26() ? true : CanDetectPlayerInWorld(pActor);
         }
     }
@@ -927,12 +927,12 @@ void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* arArray, void* ar
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_IMovementAvoidanceManager(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -1181,17 +1181,17 @@ struct ProcessLists {
 
 extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(ProcessLists* self, void* aVisitor)
 {
-    uint32_t i = 0;
+    uint32_t j = 0;
     bool ok = true;
     if (self->HighActorHandleArray_iSize > 0) {
         do {
             if (!ok) {
                 break;
             }
-            uint32_t value = self->HighActorHandleArray_pBuffer[i];
+            uint32_t value = self->HighActorHandleArray_pBuffer[j];
             ok = CollectHighActorsAvoidanceData_operator_call(aVisitor, &value);
-            ++i;
-        } while (i < self->HighActorHandleArray_iSize);
+            ++j;
+        } while (j < self->HighActorHandleArray_iSize);
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData
@@ -1807,11 +1807,11 @@ uint32_t AvoidanceDataArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(AvoidanceData));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<AvoidanceData*>(data)[index]) AvoidanceData;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(AvoidanceData));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<AvoidanceData*>(data)[iindex]) AvoidanceData;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 

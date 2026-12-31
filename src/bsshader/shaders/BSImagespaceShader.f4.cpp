@@ -274,9 +274,9 @@ void BSImagespaceShader::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* a
                                     pCurrentParam->clearBlue, pCurrentParam->clearAlpha);
     }
 
-    for (unsigned int index = 0; index < renderTargetCount; ++index) {
-        const int target = ImageSpaceTexture_GetRenderTarget(renderTargets.elements[index]);
-        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(static_cast<int>(index), target,
+    for (unsigned int i = 0; i < renderTargetCount; ++i) {
+        const int target = ImageSpaceTexture_GetRenderTarget(renderTargets.elements[i]);
+        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(static_cast<int>(i), target,
                                              clearColor ? BSGraphics::ClearTarget : BSGraphics::KeepTarget);
     }
 
@@ -294,8 +294,8 @@ void BSImagespaceShader::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* a
     BSBatchRenderer::RenderPassImmediately(&pass, 0, false);
     PostRender();
 
-    for (unsigned int index = 1; index < renderTargetCount; ++index)
-        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(static_cast<int>(index), -1, BSGraphics::KeepTarget);
+    for (unsigned int i = 1; i < renderTargetCount; ++i)
+        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(static_cast<int>(i), -1, BSGraphics::KeepTarget);
 
     if (clearColor || pCurrentParam->useClearColor)
         BSGraphics_gRenderer.RestorePreviousClearColor();

@@ -534,12 +534,12 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScr
         if (error)
             break;
         const char* slash = strrchr(stringHolder.QString(), '/');
-        const char* extension = strrchr(stringHolder.QString(), '.');
+        const char* pext = strrchr(stringHolder.QString(), '.');
         if (!slash)
             slash = strrchr(stringHolder.QString(), '\\');
-        if (extension && *extension && slash && *slash &&
-            (!_stricmp(extension, str_esm_2) ||
-             !_stricmp(extension, ".esp") || !_stricmp(extension, ".esl")))
+        if (pext && *pext && slash && *slash &&
+            (!_stricmp(pext, str_esm_2) ||
+             !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")))
             aPluginFiles.Add(BSFixedString(slash + 1));
     }
 }
@@ -742,19 +742,19 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
                 break;
 
             const char* pSlash = strrchr(strpath.QString(), '/');
-            const char* pExtension = strrchr(strpath.QString(), '.');
+            const char* pext = strrchr(strpath.QString(), '.');
             if (!pSlash)
                 pSlash = strrchr(strpath.QString(), '\\');
 
-            if (pExtension && *pExtension && pSlash && *pSlash) {
-                if (!_stricmp(pExtension, ".esm") || !_stricmp(pExtension, ".esp") || !_stricmp(pExtension, ".esl")) {
+            if (pext && *pext && pSlash && *pSlash) {
+                if (!_stricmp(pext, ".esm") || !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")) {
                     TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pSlash + 1);
                     if (pFile) {
                         pFile->SetChecked(false);
                         pFile->CloseTES(true);
                         BSTSingletonSDMBase_pinstanceS_TESDataHandler->RemoveListFile(pFile);
                     }
-                } else if (!_stricmp(pExtension, ".ba2")) {
+                } else if (!_stricmp(pext, ".ba2")) {
                     BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseRegisteredArchive(pSlash + 1);
                 }
             }
@@ -2558,8 +2558,8 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
     BSScrapArray<BSFixedStringObject> pluginFiles;
     CreationClubPluginUtility_GetPluginFilesFromManifest(manifestFile, pluginFiles);
     for (BSFixedStringObject* pFile = pluginFiles.begin(), *pEnd = pluginFiles.end(); pFile != pEnd; ++pFile) {
-      TESFile* pListFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pFile->QString());
-      if (pListFile && pListFile->GetChecked())
+      TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pFile->QString());
+      if (pfile && pfile->GetChecked())
         newObject.SetMember("installed", Value(true));
     }
   } else {
@@ -3763,13 +3763,13 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
             texture->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
-            DownloadImageRequest* request = new DownloadImageRequest(contentIdVal.GetString());
-            request->textureName.Set(imageNameVal.GetString(), 0);
-            request->size = (unsigned int)thumbnailSizeVal.GetNumber();
-            request->buffer = new unsigned char[(size_t)thumbnailSizeVal.GetNumber()];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURLVal.GetString(), request->buffer,
+            DownloadImageRequest* pnewImageReq = new DownloadImageRequest(contentIdVal.GetString());
+            pnewImageReq->textureName.Set(imageNameVal.GetString(), 0);
+            pnewImageReq->size = (unsigned int)thumbnailSizeVal.GetNumber();
+            pnewImageReq->buffer = new unsigned char[(size_t)thumbnailSizeVal.GetNumber()];
+            pnewImageReq->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURLVal.GetString(), pnewImageReq->buffer,
                 (unsigned int)thumbnailSizeVal.GetNumber(), StandardBnetCallbackFn);
-            AddAsyncRequest_NoCreate(request);
+            AddAsyncRequest_NoCreate(pnewImageReq);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
         }
     }
@@ -4037,11 +4037,11 @@ void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char
     Scaleform::GFx::Value imageURLVal;
     Scaleform::GFx::Value imageSizeVal;
     if (arDataObj.GetMember("imageURL", &imageURLVal) && arDataObj.GetMember("imageSize", &imageSizeVal)) {
-        DownloadedTextureData* texture;
+        DownloadedTextureData* psearchThumb;
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
-            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
-            ++texture->_UserCount;
-            texture->_Usage = DownloadedTextureData::kInUse;
+            && (psearchThumb = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
+            ++psearchThumb->_UserCount;
+            psearchThumb->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadGalleryImage, astrContentId);
@@ -5366,17 +5366,17 @@ void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEnt
     CreationClub_CreationCategoryArray.GetElement(1, &categoryObj);
     categoryObj.GetMember("entries", &entryArray);
     arModEntry.GetMember("contentId", &matchContentIdObj);
-    uint32_t found = (uint32_t)-1;
+    uint32_t foundIdx = (uint32_t)-1;
     uint32_t count = entryArray.GetArraySize();
-    for (uint32_t i = 0; found == (uint32_t)-1 && i < count; ++i) {
-        entryArray.GetElement(i, &entryObj);
+    for (uint32_t modIdx = 0; foundIdx == (uint32_t)-1 && modIdx < count; ++modIdx) {
+        entryArray.GetElement(modIdx, &entryObj);
         entryObj.GetMember("contentId", &currContentIdObj);
         if (currContentIdObj.GetString() == matchContentIdObj.GetString()) {
-            found = i;
+            foundIdx = modIdx;
         }
     }
-    if (found != (uint32_t)-1) {
-        entryArray.RemoveElement(found);
+    if (foundIdx != (uint32_t)-1) {
+        entryArray.RemoveElement(foundIdx);
     }
     Scaleform::GFx::Value categoryVal(1u);
     CreationClub_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryVal, 1);
@@ -7313,13 +7313,13 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
     Scaleform::GFx::Value imageNameVal;
     arDataObj.GetMember("imageTextureName", &imageNameVal);
     if (imageNameVal.IsString()) {
-        DownloadedTextureData* texture = GetDownloadedTexture(imageNameVal.GetString());
-        if (texture) {
-            if (texture->refCount) {
-                --texture->refCount;
+        DownloadedTextureData* punuseTex = GetDownloadedTexture(imageNameVal.GetString());
+        if (punuseTex) {
+            if (punuseTex->refCount) {
+                --punuseTex->refCount;
             }
-            if (texture->refCount == 0) {
-                texture->state = 2;
+            if (punuseTex->refCount == 0) {
+                punuseTex->state = 2;
             }
         }
         CreationClub_AsyncLogLock.LockForWrite();
@@ -7471,20 +7471,20 @@ struct CreationClubMenuAddFileFunctor
 // src: PC_PDB_2019 0x140b56fc0
 int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
 {
-    const char* fileName = strrchr(apFilePath, '/') + 1;
-    const char* extension = strrchr(apFilePath, '.');
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
+    const char* pext = strrchr(apFilePath, '.');
     Scaleform::GFx::Value newTextObj;
     Scaleform::GFx::Value newTitleObj;
-    if (extension && *extension
-        && (!_stricmp(extension, ".ESM") || !_stricmp(extension, ".ESP") || !_stricmp(extension, ".ESL"))
-        && !BSstristr(fileName, pBaseESMName) && !BSGameDataSystemUtility::IsDLCMasterOrCCFile(fileName))
+    if (pext && *pext
+        && (!_stricmp(pext, ".ESM") || !_stricmp(pext, ".ESP") || !_stricmp(pext, ".ESL"))
+        && !BSstristr(pfilename, pBaseESMName) && !BSGameDataSystemUtility::IsDLCMasterOrCCFile(pfilename))
     {
-        TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(fileName);
+        TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
         Scaleform_GFx_Movie_CreateObject(CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTextObj, 0, 0, 0);
-        UIUtils::CreateManagedString(*CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTitleObj, fileName);
+        UIUtils::CreateManagedString(*CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTitleObj, pfilename);
         newTextObj.SetMember("text", newTitleObj);
         newTextObj.SetMember("filename", newTitleObj);
-        newTextObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(fileName)));
+        newTextObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(pfilename)));
         newTextObj.SetMember("checked", Scaleform::GFx::Value(file->GetChecked()));
         unsigned int sortIndex = 0;
         bool found = false;
@@ -7755,12 +7755,12 @@ public:
 BSContainer::ForEachResult lambda_b1f9f1be5bfa667e5816c3fc5490d7a8::operator()(const char* apFilePath) const
 {
     Scaleform::GFx::Value modDataObj;
-    const char* pFileName = strrchr(apFilePath, '/') + 1;
-    const char* pDash = strrchr(pFileName, '-');
-    const char* pExt = strrchr(apFilePath, '.');
-    if (pDash && pExt && _stricmp(pExt, ".manifest") == 0)
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
+    const char* pdash = strrchr(pfilename, '-');
+    const char* pext = strrchr(apFilePath, '.');
+    if (pdash && pext && _stricmp(pext, ".manifest") == 0)
     {
-        strncpy_s(strcontentId, static_cast<size_t>((pDash - pFileName) + 1), pFileName, static_cast<size_t>(pDash - pFileName));
+        strncpy_s(strcontentId, static_cast<size_t>((pdash - pfilename) + 1), pfilename, static_cast<size_t>(pdash - pfilename));
         if (CreationClub_CreationDataMap.GetMember(strcontentId, &modDataObj))
         {
             BSSystemFileStorage manifestFile(apFilePath, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
@@ -8277,12 +8277,12 @@ uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& aVal
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_String));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_String));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown_String*>(data) + index) Unknown_String(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<Unknown_String*>(data) + iindex) Unknown_String(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CreationClubMenu
 

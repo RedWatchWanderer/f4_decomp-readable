@@ -82,14 +82,14 @@ struct lambda_1d36bcd47426e10ec8ea27afcb2c2c39 {
 int lambda_1d36bcd47426e10ec8ea27afcb2c2c39::operator()(const EquippedItem& arEquippedItem) const {
     if (TESObjectREFR_CanUnequipObject(actor, arEquippedItem.item, arEquippedItem.equipSlot)) {
         BGSEquipIndex index = arEquippedItem.equipIndex;
-        NiNode* bone = actor->pCurrentProcess->GetWeaponBone(*actor, ActorMethods::Get(actor).GetBiped(actor, false), index);
-        const NiPoint3& position = bone ? bone->worldTranslate : actor->data.Location;
+        NiNode* pnode = actor->pCurrentProcess->GetWeaponBone(*actor, ActorMethods::Get(actor).GetBiped(actor, false), index);
+        const NiPoint3& position = pnode ? pnode->worldTranslate : actor->data.Location;
         NiPoint3 point;
         point.x = position.x; point.y = position.y; point.z = position.z;
         NiPoint3 rotate;
-        if (bone) {
-            bone->worldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
-            replacement.assign(bone->GetChild(0));
+        if (pnode) {
+            pnode->worldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
+            replacement.assign(pnode->GetChild(0));
         } else {
             rotate.x = NiPoint3_ZERO.x;
             rotate.y = NiPoint3_ZERO.y;

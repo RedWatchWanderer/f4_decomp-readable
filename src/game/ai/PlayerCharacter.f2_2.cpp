@@ -105,11 +105,11 @@ void PlayerCharacter::PlayImpactBasedHitShader(TESObjectREFR* apRef)
 {
     if (apRef && apRef->Get3D())
     {
-        float fAmount = GamePlayFormulas::CalcImpactShaderAmount((apRef->kLocation - kLocation).Length());
-        if (fAmount > 0.0f && BSTSingletonSDMBase_pinstanceS_VATS->iCameraMode == 0)
+        float famount = GamePlayFormulas::CalcImpactShaderAmount((apRef->kLocation - kLocation).Length());
+        if (famount > 0.0f && BSTSingletonSDMBase_pinstanceS_VATS->iCameraMode == 0)
         {
             NiAVObject* pTarget = apRef->Get3D();
-            ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), fAmount, pTarget);
+            ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), famount, pTarget);
         }
     }
 }

@@ -345,13 +345,13 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
     }
     bool success = arStorage.Write(flags) == BSStorageDefs::kSuccess;
     if (constructed) {
-        uint32_t count = type->variablesSize;
-        success = success && arStorage.Write(count) == BSStorageDefs::kSuccess;
-        for (uint32_t i = 0; success && i < count; ++i) {
-            success = success && variables[i].WriteVariable(arStorage, aSaveLoadInterface);
+        uint32_t uivarCount = type->variablesSize;
+        success = success && arStorage.Write(uivarCount) == BSStorageDefs::kSuccess;
+        for (uint32_t uicurVar = 0; success && uicurVar < uivarCount; ++uicurVar) {
+            success = success && variables[uicurVar].WriteVariable(arStorage, aSaveLoadInterface);
             if (!success) {
                 BSFixedString svarName("<unknown variable>");
-                type->GetNameForVariable(svarName, i);
+                type->GetNameForVariable(svarName, uicurVar);
                 char serrorText[1024];
                 FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write variable %s on struct %s to save game",
                                  svarName.QString(), type->name.QString());

@@ -639,8 +639,8 @@ void bhkCharacterRigidBody::Init(const bhkCharacterRigidBodyCinfo& arInfo)
 {
     AutoMemContext context(MEM_CONTEXT_CHARACTER_RIGID_BODY);
 
-    hknpBSCharacterRigidBody* body = new hknpBSCharacterRigidBody(arInfo);
-    body->m_owner = this;
-    spCharRigidObject.setAndDontIncrementRefCount(body);
+    hknpBSCharacterRigidBody* pnprigidBody = new hknpBSCharacterRigidBody(arInfo);
+    pnprigidBody->m_owner = this;
+    spCharRigidObject.setAndDontIncrementRefCount(pnprigidBody);
 }
 }   // namespace ns_bhkCharacterRigidBody_Init

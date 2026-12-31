@@ -78,8 +78,8 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
     : ValueModifierEffect(apCaster, apSpell, apEffect), fAccumulated(0.0f), fTimer(0.0f)
 {
     fMaxMagnitude = apEffect->GetMagnitude();
-    ActorValueInfo* pInfo = QEffectSetting()->pActorValue;
-    float fCurrent = (apCaster && pInfo && pInfo->eType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pInfo) : 0.0f;
+    ActorValueInfo* pskillInfo = QEffectSetting()->pActorValue;
+    float fCurrent = (apCaster && pskillInfo && pskillInfo->eType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pskillInfo) : 0.0f;
     fMagnitude = MagicFormulas::CalcAccumulatingModifierEffectRate(*pActorValue, fMaxMagnitude, fCurrent);
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ctor
@@ -430,8 +430,8 @@ void AccumulatingValueModifierEffect::Finish()
     ValueModifierEffect::Finish();
     if (pTarget)
     {
-        Actor* pActor = pTarget->GetTargetAsActor();
-        if (pActor)
+        Actor* ptargetActor = pTarget->GetTargetAsActor();
+        if (ptargetActor)
         {
             FinishActiveEffectVisitor visitor(this);
             bool bFoundOther = false;
@@ -445,10 +445,10 @@ void AccumulatingValueModifierEffect::Finish()
             }
             if (!bFoundOther)
             {
-                float fDamage = pActor->GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue);
+                float fDamage = ptargetActor->GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue);
                 if (fDamage > 0.0f)
                 {
-                    pActor->RestoreActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fDamage + 1.0f));
+                    ptargetActor->RestoreActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fDamage + 1.0f));
                 }
             }
 
@@ -465,7 +465,7 @@ void AccumulatingValueModifierEffect::Finish()
                     }
                     --pWardList->cIterating;
                 }
-                Actor_SetMaxWardPower(pActor, visitor2.fMaxMagnitude);
+                Actor_SetMaxWardPower(ptargetActor, visitor2.fMaxMagnitude);
             }
         }
     }

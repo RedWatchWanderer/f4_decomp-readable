@@ -113,9 +113,9 @@ namespace TESObjectREFRSync {
     NiObject* REFRSyncController::CreateClone(NiCloningProcess& arCloneData)
     {
         ScopedMemoryContext kScope(0x74);
-        REFRSyncController* pClone = new REFRSyncController;
-        CopyMembers(pClone, arCloneData);
-        return pClone;
+        REFRSyncController* pobj = new REFRSyncController;
+        CopyMembers(pobj, arCloneData);
+        return pobj;
     }
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone
@@ -246,7 +246,7 @@ void TESObjectREFRSync::REFRSyncController::Update(NiUpdateData &arUpdateData) {
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hSource, spsource);
   TESObjectREFR *ref = spref.m_pObject;
   if (ref && canUpdate(ref)) {
-    NiAVObject *object = target;
+    NiAVObject *ptarg = target;
     // This update assumes a collision source or scene object supplies the transform.
     NiTransform newTrans;
     newTrans.m_fScale = 1.0f;
@@ -272,8 +272,8 @@ void TESObjectREFRSync::REFRSyncController::Update(NiUpdateData &arUpdateData) {
       assignTransform(newTrans, worldWithoutScale(world) * ExtraTrans);
     }
     if (bSyncTranslation)
-      object->local.m_Translate = newTrans.m_Translate;
-    assignRotation(object->local.m_Rotate, newTrans.m_Rotate);
+      ptarg->local.m_Translate = newTrans.m_Translate;
+    assignRotation(ptarg->local.m_Rotate, newTrans.m_Rotate);
     TESObjectREFR_SetLocationOnReference(ref, newTrans.m_Translate);
     NiPoint3 rot;
     newTrans.m_Rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);

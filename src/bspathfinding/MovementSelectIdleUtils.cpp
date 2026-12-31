@@ -817,16 +817,16 @@ bool PathStartIdleSelector::BuildCorrectionData(
     MovementCorrection &arOutCorrection) {
   __m128 translation = arResultData.MovementData.Translation.vector();
   float fLength = _mm_cvtss_f32(Length3(translation));
-  bool bResult = false;
+  bool bret = false;
   if (!(fLength > fDistanceToGoal)) {
     RotationZ rot(-fStartHeading);
     NiPoint3A tangentAtPoint;
     NiPoint3A closestPointOnPath;
     tangentAtPoint.set(
         _mm_add_ps(rot.TransformNormal(translation), StartLocation.vector()));
-    bResult = pPathFollowing->GetPathPointAtDistance(
+    bret = pPathFollowing->GetPathPointAtDistance(
         fLength, closestPointOnPath, tangentAtPoint, -1.0f);
-    if (bResult) {
+    if (bret) {
       float fHeading = fStartHeading;
       if (tangentAtPoint.y * tangentAtPoint.y +
               tangentAtPoint.x * tangentAtPoint.x >
@@ -838,7 +838,7 @@ bool PathStartIdleSelector::BuildCorrectionData(
                                  arResultData.MovementData.Rotation.z));
     }
   }
-  return bResult;
+  return bret;
 }
 } // namespace MovementSelectIdleUtils
 }   // namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildCorrectionData

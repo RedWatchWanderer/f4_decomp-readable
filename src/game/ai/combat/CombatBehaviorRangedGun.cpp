@@ -624,13 +624,13 @@ bool CombatBehaviorContextGun::StartFiring() {
     eanim = Weapon.GetFlag(9) ? 0x11 : 0xf;
   else
     eanim = etype == 0 ? 0xe : 0x13;
-  bool bstarted = CombatAnimation::Execute(spattacker.actor, static_cast<CombatAnimation::ANIM>(eanim),
+  bool bresult = CombatAnimation::Execute(spattacker.actor, static_cast<CombatAnimation::ANIM>(eanim),
                                                  ActionInput::Data(EquipIndex));
-  if (bstarted && pCurrentAimController) {
+  if (bresult && pCurrentAimController) {
     CurrentController()->pCombatState->StartedRangedAttack();
     pCurrentAimController->StartFiring();
   }
-  return bstarted;
+  return bresult;
 }
 }   // namespace ns_CombatBehaviorContextGun_StartFiring
 
@@ -1461,13 +1461,13 @@ public:
 void CombatBehaviorGunBurstFire::Enter() throw() {
   ActorRef spattacker(
       CombatBehaviorController_pCurrentThread->pController->pCombatController->Attacker());
-  CombatBehaviorContextGun *context = CombatBehaviorController_pCurrentThread->Context();
-  if (spattacker.actor->CanRangedAttack(context->EquipIndex) &&
-      context->CheckAmmo() && context->CheckDetection() &&
-      (!context->pCurrentAimController ||
-       context->pCurrentAimController->CheckRange()) &&
-      context->CheckAim() && context->StartFiring()) {
-    FireTimer.Start(context->CalcBurstFireTime());
+  CombatBehaviorContextGun *pcontext = CombatBehaviorController_pCurrentThread->Context();
+  if (spattacker.actor->CanRangedAttack(pcontext->EquipIndex) &&
+      pcontext->CheckAmmo() && pcontext->CheckDetection() &&
+      (!pcontext->pCurrentAimController ||
+       pcontext->pCurrentAimController->CheckRange()) &&
+      pcontext->CheckAim() && pcontext->StartFiring()) {
+    FireTimer.Start(pcontext->CalcBurstFireTime());
     UpdateTimer.Start(fCombatRangedGunUpdateTime_uValue_str);
   } else {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
@@ -1896,10 +1896,10 @@ void CombatBehaviorGunFire::Enter()
     spattacker.Resolve(source);
     Actor* held = spattacker.spActor.m_pObject;
     Actor* attacker = spattacker.pActor;
-    CombatBehaviorContextGun* context = CombatBehaviorController_pCurrentThread->ContextPtr.Get<CombatBehaviorContextGun>();
-    if (!attacker->CanRangedAttack(context->EquipIndex) || !context->CheckAmmo() || !context->CheckDetection()
-        || (context->pAimController && !context->pAimController->CheckRange()) || !context->CheckAim()
-        || !context->StartFiring())
+    CombatBehaviorContextGun* pcontext = CombatBehaviorController_pCurrentThread->ContextPtr.Get<CombatBehaviorContextGun>();
+    if (!attacker->CanRangedAttack(pcontext->EquipIndex) || !pcontext->CheckAmmo() || !pcontext->CheckDetection()
+        || (pcontext->pAimController && !pcontext->pAimController->CheckRange()) || !pcontext->CheckAim()
+        || !pcontext->StartFiring())
     {
         CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
         thread->SetFailed(true);
@@ -2280,18 +2280,18 @@ public:
 void CombatBehaviorGunFireCharge::Enter() throw() {
   ActorRef spattacker(
       CombatBehaviorController_pCurrentThread->pController->pCombatController->Attacker());
-  CombatBehaviorContextGun *context = CombatBehaviorController_pCurrentThread->Context();
+  CombatBehaviorContextGun *pcontext = CombatBehaviorController_pCurrentThread->Context();
   bool bStarted = false;
-  if (spattacker.actor->CanRangedAttack(context->EquipIndex) &&
-      context->CheckAmmo() &&
-      (context->pCurrentAimController != context->spAimController.ptr ||
+  if (spattacker.actor->CanRangedAttack(pcontext->EquipIndex) &&
+      pcontext->CheckAmmo() &&
+      (pcontext->pCurrentAimController != pcontext->spAimController.ptr ||
        CombatBehaviorController_pCurrentThread->pController->pCombatController->pTargetState
            ->bTarget360LOS) &&
-      context->CheckDetection() &&
-      (!context->pCurrentAimController ||
-       context->pCurrentAimController->CheckRange())) {
-    bStarted = context->StartCharge();
-    ChargeTimer.Start(context->CalcFireChargeTime());
+      pcontext->CheckDetection() &&
+      (!pcontext->pCurrentAimController ||
+       pcontext->pCurrentAimController->CheckRange())) {
+    bStarted = pcontext->StartCharge();
+    ChargeTimer.Start(pcontext->CalcFireChargeTime());
   }
   if (!bStarted) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
@@ -2388,13 +2388,13 @@ void CombatBehaviorGunFireCharge::Update()
             unsigned int index = handle.m_index;
             char* elems = (stack->m_flags & 0x80000000u) ? (char*)&stack->m_storage : (char*)stack->m_storage;
             unsigned int offset = *(unsigned int*)(elems + (unsigned long long)index * 16 + 8);
-            CombatBehaviorContextGun* context = (CombatBehaviorContextGun*)((char*)stack->m_base + offset);
+            CombatBehaviorContextGun* pcontext = (CombatBehaviorContextGun*)((char*)stack->m_base + offset);
 
-            if (context->CheckDetection() &&
-                (!context->pCurrentAimController || context->pCurrentAimController->CheckRange()) &&
-                context->CheckAim())
+            if (pcontext->CheckDetection() &&
+                (!pcontext->pCurrentAimController || pcontext->pCurrentAimController->CheckRange()) &&
+                pcontext->CheckAim())
             {
-                if (context->StartFiring())
+                if (pcontext->StartFiring())
                 {
                     ChargeTimer.m_start = -3.402823466e+38f;
                     ChargeTimer.m_end = -3.402823466e+38f;
@@ -2403,7 +2403,7 @@ void CombatBehaviorGunFireCharge::Update()
                 return CombatBehaviorAccessors::Fail();
             }
 
-            if (context->ShouldStartSuppression())
+            if (pcontext->ShouldStartSuppression())
                 return CombatBehaviorAccessors::Fail();
 
             ChargeTimer.m_end = AITimer_fTimer + fcombatRangedGunFireChargeUpdateTime_uValue_str - ChargeTimer.m_start;
@@ -2743,13 +2743,13 @@ public:
 // src: PC_PDB_2019 0x140891880
 void CombatBehaviorGunReload::ProcessEvent(CombatAnimationEvent const &arEvent) {
   if (arEvent.Event.pData == FixedStrings_strReloadComplete.pData) {
-    CombatBehaviorContextGun *pContext =
+    CombatBehaviorContextGun *pcontext =
         CombatBehaviorController_pCurrentThread->GetCurrentPos().GetContext<CombatBehaviorContextGun>();
     float fChance = fCombatRangedGunReloadChargingChance_uValue_str;
     if (!(BSRandom::Float0To1() > fChance) &&
-        pContext->GetChargingReload()) {
-      unsigned short usCapacity = pContext->GetAmmoCapacity();
-      if (arEvent.rActor.GetCurrentAmmoCount(pContext->EquipIndex) < usCapacity)
+        pcontext->GetChargingReload()) {
+      unsigned short usCapacity = pcontext->GetAmmoCapacity();
+      if (arEvent.rActor.GetCurrentAmmoCount(pcontext->EquipIndex) < usCapacity)
         CombatAnimation::Execute(&arEvent.rActor, CombatAnimation::ANIM_RELOAD,
                                  ActionInput::Data(0.0f));
     }
@@ -4951,11 +4951,11 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegateBase delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatAnimationEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatAnimationEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorGunReload
@@ -5451,12 +5451,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun();  // the l
 // its part; returns the object.
 LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextGun(LayoutData40* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextGun();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextGun();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -5624,8 +5624,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextGun(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -6572,16 +6572,16 @@ extern "C" void CombatBehaviorContext_CombatBehaviorContextGun_Fail(void* arg);
 
 void CombatBehaviorContext_CombatBehaviorContextGun_Abort(void* arg)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (state->state == 2) {
-        uint32_t flags = state->flags;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->state == 2) {
+        uint32_t flags = pthread->flags;
         bool active = (flags >> 3) & 1u;
         if (active) {
-            ThreadState* dependent = state->dependent;
+            ThreadState* dependent = pthread->dependent;
             if (!dependent || dependent->state != 2) {
-                state->state = 0;
+                pthread->state = 0;
                 flags &= ~8u;
-                state->flags = flags;
+                pthread->flags = flags;
             }
         }
     }
@@ -6862,9 +6862,9 @@ void CombatBehaviorThread_Ascend(ThreadContext* context);
 void CombatBehaviorChildSelector_IndexChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorController_pCurrentThread->nameTable;
-    int index = IndexChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (index != -1) {
-        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, index);
+    int uichildIndex = IndexChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != -1) {
+        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
     CombatBehaviorThread_SetFailed(CombatBehaviorController_pCurrentThread, true);
@@ -9378,15 +9378,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextGun;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextGun & 1)) {
@@ -9394,7 +9394,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextGun.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGun);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextGun = 2;
     }
@@ -9658,10 +9658,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun(Owner* owner, BGSS
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun

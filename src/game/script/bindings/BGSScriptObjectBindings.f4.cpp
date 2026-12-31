@@ -209,10 +209,10 @@ void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, 
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
-        if (GameScript_InventoryEventHandler_ValidInventoryFilter(handler, arg1)) {
+        Unknown* reventHandler = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
+        if (GameScript_InventoryEventHandler_ValidInventoryFilter(reventHandler, arg1)) {
             Unknown_Ref ref(apSelf);
-            GameScript_InventoryEventHandler_AddInventoryEventFilter(handler, &ref, arg1);
+            GameScript_InventoryEventHandler_AddInventoryEventFilter(reventHandler, &ref, arg1);
         } else {
             GameScript_LogFormError_TESForm(arg1, "is not a valid inventory item or form list", apVM, auiStackID, 2);
         }
@@ -1811,9 +1811,9 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
         Unknown_Type* fallback = apVM->Unk33()->GetType();
         Unknown_Type* firstType = arg1 ? BSScript_Object_GetHandle(arg1) : fallback;
         Unknown_Type* secondType = arg2 ? BSScript_Object_GetHandle(arg2) : fallback;
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-        if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, firstType)) {
-            if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, secondType)) {
+        Unknown* rdistanceEventHandler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+        if (GameScript_DistanceEventHandler_ValidDistanceObject(rdistanceEventHandler, firstType)) {
+            if (GameScript_DistanceEventHandler_ValidDistanceObject(rdistanceEventHandler, secondType)) {
                 if (arg3 >= 0.0f) {
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, firstType, secondType, arg3);
@@ -2012,9 +2012,9 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
         Unknown_Type* fallback = apVM->Unk33()->GetType();
         Unknown_Type* first = arg1 ? BSScript_Object_GetHandle(arg1) : fallback;
         Unknown_Type* second = arg2 ? BSScript_Object_GetHandle(arg2) : fallback;
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-        if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, first)) {
-            if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, second)) {
+        Unknown* rdistanceEventHandler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+        if (GameScript_DistanceEventHandler_ValidDistanceObject(rdistanceEventHandler, first)) {
+            if (GameScript_DistanceEventHandler_ValidDistanceObject(rdistanceEventHandler, second)) {
                 if (arg3 >= 0.0f) {
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, first, second, arg3);
@@ -2681,10 +2681,10 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* 
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
-        if (GameScript_MenuEventHandler_ValidMenuName(handler, arg1)) {
+        Unknown* rmenuEventHandler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
+        if (GameScript_MenuEventHandler_ValidMenuName(rmenuEventHandler, arg1)) {
             Unknown_Ref ref(apSelf);
-            GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(handler, &ref, arg1);
+            GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(rmenuEventHandler, &ref, arg1);
         } else {
             char buffer[1024];
             FormatTextBuffer(buffer, sizeof(buffer), "\"%s\" is not a valid menu name.", BSFixedString_QString(arg1));
@@ -12405,14 +12405,14 @@ namespace BSScript
         const StackFrame& arStackFrame) const
     {
         uint32_t uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-        const BSFixedString& rArg1 = (arStackFrame.uiSize > 0)
+        const BSFixedString& p1 = (arStackFrame.uiSize > 0)
             ? UnpackValue<const BSFixedString&>(arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, uiPage))
             : BSFixedString::QEmptyString();
         Variable p2 = (arStackFrame.uiSize > 1)
             ? UnpackValue<Variable>(arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uiPage))
             : Variable();
         return StubHandler<void, const BSFixedString&, Variable, 0, DummyStruct>::CallStub(
-            arSelf, pStub, rArg1, p2, &arVM, auiStackID, arRetVal);
+            arSelf, pStub, p1, p2, &arVM, auiStackID, arRetVal);
     }
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings
@@ -12572,14 +12572,14 @@ namespace BSScript
         const StackFrame& arStackFrame) const
     {
         uint32_t uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-        const BSFixedString& rArg1 = (arStackFrame.uiSize > 0)
+        const BSFixedString& p1 = (arStackFrame.uiSize > 0)
             ? UnpackValue<const BSFixedString&>(arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, uiPage))
             : BSFixedString::QEmptyString();
         Variable p2 = (arStackFrame.uiSize > 1)
             ? UnpackValue<Variable>(arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uiPage))
             : Variable();
         return StubHandler<bool, const BSFixedString&, Variable, 0, DummyStruct>::CallStub(
-            arSelf, pStub, rArg1, p2, &arVM, auiStackID, arRetVal);
+            arSelf, pStub, p1, p2, &arVM, auiStackID, arRetVal);
     }
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_BSFixedString_BGSScriptObjectBindings

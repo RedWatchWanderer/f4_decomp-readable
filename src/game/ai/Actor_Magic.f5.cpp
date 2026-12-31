@@ -352,17 +352,17 @@ void Actor::UpdateAlpha()
         fInvisible = real_3f800000;
 
     float fFade = real_3f800000;
-    float fAlphaMult = real_3f800000;
+    float fextra = real_3f800000;
     float fBase = 0.0f;
     if (!GetProcessLevel()) {
-        fAlphaMult = QCurrentProcess()->GetAlphaMult();
-        if (fAlphaMult > real_3fc00000) {
+        fextra = QCurrentProcess()->GetAlphaMult();
+        if (fextra > real_3fc00000) {
             fBase = real_40000000;
-            fAlphaMult += real_c0000000;
+            fextra += real_c0000000;
         }
         fFade = QCurrentProcess()->GetFadeAlpha();
     }
-    SetAlpha(fFade * fInvisible * fAlphaMult + fBase);
+    SetAlpha(fFade * fInvisible * fextra + fBase);
     if (fBase == real_40000000)
-        QCurrentProcess()->SetAlphaMult(fAlphaMult);
+        QCurrentProcess()->SetAlphaMult(fextra);
 }

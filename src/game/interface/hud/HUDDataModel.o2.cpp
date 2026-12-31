@@ -5489,8 +5489,8 @@ struct Optional
 
 bool Optional::BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDifferent(void* const* arValue)
 {
-    bool ok = (uint8_t)IsBusy() == 0;
-    if (ok)
+    bool bisDifferent = (uint8_t)IsBusy() == 0;
+    if (bisDifferent)
     {
         if (engaged)
             value = *arValue;
@@ -5501,7 +5501,7 @@ bool Optional::BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDiffer
             engaged = true;
         }
     }
-    return ok;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDifferent
 

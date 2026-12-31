@@ -1715,11 +1715,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
             } while (e && e != t->sentinel);
         }
     }
-    bool ok = (found != 0);
-    if (ok) {
+    bool result = (found != 0);
+    if (result) {
         BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(aValue, &found->val);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem
 
@@ -1753,11 +1753,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
             } while (e && e != t->sentinel);
         }
     }
-    bool ok = (found != 0);
-    if (ok) {
+    bool result = (found != 0);
+    if (result) {
         BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(aValue, &found->val);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2
 
@@ -1851,12 +1851,12 @@ bool FormTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointe
                              RecordReference& aValue) const
 {
     const FormEntry* entry = Find(apTable, auiHashValue, aKey);
-    const bool found = entry ? true : false;
-    if (found)
+    const bool result = entry ? true : false;
+    if (result)
     {
         BSTSmartPointer_operator_assign_PerkFragments(&aValue, &entry->value);
     }
-    return found;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4
 
@@ -1890,11 +1890,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
             } while (e && e != t->sentinel);
         }
     }
-    bool ok = (found != 0);
-    if (ok) {
+    bool result = (found != 0);
+    if (result) {
         BSTSmartPointer_operator_assign_QuestFragments(aValue, &found->val);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5
 
@@ -1928,11 +1928,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
             } while (e && e != t->sentinel);
         }
     }
-    bool ok = (found != 0);
-    if (ok) {
+    bool result = (found != 0);
+    if (result) {
         BSTSmartPointer_operator_assign_QuestStageFragments(aValue, &found->val);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6
 
@@ -2004,11 +2004,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
             } while (e && e != t->sentinel);
         }
     }
-    bool ok = (found != 0);
-    if (ok) {
+    bool result = (found != 0);
+    if (result) {
         BSTSmartPointer_operator_assign_TerminalFragments(aValue, &found->val);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8
 
@@ -2050,20 +2050,20 @@ struct EntryList
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BeginEndFragments(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = list->entries;
-    if (entry != 0)
+    Entry* pentry = list->entries;
+    if (pentry != 0)
     {
-        uint32_t remaining = list->count;
-        if (remaining != 0)
+        uint32_t uisize = list->count;
+        if (uisize != 0)
         {
             do
             {
-                --remaining;
-                if (entry->payload != 0)
+                --uisize;
+                if (pentry->payload != 0)
                 {
-                    aFunctor(entry, &entry->holder);
-                    BeginEndFragments* holder = entry->holder;
-                    entry->payload = 0;
+                    aFunctor(pentry, &pentry->holder);
+                    BeginEndFragments* holder = pentry->holder;
+                    pentry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                     {
                         GameScript_FragmentSystem_BeginEndFragments_dtor(holder);
@@ -2074,8 +2074,8 @@ void BSTScatterTableBase_KillTable_BeginEndFragments(EntryList* list, EntryCallb
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -2127,16 +2127,16 @@ struct Entry {
 
 extern "C" void BSTScatterTableBase_KillTable_Fragment(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
 {
-    Entry* entry = static_cast<Entry*>(self->unk20);
-    if (entry != nullptr) {
+    Entry* pentry = static_cast<Entry*>(self->unk20);
+    if (pentry != nullptr) {
         uint32_t count = self->unk04;
         if (count != 0) {
             do {
                 --count;
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* rbx = entry->unk08;
-                    entry->unk10 = nullptr;
+                if (pentry->unk10 != nullptr) {
+                    aFunctor(pentry, &pentry->unk08);
+                    void* rbx = pentry->unk08;
+                    pentry->unk10 = nullptr;
                     if (rbx != nullptr) {
                         if (_InterlockedDecrement(&static_cast<RefCounted*>(rbx)->refCount) == 0) {
                             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
@@ -2148,7 +2148,7 @@ extern "C" void BSTScatterTableBase_KillTable_Fragment(Cls* self, void (*aFuncto
                         }
                     }
                 }
-                entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
+                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
             } while (count != 0);
         }
         if (abFreeMemory != 0) {
@@ -2211,16 +2211,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    QuestStageFragments* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    QuestStageFragments* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
@@ -2228,8 +2228,8 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryC
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7069,7 +7069,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_BeginEndFragments() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7091,19 +7091,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BeginEndFragments() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BeginEndFragments
@@ -7162,7 +7162,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7184,19 +7184,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPo
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
@@ -7255,7 +7255,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_Fragment() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7277,19 +7277,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_Fragment() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Fragment
@@ -7348,7 +7348,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_PackageFragments() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7370,19 +7370,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PackageFragments() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PackageFragments
@@ -7441,7 +7441,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_PerkFragments() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7463,19 +7463,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PerkFragments() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PerkFragments
@@ -7534,7 +7534,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_QuestFragments() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7556,19 +7556,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_QuestFragments() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QuestFragments
@@ -7622,7 +7622,7 @@ struct UInt32Entry24ScatterTable {
 
 void UInt32Entry24ScatterTable::Grow() {
     uint32_t oldCapacity = capacity;
-    UInt32ScatterEntry24* oldEntries = entries;
+    UInt32ScatterEntry24* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     UInt32ScatterEntry24* newEntries = static_cast<UInt32ScatterEntry24*>(
@@ -7644,19 +7644,19 @@ void UInt32Entry24ScatterTable::Grow() {
         }
     }
 
-    if (oldEntries) {
-        UInt32ScatterEntry24* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        UInt32ScatterEntry24* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QuestStageFragments
@@ -7715,7 +7715,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_SceneFragments() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7737,19 +7737,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_SceneFragments() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SceneFragments
@@ -7791,9 +7791,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 void BSTScatterTableBase_Rehash_TerminalFragments(Table_BSTScatterTableBase_Rehash_TerminalFragments* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_TerminalFragments* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_TerminalFragments* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7812,23 +7812,23 @@ void BSTScatterTableBase_Rehash_TerminalFragments(Table_BSTScatterTableBase_Reha
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_TerminalFragments* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_TerminalFragments* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TerminalFragments
@@ -8577,29 +8577,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BeginEndFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BeginEndFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8628,29 +8628,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8679,29 +8679,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Fragment(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_Fragment(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8730,29 +8730,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PackageFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_PackageFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8781,29 +8781,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PerkFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_PerkFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8832,29 +8832,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_QuestFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8883,29 +8883,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestStageFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_QuestStageFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8934,29 +8934,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SceneFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_SceneFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8985,29 +8985,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TerminalFragments(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TerminalFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

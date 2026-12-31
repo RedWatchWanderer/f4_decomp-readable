@@ -163,7 +163,7 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     apStats->iHeapStructSize = sizeof(*this);
     apStats->iFreeListBytes = sizeof(SmallFreeListsA) + sizeof(LargeFreeTreeA);
     apStats->iBlockTableBytes = iNumBlocks * static_cast<int>(sizeof(HeapBlock));
-    HeapBlock* block = pBlockHead;
+    HeapBlock* pcur = pBlockHead;
     apStats->iFreeSize = static_cast<int>(iMemAllocated - iBlockMemAllocated);
     apStats->iUsedSize = static_cast<int>(iBlockMemAllocated);
     apStats->iMinFreeBlock = 0xfffffff;
@@ -171,18 +171,18 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     if (abFullBlockInfo) {
         apStats->iFreeSize = 0;
         apStats->iUsedSize = 0;
-        while (block) {
-            if (block->IsFree()) {
-                size_t size = block->GetSize();
-                apStats->iFreeSize += static_cast<int>(size + sizeof(HeapBlock));
-                if (size < apStats->iMinFreeBlock)
-                    apStats->iMinFreeBlock = static_cast<int>(size);
-                if (size > apStats->iMaxFreeBlock)
-                    apStats->iMaxFreeBlock = static_cast<int>(size);
+        while (pcur) {
+            if (pcur->IsFree()) {
+                size_t isize = pcur->GetSize();
+                apStats->iFreeSize += static_cast<int>(isize + sizeof(HeapBlock));
+                if (isize < apStats->iMinFreeBlock)
+                    apStats->iMinFreeBlock = static_cast<int>(isize);
+                if (isize > apStats->iMaxFreeBlock)
+                    apStats->iMaxFreeBlock = static_cast<int>(isize);
             } else {
-                apStats->iUsedSize += static_cast<int>(block->GetSize() + sizeof(HeapBlock));
+                apStats->iUsedSize += static_cast<int>(pcur->GetSize() + sizeof(HeapBlock));
             }
-            block = block == pBlockTail ? 0 : block->GetNext();
+            pcur = pcur == pBlockTail ? 0 : pcur->GetNext();
         }
         if (!apStats->iNumFreeBlocks)
             apStats->iMinFreeBlock = 0;
@@ -610,31 +610,31 @@ protected:
 // src: PC_PDB_2019 0x141b1f110
 void AbstractHeap::CleanEnd()
 {
-    char* pEnd = pMemHeap + iMemAllocated;
-    HeapBlock* pBlock = pBlockTail;
-    HeapBlock* pFirst = pBlockHead;
-    while (pBlock) {
-        if (!pBlock->IsFree() || (char*)(pBlock + 1) + pBlock->GetSize() != pEnd)
+    char* pmem = pMemHeap + iMemAllocated;
+    HeapBlock* ptail = pBlockTail;
+    HeapBlock* phead = pBlockHead;
+    while (ptail) {
+        if (!ptail->IsFree() || (char*)(ptail + 1) + ptail->GetSize() != pmem)
             break;
-        RemoveBlockFromFreeList(pBlock);
-        pEnd -= sizeof(HeapBlock) + ((pBlock->GetSize() + 15) & ~15ull);
+        RemoveBlockFromFreeList(ptail);
+        pmem -= sizeof(HeapBlock) + ((ptail->GetSize() + 15) & ~15ull);
         --iNumBlocks;
-        if (pFirst == pBlock) {
-            pBlock = 0;
+        if (phead == ptail) {
+            ptail = 0;
             pBlockHead = 0;
             break;
         }
-        pBlock = pBlock->pPrev;
+        ptail = ptail->pPrev;
     }
-    pBlockTail = pBlock;
-    iMemAllocated = pEnd - pMemHeap;
+    pBlockTail = ptail;
+    iMemAllocated = pmem - pMemHeap;
 
     if (iPageSize) {
-        unsigned __int64 uiExcess = iCurrentSize - iMemAllocated;
-        if (iCurrentSize - uiExcess < iInitialSize)
-            uiExcess = iCurrentSize - iInitialSize;
-        if (uiExcess >= iPageSize && bAllowDecommits)
-            iCurrentSize -= Vfn18(pMemHeap, iCurrentSize, uiExcess);
+        unsigned __int64 ifreeSize = iCurrentSize - iMemAllocated;
+        if (iCurrentSize - ifreeSize < iInitialSize)
+            ifreeSize = iCurrentSize - iInitialSize;
+        if (ifreeSize >= iPageSize && bAllowDecommits)
+            iCurrentSize -= Vfn18(pMemHeap, iCurrentSize, ifreeSize);
     }
 }
 }   // namespace ns_AbstractHeap_CleanEnd

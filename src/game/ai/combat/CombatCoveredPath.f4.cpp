@@ -854,10 +854,10 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
     // The array is written only when the data holds one.
     const BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >, BSTArrayHeapAllocator>*
         pSearchData = &CoverSearchDataArray;
-    unsigned int uiCount = pSearchData ? CoverSearchDataArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
+    unsigned int saveGameArrayCount = pSearchData ? CoverSearchDataArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
 
-    for (unsigned int i = 0; i < uiCount; i++)
+    for (unsigned int i = 0; i < saveGameArrayCount; i++)
     {
         const BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >& entry = (*pSearchData)[i];
         apSaveGameBuffer->SaveUInt32(entry.first);
@@ -1502,12 +1502,12 @@ uint32_t BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Add(const BSPathingNode
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingNode));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingNode));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSPathingNode*>(data) + index) BSPathingNode(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSPathingNode*>(data) + iindex) BSPathingNode(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add
 
@@ -1603,8 +1603,8 @@ bool CombatPathRequest_CombatPathingRequestCovered_Build(Source* source, void* a
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestCovered_Build
 

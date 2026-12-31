@@ -54,7 +54,7 @@ static __forceinline char GetAutoResult(unsigned int aiType)
 // src: PC_PDB_2019 0x140d40a40
 int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
 {
-    int iResult = 1;
+    int ibutton = 1;
     if (bBlockMessageBoxes_uValue_str)
         return GetAutoResult(aiType);
     BSTimer_Disable(&appTimer);
@@ -76,20 +76,20 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
         } else if (BSGraphics_gRenderer_Data_bInitialized && BSGraphics_gRenderer_Data_bAppFullScreen) {
             switch (cType) {
             case 2:
-                iResult = 5;
+                ibutton = 5;
                 break;
             case 3:
             case 4:
-                iResult = 6;
+                ibutton = 6;
                 break;
             }
         } else {
-            iResult = ::MessageBoxA(0, apText, apCaption, aiType);
+            ibutton = ::MessageBoxA(0, apText, apCaption, aiType);
         }
         bonlyOnce_Main = true;
     } else if (!BSGraphics_gRenderer_Data_bInitialized || !BSGraphics_gRenderer_Data_bAppFullScreen) {
-        iResult = ::MessageBoxA(0, apText, apCaption, aiType);
+        ibutton = ::MessageBoxA(0, apText, apCaption, aiType);
     }
     BSTimer_Enable(&appTimer);
-    return iResult;
+    return ibutton;
 }

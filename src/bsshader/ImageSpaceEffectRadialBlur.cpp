@@ -93,11 +93,11 @@ public:
 void ImageSpaceEffectRadialBlur::Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam* apParam)
 {
     SetEffectCount(1);
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    ImageSpaceShader* shader = ImageSpaceShader::FromEffect(apManager->GetEffect(iRadialBlurLevel_uValue_str + 96));
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    SetEffect(0, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
-    kEffectParams.SetAt(0, param);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(iRadialBlurLevel_uValue_str + 96));
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
+    kEffectParams.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(0));
 }
 

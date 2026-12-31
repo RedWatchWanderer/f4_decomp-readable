@@ -191,7 +191,7 @@ void NiPathController::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fN
     NiPoint3 kNormal, kBinormal;
     float fCurvature;
     // Q14: Declaring fW0, fW1 ahead of fCurvature1 fixes Case B mulss operand order.
-    float fW0, fW1;
+    float fA0, fW1;
     NiPoint3 kTangent, kNormal1, kTmpTan;
     float fCurvature1;
 
@@ -208,18 +208,18 @@ void NiPathController::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fN
                 else
                     uiNext = ui2;
                 if (uiNext < uiNumKeys - 1) {
-                    fW0 = (1.0f - fNormTime + m_fSmoothing) / (2.0f * m_fSmoothing);
-                    fW1 = 1.0f - fW0;
+                    fA0 = (1.0f - fNormTime + m_fSmoothing) / (2.0f * m_fSmoothing);
+                    fW1 = 1.0f - fA0;
                     NiPosKey::CoordinateFrame(1.0f - m_fSmoothing, pkKeys->GetKeyAt(ui1, ucSize),
                                               pkKeys->GetKeyAt(ui2, ucSize), eType, kTmpTan, kNormal, kBinormal,
                                               fCurvature);
                     NiPosKey::CoordinateFrame(m_fSmoothing, pkKeys->GetKeyAt(uiNext, ucSize),
                                               pkKeys->GetKeyAt(uiNext + 1, ucSize), eType, kTmpTan, kNormal1, kBinormal,
                                               fCurvature1);
-                    kNormal = kNormal * fW0 + kNormal1 * fW1;
+                    kNormal = kNormal * fA0 + kNormal1 * fW1;
                     kNormal.Unitize();
                     // Q14: Computing fCurvature before kBinormal frees fW0 before col1.x register assignment.
-                    fCurvature = fW0 * fCurvature + fW1 * fCurvature1;
+                    fCurvature = fA0 * fCurvature + fW1 * fCurvature1;
                     kBinormal = kTangent.Cross(kNormal);
                 }
             } else if (fNormTime <= m_fSmoothing) {
@@ -228,16 +228,16 @@ void NiPathController::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fN
                     uiPrev = uiNumKeys - 1;
                 if (uiPrev >= 1) {
                     fW1 = (m_fSmoothing - fNormTime) / (2.0f * m_fSmoothing);
-                    fW0 = 1.0f - fW1;
+                    fA0 = 1.0f - fW1;
                     NiPosKey::CoordinateFrame(m_fSmoothing, pkKeys->GetKeyAt(ui1, ucSize),
                                               pkKeys->GetKeyAt(ui2, ucSize), eType, kTmpTan, kNormal, kBinormal,
                                               fCurvature);
                     NiPosKey::CoordinateFrame(1.0f - m_fSmoothing, pkKeys->GetKeyAt(uiPrev - 1, ucSize),
                                               pkKeys->GetKeyAt(uiPrev, ucSize), eType, kTmpTan, kNormal1, kBinormal,
                                               fCurvature1);
-                    kNormal = kNormal * fW0 + kNormal1 * fW1;
+                    kNormal = kNormal * fA0 + kNormal1 * fW1;
                     kNormal.Unitize();
-                    fCurvature = fW0 * fCurvature + fW1 * fCurvature1;
+                    fCurvature = fA0 * fCurvature + fW1 * fCurvature1;
                     kBinormal = kTangent.Cross(kNormal);
                 }
             }

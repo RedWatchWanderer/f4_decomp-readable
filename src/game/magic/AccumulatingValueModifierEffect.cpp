@@ -265,8 +265,8 @@ void AccumulatingValueModifierEffect::Start()
 {
     ValueModifierEffect::Start();
     if (this->pTarget) {
-        Actor* pActor = this->pTarget->GetTargetAsActor();
-        if (pActor) {
+        Actor* ptargetActor = this->pTarget->GetTargetAsActor();
+        if (ptargetActor) {
             if (this->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
                 float fMax = real_bf800000;
                 ActiveEffectList* pList = this->pTarget->GetActiveEffects();
@@ -288,7 +288,7 @@ void AccumulatingValueModifierEffect::Start()
                     }
                     --pList->lockCount;
                 }
-                Actor_SetMaxWardPower(pActor, fMax);
+                Actor_SetMaxWardPower(ptargetActor, fMax);
             }
         }
     }
@@ -475,18 +475,18 @@ void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
     }
     if (!target)
         return;
-    Actor* actor = target->GetTargetAsActor();
-    if (!actor)
+    Actor* ptargetActor = target->GetTargetAsActor();
+    if (!ptargetActor)
         return;
-    float amount = ActiveEffect_GetMagnitude() * afSecondsElapsed;
-    float limit = maximum;
-    if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->trackedValue && actor->GetMaxWardPower() > 0.0f)
-        limit = actor->GetMaxWardPower();
-    float current = actor->valueOwner.GetActorValue(*actorValue);
-    if (current + amount > limit)
-        amount = limit - current;
-    ModifyActorValue(actor, amount, 0);
-    accumulated += amount;
+    float fdelta = ActiveEffect_GetMagnitude() * afSecondsElapsed;
+    float fmaxMagnitude = maximum;
+    if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->trackedValue && ptargetActor->GetMaxWardPower() > 0.0f)
+        fmaxMagnitude = ptargetActor->GetMaxWardPower();
+    float current = ptargetActor->valueOwner.GetActorValue(*actorValue);
+    if (current + fdelta > fmaxMagnitude)
+        fdelta = fmaxMagnitude - current;
+    ModifyActorValue(ptargetActor, fdelta, 0);
+    accumulated += fdelta;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnUpdate
 

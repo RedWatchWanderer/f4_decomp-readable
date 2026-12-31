@@ -26,8 +26,8 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
     unsigned last = nodeCount.size - 1;
     int index = static_cast<int>(afCurrentSplineParameter);
     float fraction = afCurrentSplineParameter - index;
-    bool valid = index >= 0;
-    if (valid) {
+    bool bret = index >= 0;
+    if (bret) {
         if (index < static_cast<int>(last)) {
             BSPathingSpline spline;
             const BSPathingNode& a = node(index);
@@ -36,8 +36,8 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
             spline.Interpolate(fraction,arOutLoc);
         } else {
             arOutLoc.Set(node(last).position);
-            valid = index == static_cast<int>(last) && fraction == 0.0f;
+            bret = index == static_cast<int>(last) && fraction == 0.0f;
         }
     } else arOutLoc.Set(node(last).position);
-    return valid;
+    return bret;
 }

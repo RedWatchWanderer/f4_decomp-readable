@@ -1184,9 +1184,9 @@ void Actor::CreateBlood(float, const HitData& arHitData)
 
     if (this == GetPlayerRefr())
     {
-        int iCount = CombatFormulas::GetScreenSplatterCount(arHitData.fHealthDamage);
-        if (iCount > 0)
-            ScreenSplatter::Activate(iCount, 0.0f, SCREEN_SPLATTER_BLOOD);
+        int isplatterCount = CombatFormulas::GetScreenSplatterCount(arHitData.fHealthDamage);
+        if (isplatterCount > 0)
+            ScreenSplatter::Activate(isplatterCount, 0.0f, SCREEN_SPLATTER_BLOOD);
     }
 
     // Q14: declared, then assigned.
@@ -1253,8 +1253,8 @@ void Actor::CreateBlood(float, const HitData& arHitData)
 
     if (!pImpactData && !pTexSet)
     {
-        BGSMaterialType* pHitMaterial = arHitData.uiMaterial ? BGSMaterialType::GetMaterialFromID(arHitData.uiMaterial) : 0;
-        pImpactData = BGSImpactDataSet_pDefaultImpactDataSet->GetImpactData(pHitMaterial ? pHitMaterial : pMaterial);
+        BGSMaterialType* psuppliedMaterial = arHitData.uiMaterial ? BGSMaterialType::GetMaterialFromID(arHitData.uiMaterial) : 0;
+        pImpactData = BGSImpactDataSet_pDefaultImpactDataSet->GetImpactData(psuppliedMaterial ? psuppliedMaterial : pMaterial);
         pTexSet = pImpactData ? pImpactData->pDecalTextureSet : 0;
     }
 

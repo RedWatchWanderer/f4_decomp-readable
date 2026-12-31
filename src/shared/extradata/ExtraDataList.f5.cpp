@@ -94,23 +94,23 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
-    if (pExtra)
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    if (pextra)
     {
-        pExtra->fEndDistanceCap = afEndDistanceCap;
-        if (pExtra->IsDefault())
+        pextra->fEndDistanceCap = afEndDistanceCap;
+        if (pextra->IsDefault())
         {
             BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pExtra->ucType);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
     }
     else if (afEndDistanceCap != 0.0f)
     {
-        pExtra = new ExtraLightData;
-        pExtra->fEndDistanceCap = afEndDistanceCap;
-        ExtraDataList_AddExtra(this, pExtra);
+        pextra = new ExtraLightData;
+        pextra->fEndDistanceCap = afEndDistanceCap;
+        ExtraDataList_AddExtra(this, pextra);
     }
 }
 }   // namespace ns_ExtraDataList_SetLightEndDistanceCap
@@ -210,23 +210,23 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
-    if (pExtra)
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    if (pextra)
     {
-        pExtra->fVolumetricIntensity = afVolumetricIntensity;
-        if (pExtra->IsDefault())
+        pextra->fVolumetricIntensity = afVolumetricIntensity;
+        if (pextra->IsDefault())
         {
             BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pExtra->ucType);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
     }
     else if (afVolumetricIntensity != 0.0f)
     {
-        pExtra = new ExtraLightData;
-        pExtra->fVolumetricIntensity = afVolumetricIntensity;
-        ExtraDataList_AddExtra(this, pExtra);
+        pextra = new ExtraLightData;
+        pextra->fVolumetricIntensity = afVolumetricIntensity;
+        ExtraDataList_AddExtra(this, pextra);
     }
 }
 }   // namespace ns_ExtraDataList_SetLightVolumetricIntensity
@@ -388,12 +388,12 @@ void ExtraDataList::SetHeadTrackingWeight(float afWeight)
     }
     else
     {
-        ExtraHeadTrackingWeight* pExtra = static_cast<ExtraHeadTrackingWeight*>(ExtraDataList_GetExtraData(this, 0x94));
-        if (!pExtra)
+        ExtraHeadTrackingWeight* pextra = static_cast<ExtraHeadTrackingWeight*>(ExtraDataList_GetExtraData(this, 0x94));
+        if (!pextra)
         {
-            pExtra = new ExtraHeadTrackingWeight();
-            AddExtra(pExtra);
+            pextra = new ExtraHeadTrackingWeight();
+            AddExtra(pextra);
         }
-        pExtra->fWeight = afWeight;
+        pextra->fWeight = afWeight;
     }
 }

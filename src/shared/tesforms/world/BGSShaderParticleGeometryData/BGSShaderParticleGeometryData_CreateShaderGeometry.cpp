@@ -918,23 +918,23 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
         }
     }
 
-    BSTriShape* pGeom = BSGraphics::Utility::CreateTriShape(2000, pIndices, 4000, pPositions, pTexCoords, pColors, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
-    pGeom->uiFlags |= 0x800;
-    pGeom->fAlpha = 1.0f;
+    BSTriShape* pnewGeometry = BSGraphics::Utility::CreateTriShape(2000, pIndices, 4000, pPositions, pTexCoords, pColors, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
+    pnewGeometry->uiFlags |= 0x800;
+    pnewGeometry->fAlpha = 1.0f;
 
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pPositions);
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pTexCoords);
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pColors);
 
-    BSEffectShaderProperty* pEffectShader = new BSEffectShaderProperty;
-    NiObjectNET_SetName(pEffectShader, MaterialName);
-    if (pEffectShader)
-        pEffectShader->SetupGeometry(pGeom);
-    pGeom->spProperties[1] = pEffectShader;
+    BSEffectShaderProperty* pprop = new BSEffectShaderProperty;
+    NiObjectNET_SetName(pprop, MaterialName);
+    if (pprop)
+        pprop->SetupGeometry(pnewGeometry);
+    pnewGeometry->spProperties[1] = pprop;
 
     BSShaderData shaderData;
     if (BSMaterialDB::Demand(MaterialName.QString(), shaderData, false) == BSResource::kSuccess)
-        shaderData.ApplyMaterialData(pGeom, false);
+        shaderData.ApplyMaterialData(pnewGeometry, false);
 
     BSParticleShaderEmitter::EMITTER_TYPE eType;
     switch (QDataU(kEmitterKind))
@@ -952,7 +952,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     BSParticleShaderCubeEmitter* pEmitter = (eType == BSParticleShaderEmitter::kSnow)
         ? (new BSParticleShaderSnowEmitter)
         : static_cast<BSParticleShaderCubeEmitter*>(new BSParticleShaderRainEmitter);
-    pEffectShader->pEnvCubeEmitter = pEmitter;
+    pprop->pEnvCubeEmitter = pEmitter;
 
     const float fWindSin = sinf(afWindAngle);
     const float fWindCos = cosf(afWindAngle);
@@ -971,5 +971,5 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     }
     pEmitter->fDensity = 0.0f;
 
-    aspOutGeom = pGeom;
+    aspOutGeom = pnewGeometry;
 }

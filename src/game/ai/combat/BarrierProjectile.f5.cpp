@@ -275,15 +275,15 @@ NiAVObject* BarrierProjectile::Load3D(bool abBackgroundLoading)
 
 			// add copies alternately left and right of the first until the barrier is fWidth wide
 			unsigned int uiCount = 0;
-			for (float fSize = fMagicBarrierSpacing.uValue.f; fSize < fWidth; fSize += fMagicBarrierSpacing.uValue.f) {
+			for (float fsize = fMagicBarrierSpacing.uValue.f; fsize < fWidth; fsize += fMagicBarrierSpacing.uValue.f) {
 				NiCloningProcess cloneData;
-				NiAVObject* pClone = static_cast<NiAVObject*>(spBarrierNode->Clone(cloneData));
+				NiAVObject* pclone = static_cast<NiAVObject*>(spBarrierNode->Clone(cloneData));
 				++uiCount;
 				int iSide = (uiCount & 1) ? -1 : 1;
-				NiPoint3 kPos = pClone->m_kLocal.m_Translate;
-				kPos.x += static_cast<float>(iSide) * fMagicBarrierSpacing.uValue.f * static_cast<float>((uiCount + 1) >> 1);
-				pClone->m_kLocal.m_Translate = kPos;
-				spRoot->AttachChild(pClone, true);
+				NiPoint3 ptCloneTranslate = pclone->m_kLocal.m_Translate;
+				ptCloneTranslate.x += static_cast<float>(iSide) * fMagicBarrierSpacing.uValue.f * static_cast<float>((uiCount + 1) >> 1);
+				pclone->m_kLocal.m_Translate = ptCloneTranslate;
+				spRoot->AttachChild(pclone, true);
 			}
 		}
 	}

@@ -1127,19 +1127,19 @@ public:
 
 // src: PC_PDB_2019 0x1401dd040
 NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
-    ShadowSceneNode* pWorld = BSGraphics::GetWorld();
-    ScopedAppCull local(pWorld->GetChild(3), true);
+    ShadowSceneNode* pscene = BSGraphics::GetWorld();
+    ScopedAppCull local(pscene->GetChild(3), true);
     ScopedAppCull grass(Sky::GetSingleton()->GetRoot(), false);
     BSDistantObjectInstanceRenderer_QInstance().SetEnabled(false);
-    NiCamera* pCamera = GetCamera();
-    NiCamera* pOldCamera = BSGraphics::GetCamera();
-    SetCameraData(pCamera);
+    NiCamera* pcamera = GetCamera();
+    NiCamera* ppreviousCamera = BSGraphics::GetCamera();
+    SetCameraData(pcamera);
     BSCullingProcess Culler(0);
-    SetupCuller(Culler, pCamera);
+    SetupCuller(Culler, pcamera);
     GetMapCamera().Update();
-    bool bOldLightUpdate = pWorld->GetDisableLightUpdate();
-    pWorld->SetDisableLightUpdate(true);
-    bool bOldPassEnabled = BSGraphics::GetPassEnabled();
+    bool bOldLightUpdate = pscene->GetDisableLightUpdate();
+    pscene->SetDisableLightUpdate(true);
+    bool bfadeEnabled = BSGraphics::GetPassEnabled();
     BSGraphics::SetPassEnabled(false);
     BSGraphics::SetSecondaryPassEnabled(false);
     BSGraphics::SetPassIndex(0);
@@ -1155,7 +1155,7 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     bool bOldMapEnabled = BSGraphics::GetMapEnabled();
     BSGraphics::SetMapEnabled(true);
     GetAccumulator()->SetRenderMode(0x12);
-    GetAccumulator()->SetEyePosition(*pCamera);
+    GetAccumulator()->SetEyePosition(*pcamera);
     BSGraphics::Renderer::GetSingleton().ResetZPrePass();
     AccumulateSceneFunctor accumFunc(this);
     if (TES::GetSingleton()->GetWorldSpace()) {
@@ -1189,23 +1189,23 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     } else {
         TES::GetSingleton()->ForEachCell(accumFunc);
     }
-    BSPortalGraphEntry* pEntry = Main::GetSingleton()->GetCameraPortalGraphEntry();
-    if (pEntry && pEntry->GetGraph())
-        BSShaderUtil::AccumulateSceneArray(pCamera, pEntry->GetGraph()->AlwaysRenderArray, Culler, false);
-    BSShaderUtil::AccumulateScene(pCamera, pWorld->GetAt(9), Culler, false);
-    BSShaderUtil::AccumulateScene(pCamera, pWorld->GetAt(8), Culler, false);
+    BSPortalGraphEntry* pportalEntry = Main::GetSingleton()->GetCameraPortalGraphEntry();
+    if (pportalEntry && pportalEntry->GetGraph())
+        BSShaderUtil::AccumulateSceneArray(pcamera, pportalEntry->GetGraph()->AlwaysRenderArray, Culler, false);
+    BSShaderUtil::AccumulateScene(pcamera, pscene->GetAt(9), Culler, false);
+    BSShaderUtil::AccumulateScene(pcamera, pscene->GetAt(8), Culler, false);
     BSGraphics::SetUpdateEnabled(false);
     BSGraphics::GetWorld()->ProcessQueuedLights(&Culler);
     BSGraphics::Renderer::GetSingleton().ResetState();
-    int iDepthTarget = GetDepthTarget();
+    int depthStencil = GetDepthTarget();
     int iAlbedoTarget = GetAlbedoTarget();
-    int iNormalTarget = GetNormalTarget();
+    int normalRenderTarget = GetNormalTarget();
     if (IsLocalMap()) {
-        BSGraphics::RenderTargetManager::GetSingleton().AcquireDepthStencil(iDepthTarget);
-        BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(iNormalTarget);
+        BSGraphics::RenderTargetManager::GetSingleton().AcquireDepthStencil(depthStencil);
+        BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(normalRenderTarget);
     }
     BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(iAlbedoTarget);
-    RenderLocalMapScene(pCamera, GetAccumulator(), iAlbedoTarget, iNormalTarget, iDepthTarget);
+    RenderLocalMapScene(pcamera, GetAccumulator(), iAlbedoTarget, normalRenderTarget, depthStencil);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(0, 2, BSGraphics::Mode3);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(1, -1, BSGraphics::Mode0);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(1, BSGraphics::Mode3, 0,
@@ -1223,21 +1223,21 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
         GetAccumulator()->SetRenderMode(0);
         BSShaderUtil::AccumulateScene(GetCamera(), GetOverlay(), Culler, false);
         SetAlphaBlendMode(0);
-        BSShaderUtil::RenderScene(pCamera, GetAccumulator(), false);
+        BSShaderUtil::RenderScene(pcamera, GetAccumulator(), false);
         SetAlphaBlendMode(3);
     }
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(0, BSGraphics::Mode3, 0,
                                                                                  false);
     SetImageSpaceConstants();
-    SetDepthTarget(iDepthTarget);
-    SetNormalTarget(iNormalTarget);
+    SetDepthTarget(depthStencil);
+    SetNormalTarget(normalRenderTarget);
     unsigned int uiEffect = GetEffectIndex();
     ImageSpaceManager::GetSingleton()->GetEffect(uiEffect)->SetActive(false);
     ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager::GetSingleton(), uiEffect, iAlbedoTarget, GetRenderTarget(),
                   &GetImageSpaceParam());
     if (IsLocalMap()) {
-        BSGraphics::RenderTargetManager::GetSingleton().ReleaseDepthStencil(iDepthTarget);
-        BSGraphics::RenderTargetManager::GetSingleton().ReleaseRenderTarget(iNormalTarget);
+        BSGraphics::RenderTargetManager::GetSingleton().ReleaseDepthStencil(depthStencil);
+        BSGraphics::RenderTargetManager::GetSingleton().ReleaseRenderTarget(normalRenderTarget);
     }
     BSGraphics::RenderTargetManager::GetSingleton().ReleaseRenderTarget(iAlbedoTarget);
     SetTexture(0);
@@ -1249,14 +1249,14 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
             0x13, false, false, BSGraphics::DefaultUsage));
     }
     BSScaleformManager::GetSingleton()->GetRenderer()->SetCurrentRenderTarget();
-    SetCameraData(pOldCamera);
-    pWorld->SetDisableLightUpdate(bOldLightUpdate);
+    SetCameraData(ppreviousCamera);
+    pscene->SetDisableLightUpdate(bOldLightUpdate);
     BSGraphics::SetPassIndex(0);
     SetMapParams(savedParams.x, savedParams.y, savedParams.z);
     BSGraphics::SetMapEnabled(bOldMapEnabled);
     BSGraphics::SetParamW(fSavedW);
-    BSGraphics::SetPassEnabled(bOldPassEnabled);
-    BSGraphics::SetSecondaryPassEnabled(bOldPassEnabled);
+    BSGraphics::SetPassEnabled(bfadeEnabled);
+    BSGraphics::SetSecondaryPassEnabled(bfadeEnabled);
     BSGraphics::SetMapMode(bOldMapMode);
     GetAccumulator()->ClearActivePasses(false);
     BSShaderAccumulator_ClearGroupPasses(GetAccumulator(), 5, false);

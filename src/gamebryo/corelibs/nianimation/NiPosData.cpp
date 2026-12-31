@@ -63,10 +63,10 @@ void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
     if (uiNumKeys > 0) {
         ReadBytes(&stream, &ePosType, 4);
         self->unk24 = (&NiAnimationKey_ms_keysizes_6)[ePosType];
-        MakeFunc make = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[ePosType];
-        void* data = make(&stream, uiNumKeys);
-        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[ePosType](data, uiNumKeys, self->unk24);
-        NiPosData_ReplaceAnim(self, data, uiNumKeys, ePosType);
+        MakeFunc cf = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[ePosType];
+        void* pkPosKeys = cf(&stream, uiNumKeys);
+        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[ePosType](pkPosKeys, uiNumKeys, self->unk24);
+        NiPosData_ReplaceAnim(self, pkPosKeys, uiNumKeys, ePosType);
     }
 }
 }   // namespace ns_NiPosData_LoadBinary
@@ -194,8 +194,8 @@ bool IsEqual(NiPosDataView* data, NiPosDataView* pkObject)
         return false;
     }
     NiPosDataKeyEqual equal = NiAnimationKey_ms_equals_6[data->keyType];
-    for (unsigned int i = 0; i < data->numKeys; ++i) {
-        if (!equal(*GetKeyAt(data->keys, i, data->keySize), *GetKeyAt(pkObject->keys, i, data->keySize))) {
+    for (unsigned int uiI = 0; uiI < data->numKeys; ++uiI) {
+        if (!equal(*GetKeyAt(data->keys, uiI, data->keySize), *GetKeyAt(pkObject->keys, uiI, data->keySize))) {
             return false;
         }
     }

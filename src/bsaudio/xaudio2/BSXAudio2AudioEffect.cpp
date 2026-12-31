@@ -265,9 +265,9 @@ void BSTScatterTableBase_KillTable_BSCXAPOWrapper(PoolOwner* owner, void (*relea
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 release(entry, entry->payload);
                 entry->handle = 0;
@@ -1465,8 +1465,8 @@ void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned inputCount, const A
         float delayed = *effect->cursor;
         float input = *sample;
         float output = delayed * effect->wetGain;
-        float next = delayed * effect->feedback + input;
-        *effect->cursor = next >= 1.0f ? 1.0f : next;
+        float newBufLevel = delayed * effect->feedback + input;
+        *effect->cursor = newBufLevel >= 1.0f ? 1.0f : newBufLevel;
         output += input;
         *sample = output >= 1.0f ? 1.0f : output;
         ++effect->cursor;
@@ -1509,14 +1509,14 @@ void BSStateVariableFilter_XAPO::Process(unsigned int auiInputParamCount,
         || apInputParams->BufferFlags != XAPO_BUFFER_VALID)
         return;
 
-    float* pBuffer = static_cast<float*>(apInputParams->pBuffer);
+    float* pdata = static_cast<float*>(apInputParams->pBuffer);
     float fpassOutputA[4];
 
-    for (unsigned int frame = 0; frame < apInputParams->ValidFrameCount; frame++)
+    for (unsigned int uiframe = 0; uiframe < apInputParams->ValidFrameCount; uiframe++)
     {
         for (unsigned int i = 0; i < channelCount; i++)
         {
-            const float fInput = *pBuffer++;
+            const float fInput = *pdata++;
             const float residual = fInput - lowPass[i];
             const float dampedBand = bandPass[i] * damping;
             const float highPassOutput = residual - dampedBand;
@@ -1529,7 +1529,7 @@ void BSStateVariableFilter_XAPO::Process(unsigned int auiInputParamCount,
             bandPass[i] = fBandpassOutput;
             lowPass[i] = lowPassOutput;
             fpassOutputA[1] = lowPassOutput;
-            *(pBuffer - 1) = fpassOutputA[outputMode];
+            *(pdata - 1) = fpassOutputA[outputMode];
         }
     }
 }
@@ -1600,10 +1600,10 @@ void CXAPOBase_ctor(void* object, const void* registrationProperties);
 BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
 {
     BSOverdrive_XAPO* found = 0;
-    unsigned int index = 0;
-    while (index < 16)
+    unsigned int ui = 0;
+    while (ui < 16)
     {
-        BSOverdrive_XAPO* object = &ObjectCacheA[index];
+        BSOverdrive_XAPO* object = &ObjectCacheA[ui];
         if (object->m_lReferenceCount == 1)
         {
             if (object->AddRef() == 2)
@@ -1616,7 +1616,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
                 object->Release();
             }
         }
-        ++index;
+        ++ui;
         if (!found)
             continue;
         return found;
@@ -1690,12 +1690,12 @@ void* BSStateVariableFilter_XAPO_ctor(void* p);
 BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCache* self)
 {
     BSCXAPOWrapper* p = 0;
-    unsigned int i = 0;
+    unsigned int ui = 0;
     do
     {
-        if (i >= 16)
+        if (ui >= 16)
             break;
-        BSCXAPOWrapper* e = &self->m_objects[i];
+        BSCXAPOWrapper* e = &self->m_objects[ui];
         if (e->m_state == 1)
         {
             int r = e->s1();
@@ -1709,7 +1709,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
                 e->s2();
             }
         }
-        ++i;
+        ++ui;
     } while (p == 0);
 
     if (p == 0)
@@ -1760,9 +1760,9 @@ void BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(Table_BSTScatterTableBas
 
 void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Table_BSTScatterTableBase_Rehash_BSCXAPOWrapper* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1781,23 +1781,23 @@ void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Table_BSTScatterTableBase_Rehash_
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSCXAPOWrapper
@@ -1882,29 +1882,29 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, Sca
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

@@ -255,8 +255,8 @@ void BSScript::BoundScript::SimpleValue::AsBool(bool& arValue) const
 // src: PC_PDB_2019 0x1426fd800
 void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValue>& akValue)
 {
-    unsigned int uiSize = akValue.size;
-    bool bValid = uiSize != 0;
+    unsigned int uiarrayLen = akValue.size;
+    bool bValid = uiarrayLen != 0;
     int eElementType = 0;
     if (bValid)
     {
@@ -268,13 +268,13 @@ void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValu
         unsigned int eArrayType = eElementType;
         if (eElementType - 11u > 6)
             eArrayType = eElementType + 10;
-        if (eArrayType != eType || GetArraySize() != uiSize)
+        if (eArrayType != eType || GetArraySize() != uiarrayLen)
         {
             DestructValue();
             eType = eArrayType;
-            ConstructArray(uiSize);
+            ConstructArray(uiarrayLen);
         }
-        for (unsigned int i = 0; i < uiSize; ++i)
+        for (unsigned int i = 0; i < uiarrayLen; ++i)
         {
             switch (eElementType)
             {
@@ -1356,11 +1356,11 @@ uint32_t Unknown_Array::BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArr
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSScript::BoundScript::PropertySetting));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSScript::BoundScript::PropertySetting));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSScript::BoundScript::PropertySetting*>(data) + index) BSScript::BoundScript::PropertySetting(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSScript::BoundScript::PropertySetting*>(data) + iindex) BSScript::BoundScript::PropertySetting(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_Add

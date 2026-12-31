@@ -141,30 +141,30 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
     if (Actor_DidPathingFail(apActor)) {
         AIProcess_AddToProcedureIndexRunning(this, apActor, -1);
     } else if (Actor_IsPathing(apActor)) {
-        TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
-        float distanceSq = TESObjectREFR_GetDistanceSqFromReference(apActor, apRef, false, false, true);
+        TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(this);
+        float fcurrentDistanceSq = TESObjectREFR_GetDistanceSqFromReference(apActor, apRef, false, false, true);
         int mode = 65;
-        bool moving = distanceSq > 4096.0f;
-        if (moving) {
-            float radius = TESPackage_GetPackageRadiusActorToLocation(package, apActor, false);
+        bool bcouldRun = fcurrentDistanceSq > 4096.0f;
+        if (bcouldRun) {
+            float radius = TESPackage_GetPackageRadiusActorToLocation(pPack, apActor, false);
             radius *= radius;
-            mode = AIProcess_CalculateMoveMode(this, apActor, distanceSq, radius, radius * 4.0f, false, false);
+            mode = AIProcess_CalculateMoveMode(this, apActor, fcurrentDistanceSq, radius, radius * 4.0f, false, false);
         }
-        AIProcess_SetActorsAnimation(this, apActor, mode, moving);
+        AIProcess_SetActorsAnimation(this, apActor, mode, bcouldRun);
     } else {
-        NiPoint3 delta = sptarget->location - apActor->location;
-        if (delta.x * delta.x + delta.y * delta.y > 100.0f || fabsf(delta.z) > 100.0f) {
+        NiPoint3 goalDelta = sptarget->location - apActor->location;
+        if (goalDelta.x * goalDelta.x + goalDelta.y * goalDelta.y > 100.0f || fabsf(goalDelta.z) > 100.0f) {
             Actor_SetPathfindingGoalAndAngle_TESObjectREFR(apActor, sptarget, 10.0f, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str, 0);
         } else {
             if (sptarget && !Actor_DidPathingFail(apActor) && !apActor->state.methods->GetState(&apActor->state)) {
-                float heading = sptarget->angle.z;
-                float turn = heading - apActor->angle.z;
+                float fdesiredAngle = sptarget->angle.z;
+                float turn = fdesiredAngle - apActor->angle.z;
                 if (turn != 0.0f) {
                     if (turn < 0.0f) turn = turn > -3.14159265f ? -turn : turn + TWOPI_AIProcess_High;
                     else if (turn > 3.14159265f) turn = TWOPI_AIProcess_High - turn;
                 }
                 if (fabsf(turn) > 0.1f) {
-                    Actor_RequestRotate(apActor, heading, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str);
+                    Actor_RequestRotate(apActor, fdesiredAngle, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str);
                     goto done;
                 }
             }

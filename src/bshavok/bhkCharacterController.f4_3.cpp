@@ -166,23 +166,23 @@ void bhkCharacterController::InitShapes(const bhkCharacterControllerCinfo& arInf
     collisionAABB.m_max = hkVector4f::getConstant<HK_QUADREAL_0>();
     bumperAABB.m_min = hkVector4f::getConstant<HK_QUADREAL_0>();
     bumperAABB.m_max = hkVector4f::getConstant<HK_QUADREAL_0>();
-    hknpShape* shape = GetShape();
-    if (shape) {
-        if (bHasBumper && shape->getType() == 8) {
-            const hknpCompoundShape& compound = *static_cast<const hknpCompoundShape*>(shape);
+    hknpShape* phkShape = GetShape();
+    if (phkShape) {
+        if (bHasBumper && phkShape->getType() == 8) {
+            const hknpCompoundShape& compound = *static_cast<const hknpCompoundShape*>(phkShape);
             for (hknpCompoundShape::Iterator it(compound); it.isValid(); it.next()) {
-                const hknpShapeInstance& instance = it.get();
+                const hknpShapeInstance& rinstance = it.get();
                 hkAabb shapeAABB;
-                if (isBumper(instance.m_shape.val())) {
-                    instance.calculateAabb(shapeAABB);
+                if (isBumper(rinstance.m_shape.val())) {
+                    rinstance.calculateAabb(shapeAABB);
                     bumperAABB.includeAabb(shapeAABB);
-                } else if (instance.isEnabled()) {
-                    instance.calculateAabb(shapeAABB);
+                } else if (rinstance.isEnabled()) {
+                    rinstance.calculateAabb(shapeAABB);
                     collisionAABB.includeAabb(shapeAABB);
                 }
             }
         } else {
-            shape->calcAabb(hkTransformf::getIdentity(), collisionAABB);
+            phkShape->calcAabb(hkTransformf::getIdentity(), collisionAABB);
         }
         bumperAABB.includeAabb(collisionAABB);
     }

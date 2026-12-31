@@ -4333,20 +4333,20 @@ uint32_t BSTArray_Add_ExtraLinkedRefChildren(SmallEntryArray* array, const Linke
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > allocator;
     allocator.allocator = &array->storage;
-    uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator,
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator,
                                      array->storage.capacityAndStorage & 0x7fffffff, sizeof(LinkedRefChild));
-    if (index != UINT32_MAX)
+    if (iindex != UINT32_MAX)
     {
         LinkedRefChild* entries = array->storage.capacityAndStorage & 0x80000000
                             ? &array->storage.inlineEntry : array->storage.heapEntries;
-        LinkedRefChild* destination = entries + index;
+        LinkedRefChild* destination = entries + iindex;
         if (destination)
         {
             destination->object = aValue.object;
             destination->flags = aValue.flags;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ExtraLinkedRefChildren
 
@@ -6827,10 +6827,10 @@ struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Runs the destructor of count items from start (the block stays).
 void BSFixedStringArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSFixedString* item = &static_cast<BSFixedString*>(data)[aiStartIndex];
+    BSFixedString* ploc = &static_cast<BSFixedString*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        item->BSFixedString_dtor();
-        ++item;
+        ploc->BSFixedString_dtor();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_DestructItems
@@ -8397,7 +8397,7 @@ void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(unsigned char* table)
     typedef ScatterGrowSlot<uint32_t, 8> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -8414,8 +8414,8 @@ void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -8426,7 +8426,7 @@ void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy
@@ -8968,7 +8968,7 @@ void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(void (*apDeall
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -8979,7 +8979,7 @@ void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(void (*apDeall
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }
@@ -9093,7 +9093,7 @@ void ListNode::BSSimpleList_TESObjectREFR_RemoveAll(void (*apDeallocateFn)(ListN
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -9104,7 +9104,7 @@ void ListNode::BSSimpleList_TESObjectREFR_RemoveAll(void (*apDeallocateFn)(ListN
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }

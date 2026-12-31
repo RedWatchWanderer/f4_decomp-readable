@@ -200,15 +200,15 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
   PluginsFile::CollectFiles(filenameA, false);
   for (const auto &name : filenameA) {
     TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    TESFile *file = handler->GetListFile(BSFixedString_QString(&name));
+    TESFile *pfile = handler->GetListFile(BSFixedString_QString(&name));
     for (const auto &disabled : pluginToDisableA) {
-      if (!_stricmp(BSFixedString_QString(&name), BSFixedString_QString(&disabled)) && file && file->GetChecked()) {
-        file->SetChecked(false);
+      if (!_stricmp(BSFixedString_QString(&name), BSFixedString_QString(&disabled)) && pfile && pfile->GetChecked()) {
+        pfile->SetChecked(false);
         changed = true;
       }
     }
-    if (file)
-      pluginsToWriteA.Add(file);
+    if (pfile)
+      pluginsToWriteA.Add(pfile);
   }
   if (changed) {
     PluginsFile::WriteOut(pluginsToWriteA);
@@ -365,8 +365,8 @@ struct ManifestSearch {
 unsigned MainMenu_ModManager_lambda_9caea990_operator_call(ManifestSearch *search, const char *apFilePath) throw() {
   const char *name = strrchr(apFilePath, '/') + 1;
   const char *suffix = strrchr(apFilePath, '-');
-  const char *extension = strrchr(apFilePath, '.');
-  if (extension && !_stricmp(extension, ".manifest")) {
+  const char *pext = strrchr(apFilePath, '.');
+  if (pext && !_stricmp(pext, ".manifest")) {
     Value modDataObj;
     size_t length = suffix - name;
     strncpy_s(search->modName, length + 1, name, length);

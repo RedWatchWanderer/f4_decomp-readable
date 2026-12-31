@@ -204,26 +204,26 @@ struct ImageSpaceEffectFullScreenBlur {
 extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBlur* self)
 {
     self->vftable = &ImageSpaceEffectFullScreenBlur_vftable;
-    uint32_t edi = 0;
+    uint32_t i = 0;
     do {
         void** arr = self->pEffectParamList_m_pBase;
-        void* ptr = arr[edi];
+        void* ptr = arr[i];
         if (ptr != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(ptr);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(ptr, 1);
-            if (edi >= self->pEffectParamList_m_usSize) {
-                self->pEffectParamList_m_usSize = static_cast<uint16_t>(edi + 1);
+            if (i >= self->pEffectParamList_m_usSize) {
+                self->pEffectParamList_m_usSize = static_cast<uint16_t>(i + 1);
             } else {
                 void** arr2 = self->pEffectParamList_m_pBase;
-                if (arr2[edi] != nullptr) {
+                if (arr2[i] != nullptr) {
                     self->pEffectParamList_m_usESize = static_cast<uint16_t>(self->pEffectParamList_m_usESize - 1);
                 }
             }
             void** arr3 = self->pEffectParamList_m_pBase;
-            arr3[edi] = nullptr;
+            arr3[i] = nullptr;
         }
-        ++edi;
-    } while (static_cast<int>(edi) < 0x12);
+        ++i;
+    } while (static_cast<int>(i) < 0x12);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x128;
     int esi = 2;

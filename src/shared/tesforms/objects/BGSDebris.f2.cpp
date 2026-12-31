@@ -59,14 +59,14 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
 {
     if (!apCell)
         return;
-    unsigned spawned = 0;
-    for (const BSSimpleList<BGSDebrisData *> *node = &DataList; node; node = node->m_pkNext) {
-        BGSDebrisData *data = node->m_item;
+    unsigned uinumParticlesSpawned = 0;
+    for (const BSSimpleList<BGSDebrisData *> *plist = &DataList; plist; plist = plist->m_pkNext) {
+        BGSDebrisData *data = plist->m_item;
         if (!data || !data->filename || !data->percentage)
             continue;
         unsigned count = (data->percentage * auiNumParticles) / 100;
         if (!count) {
-            if (spawned >= auiNumParticles)
+            if (uinumParticlesSpawned >= auiNumParticles)
                 continue;
             count = 1;
         }
@@ -88,7 +88,7 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
                 debrisVector.Normalize();
                 BSTempEffectParticle_Spawn(apCell, 10.0f, data->filename, debrisVector, arLocation, 10.0f * afScale, 7, 0);
             }
-            ++spawned;
+            ++uinumParticlesSpawned;
         }
     }
 }

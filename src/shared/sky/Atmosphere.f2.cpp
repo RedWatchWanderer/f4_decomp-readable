@@ -253,40 +253,40 @@ void Atmosphere::Update(Sky* apSky, float afSecondsPassed)
         spFog->SetWaterDistance(apSky->fFogDistances[2], apSky->fFogDistances[3]);
         spFog->kWaterColor = apSky->WaterFogColor;
 
-        BSGraphics::FogStateType kFogState;
+        BSGraphics::FogStateType fst;
         if (Atmosphere_bOverrideFogDistance)
         {
-            kFogState.RangeData.Set(spFog->fStartDistance, spFog->fEndDistance, apSky->fFogDistances[4], apSky->fFogDistances[5]);
-            kFogState.HighLowRangeData.Set(apSky->fFogDistances[4], apSky->fFogDistances[5], apSky->fFogDistances[4], apSky->fFogDistances[7]);
+            fst.RangeData.Set(spFog->fStartDistance, spFog->fEndDistance, apSky->fFogDistances[4], apSky->fFogDistances[5]);
+            fst.HighLowRangeData.Set(apSky->fFogDistances[4], apSky->fFogDistances[5], apSky->fFogDistances[4], apSky->fFogDistances[7]);
         }
         else
         {
-            kFogState.RangeData.Set(apSky->fFogDistances[0], apSky->fFogDistances[1], apSky->fFogDistances[4], apSky->fFogDistances[5]);
-            kFogState.HighLowRangeData.Set(apSky->fFogDistances[4], apSky->fFogDistances[5], apSky->fFogDistances[6], apSky->fFogDistances[7]);
+            fst.RangeData.Set(apSky->fFogDistances[0], apSky->fFogDistances[1], apSky->fFogDistances[4], apSky->fFogDistances[5]);
+            fst.HighLowRangeData.Set(apSky->fFogDistances[4], apSky->fFogDistances[5], apSky->fFogDistances[6], apSky->fFogDistances[7]);
         }
 
-        kFogState.NearLowColor = apSky->SkyColor[1];
-        kFogState.Power = apSky->fFogPower;
-        kFogState.NearHighColor = apSky->SkyColor[17];
-        kFogState.Clamp = apSky->fFogClamp;
-        kFogState.FarLowColor = apSky->SkyColor[12];
-        kFogState.HighDensityScale = apSky->fFogHighDensityScale;
-        kFogState.FarHighColor = apSky->SkyColor[18];
-        BSGraphics_gState.SetFogState(kFogState);
+        fst.NearLowColor = apSky->SkyColor[1];
+        fst.Power = apSky->fFogPower;
+        fst.NearHighColor = apSky->SkyColor[17];
+        fst.Clamp = apSky->fFogClamp;
+        fst.FarLowColor = apSky->SkyColor[12];
+        fst.HighDensityScale = apSky->fFogHighDensityScale;
+        fst.FarHighColor = apSky->SkyColor[18];
+        BSGraphics_gState.SetFogState(fst);
     }
 
     if (bUpdateFogDistance)
     {
-        float fFar = Main_spWorldRoot->GetFarDistance();
-        NiCamera* pCamera = Main_spWorldRoot->spCamera;
-        if (pCamera && Main_iSceneIsComplex == 0)
+        float ffar = Main_spWorldRoot->GetFarDistance();
+        NiCamera* pcam = Main_spWorldRoot->spCamera;
+        if (pcam && Main_iSceneIsComplex == 0)
         {
-            NiFrustum kfrustum = pCamera->m_kViewFrustum;
-            if (fFar != kfrustum.m_fFar)
+            NiFrustum kfrustum = pcam->m_kViewFrustum;
+            if (ffar != kfrustum.m_fFar)
             {
-                kfrustum.m_fFar = fFar;
-                pCamera->m_fMaxFarNearRatio = fFar / kfrustum.m_fNear;
-                pCamera->SetViewFrustum(kfrustum);
+                kfrustum.m_fFar = ffar;
+                pcam->m_fMaxFarNearRatio = ffar / kfrustum.m_fNear;
+                pcam->SetViewFrustum(kfrustum);
             }
         }
     }

@@ -187,15 +187,15 @@ void Actor_UpdateCachedFactionData(GameScript_mem_Actor_RemoveFromAllFactions_* 
 void GameScript_mem_Actor_RemoveFromAllFactions(void* apVM, void* auiStackID, GameScript_mem_Actor_RemoveFromAllFactions_* apSelf)
 {
     apSelf->AddChange(0x80000000);
-    TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* npc = Actor_GetNPC(apSelf);
-    if (npc && npc->actorData.IsFlag5() && !npc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
+    TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* pnpc = Actor_GetNPC(apSelf);
+    if (pnpc && pnpc->actorData.IsFlag5() && !pnpc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
         FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(apSelf);
         FactionSmallArray myfactionsA;
         FactionUtil_CopyFactionArray(&myfactionsA, &source->unkB8);
         TESFaction** it = myfactionsA.begin();
         TESFaction** end = myfactionsA.end();
         for (; it != end; ++it)
-            TESActorBaseData_SetFactionRank(&npc->actorData, *it, -1);
+            TESActorBaseData_SetFactionRank(&pnpc->actorData, *it, -1);
     } else {
         BSExtraData* extra = GetFactionChangesExtraData(apSelf->extraList);
         if (!extra) {

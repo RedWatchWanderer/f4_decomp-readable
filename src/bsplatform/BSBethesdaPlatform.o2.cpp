@@ -3425,15 +3425,15 @@ private:
 bool BSPlatform::BSBethesdaPlatform::DeleteRequest(unsigned __int64 auiRequestId)
 {
     BSAutoLock<BSCriticalSection> lock(AsyncRequestsCS);
-    bool deleted = false;
-    std::map<unsigned __int64, BSAsyncRequestBase*>::iterator request =
+    bool bresult = false;
+    std::map<unsigned __int64, BSAsyncRequestBase*>::iterator it =
         AsyncRequests.find(auiRequestId);
-    if (request != AsyncRequests.end()) {
-        delete request->second;
-        AsyncRequests.erase(request);
-        deleted = true;
+    if (it != AsyncRequests.end()) {
+        delete it->second;
+        AsyncRequests.erase(it);
+        bresult = true;
     }
-    return deleted;
+    return bresult;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest
 

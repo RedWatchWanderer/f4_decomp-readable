@@ -315,8 +315,8 @@ float AnimationSpeedContour::CompareSpeedToContour(
             }
             else
             {
-                float fHalfRange = (directionSpeedMax.fRequestedSpeed - directionSpeedMin.fRequestedSpeed) * 0.5f;
-                float fRatio = (arRequestedSpeed.fRequestedSpeed - (directionSpeedMin.fRequestedSpeed + fHalfRange)) / fHalfRange;
+                float fbinHalfDistanceC = (directionSpeedMax.fRequestedSpeed - directionSpeedMin.fRequestedSpeed) * 0.5f;
+                float fRatio = (arRequestedSpeed.fRequestedSpeed - (directionSpeedMin.fRequestedSpeed + fbinHalfDistanceC)) / fbinHalfDistanceC;
 
                 // Is the state this contour sets already queued?
                 bool bourAdjustmentFound = false;
@@ -1192,17 +1192,17 @@ void ScatterTable::BSTScatterTableBase_KillTable_AnimationSpeedContour_32(EntryC
 {
     if (entries)
     {
-        Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(&entry->pair.key, &entry->pair.value);
-                entry->next = 0;
-                entry->pair.~Pair();
+                aFunctor(&pentry->pair.key, &pentry->pair.value);
+                pentry->next = 0;
+                pentry->pair.~Pair();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1283,9 +1283,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(HashTab
 {
     HashEntry* entry = table->entries;
     if (entry) {
-        uint32_t count = table->capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = table->capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->value);
                 RefCountedObject* object = entry->value.object;
@@ -2892,11 +2892,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_AnimationSpeedContour;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_AnimationSpeedContour;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_AnimationSpeedContour, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_AnimationSpeedContour, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -2910,8 +2910,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_AnimationSpeedContour;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_AnimationSpeedContour;
+            } while (witness == 1);
         }
     }
 
@@ -2922,7 +2922,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_AnimationSpeedContour);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_AnimationSpeedContour = 2;
@@ -2969,7 +2969,7 @@ void BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(ScatterTable* table
 void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2988,24 +2988,24 @@ void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRe
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount
 
@@ -3047,29 +3047,29 @@ bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(ScatterTable* table
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

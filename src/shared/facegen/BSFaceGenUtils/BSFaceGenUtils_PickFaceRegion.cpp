@@ -356,8 +356,8 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             NiPick ktemppick(0, 8);
             NiPointer<BSTriShape> speyes;
             if (peyes) {
-                unsigned int uieyevertices = peyes->usVertices;
-                MemoryManager::AutoScrapBuffer ptbuffer2(uieyevertices * sizeof(NiPoint3), 8);
+                unsigned int uieyevert = peyes->usVertices;
+                MemoryManager::AutoScrapBuffer ptbuffer2(uieyevert * sizeof(NiPoint3), 8);
                 NiPoint3* peyepoints = static_cast<NiPoint3*>(ptbuffer2.pPtr);
                 unsigned int uieyetriangles = peyes->uiTriangles;
                 MemoryManager::AutoScrapBuffer idxuffer2(uieyetriangles * 3 * sizeof(unsigned short), 8);
@@ -366,7 +366,7 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                 memcpy_s(peyeindices, uieyetriangles * sizeof(unsigned short) * 3, GetIndices(peyetsda), uieyetriangles * sizeof(unsigned short) * 3);
                 BSGraphics::Utility::ApplySkinningToGeometry(peyes, peyepoints, 0, peyetsda);
                 BSGraphics_gRenderer.ReleaseTriShapeDataAccess(peyetsda);
-                speyes = BSGraphics::Utility::CreateTriShape(uieyetriangles, peyeindices, uieyevertices, peyepoints, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
+                speyes = BSGraphics::Utility::CreateTriShape(uieyetriangles, peyeindices, uieyevert, peyepoints, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
                 speyes->kModelBound = peyes->kModelBound;
                 speyes->m_kWorldBound = peyes->m_kWorldBound;
                 speyes->SetLocalTransform(peyes->m_kLocal);
@@ -395,8 +395,8 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                 NiPick::Record* precord = ktemppick.m_pickResults.m_pBase[0];
                 NiAVObject* pobject = precord->m_spObject;
                 if (pobject == spface) {
-                    unsigned int uitriangle = precord->m_usTriangleIndex;
-                    if (uitriangle == 0xffffffff)
+                    unsigned int uitriindex = precord->m_usTriangleIndex;
+                    if (uitriindex == 0xffffffff)
                         break;
                     if (aMaskLookup.size > 0) {
                         float fdimension = (float)auiMaskDimension;
@@ -407,7 +407,7 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                         kreturn = PICK_FACE;
                     } else {
                         BSGraphics::TriShapeDataAccess* pskintsda = BSGraphics::Utility::GetTriShapeDataAccess(pface, true);
-                        unsigned int uifirst = uitriangle * 3;
+                        unsigned int uifirst = uitriindex * 3;
                         unsigned short uivertices[3];
                         uivertices[0] = psrcindices[uifirst];
                         uivertices[1] = psrcindices[uifirst + 1];
@@ -489,14 +489,14 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             unsigned int uihairvertices = phair->usVertices;
             MemoryManager::AutoScrapBuffer ptbuffer(uihairvertices * sizeof(NiPoint3), 8);
             NiPoint3* phairpoints = static_cast<NiPoint3*>(ptbuffer.pPtr);
-            unsigned int uihairtriangles = phair->uiTriangles;
-            MemoryManager::AutoScrapBuffer idxuffer(uihairtriangles * 3 * sizeof(unsigned short), 8);
+            unsigned int uihairtri = phair->uiTriangles;
+            MemoryManager::AutoScrapBuffer idxuffer(uihairtri * 3 * sizeof(unsigned short), 8);
             unsigned short* phairindices = static_cast<unsigned short*>(idxuffer.pPtr);
             BSGraphics::TriShapeDataAccess* phairtsda = BSGraphics::Utility::GetTriShapeDataAccess(phair, true);
-            memcpy_s(phairindices, uihairtriangles * sizeof(unsigned short) * 3, GetIndices(phairtsda), uihairtriangles * sizeof(unsigned short) * 3);
+            memcpy_s(phairindices, uihairtri * sizeof(unsigned short) * 3, GetIndices(phairtsda), uihairtri * sizeof(unsigned short) * 3);
             BSGraphics::Utility::ApplySkinningToGeometry(phair, phairpoints, 0, phairtsda);
             BSGraphics_gRenderer.ReleaseTriShapeDataAccess(phairtsda);
-            NiPointer<BSTriShape> sphair = BSGraphics::Utility::CreateTriShape(uihairtriangles, phairindices, uihairvertices, phairpoints, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
+            NiPointer<BSTriShape> sphair = BSGraphics::Utility::CreateTriShape(uihairtri, phairindices, uihairvertices, phairpoints, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
             sphair->kModelBound = phair->kModelBound;
             sphair->m_kWorldBound = phair->m_kWorldBound;
             sphair->m_kLocal = phair->m_kLocal;

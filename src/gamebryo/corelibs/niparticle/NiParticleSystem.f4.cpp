@@ -150,10 +150,10 @@ void NiParticleSystem::CopyMembers(NiParticleSystem *pkDest, NiCloningProcess &k
     pkDest->m_bWorldSpace = m_bWorldSpace;
     if (m_bWorldSpace)
         m_kWorld.MakeIdentity();
-    ModifierItem *pos = m_pkHead;
-    while (pos) {
-        NiObjectPtr &rkElement = pos->m_element;
-        pos = pos->m_pkNext;
+    ModifierItem *kIter = m_pkHead;
+    while (kIter) {
+        NiObjectPtr &rkElement = kIter->m_element;
+        kIter = kIter->m_pkNext;
         NiObjectPtr spClone(rkElement.m_pObject->CreateClone(kCloning));
         pkDest->AddTail(spClone);
     }

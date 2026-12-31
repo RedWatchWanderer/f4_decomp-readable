@@ -449,9 +449,9 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent &ar
   if (arEvtC.tag == FixedStrings_strHavokDynamicEvent) {
     if (arEvtC.payload.QLength()) {
       BSFixedString nodeToGet(arEvtC.payload);
-      NiAVObject *pNode = BSUtilities::GetObjectByName(TESObjectREFR::Get3D(), nodeToGet, true, true);
-      if (pNode)
-        TaskQueueInterface_pInstance->QueueHavokMotionChange(pNode, hknpMotionPropertiesId::DYNAMIC, true);
+      NiAVObject *pdetachObject = BSUtilities::GetObjectByName(TESObjectREFR::Get3D(), nodeToGet, true, true);
+      if (pdetachObject)
+        TaskQueueInterface_pInstance->QueueHavokMotionChange(pdetachObject, hknpMotionPropertiesId::DYNAMIC, true);
       return BSEventNotifyControl_Continue;
     }
   } else if (arEvtC.tag == FixedStrings_strCullBoneEvent && arEvtC.payload.QLength()) {
@@ -1129,9 +1129,9 @@ void TESObjectREFR::ModifyInitialAnimationStateImpl()
     {
         if (!PowerUtils_ItemGeneratesPower(this) && Workshop_IsOnPowerGrid(this))
         {
-            bool value = Workshop_IsPowered(this);
-            if (value)
-                PowerUtils_SetInitialState_bool(this, value);
+            bool powered = Workshop_IsPowered(this);
+            if (powered)
+                PowerUtils_SetInitialState_bool(this, powered);
         }
         else
         {
@@ -1548,28 +1548,28 @@ void TESObjectREFR::UpdateAnimation(float afDelta) {
 
     const bool animated = loadedData ? loadedData->IsInAnimatedRefs() : false;
     if (animated && !loadedData->IsQueuedForRemoval()) {
-        ExtraAnimGraphManager* extra = static_cast<ExtraAnimGraphManager*>(extraList->GetByType(ExtraAnimGraphManager::kType));
-        if (extra) {
-            if (extra->removeFromAnimatedRefs) {
+        ExtraAnimGraphManager* pextraAnim = static_cast<ExtraAnimGraphManager*>(extraList->GetByType(ExtraAnimGraphManager::kType));
+        if (pextraAnim) {
+            if (pextraAnim->removeFromAnimatedRefs) {
                 TESObjectCELL::QueueAnimatedRefOperation(this, false);
                 if (loadedData) {
                     loadedData->MarkQueuedForRemoval();
                 }
-                extra->removeFromAnimatedRefs = false;
+                pextraAnim->removeFromAnimatedRefs = false;
             } else {
-                extra->timeUntilInactiveCheck -= afDelta;
-                if (!(extra->timeUntilInactiveCheck >= 0.0f)) {
+                pextraAnim->timeUntilInactiveCheck -= afDelta;
+                if (!(pextraAnim->timeUntilInactiveCheck >= 0.0f)) {
                     if (IsAnimationGraphInactive()) {
-                        extra->removeFromAnimatedRefs = true;
-                        extra->timeUntilInactiveCheck = 0.0f;
-                        NiAVObject* object = GetCurrent3D();
-                        if (object) {
-                            if (BSFadeNode* fadeNode = object->GetFadeNode()) {
-                                fadeNode->RequestTransformUpdate();
+                        pextraAnim->removeFromAnimatedRefs = true;
+                        pextraAnim->timeUntilInactiveCheck = 0.0f;
+                        NiAVObject* p3d = GetCurrent3D();
+                        if (p3d) {
+                            if (BSFadeNode* pfn = p3d->GetFadeNode()) {
+                                pfn->RequestTransformUpdate();
                             }
                         }
                     } else {
-                        extra->timeUntilInactiveCheck = 2.0f;
+                        pextraAnim->timeUntilInactiveCheck = 2.0f;
                     }
                 }
             }
@@ -1955,23 +1955,23 @@ void GetAnimationSaveDetails(const TESObjectREFR& arRefr, bool& arbHasGraph, boo
         if (!arRefr.spExtraList.object->GetLastFinishedSequence())
         {
             // Q14: Keep the count branches and extract the active flag before testing it.
-            unsigned int count;
+            unsigned int inumSequences;
             const NiControllerManager* manager = NiControllerManager::GetNiControllerManager(arRefr.Get3D());
             if (manager)
             {
                 const unsigned char shiftedFlags = static_cast<unsigned char>(manager->flags >> NiTimeController::ActiveBit);
-                count = (shiftedFlags & 1) != 0 ? manager->sequences.size : 0;
+                inumSequences = (shiftedFlags & 1) != 0 ? manager->sequences.size : 0;
             }
             else
             {
-                count = 0;
+                inumSequences = 0;
             }
-            for (unsigned int index = 0; index < count && !arbShouldSaveControllers; ++index)
+            for (unsigned int index = 0; index < inumSequences && !arbShouldSaveControllers; ++index)
             {
-                const NiControllerSequence* sequence = manager->sequences.entries[index];
-                if (sequence && sequence->state != NiControllerSequence::Inactive)
+                const NiControllerSequence* pseq = manager->sequences.entries[index];
+                if (pseq && pseq->state != NiControllerSequence::Inactive)
                 {
-                    const BSFixedString& name = sequence->name;
+                    const BSFixedString& name = pseq->name;
                     const char* sequenceName = name.QString();
                     if (_stricmp(sequenceName, animGroupInfo) != 0)
                     {
@@ -2937,12 +2937,12 @@ uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(Array* pThis, co
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_pArray = pThis;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x118);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x118);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (idx != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         Elem* pElem = reinterpret_cast<Elem*>(
-            reinterpret_cast<uint8_t*>(pThis->m_o8) + static_cast<size_t>(idx) * 0x118);
+            reinterpret_cast<uint8_t*>(pThis->m_o8) + static_cast<size_t>(iindex) * 0x118);
         if (pElem != nullptr) {
             pElem->m_o108 = nullptr;
             pElem->m_o110 = 0;
@@ -2951,7 +2951,7 @@ uint32_t BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(Array* pThis, co
         }
     }
 
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add
 

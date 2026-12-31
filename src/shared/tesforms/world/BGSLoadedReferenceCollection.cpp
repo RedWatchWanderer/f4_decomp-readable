@@ -656,9 +656,9 @@ void BGSLoadedReferenceCollection::AddReference(TESObjectREFR* apRef)
     if (TESContainer_ContainerCanHoldType(cFormType))
         LoadedReferenceMap_AddReference(&ItemsMap, apRef);
 
-    LoadedReferenceMap* formTypeMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, cFormType);
-    if (formTypeMap != nullptr)
-        LoadedReferenceMap_AddReference(formTypeMap, apRef);
+    LoadedReferenceMap* prefMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, cFormType);
+    if (prefMap != nullptr)
+        LoadedReferenceMap_AddReference(prefMap, apRef);
 
     if (cFormType == 0x20) // kDOOR
     {
@@ -768,20 +768,20 @@ bool IsPoweredItem(TESObjectREFR* apRef);
 // src: PC_PDB_2019 0x14037a320
 void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(TESObjectREFR* apRef)
 {
-    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(apRef->data.object->formType);
+    ENUM_FORM_ID eformType = static_cast<ENUM_FORM_ID>(apRef->data.object->formType);
 
-    if (TESContainer_ContainerCanHoldType(formType))
+    if (TESContainer_ContainerCanHoldType(eformType))
         LoadedReferenceMap_RemoveReference(&ItemsMap, apRef);
 
-    if (LoadedReferenceMap* map = BGSLoadedReferenceCollection_GetFormTypeMap(this, formType))
-        LoadedReferenceMap_RemoveReference(map, apRef);
+    if (LoadedReferenceMap* prefMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, eformType))
+        LoadedReferenceMap_RemoveReference(prefMap, apRef);
 
-    if (formType == kFormType_Door)
+    if (eformType == kFormType_Door)
     {
         if (TESObjectREFR_GetTeleport(apRef))
             LoadedReferenceMap_RemoveReference(&TeleportDoorMap, apRef);
     }
-    else if (formType == kFormType_MovableStatic)
+    else if (eformType == kFormType_MovableStatic)
     {
         LoadedReferenceMap_RemoveReference(&MovableStaticsMap, apRef);
     }
@@ -804,32 +804,32 @@ void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(
 // @f4 0x14037a440  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:222
 namespace ns_BGSLoadedReferenceCollection_GetFormTypeMap {
 void* BGSLoadedReferenceCollection_GetFormTypeMap(char* self, int32_t aeFormType) {
-    void* res = 0;
+    void* pmap = 0;
     switch (aeFormType) {
     case AMMO_ID:
-        res = self + 0x70;
+        pmap = self + 0x70;
         break;
     case WEAP_ID:
-        res = self + 0x38;
+        pmap = self + 0x38;
         break;
     case NPC__ID:
-        res = self + 0xe0;
+        pmap = self + 0xe0;
         break;
     case CONT_ID:
-        res = self + 0xa8;
+        pmap = self + 0xa8;
         break;
     case FURN_ID:
     case TERM_ID:
-        res = self + 0x188;
+        pmap = self + 0x188;
         break;
     case IDLM_ID:
-        res = self + 0x1c0;
+        pmap = self + 0x1c0;
         break;
     case MSTT_ID:
-        res = self + 0x1f8;
+        pmap = self + 0x1f8;
         break;
     }
-    return res;
+    return pmap;
 }
 }   // namespace ns_BGSLoadedReferenceCollection_GetFormTypeMap
 
@@ -1198,9 +1198,9 @@ bool TESObjectREFR_IsAnOwner(TESObjectREFR*, Record*, bool, bool);
 bool CheckCanAccess(TESObjectREFR& arRef, Record* apActivatingRef)
 {
     if (apActivatingRef) {
-        Record* selected = apActivatingRef->type == 0x41 ? apActivatingRef : 0;
-        if (selected && !ExtraDataList_GetOwnedNoCrime(arRef.spExtraList)) {
-            if (!TESObjectREFR_IsAnOwner(&arRef, selected, true, false))
+        Record* pactivatingActor = apActivatingRef->type == 0x41 ? apActivatingRef : 0;
+        if (pactivatingActor && !ExtraDataList_GetOwnedNoCrime(arRef.spExtraList)) {
+            if (!TESObjectREFR_IsAnOwner(&arRef, pactivatingActor, true, false))
                 return false;
         }
     }
@@ -1378,12 +1378,12 @@ void ArrayQuickSortRecursive_FindObjectIterator(Sorter* sorter, void* data, uint
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_FindObjectIterator(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_FindObjectIterator(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_FindObjectIterator(sorter, data, low, high);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_FindObjectIterator(sorter, data, low, pivotPosition - 1);
+            if (pivotPosition >= sorter->count - 1)
                 break;
-            low = pivot + 1;
+            low = pivotPosition + 1;
         } while (low < high);
     }
 }
@@ -1949,13 +1949,13 @@ struct BGSInventoryItem {
 
 
 int BGSInventoryItem_ForEachStack_lambda_abbeec9d(BGSInventoryItem* list, Context* arFunctor) {
-    BGSInventoryItem::Entry* e = list->head;
+    BGSInventoryItem::Entry* pstack = list->head;
     bool done = false;
     while (!done) {
-        if (!e) {
+        if (!pstack) {
             done = true;
         } else {
-            void* found = ExtraDataList_GetInstanceData(e->field18);
+            void* found = ExtraDataList_GetInstanceData(pstack->field18);
             if (found || !*arFunctor->flag) {
                 FindObjectIterator* src = arFunctor->source;
                 void* tv = *arFunctor->target;
@@ -1967,7 +1967,7 @@ int BGSInventoryItem_ForEachStack_lambda_abbeec9d(BGSInventoryItem* list, Contex
             }
             char* flag = arFunctor->flag;
             *flag = (!*flag && found) ? 0 : 1;
-            e = e->next;
+            pstack = pstack->next;
         }
     }
     return BSContainer::Continue;
@@ -1992,7 +1992,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_uint_BSPointerHandle(un
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
                 aFunctor(entry, entry + 4);
@@ -2901,7 +2901,7 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESOb
     typedef ScatterGrowSlot<uint32_t, 8> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2918,8 +2918,8 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESOb
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2930,7 +2930,7 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESOb
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR
@@ -3033,29 +3033,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BGSLoadedReferenceCollection_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

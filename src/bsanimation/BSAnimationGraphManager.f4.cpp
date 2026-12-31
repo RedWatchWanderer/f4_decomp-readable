@@ -609,20 +609,20 @@ extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
 extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, IAnimationStreamWrite* s, uint8_t flag);
 
 uint8_t __fastcall LocalTarget(Obj_1608e00* self, IAnimationStreamWrite* s, uint8_t abSaveClipInfo) {
-    uint8_t ok = 1;
+    uint8_t breturnVal = 1;
     LockGuard guard(&self->lock);
     uint32_t sz = self->size;
     s->v60(&sz);
     for (uint32_t i = 0; i < self->size; ++i) {
         uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(i)));
         s->v70(&val);
-        if (BShkbAnimationGraph_SaveImpl(self->at(i), s, abSaveClipInfo) && ok) {
-            ok = 1;
+        if (BShkbAnimationGraph_SaveImpl(self->at(i), s, abSaveClipInfo) && breturnVal) {
+            breturnVal = 1;
         } else {
-            ok = 0;
+            breturnVal = 0;
         }
     }
-    return ok;
+    return breturnVal;
 }
 }   // namespace ns_BSAnimationGraphManager_Save
 
@@ -1422,12 +1422,12 @@ public:
 
 void BSAnimationGraphManager::UnregisterChannels(const Unknown_ScrapArray& aspGraphChanA, Unknown_ScrapArray& arRestoredChanA)
 {
-    for (uint32_t i = 0; i < aspGraphChanA.size; ++i) {
-        if (aspGraphChanA[i]) {
-            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
+    for (uint32_t ui = 0; ui < aspGraphChanA.size; ++ui) {
+        if (aspGraphChanA[ui]) {
+            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[ui]->ChannelName);
             if (uiIndex != 0xffffffff) {
                 spBoundChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiIndex, 1);
-                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
+                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[ui]->ChannelName);
                 if (uiBumped != 0xffffffff) {
                     Unknown_ChannelPtr spChannel(spBumpedChannelA[uiBumped]);
                     spBumpedChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiBumped, 1);
@@ -1580,12 +1580,12 @@ public:
 
 void BSAnimationGraphManager::UnregisterChannels(const Unknown_HeapArray& aspGraphChanA, Unknown_ScrapArray& arRestoredChanA)
 {
-    for (uint32_t i = 0; i < aspGraphChanA.size; ++i) {
-        if (aspGraphChanA[i]) {
-            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
+    for (uint32_t ui = 0; ui < aspGraphChanA.size; ++ui) {
+        if (aspGraphChanA[ui]) {
+            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[ui]->ChannelName);
             if (uiIndex != 0xffffffff) {
                 spBoundChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiIndex, 1);
-                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
+                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[ui]->ChannelName);
                 if (uiBumped != 0xffffffff) {
                     Unknown_ChannelPtr spChannel(spBumpedChannelA[uiBumped]);
                     spBumpedChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiBumped, 1);

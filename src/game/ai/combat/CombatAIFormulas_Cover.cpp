@@ -160,13 +160,13 @@ extern float fCombatCoverSearchDistanceMin_uValue_str;
 float CombatAIFormulas_CalcCoverSearchDistance()
 {
     const uint64_t callResult41 = Actor_GetCombatStyle();
-    const float value121 = *reinterpret_cast<const float*>(callResult41 + 0xbc);
-    if (!(value121 > _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float fbaseMult = *reinterpret_cast<const float*>(callResult41 + 0xbc);
+    if (!(fbaseMult > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return 0.0f;
     } else {
         const float value251 = fCombatCoverSearchDistanceMax_uValue_str;
         const float value331 = fCombatCoverSearchDistanceMin_uValue_str;
-        return CombatAIFormulas_Interpolate(value121, value331, value251);
+        return CombatAIFormulas_Interpolate(fbaseMult, value331, value251);
     }
 }
 
@@ -243,10 +243,10 @@ float Obj::CombatAIFormulas_CalcCoverAttackStopChance()
 {
     if (inner)
     {
-        float current = Actor_GetHealthPercentage_float(this, CombatState_GetContinuousDamageTaken(inner->field48));
-        float threshold = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(this), fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopHealthPercentageMin_uValue_str);
-        if (current > threshold)
-            return MapRangeClamped(current, threshold, fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopChanceMin_uValue_str, fCombatCoverAttackStopChanceMax_uValue_str);
+        float fhealthPercentage = Actor_GetHealthPercentage_float(this, CombatState_GetContinuousDamageTaken(inner->field48));
+        float fthreshold = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(this), fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopHealthPercentageMin_uValue_str);
+        if (fhealthPercentage > fthreshold)
+            return MapRangeClamped(fhealthPercentage, fthreshold, fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopChanceMin_uValue_str, fCombatCoverAttackStopChanceMax_uValue_str);
         return 0.0f;
     }
     return 0.0f;

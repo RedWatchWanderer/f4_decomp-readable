@@ -80,33 +80,33 @@ struct TESWeatherList
 
 TESWeather* TESWeatherList::GetRandomWeather()
 {
-    uint32_t total = 0;
+    uint32_t uiSum = 0;
     for (TESWeatherList* n = this; n; n = n->m_pkNext)
     {
         if (n->m_item)
-            total += n->m_item->GetWeightOf();
+            uiSum += n->m_item->GetWeightOf();
     }
-    if (!this || total == 0)
+    if (!this || uiSum == 0)
         return 0;
 
-    uint32_t roll = BSRandom_UnsignedInt_uint(0xffffffff) % total;
-    uint32_t low = 0;
-    uint32_t high = 0xffffffff;
-    WeatherEntry* item;
+    uint32_t roll = BSRandom_UnsignedInt_uint(0xffffffff) % uiSum;
+    uint32_t uiLow = 0;
+    uint32_t uiHigh = 0xffffffff;
+    WeatherEntry* pEntry;
     for (TESWeatherList* n = this; n; n = n->m_pkNext)
     {
-        item = n->m_item;
-        uint32_t w = WeatherEntry::GetWeight(item);
+        pEntry = n->m_item;
+        uint32_t w = WeatherEntry::GetWeight(pEntry);
         if (w)
         {
-            high += w;
-            if (low <= roll && roll <= high)
+            uiHigh += w;
+            if (uiLow <= roll && roll <= uiHigh)
                 break;
-            low += w;
+            uiLow += w;
         }
     }
-    if (item)
-        return item->pWeather;
+    if (pEntry)
+        return pEntry->pWeather;
     return 0;
 }
 }   // namespace ns_TESWeatherList_GetRandomWeather
@@ -141,7 +141,7 @@ struct TESWeatherList
 // src: PDB 1.10.155 TESWeatherList::GetWeatherOfType
 TESWeather* TESWeatherList::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeather* pBestWeather = nullptr;
+    TESWeather* pmatch = nullptr;
     unsigned int uiBestValue = 0xFFFFFFFFu;
 
     for (TESWeatherList* pNode = this; pNode != nullptr; pNode = pNode->m_pkNext)
@@ -151,20 +151,20 @@ TESWeather* TESWeatherList::GetWeatherOfType(unsigned int auiFlagNum)
             break;
 
         TESGlobal* pChanceVar = pEntry->pChanceVar;
-        TESWeather* pWeather = pEntry->pWeather;
+        TESWeather* ptestWeather = pEntry->pWeather;
         __int64 fValue = (pChanceVar != nullptr) ? (__int64)pChanceVar->fValue
                                                  : (__int64)pEntry->uiChance;
 
-        if (pWeather != nullptr
-            && ((1 << auiFlagNum) & pWeather->ucWeatherData[11]) != 0
+        if (ptestWeather != nullptr
+            && ((1 << auiFlagNum) & ptestWeather->ucWeatherData[11]) != 0
             && (unsigned int)fValue < uiBestValue)
         {
-            pBestWeather = pWeather;
+            pmatch = ptestWeather;
             uiBestValue = (unsigned int)fValue;
         }
     }
 
-    return pBestWeather;
+    return pmatch;
 }
 }   // namespace ns_TESWeatherList_GetWeatherOfType
 
@@ -194,16 +194,16 @@ struct TESWeatherList {
 
 // Returns whether the list holds a nonzero entry for key.
 uint32_t TESWeatherList_UsesWeather(const TESWeatherList* node, TESWeather* apWeather) {
-    bool found = false;
-    for (; !found && node && node->m_item; node = node->m_pkNext) {
+    bool bret = false;
+    for (; !bret && node && node->m_item; node = node->m_pkNext) {
         WeatherEntry* item = node->m_item;
         if (item->pWeather == apWeather && item->GetValue() != 0) {
-            found = true;
+            bret = true;
         } else {
-            found = false;
+            bret = false;
         }
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_TESWeatherList_UsesWeather
 
@@ -273,11 +273,11 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
       static_cast<unsigned>(apFile->uiChunkSize / sizeof(tmpWeatherEntry));
   if (count) {
     TESWeatherList_FlushList(apWeatherList);
-    tmpWeatherEntry *entries = new tmpWeatherEntry[count];
-    TESFile_GetChunkData_uint(apFile, entries, count * sizeof(tmpWeatherEntry));
+    tmpWeatherEntry *tmpArray = new tmpWeatherEntry[count];
+    TESFile_GetChunkData_uint(apFile, tmpArray, count * sizeof(tmpWeatherEntry));
     for (unsigned i = 0; i < count; ++i) {
       TESWeather *weather = reinterpret_cast<TESWeather *>(
-          static_cast<uintptr_t>(entries[i].weatherID));
+          static_cast<uintptr_t>(tmpArray[i].weatherID));
       unsigned uitempint =
           static_cast<unsigned>(reinterpret_cast<uintptr_t>(weather));
       if (uitempint) {
@@ -286,7 +286,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
       }
       if (weather) {
         TESGlobal *global = reinterpret_cast<TESGlobal *>(
-            static_cast<uintptr_t>(entries[i].globalID));
+            static_cast<uintptr_t>(tmpArray[i].globalID));
         uitempint = static_cast<unsigned>(reinterpret_cast<uintptr_t>(global));
         if (uitempint) {
           TESForm_AddCompileIndex(uitempint, TESForm_GetFile(pForm, -1));
@@ -310,12 +310,12 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
           }
         }
         apWeatherList->m_item->pWeather = weather;
-        apWeatherList->m_item->uiChance = entries[i].chance;
+        apWeatherList->m_item->uiChance = tmpArray[i].chance;
         apWeatherList->m_item->pChanceVar = global;
       }
     }
     BSSimpleList_WeatherEntry_Sort(apWeatherList, TESWeatherList_SortCompare);
-    MemoryManager_Deallocate(MemoryManager::GetSingleton(), entries, false);
+    MemoryManager_Deallocate(MemoryManager::GetSingleton(), tmpArray, false);
   }
 }
 }   // namespace ns_TESWeatherList_LoadWeatherListChunk

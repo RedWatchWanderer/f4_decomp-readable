@@ -159,9 +159,9 @@ static_assert(sizeof(NiTransformInterpolator) == 72, "layout");
 NiObject* NiTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiTransformInterpolator* clone = new NiTransformInterpolator;
-    NiTransformInterpolator_CopyMembers(this, clone, kCloning);
-    return clone;
+    NiTransformInterpolator* pkObject = new NiTransformInterpolator;
+    NiTransformInterpolator_CopyMembers(this, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiTransformInterpolator_CreateClone
 

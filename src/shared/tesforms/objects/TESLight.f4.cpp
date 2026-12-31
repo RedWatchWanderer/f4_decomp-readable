@@ -521,9 +521,9 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
         }
         else if (!arsp3d)
         {
-            BSFadeNode* pNode = new BSFadeNode;
-            arsp3d = pNode;
-            pNode->SetLODMultType(static_cast<ENUM_LOD_MULT>(10));
+            BSFadeNode* pfn = new BSFadeNode;
+            arsp3d = pfn;
+            pfn->SetLODMultType(static_cast<ENUM_LOD_MULT>(10));
         }
         bool bGen = true;
         if (apRequester && Workshop::IsWorkshopItem(*apRequester))

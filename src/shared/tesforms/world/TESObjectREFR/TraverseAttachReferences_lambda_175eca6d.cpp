@@ -144,22 +144,22 @@ namespace {
                     ProcessForwardableRequest(pNode, arFunc.pRequest);
                 }
             }
-            BSVisit::BSVisitControl result = BSVisit::Continue;
+            BSVisit::BSVisitControl etraversal = BSVisit::Continue;
             AttachRefList* pCur = apRefr->spExtraList.pPtr->GetAttachRefChildren();
-            while (pCur && result != BSVisit::Stop) {
+            while (pCur && etraversal != BSVisit::Stop) {
                 NiPointer<TESObjectREFR> spattachChild;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pCur->m_item, spattachChild);
                 if (spattachChild) {
                     // Q14: pCur is guaranteed non-null here; splitting the assignment across identical arms folds to one
                     // call while preventing direct call-result anti-preference on result so DecRefCount uses eax instead of edx.
                     if (pCur)
-                        result = TraverseAttachReferences(spattachChild.m_pObject, arFunc);
+                        etraversal = TraverseAttachReferences(spattachChild.m_pObject, arFunc);
                     else
-                        result = TraverseAttachReferences(spattachChild.m_pObject, arFunc);
+                        etraversal = TraverseAttachReferences(spattachChild.m_pObject, arFunc);
                 }
                 pCur = pCur->m_pkNext;
             }
-            return result;
+            return etraversal;
         }
         return BSVisit::Continue;
     }

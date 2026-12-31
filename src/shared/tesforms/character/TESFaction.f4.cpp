@@ -181,7 +181,7 @@ struct EntryOwner {
 uint32_t EntryOwner::TESFaction_AddRankData()
 {
     uint32_t index = 0;
-    Entry* entry = new Entry();
+    Entry* pdata = new Entry();
     SimpleList<Entry>::Node* last = 0;
     SimpleList<Entry>::Node* node = &entries.head;
     while (node) {
@@ -193,23 +193,23 @@ uint32_t EntryOwner::TESFaction_AddRankData()
         node = next;
     }
     if (last) {
-        if (entry) {
+        if (pdata) {
             SimpleList<Entry>::Node* tail = last;
             while (tail->next)
                 tail = tail->next;
             if (tail->item)
-                tail->next = new SimpleList<Entry>::Node(entry);
+                tail->next = new SimpleList<Entry>::Node(pdata);
             else
-                tail->item = entry;
+                tail->item = pdata;
         }
-    } else if (entry) {
+    } else if (pdata) {
         SimpleList<Entry>::Node& head = entries.head;
         if (head.item) {
             SimpleList<Entry>::Node* moved = new SimpleList<Entry>::Node(head.item);
             moved->next = head.next;
             head.next = moved;
         }
-        head.item = entry;
+        head.item = pdata;
     }
     return index;
 }
@@ -252,11 +252,11 @@ bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void*
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         GROUP_REACTION_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x1405a7050  shared/formcomponents/TESForm.h:231

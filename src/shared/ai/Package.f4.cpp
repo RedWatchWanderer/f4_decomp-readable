@@ -587,9 +587,9 @@ bool TESPackage::Load(TESFile *apFile) {
     case CHUNK_OBTE:
     case CHUNK_OBML:
     case CHUNK_OBLT: {
-      BGSMod::Template::Items *pItems = GetObjectTemplate();
-      if (pItems)
-        pItems->Load(apFile);
+      BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+      if (ptemplate)
+        ptemplate->Load(apFile);
       break;
     }
     case CHUNK_VMAD:
@@ -1113,14 +1113,14 @@ void* GetTypedExtraForm74(const void* apRef);
 TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
 {
     PackageLocation* pLocation = pPackLoc;
-    TESWorldSpace* pWorld = 0;
+    TESWorldSpace* pretworld = 0;
     if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a location, or near the package start: the worldspace kept as the actor's package start
         // location, else the worldspace the actor is in.
         if (apActor) {
-            pWorld = static_cast<TESWorldSpace*>(GetTypedExtraForm74(apActor));
-            if (!pWorld)
-                pWorld = apActor->GetWorldSpace();
+            pretworld = static_cast<TESWorldSpace*>(GetTypedExtraForm74(apActor));
+            if (!pretworld)
+                pretworld = apActor->GetWorldSpace();
         }
     } else {
         // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
@@ -1128,7 +1128,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
         switch (pLocation->GetLocType()) {
         case PACK_LOC_IN_CELL:
             // The location's object is the cell.
-            // Q14: this case returns at once; assigning to pWorld and leaving the switch like the other cases
+            // Q14: this case returns at once; assigning to pretworld and leaving the switch like the other cases
             // compiles to different code, 4 bytes longer (the interior test and the worldspace load that the two
             // cell cases share then stand in this case, not in the editor location cell case).
             if (pLocation->PackageLocation_GetLocCell())
@@ -1137,24 +1137,24 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
         case PACK_LOC_NEAR_REFERENCE:
             // The worldspace of the location's reference.
             if (pLocation->GetLocReference())
-                pWorld = pLocation->GetLocReference()->GetWorldSpace();
+                pretworld = pLocation->GetLocReference()->GetWorldSpace();
             break;
         case PACK_LOC_NEAR_LINKED_REFERENCE:
             // The worldspace of the actor's linked reference.
             if (apActor && apActor->GetLinkedRef(0))
-                pWorld = apActor->GetLinkedRef(0)->GetWorldSpace();
+                pretworld = apActor->GetLinkedRef(0)->GetWorldSpace();
             break;
         case PACK_LOC_NEAR_EDITOR_LOCATION:
             // The worldspace that is the actor's editor location.
             if (apActor)
-                pWorld = apActor->GetEditorLocationWorld();
+                pretworld = apActor->GetEditorLocationWorld();
             break;
         case PACK_LOC_NEAR_EDITOR_LOCATION_CELL:
             // The worldspace of the cell that is the actor's editor location.
             if (apActor) {
-                TESObjectCELL* pCell = apActor->GetEditorLocationInteriorCell();
-                if (pCell)
-                    pWorld = pCell->GetExteriorWorldSpace();
+                TESObjectCELL* pcell = apActor->GetEditorLocationInteriorCell();
+                if (pcell)
+                    pretworld = pcell->GetExteriorWorldSpace();
             }
             break;
         case PACK_LOC_OBJECT_ID:
@@ -1168,9 +1168,9 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
                 BSScopedHandleRef<TESObjectREFR> spref(
                     LookupRefByHandle(apActor->pCurrentProcess->GetGenericLocation()));
                 if (spref)
-                    pWorld = spref->GetWorldSpace();
+                    pretworld = spref->GetWorldSpace();
                 else
-                    pWorld = apActor->GetWorldSpace();
+                    pretworld = apActor->GetWorldSpace();
             }
             break;
         case PACK_LOC_ALIAS_REFERENCE:
@@ -1180,14 +1180,14 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
             // worldspace the actor is in.
             BSScopedHandleRef<TESObjectREFR> spref(GetLocationReference(apActor));
             if (spref)
-                pWorld = spref->GetWorldSpace();
+                pretworld = spref->GetWorldSpace();
             else
-                pWorld = apActor->GetWorldSpace();
+                pretworld = apActor->GetWorldSpace();
             break;
         }
         }
     }
-    return pWorld;
+    return pretworld;
 }
 }   // namespace ns_TESPackage_GetLocationWorld
 
@@ -1571,9 +1571,9 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
         case PACK_LOC_NEAR_EDITOR_LOCATION_CELL:
             // The worldspace of the cell that is the actor's editor location.
             if (apActor) {
-                TESObjectCELL* pCell = apActor->GetEditorLocationInteriorCell();
-                if (pCell)
-                    pWorld = pCell->GetExteriorWorldSpace();
+                TESObjectCELL* pcell = apActor->GetEditorLocationInteriorCell();
+                if (pcell)
+                    pWorld = pcell->GetExteriorWorldSpace();
             }
             break;
         case PACK_LOC_OBJECT_ID:
@@ -1686,21 +1686,21 @@ TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 // src: reasoned name (TESPackage from RTTI; resolves PackageLocation cell for an actor)
 TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
-    PackageLocation* location = TESPackage_GetPackageSecondLocation(this);
-    if (!location || PackageLocation_GetLocType(location) == 2) {
+    PackageLocation* pLoc = TESPackage_GetPackageSecondLocation(this);
+    if (!pLoc || PackageLocation_GetLocType(pLoc) == 2) {
         if (apActor) {
             result = TESObjectREFR_GetPackageStartLocationInteriorCell(apActor);
         }
         return result;
     }
 
-    switch (PackageLocation_GetLocType(location)) {
+    switch (PackageLocation_GetLocType(pLoc)) {
     case 1:
-        result = PackageLocation_GetLocCell(location);
+        result = PackageLocation_GetLocCell(pLoc);
         break;
     case 0:
-        if (PackageLocation_GetLocReference(location)) {
-            result = PackageLocation_GetLocReference(location)->parentCell;
+        if (PackageLocation_GetLocReference(pLoc)) {
+            result = PackageLocation_GetLocReference(pLoc)->parentCell;
         }
         break;
     case 3:

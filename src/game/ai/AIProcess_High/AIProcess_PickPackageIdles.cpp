@@ -130,28 +130,28 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
 
     if (pPackage)
     {
-        BGSIdleCollection* pIdles = pPackage->pIdleCollection;
-        if (pIdles && ((unsigned char)(*reinterpret_cast<const unsigned int*>(apActor->m_uFlags) >> 31) & 1) == 0)
+        BGSIdleCollection* pIdlecollection = pPackage->pIdleCollection;
+        if (pIdlecollection && ((unsigned char)(*reinterpret_cast<const unsigned int*>(apActor->m_uFlags) >> 31) & 1) == 0)
         {
 
             TESIdleForm* pOldIdle = this_->pMiddleHigh->pCurrentIdle;
             this_->pMiddleHigh->pCurrentIdle = nullptr;
-            BGSIdleCollection::PICK_TYPE ePickType = pIdles->GetPickType();
+            BGSIdleCollection::PICK_TYPE ePickType = pIdlecollection->GetPickType();
 
             BSScrapArray<TESIdleForm*> idlearray;
             {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(&idlearray);
             if (pOldIdle) idlearray.Init(kFunctor, 10); else idlearray.Init(kFunctor, 10);
             }
-            unsigned int uiNumIdles = pIdles->GetIdlesForActor(apActor, pTarget, &idlearray);
-            if (!uiNumIdles)
+            unsigned int icount = pIdlecollection->GetIdlesForActor(apActor, pTarget, &idlearray);
+            if (!icount)
                 return;
 
             switch (ePickType)
             {
             case BGSIdleCollection::kPickSequential:
             {
-                if (this_->pMiddleHigh->iPackageIdleNumber == -1 || this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)uiNumIdles)
+                if (this_->pMiddleHigh->iPackageIdleNumber == -1 || this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)icount)
                     this_->pMiddleHigh->iPackageIdleNumber = 0;
                 else
                     ++this_->pMiddleHigh->iPackageIdleNumber;
@@ -160,7 +160,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 if (pPackage->pBeginIdle == this_->pMiddleHigh->pCurrentIdle)
                     this_->pMiddleHigh->pCurrentIdle = nullptr;
 
-                if (this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)uiNumIdles && (pIdles->cIdleFlags & 4) != 0)
+                if (this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)icount && (pIdlecollection->cIdleFlags & 4) != 0)
                     AIProcess_SetPackageIdleDone(this_, true);
 
                 this_->pMiddleHigh->fPackageIdleTimer = -1.0f;
@@ -171,7 +171,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 this_->pMiddleHigh->pCurrentIdle = pOldIdle;
                 if (pOldIdle == nullptr)
                 {
-                    unsigned int uiIndex = BSRandom::UnsignedInt(uiNumIdles);
+                    unsigned int uiIndex = BSRandom::UnsignedInt(icount);
                     this_->pMiddleHigh->pCurrentIdle = idlearray[uiIndex];
                     this_->pMiddleHigh->iPackageIdleNumber = uiIndex;
                 }
@@ -179,9 +179,9 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 {
                     while (pOldIdle == this_->pMiddleHigh->pCurrentIdle)
                     {
-                        if (uiNumIdles <= 1)
+                        if (icount <= 1)
                             break;
-                        unsigned int uiNext = BSRandom::UnsignedInt(uiNumIdles);
+                        unsigned int uiNext = BSRandom::UnsignedInt(icount);
                         this_->pMiddleHigh->pCurrentIdle = idlearray[uiNext];
                         this_->pMiddleHigh->iPackageIdleNumber = uiNext;
                     }
@@ -193,7 +193,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 if (this_->pMiddleHigh->pCurrentIdle != nullptr)
                 {
                     this_->pMiddleHigh->fPackageIdleTimer = 0.8f;
-                    if ((pIdles->cIdleFlags & 4) != 0)
+                    if ((pIdlecollection->cIdleFlags & 4) != 0)
                         AIProcess_SetPackageIdleDone(this_, true);
                 }
                 break;

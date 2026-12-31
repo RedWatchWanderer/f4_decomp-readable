@@ -448,9 +448,9 @@ bool BGSHeadPart::Load(TESFile *apFile) {
     case CHUNK_OBTE:
     case CHUNK_OBML:
     case CHUNK_OBLT: {
-      BGSMod::Template::Items *pItems = GetObjectTemplate();
-      if (pItems)
-        pItems->Load(apFile);
+      BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+      if (ptemplate)
+        ptemplate->Load(apFile);
       break;
     }
     case CHUNK_HNAM: {

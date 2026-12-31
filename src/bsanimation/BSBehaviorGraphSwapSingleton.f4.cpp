@@ -682,7 +682,7 @@ hkbAnimationBindingWithTriggers* BSBehaviorGraphSwapSingleton::GetClipGeneratorB
     BShkbAnimationGraph& arAnimationGraph,
     unsigned __int64 auiRootSubGraph,
     char const* apAnimationName) {
-    BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount> result;
+    BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount> spreturnVal;
     BShkbAnimationGraphSwapData* swapData = arAnimationGraph.pSwapData;
     if (swapData) {
         BSAutoLock<BSSpinLock> lock(*swapData->pLock);
@@ -694,10 +694,10 @@ hkbAnimationBindingWithTriggers* BSBehaviorGraphSwapSingleton::GetClipGeneratorB
             FilePathUtilities::SplitPath(animationFile, animationPath, animationFile);
             FilePathUtilities::SplitExt(animationFile, animationFile, animationPath);
             BSFixedString animationName(animationFile);
-            static_cast<const BehaviorGraphSwapData*>(swapData->swapDataA.QBuffer())[idx].pSubData->clipBindings.GetAt(animationName, result);
+            static_cast<const BehaviorGraphSwapData*>(swapData->swapDataA.QBuffer())[idx].pSubData->clipBindings.GetAt(animationName, spreturnVal);
         }
     }
-    return result;
+    return spreturnVal;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1099,23 +1099,23 @@ public:
 // src: PC_PDB_2019 0x1416f48e0
 void BSBehaviorGraphSwapSingleton::OnSubBehaviorActivateImpl(const hkbContext &arContext,
                                                              hkbBehaviorGraph &arSubBehavior) {
-  BShkbAnimationGraph *pGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
+  BShkbAnimationGraph *panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
   hkbBehaviorGraph *pRoot = arContext.getRootBehavior();
-  const hkbBehaviorGraph *pTemplate =
+  const hkbBehaviorGraph *psubBehaviorRootTemplate =
       static_cast<const hkbBehaviorGraph *>(pRoot ? pRoot->getNodeTemplate(&arSubBehavior) : 0);
-  BShkbAnimationGraphSwapData *pSwapData = pGraph ? pGraph->pSwapData : 0;
-  if (pTemplate && pTemplate == reinterpret_cast<const hkbBehaviorGraph *>(arSubBehavior.m_userData) && pSwapData) {
+  BShkbAnimationGraphSwapData *pSwapData = panimationGraph ? panimationGraph->pSwapData : 0;
+  if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph *>(arSubBehavior.m_userData) && pSwapData) {
     BSAutoLock<BSSpinLock> lock(*pSwapData->rInstanceDataLock);
-    unsigned uiIndex = Find(pSwapData->SubBehaviorA, pTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
+    unsigned uiIndex = Find(pSwapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
     SubgraphIdentifier identifier;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
     if (uiIndex != ~0u) {
       const BehaviorGraphSwapData *entries = static_cast<const BehaviorGraphSwapData *>(pSwapData->SubBehaviorA.data);
-      if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(entries[uiIndex].handle, identifier) && pGraph) {
+      if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(entries[uiIndex].handle, identifier) && panimationGraph) {
         BSSubGraphActivationUpdate event;
         event.IdentifierC = identifier;
         event.bActivatedC = true;
-        pGraph->SubGraphActivationSource.Notify(event);
+        panimationGraph->SubGraphActivationSource.Notify(event);
       }
     }
   }
@@ -1224,20 +1224,20 @@ class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public 
 // src: PC_PDB_2019 0x1416f4a50
 void BSBehaviorGraphSwapSingleton::OnSubBehaviorDeactivateImpl(const hkbContext& arContext, hkbBehaviorGraph& arSubBehavior)
 {
-    BShkbAnimationGraph* pGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
+    BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
     hkbBehaviorGraph* pRootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
-    const hkbBehaviorGraph* pTemplate = pRootBehavior ? static_cast<const hkbBehaviorGraph*>(pRootBehavior->getNodeTemplate(&arSubBehavior)) : 0;
-    BShkbAnimationGraphSwapData* pSwapData = pGraph ? pGraph->pSwapData : 0;
-    if (pTemplate && pTemplate == reinterpret_cast<const hkbBehaviorGraph*>(arSubBehavior.m_userData) && pSwapData) {
+    const hkbBehaviorGraph* psubBehaviorRootTemplate = pRootBehavior ? static_cast<const hkbBehaviorGraph*>(pRootBehavior->getNodeTemplate(&arSubBehavior)) : 0;
+    BShkbAnimationGraphSwapData* pSwapData = panimationGraph ? panimationGraph->pSwapData : 0;
+    if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph*>(arSubBehavior.m_userData) && pSwapData) {
         BSAutoLock<BSSpinLock> lock(*pSwapData->rInstanceDataLock);
-        unsigned uiIndex = Find(pSwapData->SubBehaviorA, pTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
+        unsigned uiIndex = Find(pSwapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
         SubgraphIdentifier identifier;
         SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
         if (uiIndex != ~0u) {
             BehaviorGraphSwapData* pEntries = static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data);
-            if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(pEntries[uiIndex].handle, identifier) && pGraph) {
+            if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(pEntries[uiIndex].handle, identifier) && panimationGraph) {
                 BSSubGraphActivationUpdate event = { identifier, false };
-                pGraph->SubGraphActivationUpdateEvent.Notify(event);
+                panimationGraph->SubGraphActivationUpdateEvent.Notify(event);
             }
         }
     }
@@ -1745,9 +1745,9 @@ int SubGraphEventSymbolMap::getExternal(int aiInternalID) const
     if (pProjectData->m_eventIdMap)
         iID = pProjectData->m_eventIdMap->getExternal(*rpID);
     const char* pName;
-    hkbBehaviorGraphData* pData = pBehaviorGraph->m_data;
+    hkbBehaviorGraphData* pdata = pBehaviorGraph->m_data;
     hkbBehaviorGraphStringData* pStrings;
-    if (pData && (pStrings = pData->m_stringData) != 0 && iID < pStrings->m_eventNamesSize)
+    if (pdata && (pStrings = pdata->m_stringData) != 0 && iID < pStrings->m_eventNamesSize)
         pName = pStrings->GetEventName(iID);
     else
         pName = str_empty;
@@ -1854,9 +1854,9 @@ int SubGraphVariableSymbolMap::getExternal(int aiInternalID) const {
 
     unsigned int crc;
     const char* variableName;
-    StringArrayHolder* names = strings->names;
-    if (names) {
-        NameArray* array = names->array;
+    StringArrayHolder* pdata = strings->names;
+    if (pdata) {
+        NameArray* array = pdata->array;
         if (array && index < array->count)
             variableName = (const char*)((uintptr_t)array->data[index] & ~(uintptr_t)1);
         else
@@ -2273,8 +2273,8 @@ void RelinkGlobalTransitions(const BShkbAnimationGraph& arAnimationGraphC,
                    const BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>& arStateA,
                    hkRefPtr<hkbStateMachine>& aspStateMachineClone) {
     MemoryContextScope kScope(0x73);
-    hkbBehaviorGraph* pBehaviorGraph = arAnimationGraphC.CharacterInstance.m_behaviorGraph;
-    if (pBehaviorGraph) {
+    hkbBehaviorGraph* pcharacterRoot = arAnimationGraphC.CharacterInstance.m_behaviorGraph;
+    if (pcharacterRoot) {
         hkRefPtr<GlobalTransitionData> spData;
         spData.setAndDontIncrementRefCount(new GlobalTransitionData());
 
@@ -2297,14 +2297,14 @@ void RelinkGlobalTransitions(const BShkbAnimationGraph& arAnimationGraphC,
         }
 
         if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS) {
-            hkRefPtr<GlobalTransitionData> spoldGloblaTransitionData(pBehaviorGraph->m_globalTransitionData.val());
+            hkRefPtr<GlobalTransitionData> spoldGloblaTransitionData(pcharacterRoot->m_globalTransitionData.val());
             // the queue gets a plain copy of the pointer; the reference is held by spoldGloblaTransitionData
             GlobalTransitionData* pOld = spoldGloblaTransitionData;
             if (spoldGloblaTransitionData)
                 BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy->Add(reinterpret_cast<const hkRefPtr<GlobalTransitionData>&>(pOld));
         }
 
-        pBehaviorGraph->setGlobalTransitionData(spData);
+        pcharacterRoot->setGlobalTransitionData(spData);
     }
 }
 }   // namespace ns_RelinkGlobalTransitions
@@ -2833,9 +2833,9 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
     hkbBehaviorGraph *apBehaviorTemplateForRoot, const SubGraphEventSymbolMap *apEventMappingC,
     bool abLinkGlobalTransitionsC)
 {
-    int offset = -1;
+    int stateMachineOffset = -1;
     if (aspCachedGlobalTransitionData) {
-        offset = arNewGlobalTransitionData.m_stateMachineInfos.getSize();
+        stateMachineOffset = arNewGlobalTransitionData.m_stateMachineInfos.getSize();
         for (const auto &cached : aspCachedGlobalTransitionData->m_stateMachineInfos) {
             const int index = arNewGlobalTransitionData.m_stateMachineInfos.getSize();
             hkbBehaviorGraph::StateMachineInfo info;
@@ -2843,7 +2843,7 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
             info.m_stateMachineTemplate = cached.m_stateMachineTemplate;
             info.m_behaviorTemplate = !cached.m_behaviorTemplate ? apBehaviorTemplateForRoot : cached.m_behaviorTemplate;
             info.m_parentStateMachineInfoIndex = cached.m_parentStateMachineInfoIndex != -1
-                ? cached.m_parentStateMachineInfoIndex + offset : -1;
+                ? cached.m_parentStateMachineInfoIndex + stateMachineOffset : -1;
             info.m_stateIndexInParent = cached.m_stateIndexInParent;
             if (abLinkGlobalTransitionsC) {
                 if (cached.m_eventlessGlobalTransitions) {
@@ -2854,18 +2854,18 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
                 }
                 if (cached.m_eventToGlobalTransitionMap) {
                     info.m_eventToGlobalTransitionMap = new hkPointerMap<int,short>;
-                    const hkPointerMap<int,short> &map = *cached.m_eventToGlobalTransitionMap;
-                    for (auto it = map.getIterator(); map.isValid(it); it = map.getNext(it)) {
-                        int event = map.getKey(it);
+                    const hkPointerMap<int,short> &reventTransitionMap = *cached.m_eventToGlobalTransitionMap;
+                    for (auto it = reventTransitionMap.getIterator(); reventTransitionMap.isValid(it); it = reventTransitionMap.getNext(it)) {
+                        int pointerMapKey = reventTransitionMap.getKey(it);
                         if (apEventMappingC)
-                            event = apEventMappingC->getExternal(event);
-                        info.m_eventToGlobalTransitionMap->insert(event, map.getValue(it));
-                        hkArray<int> *indices = arNewGlobalTransitionData.m_eventToStateMachineInfoIndices.getWithDefault(event, 0);
-                        if (!indices) {
-                            indices = new hkArray<int>;
-                            arNewGlobalTransitionData.m_eventToStateMachineInfoIndices.insert(event, indices);
+                            pointerMapKey = apEventMappingC->getExternal(pointerMapKey);
+                        info.m_eventToGlobalTransitionMap->insert(pointerMapKey, reventTransitionMap.getValue(it));
+                        hkArray<int> *pstateMachineInfoIndices = arNewGlobalTransitionData.m_eventToStateMachineInfoIndices.getWithDefault(pointerMapKey, 0);
+                        if (!pstateMachineInfoIndices) {
+                            pstateMachineInfoIndices = new hkArray<int>;
+                            arNewGlobalTransitionData.m_eventToStateMachineInfoIndices.insert(pointerMapKey, pstateMachineInfoIndices);
                         }
-                        indices->pushBack(index);
+                        pstateMachineInfoIndices->pushBack(index);
                     }
                 }
             }
@@ -2873,7 +2873,7 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
                 info.m_childStateMachineInfoIndices = new hkArray<int>;
                 info.m_childStateMachineInfoIndices->reserveExactly(cached.m_childStateMachineInfoIndices->getSize());
                 for (int child : *cached.m_childStateMachineInfoIndices) {
-                    int adjusted = child != -1 ? child + offset : -1;
+                    int adjusted = child != -1 ? child + stateMachineOffset : -1;
                     info.m_childStateMachineInfoIndices->pushBack(adjusted);
                 }
             }
@@ -2881,7 +2881,7 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
             arNewGlobalTransitionData.m_stateMachineTemplateToIndexMap.insert(cached.m_stateMachineTemplate,index);
         }
     }
-    return offset;
+    return stateMachineOffset;
 }
 }   // namespace ns_CopyCachedGlobalTransitionDataIntoCurrent
 

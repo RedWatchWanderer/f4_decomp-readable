@@ -120,10 +120,10 @@ float FlameProjectile::FindFlameConeAngle(NiAVObject* apObject)
 					fAngle = pModifier->fDeclination;
 			}
 		}
-		NiNode* pNode = apObject->IsNode();
-		if (pNode) {
-			for (uint32_t i = 0; i < pNode->GetArrayCount(); ++i) {
-				float fChild = FindFlameConeAngle(pNode->GetAt(i));
+		NiNode* pnode = apObject->IsNode();
+		if (pnode) {
+			for (uint32_t i = 0; i < pnode->GetArrayCount(); ++i) {
+				float fChild = FindFlameConeAngle(pnode->GetAt(i));
 				if (fChild > fAngle)
 					fAngle = fChild;
 			}
@@ -464,8 +464,8 @@ extern BSFixedString FixedStrings_strFlameProjectileLength;
 // src: PC_PDB_2019 0x140fb7850
 bool FlameProjectile::RunTargetPick()
 {
-    bhkWorld* pWorld = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
-    if (!pWorld)
+    bhkWorld* pbhkWorld = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
+    if (!pbhkWorld)
         return false;
 
     NiPoint3 pickPoints[4];
@@ -493,7 +493,7 @@ bool FlameProjectile::RunTargetPick()
         pd.SetStartEnd(origin, pickPoints[i]);
         hknpAllHitsCollector collector;
         pd.SetCollector(&collector);
-        if (bhkWorld_PickObject(pWorld, pd) && Projectile_ProcessTargetPick(pd, this)) {
+        if (bhkWorld_PickObject(pbhkWorld, pd) && Projectile_ProcessTargetPick(pd, this)) {
             bResult = true;
             float fDistance = bhkPickData_GetHitFraction_bhkWorld(&pd) * (pickPoints[i] - origin).Length();
             if (fClosest >= fDistance)

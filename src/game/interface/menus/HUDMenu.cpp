@@ -2452,28 +2452,28 @@ private:
 void PowerArmorGeometry::UpdateHUDRain() {
   if (!spdbHUDRain)
     return;
-  bool bRaining = Sky_IsRaining(Sky::GetInstance()) && Sky::GetInstance()->pCurrentWeather &&
+  bool bSkyEnableRainHUD = Sky_IsRaining(Sky::GetInstance()) && Sky::GetInstance()->pCurrentWeather &&
                   (Sky::GetInstance()->pCurrentWeather->ucWeatherFlags & 0x80);
-  bool bUnderwater = Actor_IsPointDeepUnderWater(pPlayer_2, pPlayer_2->data.Location, pPlayer_2->pParentCell, 0) >= 1.1f;
+  bool bUnderWater = Actor_IsPointDeepUnderWater(pPlayer_2, pPlayer_2->data.Location, pPlayer_2->pParentCell, 0) >= 1.1f;
   if (!bHudRain) {
-    if (!TESObjectREFR_GetInterior(pPlayer_2) && bRaining && !bUnderwater)
+    if (!TESObjectREFR_GetInterior(pPlayer_2) && bSkyEnableRainHUD && !bUnderWater)
       bHudRain = true;
   }
   if (bHudRain) {
-    if (TESObjectREFR_GetInterior(pPlayer_2) || !bRaining || bUnderwater)
+    if (TESObjectREFR_GetInterior(pPlayer_2) || !bSkyEnableRainHUD || bUnderWater)
       bHudRain = false;
   }
-  TESImageSpaceModifier *pHudRain = TESImageSpaceModifier_GetPowerArmorHudRain();
+  TESImageSpaceModifier *pMod = TESImageSpaceModifier_GetPowerArmorHudRain();
   if (bHudRain) {
     Interface3D_Renderer_Enable(GetHUDRainRenderer(), false);
     spdbHUDRain->SetAppCulled(false);
     NiUpdateData updateData((float)appTimer_uiLastTime * 0.001f, 1);
     ProcessForwardableRequest(spdbHUDRain, &updateData);
-    ImageSpaceModifierInstanceForm_TriggerIfNotActive(pHudRain, 1.0f, 0);
+    ImageSpaceModifierInstanceForm_TriggerIfNotActive(pMod, 1.0f, 0);
   } else {
     Interface3D_Renderer_Disable(GetHUDRainRenderer());
     spdbHUDRain->SetAppCulled(true);
-    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pHudRain);
+    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pMod);
   }
 }
 }   // namespace ns_PowerArmorGeometry_UpdateHUDRain
@@ -2653,15 +2653,15 @@ bool HUDStealthMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 
         bool enabled = HUDComponentBase_IsWidgetDisplayEnabled(this);
         uint32_t oldCRC = LastTextCRC;
-        bool changed;
+        bool forceMeterPosition;
         if (enabled && oldCRC == crc)
-            changed = false;
+            forceMeterPosition = false;
         else
-            changed = true;
+            forceMeterPosition = true;
 
         LastTextCRC = crc;
         HUDComponentBase_EnableWidgetDisplay(this);
-        FlashStealth_SetStealthMeterValues(this, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), arHUDDataBase.value, changed, arHUDDataBase.flag);
+        FlashStealth_SetStealthMeterValues(this, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), arHUDDataBase.value, forceMeterPosition, arHUDDataBase.flag);
         return true;
     }
     if (messageType == HUDCRC32_HDT_HIDE_STEALTH_METER)
@@ -6994,8 +6994,8 @@ public:
         const T* item = (const T*)pCurrHeadPos;
         const T* pageEnd = page->Objects + N;
         BSContainer::ForEachResult result = BSContainer::kContinue;
-        unsigned int count = Size;
-        while (count--) {
+        unsigned int uinumObj = Size;
+        while (uinumObj--) {
             if (result != BSContainer::kContinue)
                 break;
             result = aFunctor(*item);
@@ -10326,7 +10326,7 @@ uint32_t BSTArray_Add_HUDComponentBase(HudComponentArray* array, HudComponentPtr
 {
     uint32_t core = array->Core;
     HudComponentArrayFunctor functor(array);
-    uint32_t index = array->base.AddUninitialized(
+    uint32_t iindex = array->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         core & 0x7FFFFFFF, sizeof(HudComponentBase*));
 
@@ -10336,13 +10336,13 @@ uint32_t BSTArray_Add_HUDComponentBase(HudComponentArray* array, HudComponentPtr
     else
         data = static_cast<HudComponentBase**>(array->pExternal);
 
-    HudComponentBase** slot = data + index;
+    HudComponentBase** slot = data + iindex;
     if (slot != nullptr) {
         HudComponentBase* component = amValue->pObject;
         amValue->pObject = nullptr;
         *slot = component;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_HUDComponentBase
 

@@ -288,14 +288,14 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
     }
     if (pActor && pActor->GetEditorDead() && pActor->currentProcess)
         AIProcess_SetEditorDeadActorActive(pActor->currentProcess, true);
-    bool bIsActor = arRefr.AsActor() != 0;
+    bool bactor = arRefr.AsActor() != 0;
     NiNode *pParent = 0;
     if (arRefr.parentCell)
-        pParent = bIsActor ? arRefr.parentCell->ActorNode() : arRefr.parentCell->DynamicNode();
+        pParent = bactor ? arRefr.parentCell->ActorNode() : arRefr.parentCell->DynamicNode();
     NiAVObject *p3D = arRefr.Get3D();
     if (pParent && p3D) {
         if (pParent != p3D->parent) {
-            if (!bIsActor && BSShaderManager_St->portalGraph)
+            if (!bactor && BSShaderManager_St->portalGraph)
                 BSShaderManager_St->portalGraph->DetachAlwaysRenderChild(p3D);
             TESObjectCELL::QueueAttachChild(&arRefr, pParent, true);
         }
@@ -603,25 +603,25 @@ namespace FOIslandActivationListener
     // src: PC_PDB_2019 0x1406326f0
     void ReferenceDeactivated(TESObjectREFR* apRefr, const hknpBody& arBody)
     {
-        bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(arBody);
-        TESHavokUtilities::ClearTelekinesisObject(pCollisionObject);
-        TESHavokUtilities::ClearNonSelfDamagingThrownObject(pCollisionObject);
-        TESHavokUtilities::PopTemporaryMass(pCollisionObject);
-        TESHavokUtilities::ClearPlayerGrabThrownObject(pCollisionObject);
+        bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(arBody);
+        TESHavokUtilities::ClearTelekinesisObject(pcolObj);
+        TESHavokUtilities::ClearNonSelfDamagingThrownObject(pcolObj);
+        TESHavokUtilities::PopTemporaryMass(pcolObj);
+        TESHavokUtilities::ClearPlayerGrabThrownObject(pcolObj);
 
         if (apRefr)
         {
             if (apRefr->pLoadedData)
                 apRefr->pLoadedData->uiFlags &= ~0x80u;
 
-            NiAVObject* pRoot = apRefr->Get3D();
+            NiAVObject* pref3d = apRefr->Get3D();
             bool ballRefrBodiesDeactivated = true;
 
-            if (apRefr->AsActor() || BSXFlags::GetFlag(pRoot, 8))
+            if (apRefr->AsActor() || BSXFlags::GetFlag(pref3d, 8))
             {
                 BSVisit::FindInactiveCollision kVisitor;
                 kVisitor.pbAllDeactivated = &ballRefrBodiesDeactivated;
-                BSVisit::TraverseScenegraphNPCollision(pRoot, kVisitor);
+                BSVisit::TraverseScenegraphNPCollision(pref3d, kVisitor);
             }
 
             if (ballRefrBodiesDeactivated)
@@ -629,38 +629,38 @@ namespace FOIslandActivationListener
                 if (apRefr->IsProjectile())
                     apRefr->EventSuccessfullyProcessed();
 
-                TESObjectCELL* pParentCell = apRefr->pParentCell;
-                if (pParentCell && pRoot)
+                TESObjectCELL* pcell = apRefr->pParentCell;
+                if (pcell && pref3d)
                 {
-                    NiNode* pParent = pRoot->m_pkParent;
-                    if (pParent == pParentCell->DynamicNode())
-                        pParentCell->AttachReference3D(apRefr, false, !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData);
+                    NiNode* pParent = pref3d->m_pkParent;
+                    if (pParent == pcell->DynamicNode())
+                        pcell->AttachReference3D(apRefr, false, !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData);
                 }
 
                 if (apRefr->GetMotionBlur())
                     BSShaderManager_iObjectMotionBlurCount = 0;
 
-                Actor* pActor = apRefr->AsActor();
-                if (pActor && pActor->GetEditorDead() && pActor->pCurrentProcess)
-                    AIProcess_SetEditorDeadActorActive(pActor->pCurrentProcess, false);
+                Actor* pactor = apRefr->AsActor();
+                if (pactor && pactor->GetEditorDead() && pactor->pCurrentProcess)
+                    AIProcess_SetEditorDeadActorActive(pactor->pCurrentProcess, false);
 
-                if (TaskQueueInterface_pInstance && pRoot && !apRefr->AsActor() && !apRefr->IsExplosion())
+                if (TaskQueueInterface_pInstance && pref3d && !apRefr->AsActor() && !apRefr->IsExplosion())
                 {
                     LOADED_REF_DATA* pLoaded = apRefr->pLoadedData;
                     uint8_t uiFlagBit = pLoaded ? (static_cast<uint8_t>(pLoaded->uiFlags >> 5) & 1) : 0;
                     if (uiFlagBit == 0)
                     {
                         TaskQueueInterface* pTaskQueue = TaskQueueInterface_pInstance;
-                        pTaskQueue->QueueCellTransformChildTask(pRoot->IsNode());
+                        pTaskQueue->QueueCellTransformChildTask(pref3d->IsNode());
                     }
                 }
 
                 if (TESObjectREFR::IsAshPile(*apRefr))
-                    bhkWorld::SetMotion(pRoot, hknpMotionPropertiesId::kPreset_Invalid, true, false, true);
+                    bhkWorld::SetMotion(pref3d, hknpMotionPropertiesId::kPreset_Invalid, true, false, true);
 
-                if (pRoot && (static_cast<uint8_t>(pRoot->m_uFlags >> 14) & 1))
+                if (pref3d && (static_cast<uint8_t>(pref3d->m_uFlags >> 14) & 1))
                 {
-                    NiAVObject* pFadeNode = pRoot->IsFadeNode();
+                    NiAVObject* pFadeNode = pref3d->IsFadeNode();
                     if (pFadeNode &&
                         (static_cast<uint8_t>(pFadeNode->m_uFlags >> 28) & 1) &&
                         !pFadeNode->HasControllerWithFlag100() &&
@@ -676,9 +676,9 @@ namespace FOIslandActivationListener
         {
             if (!apRefr || !apRefr->AsActor())
             {
-                bhkNPCollisionObject* pCol = bhkNPCollisionObject::Getbhk(arBody);
-                if (pCol)
-                    pCol->SetMotionType(hknpMotionPropertiesId::kPreset_Keyframed);
+                bhkNPCollisionObject* pcolObj2 = bhkNPCollisionObject::Getbhk(arBody);
+                if (pcolObj2)
+                    pcolObj2->SetMotionType(hknpMotionPropertiesId::kPreset_Keyframed);
             }
         }
     }
@@ -972,25 +972,25 @@ BSVisitControl TraverseScenegraphNPCollision(
     NiAVObject* apAVObject, const FindInactiveCollision& visitor)
 {
     const BSVisitControl continueTraversal = kContinue;
-    BSVisitControl result = continueTraversal;
+    BSVisitControl econtrol = continueTraversal;
     if (apAVObject) {
-        NiCollisionObject* collision = apAVObject->m_spCollisionObject;
-        if (collision && collision->IsNPCollisionObject()) {
-            result = visitor(static_cast<bhkNPCollisionObject*>(collision));
+        NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
+        if (pcolObj && pcolObj->IsNPCollisionObject()) {
+            econtrol = visitor(static_cast<bhkNPCollisionObject*>(pcolObj));
         }
-        if (result == kSkipChildren) {
-            result = continueTraversal;
+        if (econtrol == kSkipChildren) {
+            econtrol = continueTraversal;
         } else {
             NiNode* node = apAVObject->IsNiNode();
             if (node) {
-                unsigned int childCount = node->m_kChildren.GetSize();
-                for (unsigned int childIndex = 0; childIndex < childCount && result != kStop; ++childIndex) {
-                    result = TraverseScenegraphNPCollision(node->m_kChildren.GetAt(childIndex), visitor);
+                unsigned int icount = node->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i) {
+                    econtrol = TraverseScenegraphNPCollision(node->m_kChildren.GetAt(i), visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_6675c7e1

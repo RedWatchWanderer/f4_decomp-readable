@@ -114,9 +114,9 @@ BShkbAutoScrapTracks* BShkbAutoScrapTracks_ctor(BShkbAutoScrapTracks* self, cons
     hkLocalBuffer<hkbGeneratorOutputUtils::TrackInfo> trackInfos(hkbGeneratorOutput::NUM_TRACKS);
     hkbGeneratorOutputUtils::initTrackInfos(numBones, numRagdollBones, numVariables, 0, numFloatSlots,
                                             hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin());
-    const int numBytes =
+    const int inumTrackBytes =
         hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin());
-    const int numQuads = numBytes >> 4;
+    const int numQuads = inumTrackBytes >> 4;
     if (!pWorkingMemory) {
         self->bExternal = false;
         ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
@@ -125,6 +125,6 @@ BShkbAutoScrapTracks* BShkbAutoScrapTracks_ctor(BShkbAutoScrapTracks* self, cons
         self->pTracks = static_cast<hkbGeneratorOutput::Tracks*>(pWorkingMemory);
         self->bExternal = true;
     }
-    hkbGeneratorOutputUtils::initTracks(numBytes, hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin(), self->pTracks);
+    hkbGeneratorOutputUtils::initTracks(inumTrackBytes, hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin(), self->pTracks);
     return self;
 }

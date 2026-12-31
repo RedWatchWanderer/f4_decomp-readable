@@ -262,10 +262,10 @@ extern SettingT<INISettingCollection> fTriggerEventDelayMS;
 // src: PC_PDB_2019 0x140641870
 void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjectREFR>& arspTriggerRef)
 {
-    bhkNPCollisionObject* pcollision = bhkNPCollisionObject::Getbhk(arHitBody);
-    if (!pcollision)
+    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(arHitBody);
+    if (!pcolObj)
         return;
-    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcollision->pSceneObject);
+    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcolObj->pSceneObject);
     if (!pref)
         return;
     if (arspTriggerRef->pObjectReference->formType == 0x1b && !TESObjectACTI::GetCanInteract(*pref, *arspTriggerRef))
@@ -328,9 +328,9 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
         }
         if (pactor && pactor->GetActorBaseData()->iLevel >= 2)
         {
-            BGSDestructibleObjectForm* pdestructible = BGSDestructibleObjectForm::GetDestructionForm(arspTriggerRef->GetObjectReference());
-            if (pdestructible && pdestructible->pData && (pdestructible->pData->cFlags & 2) > 0)
-                TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, arspTriggerRef, (double)(float)pdestructible->pData->uiHealth);
+            BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm::GetDestructionForm(arspTriggerRef->GetObjectReference());
+            if (pdestruct && pdestruct->pData && (pdestruct->pData->cFlags & 2) > 0)
+                TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, arspTriggerRef, (double)(float)pdestruct->pData->uiHealth);
         }
     }
 }

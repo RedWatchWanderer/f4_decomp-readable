@@ -447,9 +447,9 @@ void CombatBehaviorBowAttack::Update()
         (rFrames.uiUnknown00 & 0x80000000)
         ? reinterpret_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.cUnknown08)
         : static_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.pUnknown08);
-    CombatBehaviorContextBow* const pContext = reinterpret_cast<CombatBehaviorContextBow*>(
+    CombatBehaviorContextBow* const pcontext = reinterpret_cast<CombatBehaviorContextBow*>(
         rContextPtr.pUnknown00->Stack.pUnknown00 + pFrames[rContextPtr.uiUnknown08].second);
-    const BGSEquipIndex kEquipIndex = pContext->EquipIndex;
+    const BGSEquipIndex kEquipIndex = pcontext->EquipIndex;
     const ATTACK_STATE_ENUM eState = spattacker.pUnknown08->GetAttackState(kEquipIndex);
 
     if (eState == ATTACK_STATE_NONE || eState == ATTACK_STATE_BOW_NEXT_ATTACK)
@@ -460,19 +460,19 @@ void CombatBehaviorBowAttack::Update()
     {
         if (AITimer_fTimer - BowDrawnTimeStamp.fTimeStamp > fCombatRangedBowAttackMaximumHoldTime.uValue.f)
         {
-            pContext->LowerBow();
+            pcontext->LowerBow();
             HoldBowTimer.fStartTime = -FLT_MAX;
             HoldBowTimer.fTargetTime = -FLT_MAX;
         }
         else if (AITimer_fTimer - HoldBowTimer.fStartTime >= HoldBowTimer.fTargetTime)
         {
             if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bTargetKnown
-                && (!pContext->spAimController.m_pObject
-                    || (pContext->spAimController->CheckRange()
-                        && (!pContext->spAimController.m_pObject
-                            || pContext->spAimController->CheckAim(fCombatRangedBowProjectileFiringArc.uValue.f)))))
+                && (!pcontext->spAimController.m_pObject
+                    || (pcontext->spAimController->CheckRange()
+                        && (!pcontext->spAimController.m_pObject
+                            || pcontext->spAimController->CheckAim(fCombatRangedBowProjectileFiringArc.uValue.f)))))
             {
-                if (pContext->ReleaseBow())
+                if (pcontext->ReleaseBow())
                 {
                     BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 25,
                                                  false, real_bf800000);
@@ -494,7 +494,7 @@ void CombatBehaviorBowAttack::Update()
     }
     else if (eState == ATTACK_STATE_BOW_DRAWN)
     {
-        pContext->BowDrawn();
+        pcontext->BowDrawn();
         CombatController* const pTargetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         CombatHandlePtr<Actor> sptarget(CombatHandlePtrProxy<Actor>(pTargetController->spCachedTarget.m_pObject,
                                                                   pTargetController->hTarget));

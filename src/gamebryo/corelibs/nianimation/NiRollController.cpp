@@ -116,9 +116,9 @@ public:
 NiRollController* NiRollController::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x74);
-    NiRollController* clone = new NiRollController;
-    NiFloatController_CopyMembers(clone, kCloning);
-    return clone;
+    NiRollController* pkObject = new NiRollController;
+    NiFloatController_CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiRollController_CreateClone
 
@@ -199,16 +199,16 @@ void* NiRollController_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiRollController* obj = (NiRollController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
-    if (obj != nullptr)
+    NiRollController* pkObject = (NiRollController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    if (pkObject != nullptr)
     {
-        NiTimeController_ctor(obj);
-        obj->m_spFloatData_m_pObject = 0;
-        (&obj->vtable)[0] = NiRollController_vftable;
-        (&obj->m_uiLastIdx)[0] = 0;
-        return obj;
+        NiTimeController_ctor(pkObject);
+        pkObject->m_spFloatData_m_pObject = 0;
+        (&pkObject->vtable)[0] = NiRollController_vftable;
+        (&pkObject->m_uiLastIdx)[0] = 0;
+        return pkObject;
     }
-    return obj;
+    return pkObject;
 }
 }   // namespace ns_NiRollController_CreateObject
 

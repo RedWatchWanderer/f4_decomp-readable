@@ -298,9 +298,9 @@ bool BGSFootstepSet::Load(TESFile* apFile)
                         EntriesA[i].Clear();
                         EntriesA[i].SetAllocSize(uistepCountsA[i]);
                         for (uint32_t j = 0; j < uistepCountsA[i]; ++j) {
-                            BGSFootstep* pStep = reinterpret_cast<BGSFootstep*>(static_cast<uintptr_t>(buf[--uiCount]));
-                            if (pStep) {
-                                EntriesA[i].Add(pStep);
+                            BGSFootstep* plocalStep = reinterpret_cast<BGSFootstep*>(static_cast<uintptr_t>(buf[--uiCount]));
+                            if (plocalStep) {
+                                EntriesA[i].Add(plocalStep);
                             }
                         }
                     }

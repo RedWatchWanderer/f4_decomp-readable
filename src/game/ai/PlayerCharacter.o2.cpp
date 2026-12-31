@@ -671,9 +671,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_SayOnceTimeStampStruct(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 16) != nullptr) {
                 aFunctor(table, table + 4);
                 *reinterpret_cast<void**>(table + 16) = nullptr;
@@ -708,9 +708,9 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSTScatterTableHeap
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -753,9 +753,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_CrimeGoldStruct(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -790,9 +790,9 @@ void BSTScatterTableBase_KillTable_FriendshipFactionsStruct(PoolOwner* owner, vo
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -830,9 +830,9 @@ void BSTScatterTableBase_KillTable_StolenItemValueStruct(PoolOwner* owner, void 
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -944,25 +944,25 @@ struct VatsEffectTable
 
 void VatsEffectTable::KillTable(VatsEffectVisitor& aFunctor, bool abFreeMemory)
 {
-    VatsEffectTableEntry* pEntry = this->pTable;
-    if (pEntry != 0)
+    VatsEffectTableEntry* pentry = this->pTable;
+    if (pentry != 0)
     {
-        unsigned int uiSize = this->uiSize;
-        if (uiSize != 0)
+        unsigned int uisize = this->uiSize;
+        if (uisize != 0)
         {
             do
             {
-                --uiSize;
-                if (pEntry->pNext != 0)
+                --uisize;
+                if (pentry->pNext != 0)
                 {
-                    aFunctor(BSPointerHandle(pEntry->key), pEntry->value);
-                    pEntry->pNext = 0;
-                    VatsEffectTarget* pTarget = pEntry->value.pObject;
+                    aFunctor(BSPointerHandle(pentry->key), pentry->value);
+                    pentry->pNext = 0;
+                    VatsEffectTarget* pTarget = pentry->value.pObject;
                     if (pTarget != 0)
                         ReleaseTarget(pTarget);
                 }
-                ++pEntry;
-            } while (uiSize != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -1032,16 +1032,16 @@ void BSTScatterTableBase_KillTable_PlayerCharacter_2(
     KillFunctor_Vats aFunctor,
     bool abFreeMemory)
 {
-    ScatterEntry_Vats* pEntry = pTableBase->pTable;
-    if (pEntry != nullptr) {
-        unsigned int i = pTableBase->uiSize;
-        for (; i != 0;) {
-            --i;
-            if (pEntry->pNext != nullptr) {
-                unsigned keyCopy = pEntry->key;
-                aFunctor(&keyCopy, &pEntry->value);
-                VatsEffectTarget* pPtr = pEntry->value;
-                pEntry->pNext = nullptr;
+    ScatterEntry_Vats* pentry = pTableBase->pTable;
+    if (pentry != nullptr) {
+        unsigned int uisize = pTableBase->uiSize;
+        for (; uisize != 0;) {
+            --uisize;
+            if (pentry->pNext != nullptr) {
+                unsigned keyCopy = pentry->key;
+                aFunctor(&keyCopy, &pentry->value);
+                VatsEffectTarget* pPtr = pentry->value;
+                pentry->pNext = nullptr;
                 if (pPtr != nullptr && _InterlockedDecrement((long*)pPtr) == 0) {
                     VatsEffectTarget_dtor(pPtr);
                     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1050,7 +1050,7 @@ void BSTScatterTableBase_KillTable_PlayerCharacter_2(
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pPtr, false);
                 }
             }
-            pEntry += 1;
+            pentry += 1;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(pTableBase->pThreadScrapHeap, pTableBase->pTable);
@@ -1100,11 +1100,11 @@ struct Table {
 void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(Table* table, int aFunctor, bool abFreeMemory) {
     TableEntry* entries = table->entries;
     if (entries) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             TableEntry* entry = entries;
             do {
-                --remaining;
+                --uisize;
                 if (entry->field_10) {
                     QuestTargetArray* holder = entry->holder;
                     if (holder) {
@@ -1121,7 +1121,7 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(Table* 
                     entry->field_10 = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2040,13 +2040,13 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(NiAVObject* apAVObject, 
     if (apAVObject) {
         bool flag = (visitor->bytePtr[0] == 0);
         apAVObject->SetAppCulled(flag);
-        Node* node = apAVObject->unk20();
-        if (node) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        Node* pnode = apAVObject->unk20();
+        if (pnode) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(child, visitor);
             }
         }
@@ -2124,8 +2124,8 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(NiAVObject* apAVObject
         Node2* n = (Node2*)apAVObject->IsNode();
         if (n)
         {
-            unsigned int count = n->m_count;
-            if (count)
+            unsigned int icount = n->m_count;
+            if (icount)
             {
                 unsigned long long off = i;
                 do
@@ -2136,7 +2136,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(NiAVObject* apAVObject
                     r = BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(ch, visitor);
                     ++i;
                     off += 8;
-                } while (i < count);
+                } while (i < icount);
             }
         }
     }
@@ -2191,22 +2191,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_72a26a41(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = PlayerCharacter_lambda_72a26a41_operator_call(visitor, node);
+            result = PlayerCharacter_lambda_72a26a41_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_72a26a41(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_72a26a41(pthing, visitor);
                 }
             }
         }
@@ -10463,8 +10463,8 @@ int32_t Visitor::CheckGetMatchesPCLevelVisitor_operator_call(const uint32_t* arH
     Reference* reference = spactor;
     if (reference)
     {
-        Extra* extra = reference->Actor_GetNPC();
-        if (extra && extra->NeedsUpdate())
+        Extra* pnpc = reference->Actor_GetNPC();
+        if (pnpc && pnpc->NeedsUpdate())
         {
             reference->Actor_HandleUpdatePlayerLevel();
         }
@@ -12665,9 +12665,9 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)

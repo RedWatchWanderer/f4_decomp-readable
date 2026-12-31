@@ -308,12 +308,12 @@ void TESObjectCELL_DetermineCOCPlacement(void* self, NiPoint3* pos, NiPoint3* ro
 
 void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* apCell)
 {
-    Node* node = BGSAIWorldLocationInteriorCell_LocFactory->GetNode();
-    node->owner = apCell;
+    Node* presult = BGSAIWorldLocationInteriorCell_LocFactory->GetNode();
+    presult->owner = apCell;
 
     NiPoint3 unusedRotationInfo;
-    TESObjectCELL_DetermineCOCPlacement(apCell, &node->pos, &unusedRotationInfo);
-    return node;
+    TESObjectCELL_DetermineCOCPlacement(apCell, &presult->pos, &unusedRotationInfo);
+    return presult;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_Allocate
 

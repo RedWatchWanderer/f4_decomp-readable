@@ -240,11 +240,11 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
   pd.CustomCollideLayers = 0x802280a;
   TES_Pick(tes_2, pd);
   if (bhkPickData_HasHit(&pd)) {
-    unsigned mat =
+    unsigned emat =
         bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->shape,
                       pd.shapeKey);
     NiPoint3 hitNormal;
-    if (bhkUtilFunctions_GetMaterialIsStairs(mat)) {
+    if (bhkUtilFunctions_GetMaterialIsStairs(emat)) {
       BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
       BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, &location, hitNormal);
     } else {

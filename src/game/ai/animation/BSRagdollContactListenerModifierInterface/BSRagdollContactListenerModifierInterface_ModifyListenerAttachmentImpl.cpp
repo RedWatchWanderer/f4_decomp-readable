@@ -176,12 +176,12 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
                     ContactListenerDataA_2[index].contactBones.Set(bone);
             }
         } else {
-            BShkbAnimationGraph *graph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
-            if (graph) {
+            BShkbAnimationGraph *pgraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
+            if (pgraph) {
                 unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA_2);
-                ContactListenerData &entry = ContactListenerDataA_2[index];
-                entry.modifier = &arListener;
-                BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(BShkbAnimationGraph_GetTargetImpl(graph), AttachVisitor(&arListener, &entry));
+                ContactListenerData &rcontactListenerData = ContactListenerDataA_2[index];
+                rcontactListenerData.modifier = &arListener;
+                BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(BShkbAnimationGraph_GetTargetImpl(pgraph), AttachVisitor(&arListener, &rcontactListenerData));
             }
         }
     } else {

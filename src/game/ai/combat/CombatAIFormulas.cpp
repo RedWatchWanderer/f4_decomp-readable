@@ -125,12 +125,12 @@ extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(Actor* apActor)
 {
     void* obj = Actor_GetCombatStyle(apActor);
     float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x20);
-    float xmm0 = CombatAIFormulas_CalcGroupOffensiveMult(apActor);
+    float fgroupOffensiveMult = CombatAIFormulas_CalcGroupOffensiveMult(apActor);
     float xmm1 = fCombatGroupOffensiveMultMin_uValue_str;
-    if (!(xmm0 > xmm1)) {
-        xmm0 = xmm1;
+    if (!(fgroupOffensiveMult > xmm1)) {
+        fgroupOffensiveMult = xmm1;
     }
-    return xmm0 * xmm6;
+    return fgroupOffensiveMult * xmm6;
 }
 }   // namespace ns_CombatAIFormulas_CalcModifiedOffensiveMult
 
@@ -241,9 +241,9 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
             if (Actor_IsPointInAimCone(pPlayer_2, apActor->kLocation, fCone)) {
                 ActorHandle kHandle;
                 uint32_t uiPlayerID = pPlayer_2->uiHandle;
-                CombatTargetLocation* pLoc = CombatTargetMap_GetReservedTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiPlayerID, *BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(&kHandle, apActor));
-                if (pLoc) {
-                    if (!CombatTargetLocation_CheckAngle(pLoc, pPlayer_2->kLocation, apActor->kLocation, fMult))
+                CombatTargetLocation* ptargetLocation = CombatTargetMap_GetReservedTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiPlayerID, *BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(&kHandle, apActor));
+                if (ptargetLocation) {
+                    if (!CombatTargetLocation_CheckAngle(ptargetLocation, pPlayer_2->kLocation, apActor->kLocation, fMult))
                         return powf(pStyle->fOffensiveMult, (float)pPlayer_2->uiGroupCount - fMult);
                 }
                 return fMult;

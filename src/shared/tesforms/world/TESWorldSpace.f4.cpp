@@ -240,8 +240,8 @@ public:
 TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* apCopyMap)
 {
     MemoryContextScope context(0x68);
-    TESWorldSpace* pNewWorld = dynamic_cast<TESWorldSpace*>(TESForm::CreateDuplicateForm(abCreateEditorID, apCopyMap));
-    pNewWorld->CellMap.Clear();
+    TESWorldSpace* pdupworld = dynamic_cast<TESWorldSpace*>(TESForm::CreateDuplicateForm(abCreateEditorID, apCopyMap));
+    pdupworld->CellMap.Clear();
     for (BSTHashMap<int, TESObjectCELL*, BSTDefaultScatterTable>::iterator it = CellMap.begin(), e = CellMap.end(); it != e; ++it)
     {
         TESObjectCELL* pCell = it.pCur ? it->value : 0;
@@ -251,7 +251,7 @@ TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TE
             if (pNewCell)
             {
                 pNewCell->SetAltered(true);
-                pNewWorld->AddCell(pNewCell);
+                pdupworld->AddCell(pNewCell);
             }
         }
     }
@@ -260,13 +260,13 @@ TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TE
         TESObjectCELL* pNewCell = dynamic_cast<TESObjectCELL*>(pPersistentCell->CreateDuplicateForm(false, apCopyMap));
         if (pNewCell)
         {
-            pNewWorld->pPersistentCell = pNewCell;
+            pdupworld->pPersistentCell = pNewCell;
             pNewCell->SetAltered(true);
         }
     }
-    if (pNewWorld->pPersistentCell)
-        pNewWorld->pPersistentCell->AssignPersistentRefsToCellsInWorld(pNewWorld);
-    return pNewWorld;
+    if (pdupworld->pPersistentCell)
+        pdupworld->pPersistentCell->AssignPersistentRefsToCellsInWorld(pdupworld);
+    return pdupworld;
 }
 }   // namespace ns_TESWorldSpace_CreateDuplicateForm
 
@@ -584,8 +584,8 @@ void TESWorldSpace::TESWorldSpace_UnLoadCell(TESObjectCELL* apCell)
         if (pWorld == this)
         {
             BGSLargeRefData_DemoteLargeRefsForCell(largeRefData, apCell);
-            TESFile* pFile = TESForm_GetFile(apCell, -1);
-            if (!pFile || TESFile_GetMaster(pFile))
+            TESFile* pfile = TESForm_GetFile(apCell, -1);
+            if (!pfile || TESFile_GetMaster(pfile))
             {
                 if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apCell->iFormID))
                     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apCell, false);
@@ -607,7 +607,7 @@ struct File{void* field0;void* field8;void* field10;void* field18;void* field20;
 struct Grid{unsigned* offsets;void* field8;float minX,minY,maxX,maxY;unsigned base;};struct FileList{void* data;unsigned count;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
 struct TESWorldSpace{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned offset=grid->offsets[(unsigned)index];if(!offset)continue;file->TESFile_SetOffset(offset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->offsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070  shared/tesforms/world/TESWorldSpace.cpp:2352

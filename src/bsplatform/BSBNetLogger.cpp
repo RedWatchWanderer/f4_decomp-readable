@@ -30,9 +30,9 @@ extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* aRequestId
 {
     void* obj = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     if (*(reinterpret_cast<uint8_t*>(obj) + 0x54) != 0) {
-        void* result = BSPlatform_BSBethesdaPlatform_GetRequest(obj, aRequestId);
-        if (result != nullptr) {
-            BSPlatform_BSAsyncRequestBase_SetName(result, apRequestName);
+        void* asyncReq = BSPlatform_BSBethesdaPlatform_GetRequest(obj, aRequestId);
+        if (asyncReq != nullptr) {
+            BSPlatform_BSAsyncRequestBase_SetName(asyncReq, apRequestName);
         }
     }
 }
@@ -455,7 +455,7 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->logErrors)
     return;
   char szBuffer[1280] = "";
-  __int64 timestamp =
+  __int64 iTimestamp =
       aErrorInfo.iOperationTimestamp ? aErrorInfo.iOperationTimestamp : _Xtime_get_ticks() / 10000;
   switch (aErrorInfo.eErrorType) {
   case BSPlatform::BdkInternal:
@@ -464,14 +464,14 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, aErrorInfo.eErrorType,
                   aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.result, aErrorInfo.detail,
-                  aErrorInfo.service, aErrorInfo.eBdkResult, aErrorInfo.uBdkOperationId, timestamp);
+                  aErrorInfo.service, aErrorInfo.eBdkResult, aErrorInfo.uBdkOperationId, iTimestamp);
     break;
   case BSPlatform::ClientSpecific:
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
                   aErrorInfo.eErrorType, aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.parameters[0],
                   aErrorInfo.parameters[1], aErrorInfo.parameters[2], aErrorInfo.parameters[3],
-                  aErrorInfo.parameters[4], timestamp);
+                  aErrorInfo.parameters[4], iTimestamp);
     break;
   }
   if (szBuffer[0]) {
@@ -537,9 +537,9 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogEventToBNet: BNet not initialized");
   if (BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled && !BSTSingletonSDMBase_pinstanceS_BSPlatform->disabled) {
-    __int64 timestamp = aEventInfo.timestamp;
-    if (!timestamp)
-      timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
+    __int64 iTimestamp = aEventInfo.timestamp;
+    if (!iTimestamp)
+      iTimestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::system_clock::now().time_since_epoch())
                       .count();
     if (aEventInfo.type == 99) {
@@ -552,7 +552,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
       int productId = BSTSingletonSDMBase_pinstanceS_BSPlatform->productId;
       __int64 milliseconds;
       const char *eventType = aEventInfo.eventType ? aEventInfo.eventType : "";
-      milliseconds = timestamp % 1000;
+      milliseconds = iTimestamp % 1000;
       FormatTextBuffer(
           szHeader, sizeof(szHeader),
           "{ \"event_type\": \"%s\", \"product_id\": %d, \"environment\": "
@@ -561,7 +561,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
           "\"game_version\": \"%s\", \"timestamp\": %I64i, \"timestamp_ms\": "
           "%I64i, \"session_id\": %s }",
           eventType, productId, bnet_EventLogType_EnvironmentEnumToString(production ? 1 : 0),
-          BSPlatform_QBizIntPlatformId(), "1.10.163.0", (timestamp / 1000), milliseconds, szSessionId);
+          BSPlatform_QBizIntPlatformId(), "1.10.163.0", (iTimestamp / 1000), milliseconds, szSessionId);
       const char * data;
       auto t1 = aEventInfo.payload;
       data = aEventInfo.payload ? t1 : "";

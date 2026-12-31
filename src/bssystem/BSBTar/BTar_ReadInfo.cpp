@@ -152,7 +152,7 @@ namespace BTar {
 Result ReadInfo(const BSStorage& aSource, ArchiveInfo& arOutInfo)
 {
     unsigned short version, fileCount;
-    Result status = ReadHeader(aSource, version, fileCount);
+    Result continueReading = ReadHeader(aSource, version, fileCount);
     arOutInfo.Version = version;
 
     // Q14: Keep a reference to the array while discarding the previous entries.
@@ -164,20 +164,20 @@ Result ReadInfo(const BSStorage& aSource, ArchiveInfo& arOutInfo)
         files.size = 0;
     }
 
-    for (int i = 0; i < fileCount && !status; ++i) {
+    for (int i = 0; i < fileCount && !continueReading; ++i) {
         BSFixedString relativeFilename;
-        status = aSource.ReadString(relativeFilename, true) ? kReadError : kSuccess;
-        if (!status) {
+        continueReading = aSource.ReadString(relativeFilename, true) ? kReadError : kSuccess;
+        if (!continueReading) {
             uint64_t size;
             if (aSource.Read(size)) {
-                status = kReadError;
+                continueReading = kReadError;
             } else {
                 arOutInfo.Add(ArchiveInfo::FileInfo(relativeFilename, size));
                 if (size)
-                    status = aSource.Seek(size, BSStorageDefs::kCurrent) ? kReadError : kSuccess;
+                    continueReading = aSource.Seek(size, BSStorageDefs::kCurrent) ? kReadError : kSuccess;
             }
         }
     }
-    return status;
+    return continueReading;
 }
 }

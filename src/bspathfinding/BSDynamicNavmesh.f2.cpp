@@ -221,10 +221,10 @@ bool AreEdgesConnectable(const BSFastNavmeshEdgeHandle& arEdgeA, const BSFastNav
                     dirA = vertPosA1 - vertPosA0;
                     dirA.Unitize();
                     if ((-dirA).Dot(dirB) >= 0.70710677f && tes_2) {
-                        TESObjectCELL* cell = tes_2->GetCurrentCell();
-                        if (cell) {
-                            bhkWorld* world = cell->GetbhkWorld();
-                            if (DoPhysicsTrace(world, vertPosA0, vertPosA1, vertPosB0, vertPosB1))
+                        TESObjectCELL* pcurrentCell = tes_2->GetCurrentCell();
+                        if (pcurrentCell) {
+                            bhkWorld* pphysicsWorld = pcurrentCell->GetbhkWorld();
+                            if (DoPhysicsTrace(pphysicsWorld, vertPosA0, vertPosA1, vertPosB0, vertPosB1))
                                 result = true;
                         }
                     }

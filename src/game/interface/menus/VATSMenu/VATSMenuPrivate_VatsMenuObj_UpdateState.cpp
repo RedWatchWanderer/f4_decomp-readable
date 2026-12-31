@@ -1032,15 +1032,15 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         fTransitionElapsedSec = fElapsed;
         if (fTransitionEndTimeMult >= 0.0f)
         {
-            float fTimeMult = fTransitionEndTimeMult;
+            float fnewTimeMult = fTransitionEndTimeMult;
             if (fTransitionDurationSec > 0.0f)
             {
                 float fRatio = fElapsed / fTransitionDurationSec;
-                fTimeMult = SmoothStep(fTransitionBeginTimeMult, fTransitionEndTimeMult, fRatio);
-                if (fTimeMult < 0.0f)
-                    fTimeMult = 0.0f;
+                fnewTimeMult = SmoothStep(fTransitionBeginTimeMult, fTransitionEndTimeMult, fRatio);
+                if (fnewTimeMult < 0.0f)
+                    fnewTimeMult = 0.0f;
             }
-            TaskQueueInterface::QInstance()->QueueSetTimeSlowdown(fTimeMult, 1.0f);
+            TaskQueueInterface::QInstance()->QueueSetTimeSlowdown(fnewTimeMult, 1.0f);
         }
         if (fTransitionElapsedSec >= fTransitionDurationSec)
             SetMenuState(currentState.eNextState);
@@ -1065,8 +1065,8 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         }
         spPrevPlaybackCommand = spcurrentCommand;
 
-        unsigned int uiCriticalCount = GetPlayer()->GetCriticalCount();
-        float fCriticalCharge = (float)uiCriticalCount * fVATSCriticalChargeLimit.Float() + GetPlayer()->GetCriticalCharge();
+        unsigned int uicurrCritCount = GetPlayer()->GetCriticalCount();
+        float fcurrentCriticalCharge = (float)uicurrCritCount * fVATSCriticalChargeLimit.Float() + GetPlayer()->GetCriticalCharge();
         unsigned int uivalidAttacks = 0;
         unsigned int uinumCommands = 0;
         bool bpotentialCriticalFound = false;
@@ -1103,7 +1103,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             }
         }
 
-        if (bpotentialCriticalFound && ((fPrevCriticalCharge < fVATSCriticalChargeLimit.Float() && fCriticalCharge >= fVATSCriticalChargeLimit.Float()) || (uiCriticalCount != 0 && uiPrevCriticalCount == 0)))
+        if (bpotentialCriticalFound && ((fPrevCriticalCharge < fVATSCriticalChargeLimit.Float() && fcurrentCriticalCharge >= fVATSCriticalChargeLimit.Float()) || (uicurrCritCount != 0 && uiPrevCriticalCount == 0)))
         {
             Invoke("EnableCriticalButton", 0);
             if (VATSMenuPrivate_bPlayCriticalAvailable)
@@ -1112,12 +1112,12 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
                 UIUtils::PlayMenuSound("UIVATSCriticalAvailable");
             }
         }
-        else if (!bpotentialCriticalFound || (fPrevCriticalCharge >= fVATSCriticalChargeLimit.Float() && fCriticalCharge < fVATSCriticalChargeLimit.Float() && uiCriticalCount == 0))
+        else if (!bpotentialCriticalFound || (fPrevCriticalCharge >= fVATSCriticalChargeLimit.Float() && fcurrentCriticalCharge < fVATSCriticalChargeLimit.Float() && uicurrCritCount == 0))
         {
             Invoke("DisableCriticalButton", 0);
         }
-        fPrevCriticalCharge = fCriticalCharge;
-        uiPrevCriticalCount = uiCriticalCount;
+        fPrevCriticalCharge = fcurrentCriticalCharge;
+        uiPrevCriticalCount = uicurrCritCount;
         if (uivalidAttacks == 0 || uinumCommands == 1)
             Invoke("DisableAbortButton", 0);
         break;
@@ -1286,7 +1286,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         }
     }
 
-    NiCamera* pCamera = Main_WorldRootCamera();
+    NiCamera* pcamera = Main_WorldRootCamera();
     if (TargetBodyPartsA.QSize())
     {
         Scaleform::GFx::Value limbPosArray;
@@ -1298,7 +1298,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             NiPoint3 screenPos(-FLT_MAX, -FLT_MAX, -FLT_MAX);
             if (TargetBodyPartsA[i].GetPartObject())
             {
-                pCamera->WorldPtToScreenPt3(TargetBodyPartsA[i].GetPartObject()->GetWorldTranslate(), screenPos.x, screenPos.y, screenPos.z, 1e-05f);
+                pcamera->WorldPtToScreenPt3(TargetBodyPartsA[i].GetPartObject()->GetWorldTranslate(), screenPos.x, screenPos.y, screenPos.z, 1e-05f);
                 bool bOnScreen = screenPos.z > 0.0f;
                 limbPosObj.SetMember("x", Scaleform::GFx::Value((double)(bOnScreen ? screenPos.x : -1.0f)));
                 limbPosObj.SetMember("y", Scaleform::GFx::Value((double)(bOnScreen ? 1.0f - screenPos.y : -1.0f)));

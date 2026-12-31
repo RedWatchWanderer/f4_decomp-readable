@@ -94,9 +94,9 @@ public:
 NiPSysColorModifier* NiPSysColorModifier::NiPSysColorModifier_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141c6d910 context(0x3e);
-    NiPSysColorModifier* pkClone = new NiPSysColorModifier;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    NiPSysColorModifier* pkObject = new NiPSysColorModifier;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPSysColorModifier_CreateClone
 

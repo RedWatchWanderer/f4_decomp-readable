@@ -652,11 +652,11 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
     if (relative.translation.displacementTo(apVerts[i]).lengthSquared() >
         modifier.maximumDistanceSquared)
       continue;
-    NiPoint3 direction;
-    direction.x = BSRandom_Float(-1.0f, 1.0f);
-    direction.y = BSRandom_Float(-1.0f, 1.0f);
-    direction.z = BSRandom_Float(-1.0f, 1.0f);
-    particle.m_kVelocity = particle.m_kVelocity + direction * modifier.magnitude;
+    NiPoint3 kDeltaV;
+    kDeltaV.x = BSRandom_Float(-1.0f, 1.0f);
+    kDeltaV.y = BSRandom_Float(-1.0f, 1.0f);
+    kDeltaV.z = BSRandom_Float(-1.0f, 1.0f);
+    particle.m_kVelocity = particle.m_kVelocity + kDeltaV * modifier.magnitude;
   }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation

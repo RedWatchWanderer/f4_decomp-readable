@@ -176,9 +176,9 @@ bool NiControllerManager::RegisterStreamables(NiStream& kStream)
     if (!NiTimeController::RegisterStreamables(kStream))
         return false;
 
-    for (unsigned int i = 0; i < m_kSequenceArray.m_usSize; ++i)
+    for (unsigned int ui = 0; ui < m_kSequenceArray.m_usSize; ++ui)
     {
-        NiControllerSequence* pkSequence = m_kSequenceArray.m_pBase[i].m_pObject;
+        NiControllerSequence* pkSequence = m_kSequenceArray.m_pBase[ui].m_pObject;
         if (pkSequence)
             pkSequence->RegisterStreamables(kStream);
     }

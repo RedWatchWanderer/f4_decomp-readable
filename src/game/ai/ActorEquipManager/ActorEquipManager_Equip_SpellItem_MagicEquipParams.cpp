@@ -206,25 +206,25 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
                               MagicEquipParams &arParams) {
   bool ballowEquip = true;
   BGSEquipType *equipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-  const BGSEquipSlot *slot = equipType ? equipType->GetEquipSlot(0) : 0;
-  AIProcess *process = apEquipper->pCurrentProcess;
-  if (slot && !apEquipper->pRace->IgnoresLimbDamage()) {
+  const BGSEquipSlot *pequipSlot = equipType ? equipType->GetEquipSlot(0) : 0;
+  AIProcess *pproc = apEquipper->pCurrentProcess;
+  if (pequipSlot && !apEquipper->pRace->IgnoresLimbDamage()) {
     if (arParams.pEquipSlot)
-      slot = arParams.pEquipSlot;
+      pequipSlot = arParams.pEquipSlot;
     else
-      arParams.pEquipSlot = slot;
+      arParams.pEquipSlot = pequipSlot;
     bool bcrippled = false;
     CrippledSlotVisitor visitor = {&bcrippled, &apEquipper};
-    BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(slot, EmptySlotVisitor(), visitor);
+    BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(pequipSlot, EmptySlotVisitor(), visitor);
     if (bcrippled) {
       ballowEquip = false;
       if (apEquipper == TESObjectREFR_pPlayerRefr)
         SendHUDMessage_ShowHUDMessage(sCantEquipAttackCondition.uValue.str, 0, true, true);
     }
   }
-  if (ballowEquip && slot && process && !arParams.bForceEquip) {
+  if (ballowEquip && pequipSlot && pproc && !arParams.bForceEquip) {
     BSScrapArray<EquippedItem> itemsToUnequipA;
-    AIProcess_GetItemsInSlot(process, slot, itemsToUnequipA);
+    AIProcess_GetItemsInSlot(pproc, pequipSlot, itemsToUnequipA);
     CanUnequipVisitor canUnequip = {ballowEquip, apEquipper};
     itemsToUnequipA.ForEach(canUnequip);
     if (!ballowEquip && apEquipper == TESObjectREFR_pPlayerRefr)
@@ -232,7 +232,7 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
   }
   if (ballowEquip) {
     BGSEquipIndex equipIndex;
-    TESObjectREFR_GetEquipIndex(apEquipper, &equipIndex, slot);
+    TESObjectREFR_GetEquipIndex(apEquipper, &equipIndex, pequipSlot);
     if (!arParams.bQueueEquip && Actor_IsAttacking(apEquipper, equipIndex)) {
       switch (FormType(apEquipItem)) {
       case 25:
@@ -244,26 +244,26 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
       }
     }
     BSScrapArray<EquippedItem> restoreItemArray;
-    if (slot && process) {
+    if (pequipSlot && pproc) {
       BSScrapArray<EquippedItem> prevItemArray;
-      if (apEquipper == TESObjectREFR_pPlayerRefr && slot->TestFlag(2) && slot->ParentSlotA.size > 1)
-        AIProcess_GetItemsInSlot(apEquipper->pCurrentProcess, slot, prevItemArray);
-      pSlotCurrentlyBeingReplaced = slot;
-      UnequipSlot(apEquipper, slot, arParams.bQueueEquip, arParams.bForceEquip);
+      if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->TestFlag(2) && pequipSlot->ParentSlotA.size > 1)
+        AIProcess_GetItemsInSlot(apEquipper->pCurrentProcess, pequipSlot, prevItemArray);
+      pSlotCurrentlyBeingReplaced = pequipSlot;
+      UnequipSlot(apEquipper, pequipSlot, arParams.bQueueEquip, arParams.bForceEquip);
       if (!arParams.bQueueEquip) {
         {
           BGSObjectInstance instance(apEquipItem, 0);
-          AIProcess_SetEquippedItem(process, apEquipper, instance, slot);
+          AIProcess_SetEquippedItem(pproc, apEquipper, instance, pequipSlot);
         }
-        if (apEquipper == TESObjectREFR_pPlayerRefr && slot->TestFlag(2)) {
-          if (slot->ParentSlotA.size > 1) {
+        if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->TestFlag(2)) {
+          if (pequipSlot->ParentSlotA.size > 1) {
             pPlayer_2->ClearLastOneHandItems();
             for (EquippedItem &item : prevItemArray)
               pPlayer_2->AddLastOneHandItem(item);
           } else {
             for (unsigned int i = 0; i < pPlayer_2->LastOneHandItemArray.size; ++i) {
               const EquippedItem &item = PlayerCharacter_GetLastOneHandItem(pPlayer_2, i);
-              if (item.pEquipSlot != slot)
+              if (item.pEquipSlot != pequipSlot)
                 BSTArray_EquippedItem_BSScrapArrayAllocator_Add(&restoreItemArray, item);
             }
             pPlayer_2->ClearLastOneHandItems();
@@ -274,8 +274,8 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
     SelectEquippedSpell(apEquipper, apEquipItem, arParams.pEquipSlot);
     pSlotCurrentlyBeingReplaced = 0;
     if (!arParams.bQueueEquip) {
-      if (slot) {
-        if (slot->TestFlag(2))
+      if (pequipSlot) {
+        if (pequipSlot->TestFlag(2))
           Actor_HandleItemEquip(apEquipper, true);
         for (unsigned int i = 0; i < restoreItemArray.size; ++i)
           RestoreLastOneHandItem(apEquipper, restoreItemArray[i].Item,

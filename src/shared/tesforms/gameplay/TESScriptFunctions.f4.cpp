@@ -197,16 +197,16 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
   else
     return false;
 
-  int count = 0;
+  int ibtncount = 0;
   bool empty = true;
   const char *buttons[3] = {};
-  for (BSSimpleList<MESSAGEBOX_BUTTON *> *entry = &pmessage->ButtonList;
-       entry && entry->m_item && count < 3u; entry = entry->m_pkNext, ++count) {
-    if (entry->m_item->conditions.IsTrue(pPlayer_2, 0)) {
-      buttons[count] = entry->m_item->text.QString();
+  for (BSSimpleList<MESSAGEBOX_BUTTON *> *plist = &pmessage->ButtonList;
+       plist && plist->m_item && ibtncount < 3u; plist = plist->m_pkNext, ++ibtncount) {
+    if (plist->m_item->conditions.IsTrue(pPlayer_2, 0)) {
+      buttons[ibtncount] = plist->m_item->text.QString();
       empty = false;
     } else
-      buttons[count] = " ";
+      buttons[ibtncount] = " ";
   }
   if (empty)
     buttons[0] = "OK";
@@ -566,13 +566,13 @@ bool Script::AddItemFunction(const SCRIPT_PARAMETER* apParameters, const char* a
         apRefObject = pPlayer_2;
     }
     if (apRefObject && pform) {
-        uint16_t usLevel = apRefObject->GetCalcLevel();
+        uint16_t icalclevel = apRefObject->GetCalcLevel();
         BSScrapArray<CALCED_OBJECT> calcobjA(16);
         TESForm* pAddedFrom = nullptr;
         switch (pform->GetFormType()) {
         case LVLI_ID:
             pAddedFrom = pform;
-            static_cast<TESLevItem*>(pform)->LeveledList.CalculateCurrentFormList(usLevel, static_cast<uint16_t>(iCount), calcobjA, LEVELED_LIST_DEFAULT, true, nullptr, nullptr);
+            static_cast<TESLevItem*>(pform)->LeveledList.CalculateCurrentFormList(icalclevel, static_cast<uint16_t>(iCount), calcobjA, LEVELED_LIST_DEFAULT, true, nullptr, nullptr);
             break;
         case FLST_ID:
             if (iCount) {
@@ -875,9 +875,9 @@ bool Script::RemoveMeFunction(const SCRIPT_PARAMETER* apParameters, const char* 
                         apScript, apScriptLocals, &pContainer))
         return false;
     if (apRefObject && apContainer) {
-        Actor* actor = dynamic_cast<Actor*>(apContainer);
+        Actor* pactor = dynamic_cast<Actor*>(apContainer);
         unsigned int uiequippedStackIdx = 0;
-        if (actor && actor->WearingObject(apRefObject->data.pObjectReference, &uiequippedStackIdx))
+        if (pactor && pactor->WearingObject(apRefObject->data.pObjectReference, &uiequippedStackIdx))
             apContainer->SetEquipStateLocked(apRefObject->data.pObjectReference, false);
 
         TESObjectREFR::RemoveItemData data(apRefObject->data.pObjectReference, 1, kRemoveMe,
@@ -1674,9 +1674,9 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
         if (apRefObject->GetFormFlag11())
             AddPendingEnabledReference(apRefObject);
 
-        NiAVObject* p3D = apRefObject->Get3D();
-        if (p3D && p3D->GetFlag14()) {
-            NiAVObject* pFadeNode = p3D->AsFadeNode();
+        NiAVObject* pav = apRefObject->Get3D();
+        if (pav && pav->GetFlag14()) {
+            NiAVObject* pFadeNode = pav->AsFadeNode();
             if (pFadeNode && pFadeNode->cLODMult == 9)
                 pFadeNode->cLODMult = (unsigned char)TES::GetLODMult(apRefObject->data.pObjectReference);
         }
@@ -1963,9 +1963,9 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
             return true;
         }
         if (iFade > 0) {
-            NiAVObject *p3D = apRefObject->Get3D();
-            if (p3D && p3D->GetAppCulled()) {
-                BSFadeNode *pFadeNode = p3D->IsFadeNode();
+            NiAVObject *pav = apRefObject->Get3D();
+            if (pav && pav->GetAppCulled()) {
+                BSFadeNode *pFadeNode = pav->IsFadeNode();
                 if (pFadeNode)
                     pFadeNode->cFadeState = 9;
             }
@@ -2319,44 +2319,44 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 
     if (isubtitle > 0)
         bSubtitle = true;
-    Actor* voice = 0;
+    Actor* pactor = 0;
     if (apRefObject && apRefObject->cFormType == 0x41)
-        voice = static_cast<Actor*>(apRefObject);
+        pactor = static_cast<Actor*>(apRefObject);
 
     if (ptopic) {
-        if (voice && ptarget) {
-            voice->VirtualSlot097(false);
-            if (voice->currentProcess && !voice->VirtualSlot192(true) && ptarget->currentProcess) {
-                voice->currentProcess->ClearLipAnim(voice);
-                voice->currentProcess->ClearGreetingInfoData();
-                if (voice->GetCurrentProcessType() == 0) {
+        if (pactor && ptarget) {
+            pactor->VirtualSlot097(false);
+            if (pactor->currentProcess && !pactor->VirtualSlot192(true) && ptarget->currentProcess) {
+                pactor->currentProcess->ClearLipAnim(pactor);
+                pactor->currentProcess->ClearGreetingInfoData();
+                if (pactor->GetCurrentProcessType() == 0) {
                     if (!iDoNotForceTargetHeadTrack) {
                         ptarget->currentProcess->ClearScriptHeadTrackTarget(ptarget);
-                        ptarget->currentProcess->SetActionHeadTrackTarget(ptarget, voice);
-                        BSPointerHandle<Actor> htarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(voice);
+                        ptarget->currentProcess->SetActionHeadTrackTarget(ptarget, pactor);
+                        BSPointerHandle<Actor> htarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(pactor);
                         ptarget->hDialogueTarget = htarget;
                     }
-                    voice->currentProcess->ClearScriptHeadTrackTarget(voice);
-                    voice->currentProcess->SetActionHeadTrackTarget(voice, ptarget);
+                    pactor->currentProcess->ClearScriptHeadTrackTarget(pactor);
+                    pactor->currentProcess->SetActionHeadTrackTarget(pactor, ptarget);
                 }
-                if (!pPlayer_2->IsSleepingorResting() && voice->GetProcessLevel() == 0
-                    && !(voice->GetEssential(true) && (voice->uiBoolBits & 0x1e0000) == 0xe0000)) {
-                    voice->hDialogueTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
-                    voice->currentProcess->ProcessGreet(voice, ptopic, 0, bSubtitle, false, true, true);
+                if (!pPlayer_2->IsSleepingorResting() && pactor->GetProcessLevel() == 0
+                    && !(pactor->GetEssential(true) && (pactor->uiBoolBits & 0x1e0000) == 0xe0000)) {
+                    pactor->hDialogueTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
+                    pactor->currentProcess->ProcessGreet(pactor, ptopic, 0, bSubtitle, false, true, true);
                 } else {
-                    DialogueItem item;
-                    if (ptopic->InitDialogueItem(item, voice, ptarget, 0, 0, 0)) {
-                        item.FirstResponse();
-                        item.RunResult(TOPIC_INFO_RESULT_SCRIPT_BEGIN, false);
-                        item.RunResult(TOPIC_INFO_RESULT_SCRIPT_END, false);
+                    DialogueItem voice;
+                    if (ptopic->InitDialogueItem(voice, pactor, ptarget, 0, 0, 0)) {
+                        voice.FirstResponse();
+                        voice.RunResult(TOPIC_INFO_RESULT_SCRIPT_BEGIN, false);
+                        voice.RunResult(TOPIC_INFO_RESULT_SCRIPT_END, false);
                     }
                 }
             }
         } else if (apRefObject && apRefObject->VirtualSlot140()) {
             apRefObject->SetSayToTopic(ptopic);
-            DialogueItem* pItem = ptopic->CreateDialogueItem(apRefObject, 0, 0, 0, 0);
-            if (pItem)
-                apRefObject->SetSayToTopic(pItem, 0, 0);
+            DialogueItem* pVoice = ptopic->CreateDialogueItem(apRefObject, 0, 0, 0, 0);
+            if (pVoice)
+                apRefObject->SetSayToTopic(pVoice, 0, 0);
             BSSoundHandle aSoundHand;
             apRefObject->VoiceSoundFunction(aSoundHand, ptopic, ptarget, 0, 0);
         }
@@ -4026,23 +4026,23 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
     float& arReturnValue, unsigned int& arOffset)
 {
     char pstring[260]; // Parsed graph variable name.
-    bool result = true;
+    bool bresult = true;
     if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer,
                          apScript, apScriptLocals, pstring)) {
 
         if (apRefObject) {
             ConditionCheckParams kdata(apRefObject);
             BSFixedString param(pstring);
-            result = GetGraphVariableIntConditionFunction(kdata, &param, nullptr, arReturnValue);
+            bresult = GetGraphVariableIntConditionFunction(kdata, &param, nullptr, arReturnValue);
         }
-        if (Script_m_bSystemOutput && result) {
+        if (Script_m_bSystemOutput && bresult) {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableInt >> %0.2f", arReturnValue);
-            return result;
+            return bresult;
         } else if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableInt: Variable '%s' was not found for ref %s %08X",
                 pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
                 apRefObject ? apRefObject->iFormID : 0);
-        return result;
+        return bresult;
     }
     return false;
 }
@@ -4240,9 +4240,9 @@ bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TE
             BSAutoReadLock guard(&list->lock);
             data = BaseExtraList_GetExtraData(list->data, 0x31);
         }
-        MagicCaster* caster = dynamic_cast<MagicCaster*>(data);
-        if (caster) {
-            caster->InterruptCast(0);
+        MagicCaster* pcaster = dynamic_cast<MagicCaster*>(data);
+        if (pcaster) {
+            pcaster->InterruptCast(0);
         }
     }
     return true;
@@ -5008,24 +5008,24 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it, spref);
         if (spref)
         {
-            MapMarkerData* pData = spref->GetMapMarkerData();
-            if (pData && (!iOnlyIfNotHidden || !pData->GetHidden()))
+            MapMarkerData* pdata = spref->GetMapMarkerData();
+            if (pdata && (!iOnlyIfNotHidden || !pdata->GetHidden()))
             {
                 if (!iVisible)
                 {
-                    pData->SetVisible(false);
-                    pData->SetTravelLoc(false);
+                    pdata->SetVisible(false);
+                    pdata->SetTravelLoc(false);
                 }
                 else
                 {
-                    pData->SetVisible(true);
-                    if (!pData->GetTravelLoc())
+                    pdata->SetVisible(true);
+                    if (!pdata->GetTravelLoc())
                     {
-                        pData->SetTravelLoc(iCanTravel != 0);
+                        pdata->SetTravelLoc(iCanTravel != 0);
                     }
                 }
                 spref->AddChange(0x80000000);
-                TravelMarkerStateChange::NotifyOfChange(it, pData, 0, iVisible != 0);
+                TravelMarkerStateChange::NotifyOfChange(it, pdata, 0, iVisible != 0);
             }
         }
     }

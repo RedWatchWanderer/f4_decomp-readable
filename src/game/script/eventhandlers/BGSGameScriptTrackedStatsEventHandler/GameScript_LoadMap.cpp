@@ -178,25 +178,25 @@ bool LoadMap(StatsEventMap& aMapToLoad, const LoadKeyClosure& aLoadKeyFunctor,
              const BSStorage& aStorage, bool& arDataValid)
 {
     unsigned count = 0;
-    bool result = aStorage.Read(count) == 0;
+    bool retVal = aStorage.Read(count) == 0;
     BSTScatterTableBase_ReserveImpl_StatsEventList(&aMapToLoad.table, count);
     BSFixedString key;
-    for (unsigned i = 0; result && i < count; ++i) {
+    for (unsigned i = 0; retVal && i < count; ++i) {
         bool entryValid = true;
         bool validAfterLoad = entryValid;
-        result = aLoadKeyFunctor(key);
-        if (result) {
+        retVal = aLoadKeyFunctor(key);
+        if (retVal) {
             StatsEventList* list = new StatsEventList;
             StatsEventListPtr spnewValue(list);
-            result = list->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, validAfterLoad);
+            retVal = list->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, validAfterLoad);
             entryValid = validAfterLoad;
-            if (result && entryValid && list->Objects.size != 0)
+            if (retVal && entryValid && list->Objects.size != 0)
                 SetAt(aMapToLoad.table, key, spnewValue);
             // Release the local reference whether or not the table kept a copy.
             BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(list);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return result;
+    return retVal;
 }
 }

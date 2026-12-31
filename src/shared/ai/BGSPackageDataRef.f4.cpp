@@ -346,15 +346,15 @@ bool BGSPackageDataRef::IsRefAtLocation(AIWorldLocationContext& arContext, TESOb
     BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pPointer->GetRef(targContext)));
 
     // The reference counts as reached within the minimum radius, widened by the size of an actor reference.
-    float radius = fAIDistanceRadiusMinLocation.uValue.f;
+    float fradius = fAIDistanceRadiusMinLocation.uValue.f;
     if (spref)
     {
         // Q14: the actor is cast from the held pointer member; casting the holder through its conversion
         // operator folds the actor test into a branch and gives a shorter function.
         Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
         if (pActor)
-            radius += spref->GetRadius();
-        result = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, radius);
+            fradius += spref->GetRadius();
+        result = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, fradius);
     }
     return result;
 }

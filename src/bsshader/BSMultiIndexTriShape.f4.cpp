@@ -66,9 +66,9 @@ private:
 NiObject* BSMultiIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSMultiIndexTriShape* clone = new BSMultiIndexTriShape;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSMultiIndexTriShape* pkObject = new BSMultiIndexTriShape;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSMultiIndexTriShape_CreateClone
 

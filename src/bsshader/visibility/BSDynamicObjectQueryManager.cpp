@@ -1501,21 +1501,21 @@ void BSLight_AddFadeNode(void* item, uint64_t arg);
 int BSTObjectArena_ForEach_AddFadeNodeToLightTask(ChunkedQueue* queue)
 {
     uint8_t* chunk = queue->chunk;
-    ChunkedQueueEntry* cursor = queue->cursor;
-    uint32_t remaining = queue->remaining;
+    ChunkedQueueEntry* pobj = queue->cursor;
+    uint32_t uinumObj = queue->remaining;
     uint8_t* chunkEnd = chunk + 0x2000;
 
-    while (remaining != 0)
+    while (uinumObj != 0)
     {
-        --remaining;
-        BSLight_AddFadeNode(cursor->item, cursor->arg);
-        ++cursor;
-        if ((uint8_t*)cursor >= chunkEnd)
+        --uinumObj;
+        BSLight_AddFadeNode(pobj->item, pobj->arg);
+        ++pobj;
+        if ((uint8_t*)pobj >= chunkEnd)
         {
             chunk = *(uint8_t**)(chunk + 0x2000);
             if (chunk != 0)
             {
-                cursor = (ChunkedQueueEntry*)chunk;
+                pobj = (ChunkedQueueEntry*)chunk;
                 chunkEnd = chunk + 0x2000;
             }
         }
@@ -2743,7 +2743,7 @@ void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, PageNode* page);
 void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool abFreeMemory)
 {
     PageNode* page = current;
-    PageNode* next = page->next;
+    PageNode* pnext = page->next;
 
     if (page == first)
     {
@@ -2754,18 +2754,18 @@ void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool abFreeM
     }
     else
     {
-        readPage = next;
+        readPage = pnext;
     }
 
     if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(this, page);
-        current = next;
+        current = pnext;
     }
     else
     {
         page->next = recycled;
-        PageNode* removed = next;
+        PageNode* removed = pnext;
         std::swap(current, removed);
         recycled = removed;
     }
@@ -2797,7 +2797,7 @@ void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, Page* page);
 void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool abFreeMemory)
 {
     Page* page = head;
-    Page* next = page->next;
+    Page* pnext = page->next;
     if (page == tail)
     {
         self = this;
@@ -2807,18 +2807,18 @@ void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool abFreeM
     }
     else
     {
-        cursor = next;
+        cursor = pnext;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(this, page);
-        head = next;
+        head = pnext;
     }
     else
     {
         page->next = freeList;
         freeList = head;
-        head = next;
+        head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask

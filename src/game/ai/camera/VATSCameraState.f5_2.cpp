@@ -414,8 +414,8 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
 
     NiPointer<NiNode> spcameraRoot;
     if (camera->GetCameraRoot(spcameraRoot)) {
-        BGSCameraShot* pcameraShot = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
-        NiAVObject* pcamLocationObj = pcameraShot ? pcameraShot->GetLocationNode() : 0;
+        BGSCameraShot* pcamera = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
+        NiAVObject* pcamLocationObj = pcamera ? pcamera->GetLocationNode() : 0;
         NiPoint3A casterOrigin = translation;
         unsigned int uiCollisionGroup = pPlayer_2->GetCollisionFilter().QSystemGroup();
 
@@ -423,10 +423,10 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
             casterOrigin = pcamLocationObj->m_kWorld.m_Translate;
             TESObjectREFR* pcamRef = TESObjectREFR::FindReferenceFor3D(pcamLocationObj);
             if (pcamRef) {
-                Actor* pcamActor = pcamRef->cFormType == 0x41 ? static_cast<Actor*>(pcamRef) : 0;
-                if (pcamActor && pcamActor->IsImmobile()) {
+                Actor* ptargetActor = pcamRef->cFormType == 0x41 ? static_cast<Actor*>(pcamRef) : 0;
+                if (ptargetActor && ptargetActor->IsImmobile()) {
                     NiMatrix3 actorRot;
-                    pcamActor->GetOrientation(actorRot);
+                    ptargetActor->GetOrientation(actorRot);
                     NiPoint3A actorUp(actorRot.entry[2].Packed());
                     NiPoint3A camRefToLoc = pcamLocationObj->m_kWorld.m_Translate - pcamRef->GetPosition();
                     const float fHeight = fCameraCasterMinTargetHeight_G.uValue.f - camRefToLoc.Dot(actorUp);
@@ -437,8 +437,8 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
                     if (fMinHeight > casterOrigin.z)
                         casterOrigin.z = fMinHeight;
                 }
-                if (pcamActor)
-                    uiCollisionGroup = pcamActor->GetCollisionFilter().QSystemGroup();
+                if (ptargetActor)
+                    uiCollisionGroup = ptargetActor->GetCollisionFilter().QSystemGroup();
             }
         }
 
@@ -471,8 +471,8 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
         casterVec.Unitize();
         adjustedPos = casterEnd + casterVec * CollisionAdjustment.Value;
 
-        if (pcameraShot && pcameraShot->GetTargetNode())
-            pcamLocationObj = pcameraShot->GetTargetNode();
+        if (pcamera && pcamera->GetTargetNode())
+            pcamLocationObj = pcamera->GetTargetNode();
 
         if (pcamLocationObj) {
             NiPoint3A prevCamTargetVec = pcamLocationObj->m_kWorld.m_Translate - translation;

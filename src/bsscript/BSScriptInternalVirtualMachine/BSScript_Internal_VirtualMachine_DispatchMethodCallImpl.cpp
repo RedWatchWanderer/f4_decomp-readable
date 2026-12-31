@@ -262,7 +262,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                                             const Arguments &aArguments,
                                             const BSTSmartPointer<IStackCallbackFunctor> &aspCallback,
                                             bool aUnbindSelfAfterCall) {
-    bool bSuccess = false;
+    bool retVal = false;
     if (aspCallback.ptr)
         aspCallback.ptr->OnStart();
     if (aspSelf.ptr) {
@@ -277,7 +277,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                     (*pcallback)(Variable(Variable::QNoneValue()));
                 if (aUnbindSelfAfterCall)
                     UnbindObject(aspSelf);
-                bSuccess = true;
+                retVal = true;
             } else {
                 MemoryContext context(0x12);
                 BSScrapArray<Variable> functionArguments;
@@ -294,10 +294,10 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                     }
                     Stack *&pstack = spstack.ptr;
                     if (pstack && QueueFunctionCall(pstack, sprawFuncQuery)) {
-                        bSuccess = true;
+                        retVal = true;
                     } else {
                         ErrorClosure closure = {aFuncName, spobjType};
-                        bSuccess = false;
+                        retVal = false;
                         ErrorLogger &logger = rkErrorLogger;
                         logger.PostCachedError(CachedErrorMessageImpl<ErrorClosure>(closure), ErrorLogger::ERR_ERROR);
                         CleanUpStack(pstack);
@@ -306,13 +306,13 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
             }
         }
     }
-    if (!bSuccess) {
+    if (!retVal) {
         if (aspCallback.ptr)
             aspCallback.ptr->OnFailure();
         if (aUnbindSelfAfterCall)
             UnbindObject(aspSelf);
     }
-    return bSuccess;
+    return retVal;
 }
 
 }  // namespace Internal

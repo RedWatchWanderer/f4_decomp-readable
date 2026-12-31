@@ -66,14 +66,14 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
     VatsEffectControl_Disable(true);
     Inventory3DManager_End3D(&m_3DManager);
 
-    void* pRenderer = Interface3D_Renderer_GetByName(strWorkbenchItem3D);
-    if (pRenderer)
+    void* p3DRenderer = Interface3D_Renderer_GetByName(strWorkbenchItem3D);
+    if (p3DRenderer)
     {
         InitHelper init;
         if (!(init.flags & 1)) { init.run(); }
         m_str = BSFixedString_QEmptyString_empty;
-        Interface3D_Renderer_Disable(pRenderer);
-        Interface3D_Renderer_Release(pRenderer);
+        Interface3D_Renderer_Disable(p3DRenderer);
+        Interface3D_Renderer_Release(p3DRenderer);
     }
 
     if (BSSoundHandle_IsValid(&hCraftingSoundLoop))

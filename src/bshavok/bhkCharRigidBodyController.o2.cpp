@@ -243,40 +243,40 @@ public:
 // src: PC_PDB_2019 0x141dc9c30
 unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBody* apCharacterRB, hknpCharacterRigidBody::ContactPointInfo& arContactInOut)
 {
-    bool bAccept = true;
-    hknpBSWorld* pWorld = GetbhkWorld()->m_pWorld;
+    bool bkeepContact = true;
+    hknpBSWorld* pworld = GetbhkWorld()->m_pWorld;
     const int iBodyIndex = arContactInOut.m_otherBodyId.m_serialAndIndex;
-    pWorld->m_threadSafetyCheck.acquireReadAccess();
-    const hknpBody& rOtherBody = pWorld->m_bodies[iBodyIndex];
-    pWorld->m_threadSafetyCheck.releaseReadAccess();
+    pworld->m_threadSafetyCheck.acquireReadAccess();
+    const hknpBody& rOtherBody = pworld->m_bodies[iBodyIndex];
+    pworld->m_threadSafetyCheck.releaseReadAccess();
 
     hknpBSCharacterRigidBody* pCharRB = static_cast<hknpBSCharacterRigidBody*>(apCharacterRB);
-    const bool bOtherIsCharacter = (rOtherBody.m_collisionFilterInfo & 0x7f) == 30;
+    const bool otherBodyIsCharController = (rOtherBody.m_collisionFilterInfo & 0x7f) == 30;
     const bool bSkipContactFilter = (uiFlags >> 17) & 1;
     if (!bSkipContactFilter && GetbhkWorld()->IsCharacterRegisteredForNextUpdate(*this))
     {
         const bool bIgnoreCharacters = (uiFlags >> 27) & 1;
         if (bIgnoreCharacters)
         {
-            if (bOtherIsCharacter || (rOtherBody.m_collisionFilterInfo & 0x7f) == 33)
-                bAccept = false;
+            if (otherBodyIsCharController || (rOtherBody.m_collisionFilterInfo & 0x7f) == 33)
+                bkeepContact = false;
         }
-        else if (bOtherIsCharacter)
+        else if (otherBodyIsCharController)
         {
-            bhkCharacterController* pOther = GetCharController(pWorld, rOtherBody.m_id);
-            if (pOther)
+            bhkCharacterController* potherCon = GetCharController(pworld, rOtherBody.m_id);
+            if (potherCon)
             {
-                const bool bOtherIgnoresCharacters = (pOther->uiFlags >> 27) & 1;
+                const bool bOtherIgnoresCharacters = (potherCon->uiFlags >> 27) & 1;
                 if (bOtherIgnoresCharacters)
-                    bAccept = false;
+                    bkeepContact = false;
             }
         }
 
-        if (bAccept)
+        if (bkeepContact)
         {
             if (!(rOtherBody.m_flags & 5))
             {
-                bAccept = false;
+                bkeepContact = false;
                 if (arContactInOut.m_otherBodyId.m_serialAndIndex != 0x7fffffff)
                     pCharRB->m_dynamicContacts.pushBack(arContactInOut);
             }
@@ -294,13 +294,13 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
                 {
                     pCharRB->m_stepContacts.pushBack(arContactInOut);
                     pStepListener->OnStepContact(proxyContact);
-                    bAccept = false;
+                    bkeepContact = false;
                 }
             }
         }
     }
 
-    if (bAccept)
+    if (bkeepContact)
     {
         const unsigned int uiShapeKey = arContactInOut.m_characterShapeKey;
         if (uiShapeKey != 0xffffffff && apCharacterRB && apCharacterRB->m_world)
@@ -308,10 +308,10 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
             const unsigned int uiCharacterMaterial = bhkCharacterController_uiBumperMaterialIDS;
             if (bhkUtilFunctions::GetMaterialForShape(GetShape(), uiShapeKey) == uiCharacterMaterial
                 && (rOtherBody.m_collisionFilterInfo & 0x7f) != 30)
-                bAccept = false;
+                bkeepContact = false;
         }
     }
-    return bAccept;
+    return bkeepContact;
 }
 }   // namespace ns_bhkCharRigidBodyController_filterContactPoint
 #pragma pop_macro("HK_MASKTOCMP_F")

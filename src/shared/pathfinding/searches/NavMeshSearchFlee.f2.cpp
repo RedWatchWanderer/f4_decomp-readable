@@ -79,8 +79,8 @@ void NavMeshSearchFlee::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNa
     kCenter += apNavMesh->Vertices[kTriangle.Vertices[2]].Location;
     kCenter *= 0.333333f;
     apNode->NodeData.Location = kCenter;
-    const NiPoint3 kDelta = kCenter - AvoidNodeCenter;
-    const float fDistance = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z);
+    const NiPoint3 avoidVector = kCenter - AvoidNodeCenter;
+    const float fDistance = sqrtf(avoidVector.x * avoidVector.x + avoidVector.y * avoidVector.y + avoidVector.z * avoidVector.z);
     apNode->fHeuristic = Clamp(fDistanceUpperBound - fDistance, 0.0f, fDistanceUpperBound);
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

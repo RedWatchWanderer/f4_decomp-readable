@@ -205,29 +205,29 @@ void NiControllerSequence::CopyMembers(NiControllerSequence* pkDest, NiCloningPr
     pkDest->m_pkInterpArray = new InterpArrayItem[m_uiArraySize];
     pkDest->m_pkIDTagArray = new IDTag[m_uiArraySize];
 
-    for (unsigned int index = 0; index < m_uiArraySize; index++)
+    for (unsigned int ui = 0; ui < m_uiArraySize; ui++)
     {
-        if (m_pkInterpArray[index].m_spInterpolator)
+        if (m_pkInterpArray[ui].m_spInterpolator)
         {
             if (!m_pkOwner)
             {
-                pkDest->m_pkInterpArray[index].m_spInterpolator =
-                    static_cast<NiInterpolator*>(m_pkInterpArray[index].m_spInterpolator->CreateClone(kCloning));
-                if (m_pkInterpArray[index].m_spInterpCtlr)
+                pkDest->m_pkInterpArray[ui].m_spInterpolator =
+                    static_cast<NiInterpolator*>(m_pkInterpArray[ui].m_spInterpolator->CreateClone(kCloning));
+                if (m_pkInterpArray[ui].m_spInterpCtlr)
                 {
-                    pkDest->m_pkInterpArray[index].m_spInterpCtlr =
-                        static_cast<NiInterpController*>(m_pkInterpArray[index].m_spInterpCtlr->CreateClone(kCloning));
+                    pkDest->m_pkInterpArray[ui].m_spInterpCtlr =
+                        static_cast<NiInterpController*>(m_pkInterpArray[ui].m_spInterpCtlr->CreateClone(kCloning));
                 }
             }
             else
             {
-                pkDest->m_pkInterpArray[index].m_spInterpolator =
-                    static_cast<NiInterpolator*>(m_pkInterpArray[index].m_spInterpolator->CreateSharedClone(kCloning));
-                pkDest->m_pkInterpArray[index].m_ucBlendIdx = m_pkInterpArray[index].m_ucBlendIdx;
+                pkDest->m_pkInterpArray[ui].m_spInterpolator =
+                    static_cast<NiInterpolator*>(m_pkInterpArray[ui].m_spInterpolator->CreateSharedClone(kCloning));
+                pkDest->m_pkInterpArray[ui].m_ucBlendIdx = m_pkInterpArray[ui].m_ucBlendIdx;
             }
         }
-        pkDest->m_pkInterpArray[index].m_ucPriority = m_pkInterpArray[index].m_ucPriority;
-        pkDest->m_pkIDTagArray[index] = m_pkIDTagArray[index];
+        pkDest->m_pkInterpArray[ui].m_ucPriority = m_pkInterpArray[ui].m_ucPriority;
+        pkDest->m_pkIDTagArray[ui] = m_pkIDTagArray[ui];
     }
 
     pkDest->m_fSeqWeight = m_fSeqWeight;

@@ -35,8 +35,8 @@ bool BSFaceGenAnimationData::Update(float afTime, bool abProceduralBlinking)
     if (afTime > 0) {
         FaceEmotionalIdles::UpdateInstance(CurrentEmotionalStateData, EmotionalIdleHandle, afTime);
         if (!bDead) {
-            bool bChanged = UpdateMorphsFromLip(afTime);
-            if (bChanged) {
+            bool bchangedSpeech = UpdateMorphsFromLip(afTime);
+            if (bchangedSpeech) {
                 for (unsigned int i = 0; i < 54; ++i) {
                     float fEmotional = CurrentEmotionalStateData[i], fSpeech = CurrentSpeechMorphData[i];
                     float fMorph = fSpeech > fEmotional ? fSpeech : fEmotional;
@@ -45,18 +45,18 @@ bool BSFaceGenAnimationData::Update(float afTime, bool abProceduralBlinking)
             } else {
                 for (unsigned int i = 0; i < 54; ++i) {
                     if (CurrentMorphData[i] != CurrentEmotionalStateData[i]) {
-                        bChanged = true;
+                        bchangedSpeech = true;
                         i = 54;
                     }
                 }
-                if (bChanged)
+                if (bchangedSpeech)
                     memcpy_s(CurrentMorphData, sizeof(CurrentMorphData), CurrentEmotionalStateData, sizeof(CurrentEmotionalStateData));
             }
             fLeft += CurrentEmotionalStateData[uFGBlinkLeftEyeMorphIndex_uValue_str];
             CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str] = fFGBlinkClosedValue_uValue_str < fLeft ? fFGBlinkClosedValue_uValue_str : fLeft;
             fRight += CurrentEmotionalStateData[uFGBlinkRightEyeMorphIndex_uValue_str];
             CurrentMorphData[uFGBlinkRightEyeMorphIndex_uValue_str] = fFGBlinkClosedValue_uValue_str < fRight ? fFGBlinkClosedValue_uValue_str : fRight;
-            bChangedLastUpdate = bChangedLastUpdate || bChanged || eBlinkState != 0;
+            bChangedLastUpdate = bChangedLastUpdate || bchangedSpeech || eBlinkState != 0;
         }
         ReleaseLipHandleIfFinished();
     }

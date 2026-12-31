@@ -149,12 +149,12 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
     BSAutoLock<BSSpinLock> lock(StartCombatSpinLock);
     if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12))
         PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
-    bool success = true;
-    CombatGroup *group = apAlly ? Methods(apAlly)->GetCombatGroup(apAlly) : 0;
+    bool bresult = true;
+    CombatGroup *pallyGroup = apAlly ? Methods(apAlly)->GetCombatGroup(apAlly) : 0;
     if (!actor->pCombatController) {
         TESFaction *faction = Actor_GetCrimeTrackingFaction(actor);
-        if (group)
-            AIProcess_SetIsAggressor(actor->pCurrentProcess, CombatGroup_GetCombatGroupIsAggressor(group));
+        if (pallyGroup)
+            AIProcess_SetIsAggressor(actor->pCurrentProcess, CombatGroup_GetCombatGroupIsAggressor(pallyGroup));
         else if (apTarget && !GetFlag(apTarget->uiFlags, 15)) {
             if ((apTarget == pPlayer_2 && !Actor_IsAngryWithPlayer(actor) && !Actor_IsPlayerResistingArrest(actor) &&
                  (!faction || !TESFaction_GetPCAnEnemy(faction)) && Actor_GetShouldAttackActor(actor, pPlayer_2, -1)) ||
@@ -177,16 +177,16 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
             AIProcess_StartCombatFleePackage(actor->pCurrentProcess, actor, apTarget);
         else {
             Actor_EndInterruptPackage(actor, false);
-            TESPackage *active = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
-            int type = active ? active->type : -1;
+            TESPackage *prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
+            int type = prunonce ? prunonce->type : -1;
             if (!Actor_IsIgnoringCombat(actor) || (type != 26 && type != 39))
                 AIProcess_ClearRunOncePackage(actor->pCurrentProcess, *actor);
             if (!Actor_IsIgnoringCombat(actor) && type != 39)
                 AIProcess_ClearFurniture(actor->pCurrentProcess, *actor, SIT_SLEEP_STATE(9));
-            if (group)
-                success = CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, group);
+            if (pallyGroup)
+                bresult = CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, pallyGroup);
             else if (apTarget)
-                success = CombatManager_AddCombatant(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, apTarget);
+                bresult = CombatManager_AddCombatant(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, apTarget);
             if (Methods(actor)->IsInCombat(actor) && !Actor_IsIgnoringCombat(actor)) {
                 BGSScene *scene = Methods(actor)->GetCurrentScene(actor);
                 if (scene) {
@@ -202,9 +202,9 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
         }
     } else if (apTarget && IsNewTarget(apTarget, actor->pCombatController->hTarget)) {
         CombatController_AddTarget(actor->pCombatController, apTarget);
-    } else if (group)
-        CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, group);
-    if (success)
+    } else if (pallyGroup)
+        CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, pallyGroup);
+    if (bresult)
         Actor_DropDogItems(actor);
-    return success;
+    return bresult;
 }

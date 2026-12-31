@@ -286,13 +286,13 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
         if (pActor && pActor->pCurrentProcess)
             eProcessLevel = Actor_GetProcessLevel(pActor);
 
-        const float fRadius = aspRequest->fRadius;
+        const float fflightRadius = aspRequest->fRadius;
         PathingRequestFly* pRequest = aspRequest.pPointer;
         pRequest->Goal.fNormalizedSpeedAtGoal = 1.0f;
         const NiPoint3& rGoalPos = pRequest->Goal.Location.Location;
         const float fGoalZ = rGoalPos.z;
         NiPoint3 destPos = rGoalPos;
-        const bool bValid = ValidateFlightPathLocation(*pRequest, destPos, fRadius);
+        const bool bValid = ValidateFlightPathLocation(*pRequest, destPos, fflightRadius);
         aspRequest->Goal.SetLocation(BSPathingLocation(destPos, aspRequest->Start.Location.GetCell()));
 
         if (eProcessLevel == PROCESS_TYPE_HIGH || eProcessLevel == PROCESS_TYPE_MIDDLE_HIGH) {
@@ -304,7 +304,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
                 movementAngle = spref->Angle;
 
             BSScrapArray<NiPoint3> positionsA(32);
-            PathBuilderFlight_GetFlightPositions(aspRequest, positionsA, fRadius, movementAngle, true, true);
+            PathBuilderFlight_GetFlightPositions(aspRequest, positionsA, fflightRadius, movementAngle, true, true);
 
             aspSolution->CurrentPathingNodes.Reserve(positionsA.size + 3);
             aspSolution->AddNode(aspRequest->Start.Location, NiPoint3_ZERO);
@@ -322,7 +322,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
                 } else if (fDelta < 0.0f) {
                     if (!bValid) {
                         NiPoint3 minPos(destPos.x, destPos.y, -FLT_MAX);
-                        ValidateFlightPathLocation(*aspRequest, minPos, fRadius);
+                        ValidateFlightPathLocation(*aspRequest, minPos, fflightRadius);
                         float fMin = minPos.z - destPos.z;
                         if (fMin <= -aspRequest->Goal.fGoalRadius)
                             fMin = -aspRequest->Goal.fGoalRadius;
@@ -341,7 +341,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
                 aspSolution->AddNode(aspRequest->Goal.Location, NiPoint3_ZERO);
             }
 
-            PadSolution(aspRequest, aspSolution, fRadius);
+            PadSolution(aspRequest, aspSolution, fflightRadius);
             CalculateTangents(aspSolution);
         }
 
@@ -647,7 +647,7 @@ void CalculateTangents(const BSTSmartPointer<BSPathingSolution>& aspSolution);
 // src: PC_PDB_2019 0x14079ee80
 bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspSolution)
 {
-    bool bResult = false;
+    bool bsuccess = false;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aspRequest->hActor, spref);
     if (spref) {
@@ -676,17 +676,17 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
                 movementAngle = spref->data.Angle;
         }
 
-        const float fRadius = aspRequest->fRadius;
+        const float fflightRadius = aspRequest->fRadius;
         aspRequest->Goal.fNormalizedSpeedAtGoal = 0.0f;
 
         BSScrapArray<ActionInfo> actionInfoA(8);
         PathBuilderFlight_CollectActionInfo(DO_ACTION_FLY_STOP, spref, actionInfoA, sptarget);
 
         ScopedLocation destination(aspRequest->Goal.Location);
-        if (aspRequest->SearchRadius == 0.0f || PathBuilderFlight_FindNavMeshLandingLocation(aspRequest, spref, fRadius, destination)) {
+        if (aspRequest->SearchRadius == 0.0f || PathBuilderFlight_FindNavMeshLandingLocation(aspRequest, spref, fflightRadius, destination)) {
             aspRequest->GroundLocation = destination.Location;
 
-            for (unsigned int i = 0; !bResult && i < actionInfoA.size; ++i) {
+            for (unsigned int i = 0; !bsuccess && i < actionInfoA.size; ++i) {
                 NiPoint3 offset = actionInfoA[i].Translation;
                 if ((aspRequest->Goal.Location.uiClientData & 0xc) == 4) {
                     NiMatrix3 rot;
@@ -712,12 +712,12 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
                     }
                     float fScale;
                     if (direction.z != 0.0f)
-                        fScale = fRadius * 2.0f / fabsf(direction.z);
+                        fScale = fflightRadius * 2.0f / fabsf(direction.z);
                     else
-                        fScale = fRadius;
+                        fScale = fflightRadius;
                     direction *= fScale;
                     const NiPoint3 &ground = aspRequest->GroundLocation;
-                    if (!PathBuilderFlight_ValidateVector(*aspRequest, offsetLandingLocation, ground - direction, fRadius))
+                    if (!PathBuilderFlight_ValidateVector(*aspRequest, offsetLandingLocation, ground - direction, fflightRadius))
                         continue;
                 }
 
@@ -737,7 +737,7 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
                             request->IncRef();
                         // Retain the converted pointer across the call for the matching release.
                         PathingRequestFly *held = request.pPointer;
-                        PathBuilderFlight_GetFlightPositions(request, positionsA, fRadius, movementAngle, true, true);
+                        PathBuilderFlight_GetFlightPositions(request, positionsA, fflightRadius, movementAngle, true, true);
                         if (held && held->DecRef() == 0)
                             request->DeleteThis(1);
                     }
@@ -765,7 +765,7 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
                     if (request.pPointer)
                         request->IncRef();
                     PathingRequestFly *held = request.pPointer;
-                    PadSolution(request, aspSolution, fRadius);
+                    PadSolution(request, aspSolution, fflightRadius);
                     if (held && held->DecRef() == 0)
                         request->DeleteThis(1);
                 }
@@ -777,11 +777,11 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
                 aspSolution->AddVirtualNode(aspRequest->Start.Location);
                 aspSolution->AddVirtualNode(aspRequest->Goal.Location);
                 CalculateTangents(aspSolution);
-                bResult = true;
+                bsuccess = true;
             }
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }
 }   // namespace ns_PathBuilderFlight_BuildFlightLandPath

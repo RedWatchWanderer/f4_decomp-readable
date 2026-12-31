@@ -323,7 +323,7 @@ struct BSBNetAccountManager {
 // src: PC_PDB_2019 0x1425b3760
 // Drops the current user and requests a quick account creation, registering its completion callback.
 uint64_t BSBNetAccountManager::CreateQuickAccountAsync(const BSBNetAccountInfo& arAccountInfo, LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     upUser.reset();
     if (pParent && pParent->bInitialized && arAccountInfo.ValidForQuickCreate()) {
         bool bCoppaCompliant = arAccountInfo.bCoppaCompliant;
@@ -335,10 +335,10 @@ uint64_t BSBNetAccountManager::CreateQuickAccountAsync(const BSBNetAccountInfo& 
             bNewsOptIn,
             bCoppaCompliant);
 
-        const char* pUsername = arAccountInfo.sUsername.pString;
-        if (pUsername && *pUsername) {
+        const char* pusername = arAccountInfo.sUsername.pString;
+        if (pusername && *pusername) {
             accountInfo.sUsername.Clear();
-            bnet_impl_detail_FixedString_Append_char_64(&accountInfo.sUsername, pUsername);
+            bnet_impl_detail_FixedString_Append_char_64(&accountInfo.sUsername, pusername);
         }
 
         BSTArray<int, BSTArrayHeapAllocator> acceptedDocuments;
@@ -350,14 +350,14 @@ uint64_t BSBNetAccountManager::CreateQuickAccountAsync(const BSBNetAccountInfo& 
         AsyncOp asyncProxy = bnet_Account_QuickCreate(
             accountInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSBNetAccountManager_OnQuickCreate));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_QuickCreate);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_QuickCreate);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -576,7 +576,7 @@ struct BSBNetAccountManager {
 // src: PC_PDB_2019 0x1425b5bc0
 // Requests the legal documents the user has not accepted yet and registers its completion callback.
 uint64_t BSBNetAccountManager::GetUnacceptedLegalDocumentsListAsync(LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (IsLoggedIn(false)) {
         AsyncOp asyncProxy = bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat(
             upUser.get(),
@@ -585,14 +585,14 @@ uint64_t BSBNetAccountManager::GetUnacceptedLegalDocumentsListAsync(LocalFn aCal
             bnet_CountryStringToEnum(pParent->sLanguage.c_str()),
             true,
             CallbackBind(this, (void(*)())BSPlatform_BSBNetAccountManager_OnListLegalDocuments));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Legal_ListUnacceptedLegalDocuments);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Legal_ListUnacceptedLegalDocuments);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -741,10 +741,10 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSLegalDocument, BSTArrayHeapAllocator> documentList;
@@ -982,10 +982,10 @@ void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSEntitlement, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSEntitlement, BSTArrayHeapAllocator> entitlementsList;
@@ -12867,7 +12867,7 @@ typedef BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> BSEntitlement
 template <>
 bool BSEntitlementArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		BSPlatform::BSEntitlement* pItems = static_cast<BSPlatform::BSEntitlement*>(data);
 		if (pItems) {
@@ -12878,14 +12878,14 @@ bool BSEntitlementArray::SetSize(uint32_t aiNewSize)
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSEntitlement));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSEntitlement));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSEntitlement));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSEntitlement));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -12893,10 +12893,10 @@ bool BSEntitlementArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_SetSize
 

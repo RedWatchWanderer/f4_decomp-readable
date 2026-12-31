@@ -199,9 +199,9 @@ DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
       useLip = false;
     bSoundLip = useLip;
     bUseEmotion = apResponse->Data.bUseEmotion;
-    BGSCameraPath *path = apResponse->GetCameraPath();
-    if (path) {
-      BSSimpleList<BGSCameraShot *> &shots = path->ShotList;
+    BGSCameraPath *pcameraPath = apResponse->GetCameraPath();
+    if (pcameraPath) {
+      BSSimpleList<BGSCameraShot *> &shots = pcameraPath->ShotList;
       if ((shots.m_pkNext || shots.m_item) && apQuest) {
         NiPointer<TESObjectREFR> splocationRef =
             apQuest->GetAliasedRef(apResponse->GetCameraLocationAlias()).get();

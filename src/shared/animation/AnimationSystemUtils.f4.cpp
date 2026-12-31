@@ -600,8 +600,8 @@ namespace AnimationSystemUtils {
         SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
         BSFixedString contourName;
         if (GetContourInformation(arHolder, identifier, contourName)) {
-            const AnimationSpeedInformation* info = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(identifier);
-            return info && info->GetContourForStateMachine(contourName, aspContour);
+            const AnimationSpeedInformation* pspeedInfo = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(identifier);
+            return pspeedInfo && pspeedInfo->GetContourForStateMachine(contourName, aspContour);
         }
         return false;
     }
@@ -792,16 +792,16 @@ bool GetPotentialFirstPersonProject(const char *apRaceFormProject,
 // src: PC_PDB_2019 0x1408023d0
 bool AnimationSystemUtils::GetPotentialFirstPersonProject(
     const char *apRaceFormProject, BSFixedString &arFirstPersonProject) {
-  const char *suffix = strPlayerCharacterBehavior1stPGraphName_uValue_str;
+  const char *pfirstGraphStr = strPlayerCharacterBehavior1stPGraphName_uValue_str;
   BSStaticStringT<260> filepath;
   BSStaticStringT<260> thirdPersonFilename;
   BSStaticStringT<260> temp;
   BSStaticStringT<260> graphName;
   bool result = false;
-  if (strlen(apRaceFormProject) && suffix && strlen(suffix) &&
+  if (strlen(apRaceFormProject) && pfirstGraphStr && strlen(pfirstGraphStr) &&
       FilePathUtilities_SplitPath(apRaceFormProject, filepath, thirdPersonFilename)) {
     if (FilePathUtilities_SplitPath(filepath.c_str(), temp, filepath)) {
-      BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&graphName, "%s_%s", filepath.c_str(), suffix);
+      BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&graphName, "%s_%s", filepath.c_str(), pfirstGraphStr);
       if (FilePathUtilities_Join(temp.c_str(), filepath.c_str(), filepath) &&
           FilePathUtilities_Join(filepath.c_str(), strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str, filepath) &&
           FilePathUtilities_Join(filepath.c_str(), graphName.c_str(), filepath) &&
@@ -1793,12 +1793,12 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSF
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSFixedString*>(GetData()) + iindex) BSFixedString(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Add
 

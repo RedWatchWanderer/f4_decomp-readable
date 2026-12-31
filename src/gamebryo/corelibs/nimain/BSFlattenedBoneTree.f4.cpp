@@ -112,9 +112,9 @@ private:
 NiObject* BSFlattenedBoneTree::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSFlattenedBoneTree* clone = new BSFlattenedBoneTree;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSFlattenedBoneTree* pkObject = new BSFlattenedBoneTree;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSFlattenedBoneTree_CreateClone
 
@@ -800,11 +800,11 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
     pTree->iNumBones = static_cast<int>(uiNumBones);
     FlattenedBone* pBoneMem = static_cast<FlattenedBone*>(MemoryManager::Instance().Allocate(sizeof(FlattenedBone) * uiNumBones, 16, true));
     FlattenedBone* pCur = pBoneMem;
-    unsigned int uiRem = uiNumBones;
+    unsigned int uicount = uiNumBones;
     do {
         pCur = new (pCur) FlattenedBone();
         ++pCur;
-    } while (--uiRem);
+    } while (--uicount);
     pTree->pBones = pBoneMem;
 
     {

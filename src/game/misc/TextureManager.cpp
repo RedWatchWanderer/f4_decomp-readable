@@ -173,12 +173,12 @@ public:
 
 // src: PC_PDB_2019 0x140d698e0
 bool ProcessObjectsCheck::CheckFinished() {
-    bool finished = !pending;
-    if (!finished && process && LocalTag == LocalTagValue) {
+    bool bres = !pending;
+    if (!bres && process && LocalTag == LocalTagValue) {
         Set(0);
-        finished = true;
+        bres = true;
     }
-    return finished;
+    return bres;
 }
 }   // namespace ns_ProcessObjectsCheck_CheckFinished
 
@@ -576,16 +576,16 @@ void Main::ForceDegradeAllTextures()
         lk.owningThread = tid;
         _mm_mfence();
     }
-    for (TexNode* p = NiTexture_ms_pkHead; p; p = *(TexNode**)((char*)p + 0x28)) {
-        unsigned int f = p->flags;
+    for (TexNode* pTex = NiTexture_ms_pkHead; pTex; pTex = *(TexNode**)((char*)pTex + 0x28)) {
+        unsigned int f = pTex->flags;
         if (((unsigned char)(f >> 6) & 1) && !((unsigned char)(f >> 4) & 1) && !((unsigned char)(f >> 10) & 1)) {
-            BSGraphics::Texture* t = p->tex;
-            if (t) {
-                unsigned int lvl = BSGraphics_gRenderer.GetTextureMaxDegradeLevel(t);
+            BSGraphics::Texture* prendererTex = pTex->tex;
+            if (prendererTex) {
+                unsigned int lvl = BSGraphics_gRenderer.GetTextureMaxDegradeLevel(prendererTex);
                 if (lvl > 3) lvl = 3;
-                if (p->tex->degradeLevel < lvl) {
-                    p->level = (unsigned char)lvl;
-                    BSGraphics_gRenderer.TextureDegrade(t, lvl, true);
+                if (pTex->tex->degradeLevel < lvl) {
+                    pTex->level = (unsigned char)lvl;
+                    BSGraphics_gRenderer.TextureDegrade(prendererTex, lvl, true);
                 }
             }
         }
@@ -897,35 +897,35 @@ extern "C" void ResetAllToggles()
     ResetToggle(Main_pObjectLOD);
     ResetToggle(Main_pLandLOD);
 
-    Cls* rdi = static_cast<Cls*>(BSShaderManager_St);
+    Cls* psn = static_cast<Cls*>(BSShaderManager_St);
     uint32_t ebx = 0;
-    if (rdi != nullptr) {
-        if (rdi->unk132 > 8) {
-            ResetToggle(rdi->unk128[8]);
+    if (psn != nullptr) {
+        if (psn->unk132 > 8) {
+            ResetToggle(psn->unk128[8]);
         }
-        if (rdi->unk132 > 9) {
-            ResetToggle(rdi->unk128[9]);
+        if (psn->unk132 > 9) {
+            ResetToggle(psn->unk128[9]);
         }
-        void* rsi = rdi->unk238;
-        if (rsi != nullptr) {
+        void* pgraph = psn->unk238;
+        if (pgraph != nullptr) {
             uint32_t edi = ebx;
-            if (BSPortalGraph_GetAlwaysRenderArrayCount(rsi) != 0) {
+            if (BSPortalGraph_GetAlwaysRenderArrayCount(pgraph) != 0) {
                 do {
-                    void* item = BSPortalGraph_GetAlwaysRenderAt(rsi, edi);
-                    ResetToggle(item);
+                    void* pobj = BSPortalGraph_GetAlwaysRenderAt(pgraph, edi);
+                    ResetToggle(pobj);
                     ++edi;
-                } while (edi < static_cast<uint32_t>(BSPortalGraph_GetAlwaysRenderArrayCount(rsi)));
+                } while (edi < static_cast<uint32_t>(BSPortalGraph_GetAlwaysRenderArrayCount(pgraph)));
             }
         }
     }
 
     Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
-    Cls* rdi2 = rax->unk60;
-    if (static_cast<uint16_t>(ebx) < rdi2->unk132) {
+    Cls* proot = rax->unk60;
+    if (static_cast<uint16_t>(ebx) < proot->unk132) {
         uint32_t count;
         do {
-            ResetToggle(rdi2->unk128[ebx]);
-            count = rdi2->unk132;
+            ResetToggle(proot->unk128[ebx]);
+            count = proot->unk132;
             ++ebx;
         } while (ebx < count);
     }
@@ -1754,40 +1754,40 @@ enum TextureFlags
 // src: PC_PDB_2019 0x140d6b3a0
 int ProcessObjects::operator()(NiTexture* apTexture)
 {
-    int result = 1;
+    int iresult = 1;
     if (!apTexture)
-        return result;
+        return iresult;
 
-    if (BSGraphics::Texture* rendererTexture = apTexture->pRendererTexture)
+    if (BSGraphics::Texture* prenderTex = apTexture->pRendererTexture)
     {
         const bool allowAdditionalDegrade = (apTexture->uiFlags & kAllowAdditionalDegrade) != 0;
-        if (allowAdditionalDegrade || rendererTexture->degradeLevel > 0)
+        if (allowAdditionalDegrade || prenderTex->degradeLevel > 0)
         {
-            const unsigned int currentDegradeLevel = rendererTexture->degradeLevel;
+            const unsigned int currentDegradeLevel = prenderTex->degradeLevel;
             unsigned int wantedDegradeLevel = uiWantState;
             if (allowAdditionalDegrade)
             {
-                const unsigned int additionalDegrade = AdditionalDegrade;
-                if (additionalDegrade < 100)
+                const unsigned int ad = AdditionalDegrade;
+                if (ad < 100)
                 {
                     unsigned int h, w;
-                    BSGraphics::gRenderer.GetTextureDimensions(rendererTexture, w, h);
-                    wantedDegradeLevel += additionalDegrade;
+                    BSGraphics::gRenderer.GetTextureDimensions(prenderTex, w, h);
+                    wantedDegradeLevel += ad;
                 }
             }
 
             bool useMaxDegradeLevel = false;
             if (bForcedUpdate && bForceUpdateDiffuseOnly_uValue_str)
             {
-                const unsigned int nameLength = apTexture->m_kName.QLength();
-                if (nameLength > 6)
+                const unsigned int uilen = apTexture->m_kName.QLength();
+                if (uilen > 6)
                 {
                     const char* name = apTexture->m_kName.QString();
-                    const char suffixSeparator = name[static_cast<size_t>(nameLength) - 6];
+                    const char suffixSeparator = name[static_cast<size_t>(uilen) - 6];
                     // Q14: Express the single permitted separator as a character range.
                     if (suffixSeparator >= '_' && static_cast<unsigned char>(suffixSeparator) == '_')
                     {
-                        const char suffix = name[static_cast<size_t>(nameLength) - 5];
+                        const char suffix = name[static_cast<size_t>(uilen) - 5];
                         useMaxDegradeLevel = suffix == 'N' || suffix == 'S' || suffix == 'n' || suffix == 's';
                     }
                 }
@@ -1796,11 +1796,11 @@ int ProcessObjects::operator()(NiTexture* apTexture)
             unsigned int degradeLevel;
             if (useMaxDegradeLevel)
             {
-                degradeLevel = BSGraphics::gRenderer.GetTextureMaxDegradeLevel(rendererTexture);
+                degradeLevel = BSGraphics::gRenderer.GetTextureMaxDegradeLevel(prenderTex);
             }
             else
             {
-                degradeLevel = BSGraphics::gRenderer.GetTextureMaxDegradeLevel(rendererTexture);
+                degradeLevel = BSGraphics::gRenderer.GetTextureMaxDegradeLevel(prenderTex);
                 if (wantedDegradeLevel < degradeLevel)
                     degradeLevel = wantedDegradeLevel;
             }
@@ -1816,7 +1816,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
 
             const bool inModifyBatch = (flags >> 4) & 1;
             if (!inModifyBatch &&
-                ((!bNoUpgrade && currentDegradeLevel > degradeLevel) || rendererTexture->degradeLevel < degradeLevel))
+                ((!bNoUpgrade && currentDegradeLevel > degradeLevel) || prenderTex->degradeLevel < degradeLevel))
             {
                 if (BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, apTexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, degradeLevel))
                 {
@@ -1828,7 +1828,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
                 else
                 {
                     TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-                    result = 0;
+                    iresult = 0;
                 }
             }
             else
@@ -1845,7 +1845,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
                 apTexture->uiFlags &= ~kUpdatePass;
         }
     }
-    return result;
+    return iresult;
 }
 }   // namespace ns_ProcessObjects_operator_call
 
@@ -3277,9 +3277,9 @@ void ProcessObjects_UpdateRec(ProcessObjectsGrass* process, NiAVObject* object);
 uint32_t Run(ProcessObjectsGrass* process)
 {
     process->mode = tes_2->override ? 3 : 0;
-    GrassRootNode* root = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
-    for (uint32_t i = 0; i < root->childCount; ++i) {
-        NiAVObject* child = root->children[i];
+    GrassRootNode* proot = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
+    for (uint32_t i = 0; i < proot->childCount; ++i) {
+        NiAVObject* child = proot->children[i];
         if (child) {
             ProcessObjects_UpdateRec(process, child);
         }
@@ -3318,7 +3318,7 @@ extern NiAVObject* Main_pLandLOD;
 
 extern "C" BSVisit::BSVisitControl ProcessObjectsLOD_Run(ProcessObjects* self) {
     self->mode = -1;
-    BSVisit::BSVisitControl res = BSVisit::kContinue;
+    BSVisit::BSVisitControl eres = BSVisit::kContinue;
     if (BGSTerrainManager_bDegradeLODTextures) {
         self->mode = 2;
     }
@@ -3326,13 +3326,13 @@ extern "C" BSVisit::BSVisitControl ProcessObjectsLOD_Run(ProcessObjects* self) {
         self->mode = 0;
     }
     if (self->mode != -1) {
-        res = self->CallUpdateRec(Main_pLandLOD);
-        if (res == BSVisit::kContinue) {
+        eres = self->CallUpdateRec(Main_pLandLOD);
+        if (eres == BSVisit::kContinue) {
             BGSTerrainManager_bUpgradeLODTextures = 0;
             BGSTerrainManager_bDegradeLODTextures = 0;
         }
     }
-    return res;
+    return eres;
 }
 }   // namespace ns_ProcessObjectsLOD_Run
 
@@ -3791,14 +3791,14 @@ bool ProcessObjects_Update(ProcessObjects* tracker) {
     tracker->uiWantState = 0;
     tracker->pPlayer3d = pPlayer_2->GetTarget(false);
     tracker->pPlayer3d1stPerson = pPlayer_2->GetTarget(true);
-    bool active = tracker->GetState() == 1;
-    if (!active) {
+    bool btimeout = tracker->GetState() == 1;
+    if (!btimeout) {
         uint32_t counter = ++TextureUpdateStage_uiUpdateStageS;
         if (TextureUpdateStage_uiFuncCountS && counter >= TextureUpdateStage_uiFuncCountS) {
             TextureUpdateStage_uiUpdateStageS = counter % TextureUpdateStage_uiFuncCountS;
         }
     }
-    return active;
+    return btimeout;
 }
 }   // namespace ns_ProcessObjects_Update
 

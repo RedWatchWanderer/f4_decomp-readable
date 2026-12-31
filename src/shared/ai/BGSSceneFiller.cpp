@@ -242,9 +242,9 @@ public:
 // Reads the scene fillers from a save game, then drops them again.  src: PC_PDB_2019 0x14002a290
 void BGSSceneFillerSingleton::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
-    SceneFillers.SetSize(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    SceneFillers.SetSize(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         SceneFillers[i].LoadGame(apLoadGameBuffer);
     }
     SceneFillers.Clear();
@@ -649,29 +649,29 @@ struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool BGSSceneFillerDataArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BGSSceneFillerData) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BGSSceneFillerData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BGSSceneFillerData) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BGSSceneFillerData) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_SetSize
 

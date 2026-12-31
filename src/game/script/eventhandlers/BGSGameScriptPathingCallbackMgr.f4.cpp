@@ -627,10 +627,10 @@ public:
 bool PathingCallbackMgr::LoadGame(const BSStorage& akStorage)
 {
     BSAutoLock<BSSpinLock> kLock(kLatentCallsLock);
-    unsigned int uiCount = 0;
-    bool bResult = ReadValue(akStorage, uiCount);
+    unsigned int uicount = 0;
+    bool bResult = ReadValue(akStorage, uicount);
     unsigned int uiid = 0;
-    for (unsigned int i = 0; i < uiCount && bResult; ++i) {
+    for (unsigned int i = 0; i < uicount && bResult; ++i) {
         bResult = ReadValue(akStorage, uiid);
         if (bResult) {
             Internal::LatentPathingCallback kcallback;

@@ -47,19 +47,19 @@ void ContainerMenuBase::HandleEvent(const ThumbstickEvent* apEvent)
 {
     if (apEvent->uiIDCode == 0xc && kInventory3D.GetModelAvailable())
     {
-        float fY = apEvent->fYValue;
-        if (fabsf(fY) > fContainerMenu_ThumbstickAxisMin_uValue_str)
+        float dy = apEvent->fYValue;
+        if (fabsf(dy) > fContainerMenu_ThumbstickAxisMin_uValue_str)
         {
-            float fZoom = nsContainerMenuBase_CurrentZoom - nsContainerMenuBase_FrameTimeDelta * fY * fContainerMenu_ThumbstickToZoomSpeed_uValue_str;
+            float fZoom = nsContainerMenuBase_CurrentZoom - nsContainerMenuBase_FrameTimeDelta * dy * fContainerMenu_ThumbstickToZoomSpeed_uValue_str;
             if (fZoom > fContainerMenu_MaxZoomDistance_uValue_str)
                 fZoom = fContainerMenu_MaxZoomDistance_uValue_str;
             else if (fZoom < fContainerMenu_MinZoomDistance_uValue_str)
                 fZoom = fContainerMenu_MinZoomDistance_uValue_str;
-            float fDelta = fZoom - nsContainerMenuBase_CurrentZoom;
-            if (fabsf(fDelta) > 0.0f)
+            float realDelta = fZoom - nsContainerMenuBase_CurrentZoom;
+            if (fabsf(realDelta) > 0.0f)
             {
                 nsContainerMenuBase_CurrentZoom = fZoom;
-                kInventory3D.Zoom(fDelta);
+                kInventory3D.Zoom(realDelta);
             }
             const_cast<ThumbstickEvent*>(apEvent)->iHandled = 2;
         }

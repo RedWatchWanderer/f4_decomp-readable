@@ -249,8 +249,8 @@ void DrawWorld::Shutdown()
         DrawWorld_pDrawWorldGeomListCullProc1->Unk18(1);
     DrawWorld_sp1stPersonCamera = 0;
     DrawWorld_spUnitBox = 0;
-    for (uint32_t i = 0; i < DrawWorld_uiMaxFocusLightCount; ++i)
-        DrawWorld_spFocusLight[i] = 0;
+    for (uint32_t uifs = 0; uifs < DrawWorld_uiMaxFocusLightCount; ++uifs)
+        DrawWorld_spFocusLight[uifs] = 0;
     DrawWorld_spFocusLight = 0;
     DrawWorld_decalBufferManager.InvalidateBuffers();
 }
@@ -935,19 +935,19 @@ extern int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(SceneObject *, c
 extern void NiCamera_SetViewFrustum(Camera *, const ViewFrustum &);
 
 void DrawWorld_Move1stPersonToOrigin() {
-  Camera *camera = DrawWorld_pCamera;
+  Camera *pcamera = DrawWorld_pCamera;
   float fov = DrawWorld_fAdjusted1stPersonFOV;
   if (DrawWorld_bUpdateFOV) {
-    BSShaderUtil_SetCameraFOV(camera, fov, DrawWorld_fFarDistance, DrawWorld_fNearDistance);
+    BSShaderUtil_SetCameraFOV(pcamera, fov, DrawWorld_fFarDistance, DrawWorld_fNearDistance);
     BSShaderManager_SetFOV(fov);
   }
   BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2(DrawWorld_p1stPerson, VisitState());
-  ViewFrustum kfrust = camera->frustum;
+  ViewFrustum kfrust = pcamera->frustum;
   kfrust.nearPlane = BSSceneGraph_fNear1stPersonDistance_uValue_str;
   DrawWorld_sp1stPersonCamera->maxRatio = kfrust.farPlane / kfrust.nearPlane;
   NiCamera_SetViewFrustum(DrawWorld_sp1stPersonCamera, kfrust);
-  DrawWorld_sp1stPersonCamera->port = camera->port;
-  Transform ktransform = camera->world;
+  DrawWorld_sp1stPersonCamera->port = pcamera->port;
+  Transform ktransform = pcamera->world;
   Point3 &position = DrawWorld_sp1stPersonCamera->world.position;
   position.x = DrawWorld_k1stPersonCameraLocation.x;
   position.y = DrawWorld_k1stPersonCameraLocation.y;

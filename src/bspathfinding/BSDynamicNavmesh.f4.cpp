@@ -921,9 +921,9 @@ void DynamicNavmesh::Update()
         if (static_cast<float>(appTimer_uiLastTime) * 0.001f - LastModificationTime > 5.0f) {
             TES* pTES = tes_2;
             if (pTES) {
-                TESObjectCELL* pCell = pTES->GetCurrentCell();
-                if (pCell && pCell->GetHavokWorld() && pCell->GetHavokWorld()->pWorld) {
-                    hknpWorld* pWorld = pCell->GetHavokWorld()->pWorld;
+                TESObjectCELL* pstartingCell = pTES->GetCurrentCell();
+                if (pstartingCell && pstartingCell->GetHavokWorld() && pstartingCell->GetHavokWorld()->pWorld) {
+                    hknpWorld* pWorld = pstartingCell->GetHavokWorld()->pWorld;
                     int32_t iValue;
                     {
                         hknpReadScope lock(pWorld->m_threadSafetyCheck);
@@ -2047,10 +2047,10 @@ void DynamicNavmesh::BuildThread::CreateRecordsForOverlappedNavmeshes() {
     NavArray<unsigned int>& ids = spBuildTask->BuildNewNavmeshesToPrecutA;
     BSTArrayIterator<unsigned int> idIt = ids.begin();
     for (auto idEnd = ids.end(); idIt != idEnd; ++idIt) {
-        BSNavmeshInfo* pInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfoFixID(*idIt);
-        if (pInfo) {
+        BSNavmeshInfo* pnavmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfoFixID(*idIt);
+        if (pnavmeshInfo) {
             NavmeshPointer<BSNavmesh> spnavmesh;
-            BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pInfo, spnavmesh);
+            BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pnavmeshInfo, spnavmesh);
             if (spnavmesh.get()) {
                 NavMesh* pNavmesh = static_cast<NavMesh*>(spnavmesh.get());
                 NavMeshRef navmeshRef;
@@ -2463,10 +2463,10 @@ private:
 // src: PC_PDB_2019 0x1424db040
 void BuildThread::InjectNewNavmeshes() {
   AutoMemoryContext context(74);
-  TESObjectCELL *pcurrentCell = tes_2->GetCurrentCell();
-  if (pcurrentCell && spBuildTask->InjectionsA.size != 0) {
+  TESObjectCELL *pstartingCell = tes_2->GetCurrentCell();
+  if (pstartingCell && spBuildTask->InjectionsA.size != 0) {
     BSTSmartPointer<NavMesh> spcollectorNavmesh(new NavMesh);
-    spcollectorNavmesh->SetParentCell(pcurrentCell);
+    spcollectorNavmesh->SetParentCell(pstartingCell);
     BSNavmeshObstacleCutter cutter;
     BSScrapArray<NavmeshInjection> injectionsA;
     for (auto &request : spBuildTask->InjectionsA) {
@@ -2505,14 +2505,14 @@ void BuildThread::InjectNewNavmeshes() {
           for (unsigned short i = 0; i < vertexCount; ++i) {
             NiPoint3 &rvertex = spnewNavmesh->Vertices[i];
             if (tes_2->GetCurrentCell()) {
-              bhkWorld *pworld = tes_2->GetCurrentCell()->GetbhkWorld();
+              bhkWorld *pphysicsWorld = tes_2->GetCurrentCell()->GetbhkWorld();
               // The two positions occupy aligned vector slots.
               __declspec(align(16)) NiPoint3A startPos;
               startPos.x = rvertex.x;
               startPos.y = rvertex.y;
               startPos.z = rvertex.z;
               __declspec(align(16)) NiPoint3A finalPos;
-              SnapPositionToWorld(pworld, startPos, startPos.z + real_43390000,
+              SnapPositionToWorld(pphysicsWorld, startPos, startPos.z + real_43390000,
                                   finalPos);
               rvertex.x = finalPos.x;
               rvertex.y = finalPos.y;

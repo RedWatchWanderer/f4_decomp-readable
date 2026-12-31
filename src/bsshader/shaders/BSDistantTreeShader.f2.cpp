@@ -238,55 +238,55 @@ namespace BSDistantTreeShaderMacros {
 // src: PC_PDB_2019 0x142889440
 bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
 {
-    unsigned int uiVertexShader = BSDistantTreeShaderMacros::GetVertexShaderID(auiCurrentPass);
-    unsigned int uiPixelShader = BSDistantTreeShaderMacros::GetPixelShaderID(auiCurrentPass);
-    bool bResult = BeginTechnique(uiVertexShader, 0, 0, uiPixelShader);
-    if (bResult) {
+    unsigned int uivsid = BSDistantTreeShaderMacros::GetVertexShaderID(auiCurrentPass);
+    unsigned int uipsid = BSDistantTreeShaderMacros::GetPixelShaderID(auiCurrentPass);
+    bool bok = BeginTechnique(uivsid, 0, 0, uipsid);
+    if (bok) {
     uiCurrentTechnique = auiCurrentPass;
-    BSFogProperty* pFog = BSShaderManager::GetFogProperty(BSShaderManager_St_cSceneGraph);
-    BSGraphics::ConstantGroup* pVSGroup =
+    BSFogProperty* pbsfog = BSShaderManager::GetFogProperty(BSShaderManager_St_cSceneGraph);
+    BSGraphics::ConstantGroup* ppertechniqueVS =
         BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
-    BSGraphics::ConstantGroup* pPSGroup =
+    BSGraphics::ConstantGroup* ppertechniquePS =
         BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
 
-    float* pFogNearColor = BSGraphics::VSConstant(pVSGroup, 0x13);
-    float* pFogFarColor = BSGraphics::VSConstant(pVSGroup, 0x14);
-    float* pFogParam = BSGraphics::VSConstant(pVSGroup, 0x12);
-    if (pFog) {
-        float fEnd = pFog->fEndDistance;
-        float fStart = pFog->fStartDistance;
-        float fPower = pFog->fPower;
-        float fMax = pFog->fMax;
-        if (fEnd == 0.0f && fStart == 0.0f) {
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(500000.0f, 0.0f, fPower, 0.0f));
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogNearColor, NiColorA_BLACK);
+    float* pfogNearColor = BSGraphics::VSConstant(ppertechniqueVS, 0x13);
+    float* pFogFarColor = BSGraphics::VSConstant(ppertechniqueVS, 0x14);
+    float* pFogParam = BSGraphics::VSConstant(ppertechniqueVS, 0x12);
+    if (pbsfog) {
+        float ffar = pbsfog->fEndDistance;
+        float fStart = pbsfog->fStartDistance;
+        float fpower = pbsfog->fPower;
+        float fMax = pbsfog->fMax;
+        if (ffar == 0.0f && fStart == 0.0f) {
+            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(500000.0f, 0.0f, fpower, 0.0f));
+            BSGraphics::Utility::CopyNiColorAToFloat(pfogNearColor, NiColorA_BLACK);
             BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA_BLACK);
         } else {
-            float fInvRange = 1.0f / (fEnd - fStart);
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(fInvRange * fStart, fInvRange, fPower, fMax));
-            BSGraphics::Utility::CopyNiColorToFloat(pFogNearColor, NiColor(pFog->kNearColor.r, pFog->kNearColor.g, pFog->kNearColor.b));
-            { const NiColor& kF = pFog->kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
+            float finvfar_near = 1.0f / (ffar - fStart);
+            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(finvfar_near * fStart, finvfar_near, fpower, fMax));
+            BSGraphics::Utility::CopyNiColorToFloat(pfogNearColor, NiColor(pbsfog->kNearColor.r, pbsfog->kNearColor.g, pbsfog->kNearColor.b));
+            { const NiColor& kF = pbsfog->kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
         }
     }
 
     NiDirectionalLight* pLight = BSShaderManager_St->pSun->pLight;
-    float* pDiffuse = BSGraphics::PSConstant(pPSGroup, 1);
-    float* pAmbient = BSGraphics::PSConstant(pPSGroup, 0);
-    float* pLightDir = BSGraphics::VSConstant(pVSGroup, 0x15);
+    float* pDiffuse = BSGraphics::PSConstant(ppertechniquePS, 1);
+    float* pdiffuseColor = BSGraphics::PSConstant(ppertechniquePS, 0);
+    float* pdiffuseDir = BSGraphics::VSConstant(ppertechniqueVS, 0x15);
     if (pLight) {
         NiPoint3 kDir = pLight->kWorldDir;
         kDir.Unitize();
         { NiColor kD = pLight->kDiffuse; BSGraphics::Utility::CopyNiColorToFloat(pDiffuse, NiColor(kD.r, kD.g, kD.b)); }
-        { NiColor kA = pLight->kAmbient; BSGraphics::Utility::CopyNiColorAToFloat(pAmbient, NiColorA(kA.r, kA.g, kA.b, 1.0f)); }
-        BSGraphics::Utility::CopyNiColorAToFloat(pLightDir, NiColorA(-kDir.x, -kDir.y, -kDir.z, 1.0f));
+        { NiColor kA = pLight->kAmbient; BSGraphics::Utility::CopyNiColorAToFloat(pdiffuseColor, NiColorA(kA.r, kA.g, kA.b, 1.0f)); }
+        BSGraphics::Utility::CopyNiColorAToFloat(pdiffuseDir, NiColorA(-kDir.x, -kDir.y, -kDir.z, 1.0f));
     }
 
     PassTextureHolder* pHolder = BSDistantTreeShader_spTextureAtlas;
     BSGraphics::SetPSTexture(0, pHolder ? pHolder->pTexture : 0);
     BSGraphics::SetPSTextureFilterMode(0, 0);
-    BSGraphics::FlushConstantGroupVSPS(pVSGroup, pPSGroup);
+    BSGraphics::FlushConstantGroupVSPS(ppertechniqueVS, ppertechniquePS);
     }
-    return bResult;
+    return bok;
 }
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

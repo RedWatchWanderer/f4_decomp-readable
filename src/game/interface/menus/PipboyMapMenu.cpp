@@ -657,19 +657,19 @@ void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* arMarkerArray, int32_t ae
 {
     ContextSave context(0x44);
     Scaleform_GFx_Value_ObjectInterface_RemoveElements(arMarkerArray->data, arMarkerArray->range, 0, -1);
-    void* inner = ((void**)arMarkerArray->data)[1];
+    void* pmovie = ((void**)arMarkerArray->data)[1];
     switch (aeScope) {
     case MapMarker::MS_WORLD:
-        PipboyMapMenu_UpdateTravelLocationMarkers(this, arMarkerArray, inner);
+        PipboyMapMenu_UpdateTravelLocationMarkers(this, arMarkerArray, pmovie);
         break;
     case MapMarker::MS_LOCAL:
-        PipboyMapMenu_UpdateDoorMarkers(this, arMarkerArray, inner);
+        PipboyMapMenu_UpdateDoorMarkers(this, arMarkerArray, pmovie);
         break;
     }
-    PipboyMapMenu_UpdateQuestMarkers(this, arMarkerArray, inner, aeScope);
-    PipboyMapMenu_UpdatePlayerMarker(this, arMarkerArray, inner, aeScope);
-    PipboyMapMenu_UpdateCustomMarker(this, arMarkerArray, inner, aeScope);
-    PipboyMapMenu_UpdatePowerArmorMarker(this, arMarkerArray, inner, aeScope);
+    PipboyMapMenu_UpdateQuestMarkers(this, arMarkerArray, pmovie, aeScope);
+    PipboyMapMenu_UpdatePlayerMarker(this, arMarkerArray, pmovie, aeScope);
+    PipboyMapMenu_UpdateCustomMarker(this, arMarkerArray, pmovie, aeScope);
+    PipboyMapMenu_UpdatePowerArmorMarker(this, arMarkerArray, pmovie, aeScope);
     context.Restore();
 }
 }   // namespace ns_PipboyMapMenu_UpdateMarkers
@@ -1137,23 +1137,23 @@ namespace nsPipboy_LocalMap {
 void GetLoadedAreaExtents(NiPoint3& arMinExtent, NiPoint3& arMaxExtent, bool abIsCompanion)
 {
     NiPoint3 playerLoc = pPlayer_2->GetPosition();
-    float radius;
+    float fguessRadius;
     if (pPlayer_2->GetInterior()) {
-        radius = abIsCompanion ? fLocalCompanionMapRatio.uValue.f * fLocalCompanionMapLoadedAreaRadius_Interior.uValue.f
+        fguessRadius = abIsCompanion ? fLocalCompanionMapRatio.uValue.f * fLocalCompanionMapLoadedAreaRadius_Interior.uValue.f
                               : fLocalMapLoadedAreaRadius_Interior.uValue.f;
     } else {
-        radius = abIsCompanion ? fLocalCompanionMapLoadedAreaRadius.uValue.f * fLocalCompanionMapRatio.uValue.f
+        fguessRadius = abIsCompanion ? fLocalCompanionMapLoadedAreaRadius.uValue.f * fLocalCompanionMapRatio.uValue.f
                               : fLocalMapLoadedAreaRadius.uValue.f;
     }
     if (pPlayer_2->GetWorldspace() && !pPlayer_2->GetWorldspace()->HasOwnMapData())
         pPlayer_2->GetWorldspace()->AdjustMapMarkerCoord(playerLoc, false);
 
-    arMinExtent.x = playerLoc.x - radius;
-    arMinExtent.y = playerLoc.y - radius;
-    arMinExtent.z = playerLoc.z - radius;
-    arMaxExtent.x = playerLoc.x + radius;
-    arMaxExtent.y = playerLoc.y + radius;
-    arMaxExtent.z = playerLoc.z + radius;
+    arMinExtent.x = playerLoc.x - fguessRadius;
+    arMinExtent.y = playerLoc.y - fguessRadius;
+    arMinExtent.z = playerLoc.z - fguessRadius;
+    arMaxExtent.x = playerLoc.x + fguessRadius;
+    arMaxExtent.y = playerLoc.y + fguessRadius;
+    arMaxExtent.z = playerLoc.z + fguessRadius;
 }
 }
 }   // namespace ns_nsPipboy_LocalMap_GetLoadedAreaExtents_bool
@@ -1405,14 +1405,14 @@ void nsPipboy_LocalMap_RenderLocalMap()
 
     void* source = nsPipboy_LocalMap_pMapRenderer;
     if (source != 0) {
-        NiTexture* object = LocalMapRenderer_Render(source, true);
-        if (object != 0) {
+        NiTexture* preturnTexture = LocalMapRenderer_Render(source, true);
+        if (preturnTexture != 0) {
             if ((S23_PipboyMapMenu & 1) == 0) {
                 S23_PipboyMapMenu |= 1;
                 BSFixedString_ctor_char(&localMapTextureID, str_LocalMap);
                 atexit_atonexit(&atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID);
             }
-            BSFixedString_operator_assign(&object->name, &localMapTextureID);
+            BSFixedString_operator_assign(&preturnTexture->name, &localMapTextureID);
 
             BSScaleformExternalTexture* manager = nsPipboy_LocalMap_LocalMapTexture;
             if (manager == 0) {
@@ -1425,7 +1425,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
                     manager = 0;
                 nsPipboy_LocalMap_LocalMapTexture = manager;
             }
-            BSScaleformExternalTexture_SetTexture(manager, object);
+            BSScaleformExternalTexture_SetTexture(manager, preturnTexture);
         }
     }
 

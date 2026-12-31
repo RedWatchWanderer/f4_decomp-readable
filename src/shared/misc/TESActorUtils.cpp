@@ -194,8 +194,8 @@ namespace ActorUtils {
 
 bool ActorUtils::IsImmobile(const TESObjectREFR& ref)
 {
-    TESNPC* npc = ref.As<Actor>() ? static_cast<TESNPC*>(ref.GetObjectReference()) : 0;
-    return npc && npc->race && npc->race->IsImmobile();
+    TESNPC* pnpc = ref.As<Actor>() ? static_cast<TESNPC*>(ref.GetObjectReference()) : 0;
+    return pnpc && pnpc->race && pnpc->race->IsImmobile();
 }
 }   // namespace ns_ActorUtils_IsImmobile
 

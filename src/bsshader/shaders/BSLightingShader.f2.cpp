@@ -233,10 +233,10 @@ public:
 
 // src: PC_PDB_2019 0x14289dd10
 void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
-    BSGeometry *pGeometry = apCurrentPass->geometry;
-    BSLightingShaderProperty *pProperty = apCurrentPass->property;
-    const NiTransform &kWorld = pGeometry->world;
-    Space eSpace = static_cast<Space>(!((uiCurrentTechniqueID >> 1) & 1));
+    BSGeometry *pgeom = apCurrentPass->geometry;
+    BSLightingShaderProperty *pprop = apCurrentPass->property;
+    const NiTransform &kWorld = pgeom->world;
+    Space space = static_cast<Space>(!((uiCurrentTechniqueID >> 1) & 1));
     BSGraphics::VertexShader *vertexShader = BSShader_pCurrentVertexShader;
     BSGraphics::CheckCurrentThread();
     ConstantGroup *pPerGeometryVS = &BSGraphics_pCurContext->GetConstantBuffer(vertexShader, BSGraphics::PerGeometry);
@@ -251,14 +251,14 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     case 11:
     case 16:
         if (!(uiCurrentTechniqueID & 2))
-            GeometrySetupConstantWorld(pPerGeometryVS, pGeometry->world);
-        *reinterpret_cast<unsigned int *>(PixelParam(pPerGeometryPS, 6)) = pProperty->forcedDarkness;
-        eSpace = ModelSpace;
+            GeometrySetupConstantWorld(pPerGeometryVS, pgeom->world);
+        *reinterpret_cast<unsigned int *>(PixelParam(pPerGeometryPS, 6)) = pprop->forcedDarkness;
+        space = ModelSpace;
         break;
     case 8:
     case 19:
-        GeometrySetupConstantLandBlendParams(pPerGeometryVS, pGeometry->world.m_Translate, pProperty->material->landOffsetX,
-                      pProperty->material->landOffsetY);
+        GeometrySetupConstantLandBlendParams(pPerGeometryVS, pgeom->world.m_Translate, pprop->material->landOffsetX,
+                      pprop->material->landOffsetY);
         break;
     case 9:
     case 13:
@@ -268,7 +268,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         break;
     case 12:
         if (!(uiCurrentTechniqueID & 0x20))
-            GeometrySetupConstantTreeParams(pPerGeometryVS, pProperty);
+            GeometrySetupConstantTreeParams(pPerGeometryVS, pprop);
         break;
     }
 
@@ -277,32 +277,32 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 
     XMMATRIX d3dInvWorld;
     BSUtilities::GetInverseWorldMatrix(kWorld, false, d3dInvWorld);
-    GeometrySetupConstantDirectionalLight(pPerGeometryPS, apCurrentPass, d3dInvWorld, eSpace);
+    GeometrySetupConstantDirectionalLight(pPerGeometryPS, apCurrentPass, d3dInvWorld, space);
 
     bool bSingleLevel = apCurrentPass->IsSingleLevel();
     float *pAlpha = PixelParam(pPerGeometryPS, 6);
-    pAlpha[2] = pProperty->alpha;
+    pAlpha[2] = pprop->alpha;
     if (bSingleLevel)
-        pAlpha[2] *= pProperty->fadeNode->currentFade;
+        pAlpha[2] *= pprop->fadeNode->currentFade;
     pAlpha = PixelParam(pPerGeometryPS, 6);
-    float fAlpha = pProperty->alpha;
+    float falpha = pprop->alpha;
     if (apCurrentPass->IsSingleLevel())
-        fAlpha *= pProperty->fadeNode->currentFade;
-    pAlpha[2] = fAlpha;
+        falpha *= pprop->fadeNode->currentFade;
+    pAlpha[2] = falpha;
 
-    GeometrySetupConstantEmit(pPerGeometryPS, pProperty);
+    GeometrySetupConstantEmit(pPerGeometryPS, pprop);
 
-    BSLightingShaderMaterial *pMaterial = pProperty->material;
+    BSLightingShaderMaterial *plitmat = pprop->material;
     if (BSShader_pCurrentPixelShader->slots[14] != 255) {
         BSLightingShaderPixelConstants::GetSize(14, 0);
         float *pSpecular = PixelParam(pPerGeometryPS, 14);
-        float fPower = pMaterial->specularPower;
+        float fPower = plitmat->specularPower;
         if (fPower > 0.0f || fPower < 1.0f)
             fPower = 1.0f;
         pSpecular[0] = fPower;
         float fRolloff = 0.0f;
-        if (pProperty->GetFlag(0))
-            fRolloff = pMaterial->subsurfaceRolloff;
+        if (pprop->GetFlag(0))
+            fRolloff = plitmat->subsurfaceRolloff;
         pSpecular[1] = fRolloff;
         pSpecular[2] = fPower;
         pSpecular[3] = 1.0f;
@@ -314,36 +314,36 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         unsigned int uiTechnique = (uiCurrentTechniqueID >> 8) & 0x3f;
         if (uiTechnique == 1 || uiTechnique == 16)
             fWorldScale = 1.0f;
-        GeometrySetupConstantPointLights(pPerGeometryPS, apCurrentPass, d3dInvWorld, iNumLights, 0, fWorldScale, eSpace);
+        GeometrySetupConstantPointLights(pPerGeometryPS, apCurrentPass, d3dInvWorld, iNumLights, 0, fWorldScale, space);
     } else {
         PixelParam(pPerGeometryPS, 1)[3] = 0.0f;
     }
 
     float *pAlphaTest = PixelParam(pPerGeometryPS, 8);
-    NiAlphaProperty *pAlphaProperty = apCurrentPass->geometry->alphaProperty;
-    if (pAlphaProperty) {
-        float fRef = pAlphaProperty->alphaTestRef * 0.003921568859368563f + 0.0039215292781591415f;
-        if (pAlphaProperty->alphaTestRef == 4)
-            fRef += 0.003921568859368563f;
-        *pAlphaTest = fRef;
+    NiAlphaProperty *palphaProp = apCurrentPass->geometry->alphaProperty;
+    if (palphaProp) {
+        float falphatestref = palphaProp->alphaTestRef * 0.003921568859368563f + 0.0039215292781591415f;
+        if (palphaProp->alphaTestRef == 4)
+            falphatestref += 0.003921568859368563f;
+        *pAlphaTest = falphatestref;
     } else {
         *pAlphaTest = 0.0f;
     }
 
     if (uiCurrentTechniqueID & 8) {
-        if (pGeometry->AsMultiIndexTriShape()) {
-            XMMATRIX kProjection = XMLoadFloat4x4(&static_cast<BSMultiIndexTriShape *>(pGeometry)->projection);
+        if (pgeom->AsMultiIndexTriShape()) {
+            XMMATRIX kProjection = XMLoadFloat4x4(&static_cast<BSMultiIndexTriShape *>(pgeom)->projection);
             StoreTransposed(VertexMatrixParam(pPerGeometryVS, 25), kProjection);
-            GeometrySetupConstantProjectedUVData(pPerGeometryPS, static_cast<BSMultiIndexTriShape *>(pGeometry), pProperty);
+            GeometrySetupConstantProjectedUVData(pPerGeometryPS, static_cast<BSMultiIndexTriShape *>(pgeom), pprop);
         } else {
             XMMATRIX ktextureProj;
             GenerateProjectionMatrix(kWorld, ktextureProj, ((uiCurrentTechniqueID >> 8) & 0x3f) == 1);
             StoreTransposed(VertexMatrixParam(pPerGeometryVS, 25), ktextureProj);
-            GeometrySetupConstantProjectedUVData(pPerGeometryPS, 0, pProperty);
+            GeometrySetupConstantProjectedUVData(pPerGeometryPS, 0, pprop);
         }
     }
 
-    if (pProperty->GetFlag(36)) {
+    if (pprop->GetFlag(36)) {
         RendererState &state = CurrentState();
         if (state.depthBias != 0) {
             state.dirty |= 8;
@@ -351,27 +351,27 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         }
     }
 
-    GeometrySetupConstantEyePosition(pPerGeometryVS, d3dInvWorld, eSpace);
+    GeometrySetupConstantEyePosition(pPerGeometryVS, d3dInvWorld, space);
 
     if (apCurrentPass->accumulationHint == 10) {
-        BSFadeNode *pFadeNode = pProperty->fadeNode;
+        BSFadeNode *pFadeNode = pprop->fadeNode;
         float fFade = apCurrentPass->IsSingleLevel() ? pFadeNode->currentFade : pFadeNode->currentDecalFade;
-        unsigned int uiRef = static_cast<unsigned char>(static_cast<unsigned int>(fFade * 31.0f));
+        unsigned int uiref = static_cast<unsigned char>(static_cast<unsigned int>(fFade * 31.0f));
         RendererState &state = CurrentState();
-        if (state.stencilMode != 11 || state.stencilRef != uiRef) {
+        if (state.stencilMode != 11 || state.stencilRef != uiref) {
             state.dirty |= 4;
             state.stencilMode = 11;
-            state.stencilRef = uiRef;
+            state.stencilRef = uiref;
         }
     }
-    if (!pProperty->GetFlag(32)) {
+    if (!pprop->GetFlag(32)) {
         RendererState &state = CurrentState();
         if (state.alphaBlendWrite != 1) {
             state.dirty |= 4;
             state.alphaBlendWrite = 1;
         }
     }
-    if (!pProperty->GetFlag(31)) {
+    if (!pprop->GetFlag(31)) {
         RendererState &state = CurrentState();
         if (state.alphaBlendWrite != 0) {
             state.dirty |= 4;
@@ -793,17 +793,17 @@ inline float FastInvSqrt(float fValue) {
 void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup* apPerGeometryVS, BSLightingShaderProperty* apProperty) {
     uint8_t ucSlot = BSShader_pCurrentVertexShader[0x6e];
     float* pParams = ucSlot != 0xff ? apPerGeometryVS->pData + ucSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
-    BSLeafAnimNode* pLeaf = apProperty->pFadeNode->IsLeafAnimNode();
+    BSLeafAnimNode* pleafanimnode = apProperty->pFadeNode->IsLeafAnimNode();
     pParams[0] = BSShaderManager_St_fTimerValues_5;
     pParams[1] = BSShaderManager_St->fUnknown328;
-    float fDistance = pLeaf ? FastInvSqrt(pLeaf->fDistanceSquared) * pLeaf->fDistanceSquared : 0.0f;
-    float fNear = BSShaderManager_St_fLeafAnimDampenDistStartSPU;
-    float fFar = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
-    float fAmplitude = pLeaf ? pLeaf->GetAdjustedAmplitude() : 1.0f;
-    float fScaled = (0.0f - fAmplitude) * ((fDistance - fNear) / (fFar - fNear)) + fAmplitude;
+    float ftreedist = pleafanimnode ? FastInvSqrt(pleafanimnode->fDistanceSquared) * pleafanimnode->fDistanceSquared : 0.0f;
+    float fstart = BSShaderManager_St_fLeafAnimDampenDistStartSPU;
+    float fend = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
+    float fcurrAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
+    float fScaled = (0.0f - fcurrAmplitude) * ((ftreedist - fstart) / (fend - fstart)) + fcurrAmplitude;
     float fClamped = 0.0f;
     if (fScaled >= fClamped) fClamped = fScaled;
-    if (fAmplitude >= fClamped) fAmplitude = fClamped;
-    pParams[2] = fAmplitude;
-    pParams[3] = pLeaf ? pLeaf->fFrequency : 1.0f;
+    if (fcurrAmplitude >= fClamped) fcurrAmplitude = fClamped;
+    pParams[2] = fcurrAmplitude;
+    pParams[3] = pleafanimnode ? pleafanimnode->fFrequency : 1.0f;
 }

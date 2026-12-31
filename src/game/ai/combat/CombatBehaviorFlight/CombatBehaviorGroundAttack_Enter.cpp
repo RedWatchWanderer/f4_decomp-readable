@@ -842,11 +842,11 @@ void CombatBehaviorGroundAttack::Enter()
             sptarget.pActor = kTargetRef.pActor;
         }
 
-        const CombatInventory* const pInventory = CombatBehaviorThread::GetCurrentThread()
+        const CombatInventory* const pinventory = CombatBehaviorThread::GetCurrentThread()
                                                       ->pController->pCombatController
                                                       ->pCombatInventory;
-        const float fDistance = pInventory->fOptimalMinRange;
-        const float fAvoidRadius = pInventory->fLandingAvoidRadius;
+        const float fDistance = pinventory->fOptimalMinRange;
+        const float fAvoidRadius = pinventory->fLandingAvoidRadius;
 
         const float fRadius = pAttacker->GetRadius();
         const BGSWorldLocation targetWorldLoc = sptarget.pActor->GetWorldLocation();

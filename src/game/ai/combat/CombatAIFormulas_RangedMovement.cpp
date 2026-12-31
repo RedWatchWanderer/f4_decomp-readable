@@ -58,10 +58,10 @@ struct Cls {
 
 extern "C" void CombatAIFormulas_CalcRangedMovementWaitTime()
 {
-    Cls* obj = static_cast<Cls*>(Actor_GetCombatStyle());
-    float a = CombatAIFormulas_Interpolate(obj->unk_b4, fCombatRangedMovementMinWaitTimeMin_uValue_str, fCombatRangedMovementMinWaitTimeMax_uValue_str);
-    float b = CombatAIFormulas_Interpolate(obj->unk_b4, fCombatRangedMovementMaxWaitTimeMin_uValue_str, fCombatRangedMovementMaxWaitTimeMax_uValue_str);
-    BSRandom_Float(a, b);
+    Cls* pcombatStyle = static_cast<Cls*>(Actor_GetCombatStyle());
+    float fminTime = CombatAIFormulas_Interpolate(pcombatStyle->unk_b4, fCombatRangedMovementMinWaitTimeMin_uValue_str, fCombatRangedMovementMinWaitTimeMax_uValue_str);
+    float fmaxTime = CombatAIFormulas_Interpolate(pcombatStyle->unk_b4, fCombatRangedMovementMaxWaitTimeMin_uValue_str, fCombatRangedMovementMaxWaitTimeMax_uValue_str);
+    BSRandom_Float(fminTime, fmaxTime);
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedMovementWaitTime
 
@@ -131,14 +131,14 @@ float Actor::CombatAIFormulas_CalcStrafeChance(Target* apTarget)
 {
     float a = 0.0f;
     float fmaxAimHeadingRight = 0.0f;
-    float result = 0.0f;
+    float fchance = 0.0f;
     if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &a, &fmaxAimHeadingRight) && a >= DEG_90_CombatAIFormulas_RangedMovement && fmaxAimHeadingRight >= DEG_90_CombatAIFormulas_RangedMovement))
     {
-        result = LerpByFactor(Actor_GetCombatStyle(this)->value, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
+        fchance = LerpByFactor(Actor_GetCombatStyle(this)->value, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
         if (Actor_IsPointInAimCone(apTarget, position, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))
-            result += fCombatStrafeChanceTargetAimBonus_uValue_str;
+            fchance += fCombatStrafeChanceTargetAimBonus_uValue_str;
     }
-    return result;
+    return fchance;
 }
 }   // namespace ns_CombatAIFormulas_CalcStrafeChance
 
@@ -201,8 +201,8 @@ struct Actor {
 
 extern "C" float CombatAIFormulas_CalcCrouchChance(Actor* apActor)
 {
-    void* rax = Actor_GetCombatStyle(apActor);
-    float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rax) + 0xb0);
+    void* pcombatStyle = Actor_GetCombatStyle(apActor);
+    float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xb0);
     float lerped = CombatAIFormulas_Interpolate(f, fCombatCrouchChanceMin_uValue_str, fCombatCrouchChanceMax_uValue_str);
     if ((apActor->flags & 0x3800U) == 0x800U) {
         return fCombatCrouchSneakBonus_uValue_str * lerped;
@@ -228,9 +228,9 @@ struct Actor_GetCombatStyle_Result {
 };
 
 float CombatAIFormulas_CalcCrouchTime() {
-    Actor_GetCombatStyle_Result* res = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
-    float lerp_res = CombatAIFormulas_Interpolate(res->val, fCombatCrouchTimeMin_uValue_str, fCombatCrouchTimeMax_uValue_str);
-    return BSRandom_Float(fCombatCrouchTimeMin_uValue_str, lerp_res);
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+    float ftime = CombatAIFormulas_Interpolate(pcombatStyle->val, fCombatCrouchTimeMin_uValue_str, fCombatCrouchTimeMax_uValue_str);
+    return BSRandom_Float(fCombatCrouchTimeMin_uValue_str, ftime);
 }
 }   // namespace ns_CombatAIFormulas_CalcCrouchTime
 

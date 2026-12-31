@@ -383,7 +383,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     const int vertices = triangles * 3;
     for (int i = 0; i < vertices; ++i)
         indices[i] = static_cast<unsigned short>(i);
-    BSTriShape* mesh = BSGraphics::Utility::CreateTriShape(triangles, indices, vertices, points, 0, 0, 0, 0,
+    BSTriShape* ptrishape = BSGraphics::Utility::CreateTriShape(triangles, indices, vertices, points, 0, 0, 0, 0,
                                                            0, 0, 0, 0, 0, 0, 0, false);
     NiAlphaProperty* alpha =
         static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
@@ -399,20 +399,20 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    mesh->methods->attach(mesh, alpha);
+    ptrishape->methods->attach(ptrishape, alpha);
     void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     property->SetFlag(3, true);
     property->SetFlag(31, true);
     property->SetFlag(32, false);
     if (property)
-        property->methods->attach(property, mesh);
-    NiProperty* old = mesh->properties[1];
+        property->methods->attach(property, ptrishape);
+    NiProperty* old = ptrishape->properties[1];
     if (old != property)
     {
         if (property)
             _InterlockedIncrement(&property->refCount);
-        mesh->properties[1] = property;
+        ptrishape->properties[1] = property;
         if (old)
         {
             long remaining = _InterlockedDecrement(&old->refCount);
@@ -420,7 +420,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
                 old->methods->deleteThis(old);
         }
     }
-    return mesh;
+    return ptrishape;
 }
 }   // namespace ns_BSShaderUtil_GenerateEllipsoid
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -900,8 +900,8 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x88, 0, false);
-        BSEffectShaderProperty* property = memory ? new (memory) BSEffectShaderProperty() : 0;
-        geometry->AttachProperty((NiShadeProperty*)property);
+        BSEffectShaderProperty* pshaderProperty = memory ? new (memory) BSEffectShaderProperty() : 0;
+        geometry->AttachProperty((NiShadeProperty*)pshaderProperty);
     }
     NiNode* node = apObject->IsNode();
     if (node)

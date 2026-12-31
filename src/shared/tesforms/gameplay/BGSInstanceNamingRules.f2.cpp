@@ -257,35 +257,35 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
         IFormFactory* pFormFactory = IFormFactory::GetFormFactory(static_cast<unsigned char>(__this->eType));
         if (pFormFactory)
         {
-            const BGSMod::Property::BridgeI* pPropertyBridge = pFormFactory->GetPropertyBridge();
-            if (pPropertyBridge)
+            const BGSMod::Property::BridgeI* pbridge = pFormFactory->GetPropertyBridge();
+            if (pbridge)
             {
-                const unsigned int uiPropertyCount = pPropertyBridge->GetPropertyCount();
+                const unsigned int uiPropertyCount = pbridge->GetPropertyCount();
                 if (arData.ucPropertyBridgeArrayIndex < uiPropertyCount)
                 {
                     bok = false;
                     BGSMod::Filter::Value rdestFilterValue;
                     rdestFilterValue.eOP = BGSMod::Filter::OP_NONE;
                     rdestFilterValue.uValue.pcString = 0;
-                    if (pPropertyBridge->GetPropertyValue(arData.ucPropertyBridgeArrayIndex, *apInstanceData, rdestFilterValue))
+                    if (pbridge->GetPropertyValue(arData.ucPropertyBridgeArrayIndex, *apInstanceData, rdestFilterValue))
                     {
-                        const float fValue = rdestFilterValue.eOP == BGSMod::Filter::OP_FLOAT ? rdestFilterValue.uValue.f : static_cast<float>(rdestFilterValue.uValue.i);
+                        const float finstanceValue = rdestFilterValue.eOP == BGSMod::Filter::OP_FLOAT ? rdestFilterValue.uValue.f : static_cast<float>(rdestFilterValue.uValue.i);
                         switch (arData.ucOperator)
                         {
                         case BGSInstanceNamingRules::RuleData::OP_GTE:
-                            bok = fValue >= arData.fCompareVal;
+                            bok = finstanceValue >= arData.fCompareVal;
                             break;
                         case BGSInstanceNamingRules::RuleData::OP_GT:
-                            bok = fValue > arData.fCompareVal;
+                            bok = finstanceValue > arData.fCompareVal;
                             break;
                         case BGSInstanceNamingRules::RuleData::OP_LTE:
-                            bok = fValue <= arData.fCompareVal;
+                            bok = finstanceValue <= arData.fCompareVal;
                             break;
                         case BGSInstanceNamingRules::RuleData::OP_LT:
-                            bok = fValue < arData.fCompareVal;
+                            bok = finstanceValue < arData.fCompareVal;
                             break;
                         case BGSInstanceNamingRules::RuleData::OP_EQ:
-                            bok = fValue == arData.fCompareVal;
+                            bok = finstanceValue == arData.fCompareVal;
                             break;
                         }
                 }
@@ -296,19 +296,19 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
 
     if (bok)
     {
-        const char* pcText = arData.strText.QString();
-        if (pcText && *pcText == '*')
-            pcText = TESFullName::GetFullName(&arObj);
+        const char* ptext = arData.strText.QString();
+        if (ptext && *ptext == '*')
+            ptext = TESFullName::GetFullName(&arObj);
 
         bok = false;
-        for (const char* pcCurr = pcText; !bok && pcCurr && *pcCurr; ++pcCurr)
+        for (const char* pcCurr = ptext; !bok && pcCurr && *pcCurr; ++pcCurr)
             bok = *pcCurr != ' ' && *pcCurr != '-';
 
         if (bok)
         {
             if (arOut.sLen != 0)
                 arOut += str_empty_11;
-            arOut += pcText;
+            arOut += ptext;
             bvalidName = true;
         }
 

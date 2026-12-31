@@ -116,24 +116,24 @@ bool mem_ObjectReference_IsTeleportAreaLoaded(BSScript::IVirtualMachine* apVM, u
                                               TESObjectREFR* apSelf)
 {
     bool bretval = false;
-    DoorTeleportData* teleport = TESObjectREFR_GetTeleport(apSelf);
-    if (teleport)
+    DoorTeleportData* ptel = TESObjectREFR_GetTeleport(apSelf);
+    if (ptel)
     {
-        TESObjectCELL* cell = teleport->GetTeleportCell();
-        if (cell)
+        TESObjectCELL* pcell = ptel->GetTeleportCell();
+        if (pcell)
         {
             TES* tes = tes_2;
-            if (cell->IsInterior())
+            if (pcell->IsInterior())
             {
-                if (tes->IsCellLoaded(cell, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(cell, true))
+                if (tes->IsCellLoaded(pcell, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true))
                 {
-                    if (cell->HasLoadedCombinedObjects())
+                    if (pcell->HasLoadedCombinedObjects())
                     {
                         bretval = GetOutstandingLoadingWork() == 0;
                     }
                     else
                     {
-                        cell->QueueCombinedObjectArt();
+                        pcell->QueueCombinedObjectArt();
                     }
                 }
             }

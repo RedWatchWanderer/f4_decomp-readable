@@ -801,17 +801,17 @@ void DirectX::D3DX_BC6H::SwapIndices(EncodeParams const* pEP,
                                       unsigned __int64* const aIndices)
 {
     unsigned char const* imageBase = lambda_1472f570_operator_call_helper;
-    size_t partitions = reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uPartitions;
-    __int64 numIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
-    unsigned __int64 highIndexBit = (unsigned __int64)numIndices >> 1;
+    size_t uPartitions = reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uPartitions;
+    __int64 uNumIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
+    unsigned __int64 uHighIndexBit = (unsigned __int64)uNumIndices >> 1;
 
-    for (size_t p = 0; p <= partitions; ++p) {
-        size_t i = reinterpret_cast<unsigned char const (*)[64][3]>(imageBase + 0x2e3c1a0)[partitions][pEP->uShape][p];
-        if (aIndices[i] & highIndexBit) {
+    for (size_t p = 0; p <= uPartitions; ++p) {
+        size_t i = reinterpret_cast<unsigned char const (*)[64][3]>(imageBase + 0x2e3c1a0)[uPartitions][pEP->uShape][p];
+        if (aIndices[i] & uHighIndexBit) {
             INTColor* pb = &aEndPts[p].B; std::swap(pb[-1], *pb);
             for (size_t j = 0; j < 16; ++j) {
-                if (reinterpret_cast<unsigned char const (*)[64][16]>(imageBase + 0x2e3b5a0)[partitions][pEP->uShape][j] == p)
-                    aIndices[j] = numIndices - 1 - aIndices[j];
+                if (reinterpret_cast<unsigned char const (*)[64][16]>(imageBase + 0x2e3b5a0)[uPartitions][pEP->uShape][j] == p)
+                    aIndices[j] = uNumIndices - 1 - aIndices[j];
             }
         }
     }
@@ -1766,8 +1766,8 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
     uint8_t uIndexPrec2 = uIndexMode ? DirectX_D3DX_BC7_ms_aInfo[uMode].uIndexPrec : DirectX_D3DX_BC7_ms_aInfo[uMode].uIndexPrec2;
     uint8_t uNumIndices = static_cast<uint8_t>(1 << uIndexPrec);
     uint8_t uNumIndices2 = static_cast<uint8_t>(1 << uIndexPrec2);
-    uint8_t uMostSignificantBit = uNumIndices >> 1;
-    uint8_t uMostSignificantBit2 = uNumIndices2 >> 1;
+    uint8_t uHighestIndexBit = uNumIndices >> 1;
+    uint8_t uHighestIndexBit2 = uNumIndices2 >> 1;
 
     LDRColorA aPalette[3][16];
     for (size_t p = 0; p <= uPartitions; ++p) {
@@ -1782,7 +1782,7 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
 
     if (uIndexPrec2 == 0) {
         for (size_t p = 0; p <= uPartitions; ++p) {
-            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uMostSignificantBit) {
+            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uHighestIndexBit) {
                 std::swap(endPts[p].A, endPts[p].B);
                 for (size_t i = 0; i < 16; ++i) {
                     if (g_aPartitionTable[uPartitions][uShape][i] == p) {
@@ -1793,7 +1793,7 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
         }
     } else {
         for (size_t p = 0; p <= uPartitions; ++p) {
-            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uMostSignificantBit) {
+            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uHighestIndexBit) {
                 std::swap(endPts[p].A.r, endPts[p].B.r);
                 std::swap(endPts[p].A.g, endPts[p].B.g);
                 std::swap(endPts[p].A.b, endPts[p].B.b);
@@ -1803,7 +1803,7 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
                     }
                 }
             }
-            if (aIndices2[0] & uMostSignificantBit2) {
+            if (aIndices2[0] & uHighestIndexBit2) {
                 std::swap(endPts[p].A.a, endPts[p].B.a);
                 for (size_t i = 0; i < 16; ++i) {
                     aIndices2[i] = static_cast<size_t>(uNumIndices2 - 1) - aIndices2[i];

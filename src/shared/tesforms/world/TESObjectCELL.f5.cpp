@@ -300,8 +300,8 @@ extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 void CELLJobs::PostRenderUpdateJob(void* apData) {
     uint32_t uiIndex = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(apData));
     AnimatedRefJobData& rJobData = CELLJobs_AnimatedRefJobDataA[uiIndex];
-    NiAVObject* pObject = rJobData.spObject;
-    if (!pObject) {
+    NiAVObject* p3d = rJobData.spObject;
+    if (!p3d) {
         return;
     }
 
@@ -315,14 +315,14 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
         if (rJobData.uiFlags != 0) {
             TransUpdateWithParticlesAndMorphs(rJobData, updateData);
         } else {
-            pObject->Update(updateData);
+            p3d->Update(updateData);
         }
         hknpBSWorld::DeferPhysicsCommands(false);
         TESObjectREFR_FinishDeferredTransChangeCallback();
     }
 
     if (!TESObjectREFR_GetInterior(pPlayer_2)) {
-        NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(pObject);
+        NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(p3d);
         if (pManager) {
             if ((S20_TESObjectCELL & 1) == 0) {
                 S20_TESObjectCELL |= 1;

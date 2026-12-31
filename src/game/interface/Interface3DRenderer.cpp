@@ -2888,26 +2888,26 @@ class Renderer {
 
 // src: PC_PDB_2019 0x140ae9b20
 NiCamera *Renderer::SetupCamera(float afFOV, float afAspect, float aNear, float aFar) {
-  NiCamera *pCamera = new NiCamera;
-  pCamera->SetViewPort(NiRect<float>(0.0f, 1.0f, 1.0f, 0.0f));
+  NiCamera *pcamera = new NiCamera;
+  pcamera->SetViewPort(NiRect<float>(0.0f, 1.0f, 1.0f, 0.0f));
   NiFrustum fr;
   NiFrustum_ctor(&fr, false);
   fr.m_fNear = aNear;
   fr.m_fFar = aFar;
-  pCamera->m_fMaxFarNearRatio = aFar / aNear;
+  pcamera->m_fMaxFarNearRatio = aFar / aNear;
   float u = tanf(DEG_TO_RAD_Interface3DRenderer * afFOV * 0.15f);
   fr.m_bOrtho = false;
   fr.m_fLeft = -(u * afAspect);
   fr.m_fRight = u * afAspect;
   fr.m_fBottom = -u;
   fr.m_fTop = u;
-  NiCamera_SetViewFrustum(pCamera, fr);
-  NiCamera_LookAtWorldPoint(pCamera, NiPoint3(0.0f, 1.0f, 0.0f), NiPoint3(0.0f, 0.0f, 1.0f));
-  pCamera->m_fMinNearPlaneDist = 1.0f;
+  NiCamera_SetViewFrustum(pcamera, fr);
+  NiCamera_LookAtWorldPoint(pcamera, NiPoint3(0.0f, 1.0f, 0.0f), NiPoint3(0.0f, 0.0f, 1.0f));
+  pcamera->m_fMinNearPlaneDist = 1.0f;
   NiUpdateData kData;
-  NiAVObject_Update(pCamera, kData);
-  pCamera->m_fLODAdjust = 0.0f;
-  return pCamera;
+  NiAVObject_Update(pcamera, kData);
+  pcamera->m_fLODAdjust = 0.0f;
+  return pcamera;
 }
 }
 }   // namespace ns_Interface3D_Renderer_SetupCamera
@@ -4044,14 +4044,14 @@ uint32_t ArrayPartitionRecursive_Interface3D(SortedArray10* array, SortCompare10
 void ArrayQuickSortRecursive_Interface3D(SortedArray10* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_Interface3D(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_Interface3D(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_Interface3D(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_Interface3D(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_Interface3D
@@ -4426,25 +4426,25 @@ namespace BSVisit
     template <class Functor>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor visitor)
     {
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
             BSGeometry* geometry = apAVObject->IsGeometry();
             if (geometry) {
-                result = visitor(geometry);
+                econtrol = visitor(geometry);
             } else {
                 NiNode* node = apAVObject->IsNode();
                 if (node) {
-                    uint32_t count = node->childrenSize;
-                    for (uint32_t i = 0; i < count; ++i) {
-                        if (result == kStop)
+                    uint32_t icount = node->childrenSize;
+                    for (uint32_t i = 0; i < icount; ++i) {
+                        if (econtrol == kStop)
                             break;
                         NiAVObject* child = node->children[i];
-                        result = TraverseScenegraphGeometries(child, visitor);
+                        econtrol = TraverseScenegraphGeometries(child, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphGeometries<ShowGeometryFunctor>(NiAVObject* object, ShowGeometryFunctor functor);
@@ -5133,10 +5133,10 @@ uint32_t AlignedArray::BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_A
 {
     uint32_t cap = capacity;
     AllocatorFunctor functor(this);
-    uint32_t index = base.AddUninitialized(functor, cap, sizeof(UIShaderFXInfo));
-    if (index != 0xffffffff)
-        new ((UIShaderFXInfo*)data + index) UIShaderFXInfo(*aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, cap, sizeof(UIShaderFXInfo));
+    if (iindex != 0xffffffff)
+        new ((UIShaderFXInfo*)data + iindex) UIShaderFXInfo(*aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 

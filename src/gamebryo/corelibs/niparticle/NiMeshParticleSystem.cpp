@@ -70,11 +70,11 @@ public:
 NiObject* NiMeshParticleSystem::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3e);
-    NiMeshParticleSystem* pClone = new NiMeshParticleSystem;
-    NiParticleSystem_CopyMembers(pClone, kCloning);
-    pClone->m_fTime = m_fTime;
-    pClone->m_bUpdateControllers = m_bUpdateControllers;
-    return (NiObject*)pClone;
+    NiMeshParticleSystem* pkObject = new NiMeshParticleSystem;
+    NiParticleSystem_CopyMembers(pkObject, kCloning);
+    pkObject->m_fTime = m_fTime;
+    pkObject->m_bUpdateControllers = m_bUpdateControllers;
+    return (NiObject*)pkObject;
 }
 
 // @f4 0x141c61330  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:211
@@ -289,12 +289,12 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
         if (m_alphaProperty && m_alphaProperty->m_controllers)
             m_alphaProperty->UpdateControllers(UpdateData);
 
-        for (NiTimeController* controller = m_controllers; controller; controller = controller->m_next) {
-            const NiRTTI* type = controller->GetRTTI();
+        for (NiTimeController* pkControl = m_controllers; pkControl; pkControl = pkControl->m_next) {
+            const NiRTTI* type = pkControl->GetRTTI();
             if (type) {
                 do {
                     if (type == &NiPSysUpdateCtlr_ms_RTTI) {
-                        deferred = controller;
+                        deferred = pkControl;
                         break;
                     }
                     type = type->m_base;
@@ -302,7 +302,7 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
                 if (type)
                     continue;
             }
-            controller->Update(UpdateData);
+            pkControl->Update(UpdateData);
         }
 
         UpdateWorldData(&UpdateData);
@@ -580,8 +580,8 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
 {
     NiParticleSystem::UpdateWorldData(apData);
 
-    MeshHolder* pkHolder = m_pkHolder;
-    NiAVObject* pkMesh = pkHolder->m_pkMesh;
+    MeshHolder* pkData = m_pkHolder;
+    NiAVObject* pkMesh = pkData->m_pkMesh;
 
     {
         const int n0 = m_n0;
@@ -625,7 +625,7 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
     _mm_store_ss(&pkMesh->m_kLocal_m_fScale, _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
         _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
 
-    pkHolder->m_pkMesh->UpdateWorldData(apData);
+    pkData->m_pkMesh->UpdateWorldData(apData);
 }
 }   // namespace ns_NiMeshParticleSystem_UpdateWorldData
 

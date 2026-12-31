@@ -261,14 +261,14 @@ void TESObjectREFR::ApplyDecal()
 {
     BSAutoMemContext kMemContext(0x21);
 
-    BGSTextureSet* textureSet = (GetObjectReference() && GetObjectReference()->cFormType == 9)
+    BGSTextureSet* ptexset = (GetObjectReference() && GetObjectReference()->cFormType == 9)
         ? static_cast<BGSTextureSet*>(GetObjectReference())
         : (GetObjectReference() && GetObjectReference()->cFormType == 0x33)
             ? static_cast<BGSProjectile*>(GetObjectReference())->decalTextureSet
             : 0;
-    if (textureSet)
+    if (ptexset)
     {
-        const DecalData* parameters = textureSet->decalParameters;
+        const DecalData* parameters = ptexset->decalParameters;
         if (parameters)
         {
             const BGSPrimitive* primitive = spExtraList.pPtr->GetPrimitive();
@@ -392,7 +392,7 @@ void TESObjectREFR::ApplyDecal()
                 decalData.height = height;
                 decalData.depth = depth;
                 decalData.alphaBlend = (parameters->Data_cFlags & 2) != 0;
-                decalData.textureSet = textureSet;
+                decalData.textureSet = ptexset;
                 decalData.subtexture = subtexture;
                 decalData.parallaxScale = parameters->parallaxScale;
                 decalData.alphaTest = (parameters->Data_cFlags & 4) != 0;

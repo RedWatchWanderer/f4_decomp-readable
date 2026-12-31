@@ -631,7 +631,7 @@ public:
 // src: PC_PDB_2019 0x1410ccd00
 bool CombatBehaviorContextAcquireObject::AcquireObject(
     const CombatAcquireObject &arObject) {
-  bool acquired = false;
+  bool bresult = false;
   RefSmartPointer spref(arObject.hRef);
   if (spref && !spref->TestFlag(11) && !spref->TestFlag(5)) {
     CombatController *controller = GetCombatController();
@@ -642,9 +642,9 @@ bool CombatBehaviorContextAcquireObject::AcquireObject(
       count = abs((int)spref->GetInventoryObjectCount(arObject.Object.pObject));
     else
       count = ExtraDataList_GetCount(spref->spExtraList);
-    acquired = spref->ActivateRef(spattacker, arObject.Object.pObject, count,
+    bresult = spref->ActivateRef(spattacker, arObject.Object.pObject, count,
                                   false, false, false);
-    if (acquired && Object.Object == arObject.Object &&
+    if (bresult && Object.Object == arObject.Object &&
         !(SecondaryObject.fRadius < 0.0f)) {
       RefSmartPointer spsecondaryRef(SecondaryObject.hRef);
       if (spsecondaryRef) {
@@ -655,7 +655,7 @@ bool CombatBehaviorContextAcquireObject::AcquireObject(
         float reach = Actor_GetForwardLength(spattacker) * scale;
         float radius = spattacker->GetRadius() + extraRadius + reach;
         if (!(distance > radius * radius))
-          acquired = AcquireObject(SecondaryObject);
+          bresult = AcquireObject(SecondaryObject);
       }
     }
   }
@@ -663,7 +663,7 @@ bool CombatBehaviorContextAcquireObject::AcquireObject(
     Object.Clear();
   else if (arObject.Object == SecondaryObject.Object)
     SecondaryObject.Clear();
-  return acquired;
+  return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_AcquireObject
 
@@ -3250,11 +3250,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_AIProcess(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_AIProcess(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_AIProcess(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -5274,7 +5274,7 @@ public:
 
 // src: PC_PDB_2019 0x1410d9180
 bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
@@ -5286,14 +5286,14 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(aiNewSize, sizeof(Elem));
+            bres = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -5301,10 +5301,10 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_CombatAcquireSearchDebugData
 
@@ -5369,7 +5369,7 @@ public:
 
 // src: PC_PDB_2019 0x1410d92a0
 bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
@@ -5381,14 +5381,14 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(aiNewSize, sizeof(Elem));
+            bres = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -5396,9 +5396,9 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_CombatBehaviorFindObject(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_CombatBehaviorFindObject

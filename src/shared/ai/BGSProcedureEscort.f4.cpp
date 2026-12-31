@@ -301,8 +301,8 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
     if (spescortedActor && !spescortedActor->IsDisabled()) {
       AIProcess *pProcess = spescortedActor->currentProcess;
       if (pProcess) {
-        TESPackage *pPackage = pProcess->GetPackageThatIsRunning();
-        if (pPackage && pPackage->GetIsCreated() && spescortedActor->IsFollowing(arContext.pActor))
+        TESPackage *pescortedActorPack = pProcess->GetPackageThatIsRunning();
+        if (pescortedActorPack && pescortedActorPack->GetIsCreated() && spescortedActor->IsFollowing(arContext.pActor))
           pProcess->ClearCurrentPackage(*spescortedActor);
       }
     }

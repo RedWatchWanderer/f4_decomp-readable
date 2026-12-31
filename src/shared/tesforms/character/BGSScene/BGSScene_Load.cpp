@@ -272,8 +272,8 @@ bool BGSScene::Load(TESFile *apFile) {
     case kOBTE:
     case kOBML:
     case kOBLT:
-      if (BGSMod::Template::Items *items = GetObjectTemplate())
-        BGSMod_Template_Items_Load(items, apFile);
+      if (BGSMod::Template::Items *ptemplate = GetObjectTemplate())
+        BGSMod_Template_Items_Load(ptemplate, apFile);
       break;
     case kANAM: {
       unsigned short itype = 0;
@@ -304,12 +304,12 @@ bool BGSScene::Load(TESFile *apFile) {
     case kHNAM: {
       MemoryContext phaseContext(107);
       void *mem = HeapAllocate(sizeof(BGSScenePhase));
-      BGSScenePhase *pPhase = mem ? new (mem) BGSScenePhase : 0;
-      if (bResult && BGSScenePhase_Load(pPhase, apFile)) {
-        Append(PhasesA, pPhase);
-      } else if (pPhase) {
-        pPhase->~BGSScenePhase();
-        HeapFree(pPhase);
+      BGSScenePhase *pphase = mem ? new (mem) BGSScenePhase : 0;
+      if (bResult && BGSScenePhase_Load(pphase, apFile)) {
+        Append(PhasesA, pphase);
+      } else if (pphase) {
+        pphase->~BGSScenePhase();
+        HeapFree(pphase);
       }
       break;
     }

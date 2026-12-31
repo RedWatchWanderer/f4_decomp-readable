@@ -596,11 +596,11 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
         apEvent->QUserEvent() == UserEvents::QPause() || apEvent->QUserEvent() == UserEvents::QConsole();
     const bool menusAllowed = BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_MENU) &&
         VATS::QInstance().eMode == VATS::VATS_MODE_NONE;
-    const bool playerDying = pPlayer_2 &&
+    const bool bdeadOrDying = pPlayer_2 &&
         (pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DYING || pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
     const int powerArmorState = pPlayer_2 ? pPlayer_2->spExtraList->GetPowerArmorState() : 0;
 
-    if (!UI::QInstance().QMenuMode() && !playerDying && apEvent->QUserEvent() == UserEvents::QVATS() &&
+    if (!UI::QInstance().QMenuMode() && !bdeadOrDying && apEvent->QUserEvent() == UserEvents::QVATS() &&
         BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_VATS | UserEvents::UEF_FIGHTING) &&
         BSInputEnableManager::QInstance().OtherEventEnabled(OtherInputEvents::OEF_VATS) &&
         (powerArmorState == 0 || powerArmorState == 2 || powerArmorState == 7))
@@ -625,7 +625,7 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
                 MenuOpenHandler_bMenuOpenedThisFrame = true;
             }
         }
-        if (!UI::QInstance().QMenuMode() && !playerDying && apEvent->QUserEvent() == UserEvents::QCameraPath())
+        if (!UI::QInstance().QMenuMode() && !bdeadOrDying && apEvent->QUserEvent() == UserEvents::QCameraPath())
         {
             bCameraPathStart.uValue.b = true;
             SettingHandlerMap::SettingUpdated(bCameraPathStart);

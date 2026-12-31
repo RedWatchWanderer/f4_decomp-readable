@@ -614,15 +614,15 @@ inline void InvalidateValueCache(ScriptLocals* store, uint32_t id)
 
 void ScriptLocals::SetVariable(uint32_t auiID, float value)
 {
-    ValueLink* link = m_pLocalList;
-    while (link)
+    ValueLink* pList = m_pLocalList;
+    while (pList)
     {
-        SCRIPT_LOCAL* entry = link->entry;
+        SCRIPT_LOCAL* entry = pList->entry;
         if (!entry)
         {
             return;
         }
-        link = link->next;
+        pList = pList->next;
         if (entry->uiID == auiID)
         {
             entry->fValue = value;
@@ -1285,8 +1285,8 @@ bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
     if (m_header_refObjectCount != apCompileData->header_refObjectCount)
         return true;
     const uint8_t* theirBytes = apCompileData->pOutput;
-    for (uint32_t i = 0; i < byteCount; ++i, ++theirBytes) {
-        if (m_data[i] != *theirBytes)
+    for (uint32_t n = 0; n < byteCount; ++n, ++theirBytes) {
+        if (m_data[n] != *theirBytes)
             return true;
     }
 
@@ -1295,20 +1295,20 @@ bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
     if (theirConditions->ItemCount() != ourConditions->ItemCount())
         return true;
     for (; theirConditions && ourConditions; theirConditions = theirConditions->next, ourConditions = ourConditions->next) {
-        Condition* theirs = theirConditions->item;
-        Condition* ours = ourConditions->item;
-        if (theirs && ours && ScriptVariable_Compare(theirs, ours))
+        Condition* pnew = theirConditions->item;
+        Condition* pold = ourConditions->item;
+        if (pnew && pold && ScriptVariable_Compare(pnew, pold))
             return true;
     }
 
-    const SimpleList<Keyword>* theirKeywords = &apCompileData->keywords;
+    const SimpleList<Keyword>* pNewList = &apCompileData->keywords;
     const SimpleList<Keyword>* ourKeywords = &keywords;
-    if (theirKeywords->ItemCount() != ourKeywords->ItemCount())
+    if (pNewList->ItemCount() != ourKeywords->ItemCount())
         return true;
-    for (; theirKeywords && ourKeywords; theirKeywords = theirKeywords->next, ourKeywords = ourKeywords->next) {
-        Keyword* theirs = theirKeywords->item;
-        Keyword* ours = ourKeywords->item;
-        if (theirs && ours && theirs->unk10 != ours->unk10)
+    for (; pNewList && ourKeywords; pNewList = pNewList->next, ourKeywords = ourKeywords->next) {
+        Keyword* pnew = pNewList->item;
+        Keyword* pold = ourKeywords->item;
+        if (pnew && pold && pnew->unk10 != pold->unk10)
             return true;
     }
     return false;
@@ -1606,9 +1606,9 @@ bool Script::Load(TESFile* pFile)
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
-                    if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, pFile);
+                    void* ptemplate = GetObjectTemplate();
+                    if (ptemplate)
+                        BGSMod_Template_Items_Load(ptemplate, pFile);
                 }
                 break;
             case 'MANQ':
@@ -1735,12 +1735,12 @@ void Script::SetText(const char* newText)
     if (oldText)
         MemoryManager::GetSingleton().Deallocate(oldText, false);
     if (newText) {
-        size_t length = strlen(newText);
-        size_t size = length + 1;
+        size_t iSize = strlen(newText);
+        size_t size = iSize + 1;
         char* copy = (char*)MemoryManager::GetSingleton().Allocate(size, 0, false);
         memset(copy, 0, size);
         text = copy;
-        memcpy(copy, newText, length);
+        memcpy(copy, newText, iSize);
     } else {
         text = 0;
     }
@@ -1999,7 +1999,7 @@ bool Script_Run(Script *script, TESObjectREFR *ownerObject, ScriptLocals *ownerV
   Script_pScopeRef = ownerObject;
   void *savedResult = Script_pScopePackageDataList;
   Script_pScopePackageDataList = 0;
-  bool result = ScriptRunManager_Run(ScriptRunManager_Instance(), script, ownerObject, ownerVars, ownerContainer,
+  bool bretVal = ScriptRunManager_Run(ScriptRunManager_Instance(), script, ownerObject, ownerVars, ownerContainer,
                               abIsPartialScript, false, false, 0.0f);
   Script_pScopeQuest = savedOwner;
   Script_pScopeEvent = savedContext;
@@ -2021,7 +2021,7 @@ bool Script_Run(Script *script, TESObjectREFR *ownerObject, ScriptLocals *ownerV
     if (ref && ref->uiVariableID)
       ref->pForm = 0;
   }
-  return result;
+  return bretVal;
 }
 }   // namespace ns_Script_Run
 
@@ -2128,17 +2128,17 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
     LookupLink* link = &list->links;
     while (link != 0)
     {
-        LookupEntry* entry = link->entry;
-        if (entry == 0)
+        LookupEntry* pVar = link->entry;
+        if (pVar == 0)
         {
             break;
         }
 
         LookupLink* next = link->next;
-        if (_stricmp(entry->name != 0 ? entry->name : "", name) == 0)
+        if (_stricmp(pVar->name != 0 ? pVar->name : "", name) == 0)
         {
-            *outId = entry->id;
-            return entry->kind != 0 ? 0x73 : 0x66;
+            *outId = pVar->id;
+            return pVar->kind != 0 ? 0x73 : 0x66;
         }
         link = next;
     }
@@ -2266,17 +2266,17 @@ public:
 
 bool Script::Script_CheckParentQuest(TESForm* apOwner)
 {
-    bool result = true;
+    bool bretval = true;
     if (pParentQuest && pParentQuest != apOwner) {
-        result = false;
+        bretval = false;
         if (!IsDeleted()) {
             uint32_t uitempint = refId;
             AddCompileIndex(uitempint, GetFile(-1));
             if (uitempint == apOwner->formID)
-                result = true;
+                bretval = true;
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_Script_CheckParentQuest
 
@@ -2352,30 +2352,30 @@ SCRIPT_REFERENCED_OBJECT* Script::GetReferencedObject(unsigned int aiIndex, Scri
     if (Script_pLastRefSearchScript == this && Script_iLastRefSearchIndex == aiIndex && Script_pLastScriptLocals == apScriptLocals)
         return Script_pLastRefObject;
 
-    BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pNode = &m_referencedObjects;
-    unsigned int i = 1;
-    while (pNode && (pNode->m_pkNext || pNode->m_item) && i < aiIndex)
+    BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pList = &m_referencedObjects;
+    unsigned int iCount = 1;
+    while (pList && (pList->m_pkNext || pList->m_item) && iCount < aiIndex)
     {
-        pNode = pNode->m_pkNext;
-        ++i;
+        pList = pList->m_pkNext;
+        ++iCount;
     }
-    if (!pNode)
+    if (!pList)
         return 0;
 
-    SCRIPT_REFERENCED_OBJECT* pObject = pNode->m_item;
-    if (pObject->uiVariableID && apScriptLocals)
+    SCRIPT_REFERENCED_OBJECT* pRefObj = pList->m_item;
+    if (pRefObj->uiVariableID && apScriptLocals)
     {
         SCRIPT_VALUE formID;
-        formID.f = apScriptLocals->GetVariable(pObject->uiVariableID, this);
+        formID.f = apScriptLocals->GetVariable(pRefObj->uiVariableID, this);
         if (formID.u)
-            pObject->pForm = TESForm::GetFormByNumericID(formID.u);
+            pRefObj->pForm = TESForm::GetFormByNumericID(formID.u);
     }
 
     Script_pLastRefSearchScript = this;
     Script_pLastScriptLocals = apScriptLocals;
-    Script_pLastRefObject = pObject;
+    Script_pLastRefObject = pRefObj;
     Script_iLastRefSearchIndex = aiIndex;
-    return pObject;
+    return pRefObj;
 }
 }   // namespace ns_Script_GetReferencedObject
 
@@ -2475,12 +2475,12 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
     short paramCount = *(short*)(apCompiledParams + auiOffset);
     auiOffset += 2;
 
-    va_list ap;
-    va_start(ap, apScriptLocals);
+    va_list argList;
+    va_start(argList, apScriptLocals);
 
-    for (short paramIndex = 0; paramIndex < paramCount; ++paramIndex)
+    for (short n = 0; n < paramCount; ++n)
     {
-        if (scriptParameterDefs[apParameters[paramIndex].eParamType].isReference)
+        if (scriptParameterDefs[apParameters[n].eParamType].isReference)
         {
             if (apCompiledParams[auiOffset++] != 0x72)
                 return false;
@@ -2492,14 +2492,14 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
 
             if (apScript->GetIsCompiled() && referencedObject && referencedObject->pObject)
             {
-                switch (static_cast<int>(apParameters[paramIndex].eParamType))
+                switch (static_cast<int>(apParameters[n].eParamType))
                 {
                 case 3:
                     if (!TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(referencedObject->pObject->cFormType)))
                         return false;
                 case 21:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
@@ -2513,7 +2513,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (!TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(referencedObject->pObject->cFormType)) && referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2521,7 +2521,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 56:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
@@ -2537,7 +2537,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (!IsRefForm32(static_cast<ENUM_FORM_ID>(referencedObject->pObject->cFormType)))
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
@@ -2552,7 +2552,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x41)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2562,7 +2562,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x3f)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2572,7 +2572,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x4a && referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2580,7 +2580,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 7:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = dynamic_cast<SpellItem*>(referencedObject->pObject);
                         if (!*ppForm)
                             return false;
@@ -2588,7 +2588,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 11:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = dynamic_cast<MagicItem*>(referencedObject->pObject);
                         if (!*ppForm)
                             return false;
@@ -2596,7 +2596,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 31:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = dynamic_cast<EffectSetting*>(referencedObject->pObject);
                         if (!*ppForm)
                             return false;
@@ -2606,7 +2606,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x12)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2616,7 +2616,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x71)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2626,7 +2626,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x4e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2636,7 +2636,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x50)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2646,7 +2646,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x11)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2656,7 +2656,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x6a)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2666,7 +2666,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 4)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2676,7 +2676,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 5)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2686,7 +2686,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0xd)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2696,7 +2696,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0xe)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2706,7 +2706,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0xb)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2716,7 +2716,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x2a && referencedObject->pObject->cFormType != 0x37 && referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2724,7 +2724,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 25:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
@@ -2739,7 +2739,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x52)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2749,7 +2749,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x53)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2759,7 +2759,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x39)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2769,7 +2769,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x5d)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2779,7 +2779,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x5c)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2789,7 +2789,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x2d)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2797,7 +2797,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     break;
                 case 35:
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
@@ -2816,7 +2816,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x58)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2826,7 +2826,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2836,7 +2836,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0xa)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2846,7 +2846,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x5f)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2856,7 +2856,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x32)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2866,7 +2866,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x6c)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2876,7 +2876,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x6b)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2887,7 +2887,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->IsReference())
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2897,7 +2897,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x3d)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2907,7 +2907,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0xc)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2917,7 +2917,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x7e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2927,7 +2927,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x7f)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2937,7 +2937,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x65 && referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2947,7 +2947,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x3c)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2957,7 +2957,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x86)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2967,7 +2967,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 6)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2977,7 +2977,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 0x62)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2987,14 +2987,14 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (referencedObject->pObject->cFormType != 4 && referencedObject->pObject->cFormType != 0x5e)
                         return false;
                     {
-                        TESForm** ppForm = va_arg(ap, TESForm**);
+                        TESForm** ppForm = va_arg(argList, TESForm**);
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
                     }
                     break;
                 default:
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Param_type_d_referenced_object_unimpleme, apParameters[paramIndex].eParamType);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Param_type_d_referenced_object_unimpleme, apParameters[n].eParamType);
                     return false;
                 }
             }
@@ -3002,26 +3002,26 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
             {
                 if (referencedObject)
                     return false;
-                if (!apParameters[paramIndex].bOptional)
+                if (!apParameters[n].bOptional)
                     return false;
-                va_arg(ap, void*);
+                va_arg(argList, void*);
             }
         }
         else
         {
-            switch (static_cast<int>(apParameters[paramIndex].eParamType))
+            switch (static_cast<int>(apParameters[n].eParamType))
             {
             case 0:
                 {
-                    short stringLength = *(short*)(apCompiledParams + auiOffset);
+                    short sSize = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
                     {
-                        char* dest = va_arg(ap, char*);
-                        memcpy(dest, apCompiledParams + auiOffset, stringLength);
-                        dest[stringLength] = 0;
+                        char* dest = va_arg(argList, char*);
+                        memcpy(dest, apCompiledParams + auiOffset, sSize);
+                        dest[sSize] = 0;
                     }
-                    auiOffset += stringLength;
+                    auiOffset += sSize;
                 }
                 break;
             case 1:
@@ -3031,7 +3031,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (!GetValue(dValue, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, true))
                         return false;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = static_cast<int>(dValue);
+                        *va_arg(argList, int*) = static_cast<int>(dValue);
                 }
                 break;
             case 2:
@@ -3040,12 +3040,12 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     if (!GetValue(dValue, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, true))
                         return false;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, float*) = dValue;
+                        *va_arg(argList, float*) = dValue;
                 }
                 break;
             case 8:
                 if (apScript->GetIsCompiled())
-                    *va_arg(ap, unsigned char*) = apCompiledParams[auiOffset];
+                    *va_arg(argList, unsigned char*) = apCompiledParams[auiOffset];
                 ++auiOffset;
                 break;
             case 10:
@@ -3053,7 +3053,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 18:
@@ -3061,7 +3061,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 28:
@@ -3069,7 +3069,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 54:
@@ -3077,7 +3077,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 55:
@@ -3085,7 +3085,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 58:
@@ -3093,7 +3093,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 63:
@@ -3101,7 +3101,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 66:
@@ -3109,7 +3109,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 68:
@@ -3117,7 +3117,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 70:
@@ -3125,7 +3125,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     short value = *(short*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 41:
@@ -3133,7 +3133,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     int value = *(int*)(apCompiledParams + auiOffset);
                     auiOffset += 4;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = value;
+                        *va_arg(argList, int*) = value;
                 }
                 break;
             case 32:
@@ -3141,7 +3141,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     uint16_t value = *(uint16_t*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, unsigned char*) = static_cast<unsigned char>(value);
+                        *va_arg(argList, unsigned char*) = static_cast<unsigned char>(value);
                 }
                 break;
             case 81:
@@ -3150,7 +3150,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     auiOffset += 8;
                     if (apScript->GetIsCompiled())
                     {
-                        int* dest = va_arg(ap, int*);
+                        int* dest = va_arg(argList, int*);
                         dest[0] = pSrc[0];
                         dest[1] = pSrc[1];
                     }
@@ -3162,7 +3162,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     auiOffset += 8;
                     if (apScript->GetIsCompiled())
                     {
-                        int* dest = va_arg(ap, int*);
+                        int* dest = va_arg(argList, int*);
                         dest[0] = pSrc[0];
                         dest[1] = pSrc[1];
                     }
@@ -3173,7 +3173,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     uint16_t value = *(uint16_t*)(apCompiledParams + auiOffset);
                     auiOffset += 2;
                     if (apScript->GetIsCompiled())
-                        *va_arg(ap, int*) = static_cast<int>(value) << 16;
+                        *va_arg(argList, int*) = static_cast<int>(value) << 16;
                 }
                 break;
             default:
@@ -3266,7 +3266,7 @@ bool Script::GetValue(float& adValue, const char* apCompiledData, unsigned int& 
     if (!apScriptLocals)
         return false;
 
-    SCRIPT_REFERENCED_OBJECT* pReferencedObject = nullptr;
+    SCRIPT_REFERENCED_OBJECT* pRefObj = nullptr;
     if (abEndian)
     {
         const unsigned char scriptFlags = static_cast<unsigned char>(apScript->iFormFlags >> 3);
@@ -3274,19 +3274,19 @@ bool Script::GetValue(float& adValue, const char* apCompiledData, unsigned int& 
     }
 
     // Q14: Keep the floating-point literal's operand offset separate from the script cursor.
-    char valueType = apCompiledData[auiDataOffset];
+    char cType = apCompiledData[auiDataOffset];
     const size_t operandOffset = auiDataOffset + 1;
     ++auiDataOffset;
-    switch (valueType)
+    switch (cType)
     {
     default:
-        if (valueType == 'z')
+        if (cType == 'z')
         {
             memcpy(&adValue, apCompiledData + operandOffset, sizeof(adValue));
             auiDataOffset += sizeof(adValue);
             return true;
         }
-        if (valueType != 'X')
+        if (cType != 'X')
             goto readVariable;
         break;
 
@@ -3299,38 +3299,38 @@ bool Script::GetValue(float& adValue, const char* apCompiledData, unsigned int& 
     case 'Z':
     case 'r':
     {
-        const short refIndex = *reinterpret_cast<const short*>(apCompiledData + auiDataOffset);
-        auiDataOffset += sizeof(refIndex);
-        pReferencedObject = apScript->GetReferencedObject(refIndex, apScriptLocals);
+        const short sRefObjectIndex = *reinterpret_cast<const short*>(apCompiledData + auiDataOffset);
+        auiDataOffset += sizeof(sRefObjectIndex);
+        pRefObj = apScript->GetReferencedObject(sRefObjectIndex, apScriptLocals);
 
         // Q14: Keep the resolved-reference branch as a single block.
-        if (pReferencedObject)
+        if (pRefObj)
         {
-            TESForm* pForm = pReferencedObject->pForm;
+            TESForm* pForm = pRefObj->pForm;
             if (!pForm && !abEndian)
             {
-                if (!pReferencedObject->uiVariableID)
+                if (!pRefObj->uiVariableID)
                     return false;
                 adValue = 0.0f;
                 return true;
             }
 
-            if (valueType == 'G')
+            if (cType == 'G')
             {
                 if (pForm)
                     adValue = static_cast<TESGlobal*>(pForm)->fValue;
                 return true;
             }
 
-            if (valueType == 'Z')
+            if (cType == 'Z')
             {
                 if (pForm)
                     memcpy(&adValue, &pForm->iFormID, sizeof(adValue));
                 return true;
             }
 
-            valueType = apCompiledData[auiDataOffset++];
-            if (valueType != 'X')
+            cType = apCompiledData[auiDataOffset++];
+            if (cType != 'X')
                 goto readVariable;
         }
         else
@@ -3344,13 +3344,13 @@ bool Script::GetValue(float& adValue, const char* apCompiledData, unsigned int& 
     {
         const short opcode = *reinterpret_cast<const short*>(apCompiledData + auiDataOffset);
         auiDataOffset += 2 * sizeof(short);
-        SCRIPT_FUNCTION* pFunction = ScriptCompiler::GetFunctionDef(static_cast<SCRIPT_OUTPUT>(opcode));
-        if (!pFunction)
+        SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler::GetFunctionDef(static_cast<SCRIPT_OUTPUT>(opcode));
+        if (!pFunctionDef)
             return false;
 
-        if (pReferencedObject && pReferencedObject->pForm)
+        if (pRefObj && pRefObj->pForm)
         {
-            TESForm* pForm = pReferencedObject->pForm;
+            TESForm* pForm = pRefObj->pForm;
             const unsigned int formType = pForm->cFormType;
             // src: reasoned bounds for reference form types
             const unsigned int firstReferenceForm = 0x40;
@@ -3360,31 +3360,31 @@ bool Script::GetValue(float& adValue, const char* apCompiledData, unsigned int& 
                 : nullptr;
         }
 
-        const SCRIPT_PARAMETER* pParameters = pFunction->pParameters;
+        const SCRIPT_PARAMETER* pParameterDef = pFunctionDef->pParameters;
         if (abEndian)
         {
-            if (pParameters)
-                ParseParameters(pParameters, apCompiledData, auiDataOffset, apRefObject,
+            if (pParameterDef)
+                ParseParameters(pParameterDef, apCompiledData, auiDataOffset, apRefObject,
                                 apContainer, apScript, apScriptLocals);
             return false;
         }
 
-        if ((!pFunction->bReferenceFunction || apRefObject) && pFunction->pExecuteFunction &&
-            pFunction->pExecuteFunction(pParameters, apCompiledData, apRefObject, apContainer,
+        if ((!pFunctionDef->bReferenceFunction || apRefObject) && pFunctionDef->pExecuteFunction &&
+            pFunctionDef->pExecuteFunction(pParameterDef, apCompiledData, apRefObject, apContainer,
                                         apScript, apScriptLocals, adValue, auiDataOffset))
             return true;
         return false;
     }
 
 readVariable:
-    const short variableIndex = *reinterpret_cast<const short*>(apCompiledData + auiDataOffset);
-    auiDataOffset += sizeof(variableIndex);
-    switch (valueType)
+    const short sVariableID = *reinterpret_cast<const short*>(apCompiledData + auiDataOffset);
+    auiDataOffset += sizeof(sVariableID);
+    switch (cType)
     {
     case 'f':
     case 'l':
     case 's':
-        adValue = ScriptLocals_GetVariable(apScriptLocals, variableIndex, apScript);
+        adValue = ScriptLocals_GetVariable(apScriptLocals, sVariableID, apScript);
         return true;
     default:
         return false;
@@ -3848,20 +3848,20 @@ void Script::RunDelayedScriptActionsOnReferences() {
     popFront(Script_ReferencesToDisable);
     ref->methods->disable(ref);
   }
-  for (ReferenceList *node = &Script_ReferencesToFadeDisable; node;) {
-    ReferenceList *next = node->m_pkNext;
-    if (!next && !node->m_item)
+  for (ReferenceList *plist = &Script_ReferencesToFadeDisable; plist;) {
+    ReferenceList *pnext = plist->m_pkNext;
+    if (!pnext && !plist->m_item)
       break;
-    TESObjectREFR *ref = node->m_item;
+    TESObjectREFR *ref = plist->m_item;
     SceneState *scene = ref->methods->get3D(ref);
     if (!scene || !scene->testFlag(14) ||
         !(scene = scene->methods->getRoot(scene)) ||
         (!scene->testFlag(15) && BSFadeNode_bFadeEnabled && scene->fade <= 0.0f)) {
       ref->methods->disable(ref);
       removeReference(Script_ReferencesToFadeDisable, ref);
-      next = node != &Script_ReferencesToFadeDisable ? next : &Script_ReferencesToFadeDisable;
+      pnext = plist != &Script_ReferencesToFadeDisable ? pnext : &Script_ReferencesToFadeDisable;
     }
-    node = next;
+    plist = pnext;
   }
   while (Script_ReferencesToDelete.m_pkNext || Script_ReferencesToDelete.m_item) {
     TESObjectREFR *ref = Script_ReferencesToDelete.m_item;
@@ -4005,16 +4005,16 @@ void Script::ClearLocalVariableRefObjects()
     if (Script_pLastRefSearchScript == this) {
         Script_pLastRefSearchScript = 0;
     }
-    ListNode* node = &listRefObjects;
-    while (node) {
-        if (!node->next && !node->entry) {
+    ListNode* plist = &listRefObjects;
+    while (plist) {
+        if (!plist->next && !plist->entry) {
             break;
         }
-        SCRIPT_REFERENCED_OBJECT* entry = node->entry;
-        if (entry && entry->uiVariableID) {
-            entry->pForm = 0;
+        SCRIPT_REFERENCED_OBJECT* prefObject = plist->entry;
+        if (prefObject && prefObject->uiVariableID) {
+            prefObject->pForm = 0;
         }
-        node = node->next;
+        plist = plist->next;
     }
 }
 }   // namespace ns_Script_ClearLocalVariableRefObjects
@@ -5944,7 +5944,7 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*apDealloca
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -5955,7 +5955,7 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*apDealloca
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }
@@ -5979,7 +5979,7 @@ void ListNode::BSSimpleList_ScriptVariable_RemoveAll(void (*apDeallocateFn)(List
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -5990,7 +5990,7 @@ void ListNode::BSSimpleList_ScriptVariable_RemoveAll(void (*apDeallocateFn)(List
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }

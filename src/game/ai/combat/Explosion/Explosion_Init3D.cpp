@@ -208,17 +208,17 @@ void Explosion::Init3D()
     {
         if ((!pParentCell || pParentCell->IsDistantFlag()) && obj->GetBit(0x4000))
         {
-            BSFadeNode* fade = obj->IsFadeNode();
-            if (fade)
+            BSFadeNode* pfade = obj->IsFadeNode();
+            if (pfade)
             {
-                fade->SetRange(FLT_MAX, FLT_MAX);
+                pfade->SetRange(FLT_MAX, FLT_MAX);
             }
         }
-        NiAVObject* radiusNode = BSUtilities::GetObjectByName(obj, FixedStrings_strBlastRadiusNode, true, true);
+        NiAVObject* pradiusNode = BSUtilities::GetObjectByName(obj, FixedStrings_strBlastRadiusNode, true, true);
         float scale;
-        if (radiusNode)
+        if (pradiusNode)
         {
-            scale = fOuterRadius / radiusNode->m_kLocal.m_Translate.Length();
+            scale = fOuterRadius / pradiusNode->m_kLocal.m_Translate.Length();
         }
         else
         {
@@ -226,10 +226,10 @@ void Explosion::Init3D()
         }
         obj->m_kLocal.m_fScale = fabsf(scale * fScale);
         obj->m_kLocal.m_Translate = data.Location;
-        NiPoint3A angles;
-        angles = data.Angle;
+        NiPoint3A angle;
+        angle = data.Angle;
         NiMatrix3 rot;
-        rot.FromEulerAnglesZXY(angles.z, angles.x, angles.y);
+        rot.FromEulerAnglesZXY(angle.z, angle.x, angle.y);
         obj->SetRotate(rot);
         if (pParentCell && pParentCell->GetHavokWorld())
         {
@@ -245,17 +245,17 @@ void Explosion::Init3D()
         {
             TESObjectREFR_AddMasterParticleAddonNodes(node, false);
         }
-        NiControllerManager* manager = NiControllerManager::GetNiControllerManager(obj);
-        if (!manager)
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(obj);
+        if (!pmanager)
         {
-            manager = NiControllerManager::GetNiControllerManager(node);
+            pmanager = NiControllerManager::GetNiControllerManager(node);
         }
         NiControllerSequence* sequence;
-        if (manager && (sequence = manager->GetSequenceByName(FixedStrings_strSpecialIdle_AreaEffect)) != 0)
+        if (pmanager && (sequence = pmanager->GetSequenceByName(FixedStrings_strSpecialIdle_AreaEffect)) != 0)
         {
-            manager->DeactivateAll(0.0f);
+            pmanager->DeactivateAll(0.0f);
             sequence->Activate(0, false, 1.0f, 0.0f, 0, false);
-            manager->m_uFlags |= 8;
+            pmanager->m_uFlags |= 8;
             sequence->m_fOffset = -FLT_MAX;
             if (f3dLifetime < sequence->m_fEndKeyTime)
             {

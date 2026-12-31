@@ -185,10 +185,10 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
       SetPhase(BGSCameraShot_rContext->spCameraNode.ptr, -afPlaybackTimer);
     ProcessForwardableRequest(BGSCameraShot_rContext->spCameraNode.ptr, &UpdateData);
     if (BGSCameraShot_rContext->cCameraHasRotation == -1) {
-      Controller *controller =
+      Controller *ptransController =
           NiObjectNET_GetController(BGSCameraShot_rContext->spCameraNode.ptr, &NiSingleInterpController_ms_RTTI);
-      if (controller) {
-        NiObject *interp = controller->methods->interpolator(controller, 0);
+      if (ptransController) {
+        NiObject *interp = ptransController->methods->interpolator(ptransController, 0);
         NiTransformInterpolator *transform =
             interp ? (interp->IsKindOf(&NiTransformInterpolator_ms_RTTI)
                           ? static_cast<NiTransformInterpolator *>(interp)

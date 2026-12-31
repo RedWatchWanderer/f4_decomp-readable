@@ -365,9 +365,9 @@ BSScript::Variable AttachAshPileFunctor::operator()()
             if (bhkPickData_HasHit(&kpickData))
             {
                 const hknpBody* pBody = bhkPickData_GetBody(&kpickData);
-                uint32_t uiMat = bhkUtilFunctions_GetMaterialForShape(pBody->pShape, kpickData.uiShapeKey);
+                uint32_t emat = bhkUtilFunctions_GetMaterialForShape(pBody->pShape, kpickData.uiShapeKey);
                 NiPoint3 khitNormal;
-                if (bhkUtilFunctions_GetMaterialIsStairs(uiMat))
+                if (bhkUtilFunctions_GetMaterialIsStairs(emat))
                 {
                     BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptargetActor);
                     BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, loc, khitNormal);

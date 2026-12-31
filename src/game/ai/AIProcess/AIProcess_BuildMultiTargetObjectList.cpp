@@ -256,11 +256,11 @@ void AIProcess_BuildMultiTargetObjectList(AIProcess* process, Actor* apActor, TE
             pPackage = process->CurrentPackage.pPackage;
         if (process->CurrentPackage.pPackage->GetPackageSearchLocation() != nullptr)
         {
-            unsigned int uiRadius = pPackage->GetSearchLocationRadius(apActor);
+            unsigned int iradius = pPackage->GetSearchLocationRadius(apActor);
             TESObjectCELL* pCell = pPackage->GetSearchLocationCell(apActor);
             pointB = pPackage->GetSearchLocationCoord(apActor);
-            if (uiRadius != 0)
-                facquireDist = (float)uiRadius;
+            if (iradius != 0)
+                facquireDist = (float)iradius;
             else if (pCell->IsInterior())
                 facquireDist = real_7f7fffff;
             else

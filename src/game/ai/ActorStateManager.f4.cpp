@@ -387,19 +387,19 @@ bool TestInterpretedAction(BGSActionData &arData)
                 NiPointer<BGSAttackData> spattackData;
                 pActor->GetAttackDataMap()->FindAttackData(arData.strAttack, spattackData);
                 if (spattackData) {
-                    const ActorValueInfo &rCost = pActor->GetActionCostActorValue();
+                    const ActorValueInfo &rinfo = pActor->GetActionCostActorValue();
                     if (spattackData->GetFlag(2) && pActor->IsPowerAttackCoolingDown()) {
                         if (pActor == TESObjectREFR_pPlayerRefr)
-                            SendHUDMessage::SendFlashMeterMessage(rCost);
+                            SendHUDMessage::SendFlashMeterMessage(rinfo);
                         arData.iResult = -1;
                         bResult = false;
                     } else {
                         BGSObjectInstanceT<TESObjectWEAP> weapon = pActor->GetCurrentWeapon(arData.EquipIndex);
                         float fDrain = CombatFormulas::CalcAttackActionPointsDrain(&pActor->avOwner, spattackData, weapon);
-                        float fCurrent = pActor->avOwner.GetActorValue(rCost);
+                        float fCurrent = pActor->avOwner.GetActorValue(rinfo);
                         if (fDrain > 0.0f && !(fCurrent > 0.0f && fCurrent >= fDrain)) {
                             if (pActor == TESObjectREFR_pPlayerRefr)
-                                SendHUDMessage::SendFlashMeterMessage(rCost);
+                                SendHUDMessage::SendFlashMeterMessage(rinfo);
                             arData.iResult = -1;
                             bResult = false;
                         }

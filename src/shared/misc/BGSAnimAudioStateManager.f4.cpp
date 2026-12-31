@@ -1029,8 +1029,8 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
         arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
     }
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
-        arSplitStrings.Push(BSFixedString(token));
+    for (char* pcharSplitOn = strtok_s(text, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(nullptr, apSplitOn, &ptokContext)) {
+        arSplitStrings.Push(BSFixedString(pcharSplitOn));
         if (abAllowEmptyFields) {
             while (*ptokContext && strchr(apSplitOn, *ptokContext)) {
                 *ptokContext = '\0';

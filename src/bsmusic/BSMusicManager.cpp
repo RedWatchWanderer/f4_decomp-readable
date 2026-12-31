@@ -1412,11 +1412,11 @@ bool HandlerList::BSTBinaryHeap_PushImpl_BSIMusicType(Handler* const* arElement)
     if (index != 0xffffffff) {
         new (&static_cast<Handler**>(allocator.data)[index]) Handler*(*arElement);
     }
-    bool added = index != 0xffffffff;
-    if (added) {
+    bool bresult = index != 0xffffffff;
+    if (bresult) {
         BSTBinaryHeap_MoveUp_BSIMusicType(index);
     }
-    return added;
+    return bresult;
 }
 }   // namespace ns_BSTBinaryHeap_PushImpl_BSIMusicType
 

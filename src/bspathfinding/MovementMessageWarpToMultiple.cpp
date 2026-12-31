@@ -205,15 +205,15 @@ uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 0x50);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 0x50);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != static_cast<uint32_t>(-1)) {
-        uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x50;
+    if (iindex != static_cast<uint32_t>(-1)) {
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(iindex) * 0x50;
         if (elem) {
             MovementMessageWarpToLocation_ctor_BSPathingLocation(elem, aP0, aP1);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MovementMessageWarpToLocation
 
@@ -736,19 +736,19 @@ struct Arr {
 
 extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathingStreamRead* self, Arr* arRetVal)
 {
-    uint32_t count;
+    uint32_t isize;
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &count);
-    BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arRetVal, count);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &isize);
+    BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     uint32_t i = 0;
-    if (count > 0) {
+    if (isize > 0) {
         do {
             Elem* elem = reinterpret_cast<Elem*>(
                 reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x50);
             void** evtbl = *reinterpret_cast<void***>(elem);
             reinterpret_cast<void(*)(Elem*, BSPathingStreamRead*)>(evtbl[4])(elem, self);
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return true;
 }
@@ -820,18 +820,18 @@ struct DynArray : public ArrAlloc {
 };
 
 bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -839,10 +839,10 @@ bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetS
     } else {
         BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize
 

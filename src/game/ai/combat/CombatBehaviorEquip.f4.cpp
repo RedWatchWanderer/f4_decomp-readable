@@ -311,7 +311,7 @@ public:
 // src: PC_PDB_2019 0x141106320
 void CombatBehaviorEquipObject::Enter()
 {
-	bool bResult = false;
+	bool bresult = false;
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	CombatBehaviorEquipContext* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorEquipContext>();
 	if (!spattacker.pPointer->IsAttacking(BGSEquipIndex_INVALID))
@@ -326,24 +326,24 @@ void CombatBehaviorEquipObject::Enter()
 		}
 		if (newItem == currentItem)
 		{
-			bResult = true;
+			bresult = true;
 		}
 		else if (newItem.pObject)
 		{
 			CombatInventory* pInventory = CombatBehaviorController_pCurrentThread->pTree->pController->pInventory;
 			if (!pInventory->IsItemEquipped(newItem) || pInventory->kItemMap.GetCount(newItem) > 1)
 			{
-				unsigned int uiStack = spattacker.pPointer->GetInventoryItemStack(newItem);
+				unsigned int uistackID = spattacker.pPointer->GetInventoryItemStack(newItem);
 				BGSObjectInstance kInstance(newItem.pObject, 0);
-				bResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pPointer, kInstance, uiStack, 1, pSlot, true, false, true, false, false);
+				bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pPointer, kInstance, uistackID, 1, pSlot, true, false, true, false, false);
 			}
 		}
 		else
 		{
-			bResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pPointer, pSlot, true, false);
+			bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pPointer, pSlot, true, false);
 		}
 	}
-	if (bResult)
+	if (bresult)
 	{
 		CombatBehaviorController_pCurrentThread->pTree->pController->pInventory->Equip(pContext->uiIndex, pContext->pItem);
 		pContext->bEquipped = true;

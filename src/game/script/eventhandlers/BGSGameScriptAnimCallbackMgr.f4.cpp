@@ -372,10 +372,10 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
         _InterlockedIncrement(&ptr->refCount);
     }
 
-    TESForm* form = TESForm::GetFormByNumericID(uiSenderFormID);
-    if (form != nullptr)
+    TESForm* pform = TESForm::GetFormByNumericID(uiSenderFormID);
+    if (pform != nullptr)
     {
-        TESObjectREFR* sender = ((TESObjectREFR* (__fastcall *)(TESForm*))form->vftable[0x198 / 8])(form);
+        TESObjectREFR* sender = ((TESObjectREFR* (__fastcall *)(TESForm*))pform->vftable[0x198 / 8])(pform);
         if (sender != nullptr)
         {
             TagScope tag = { etMemContextS };
@@ -642,10 +642,10 @@ BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> BSCore_CreateThr
 void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 {
     BSTSmartPointer<BSScript::IVirtualMachine> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
-    TESForm* pForm = TESForm::GetFormByNumericID(uiSenderFormID);
-    if (pForm)
+    TESForm* pform = TESForm::GetFormByNumericID(uiSenderFormID);
+    if (pform)
     {
-        TESObjectREFR* pRef = pForm->UnknownVirtual198();
+        TESObjectREFR* pRef = pform->UnknownVirtual198();
         if (pRef)
         {
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
@@ -4327,15 +4327,15 @@ bool GameScript::AnimCallbackMgr::LoadGame(BSScript::IVMSaveLoadInterface const&
     __declspec(align(8)) unsigned int uiRead;
     int iError = aStorage.Read(4, &uiRead);
     unsigned int uiCount = iError == 0 ? uiRead : 0;
-    bool bResult = iError == 0;
+    bool retVal = iError == 0;
     BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> spnewCallbacks;
     for (unsigned int i = 0; i < uiCount; ++i) {
-        if (!bResult)
+        if (!retVal)
             break;
         bool graphUnloaded = false;
         spnewCallbacks = new Internal::AnimationCallbacks();
-        bResult = spnewCallbacks->Load(aSaveLoadInterface, aStorage, graphUnloaded, arDataValid);
-        if (bResult && !spnewCallbacks->unk10.empty()) {
+        retVal = spnewCallbacks->Load(aSaveLoadInterface, aStorage, graphUnloaded, arDataValid);
+        if (retVal && !spnewCallbacks->unk10.empty()) {
             if (graphUnloaded) {
                 ProcessAnimationEvent(spnewCallbacks, FixedStrings_strGraphDeleting);
                 unloadedCallbacks.Add(spnewCallbacks);
@@ -4344,7 +4344,7 @@ bool GameScript::AnimCallbackMgr::LoadGame(BSScript::IVMSaveLoadInterface const&
             }
         }
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_LoadGame
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

@@ -289,18 +289,18 @@ extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // src: PC_PDB_2019 0x140715650
 void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool abRideHorse) {
-    Actor *pActor = &arContext.rParams.rProcessingActor;
-    AIProcess *pProcess = pActor->pCurrentProcess;
+    Actor *ractor = &arContext.rParams.rProcessingActor;
+    AIProcess *pProcess = ractor->pCurrentProcess;
     if (!pProcess || !pLocation || !pLocation->IsValid())
         return;
     float fRadius = NiMax(pLocation->GetRadius(), fAIDistanceRadiusMinLocation_uValue_str);
     const NiPoint3 &center = pLocation->GetLocation();
-    bool bSitting = Actor_IsInSittingSleepingState(pActor, false);
+    bool bSitting = Actor_IsInSittingSleepingState(ractor, false);
     bool bClosePoint = spPathRequest.pPtr && spPathRequest->GetType() == PathingRequestClosePoint_GetClassType();
-    bool bPathing = !bClosePoint && Actor_IsPathing(pActor);
+    bool bPathing = !bClosePoint && Actor_IsPathing(ractor);
     if (bPathing) {
         BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
-        Actor_GetCurrentPathingRequest(pActor, spactorCurrentRequest);
+        Actor_GetCurrentPathingRequest(ractor, spactorCurrentRequest);
         if (spPathRequest.pPtr != spactorCurrentRequest.pPtr) {
             spPathRequest.Reset();
             bPathing = false;
@@ -308,24 +308,24 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
         }
     }
     if (bSitting) {
-        (*reinterpret_cast<const ActorDispatch *const *>(pActor))->onSitting(pActor);
+        (*reinterpret_cast<const ActorDispatch *const *>(ractor))->onSitting(ractor);
         return;
     }
     if (!bPathing) {
-        if (!pLocation->IsWithin(pActor)) {
+        if (!pLocation->IsWithin(ractor)) {
             if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
                 return;
             ScopedMemoryTag tag;
             spPathRequest = new PathingRequest;
             {
                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> request(spPathRequest);
-                Actor_BuildRequest_TESObjectCELL(pActor, request, pLocation->GetLocation(), pLocation->GetCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocation(), pLocation->GetCell(),
                               pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
             }
             spPathRequest->SetRadiusMode(false);
-            if (Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spPathRequest))
+            if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest))
                 fDelayTimer.fTimeStamp =
-                    AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(pActor)) + AITimer_fTimer;
+                    AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor)) + AITimer_fTimer;
             return;
         }
         if (bClosePoint) {
@@ -333,7 +333,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             if (pClosePoint->bSucceeded) {
                 FramesWaitedForSuccess = 0;
                 NiPoint3 pointB(pClosePoint->Goal.Location.Location);
-                bool bSwim = TESObjectREFR_GetRelevantWaterHeight(pActor) > pActor->data.Location.z && Actor_SwimsOnly(pActor);
+                bool bSwim = TESObjectREFR_GetRelevantWaterHeight(ractor) > ractor->data.Location.z && Actor_SwimsOnly(ractor);
                 if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
                     return;
                 if (fDelayTimer.fTimeStamp - AITimer_fTimer > 0.0f)
@@ -346,9 +346,9 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
                 spPathRequest = new PathingRequest;
                 {
                     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> request(spPathRequest);
-                    TESObjectCELL *pCell = pActor->pParentCell;
-                    TESWorldSpace *pWorldSpace = TESObjectREFR_GetWorldSpace(pActor);
-                    Actor_BuildRequest_TESObjectCELL(pActor, request, pointB, pCell, pWorldSpace, fAIDistanceRadiusMinLocation_uValue_str, 0, false);
+                    TESObjectCELL *pCell = ractor->pParentCell;
+                    TESWorldSpace *pWorldSpace = TESObjectREFR_GetWorldSpace(ractor);
+                    Actor_BuildRequest_TESObjectCELL(ractor, request, pointB, pCell, pWorldSpace, fAIDistanceRadiusMinLocation_uValue_str, 0, false);
                 }
                 spPathRequest->SetRadiusMode(true);
                 NiPoint3 flatUnitToCenter = center - pointB;
@@ -359,9 +359,9 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
                 NiPoint3 rotated = flatUnitToCenter * cosf(fAngle) + right * sinf(fAngle);
                 NiPoint3 goalPointToFace = rotated * BSRandom::Float0To1() * fRadius + center;
                 spPathRequest->Goal.SetPointToFace(goalPointToFace, 1.17549435e-38f);
-                if (Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spPathRequest))
+                if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest))
                     fDelayTimer.fTimeStamp =
-                        (bSwim ? 1.0f : AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(pActor))) +
+                        (bSwim ? 1.0f : AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor))) +
                         AITimer_fTimer;
                 return;
             }
@@ -376,22 +376,22 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
         }
         BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> spRequest(
             new PathingRequestClosePoint);
-        spRequest->ActorAttributes.ucTraversalFlags = Actor_GetTraversalFlags(pActor);
+        spRequest->ActorAttributes.ucTraversalFlags = Actor_GetTraversalFlags(ractor);
         {
             BSPathingLocation start;
-            spRequest->Start.SetLocation(*Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &start, center, pActor));
+            spRequest->Start.SetLocation(*Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &start, center, ractor));
             BSPathingLocation_dtor(&start);
         }
         spRequest->Goal.Location.uiFlags |= 2;
         spRequest->fMinDistance = BSRandom::Float(fMinDist, fRadius * 2.0f);
         {
             BSPathingLocation location;
-            BSPathingLocation_operator_assign(&spRequest->MinDistLoc, *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &location, pActor));
+            BSPathingLocation_operator_assign(&spRequest->MinDistLoc, *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &location, ractor));
             BSPathingLocation_dtor(&location);
         }
         spRequest->fMaxDistance = pLocation->GetMaxRadius();
         if (FramesWaitedForSuccess > iFramesBetweenClosePointRequests_uValue_str) {
-            if (Actor_AvoidsRoads(pActor)) {
+            if (Actor_AvoidsRoads(ractor)) {
                 spRequest->bPreferredTrisOnly = false;
                 spRequest->NonPreferredTrisOnly = true;
             } else {
@@ -401,11 +401,11 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             }
         }
         spRequest->bStochastic = true;
-        Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spRequest);
+        Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spRequest);
         spPathRequest = spRequest;
         FramesWaitedForSuccess = 0;
     } else {
-        AIProcess_SetActorsAnimation(pProcess, pActor, 0x41, true);
+        AIProcess_SetActorsAnimation(pProcess, ractor, 0x41, true);
     }
 }
 }   // namespace ns_BGSProcedureWanderExecState_ProcessHigh

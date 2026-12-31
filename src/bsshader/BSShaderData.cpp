@@ -1529,9 +1529,9 @@ bool BSShaderData_LoadFromJSONStream(BSShaderData* self, const char* apJSONStrea
     Json_Value_ctor_ValueType(&root, 0);
     TempB reader;
     Json_Reader_ctor(&reader);
-    const char* p = imp_strrchr(apJSONStream, 0x7d);
-    if (p) {
-        if (Json_Reader_parse_jsoncpp(&reader, apJSONStream, p + 1, &root, result)) {
+    const char* pend = imp_strrchr(apJSONStream, 0x7d);
+    if (pend) {
+        if (Json_Reader_parse_jsoncpp(&reader, apJSONStream, pend + 1, &root, result)) {
             result = BSShaderData_LoadFromJSON(self, &root, aeShaderType);
         }
     }
@@ -1913,11 +1913,11 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     }
 
     const bool tileU = ReadToggle(root, val, TILE_U_JSON_NAME, true);
-    const bool tileV = ReadToggle(root, val, TILE_V_JSON_NAME, true);
+    const bool btileV = ReadToggle(root, val, TILE_V_JSON_NAME, true);
     if (tileU)
-        eClampMode = (tileV ? 1u : 0u) + 2;
+        eClampMode = (btileV ? 1u : 0u) + 2;
     else
-        eClampMode = tileV ? 1u : 0u;
+        eClampMode = btileV ? 1u : 0u;
 
     if (Json_Value_isMember_jsoncpp_2(root, U_OFFSET_JSON_NAME))
         UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, U_OFFSET_JSON_NAME));
@@ -1929,15 +1929,15 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
         UVScale_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, V_SCALE_JSON_NAME));
 
     fAlpha = ReadFloat(root, val, ALPHA_JSON_NAME, 1.0);
-    const char* blendMode = ReadText(root, val, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
-    bAlphaBlend = blendMode && *blendMode && _stricmp(blendMode, BLEND_MODE_NONE) != 0;
-    if (_stricmp(blendMode, BLEND_MODE_STANDARD) == 0) {
+    const char* pblend = ReadText(root, val, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
+    bAlphaBlend = pblend && *pblend && _stricmp(pblend, BLEND_MODE_NONE) != 0;
+    if (_stricmp(pblend, BLEND_MODE_STANDARD) == 0) {
         eAlphaSrcBlendMode = 6;
         eAlphaDestBlendMode = 7;
-    } else if (_stricmp(blendMode, BLEND_MODE_ADDITIVE) == 0) {
+    } else if (_stricmp(pblend, BLEND_MODE_ADDITIVE) == 0) {
         eAlphaSrcBlendMode = 6;
         eAlphaDestBlendMode = 0;
-    } else if (_stricmp(blendMode, BLEND_MODE_MULTIPLICATIVE) == 0) {
+    } else if (_stricmp(pblend, BLEND_MODE_MULTIPLICATIVE) == 0) {
         eAlphaSrcBlendMode = 4;
         eAlphaDestBlendMode = 1;
     }
@@ -2170,24 +2170,24 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
     if (apTarget == nullptr) {
         return;
     }
-    void* rbx = apTarget->unk138;
-    if (rbx == nullptr) {
+    void* psprop = apTarget->unk138;
+    if (psprop == nullptr) {
         return;
     }
-    if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(rbx) + 0x10) == 0) {
+    if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(psprop) + 0x10) == 0) {
         return;
     }
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(rbx);
-    int v = vtbl->fn1b0(rbx);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(psprop);
+    int v = vtbl->fn1b0(psprop);
     if (v != 8) {
-        Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(rbx);
-        if (vtbl2->fn1b0(rbx) != 0) {
+        Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(psprop);
+        if (vtbl2->fn1b0(psprop) != 0) {
             return;
         }
     }
     uint8_t shaderData[0x1e0];
     BSShaderData_ctor(shaderData);
-    void* p = BSFixedString_QString(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+    void* p = BSFixedString_QString(reinterpret_cast<uint8_t*>(psprop) + 0x10);
     if (BSMaterialDB_Demand(p, shaderData, 0) == 0) {
         BSShaderData_ApplyMaterialData(shaderData, apTarget, 0);
     }
@@ -3599,18 +3599,18 @@ void BSShader_Util_BSShader_CollectValues(Value* arRoot, const BSShaderData& arD
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, U_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.UVScale_x));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, V_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.UVScale_y));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_JSON_NAME), Json_Value_ctor_double(&value, arData.fAlpha));
-    const char* blendMode = BLEND_MODE_NONE;
+    const char* pblendMode = BLEND_MODE_NONE;
     if (arData.bAlphaBlend) {
         if (arData.eAlphaSrcBlendMode == NiAlphaProperty::ALPHA_SRCALPHA) {
             if (arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_INVSRCALPHA)
-                blendMode = BLEND_MODE_STANDARD;
+                pblendMode = BLEND_MODE_STANDARD;
             else if (arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_ONE)
-                blendMode = BLEND_MODE_ADDITIVE;
+                pblendMode = BLEND_MODE_ADDITIVE;
         } else if (arData.eAlphaSrcBlendMode == NiAlphaProperty::ALPHA_DESTCOLOR && arData.eAlphaDestBlendMode == NiAlphaProperty::ALPHA_ZERO) {
-            blendMode = BLEND_MODE_MULTIPLICATIVE;
+            pblendMode = BLEND_MODE_MULTIPLICATIVE;
         }
     }
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_BLEND_MODE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, blendMode));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_BLEND_MODE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, pblendMode));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_TEST_REF_JSON_NAME), Json_Value_ctor_int(&value, arData.ucAlphaTestRef));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ALPHA_TEST_JSON_NAME), Json_Value_ctor_bool(&value, arData.bAlphaTest));
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ZBUFFER_WRITE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bZBufferWrite));
@@ -4620,13 +4620,13 @@ struct MaterialReader {
 // src: used to read the root material path from a length-prefixed material
 // stream.
 MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &arValue) {
-  uint32_t length;
-  uint8_t *bytes = reinterpret_cast<uint8_t *>(&length);
-  for (size_t i = 0; i < sizeof(length); ++i) {
+  uint32_t uilen;
+  uint8_t *bytes = reinterpret_cast<uint8_t *>(&uilen);
+  for (size_t i = 0; i < sizeof(uilen); ++i) {
     *bytes++ = *reader.cursor;
     ++reader.cursor;
   }
-  if (length) {
+  if (uilen) {
     {
       MaterialPath temporary;
       MaterialPath *decoded = BSFixedString_ctor_char(
@@ -4634,7 +4634,7 @@ MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &arValue) 
       BSFixedString_operator_assign_2(&arValue, decoded);
       BSFixedString_dtor(&temporary);
     }
-    reader.cursor += length;
+    reader.cursor += uilen;
   }
   return reader;
 }

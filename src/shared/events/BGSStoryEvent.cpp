@@ -589,11 +589,11 @@ struct Table {
 extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t auiMemberIndex, int aiMemberType)
 {
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance(self);
-    Table* table = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
-    if (table == nullptr || table->count < auiMemberIndex) {
+    Table* pmemberArray = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
+    if (pmemberArray == nullptr || pmemberArray->count < auiMemberIndex) {
         return false;
     }
-    return table->data[auiMemberIndex].unk00 == aiMemberType;
+    return pmemberArray->data[auiMemberIndex].unk00 == aiMemberType;
 }
 }   // namespace ns_BGSStoryEvent_CheckMemberType
 

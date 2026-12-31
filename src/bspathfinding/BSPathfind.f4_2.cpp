@@ -111,20 +111,20 @@ namespace BSPathingLockDataUtils {
 bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& arNavmesh, unsigned short ausTriangle,
     const BSTSmartPointer<BSPathingLockData>& lockData, float& arfOutCost)
 {
-    bool canOpen = static_cast<bool>(lockData);
-    if (canOpen) {
+    bool bresult = static_cast<bool>(lockData);
+    if (bresult) {
         BSScrapArray<PathingDoorPtr> closedDoorsA;
         if (arNavmesh.GetClosedDoorInfoForTriangle(ausTriangle, closedDoorsA)) {
-            for (unsigned int i = 0; canOpen && i < closedDoorsA.size; ++i) {
+            for (unsigned int i = 0; bresult && i < closedDoorsA.size; ++i) {
                 const BSPathingLockData* actorLock = lockData.get();
                 const PathingDoorPtr* doorData = closedDoorsA.GetData();
                 float doorCost = 0.0f;
-                canOpen = actorLock->CanTraverse(doorData[i], doorCost);
+                bresult = actorLock->CanTraverse(doorData[i], doorCost);
                 arfOutCost += doorCost;
             }
         }
     }
-    return canOpen;
+    return bresult;
 }
 }
 }   // namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle
@@ -284,7 +284,7 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
     BSPathingLocation* apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter* apFilter) {
     AllocationContextScope context;
     context.Enter(0x47);
-    bool clear = false;
+    bool bres = false;
     if (apReturnIntersectionLocation) {
         BSPathingLocation_operator_assign(apReturnIntersectionLocation, &aStartLocation);
     }
@@ -302,7 +302,7 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
             TraverseAdapter findMatchingEdgeFunctor = { &keepMeshes };
             FindMatchingEdgeFunctor traverseAdapter = { apFilter };
             NavmeshTriangleLocation hitLoc;
-            clear = BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(&rayCast, &findMatchingEdgeFunctor, &traverseAdapter, &hitLoc);
+            bres = BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(&rayCast, &findMatchingEdgeFunctor, &traverseAdapter, &hitLoc);
             if (apReturnIntersectionLocation) {
                 BSPathingLocation endLoc;
                 BSPathingLocation_operator_assign(apReturnIntersectionLocation, BSPathingLocation_ctor_ushort(&endLoc, hitLoc.position, BSNavmesh_QNavmeshInfo(hitLoc.navmesh), hitLoc.triangle));
@@ -311,7 +311,7 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
         }
     }
     context.Leave();
-    return clear;
+    return bres;
 }
 }   // namespace ns_BSPathing_CheckLineOfSight_NiPoint3
 

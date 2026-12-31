@@ -418,20 +418,20 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                 apActor->GetCurrentProcess() != 0 &&
                 !QInInitAnimationPositionQueue(apActor->GetActorHandle()))
             {
-                BSFaceGenNiNode* pFaceNode = apActor->GetFaceNodeSkinned();
-                if (pFaceNode)
+                BSFaceGenNiNode* pfacenode = apActor->GetFaceNodeSkinned();
+                if (pfacenode)
                 {
                     NiAVObject* pChild;
                     if (Main_spWorldRoot->m_kChildren.GetSize() > 0 && (pChild = Main_spWorldRoot->m_kChildren.GetAt(0)) != 0 &&
                         CheckFaceVisible(apActor->GetActorHandle()) &&
                         !(apActor->GetDistanceSqFromPoint(pChild->m_kLocal.m_Translate) >= real_49095440))
-                        pFaceNode->usFlags |= 0x800;
+                        pfacenode->usFlags |= 0x800;
                     else
-                        pFaceNode->usFlags &= 0xf7ff;
+                        pfacenode->usFlags &= 0xf7ff;
                     if (((uint8_t)(apActor->uiMoreFlags >> 3) & 1) != 0)
-                        pFaceNode->usFlags |= 0x1000;
+                        pfacenode->usFlags |= 0x1000;
                     else
-                        pFaceNode->usFlags &= 0xefff;
+                        pfacenode->usFlags &= 0xefff;
                 }
                 if (apActor->GetCurrentProcessType() == 0)
                 {

@@ -125,13 +125,13 @@ public:
 
 bool BSFaceGenModel::ApplyMorphToExistingMesh(const BSFixedString& arMorphName, TESModelTri* apMorphs, NiPointer<BSTriShape>& aspReturnMesh, float afAmount, bool abApplyToBase)
 {
-    BSTSmartPointer<BSFaceGenDB::TRI::TriData> sptri; bool bResult = false;
+    BSTSmartPointer<BSFaceGenDB::TRI::TriData> sptri; bool bappliedMorph = false;
     BSFaceGenDB::TRI::DBTraits::ArgsType args(aspReturnMesh.m_pObject->uiNumVertices);
     if (BSFaceGenDB::TRI::Demand(apMorphs->GetModel(), sptri, args) == BSResource::kNone) {
         spMeshData->spMorphData = sptri->spMorphData.m_pObject;
-         bResult = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.m_pObject, afAmount, abApplyToBase);
+         bappliedMorph = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.m_pObject, afAmount, abApplyToBase);
     }
     BSFixedString_dtor(&args.strName);
-    return bResult;
+    return bappliedMorph;
 }
 }   // namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh

@@ -16,8 +16,8 @@ public:
 
 bool IsActorAdvancing(Actor* apActor)
 {
-    const CombatInventory* const ranges = apActor->pCombatController->ranges;
+    const CombatInventory* const pinventory = apActor->pCombatController->ranges;
     const float minimumRange = fCombatRangedGrenadeThrowMinimumRange.Float();
-    const float range = ranges->fMaximumOffensiveRange > minimumRange ? ranges->fMaximumOffensiveRange : minimumRange;
-    return !(range >= ranges->fEffectiveDistanceMin);
+    const float range = pinventory->fMaximumOffensiveRange > minimumRange ? pinventory->fMaximumOffensiveRange : minimumRange;
+    return !(range >= pinventory->fEffectiveDistanceMin);
 }

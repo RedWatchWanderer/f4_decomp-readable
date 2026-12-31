@@ -150,20 +150,20 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
   char cbuf[1024];
   cbuf[0] = 0;
   char cparentDashes[260];
-  unsigned depth = 0;
+  unsigned uiNumParents = 0;
   for (BGSStoryManagerNodeBase *parent = apParentForm; parent; parent = parent->pParent)
-    ++depth;
-  for (unsigned i = 0; i < depth; ++i)
+    ++uiNumParents;
+  for (unsigned i = 0; i < uiNumParents; ++i)
     cparentDashes[i] = '-';
-  cparentDashes[depth] = 0;
+  cparentDashes[uiNumParents] = 0;
   switch (aeType) {
   case StartEvent: {
     char peventbuf[1024];
     unsigned eventIndex = apEvent->eventIndex;
-    const BGSRegisteredStoryEvent *eventData = BGSStoryEventManager_GetEventData(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), eventIndex);
+    const BGSRegisteredStoryEvent *peventData = BGSStoryEventManager_GetEventData(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), eventIndex);
     BGSStoryEventManager_BuildDisplayStringForEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), peventbuf, sizeof(peventbuf), *apEvent);
     unsigned eventID = apEvent->eventID;
-    FormatTextBuffer(cbuf, sizeof(cbuf), "Started processing event %08X: %s - %s\r\n", eventID, BGSRegisteredStoryEvent_QName(eventData), peventbuf);
+    FormatTextBuffer(cbuf, sizeof(cbuf), "Started processing event %08X: %s - %s\r\n", eventID, BGSRegisteredStoryEvent_QName(peventData), peventbuf);
     break;
   }
   case TimedOutEvent: {

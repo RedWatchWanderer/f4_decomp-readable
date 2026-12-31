@@ -587,9 +587,9 @@ void Store::Deallocate(void* apTrack, bool abTrack, Task** arHandle)
         if (task != 0) {
             uint8_t* data = CompactingStore_Accessor_BeginStoreBlockAccess(task);
             AllocHeader* header = (AllocHeader*)data - 1;
-            uint64_t info = header->info;
-            if ((info & 2) != 0) {
-                uint32_t offset = ((uint32_t)info & ~3u) - 0x18;
+            uint64_t uisizeFlags = header->info;
+            if ((uisizeFlags & 2) != 0) {
+                uint32_t offset = ((uint32_t)uisizeFlags & ~3u) - 0x18;
                 *(void**)&data[offset] = &CompactingStore_NoopMoveCallback_instance;
             }
             Task** slot = BSTObjectArena_Reserve_CompactingStore(tlsValue);
@@ -1240,16 +1240,16 @@ extern const char cstoreName_CompactingStore_2[]; // cstoreName
 void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
 {
     unsigned int storeBlockBytes = (static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - reinterpret_cast<char*>(pStoreBlockMin)) + 0xffff) & 0xffff0000;
-    uint64_t committedBytes = storeBlockBytes + reinterpret_cast<uintptr_t>(pAllocEnd) - reinterpret_cast<uintptr_t>(pAllocBase); // Q14: the committed byte count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
-    uint64_t allocated = uiAllocated;
-    uint64_t freeBytes = uiFree;
-    unsigned int blocks = uiNumFreeBlocks + uiNumAllocatedBlocks; // Q14: the total block count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
+    uint64_t uicommitted = storeBlockBytes + reinterpret_cast<uintptr_t>(pAllocEnd) - reinterpret_cast<uintptr_t>(pAllocBase); // Q14: the committed byte count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
+    uint64_t uiallocatedTotal = uiAllocated;
+    uint64_t uifreeTotal = uiFree;
+    unsigned int uiblockTotal = uiNumFreeBlocks + uiNumAllocatedBlocks; // Q14: the total block count, kept for the bytes (362 B with it, 362 B without but the bytes differ; the PDB lists no such local)
 
     apStats->pHeapName = cstoreName_CompactingStore_2;
     apStats->MemHeapSize = static_cast<unsigned int>(reinterpret_cast<char*>(pStoreEnd) - static_cast<char*>(pAllocBase));
-    apStats->MemHeapCommitted = static_cast<unsigned int>(committedBytes);
-    apStats->iMemAllocatedToBlocks = static_cast<int>(allocated + freeBytes);
-    apStats->iNumBlocks = static_cast<int>(blocks);
+    apStats->MemHeapCommitted = static_cast<unsigned int>(uicommitted);
+    apStats->iMemAllocatedToBlocks = static_cast<int>(uiallocatedTotal + uifreeTotal);
+    apStats->iNumBlocks = static_cast<int>(uiblockTotal);
     apStats->iNumFreeBlocks = static_cast<int>(uiNumFreeBlocks);
     apStats->iHeapOverhead = sizeof(Store);
     uint64_t blockOverhead = static_cast<uint64_t>(uiNumFreeBlocks) * 24 + (static_cast<uint64_t>(uiNumAllocatedBlocks) << 5);
@@ -1257,8 +1257,8 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
     apStats->iLargestFreeBlock = 0;
     apStats->iBlockOverhead = blockOverhead;
     apStats->iFreeListOverhead = static_cast<uint64_t>(storeBlockBytes) - blockOverhead;
-    apStats->iMemFreeInBlocks = static_cast<int>(freeBytes);
-    apStats->iMemUsedInBlocks = static_cast<int>(allocated);
+    apStats->iMemFreeInBlocks = static_cast<int>(uifreeTotal);
+    apStats->iMemUsedInBlocks = static_cast<int>(uiallocatedTotal);
 
     if (!abFullBlockInfo)
         return;
@@ -1277,10 +1277,10 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
     char* end = static_cast<char*>(pAllocEnd);
     for (char* block = static_cast<char*>(pAllocBase); block < end; )
     {
-        uint64_t header = *reinterpret_cast<uint64_t*>(block);
-        unsigned int size = static_cast<unsigned int>(header) & ~3u;
+        uint64_t uisizeFlags = *reinterpret_cast<uint64_t*>(block);
+        unsigned int size = static_cast<unsigned int>(uisizeFlags) & ~3u;
         apStats->iMemUsedInBlocks += size;
-        if (!(header & 1))
+        if (!(uisizeFlags & 1))
         {
             if (size < static_cast<unsigned int>(apStats->iSmallestFreeBlock))
                 apStats->iSmallestFreeBlock = size;
@@ -1345,13 +1345,13 @@ uint64_t Store::RequestCompact(uint64_t auiAmount)
     uint64_t result = 0;
     if (uiCompacted < 1 && uiNumFreeBlocks > 1)
     {
-        BlockHeader* block = pLastBlock;
+        BlockHeader* piter = pLastBlock;
         for (uint32_t i = 0; i < 66; ++i)
-            block = MergeBlockList(pSmallFreeA[i], block);
-        block = MergeBlockList(pCurrentFree, block);
-        if (block != pLastBlock)
+            piter = MergeBlockList(pSmallFreeA[i], piter);
+        piter = MergeBlockList(pCurrentFree, piter);
+        if (piter != pLastBlock)
         {
-            FreeBlock* pgap = (FreeBlock*)block;
+            FreeBlock* pgap = (FreeBlock*)piter;
             uint64_t status = PushFree(pgap, true);
             do
             {
@@ -1415,29 +1415,29 @@ void Store::CompactingStore_Store_TryDecommit()
     uint64_t* block = lastBlock;
     if (!block)
         return;
-    uint64_t size = *block;
-    if (size & 1)
+    uint64_t uilastSizeFlags = *block;
+    if (uilastSizeFlags & 1)
         return;
     uint64_t end = (top + 0xffff) & 0xffff0000ULL;
     if (end > limit)
         return;
-    uint64_t blockEnd = (uint64_t)block + 0x18;
-    uint64_t start = base;
-    uint64_t aligned = (blockEnd + 0xffff) & 0xffff0000ULL;
-    if (aligned > start)
-        start = aligned;
-    if (start >= blockEnd && start < end)
+    uint64_t uiaddr = (uint64_t)block + 0x18;
+    uint64_t uistartDecommit = base;
+    uint64_t aligned = (uiaddr + 0xffff) & 0xffff0000ULL;
+    if (aligned > uistartDecommit)
+        uistartDecommit = aligned;
+    if (uistartDecommit >= uiaddr && uistartDecommit < end)
     {
-        uint64_t length = end - start;
+        uint64_t length = end - uistartDecommit;
         if (length != 0)
         {
-            CompactingStore_Store_RemoveFreeBlock(block, size);
+            CompactingStore_Store_RemoveFreeBlock(block, uilastSizeFlags);
             committed -= length;
-            size -= length;
-            top = start;
-            VirtualFree((void*)start, length, 0x4000);
-            *block = size;
-            CompactingStore_Store_InsertFreeBlock(block, size);
+            uilastSizeFlags -= length;
+            top = uistartDecommit;
+            VirtualFree((void*)uistartDecommit, length, 0x4000);
+            *block = uilastSizeFlags;
+            CompactingStore_Store_InsertFreeBlock(block, uilastSizeFlags);
         }
     }
 }
@@ -2652,9 +2652,9 @@ void CompactingStore::ExecuteMove(void* apDest, void* apSrc, unsigned __int64 au
     if (auiSizeFlags & 2)
     {
         size_t uiPayload = uiSize - 8;
-        MoveCallback* pCallback = *(MoveCallback**)((char*)apSrc + uiPayload);
-        pCallback->Move(apDest, apSrc, uiPayload);
-        *(MoveCallback**)((char*)apDest + uiPayload) = pCallback;
+        MoveCallback* pcallback = *(MoveCallback**)((char*)apSrc + uiPayload);
+        pcallback->Move(apDest, apSrc, uiPayload);
+        *(MoveCallback**)((char*)apDest + uiPayload) = pcallback;
     }
     else
     {

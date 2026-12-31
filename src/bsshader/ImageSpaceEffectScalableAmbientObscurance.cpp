@@ -165,18 +165,18 @@ public:
 // src: PC_PDB_2019 0x142873300
 void ImageSpaceEffectScalableAmbientObscurance::ActivateEditorMode() {
     if (EditorMode) return;
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam;
     BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(ImageSpaceManager_pInstance->pEffectList.data[181]);
     shader->bIsActive = true;
-    param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
-    pEffectParamList.SetAt(5, param);
+    pparam->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
+    pEffectParamList.SetAt(5, pparam);
     ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 12, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(this, 5, shader, param, 11);
+    ImageSpaceEffect_SetEffect(this, 5, shader, pparam, 11);
     shader->bIsActive = true;
-    param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
-    pEffectParamList.SetAt(6, param);
+    pparam->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
+    pEffectParamList.SetAt(6, pparam);
     ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 11, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(this, 6, shader, param, 12);
+    ImageSpaceEffect_SetEffect(this, 6, shader, pparam, 12);
     ImageSpaceEffectScalableAmbientObscurance_fBias = 5.0f;
     EditorMode = true;
 }

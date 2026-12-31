@@ -531,13 +531,13 @@ void BSScript::UnlinkedTypes::InstructionStream::LookupVariables(
     const BSTScrapHashMap<BSFixedString, unsigned int>* apMemberVariableLookup,
     ErrorLogger& arErrorLogger, const BSFixedString& asTypeName, const BSFixedString& asFunctionName)
 {
-    ArgumentSeqElem* block = pHead;
-    unsigned int maxLocalIndex = 0;
+    ArgumentSeqElem* pargBlock = pHead;
+    unsigned int uimaxStackIndex = 0;
     unsigned int maxMemberIndex = 0;
 
-    for (; block; block = block->pNext) {
-        for (unsigned int index = 0; index < block->uiSize; ++index) {
-            ByteCode::Argument& argument = block->pArguments[index];
+    for (; pargBlock; pargBlock = pargBlock->pNext) {
+        for (unsigned int index = 0; index < pargBlock->uiSize; ++index) {
+            ByteCode::Argument& argument = pargBlock->pArguments[index];
             if (argument.kind != ByteCode::Argument::kVariable)
                 continue;
 
@@ -552,7 +552,7 @@ void BSScript::UnlinkedTypes::InstructionStream::LookupVariables(
                 unsigned int uistackIndex = 0;
                 unsigned int memberIndex;
                 if (arLocalMap.GetIndex(arLocalDesc, svarName, uistackIndex)) {
-                    maxLocalIndex = maxLocalIndex > uistackIndex ? maxLocalIndex : uistackIndex;
+                    uimaxStackIndex = uimaxStackIndex > uistackIndex ? uimaxStackIndex : uistackIndex;
                     argument.Swap(ByteCode::BSScript_ByteCode_Argument_CreateLocalVariable(uistackIndex));
                 } else if (apMemberVariableLookup && apMemberVariableLookup->GetAt(svarName, memberIndex)) {
                     memberIndex += 2;
@@ -569,7 +569,7 @@ void BSScript::UnlinkedTypes::InstructionStream::LookupVariables(
     uiLocalVarBitCount = 0;
     uiMemberVarBitCount = 0;
     if (arLocalDesc.usTotalEntries != 0) {
-        const unsigned int count = maxLocalIndex + 1;
+        const unsigned int count = uimaxStackIndex + 1;
         unsigned int bits = 0;
         do {
             ++bits;
@@ -1285,18 +1285,18 @@ void InstructionBuilder::RevertAllArguments()
             removeCount = oldCount;
         }
 
-        Record* record = block->records + (oldCount - 1);
+        Record* pcurrArg = block->records + (oldCount - 1);
         block->count = oldCount - removeCount;
         count -= removeCount;
         if (removeCount)
         {
             do
             {
-                const uint32_t type = record->type;
+                const uint32_t type = pcurrArg->type;
                 --removeCount;
                 if (type - 1 <= 1 || type == 8)
-                    BSFixedString_dtor(record->payload);
-                --record;
+                    BSFixedString_dtor(pcurrArg->payload);
+                --pcurrArg;
             } while (removeCount);
         }
     }
@@ -2999,16 +2999,16 @@ void ScrapHeap_Deallocate(void* heap, void* block);
 
 void BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes(Container* self, ItemCallback aFunctor, bool abFreeMemory)
 {
-    Item* item = (Item*)self->allocator.data;
-    if (item != 0) {
-        uint32_t n = self->count;
-        while (n) {
-            --n;
-            if (item->unknown08 != 0) {
-                aFunctor(item, &item->unknown04);
-                item->unknown08 = 0;
+    Item* pentry = (Item*)self->allocator.data;
+    if (pentry != 0) {
+        uint32_t uisize = self->count;
+        while (uisize) {
+            --uisize;
+            if (pentry->unknown08 != 0) {
+                aFunctor(pentry, &pentry->unknown04);
+                pentry->unknown08 = 0;
             }
-            ++item;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(self->allocator.heap, self->allocator.data);
@@ -3049,19 +3049,19 @@ extern void BSFixedString_dtor(Entry* entry);
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
 void BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->object) {
-                    aFunctor(entry, &entry->value);
-                    entry->object = 0;
-                    BSFixedString_dtor(entry);
+                --uisize;
+                if (pentry->object) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->object = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -3515,14 +3515,14 @@ struct Table {
 
 int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(Table* table, void* aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry != 0) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->unk10 != 0) {
-                    EntryObject* object = entry->object;
+                --uisize;
+                if (pentry->unk10 != 0) {
+                    EntryObject* object = pentry->object;
                     if (object != 0) {
                         BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
                         BSTScatterTableBase_dtor_ByteCode(object->unk38);
@@ -3532,11 +3532,11 @@ int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(T
                         }
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                     }
-                    entry->unk10 = 0;
-                    BSFixedString_dtor((RefSlot*)entry);
+                    pentry->unk10 = 0;
+                    BSFixedString_dtor((RefSlot*)pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -3576,13 +3576,13 @@ struct Ctx {
 
 void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer(Ctx* self, void* aFunctor, bool abFreeMemory)
 {
-    Bucket* bucket = self->m_buckets;
-    if (bucket != nullptr) {
-        uint32_t i = self->m_count;
-        while (i != 0) {
-            --i;
-            if (bucket->m_count != 0) {
-                WorkNode* node = bucket->m_nodes;
+    Bucket* pentry = self->m_buckets;
+    if (pentry != nullptr) {
+        uint32_t uisize = self->m_count;
+        while (uisize != 0) {
+            --uisize;
+            if (pentry->m_count != 0) {
+                WorkNode* node = pentry->m_nodes;
                 if (node != nullptr) {
                     BSScript_UnlinkedTypes_Property_Clear(node);
                     BSFixedString_dtor(&node->m_third);
@@ -3591,10 +3591,10 @@ void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer(C
                     WorkBlock* blk = reinterpret_cast<WorkBlock*>(reinterpret_cast<char*>(node) - sizeof(void*));
                     ScrapHeap_Deallocate(blk->m_block, blk);
                 }
-                bucket->m_count = 0;
-                BSFixedString_dtor(bucket);
+                pentry->m_count = 0;
+                BSFixedString_dtor(pentry);
             }
-            bucket = reinterpret_cast<Bucket*>(reinterpret_cast<char*>(bucket) + sizeof(Bucket));
+            pentry = reinterpret_cast<Bucket*>(reinterpret_cast<char*>(pentry) + sizeof(Bucket));
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(self->m_allocator, self->m_buckets);
@@ -3973,32 +3973,32 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValue
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -6541,11 +6541,11 @@ extern "C" void BSFixedString_dtor(uint32_t* value);
 // attached to every entry of a kind that owns one.
 void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_DestructItems(TaggedEntryArray* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    TaggedEntry* entry = table->entries + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++entry)
+    TaggedEntry* ploc = table->entries + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        if (entry->kind == 1 || entry->kind == 2 || entry->kind == 8)
-            BSFixedString_dtor(&entry->value0);
+        if (ploc->kind == 1 || ploc->kind == 2 || ploc->kind == 8)
+            BSFixedString_dtor(&ploc->value0);
     }
 }
 }   // namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_DestructItems
@@ -7094,11 +7094,11 @@ uint64_t BSBitReader::Peek(uint64_t count) const
 {
     const uint64_t* words = pPtr;
     uint64_t shift = uiBitOffset;
-    uint64_t value = words[0] >> shift;
+    uint64_t uiresult = words[0] >> shift;
     if (shift + count > 0x40) {
-        value += words[1] << static_cast<uint8_t>(0x40 - shift);
+        uiresult += words[1] << static_cast<uint8_t>(0x40 - shift);
     }
-    return value & ((static_cast<uint64_t>(1) << count) - 1);
+    return uiresult & ((static_cast<uint64_t>(1) << count) - 1);
 }
 
 // @f4 0x1427936e0  bsmain/bsbitstream.h:234
@@ -7163,9 +7163,9 @@ public:
 
 void ScatterTable::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator()
 {
-    uint32_t oldCapacity = capacity;
+    uint32_t uioldsize = capacity;
     ScatterEntry* oldEntries = entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
     ScatterEntry* newEntries =
         static_cast<ScatterEntry*>(allocator->ScrapHeap_Allocate(newCapacity * sizeof(ScatterEntry), 0x10));
     capacity = newCapacity;
@@ -7184,7 +7184,7 @@ void ScatterTable::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator
     if (oldEntries)
     {
         ScatterEntry* entry = oldEntries;
-        while (oldCapacity--)
+        while (uioldsize--)
         {
             if (entry->next)
             {
@@ -7254,29 +7254,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

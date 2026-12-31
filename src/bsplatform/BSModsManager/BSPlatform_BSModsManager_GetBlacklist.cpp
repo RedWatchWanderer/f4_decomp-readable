@@ -95,8 +95,8 @@ BNetResult BSModsManager::GetBlacklist(BSTArray<BSStringT<char, -1, DynamicMemor
     BNetResult eresult = static_cast<BNetResult>(4);
     arBlacklist.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetBlacklistAsync(std::bind(&BSModsManager::GetBlacklistSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arBlacklist));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetBlacklistAsync(std::bind(&BSModsManager::GetBlacklistSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arBlacklist));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

@@ -37,15 +37,15 @@ void AIProcess::Update3dModel(::Actor * apActor, bool abQueueUpdate)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
     bool v2;
-    uint16_t v3;
+    uint16_t usupdateFlags;
 
-    v3 = ((::AIProcess *)(self))->GetAll3DUpdateFlags();
+    usupdateFlags = ((::AIProcess *)(self))->GetAll3DUpdateFlags();
     v2 = ((::AIProcess *)(self))->QUpdateEditorDeadActorModel();
     if (!v2) {
         if (*(int64_t *)(self + 0x10) == 0) {
             return;
         }
-        if (v3 == 0) {
+        if (usupdateFlags == 0) {
             return;
         }
     }
@@ -54,12 +54,12 @@ void AIProcess::Update3dModel(::Actor * apActor, bool abQueueUpdate)
         return;
     }
     MemoryContextScope ctx0(0x65);
-    if (!(((!abQueueUpdate) || (v2 = ((::AIProcess *)(self))->QUpdateEditorDeadActorModel(), v2)) || ((v3 & 0xc) != 0))) {
-        ((::TaskQueueInterface *)(TaskQueueInterface_pInstance))->QueueActorUpdateModel(*(::Actor *)(a1), v3);
+    if (!(((!abQueueUpdate) || (v2 = ((::AIProcess *)(self))->QUpdateEditorDeadActorModel(), v2)) || ((usupdateFlags & 0xc) != 0))) {
+        ((::TaskQueueInterface *)(TaskQueueInterface_pInstance))->QueueActorUpdateModel(*(::Actor *)(a1), usupdateFlags);
         ((::AIProcess *)(self))->ClearAll3DUpdateFlags();
     }
     else {
-        ((::AIProcess *)(self))->DoUpdate3dModel((::Actor *)(a1), v3);
+        ((::AIProcess *)(self))->DoUpdate3dModel((::Actor *)(a1), usupdateFlags);
     }
     return;
 }

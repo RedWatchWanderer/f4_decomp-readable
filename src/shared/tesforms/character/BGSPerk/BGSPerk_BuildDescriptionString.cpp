@@ -54,7 +54,7 @@ enum { GetBaseAV = 277, GetPermanentAV = 494 };
 void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   static const FixedString gray("<font color='#888888'>");
   static const FixedString close("</font>");
-  TESConditionItem *condition = conditions;
+  TESConditionItem *pcurrCondition = conditions;
   char strLevelTemp[64] = "";
   char strReqsTemp[64] = "";
   arOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
@@ -70,26 +70,26 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
                     sLevelAbbrev_uValue_str, displayLevel, suffix);
     }
   }
-  for (; condition; condition = condition->pNext) {
-    if (condition->Data_FunctionData_iFunction != GetBaseAV &&
-        condition->Data_FunctionData_iFunction != GetPermanentAV)
+  for (; pcurrCondition; pcurrCondition = pcurrCondition->pNext) {
+    if (pcurrCondition->Data_FunctionData_iFunction != GetBaseAV &&
+        pcurrCondition->Data_FunctionData_iFunction != GetPermanentAV)
       continue;
-    unsigned char op = condition->Data_iFlags >> 5;
+    unsigned char op = pcurrCondition->Data_iFlags >> 5;
     if (static_cast<unsigned char>(op - 2) > 1)
       continue;
-    ActorValueInfo *value = condition->value;
+    ActorValueInfo *value = pcurrCondition->value;
     if (!value)
       continue;
     const char *name = value->QAbbreviation();
     if (!name)
       continue;
-    bool met = (condition->Data_FunctionData_iFunction == GetBaseAV &&
+    bool met = (pcurrCondition->Data_FunctionData_iFunction == GetBaseAV &&
                 pPlayer_2->values.GetBaseActorValue(*value) >=
-                    condition->TESConditionItem_GetComparisonValue()) ||
-               (condition->Data_FunctionData_iFunction == GetPermanentAV &&
+                    pcurrCondition->TESConditionItem_GetComparisonValue()) ||
+               (pcurrCondition->Data_FunctionData_iFunction == GetPermanentAV &&
                 pPlayer_2->values.GetPermanentActorValue(*value) >=
-                    condition->TESConditionItem_GetComparisonValue());
-    int amount = static_cast<int>(condition->TESConditionItem_GetComparisonValue());
+                    pcurrCondition->TESConditionItem_GetComparisonValue());
+    int amount = static_cast<int>(pcurrCondition->TESConditionItem_GetComparisonValue());
     if (met)
       BSsprintf_char_uint64(strReqsTemp, sizeof(strReqsTemp), "%s %d", name, amount);
     else

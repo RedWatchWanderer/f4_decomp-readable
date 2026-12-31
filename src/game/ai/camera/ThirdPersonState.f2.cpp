@@ -359,37 +359,37 @@ void ThirdPersonState::UpdateOffsets()
     if (fCurrentZoomOffset != fTargetZoomOffset) {
         const float fSpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fMouseWheelZoomSpeed_G_uValue_str;
         const float fFrameTime = appTimer_fDelta;
-        const float fStep = fFrameTime * fSpeed * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
-        if (fabsf(fStep) > fabsf(fTargetZoomOffset - fCurrentZoomOffset))
+        const float fdelta = fFrameTime * fSpeed * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
+        if (fabsf(fdelta) > fabsf(fTargetZoomOffset - fCurrentZoomOffset))
             fCurrentZoomOffset = fTargetZoomOffset;
         else if (fTargetZoomOffset < fCurrentZoomOffset)
-            fCurrentZoomOffset -= fStep;
+            fCurrentZoomOffset -= fdelta;
         else
-            fCurrentZoomOffset += fStep;
+            fCurrentZoomOffset += fdelta;
     }
 
     if (fCurrentYaw != fTargetYaw) {
         const float fPI = real_3fc90fdb;
-        const float fStep = fChaseCameraSpeed_G_uValue_str * appTimer_fDelta;
+        const float fdelta = fChaseCameraSpeed_G_uValue_str * appTimer_fDelta;
         const float f2PI = TWOPI_ThirdPersonState;
         if (fCurrentYaw - fTargetYaw > fPI)
             fTargetYaw += f2PI;
         else if (fTargetYaw - fCurrentYaw > fPI)
             fTargetYaw -= f2PI;
 
-        if (fabsf(fStep) > fabsf(fTargetYaw - fCurrentYaw))
+        if (fabsf(fdelta) > fabsf(fTargetYaw - fCurrentYaw))
             fCurrentYaw = fTargetYaw;
         else if (fTargetYaw < fCurrentYaw)
-            fCurrentYaw -= fStep;
+            fCurrentYaw -= fdelta;
         else
-            fCurrentYaw += fStep;
+            fCurrentYaw += fdelta;
 
-        const float fMax = DEG_TO_RAD_ThirdPersonState * fChaseCameraMaxAngle_G_uValue_str;
-        if (fabsf(fTargetYaw - fCurrentYaw) > fMax) {
+        const float fChaseMaxAngle_Rad = DEG_TO_RAD_ThirdPersonState * fChaseCameraMaxAngle_G_uValue_str;
+        if (fabsf(fTargetYaw - fCurrentYaw) > fChaseMaxAngle_Rad) {
             if (fTargetYaw < fCurrentYaw)
-                fCurrentYaw = fTargetYaw + fMax;
+                fCurrentYaw = fTargetYaw + fChaseMaxAngle_Rad;
             else if (fTargetYaw > fCurrentYaw)
-                fCurrentYaw = fTargetYaw - fMax;
+                fCurrentYaw = fTargetYaw - fChaseMaxAngle_Rad;
         }
 
         if (f2PI >= 0.0f) {
@@ -402,12 +402,12 @@ void ThirdPersonState::UpdateOffsets()
 
     if (CurrentShoulderOffset != TargetShoulderOffset) {
         float fSpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fShoulderDollySpeed_G_uValue_str;
-        NiPoint3 kStep = (TargetShoulderOffset - CurrentShoulderOffset) * fSpeed * appTimer_fDelta;
+        NiPoint3 deltaVec = (TargetShoulderOffset - CurrentShoulderOffset) * fSpeed * appTimer_fDelta;
         NiPoint3 kDiff = TargetShoulderOffset - CurrentShoulderOffset;
-        if (kStep.x * kStep.x + kStep.y * kStep.y + kStep.z * kStep.z > kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z)
+        if (deltaVec.x * deltaVec.x + deltaVec.y * deltaVec.y + deltaVec.z * deltaVec.z > kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z)
             CurrentShoulderOffset = TargetShoulderOffset;
         else
-            CurrentShoulderOffset += kStep;
+            CurrentShoulderOffset += deltaVec;
     }
 
     if (bZoomingInto1st && fCurrentZoomOffset <= fMinCurrentZoom_G_uValue_str) {

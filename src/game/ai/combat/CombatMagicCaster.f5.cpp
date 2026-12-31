@@ -246,8 +246,8 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController) co
     if (0.0f < spMagicItem->QCost())
     {
         CombatHandlePtr<Actor> spattacker(apCombatController->GetAttacker());
-        const MagicSystem::CastingSource eSource = spattacker->GetMagicCastingSource(spMagicItem->QEquipSlot());
-        const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(pMagic, eSource);
+        const MagicSystem::CastingSource esource = spattacker->GetMagicCastingSource(spMagicItem->QEquipSlot());
+        const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(pMagic, esource);
         if (pResource)
             bCanPay = spMagicItem->QCost() < spattacker->kActorValues.GetActorValue(*pResource);
     }
@@ -1375,26 +1375,26 @@ public:
 bool CombatMagicCasterInvisibility::CheckShouldEquip(const CombatController* apCombatController,
     const CombatInventoryItemMagic* apMagicItem)
 {
-    bool bEquip = false;
+    bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
     if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagicItem()))
     {
         if (apCombatController->IsFleeing())
         {
-            bEquip = true;
+            bresult = true;
         }
         else
         {
             CombatInventory* pInventory = apCombatController->pCombatInventory;
             if (pInventory->fEffectiveDistanceMin > fCombatMagicInvisibilityDistance.uValue.f)
             {
-                CombatInventoryItem* pItem = pInventory->GetItem(CombatInventoryItem::CATEGORY(0), 0);
-                if (pItem && (pItem->eType & 0xF0) == 0x10 && apCombatController->IsTargetReachable(0.0f))
-                    bEquip = true;
+                CombatInventoryItem* pitem = pInventory->GetItem(CombatInventoryItem::CATEGORY(0), 0);
+                if (pitem && (pitem->eType & 0xF0) == 0x10 && apCombatController->IsTargetReachable(0.0f))
+                    bresult = true;
             }
         }
     }
-    return bEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterInvisibility_CheckShouldEquip
 

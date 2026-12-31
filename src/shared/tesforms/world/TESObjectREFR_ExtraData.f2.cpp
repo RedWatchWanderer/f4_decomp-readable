@@ -27,10 +27,10 @@ extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void
 
 float TESObjectREFR::GetCurrentCharge()
 {
-    float value = ExtraDataList_GetCurrentCharge(readSource);
-    if (value == real_bf800000)
+    float fretval = ExtraDataList_GetCurrentCharge(readSource);
+    if (fretval == real_bf800000)
         return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(valueSource, readSource));
-    return value;
+    return fretval;
 }
 }   // namespace ns_TESObjectREFR_GetCurrentCharge
 
@@ -270,10 +270,10 @@ float Owner::TESObjectREFR_GetFade(float base)
 {
     if (form->formType == 0x22)
     {
-        float v = ExtraDataList_GetLightFade(value);
-        if (v == real_7f7fffff)
+        float fextraFade = ExtraDataList_GetLightFade(value);
+        if (fextraFade == real_7f7fffff)
             return real_7f7fffff;
-        return v + base;
+        return fextraFade + base;
     }
     return base;
 }
@@ -424,24 +424,24 @@ struct TESObjectREFR {
 // Store `value` in the reference's type-0x27 extra data; drop the entry when it equals the base object's default.
 void TESObjectREFR::TESObjectREFR_SetTimeLeft(float afVal)
 {
-    BaseObject* base = baseObject->formType == 0x22 ? baseObject : NULL;
-    if (base == NULL)
+    BaseObject* plight = baseObject->formType == 0x22 ? baseObject : NULL;
+    if (plight == NULL)
     {
         return;
     }
-    FloatExtraData* extra = extraList->GetByType(0x27);
-    if (extra != NULL)
+    FloatExtraData* pExtra = extraList->GetByType(0x27);
+    if (pExtra != NULL)
     {
-        if (afVal == static_cast<float>(base->defaultValue))
+        if (afVal == static_cast<float>(plight->defaultValue))
         {
-            ExtraDataList_RemoveExtra_BSExtraData(extraList, extra, true);
+            ExtraDataList_RemoveExtra_BSExtraData(extraList, pExtra, true);
         }
         else
         {
-            extra->value = afVal;
+            pExtra->value = afVal;
         }
     }
-    else if (afVal != static_cast<float>(base->defaultValue))
+    else if (afVal != static_cast<float>(plight->defaultValue))
     {
         ExtraDataList_SetTimeLeft(extraList, afVal);
     }

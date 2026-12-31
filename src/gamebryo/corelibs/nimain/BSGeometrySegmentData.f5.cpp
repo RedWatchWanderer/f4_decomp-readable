@@ -147,8 +147,8 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
     }
 
     const char* pPath = kStream.m_BSStreamHeader.acMaxFilePath;
-    const char* pFileName = pPath ? BSstristr(pPath, "meshes\\") : NULL;
-    if (!pFileName || !*pFileName)
+    const char* pname = pPath ? BSstristr(pPath, "meshes\\") : NULL;
+    if (!pname || !*pname)
     {
         if (kStream.m_kTopObjects.m_uiSize > 0)
         {
@@ -166,13 +166,13 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
                 }
             }
             pPath = pkNET ? BSFixedString_QString(&pkNET->m_kName) : NULL;
-            pFileName = pPath ? BSstristr(pPath, "meshes\\") : NULL;
+            pname = pPath ? BSstristr(pPath, "meshes\\") : NULL;
         }
     }
 
     unsigned short nameLength;
-    if (pFileName && *pFileName)
-        nameLength = (unsigned short)strlen(pFileName);
+    if (pname && *pname)
+        nameLength = (unsigned short)strlen(pname);
     else
         nameLength = 0;
     NiStreamSaveBinary(kStream, nameLength);
@@ -180,7 +180,7 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
     {
         MemoryManager::AutoScrapBuffer buf(nameLength + 1, 8);
         char* pcName = (char*)buf.pPtr;
-        BSsprintf(pcName, nameLength + 1, pFileName);
+        BSsprintf(pcName, nameLength + 1, pname);
         pcName[nameLength - 3] = 's';
         pcName[nameLength - 2] = 's';
         pcName[nameLength - 1] = 'f';

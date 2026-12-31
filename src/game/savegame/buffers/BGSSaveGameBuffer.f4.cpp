@@ -76,7 +76,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
         AutoMemContext context(MC_SAVELOAD, true, 0, 0);
 
         unsigned int uiOldSize = iBufferSize;
-        BGSSaveLoadBuffer kOldBuffer = Buffer;
+        BGSSaveLoadBuffer oldBuffer = Buffer;
         if (uiOldSize < auiMinSize)
         {
             unsigned int uiNewSize = uiOldSize;
@@ -95,9 +95,9 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
         if (!pSaveLoadManager->unk3C)
         {
             Buffer.AllocateBuffer(iBufferSize);
-            if (kOldBuffer.pBuffer)
-                memcpy(Buffer.pBuffer, kOldBuffer.pBuffer, uiOldSize);
-            GetMemoryManager().Deallocate(kOldBuffer.pBuffer, false);
+            if (oldBuffer.pBuffer)
+                memcpy(Buffer.pBuffer, oldBuffer.pBuffer, uiOldSize);
+            GetMemoryManager().Deallocate(oldBuffer.pBuffer, false);
         }
     }
 }

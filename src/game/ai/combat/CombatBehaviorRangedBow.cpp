@@ -1500,12 +1500,12 @@ QueryResult* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(Target* sel
 
 Target* CombatStaticBlackboard_ctor_CombatBehaviorContextBow(Target* self)
 {
-    QueryResult* result = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(self);
-    if (result->count != 0) {
-        memset(&self->buffer, 0, result->byteCount);
-        for (uint32_t i = 0; i < result->count; ++i) {
-            QueryItem* item = static_cast<QueryItem*>(result->entries[i]);
-            item->apply(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + item->offset));
+    QueryResult* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(self);
+    if (memberArray->count != 0) {
+        memset(&self->buffer, 0, memberArray->byteCount);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            QueryItem* pmember = static_cast<QueryItem*>(memberArray->entries[i]);
+            pmember->apply(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + pmember->offset));
         }
     }
     return self;
@@ -1614,8 +1614,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextBow(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -1820,10 +1820,10 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextBow_Abort()
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (state->mode == 2 && state->IsPending() && (!state->parent || state->parent->mode != 2)) {
-        state->mode = 0;
-        state->flags &= ~8u;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->mode == 2 && pthread->IsPending() && (!pthread->parent || pthread->parent->mode != 2)) {
+        pthread->mode = 0;
+        pthread->flags &= ~8u;
     }
     CombatBehaviorContext_CombatBehaviorContextBow_Fail();
 }
@@ -2526,15 +2526,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextBow;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextBow & 1)) {
@@ -2542,7 +2542,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextBow.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextBow);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextBow = 2;
     }
@@ -2665,10 +2665,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(Owner* owner, BGSS
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow

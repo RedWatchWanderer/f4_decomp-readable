@@ -985,16 +985,16 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
     if (apReference)
     {
         arEndPointOut = apReference->kPosition;
-        Actor* pActor = apReference->cFormType == 0x41 ? (Actor*)apReference : 0;
-        if (!pActor)
+        Actor* pactor = apReference->cFormType == 0x41 ? (Actor*)apReference : 0;
+        if (!pactor)
         {
-            NiAVObject* p3D = apReference->Get3D();
-            if (p3D)
-                arEndPointOut = p3D->m_kWorldTranslate;
+            NiAVObject* pref3D = apReference->Get3D();
+            if (pref3D)
+                arEndPointOut = pref3D->m_kWorldTranslate;
         }
-        else if (!pActor->IsSlot192(false))
+        else if (!pactor->IsSlot192(false))
         {
-            arEndPointOut.z += pActor->GetHeight() * real_3f000000;
+            arEndPointOut.z += pactor->GetHeight() * real_3f000000;
         }
     }
 }

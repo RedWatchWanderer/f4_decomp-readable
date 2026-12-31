@@ -331,16 +331,16 @@ void* CreateEffect(void* a, void* b, void* c) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Effect* obj = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, false));
-    if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
-        obj->f98 = 0;
-        obj->vtbl = DisguiseEffect_vftable;
+    Effect* peffect = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, false));
+    if (peffect) {
+        ActiveEffect_ctor(peffect, a, b, c);
+        peffect->f98 = 0;
+        peffect->vtbl = DisguiseEffect_vftable;
     } else {
-        obj = 0;
+        peffect = 0;
     }
-    DisguiseEffect_InitiateDetectionCheck(obj);
-    return obj;
+    DisguiseEffect_InitiateDetectionCheck(peffect);
+    return peffect;
 }
 
 // @f4 0x140c5b6b0  game/magic/DisguiseEffect.cpp:248
@@ -634,16 +634,16 @@ extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
     if (rcx == nullptr) {
         return;
     }
-    void* rbx = MagicTarget_GetTargetAsActor(rcx);
-    if (rbx == nullptr) {
+    void* ptargetActor = MagicTarget_GetTargetAsActor(rcx);
+    if (ptargetActor == nullptr) {
         return;
     }
-    PlayerCharacter_SetAssumedIdentity(pPlayer_2, rbx);
-    if (!Actor_IsInCombatWithActor(rbx, pPlayer_2)) {
+    PlayerCharacter_SetAssumedIdentity(pPlayer_2, ptargetActor);
+    if (!Actor_IsInCombatWithActor(ptargetActor, pPlayer_2)) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    reinterpret_cast<void(*)(void*)>(vtbl[0x100])(rbx);
+    void** vtbl = *reinterpret_cast<void***>(ptargetActor);
+    reinterpret_cast<void(*)(void*)>(vtbl[0x100])(ptargetActor);
 }
 }   // namespace ns_DisguiseEffect_Start
 

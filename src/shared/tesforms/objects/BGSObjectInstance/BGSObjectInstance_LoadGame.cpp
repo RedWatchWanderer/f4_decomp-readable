@@ -154,9 +154,9 @@ void BGSObjectInstance::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, TESObjectR
     unsigned int uistackID = 0xFFFFFFFF;
     apLoadGameBuffer->LoadDataEndian(&uistackID, sizeof(uistackID), sizeof(uistackID));
     if (uistackID != 0xFFFFFFFF && pObject) {
-        TESBoundObject* pBound = pObject->IsBoundObject() ? reinterpret_cast<TESBoundObject*>(pObject) : 0;   // src: reasoned (local name)
-        if (apRef && pBound) {
-            const BGSInventoryItem* pItem = apRef->GetInventoryItem(pBound);   // src: reasoned (local name)
+        TESBoundObject* pboundObject = pObject->IsBoundObject() ? reinterpret_cast<TESBoundObject*>(pObject) : 0;   // src: reasoned (local name)
+        if (apRef && pboundObject) {
+            const BGSInventoryItem* pItem = apRef->GetInventoryItem(pboundObject);   // src: reasoned (local name)
             TBO_InstanceData* pData = 0;   // src: reasoned (local name)
             if (pItem)
                 pData = pItem->GetInstanceData(uistackID);
@@ -166,7 +166,7 @@ void BGSObjectInstance::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, TESObjectR
                     pObject->GetFormEditorID(), pObject->GetFormID(), apRef->GetFormEditorID(), apRef->GetFormID(), pItem, uistackID);
         } else {
             SaveGameWarning("Ref or bound object not found when loading object instance '%s' (%08X): Ref: '%s' (%08X) Bound Object: %p",
-                pObject->GetFormEditorID(), pObject->GetFormID(), apRef ? apRef->GetFormEditorID() : "Not Found", apRef ? apRef->GetFormID() : 0, pBound);
+                pObject->GetFormEditorID(), pObject->GetFormID(), apRef ? apRef->GetFormEditorID() : "Not Found", apRef ? apRef->GetFormID() : 0, pboundObject);
         }
     }
 }

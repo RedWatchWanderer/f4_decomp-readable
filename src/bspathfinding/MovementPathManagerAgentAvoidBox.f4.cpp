@@ -445,7 +445,7 @@ extern bool ValidateDoorBetweenPoints(const BSTSmartPointer<BSPathingDoor>&, con
 // src: PC_PDB_2019 0x14254c130
 bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
 {
-    bool result = false;
+    bool returnValue = false;
     BSPathingLocation currentLocation;
     pMovementState->GetLocation(currentLocation);
     BSTSmartPointer<BSPathingCell> spCell = currentLocation.GetCell();
@@ -453,24 +453,24 @@ bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
     if (spCell.ptr && spCell.ptr->HasDoors() && currentLocation.GetNavMesh(spnavmesh) && CurrentlyMoving(pMovementState)) {
         NiPoint3A currentPoint(currentLocation.Location);
         if (spPathingSolution && spPathingSolution->IsValid()) {
-            float distance = fMaxDistanceToOpenDoor_uValue_str;
+            float fdistanceToStop = fMaxDistanceToOpenDoor_uValue_str;
             NiPoint3A forwardPoint, forwardDirection;
             pMovementState->GetDirectionVector(forwardDirection, true);
             forwardDirection.Unitize();
             float retParam;
             FindClosestPointOnPathXY(spPathingSolution, currentPoint, 0.0f, retParam, forwardPoint);
-            spPathingSolution->FindPointOnPath(retParam, distance, true, retParam, forwardPoint, 1.0f);
+            spPathingSolution->FindPointOnPath(retParam, fdistanceToStop, true, retParam, forwardPoint, 1.0f);
             if ((currentPoint - forwardPoint).Dot(forwardDirection) > 0.0f) {
                 NiPoint3A doorLoc;
                 BSTSmartPointer<BSPathingDoor> spdoor;
-                if (GetClosedDoorClosestToPoint(spnavmesh.ptr, currentPoint, distance, spdoor, doorLoc) &&
+                if (GetClosedDoorClosestToPoint(spnavmesh.ptr, currentPoint, fdistanceToStop, spdoor, doorLoc) &&
                     ValidateDoorBetweenPoints(spdoor, currentLocation.Location, forwardPoint) &&
                     ProcessDoorOnPath(spdoor, 0))
-                    result = true;
+                    returnValue = true;
             }
         }
     }
-    return result;
+    return returnValue;
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_DoMinimalDoorUpdate
 #pragma pop_macro("CurrentlyMoving")

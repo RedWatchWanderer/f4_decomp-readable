@@ -150,11 +150,11 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
         NiPoint3A kExtents1 = apOp1.spObstacle->BoxMax - apOp1.spObstacle->BoxMin;
         NiPoint3A kExtents2 = apOp2.spObstacle->BoxMax - apOp2.spObstacle->BoxMin;
         float fVol1 = kExtents1.x * kExtents1.y * kExtents1.z;
-        float fVol2 = kExtents2.y * kExtents2.x * kExtents2.z;
+        float fvolume2 = kExtents2.y * kExtents2.x * kExtents2.z;
 
-        if (fVol1 < fVol2)
+        if (fVol1 < fvolume2)
             iRetVal = 1;
-        else if (fVol1 > fVol2)
+        else if (fVol1 > fvolume2)
             iRetVal = -1;
         else
             iRetVal = 0;

@@ -122,10 +122,10 @@ void MagicLight::Init(unsigned aiLightID, NiAVObject *apObj) {
   if (pLightObject) {
     LightData.spLight = new NiPointLight;
     LightData.fWantDimmer = 1.0f;
-    unsigned color = pLightObject->color;
-    NiColor diffuse((unsigned char)color,
-                    (unsigned char)((unsigned short)color >> 8),
-                    (unsigned char)(color >> 16));
+    unsigned ucolor = pLightObject->color;
+    NiColor diffuse((unsigned char)ucolor,
+                    (unsigned char)((unsigned short)ucolor >> 8),
+                    (unsigned char)(ucolor >> 16));
     LightData.spLight->m_kDiff = diffuse * (1.0f / 255.0f);
     LightData.spLight->m_kSpec = NiColor(500, 0, 0);
     LightData.spLight->m_fDimmer = pLightObject->fFade;

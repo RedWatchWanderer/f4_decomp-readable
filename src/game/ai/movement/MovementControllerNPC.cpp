@@ -544,7 +544,7 @@ MovementTweenerAnimationUtils_GetAnimationMovementData_uint(const Actor &, unsig
 bool MovementControllerNPC::SelectIdle(
     const IdleSelectionMovementData &arMovementDataC,
     ISelectIdleFilter &arFilter, IdleResultMovementData &arResultData) {
-  bool found = false;
+  bool bret = false;
   if (pActor && Query(IMovementMessageInterface_TypeString)) {
     AIProcess *process = pActor->pCurrentProcess;
     if (Actor_GetProcessLevel(pActor) == 0) {
@@ -584,11 +584,11 @@ bool MovementControllerNPC::SelectIdle(
               resultDataA.Add(idleResultData);
           } while (++i < possibleIdleA.size);
         }
-        found = resultDataA.count != 0;
-        if (found) {
+        bret = resultDataA.count != 0;
+        if (bret) {
           const IdleResultMovementData *item = arFilter.Choose(resultDataA);
-          found = item != 0;
-          if (found)
+          bret = item != 0;
+          if (bret)
             arResultData = *item;
         }
       }
@@ -597,7 +597,7 @@ bool MovementControllerNPC::SelectIdle(
       AIProcess_SetDesiredPathingData(process, clearData);
     }
   }
-  return found;
+  return bret;
 }
 }   // namespace ns_MovementControllerNPC_SelectIdle
 
@@ -811,9 +811,9 @@ extern "C" void MovementControllerNPC_SetSprinting(MovementControllerNPC* self, 
         BSFixedString_ctor_char(&IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(&atexit_IMovementSetSprinting_QClassType_typeString_address);
     }
-    IMovementSetSprinting* result = static_cast<IMovementSetSprinting*>(self->Unk18(&IMovementSetSprinting_QClassType_typeString));
-    if (result != nullptr) {
-        result->SetSprinting(abSprinting);
+    IMovementSetSprinting* psetSprinting = static_cast<IMovementSetSprinting*>(self->Unk18(&IMovementSetSprinting_QClassType_typeString));
+    if (psetSprinting != nullptr) {
+        psetSprinting->SetSprinting(abSprinting);
     }
 }
 }   // namespace ns_MovementControllerNPC_SetSprinting
@@ -854,10 +854,10 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
         BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
-    IMovementSetSprinting* result3 = vf3(IMovementSetSprinting_QClassType_typeString);
-    if (result3 != 0)
+    IMovementSetSprinting* psetSprinting = vf3(IMovementSetSprinting_QClassType_typeString);
+    if (psetSprinting != 0)
     {
-        result3->SetCrippled(abCrippled);
+        psetSprinting->SetCrippled(abCrippled);
     }
 }
 }   // namespace ns_MovementControllerNPC_SetCrippled
@@ -2276,13 +2276,13 @@ extern "C" void MovementControllerNPC_DoSetMotionDrivenControls(MovementControll
         return;
     }
     self->eMovementType = 1;
-    void* obj = reinterpret_cast<void* (*)(MovementControllerNPC*, void*)>(
+    void* psetTweener = reinterpret_cast<void* (*)(MovementControllerNPC*, void*)>(
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->vtable) + 0x18))(self, &IMovementSetTweener_TypeString);
-    if (obj == nullptr) {
+    if (psetTweener == nullptr) {
         return;
     }
-    void** vt = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void (*)(void*)>(vt[2])(obj);
+    void** vt = *reinterpret_cast<void***>(psetTweener);
+    reinterpret_cast<void (*)(void*)>(vt[2])(psetTweener);
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenControls
 
@@ -2335,10 +2335,10 @@ void MovementControllerNPC::DoSetMotionDrivenControlsWithTweener()
     if (MovementControllerAI_ActivateSet(this, (void*)BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsWithTweenerActorDescription))
     {
         eMovementType = MT_CONTROLS_WITH_TWEENER;
-        IMovementSetTweener* pTweener = static_cast<IMovementSetTweener*>(
+        IMovementSetTweener* psetTweener = static_cast<IMovementSetTweener*>(
             this->GetInterface_2((const BSFixedString*)IMovementSetTweener_TypeString));
-        if (pTweener != nullptr)
-            pTweener->InitTweeningCorrection();
+        if (psetTweener != nullptr)
+            psetTweener->InitTweeningCorrection();
     }
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenControlsWithTweener
@@ -3708,10 +3708,10 @@ bool MovementControllerNPC::MovementControllerNPC_GetGraphRotationDelta(NiPoint3
     arOutRotationDelta.y = NiPoint3_ZERO.y;
     arOutRotationDelta.z = NiPoint3_ZERO.z;
     PositionSource* source = actor->positionSource;
-    const bool available = source != 0;
-    if (available)
+    const bool bret = source != 0;
+    if (bret)
         arOutRotationDelta = AIProcess_QAnimationGraphAngleMod(source);
-    return available;
+    return bret;
 }
 }   // namespace ns_MovementControllerNPC_GetGraphRotationDelta
 
@@ -4903,17 +4903,17 @@ void ScatterTable::BSTScatterTableBase_KillTable_MovementArbiter(EntryCallback a
 {
     if (entries)
     {
-        Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(&entry->pair.key, &entry->pair.value);
-                entry->next = 0;
-                entry->pair.~Pair();
+                aFunctor(&pentry->pair.key, &pentry->pair.value);
+                pentry->next = 0;
+                pentry->pair.~Pair();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -6577,10 +6577,10 @@ uint32_t BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(Array* self, const 
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o8 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o18, &functor, self->m_o10, 0x40);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o18, &functor, self->m_o10, 0x40);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xffffffff) {
-        OptWarpToMessage* elem = self->m_o8 + idx;
+    if (iindex != 0xffffffff) {
+        OptWarpToMessage* elem = self->m_o8 + iindex;
         if (elem) {
             BSPathingLocation_ctor_2(elem, aValue);
             elem->Angle_x = aValue->Angle_x;
@@ -6589,7 +6589,7 @@ uint32_t BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(Array* self, const 
             elem->uiMessageCount = aValue->uiMessageCount;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add
 
@@ -8053,11 +8053,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_MovementMessage;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_MovementMessage;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_MovementMessage, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_MovementMessage, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -8071,8 +8071,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_MovementMessage;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_MovementMessage;
+            } while (witness == 1);
         }
     }
 
@@ -8083,7 +8083,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_MovementMessage);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_MovementMessage = 2;
@@ -8143,11 +8143,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_MovementArbiter;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_MovementArbiter;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_MovementArbiter, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_MovementArbiter, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -8161,8 +8161,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_MovementArbiter;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_MovementArbiter;
+            } while (witness == 1);
         }
     }
 
@@ -8173,7 +8173,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_MovementArbiter);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_MovementArbiter = 2;
@@ -8425,10 +8425,10 @@ void BSTArray_SetSize_BSTSmartPointer_MovementMessage(uint64_t** array, uint32_t
 
 bool BSPathingStreamRead::BSPathingStream_Trait_Read_MovementMessage(uint64_t** arRetVal)
 {
-    uint32_t count;
-    GetCount(&count);
-    BSTArray_SetSize_BSTSmartPointer_MovementMessage(arRetVal, count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize;
+    GetCount(&isize);
+    BSTArray_SetSize_BSTSmartPointer_MovementMessage(arRetVal, isize);
+    for (uint32_t i = 0; i < isize; ++i)
         BSTPathingFactoryManager_Read_MovementMessage(&(*arRetVal)[i]);
     return true;
 }
@@ -8792,18 +8792,18 @@ struct DynArray : public ArrAlloc {
 };
 
 bool DynArray::BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -8811,10 +8811,10 @@ bool DynArray::BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetSize(uint32_t 
     } else {
         BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetSize
 
@@ -8870,7 +8870,7 @@ void BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_DestructItems(OptWarpToMess
 template <>
 bool OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		OptWarpToMessage* pItems = static_cast<OptWarpToMessage*>(data);
 		if (pItems) {
@@ -8881,14 +8881,14 @@ bool OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(OptWarpToMessage));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(OptWarpToMessage));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(OptWarpToMessage));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(OptWarpToMessage));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -8896,10 +8896,10 @@ bool OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_SetSize
 
@@ -9372,9 +9372,9 @@ struct ItemArray : public BSTArrayHeapAllocator
 // Writes the item count, then for each item its type and data, or a zero type for an empty slot.
 bool BSPathingStream_Trait_Write_BSTArray(BSPathingStreamWrite* arStream, ItemArray& arVal)
 {
-    uint32_t count = arVal.base.size;
-    arStream->WriteUInt32(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = arVal.base.size;
+    arStream->WriteUInt32(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
         MovementMessage*& item = arVal.Items()[i];
         if (item)

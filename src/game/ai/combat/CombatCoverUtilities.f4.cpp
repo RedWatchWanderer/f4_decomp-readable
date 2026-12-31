@@ -709,10 +709,10 @@ extern const uint8_t BSNavmeshCoverEdgeBase_HEIGHT_MASK;
 unsigned char CombatCoverUtilities::GetCoverHeight(const CombatCoverEdge& arCoverEdge, float afOffset)
 {
     unsigned char ucHeight = 0;
-    uint16_t usCoverIndex = GetCoverIndex(arCoverEdge, afOffset);
+    uint16_t uscoverIndex = GetCoverIndex(arCoverEdge, afOffset);
     BSTSmartPointer<BSNavmesh> spnavmesh;
-    if (usCoverIndex != 0xFFFF && arCoverEdge.hEdge.pNavmeshInfo && arCoverEdge.hEdge.pNavmeshInfo->GetNavMesh(spnavmesh))
-        ucHeight = spnavmesh->QCoverEdge(usCoverIndex).ucData & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+    if (uscoverIndex != 0xFFFF && arCoverEdge.hEdge.pNavmeshInfo && arCoverEdge.hEdge.pNavmeshInfo->GetNavMesh(spnavmesh))
+        ucHeight = spnavmesh->QCoverEdge(uscoverIndex).ucData & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
     return ucHeight;
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverHeight
@@ -933,10 +933,10 @@ bool CombatEnterCoverPathController::EnterCoverLocation(Actor* apActor, CombatPa
         case STANCE_COVER_MID:
         case STANCE_COVER_HIGH:
         {
-            float fTimeRemaining = apActor->GetTweenerTimeRemaining();
+            float ftime = apActor->GetTweenerTimeRemaining();
             spTweener = new CombatPathingTweener(apActor, spCoverLocation->GetPosition(),
                                                  spCoverLocation->CoverEdge.GetHeading(),
-                                                 fTimeRemaining, fTimeRemaining + fEnterCoverTweenTime);
+                                                 ftime, ftime + fEnterCoverTweenTime);
             apPath->Pause();
             break;
         }
@@ -1899,8 +1899,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindCover(Source* source, vo
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindCover
 
@@ -3721,10 +3721,10 @@ bool CombatCoverActorUtilities::CalculateMantleLocation(Actor* apActor, BSPathin
     NiPointer<CombatCoverLocation> spcurrentCoverLocation(0);
     unsigned char ucminCoverHeight;
     unsigned char ucmaxCoverHeight;
-    CombatController* pCombatController = apActor->pCombatController;
+    CombatController* pcombatController = apActor->pCombatController;
 
-    if (pCombatController && pCombatController->eState == 3
-        && pCombatController->pBlackboard->Get(CombatCurrentCoverLocationKey, spcurrentCoverLocation))
+    if (pcombatController && pcombatController->eState == 3
+        && pcombatController->pBlackboard->Get(CombatCurrentCoverLocationKey, spcurrentCoverLocation))
     {
         if (spcurrentCoverLocation->IsLowCover() || (spcurrentCoverLocation->uiFlags & 0x60))
         {

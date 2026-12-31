@@ -1252,11 +1252,11 @@ void CombatBehaviorSearchLocation::Update()
             {
                 CombatPathingRequest* pRequest = spPath->GetRequest();
                 // Q14: the squared XY distance and the goal distance are named locals for readability
-                float fDistanceSquared = (pathDestination.Location.y - SearchLocation.WorldLoc.Point.y) * (pathDestination.Location.y - SearchLocation.WorldLoc.Point.y) +
+                float fdistanceSquared = (pathDestination.Location.y - SearchLocation.WorldLoc.Point.y) * (pathDestination.Location.y - SearchLocation.WorldLoc.Point.y) +
                                          (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x) * (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x);
-                if (pathDestination.Location == SearchPathingLocation.Location && fDistanceSquared < SearchLocation.fRadius * SearchLocation.fRadius)
+                if (pathDestination.Location == SearchPathingLocation.Location && fdistanceSquared < SearchLocation.fRadius * SearchLocation.fRadius)
                 {
-                    float fGoalDistance = Max(SearchLocation.fRadius - sqrtf(fDistanceSquared), pRequest->fMinGoalDistance);
+                    float fGoalDistance = Max(SearchLocation.fRadius - sqrtf(fdistanceSquared), pRequest->fMinGoalDistance);
                     if (fGoalDistance <= 0.0f)
                         fGoalDistance = fMaxTimeStamp; // Q14: the upper bound read from the namespace constant
                     float& rfGoal = pRequest->fGoalDistance; // Q14: the goal slot named for readability

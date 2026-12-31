@@ -54,9 +54,9 @@ void LoadBinary(NiColorData* data, NiStream& stream)
     if (uiNumKeys > 0) {
         int32_t eColorType;
         ColorDataLoadBinary(stream, eColorType);
-        ColorKeyLoader loader = NiAnimationKey_ms_loaders_18[eColorType];
-        void* keys = loader(stream, uiNumKeys);
-        NiColorData_ReplaceAnim(data, keys, uiNumKeys, eColorType);
+        ColorKeyLoader cf = NiAnimationKey_ms_loaders_18[eColorType];
+        void* pkColorKeys = cf(stream, uiNumKeys);
+        NiColorData_ReplaceAnim(data, pkColorKeys, uiNumKeys, eColorType);
     }
 }
 }   // namespace ns_NiColorData_LoadBinary

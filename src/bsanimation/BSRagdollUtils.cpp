@@ -520,19 +520,19 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
     Table* s = self;
     if (entries)
     {
-        unsigned int remaining = s->count;
-        if (remaining)
+        unsigned int uisize = s->count;
+        if (uisize)
         {
             do
             {
-                --remaining;
+                --uisize;
                 if (entries->next != (void*)z)
                 {
                     f(entries->key, entries->value);
                     entries->next = (void*)z;
                 }
                 ++entries;
-            } while (remaining);
+            } while (uisize);
         }
         if (abFreeMemory)
         {
@@ -1251,7 +1251,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -1264,17 +1264,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -1327,29 +1327,29 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            entry->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             result = true;
         } else {
             ScatterEntry* freeEntry = GetNewEntry(entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)entry->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (entry == home) {
+                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
                 memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = entry->next;
-                entry->next = freeEntry;
+                freeEntry->next = phead->next;
+                phead->next = freeEntry;
             } else {
-                while (home->next != entry) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                entry->next = sentinel;
+                memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = freeEntry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             result = true;
         }

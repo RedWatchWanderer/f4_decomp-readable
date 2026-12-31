@@ -186,22 +186,22 @@ public:
 
 // src: PC_PDB_2019 0x1428bef80
 bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
-  unsigned int vertexShaderID = BSParticleShaderMacros_GetVertexShaderID(auiCurrentPass);
-  unsigned int pixelShaderID = BSParticleShaderMacros_GetPixelShaderID(auiCurrentPass);
-  bool result = BSShader_BeginTechnique(this, vertexShaderID, 0, 0, pixelShaderID);
-  if (result) {
-    ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+  unsigned int uivsid = BSParticleShaderMacros_GetVertexShaderID(auiCurrentPass);
+  unsigned int uipsid = BSParticleShaderMacros_GetPixelShaderID(auiCurrentPass);
+  bool bok = BSShader_BeginTechnique(this, uivsid, 0, 0, uipsid);
+  if (bok) {
+    ConstantGroup *pperTechniqueVS = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     uiCurrentTechniqueID = auiCurrentPass;
     unsigned int width = (unsigned int)((float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     unsigned int height = (unsigned int)((float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     float aspect = (float)width / (float)height;
     unsigned char index = BSShader_pCurrentVertexShader->constantIndex;
-    float *constants = index != 0xff ? group->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
-    float scale = 1.0f / BSParticleShader_fFOVAdjust;
-    constants[0] = scale;
-    constants[1] = scale * aspect;
-    constants[2] = 1.0f;
-    constants[3] = 1.0f;
+    float *pfscaleadjust = index != 0xff ? pperTechniqueVS->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+    float fooFOVAdjust = 1.0f / BSParticleShader_fFOVAdjust;
+    pfscaleadjust[0] = fooFOVAdjust;
+    pfscaleadjust[1] = fooFOVAdjust * aspect;
+    pfscaleadjust[2] = 1.0f;
+    pfscaleadjust[3] = 1.0f;
     if (auiCurrentPass - 4 > 1) {
       RenderPassState &state = CurrentPassState();
       if (state.depthMode != 1) {
@@ -210,16 +210,16 @@ bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
       }
     }
     BSGraphics_CheckCurrentThread();
-    if (group->buffer)
-      BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->buffer, 0);
+    if (pperTechniqueVS->buffer)
+      BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pperTechniqueVS->buffer, 0);
     BSGraphics_CheckCurrentThread();
     RenderPassState &state = CurrentPassState();
-    if (group->buffer != state.geometryConstantBuffer) {
-      BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &group->buffer);
-      state.geometryConstantBuffer = group->buffer;
+    if (pperTechniqueVS->buffer != state.geometryConstantBuffer) {
+      BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &pperTechniqueVS->buffer);
+      state.geometryConstantBuffer = pperTechniqueVS->buffer;
     }
   }
-  return result;
+  return bok;
 }
 }   // namespace ns_BSParticleShader_SetupTechnique
 
@@ -315,10 +315,10 @@ struct BSParticleShader {
 
 void BSParticleShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
-    ParticleMaterial* material = apCurrentPass->Material();
-    if (!((material->Flags() & 0x80000000ull) > 0))
+    ParticleMaterial* pprop = apCurrentPass->Material();
+    if (!((pprop->Flags() & 0x80000000ull) > 0))
         StateOf(BSGraphics_pCurContext).SetBlendMode(3);
-    if (material->Texture() != 0) {
+    if (pprop->Texture() != 0) {
         {
             RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
             if (state.ModeC8() != 0) {

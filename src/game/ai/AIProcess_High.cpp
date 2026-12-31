@@ -1901,15 +1901,15 @@ extern "C" void AIProcess_RemoveDetectionEvent(AIProcess* self)
     if (rax == nullptr) {
         return;
     }
-    void* rbx = *reinterpret_cast<void**>(rax + 0x4b8);
-    if (rbx == nullptr) {
+    void* pevent = *reinterpret_cast<void**>(rax + 0x4b8);
+    if (pevent == nullptr) {
         return;
     }
     *reinterpret_cast<void**>(rax + 0x4b8) = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pevent, false);
 }
 }   // namespace ns_AIProcess_RemoveDetectionEvent
 
@@ -2912,12 +2912,12 @@ struct AIProcess {
 extern "C" bool AIProcess_QueueItemEquip(AIProcess* self)
 {
     HighProcessData* sub = self->pHigh;
-    bool result = sub != nullptr;
-    if (result)
+    bool breturnVal = sub != nullptr;
+    if (breturnVal)
     {
         sub->bItemEquipQueued = 1;
     }
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_AIProcess_QueueItemEquip
 
@@ -4049,7 +4049,7 @@ unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 
 bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTalkToActor, bool abMustDetect)
 {
-    bool result = 0;
+    bool bresult = 0;
     if (pHigh != 0 && apTalkToActor != (Object3*)apActor && apTalkToActor != pPlayer_2)
     {
         if (((uint8_t)(apActor->uiFlags >> 0xd) & 1) != 0)
@@ -4076,7 +4076,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                                             float dist = TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, apTalkToActor, 0, 0, 1);
                                             if (dist > range * range)
                                             {
-                                                result = result;
+                                                bresult = bresult;
                                             }
                                             else if (apTalkToActor->m300 != 0)
                                             {
@@ -4084,11 +4084,11 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                                                 {
                                                     if (abMustDetect == 0 || ((Object5*)BSTSingletonSDMBase_pinstanceS_ProcessLists)->m30 == 0)
                                                     {
-                                                        result = 1;
+                                                        bresult = 1;
                                                     }
                                                     else
                                                     {
-                                                        result = Actor_RequestDetectionLevel(apActor, apTalkToActor, DETECTION_PRIORITY_NORMAL) > 0;
+                                                        bresult = Actor_RequestDetectionLevel(apActor, apTalkToActor, DETECTION_PRIORITY_NORMAL) > 0;
                                                     }
                                                 }
                                             }
@@ -4102,7 +4102,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
             }
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_AIProcess_ComputeCanInitiateDialogueWithNPC
 
@@ -4759,8 +4759,8 @@ bool AIProcess::AIProcess_CheckIfThereSomeoneTalkWith(Actor* apActor)
 {
     if (data)
     {
-        Object* object = AIProcess_GetPackageThatIsRunning_2();
-        if (object && !TESPackage_IsInterruptPackage(object) && !Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) && !apActor->IsBusy())
+        Object* ppack = AIProcess_GetPackageThatIsRunning_2();
+        if (ppack && !TESPackage_IsInterruptPackage(ppack) && !Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) && !apActor->IsBusy())
         {
             Manager* manager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             uint32_t handle;
@@ -5471,20 +5471,20 @@ void AIProcess::PlayQueuedGreeting(Actor* apActor)
         if (result == 0 && pHigh->QueueofGreetingsArray_iSize > 0)
         {
             Object4* sub = (Object4*)&pHigh->m308;
-            Object6* value3 = sub->m0->m0;
+            Object6* pitem = sub->m0->m0;
             BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(sub, 0, 0 + 1);
-            if (value3 != 0)
+            if (pitem != 0)
             {
-                if (value3->m8 != 0)
+                if (pitem->m8 != 0)
                 {
-                    AIProcess_ProcessGreet_TESTopic(this, apActor, value3->m8, value3->m10, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_TESTopic(this, apActor, pitem->m8, pitem->m10, 0, 0, 0, 0);
                 }
                 else
                 {
-                    AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, value3->m0, value3->m4, pPlayer_2, 0, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, pitem->m0, pitem->m4, pPlayer_2, 0, 0, 0, 0, 0);
                 }
             }
-            operator_delete_BGSAIWorldLocation(value3);
+            operator_delete_BGSAIWorldLocation(pitem);
             return;
         }
         AIProcess_ProcessGreet_TESTopic(this, apActor, 0, 0, 0, 0, 0, 0);
@@ -5558,9 +5558,9 @@ DialogueItem* AIProcess::GetGreetingInfo()
     if (!node)
         return NULL;
 
-    DialogueItem* object = node->pGreetTopic;
-    if (!object || object->pTopic)
-        return object;
+    DialogueItem* pitem = node->pGreetTopic;
+    if (!pitem || pitem->pTopic)
+        return pitem;
 
     AIProcess_CleanUpGreetingInfo(this);
     return NULL;
@@ -7112,11 +7112,11 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 	if (this->pMiddleHigh == nullptr)
 		return;
 
-	TESPackage* pOverridePackage = TESNPC_ComputeEnterCombatOverrideInteruptPackage(Actor_GetActorBase(apActor), apActor);
-	if (pOverridePackage != nullptr)
+	TESPackage* ppack = TESNPC_ComputeEnterCombatOverrideInteruptPackage(Actor_GetActorBase(apActor), apActor);
+	if (ppack != nullptr)
 	{
 		if (this->pHigh == nullptr || apActor->pVtbl->Get3D(apActor) != nullptr)
-			AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(this, apActor, pOverridePackage, apTarget);
+			AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(this, apActor, ppack, apTarget);
 		return;
 	}
 
@@ -7564,7 +7564,7 @@ int AIProcess::CalculateMoveMode(Actor* apActor, float afDistanceSq, float afSho
     if (pHigh)
     {
         iMoveMode = apActor->GetMoveMode();
-        ActorPackage* pPkg = GetActorPackageThatIsRunning();
+        ActorPackage* ppack = GetActorPackageThatIsRunning();
         uint32_t uiLifeState = apActor->GetLifeState();
         if (uiLifeState == 6 || uiLifeState == 3)
             return 0;
@@ -7572,8 +7572,8 @@ int AIProcess::CalculateMoveMode(Actor* apActor, float afDistanceSq, float afSho
         if (apActor->IsInCombat())
             return 0x81;
 
-        if (pPkg && pPkg->HasMaxSpeed())
-            return apActor->GetMoveModeForMaxSpeed(pPkg->preferredSpeed);
+        if (ppack && ppack->HasMaxSpeed())
+            return apActor->GetMoveModeForMaxSpeed(ppack->preferredSpeed);
 
         if (apActor->GetForceRun())
             return 0x81;
@@ -7812,13 +7812,13 @@ void AIProcess::FinishDying(Actor* apActor)
         bool active = bhkWorld::IsActive(((TESObjectREFR*)apActor)->TESObjectREFR::Get3D(), true, false);
         if (active)
         {
-            float last = fHourLastProcessed;
-            float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+            float ftime = fHourLastProcessed;
+            float fcurrent = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
             float elapsed;
-            if (!(hour >= last))
-                elapsed = last + 23.0f - hour;
+            if (!(fcurrent >= ftime))
+                elapsed = ftime + 23.0f - fcurrent;
             else
-                elapsed = hour - last;
+                elapsed = fcurrent - ftime;
             float threshold = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * real_3a03126f;
             bool skip = threshold > elapsed;
             bool* pskip = &skip;
@@ -8262,11 +8262,11 @@ void AIProcess::ClearLipAnim(Actor* apActor)
 
     if (apActor && apActor->faceDispatch->GetFaceNodeSkinned(apActor))
     {
-        BSFaceGenAnimationData* faceData = GetFaceAnimationData(*apActor);
-        if (faceData)
+        BSFaceGenAnimationData* panimdata = GetFaceAnimationData(*apActor);
+        if (panimdata)
         {
             LipAnimHandle hanim;
-            faceData->SetLipSynchAnimResource(hanim);
+            panimdata->SetLipSynchAnimResource(hanim);
             if (LipAnimEntry* entry = hanim.GetEntry())
             {
                 LipAnimDatabaseLayout* database = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
@@ -8812,11 +8812,11 @@ bool AIProcess::CanForceGreet(Actor* apActor)
     if (!Actor_Request360LOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
         return false;
 
-    SIT_SLEEP_STATE v4 = pPlayer_2->ActorState.DoGetSitSleepState();
+    SIT_SLEEP_STATE esitSleepState = pPlayer_2->ActorState.DoGetSitSleepState();
     if (Actor_GetCurrentPackage(pPlayer_2) != nullptr && Actor_GetCurrentPackage(pPlayer_2)->PackData.cPackType == 6)
         return false;
 
-    if (v4 != SIT_SLEEP_NORMAL && v4 != SIT_SLEEP_IS_SITTING)
+    if (esitSleepState != SIT_SLEEP_NORMAL && esitSleepState != SIT_SLEEP_IS_SITTING)
         return false;
 
     if (Actor_IsPointDeepUnderWater(pPlayer_2, &pPlayer_2->data.location, pPlayer_2->pParentCell, nullptr) >= real_3f600000)
@@ -10910,12 +10910,12 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
             attackEvent = &BSFixedString_QEmptyString_empty;
         }
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(attackEvent), false);
-        void* actor = apSaveGameBuffer->GetActor();
-        if (actor && Actor_ShouldSaveAnimationData(actor)) {
+        void* psavingActor = apSaveGameBuffer->GetActor();
+        if (psavingActor && Actor_ShouldSaveAnimationData(psavingActor)) {
             apSaveGameBuffer->Write(true);
             apSaveGameBuffer->Write(high->pickNewIdle);
-            BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor(actor, apSaveGameBuffer);
-            BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor(actor, apSaveGameBuffer);
+            BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor(psavingActor, apSaveGameBuffer);
+            BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor(psavingActor, apSaveGameBuffer);
         } else {
             apSaveGameBuffer->Write(false);
         }
@@ -12191,22 +12191,22 @@ void AIProcess::StartNewPackage(Actor* apActor, TESPackage* apPack)
             block->release();
     }
 
-    bool bHigh = false;
+    bool bqueue = false;
     if (pHigh) {
-        bHigh = true;
+        bqueue = true;
         TESIdleForm* idle = *(TESIdleForm**)((char*)apPack + 0x78);
         if (idle) {
-            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, idle, bHigh, nullptr);
-            AIProcess_SetBeginIdlesPlayed(this, bHigh);
+            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, idle, bqueue, nullptr);
+            AIProcess_SetBeginIdlesPlayed(this, bqueue);
         } else {
             pMiddleHigh->bIdleFlag = true;
         }
     }
 
-    TESTopicInfo* info = TESPackage_GetOnBeginTopicInfo(apPack, apActor);
-    if (info) {
-        void* topic = *(void**)((char*)info + 0x20);
-        AIProcess_ProcessGreet_TESTopic(this, apActor, topic, info, false, true, bHigh, false);
+    TESTopicInfo* pinfo = TESPackage_GetOnBeginTopicInfo(apPack, apActor);
+    if (pinfo) {
+        void* topic = *(void**)((char*)pinfo + 0x20);
+        AIProcess_ProcessGreet_TESTopic(this, apActor, topic, pinfo, false, true, bqueue, false);
     }
 
     AIProcess_CalculateIgnoreCombatState(this, apActor, apPack);
@@ -12345,18 +12345,18 @@ void AIProcess::AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack)
     if (spActor.m_pObject)
         spActor.m_pObject->DecRefCount();
 
-    bool bHighProcess = false;
+    bool bqueue = false;
     if (pHigh)
     {
         TESIdleForm* pIdle = apPack->OnChange.pIdle;
-        bHighProcess = true;
+        bqueue = true;
         if (pIdle)
             AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, pIdle, true, 0);
     }
 
-    TESTopicInfo* pInfo = TESPackage_GetOnChangeTopicInfo(apPack, apActor);
-    if (pInfo)
-        AIProcess_ProcessGreet_TESTopic(this, apActor, pInfo->pTopic, pInfo, false, true, bHighProcess, false);
+    TESTopicInfo* pinfo = TESPackage_GetOnChangeTopicInfo(apPack, apActor);
+    if (pinfo)
+        AIProcess_ProcessGreet_TESTopic(this, apActor, pinfo->pTopic, pinfo, false, true, bqueue, false);
 }
 }   // namespace ns_AIProcess_ChangePackage
 
@@ -12772,18 +12772,18 @@ public:
 // True while the actor is fading (states 3 to 6).  src: modding community (Buffout 4 PDB, name); body src: reasoned
 bool AIProcess::DoesFadeProhibitAction()
 {
-    bool prohibited = false;
+    bool bresult = false;
     if (middleHigh) {
         switch (middleHigh->fadeState) {
         case 3:
         case 4:
         case 5:
         case 6:
-            prohibited = true;
+            bresult = true;
             break;
         }
     }
-    return prohibited;
+    return bresult;
 }
 }   // namespace ns_AIProcess_DoesFadeProhibitAction
 
@@ -13891,8 +13891,8 @@ bool AIProcess_CanSetDefaultHeadTrackTarget(SlotOwner* owner)
     if (state == NULL)
         return false;
     bool flagged = false;
-    for (uint32_t slot = 5; slot != 0 && !flagged; --slot)
-        flagged = state->slotFlags[slot];
+    for (uint32_t i = 5; i != 0 && !flagged; --i)
+        flagged = state->slotFlags[i];
     if (!flagged && state->level < 0.0f)
         return true;
     return false;
@@ -15025,22 +15025,22 @@ void AIProcess::UpdateDetection(Actor* apOwner, Actor* apTarget)
 {
     if (pHigh && apTarget->pCurrentProcess && apTarget->pCurrentProcess->pHigh && BSTSingletonSDMBase_pinstanceS_ProcessLists->bDetectionEnabled)
     {
-        ActorKnowledge* pKnowledge = GetActorKnowledge_Util(pHigh, apTarget);
+        ActorKnowledge* pknowledge = GetActorKnowledge_Util(pHigh, apTarget);
         if (CheckShouldListen(apOwner, apTarget))
         {
-            if (!pKnowledge)
+            if (!pknowledge)
             {
-                pKnowledge = CreateActorKnowledge(apOwner, apTarget);
-                pKnowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
+                pknowledge = CreateActorKnowledge(apOwner, apTarget);
+                pknowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
             }
-            else if (!pKnowledge->IsListening())
+            else if (!pknowledge->IsListening())
             {
-                pKnowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
+                pknowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
             }
         }
-        else if (pKnowledge)
+        else if (pknowledge)
         {
-            pKnowledge->RemoveDetectionListener(pHigh->pDetectionListener);
+            pknowledge->RemoveDetectionListener(pHigh->pDetectionListener);
         }
         BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogUpdateDetection();
     }
@@ -15512,12 +15512,12 @@ struct AIProcess {
 
 bool AIProcess::AIProcess_FindAttackData(Actor* apActor, const BSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (pHigh) {
-        bResult = apActor->Actor_GetAttackDataMap()->BGSAttackDataMap_FindAttackData(arAttackEvent, pHigh->spAttackData);
+        bresult = apActor->Actor_GetAttackDataMap()->BGSAttackDataMap_FindAttackData(arAttackEvent, pHigh->spAttackData);
         arspAttackData = pHigh->spAttackData;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_AIProcess_FindAttackData
 
@@ -18689,20 +18689,20 @@ public:
 void AIProcess::SetDesiredPathingDataFromMovementController(const Actor& arActor)
 {
     if (pHigh && arActor.QMovementControllerNPC()) {
-        IMovementQueryDesiredDeltas* pPathing = static_cast<IMovementQueryDesiredDeltas*>(
+        IMovementQueryDesiredDeltas* pqueryDeltas = static_cast<IMovementQueryDesiredDeltas*>(
             arActor.QMovementControllerNPC()->QueryInterface(&IMovementQueryDesiredDeltas_TypeString));
-        if (pPathing) {
+        if (pqueryDeltas) {
             NiPoint3 movementEuler;
             arActor.GetEulerAngles(movementEuler);
             MovementUtils::ComputeDirectionFromEulerAngles(movementEuler, pHigh->DesiredMovementDirection);
             pHigh->DesiredMovementDirection *= arActor.GetMovementSpeed();
             arActor.GetDesiredLocation(pHigh->DesiredLocation);
             pHigh->PathingVelocity = NiPoint3_ZERO;
-            pPathing->GetLocation(pHigh->PathingLocation);
+            pqueryDeltas->GetLocation(pHigh->PathingLocation);
             NiPoint3 desiredMovementAngle;
-            pPathing->GetDesiredAngles(desiredMovementAngle);
+            pqueryDeltas->GetDesiredAngles(desiredMovementAngle);
             MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementAngle - pHigh->PathingLocation, pHigh->PathingDirection);
-            pHigh->PathingDirection *= pPathing->GetSpeed();
+            pHigh->PathingDirection *= pqueryDeltas->GetSpeed();
             arActor.GetDesiredLocation(pHigh->PathingDesiredLocation);
             pHigh->bPathingDataDirty = false;
         }
@@ -19072,9 +19072,9 @@ public:bool GetMovementOutputData(ActorMovementData& arOutOutputData)const;
 };
 // src: PC_PDB_2019 0x140e49310
 bool AIProcess::GetMovementOutputData(ActorMovementData& arOutOutputData)const {
-    bool available=pHigh!=0;
-    if(available)arOutOutputData=pHigh->GetMovementOutput();
-    return available;
+    bool bret=pHigh!=0;
+    if(bret)arOutOutputData=pHigh->GetMovementOutput();
+    return bret;
 }
 static_assert(sizeof(MovementData)==48,"Movement handler layout");
 static_assert(sizeof(ActorMovementData)==80,"Actor movement layout");
@@ -19405,12 +19405,12 @@ bool AIProcess::ForceMountToLand(Actor& arMount)
     if (arMount.IsInActiveCombat()) {
         arMount.uiActorStateFlags |= 0x20;
     } else {
-        AIProcess* pProcess = arMount.pCurrentProcess;
-        if (pProcess) {
-            TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pProcess);
+        AIProcess* pprocess = arMount.pCurrentProcess;
+        if (pprocess) {
+            TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
             if (pPackage) {
                 int iType = pPackage->iPackageType;
-                if (Procedure_Action[iType][pProcess->GetProcedureIndexRunning()] == 0x35) {
+                if (Procedure_Action[iType][pprocess->GetProcedureIndexRunning()] == 0x35) {
                     pPackage->usPackFlags2 |= 0x800;
                     bLanding = true;
                 }
@@ -20101,7 +20101,7 @@ bool AIProcess::ProcessGreet_High(Actor *apActor, TESTopic *apGreetTopic,
                            spactortarget);
   if (abSayCallBack)
     pHigh->bProcessGreetSayTo = true;
-  Actor *target = 0;
+  Actor *pact = 0;
   if ((apGreetTopic || apGreetTopicInfo) && pHigh)
     pHigh->bpCapLineFired = true;
   if (!spactortarget)
@@ -20116,20 +20116,20 @@ bool AIProcess::ProcessGreet_High(Actor *apActor, TESTopic *apGreetTopic,
           (pHigh->pGreetTopic && pHigh->pGreetTopic->GetCurrentResponse() &&
            !pHigh->pGreetTopic->bEndResponse)) {
         if (spactortarget)
-          target = spactortarget->cFormType == 0x41
+          pact = spactortarget->cFormType == 0x41
                        ? static_cast<Actor *>(spactortarget.ptr)
                        : 0;
-        DialogueItem *voice;
+        DialogueItem *pvoice;
         if (apGreetTopic) {
-          voice = apGreetTopic->CreateDialogueItem(apActor, spactortarget.ptr,
+          pvoice = apGreetTopic->CreateDialogueItem(apActor, spactortarget.ptr,
                                                    apGreetTopicInfo, 0, 0);
-          if (voice)
-            voice->FirstResponse();
+          if (pvoice)
+            pvoice->FirstResponse();
         } else {
-          voice = pHigh->pGreetTopic;
+          pvoice = pHigh->pGreetTopic;
         }
-        if (voice) {
-          ProcessResponse(voice, apActor, target);
+        if (pvoice) {
+          ProcessResponse(pvoice, apActor, pact);
         } else {
           result = false;
           if (abSayCallBack) {
@@ -20915,10 +20915,10 @@ private:
 void AIProcess::ProcessClearPowerArmorExit_High(Actor *apActor) {
   if (!apActor)
     return;
-  char state = apActor->extraList->GetPowerArmorState();
-  if (state == 6 || state == 7 || state == 0)
+  char armorState = apActor->extraList->GetPowerArmorState();
+  if (armorState == 6 || armorState == 7 || armorState == 0)
     AddToProcedureIndexRunning(apActor, 1);
-  else if (state <= 2) {
+  else if (armorState <= 2) {
     TESObjectREFR *prefInWay = 0;
     BSTSmartPointer<BSPathingRequest> spcurrentPathRequest;
     Actor_GetCurrentPathingRequest(apActor, spcurrentPathRequest);

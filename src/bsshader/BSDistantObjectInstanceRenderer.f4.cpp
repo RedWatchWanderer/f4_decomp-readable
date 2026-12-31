@@ -325,12 +325,12 @@ uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer(const BSDis
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSDistantObjectInstanceRenderer::InstancedGeom));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSDistantObjectInstanceRenderer::InstancedGeom));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSDistantObjectInstanceRenderer::InstancedGeom*>(data) + index) BSDistantObjectInstanceRenderer::InstancedGeom(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSDistantObjectInstanceRenderer::InstancedGeom*>(data) + iindex) BSDistantObjectInstanceRenderer::InstancedGeom(aValue);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x142831450  bscore/BSTArray.inl:1452

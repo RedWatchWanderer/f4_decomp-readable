@@ -692,12 +692,12 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
     Weapon = apEquippedItem->QItem();
     EquipIndex = spattacker.pActor->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
 
-    TESAmmo* const pAmmo =
+    TESAmmo* const pammo =
         static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
-    BGSProjectile* const pProjectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
-        Weapon.pObject, pAmmo, Weapon.spInstanceData.m_pObject));
+    BGSProjectile* const pprojectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
+        Weapon.pObject, pammo, Weapon.spInstanceData.m_pObject));
 
-    if (pProjectile != 0)
+    if (pprojectile != 0)
     {
         void* const pStorage = MemoryManager::GetSingleton().Allocate(
             sizeof(CombatProjectileAimController), 0, false);
@@ -708,7 +708,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
             CombatController* const pAimCombatController =
                 CombatBehaviorAccessors::GetCombatController();
             pAimController = new (pStorage) CombatProjectileAimController(pAimCombatController,
-                pProjectile, Weapon, 0, apEquippedItem->QAimVariance(),
+                pprojectile, Weapon, 0, apEquippedItem->QAimVariance(),
                 CombatAimController::PRIORITY_DEFAULT);
         }
         else

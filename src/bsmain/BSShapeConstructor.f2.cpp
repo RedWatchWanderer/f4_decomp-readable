@@ -623,8 +623,8 @@ bool BSCylinderConstructor::CreateWireData(
     BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray,
     BSScrapArray<unsigned char> &arBoolArray) {
   float ringAngle = TWOPI_BSShapeConstructor / uiSlices;
-  unsigned spokes = uiSlices / 2;
-  float spokeAngle = TWOPI_BSShapeConstructor / spokes;
+  unsigned uiverticalSlices = uiSlices / 2;
+  float spokeAngle = TWOPI_BSShapeConstructor / uiverticalSlices;
   float height = fHeight;
   float heightInSegments = height * (1.0f / 256.0f);
   float rounded = float(int(heightInSegments));
@@ -633,8 +633,8 @@ bool BSCylinderConstructor::CreateWireData(
   unsigned segments = static_cast<unsigned>(rounded);
   float fraction = 1.0f / segments;
   float rise = fraction * height;
-  arVertexArray.reserve(segments * (uiSlices + 1) + spokes * 2);
-  arBoolArray.reserve(segments * (uiSlices + 1) + spokes * 2);
+  arVertexArray.reserve(segments * (uiSlices + 1) + uiverticalSlices * 2);
+  arBoolArray.reserve(segments * (uiSlices + 1) + uiverticalSlices * 2);
   for (unsigned ring = 0; ring <= segments; ++ring) {
     float radius =
         fBottomRadius + (fTopRadius - fBottomRadius) * ring * fraction;
@@ -651,7 +651,7 @@ bool BSCylinderConstructor::CreateWireData(
     arVertexArray.append(NiPoint3(0, radius, height));
     arBoolArray.append(0);
   }
-  for (unsigned i = 0; i < spokes; ++i) {
+  for (unsigned i = 0; i < uiverticalSlices; ++i) {
     float angle = i * spokeAngle;
     float s = sinf(angle), c = cosf(angle);
     NiPoint3 bottom;
@@ -940,14 +940,14 @@ bool BSRingConstructor::CreateTriangleData(
   if (fOuterRadius > 0.f) arVertexArray.append(NiPoint3(0, 0, 0), true);
   if (fInnerRadius > 0.f) arVertexArray.append(NiPoint3(0, 0, 0), true);
   for (unsigned i = 0; i < uiSlices; ++i) {
-    unsigned outer = i << 1;
+    unsigned uibottomVert1 = i << 1;
     unsigned inner = 2 * i + 1;
     unsigned nextOuter = 0, nextInner = 1;
     if (i < uiSlices - 1) {
-      nextOuter = outer + 2;
+      nextOuter = uibottomVert1 + 2;
       nextInner = inner + 2;
     }
-    arIndicesArray.append(outer, false);
+    arIndicesArray.append(uibottomVert1, false);
     arIndicesArray.append(inner, false);
     arIndicesArray.append(nextOuter, false);
     arIndicesArray.append(nextInner, false);
@@ -1012,16 +1012,16 @@ bool BSDiskConstructor::CreateTriangleData(
   if (fStartAngle >= fEndAngle)
     first -= uiSlices;
   for (int i = first; i <= last; ++i) {
-    float angle = i == first  ? fStartAngle
+    float fangle = i == first  ? fStartAngle
                   : i == last ? fEndAngle
                               : i * increment;
-    float x = fRadius * sinf(angle);
-    float y = fRadius * cosf(angle);
+    float x = fRadius * sinf(fangle);
+    float y = fRadius * cosf(fangle);
     arVertexArray.append(NiPoint3(x, y, 0), true);
   }
   unsigned center = arVertexArray.append(NiPoint3(0, 0, 0), true);
-  unsigned count = last - first + 1;
-  for (unsigned i = 0; i < count; ++i) {
+  unsigned uicount = last - first + 1;
+  for (unsigned i = 0; i < uicount; ++i) {
     arIndicesArray.append(i + 1, false);
     arIndicesArray.append(i, false);
     arIndicesArray.append(center, false);

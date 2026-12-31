@@ -666,11 +666,11 @@ struct Owner
 
 void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor(entry);
-        ++entry;
+        BSFixedString_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems

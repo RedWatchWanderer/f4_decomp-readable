@@ -540,24 +540,24 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
                 UpdateDecalLighting(*arDecalData.spAVObj, uistencilref);
             }
 
-            BSDeferredDecal::BSDFDecal *pDecal =
+            BSDeferredDecal::BSDFDecal *pdecal =
                 new BSDeferredDecal::BSDFDecal(kdecalorigin, kdecalproj, arDecalData, htexturehandles, uistencilref);
             // Q14: direct field writes/checks below (bMultiplicative, capacity, size, GetRTTI) avoid extra
             // inline frame symbols so c2 symbol keys match the original XMMatrixMultiply operand order.
-            pDecal->bMultiplicative = arDecalData.bMultiplicativeBlending;
+            pdecal->bMultiplicative = arDecalData.bMultiplicativeBlending;
 
-            BSTempEffectScreenSpaceDecal *pEffect = new BSTempEffectScreenSpaceDecal(pDecal, arDecalData);
+            BSTempEffectScreenSpaceDecal *pssdecal = new BSTempEffectScreenSpaceDecal(pdecal, arDecalData);
             if (arDecalData.bPermanent) {
-                BSTArray_Add_BSTempEffect(&kPermanentDecalA, pEffect);
+                BSTArray_Add_BSTempEffect(&kPermanentDecalA, pssdecal);
             } else if (arDecalData.bForceFade) {
-                ProcessLists_AddTempEffect(GetProcessLists(), pEffect);
+                ProcessLists_AddTempEffect(GetProcessLists(), pssdecal);
             } else {
                 unsigned int uiMaxDecals = GetMaxDecals();
                 if (kDecalA.capacity < uiMaxDecals) {
                     kDecalA.SetAllocSize(uiMaxDecals);
                 }
                 if (kDecalA.size < uiMaxDecals || kDecalA.size <= uiNextDecalWriteIdx) {
-                    BSTArray_Add_BSTempEffect(&kDecalA, pEffect);
+                    BSTArray_Add_BSTempEffect(&kDecalA, pssdecal);
                 } else {
                     BSTempEffect *pOldEffect = kDecalA[uiNextDecalWriteIdx];
                     if (pOldEffect && pOldEffect->GetRTTI() == GetScreenSpaceDecalRTTI()) {
@@ -570,14 +570,14 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
                         }
                     }
                     ProcessLists_AddTempEffect(GetProcessLists(), pOldEffect);
-                    kDecalA[uiNextDecalWriteIdx] = NiPointer<BSTempEffect>(pEffect);
+                    kDecalA[uiNextDecalWriteIdx] = NiPointer<BSTempEffect>(pssdecal);
                     ++uiNextDecalWriteIdx;
                     if (uiNextDecalWriteIdx >= uiMaxDecals) {
                         uiNextDecalWriteIdx = 0;
                     }
                 }
             }
-            uiResult = pEffect->GetEffectID();
+            uiResult = pssdecal->GetEffectID();
         }
     }
 

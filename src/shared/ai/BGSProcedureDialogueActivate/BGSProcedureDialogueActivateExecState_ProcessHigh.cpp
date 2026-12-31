@@ -406,8 +406,8 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                 NiPointer<Actor> spactorToSpeakTo;
                 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActorToSpeakTo, spactorToSpeakTo);
                 if (spactorToSpeakTo) {
-                    TESPackage *pPackage = Actor_GetCurrentPackage(spactorToSpeakTo);
-                    if (pPackage && pPackage->TestFlag(5))
+                    TESPackage *ppack = Actor_GetCurrentPackage(spactorToSpeakTo);
+                    if (ppack && ppack->TestFlag(5))
                         Actor_EndInterruptPackage(spactorToSpeakTo, false);
                 }
                 BGSProcessContext_SetNodeSucceeded(&arContext);

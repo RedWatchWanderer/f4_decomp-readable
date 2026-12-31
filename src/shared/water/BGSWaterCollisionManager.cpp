@@ -144,25 +144,25 @@ namespace BGSWaterCollisionManager {
 void PlaySplashEffects(float afSplashingBodySize,
                        const NiPoint3 &arSplashLocation) {
   BSSoundHandle waterSound;
-  float scale = real_3f800000;
-  float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), arSplashLocation);
+  float fscale = real_3f800000;
+  float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), arSplashLocation);
   if (afSplashingBodySize > fSplashSoundHeavy_uValue_str) {
-    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterLarge", distance, 17, 0);
-    scale = fSplashScale1_uValue_str;
+    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterLarge", fdistance, 17, 0);
+    fscale = fSplashScale1_uValue_str;
   } else if (afSplashingBodySize > fSplashSoundMedium_uValue_str) {
-    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterMedium", distance, 17,
+    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterMedium", fdistance, 17,
                   0);
-    scale = fSplashScale2_uValue_str;
+    fscale = fSplashScale2_uValue_str;
   } else if (afSplashingBodySize > fSplashSoundLight_uValue_str) {
-    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterSmall", distance, 17, 0);
-    scale = fSplashScale3_uValue_str;
+    BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterSmall", fdistance, 17, 0);
+    fscale = fSplashScale3_uValue_str;
   }
 
   if (static_cast<unsigned char>(BSSoundHandle_IsValid(&waterSound))) {
     BSSoundHandle_SetPosition(&waterSound, arSplashLocation);
     BSSoundHandle_Play(&waterSound);
   }
-  if (scale > 0 && pPlayer_2->GetParentCell() &&
+  if (fscale > 0 && pPlayer_2->GetParentCell() &&
       TESObjectCELL_GetWaterType(pPlayer_2->GetParentCell()) &&
       !TESObjectCELL_GetWaterType(pPlayer_2->GetParentCell())
            ->SuppressesSplashParticles()) {
@@ -172,7 +172,7 @@ void PlaySplashEffects(float afSplashingBodySize,
     rotation.axes[1] = result.y;
     rotation.axes[2] = result.z;
     BSTempEffectParticle_Spawn_NiMatrix3(pPlayer_2->GetParentCell(), real_3f800000, sSplashParticles_uValue_str,
-                  rotation, arSplashLocation, scale, 1, 0);
+                  rotation, arSplashLocation, fscale, 1, 0);
   }
   TaskQueueInterface_QueueAddRipple(TaskQueueInterface_pInstance, real_3c23d70a, arSplashLocation);
 }
@@ -670,19 +670,19 @@ struct Node {
 
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(bool abEnabled)
 {
-    Node* node = static_cast<Node*>(BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
-    if (node != nullptr) {
+    Node* piter = static_cast<Node*>(BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
+    if (piter != nullptr) {
         do {
             if (abEnabled == 0) {
-                void** vt = node->vtable;
-                node->flags |= 1;
+                void** vt = piter->vtable;
+                piter->flags |= 1;
                 typedef void (*Fn)(Node*);
-                reinterpret_cast<Fn>(vt[5])(node);
+                reinterpret_cast<Fn>(vt[5])(piter);
             } else {
-                node->flags &= 0xFFFFFFFE;
+                piter->flags &= 0xFFFFFFFE;
             }
-            node = node->next;
-        } while (node != nullptr);
+            piter = piter->next;
+        } while (piter != nullptr);
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled
@@ -791,18 +791,18 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     fDistanceLODSquared = lod;
     fSplashTimer = fSplashTimer - afDeltaTime;
 
-    Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    while (node != 0) {
-        if (node->IsEnabled())
-            node->ResetAllWaterRefData();
-        node = node->next;
+    Node* piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
+    while (piter != 0) {
+        if (piter->IsEnabled())
+            piter->ResetAllWaterRefData();
+        piter = piter->next;
     }
 
-    node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    while (node != 0) {
-        if (node->IsEnabled())
-            node->Update(afDeltaTime);
-        node = node->next;
+    piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
+    while (piter != 0) {
+        if (piter->IsEnabled())
+            piter->Update(afDeltaTime);
+        piter = piter->next;
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll
@@ -1004,8 +1004,8 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
         TESWaterForm *pwater = pWaterType;
         pref->Update(afDeltaTime, fwaterHeight, pwater, pCurrents, GetIsSwimmable(), RemovePostUpdate);
     }
-    TESObjectCELL *pcell = tes_2->GetCurrentCell();
-    hknpBSWorld *pworld = pcell ? pcell->GetbhkWorld()->spWorldNP : 0;
+    TESObjectCELL *pcurCell = tes_2->GetCurrentCell();
+    hknpBSWorld *pworld = pcurCell ? pcurCell->GetbhkWorld()->spWorldNP : 0;
     RemovePostUpdate.ForEach([&](hknpBodyId aBodyId) -> BSContainer::ForEachResult {
         Remove(aBodyId, pworld);
         return BSContainer::kContinue;
@@ -1711,8 +1711,8 @@ template <class T, class Function, class Allocator, class Key>
 uint32_t Find(const BSTArray<T, Allocator>& arArray, const Key& arValue, uint32_t aiStartIndex, Function* arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
-    uint32_t count = arArray.QSize();
-    for (uint32_t i = aiStartIndex; i < count && index == static_cast<uint32_t>(-1); ++i)
+    uint32_t isize = arArray.QSize();
+    for (uint32_t i = aiStartIndex; i < isize && index == static_cast<uint32_t>(-1); ++i)
     {
         if (arFunctor(arArray[i], arValue))
             index = i;
@@ -1735,9 +1735,9 @@ template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const uint32_t* arValue, uint32_t start,
     bool (*arFunctor)(void* item, uint32_t* arValue))
 {
-    uint32_t size = arArray->size;
+    uint32_t isize = arArray->size;
     uint32_t result = 0xffffffff;
-    for (uint32_t i = start; i < size && result == 0xffffffff; ++i)
+    for (uint32_t i = start; i < isize && result == 0xffffffff; ++i)
     {
         uint32_t current = *arValue;
         if (arFunctor(arArray->items()[i], &current))

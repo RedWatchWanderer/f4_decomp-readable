@@ -408,14 +408,14 @@ extern const float fCombatRangedGrenadeProjectileFiringArc_uValue_str;
 // src: PC_PDB_2019 0x140887fb0
 void CombatBehaviorGrenadeFlushTarget::Enter()
 {
-    bool bThrowing = false;
-    CombatBehaviorContextGrenade& rContext = GetContext();
+    bool bresult = false;
+    CombatBehaviorContextGrenade& pcontext = GetContext();
     const CombatState* const pCombatState = CombatBehaviorAccessors::GetCombatState();
 
     if (pCombatState->bTargetObstructed
-        && rContext.GetLastThrowTime().ElapsedTime() > fCombatRangedGrenadeFlushTargetDelay_uValue_str
+        && pcontext.GetLastThrowTime().ElapsedTime() > fCombatRangedGrenadeFlushTargetDelay_uValue_str
         && pCombatState->GetTargetLastSeenTime().ElapsedTime() < fCombatRangedGrenadeFlushTargetLastSeenTime_uValue_str
-        && pCombatState->GetTargetLastSeenTime() > rContext.GetLastThrowTime())
+        && pCombatState->GetTargetLastSeenTime() > pcontext.GetLastThrowTime())
     {
         const float fGroupThrowDelay = fCombatRangedGrenadeFlushTargetGroupDelay_uValue_str;
         if (CombatBehaviorAccessors::GetCombatBlackboard()
@@ -446,19 +446,19 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
                 }
             }
 
-            if (pattacker->CanThrow(rContext.EquipIndex)
-                && (!rContext.spAimController.m_pObject
-                    || rContext.spAimController.m_pObject->CheckRange())
-                && (!rContext.spAimController.m_pObject
-                    || rContext.spAimController.m_pObject->CheckExplosionRadius(fCombatRangedGrenadeProjectileFiringArc_uValue_str)))
-                bThrowing = rContext.StartThrow();
+            if (pattacker->CanThrow(pcontext.EquipIndex)
+                && (!pcontext.spAimController.m_pObject
+                    || pcontext.spAimController.m_pObject->CheckRange())
+                && (!pcontext.spAimController.m_pObject
+                    || pcontext.spAimController.m_pObject->CheckExplosionRadius(fCombatRangedGrenadeProjectileFiringArc_uValue_str)))
+                bresult = pcontext.StartThrow();
 
             if (pHeldAttacker)
                 pHeldAttacker->DecRefCount();
         }
     }
 
-    if (!bThrowing)
+    if (!bresult)
         CombatBehaviorAccessors::Fail();
 }
 }   // namespace ns_CombatBehaviorGrenadeFlushTarget_Enter

@@ -192,15 +192,15 @@ void WorkshopMenu::UpdateButtonText() {
   NiPointer<TESObjectREFR> splast = Lookup(Workshop_hLastPlacedSplineMarker);
   NiPointer<TESObjectREFR> spplacementRef = Lookup(Workshop_hPlacementItem);
   TESObjectREFR *placement = spplacementRef;
-  bool hasRecipe, inventory;
+  bool bhasRecipe, binventoryItem;
   if (placement) {
-    hasRecipe = TESObjectREFR_IsSpline(placement) || HasRecipe(*placement);
-    inventory = IsInventoryItem(*placement);
+    bhasRecipe = TESObjectREFR_IsSpline(placement) || HasRecipe(*placement);
+    binventoryItem = IsInventoryItem(*placement);
   } else {
-    hasRecipe = false;
-    inventory = false;
+    bhasRecipe = false;
+    binventoryItem = false;
   }
-  BGSPerk *perk = WorkshopLocalLeaderPerk_DO_pForm;
+  BGSPerk *plocalLeaderPerk = WorkshopLocalLeaderPerk_DO_pForm;
   bool powerConnection = !QNewItemMode() && placement && PowerUtils::ItemIsPowerConnection(*placement);
   unsigned storedCountOutVar = 0;
   bool buildable =
@@ -208,11 +208,11 @@ void WorkshopMenu::UpdateButtonText() {
   unsigned column = 0;
   GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, column);
   bool canPlace =
-      CanPlaceItem() && (hasRecipe || inventory) && (AvailableCount(Workshop_uiCurrentRow, column) || placement);
+      CanPlaceItem() && (bhasRecipe || binventoryItem) && (AvailableCount(Workshop_uiCurrentRow, column) || placement);
   bool deadActor = IsDeadActor(picked);
-  MenuValue setButtonTextArgs[] = {QNewItemMode() && hasRecipe && GetBudgetFraction() < 1.0f,
+  MenuValue setButtonTextArgs[] = {QNewItemMode() && bhasRecipe && GetBudgetFraction() < 1.0f,
                                    HasActiveEditItem(),
-                                   HasPlacementItem() && (hasRecipe || inventory || deadActor),
+                                   HasPlacementItem() && (bhasRecipe || binventoryItem || deadActor),
                                    CanStorePlacementItem(),
                                    CanScrapPlacementRef(false),
                                    ItemNeedsRepair(placement),
@@ -230,7 +230,7 @@ void WorkshopMenu::UpdateButtonText() {
                                    placement && IsScrappingBlocked(*placement),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Command_KW_pForm),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Move_KW_pForm),
-                                   perk && Actor_GetPerkRank(pPlayer_2, perk),
+                                   plocalLeaderPerk && Actor_GetPerkRank(pPlayer_2, plocalLeaderPerk),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Caravan_KW_pForm),
                                    ShouldShowTagForSearch() != 0,
                                    Workshop_CurrentPowerConnectionType};

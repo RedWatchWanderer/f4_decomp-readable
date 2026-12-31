@@ -1230,10 +1230,10 @@ public:
 template <>
 bool BSTOptional<HUDExplosiveIndicatorDataArray>::SetValueIfDifferent(const HUDExplosiveIndicatorDataArray& arValue)
 {
-    bool bDifferent = !(*this == arValue);
-    if (bDifferent)
+    bool bisDifferent = !(*this == arValue);
+    if (bisDifferent)
         SetValue(arValue);
-    return bDifferent;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent
 

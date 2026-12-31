@@ -452,13 +452,13 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
             changes.UnloadedBuffer.Save(apFile, uiFormID, changes.ChangeFlags);
             ++formInfo.uiChangedFormCount;
         } else {
-            TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
-            if (pForm) {
+            TESForm* pform = TESForm::GetFormByNumericID(uiFormID);
+            if (pform) {
                 saveFormBuffer.uiBufferPosition = 0;
-                ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
+                ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pform->cFormType;
                 saveFormBuffer.SetHeader(uiFormID, changes.ChangeFlags, eFormType, pSaveLoadManager->GetMinorVersion());
-                saveFormBuffer.pForm = pForm;
-                if (!pForm->FindInFileFast(&saveFormBuffer)) {
+                saveFormBuffer.pForm = pform;
+                if (!pform->FindInFileFast(&saveFormBuffer)) {
                     pChangesMap->RemoveChanges(uiFormID);
                 } else {
                     uint32_t uiAdded = saveFormBuffer.Header.ChangeFlags.uiFlags & ~changes.ChangeFlags.uiFlags;
@@ -466,12 +466,12 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
                         changes.ChangeFlags.uiFlags |= uiAdded;
                         pChangesMap->SetChangeFlags(uiFormID, changes.ChangeFlags);
                     }
-                    BGSChangeFlags removed;
-                    removed.uiFlags = changes.ChangeFlags.uiFlags & ~saveFormBuffer.Header.ChangeFlags.uiFlags;
-                    if (removed.uiFlags && pChangesMap->RemoveChangeFlags(uiFormID, removed))
+                    BGSChangeFlags iremovedFlags;
+                    iremovedFlags.uiFlags = changes.ChangeFlags.uiFlags & ~saveFormBuffer.Header.ChangeFlags.uiFlags;
+                    if (iremovedFlags.uiFlags && pChangesMap->RemoveChangeFlags(uiFormID, iremovedFlags))
                         continue;
-                    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, pForm, changes.ChangeFlags);
-                    pForm->SaveGame(&saveFormBuffer);
+                    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, pform, changes.ChangeFlags);
+                    pform->SaveGame(&saveFormBuffer);
                     saveFormBuffer.Save(apFile, aCompress);
                     ++formInfo.uiChangedFormCount;
                 }

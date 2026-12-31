@@ -249,17 +249,17 @@ struct AimModel {
 
 void AimModel::ApplyShotRecoil() {
   sinceShot = 0.0f;
-  unsigned crippledLimbs = CombatFormulas_GetNumCrippledAttackConditions(actor);
-  float arc = (crippledLimbs > 1 ? fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str
-               : crippledLimbs   ? fAimModelRecoilArcDegSingleCrippledLimbMult_uValue_str
+  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(actor);
+  float arc = (uicrippledAttackCount > 1 ? fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str
+               : uicrippledAttackCount   ? fAimModelRecoilArcDegSingleCrippledLimbMult_uValue_str
                                  : 1.0f) *
               arcDeg;
-  float low = (crippledLimbs > 1 ? fAimModelRecoilMinDegMultipleCrippledLimbMult_uValue_str
-               : crippledLimbs   ? fAimModelRecoilMinDegSingleCrippledLimbMult_uValue_str
+  float frecoilMinDeg = (uicrippledAttackCount > 1 ? fAimModelRecoilMinDegMultipleCrippledLimbMult_uValue_str
+               : uicrippledAttackCount   ? fAimModelRecoilMinDegSingleCrippledLimbMult_uValue_str
                                  : 1.0f) *
               recoilMinDeg;
-  float high = (crippledLimbs > 1 ? fAimModelRecoilMaxDegMultipleCrippledLimbMult_uValue_str
-                : crippledLimbs   ? fAimModelRecoilMaxDegSingleCrippledLimbMult_uValue_str
+  float frecoilMaxDeg = (uicrippledAttackCount > 1 ? fAimModelRecoilMaxDegMultipleCrippledLimbMult_uValue_str
+                : uicrippledAttackCount   ? fAimModelRecoilMaxDegSingleCrippledLimbMult_uValue_str
                                   : 1.0f) *
                recoilMaxDeg;
   // Choose an angle within the model arc, then rotate it into the aim frame.
@@ -267,17 +267,17 @@ void AimModel::ApplyShotRecoil() {
       BSRandom_Float(-0.5f * DEG_TO_RAD_AimModel * arc, 0.5f * DEG_TO_RAD_AimModel * arc) +
       rotationDeg * DEG_TO_RAD_AimModel;
   NiPoint2 impulse = {sinf(angle), cosf(angle)};
-  float ratio = 1.0f - (high > 0 ? low / high : 1.0f);
+  float fcontinuousRampScale = 1.0f - (frecoilMaxDeg > 0 ? frecoilMinDeg / frecoilMaxDeg : 1.0f);
   float t = runawayShots ? float(shots) / float(runawayShots) : 1.0f;
   float ramp = powf(t, fAimModelRecoilRunawayExp_uValue_str);
   ramp = ramp > 1.0f ? 1.0f : ramp >= 0.0f ? ramp : 0.0f;
-  float amount = low + ratio * high * ramp;
+  float frecoilMagnitudeDeg = frecoilMinDeg + fcontinuousRampScale * frecoilMaxDeg * ramp;
 
   if (actor->gunStateValue() != Sighted &&
       actor->gunStateValue() != FireSighted)
-    amount *= hipFireMultiplier;
+    frecoilMagnitudeDeg *= hipFireMultiplier;
   NiPoint2 totalRecoilRad = targetRecoilHead;
-  float radians = amount * DEG_TO_RAD_AimModel;
+  float radians = frecoilMagnitudeDeg * DEG_TO_RAD_AimModel;
   impulse.yaw *= radians;
   impulse.pitch *= radians;
   totalRecoilRad.yaw += impulse.yaw;
@@ -371,27 +371,27 @@ inline float toRadians(float degrees) {
 }
 void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) const {
   float stance = ((actor->stanceFlags >> 11) == 1) ? coneSneakMultiplier : 1.0f;
-  unsigned limbs = CombatFormulas_GetNumCrippledAttackConditions(actor);
-  float sights = 1.0f;
+  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(actor);
+  float fironSightsMultiplier = 1.0f;
   if (actor->gunStateValue() == Sighted ||
       actor->gunStateValue() == FireSighted) {
     if (actor == TESObjectREFR_pPlayerRefr) {
-      sights = coneSightMultiplier;
+      fironSightsMultiplier = coneSightMultiplier;
       CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
       if (state && state->id >= 8 && !(pPlayer_2->flags & 4))
-        sights = sights > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? sights : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
+        fironSightsMultiplier = fironSightsMultiplier > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? fironSightsMultiplier : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
     } else {
-      sights = fAimModelAIIronSightsConeMult_uValue_str;
+      fironSightsMultiplier = fAimModelAIIronSightsConeMult_uValue_str;
     }
-    sights *= limbs > 1 ? fAimModelConeIronsightsMultipleCrippledLimbMult_uValue_str : limbs ? fAimModelConeIronSightsSingleCrippledLimbMult_uValue_str : 1.0f;
+    fironSightsMultiplier *= uicrippledAttackCount > 1 ? fAimModelConeIronsightsMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelConeIronSightsSingleCrippledLimbMult_uValue_str : 1.0f;
   }
   float maxFactor = 1.0f, minFactor = 1.0f;
   if (actor != TESObjectREFR_pPlayerRefr || bAimModelCrippledLimbsAffectPlayer_uValue_str) {
-    maxFactor *= limbs > 1 ? fAimModelMinConeMultipleCrippledLimbMult_uValue_str : limbs ? fAimModelMinConeSingleCrippledLimbMult_uValue_str : 1.0f;
-    minFactor *= limbs > 1 ? fAimModelMaxConeMultipleCrippledLimbMult_uValue_str : limbs ? fAimModelMaxConeSingleCrippledLimbMult_uValue_str : 1.0f;
-    bool affected = CombatFormulas_IsConditionCrippled(actor, BSTSingletonImplicit_ActorValue_QInstance()->keyword);
-    maxFactor += affected ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
-    minFactor += affected ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
+    maxFactor *= uicrippledAttackCount > 1 ? fAimModelMinConeMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelMinConeSingleCrippledLimbMult_uValue_str : 1.0f;
+    minFactor *= uicrippledAttackCount > 1 ? fAimModelMaxConeMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelMaxConeSingleCrippledLimbMult_uValue_str : 1.0f;
+    bool bperceptionCrippled = CombatFormulas_IsConditionCrippled(actor, BSTSingletonImplicit_ActorValue_QInstance()->keyword);
+    maxFactor += bperceptionCrippled ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
+    minFactor += bperceptionCrippled ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
   }
   float maxOffset = 0.0f, minOffset = 0.0f;
   if (actor != TESObjectREFR_pPlayerRefr) {
@@ -405,7 +405,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
-  float scale = 0.5f * stance * sights * fentryPointMult;
+  float scale = 0.5f * stance * fironSightsMultiplier * fentryPointMult;
   float hi = scale * maxFactor * maxConeDegrees + maxOffset;
   if (hi >= fAimModelFireConeAngleLimitMax_uValue_str)
     hi = fAimModelFireConeAngleLimitMax_uValue_str;

@@ -206,13 +206,13 @@ bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
         return true;
     }
 
-    uint32_t expected = lock->lockCount & 0xfffffff;
-    uint32_t observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, expected + 1, expected);
+    uint32_t uioldLockCount = lock->lockCount & 0xfffffff;
+    uint32_t observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, uioldLockCount + 1, uioldLockCount);
 
-    while ((int32_t)observed >= 0 && observed != expected)
+    while ((int32_t)observed >= 0 && observed != uioldLockCount)
     {
-        expected = observed & 0xfffffff;
-        observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, expected + 1, expected);
+        uioldLockCount = observed & 0xfffffff;
+        observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, uioldLockCount + 1, uioldLockCount);
     }
 
     return (uint8_t)((observed >> 31) == 0);

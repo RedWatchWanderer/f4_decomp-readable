@@ -1309,18 +1309,18 @@ void __fastcall BSFixedString_dtor(BSFixedString *str); // BSFixedString::~BSFix
 
 void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableScatterTable *table, KillTableFunctor aFunctor, bool abFreeMemory)
 {
-    KillTableEntry *pTable = table->pTable;
-    if (pTable != nullptr)
+    KillTableEntry *pentry = table->pTable;
+    if (pentry != nullptr)
     {
-        unsigned int i = table->uiSize;
-        for (; i != 0; ++pTable)
+        unsigned int uisize = table->uiSize;
+        for (; uisize != 0; ++pentry)
         {
-            --i;
-            if (pTable->pNext != nullptr)
+            --uisize;
+            if (pentry->pNext != nullptr)
             {
-                aFunctor(&pTable->Key, &pTable->Value);
-                pTable->pNext = nullptr;
-                BSFixedString_dtor(&pTable->Key);
+                aFunctor(&pentry->Key, &pentry->Value);
+                pentry->pNext = nullptr;
+                BSFixedString_dtor(&pentry->Key);
             }
         }
         if (abFreeMemory)
@@ -1385,17 +1385,17 @@ void ScatterTable::BSTScatterTableBase_KillTable_IProcedureTreeItem(EntryCallbac
 {
     if (entries)
     {
-        Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(&entry->pair.key, &entry->pair.value);
-                entry->next = 0;
-                entry->pair.~Pair();
+                aFunctor(&pentry->pair.key, &pentry->pair.value);
+                pentry->next = 0;
+                pentry->pair.~Pair();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1735,14 +1735,14 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
     BSCRC32_GenerateCRC_uint64(&crc, aKey->pData, 0);
     unsigned int hash = crc;
 
-    bool result;
-    for (result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(self, self->pTable, hash, aKey, aValue, arPreviousValue);
-         !result;
-         result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(self, self->pTable, hash, aKey, aValue, arPreviousValue))
+    bool bresult;
+    for (bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(self, self->pTable, hash, aKey, aValue, arPreviousValue);
+         !bresult;
+         bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(self, self->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_IAIWorldLocation(self);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM
 
@@ -1765,17 +1765,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IProcedureTreeExecState(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(self, self->entryList_1818, index, aKey, aValue, arPreviousValue);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2
 
@@ -1798,17 +1798,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IProcedureTreeItem(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3
 

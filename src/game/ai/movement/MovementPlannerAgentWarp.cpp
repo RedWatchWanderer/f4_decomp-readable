@@ -261,9 +261,9 @@ public:
 
 void MovementPlannerAgentWarp::Init()
 {
-    TESForm* form = TESForm_GetFormByNumericID(agent->GetFormID());
-    if (form) {
-        Actor* found = form->formType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
+    TESForm* pactorForm = TESForm_GetFormByNumericID(agent->GetFormID());
+    if (pactorForm) {
+        Actor* found = pactorForm->formType == 0x41 ? reinterpret_cast<Actor*>(pactorForm) : 0;
         actor = found;
         cannotMove = !Actor_CanWarpOnPathFailure(found);
     }
@@ -595,10 +595,10 @@ void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathin
     BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &buffer);
     buffer.ReadFloat(state->FieldAt<float>(0x88));
 
-    uint32_t actorId;
-    buffer.ReadFormId(actorId);
-    Form* actor = TESForm_GetFormByNumericID(actorId);
-    state->FieldAt<Form*>(0x90) = actor ? (actor->type == 0x41 ? actor : 0) : 0;
+    uint32_t myID;
+    buffer.ReadFormId(myID);
+    Form* pactorForm = TESForm_GetFormByNumericID(myID);
+    state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->type == 0x41 ? pactorForm : 0) : 0;
 
     uint32_t mode;
     buffer.ReadWord(mode);

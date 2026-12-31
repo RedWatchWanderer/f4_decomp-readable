@@ -81,12 +81,12 @@ void GameVM::Update(float dt) {
     }
     int64_t startTime = BSPrecisionTimer::GetTimer();
     int64_t maxCycles = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * dt);
-    bool frozen;
+    bool bisFrozen;
     {
         LockGuard guard(&kFreezeLock);
-        frozen = bFrozen;
+        bisFrozen = bFrozen;
     }
-    if (!frozen) {
+    if (!bisFrozen) {
         uint32_t c0 = 0;
         uint32_t uilosCount = 0;
         uint32_t uidistanceCount = 0;
@@ -123,7 +123,7 @@ void GameVM::Update(float dt) {
         }
         pImpl->Update(rem);
     }
-    if (!frozen) {
+    if (!bisFrozen) {
         GameScript_HandlePolicy_UpdatePersistence(kHandlePolicy);
         GameVM_HandleOverflows(this);
     }

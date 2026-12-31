@@ -1388,10 +1388,10 @@ void CombatUtilities_ComputeProjectileTime_BGSProjectile(MovementController* con
 
 // Moves the actor from its position toward target at its current speed.
 void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& aTargetedPoint, bool abHighArc) {
-    MovementController* controller = Projectile_GetProjectileBase(this);
+    MovementController* pprojectileBase = Projectile_GetProjectileBase(this);
     NiPoint3 to = aTargetedPoint;
     NiPoint3 from = data_Location;
-    CombatUtilities_ComputeProjectileTime_BGSProjectile(controller, from, to, abHighArc, Projectile_GetSpeed(this));
+    CombatUtilities_ComputeProjectileTime_BGSProjectile(pprojectileBase, from, to, abHighArc, Projectile_GetSpeed(this));
 }
 }   // namespace ns_CombatUtilities_ComputeProjectileTime_Projectile
 
@@ -2366,23 +2366,23 @@ bool CombatController_IsFighting(DetectionProcess* process);
 
 bool Actor::CombatUtilities_IsActorFightingTarget(Reference* apTarget)
 {
-    bool found = false;
+    bool bresult = false;
     if (this == TESObjectREFR_pPlayerRefr)
     {
-        PlayerTargeting* targeting = dispatch->GetTargeting(this);
-        if (targeting && CombatGroup_IsTarget(targeting, apTarget) &&
+        PlayerTargeting* pcombatGroup = dispatch->GetTargeting(this);
+        if (pcombatGroup && CombatGroup_IsTarget(pcombatGroup, apTarget) &&
             Actor_IsPointInAimCone(this, &apTarget->position, DEG_60_CombatUtilities))
         {
-            found = true;
+            bresult = true;
         }
     }
     else if (process && CombatController_IsFighting(process))
     {
         uint32_t selectedHandle = targetHandle;
         if (selectedHandle == apTarget->Actor_GetActorHandle().value)
-            found = true;
+            bresult = true;
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_IsActorFightingTarget
 
@@ -2397,7 +2397,7 @@ extern Actor* TESObjectREFR_pPlayerRefr;
 
 bool CombatUtilities_IsActorEngagingTarget(Actor* apActor, Actor* apTarget)
 {
-    bool result = false;
+    bool bresult = false;
     if (CombatUtilities_IsActorFightingTarget(apActor, apTarget))
     {
         if (apActor != TESObjectREFR_pPlayerRefr || !Actor_Request360LOS(apActor, apTarget, DETECTION_PRIORITY_LOW))
@@ -2405,13 +2405,13 @@ bool CombatUtilities_IsActorEngagingTarget(Actor* apActor, Actor* apTarget)
             if (apActor->pCombatController)
             {
                 if (CombatState_CheckTargetEngaged(apActor->pCombatController->pCombatState))
-                    result = true;
+                    bresult = true;
             }
         }
         else
-            result = true;
+            bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_IsActorEngagingTarget
 
@@ -2746,19 +2746,19 @@ public:
 
 // src: PC_PDB_2019 0x1410b2260
 bool CombatUtilities::IsActorThreateningTarget(Actor* apActor, Actor* apTarget) {
-    bool result = false;
-    CombatGroup* group = apActor->GetCombatGroup();
-    if (group && group->IsTarget(apTarget)) {
+    bool bresult = false;
+    CombatGroup* pcombatGroup = apActor->GetCombatGroup();
+    if (pcombatGroup && pcombatGroup->IsTarget(apTarget)) {
         if (apActor->IsPointInAimCone(apTarget->position, DEG_180_CombatUtilities)) {
             if (IsInAttackRange(apActor, apTarget, fCombatTargetThreatenedDistanceThreshold_uValue_str)) {
-                DetectionState* state = apActor->RequestDetectionState(apTarget, DETECTION_PRIORITY_VERY_LOW);
-                if (state && state->GetLastSeenTime().GetTimeSince() < fCombatTargetRecentlySeenTime_uValue_str) {
-                    result = true;
+                DetectionState* pdetectionState = apActor->RequestDetectionState(apTarget, DETECTION_PRIORITY_VERY_LOW);
+                if (pdetectionState && pdetectionState->GetLastSeenTime().GetTimeSince() < fCombatTargetRecentlySeenTime_uValue_str) {
+                    bresult = true;
                 }
             }
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_IsActorThreateningTarget
 
@@ -2827,14 +2827,14 @@ bool CombatUtilities::IsDangerousExplosion(BGSExplosion* apExplosion)
     if (!apExplosion)
         return false;
 
-    const float damage = apExplosion->damage;
+    const float fdamage = apExplosion->damage;
     const float minimumDamage = fDangerousProjectileExplosionDamage.uValue.f;
-    if (!(damage >= minimumDamage))
+    if (!(fdamage >= minimumDamage))
         return false;
 
-    const float distance = CombatFormulas::CalcExplosionDamageDistance(
-        apExplosion->innerRadius, apExplosion->outerRadius, damage, minimumDamage);
-    if (distance < fDangerousProjectileExplosionRadius.uValue.f)
+    const float fradius = CombatFormulas::CalcExplosionDamageDistance(
+        apExplosion->innerRadius, apExplosion->outerRadius, fdamage, minimumDamage);
+    if (fradius < fDangerousProjectileExplosionRadius.uValue.f)
         return false;
     return true;
 }
@@ -3918,7 +3918,7 @@ public:
 bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocation)
 {
     using namespace DirectX;
-    bool movingAway = false;
+    bool bresult = false;
     if (apActor)
     {
         NiPoint3A velocity;
@@ -3934,10 +3934,10 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
             velocity.z = 0.0f;
             const float dot = XMVectorGetX(XMVector3Dot(locationVec, velocity));
             if (!(dot >= 0.0f))
-                movingAway = true;
+                bresult = true;
         }
     }
-    return movingAway;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
@@ -4164,7 +4164,7 @@ public:
 // src: PC_PDB_2019 0x1410b73c0
 bool CombatUtilities::IsActorMovingToward(Actor* apActor, const NiPoint3& arLocation)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (apActor) {
         NiPoint3A velocity;
         apActor->GetLinearVelocity(velocity);
@@ -4172,10 +4172,10 @@ bool CombatUtilities::IsActorMovingToward(Actor* apActor, const NiPoint3& arLoca
             NiPoint3A locationVec(arLocation.x - apActor->kLocation.x, arLocation.y - apActor->kLocation.y, 0.0f);
             velocity.z = 0.0f;
             if (velocity.Dot(locationVec) > 0.0f)
-                bResult = true;
+                bresult = true;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_IsActorMovingToward_NiPoint3
 
@@ -4829,11 +4829,11 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
         break;
     case kShout: {
         const TESShout* shout = static_cast<const TESShout*>(item);
-        const SpellItem* spell = shout->variations[shout->GetHighestVariation()].spell;
-        if (!spell) {
+        const SpellItem* pspell = shout->variations[shout->GetHighestVariation()].spell;
+        if (!pspell) {
             isOffensive = false;
         } else {
-            isOffensive = spell->hostileCount > 0;
+            isOffensive = pspell->hostileCount > 0;
         }
         break;
     }
@@ -6013,14 +6013,14 @@ struct Lambda
 
 int Lambda::CombatUtilities_lambda_e3ac6f6d_operator_call(const BGSObjectInstance& arEquippedItem)
 {
-    float fRange;
+    float fitemRange;
     if (CombatUtilities_IsOffensiveItem(arEquippedItem)) {
-        fRange = GetMaxItemRange(*ppActor, arEquippedItem);
+        fitemRange = GetMaxItemRange(*ppActor, arEquippedItem);
     } else {
-        fRange = real_7f7fffff;
+        fitemRange = real_7f7fffff;
     }
     float* pfMin = pfMinRange;
-    *pfMin = !(*pfMin >= fRange) ? *pfMin : fRange;
+    *pfMin = !(*pfMin >= fitemRange) ? *pfMin : fitemRange;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatUtilities_lambda_e3ac6f6d_operator_call
@@ -6560,12 +6560,12 @@ typedef BSTTuple<BSFastNavmeshEdgeHandle,float> EdgeCost;
 template<> template<>
 unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle,float>(BSFastNavmeshEdgeHandle aP0,float aP1) {
  BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
- unsigned int index=AddUninitialized(allocator,uiAllocSize,sizeof(EdgeCost));
- if(index!=~0u) {
+ unsigned int iindex=AddUninitialized(allocator,uiAllocSize,sizeof(EdgeCost));
+ if(iindex!=~0u) {
   BSFastNavmeshEdgeHandle handle(aP0);
-  new (static_cast<EdgeCost*>(pBuffer)+index) EdgeCost(handle,aP1);
+  new (static_cast<EdgeCost*>(pBuffer)+iindex) EdgeCost(handle,aP1);
  }
- return index;
+ return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BSFastNavmeshEdgeHandle
 
@@ -6921,8 +6921,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -6932,21 +6932,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -6978,7 +6978,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -6987,7 +6987,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter>(
@@ -7140,8 +7140,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -7151,21 +7151,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -7197,7 +7197,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -7206,7 +7206,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNavmeshUtilities::CheckPathingLineOfSightFilter>(
@@ -7369,8 +7369,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -7380,21 +7380,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -7426,7 +7426,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -7435,7 +7435,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter>(
@@ -7569,7 +7569,7 @@ namespace CombatNavmeshUtilities {
     {
         BSFastNavmeshEdgeLocation startEdgeLocation(arStartLocation.pNavMesh->pNavmesh, arStartLocation.usTriangle, -1, arStartLocation.Location);
         FindMatchingEdgeFunctorUseHandles findMatchingEdgeFunctor;
-        bool bHit = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
+        bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavmesh;
         if (pNavmesh->pTriangles[arIntersectionEdgeLocation.usTriangle].ucFlags & 4) {
             float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
@@ -7580,10 +7580,10 @@ namespace CombatNavmeshUtilities {
             if (!(fHeight > fZ))
                 fHeight = fZ;
             arIntersectionEdgeLocation.Location.z = fHeight;
-        } else if (!bHit) {
+        } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
         }
-        return bHit;
+        return bresult;
     }
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation
@@ -7685,7 +7685,7 @@ namespace CombatNavmeshUtilities {
     {
         BSFastNavmeshEdgeLocation startEdgeLocation(arStartLocation.pNavMesh->pNavmesh, arStartLocation.usTriangle, -1, arStartLocation.Location);
         FindMatchingEdgeFunctorUseHandles findMatchingEdgeFunctor;
-        bool bHit = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
+        bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavmesh;
         if (pNavmesh->pTriangles[arIntersectionEdgeLocation.usTriangle].ucFlags & 4) {
             float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
@@ -7696,10 +7696,10 @@ namespace CombatNavmeshUtilities {
             if (!(fHeight > fZ))
                 fHeight = fZ;
             arIntersectionEdgeLocation.Location.z = fHeight;
-        } else if (!bHit) {
+        } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
         }
-        return bHit;
+        return bresult;
     }
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation
@@ -7843,7 +7843,7 @@ namespace CombatNavmeshUtilities {
     {
         BSFastNavmeshEdgeLocation startEdgeLocation(arStartLocation.pNavMesh->pNavmesh, arStartLocation.usTriangle, -1, arStartLocation.Location);
         FindMatchingEdgeFunctorUseHandles findMatchingEdgeFunctor;
-        bool bHit = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
+        bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavmesh;
         if (pNavmesh->pTriangles[arIntersectionEdgeLocation.usTriangle].ucFlags & 4) {
             float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
@@ -7854,10 +7854,10 @@ namespace CombatNavmeshUtilities {
             if (!(fHeight > fZ))
                 fHeight = fZ;
             arIntersectionEdgeLocation.Location.z = fHeight;
-        } else if (!bHit) {
+        } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
         }
-        return bHit;
+        return bresult;
     }
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation
@@ -9939,12 +9939,12 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
+	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	if (ploc)
 	{
-	v1->u0 = amValue->u0;
-	v1->u8 = (unsigned short)amValue->u8;
-	v1->u10 = amValue->u10;
+	ploc->u0 = amValue->u0;
+	ploc->u8 = (unsigned short)amValue->u8;
+	ploc->u10 = amValue->u10;
 	}
 	return r0;
 }

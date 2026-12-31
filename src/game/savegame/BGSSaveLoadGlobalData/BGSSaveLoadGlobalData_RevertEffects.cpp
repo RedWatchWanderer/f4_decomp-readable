@@ -161,20 +161,20 @@ void BGSSaveLoadGlobalData::RevertEffects()
     BSParticleSystemManager_spInstance->ClearAllParticles();
     NVFlex::Reset();
 
-    BSSimpleList<ImageSpaceModifierInstancePtr>* pIter = &tes_2->listActiveImageSpaceModifiers;
-    while (pIter)
+    BSSimpleList<ImageSpaceModifierInstancePtr>* plist = &tes_2->listActiveImageSpaceModifiers;
+    while (plist)
     {
-        ImageSpaceModifierInstance* pModifier = pIter->m_item;
+        ImageSpaceModifierInstance* pModifier = plist->m_item;
         if (pModifier && !(pModifier->uiFlags & 1))
         {
             ImageSpaceModifierInstancePtr spModifier = pModifier;
-            pIter->Remove(spModifier);
+            plist->Remove(spModifier);
         }
         else
         {
             if (pModifier)
                 pModifier->fStrength = 0.0f;
-            pIter = pIter->m_pkNext;
+            plist = plist->m_pkNext;
         }
     }
 }

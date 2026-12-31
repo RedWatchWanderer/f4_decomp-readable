@@ -384,10 +384,10 @@ bool CombatAimController::CheckAim(float afMaxAngle)
         Update();
 
     CombatHandlePtr<Actor> spattacker(GetAttacker());
-    float fHeading = spattacker.pPointer->GetAimHeading();
+    float fheading = spattacker.pPointer->GetAimHeading();
     NiPoint3 vec;
     vec = AimLocation - spattacker.pPointer->data.Location;
-    float fDelta = GetAngleDelta(vec.GetUnclampedZAngleFromVector(), fHeading);
+    float fDelta = GetAngleDelta(vec.GetUnclampedZAngleFromVector(), fheading);
     return fabsf(fDelta) < afMaxAngle * 0.5f * DEG_1_CombatAimController;
 }
 }   // namespace ns_CombatAimController_CheckAim_float
@@ -703,10 +703,10 @@ void CombatProjectileAimController::CalculateAimLocation()
     ACTOR_LOS_LOCATION eDefaultLOSLocation = aeLOSLocation;
     if (pCombatController && CombatHandlePtr<Actor>(pCombatController->GetTarget()).pObject == sptarget.pActor)
     {
-        CombatState* pCombatState = pAttacker->pCombatController->pCombatState;
-        aeLOSLocation = pCombatState->bTarget360LOS ? pCombatState->eTargetLOSLocation : eDefaultLOSLocation;
-        bAnticipateTargetLocation = pCombatState->bTargetKnown;
-        pCombatState->GetTargetLastSuspectedLocation(TargetLocation);
+        CombatState* pcombatState = pAttacker->pCombatController->pCombatState;
+        aeLOSLocation = pcombatState->bTarget360LOS ? pcombatState->eTargetLOSLocation : eDefaultLOSLocation;
+        bAnticipateTargetLocation = pcombatState->bTargetKnown;
+        pcombatState->GetTargetLastSuspectedLocation(TargetLocation);
     }
     ACTOR_LOS_LOCATION aeOriginalLOSLocation = aeLOSLocation;
     if (fCombatAimProjectileGroundMinRadius_uValue_str < fProjectileRadius && fBlockedTimeStamp.fTimeStamp == -FLT_MAX)

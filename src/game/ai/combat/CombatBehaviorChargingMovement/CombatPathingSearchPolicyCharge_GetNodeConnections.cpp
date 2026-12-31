@@ -682,12 +682,12 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
     const bool atStart = apNode->pParentAStarNode == 0;
     unsigned int connectionCount = 1;
 
-    float spread = fCombatChargingSideswipePosAngleSpread.Float();
-    if (spread > 90.0f)
-        spread = 90.0f;
-    else if (spread < 0.0f)
-        spread = 0.0f;
-    const float cosSpread = cosf((90.0f - spread) * DEG_1_CombatBehaviorChargingMovement);
+    float fsideswipePosAngleRange = fCombatChargingSideswipePosAngleSpread.Float();
+    if (fsideswipePosAngleRange > 90.0f)
+        fsideswipePosAngleRange = 90.0f;
+    else if (fsideswipePosAngleRange < 0.0f)
+        fsideswipePosAngleRange = 0.0f;
+    const float cosSpread = cosf((90.0f - fsideswipePosAngleRange) * DEG_1_CombatBehaviorChargingMovement);
 
     const bool considerDirectPath = spSearchData->bConsiderDirectPath;
     // Q14: Construct the current displacement component by component and use point subtraction for the original.
@@ -695,16 +695,16 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
     AlignedPoint3A originalVector(node.Location - spSearchData->GoalLocation);
     const float currentDistanceSq = DotA(currentVector, currentVector);
 
-    float angle;
+    float fangle;
     if (originalVector.x == 0.0f && originalVector.y == 0.0f)
-        angle = spSearchData->fStartAngle;
+        fangle = spSearchData->fStartAngle;
     else
-        angle = originalVector.GetZAngleFromVector();
+        fangle = originalVector.GetZAngleFromVector();
     float relativeAngle;
     if (clockwise)
-        relativeAngle = spSearchData->fStartAngle - angle;
+        relativeAngle = spSearchData->fStartAngle - fangle;
     else
-        relativeAngle = angle - spSearchData->fStartAngle;
+        relativeAngle = fangle - spSearchData->fStartAngle;
     const float currentAngle = spSearchData->fCurrentAngle;
     float angleTravelled = fmodf(relativeAngle, DEG_360_CombatBehaviorChargingMovement);
     if (angleTravelled < 0.0f)

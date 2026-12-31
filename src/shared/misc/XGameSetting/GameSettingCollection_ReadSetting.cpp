@@ -39,12 +39,12 @@ struct SettingBTree
 bool GameSettingCollection::ReadSetting(TESFile* apFile, const char* apKey)
 {
 	pHandle = apFile;
-	bool bResult = false;
+	bool bres = false;
 	pSettingFile[0] = '\0';
 	Setting* pSetting = 0;
 	((const SettingBTree*)Settings)->Find(BSFixedString(apKey), pSetting);
 	if (pSetting)
-		bResult = ReadSetting(*pSetting);
+		bres = ReadSetting(*pSetting);
 	Close();
-	return bResult;
+	return bres;
 }

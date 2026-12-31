@@ -432,28 +432,28 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
     const BSTSmartPointer<BSPathingSolution> &) {
   spRequest = aspRequest;
   float fScale = pMovementController->GetScale();
-  float fMinDistance = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
-  IMovementParameters *pParameters =
+  float fminDistanceThreshold = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
+  IMovementParameters *pparams =
       spRequest.pObject ? spRequest.pObject->pMovementParameters : 0;
   Movement::MaxSpeeds maxSpeeds;
   pMovementController->GetMaxSpeeds(maxSpeeds);
-  if (pParameters) {
-    float fSpeed = MovementUtils::DenormalizeSpeed(pParameters->GetDefaultSpeed(), maxSpeeds, false);
-    float fAcceleration = MovementUtils::DenormalizeAcceleration(pParameters->GetAcceleration(), maxSpeeds);
-    float fDeceleration = MovementUtils::DenormalizeAcceleration(pParameters->GetDeceleration(), maxSpeeds);
-    if (fAcceleration > 0.0f && fDeceleration > 0.0f) {
-      MovementUtils::EstimateTransitionDistance(pMovementController->GetCurrentSpeed(), fSpeed,
-                                                fAcceleration, fDeceleration,
+  if (pparams) {
+    float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetDefaultSpeed(), maxSpeeds, false);
+    float facceleration = MovementUtils::DenormalizeAcceleration(pparams->GetAcceleration(), maxSpeeds);
+    float fdeceleration = MovementUtils::DenormalizeAcceleration(pparams->GetDeceleration(), maxSpeeds);
+    if (facceleration > 0.0f && fdeceleration > 0.0f) {
+      MovementUtils::EstimateTransitionDistance(pMovementController->GetCurrentSpeed(), ftargetSpeed,
+                                                facceleration, fdeceleration,
                                                 fErrorDistanceThreshold, fErrorTimeThreshold);
-      if (fMinDistance > fErrorDistanceThreshold)
-        fErrorDistanceThreshold = fMinDistance;
+      if (fminDistanceThreshold > fErrorDistanceThreshold)
+        fErrorDistanceThreshold = fminDistanceThreshold;
       if (fTotalTimeThresholdC_uValue_str > fErrorTimeThreshold)
         fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
       UpdateAvoidance();
       return;
     }
   }
-  fErrorDistanceThreshold = fMinDistance;
+  fErrorDistanceThreshold = fminDistanceThreshold;
   fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
   UpdateAvoidance();
 }
@@ -1363,11 +1363,11 @@ void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 
 bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* arRetVal)
 {
-    uint32_t count;
-    reader->ReadCount(&count);
-    BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, count);
-    for (uint32_t index = 0; index < count; ++index)
-        BSPathingAvoidNode_Read(&(*arRetVal)[index], reader);
+    uint32_t isize;
+    reader->ReadCount(&isize);
+    BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, isize);
+    for (uint32_t i = 0; i < isize; ++i)
+        BSPathingAvoidNode_Read(&(*arRetVal)[i], reader);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode

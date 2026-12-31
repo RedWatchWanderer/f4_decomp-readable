@@ -273,10 +273,10 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
 
         if (apThis->pParentCell)
         {
-            bhkWorld* world = apThis->pParentCell->GetHavokWorld();
-            if (world)
+            bhkWorld* pphysicsWorld = apThis->pParentCell->GetHavokWorld();
+            if (pphysicsWorld)
             {
-                hknpWorld* npWorld = world->spWorldNP;
+                hknpWorld* npWorld = pphysicsWorld->spWorldNP;
                 if (npWorld)
                 {
                     const hknpBodyId bodyId = apTrap->BodyId;

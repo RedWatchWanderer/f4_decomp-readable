@@ -289,7 +289,7 @@ struct __declspec(align(16)) NiPoint3AU : public NiPoint3A
 // src: PC_PDB_2019 0x140838330
 bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSubject, const Actor& aWarpToTarget, float aDistanceRemainingOnPath, bool aCheckLOS)
 {
-    bool bSuccess = false;
+    bool haveResults = false;
     IMovementMessageInterface* pWarpInterface = aWarpSubject.QMovementControllerNPC().pPtr
         ? static_cast<IMovementMessageInterface*>(aWarpSubject.QMovementControllerNPC().pPtr->GetInterface(IMovementMessageInterface_TypeString)) : 0;
     IMovementQueryPathFollowing* pPathInterface = aWarpSubject.QMovementControllerNPC().pPtr
@@ -357,7 +357,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
                     warpPoint.z = aWarpSubject.GetFloatHeight() + fSurface + real_41200000;
                 }
 
-                bSuccess = true;
+                haveResults = true;
                 // Create a second location with the adjusted position; keep the first as the navigation context.
                 ScopedPathingLocation goalLocation(warpPoint, warpNodeLocation.Get());
 
@@ -374,14 +374,14 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
             else
             {
                 NiPoint3A offsetVector = MakeRearOffsetVector(aWarpToTarget, real_43c80000);
-                bSuccess = ProcessWarpRequestInternal(aWarpSubject, aWarpToTarget, offsetVector, false);
+                haveResults = ProcessWarpRequestInternal(aWarpSubject, aWarpToTarget, offsetVector, false);
             }
         }
     }
 
-    if (!bSuccess)
+    if (!haveResults)
         ++FramesToSkip;
-    return bSuccess;
+    return haveResults;
 }
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

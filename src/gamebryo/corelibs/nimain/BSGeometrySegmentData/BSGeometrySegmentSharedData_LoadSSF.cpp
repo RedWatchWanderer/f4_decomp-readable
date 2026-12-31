@@ -214,11 +214,11 @@ void BSGeometrySegmentSharedData::LoadSSF(const BSFixedString& arSSFValueName, c
     for (const auto& name : members)
     {
         const char* key = name.c_str();
-        const Json::Value& segment = root[key];
+        const Json::Value& rbranch = root[key];
         BSFixedString geomName(key);
         if (geomName == arSSFValueName)
         {
-            SegmentsEnabledData.ReadFromJson(segment);
+            SegmentsEnabledData.ReadFromJson(rbranch);
             break;
         }
     }

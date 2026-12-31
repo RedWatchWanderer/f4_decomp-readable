@@ -5914,8 +5914,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyCharge(Source* source, void*
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyCharge
 
@@ -5985,8 +5985,8 @@ bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
-    bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw
 

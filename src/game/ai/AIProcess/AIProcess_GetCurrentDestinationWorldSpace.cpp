@@ -80,39 +80,39 @@ private:
 // src: PC_PDB_2019 0x140e29cb0
 TESWorldSpace* GetCurrentDestinationWorldSpace(AIProcess* process, Actor* apActor)
 {
-    TESWorldSpace* destination = nullptr;
+    TESWorldSpace* pWorld = nullptr;
     TESObjectREFR* sptarget = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(process->hTarget, sptarget);
 
-    TESPackage* package = process->CurrentPackage.pPackage;
+    TESPackage* ppack = process->CurrentPackage.pPackage;
     TESObjectREFR* target = sptarget;
     const ScopedTargetReference targetReference(target);
-    if (!package || !apActor)
+    if (!ppack || !apActor)
         return nullptr;
 
-    destination = TESObjectREFR_GetWorldSpace(apActor);
-    const int procedureType = package->ePROCEDURE_TYPE;
+    pWorld = TESObjectREFR_GetWorldSpace(apActor);
+    const int procedureType = ppack->ePROCEDURE_TYPE;
     const int procedureIndex = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(process) ? AIProcess_GetRunOnceProcedureIndex(process) :
                                                        process->CurrentPackage.iCurrentProcedureIndex;
     switch (Procedure_Action[procedureType][procedureIndex])
     {
     case 0:
     case 0x31:
-        if (package->pPackLoc)
-            destination = package->GetLocationWorld(apActor);
+        if (ppack->pPackLoc)
+            pWorld = ppack->GetLocationWorld(apActor);
         break;
     case 0x2e:
     {
         // Q14: Keep the package's flag byte through the flag extraction.
-        unsigned char useLocation = static_cast<unsigned char>(package->PackData.iPackageSpecificFlags);
+        unsigned char useLocation = static_cast<unsigned char>(ppack->PackData.iPackageSpecificFlags);
         useLocation >>= 2;
         useLocation = static_cast<unsigned char>(~useLocation);
-        if ((useLocation & 1) && package->pPackLoc)
-            destination = package->GetLocationWorld(apActor);
+        if ((useLocation & 1) && ppack->pPackLoc)
+            pWorld = ppack->GetLocationWorld(apActor);
         else if (target)
-            destination = TESObjectREFR_GetWorldSpace(target);
+            pWorld = TESObjectREFR_GetWorldSpace(target);
         else
-            destination = TESObjectREFR_GetWorldSpace(apActor);
+            pWorld = TESObjectREFR_GetWorldSpace(apActor);
         break;
     }
     case 1:
@@ -125,22 +125,22 @@ TESWorldSpace* GetCurrentDestinationWorldSpace(AIProcess* process, Actor* apActo
     case 0xe:
     case 0x1d:
         if (target)
-            destination = TESObjectREFR_GetWorldSpace(target);
+            pWorld = TESObjectREFR_GetWorldSpace(target);
         else
-            destination = TESObjectREFR_GetWorldSpace(apActor);
+            pWorld = TESObjectREFR_GetWorldSpace(apActor);
         break;
     case 4:
     case 5:
     case 7:
-        if (package->pPackLoc)
-            destination = package->GetLocationWorld(apActor);
+        if (ppack->pPackLoc)
+            pWorld = ppack->GetLocationWorld(apActor);
         else
-            destination = TESObjectREFR_GetWorldSpace(apActor);
+            pWorld = TESObjectREFR_GetWorldSpace(apActor);
         break;
     case 0x1a:
     case 0x37:
-        destination = TESObjectREFR_GetWorldSpace(apActor);
+        pWorld = TESObjectREFR_GetWorldSpace(apActor);
         break;
     }
-    return destination;
+    return pWorld;
 }

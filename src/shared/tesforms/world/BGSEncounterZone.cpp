@@ -287,7 +287,7 @@ bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* apFile){
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,apFile);break;
  case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk buffer;MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->m_actualChunkSize,8);char* name=(char*)buffer.data;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);reinterpret_cast<TESForm*>(this)->SetFormEditorID(name);MemoryManager_AutoScrapBuffer_dtor(&buffer);context.Leave();break;}
  case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(apFile,&data);if(apFile->m_currentform_sFormVersion<39)data.maximum=0;break;
- case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<TESForm*>(this)->GetObjectTemplate();if(t)BGSMod_Template_Items_Load(t,apFile);break;}
+ case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* ptemplate=reinterpret_cast<TESForm*>(this)->GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,apFile);break;
  }if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}return true;
@@ -578,19 +578,19 @@ public:
 
 // src: PC_PDB_2019 0x140372d70
 uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
-    uint16_t level = pPlayer_2->GetLevel();
+    uint16_t slevel = pPlayer_2->GetLevel();
     const uint16_t minimum = Data.minLevel;
-    if (level < minimum) {
+    if (slevel < minimum) {
         if (!Data.MatchesPlayerBelowMinimum())
-            level = minimum;
+            slevel = minimum;
     } else {
-        level = static_cast<uint16_t>(minimum + (level - minimum) * fLevelScalingMult_uValue_str);
+        slevel = static_cast<uint16_t>(minimum + (slevel - minimum) * fLevelScalingMult_uValue_str);
     }
     if (Data.maxLevel) {
         const uint16_t maximum = Data.maxLevel;
-        level = maximum < level ? maximum : level;
+        slevel = maximum < slevel ? maximum : slevel;
     }
-    return level;
+    return slevel;
 }
 }   // namespace ns_BGSEncounterZone_GetCalcedZoneLevel
 

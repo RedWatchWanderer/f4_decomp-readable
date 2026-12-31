@@ -698,10 +698,10 @@ bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const Cir
     } else {
       bool first = hits.contacts[0].fraction >= -0.001f &&
                    !(hits.contacts[0].fraction > 1.001f);
-      bool second = hits.contacts[1].fraction >= -0.001f &&
+      bool bsecondGood = hits.contacts[1].fraction >= -0.001f &&
                     !(hits.contacts[1].fraction > 1.001f);
-      hit = first || second;
-      if (first && second) {
+      hit = first || bsecondGood;
+      if (first && bsecondGood) {
         hits.kind = TwoCrossings;
         if (hits.contacts[0].fraction >= 0.001f &&
             !(hits.contacts[0].fraction > 0.999f))
@@ -720,7 +720,7 @@ bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const Cir
           hits.contacts[0].location = Interior;
         else
           hits.contacts[0].location = Endpoint;
-      } else if (second) {
+      } else if (bsecondGood) {
         hits.kind = SecondOnly;
         hits.contacts[0].xy[0] = hits.contacts[1].xy[0];
         hits.contacts[0].xy[1] = hits.contacts[1].xy[1];

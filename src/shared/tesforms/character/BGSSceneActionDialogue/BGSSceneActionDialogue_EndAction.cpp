@@ -235,10 +235,10 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
                          ? static_cast<Actor *>(spref.m_pObject)
                          : 0;
       if (!actor) {
-        ExtraSayToTopicInfo *extra =
+        ExtraSayToTopicInfo *psayextra =
             ExtraDataList_GetSayToExtra(spref.m_pObject->spExtraList);
-        if (extra && extra->pTopic == pTopic) {
-          extra->bVoiceDone = true;
+        if (psayextra && psayextra->pTopic == pTopic) {
+          psayextra->bVoiceDone = true;
           spref.m_pObject->methods()->UpdateSoundCallBack(spref.m_pObject,
                                                           false);
         }
@@ -269,14 +269,14 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
             actor->pCurrentProcess->ClearScriptHeadTrackTarget(actor);
             actor->hDialogueItemTarget = ObjectHandle();
           }
-          DialogueItem *item = actor->pCurrentProcess->GetGreetingInfo();
-          if (item) {
-            DialogueResponse *response = item->GetCurrentResponse();
-            if (response && response->bEndonSceneEnd)
+          DialogueItem *pitem = actor->pCurrentProcess->GetGreetingInfo();
+          if (pitem) {
+            DialogueResponse *presponse = pitem->GetCurrentResponse();
+            if (presponse && presponse->bEndonSceneEnd)
               actor->methods()->StopCurrentDialogue(actor, false);
-            else if (item->QOnLastResponse() && item->pTopic == pTopic) {
-              item->bCanSkip = true;
-              DialogueItem_NextResponse(item);
+            else if (pitem->QOnLastResponse() && pitem->pTopic == pTopic) {
+              pitem->bCanSkip = true;
+              DialogueItem_NextResponse(pitem);
             }
           }
           actor->pCurrentProcess->SetSpeakingTopic(0);

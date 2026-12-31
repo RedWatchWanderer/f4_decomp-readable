@@ -155,12 +155,12 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
     float &afAmbientLum, float &afDirectionalLum, NiLight *apIgnore,
     const BSBitField<BSBitFieldHeapAllocator> *apShadowLightMask)
 {
-    float total = 0;
+    float fluminance = 0;
     for (BSLight *light : lLightList) {
         if (light) {
             light->IncRefCount();
-            total += light->GetLuminanceAtPoint(apPoint, apIgnore);
-            if (total > 0)
+            fluminance += light->GetLuminanceAtPoint(apPoint, apIgnore);
+            if (fluminance > 0)
                 ++inumberlights;
             light->DecRefCount();
         }
@@ -171,8 +171,8 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
         if (light)
             light->IncRefCount();
         if (light && (!apShadowLightMask || apShadowLightMask->test(index))) {
-            total += light->GetLuminanceAtPoint(apPoint, apIgnore);
-            if (total > 0)
+            fluminance += light->GetLuminanceAtPoint(apPoint, apIgnore);
+            if (fluminance > 0)
                 ++inumberlights;
         }
         ++index;
@@ -182,7 +182,7 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
 
     const NiPoint3 axis = NiPoint3_UNIT_Y;
     const NiTransform &transform = BSShaderManager_St_spClipVolumeGeom_m_pObject && pLocalSunLight ? BSShaderManager_St_LocalDirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x : BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
-    BSLight *sun = BSShaderManager_St_spClipVolumeGeom_m_pObject && pLocalSunLight ? pLocalSunLight : pSunLight;
+    BSLight *psun = BSShaderManager_St_spClipVolumeGeom_m_pObject && pLocalSunLight ? pLocalSunLight : pSunLight;
     __m128 scale = _mm_set1_ps(transform.m_fScale);
     AlignedPoint offset;
     offset.point.x = transform.m_Translate.x;
@@ -204,9 +204,9 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
     offset.packed = _mm_add_ps(offset.packed, _mm_mul_ps(rotated.packed, scale));
     const NiPoint3 &dir = offset.point;
     afAmbientLum = (dir.x + dir.y + dir.z) * (1.0f / 3.0f);
-    if (sun) {
+    if (psun) {
         float intensity = pSunLight->spLight->m_fDimmer;
-        NiColor color = sun->spLight->m_kDiff;
+        NiColor color = psun->spLight->m_kDiff;
         color.r *= intensity;
         color.g *= intensity;
         color.b *= intensity;
@@ -214,7 +214,7 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
     } else {
         afDirectionalLum = 0;
     }
-    return total;
+    return fluminance;
 }
 }   // namespace ns_ShadowSceneNode_GetLuminanceAtPoint
 

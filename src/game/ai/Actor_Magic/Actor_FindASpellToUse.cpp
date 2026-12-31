@@ -204,8 +204,8 @@ void FindASpellToUse(Actor* actor, PACKAGE_OBJECT_TYPE aeSpellType, bool abDualC
     unsigned int bestReason = MagicSystem::NOCAST_ITEM_CHARGE;
     const ActorSpellVTable* const& methods = *reinterpret_cast<const ActorSpellVTable* const*>(actor);
 
-    const unsigned int baseCount = Actor_GetActorBase(actor)->spells.QSpellCount();
-    for (unsigned int i = 0; i < baseCount; ++i) {
+    const unsigned int icount = Actor_GetActorBase(actor)->spells.QSpellCount();
+    for (unsigned int i = 0; i < icount; ++i) {
         SpellItem* spell = Actor_GetActorBase(actor)->spells.GetSpellItem(i);
         if (spell && spell->GetSpellType() != MagicSystem::ABILITY &&
             spell->GetSpellType() != MagicSystem::DISEASE && SpellAddable(spell, aeSpellType) &&

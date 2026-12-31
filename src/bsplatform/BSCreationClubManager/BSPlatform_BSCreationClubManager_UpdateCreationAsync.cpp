@@ -211,7 +211,7 @@ extern Operation bnet_Ugc_EditContent(void *, const char *, const bnet::UgcEditI
 // src: symbol map for the creation club manager
 uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &arCreation,
                                                     Completion aCallback) {
-  uint64_t id = uint64_t(-1);
+  uint64_t uirequestId = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
     bnet::UgcEditInfo ugcEditInfo;
@@ -255,13 +255,13 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &arCreation
     Operation asyncProxy =
         bnet_Ugc_EditContent(pAccountManager->GetService(), arCreation.contentID.c_str(),
                       ugcEditInfo, UpdateCallback(this));
-    id = asyncProxy.id;
-    if (id != uint64_t(-1)) {
+    uirequestId = asyncProxy.id;
+    if (uirequestId != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
-      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_EditContent);
+      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_EditContent);
     }
   }
-  return id;
+  return uirequestId;
 }

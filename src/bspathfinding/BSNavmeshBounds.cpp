@@ -1449,8 +1449,8 @@ public:
 };
 
 bool EditorNavMeshBounds::CanMakeTriangle(NavMeshVertex* apEdgeVert0, NavMeshVertex* apEdgeVert1, NavMeshVertex* apEdgeVert2, EditorNavMeshBounds* aOtherBounds) {
-    uint32_t n = triangles.getSize();
-    for (uint32_t i = 0; i < n; ++i) {
+    uint32_t uitriCount = triangles.getSize();
+    for (uint32_t i = 0; i < uitriCount; ++i) {
         NavMeshTrianglePtr* tri = triangles[i];
         int32_t h1 = tri->HasVertex(apEdgeVert0) ? 1 : 0;
         int32_t h2 = tri->HasVertex(apEdgeVert1) ? 1 : 0;
@@ -1665,24 +1665,24 @@ private:
 // src: PC_PDB_2019 0x142513240
 EditorNavMeshBoundsTriangle* EditorNavMeshBounds::AddNewTri(EditorNavMeshBoundsVertex* apVert1, EditorNavMeshBoundsVertex* apVert2, EditorNavMeshBoundsVertex* apVert3)
 {
-    EditorNavMeshBoundsTriangle* pTri = new EditorNavMeshBoundsTriangle;
+    EditorNavMeshBoundsTriangle* pnewTri = new EditorNavMeshBoundsTriangle;
     // Keep the corners in a fixed winding order.
     NiPoint3 kEdge1 = apVert1->Location - apVert2->Location;
     NiPoint3 kEdge2 = apVert3->Location - apVert2->Location;
     if (kEdge1.y * kEdge2.x - kEdge1.x * kEdge2.y >= 0.0f) {
-        pTri->Vertices[0] = apVert1;
-        pTri->Vertices[1] = apVert2;
-        pTri->Vertices[2] = apVert3;
+        pnewTri->Vertices[0] = apVert1;
+        pnewTri->Vertices[1] = apVert2;
+        pnewTri->Vertices[2] = apVert3;
     } else {
-        pTri->Vertices[0] = apVert3;
-        pTri->Vertices[1] = apVert2;
-        pTri->Vertices[2] = apVert1;
+        pnewTri->Vertices[0] = apVert3;
+        pnewTri->Vertices[1] = apVert2;
+        pnewTri->Vertices[2] = apVert1;
     }
-    apVert1->Triangles.Add(pTri);
-    apVert2->Triangles.Add(pTri);
-    apVert3->Triangles.Add(pTri);
-    Triangles.Add(pTri);
-    return pTri;
+    apVert1->Triangles.Add(pnewTri);
+    apVert2->Triangles.Add(pnewTri);
+    apVert3->Triangles.Add(pnewTri);
+    Triangles.Add(pnewTri);
+    return pnewTri;
 }
 }   // namespace ns_EditorNavMeshBounds_AddNewTri
 

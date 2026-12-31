@@ -718,27 +718,27 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
     if (combinedStaticBodies.Size != 0) {
         hkVector4f combinedBodyPos;
-        hknpCompressedMeshShape* pShape = bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(combinedStaticBodies, combinedBodyPos);
-        if (pShape) {
+        hknpCompressedMeshShape* pcombinedShape = bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(combinedStaticBodies, combinedBodyPos);
+        if (pcombinedShape) {
             void* sysDataMem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hknpPhysicsSystemData));
-            hknpPhysicsSystemData* pSysData = sysDataMem ? hknpPhysicsSystemData_ctor_CellHfCollision(sysDataMem) : 0;
+            hknpPhysicsSystemData* pcombinedSystemData = sysDataMem ? hknpPhysicsSystemData_ctor_CellHfCollision(sysDataMem) : 0;
 
-            hknpBodyCinfo& cinfo = pSysData->m_bodyCinfos.expandOne();
-            cinfo.m_shape = pShape;
+            hknpBodyCinfo& cinfo = pcombinedSystemData->m_bodyCinfos.expandOne();
+            cinfo.m_shape = pcombinedShape;
             cinfo.m_collisionFilterInfo = 1;
-            pShape->addReference();
-            pSysData->m_referencedObjects.pushBackRef(pShape);
-            pShape->removeReference();
-            pShape->removeReference();
+            pcombinedShape->addReference();
+            pcombinedSystemData->m_referencedObjects.pushBackRef(pcombinedShape);
+            pcombinedShape->removeReference();
+            pcombinedShape->removeReference();
 
-            pSysData->m_materials.expandOne() = defaultPhysicsStaticMaterial;
+            pcombinedSystemData->m_materials.expandOne() = defaultPhysicsStaticMaterial;
 
             void* physSysMem = MemoryManager::Instance().Allocate(sizeof(bhkPhysicsSystem), 0, false);
-            bhkPhysicsSystem* pPhysSys = physSysMem ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(physSysMem, *pSysData) : 0;
-            pSysData->removeReference();
+            bhkPhysicsSystem* pcombinedSystem = physSysMem ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(physSysMem, *pcombinedSystemData) : 0;
+            pcombinedSystemData->removeReference();
 
             void* colObjMem = MemoryManager::Instance().Allocate(sizeof(bhkNPCollisionObject), 0, false);
-            NiPointer<NiCollisionObject> spColObj(colObjMem ? bhkNPCollisionObject_ctor(colObjMem, 0, *pPhysSys) : 0);
+            NiPointer<NiCollisionObject> spColObj(colObjMem ? bhkNPCollisionObject_ctor(colObjMem, 0, *pcombinedSystem) : 0);
 
             void* nodeMem = MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
             NiPointer<NiNode> spNode(nodeMem ? NiNode_ctor(nodeMem, 0) : 0);

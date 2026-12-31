@@ -686,20 +686,20 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* obj1, ContainerObject
 {
     if (!obj1 || !obj2)
         return 0;
-    int8_t result = 1;
-    uint8_t firstType = obj1->pObj->formType;
+    int8_t returnVal = 1;
+    uint8_t type1 = obj1->pObj->formType;
     uint8_t secondType = obj2->pObj->formType;
-    switch (firstType)
+    switch (type1)
     {
     default:
-        if (secondType == 0x1d || secondType == 0x2b || secondType == 0x2c || secondType > firstType)
-            result = -1;
-        else if (secondType == firstType)
-            result = 0;
+        if (secondType == 0x1d || secondType == 0x2b || secondType == 0x2c || secondType > type1)
+            returnVal = -1;
+        else if (secondType == type1)
+            returnVal = 0;
         break;
     case 0x1d:
         if (secondType == 0x2b || secondType == 0x2c)
-            result = -1;
+            returnVal = -1;
         break;
     case 0x2b:
         switch (secondType)
@@ -709,18 +709,18 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* obj1, ContainerObject
                 int firstPriority = obj1->pObj->sortPriority;
                 int secondPriority = obj2->pObj->sortPriority;
                 if (secondPriority > firstPriority)
-                    result = -1;
+                    returnVal = -1;
                 else if (secondPriority == firstPriority)
-                    result = 0;
+                    returnVal = 0;
             }
             break;
         case 0x2c:
-            result = -1;
+            returnVal = -1;
             break;
         }
         break;
     }
-    return result;
+    return returnVal;
 }
 }   // namespace ns_TESContainer_Compare
 
@@ -860,8 +860,8 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* apForm)
 {
     bool canHold = false;
     if (apForm) {
-        if (const TESObjectREFR* reference = apForm->AsReference())
-            canHold = ContainerCanHoldForm(reference->data.objectReference);
+        if (const TESObjectREFR* pref = apForm->AsReference())
+            canHold = ContainerCanHoldForm(pref->data.objectReference);
         else if (apForm->GetFormType() == kLIGH)
             canHold = (static_cast<const TESObjectLIGH*>(apForm)->data.flags & OBJ_LIGH::kCanCarry) != 0;
         else if (apForm->GetFormType() == kPROJ)

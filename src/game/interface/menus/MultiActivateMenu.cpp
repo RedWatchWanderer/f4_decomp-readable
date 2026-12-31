@@ -575,28 +575,28 @@ extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 void MultiActivateMenu::HandleEvent(const CursorMoveEvent* event)
 {
     if (bUseDialogueCursor.uValue.b) {
-        const unsigned int width = BSGraphics_gState_uiScreenWidth;
-        const int sideBorder = static_cast<int>(width * fDialogueScreenDivider.uValue.f);
-        const int x = event->x;
+        const unsigned int screenWidth = BSGraphics_gState_uiScreenWidth;
+        const int fixedScreenBorderX = static_cast<int>(screenWidth * fDialogueScreenDivider.uValue.f);
+        const int inputX = event->x;
         float horizontal;
-        if (x <= sideBorder) {
-            horizontal = static_cast<float>(sideBorder - x) / static_cast<float>(sideBorder) * -1.0f;
-        } else if (x >= static_cast<int>(width) - sideBorder) {
-            horizontal = static_cast<float>(x - static_cast<int>(width) + sideBorder) / static_cast<float>(sideBorder);
+        if (inputX <= fixedScreenBorderX) {
+            horizontal = static_cast<float>(fixedScreenBorderX - inputX) / static_cast<float>(fixedScreenBorderX) * -1.0f;
+        } else if (inputX >= static_cast<int>(screenWidth) - fixedScreenBorderX) {
+            horizontal = static_cast<float>(inputX - static_cast<int>(screenWidth) + fixedScreenBorderX) / static_cast<float>(fixedScreenBorderX);
         } else {
             horizontal = 0.0f;
         }
 
         const float horizontalSpeed = fDialogueMaxCursorLookSpeed.uValue.f * horizontal;
-        const unsigned int height = BSGraphics_gState_uiScreenHeight;
-        const int topBorder = static_cast<int>(height * fDialogueScreenDivider.uValue.f);
-        const int bottomBorder = static_cast<int>(height * fDialogueScreenBottomDivider.uValue.f);
+        const unsigned int screenHeight = BSGraphics_gState_uiScreenHeight;
+        const int fixedScreenTopBorderY = static_cast<int>(screenHeight * fDialogueScreenDivider.uValue.f);
+        const int fixedScreenLowBorderY = static_cast<int>(screenHeight * fDialogueScreenBottomDivider.uValue.f);
         float vertical;
-        const int y = event->y;
-        if (y <= topBorder) {
-            vertical = static_cast<float>(topBorder - y) / static_cast<float>(topBorder);
-        } else if (y >= static_cast<int>(height) - bottomBorder) {
-            vertical = static_cast<float>(y - static_cast<int>(height) + bottomBorder) / static_cast<float>(bottomBorder) * -1.0f;
+        const int inputY = event->y;
+        if (inputY <= fixedScreenTopBorderY) {
+            vertical = static_cast<float>(fixedScreenTopBorderY - inputY) / static_cast<float>(fixedScreenTopBorderY);
+        } else if (inputY >= static_cast<int>(screenHeight) - fixedScreenLowBorderY) {
+            vertical = static_cast<float>(inputY - static_cast<int>(screenHeight) + fixedScreenLowBorderY) / static_cast<float>(fixedScreenLowBorderY) * -1.0f;
         } else {
             vertical = 0.0f;
         }
@@ -2518,24 +2518,24 @@ extern "C" void BSTArray_DestructItems_MultiActivateManager(bst_ss::Arr* self, u
 extern "C" void BSTArray_ConstructDefaultItems_MultiActivateManager(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 
 extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_t newSize) {
-    bool ok = true;
+    bool bres = true;
     if (newSize == 0) {
         if (self->alloc.Data()) {
             BSTArray_DestructItems_MultiActivateManager(self, 0, self->base.size);
             self->base.size = 0;
         }
     } else if (newSize == self->base.size) {
-        ok = true;
+        bres = true;
     } else {
         uint32_t oldSize = self->base.size;
         uint32_t cap = self->alloc.Capacity();
         if (newSize > cap) {
             if (cap == 0) {
-                ok = BSTSmallArrayHeapAllocatorCore_Allocate(&self->alloc, newSize, 32, 128);
+                bres = BSTSmallArrayHeapAllocatorCore_Allocate(&self->alloc, newSize, 32, 128);
             } else {
-                ok = BSTSmallArrayHeapAllocatorCore_Reallocate(&self->alloc, newSize, oldSize, 0, 0, 32, 128);
+                bres = BSTSmallArrayHeapAllocatorCore_Reallocate(&self->alloc, newSize, oldSize, 0, 0, 32, 128);
             }
-            if (ok) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_MultiActivateManager(self, self->base.size, newSize - self->base.size);
             }
         } else if (newSize < oldSize) {
@@ -2544,10 +2544,10 @@ extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_
             BSTArray_ConstructDefaultItems_MultiActivateManager(self, oldSize, newSize - oldSize);
         }
     }
-    if (ok) {
+    if (bres) {
         self->base.size = newSize;
     }
-    return ok;
+    return bres;
 }
 
 // @f4 0x140b7e050  bscore/BSTValueEvent.h:367

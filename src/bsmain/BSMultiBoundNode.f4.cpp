@@ -57,8 +57,8 @@ public:
 // Makes an empty multibound node and copies this node into it.
 NiObject* BSMultiBoundNode::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSMultiBoundNode* pClone = new BSMultiBoundNode;
-    CopyMembers(pClone, arCloneData);
-    return pClone;
+    BSMultiBoundNode* pobj = new BSMultiBoundNode;
+    CopyMembers(pobj, arCloneData);
+    return pobj;
 }
 }   // namespace ns_BSMultiBoundNode_CreateClone

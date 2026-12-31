@@ -83,11 +83,11 @@ static_assert(sizeof(BSGrassShaderProperty) == 312, "layout");
 NiObject* BSGrassShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 {
     AutoMemContext context(kGrass);
-    BSGrassShaderProperty* clone = new BSGrassShaderProperty;
-    BSLightingShaderProperty::CopyMembers(clone, arCloneData);
-    clone->TextureClampMode = TextureClampMode;
-    clone->fWavePeriod = fWavePeriod;
-    return clone;
+    BSGrassShaderProperty* pprop = new BSGrassShaderProperty;
+    BSLightingShaderProperty::CopyMembers(pprop, arCloneData);
+    pprop->TextureClampMode = TextureClampMode;
+    pprop->fWavePeriod = fWavePeriod;
+    return pprop;
 }
 }   // namespace ns_BSGrassShaderProperty_CreateClone
 

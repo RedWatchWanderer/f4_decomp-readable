@@ -223,7 +223,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         if (hStars.pEntry)
             return;
     }
-    float fHour = apSky->fHour;
+    float fhour = apSky->fHour;
     fAlpha = 0.0f;
     SkyObject::Update(apSky, afSecondsPassed);
     if (apSky->uiMode - 2 > 1)
@@ -236,23 +236,23 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
     float fEndSunsetColors = apSky->GetEndSunsetColors();
     float fSunriseEnd = apSky->GetSunriseEnd();
     float fBeginSunriseColors = apSky->GetBeginSunriseColors();
-    float fSunsetStart = fEndSunsetColors - (fEndSunsetColors - fSunsetBegin) * 0.5f;
+    float fBeginFadeIn = fEndSunsetColors - (fEndSunsetColors - fSunsetBegin) * 0.5f;
     float fSunriseStop = fSunriseEnd - (fSunriseEnd - fBeginSunriseColors) * 0.5f;
-    if (fBeginSunriseColors < fHour && fHour < fSunriseStop)
-        fAlpha = (fSunriseStop - fHour) / (fSunriseStop - fBeginSunriseColors);
-    else if (fSunriseStop <= fHour && fHour <= fSunsetStart)
+    if (fBeginSunriseColors < fhour && fhour < fSunriseStop)
+        fAlpha = (fSunriseStop - fhour) / (fSunriseStop - fBeginSunriseColors);
+    else if (fSunriseStop <= fhour && fhour <= fBeginFadeIn)
         fAlpha = 0.0f;
-    else if (fSunsetStart < fHour && fHour < fEndSunsetColors)
-        fAlpha = (fHour - fSunsetStart) / (fEndSunsetColors - fSunsetStart);
+    else if (fBeginFadeIn < fhour && fhour < fEndSunsetColors)
+        fAlpha = (fhour - fBeginFadeIn) / (fEndSunsetColors - fBeginFadeIn);
     else
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {
         pRoot->SetHidden(false);
         unsigned count = spStars.p ? spStars.p->usEndIndex : 0;
         for (unsigned i = 0; i < count; i++) {
-            NiAVObject *pChild = spStars.p->ppChildren[i];
-            if (pChild) {
-                BSGeometry *pGeom = pChild->GetAsGeometry();
+            NiAVObject *pchild = spStars.p->ppChildren[i];
+            if (pchild) {
+                BSGeometry *pGeom = pchild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
                     BSSkyShaderProperty *pProp = (BSSkyShaderProperty *)pGeom->spShaderProperty;
                     pProp->r = apSky->kColor.r;

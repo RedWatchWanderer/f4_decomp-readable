@@ -125,15 +125,15 @@ BSRenderPass* BSShaderProperty::RenderPassArray::Add(BSShader* apShader, BSShade
 {
     AutoMemContext context(kRenderPassContext);
     BSLight* lights[] = {apSceneLight, apSceneLight1, apSceneLight2, apSceneLight3};
-    BSRenderPass* pass = new BSRenderPass(apShader, apShaderProperty, apGeometry, auiPassEnum, aucNumLights, lights);
+    BSRenderPass* prenderPass = new BSRenderPass(apShader, apShaderProperty, apGeometry, auiPassEnum, aucNumLights, lights);
     if (first) {
-        BSRenderPass* tail = first;
-        while (tail->GetNext())
-            tail = tail->GetNext();
-        tail->SetNext(pass);
+        BSRenderPass* ptail = first;
+        while (ptail->GetNext())
+            ptail = ptail->GetNext();
+        ptail->SetNext(prenderPass);
     } else {
-        first = pass;
+        first = prenderPass;
     }
-    return pass;
+    return prenderPass;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_Add

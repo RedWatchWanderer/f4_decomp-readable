@@ -384,11 +384,11 @@ void QueuedReference::QueueModels()
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spref);
     if (!spref.m_pObject)
         return;
-    TESBoundObject* baseObject = spref->data.pObjectReference;
-    unsigned char formType = baseObject->cFormType;
+    TESBoundObject* pobj = spref->data.pObjectReference;
+    unsigned char formType = pobj->cFormType;
     if (formType == kFormType_SCOL)
     {
-        BGSStaticCollection_QueueFiles(baseObject, QPriority(), this);
+        BGSStaticCollection_QueueFiles(pobj, QPriority(), this);
         return;
     }
                 Actor* actor = nullptr;
@@ -403,14 +403,14 @@ void QueuedReference::QueueModels()
                 }
                 else if (formType == kFormType_BNDS)
                 {
-                    BGSTextureSet* textureSet = static_cast<BGSBendableSpline*>(baseObject)->pTextureSet;
+                    BGSTextureSet* textureSet = static_cast<BGSBendableSpline*>(pobj)->pTextureSet;
                     if (textureSet)
                         BGSTextureSet_QueueTextureSet(textureSet, QPriority(), this, false);
                 }
-                else if (formType == kFormType_LIGH && BSFixedString_QLength(&static_cast<TESObjectLIGH*>(baseObject)->cGoboTexture) != 0)
+                else if (formType == kFormType_LIGH && BSFixedString_QLength(&static_cast<TESObjectLIGH*>(pobj)->cGoboTexture) != 0)
                 {
                     BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> queuedtex(this, QPriority());
-                    const char* textureName = BSFixedString_QString(&static_cast<TESObjectLIGH*>(baseObject)->cGoboTexture);
+                    const char* textureName = BSFixedString_QString(&static_cast<TESObjectLIGH*>(pobj)->cGoboTexture);
                     queuedtex->AddRequest(textureName, true, false, 0, false, false, true);
                 }
 
@@ -421,7 +421,7 @@ void QueuedReference::QueueModels()
                     if (!TES_IsCellLoaded(tes_2, spref->pParentCell, true))
                         loadLevel = 2;
                     ModelLoader::BoundObjectInfo info;
-                    ModelLoader_BoundObjectInfo_ctor(&info, baseObject, spref.m_pObject, false);
+                    ModelLoader_BoundObjectInfo_ctor(&info, pobj, spref.m_pObject, false);
                     BSModelDB::DBTraits::ArgsType args;
                     args.eLODFadeMult = info.eLODFadeMult;
                     args.uiLoadLevel = loadLevel;
@@ -431,8 +431,8 @@ void QueuedReference::QueueModels()
                     args.bPerformProcess = true;
                     args.bCreateFadeNode = false;
                     args.bLoadTextures = true;
-                    BGSModelMaterialSwap* materialSwap = model->GetAsModelMaterialSwap();
-                    args.bLoadTextures = materialSwap == nullptr || materialSwap->pSwapForm == nullptr;
+                    BGSModelMaterialSwap* pswap = model->GetAsModelMaterialSwap();
+                    args.bLoadTextures = pswap == nullptr || pswap->pSwapForm == nullptr;
                     QueueData qd;
                     qd.pRef = spref.m_pObject;
                     qd.pQueue = this;
@@ -477,9 +477,9 @@ void QueuedReference::QueueModels()
                         instanceData->DecRef();
                 }
 
-                BGSDestructibleObjectForm* destructible = BGSDestructibleObjectForm_GetDestructionForm(baseObject);
-                if (destructible)
-                    BGSDestructibleObjectForm_QueueFiles(destructible, baseObject, QPriority(), this);
+                BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm(pobj);
+                if (pdestruct)
+                    BGSDestructibleObjectForm_QueueFiles(pdestruct, pobj, QPriority(), this);
 
                 bool inPowerArmor = actor && PowerArmor_QActorInPowerArmor(actor);
                 if (TESObjectREFR_IsFurniture(spref.m_pObject) || (actor && (((unsigned char)(actor->uiFlags >> 1) & 1) || inPowerArmor)))

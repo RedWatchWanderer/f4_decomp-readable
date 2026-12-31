@@ -587,22 +587,22 @@ public:
 // src: PC_PDB_2019 0x140ea0240
 void PlayerCharacter::SetParentCell(TESObjectCELL* apCell)
 {
-    TESObjectCELL* pOldCell = pParentCell;
-    if (apCell == pOldCell)
+    TESObjectCELL* poldParentCell = pParentCell;
+    if (apCell == poldParentCell)
         return;
-    if (pOldCell)
-        BSTEventSource<BGSActorCellEvent>::Notify(BGSActorCellEvent(GetHandle(), pOldCell->GetFormID(), BGSActorCellEvent::kLeave));
+    if (poldParentCell)
+        BSTEventSource<BGSActorCellEvent>::Notify(BGSActorCellEvent(GetHandle(), poldParentCell->GetFormID(), BGSActorCellEvent::kLeave));
     if (apCell)
         BSTEventSource<BGSActorCellEvent>::Notify(BGSActorCellEvent(GetHandle(), apCell->GetFormID(), BGSActorCellEvent::kEnter));
     pExtraList->SetMultiBoundRef(0);
     if (apCell) {
         if (!apCell->GetFormFlag4()) {
-            BGSLocation* pLocation = apCell->GetLocation();
-            if (pCurrentLocation != pLocation) {
-                BGSChangeLocationEvent changeLocationEvent(this, pCurrentLocation, pLocation);
+            BGSLocation* pnewLocation = apCell->GetLocation();
+            if (pCurrentLocation != pnewLocation) {
+                BGSChangeLocationEvent changeLocationEvent(this, pCurrentLocation, pnewLocation);
                 BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(changeLocationEvent);
-                TESObjectREFR_Events::SendActorLocationChange(NiPointer<TESObjectREFR>(this), pCurrentLocation, pLocation);
-                pCurrentLocation = pLocation;
+                TESObjectREFR_Events::SendActorLocationChange(NiPointer<TESObjectREFR>(this), pCurrentLocation, pnewLocation);
+                pCurrentLocation = pnewLocation;
                 TES::InitFadeOutMultipliers();
             }
         }
@@ -619,7 +619,7 @@ void PlayerCharacter::SetParentCell(TESObjectCELL* apCell)
     Actor::SetParentCell(apCell);
     if (apCell) {
         UpdateCellTransitionState(false);
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->MovePhysicsBodyToWorld(pOldCell, apCell);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->MovePhysicsBodyToWorld(poldParentCell, apCell);
         BSTSingletonSDMBase_pinstanceS_ModelLoader->UpdateQueuedReferencePriorities(0);
         TESWorldSpace* pWorldSpace = apCell->GetWorldSpace();
         TESClimate* pClimate = pWorldSpace ? pWorldSpace->GetClimate() : 0;
@@ -1382,8 +1382,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
     if (!GetMount(spactorToMove))
         spactorToMove = this;
 
-    bhkCharacterController* pController = spactorToMove->GetCharController();
-    if (pController && !static_cast<bool>((pController->uiFlags >> 8) & 1))
+    bhkCharacterController* pcon = spactorToMove->GetCharController();
+    if (pcon && !static_cast<bool>((pcon->uiFlags >> 8) & 1))
         LastKnownGoodPosition.z = spactorToMove->data.location.z;
     spactorToMove->SetPosition(LastKnownGoodPosition, true);
 

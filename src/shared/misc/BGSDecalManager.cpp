@@ -506,9 +506,9 @@ private:
 void BGSDecalManager::InitializeSkinnedDecal(DECAL_CREATION_DATA& arDecalData)
 {
     BSTriShape* pShape = arDecalData.spAVObj->IsTriShape();
-    BSShaderProperty* pShaderProp = pShape ? pShape->GetShaderProperty() : 0;
+    BSShaderProperty* pprop = pShape ? pShape->GetShaderProperty() : 0;
     // Q14: inline GetFadeNode() in the ternary preserves the unthreaded null check before the FindBGSDecalNode guard.
-    NiNode* pRoot = pShaderProp ? pShaderProp->GetFadeNode() : 0;
+    NiNode* pRoot = pprop ? pprop->GetFadeNode() : 0;
     BGSDecalNode* pDecalNode = 0;
     if (pRoot)
         pDecalNode = FindBGSDecalNode(pRoot, true);
@@ -1224,15 +1224,15 @@ extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* apCollidee)
 {
     uint8_t result = reinterpret_cast<uint8_t (*)(TESObjectREFR*)>(
         *reinterpret_cast<uint64_t*>(apCollidee->unk00 + 0x188))(apCollidee);
-    bool flag = (result == 0);
-    if (flag) {
+    bool bresult = (result == 0);
+    if (bresult) {
         uint8_t* ptr = reinterpret_cast<uint8_t*>(apCollidee->data_pObjectReference);
         uint32_t value = ptr[0x1A];
         if (value == 0x2D || value == 0x33) {
-            flag = false;
+            bresult = false;
         }
     }
-    return flag;
+    return bresult;
 }
 }   // namespace ns_BGSDecalManager_IsValidDecalImpact
 
@@ -1720,7 +1720,7 @@ void BGSDecalManager::UpdateDecalNodeA()
         uint32_t uiIndex = uiDecalNodeARemoveIter;
         uint32_t uiLimit = (uiCount > 16) ? 16 : uiCount;
         uint32_t uiLastIndex = uiCount - 1;
-        uint32_t uiIter = 0;
+        uint32_t uisteps = 0;
         do
         {
             if (uiIndex > uiLastIndex)
@@ -1738,8 +1738,8 @@ void BGSDecalManager::UpdateDecalNodeA()
             {
                 ++uiIndex;
             }
-            ++uiIter;
-        } while (uiIter < uiLimit);
+            ++uisteps;
+        } while (uisteps < uiLimit);
         uiDecalNodeARemoveIter = uiIndex;
     }
 }
@@ -1793,13 +1793,13 @@ struct BGSDecalManager {
 
 bool FindDecal(BGSDecalManager* self, NiPointerD& arTempEffect, unsigned int uiEffectID, bool abPermanent)
 {
-    ArrayD* arr = abPermanent ? &self->kPermanentDecalA : &self->kDecalA;
+    ArrayD* rsearch = abPermanent ? &self->kPermanentDecalA : &self->kDecalA;
     uint32_t i = 0;
     bool found = false;
-    for (; i < arr->count && !found; ++i) {
-        BSTempEffect* p = self->kPermanentDecalA.data[i];
-        if (p->uiEffectID == uiEffectID) {
-            arTempEffect = p;
+    for (; i < rsearch->count && !found; ++i) {
+        BSTempEffect* peffect = self->kPermanentDecalA.data[i];
+        if (peffect->uiEffectID == uiEffectID) {
+            arTempEffect = peffect;
             found = true;
         }
     }
@@ -1942,20 +1942,20 @@ bool BGSDecalManager::RemoveDecal(NiPointer<BSTempEffect>& arTempEffect, unsigne
     bool bRemoved = false;
     for (uint32_t i = 0; i < kDecalA.size && !bRemoved; ++i)
     {
-        BSTempEffect* pEffect = kDecalA[i];
-        if (pEffect->uiEffectID == uiEffectID)
+        BSTempEffect* peffect = kDecalA[i];
+        if (peffect->uiEffectID == uiEffectID)
         {
-            if (pEffect->GetRTTI() == &BSTempEffectScreenSpaceDecal_ms_RTTI)
+            if (peffect->GetRTTI() == &BSTempEffectScreenSpaceDecal_ms_RTTI)
             {
-                unsigned short usIndex = GetDecal(pEffect)->usUnknownC4;
-                bool bCounted = GetDecal(pEffect) && usIndex != 0;
-                if (bCounted && usIndex > 1)
+                unsigned short uistencilref = GetDecal(peffect)->usUnknownC4;
+                bool bCounted = GetDecal(peffect) && uistencilref != 0;
+                if (bCounted && uistencilref > 1)
                 {
-                    unsigned int uiIndex = (usIndex >> 1) - 1;
+                    unsigned int uiIndex = (uistencilref >> 1) - 1;
                     --uiDynamicObjects[uiIndex];
                 }
             }
-            arTempEffect = pEffect;
+            arTempEffect = peffect;
             kDecalA.Remove(i, 1);
             bRemoved = true;
         }
@@ -2029,10 +2029,10 @@ bool BGSDecalManager::RemovePermanentDecal(NiPointer<BSTempEffect>& arTempEffect
     bool bRemoved = false;
     for (unsigned int i = 0; i < kPermanentDecalA.QSize() && !bRemoved; ++i)
     {
-        BSTempEffect* pEffect = kPermanentDecalA[i];
-        if (pEffect->uiEffectID == uiEffectID)
+        BSTempEffect* peffect = kPermanentDecalA[i];
+        if (peffect->uiEffectID == uiEffectID)
         {
-            arTempEffect = pEffect;
+            arTempEffect = peffect;
             kPermanentDecalA.Remove(i, 1);
             bRemoved = true;
         }
@@ -3142,7 +3142,7 @@ int DoAddDecal_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoAddDecal_operator_call(visitor, apAVObject);
@@ -3151,9 +3151,9 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, Tr
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoAddDecal(child, visitor);
                 }
             }
@@ -3238,14 +3238,14 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        Unknown_Leaf* leaf = apAVObject->AsLeaf();
-        if (leaf) {
-            result = BGSDecalManager_lambda_09e6c714_operator_call(visitor, leaf);
+        Unknown_Leaf* pgeom = apAVObject->AsLeaf();
+        if (pgeom) {
+            result = BGSDecalManager_lambda_09e6c714_operator_call(visitor, pgeom);
         } else {
             Unknown_Node* node = apAVObject->AsNode();
             if (node) {
-                unsigned int count = node->unk132;
-                for (unsigned int i = 0; i < count && result != 1; ++i) {
+                unsigned int icount = node->unk132;
+                for (unsigned int i = 0; i < icount && result != 1; ++i) {
                     NiAVObject* child = node->unk128[i];
                     result = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
                 }
@@ -3290,11 +3290,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSDecalManager_lambda_25264f67_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSDecalManager_lambda_25264f67_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -4742,10 +4742,10 @@ extern "C" unsigned int DoAddDecal_operator_call(DecalVisitor* self, NiAVObject*
         if (self->matchIndex && self->geomCount != self->data->targetIndex) {
             return BSVisit::Continue;
         }
-        ShaderProp* shader = apAVObject->shaderProp;
-        AlphaProp* alpha = apAVObject->alphaProp;
-        if (!shader || !(((shader->flags & 0xFFFFFFFFULL) & 0x4000000ULL) > 0)) {
-            if (alpha && (alpha->GetAlphaTesting() || alpha->GetAlphaBlending()) && !BGSDecalManager_bAllowDecalsOnAlpha_uValue_str) {
+        ShaderProp* pshade = apAVObject->shaderProp;
+        AlphaProp* palpha = apAVObject->alphaProp;
+        if (!pshade || !(((pshade->flags & 0xFFFFFFFFULL) & 0x4000000ULL) > 0)) {
+            if (palpha && (palpha->GetAlphaTesting() || palpha->GetAlphaBlending()) && !BGSDecalManager_bAllowDecalsOnAlpha_uValue_str) {
                 return BSVisit::Continue;
             }
             self->data->target = apAVObject;
@@ -5323,12 +5323,12 @@ unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(DecalNode
     unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->allocSize, 8u);
     goto checkSlot;
 checkSlot:
-    if (NiPointerDecalNode* elem = &array->buffer[index]) {
-        elem->object = amValue->object;
+    if (NiPointerDecalNode* ploc = &array->buffer[index]) {
+        ploc->object = amValue->object;
         BGSDecalNode* object = amValue->object;
         if (object)
             _InterlockedIncrement(&object->refCount);
-        elem->object = object;
+        ploc->object = object;
     }
     return index;
 }
@@ -5352,28 +5352,28 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(LockFreePointerRing* ring, void* apElement)
 {
-    long reserved = ring->reserveIndex;
+    long i = ring->reserveIndex;
     for (;;) {
-        if (((ring->readIndex ^ (reserved + 1)) & 0xff) == 0) {
+        if (((ring->readIndex ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
-            reserved = ring->reserveIndex;
+            i = ring->reserveIndex;
             continue;
         }
-        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+        if (_InterlockedCompareExchange(&ring->reserveIndex, i + 1, i) == i) {
             break;
         }
-        reserved = ring->reserveIndex;
+        i = ring->reserveIndex;
     }
-    ring->slots[reserved & 0xff] = apElement;
-    long published = ring->publishIndex;
-    while (ring->slots[published & 0xff]) {
+    ring->slots[i & 0xff] = apElement;
+    long j = ring->publishIndex;
+    while (ring->slots[j & 0xff]) {
         if (ring->publishIndex == ring->reserveIndex) {
             break;
         }
-        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+        if (_InterlockedCompareExchange(&ring->publishIndex, j + 1, j) != j) {
             break;
         }
-        published = ring->publishIndex;
+        j = ring->publishIndex;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager
@@ -8375,26 +8375,26 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(void* aContainer, voi
 // src: reasoned name
 bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* aMessage)
 {
-    FoundRecord* found;
+    FoundRecord* pmessage;
     if (self->m_pField2080 != NULL)
-        found = (FoundRecord*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager(self->m_pField2080 + 0xc00);
+        pmessage = (FoundRecord*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager(self->m_pField2080 + 0xc00);
     else
-        found = NULL;
+        pmessage = NULL;
 
-    bool ok = found != NULL;
-    if (ok)
+    bool bresult = pmessage != NULL;
+    if (bresult)
     {
-        BGSDecalManager_PendingSkinnedDecal_operator_assign(aMessage, found);
+        BGSDecalManager_PendingSkinnedDecal_operator_assign(aMessage, pmessage);
 
         long delta = -1;
-        RefObject* second = found->m_pSecond;
+        RefObject* second = pmessage->m_pSecond;
         if (second)
         {
             long old = _InterlockedExchangeAdd(&second->m_refCount, delta);
             if (--old == 0)
                 second->m_pVtable->m_pRelease(second);
         }
-        RefObject* first = found->m_pFirst;
+        RefObject* first = pmessage->m_pFirst;
         if (first)
         {
             long count = _InterlockedDecrement(&first->m_refCount);
@@ -8402,9 +8402,9 @@ bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* 
                 first->m_pVtable->m_pRelease(first);
         }
 
-        BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(self->m_pField2080 + 0x1600, found);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager(self->m_pField2080 + 0x1600, pmessage);
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPop_BGSDecalManager
 

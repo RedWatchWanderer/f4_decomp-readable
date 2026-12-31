@@ -1314,15 +1314,15 @@ bool TESIdleManager::CollectActionIdlesForRoot(
     bool abIgnoreConditionsC)
 {
 
-    TESForm* pActionForm = BGSDefaultObjectManager::QInstance().pDefaultObjects[static_cast<int>(auiAction)];
-    BGSAction* pAction = (pActionForm && pActionForm->cFormType == 6) ? static_cast<BGSAction*>(pActionForm) : nullptr;
+    TESForm* pform = BGSDefaultObjectManager::QInstance().pDefaultObjects[static_cast<int>(auiAction)];
+    BGSAction* pAction = (pform && pform->cFormType == 6) ? static_cast<BGSAction*>(pform) : nullptr;
     uint32_t uiIndex = pAction ? pAction->uiIndex : 0;
-    TESIdleForm* pIdle = pAction ? static_cast<TESIdleForm*>(arRoot.ActionAnimA.GetFormAt(uiIndex)) : nullptr;
+    TESIdleForm* pactionroot = pAction ? static_cast<TESIdleForm*>(arRoot.ActionAnimA.GetFormAt(uiIndex)) : nullptr;
 
     bool bResult = false;
-    if (pIdle) {
+    if (pactionroot) {
         ObjectEventFinder eventfinder(apActionRef, apActivatedRef, arOutArray, apFilterData, abIgnoreConditionsC);
-        pIdle->ForEachIdle(eventfinder);
+        pactionroot->ForEachIdle(eventfinder);
         bResult = eventfinder.bFound;
     }
     return bResult;
@@ -2156,18 +2156,18 @@ void TESIdleForm::TESIdleForm_ForEachIdle_lambda_75c70356(void* arFunc)
 {
     if (TESIdleManager_lambda_75c70356_operator_call(arFunc, this) == 1 && pChildIdles)
     {
-        uint32_t i = 0;
+        uint32_t uiindex = 0;
         bool done = false;
         while (!done)
         {
-            if (i >= pChildIdles->size)
+            if (uiindex >= pChildIdles->size)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->data[i];
+                TESIdleForm* child = pChildIdles->data[uiindex];
                 if (child)
                     child->TESIdleForm_ForEachIdle_lambda_75c70356(arFunc);
-                ++i;
+                ++uiindex;
             }
         }
     }
@@ -2200,18 +2200,18 @@ void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arFunc)
 {
     if (ObjectEventFinder_operator_call(arFunc, this) == 1 && pChildIdles)
     {
-        uint32_t i = 0;
+        uint32_t uiindex = 0;
         bool done = false;
         while (!done)
         {
-            if (i >= pChildIdles->size)
+            if (uiindex >= pChildIdles->size)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->data[i];
+                TESIdleForm* child = pChildIdles->data[uiindex];
                 if (child)
                     child->TESIdleForm_ForEachIdle_ObjectEventFinder(arFunc);
-                ++i;
+                ++uiindex;
             }
         }
     }
@@ -2279,46 +2279,46 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
     const ConditionItemIsTrueForActivateObjectCheck& arIsTrueFunc) const
 {
     TESConditionItem* pItem = pHead;
-    bool bResult = true;
+    bool bretval = true;
     aParamData.bOutDispFailure = false;
     if (pItem)
     {
         ScriptScopeData scopeData(aParamData);
-        bool bCurrent = false;
+        bool bblockval = false;
         bool bInOr = false;
         do
         {
             if (!bInOr)
             {
-                bCurrent = arIsTrueFunc(*pItem, aParamData);
+                bblockval = arIsTrueFunc(*pItem, aParamData);
                 if ((pItem->cFlags & 1) != 0)
                 {
                     bInOr = true;
                 }
                 else
                 {
-                    bResult &= bCurrent;
+                    bretval &= bblockval;
                 }
             }
             else
             {
-                if (!bCurrent)
+                if (!bblockval)
                 {
-                    bCurrent = arIsTrueFunc(*pItem, aParamData);
+                    bblockval = arIsTrueFunc(*pItem, aParamData);
                 }
                 if ((pItem->cFlags & 1) == 0)
                 {
                     bInOr = false;
-                    bResult &= bCurrent;
+                    bretval &= bblockval;
                 }
             }
-        } while ((bInOr | bResult) && (pItem = pItem->pNext) != 0);
+        } while ((bInOr | bretval) && (pItem = pItem->pNext) != 0);
         if (bInOr)
         {
-            bResult &= bCurrent;
+            bretval &= bblockval;
         }
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
 

@@ -226,23 +226,23 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
         m_fLastTime = fTime;
     }
 
-    NiTListItem<NiPSysModifier*>* pkPos = m_kModifierList.m_pkHead;
+    NiTListItem<NiPSysModifier*>* kIter = m_kModifierList.m_pkHead;
     bool bContinue = true;
     m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
     void* pkVertex = pkData->m_pkVertex;
     void* pkColor = pkData->m_pkColor;
-    while (pkPos && bContinue) {
-        NiPSysModifier* const& pkModifier = pkPos->m_element;
-        pkPos = pkPos->m_pkNext;
+    while (kIter && bContinue) {
+        NiPSysModifier* const& pkModifier = kIter->m_element;
+        kIter = kIter->m_pkNext;
         bContinue = pkModifier->m_bActive ? pkModifier->Update(fTime, pkData, pkVertex, 0, pkColor) : true;
     }
 
-    int iRadius = m_kWorldBound.m_iRadiusAsInt;
+    int iradiusasint = m_kWorldBound.m_iRadiusAsInt;
     m_fLastTime = fTime;
 
-    if ((bWasEmpty && iRadius != 0) || (!bWasEmpty && iRadius == 0)) {
+    if ((bWasEmpty && iradiusasint != 0) || (!bWasEmpty && iradiusasint == 0)) {
         for (NiAVObject* pkParent = m_pkParent; pkParent; pkParent = pkParent->m_pkParent) {
             if (pkParent->IsNode()) {
                 pkParent->m_uFlags |= 0x42000000;

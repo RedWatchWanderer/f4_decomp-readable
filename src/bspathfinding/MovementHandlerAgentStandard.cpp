@@ -826,7 +826,7 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
     IMovementQueryState* pQueryState = nullptr;
     IMovementSelectIdle* pSelectIdle = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementSelectIdle>() : nullptr;
 
-    bool bSelected = false;
+    bool bplayingIdle = false;
 
     if (pSelectIdle != nullptr && !pSelectIdle->IsWaitingForIdle())
     {
@@ -876,16 +876,16 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
                 {
                     // Q14: the result is compared with false into a named bool; a plain copy reorders the argument setup
                     const bool bIgnoreFaceTarget = pQueryState->CanIgnoreFaceTarget() != false;
-                    bSelected = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(QMovementState(), *pSelectIdle, *pPathFollowing, idleSelectionData, *pQueryState, arUpdateDataC.fMaxDeceleration, arUpdateDataC.fPredictedGoalPathingDistance, arUpdateDataC.fPredictedGoalSpeedAtGoal, bIgnoreFaceTarget);
+                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(QMovementState(), *pSelectIdle, *pPathFollowing, idleSelectionData, *pQueryState, arUpdateDataC.fMaxDeceleration, arUpdateDataC.fPredictedGoalPathingDistance, arUpdateDataC.fPredictedGoalSpeedAtGoal, bIgnoreFaceTarget);
                 }
                 else
-                    bSelected = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(QMovementState(), *pSelectIdle, idleSelectionData);
+                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(QMovementState(), *pSelectIdle, idleSelectionData);
             }
         }
     }
 
-    if (!bSelected && abRequestQuickTurnC)
-        bSelected = SelectIdleForMovementParameters(arUpdateDataC,
+    if (!bplayingIdle && abRequestQuickTurnC)
+        bplayingIdle = SelectIdleForMovementParameters(arUpdateDataC,
                                                     arLastFrameMovementVectorC,
                                                     arLastFrameRotationSpeedC,
                                                     arDesiredOrientationDeltaC,
@@ -894,7 +894,7 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
                                                     false,
                                                     arCalculatedIdleEnum);
 
-    return bSelected;
+    return bplayingIdle;
 }
 }   // namespace ns_MovementHandlerAgentStandard_SelectIdleForMovementParameters
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

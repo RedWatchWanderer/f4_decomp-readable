@@ -429,12 +429,12 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         int numCapsule = 0;
         int numPolytope = 0;
         int numScaled = 0;
-        int numSphere = 0;
+        int nsphe = 0;
         int numOther = 0;
         hknpShapeKey shapeKey = 0xffffffff;
-        for (int more = shape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
-             more && shapeKey != 0xffffffff;
-             more = shape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
+        for (int numKeys = shape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
+             numKeys && shapeKey != 0xffffffff;
+             numKeys = shape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
             hknpShapeCollectorWithInplaceTriangle collector;
             collector.reset(trans, 10);
             int numShapes = shape->getLeafShapes(&shapeKey, 1, &collector);
@@ -454,7 +454,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                     ++numScaled;
                     break;
                 case 2:
-                    ++numSphere;
+                    ++nsphe;
                     break;
                 case 4:
                     break;
@@ -465,7 +465,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
             }
         }
         printf(str_tri_d_conv_d_caps_d_poly_d_scal_d_sphe_d, static_cast<const hknpCompressedMeshShape*>(shape)->m_numTriangles, numConvex, numCapsule,
-               numPolytope, numScaled, numSphere, numOther);
+               numPolytope, numScaled, nsphe, numOther);
     }
 
     PlayerCharacter* player = pPlayer_2;
@@ -474,14 +474,14 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         if (world && world->spWorldNP) {
             hknpBodyId id;
             id.m_value = b.m_id;
-            TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*world->spWorldNP, id);
-            if (ref) {
-                const char* name = ref->GetBaseFullName();
+            TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*world->spWorldNP, id);
+            if (prefr) {
+                const char* name = prefr->GetBaseFullName();
                 if (name && name[0]) {
                     printf("name %s, ", name);
                 }
-                printf("formID: %u, ", ref->iFormID);
-                Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+                printf("formID: %u, ", prefr->iFormID);
+                Actor* actor = prefr->cFormType == 0x41 ? static_cast<Actor*>(prefr) : 0;
                 if (actor) {
                     printf("Actor, ");
                     ExtraDismemberedLimbs* limbs = ExtraDataList_GetDismembermentExtra(actor->spExtraList);
@@ -530,93 +530,93 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
         printf(str_empty_17);
     }
 
-    CFilter filter;
-    filter.filter = b.m_collisionFilterInfo;
+    CFilter f;
+    f.filter = b.m_collisionFilterInfo;
     if (prtFilter) {
         printf("collision filter[ ");
-        if (filter.GetNoCollision()) printf("NOCOLFLAG ");
-        if (filter.GetMoppScaled()) printf("MOPPSCALEDFLAG ");
-        if (filter.layer == 30 && filter.bipedPart == 31) printf("CC_BUMPER ");
+        if (f.GetNoCollision()) printf("NOCOLFLAG ");
+        if (f.GetMoppScaled()) printf("MOPPSCALEDFLAG ");
+        if (f.layer == 30 && f.bipedPart == 31) printf("CC_BUMPER ");
         printf(str_empty_18);
         printf("biped part[ ");
-        printf(str_s_3, NVFlex_printBipedPart(filter.bipedPart));
+        printf(str_s_3, NVFlex_printBipedPart(f.bipedPart));
         printf(str_empty_18);
         printf("group[ ");
-        printf(str_u_3, filter.group);
+        printf(str_u_3, f.group);
         printf(str_empty_18);
     }
 
     if (prtLayer) {
         printf("collision layer[ ");
-        if (filter.GetLayer() == 0) printf("L_UNIDENTIFIED ");
-        if (filter.GetLayer() == 1) printf("L_STATIC ");
-        if (filter.GetLayer() == 2) printf("L_ANIMSTATIC ");
-        if (filter.GetLayer() == 3) printf("L_TRANSPARENT ");
-        if (filter.GetLayer() == 4) printf("L_CLUTTER ");
-        if (filter.GetLayer() == 5) printf("L_WEAPON ");
-        if (filter.GetLayer() == 6) printf("L_PROJECTILE ");
-        if (filter.GetLayer() == 7) printf("L_SPELL ");
-        if (filter.GetLayer() == 8) printf("L_BIPED ");
-        if (filter.GetLayer() == 9) printf("L_TREES ");
-        if (filter.GetLayer() == 10) printf("L_PROPS ");
-        if (filter.GetLayer() == 11) printf("L_WATER ");
-        if (filter.GetLayer() == 12) printf("L_TRIGGER ");
-        if (filter.GetLayer() == 13) printf("L_TERRAIN ");
-        if (filter.GetLayer() == 14) printf("L_TRAP ");
-        if (filter.GetLayer() == 15) printf("L_NONCOLLIDABLE ");
-        if (filter.GetLayer() == 16) printf("L_CLOUDTRAP ");
-        if (filter.GetLayer() == 17) printf("L_GROUND ");
-        if (filter.GetLayer() == 18) printf("L_PORTAL ");
-        if (filter.GetLayer() == 19) printf("L_DEBRIS_SMALL ");
-        if (filter.GetLayer() == 20) printf("L_DEBRIS_LARGE ");
-        if (filter.GetLayer() == 21) printf("L_ACOUSTIC_SPACE ");
-        if (filter.GetLayer() == 22) printf("L_UNIDENTIL_ACTORZONEFIED ");
-        if (filter.GetLayer() == 23) printf("L_PROJECTILEZONE ");
-        if (filter.GetLayer() == 24) printf("L_GASTRAP ");
-        if (filter.GetLayer() == 25) printf("L_SHELLCASING ");
-        if (filter.GetLayer() == 26) printf("L_TRANSPARENT_SMALL ");
-        if (filter.GetLayer() == 27) printf("L_INVISIBLE_WALL ");
-        if (filter.GetLayer() == 28) printf("L_TRANSPARENT_SMALL_ANIM ");
-        if (filter.GetLayer() == 29) printf("L_CLUTTER_LARGE ");
-        if (filter.GetLayer() == 30) printf("L_CHARCONTROLLER ");
-        if (filter.GetLayer() == 31) printf("L_STAIRHELPER ");
-        if (filter.GetLayer() == 32) printf("L_DEADBIP ");
-        if (filter.GetLayer() == 33) printf("L_BIPED_NO_CC ");
-        if (filter.GetLayer() == 34) printf("L_AVOIDBOX ");
-        if (filter.GetLayer() == 35) printf("L_COLLISIONBOX ");
-        if (filter.GetLayer() == 36) printf("L_CAMERASPHERE ");
-        if (filter.GetLayer() == 37) printf("L_DOORDETECTION ");
-        if (filter.GetLayer() == 38) printf("L_CONEPROJECTILE ");
-        if (filter.GetLayer() == 39) printf("L_CAMERA ");
-        if (filter.GetLayer() == 40) printf("L_ITEMPICKER ");
-        if (filter.GetLayer() == 41) printf("L_LOS ");
-        if (filter.GetLayer() == 42) printf("L_PATHINGPICK ");
-        if (filter.GetLayer() == 43) printf("L_UNUSED_0 ");
-        if (filter.GetLayer() == 44) printf("L_UNUSED_1 ");
-        if (filter.GetLayer() == 45) printf("L_SPELLEXPLOSION ");
-        if (filter.GetLayer() == 46) printf("L_DROPPINGPICK ");
-        if (filter.GetLayer() == 47) printf("NUMFILTERLAYERS ");
+        if (f.GetLayer() == 0) printf("L_UNIDENTIFIED ");
+        if (f.GetLayer() == 1) printf("L_STATIC ");
+        if (f.GetLayer() == 2) printf("L_ANIMSTATIC ");
+        if (f.GetLayer() == 3) printf("L_TRANSPARENT ");
+        if (f.GetLayer() == 4) printf("L_CLUTTER ");
+        if (f.GetLayer() == 5) printf("L_WEAPON ");
+        if (f.GetLayer() == 6) printf("L_PROJECTILE ");
+        if (f.GetLayer() == 7) printf("L_SPELL ");
+        if (f.GetLayer() == 8) printf("L_BIPED ");
+        if (f.GetLayer() == 9) printf("L_TREES ");
+        if (f.GetLayer() == 10) printf("L_PROPS ");
+        if (f.GetLayer() == 11) printf("L_WATER ");
+        if (f.GetLayer() == 12) printf("L_TRIGGER ");
+        if (f.GetLayer() == 13) printf("L_TERRAIN ");
+        if (f.GetLayer() == 14) printf("L_TRAP ");
+        if (f.GetLayer() == 15) printf("L_NONCOLLIDABLE ");
+        if (f.GetLayer() == 16) printf("L_CLOUDTRAP ");
+        if (f.GetLayer() == 17) printf("L_GROUND ");
+        if (f.GetLayer() == 18) printf("L_PORTAL ");
+        if (f.GetLayer() == 19) printf("L_DEBRIS_SMALL ");
+        if (f.GetLayer() == 20) printf("L_DEBRIS_LARGE ");
+        if (f.GetLayer() == 21) printf("L_ACOUSTIC_SPACE ");
+        if (f.GetLayer() == 22) printf("L_UNIDENTIL_ACTORZONEFIED ");
+        if (f.GetLayer() == 23) printf("L_PROJECTILEZONE ");
+        if (f.GetLayer() == 24) printf("L_GASTRAP ");
+        if (f.GetLayer() == 25) printf("L_SHELLCASING ");
+        if (f.GetLayer() == 26) printf("L_TRANSPARENT_SMALL ");
+        if (f.GetLayer() == 27) printf("L_INVISIBLE_WALL ");
+        if (f.GetLayer() == 28) printf("L_TRANSPARENT_SMALL_ANIM ");
+        if (f.GetLayer() == 29) printf("L_CLUTTER_LARGE ");
+        if (f.GetLayer() == 30) printf("L_CHARCONTROLLER ");
+        if (f.GetLayer() == 31) printf("L_STAIRHELPER ");
+        if (f.GetLayer() == 32) printf("L_DEADBIP ");
+        if (f.GetLayer() == 33) printf("L_BIPED_NO_CC ");
+        if (f.GetLayer() == 34) printf("L_AVOIDBOX ");
+        if (f.GetLayer() == 35) printf("L_COLLISIONBOX ");
+        if (f.GetLayer() == 36) printf("L_CAMERASPHERE ");
+        if (f.GetLayer() == 37) printf("L_DOORDETECTION ");
+        if (f.GetLayer() == 38) printf("L_CONEPROJECTILE ");
+        if (f.GetLayer() == 39) printf("L_CAMERA ");
+        if (f.GetLayer() == 40) printf("L_ITEMPICKER ");
+        if (f.GetLayer() == 41) printf("L_LOS ");
+        if (f.GetLayer() == 42) printf("L_PATHINGPICK ");
+        if (f.GetLayer() == 43) printf("L_UNUSED_0 ");
+        if (f.GetLayer() == 44) printf("L_UNUSED_1 ");
+        if (f.GetLayer() == 45) printf("L_SPELLEXPLOSION ");
+        if (f.GetLayer() == 46) printf("L_DROPPINGPICK ");
+        if (f.GetLayer() == 47) printf("NUMFILTERLAYERS ");
         printf(str_empty_18);
     }
 
-    bhkNPCollisionObject* obj = bhkNPCollisionObject::Getbhk(b);
-    if (prtObj && obj) {
-        printf("hknpObj{[%u], ", obj->uiSystemBodyIdx);
-        if (obj->IsTrigger()) printf("trigger ");
-        if (bhkNPCollisionObject_IsBodyConstrainedToWorld(obj)) printf("ConstrainedToWorld ");
-        if (obj->IsBodyConstrained()) printf("Constrained ");
-        if (bhkNPCollisionObject_IsBodyConstrainedChild(obj)) printf("ConstrainedChild ");
-        if (obj->IsCompoundBody()) printf("CompoundBody ");
-        if (obj->IsBodyFirstAttachedToMotion()) printf("FirstAttachedToMotion ");
-        if (obj->IsPendingAddToWorld()) printf("PendingAddToWorld ");
-        if (bhkNPCollisionObject_HasInstance(obj)) printf("HasInstance ");
+    bhkNPCollisionObject* p = bhkNPCollisionObject::Getbhk(b);
+    if (prtObj && p) {
+        printf("hknpObj{[%u], ", p->uiSystemBodyIdx);
+        if (p->IsTrigger()) printf("trigger ");
+        if (bhkNPCollisionObject_IsBodyConstrainedToWorld(p)) printf("ConstrainedToWorld ");
+        if (p->IsBodyConstrained()) printf("Constrained ");
+        if (bhkNPCollisionObject_IsBodyConstrainedChild(p)) printf("ConstrainedChild ");
+        if (p->IsCompoundBody()) printf("CompoundBody ");
+        if (p->IsBodyFirstAttachedToMotion()) printf("FirstAttachedToMotion ");
+        if (p->IsPendingAddToWorld()) printf("PendingAddToWorld ");
+        if (bhkNPCollisionObject_HasInstance(p)) printf("HasInstance ");
         if (bhkNPCollisionObjectBase_bAlwaysReportTransform) printf("AlwaysReportTransform ");
-        if (obj->GetFlagBit(2)) printf("Notify ");
-        if (obj->GetFlagBit(3)) printf("SetLocal ");
-        if (obj->GetFlagBit(6)) printf("Reset ");
-        if (obj->GetFlagBit(7)) printf("SyncOnUpdate ");
-        if (obj->GetFlagBit(11)) printf("DismemberedLimb ");
-        if (obj->GetFlagBit(10)) printf("AnimTargeted ");
+        if (p->GetFlagBit(2)) printf("Notify ");
+        if (p->GetFlagBit(3)) printf("SetLocal ");
+        if (p->GetFlagBit(6)) printf("Reset ");
+        if (p->GetFlagBit(7)) printf("SyncOnUpdate ");
+        if (p->GetFlagBit(11)) printf("DismemberedLimb ");
+        if (p->GetFlagBit(10)) printf("AnimTargeted ");
         printf(str_empty_17);
     }
     printf(str_empty_12);

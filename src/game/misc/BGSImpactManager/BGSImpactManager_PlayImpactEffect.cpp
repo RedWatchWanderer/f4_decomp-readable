@@ -594,7 +594,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
         }
         if (abApplyNodeRotation)
             pickDir = aPickDir * pickRotation;
-        bool bPickCountOverride = bhkWorld::GetPickCountOverride();
+        bool bpickOverride = bhkWorld::GetPickCountOverride();
         pickDir.Unitize();
         AlignedPoint pickRay = pickDir * afPickLength;
         pickOrigin -= pickDir * 5.0f;
@@ -609,9 +609,9 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
             } else {
                 NiPointer<NiAVObject> sp3D(Get3D(apRefObject));
                 if (sp3D) {
-                    bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(sp3D);
-                    if (pCollisionObject)
-                        pd.SetSystemGroup(pCollisionObject->GetCollisionFilterInfo().GetSystemGroup());
+                    bhkNPCollisionObject* pcol = bhkUtilFunctions::FindFirstCollisionObject(sp3D);
+                    if (pcol)
+                        pd.SetSystemGroup(pcol->GetCollisionFilterInfo().GetSystemGroup());
                 }
             }
         } else {
@@ -624,25 +624,25 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
             unsigned int uiShapeKey = pd.npResult.m_hitBodyInfo.m_shapeKey;
             AlignedPoint contactNormal(pd.npResult.m_normal.m_quad);
             const hknpBSWorld* pWorld = apRefObject->pParentCell->GetHavokWorld()->spWorldNP;
-            unsigned int uiMaterialID = bhkUtilFunctions::GetMaterialForShape(pWorld->getBody(pd.npResult.m_hitBodyInfo.m_bodyId).m_shape, uiShapeKey);
-            NiAVObject* pHitObject = bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld, pd.npResult.m_hitBodyInfo.m_bodyId);
-            BSTriShape* pTriShape = pHitObject ? pHitObject->IsTriShape() : 0;
+            unsigned int ematType = bhkUtilFunctions::GetMaterialForShape(pWorld->getBody(pd.npResult.m_hitBodyInfo.m_bodyId).m_shape, uiShapeKey);
+            NiAVObject* pavObj = bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld, pd.npResult.m_hitBodyInfo.m_bodyId);
+            BSTriShape* pTriShape = pavObj ? pavObj->IsTriShape() : 0;
             bool bSkinned = pTriShape && pTriShape->spSkin;
             BGSMaterialType* pMaterial;
             BGSImpactData* pImpactData;
-            if (uiMaterialID != 0 && (pMaterial = BGSMaterialType::GetMaterialFromID(uiMaterialID)) != 0 &&
+            if (ematType != 0 && (pMaterial = BGSMaterialType::GetMaterialFromID(ematType)) != 0 &&
                 (pImpactData = apImpactDataSet->GetImpactData(pMaterial)) != 0) {
                 AlignedPoint effectVec;
-                bool bBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(pd.npResult, *apRefObject->pParentCell->GetHavokWorld());
-                BGSImpactData::CalculateOrientationVector(pImpactData->Data.eOrient, pickDir, contactNormal, bBackface, effectVec);
+                bool bbackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(pd.npResult, *apRefObject->pParentCell->GetHavokWorld());
+                BGSImpactData::CalculateOrientationVector(pImpactData->Data.eOrient, pickDir, contactNormal, bbackface, effectVec);
                 BSTempEffectParticle::Spawn(apRefObject->pParentCell, pImpactData->Data.fEffectDuration, *pImpactData, effectVec, contactPoint);
                 ImpactSoundData soundData = { *pImpactData, contactPoint, 0, 0, 0, true, true, false, 0 };
                 ImpactSoundDebugData debugData;
                 BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                 bResult = true;
-                BGSTextureSet* pDecalTextureSet = pImpactData->pDecalTextureSet;
-                if (pDecalTextureSet) {
-                    NiPointer<TESObjectREFR> spCollidee(TESObjectREFR_FindReferenceFor3D(pHitObject));
+                BGSTextureSet* pdecalSet = pImpactData->pDecalTextureSet;
+                if (pdecalSet) {
+                    NiPointer<TESObjectREFR> spCollidee(TESObjectREFR_FindReferenceFor3D(pavObj));
                     if (bGroupOne || (spCollidee && BGSDecalManager::IsValidDecalImpact(spCollidee))) {
                         TESObjectCELL* pCell = 0;
                         if (!spCollidee)
@@ -658,8 +658,8 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                         decalData.fDecalWidth = BSRandom::Float(pImpactData->DData.Data.fDecalMinWidth, pImpactData->DData.Data.fDecalMaxWidth);
                         decalData.fDecalHeight = BSRandom::Float(pImpactData->DData.Data.fDecalMinHeight, pImpactData->DData.Data.fDecalMaxHeight);
                         decalData.fDecalDepth = pImpactData->DData.Data.fDepth;
-                        decalData.spAVObj = bSkinned ? pHitObject : 0;
-                        decalData.pTexSet = pDecalTextureSet;
+                        decalData.spAVObj = bSkinned ? pavObj : 0;
+                        decalData.pTexSet = pdecalSet;
                         decalData.pTexSet2 = pImpactData->pDecalTextureSet2;
                         CopyRotation(decalData.kProjection, Multiply(randomZRot, decalRot));
                         if (pImpactData->DData.Data.cFlags & 8)
@@ -681,7 +681,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                 }
             }
         }
-        bhkWorld::SetPickCountOverride(bPickCountOverride);
+        bhkWorld::SetPickCountOverride(bpickOverride);
     }
     return bResult;
 }

@@ -313,26 +313,26 @@ void BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial(BSShaderPropert
         BSResource::MaterialHandle hmaterial;
         if (BSMaterialDB::Demand(apShaderProp->GetRootName().QString(), hmaterial, false) == BSResource::EC_NONE)
         {
-            BSShaderData* pData = hmaterial->Data; // Q14: the root shader data, kept for the bytes (the PDB lists no such local)
+            BSShaderData* rootData = hmaterial->Data; // Q14: the root shader data, kept for the bytes (the PDB lists no such local)
             bool bUnset = fWetnessControl_SpecScale > -1.0f ? fWetnessControl_SpecScale - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_SpecScale < 0.001f; // Q14: whether the wetness value is still unset, kept for the bytes (the PDB lists no such local)
             if (bUnset)
-                fWetnessControl_SpecScale = pData->fWetnessControl_SpecScale_ShaderDataEntry;
+                fWetnessControl_SpecScale = rootData->fWetnessControl_SpecScale_ShaderDataEntry;
             bUnset = fWetnessControl_SpecPowerScale > -1.0f ? fWetnessControl_SpecPowerScale - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_SpecPowerScale < 0.001f;
             if (bUnset)
-                fWetnessControl_SpecPowerScale = pData->fWetnessControl_SpecPowerScale_ShaderDataEntry;
+                fWetnessControl_SpecPowerScale = rootData->fWetnessControl_SpecPowerScale_ShaderDataEntry;
             bUnset = fWetnessControl_SpecMin > -1.0f ? fWetnessControl_SpecMin - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_SpecMin < 0.001f;
             if (bUnset)
-                fWetnessControl_SpecMin = pData->fWetnessControl_SpecMin_ShaderDataEntry;
+                fWetnessControl_SpecMin = rootData->fWetnessControl_SpecMin_ShaderDataEntry;
             bUnset = fWetnessControl_EnvMapScale > -1.0f ? fWetnessControl_EnvMapScale - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_EnvMapScale < 0.001f;
             if (bUnset)
-                fWetnessControl_EnvMapScale = pData->fWetnessControl_EnvMapScale_ShaderDataEntry;
+                fWetnessControl_EnvMapScale = rootData->fWetnessControl_EnvMapScale_ShaderDataEntry;
             bUnset = fWetnessControl_FresnelPower > -1.0f ? fWetnessControl_FresnelPower - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_FresnelPower < 0.001f;
             if (bUnset)
-                fWetnessControl_FresnelPower = pData->fWetnessControl_FresnelPower_ShaderDataEntry;
+                fWetnessControl_FresnelPower = rootData->fWetnessControl_FresnelPower_ShaderDataEntry;
             bUnset = fWetnessControl_Metalness > -1.0f ? fWetnessControl_Metalness - (-1.0f) < 0.001f : (-1.0f) - fWetnessControl_Metalness < 0.001f;
             if (bUnset)
-                fWetnessControl_Metalness = pData->fWetnessControl_Metalness_ShaderDataEntry;
-            DoReceiveValuesFromRootMaterial(*pData);
+                fWetnessControl_Metalness = rootData->fWetnessControl_Metalness_ShaderDataEntry;
+            DoReceiveValuesFromRootMaterial(*rootData);
         }
     }
 }

@@ -112,7 +112,7 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
  case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_uint(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
  case 0x4d414e44:TESFile_GetChunkData_uint(file,&data,1);break;
- case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,file);break;}
+ case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* ptemplate=reinterpret_cast<Template>(dispatch[68])(this);if(ptemplate)BGSMod_Template_Items_Load(ptemplate,file);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
  }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;

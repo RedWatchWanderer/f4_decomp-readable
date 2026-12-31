@@ -196,17 +196,17 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
 {
     uint32_t capacity = self->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
-    uint32_t index = self->base.AddUninitialized(functor, capacity, 0x30);
-    if (index != 0xffffffff)
+    uint32_t iindex = self->base.AddUninitialized(functor, capacity, 0x30);
+    if (iindex != 0xffffffff)
     {
         RawPointer_141169130 copy;
         BGSAttackData* p = aP0.pointer;
         if (p)
             _InterlockedIncrement(&p->refCount);
         copy.pointer = p;
-        BSTArray_ConstructItems_CombatAttackData(self, index, 1, &copy);
+        BSTArray_ConstructItems_CombatAttackData(self, iindex, 1, &copy);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatAttackData_BGSAttackData
 

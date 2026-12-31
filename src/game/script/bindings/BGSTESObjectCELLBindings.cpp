@@ -31,11 +31,11 @@ Form* TESObjectCELL_GetOwner(void* key);
 // GameScript_mem_Cell_GetActorOwner: looks up a form by its third argument and returns it only when its type is 0x2d.  src: reasoned name (placeholder kept)
 Form* GameScript_mem_Cell_GetActorOwner(void* apVM, void* auiStackID, void* apSelf)
 {
-    Form* result = 0;
-    Form* form = TESObjectCELL_GetOwner(apSelf);
-    if (form && form->formType == 0x2d)
-        result = form;
-    return result;
+    Form* pretVal = 0;
+    Form* powner = TESObjectCELL_GetOwner(apSelf);
+    if (powner && powner->formType == 0x2d)
+        pretVal = powner;
+    return pretVal;
 }
 }   // namespace ns_GameScript_mem_Cell_GetActorOwner
 
@@ -51,11 +51,11 @@ Form* TESObjectCELL_GetOwner(void* id);
 
 Form* GameScript_mem_Cell_GetFactionOwner(void* apVM, void* auiStackID, void* apSelf)
 {
-    Form* result = 0;
-    Form* form = TESObjectCELL_GetOwner(apSelf);
-    if (form && form->type == 0xe)
-        result = form;
-    return result;
+    Form* pretVal = 0;
+    Form* powner = TESObjectCELL_GetOwner(apSelf);
+    if (powner && powner->type == 0xe)
+        pretVal = powner;
+    return pretVal;
 }
 }   // namespace ns_GameScript_mem_Cell_GetFactionOwner
 

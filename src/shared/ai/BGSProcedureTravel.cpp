@@ -269,18 +269,18 @@ public:
 // src: PC_PDB_2019 0x140702160
 void BGSProcedureTravel::Process(BGSProcessContext& arContext) const
 {
-    BGSProcedureTravelExecState& state = static_cast<BGSProcedureTravelExecState&>(arContext.rExecState);
-    if (!state.pLocation || !state.pLocation->IsValid())
+    BGSProcedureTravelExecState& rexecState = static_cast<BGSProcedureTravelExecState&>(arContext.rExecState);
+    if (!rexecState.pLocation || !rexecState.pLocation->IsValid())
         InitExecState(arContext);
-    if (state.pLocation && state.pLocation->IsValid())
+    if (rexecState.pLocation && rexecState.pLocation->IsValid())
     {
         bool travelOption = GetBoolParam(arContext, 1);
-        state.uiUnknown25 = GetBoolParam(arContext, 6);
-        state.uiUnknown24 = !state.uiUnknown25 && GetBoolParam(arContext, 3);
-        state.uiUnknown26 = GetBoolParam(arContext, 4);
-        state.uiUnknown27 = GetBoolParam(arContext, 5);
-        state.uiUnknown28 = GetBoolParam(arContext, 7);
-        state.Process(arContext, travelOption);
+        rexecState.uiUnknown25 = GetBoolParam(arContext, 6);
+        rexecState.uiUnknown24 = !rexecState.uiUnknown25 && GetBoolParam(arContext, 3);
+        rexecState.uiUnknown26 = GetBoolParam(arContext, 4);
+        rexecState.uiUnknown27 = GetBoolParam(arContext, 5);
+        rexecState.uiUnknown28 = GetBoolParam(arContext, 7);
+        rexecState.Process(arContext, travelOption);
     }
 }
 }   // namespace ns_BGSProcedureTravel_Process
@@ -309,16 +309,16 @@ struct Inner {
 
 extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, void* arContext)
 {
-    Sub* rbx = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(arContext) + 8);
-    void* rcx = rbx->unk08;
+    Sub* rexecState = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(arContext) + 8);
+    void* rcx = rexecState->unk08;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(rcx)) {
             return;
         }
     }
-    void* r = BGSProcedureBase_AllocateLocation(self, arContext, nullptr, &rbx->unk08);
-    rbx->unk10 = r;
+    void* r = BGSProcedureBase_AllocateLocation(self, arContext, nullptr, &rexecState->unk08);
+    rexecState->unk10 = r;
     void* v = *reinterpret_cast<void**>(arContext);
     void* v2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v) + 0x10);
     void* p = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 2, v2);
@@ -328,7 +328,7 @@ extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, void*
     } else {
         b = 1;
     }
-    rbx->unk22 = b;
+    rexecState->unk22 = b;
 }
 }   // namespace ns_BGSProcedureTravel_InitExecState
 
@@ -523,9 +523,9 @@ void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext& arContext)
         InitExecState(&arContext);
     if (HasFlag(array, arContext.rParams->PackageData))
     {
-        Target* target = arContext.rParams->rProcessingActor;
-        if (Actor_CanUseMount(target))
-            Actor_FindHorsetoRideOnLoad(target);
+        Target* ractor = arContext.rParams->rProcessingActor;
+        if (Actor_CanUseMount(ractor))
+            Actor_FindHorsetoRideOnLoad(ractor);
     }
 }
 }   // namespace ns_BGSProcedureTravel_InitActorAnimPose
@@ -835,12 +835,12 @@ unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, Arg1*
 
 unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
 {
-	Type2_0* v0 = apArg1->p0->p0;
+	Type2_0* ractor = apArg1->p0->p0;
 	unsigned __int64 v1;
 	v1 = (unsigned __int64)apArg1->p0;
 	if (apArg1->p0->p0->u300)
 	{
-	unsigned int processLevel = Actor_GetProcessLevel(v0);
+	unsigned int processLevel = Actor_GetProcessLevel(ractor);
 	if ((unsigned int)processLevel)
 	{
 	if ((unsigned int)processLevel != 1)
@@ -1402,25 +1402,25 @@ inline bool ProcessLevelFromPackage(const ActorPackage* package)
 // that) otherwise.
 void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** arContext, float afRadius)
 {
-    Actor* actor = **arContext;
-    if (actor == TESObjectREFR_pPlayerRefr) {
+    Actor* ractor = **arContext;
+    if (ractor == TESObjectREFR_pPlayerRefr) {
         return;
     }
-    AIProcess* process = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(actor) + 0x300);
-    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
-    uint32_t level;
-    if (AIProcess_QCommandType(process)) {
-        const float distance = pDestination->GetDistance(actor);
-        const float limit = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;
-        level = AIProcess_CalculateMoveMode(process, actor, distance, limit, limit, false, false);
-    } else if (package && ProcessLevelFromPackage(package)) {
-        level = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(actor) + 0x128, package->ucPreferredSpeed);
+    AIProcess* pproc = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(ractor) + 0x300);
+    ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);
+    uint32_t emovemode;
+    if (AIProcess_QCommandType(pproc)) {
+        const float distance = pDestination->GetDistance(ractor);
+        const float fCommandRadiusSq = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;
+        emovemode = AIProcess_CalculateMoveMode(pproc, ractor, distance, fCommandRadiusSq, fCommandRadiusSq, false, false);
+    } else if (pactorPack && ProcessLevelFromPackage(pactorPack)) {
+        emovemode = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(ractor) + 0x128, pactorPack->ucPreferredSpeed);
     } else {
-        const float distance = pDestination->GetDistance(actor);
-        const float nearLimit = afRadius * afRadius;
-        level = AIProcess_CalculateMoveMode(process, actor, distance, nearLimit, nearLimit * 4.0f, false, true);
+        const float distance = pDestination->GetDistance(ractor);
+        const float afRadiusSq = afRadius * afRadius;
+        emovemode = AIProcess_CalculateMoveMode(pproc, ractor, distance, afRadiusSq, afRadiusSq * 4.0f, false, true);
     }
-    AIProcess_SetActorsAnimation(process, actor, level, true);
+    AIProcess_SetActorsAnimation(pproc, ractor, emovemode, true);
 }
 }   // namespace ns_BGSProcedureTravelExecState_UpdateActorSpeed
 

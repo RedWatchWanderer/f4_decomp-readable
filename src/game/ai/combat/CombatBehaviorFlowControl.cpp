@@ -239,20 +239,20 @@ struct CandidateList
 int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigned int start)
 {
     int best = 0;
-    int bestIndex = -1;
+    int uihighestPriorityIndex = -1;
     for (unsigned int i = start + 1; i < list->count; ++i)
     {
-        Candidate* c = list->items[i];
-        unsigned int score = c->GetScore();
-        if (score > (unsigned int)best)
+        Candidate* pchild = list->items[i];
+        unsigned int uichildValue = pchild->GetScore();
+        if (uichildValue > (unsigned int)best)
         {
-            best = (int)score;
-            bestIndex = (int)i;
-            if (score == 100)
+            best = (int)uichildValue;
+            uihighestPriorityIndex = (int)i;
+            if (uichildValue == 100)
                 break;
         }
     }
-    return bestIndex;
+    return uihighestPriorityIndex;
 }
 
 // @f4 0x1410c3940  game/ai/combat/CombatBehaviorFlowControl.cpp:131
@@ -405,9 +405,9 @@ struct SearchList {
 
 // Returns the first index after `start` whose entry matches the list's target value.
 int ValueChildSelector_SelectChild(void*, SearchList* list, uint32_t start) {
-    uint32_t target = list->getTarget();
+    uint32_t uivalue = list->getTarget();
     for (uint32_t i = start + 1; i < list->count; ++i) {
-        if (list->entries[i]->getValue() == target)
+        if (list->entries[i]->getValue() == uivalue)
             return i;
     }
     return -1;
@@ -608,9 +608,9 @@ struct RandomChoiceChildSelector
 // src: reasoned name — compares the object's value with the global one.
 int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* apNode)
 {
-    float a = ((VFunc*)*(void***)apNode)[10](apNode);
+    float fchance = ((VFunc*)*(void***)apNode)[10](apNode);
     float b = BSRandom_Float0To1();
-    return a >= b;
+    return fchance >= b;
 }
 }   // namespace ns_RandomChoiceChildSelector_SelectChild
 
@@ -1019,9 +1019,9 @@ public:
 
 void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) {
     flags.SaveGame(apSaveGameBuffer);
-    unsigned int n = this ? count : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(n);
-    for (unsigned int i = 0; i < n; ++i) {
+    unsigned int saveGameArrayCount = this ? count : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int i = 0; i < saveGameArrayCount; ++i) {
         CombatBehaviorThread::Save(apSaveGameBuffer, threads[i]);
     }
 }
@@ -1093,15 +1093,15 @@ private:
 void CombatBehaviorParallel::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Flags.LoadGame(apLoadGameBuffer);
-    CombatBehaviorThread* parent = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pcurrentThread = CombatBehaviorController_pCurrentThread;
     unsigned int childCount = apLoadGameBuffer->LoadVariableSizedValue();
     ChildThreadArray.SetSize(childCount);
 
     for (unsigned int childIndex = 0; childIndex < childCount; ++childIndex)
     {
         CombatBehaviorThread*& child = ChildThreadArray[childIndex];
-        child = new CombatBehaviorThread(parent->controller, parent);
-        child->Descend(parent->currentNode);
+        child = new CombatBehaviorThread(pcurrentThread->controller, pcurrentThread);
+        child->Descend(pcurrentThread->currentNode);
         CombatBehaviorThread::Load(apLoadGameBuffer, child);
     }
 }
@@ -1480,7 +1480,7 @@ void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
 void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
 	AITimer_LoadGame(&k8);
-	Type* v0 = CombatBehaviorController_pCurrentThread;
+	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1490,11 +1490,11 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 	v1 = r2;
 	if (r2)
 	{
-	unsigned __int64 r3 = CombatBehaviorThread_ctor(r2, v0->u158, v0);
+	unsigned __int64 r3 = CombatBehaviorThread_ctor(r2, pcurrentThread->u158, pcurrentThread);
 	v1 = r3;
 	}
 	pChildThread = v1;
-	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, v0->u138);
+	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, pcurrentThread->u138);
 	CombatBehaviorThread_Load(apLoadGameBuffer, pChildThread);
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame
@@ -1512,14 +1512,14 @@ extern bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* self);
 extern void** CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 
 bool check_v48(CombatBehaviorTreeNode* apNode) {
-    bool ok = CombatBehaviorBranch_Validate(apNode);
-    if (ok) {
+    bool bresult = CombatBehaviorBranch_Validate(apNode);
+    if (bresult) {
         void** p = CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
         if (*apNode->GetType() != *p) {
-            ok = false;
+            bresult = false;
         }
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 

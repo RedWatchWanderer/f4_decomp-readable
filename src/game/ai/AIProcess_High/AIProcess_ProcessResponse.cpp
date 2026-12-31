@@ -143,7 +143,7 @@ void AIProcess::ProcessResponse(DialogueItem* apVoice, Actor* apActor, Actor* ap
 
     // Q14: __restrict models the original build's interprocedural knowledge that
     // QHasCustomOutputModel does not modify apVoice->pInfo, so apVoice->pInfo is
-    // CSE'd during coloring (pushing apActor to r14 and pSoundOutput to r15) and
+    // CSE'd during coloring (pushing apActor to r14 and poutput to r15) and
     // rematerialized from [rbx+0x18] afterwards.
     DialogueItem* __restrict pVoice = apVoice;
 
@@ -173,13 +173,13 @@ void AIProcess::ProcessResponse(DialogueItem* apVoice, Actor* apActor, Actor* ap
         }
     }
 
-    DialogueResponse* pResponse = pVoice->GetCurrentResponse();
-    if (!pResponse)
+    DialogueResponse* presponse = pVoice->GetCurrentResponse();
+    if (!presponse)
         return;
 
-    if (pResponse->pVoiceSound)
+    if (presponse->pVoiceSound)
     {
-        PlaySoundFile(*pHigh, pResponse, apActor, pMiddleHigh->pFaceAnimationData);
+        PlaySoundFile(*pHigh, presponse, apActor, pMiddleHigh->pFaceAnimationData);
     }
     else
     {
@@ -187,12 +187,12 @@ void AIProcess::ProcessResponse(DialogueItem* apVoice, Actor* apActor, Actor* ap
         memcpy(&uiActorFlags, apActor->m_uFlags, sizeof(uiActorFlags));
         if ((static_cast<unsigned char>(uiActorFlags >> 7) & 1) != 0)
         {
-            BGSSoundOutput* pSoundOutput = nullptr;
+            BGSSoundOutput* poutput = nullptr;
             if (pVoice->pInfo->QHasCustomOutputModel())
-                pSoundOutput = pVoice->pInfo->GetSoundOutputModel();
+                poutput = pVoice->pInfo->GetSoundOutputModel();
 
             SetSpeakingTopic(pVoice->pTopic);
-            PlayVoiceFile(pResponse, apActor, pSoundOutput, false);
+            PlayVoiceFile(presponse, apActor, poutput, false);
         }
     }
 }

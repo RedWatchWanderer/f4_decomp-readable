@@ -24,20 +24,20 @@ private:
 bool BSByteBuffer::Write(std::function<void (unsigned char*, unsigned __int64, unsigned __int64&)> aSource, unsigned __int64 aSize)
 {
     HandleExpansion(aSize);
-    unsigned __int64 written = 0;
+    unsigned __int64 totalReadCount = 0;
     unsigned __int64 readCount;
     if (aSize)
     {
         do
         {
-            unsigned __int64 remaining = aSize - written;
+            unsigned __int64 remaining = aSize - totalReadCount;
             unsigned char* destination = pData + Offset;
             aSource(destination, remaining, readCount);
             if (readCount == 0)
                 break;
             Offset += readCount;
-            written += readCount;
-        } while (written < aSize);
+            totalReadCount += readCount;
+        } while (totalReadCount < aSize);
     }
-    return written >= aSize;
+    return totalReadCount >= aSize;
 }

@@ -420,9 +420,9 @@ void ControlMap::MapToUserEvent(InputEvent* apEvent)
         pIDEvent->strUserEvent = IDEvent_UnmappedEventSC;
         for (ArrayReverseIterator<UserEvents::INPUT_CONTEXT_ID> it = ArrayRBegin(ContextPriorityStack);
              apEvent->QUserEvent() == IDEvent_UnmappedEventSC && it != ArrayREnd(ContextPriorityStack); ++it) {
-            InputContext* pContext = pControlMapA[*it];
-            if (pContext) {
-                const BSTArray<UserEventMapping, BSTArrayHeapAllocator>& rMappings = pContext->DeviceMappingsA[apEvent->eDevice];
+            InputContext* pcontext = pControlMapA[*it];
+            if (pcontext) {
+                const BSTArray<UserEventMapping, BSTArrayHeapAllocator>& rMappings = pcontext->DeviceMappingsA[apEvent->eDevice];
                 UserEventMapping mappingMatch;
                 mappingMatch.uiInputKey = pIDEvent->uiIdCode;
                 const uint32_t uiIndex = SortedFind(rMappings, mappingMatch, MappingsValueCompFunc);
@@ -680,7 +680,7 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, Compare aCompare)
 // src: PC_PDB_2019 0x141b29e90
 bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDevice, int aiButtonID, BSFixedString& arNameMatch, int& arIDMatch)
 {
-    bool bResult = false;
+    bool bsuccess = false;
     uint32_t iMapping = 0xFFFFFFFF;
     uint32_t iMatch = 0xFFFFFFFF;
     BSTArray<UserEventMapping, BSTArrayHeapAllocator>* pMappings = 0;
@@ -696,7 +696,7 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
 
     if (pMappings && iMapping != 0xFFFFFFFF) {
         if (ArrayAt(*pMappings, iMapping).bRemappable && (iMatch == 0xFFFFFFFF || ArrayAt(*pMappings, iMatch).bRemappable))
-            bResult = true;
+            bsuccess = true;
         if (iMatch != 0xFFFFFFFF) {
             // Q14: the game's function-local static BSFixedString("Look") (0x145a591e0, guard 0x145a591e8, exit destructor
             // 0x142bc3aa0, literal 0x142ca2d0c) is not in the shared map yet, so its lazy initialisation is written out here.
@@ -706,9 +706,9 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
                 atexit(atexit_UserEvents_QLook_LookStr);
             }
             if (ArrayAt(*pMappings, iMatch).strEventID == UserEvents_QLook_LookStr)
-                bResult = true;
+                bsuccess = true;
         }
-        if (bResult) {
+        if (bsuccess) {
             if (iMatch != 0xFFFFFFFF) {
                 ArrayAt(*pMappings, iMatch).uiInputKey = ArrayAt(*pMappings, iMapping).uiInputKey;
                 arNameMatch = ArrayAt(*pMappings, iMatch).strEventID;
@@ -718,7 +718,7 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
             ArrayQuickSort(*pMappings, MappingsValueCompFunc);
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_ControlMap_DoRemapButton
 

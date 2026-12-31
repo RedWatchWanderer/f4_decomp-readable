@@ -116,10 +116,10 @@ static_assert(sizeof(BSBlendTreadTransfInterpolator) == 80, "class layout");
 NiObject* BSBlendTreadTransfInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(116);
-    BSBlendTreadTransfInterpolator* clone = new BSBlendTreadTransfInterpolator;
-    CopyMembers(clone,kCloning);
-    clone->fCurrLerp = fCurrLerp;
-    return clone;
+    BSBlendTreadTransfInterpolator* pkObject = new BSBlendTreadTransfInterpolator;
+    CopyMembers(pkObject,kCloning);
+    pkObject->fCurrLerp = fCurrLerp;
+    return pkObject;
 }
 
 }   // namespace ns_BSBlendTreadTransfInterpolator_CreateClone

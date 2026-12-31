@@ -797,7 +797,7 @@ void atexit_UserEvents_QZoomIn_ZoomInStr();
 // src: PC_PDB_2019 0x140b94eb0
 void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
 {
-    bool bGamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsEnabled();
+    bool bIsRemoteControl = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsEnabled();
     if (!(UserEvents_QSelect_local_static_guard & 1))
     {
         UserEvents_QSelect_local_static_guard |= 1;
@@ -806,7 +806,7 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
     }
     if (apEvent->QUserEvent() == UserEvents_QSelect_SelectStr)
     {
-        if (apEvent->QJustPressed() && !bGamepad)
+        if (apEvent->QJustPressed() && !bIsRemoteControl)
         {
             BSTSingletonSDMBase_pinstanceS_PipboyManager->StartExamineMode();
             BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_2, "Pipboy Examine Mode Input Layer");
@@ -814,7 +814,7 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
         }
         else if (apEvent->QReleased())
         {
-            if (bGamepad)
+            if (bIsRemoteControl)
             {
                 ButtonEvent tempEvent;
                 tempEvent.Init(INPUT_DEVICE_GAMEPAD, 0, 0, 0.0f, 0.0f);

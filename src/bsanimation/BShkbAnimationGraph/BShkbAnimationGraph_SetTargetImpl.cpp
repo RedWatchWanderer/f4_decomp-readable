@@ -265,12 +265,12 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
 
     if (bRootChanged)
     {
-        NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(spSkeletonRoot);
-        if (pManager)
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spSkeletonRoot);
+        if (pmanager)
         {
-            pManager->m_usFlags &= ~8;
-            for (unsigned int i = 0; i < pManager->m_uiSequenceCount; ++i)
-                pManager->m_ppSequences[i]->Deactivate(0.0f, false);
+            pmanager->m_usFlags &= ~8;
+            for (unsigned int i = 0; i < pmanager->m_uiSequenceCount; ++i)
+                pmanager->m_ppSequences[i]->Deactivate(0.0f, false);
         }
     }
 
@@ -282,17 +282,17 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
 
         if (bUseBoneLOD)
         {
-            unsigned short usMaxLOD = 0;
+            unsigned short usfootIKMaxBone = 0;
             hkbFootIkDriverInfo* pInfo =
                 (CharacterInstance.m_setup && CharacterInstance.m_setup->m_animationSkeleton && CharacterInstance.m_setup->m_data
                     ? CharacterInstance.m_setup->m_data->m_footIkDriverInfo
                     : hkRefPtr<hkbFootIkDriverInfo>()).val();
             for (int i = 0; pInfo && i < pInfo->m_legs.getSize(); ++i) // Q14: pInfo tested in the loop condition
             {
-                usMaxLOD = hkMath::max2<unsigned short>(usMaxLOD, hkMath::max2( // Q14: max2 argument order sets load order
+                usfootIKMaxBone = hkMath::max2<unsigned short>(usfootIKMaxBone, hkMath::max2( // Q14: max2 argument order sets load order
                     hkMath::max2(pInfo->m_legs[i].m_ankleIndex, pInfo->m_legs[i].m_kneeIndex), pInfo->m_legs[i].m_hipIndex));
             }
-            BShkbUtils::SetupBoneLODArray(*pSkeleton, arRoot, usMaxLOD, BoneLODA);
+            BShkbUtils::SetupBoneLODArray(*pSkeleton, arRoot, usfootIKMaxBone, BoneLODA);
         }
 
         GenerateNonTransControllers();

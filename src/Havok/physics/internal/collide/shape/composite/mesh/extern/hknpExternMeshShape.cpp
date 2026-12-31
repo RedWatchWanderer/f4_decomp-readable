@@ -2882,14 +2882,14 @@ namespace hkcdSimdTreeUtils {
         const unsigned int* stack,
         unsigned int* __restrict top)
     {
-        long long count = top - stack;
-        if (count != 0) {
+        long long stackSize = top - stack;
+        if (stackSize != 0) {
             do {
                 hkIntVector zero;
                 zero.setZero();
-                if ((unsigned long long)count >= 2) {
+                if ((unsigned long long)stackSize >= 2) {
                     const hkcdSimdTree::Node& n0 = nodes[top[-2]];
-                    const hkcdSimdTree::Node& n1 = nodes[top[-1]];
+                    const hkcdSimdTree::Node& node1 = nodes[top[-1]];
 
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
@@ -2907,8 +2907,8 @@ namespace hkcdSimdTreeUtils {
 
                     hkIntVector sh1;
                     hkVector4fComparison isInt1;
-                    decodeNodeData(n1.m_data, zero, sh1, isInt1);
-                    hkVector4fComparison ov1 = aabb.overlaps_aabb_1v4(n1);
+                    decodeNodeData(node1.m_data, zero, sh1, isInt1);
+                    hkVector4fComparison ov1 = aabb.overlaps_aabb_1v4(node1);
                     hkVector4fComparison ovInt1, ovLeaf1;
                     splitOverlap(ov1, isInt1, ovInt1, ovLeaf1);
                     hkIntVector intIds1;
@@ -2934,8 +2934,8 @@ namespace hkcdSimdTreeUtils {
                     int nLeaf0 = CompactAndCount_SSE42::compactAndCount(ovLeaf0, sh0, leafIds0);
                     emitLeaves(query, leafIds0, nLeaf0);
                 }
-                count = top - stack;
-            } while (count != 0);
+                stackSize = top - stack;
+            } while (stackSize != 0);
         }
     }
 }

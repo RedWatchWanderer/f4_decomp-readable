@@ -423,22 +423,22 @@ bool MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDirection(f
                                                                                 NiPoint3& arRetDirection) const
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(lock);
-    bool found = false;
+    bool bret = false;
     if (state == kFollowingPath && path && path->HasPath()) {
-        const float distance = movementState->GetCurrentSpeed() * afTime + curveDistance;
-        const float length = curve.QApproximateLength();
-        if (!(distance >= length)) {
-            curve.GetPositionAtDistance(distance, arRetPoint);
-            curve.GetTangentAtDistance(distance, arRetDirection);
-            found = true;
+        const float ftotalDistance = movementState->GetCurrentSpeed() * afTime + curveDistance;
+        const float fcurveLength = curve.QApproximateLength();
+        if (!(ftotalDistance >= fcurveLength)) {
+            curve.GetPositionAtDistance(ftotalDistance, arRetPoint);
+            curve.GetTangentAtDistance(ftotalDistance, arRetDirection);
+            bret = true;
         } else {
             float fnewParameter = 0.0f;
-            path->ComputeApproxLocationForDistance(static_cast<float>(currentPathNodeIndex - 1), distance - length,
+            path->ComputeApproxLocationForDistance(static_cast<float>(currentPathNodeIndex - 1), ftotalDistance - fcurveLength,
                                                    fnewParameter, arRetPoint);
-            found = path->FindTangentOnPath(fnewParameter, arRetDirection);
+            bret = path->FindTangentOnPath(fnewParameter, arRetDirection);
         }
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocationAndDirection
 

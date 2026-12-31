@@ -46,15 +46,15 @@ void* CreateGuardedProperty(void* self, void* arg) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
-    if (obj) {
-        NiPSysModifier_ctor(obj);
-        obj->vtbl = BSPSysStripUpdateModifier_vftable;
+    Obj* pkObject = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    if (pkObject) {
+        NiPSysModifier_ctor(pkObject);
+        pkObject->vtbl = BSPSysStripUpdateModifier_vftable;
     } else {
-        obj = 0;
+        pkObject = 0;
     }
-    NiPSysModifier_CopyMembers(self, obj, arg);
-    return obj;
+    NiPSysModifier_CopyMembers(self, pkObject, arg);
+    return pkObject;
 }
 
 // @f4 0x141cfd670  bsmain/BSPSysStripUpdateModifier.cpp:107

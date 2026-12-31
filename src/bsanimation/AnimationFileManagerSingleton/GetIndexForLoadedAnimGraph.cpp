@@ -39,11 +39,11 @@ namespace
     {
         LoadedIdleLock.LockForRead();
         unsigned int uiIndex = 0xFFFFFFFF;
-        for (unsigned int i = 0; uiIndex == 0xFFFFFFFF && i < LoadedHandleAndBindingA.GetSize(); ++i) {
-            if (LoadedHandleAndBindingA[i].uiAnimationGraph == auiAnimationGraph
-                && (!apFilename || LoadedHandleAndBindingA[i].strFilename == apFilename)
-                && LoadedHandleAndBindingA[i].uiLoadedHandle == 0xFFFFFFFF) {
-                uiIndex = i;
+        for (unsigned int ui = 0; uiIndex == 0xFFFFFFFF && ui < LoadedHandleAndBindingA.GetSize(); ++ui) {
+            if (LoadedHandleAndBindingA[ui].uiAnimationGraph == auiAnimationGraph
+                && (!apFilename || LoadedHandleAndBindingA[ui].strFilename == apFilename)
+                && LoadedHandleAndBindingA[ui].uiLoadedHandle == 0xFFFFFFFF) {
+                uiIndex = ui;
             }
         }
         LoadedIdleLock.UnlockRead();

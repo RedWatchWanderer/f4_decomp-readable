@@ -277,12 +277,12 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
 
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x90, 0, false);
     void*** pTextureBases = nullptr;
-    ImageSpaceShaderParam* param;
+    ImageSpaceShaderParam* pparam;
     if (block != nullptr)
-        param = (ImageSpaceShaderParam*)ImageSpaceShaderParam_ctor(block);
+        pparam = (ImageSpaceShaderParam*)ImageSpaceShaderParam_ctor(block);
     else
-        param = nullptr;
-    ImageSpaceShaderParam_SetBlurClearMode(param);
+        pparam = nullptr;
+    ImageSpaceShaderParam_SetBlurClearMode(pparam);
 
     ImageSpaceEffect* effect = apManager->pEffectList.m_pBase[auiEffectIndex];
     if (effect != nullptr)
@@ -291,22 +291,22 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
     unsigned int vertexSize = ((EffectConstants*)pTextureBases)->uiVSize - 1u;
     unsigned int pixelSize = ((EffectConstants*)pTextureBases)->uiPSize;
     ((EffectConstants*)pTextureBases)->bClear = 0;
-    ImageSpaceShaderParam_ResizeConstantGroup(param, vertexSize, pixelSize);
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, vertexSize, pixelSize);
 
     if (auiIndex >= this->pEffectParamList.m_usSize) {
         this->pEffectParamList.m_usSize = (unsigned short)(auiIndex + 1u);
-        if (param != nullptr)
+        if (pparam != nullptr)
             ++this->pEffectParamList.m_usESize;
     } else {
-        if (param != nullptr) {
+        if (pparam != nullptr) {
             if (this->pEffectParamList.m_pBase[auiIndex] == nullptr)
                 ++this->pEffectParamList.m_usESize;
         } else if (this->pEffectParamList.m_pBase[auiIndex] != nullptr) {
             --this->pEffectParamList.m_usESize;
         }
     }
-    this->pEffectParamList.m_pBase[auiIndex] = param;
-    ImageSpaceEffect_SetEffect(this, auiIndex, (void*)(pTextureBases + 35), param, auiDestTarget);
+    this->pEffectParamList.m_pBase[auiIndex] = pparam;
+    ImageSpaceEffect_SetEffect(this, auiIndex, (void*)(pTextureBases + 35), pparam, auiDestTarget);
 
     if (auiInputTarget1 != 0xffffffffu) {
         if (auiInputTarget2 == 0xffffffffu)
@@ -314,7 +314,7 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
         else
             ImageSpaceEffect_SetEffectInputs_2(this, auiIndex, auiInputTarget1, auiInputTarget2, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
-    return param;
+    return pparam;
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_SetupHelper
 

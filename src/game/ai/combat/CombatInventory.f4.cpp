@@ -1708,9 +1708,9 @@ bool CombatInventory::AddTorch(TESObjectLIGH* apTorch)
     if (CheckSlot(pSlot)) {
         CombatHandleSmartPtr<Actor> spattacker(pCombatController->GetAttacker());
         Actor* pAttacker = spattacker;
-        const float fScore = CombatInventoryItemTorch::CalculateScore(pCombatController, apTorch);
-        const float fMaxRange = CombatUtilities::CalculateItemMaxRange(pAttacker, apTorch, 0);
-        bResult = AddItem(new CombatInventoryItemTorch(apTorch, fScore, fMaxRange), pSlot);
+        const float fscore = CombatInventoryItemTorch::CalculateScore(pCombatController, apTorch);
+        const float fmaxRange = CombatUtilities::CalculateItemMaxRange(pAttacker, apTorch, 0);
+        bResult = AddItem(new CombatInventoryItemTorch(apTorch, fscore, fmaxRange), pSlot);
     }
     return bResult;
 }
@@ -3213,9 +3213,9 @@ struct FilterFunctor {
 
 int32_t FilterFunctor::CombatInventory_lambda_ed1b64a1_operator_call(InventoryEntry** spitem, bool* arbRemove) {
     InventoryEntry* pEntry = *spitem;
-    TESForm* pBase = ((pEntry->uiFlags & 0xf0u) == 0x20u) ? pEntry->pBaseForm : 0;
+    TESForm* psecondaryItem = ((pEntry->uiFlags & 0xf0u) == 0x20u) ? pEntry->pBaseForm : 0;
     *arbRemove = pSet->BSTSetBase_GetIsElement_BGSObjectInstance(BGSObjectInstance(pEntry->kInstance)) ||
-                   (pBase != 0 && pSet->BSTSetBase_GetIsElement_BGSObjectInstance(pBase));
+                   (psecondaryItem != 0 && pSet->BSTSetBase_GetIsElement_BGSObjectInstance(psecondaryItem));
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_ed1b64a1_operator_call

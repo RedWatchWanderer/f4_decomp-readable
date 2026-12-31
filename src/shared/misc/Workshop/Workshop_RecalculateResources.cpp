@@ -172,8 +172,8 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
     ActorValueInfo* pInfo0 = CastInfo(Workshop_WorkshopMissingFoodAVObject_pForm, 0x62);
     ActorValueInfo* pInfo1 = CastInfo(Workshop_WorkshopMissingWaterAVObject_pForm, 0x62);
     ActorValueInfo* pInfo2 = CastInfo(Workshop_WorkshopMissingSafetyAVObject_pForm, 0x62);
-    ActorValueInfo* pInfo3 = CastInfo(WorkshopPopulation_DO_pForm, 0x62);
-    ActorValueInfo* pInfo4 = CastInfo(WorkshopPopulationNoBed_DO_pForm, 0x62);
+    ActorValueInfo* ppopulationAV = CastInfo(WorkshopPopulation_DO_pForm, 0x62);
+    ActorValueInfo* ppopulationNoBedAV = CastInfo(WorkshopPopulationNoBed_DO_pForm, 0x62);
     ActorValueInfo* pfoodKeyword = CastInfo(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->pKeyword, 4);
     ActorValueInfo* pwaterKeyword = CastInfo(Workshop_ObjectTypeWaterKeyword_DO_pForm, 4);
 
@@ -205,10 +205,10 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
     }
 
     float zero = 0.0f;
-    float acc = pInfo3 ? (pInfo0 ? arWorkshop.GetBaseActorValue(*pInfo3) : arWorkshop.GetBaseActorValue(*pInfo3)) : zero;
+    float acc = ppopulationAV ? (pInfo0 ? arWorkshop.GetBaseActorValue(*ppopulationAV) : arWorkshop.GetBaseActorValue(*ppopulationAV)) : zero;
     float delta;
-    if (pInfo4) {
-        float other = arWorkshop.GetBaseActorValue(*pInfo4);
+    if (ppopulationNoBedAV) {
+        float other = arWorkshop.GetBaseActorValue(*ppopulationNoBedAV);
         delta = acc - other;
         if (!(delta >= zero)) delta = zero;
     } else {

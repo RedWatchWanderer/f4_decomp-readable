@@ -931,12 +931,12 @@ BSPointerHandle __fastcall CreateHandle(Projectile* apPtr) {
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
                     NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
                     apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
-                    uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
-                    if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
+                    uint32_t ifreeListNext = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
+                    if (ifreeListNext == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = 0xFFFFFFFFu;
                     } else {
-                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = nextFree;
+                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = ifreeListNext;
                     }
                 }
             }

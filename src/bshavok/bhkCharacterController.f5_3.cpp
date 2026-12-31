@@ -399,7 +399,7 @@ void bhkCharacterControllerCinfo::Init()
                 fCenter = GetKeepDistanceImpl();
                 RotCenter(2) += fCenter;
 
-                hknpShape* pCapsule1 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, bottom, fBS2HkScaleSC_bhkCharacterController * fRadiusParam);
+                hknpShape* pcs0 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, bottom, fBS2HkScaleSC_bhkCharacterController * fRadiusParam);
 
                 top.z = fMax;
                 top.y -= 8.0f;
@@ -417,7 +417,7 @@ void bhkCharacterControllerCinfo::Init()
 
                 hkLocalArray<hknpShapeInstance> instanceA(3);
                 instanceA.setSize(3);
-                instanceA[0].setShape(pCapsule1);
+                instanceA[0].setShape(pcs0);
                 instanceA[1].setShape(pCapsule2);
                 instanceA[2].setShape(pCapsule3);
 
@@ -431,7 +431,7 @@ void bhkCharacterControllerCinfo::Init()
                     pCompound = static_cast<hknpShape*>(hknpDynamicCompoundShape_ctor_hknpCompoundShapeCinfo(pMem, &csInfo));
                 spShapes[eShapeType].setAndDontIncrementRefCount(pCompound);
 
-                pCapsule1->removeReference();
+                pcs0->removeReference();
                 pCapsule2->removeReference();
                 pCapsule3->removeReference();
 

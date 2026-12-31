@@ -3712,11 +3712,11 @@ bool HUDRolloverModel_lambda_8b438fae_operator_call(Lambda* self)
         Process* proc = lazy->value->currentProcess;
         if (proc)
         {
-            Greeting* g = (Greeting*)AIProcess_GetGreetingInfo(proc);
-            if (g && g->topic)
+            Greeting* pdialogueItem = (Greeting*)AIProcess_GetGreetingInfo(proc);
+            if (pdialogueItem && pdialogueItem->topic)
             {
-                Topic* t = g->topic;
-                if ((t->flags & 1) || (t->owner && t->owner->formType == 0x17))
+                Topic* pdialogueInfo = pdialogueItem->topic;
+                if ((pdialogueInfo->flags & 1) || (pdialogueInfo->owner && pdialogueInfo->owner->formType == 0x17))
                     return true;
             }
         }
@@ -6818,11 +6818,11 @@ CrosshairMode lambda_8022aa1ecef21b90f81b2e7ef14cf80a::operator()() const
     else
     {
         BGSObjectInstanceT<TESObjectWEAP> weaponInstance = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        const WEAPON_STATE state = pPlayer->GetWeaponState();
+        const WEAPON_STATE weaponState = pPlayer->GetWeaponState();
         // Q14: Bind the base pointer after the first state read so VC11
         // reloads the packed state only on the ranged crosshair path.
         const ActorState* playerState = pPlayer.m_pObject;
-        if (state != WEAPON_WANT_TO_DRAW && state != WEAPON_DRAWING && state != WEAPON_DRAWN)
+        if (weaponState != WEAPON_WANT_TO_DRAW && weaponState != WEAPON_DRAWING && weaponState != WEAPON_DRAWN)
         {
             mode = HOLSTERED;
         }

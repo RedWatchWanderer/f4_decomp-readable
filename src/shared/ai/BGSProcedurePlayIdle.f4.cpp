@@ -633,9 +633,9 @@ protected:
 // src: PC_PDB_2019 0x140014580
 BGSActionData* BGSActionData::CreateCopy() const
 {
-	BGSActionData* pCopy = new BGSActionData();
-	const_cast<BGSActionData*>(this)->ActionInput::CopyTo(pCopy);
-	ActionOutput::CopyTo(pCopy);
-	return pCopy;
+	BGSActionData* pd = new BGSActionData();
+	const_cast<BGSActionData*>(this)->ActionInput::CopyTo(pd);
+	ActionOutput::CopyTo(pd);
+	return pd;
 }
 }   // namespace ns_BGSActionData_CreateCopy

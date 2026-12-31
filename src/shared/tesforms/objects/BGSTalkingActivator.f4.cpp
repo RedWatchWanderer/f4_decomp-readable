@@ -105,8 +105,8 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, apItemActivated, 0, 0, 0);
         if (playerInfo) {
             subtype = 0x76;
-            TESTopicInfo* itemInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
-            if (itemInfo && itemInfo->pParentTopic->pOwnerQuest->priority > playerInfo->pParentTopic->pOwnerQuest->priority)
+            TESTopicInfo* pnpcgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
+            if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->priority > playerInfo->pParentTopic->pOwnerQuest->priority)
                 subtype = 0x58;
         }
         AIProcess* process = pPlayer_2->GetCurrentProcess();

@@ -1400,8 +1400,8 @@ template<>
 // src: PC_PDB_2019 0x140241d40
 void BSTArray<ParentPtr, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ParentPtr* first = static_cast<ParentPtr*>(data) + aiStartIndex;
+    ParentPtr* ploc = static_cast<ParentPtr*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~ParentPtr();
+        ploc[i].~ParentPtr();
 }
 }   // namespace ns_BSTArray_DestructItems_BSConnectPoint

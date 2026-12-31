@@ -507,17 +507,17 @@ void MissileProjectile::MakeClutter(bhkNPCollisionObject* apColObj)
         apColObj = bhkUtilFunctions::FindFirstCollisionObject(Get3D());
     }
 
-    bhkWorld* pWorld = m_pParentCell ? m_pParentCell->GetHavokWorld() : 0;
-    if (apColObj && pWorld)
+    bhkWorld* pw = m_pParentCell ? m_pParentCell->GetHavokWorld() : 0;
+    if (apColObj && pw)
     {
-        apColObj->RemoveFromWorld(pWorld);
+        apColObj->RemoveFromWorld(pw);
         CFilter filter = apColObj->GetCollisionFilterInfo();
         filter.SetLayer(4);
         filter.SetSystemGroup(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->GetNewSystemGroup());
 
         BSWorldWriteLockGuard lock(bhkNPCollisionObject_AccessWorld(apColObj));
         apColObj->SetCollisionFilterInfo(filter);
-        apColObj->AddToWorld(pWorld);
+        apColObj->AddToWorld(pw);
     }
 }
 }   // namespace ns_MissileProjectile_MakeClutter

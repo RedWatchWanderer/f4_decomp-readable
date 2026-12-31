@@ -292,16 +292,16 @@ bool TESSound::CalcBeamData(const TESObjectREFR& arRef, NiPoint3A& arBeamLoc, Ni
         return false;
     }
 
-    const BGSPrimitive* primitive = arRef.spExtraList->GetPrimitive();
-    if (primitive) {
+    const BGSPrimitive* pbeam = arRef.spExtraList->GetPrimitive();
+    if (pbeam) {
         NiMatrix3 rot;
         arRef.GetOrientation(rot);
 
-        arOffset = primitive->bounds * -1.0f;
+        arOffset = pbeam->bounds * -1.0f;
         arOffset = rot * arOffset;
         arOffset += arRef.data.location;
 
-        arBeamLoc = primitive->bounds;
+        arBeamLoc = pbeam->bounds;
         arBeamLoc = rot * arBeamLoc;
         arBeamLoc += arRef.data.location;
 

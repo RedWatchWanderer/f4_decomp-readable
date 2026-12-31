@@ -376,13 +376,13 @@ struct RenderPassArray
 
 void RenderPassArray::BSShaderProperty_RenderPassArray_Clear()
 {
-    BSRenderPass* node = head;
-    while (node)
+    BSRenderPass* pcurr = head;
+    while (pcurr)
     {
-        BSRenderPass* next = node->pNext;
-        BSRenderPass_dtor(node);
-        BSRenderPass_operator_delete(node, sizeof(BSRenderPass));
-        node = next;
+        BSRenderPass* pnext = pcurr->pNext;
+        BSRenderPass_dtor(pcurr);
+        BSRenderPass_operator_delete(pcurr, sizeof(BSRenderPass));
+        pcurr = pnext;
     }
     head = 0;
 }
@@ -410,15 +410,15 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* apSt
 {
     if (apStart != NULL)
     {
-        BSRenderPass* next = apStart->m_pNext;
+        BSRenderPass* pcurr = apStart->m_pNext;
         BSRenderPass_SetNext(apStart, NULL);
 
-        while (next != NULL)
+        while (pcurr != NULL)
         {
-            BSRenderPass* following = next->m_pNext;
-            BSRenderPass_dtor(next);
-            BSRenderPass_operator_delete(next, 0x58);
-            next = following;
+            BSRenderPass* pnext = pcurr->m_pNext;
+            BSRenderPass_dtor(pcurr);
+            BSRenderPass_operator_delete(pcurr, 0x58);
+            pcurr = pnext;
         }
     }
     else
@@ -912,7 +912,7 @@ extern void BSMaterialManager_UnregisterMaterial(BSMaterialManager* apManager, B
 // BSShaderProperty::SetMaterial  // src: PDB 1.10.155
 void BSShaderProperty::SetMaterial(BSShaderMaterial* apMaterial, bool abUnique)
 {
-	BSShaderMaterial* pOldMaterial = pMaterial;
+	BSShaderMaterial* pmat = pMaterial;
 	BSShaderMaterial* pNewMaterial;
 
 	if (apMaterial != nullptr)
@@ -932,8 +932,8 @@ void BSShaderProperty::SetMaterial(BSShaderMaterial* apMaterial, bool abUnique)
 
 	pMaterial = pNewMaterial;
 
-	if (pOldMaterial != nullptr)
-		BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, pOldMaterial);
+	if (pmat != nullptr)
+		BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, pmat);
 }
 }   // namespace ns_BSShaderProperty_SetMaterial
 
@@ -1041,8 +1041,8 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject, bool abMotionB
             NiNode* node = apObject->IsNode();
             if (node)
             {
-                unsigned int n = node->m_usSize;
-                for (unsigned int i = 0; i < n; ++i)
+                unsigned int ucount = node->m_usSize;
+                for (unsigned int i = 0; i < ucount; ++i)
                 {
                     NiAVObject* child = node->m_kChildren[i];
                     if (child)
@@ -1160,25 +1160,25 @@ extern "C" const NiRTTI BSLightingShaderProperty_ms_RTTI;  // BSLightingShaderPr
 bool BSShaderProperty::SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag aeFlag, bool abEnable,
                                       bool abLightingShaderOnly, EShaderPropertyFlag aDontSetFlag)
 {
-    bool found = false;
+    bool bret = false;
     if (apObject) {
         if (apObject->AsGeometry()) {
-            if (BSShaderProperty* property = static_cast<BSGeometry*>(apObject)->GetShaderProperty()) {
-                if (!abLightingShaderOnly || property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
-                    if (aDontSetFlag == kFlagCount || (property->GetFlags() & (1ULL << aDontSetFlag)) <= 0)
-                        property->SetFlag(aeFlag, abEnable);
-                    found = true;
+            if (BSShaderProperty* pproperty = static_cast<BSGeometry*>(apObject)->GetShaderProperty()) {
+                if (!abLightingShaderOnly || pproperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
+                    if (aDontSetFlag == kFlagCount || (pproperty->GetFlags() & (1ULL << aDontSetFlag)) <= 0)
+                        pproperty->SetFlag(aeFlag, abEnable);
+                    bret = true;
                 }
             }
         } else if (NiNode* node = apObject->AsNode()) {
-            const unsigned int childCount = node->GetArrayCount();
-            for (unsigned int index = 0; index < childCount; ++index) {
+            const unsigned int ucount = node->GetArrayCount();
+            for (unsigned int index = 0; index < ucount; ++index) {
                 if (NiAVObject* child = node->GetAt(index))
-                    found |= SetFlagRecurse(child, aeFlag, abEnable, abLightingShaderOnly, aDontSetFlag);
+                    bret |= SetFlagRecurse(child, aeFlag, abEnable, abLightingShaderOnly, aDontSetFlag);
             }
         }
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_BSShaderProperty_SetFlagRecurse
 

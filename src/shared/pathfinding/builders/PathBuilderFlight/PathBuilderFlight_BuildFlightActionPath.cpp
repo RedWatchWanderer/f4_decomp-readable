@@ -1045,8 +1045,8 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
 
         if (bTargetReachable && uiProcessLevel <= 1)
         {
-            TESIdleForm* pIdle = BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(spref, sptarget, BGSDefaultObjectManager::GetDefaultObject(aspRequest->eActionType));
-            if (pIdle && pIdle->GetChildCount() == 3)
+            TESIdleForm* psequenceForm = BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(spref, sptarget, BGSDefaultObjectManager::GetDefaultObject(aspRequest->eActionType));
+            if (psequenceForm && psequenceForm->GetChildCount() == 3)
             {
                 ActionPathData* pActionPathData = 0;
                 ActionInfo entryInfo;

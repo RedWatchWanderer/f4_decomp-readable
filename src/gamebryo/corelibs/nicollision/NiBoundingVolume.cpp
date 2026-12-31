@@ -135,11 +135,11 @@ extern TestIntersectFunction* NiBoundingVolume_ms_pfnTestFuncTable; // test-inte
 
 bool NiBoundingVolume::TestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kVel0, const NiBoundingVolume& kBV1, const NiPoint3& kVel1)
 {
-    TestIntersectFunction pfnTest = NiBoundingVolume_ms_pfnTestFuncTable[kBV0.Type() * 6 + kBV1.Type()];
-    if (pfnTest)
-        return pfnTest(fTime, kBV0, kVel0, kBV1, kVel1);
-    pfnTest = NiBoundingVolume_ms_pfnTestFuncTable[kBV1.Type() * 6 + kBV0.Type()];
-    return pfnTest(fTime, kBV1, kVel1, kBV0, kVel0);
+    TestIntersectFunction pFunc = NiBoundingVolume_ms_pfnTestFuncTable[kBV0.Type() * 6 + kBV1.Type()];
+    if (pFunc)
+        return pFunc(fTime, kBV0, kVel0, kBV1, kVel1);
+    pFunc = NiBoundingVolume_ms_pfnTestFuncTable[kBV1.Type() * 6 + kBV0.Type()];
+    return pFunc(fTime, kBV1, kVel1, kBV0, kVel0);
 }
 }   // namespace ns_NiBoundingVolume_TestIntersect
 
@@ -159,17 +159,17 @@ extern Handler* NiBoundingVolume_ms_pfnFindFuncTable;
 void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Operand* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5)
 {
     intptr_t firstRow = (intptr_t)first->unk18() * 6;
-    Handler handler = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->unk18()];
+    Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->unk18()];
 
-    if (handler != 0)
+    if (pFunc != 0)
     {
-        handler(value, first, mid, second, data1, data2, data3, flags, data4, data5);
+        pFunc(value, first, mid, second, data1, data2, data3, flags, data4, data5);
     }
     else
     {
         intptr_t secondRow = (intptr_t)second->unk18() * 6;
-        handler = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + first->unk18()];
-        handler(value, second, data1, first, mid, data2, data3, flags, data5, data4);
+        pFunc = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + first->unk18()];
+        pFunc(value, second, data1, first, mid, data2, data3, flags, data5, data4);
     }
 }
 

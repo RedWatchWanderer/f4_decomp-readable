@@ -553,11 +553,11 @@ uint32_t Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(BSFixedString));
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (&Data()[index]) BSFixedString(aValue);
+    if (iindex != 0xffffffff) {
+        new (&Data()[iindex]) BSFixedString(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add

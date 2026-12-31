@@ -1024,12 +1024,12 @@ uint32_t Unknown_Array::push_back(const Unknown_Entry& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Entry));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Entry));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<Unknown_Entry*>(data) + index) Unknown_Entry(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<Unknown_Entry*>(data) + iindex) Unknown_Entry(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Add
 

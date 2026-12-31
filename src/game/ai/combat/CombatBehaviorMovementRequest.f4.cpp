@@ -517,11 +517,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    CombatBehaviorTreeNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(arCondition, 0);
+    CombatBehaviorTreeNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

@@ -272,12 +272,12 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
         } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_formVersion >= 0x42 || GetType() == 5)) {
         const uint32_t count = apFile->m_chunkSize >> 2;
         if (count) {
-            uint32_t* ids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);
-            apFile->TESFile_GetChunkData_uint(ids, count * sizeof(uint32_t));
+            uint32_t* pids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);
+            apFile->TESFile_GetChunkData_uint(pids, count * sizeof(uint32_t));
             m_dialogueTargets.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
             for (uint32_t i = 0; i < count; ++i)
-                m_dialogueTargets.data_()[i] = ids[i];
-            GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(ids);
+                m_dialogueTargets.data_()[i] = pids[i];
+            GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(pids);
         }
             handled = true;
         }
@@ -1485,11 +1485,11 @@ void  BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator
 // the old table under their untagged key, then hands the old block back.
 void BSTScatterTableBase_Rehash_TESTopic_BGSScene(ScatterMap* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    ScatterCell* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    ScatterCell* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -1516,21 +1516,21 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(ScatterMap* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        ScatterCell* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->buckets, s->entry >> 3, s);
+    if (poldTable != NULL) {
+        ScatterCell* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
+                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->buckets, pentry->entry >> 3, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene
@@ -1606,29 +1606,29 @@ struct Table_1402c2410 {
 bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
     bool inserted = false;
     if (entries) {
-        Entry_1402c2410* slot = &entries[(capacity - 1) & hash];
-        if (!slot->next) {
-            memcpy_s(slot, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-            slot->next = sentinel;
+        Entry_1402c2410* phead = &entries[(capacity - 1) & hash];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
+            phead->next = sentinel;
             --freeCount;
             inserted = true;
         } else {
-            Entry_1402c2410* spare = BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(this, entries);
-            uint32_t homeHash = (uint32_t)(slot->key >> 3);
+            Entry_1402c2410* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(this, entries);
+            uint32_t homeHash = (uint32_t)(phead->key >> 3);
             Entry_1402c2410* home = &entries[homeHash & (capacity - 1)];
-            if (slot == home) {
-                memcpy_s(spare, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-                spare->next = slot->next;
-                slot->next = spare;
+            if (phead == home) {
+                memcpy_s(pentry, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
                 Entry_1402c2410* prev = home;
-                while (prev->next != slot) {
+                while (prev->next != phead) {
                     prev = prev->next;
                 }
-                memcpy_s(spare, sizeof(Entry_1402c2410), slot, sizeof(Entry_1402c2410));
-                prev->next = spare;
-                memcpy_s(slot, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-                slot->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry_1402c2410), phead, sizeof(Entry_1402c2410));
+                prev->next = pentry;
+                memcpy_s(phead, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
+                phead->next = sentinel;
             }
             inserted = true;
         }

@@ -379,9 +379,9 @@ bool BGSEquipSlot::Load(TESFile* apFile)
             case CHUNK_OBTE:
             case CHUNK_OBTL:
             case CHUNK_OBML: {
-                BGSMod::Template::Items* pItems = GetObjectTemplate();
-                if (pItems) {
-                    pItems->Load(apFile);
+                BGSMod::Template::Items* ptemplate = GetObjectTemplate();
+                if (ptemplate) {
+                    ptemplate->Load(apFile);
                 }
                 break;
             }
@@ -411,8 +411,8 @@ bool BGSEquipSlot::Load(TESFile* apFile)
                 if (apFile->m_currentform.sFormVersion < 0x4e) {
                     uint32_t uivalue = 0;
                     apFile->GetChunkData(&uivalue, sizeof(uivalue));
-                    const ActorValueInfo* pInfo = ActorValue::RemapActorValueIndex(uivalue);
-                    pConditionActorValue = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(pInfo ? pInfo->formID : 0));
+                    const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex(uivalue);
+                    pConditionActorValue = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(pinfo ? pinfo->formID : 0));
                 } else {
                     uint32_t uitempID = 0;
                     if (apFile->GetChunkData(&uitempID, sizeof(uitempID))) {

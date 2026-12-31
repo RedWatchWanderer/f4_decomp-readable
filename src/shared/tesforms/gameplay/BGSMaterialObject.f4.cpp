@@ -385,9 +385,9 @@ bool BGSMaterialObject::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBTL:
         case CHUNK_OBML: {
-            BGSMod::Template::Items* pItems = GetObjectTemplate();
-            if (pItems) {
-                pItems->Load(apFile);
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
+            if (ptemplate) {
+                ptemplate->Load(apFile);
             }
             break;
         }
@@ -539,10 +539,10 @@ void BGSMaterialObject::UpdatePropertiesFromModel()
     BSModelDB::Demand(pmessage, spmodel, kArgs);
     if (spmodel && spmodel->GetArrayCount() > 0)
     {
-        NiAVObject* pChild = spmodel->GetAt(0);
-        if (pChild)
+        NiAVObject* p1stchild = spmodel->GetAt(0);
+        if (p1stchild)
         {
-            BSTriShape* pShape = pChild->IsTriShape();
+            BSTriShape* pShape = p1stchild->IsTriShape();
             if (pShape)
             {
                 if (pShape->pShaderProperty)

@@ -1028,12 +1028,12 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
                                       CreateDefaultTextureMode aeMode, uint32_t r, uint32_t g, uint32_t b,
                                       uint32_t a, uint32_t* auiPattern)
 {
-    NiTexture* newTexture = NiTexture::CreateEmpty(BSFixedString(apName), false, false);
+    NiTexture* ptex = NiTexture::CreateEmpty(BSFixedString(apName), false, false);
     MemoryManager::AutoScrapBuffer buffer(auiWidth * auiHeight * 4, 8);
-    uint8_t* pixel = static_cast<uint8_t*>(buffer.data);
+    uint8_t* ppixels = static_cast<uint8_t*>(buffer.data);
     for (uint32_t y = 0; y < auiHeight; ++y)
     {
-        for (uint32_t x = 0; x < auiWidth; ++x)
+        for (uint32_t i = 0; i < auiWidth; ++i)
         {
             if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_RANDOM)
             {
@@ -1041,18 +1041,18 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
             }
             else if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_VALUES)
             {
-                r = g = b = a = auiPattern[y * auiWidth + x];
+                r = g = b = a = auiPattern[y * auiWidth + i];
             }
-            pixel[0] = (uint8_t)r;
-            pixel[1] = (uint8_t)g;
-            pixel[2] = (uint8_t)b;
-            pixel[3] = (uint8_t)a;
-            pixel += 4;
+            ppixels[0] = (uint8_t)r;
+            ppixels[1] = (uint8_t)g;
+            ppixels[2] = (uint8_t)b;
+            ppixels[3] = (uint8_t)a;
+            ppixels += 4;
         }
     }
-    newTexture->rendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(auiWidth, auiHeight, static_cast<char*>(buffer.data),
+    ptex->rendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(auiWidth, auiHeight, static_cast<char*>(buffer.data),
                                                                         false, false, USAGE_DEFAULT, FORMAT_1C, false);
-    aNiTexture = newTexture;
+    aNiTexture = ptex;
 }
 }   // namespace ns_BSGraphics_CreateDefaultTexture
 

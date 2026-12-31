@@ -715,14 +715,14 @@ public:
 // src: PC_PDB_2019 0x141c34510
 NiInterpolator* NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) throw()
 {
-    NiBoolInterpolator* interp = static_cast<NiBoolInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (m_spBoolData && interp) {
+    NiBoolInterpolator* pseqInterp = static_cast<NiBoolInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
+    if (m_spBoolData && pseqInterp) {
         NiPointer<NiBoolData> spnewBoolData;
         m_spBoolData->GetSequenceData(aStartTime,aEndTime,spnewBoolData);
-        interp->m_spBoolData = spnewBoolData;
-        interp->m_uiLastIdx = 0;
+        pseqInterp->m_spBoolData = spnewBoolData;
+        pseqInterp->m_uiLastIdx = 0;
     }
-    return interp;
+    return pseqInterp;
 }
 }   // namespace ns_NiBoolInterpolator_GetSequenceInterpolator
 

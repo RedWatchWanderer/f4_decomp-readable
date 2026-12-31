@@ -938,10 +938,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FILE_DATA& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<FILE_DATA*>(array->data) + index) FILE_DATA(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<FILE_DATA*>(array->data) + iindex) FILE_DATA(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
 

@@ -99,12 +99,12 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
 
   if (aiFilterData) {
     LocationFilter *filter = reinterpret_cast<LocationFilter *>(aiFilterData);
-    Actor *actor = filter->actor;
+    Actor *pActor = filter->actor;
     if (!apRef || refFlag(apRef, 5) || refFlag(apRef, 14) || refFlag(apRef, 11))
       return false;
-    if (ReferenceQueries::of(actor).IsChild(actor) && !Actor_CanChildUseObject(actor, apRef))
+    if (ReferenceQueries::of(pActor).IsChild(pActor) && !Actor_CanChildUseObject(pActor, apRef))
       return false;
-    if (!actor->pCurrentProcess)
+    if (!pActor->pCurrentProcess)
       return true;
     TESBoundObject *base = apRef->data.pObjectReference;
     unsigned type = base->cFormType;

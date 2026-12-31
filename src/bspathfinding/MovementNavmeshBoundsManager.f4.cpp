@@ -225,9 +225,9 @@ template<>
 // src: PC_PDB_2019 0x142532740
 void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ObstaclePointer* items = static_cast<ObstaclePointer*>(data) + aiStartIndex;
+    ObstaclePointer* ploc = static_cast<ObstaclePointer*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        items[i].~ObstaclePointer();
+        ploc[i].~ObstaclePointer();
 }
 }   // namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation
 

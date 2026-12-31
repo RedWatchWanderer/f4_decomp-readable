@@ -99,7 +99,7 @@ extern void BSShader_EndTechnique(BSWaterShader *);
 
 // src: RTTI BSWaterShader, slot 3 of BSShader
 void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
-    unsigned techniqueMode = (auiCurrentPass >> 13) & 15;
+    unsigned uniqueFeature = (auiCurrentPass >> 13) & 15;
     WaterRenderState &raster = currentState();
     if (raster.cullMode != 1) {
         raster.dirty |= 8;
@@ -114,10 +114,10 @@ void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
     unsigned specular = specularLights(auiCurrentPass);
     if (specular != 0)
         resetBlend();
-    if (techniqueMode == 12) {
+    if (uniqueFeature == 12) {
         resetWriteMode();
         resetBlend();
-    } else if (techniqueMode == 9 || techniqueMode == 10) {
+    } else if (uniqueFeature == 9 || uniqueFeature == 10) {
         WaterRenderState &depth = currentState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
@@ -375,20 +375,20 @@ class BSWaterShader : public BSShader {
 
 // src: PC_PDB_2019 0x14288c020
 bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
-    unsigned vertexShader = BSWaterShaderMacros::GetVertexShaderID(auiCurrentPass);
-    unsigned pixelShader = BSWaterShaderMacros::GetPixelShaderID(auiCurrentPass);
-    bool result = BeginTechnique(vertexShader, 0, 0, pixelShader);
-    if (result) {
+    unsigned uivsid = BSWaterShaderMacros::GetVertexShaderID(auiCurrentPass);
+    unsigned uipsid = BSWaterShaderMacros::GetPixelShaderID(auiCurrentPass);
+    bool bok = BeginTechnique(uivsid, 0, 0, uipsid);
+    if (bok) {
         bool vertexOnly = false;
         bool usePixel = true;
         uiCurrentTechniqueID = auiCurrentPass;
-        unsigned mode = (auiCurrentPass >> 13) & 15;
+        unsigned uiuniqueFeature = (auiCurrentPass >> 13) & 15;
         bool screenSpace;
         setCullMode(0);
         setBlendMode(0);
         if (specularLights(auiCurrentPass) != 0)
             setBlendMode(2);
-        if (mode == 12) {
+        if (uiuniqueFeature == 12) {
             setWriteMode(1);
             setBlendMode(1);
         }
@@ -412,14 +412,14 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
             if (!screenSpace)
                 setStencil(0, 255);
         }
-        if (mode == 9 || mode == 10)
+        if (uiuniqueFeature == 9 || uiuniqueFeature == 10)
             vertexOnly = true;
         if (usePixel && !vertexOnly) {
-            ConstantGroup *pixel = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::Technique);
+            ConstantGroup *ppixelGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::Technique);
             unsigned char slot = BSShader_pCurrentPixelShader->offsets[23];
             if (slot != 255) {
                 // The mapped constant slot is separate from the renderer globals.
-                float *__restrict sizes = pixel->data + slot;
+                float *__restrict sizes = ppixelGroup->data + slot;
                 sizes[0] = 1.0f / (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetWidth();
                 sizes[1] = 1.0f / (float)BSGraphics_gRenderTargetManager.QCurrentRenderTargetHeight();
                 sizes[2] = 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
@@ -427,11 +427,11 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
             }
             slot = BSShader_pCurrentPixelShader->offsets[13];
             if (slot != 255) {
-                SunLight *sun = BSShaderManager_St->sun->light;
+                SunLight *pdirlight = BSShaderManager_St->sun->light;
                 __declspec(align(16)) NiPoint3A vect(
-                    NiPoint3(-sun->direction.x, -sun->direction.y, -sun->direction.z));
+                    NiPoint3(-pdirlight->direction.x, -pdirlight->direction.y, -pdirlight->direction.z));
                 __m128 v = _mm_load_ps(&vect.x);
-                float *direction = pixel->data + slot;
+                float *direction = ppixelGroup->data + slot;
                 WaterRenderState &state = currentState();
                 __m128 view = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0), state.viewMat[0]),
                                                     _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), state.viewMat[1])),
@@ -442,9 +442,9 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
                 direction[3] = BSImagespaceShaderLensFlare_SunColor_a;
 
                 slot = BSShader_pCurrentPixelShader->offsets[14];
-                NiColorA &color = slot != 255 ? *reinterpret_cast<NiColorA *>(pixel->data + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-                float dimmer = sun->fade;
-                NiColor kcolor = sun->diffuse.Linearize() * dimmer;
+                NiColorA &color = slot != 255 ? *reinterpret_cast<NiColorA *>(ppixelGroup->data + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+                float dimmer = pdirlight->fade;
+                NiColor kcolor = pdirlight->diffuse.Linearize() * dimmer;
                 color.r = kcolor.r;
                 color.g = kcolor.g;
                 color.b = kcolor.b;
@@ -452,7 +452,7 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
             }
             slot = BSShader_pCurrentPixelShader->offsets[24];
             if (slot != 255) {
-                NiPoint2 *params = reinterpret_cast<NiPoint2 *>(pixel->data + slot);
+                NiPoint2 *params = reinterpret_cast<NiPoint2 *>(ppixelGroup->data + slot);
                 if (params) {
                     params->x = fWaterBlurRatio_uValue_str;
                     params->y = fSSLRAngleThreshold_uValue_str;
@@ -471,10 +471,10 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
                 memcpy_s(volume + 4, sizeof(NiPoint3), &adjustedClipVolume.kMax, sizeof(NiPoint3));
                 flushVertexConstants(vertex);
             }
-            flushPixelConstants(pixel);
+            flushPixelConstants(ppixelGroup);
         }
     }
-    return result;
+    return bok;
 }
 }   // namespace ns_BSWaterShader_SetupTechnique
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -572,12 +572,12 @@ static inline void copyConstant(ConstantGroup &group, unsigned char slot, const 
 // src: RTTI BSWaterShader, slot 4 of BSShader
 void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
     const BSWaterShaderMaterial &water = *static_cast<const BSWaterShaderMaterial *>(apMaterial);
-    unsigned mode = (technique >> 13) & 15;
+    unsigned uniqueFeature = (technique >> 13) & 15;
     bool vertexOnly = false;
-    bool usePixel = true;
+    bool hasPixelShader = true;
     if ((technique & (1u << 11)) && !(technique & (1u << 12)))
-        usePixel = false;
-    if (mode == 9 || mode == 10)
+        hasPixelShader = false;
+    if (uniqueFeature == 9 || uniqueFeature == 10)
         vertexOnly = true;
     WaterLayout *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
@@ -588,38 +588,38 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
         vertex.data = static_cast<float *>(mapped.data);
     }
     ConstantGroup *pixel = 0;
-    if (usePixel)
+    if (hasPixelShader)
         pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     if (!vertexOnly) {
-        if (mode != 12) {
+        if (uniqueFeature != 12) {
             copyConstant(vertex, BSShader_pCurrentVertexShader->offsets[20], water.textureParameters[0]);
             copyConstant(vertex, BSShader_pCurrentVertexShader->offsets[21], water.textureParameters[1]);
             copyConstant(vertex, BSShader_pCurrentVertexShader->offsets[22], water.textureParameters[2]);
-            if (BSShader_pCurrentPixelShader->offsets[5] != 255 && BSShader_pCurrentPixelShader->offsets[6] != 255 && usePixel) {
+            if (BSShader_pCurrentPixelShader->offsets[5] != 255 && BSShader_pCurrentPixelShader->offsets[6] != 255 && hasPixelShader) {
                 unsigned char second = BSShader_pCurrentPixelShader->offsets[5];
                 unsigned char third = BSShader_pCurrentPixelShader->offsets[6];
                 unsigned char first = BSShader_pCurrentPixelShader->offsets[4];
-                NiColorA &lo = first != 255 ? pixel->at(first) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+                NiColorA &pHorizonSkyColor = first != 255 ? pixel->at(first) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
                 NiColorA &mid = pixel->at(second);
                 NiColorA &hi = pixel->at(third);
                 if (technique & 32) {
-                    lo = water.reflection * BSWaterShaderProperty_WaterColorMult;
+                    pHorizonSkyColor = water.reflection * BSWaterShaderProperty_WaterColorMult;
                     mid = water.reflection * BSWaterShaderProperty_WaterColorMult;
                     hi = water.reflection * BSWaterShaderProperty_WaterColorMult;
                 } else {
-                    lo = BSWaterShader_HorizonSkyColor;
+                    pHorizonSkyColor = BSWaterShader_HorizonSkyColor;
                     mid = BSWaterShader_LowerSkyColor;
                     hi = BSWaterShader_UpperSkyColor;
                 }
             }
             unsigned char slot = BSShader_pCurrentPixelShader->offsets[12];
-            if (slot != 255 && usePixel)
+            if (slot != 255 && hasPixelShader)
                 pixel->at(slot) = water.surface;
             slot = BSShader_pCurrentPixelShader->offsets[22];
-            if (slot != 255 && usePixel)
+            if (slot != 255 && hasPixelShader)
                 pixel->at(slot) = water.depthParameters;
         }
-        if (usePixel) {
+        if (hasPixelShader) {
             copyConstant(*pixel, BSShader_pCurrentPixelShader->offsets[18], water.waveParameters[0]);
             copyConstant(*pixel, BSShader_pCurrentPixelShader->offsets[19], water.waveParameters[1]);
             copyConstant(*pixel, BSShader_pCurrentPixelShader->offsets[20], water.waveParameters[2]);
@@ -646,7 +646,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
                 pixel->at(slot) = water.specular * BSWaterShaderProperty_WaterColorMult;
         }
     }
-    if (usePixel && !vertexOnly) {
+    if (hasPixelShader && !vertexOnly) {
         BSGraphics_Renderer_FlushConstantGroup(&BSGraphics_gRenderer, &vertex, pixel);
         BSGraphics_CheckCurrentThread();
         WaterBindings &state = currentBindings();
@@ -771,13 +771,13 @@ struct BSWaterShader {
 void BSWaterShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
     uint32_t flags = apCurrentPass->Flags();
-    uint32_t options = Options();
+    uint32_t uitechniqueID = Options();
     uint32_t mode = (flags >> 13) & 0xf;
     if ((flags & 0x40) && mode == 9)
         StateOf(BSGraphics_pCurContext).SetBlendMode(3);
-    if ((options & 0x90) || (mode - 9) <= 1)
+    if ((uitechniqueID & 0x90) || (mode - 9) <= 1)
         StateOf(BSGraphics_pCurContext).ClearViewAndSlot(7);
-    if ((options >> 9) & 1)
+    if ((uitechniqueID >> 9) & 1)
         StateOf(BSGraphics_pCurContext).ClearViewAndSlot(8);
 }
 }   // namespace ns_BSWaterShader_RestoreGeometry

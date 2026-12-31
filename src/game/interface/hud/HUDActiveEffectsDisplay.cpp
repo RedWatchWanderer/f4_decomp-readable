@@ -209,10 +209,10 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
       }
     }
   }
-  bool bvisible = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetPowerArmorShouldBeVisible();
-  if (bInPowerArmorMode != bvisible) {
-    bInPowerArmorMode = bvisible;
-    SetMemberBool("bInPowerArmorMode", bvisible);
+  bool newInPowerArmorMode = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetPowerArmorShouldBeVisible();
+  if (bInPowerArmorMode != newInPowerArmorMode) {
+    bInPowerArmorMode = newInPowerArmorMode;
+    SetMemberBool("bInPowerArmorMode", newInPowerArmorMode);
   }
 }
 }   // namespace ns_HUDActiveEffectsDisplay_UpdateDisplayObject

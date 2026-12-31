@@ -56,13 +56,13 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aC
         fDynamicWidthRatio = 1.0f;
         bIncreasing = true;
     } else {
-        bool bMoved = false;
+        bool isMoving = false;
         if (!IsWithinTolerance(aCurrentWorldPos, aPreviousWorldPos, fMotionTolerance) ||
             !IsWithinTolerance(aCurrentWorldDir, aPreviousWorldDir, fMotionTolerance * 0.05f))
-            bMoved = true;
+            isMoving = true;
         if (!bUseLowest) {
             if (bIncreasing) {
-                if (uiFrameCount >= uiFramesBetweenIncrease && (!bIncreaseOnlyWhenMoving || bMoved)) {
+                if (uiFrameCount >= uiFramesBetweenIncrease && (!bIncreaseOnlyWhenMoving || isMoving)) {
                     fDynamicHeightRatio = QuantizeRatio(fDynamicHeightRatio + fRatioIncreasePerFrame);
                     fDynamicWidthRatio = QuantizeRatio(fDynamicWidthRatio + fRatioIncreasePerFrame);
                     fDynamicHeightRatio = fDynamicHeightRatio > 1.0f ? 1.0f : fDynamicHeightRatio;

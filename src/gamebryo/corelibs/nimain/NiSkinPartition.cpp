@@ -121,9 +121,9 @@ void NiSkinPartition::SaveBinary(NiStream& kStream)
         kStream.m_pkOstr->Write(uivertexdatasize);
         kStream.m_pkOstr->Write(uistride);
         kStream.m_pkOstr->Write(m_pkPartitions->vertexDesc);
-        BSGraphics::TriShapeDataAccess* access = BSGraphics_gRenderer.GetTriShapeDataAccess(m_pkPartitions->shape, true);
-        kStream.m_pkOstr->WriteArray(access->vertexData, uivertexdatasize);
-        BSGraphics_gRenderer.ReleaseTriShapeDataAccess(access);
+        BSGraphics::TriShapeDataAccess* ptda = BSGraphics_gRenderer.GetTriShapeDataAccess(m_pkPartitions->shape, true);
+        kStream.m_pkOstr->WriteArray(ptda->vertexData, uivertexdatasize);
+        BSGraphics_gRenderer.ReleaseTriShapeDataAccess(ptda);
         for (unsigned int i = 0; i < m_uiPartitions; ++i)
             m_pkPartitions[i].SaveBinary(kStream, uiVertexCount);
     }
@@ -181,12 +181,12 @@ bool NiSkinPartition::IsEqual(NiObject* pkObject)
     if (uiPartitions != pkPart->m_uiPartitions)
         return false;
 
-    unsigned int ui = 0;
+    unsigned int i = 0;
     if (uiPartitions != 0)
     {
         Partition* pkThis = m_pkPartitions;
         Partition* pkOther = pkPart->m_pkPartitions;
-        while (ui < uiPartitions)
+        while (i < uiPartitions)
         {
             if (pkThis->m_usVertices != pkOther->m_usVertices)
                 return false;
@@ -233,7 +233,7 @@ bool NiSkinPartition::IsEqual(NiObject* pkObject)
                 memcmp(pkThis->m_pucBonePalette, pkOther->m_pucBonePalette, uiBoneCount) != 0)
                 return false;
 
-            ui++;
+            i++;
             pkOther++;
             pkThis++;
         }

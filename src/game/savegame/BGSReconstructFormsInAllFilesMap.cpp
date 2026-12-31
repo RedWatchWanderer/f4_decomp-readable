@@ -109,13 +109,13 @@ namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
 BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
-    TESObjectREFR* ref = data.pForm->methods->getReference(data.pForm);
-    if (ref) {
-        Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
-        if (actor) {
-            pSaveLoadGame->QueueInitPackageLocations(actor);
-            if (data.initializeWorn && actor->methods->getEquipment(actor))
-                actor->InitDefaultWorn(true, true);
+    TESObjectREFR* pref = data.pForm->methods->getReference(data.pForm);
+    if (pref) {
+        Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
+        if (pactor) {
+            pSaveLoadGame->QueueInitPackageLocations(pactor);
+            if (data.initializeWorn && pactor->methods->getEquipment(pactor))
+                pactor->InitDefaultWorn(true, true);
         }
     }
     return BSContainer::Continue;

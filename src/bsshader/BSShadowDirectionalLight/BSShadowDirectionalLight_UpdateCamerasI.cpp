@@ -1080,11 +1080,11 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         pCamera->Update(kupdate);
 
         // Replace the near plane with the far plane so closer shadow casters still count.
-        NiFrustumPlanes& kPlanes = NiCullingProcess_QCustomCullPlanes_BSShaderUtil(BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess);
-        kPlanes.Set(NiCamera_GetViewFrustum(pCamera), pCamera->GetWorldTransform());
-        kPlanes.DisablePlane(NiFrustumPlanes::NEAR_PLANE);
-        kPlanes.SetPlane(NiFrustumPlanes::NEAR_PLANE, kPlanes.GetPlane(NiFrustumPlanes::FAR_PLANE));
-        BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess->SetCustomCullPlanes(kPlanes);
+        NiFrustumPlanes& ksplitplanes = NiCullingProcess_QCustomCullPlanes_BSShaderUtil(BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess);
+        ksplitplanes.Set(NiCamera_GetViewFrustum(pCamera), pCamera->GetWorldTransform());
+        ksplitplanes.DisablePlane(NiFrustumPlanes::NEAR_PLANE);
+        ksplitplanes.SetPlane(NiFrustumPlanes::NEAR_PLANE, ksplitplanes.GetPlane(NiFrustumPlanes::FAR_PLANE));
+        BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess->SetCustomCullPlanes(ksplitplanes);
         BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess->SetUseCustomCullPlanes(true);
 
         if (!NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator))

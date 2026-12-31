@@ -888,10 +888,10 @@ struct Unknown_Settings {
 // src: PC_PDB_2019 0x140c6c9c0
 void MagicTarget::StartSpell(MagicItem* apSpell)
 {
-    Unknown_Ref* pTarget = GetTargetStatsObject();
-    if (pTarget) {
-        Unknown_Ref* pActor = pTarget->formType == 0x41 ? pTarget : nullptr;
-        if ((!pActor || pActor->currentProcess) && pTarget->Unk460() && pTarget->parentCell && pTarget->parentCell->Get3D()) {
+    Unknown_Ref* ptargetREFR = GetTargetStatsObject();
+    if (ptargetREFR) {
+        Unknown_Ref* pActor = ptargetREFR->formType == 0x41 ? ptargetREFR : nullptr;
+        if ((!pActor || pActor->currentProcess) && ptargetREFR->Unk460() && ptargetREFR->parentCell && ptargetREFR->parentCell->Get3D()) {
             Unknown_SpellEffectGatherFunctor gatherSpellEffects(apSpell);
             ActiveEffectList* pList = GetActiveEffectList();
             if (pList) {
@@ -913,7 +913,7 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
             for (uint32_t i = 0; i < gatherSpellEffects.Effects.size; ++i) {
                 gatherSpellEffects.Effects.Data()[i]->UpdateEffect(0.0f);
             }
-            if (pTarget == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0) {
+            if (ptargetREFR == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0) {
                 Unknown_DoneEffectGatherFunctor gatherDoneEffects;
                 ActiveEffectList* pDoneList = GetActiveEffectList();
                 if (pDoneList) {
@@ -1749,12 +1749,12 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     }
 
     float fnewduration = 0.0f;
-    MagicSystem::SpellType eSpellType = arData.pSpell->GetSpellType();
-    if ((eSpellType == ::MagicSystem::ADDICTION || eSpellType == ::MagicSystem::POTION) && MagicTargetIsActor()) {
+    MagicSystem::SpellType espellType = arData.pSpell->GetSpellType();
+    if ((espellType == ::MagicSystem::ADDICTION || espellType == ::MagicSystem::POTION) && MagicTargetIsActor()) {
         Actor* pActor = static_cast<Actor*>(this);
         if (pActor && arData.pEffectItem) {
             fnewduration = arData.pEffectItem->GetFullDuration();
-            BGSEntryPoint::ENTRY_POINT eEntryPoint = eSpellType != (MagicSystem::SpellType)10 ? (BGSEntryPoint::ENTRY_POINT)13 : (BGSEntryPoint::ENTRY_POINT)12;
+            BGSEntryPoint::ENTRY_POINT eEntryPoint = espellType != (MagicSystem::SpellType)10 ? (BGSEntryPoint::ENTRY_POINT)13 : (BGSEntryPoint::ENTRY_POINT)12;
             if (eEntryPoint == ::BGSEntryPoint::MODIFY_ADDICTION_DURATION || !arData.pEffectItem->IsHostile())
                 BGSEntryPoint::HandleEntryPoint(eEntryPoint, pActor, &fnewduration);
         }
@@ -1763,7 +1763,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
 
     bool bWorn;
-    if (arData.pSource && arData.pEffectItem && eSpellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
+    if (arData.pSource && arData.pEffectItem && espellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
         bWorn = true;
     else
         bWorn = false;

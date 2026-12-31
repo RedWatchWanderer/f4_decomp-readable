@@ -371,15 +371,15 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
             if (!(fCount >= static_cast<float>(iActualCount)))
                 iActualCount = static_cast<int>(fCount);
             uint32_t uiequippedStackIdx = 0;
-            bool worn = actor->WearingObject(item, &uiequippedStackIdx);
-            if (worn)
+            bool bequipped = actor->WearingObject(item, &uiequippedStackIdx);
+            if (bequipped)
                 apRefObject->UnequipItem(item, 0);
             if (iActualCount > 0) {
-                if (worn)
+                if (bequipped)
                     actor->Dispel(item, true);
                 TESObjectREFR::RemoveItemData kdata(item, iActualCount, ITEM_REMOVE_REASON_REMOVE, uiequippedStackIdx, 0, 0, 0);
                 actor->RemoveItem(kdata);
-                if (actor != TESObjectREFR::QPlayerRefr() && worn && actor->pCurrentProcess && actor->GetBiped())
+                if (actor != TESObjectREFR::QPlayerRefr() && bequipped && actor->pCurrentProcess && actor->GetBiped())
                     actor->pCurrentProcess->ProcessRemoveWorn(actor, false);
             }
         } else {

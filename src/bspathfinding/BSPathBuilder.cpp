@@ -1021,7 +1021,7 @@ class BSPathBuilder {
 bool BSPathBuilder::GetEndLocation(BSVirtualPathingNode *apCurrentNode,
                                    BSVirtualPathingNode *apNextNode,
                                    BSPathingLocation *apRetPathingLocation) {
-  bool success = false;
+  bool bfoundLocation = false;
   if (apNextNode) {
     if (apNextNode->Location.uiClientData & 1) {
       IPathBuilderTracker_Message(
@@ -1030,9 +1030,9 @@ bool BSPathBuilder::GetEndLocation(BSVirtualPathingNode *apCurrentNode,
           "from Virtual Node %u to the NavMesh of Virtual Node %u",
           spSolution->indexOf(apNextNode), spSolution->indexOf(apCurrentNode),
           spSolution->indexOf(apNextNode));
-      success = FindExitPoint(apCurrentNode, apNextNode, *apRetPathingLocation);
+      bfoundLocation = FindExitPoint(apCurrentNode, apNextNode, *apRetPathingLocation);
     }
-    if (!success && (apNextNode->Location.uiClientData & 2)) {
+    if (!bfoundLocation && (apNextNode->Location.uiClientData & 2)) {
       BSPathingSolution *solution = spSolution;
       PathLog *logger = log();
       IPathBuilderTracker_Message(logger,
@@ -1040,10 +1040,10 @@ bool BSPathBuilder::GetEndLocation(BSVirtualPathingNode *apCurrentNode,
                     "location of VirtualNode %u to find closest open edge",
                     BSPathingSolution_GetVirtualPathingNodeIndex(solution, apCurrentNode),
                     BSPathingSolution_GetVirtualPathingNodeIndex(solution, apNextNode));
-      success = BSPathBuilder_FindClosestOpenEdge(apCurrentNode, apNextNode->Location.Location,
+      bfoundLocation = BSPathBuilder_FindClosestOpenEdge(apCurrentNode, apNextNode->Location.Location,
                               apRetPathingLocation, false);
     }
-    if (success)
+    if (bfoundLocation)
       return true;
   }
   if (apCurrentNode->Location.uiClientData & 2) {
@@ -1323,25 +1323,25 @@ public:
 // src: PC_PDB_2019 0x142527660
 bool BSPathBuilder::ValidateCurvatureOrClearTangentAtNode(
     BSPathingSolution &arPath, unsigned aNodeToCheckC, float aRadiusC) {
-  bool bForward = aNodeToCheckC != arPath.uiSize - 1;
+  bool usingStartC = aNodeToCheckC != arPath.uiSize - 1;
   float unusedParameter = 0;
   NiPoint3A radiusAwayPoint(NIPOINT3_ZERO);
   NiPoint3A parameterLocation(NIPOINT3_ZERO);
   NiPoint3A parameterTangent(NIPOINT3_ZERO);
-  float fParameter = (float)aNodeToCheckC;
-  if (arPath.FindPointOnPath(fParameter, aRadiusC, bForward, unusedParameter,
+  float parameterToCheck = (float)aNodeToCheckC;
+  if (arPath.FindPointOnPath(parameterToCheck, aRadiusC, usingStartC, unusedParameter,
                              radiusAwayPoint, 1.0f) &&
-      arPath.ComputeLocationFromParameter(fParameter, parameterLocation) &&
-      arPath.FindTangentOnPath(fParameter, parameterTangent)) {
+      arPath.ComputeLocationFromParameter(parameterToCheck, parameterLocation) &&
+      arPath.FindTangentOnPath(parameterToCheck, parameterTangent)) {
     NiPoint3A dir = radiusAwayPoint - parameterLocation;
-    if (!bForward)
+    if (!usingStartC)
       dir = -dir;
     if (dir.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
         parameterTangent.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
         !(parameterTangent.Dot(dir) >= 0)) {
-      BSPathingNode *pNode = arPath.GetNode(aNodeToCheckC);
-      if (pNode)
-        pNode->kTangent = NIPOINT3_ZERO;
+      BSPathingNode *pnode = arPath.GetNode(aNodeToCheckC);
+      if (pnode)
+        pnode->kTangent = NIPOINT3_ZERO;
       return false;
     }
   }
@@ -1774,12 +1774,12 @@ int BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(Object* a
     int value = apArg1->m10;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
     tmp.m0 = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (result != -1)
+    if (iindex != -1)
     {
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP0);
-        uint64_t offset = (uint64_t)result * 9;
+        uint64_t offset = (uint64_t)iindex * 9;
         if (((uint8_t*)apArg1->m8 + offset * 8) != 0)
         {
             BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint8_t*)apArg1->m8 + offset * 8, result2, NiPoint3_ZERO);
@@ -1787,7 +1787,7 @@ int BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(Object* a
         BSPathingLocation_dtor(result2);
     }
     BSPathingLocation_dtor(aP0);
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation
 
@@ -1986,10 +1986,10 @@ void BSTScatterTableBase_KillTable_BSNavmesh(HashMap* map, EntryCallback aFuncto
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     aFunctor(entry, &entry->value);
                     BSNavmesh* object = entry->value;
@@ -1998,7 +1998,7 @@ void BSTScatterTableBase_KillTable_BSNavmesh(HashMap* map, EntryCallback aFuncto
                         delete object;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->allocator, map->buckets);
@@ -2908,11 +2908,11 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap::Add(const 
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NodeData));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NodeData*>(data)[index]) NodeData(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NodeData));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NodeData*>(data)[iindex]) NodeData(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NodeData
 
@@ -3964,18 +3964,18 @@ struct DynArray : public ArrAlloc {
 };
 
 bool DynArray::BSTArray_SetSize_BSPathBuilder(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_BSPathBuilder(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3983,10 +3983,10 @@ bool DynArray::BSTArray_SetSize_BSPathBuilder(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_BSPathBuilder(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSPathBuilder
 

@@ -495,9 +495,9 @@ bool TESObjectSTAT::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
@@ -555,14 +555,14 @@ void TESObjectSTAT::TESObjectSTAT_InitItemImpl() {
         return;
     }
     if (data_pMaterialObj) {
-        TESForm* form;
+        TESForm* pform;
         {
             uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data_pMaterialObj));
             TESForm::AddCompileIndex(uitempint, GetFile(-1));
-            form = TESForm_GetFormByNumericID(uitempint);
+            pform = TESForm_GetFormByNumericID(uitempint);
         }
-        if (form && form->formType == 0x82) {
-            data_pMaterialObj = form;
+        if (pform && pform->formType == 0x82) {
+            data_pMaterialObj = pform;
             TESForm_SetInitialized(true);
             return;
         }
@@ -616,10 +616,10 @@ extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequ
     void* p = *arsp3d;
     if (p != nullptr) {
         typedef void* (__fastcall *Fn30)(void*);
-        void* r = reinterpret_cast<BSFadeNode*>(p)->IsFadeNode();
-        if (r != nullptr) {
+        void* pfn = reinterpret_cast<BSFadeNode*>(p)->IsFadeNode();
+        if (pfn != nullptr) {
             typedef void* (__fastcall *Fn220)(void*);
-            void* r2 = reinterpret_cast<BSFadeNode*>(r)->IsLeafAnimNode();
+            void* r2 = reinterpret_cast<BSFadeNode*>(pfn)->IsLeafAnimNode();
             if (r2 != nullptr) {
                 *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->data_fLeafAmplitude;
                 *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->data_fLeafFrequency;

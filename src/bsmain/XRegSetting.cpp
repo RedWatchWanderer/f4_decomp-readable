@@ -66,34 +66,34 @@ uint32_t Setting_DataType(const char* name);
 
 bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& arSetting)
 {
-    const char* name = arSetting.pKey;
-    bool succeeded = false;
+    const char* pkey = arSetting.pKey;
+    bool bres = false;
 
-    if (name != 0)
+    if (pkey != 0)
     {
-        bool needsOpen = (keyObj->key == 0);
-        if (needsOpen)
+        bool bopen = (keyObj->key == 0);
+        if (bopen)
             keyObj->LocalOpen(true);
 
         if (keyObj->key != 0)
         {
-            uint32_t dataSize = Setting_DataSize(&arSetting);
-            uint32_t type = Setting_DataType(name);
-            if (type == 1)
+            uint32_t isize = Setting_DataSize(&arSetting);
+            uint32_t dwtype = Setting_DataType(pkey);
+            if (dwtype == 1)
             {
                 char ptempKey[64];
-                strcpy_s(ptempKey, sizeof(ptempKey), name);
+                strcpy_s(ptempKey, sizeof(ptempKey), pkey);
                 ptempKey[0] = 's';
-                name = ptempKey;
+                pkey = ptempKey;
             }
-            succeeded = RegSetValueExA(keyObj->key, name, 0, type, (const BYTE*)&arSetting.uValue, dataSize) == ERROR_SUCCESS;
+            bres = RegSetValueExA(keyObj->key, pkey, 0, dwtype, (const BYTE*)&arSetting.uValue, isize) == ERROR_SUCCESS;
         }
 
-        if (needsOpen)
+        if (bopen)
             keyObj->close();
     }
 
-    return succeeded;
+    return bres;
 }
 }   // namespace ns_RegSettingCollection_WriteSetting
 

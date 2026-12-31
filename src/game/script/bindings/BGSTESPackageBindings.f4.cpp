@@ -475,12 +475,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest(LocalVari
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
 	unsigned int auiStackID, LocalVariable& arRetValue)
 {
-	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(&arSelf, apVM));
+	Self* self = static_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		LocalVariable kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -538,12 +538,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0(LocalVariable& a
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
 	unsigned int auiStackID, LocalVariable& arRetValue)
 {
-	Self* pSelf = reinterpret_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(reinterpret_cast<const void*>(&arSelf), reinterpret_cast<void*>(apVM)));
+	Self* self = reinterpret_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(reinterpret_cast<const void*>(&arSelf), reinterpret_cast<void*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		LocalVariable kResult;
-		BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

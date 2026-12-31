@@ -23,12 +23,12 @@ extern "C" void* NiStaticDataManager_ms_apfnShutdownFunctions[];
 
 extern "C" void NiStaticDataManager_Shutdown()
 {
-    uint32_t i = 0;
+    uint32_t ui = 0;
     if (NiStaticDataManager_ms_uiNumLibraries > 0) {
         do {
-            reinterpret_cast<void(*)()>(NiStaticDataManager_ms_apfnShutdownFunctions[i])();
-            ++i;
-        } while (i < NiStaticDataManager_ms_uiNumLibraries);
+            reinterpret_cast<void(*)()>(NiStaticDataManager_ms_apfnShutdownFunctions[ui])();
+            ++ui;
+        } while (ui < NiStaticDataManager_ms_uiNumLibraries);
     }
     void* fn = NiStaticDataManager_ms_pfnRootShutdownFunction;
     if (fn != nullptr) {
@@ -99,9 +99,9 @@ extern bool NiStaticDataManager_ms_bInitialized;
 // src: PC_PDB_2019 0x141b3fc30
 void NiStaticDataManager::RemoveLibrary(InitFunction pfnInit, ShutdownFunction pfnShutdown)
 {
-    unsigned int i;
-    for (i = 0; i < NiStaticDataManager_ms_uiNumLibraries; i++) {
-        if (NiStaticDataManager_ms_apfnInitFunctions[i] == pfnInit && NiStaticDataManager_ms_apfnShutdownFunctions[i] == pfnShutdown) {
+    unsigned int uiRemove;
+    for (uiRemove = 0; uiRemove < NiStaticDataManager_ms_uiNumLibraries; uiRemove++) {
+        if (NiStaticDataManager_ms_apfnInitFunctions[uiRemove] == pfnInit && NiStaticDataManager_ms_apfnShutdownFunctions[uiRemove] == pfnShutdown) {
             break;
         }
     }
@@ -110,9 +110,9 @@ void NiStaticDataManager::RemoveLibrary(InitFunction pfnInit, ShutdownFunction p
         pfnShutdown();
     }
 
-    for (; i < NiStaticDataManager_ms_uiNumLibraries - 1; i++) {
-        NiStaticDataManager_ms_apfnInitFunctions[i] = NiStaticDataManager_ms_apfnInitFunctions[i + 1];
-        NiStaticDataManager_ms_apfnShutdownFunctions[i] = NiStaticDataManager_ms_apfnShutdownFunctions[i + 1];
+    for (; uiRemove < NiStaticDataManager_ms_uiNumLibraries - 1; uiRemove++) {
+        NiStaticDataManager_ms_apfnInitFunctions[uiRemove] = NiStaticDataManager_ms_apfnInitFunctions[uiRemove + 1];
+        NiStaticDataManager_ms_apfnShutdownFunctions[uiRemove] = NiStaticDataManager_ms_apfnShutdownFunctions[uiRemove + 1];
     }
     NiStaticDataManager_ms_uiNumLibraries--;
 }

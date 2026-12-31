@@ -83,17 +83,17 @@ NiTimeController* NiStream_GetObjectFromLinkID(Stream_141b97500* stream) throw()
 void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* kStream)
 {
     NiObject_LinkObject(self, kStream);
-    uint32_t count = NiStream_GetNumberOfLinkIDs(kStream);
-    if (count)
+    uint32_t uiSize = NiStream_GetNumberOfLinkIDs(kStream);
+    if (uiSize)
     {
         if (!self->extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
-            self->extra = memory ? NiExtraDataContainer_ctor(memory, count) : 0;
+            self->extra = memory ? NiExtraDataContainer_ctor(memory, uiSize) : 0;
         }
-        NiExtraDataContainer_LinkObject(self->extra, kStream, count);
+        NiExtraDataContainer_LinkObject(self->extra, kStream, uiSize);
     }
     NiTimeController* newObj = NiStream_GetObjectFromLinkID(kStream);
     NiTimeController* old = self->held;
@@ -317,10 +317,10 @@ void NiObjectNET::NiObjectNET_SaveBinary(NiStream& kStream)
         uint32_t count = 0;
         writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
     }
-    NiTimeController* controller = controllers;
-    while (controller && !controller->IsStreamable())
-        controller = controller->next;
-    kStream.SaveLinkID(controller);
+    NiTimeController* pkController = controllers;
+    while (pkController && !pkController->IsStreamable())
+        pkController = pkController->next;
+    kStream.SaveLinkID(pkController);
 }
 }   // namespace ns_NiObjectNET_SaveBinary
 
@@ -342,31 +342,31 @@ extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* other)
     if (self->unk10 != other->unk10) {
         return false;
     }
-    void* rbx = self->unk18;
-    void* rdi = other->unk18;
+    void* pkControl0 = self->unk18;
+    void* pkControl1 = other->unk18;
     int ebp;
-    if (rbx != nullptr) {
-        ebp = NiTimeController_ItemsInList(rbx);
+    if (pkControl0 != nullptr) {
+        ebp = NiTimeController_ItemsInList(pkControl0);
     } else {
         ebp = 0;
     }
     int esi;
-    if (rdi != nullptr) {
-        esi = NiTimeController_ItemsInList(rdi);
+    if (pkControl1 != nullptr) {
+        esi = NiTimeController_ItemsInList(pkControl1);
     } else {
         esi = 0;
     }
     if (ebp != esi) {
         return false;
     }
-    while (rbx != nullptr && rdi != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rbx);
-        bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[0x1f])(rbx, rdi);
+    while (pkControl0 != nullptr && pkControl1 != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(pkControl0);
+        bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[0x1f])(pkControl0, pkControl1);
         if (!r) {
             return false;
         }
-        rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x40);
-        rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 0x40);
+        pkControl0 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkControl0) + 0x40);
+        pkControl1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkControl1) + 0x40);
     }
     return true;
 }
@@ -540,17 +540,17 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 
     if (BSFixedString_QLength(NiExtraData_GetName(pkExtra)) == 0)
     {
-        const char* pcName = pkExtra->GetRTTI()->m_pcName;
-        if (pcName != nullptr && strlen(pcName) != 0)
+        const char* pcRTTI = pkExtra->GetRTTI()->m_pcName;
+        if (pcRTTI != nullptr && strlen(pcRTTI) != 0)
         {
             unsigned __int16 usExtraDataSize = NiObjectNET_GetExtraDataSize(this);
             BSStaticStringT<256> tstring;
             char pcSuffix[6];
             BSsprintf_char_uint64(pcSuffix, sizeof(pcSuffix), str_ED_03u, usExtraDataSize);
 
-            const char* pcFound = strstr(pcName, str_ExtraData);
-            unsigned int uiLength = (pcFound > pcName) ? (unsigned int)(pcFound - pcName) : 0;
-            BSStringT_char_256_FixedLengthMemoryManagementPol_Set(&tstring, pcName, uiLength);
+            const char* pcFound = strstr(pcRTTI, str_ExtraData);
+            unsigned int uiLength = (pcFound > pcRTTI) ? (unsigned int)(pcFound - pcRTTI) : 0;
+            BSStringT_char_256_FixedLengthMemoryManagementPol_Set(&tstring, pcRTTI, uiLength);
             BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(&tstring, pcSuffix);
 
             const char* pcText = (tstring.pString != nullptr) ? tstring.pString : (const char*)str_empty;

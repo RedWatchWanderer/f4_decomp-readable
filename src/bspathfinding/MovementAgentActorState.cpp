@@ -295,9 +295,9 @@ void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStre
     uint32_t value;
     source.unknown020(&value);
     object->ePriority = value;
-    uint8_t flag = 1;
-    source.unknown050(&flag);
-    object->eState = flag ? 1 : 2;
+    uint8_t bactive = 1;
+    source.unknown050(&bactive);
+    object->eState = bactive ? 1 : 2;
 }
 }   // namespace ns_MovementAgentActorState_Init
 

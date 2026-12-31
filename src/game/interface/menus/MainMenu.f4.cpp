@@ -367,16 +367,16 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         uint16_t fadeTime = uMainMenuMusicFadeTimeMS_uValue_str;
         nsMainMenu_hMainMenuMusicHandle.FadeOutAndRelease(fadeTime);
         if (eMainMenuExitCondition == 1) {
-            BGSSoundCategory_BGSAudio_QMasterSoundCategory* master = BGSAudio_QMasterSoundCategory();
-            if (master) {
-                BSSoundCategoryHandle catHndl(master->AsCategory());
+            BGSSoundCategory_BGSAudio_QMasterSoundCategory* pcat = BGSAudio_QMasterSoundCategory();
+            if (pcat) {
+                BSSoundCategoryHandle catHndl(pcat->AsCategory());
                 catHndl.Pause(false, fadeTime + 1000);
             }
         }
         if (arMessage.QData() && arMessage.QData()->fsData == InterfaceStrings::QClosingAllMenus())
             BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->Hide();
-        InputState* input = tes_2;
-        bool inputBusy = input && (input->unkC5 || input->unkC6);
+        InputState* tes = tes_2;
+        bool inputBusy = tes && (tes->unkC5 || tes->unkC6);
         bool exiting = appMain->bQuitGame || Main::CheckForExit() || appMain->bResetGame;
         if (eMainMenuExitCondition == 0 && !inputBusy && !exiting) {
             Main::DoBeforeNewOrLoad();

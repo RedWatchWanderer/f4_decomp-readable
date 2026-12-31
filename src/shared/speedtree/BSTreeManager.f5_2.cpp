@@ -171,9 +171,9 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
     }
   }
   if (!tree->pBaseData) {
-    unsigned count = apTreeNode->kBranchBones.size;
-    BaseTreeData *base = new BaseTreeData(count);
-    for (unsigned i = 0; i < count; ++i) {
+    unsigned uibranchBones = apTreeNode->kBranchBones.size;
+    BaseTreeData *base = new BaseTreeData(uibranchBones);
+    for (unsigned i = 0; i < uibranchBones; ++i) {
       BoneData &bone = At(base->kBranchBoneData, i);
 
       NiAVObject *node = At(branches, i);

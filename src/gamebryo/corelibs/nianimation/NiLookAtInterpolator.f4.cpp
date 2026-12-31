@@ -81,9 +81,9 @@ private:
 NiObject* NiLookAtInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiLookAtInterpolator* clone = new NiLookAtInterpolator;
-    CopyMembers(clone, kCloning);
-    return clone;
+    NiLookAtInterpolator* pkObject = new NiLookAtInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiLookAtInterpolator_CreateClone
 

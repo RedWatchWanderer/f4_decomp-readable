@@ -1508,24 +1508,24 @@ void NiStream::SaveRTTI()
     }
 
     unsigned short usRTTICount = (unsigned short)kRTTIMap.GetCount();
-    const char** ppcRTTIs = (const char**)NiMalloc(sizeof(const char*) * usRTTICount);
+    const char** ppcRTTI = (const char**)NiMalloc(sizeof(const char*) * usRTTICount);
     NiTStringPointerMap<unsigned short>::NiTMapItem* pos = kRTTIMap.GetFirstPos();
     while (pos)
     {
         kRTTIMap.GetNext(pos, pcKey, usVal);
-        ppcRTTIs[usVal] = pcKey;
+        ppcRTTI[usVal] = pcKey;
     }
 
     NiStreamSaveBinary(*m_pkOstr, usRTTICount);
     for (unsigned int j = 0; j < usRTTICount; j++)
     {
-        const char* pcName = ppcRTTIs[j];
+        const char* pcName = ppcRTTI[j];
         unsigned int uiLen = pcName ? (unsigned int)strlen(pcName) : 0;
         NiStreamSaveBinary(*m_pkOstr, uiLen);
         if (uiLen)
             NiStreamSaveBinary(*m_pkOstr, pcName, uiLen);
     }
-    NiFree(ppcRTTIs);
+    NiFree(ppcRTTI);
 
     for (i = 0; i < m_uiObjectsSize; i++)
     {

@@ -164,17 +164,17 @@ struct BSCreationClubManager {
 };
 
 uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
         AsyncOp asyncProxy = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apContentId, CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCreation));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::GetDetailedContent");
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::GetDetailedContent");
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 }
@@ -455,7 +455,7 @@ private:
 };
 
 uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreation, PurchaseCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) &&
       arCreation.uiPrice > 0) {
     const char* products = BSPlatform_GetProductName();
@@ -463,13 +463,13 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
         pAccountManager->GetAccount(), arCreation.uiPrice, bnet::ArrayView<const char*>(&products, 1),
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnPurchaseCreation));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<PurchaseCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::VCCS::Wallet::Purchase");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<PurchaseCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::VCCS::Wallet::Purchase");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -675,19 +675,19 @@ private:
 };
 
 uint64_t BSCreationClubManager::GetWalletBalanceAsync(BalanceCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true)) {
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_VCCS_Wallet_GetBalance_char(
         pAccountManager->GetAccount(), BSPlatform_GetVirtualCurrencyId(),
         bnet::CallbackBind<bnet::Callback<BalancePtr, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnGetWalletBalance));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<BalanceCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::VCCS::Wallet::GetBalance");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<BalanceCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::VCCS::Wallet::GetBalance");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -967,20 +967,20 @@ private:
 };
 
 uint64_t BSCreationClubManager::RefreshBNetEntitlementsAsync(RefreshCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true)) {
     const char* products = BSPlatform_GetProductName();
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Ugc_RefreshEntitlement(
         pAccountManager->GetAccount(), bnet::ArrayView<const char*>(&products, 1),
         bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnRefreshBNetEntitlements));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<RefreshCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::Ugc::RefreshEntitlement");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<RefreshCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::RefreshEntitlement");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -1522,17 +1522,17 @@ struct BSCreationClubManager {
 };
 
 uint64_t BSCreationClubManager::GetFeaturedCreationsListAsync(Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         AsyncOp asyncProxy = bnet_Ugc_ListFeaturedCreationClub_User(pAccountMgr->GetSession(), CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListFeaturedCreationClub");
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::ListFeaturedCreationClub");
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 }
@@ -1734,10 +1734,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetCategoriesList(
         }
         else
         {
-            uint64_t uiRequest = BSPlatform_BSCreationClubManager_GetCategoriesListAsync(this, CategoriesCapture(eresult, arCategoriesOut));
-            if (uiRequest != static_cast<uint64_t>(-1))
+            uint64_t uirequestId = BSPlatform_BSCreationClubManager_GetCategoriesListAsync(this, CategoriesCapture(eresult, arCategoriesOut));
+            if (uirequestId != static_cast<uint64_t>(-1))
             {
-                pParent->FlushRequest(uiRequest);
+                pParent->FlushRequest(uirequestId);
                 eReturn = eresult;
             }
             else
@@ -1890,17 +1890,17 @@ struct BSModsManager {
 };
 
 uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
         AsyncOp asyncProxy = bnet_Ugc_ListCreationClubCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCategoriesList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListCreationClubCategories");
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::ListCreationClubCategories");
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 }
@@ -2233,19 +2233,19 @@ private:
 
 uint64_t BSCreationClubManager::GetVccsCatalogItemEntitlementListAsync(const char* apCatalogItemId,
                                                                        ListCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && apCatalogItemId && *apCatalogItemId) {
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_VCCS_Catalog_GetItem_char_IncludeFulfillmentsT(
         apCatalogItemId, pExternalCatalogIdC, bnet_VCCS_Catalog_IncludeFulfillments,
         bnet::CallbackBind<bnet::Callback<ItemPtr, bnet::HttpResponseInfo>, BSCreationClubManager>(
             this, &BSCreationClubManager::OnGetVccsCatalogItemEntitlementList));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<ListCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::VCCS::Catalog::GetItem");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<ListCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::VCCS::Catalog::GetItem");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -2359,11 +2359,11 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
     if (!pParent || !pParent->bReady || !apCatalogItemId || !*apCatalogItemId)
         return BSPlatform::BNET_RESULT_INVALID_PARAMETER;
     UIntArray entitlementIdList;
-    BSPlatform::BNetResult eResult = GetVccsCatalogItemEntitlementList(apCatalogItemId, &entitlementIdList);
-    if (eResult == BSPlatform::BNET_RESULT_SUCCESS && entitlementIdList.size > 0) {
+    BSPlatform::BNetResult eresult = GetVccsCatalogItemEntitlementList(apCatalogItemId, &entitlementIdList);
+    if (eresult == BSPlatform::BNET_RESULT_SUCCESS && entitlementIdList.size > 0) {
         CreationArray creations;
-        eResult = GetCreationsListFromVccsEntitlements(&entitlementIdList, &creations);
-        if (eResult == BSPlatform::BNET_RESULT_SUCCESS) {
+        eresult = GetCreationsListFromVccsEntitlements(&entitlementIdList, &creations);
+        if (eresult == BSPlatform::BNET_RESULT_SUCCESS) {
             CreationIter it;
             BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu(&creations, &it);
             CreationIter kEnd;
@@ -2377,7 +2377,7 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
             }
         }
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations
 
@@ -2684,19 +2684,19 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x1425c8120
 uint64_t BSCreationClubManager::DeleteCreationAsync(const char* apContentId, DeleteCreationCompletion aCallback) {
     const uint64_t invalidRequest = uint64_t(-1);
-    uint64_t requestId = invalidRequest;
+    uint64_t uirequestId = invalidRequest;
     if (pParent && pParent->initialized && pAccountManager && pAccountManager->IsLoggedIn(true) &&
         apContentId && *apContentId) {
         DeleteCreationOperation asyncProxy = bnet_Ugc_Delete(
             pAccountManager->GetSession(), apContentId, DeleteCreationCallbackBind(this, &BSCreationClubManager::OnDeleteCreation));
-        requestId = asyncProxy.requestId;
-        if (requestId != invalidRequest) {
+        uirequestId = asyncProxy.requestId;
+        if (uirequestId != invalidRequest) {
             DeleteCreationRequest* request = new DeleteCreationRequest(asyncProxy, std::move(aCallback));
-            pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, str_bnet_Ugc_Delete);
+            pParent->AddRequest(uirequestId, request);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, str_bnet_Ugc_Delete);
         }
     }
-    return requestId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2885,10 +2885,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetAuthoredCreationsLi
         return kNotLoggedIn;
     }
 
-    uint64_t uiRequest = BSPlatform_BSCreationClubManager_GetAuthoredCreationsListAsync(this, CreationsCapture(eresult, arCreationsOut));
-    if (uiRequest != static_cast<uint64_t>(-1))
+    uint64_t uirequestId = BSPlatform_BSCreationClubManager_GetAuthoredCreationsListAsync(this, CreationsCapture(eresult, arCreationsOut));
+    if (uirequestId != static_cast<uint64_t>(-1))
     {
-        pParent->FlushRequest(uiRequest);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return kError;

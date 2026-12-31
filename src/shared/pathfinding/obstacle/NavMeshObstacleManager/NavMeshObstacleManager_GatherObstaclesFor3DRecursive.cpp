@@ -143,15 +143,15 @@ void NavMeshObstacleManager::GatherObstaclesFor3DRecursive(NiAVObject* ap3D, boo
     if (!ap3D)
         return;
 
-    bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::GetbhkNPCollisionObject(ap3D);
-    if (pCollisionObject)
+    bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(ap3D);
+    if (pcol)
     {
-        const BGSCollisionLayer* pLayer =
-            BGSCollisionLayer::GetCollisionLayerFromIndex(pCollisionObject->GetCollisionFilterInfo().GetLayer());
-        if ((pLayer && pLayer->QNavmeshObstacle()) || abForceObstacleCreation)
+        const BGSCollisionLayer* pcolLayer =
+            BGSCollisionLayer::GetCollisionLayerFromIndex(pcol->GetCollisionFilterInfo().GetLayer());
+        if ((pcolLayer && pcolLayer->QNavmeshObstacle()) || abForceObstacleCreation)
         {
             NiPointer<BSNavmeshObstacleData> spObstacle = new BSNavmeshObstacleData;
-            spObstacle->spCollisionObject = pCollisionObject;
+            spObstacle->spCollisionObject = pcol;
             arOUTspObstaclesA.Add(spObstacle);
         }
     }

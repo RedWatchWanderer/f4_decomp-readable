@@ -302,14 +302,14 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
     if (!pFilter->pAcquirer)
         return true;
 
-    TESBoundObject* pBase = apRef->pObjectReference;
-    ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(pBase->cFormType);
+    TESBoundObject* prefbound = apRef->pObjectReference;
+    ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(prefbound->cFormType);
     bool bMatches = false;
     bool bIsActor = (apRef->cFormType == 0x41 ? apRef : 0) != 0;
     if (!pFilter->pSearch)
         return true;
     {
-        if (pFilter->eObjectType && TESPackage::FormMatchesPackageObjectType(pBase, pFilter->eObjectType))
+        if (pFilter->eObjectType && TESPackage::FormMatchesPackageObjectType(prefbound, pFilter->eObjectType))
         {
             Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
             if (pFilter->pFaction && pActor)
@@ -319,7 +319,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         }
         else if (pFilter->pTargetForm)
         {
-            if (pFilter->pTargetForm == pBase)
+            if (pFilter->pTargetForm == prefbound)
                 bMatches = true;
             else if (bIsActor && reinterpret_cast<TESForm*>(apRef->spExtraList->GetLevCreaOriginalBase()) == pFilter->pTargetForm)
                 bMatches = true;
@@ -331,11 +331,11 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
     switch (eFormType)
     {
     case 0x1e:
-        if (static_cast<TESObjectBOOK*>(pBase)->cBookFlags & 2)
+        if (static_cast<TESObjectBOOK*>(prefbound)->cBookFlags & 2)
             bMatches = false;
         break;
     case 0x22:
-        if (!static_cast<TESObjectLIGH*>(pBase)->CanBeCarried())
+        if (!static_cast<TESObjectLIGH*>(prefbound)->CanBeCarried())
             bMatches = false;
         break;
     }

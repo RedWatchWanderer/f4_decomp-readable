@@ -78,9 +78,9 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Ac
 {
     SYNC_STATUS eStatus = SYNC_FAILED;
     if (arspActor && arspMount) {
-        NiAVObject* mountModel = modelVirtuals(arspMount).Get3D(arspMount);
+        NiAVObject* pmount3d = modelVirtuals(arspMount).Get3D(arspMount);
         NiAVObject* actorModel = modelVirtuals(arspActor).Get3DForView(arspActor, false);
-        if (mountModel && actorModel) {
+        if (pmount3d && actorModel) {
             CFilter filter;
             unsigned int group = Actor_GetCollisionFilter(arspMount, &filter)->GetSystemGroup();
             if (group && IsHavokLoaded(*arspActor))
@@ -91,10 +91,10 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Ac
                 if (seat)
                     pSeatKeyword = seat;
             }
-            NiAVObject* node = GetAttachNode(mountModel, pSeatKeyword);
-            if (!node)
-                node = mountModel;
-            if (TESObjectREFRSync::Add(arspActor, arspMount, node, NiTransform_IDENTITY, false)) {
+            NiAVObject* pmountSyncObject = GetAttachNode(pmount3d, pSeatKeyword);
+            if (!pmountSyncObject)
+                pmountSyncObject = pmount3d;
+            if (TESObjectREFRSync::Add(arspActor, arspMount, pmountSyncObject, NiTransform_IDENTITY, false)) {
                 bSynced = true;
                 eStatus = SYNC_DONE;
             }

@@ -34,9 +34,9 @@ BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& arCloneDat
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0x10, true);
-    BSLeafAnimNode* clone = memory ? static_cast<BSLeafAnimNode*>(BSLeafAnimNode_ctor(memory)) : 0;
-    BSFadeNode_CopyMembers(object, clone, arCloneData);
-    return clone;
+    BSLeafAnimNode* pNode = memory ? static_cast<BSLeafAnimNode*>(BSLeafAnimNode_ctor(memory)) : 0;
+    BSFadeNode_CopyMembers(object, pNode, arCloneData);
+    return pNode;
 }
 }   // namespace ns_BSLeafAnimNode_CreateClone
 

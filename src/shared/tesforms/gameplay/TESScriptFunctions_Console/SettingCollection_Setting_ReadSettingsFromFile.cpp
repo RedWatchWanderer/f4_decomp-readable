@@ -23,12 +23,12 @@ bool SettingCollection<Setting>::ReadSettingsFromFile(const char* apFileName)
         pSettingFile[0] = '\0';
     }
 
-    bool opened = Open(false);
-    if (opened)
+    bool bres = Open(false);
+    if (bres)
     {
         ReadSettings();
         Close();
     }
 
-    return opened;
+    return bres;
 }

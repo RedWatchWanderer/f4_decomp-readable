@@ -977,8 +977,8 @@ extern "C" void SwapNavmesh(Cls* self, void* arg)
     uint32_t ebp = *reinterpret_cast<uint32_t*>(navmeshInfo);
     void* rax = BSNavmesh_QParentCell(&self->unk28);
     void* rcx = *reinterpret_cast<void**>(rax);
-    void* r = PathingCell_GetCell(rcx);
-    if (r != nullptr) {
+    void* pparentCell = PathingCell_GetCell(rcx);
+    if (pparentCell != nullptr) {
         void* slot1 = arg;
         if (arg != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(arg)->refCount);
@@ -987,7 +987,7 @@ extern "C" void SwapNavmesh(Cls* self, void* arg)
         if (self != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(self)->refCount);
         }
-        TESObjectCELL_ReplaceNavmesh(r, &slot0, &slot1);
+        TESObjectCELL_ReplaceNavmesh(pparentCell, &slot0, &slot1);
         void* p0 = slot0;
         if (p0 != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(p0)->refCount) == 0) {
@@ -2537,9 +2537,9 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -2712,11 +2712,11 @@ uint32_t PrecutActivationRecordArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PrecutActivationRecord));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<PrecutActivationRecord*>(data)[index]) PrecutActivationRecord;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PrecutActivationRecord));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<PrecutActivationRecord*>(data)[iindex]) PrecutActivationRecord;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_DynamicNavmesh_PrecutActivationRecord_BSTArrayHeapAllocator_Add
 
@@ -2767,9 +2767,9 @@ unsigned int BSTArray_Add_ConnectExternalPortals(Object* apThis, ValidPortalLink
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x38);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x38);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -4220,29 +4220,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSDynamicNavmesh_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -4361,23 +4361,23 @@ extern "C" void BSTArray_ConstructDefaultItems_DynamicNavmesh(bst_ss::Arr* self,
 extern "C" void BSTArray_DestructItems_OperationRecord(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 
 extern "C" bool BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_SetSize(bst_ss::Arr* self, uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (self->alloc.data) {
             BSTArray_DestructItems_OperationRecord(self, 0, self->base.size);
             self->base.size = 0;
         }
     } else if (aiNewSize == self->base.size) {
-        ok = true;
+        bres = true;
     } else {
         uint32_t oldSize = self->base.size;
         if (aiNewSize > self->alloc.capacity) {
             if (self->alloc.capacity == 0) {
-                ok = BSTArrayHeapAllocator_Allocate(&self->alloc, aiNewSize, 0xc0);
+                bres = BSTArrayHeapAllocator_Allocate(&self->alloc, aiNewSize, 0xc0);
             } else {
-                ok = BSTArrayHeapAllocator_Reallocate(&self->alloc, aiNewSize, oldSize, 0, 0, 0xc0);
+                bres = BSTArrayHeapAllocator_Reallocate(&self->alloc, aiNewSize, oldSize, 0, 0, 0xc0);
             }
-            if (ok) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_DynamicNavmesh(self, self->base.size, aiNewSize - self->base.size);
             }
         } else if (aiNewSize < oldSize) {
@@ -4386,10 +4386,10 @@ extern "C" bool BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Se
             BSTArray_ConstructDefaultItems_DynamicNavmesh(self, oldSize, aiNewSize - oldSize);
         }
     }
-    if (ok) {
+    if (bres) {
         self->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_SetSize
 
@@ -4426,7 +4426,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -4437,14 +4437,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4452,10 +4452,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<BSNavmeshObstacleData> , BSTArrayHeapAllocator>::SetSize(uint32_t);

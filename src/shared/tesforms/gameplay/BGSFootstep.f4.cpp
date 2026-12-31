@@ -24,7 +24,7 @@ case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x444e424f:ReadBounds(apFile);break;
 case 0x41544144:if(TESFile_GetChunkData_uint(apFile,&uitempInt,4))pImpactSet=(void*)(size_t)uitempInt;break;
 case 0x4e525450:ReadPattern(apFile);break;
-case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*objectTemplate=GetObjectTemplate();if(objectTemplate)BGSMod_Template_Items_Load(objectTemplate,apFile);break;}
+case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*ptemplate=GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
 case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
 case 0x4d414e41:{MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*buf=(char*)buffer.data;if(TESFile_GetChunkData_char(apFile,buf))TagString=BSFixedString(buf);break;}
 }if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}}return true;}

@@ -114,13 +114,13 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
     if (apFurniture->IsFurniture() &&
         apFurniture->pObjectReference->IsWorkbench(apFurniture)) {
       BSPointerHandle<Actor> hactor = apFurniture->GetMarkerUser(0, true);
-      bool occupied = hactor.value != BSUntypedPointerHandle_21_5_hNull &&
+      bool inUse = hactor.value != BSUntypedPointerHandle_21_5_hNull &&
                       hactor.value != pPlayer_2->GetHandle().value;
       int type = apFurniture->pObjectReference->benchType;
       switch (type) {
       case 2:
       case 7:
-        if (!occupied) {
+        if (!inUse) {
           if ((apFurniture->pObjectReference->benchType == 7 &&
                ReferenceHasArmor(pPlayer_2, false, apFurniture)) ||
               (apFurniture->pObjectReference->benchType == 2 &&
@@ -136,7 +136,7 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
         }
         break;
       case 5:
-        if (!occupied) {
+        if (!inUse) {
           WorkbenchMenuBase::InitParams *params =
               new WorkbenchMenuBase::InitParams;
           params->hWorkbench = apFurniture->GetHandle();
@@ -144,7 +144,7 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
         }
         break;
       case 8:
-        if (!occupied) {
+        if (!inUse) {
           if (ReferenceHasArmor(pPlayer_2, true, apFurniture) ||
               ReferenceHasArmor(apFurniture, true, apFurniture)) {
             WorkbenchMenuBase::InitParams *params =
@@ -157,7 +157,7 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
         }
         break;
       case 9:
-        if (!occupied) {
+        if (!inUse) {
           void *storage = operator_new(sizeof(RobotSelectionCallback));
           RobotSelectionCallback *callback =
               storage ? static_cast<RobotSelectionCallback *>(

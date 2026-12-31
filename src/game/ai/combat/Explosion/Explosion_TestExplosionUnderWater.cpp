@@ -223,8 +223,8 @@ bool Explosion::TestExplosionUnderWater() {
             }
             for (int i = 0; !underWater && i < collector.getNumHits(); ++i) {
                 const hknpCollisionResult& hit = collector.getHits()[i];
-                NiAVObject* object = bhkUtilFunctions::GetAVObjectFromBodyID(*world->spWorldNP, hit.getHitBodyId());
-                NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(object));
+                NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*world->spWorldNP, hit.getHitBodyId());
+                NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(pav));
                 if (ref) {
                     if (ref->IsWater() &&
                         !(data.Location.z + heightFraction * fOuterRadius >= ref->data.Location.z))

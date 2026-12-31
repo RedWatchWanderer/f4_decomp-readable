@@ -103,14 +103,14 @@ public:
 NiObject* NiPSysPlanarCollider::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x3e), false, 0, 0);
-    NiPSysPlanarCollider* pkClone =
+    NiPSysPlanarCollider* pkObject =
         new NiPSysPlanarCollider(1.0f, false, false, 0, 0, 1.0f, 1.0f, NiPoint3_UNIT_X, NiPoint3_UNIT_Y);
-    CopyMembers(pkClone, kCloning);
-    pkClone->m_fWidth = m_fWidth;
-    pkClone->m_fHeight = m_fHeight;
-    pkClone->m_kXAxis = m_kXAxis;
-    pkClone->m_kYAxis = m_kYAxis;
-    return pkClone;
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_fWidth = m_fWidth;
+    pkObject->m_fHeight = m_fHeight;
+    pkObject->m_kXAxis = m_kXAxis;
+    pkObject->m_kYAxis = m_kYAxis;
+    return pkObject;
 }
 }   // namespace ns_NiPSysPlanarCollider_CreateClone
 

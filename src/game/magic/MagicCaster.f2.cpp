@@ -194,18 +194,18 @@ void MagicCaster::Update(float afDelta) {
         }
         break;
     case STATE_CONCENTRATING: {
-        MagicItem* pSpell = pCurrentSpell;
-        if (pSpell) {
+        MagicItem* pcurrentSpell = pCurrentSpell;
+        if (pcurrentSpell) {
             fCastingTimer += afDelta;
-            if (pSpell->GetCastingType() == MagicSystem::CONCENTRATION) {
-                if (pSpell->GetDelivery() == MagicSystem::AIMED) {
+            if (pcurrentSpell->GetCastingType() == MagicSystem::CONCENTRATION) {
+                if (pcurrentSpell->GetDelivery() == MagicSystem::AIMED) {
                     fProjectileTimer -= afDelta;
                     if (fProjectileTimer <= 0.0f) {
                         fProjectileTimer = BGSProjectile::GetRelaunchInterval(FireProjectileFromSource());
-                        SendCastingDetectionEvent(pSpell);
+                        SendCastingDetectionEvent(pcurrentSpell);
                     }
                 }
-                float fMaxTime = pSpell->GetMaxConcentrationTime();
+                float fMaxTime = pcurrentSpell->GetMaxConcentrationTime();
                 if (fMaxTime > 0.0f && fMaxTime < fCastingTimer) {
                     InterruptCast(false);
                 } else if (fCastingTimer >= fNextTargetUpdate) {

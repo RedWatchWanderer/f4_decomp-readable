@@ -83,10 +83,10 @@ unsigned int BSTSmallIndexScatterTableUtil::ResizeTable(unsigned int*& arpTableA
 {
     unsigned int uiSize = auiNewSize > 2 ? NextPowerOfTwo(auiNewSize) : 2;
     if (auiOldSize < uiSize) {
-        unsigned int* pOldTable = arpTableA;
+        unsigned int* pold = arpTableA;
         arpTableA = NewTable(uiSize);
-        if (pOldTable != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
-            MemoryManager::Free(pOldTable);
+        if (pold != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
+            MemoryManager::Free(pold);
     } else if (arpTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         arpTableA = NewTable(uiSize);
     } else {

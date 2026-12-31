@@ -139,8 +139,8 @@ public:
 // src: PC_PDB_2019 0x141dcebb0
 bool BSPistonController::AttachPiston(const BSConnectPoint::Parent& arTargetCP, const BSConnectPoint::ConnectData& arData)
 {
-    NiNode* pParent = arTargetCP.FindParent(arData.pParent, arData.pSuffix, 0);
-    if (pParent)
+    NiNode* ptargetAV = arTargetCP.FindParent(arData.pParent, arData.pSuffix, 0);
+    if (ptargetAV)
     {
         NiNode* pChild = arData.pChild->IsNode();
         if (pChild)
@@ -149,10 +149,10 @@ bool BSPistonController::AttachPiston(const BSConnectPoint::Parent& arTargetCP, 
             pChild->m_kChildren.UpdateSize();
             if (pChild->m_kChildren.m_usESize)
             {
-                NiAVObject* pTarget = pChild->m_kChildren.m_pBase[0].m_pObject;
-                if (pTarget)
+                NiAVObject* plowerMount = pChild->m_kChildren.m_pBase[0].m_pObject;
+                if (plowerMount)
                 {
-                    new BSPistonController(pTarget, pParent, arTargetCP);
+                    new BSPistonController(plowerMount, ptargetAV, arTargetCP);
                     return true;
                 }
             }

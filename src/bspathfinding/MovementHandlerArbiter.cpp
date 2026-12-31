@@ -445,14 +445,14 @@ public:
 // src: PC_PDB_2019 0x1424e8120
 bool MovementHandlerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
 {
-    bool bAdded = false;
+    bool bret = false;
     if (aspAgent) {
         IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetAgentInterfaceType());
-        bAdded = pHandler != 0;
-        if (bAdded)
+        bret = pHandler != 0;
+        if (bret)
             pAgentsA.Push(pHandler);
     }
-    return bAdded;
+    return bret;
 }
 }   // namespace ns_MovementHandlerArbiter_AddAgent
 
@@ -897,8 +897,8 @@ unsigned Find<IMovementHandlerAgent*, AgentPredicate, BSTArrayHeapAllocator, BSF
     unsigned aiStartIndex, AgentPredicate& arFunctor)
 {
     unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
         IMovementHandlerAgent* const* entries = static_cast<IMovementHandlerAgent* const*>(arArray.data);
         if (arFunctor(entries[i], arValue))
             found = i;
@@ -1064,17 +1064,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_MovementArbiter(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter
 
@@ -1967,17 +1967,17 @@ struct Cls_arg {
 
 extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, Cls_arg* arRetVal)
 {
-    uint32_t count;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &count);
-    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, count);
+    uint32_t isize;
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
+    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, isize);
     uint32_t i = 0;
-    if (count > 0) {
+    if (isize > 0) {
         do {
             void** data = arRetVal->data;
             void** vtbl = self->vtable;
             reinterpret_cast<void(*)(BSPathingStreamRead*, void**)>(vtbl[0])(self, &data[i]);
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return true;
 }
@@ -2090,29 +2090,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -2166,7 +2166,7 @@ void BSFixedString_dtor(FixedString* entry);
 
 bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(StringArray* array, uint32_t aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (!aiNewSize)
     {
         FixedString* entry = array->entries;
@@ -2189,15 +2189,15 @@ bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(StringArray* array, ui
         const uint32_t size = array->size;
         if (aiNewSize == size)
         {
-            success = aiNewSize == size;
+            bres = aiNewSize == size;
         }
         else if (aiNewSize > array->capacity)
         {
             if (!array->capacity)
-                success = BSScrapArrayAllocator_Allocate(array, aiNewSize, sizeof(FixedString));
+                bres = BSScrapArrayAllocator_Allocate(array, aiNewSize, sizeof(FixedString));
             else
-                success = BSScrapArrayAllocator_Reallocate(array, aiNewSize, size, 0, 0, sizeof(FixedString));
-            if (!success)
+                bres = BSScrapArrayAllocator_Reallocate(array, aiNewSize, size, 0, 0, sizeof(FixedString));
+            if (!bres)
                 goto finished;
             BSTArray_BSFixedString_BSScrapArrayAllocator_ConstructDefaultItems(array, array->size, aiNewSize - array->size);
         }
@@ -2212,7 +2212,7 @@ bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(StringArray* array, ui
     }
     array->size = aiNewSize;
 finished:
-    return success;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize
 

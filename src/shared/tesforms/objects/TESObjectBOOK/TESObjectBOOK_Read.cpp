@@ -166,7 +166,7 @@ extern SettingT<GameSettingCollection> sAlreadyKnown;
 // src: PC_PDB_2019 0x140336eb0
 bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
 {
-    bool bResult = false;
+    bool btaught = false;
     BSString strmsg;
     if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr)
     {
@@ -180,15 +180,15 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
                 pPlayer_2->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pSkill, fdelta);
                 SetDoesNotTeach();
                 AddChange(0x20);
-                bResult = true;
+                btaught = true;
             }
             else if (TeachesSpell())
             {
                 SpellItem* pSpell = Data.Teaches.pSpell;
                 if (pSpell)
                 {
-                    bResult = pPlayer_2->AddSpell(pSpell);
-                    if (bResult)
+                    btaught = pPlayer_2->AddSpell(pSpell);
+                    if (btaught)
                     {
                         const char* pAdded = sSpellAdded.uValue.str;
                         FormatBSString(&strmsg, "%s: %s", pAdded, pSpell->GetFullName());
@@ -207,17 +207,17 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
                 {
                     unsigned char ucRank = pPlayer_2->GetPerkRank(pPerk);
                     pPlayer_2->AddPerk(pPerk, 0);
-                    bResult = ucRank != pPlayer_2->GetPerkRank(pPerk);
+                    btaught = ucRank != pPlayer_2->GetPerkRank(pPerk);
                 }
             }
-            BooksRead::Event kEvent(this, bResult && TeachesSkill(), bResult && TeachesPerk());
+            BooksRead::Event kEvent(this, btaught && TeachesSkill(), btaught && TeachesPerk());
             BooksRead_QEventSource()->Notify(kEvent);
             OBJ_BOOK& rData = Data;
             rData.cFlags |= OBJ_BOOK::kRead;
             AddChange(0x40);
             if (strmsg.uiLen)
             {
-                if (bResult && TeachesSpell())
+                if (btaught && TeachesSpell())
                 {
                     SendHUDMessage::ShowHUDMessage(strmsg.pString ? strmsg.pString : "", "UISpellLearned", true, true);
                 }
@@ -228,5 +228,5 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             }
         }
     }
-    return bResult;
+    return btaught;
 }

@@ -400,8 +400,8 @@ public:
 // Forwards to the target reference's slot-140 virtual, or returns null without a target.
 void* ReferenceEffectController::GetAttachRoot()
 {
-    TESObjectREFR* target = GetTargetReference();
-    return target ? target->Slot460() : 0;
+    TESObjectREFR* ptargetRef = GetTargetReference();
+    return ptargetRef ? ptargetRef->Slot460() : 0;
 }
 }   // namespace ns_ReferenceEffectController_GetAttachRoot
 
@@ -510,8 +510,8 @@ public:
 
 bool ReferenceEffectController::GetIsRootActor()
 {
-    TESObjectREFR* reference = GetTargetReference();
-    if (reference && reference->AsActor())
+    TESObjectREFR* ptargetRef = GetTargetReference();
+    if (ptargetRef && ptargetRef->AsActor())
         return true;
     return false;
 }
@@ -2176,9 +2176,9 @@ NiAVObject* WeaponEnchantmentController::GetAttachRoot() const
 
     Actor* target = pTarget;
     const BGSEquipSlot* slot = target->GetMagicEquipSlot((MagicSystem::CastingSource)source);
-    TESObjectWEAP* weapon = target->GetCurrentWeapon(target->GetEquipIndex(slot));
+    TESObjectWEAP* pweapon = target->GetCurrentWeapon(target->GetEquipIndex(slot));
 
-    if (!weapon || weapon != pLastWeapon)
+    if (!pweapon || pweapon != pLastWeapon)
         ((WeaponEnchantmentController*)this)->pAttachRoot = 0;
 
     bool firstPerson = (pTarget == TESObjectREFR_pPlayerRefr) && !((bool (*)(void*))(*(void***)pTarget)[0x470 / 8])(pTarget);

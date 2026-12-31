@@ -179,11 +179,11 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
   BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject && arItem.pObject->formType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(arItem) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
   if (weapon.pObject && static_cast<TESObjectWEAP *>(weapon.pObject)->eWeaponType == 7) {
     ActorValueInfo *pInfo = ActorValue::QInstance().pProjectileSpeedValue;
-    float fSkill = apActor->actorValueOwner.GetActorValue(*pInfo);
-    if (!(fSkill > 0.0f))
-      fSkill = real_3f800000;
+    float fmult = apActor->actorValueOwner.GetActorValue(*pInfo);
+    if (!(fmult > 0.0f))
+      fmult = real_3f800000;
     float fWeaponSpeed = weapon.pInstanceData ? weapon.pInstanceData->fSpeed : static_cast<TESObjectWEAP *>(weapon.pObject)->fSpeed;
-    fSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fSkill);
+    fSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fmult);
   }
   if ((apProjectile->uiFlags & 0x7f0000) == 0x40000 || (apProjectile->uiFlags & 0x7f0000) == 0x80000)
     fSpeed = real_7f7fffff;
@@ -367,7 +367,7 @@ public:
 bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarget,
     const NiPoint3& arAttackerLOSLocation, const NiPoint3& arTargetLOSLocation, int aiCollisionLayer)
 {
-    bool clear = false;  // Q14: holds the outcome across the pick, kept for the bytes (the PDB lists no such local)
+    bool bresult = false;  // Q14: holds the outcome across the pick, kept for the bytes (the PDB lists no such local)
     if (aiCollisionLayer == -1)
         aiCollisionLayer = 41;
     Actor* targetActor = apTarget ? (apTarget->cFormType == 65 ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
@@ -380,15 +380,15 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
     icolFilter.uiFilter = (icolFilter.uiFilter & ~127u) | (aiCollisionLayer & 127);
     pickData.npCastQuery.uiFilterInfo = icolFilter.uiFilter;
     pickData.SetStartEnd(arAttackerLOSLocation, arTargetLOSLocation);
-    NiAVObject* hit = tes_2->Pick(pickData);
-    if (!hit) {
-        clear = true;
+    NiAVObject* pobjHit = tes_2->Pick(pickData);
+    if (!pobjHit) {
+        bresult = true;
     } else {
-        TESObjectREFR* reference = TESObjectREFR::FindReferenceFor3D(hit);
+        TESObjectREFR* reference = TESObjectREFR::FindReferenceFor3D(pobjHit);
         if (apTarget && reference == apTarget)
-            clear = true;
+            bresult = true;
     }
-    return clear;
+    return bresult;
 }
 
 
@@ -1106,9 +1106,9 @@ bool CalculateAnticipatedPathLocation(Actor* apActor, float afTime, NiPoint3& ar
     Actor* pActor = GetControllingActor(apActor);
     if (pActor && pActor->IsMobile() && pActor->QMovementControllerNPC().GetPtr())
     {
-        IMovementQueryPathFollowing* pPathFollowing =
+        IMovementQueryPathFollowing* ppathFollowingQuery =
             pActor->QMovementControllerNPC()->GetInterface<IMovementQueryPathFollowing>();
-        if (pPathFollowing && pPathFollowing->CalculateAnticipatedLocation(afTime, arLocation))
+        if (ppathFollowingQuery && ppathFollowingQuery->CalculateAnticipatedLocation(afTime, arLocation))
         {
             bResult = true;
             if (apActor != pActor)

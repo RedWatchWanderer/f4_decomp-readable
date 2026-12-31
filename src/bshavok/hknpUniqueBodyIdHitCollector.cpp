@@ -166,14 +166,14 @@ public:
 void hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal(hknpWorld*, hknpBodyId aBodyID)
 {
     const int notFound = 0x7fffffff;
-    int found = notFound;
-    for (int i = 0; i < m_hits.getSize() && found == notFound; ++i)
+    int ibodyIdx = notFound;
+    for (int i = 0; i < m_hits.getSize() && ibodyIdx == notFound; ++i)
     {
         if (m_hits[i].m_bodyId == aBodyID.m_value)
-            found = i;
+            ibodyIdx = i;
     }
-    if (found != notFound)
-        m_hits.removeAt(found);
+    if (ibodyIdx != notFound)
+        m_hits.removeAt(ibodyIdx);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal
 

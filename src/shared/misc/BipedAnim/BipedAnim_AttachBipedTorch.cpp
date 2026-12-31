@@ -185,11 +185,11 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
         REFR_LIGHT lightData;
         PlayerCharacter *playerRef = pPlayer_2;
-        BSLight *light = 0;
+        BSLight *pbslight = 0;
         if (ExtraDataList_GetLight(playerRef->GetExtraList(), lightData))
-            light = ShadowSceneNode_GetLight_NiLight(BSShaderManager_St, lightData.spLight);
+            pbslight = ShadowSceneNode_GetLight_NiLight(BSShaderManager_St, lightData.spLight);
         player = pPlayer_2;
-        PlayerCharacter_SetLightPointer(player, light, PlayerCharacter_Is1stPersonBiped(player, spthis));
+        PlayerCharacter_SetLightPointer(player, pbslight, PlayerCharacter_Is1stPersonBiped(player, spthis));
         PlayerCharacter_EnableTorchLight(pPlayer_2);
         TESObjectREFR_SetTorchTimer(pPlayer_2, static_cast<float>(apTorch->data.time));
     } else {

@@ -155,7 +155,7 @@ hkBool BSLimbIKModifierUtility::CastRayImpl(
     float& arHitFractionOut,
     hkVector4f& arNormalWSOut)
 {
-    bool hit = false;
+    bool bcastResult = false;
     bhkWorld* world = apCastInfo->m_world;
     if (world)
     {
@@ -164,13 +164,13 @@ hkBool BSLimbIKModifierUtility::CastRayImpl(
         pickData.SetRay(arFromWS, arToWS);
         pickData.m_unkC8 = 0x000000010002200EULL;
         world->PickObject(pickData);
-        hit = pickData.HasHit();
-        if (hit)
+        bcastResult = pickData.HasHit();
+        if (bcastResult)
         {
             arHitFractionOut = pickData.GetHitFraction();
             arNormalWSOut = pickData.m_result.m_normal;
             arNormalWSOut.normalize<3>();
         }
     }
-    return hit;
+    return bcastResult;
 }

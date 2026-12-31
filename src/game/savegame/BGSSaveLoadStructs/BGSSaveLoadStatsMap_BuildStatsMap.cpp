@@ -647,9 +647,9 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
             }
             if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID)) {
                 ReferenceInitialData refData;
-                INITIAL_DATA_TYPE eType = BGSSaveLoadInitialData::GetInitialDataType(
+                INITIAL_DATA_TYPE einitialDataType = BGSSaveLoadInitialData::GetInitialDataType(
                     iFormID, GetSavedFormType(changes.UnloadedFormBuffer.pBuffer), changes.ChangeFlags);
-                BGSSaveLoadInitialData::LoadInitialDataStruct(changes.UnloadedFormBuffer, eType, &refData);
+                BGSSaveLoadInitialData::LoadInitialDataStruct(changes.UnloadedFormBuffer, einitialDataType, &refData);
                 TESForm* pForm = BGSSaveLoadInitialData::CreateReference(iFormID, &refData, 0);
                 if (pForm)
                     AddUnloadedForm(pForm, changes);

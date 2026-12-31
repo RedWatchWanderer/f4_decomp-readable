@@ -306,11 +306,11 @@ unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 	NiNode* p882 = apThis->spModel;
 	if (p882)
 	{
-	Result0* niControllerManager = NiControllerManager_GetNiControllerManager(p882);
-	if (niControllerManager)
+	Result0* pmanager = NiControllerManager_GetNiControllerManager(p882);
+	if (pmanager)
 	{
-	Type2_50* p502 = niControllerManager->p50;
-	if (niControllerManager->p50->u0)
+	Type2_50* p502 = pmanager->p50;
+	if (pmanager->p50->u0)
 	{
 	NiNode* p883 = apThis->spModel;
 	float f202 = afTimeDelta + apThis->fAge;
@@ -1144,11 +1144,11 @@ int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* apAVObjec
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = EffectBoneFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = EffectBoneFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1194,11 +1194,11 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* a
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = InstallPhysHandlerFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = InstallPhysHandlerFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1411,16 +1411,16 @@ struct EffectBoneFunctor
 
 BSVisit::BSVisitControl EffectBoneFunctor::operator()(BSGeometry* apGeometry)
 {
-    BSSkin::Instance* pSkin = apGeometry->spSkinInstance;
-    if (pSkin) {
-        uint32_t uiBoneCount = pSkin->kWorldTransforms.size;
+    BSSkin::Instance* pskin = apGeometry->spSkinInstance;
+    if (pskin) {
+        uint32_t uiBoneCount = pskin->kWorldTransforms.size;
         if (uiBoneCount > 1) {
             rTerrainAdjustmentsA.SetCapacity(rTerrainAdjustmentsA.capacity + uiBoneCount);
             EffectBoneClosure kClosure = { this };
-            BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(pSkin->kBones, kClosure);
+            BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(pskin->kBones, kClosure);
             return BSVisit::BSVISIT_CONTINUE;
         } else if (uiBoneCount == 1) {
-            NiNode* pNode = pSkin->kBones.GetData()[0]->pParent;
+            NiNode* pNode = pskin->kBones.GetData()[0]->pParent;
             if (pNode) {
                 BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(rDynamicAdjustmentsA, pNode);
             }

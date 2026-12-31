@@ -126,10 +126,10 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     NiPoint3 currentEuler;
     reinterpret_cast<const MovementStateQueries *>(pMovementState)->GetEulerAngles(currentEuler);
     if (UpdateToFaceTarget && pRegisterInterface) {
-        IMovementQueryState *faceTargetInterface =
+        IMovementQueryState *pqueryState =
             pRegisterInterface->QueryInterface(IMovementQueryState_TypeString);
-        if (faceTargetInterface && !faceTargetInterface->IsFaceTargetDone()) {
-            const BSPathingFaceTarget *faceTarget = faceTargetInterface->GetFaceTarget();
+        if (pqueryState && !pqueryState->IsFaceTargetDone()) {
+            const BSPathingFaceTarget *faceTarget = pqueryState->GetFaceTarget();
             faceTarget->ComputeTargetAngle(*pMovementState, GoalRotation);
         }
     }
@@ -196,19 +196,19 @@ void MovementTweenerAgentTargetPosAndVel::Update(
         }
     }
     if (rotationFinished && clipRotation && bContinueTweeningAfterTweenerEndS_uValue_str) {
-        float remainingTime = fClipTime - State.fTime;
-        deltaRotToGoal = deltaRotToGoal - AlignedPoint(EndRotSpeed * remainingTime);
+        float deltaToEnd = fClipTime - State.fTime;
+        deltaRotToGoal = deltaRotToGoal - AlignedPoint(EndRotSpeed * deltaToEnd);
         MovementUtils::WrapEulerAngleVector(deltaRotToGoal);
-        worldOutRotVel = ToPoint(Divide(deltaRotToGoal, Max(remainingTime, fDeltaTime)));
+        worldOutRotVel = ToPoint(Divide(deltaRotToGoal, Max(deltaToEnd, fDeltaTime)));
     }
 
     State.fTime += fDeltaTime;
     State.Location = currentLocation;
     State.EulerAngles = currentEuler;
 
-    float speed = worldOutVel.UnitizeGetLength();
-    speed = Clamp(speed, 0.0f, real_43fa0000);
-    worldOutVel *= speed;
+    float foutVelMag = worldOutVel.UnitizeGetLength();
+    foutVelMag = Clamp(foutVelMag, 0.0f, real_43fa0000);
+    worldOutVel *= foutVelMag;
     worldOutRotVel.x = Clamp(worldOutRotVel.x, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.y = Clamp(worldOutRotVel.y, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.z = Clamp(worldOutRotVel.z, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);

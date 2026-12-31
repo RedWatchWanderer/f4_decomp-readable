@@ -652,17 +652,17 @@ void BSMasterParticleSystem::BSMasterParticleSystem_EmitParticles(SceneObject *a
     objects.sort(sf);
   } else
     auiNumEmitters = objects.size;
-  for (unsigned i = 0; i < auiNumEmitters; ++i) {
-    SceneObject *object = objects.data[i];
-    if (!object || (object->flags & 1))
+  for (unsigned ui = 0; ui < auiNumEmitters; ++ui) {
+    SceneObject *pemitterObj = objects.data[ui];
+    if (!pemitterObj || (pemitterObj->flags & 1))
       continue;
-    if (object->isKindOf(&BSValueNode_ms_RTTI) && (object->localFlags & 2))
-      object->position = NiTransform_PlayerAdjust + object->position;
-    if (object->position.distanceSquared(BSShaderManager_spMainCamera->position) >
+    if (pemitterObj->isKindOf(&BSValueNode_ms_RTTI) && (pemitterObj->localFlags & 2))
+      pemitterObj->position = NiTransform_PlayerAdjust + pemitterObj->position;
+    if (pemitterObj->position.distanceSquared(BSShaderManager_spMainCamera->position) >
         100000000.0f)
       break;
-    apEmitter->methods->select(apEmitter, object);
-    apEmitter->scale = object->scale;
+    apEmitter->methods->select(apEmitter, pemitterObj);
+    apEmitter->scale = pemitterObj->scale;
     apEmitter->methods->render(apEmitter, afTime, auiNumParticlesPerEmitter, apfAges);
   }
 }
@@ -1037,10 +1037,10 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
     Element** end = ChildParticles_iSize == 0 ? 0 : ChildParticles_pBuffer + ChildParticles_iSize;
     for (Element** element = begin; element != end; ++element)
     {
-        Element* item = *element;
-        if (item != 0)
+        Element* pparticles = *element;
+        if (pparticles != 0)
         {
-            if (item->unknown160->GetActiveVertexCount())
+            if (pparticles->unknown160->GetActiveVertexCount())
                 return true;
         }
     }

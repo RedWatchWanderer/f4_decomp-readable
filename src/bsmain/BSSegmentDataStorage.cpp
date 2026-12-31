@@ -111,10 +111,10 @@ extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* apObject)
     if (apObject == nullptr) {
         return;
     }
-    void* obj = NiObjectNET_GetExtraData(apObject, &BSSegmentDataStorage_TagS);
-    if (obj != nullptr) {
+    void* pdata = NiObjectNET_GetExtraData(apObject, &BSSegmentDataStorage_TagS);
+    if (pdata != nullptr) {
         void** vtable = *reinterpret_cast<void***>(apObject);
-        void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x18);
+        void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdata) + 0x18);
         reinterpret_cast<void(*)(void*, void*)>(vtable[0x3C])(apObject, arg);
     }
 }

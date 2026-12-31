@@ -344,7 +344,7 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
         isandboxProceduresProbabilities[6] = ucProcedureWeight[6];
     }
     int iTotal = 0;
-    int iCurrentTotal = 0;
+    int isameTargetProb = 0;
     unsigned int uiSize = PotentialTargets.QSize();
     for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
         PotentialTargets[uiIndex].SetCachedScore(PotentialTargets[uiIndex].iBaseScore);
@@ -428,7 +428,7 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
         }
         rTarget.SetCachedScore(iScore);
         if (sptarget && sptarget == spcurrentTarget)
-            iCurrentTotal += iScore;
+            isameTargetProb += iScore;
         else
             iTotal += iScore;
     }
@@ -460,9 +460,9 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
             }
         }
     }
-    if (iCurrentTotal + iTotal != 0)
+    if (isameTargetProb + iTotal != 0)
     {
-        int iRandom = BSRandom::Int(0, iCurrentTotal + iTotal);
+        int iRandom = BSRandom::Int(0, isameTargetProb + iTotal);
         for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
         {
             iRandom -= PotentialTargets[uiIndex].iCachedScore;

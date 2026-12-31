@@ -857,9 +857,9 @@ bool AssignIfChanged(T& current, const T& value)
 void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerData& arMarkerData)
 {
     const BSFixedStringCS& frame = (markerData = arMarkerData).GetMajorFrame();
-    const bool changedFrame = AssignIfChanged(majorFrame, frame);
-    if (AssignIfChanged(useAlternateColor, markerData.useAlternateColor) || changedFrame) {
-        if (changedFrame) {
+    const bool bupdateMajorFrame = AssignIfChanged(majorFrame, frame);
+    if (AssignIfChanged(useAlternateColor, markerData.useAlternateColor) || bupdateMajorFrame) {
+        if (bupdateMajorFrame) {
             GotoAndStop(majorFrame.QString());
         }
         SetToHUDColor(useAlternateColor);

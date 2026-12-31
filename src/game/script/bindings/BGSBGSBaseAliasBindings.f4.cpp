@@ -195,12 +195,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(LocalVa
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
 	unsigned int auiStackID, LocalVariable& arRetValue)
 {
-	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(&arSelf, apVM));
+	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		LocalVariable kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

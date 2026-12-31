@@ -40,8 +40,8 @@ bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
     if (!NiExtraData_RegisterStreamables(self, stream))
         return false;
 
-    for (uint32_t i = 0; i < self->count; ++i)
-        NiTextKey_RegisterStreamables(&self->data[i], stream);
+    for (uint32_t uiI = 0; uiI < self->count; ++uiI)
+        NiTextKey_RegisterStreamables(&self->data[uiI], stream);
     return true;
 }
 

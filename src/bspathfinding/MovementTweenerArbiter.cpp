@@ -743,15 +743,15 @@ private:
 bool MovementTweenerArbiter::AddAgent(
     const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
 {
-    bool added = false;
+    bool bret = false;
     if (aspAgent) {
         IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetArbiterType());
-        added = tweener != nullptr;
-        if (added) {
+        bret = tweener != nullptr;
+        if (bret) {
             pAgentsA.PushBack(tweener);
         }
     }
-    return added;
+    return bret;
 }
 }   // namespace ns_MovementTweenerArbiter_AddAgent
 

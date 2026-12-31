@@ -210,8 +210,8 @@ bool ExamineMenu::GetCurrent3DLoaded() const
     {
         bLoaded = true;
 
-        const TESBoundObject* pBaseObject = ModdedInventoryItem.QObject();
-        if (pBaseObject && pBaseObject->cFormType == 29)  // armor: its 3D is the attach-point source model
+        const TESBoundObject* pobj = ModdedInventoryItem.QObject();
+        if (pobj && pobj->cFormType == 29)  // armor: its 3D is the attach-point source model
             bLoaded = BSResource::QAvailable(hattachPointSource3D) && hattachPointSource3D->QData();
     }
     return bLoaded;

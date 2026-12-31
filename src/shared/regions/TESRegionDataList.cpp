@@ -719,10 +719,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_TESRegionData_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (fn != nullptr) {
                 fn(self[1], ctx);
@@ -733,8 +733,8 @@ void BSSimpleList_TESRegionData_RemoveAll(void** self, void (*fn)(void*, void*),
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

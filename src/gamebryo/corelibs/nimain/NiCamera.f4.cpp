@@ -61,9 +61,9 @@ private:
 NiObject* NiCamera::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    NiCamera* clone = new NiCamera;
-    CopyMembers(clone, kCloning);
-    return clone;
+    NiCamera* pkObject = new NiCamera;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiCamera_CreateClone
 

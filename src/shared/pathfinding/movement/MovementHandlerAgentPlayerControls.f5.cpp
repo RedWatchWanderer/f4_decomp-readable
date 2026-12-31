@@ -248,20 +248,20 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
   Virtuals(pState)->GetRotationSpeed(pState, previousFrameData.RotationSpeed);
   AlignedPoint lastFrameOrientation_WS;
   Virtuals(pState)->GetOrientation(pState, lastFrameOrientation_WS);
-  bool playingIdle = CheckIdleState();
+  bool bplayingIdle = CheckIdleState();
   PlayerControlsMovementData inputData(previousFrameData);
   inputData.fMovementSpeed = 0.0f;
   _mm_store_ps(&inputData.TargetAngle_WS.x, lastFrameOrientation_WS);
 
-  IMovementPlayerControlsFilter *pFilter =
+  IMovementPlayerControlsFilter *pfilter =
       GetInterface<IMovementPlayerControlsFilter>(pRegisterInterface, IMovementPlayerControlsFilter_TypeString);
   IMovementPlayerControls *pControls = GetInterface<IMovementPlayerControls>(pRegisterInterface, IMovementPlayerControls_TypeString);
   if (pControls) {
     PlayerControlsMovementData normalizedInput;
     unsigned int id = Virtuals(pState)->GetId(pState);
     pControls->GetInput(id, normalizedInput);
-    if (normalizedInput.fMovementSpeed > 0.0f && previousFrameData.fMovementSpeed == 0.0f && !playingIdle &&
-        pFilter && pFilter->DelayStart()) {
+    if (normalizedInput.fMovementSpeed > 0.0f && previousFrameData.fMovementSpeed == 0.0f && !bplayingIdle &&
+        pfilter && pfilter->DelayStart()) {
       if (StartMovementDelayTime > 0.0f) {
         StartMovementDelayTime -= arUpdateData.pContext->fTimeDelta;
         if (normalizedInput.fMovementSpeed < real_3fc00000) {
@@ -278,7 +278,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
     AlignedPoint speedVec;
     MovementUtils::ComputeDirectionFromEulerAngles(normalizedInput.MovementRotation, speedVec);
     float speed = MovementUtils::DenormalizeSpeed(normalizedInput.fMovementSpeed, maxSpeeds, false);
-    if (pFilter && pFilter->AllowLargeDelta() && !pFilter->IsRunning()) {
+    if (pfilter && pfilter->AllowLargeDelta() && !pfilter->IsRunning()) {
       float walkSpeed = MovementUtils::DenormalizeSpeed(real_3fc00000, maxSpeeds, false);
       if (normalizedInput.fMovementSpeed == 0.0f && DelayRunToWalkTime > 0.0f)
         DelayRunToWalkTime *= 0.5f;
@@ -306,29 +306,29 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
     }
     inputData.TargetAngle_WS = normalizedInput.TargetAngle_WS;
   }
-  if (pFilter)
-    pFilter->FilterInput(previousFrameData, inputData, arUpdateData.pContext->fTimeDelta);
+  if (pfilter)
+    pfilter->FilterInput(previousFrameData, inputData, arUpdateData.pContext->fTimeDelta);
 
   const float targetDirection = inputData.TargetAngle_WS.z;
   const float pi = 3.14159274f;
   DampenOutput = true;
-  float angleDelta = targetDirection - lastFrameOrientation_WS.z;
+  float finputTargetAngle = targetDirection - lastFrameOrientation_WS.z;
   CurrentFrameToDirection = targetDirection;
-  if (angleDelta > pi)
-    angleDelta = fmodf(angleDelta - -3.14159274f, 6.28318548f) - pi;
-  else if (angleDelta < -3.14159274f)
-    angleDelta = fmodf(angleDelta - -3.14159274f, 6.28318548f) + pi;
-  bool played = false;
-  if (pFilter && pFilter->AllowLargeDelta() && eInputType == kAll && !LargeDeltaAnimFailed) {
-    bool movementChange = fabsf(angleDelta) > angleThreshold ||
+  if (finputTargetAngle > pi)
+    finputTargetAngle = fmodf(finputTargetAngle - -3.14159274f, 6.28318548f) - pi;
+  else if (finputTargetAngle < -3.14159274f)
+    finputTargetAngle = fmodf(finputTargetAngle - -3.14159274f, 6.28318548f) + pi;
+  bool bplayedIdle = false;
+  if (pfilter && pfilter->AllowLargeDelta() && eInputType == kAll && !LargeDeltaAnimFailed) {
+    bool movementChange = fabsf(finputTargetAngle) > angleThreshold ||
                           (inputData.fMovementSpeed > speedThreshold && previousFrameData.fMovementSpeed < speedThreshold);
-    played = PlayLargeDelta(playingIdle, previousFrameData, inputData, angleDelta, movementChange);
+    bplayedIdle = PlayLargeDelta(bplayingIdle, previousFrameData, inputData, finputTargetAngle, movementChange);
     NewIdleSelectionDelay -= arUpdateData.pContext->fTimeDelta;
     DisableLargeDeltaTimer -= arUpdateData.pContext->fTimeDelta;
-    if (!played && pFilter->IsRunning()) {
+    if (!bplayedIdle && pfilter->IsRunning()) {
       float turn = fabsf(NormalizeAngle(previousFrameData.MovementRotation.z - inputData.MovementRotation.z));
       IMovementMessageInterface *pMessages;
-      if (!playingIdle && !WaitingForAnimation &&
+      if (!bplayingIdle && !WaitingForAnimation &&
           (pMessages = GetInterface<IMovementMessageInterface>(pRegisterInterface, IMovementMessageInterface_TypeString)) != 0 &&
           LastFrozenTime <= 0.0f && turn > 0.707f) {
         pMessages->SendMessage(MovementMessageFreezeDirection(0, previousFrameData.MovementRotation.z));
@@ -344,14 +344,14 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
   LastFrozenTime -= arUpdateData.pContext->fTimeDelta;
 
   MovementData dampenedOutput(inputData);
-  if (pFilter && pFilter->LimitRotation()) {
+  if (pfilter && pfilter->LimitRotation()) {
     if (fabsf(inputData.RotationSpeed.z) > fSmallAngleSpeedS_MovementHandlerAgentPlayerControls) {
       float lastAngle = lastFrameOrientation_WS.z;
       float rotationAcceleration = ThirdPersonAngularAccelerationMultSC_uValue_str;
-      float angularDistance = lastAngle + angleDelta - lastAngle;
+      float angularDistance = lastAngle + finputTargetAngle - lastAngle;
       dampenedOutput.RotationSpeed.z =
           MovementUtils::LimitAngularVelocityComponent(inputData.RotationSpeed.z, arUpdateData.pContext->fTimeDelta,
-                        pFilter->GetRotationAccelerationScale() * currentMaxRotationSpeed.z * rotationAcceleration,
+                        pfilter->GetRotationAccelerationScale() * currentMaxRotationSpeed.z * rotationAcceleration,
                         angularDistance);
     } else {
       dampenedOutput.RotationSpeed.z = 0.0f;
@@ -362,8 +362,8 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
 
   float acceleration = 0.0f;
   float deceleration = 0.0f;
-  if (DampenOutput && pFilter && pFilter->GetDampening(acceleration, deceleration) && acceleration > 0.0f &&
-      deceleration > 0.0f && DampenAccelerationMultiplier > 0.0f && !WaitingForAnimation && !played) {
+  if (DampenOutput && pfilter && pfilter->GetDampening(acceleration, deceleration) && acceleration > 0.0f &&
+      deceleration > 0.0f && DampenAccelerationMultiplier > 0.0f && !WaitingForAnimation && !bplayedIdle) {
     MovementVector currentVector(previousFrameData.MovementRotation.z, previousFrameData.fMovementSpeed);
     MovementVector desiredVector(dampenedOutput.MovementRotation.z, dampenedOutput.fMovementSpeed);
     acceleration *= DampenAccelerationMultiplier;
@@ -373,7 +373,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
       deceleration *= real_40a00000;
       DampenTimeReducedTime = reduced;
     }
-    if (pFilter->IsAtFullSpeed() && dampenedOutput.fMovementSpeed >= maxSpeeds.Speeds[9] &&
+    if (pfilter->IsAtFullSpeed() && dampenedOutput.fMovementSpeed >= maxSpeeds.Speeds[9] &&
         previousFrameData.fMovementSpeed >= maxSpeeds.Speeds[9])
       acceleration *= fLockedWalkAccelerationMultSC_uValue_str;
     MovementVector outVec;
@@ -381,10 +381,10 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
     dampenedOutput.MovementRotation = outVec.EulerAngles;
     dampenedOutput.fMovementSpeed = outVec.fSpeed;
   }
-  if (pFilter)
-    pFilter->FilterOutput(previousFrameData, dampenedOutput);
+  if (pfilter)
+    pfilter->FilterOutput(previousFrameData, dampenedOutput);
 
-  if (!WaitingForAnimation && !played) {
+  if (!WaitingForAnimation && !bplayedIdle) {
     arUpdateData.pOutput->MovementRotation = NiPoint3::ZERO;
     arUpdateData.pOutput->RotationSpeed = NiPoint3::ZERO;
     arUpdateData.pOutput->fMovementSpeed = 0.0f;

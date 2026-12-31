@@ -723,13 +723,13 @@ void BSSkin::Instance::LoadBinary(NiStream& arStream)
         NiTransform_LoadBinary(&rootParentToSkin, arStream);
     }
 
-    unsigned int multipleLinkIDs = NiStream_ReadMultipleLinkIDs(arStream);
-    BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&this->BoneA, multipleLinkIDs);
-    BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&this->BoneTransA, multipleLinkIDs);
+    unsigned int uibones = NiStream_ReadMultipleLinkIDs(arStream);
+    BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&this->BoneA, uibones);
+    BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&this->BoneTransA, uibones);
 
     BoneData* pBoneData = this->spBoneData;
     if (pBoneData != nullptr) {
-        BSTArray_SetSize_BSSkin(&pBoneData->DataA, multipleLinkIDs);
+        BSTArray_SetSize_BSSkin(&pBoneData->DataA, uibones);
     }
 
     if (arStream.m_BSStreamHeader.uiVersion >= 0x79) {
@@ -1445,10 +1445,10 @@ Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* arProcess)
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Instance_cbuffer.Allocate(0xC0, 0x10, true);
-	Created* created = memory ? BSSkin_Instance_ctor(memory) : 0;
-	BSSkin_Instance_CopyMembers(a_owner, created, arProcess);
-	BSSkin_Instance_PostCopy(a_owner, created, arProcess);
-	return created;
+	Created* pnew = memory ? BSSkin_Instance_ctor(memory) : 0;
+	BSSkin_Instance_CopyMembers(a_owner, pnew, arProcess);
+	BSSkin_Instance_PostCopy(a_owner, pnew, arProcess);
+	return pnew;
 }
 }   // namespace ns_BSSkin_Instance_MakeClone
 
@@ -3405,32 +3405,32 @@ extern "C" bool BSTAlignedHeapArrayAllocatorBase_Reallocate(bst_ss_141bb5230::Al
 extern "C" void BSTArray_ConstructDefaultItems_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t startIdx, uint32_t count);
 
 extern "C" bool BSTArray_SetSize_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (self->alloc.data) {
             self->base.size = 0;
         }
     } else if (aiNewSize == self->base.size) {
-        ok = true;
+        bres = true;
     } else {
         uint32_t oldSize = self->base.size;
         if (aiNewSize > self->alloc.capacity) {
             if (self->alloc.capacity == 0) {
-                ok = BSTAlignedHeapArrayAllocatorBase_Allocate(&self->alloc, 0x10, aiNewSize, 0x50);
+                bres = BSTAlignedHeapArrayAllocatorBase_Allocate(&self->alloc, 0x10, aiNewSize, 0x50);
             } else {
-                ok = BSTAlignedHeapArrayAllocatorBase_Reallocate(&self->alloc, 0x10, aiNewSize, oldSize, 0, 0, 0x50);
+                bres = BSTAlignedHeapArrayAllocatorBase_Reallocate(&self->alloc, 0x10, aiNewSize, oldSize, 0, 0, 0x50);
             }
-            if (ok) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_BSSkin(self, self->base.size, aiNewSize - self->base.size);
             }
         } else if (aiNewSize >= oldSize) {
             BSTArray_ConstructDefaultItems_BSSkin(self, oldSize, aiNewSize - oldSize);
         }
     }
-    if (ok) {
+    if (bres) {
         self->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSSkin
 

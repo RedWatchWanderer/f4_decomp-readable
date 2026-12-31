@@ -171,30 +171,30 @@ extern BSFixedString FixedStrings_strSyncGunDown;
 // src: PC_PDB_2019 0x140e05100
 bool Actor::ChangeGunState(GUN_STATE aeGunState)
 {
-    bool bResult = true;
+    bool bresult = true;
     int isyncGunDown = 0;
     int isyncReadyAlertRelaxed = 0;
-    GUN_STATE eCurrent;
+    GUN_STATE ecurrentState;
     if (QGunSighted()) {
-        eCurrent = (GUN_STATE)6;
+        ecurrentState = (GUN_STATE)6;
     } else if (GetGraphVariable(0x18, isyncGunDown) && isyncGunDown != 0) {
-        eCurrent = (GUN_STATE)2;
+        ecurrentState = (GUN_STATE)2;
     } else if (GetGraphVariable(0x19, isyncReadyAlertRelaxed) && isyncReadyAlertRelaxed == 2) {
-        eCurrent = (GUN_STATE)1;
+        ecurrentState = (GUN_STATE)1;
     } else if (isyncReadyAlertRelaxed == 1) {
-        eCurrent = (GUN_STATE)3;
+        ecurrentState = (GUN_STATE)3;
     } else {
-        eCurrent = (GUN_STATE)5;
+        ecurrentState = (GUN_STATE)5;
     }
-    if (aeGunState != eCurrent) {
+    if (aeGunState != ecurrentState) {
         switch (aeGunState) {
         case 6:
-            bResult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[0x6e], 0);
+            bresult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[0x6e], 0);
             break;
         case 2:
             if (this != TESObjectREFR_pPlayerRefr)
                 StopAttack(BGSEquipIndex_INVALID);
-            bResult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[0x90], 0);
+            bresult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[0x90], 0);
             break;
         case 1:
         case 3:
@@ -202,16 +202,16 @@ bool Actor::ChangeGunState(GUN_STATE aeGunState)
             {
             int iAction = aeGunState == 5 ? 0x93 : (aeGunState == 3 ? 0x92 : 0x91);
             BGSAction* pAction = (BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[iAction];
-            bResult = PerformAction(pAction, 0);
+            bresult = PerformAction(pAction, 0);
             }
         case 0:
             if (QGunSighted() || QGunState() == 2) {
-                bResult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[QGunSighted() ? 0x6f : 0x90], 0);
+                bresult = PerformAction((BGSAction*)BGSDefaultObjectManager::QInstance().pObjectArray[QGunSighted() ? 0x6f : 0x90], 0);
             }
             break;
         }
-        if (eCurrent == 2 || aeGunState == 2)
+        if (ecurrentState == 2 || aeGunState == 2)
             SetGraphVariable(FixedStrings_strSyncGunDown, aeGunState == 2);
     }
-    return bResult;
+    return bresult;
 }

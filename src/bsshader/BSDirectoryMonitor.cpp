@@ -88,12 +88,12 @@ struct Object {
 // Signals the held worker to start and waits until it is done.
 void BSDirectoryMonitor_StopMonitoring(Object** holder)
 {
-    Object* object = *holder;
-    if (object) {
-        object->running = true;
-        ReleaseSemaphore(object->start, 1, 0);
-        WaitForSingleObject(object->done, INFINITE);
-        object->running = false;
+    Object* pmonitorThread = *holder;
+    if (pmonitorThread) {
+        pmonitorThread->running = true;
+        ReleaseSemaphore(pmonitorThread->start, 1, 0);
+        WaitForSingleObject(pmonitorThread->done, INFINITE);
+        pmonitorThread->running = false;
     }
 }
 
@@ -314,34 +314,34 @@ unsigned int BSDirectoryMonitorThread::ThreadProc()
     if (!pReceiver)
         return 0;
     SpinWait spinWait;
-    HANDLE hDirectory = CreateFileA(pDirectoryPath, FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
-    if (hDirectory == INVALID_HANDLE_VALUE)
+    HANDLE hdir = CreateFileA(pDirectoryPath, FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (hdir == INVALID_HANDLE_VALUE)
         return 0;
     FILE_NOTIFY_INFORMATION* pBuffer =
         static_cast<FILE_NOTIFY_INFORMATION*>(MemoryManager::Instance().Allocate(0x4000, 0, false));
     DWORD dwbytesReturned = 0;
     while (!bExit)
     {
-        if (ReadDirectoryChangesW(hDirectory, pBuffer, 0x4000, TRUE, FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE, &dwbytesReturned, NULL, NULL))
+        if (ReadDirectoryChangesW(hdir, pBuffer, 0x4000, TRUE, FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE, &dwbytesReturned, NULL, NULL))
         {
-            FILE_NOTIFY_INFORMATION* pInfo;
+            FILE_NOTIFY_INFORMATION* pinfo;
             do
             {
-                pInfo = pBuffer;
-                if (pInfo->Action == FILE_ACTION_ADDED || pInfo->Action == FILE_ACTION_MODIFIED || pInfo->Action == FILE_ACTION_RENAMED_NEW_NAME)
+                pinfo = pBuffer;
+                if (pinfo->Action == FILE_ACTION_ADDED || pinfo->Action == FILE_ACTION_MODIFIED || pinfo->Action == FILE_ACTION_RENAMED_NEW_NAME)
                 {
                     char mbPath[1024];
-                    pInfo->FileName[pInfo->FileNameLength / sizeof(wchar_t)] = 0;
-                    wcstombs(mbPath, pInfo->FileName, sizeof(mbPath));
+                    pinfo->FileName[pinfo->FileNameLength / sizeof(wchar_t)] = 0;
+                    wcstombs(mbPath, pinfo->FileName, sizeof(mbPath));
                     pReceiver->OnFileModified(mbPath);
                 }
                 pBuffer = reinterpret_cast<FILE_NOTIFY_INFORMATION*>(reinterpret_cast<char*>(pBuffer) + pBuffer->NextEntryOffset);
-            } while (pInfo->NextEntryOffset > 0);
+            } while (pinfo->NextEntryOffset > 0);
         }
         spinWait.Wait();
     }
     MemoryManager::Instance().Deallocate(pBuffer, false);
-    CloseHandle(hDirectory);
+    CloseHandle(hdir);
     return 0;
 }
 }   // namespace ns_BSDirectoryMonitorThread_ThreadProc

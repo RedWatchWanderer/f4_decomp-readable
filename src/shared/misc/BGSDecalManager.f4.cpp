@@ -322,11 +322,11 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd
             BSVisit_TraverseScenegraphAVObjects_DoAddDecal(arDecalData.spAVObj, doAddDecalFunctor);
         }
     } else if (uiDecalsThisFrame < BGSDecalManager_iMaxDecalsPerFrame.uValue.u || abForceAdd) {
-        unsigned int uiID = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->InitializeNonSkinnedDecal(arDecalData, abForceAdd);
-        if (uiID != (unsigned int)-1) {
+        unsigned int uidecalID = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->InitializeNonSkinnedDecal(arDecalData, abForceAdd);
+        if (uidecalID != (unsigned int)-1) {
             ++uiDecalsThisFrame;
             if (apDecalGroup)
-                apDecalGroup->AddDecalID(uiID);
+                apDecalGroup->AddDecalID(uidecalID);
         }
     }
     BSFadeNode* pFadeNode = BSFadeNode::FindParentFadeNode(arDecalData.spAVObj);
@@ -675,8 +675,8 @@ extern BSFixedString FixedStrings_strSkinnedDecalNode;
 void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     RemoveAllDecals();
-    uint32_t decalCount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < decalCount; ++i) {
+    uint32_t uidecalsCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < uidecalsCount; ++i) {
         BSTempEffectScreenSpaceDecal* pEffect = new BSTempEffectScreenSpaceDecal;
         pEffect->LoadGame(apLoadGameBuffer);
         if (pEffect->pDecal) {
@@ -711,9 +711,9 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
         uint32_t nodeCount = 0;
         apLoadGameBuffer->LoadDataEndian(&nodeCount, 4, 4);
         if (pObject) {
-            NiNode* pNode = pObject->IsNode();
-            if (pNode) {
-                BGSDecalNode* pDecalNode = CreateDecalNode(pNode, skinned);
+            NiNode* parentNode = pObject->IsNode();
+            if (parentNode) {
+                BGSDecalNode* pDecalNode = CreateDecalNode(parentNode, skinned);
                 for (uint32_t i = 0; i < nodeCount; ++i) {
                     NiNode* pChild = new NiNode(0);
                     pChild->SetName(FixedStrings_strSkinnedDecalNode);
@@ -1247,10 +1247,10 @@ void BGSDecalEmitter::Update()
 		float fSize = BSRandom::Float(pDecalImpactData->DData.fDecalMinWidth, pDecalImpactData->DData.fDecalMaxWidth);
 
 		TESObjectCELL* pCell = spParticleData->pParentCell;
-		bhkWorld* pWorld = pCell ? pCell->GetHavokWorld() : 0;
+		bhkWorld* pw = pCell ? pCell->GetHavokWorld() : 0;
 
 		bhkPickData pd;
-		if (pWorld)
+		if (pw)
 		{
 			AlignedPoint3A to = dir * fSprayDecalsDistance.Float() + origin;
 			to.x += BSRandom::Float(-20.0f, 20.0f);
@@ -1273,21 +1273,21 @@ void BGSDecalEmitter::Update()
 			}
 			pd.CustomCollideLayers = customDecalLayerCollision_BGSDecalManager;
 
-			pWorld->PickObject(pd);
+			pw->PickObject(pd);
 
-			bool bDecalAdded = false;
+			bool bdecalApplied = false;
 			unsigned int uiNumHits = collector.getNumHits();
-			for (unsigned int i = 0; !bDecalAdded && i < uiNumHits; ++i)
+			for (unsigned int i = 0; !bdecalApplied && i < uiNumHits; ++i)
 			{
 				const hknpCollisionResult& rHit = collector.getHits()[i];
-				hknpBSWorld* pHkWorld = pWorld->pWorld;
+				hknpBSWorld* pHkWorld = pw->pWorld;
 				const hknpBody& rBody = pHkWorld->getBody(rHit.m_hitBodyInfo.m_bodyId);
 
 				AlignedPoint3A hitpos(_mm_mul_ps(rHit.m_position.m_quad, vHk2BSScaleSC_BGSDecalManager));
 				AlignedPoint3A hitnormal(rHit.m_normal.m_quad);
 				bool bIsCharacter = (rBody.m_qualityId == 1 || (&rBody.m_qualityId)[0] == 7);
 
-				NiPointer<TESObjectREFR> spReference = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld->pWorld, rHit.m_hitBodyInfo.m_bodyId));
+				NiPointer<TESObjectREFR> spReference = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions::GetAVObjectFromBodyID(*pw->pWorld, rHit.m_hitBodyInfo.m_bodyId));
 
 				if (!bIsCharacter && (!spReference || !BGSDecalManager::IsValidDecalImpact(spReference)))
 					continue;
@@ -1328,9 +1328,9 @@ void BGSDecalEmitter::Update()
 
 				pHitCell->AddDecal(data, false);
 
-				bDecalAdded = true;
+				bdecalApplied = true;
 			}
-			if (bDecalAdded)
+			if (bdecalApplied)
 				--iDecalsToEmit;
 		}
 	}

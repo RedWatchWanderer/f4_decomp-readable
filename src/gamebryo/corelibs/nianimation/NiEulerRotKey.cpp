@@ -149,8 +149,8 @@ void NiEulerRotKey::LoadBinary(NiStream& stream)
             ReadBytes(&stream, &eType, 4);
             this->type[i] = eType;
             kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + eType];
-            MakeFunc make = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[eType];
-            data[i] = make(&stream, count[i]);
+            MakeFunc cf = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[eType];
+            data[i] = cf(&stream, count[i]);
         }
     }
 }
@@ -283,21 +283,21 @@ void NiEulerRotKey::Copy(NiAnimationKey* pkNewKey, NiAnimationKey const* pkOrigK
 
         unsigned int uiNumKeys = pkOrig->m_uiNumKeys[i];
         if (uiNumKeys != 0) {
-            NiFloatKey* (*pfnCreate)(unsigned int) =
+            NiFloatKey* (*array)(unsigned int) =
                 reinterpret_cast<NiFloatKey* (*)(unsigned int)>(
                     *reinterpret_cast<uint64_t*>(lambda_1472f570_operator_call_helper + 0x5c0b240 + pkOrig->m_eType[i] * 8));
-            pkNew->m_apkKeys[i] = pfnCreate(uiNumKeys);
+            pkNew->m_apkKeys[i] = array(uiNumKeys);
 
-            void (*pfnCopy)(NiFloatKey*, const NiFloatKey*) =
+            void (*copy)(NiFloatKey*, const NiFloatKey*) =
                 reinterpret_cast<void (*)(NiFloatKey*, const NiFloatKey*)>(
                     *reinterpret_cast<uint64_t*>(lambda_1472f570_operator_call_helper + 0x5c0b120 + pkOrig->m_eType[i] * 8));
 
-            for (unsigned int j = 0; j < uiNumKeys; ++j) {
+            for (unsigned int uiJ = 0; uiJ < uiNumKeys; ++uiJ) {
                 NiFloatKey* pkNewKeyPtr = reinterpret_cast<NiFloatKey*>(
-                    reinterpret_cast<uint8_t*>(pkNew->m_apkKeys[i]) + j * pkNew->m_ucSizes[i]);
+                    reinterpret_cast<uint8_t*>(pkNew->m_apkKeys[i]) + uiJ * pkNew->m_ucSizes[i]);
                 const NiFloatKey* pkOrigKeyPtr = reinterpret_cast<const NiFloatKey*>(
-                    reinterpret_cast<const uint8_t*>(pkOrig->m_apkKeys[i]) + j * pkOrig->m_ucSizes[i]);
-                pfnCopy(pkNewKeyPtr, pkOrigKeyPtr);
+                    reinterpret_cast<const uint8_t*>(pkOrig->m_apkKeys[i]) + uiJ * pkOrig->m_ucSizes[i]);
+                copy(pkNewKeyPtr, pkOrigKeyPtr);
             }
         }
     }

@@ -218,9 +218,9 @@ int TESValueForm::GetFormValue(const TESForm* apForm, const TBO_InstanceData* ap
                 iValue = static_cast<int>(static_cast<const MagicItem*>(apForm)->GetCost(0));
             else
             {
-                const TESValueForm* pValueForm = dynamic_cast<const TESValueForm*>(apForm);
-                if (pValueForm)
-                    iValue = pValueForm->iValue;
+                const TESValueForm* pvalueForm = dynamic_cast<const TESValueForm*>(apForm);
+                if (pvalueForm)
+                    iValue = pvalueForm->iValue;
             }
             break;
         }

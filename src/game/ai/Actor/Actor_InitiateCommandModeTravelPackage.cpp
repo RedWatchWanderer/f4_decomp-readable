@@ -97,8 +97,8 @@ ActorMover* Actor_GetCurrentActorMover(const Actor*) throw();
 void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, COMMAND_TYPE aeType) throw()
 {
     MemoryContext context(0x6d);
-    TESPackage* pPackage = CommandModeTravelPackageDO_SC_pForm;
-    if (pPackage != 0)
+    TESPackage* ppack = CommandModeTravelPackageDO_SC_pForm;
+    if (ppack != 0)
     {
         MovementControllerNPC* sp = self->spMovementController.pPtr ? self->spMovementController.pPtr->IncRef() : 0;
         if (sp != 0)
@@ -112,9 +112,9 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
         Actor_EndInterruptPackage(self, false);
         AIProcess_ClearCurrentPackage(self->pCurrentProcess, *self);
 
-        (*(ActorVtbl**)self)->PutCreatedPackage(self, pPackage, false, true, false);
+        (*(ActorVtbl**)self)->PutCreatedPackage(self, ppack, false, true, false);
 
-        AIProcess_SetCommandPackage(self->pCurrentProcess, pPackage);
+        AIProcess_SetCommandPackage(self->pCurrentProcess, ppack);
 
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
         void* hHandle = TESObjectREFR_GetHandle(apRef, &hTarget);
@@ -133,9 +133,9 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
             vtbl->SetActorValue(self, *pInfo, 0.0f);
 
         if (self->nWeaponState != 0)
-            pPackage->flags20 |= 0x800000;
+            ppack->flags20 |= 0x800000;
         else
-            pPackage->flags20 &= ~0x800000;
+            ppack->flags20 &= ~0x800000;
 
         ActorPackageData* pDataList = self->pCurrentProcess->CurrentPackage.pData;
         if (pDataList != 0)

@@ -286,9 +286,9 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
             ExtraDataList_SetOpenCloseActivateRef(self->spExtraList.pPtr, ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
         }
 
-        if (DoorTeleportData* teleport = TESObjectREFR_GetTeleport(self))
+        if (DoorTeleportData* ptel = TESObjectREFR_GetTeleport(self))
         {
-            if (!teleport->pTeleportData)
+            if (!ptel->pTeleportData)
             {
                 BGSOpenCloseForm::SetOpenState(self, false, true);
                 self->spExtraList.pPtr->SetLastFinishedSequence(0);

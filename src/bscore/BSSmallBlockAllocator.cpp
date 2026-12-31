@@ -631,18 +631,18 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 {
     if (auiPoolIndex < kPoolCount)
     {
-        const Pool& rPool = PoolA[auiPoolIndex];
-        BSCriticalSectionLocker locker(const_cast<CRITICAL_SECTION*>(&rPool.Lock));
+        const Pool& ppool = PoolA[auiPoolIndex];
+        BSCriticalSectionLocker locker(const_cast<CRITICAL_SECTION*>(&ppool.Lock));
     memset(apStats, 0, sizeof(MemoryPoolStats));
     apStats->pDesc = cdescRoot;
-    apStats->iOverhead = (rPool.uiMemory >> kPageShift) * 32 + sizeof(Pool);
+    apStats->iOverhead = (ppool.uiMemory >> kPageShift) * 32 + sizeof(Pool);
     apStats->iBlockSize = auiPoolIndex * 8;
-    apStats->iReservedMem = rPool.uiMemory;
-    apStats->iReservedPages = rPool.uiMemory >> 16;
-    apStats->iCommittedMem = rPool.uiMemory;
-    apStats->iCommittedPages = rPool.uiMemory >> 16;
-    apStats->iFreeBlocks = rPool.uiFreeBlocks;
-    apStats->iUsedBlocks = rPool.uiUsedBlocks;
+    apStats->iReservedMem = ppool.uiMemory;
+    apStats->iReservedPages = ppool.uiMemory >> 16;
+    apStats->iCommittedMem = ppool.uiMemory;
+    apStats->iCommittedPages = ppool.uiMemory >> 16;
+    apStats->iFreeBlocks = ppool.uiFreeBlocks;
+    apStats->iUsedBlocks = ppool.uiUsedBlocks;
         return true;
     }
     return false;
@@ -957,10 +957,10 @@ void BSSmallBlockAllocator::RegisterUserPool(UserPoolBase* apPool, uint32_t aIni
     char* pbuffer = nullptr;
     while (apPool->MyPool.TotalFreeBlocks < aInitialReserve)
     {
-        void* page = BSSmallBlockAllocator_AllocBlockPage(this, &pbuffer, true);
-        if (page == nullptr)
+        void* pallocPage = BSSmallBlockAllocator_AllocBlockPage(this, &pbuffer, true);
+        if (pallocPage == nullptr)
             break;
-        BSSmallBlockAllocatorUtil_Pool_AddPage(&apPool->MyPool, page, pbuffer);
+        BSSmallBlockAllocatorUtil_Pool_AddPage(&apPool->MyPool, pallocPage, pbuffer);
     }
 
     if (guard.section != nullptr)
@@ -1169,11 +1169,11 @@ void ChunkHeap::BSSmallBlockAllocator_PopUnusedBlockPages()
 
         if (allowDecommit)
         {
-            size_t bytes = reinterpret_cast<unsigned char*>(committedEnd)
+            size_t totalSpace = reinterpret_cast<unsigned char*>(committedEnd)
                          - reinterpret_cast<unsigned char*>(end);
-            if (bytes >= sizeof(HeapChunk))
+            if (totalSpace >= sizeof(HeapChunk))
             {
-                VirtualFree(end, bytes, kDecommit);
+                VirtualFree(end, totalSpace, kDecommit);
                 committedEnd = end;
             }
         }

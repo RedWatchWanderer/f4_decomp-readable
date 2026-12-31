@@ -92,19 +92,19 @@ private:
 // src: PC_PDB_2019 0x1425451f0
 bool MovementAgentActorAvoider::IsActorOverlappingPath(const AvoidActorInfo& arInfo) const
 {
-    bool bOverlapping = false;
-    float fDistanceSquared = FLT_MAX;
+    bool passedZCheck = false;
+    float fdistanceFromPathSqr = FLT_MAX;
     NiPoint3A closestPointOnPath(arInfo.CurrentLocation);
     NiPoint3A ignoreTangent(NiPoint3_ZERO);
     if (pRegisterInterface) {
-        IMovementQueryPathFollowing* pPathManager = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
-        if (pPathManager && pPathManager->GetClosestPointOnPath(arInfo.CurrentLocation, 0.0f, closestPointOnPath, ignoreTangent)) {
+        IMovementQueryPathFollowing* ppathFollowing = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+        if (ppathFollowing && ppathFollowing->GetClosestPointOnPath(arInfo.CurrentLocation, 0.0f, closestPointOnPath, ignoreTangent)) {
             NiPoint3A position(arInfo.CurrentLocation);
             NiPoint3A offset = closestPointOnPath - position;
-            fDistanceSquared = offset.y * offset.y + offset.x * offset.x;
-            bOverlapping = fabsf(closestPointOnPath.z - position.z) < pMovementState->GetHeight() * 1.1f;
+            fdistanceFromPathSqr = offset.y * offset.y + offset.x * offset.x;
+            passedZCheck = fabsf(closestPointOnPath.z - position.z) < pMovementState->GetHeight() * 1.1f;
         }
     }
     float fRadius = pMovementState->GetWidth() * 0.5f + arInfo.fActorRadius;
-    return bOverlapping && fDistanceSquared < fRadius * fRadius;
+    return passedZCheck && fdistanceFromPathSqr < fRadius * fRadius;
 }

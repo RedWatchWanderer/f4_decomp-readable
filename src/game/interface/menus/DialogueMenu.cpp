@@ -636,29 +636,29 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
         cursorMenuOpen = ui->GetMenuOpen(InterfaceStrings::QCursorMenu());
     }
     if (cursorMenuOpen) {
-        const unsigned int width = BSGraphics_gState_uiScreenWidth;
+        const unsigned int screenWidth = BSGraphics_gState_uiScreenWidth;
         const float divider = fDialogueScreenDivider.uValue.f;
-        const int side = static_cast<int>(width * divider);
+        const int fixedScreenBorderX = static_cast<int>(screenWidth * divider);
         const int x = apEvent->x;
         float horizontal;
-        if (x <= side)
-            horizontal = static_cast<float>(side - x) / static_cast<float>(side) * -1.0f;
-        else if (x >= static_cast<int>(width) - side)
-            horizontal = static_cast<float>(x - static_cast<int>(width) + side) / static_cast<float>(side);
+        if (x <= fixedScreenBorderX)
+            horizontal = static_cast<float>(fixedScreenBorderX - x) / static_cast<float>(fixedScreenBorderX) * -1.0f;
+        else if (x >= static_cast<int>(screenWidth) - fixedScreenBorderX)
+            horizontal = static_cast<float>(x - static_cast<int>(screenWidth) + fixedScreenBorderX) / static_cast<float>(fixedScreenBorderX);
         else
             horizontal = 0.0f;
         const float yaw = fDialogueMaxCursorLookSpeed.uValue.f * horizontal;
 
-        const unsigned int height = BSGraphics_gState_uiScreenHeight;
-        const int top = static_cast<int>(height * divider);
-        const int bottom = static_cast<int>(height * fDialogueScreenBottomDivider.uValue.f);
-        const int y = apEvent->y;
+        const unsigned int screenHeight = BSGraphics_gState_uiScreenHeight;
+        const int fixedScreenTopBorderY = static_cast<int>(screenHeight * divider);
+        const int fixedScreenLowBorderY = static_cast<int>(screenHeight * fDialogueScreenBottomDivider.uValue.f);
+        const int inputY = apEvent->y;
         float vertical = 0.0f;
-        if (y <= top)
-            vertical = static_cast<float>(top - y) / static_cast<float>(top);
-        else if (y >= static_cast<int>(height) - bottom)
+        if (inputY <= fixedScreenTopBorderY)
+            vertical = static_cast<float>(fixedScreenTopBorderY - inputY) / static_cast<float>(fixedScreenTopBorderY);
+        else if (inputY >= static_cast<int>(screenHeight) - fixedScreenLowBorderY)
             vertical =
-                static_cast<float>(y - static_cast<int>(height) + bottom) / static_cast<float>(bottom) * -1.0f;
+                static_cast<float>(inputY - static_cast<int>(screenHeight) + fixedScreenLowBorderY) / static_cast<float>(fixedScreenLowBorderY) * -1.0f;
         const float pitch = fDialogueMaxCursorLookSpeed.uValue.f * vertical;
         BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(yaw, pitch);
     } else {

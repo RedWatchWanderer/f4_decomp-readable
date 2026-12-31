@@ -555,8 +555,8 @@ bool TESIdleManager::HasAction(const TESObjectREFR* apActionRef, const BGSAction
     if (apActionRef == nullptr || apAction == nullptr)
         return false;
 
-    IDLE_ANIM_ROOT* pIdleAnimRoot = TESIdleManager_GetIdleAnimRoot_TESObjectREFR(this, apActionRef);
-    if (pIdleAnimRoot != nullptr && NiFormArray_GetFormAt(&pIdleAnimRoot->ActionAnimA, apAction->uiIndex) != nullptr)
+    IDLE_ANIM_ROOT* proot = TESIdleManager_GetIdleAnimRoot_TESObjectREFR(this, apActionRef);
+    if (proot != nullptr && NiFormArray_GetFormAt(&proot->ActionAnimA, apAction->uiIndex) != nullptr)
         return true;
 
     bool hasAction = false;

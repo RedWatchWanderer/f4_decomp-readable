@@ -76,10 +76,10 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, PageSize, Flags>::RemoveEntry(
         } while (first < last);
     }
 
-    Node* child = apNode->pNodes[last];
+    Node* pnextNode = apNode->pNodes[last];
     if (last < entryCount && apNode->Entries[last].key.pData == arKey.pData) {
         BSFixedString_dtor(&apNode->Entries[last].key);
-        if (!child) {
+        if (!pnextNode) {
             --entryCount;
             ShiftLeft(apNode, last, entryCount);
             apNode->uiUsedEntries = entryCount;
@@ -87,17 +87,17 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, PageSize, Flags>::RemoveEntry(
             return true;
         }
 
-        RemoveEntryFromNonLeaf(apNode, child, aruiHeightModified, last);
+        RemoveEntryFromNonLeaf(apNode, pnextNode, aruiHeightModified, last);
         if (aruiHeightModified) {
-            HandleUnderflow(apNode, child, aruiHeightModified, last);
+            HandleUnderflow(apNode, pnextNode, aruiHeightModified, last);
         }
         return true;
     }
 
-    if (child) {
-        bool removed = RemoveEntry(child, aruiHeightModified, arKey, arFunctor);
+    if (pnextNode) {
+        bool removed = RemoveEntry(pnextNode, aruiHeightModified, arKey, arFunctor);
         if (aruiHeightModified) {
-            HandleUnderflow(apNode, child, aruiHeightModified, last);
+            HandleUnderflow(apNode, pnextNode, aruiHeightModified, last);
         }
         return removed;
     }

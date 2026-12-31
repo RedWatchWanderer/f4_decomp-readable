@@ -289,19 +289,19 @@ bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignmen
 
 {
   int64_t allocate;
-  uint32_t value2;
+  uint32_t inewSize;
 
-  value2 = 4;
+  inewSize = 4;
   if (4 < aiMinNewSize) {
-    value2 = aiMinNewSize;
+    inewSize = aiMinNewSize;
   }
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint32_t)(value2 * aiElemSize),(uint64_t)(aucAlignment),(uint8_t)(1));
+  allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint32_t)(inewSize * aiElemSize),(uint64_t)(aucAlignment),(uint8_t)(1));
   *self = allocate;
   if (allocate != 0) {
-    *(uint32_t *)(self + 1) = value2;
+    *(uint32_t *)(self + 1) = inewSize;
   }
   return allocate != 0;
 }
@@ -344,18 +344,18 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char aucAlignment, un
             iAllocSize = iInitialSize;
         bSuccess = pBuffer != 0;
     } else {
-        char* pNewBuffer = (char*)GetMemoryManager().Allocate(iNewSize * aiElemSize, aucAlignment, true);
-        bSuccess = pNewBuffer != 0;
+        char* pnewBuffer = (char*)GetMemoryManager().Allocate(iNewSize * aiElemSize, aucAlignment, true);
+        bSuccess = pnewBuffer != 0;
         if (bSuccess) {
             if (aiFrontCopyCount)
-                memmove_s(pNewBuffer, aiFrontCopyCount * aiElemSize, pBuffer, aiFrontCopyCount * aiElemSize);
+                memmove_s(pnewBuffer, aiFrontCopyCount * aiElemSize, pBuffer, aiFrontCopyCount * aiElemSize);
             if (aiBackCopyCount)
-                memmove_s(pNewBuffer + (aiFrontCopyCount + aiShiftCount) * aiElemSize, aiBackCopyCount * aiElemSize,
+                memmove_s(pnewBuffer + (aiFrontCopyCount + aiShiftCount) * aiElemSize, aiBackCopyCount * aiElemSize,
                           (char*)pBuffer + aiFrontCopyCount * aiElemSize, aiBackCopyCount * aiElemSize);
             void* pOldBuffer = pBuffer;
             if (pOldBuffer)
                 GetMemoryManager().Deallocate(pOldBuffer, true);
-            pBuffer = pNewBuffer;
+            pBuffer = pnewBuffer;
             iAllocSize = iNewSize;
         }
     }
@@ -478,7 +478,7 @@ struct ScrapAlloc {
 extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, uint8_t align, uint32_t minCap, uint32_t frontCount, uint32_t gapCount, uint32_t backCount, uint32_t elemSize) {
     uint32_t doubled = 2 * self->capacity;
     uint32_t newCap = (doubled > minCap) ? doubled : minCap;
-    bool result;
+    bool bres;
 
     if (!self->data) {
         uint32_t allocCap = (newCap > 4) ? newCap : 4;
@@ -486,25 +486,25 @@ extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, u
         if (self->data) {
             self->capacity = allocCap;
         }
-        result = (self->data != 0);
+        bres = (self->data != 0);
     } else {
-        void* newData = ScrapHeap_Allocate(self->heap, newCap * elemSize, align);
-        result = (newData != 0);
-        if (result) {
+        void* pnewBuffer = ScrapHeap_Allocate(self->heap, newCap * elemSize, align);
+        bres = (pnewBuffer != 0);
+        if (bres) {
             if (frontCount) {
                 uint32_t bytes = frontCount * elemSize;
-                memmove_s(newData, bytes, self->data, bytes);
+                memmove_s(pnewBuffer, bytes, self->data, bytes);
             }
             if (backCount) {
                 uint32_t bytes = backCount * elemSize;
-                memmove_s((char*)newData + (frontCount + gapCount) * elemSize, bytes, (char*)self->data + frontCount * elemSize, bytes);
+                memmove_s((char*)pnewBuffer + (frontCount + gapCount) * elemSize, bytes, (char*)self->data + frontCount * elemSize, bytes);
             }
             ScrapHeap_Deallocate(self->heap, self->data);
-            self->data = newData;
+            self->data = pnewBuffer;
             self->capacity = newCap;
         }
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x141b11960  bscore/BSTArray.cpp:476

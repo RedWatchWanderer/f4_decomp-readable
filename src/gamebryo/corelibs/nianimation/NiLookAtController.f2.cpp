@@ -198,21 +198,21 @@ void NiLookAtController::Update(NiUpdateData&)
         return;
 
     NiPoint3 forward = m_pkLookAt->m_kWorld.m_Translate;
-    NiAVObject* const target = static_cast<NiAVObject*>(m_pkTarget);
+    NiAVObject* const pkTarget = static_cast<NiAVObject*>(m_pkTarget);
 
     NiMatrix3 kParentWorldRot;
     NiPoint3 origin;
-    if (const NiNode* parent = target->m_pkParent) {
-        kParentWorldRot = parent->m_kWorld.m_Rotate;
-        const NiPoint3A rotated = {kParentWorldRot * target->m_kLocal.m_Translate};
-        const __m128 scaled = _mm_mul_ps(_mm_set1_ps(parent->m_kWorld.m_fScale), rotated.GetPacked());
-        const NiPoint3& translate = parent->m_kWorld.m_Translate;
+    if (const NiNode* pkParent = pkTarget->m_pkParent) {
+        kParentWorldRot = pkParent->m_kWorld.m_Rotate;
+        const NiPoint3A rotated = {kParentWorldRot * pkTarget->m_kLocal.m_Translate};
+        const __m128 scaled = _mm_mul_ps(_mm_set1_ps(pkParent->m_kWorld.m_fScale), rotated.GetPacked());
+        const NiPoint3& translate = pkParent->m_kWorld.m_Translate;
         origin.Set(_mm_cvtss_f32(scaled) + translate.x,
             _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0x55)) + translate.y,
             _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0xaa)) + translate.z);
     } else {
         kParentWorldRot = NiMatrix3_IDENTITY;
-        origin = target->m_kLocal.m_Translate;
+        origin = pkTarget->m_kLocal.m_Translate;
     }
 
     forward -= origin;
@@ -222,45 +222,45 @@ void NiLookAtController::Update(NiUpdateData&)
         kRot.SetIdentity();
     } else {
         forward.Unitize(NiSqrt(distanceSquared));
-        NiPoint3 up;
+        NiPoint3 kUp;
         float projection;
         if (!(forward.z >= 1.001f) && forward.z > 0.999f) {
-            up = NiPoint3_UNIT_Y;
+            kUp = NiPoint3_UNIT_Y;
             projection = forward.y;
         } else {
-            up = NiPoint3_UNIT_Z;
+            kUp = NiPoint3_UNIT_Z;
             projection = forward.z;
         }
         NiPoint3 projected = forward;
         projected *= projection;
-        up -= projected;
-        up.Unitize();
+        kUp -= projected;
+        kUp.Unitize();
         if (!GetFlip())
             forward = -forward;
         const Axis axis = GetAxis();
-        const NiPoint3 right = up.Cross(forward);
+        const NiPoint3 right = kUp.Cross(forward);
 
         switch (axis) {
         case X_AXIS:
             kRot.m_pEntry[0].Set(forward);
-            kRot.m_pEntry[1].Set(up);
+            kRot.m_pEntry[1].Set(kUp);
             kRot.m_pEntry[2].Set(-right);
             break;
         case Y_AXIS:
             kRot.m_pEntry[0].Set(right);
             kRot.m_pEntry[1].Set(forward);
-            kRot.m_pEntry[2].Set(-up);
+            kRot.m_pEntry[2].Set(-kUp);
             break;
         case Z_AXIS:
             kRot.m_pEntry[0].Set(right);
-            kRot.m_pEntry[1].Set(up);
+            kRot.m_pEntry[1].Set(kUp);
             kRot.m_pEntry[2].Set(forward);
             break;
         }
 
         kRot = kParentWorldRot.TransposeTimes(kRot);
     }
-    target->m_kLocal.m_Rotate = kRot;
+    pkTarget->m_kLocal.m_Rotate = kRot;
 }
 
 // @f4 0x142af19f0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

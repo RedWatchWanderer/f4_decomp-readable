@@ -267,13 +267,13 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
           arActor.parentCell ? TESObjectCELL_GetbhkWorld(arActor.parentCell) : 0;
       Actor *actorB =
           target->cFormType == 0x41 ? static_cast<Actor *>(target) : 0;
-      NiAVObject *attachB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
-      bhkNPCollisionObject *collisionB = attachB ? bhkNPCollisionObject_GetbhkNPCollisionObject(attachB) : 0;
+      NiAVObject *pattachNodeB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
+      bhkNPCollisionObject *collisionB = pattachNodeB ? bhkNPCollisionObject_GetbhkNPCollisionObject(pattachNodeB) : 0;
       if (!collisionB) {
         collisionB = rootB ? bhkUtilFunctions_FindFirstCollisionObject(rootB) : 0;
-        attachB = collisionB ? collisionB->sceneObject : 0;
+        pattachNodeB = collisionB ? collisionB->sceneObject : 0;
       }
-      if (attachA && attachB && collisionA && collisionB && world) {
+      if (attachA && pattachNodeB && collisionA && collisionB && world) {
         if (abAdd && actorB) {
           if (Actor_IsDeferredKill(actorB))
             Actor_EndDeferredKill(actorB, false);
@@ -284,7 +284,7 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
         NiPoint3 constraintOffsetB(NiPoint3_ZERO.x, NiPoint3_ZERO.y,
                                    NiPoint3_ZERO.z);
         IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(&arActor.graphManager, FixedStrings_strConstraintOffset, constraintOffsetA);
-        TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, &arActor, target, attachA, attachB,
+        TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, &arActor, target, attachA, pattachNodeB,
                       constraintOffsetA, constraintOffsetB,
                       request->uiTargetCollisionGroup,
                       abAdd ? real_38d1b717 : fConstraintTargetDynamicMassScaleInv, abAdd);

@@ -914,32 +914,32 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
     float fPower = 0.0f;
     if (apProjectile->fPower >= 0.0f)
         fPower = apProjectile->fPower;
-    float fDamageMult = apProjectile->GetDistanceDamageMult(apTarget) * fPower * fProjectileCount;
-    fHealthDamage *= fDamageMult;
-    float fCriticalHealthDamage = DetermineCriticalDamage();
-    float fCriticalPhysicalDamage = fCriticalHealthDamage;
+    float fdamageMult = apProjectile->GetDistanceDamageMult(apTarget) * fPower * fProjectileCount;
+    fHealthDamage *= fdamageMult;
+    float fcritDamageHealth = DetermineCriticalDamage();
+    float fcritDamagePhysical = fcritDamageHealth;
     float fBaseHealthDamage = fHealthDamage;
     float fBasePhysicalDamage = fHealthDamage; // Q14: the physical damage before the weapon damage is collected, kept for the bytes (the PDB lists no such local); without it (fBaseHealthDamage used in its place) the function is the same 789 B with 8 B differing, the float register choices in the critical-damage sums
     fPhysicalDamage = fBasePhysicalDamage;
-    CollectDamage(Weapon, fDamageMult);
-    fCriticalHealthDamage += (fHealthDamage - fBaseHealthDamage) * (fCriticalDamageMult - 1.0f);
-    fCriticalPhysicalDamage += (fPhysicalDamage - fBasePhysicalDamage) * (fCriticalDamageMult - 1.0f);
+    CollectDamage(Weapon, fdamageMult);
+    fcritDamageHealth += (fHealthDamage - fBaseHealthDamage) * (fCriticalDamageMult - 1.0f);
+    fcritDamagePhysical += (fPhysicalDamage - fBasePhysicalDamage) * (fCriticalDamageMult - 1.0f);
     fTotalDamage = fHealthDamage;
     AdjustAttackDamage();
     SetFlag(HD_BLOCK_CANDIDATE, apProjectile->IsFlagSet(0x8000000ull)); // the projectile's flag bit 27
-    fHealthDamage += fCriticalHealthDamage;
-    fPhysicalDamage += fCriticalPhysicalDamage;
+    fHealthDamage += fcritDamageHealth;
+    fPhysicalDamage += fcritDamagePhysical;
     SetTargetedLimb(apProjectile);
     ReduceDamage(!IsFlagSet(HD_BLOCK_CANDIDATE));
     if (fProjectileCount > 1.0f)
     {
-        float fInverseCount = 1.0f / fProjectileCount;
-        fHealthDamage *= fInverseCount;
-        fPhysicalDamage *= fInverseCount;
-        fTotalDamage *= fInverseCount;
-        fTargetedLimbDamage *= fInverseCount;
-        fResistedTypedDamage *= fInverseCount;
-        fResistedPhysicalDamage *= fInverseCount;
+        float fperProjectileMult = 1.0f / fProjectileCount;
+        fHealthDamage *= fperProjectileMult;
+        fPhysicalDamage *= fperProjectileMult;
+        fTotalDamage *= fperProjectileMult;
+        fTargetedLimbDamage *= fperProjectileMult;
+        fResistedTypedDamage *= fperProjectileMult;
+        fResistedPhysicalDamage *= fperProjectileMult;
     }
     MultLimbDamage();
     DetermineOutcome();
@@ -1135,13 +1135,13 @@ void HitData::InitializeExplosionData(
     hTarget = apTarget->GetActorHandle();
   Weapon = arWeapon;
   fHealthDamage = afDamage * afPower;
-  float criticalHealth = DetermineCriticalDamage();
-  float criticalPhysical = criticalHealth;
+  float fcritDamageHealth = DetermineCriticalDamage();
+  float fcritDamagePhysical = fcritDamageHealth;
   float base = fHealthDamage;
   fPhysicalDamage = base;
   CollectDamage(arWeapon, afPower);
-  criticalHealth += (fHealthDamage - base) * (fCriticalDamageMult - 1.0f);
-  criticalPhysical += (fPhysicalDamage - base) * (fCriticalDamageMult - 1.0f);
+  fcritDamageHealth += (fHealthDamage - base) * (fCriticalDamageMult - 1.0f);
+  fcritDamagePhysical += (fPhysicalDamage - base) * (fCriticalDamageMult - 1.0f);
   eStagger = !HasFlag(14) ? CombatFormulas::CalcExplosionStagger(
                                apTarget, &arExplosion, afPower) : kNone;
   if (apExplosionOwner && apExplosionOwner == TESObjectREFR_pPlayerRefr)
@@ -1150,8 +1150,8 @@ void HitData::InitializeExplosionData(
   BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x7c, apTarget,
                                   &fHealthDamage);
   AdjustAttackDamage();
-  fHealthDamage += criticalHealth;
-  fPhysicalDamage += criticalPhysical;
+  fHealthDamage += fcritDamageHealth;
+  fPhysicalDamage += fcritDamagePhysical;
   ReduceDamage(true);
   DetermineOutcome();
 }

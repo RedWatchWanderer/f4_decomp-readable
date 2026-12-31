@@ -64,17 +64,17 @@ bool TESObjectREFR::SortsBeforeRef(TESObjectREFR* apRef)
 {
     if (apRef)
     {
-        float fSize = data.pObjectReference ? data.pObjectReference->GetBoundSize() : 1.0f;
-        if (!_finite(fSize) || _isnan(fSize))
-            fSize = -1.0f;
+        float fsize = data.pObjectReference ? data.pObjectReference->GetBoundSize() : 1.0f;
+        if (!_finite(fsize) || _isnan(fsize))
+            fsize = -1.0f;
 
-        float fBestSize = apRef->data.pObjectReference ? apRef->data.pObjectReference->GetBoundSize() : 1.0f;
-        if (!_finite(fBestSize) || _isnan(fBestSize))
-            fBestSize = -1.0f;
+        float fcompsize = apRef->data.pObjectReference ? apRef->data.pObjectReference->GetBoundSize() : 1.0f;
+        if (!_finite(fcompsize) || _isnan(fcompsize))
+            fcompsize = -1.0f;
 
-        if (fSize < fBestSize)
+        if (fsize < fcompsize)
             return true;
-        if (fSize == fBestSize)
+        if (fsize == fcompsize)
             return CompareBaseID(apRef);
         return true;
     }

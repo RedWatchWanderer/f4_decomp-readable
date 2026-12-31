@@ -150,7 +150,7 @@ protected:
 
 // src: PC_PDB_2019 0x141c2ba20
 bool BSBlendTreadTransfInterpolator::BlendValues(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) {
-  float fLerp = 0.0f;
+  float fdiffBlendLerp = 0.0f;
   for (unsigned char uc = 0; uc < m_ucArraySize; uc++) {
     InterpArrayItem &kItem = m_pkInterpArray[uc];
     if (kItem.m_spInterpolator && kItem.m_fNormalizedWeight > 0.0f) {
@@ -160,11 +160,11 @@ bool BSBlendTreadTransfInterpolator::BlendValues(float fTime, NiObjectNET *pkInt
       if (fUpdateTime != NiBlendInterpolator_INVALID_TIME) {
         NiQuatTransform kTransform;
         if (kItem.m_spInterpolator->Update(fUpdateTime, pkInterpTarget, kTransform))
-          fLerp += static_cast<BSTreadTransfInterpolator *>(kItem.m_spInterpolator)->fCurrLerp * kItem.m_fNormalizedWeight;
+          fdiffBlendLerp += static_cast<BSTreadTransfInterpolator *>(kItem.m_spInterpolator)->fCurrLerp * kItem.m_fNormalizedWeight;
       }
     }
   }
-  fCurrLerp += fLerp;
+  fCurrLerp += fdiffBlendLerp;
   if (fCurrLerp > 1.0f)
     fCurrLerp -= 1.0f;
   else if (fCurrLerp < 0.0f)

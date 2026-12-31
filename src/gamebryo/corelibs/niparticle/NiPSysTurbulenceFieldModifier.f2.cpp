@@ -224,15 +224,15 @@ bool NiPSysTurbulenceFieldModifier::Update(float fTime, NiPSysData* pkData, NiPo
         if (m_bUseMaxDistance && fDistance > m_fMaxDistance)
             continue;
 
-        NiPoint3 kPush;
-        kPush.x = BSRandom::Float(-1.0f, 1.0f);
-        kPush.y = BSRandom::Float(-1.0f, 1.0f);
-        kPush.z = BSRandom::Float(-1.0f, 1.0f);
+        NiPoint3 kDeltaV;
+        kDeltaV.x = BSRandom::Float(-1.0f, 1.0f);
+        kDeltaV.y = BSRandom::Float(-1.0f, 1.0f);
+        kDeltaV.z = BSRandom::Float(-1.0f, 1.0f);
         const float fStrength = m_fMagnitude / (fDistance * m_fAttenuation + 1.0f);
-        kPush.x *= fStrength;
-        kPush.y *= fStrength;
-        kPush.z *= fStrength;
-        kVelocity = Sum(kVelocity, kPush);
+        kDeltaV.x *= fStrength;
+        kDeltaV.y *= fStrength;
+        kDeltaV.z *= fStrength;
+        kVelocity = Sum(kVelocity, kDeltaV);
     }
     return true;
 }

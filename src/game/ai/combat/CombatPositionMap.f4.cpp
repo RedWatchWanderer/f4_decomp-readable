@@ -1601,15 +1601,15 @@ public:
 void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEvent)
 {
     BSPathingLocation destination;
-    CombatPath* pPath = arEvent.pPath;
+    CombatPath* ppath = arEvent.pPath;
 
-    if (arEvent.uiNewState == 2 && pPath->GetPathDestination_2(&destination))
+    if (arEvent.uiNewState == 2 && ppath->GetPathDestination_2(&destination))
     {
         CombatPositionMap::POSITION position;
         unsigned int requestFlags;
-        if (pPath->GetRequest() == nullptr)
+        if (ppath->GetRequest() == nullptr)
             goto primary;
-        requestFlags = pPath->GetRequest()->Flags.Flags;
+        requestFlags = ppath->GetRequest()->Flags.Flags;
         if (((unsigned char)(requestFlags >> 21) & 1) == 0)
             goto primary;
         position = CombatPositionMap::SECONDARY;
@@ -1618,22 +1618,22 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
         position = CombatPositionMap::PRIMARY;
     havePosition:
         BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(arEvent.pAttacker, destination.Location, position);
-        unsigned int pathFlags = pPath->Flags.Flags;
+        unsigned int pathFlags = ppath->Flags.Flags;
         if (((unsigned char)(pathFlags >> 1) & 1) == 0)
             goto done;
-        if (CombatPathUtilities::GetChildPath(pPath) != nullptr)
+        if (CombatPathUtilities::GetChildPath(ppath) != nullptr)
             goto done;
         goto unreserve;
     }
     else if ((arEvent.uiOldState - 1) <= 3 && arEvent.uiNewState >= 5)
     {
-        unsigned int pathType = pPath->GetObjectType();
+        unsigned int pathType = ppath->GetObjectType();
         if (pathType != CombatAnimatedPath::GetClassType() || arEvent.uiNewState == 5)
         {
             bool bSecondary;
-            if (pPath->GetRequest() != nullptr)
+            if (ppath->GetRequest() != nullptr)
             {
-                bSecondary = ((unsigned char)(pPath->GetRequest()->Flags.Flags >> 21) & 1) != 0;
+                bSecondary = ((unsigned char)(ppath->GetRequest()->Flags.Flags >> 21) & 1) != 0;
                 if (bSecondary && arEvent.uiNewState == 6)
                     goto unreserve;
             }

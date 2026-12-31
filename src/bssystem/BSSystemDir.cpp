@@ -71,7 +71,7 @@ extern const char BSSystemDir_cSep;
 bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStartLoc)
 {
     char buffer[260];
-    bool bResult = true;
+    bool success = true;
 
     if (aStartLoc != 0) {
         strcpy_s(buffer, 260, apPath);
@@ -79,30 +79,30 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 
     char* pWrite = buffer + aStartLoc;
     apPath += aStartLoc;
-    BSSystemFile::ErrorCode eError = BSSystemFile::kError_None;
+    BSSystemFile::ErrorCode errorCode = BSSystemFile::kError_None;
 
-    while (bResult) {
-        char c = *apPath++;
-        if (c == '\0') {
+    while (success) {
+        char curChar = *apPath++;
+        if (curChar == '\0') {
             break;
         }
-        if (c == '/' || c == '\\') {
+        if (curChar == '/' || curChar == '\\') {
             *pWrite = '\0';
             if (!BSstrempty(buffer) && pWrite[-1] != ':') {
-                eError = MakeDir(buffer);
+                errorCode = MakeDir(buffer);
             }
-            if (eError == BSSystemFile::kError_None || eError == BSSystemFile::kError_AlreadyExists) {
-                bResult = true;
+            if (errorCode == BSSystemFile::kError_None || errorCode == BSSystemFile::kError_AlreadyExists) {
+                success = true;
             } else {
-                bResult = false;
+                success = false;
             }
             *pWrite = BSSystemDir_cSep;
         } else {
-            *pWrite = c;
+            *pWrite = curChar;
         }
         ++pWrite;
     }
-    return bResult;
+    return success;
 }
 
 // @f4 0x141b56b30  bssystem/BSSystemDir.cpp:81

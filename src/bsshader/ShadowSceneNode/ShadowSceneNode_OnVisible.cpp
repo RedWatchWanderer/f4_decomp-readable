@@ -442,19 +442,19 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
     {
 
         ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
-        bool* pbWasAppCulled = 0;
+        bool* pbcullstate = 0;
         unsigned int uiIndex = 0;
 
         if (pBSPortalGraph->GetAlwaysRenderArrayCount() != 0)
         {
-            pbWasAppCulled = static_cast<bool*>(pHeap->Allocate(pBSPortalGraph->GetAlwaysRenderArrayCount(), 8));
-            memset(pbWasAppCulled, 0, pBSPortalGraph->GetAlwaysRenderArrayCount());
+            pbcullstate = static_cast<bool*>(pHeap->Allocate(pBSPortalGraph->GetAlwaysRenderArrayCount(), 8));
+            memset(pbcullstate, 0, pBSPortalGraph->GetAlwaysRenderArrayCount());
             for (unsigned int uiElement = 0; uiElement < pBSPortalGraph->GetAlwaysRenderArrayCount(); ++uiElement)
             {
                 NiAVObject* pkObject = pBSPortalGraph->GetAlwaysRenderAt(uiElement);
                 if (pkObject)
                 {
-                    pbWasAppCulled[uiElement] = (pkObject->m_uFlags.Flags & 1) != 0;
+                    pbcullstate[uiElement] = (pkObject->m_uFlags.Flags & 1) != 0;
                     pkObject->SetAppCulled(true);
                 }
             }
@@ -496,9 +496,9 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
                 }
             }
 
-            for (unsigned int uiChild = 4; uiChild < m_kChildren.m_usSize; ++uiChild)
+            for (unsigned int i = 4; i < m_kChildren.m_usSize; ++i)
             {
-                NiAVObject* pkChild = m_kChildren.m_pBase[uiChild];
+                NiAVObject* pkChild = m_kChildren.m_pBase[i];
                 if (pkChild)
                     pkChild->Cull(arCuller);
             }
@@ -534,7 +534,7 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
         for (; uiIndex < pBSPortalGraph->GetAlwaysRenderArrayCount(); ++uiIndex)
         {
             NiAVObject* pkObject = pBSPortalGraph->GetAlwaysRenderAt(uiIndex);
-            if (pkObject && !pbWasAppCulled[uiIndex])
+            if (pkObject && !pbcullstate[uiIndex])
             {
                 pkObject->SetAppCulled(false);
                 pkObject->Cull(arCuller);
@@ -544,7 +544,7 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
         if (pBSPortalGraph->spPortalNodeRoot)
             pBSPortalGraph->spPortalNodeRoot->SetAppCulled(false);
 
-        pHeap->Deallocate(pbWasAppCulled);
+        pHeap->Deallocate(pbcullstate);
     }
     else
     {

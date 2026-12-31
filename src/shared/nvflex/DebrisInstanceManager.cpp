@@ -777,16 +777,16 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
-        entry_type* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                entry->~entry_type();
+        entry_type* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                pentry->~entry_type();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             allocator.Deallocate(entries);
@@ -957,11 +957,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = DebrisInstanceManager_lambda_8bc22d20_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = DebrisInstanceManager_lambda_8bc22d20_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1020,22 +1020,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, node);
+            result = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(pthing, visitor);
                 }
             }
         }
@@ -1835,7 +1835,7 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1852,8 +1852,8 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -1864,7 +1864,7 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DebrisInstanceGroup
@@ -1966,27 +1966,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisIn
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

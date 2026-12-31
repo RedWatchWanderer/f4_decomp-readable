@@ -173,12 +173,12 @@ CreditsMenu::CreditsMenu(const UIMessage&)
     depthPriority = 15;
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "CreditsMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
-    BSGFxShaderFXTarget& menu = *filterHolder;
-    SetUpButtonBar(menu, "ButtonHintBar_mc", kGameplayHUDColor);
-    BSGFxObject::make_unique_ptr(pCreditsContainer, menu, "CreditsContainer");
+    BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
+    SetUpButtonBar(rfilterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
+    BSGFxObject::make_unique_ptr(pCreditsContainer, rfilterHolder, "CreditsContainer");
     pCreditsContainer->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(pCreditsContainer.get());
-    BSGFxObject::make_unique_ptr(pBackground, menu, "Background_mc");
+    BSGFxObject::make_unique_ptr(pBackground, rfilterHolder, "Background_mc");
     shaderFXObjects.push_back(pBackground.get());
     NiColor background(0.1f, 0.1f, 0.1f);
     pBackground->EnableShadedBackground(background, real_3f800000);

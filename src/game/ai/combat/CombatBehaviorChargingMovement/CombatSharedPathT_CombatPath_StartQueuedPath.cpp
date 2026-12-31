@@ -229,19 +229,19 @@ public:
 template <>
 bool CombatSharedPathT<CombatPath>::StartQueuedPath()
 {
-    bool bStarted = false;
+    bool bresult = false;
     if (spMeetPartnerPath)
     {
         spMeetPartnerPath->Start();
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->RemovePath(this);
-        bStarted = true;
+        bresult = true;
     }
     else if (UpdateCurrentRequest())
     {
-        bStarted = CombatPath::StartQueuedPath();
+        bresult = CombatPath::StartQueuedPath();
     }
 
-    if (bStarted)
+    if (bresult)
     {
         SetState(CombatPath::STATE(2));
         eInternalState = CombatPath::STATE(2);
@@ -272,6 +272,6 @@ bool CombatSharedPathT<CombatPath>::StartQueuedPath()
         }
         AddPathController(pController);
     }
-    return bStarted;
+    return bresult;
 }
 

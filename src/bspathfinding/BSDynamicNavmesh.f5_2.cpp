@@ -246,12 +246,12 @@ namespace
 
         for (BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& spNavmesh : arOutNewNavmeshesA)
         {
-            TESObjectCELL* pCell = spNavmesh->GetParentCell();
-            if (!pCell || (pCell->sCellFlags & 1))
+            TESObjectCELL* pcell = spNavmesh->GetParentCell();
+            if (!pcell || (pcell->sCellFlags & 1))
                 continue;
 
-            float fCellX = static_cast<float>(pCell->GetDataX() << 12);
-            float fCellY = static_cast<float>(pCell->GetDataY() << 12);
+            float fCellX = static_cast<float>(pcell->GetDataX() << 12);
+            float fCellY = static_cast<float>(pcell->GetDataY() << 12);
 
             float fMaxX = fCellX + 4096.0f; // Q14: the cell's maximum x bound, kept for the bytes (the PDB lists no such local); 837 B with the named bounds, 869 B with the bound expressions written inline at each compare
             float fMaxY = fCellY + 4096.0f; // Q14: the cell's maximum y bound, kept for the bytes (the PDB lists no such local); see the maximum x bound: the two are measured together

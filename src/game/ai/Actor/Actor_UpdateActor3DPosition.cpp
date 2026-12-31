@@ -232,9 +232,9 @@ void Actor::UpdateActor3DPosition()
 
             if (p3D->GetFlag(NiAVObject::kUnkFlag14))
             {
-                BSFadeNode* pFadeNode = p3D->GetAsBSFadeNode();
-                if (pFadeNode)
-                    pFadeNode->SetFlag(NiAVObject::kUnkFlag30, false);
+                BSFadeNode* pfn = p3D->GetAsBSFadeNode();
+                if (pfn)
+                    pfn->SetFlag(NiAVObject::kUnkFlag30, false);
             }
         }
 

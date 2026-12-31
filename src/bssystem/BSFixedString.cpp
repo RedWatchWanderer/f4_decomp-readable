@@ -128,23 +128,23 @@ void BSStringPool::Iterate(BSStringPool::IterationCallback& aCallback)
             }
         }
 
-        for (Entry* pEntry = *ppBucket; pEntry; pEntry = pEntry->pNext)
+        for (Entry* pcurr = *ppBucket; pcurr; pcurr = pcurr->pNext)
         {
             void* pString;
-            if (static_cast<uint8_t>(pEntry->uiFlags >> Entry::FLAG_WIDE_SHIFT) & 1)
+            if (static_cast<uint8_t>(pcurr->uiFlags >> Entry::FLAG_WIDE_SHIFT) & 1)
             {
-                if (static_cast<uint8_t>(pEntry->uiFlags >> Entry::FLAG_EXTERNAL_SHIFT) & 1)
-                    pString = BSStringPool_Entry_GetStringW(pEntry->pProxy);
+                if (static_cast<uint8_t>(pcurr->uiFlags >> Entry::FLAG_EXTERNAL_SHIFT) & 1)
+                    pString = BSStringPool_Entry_GetStringW(pcurr->pProxy);
                 else
-                    pString = &pEntry->ucData;
+                    pString = &pcurr->ucData;
                 aCallback.VisitWide_(usBucket, pString);
             }
             else
             {
-                if (static_cast<uint8_t>(pEntry->uiFlags >> Entry::FLAG_EXTERNAL_SHIFT) & 1)
-                    pString = BSStringPool_Entry_GetStringC(pEntry->pProxy);
+                if (static_cast<uint8_t>(pcurr->uiFlags >> Entry::FLAG_EXTERNAL_SHIFT) & 1)
+                    pString = BSStringPool_Entry_GetStringC(pcurr->pProxy);
                 else
-                    pString = &pEntry->ucData;
+                    pString = &pcurr->ucData;
                 aCallback.Visit_(usBucket, pString);
             }
         }
@@ -399,13 +399,13 @@ public:
 // Points the string at the pooled copy of the text (empty for a null pointer), then releases the old entry.  src: modding community (F4SE 0.6.23, Ref::Set)
 BSFixedString& BSFixedString::operator=(const char* string)
 {
-    BSStringPool::Entry* old = data;
+    BSStringPool::Entry* ptemp = data;
     if (string) {
         GetEntry_char(data, string, false);
     } else {
         data = 0;
     }
-    BSStringPool_Entry_Release(&old);
+    BSStringPool_Entry_Release(&ptemp);
     return *this;
 }
 }   // namespace ns_BSFixedString_operator_shl
@@ -432,7 +432,7 @@ RefCountedNode** BSFixedString_operator_assign(RefCountedNode** handle, RefCount
 
     if (incoming != previous)
     {
-        RefCountedNode* oldValue = previous;
+        RefCountedNode* ptemp = previous;
         if (incoming != 0)
         {
             uint32_t observed = incoming->refCount;
@@ -446,7 +446,7 @@ RefCountedNode** BSFixedString_operator_assign(RefCountedNode** handle, RefCount
             } while (observed != expected);
         }
         *handle = incoming;
-        BSStringPool_Entry_Release(&oldValue);
+        BSStringPool_Entry_Release(&ptemp);
     }
 
     return handle;
@@ -790,13 +790,13 @@ struct Cls {
 
 extern "C" Cls* BSFixedStringW_operator_shl(Cls* self, void* apString)
 {
-    void* old = self->ptr;
+    void* ptemp = self->ptr;
     if (apString != nullptr) {
         GetEntry_wchar_t(self, apString, 0);
-        BSStringPool_Entry_Release(&old);
+        BSStringPool_Entry_Release(&ptemp);
     } else {
         self->ptr = nullptr;
-        BSStringPool_Entry_Release(&old);
+        BSStringPool_Entry_Release(&ptemp);
     }
     return self;
 }
@@ -824,7 +824,7 @@ RefCountedNode** BSFixedStringW_operator_assign(RefCountedNode** handle, RefCoun
 
     if (incoming != previous)
     {
-        RefCountedNode* oldValue = previous;
+        RefCountedNode* ptemp = previous;
         if (incoming != 0)
         {
             uint32_t observed = incoming->refCount;
@@ -838,7 +838,7 @@ RefCountedNode** BSFixedStringW_operator_assign(RefCountedNode** handle, RefCoun
             } while (observed != expected);
         }
         *handle = incoming;
-        BSStringPool_Entry_Release(&oldValue);
+        BSStringPool_Entry_Release(&ptemp);
     }
 
     return handle;
@@ -1080,12 +1080,12 @@ void BSStringPool_Entry_Release(void** slot);
 // handle with the interned form of text and releases the previous handle.
 void** AssignStringHandle(void** self, const char* apString)
 {
-    void* previous = *self;
+    void* ptemp = *self;
     if (apString)
         GetEntry_char(self, apString, true);
     else
         *self = nullptr;
-    BSStringPool_Entry_Release(&previous);
+    BSStringPool_Entry_Release(&ptemp);
     return self;
 }
 }   // namespace ns_BSFixedStringCS_operator_shl
@@ -1113,7 +1113,7 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
 
     if (incoming != previous)
     {
-        LocalRefCountedNode* oldValue = previous;
+        LocalRefCountedNode* ptemp = previous;
         if (incoming != 0)
         {
             uint32_t observed = incoming->refCount;
@@ -1127,7 +1127,7 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
             } while (observed != expected);
         }
         *handle = incoming;
-        BSStringPool_Entry_Release((RefCountedNode**)&oldValue);
+        BSStringPool_Entry_Release((RefCountedNode**)&ptemp);
     }
 
     return handle;
@@ -1464,13 +1464,13 @@ public:
 // Points the string at the pooled copy of the wide text (empty for a null pointer), then releases the old entry.  src: modding community (F4SE 0.6.23, SetWideString)
 BSFixedString& BSFixedString::operator=(const wchar_t* string)
 {
-    BSStringPool::Entry* old = data;
+    BSStringPool::Entry* ptemp = data;
     if (string) {
         GetEntry_wchar_t(data, string, true);
     } else {
         data = 0;
     }
-    BSStringPool_Entry_Release(&old);
+    BSStringPool_Entry_Release(&ptemp);
     return *this;
 }
 }   // namespace ns_BSFixedStringWCS_operator_shl
@@ -1498,7 +1498,7 @@ LocalRefCountedNode** BSFixedStringWCS_operator_assign(LocalRefCountedNode** han
 
     if (incoming != previous)
     {
-        LocalRefCountedNode* oldValue = previous;
+        LocalRefCountedNode* ptemp = previous;
         if (incoming != 0)
         {
             uint32_t observed = incoming->refCount;
@@ -1512,7 +1512,7 @@ LocalRefCountedNode** BSFixedStringWCS_operator_assign(LocalRefCountedNode** han
             } while (observed != expected);
         }
         *handle = incoming;
-        BSStringPool_Entry_Release((RefCountedNode**)&oldValue);
+        BSStringPool_Entry_Release((RefCountedNode**)&ptemp);
     }
 
     return handle;
@@ -2104,7 +2104,7 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
     unsigned short character = *apString;
     const wchar_t* cursor = apString;
     unsigned int crc = 0;
-    unsigned int length = 0;
+    unsigned int uilen = 0;
 
     if (*apString != 0)
     {
@@ -2112,7 +2112,7 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
         {
             ++cursor;
             unsigned short lowered = towlower(character);
-            length++;
+            uilen++;
             unsigned int index = (crc ^ lowered) & 0xff;
             unsigned int mixed = (crc >> 8) ^ usCRCTable[index];
             unsigned int t0 = mixed;
@@ -2126,7 +2126,7 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
     {
         *ausCRC = 0;
     }
-    return length;
+    return uilen;
 }
 
 // @f4 0x141b43720  bssystem/BSFixedString.cpp:706

@@ -83,8 +83,8 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
 
     m_solution->m_startIndex = ifirstLoadedNode;
     m_solution->m_endIndex = ilastLoadedNode;
-    bool detailed = BuildDetailedPathForLoadedVirtualNodes();
-    if (!detailed)
+    bool bbuildDetailedPathRes = BuildDetailedPathForLoadedVirtualNodes();
+    if (!bbuildDetailedPathRes)
     {
         BSPathingSolution* solution = m_solution;
         IPathBuilderTracker* tracker = m_request ? &m_request->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
@@ -98,7 +98,7 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
         m_solution->SmoothHeights(m_request);
     bool startTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
     bool endTangent = false;
-    if (detailed)
+    if (bbuildDetailedPathRes)
         endTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
 
     if (bUseTangentSmoothingSC_uValue_str)
@@ -116,7 +116,7 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
                 ValidateCurvatureOrClearTangentAtNode(*m_solution, m_solution->m_nodeCount - 1, m_request->m_curvature);
         }
     }
-    return detailed;
+    return bbuildDetailedPathRes;
 }
 }   // namespace ns_BSPathBuilder_BuildDetailedPath
 

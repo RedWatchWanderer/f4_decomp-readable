@@ -80,16 +80,16 @@ static_assert(sizeof(BSLODMultiIndexTriShape) == 528, "layout");
 NiObject* BSLODMultiIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSLODMultiIndexTriShape* clone = new BSLODMultiIndexTriShape;
-    BSMultiIndexTriShape::CopyMembers(clone, kCloning);
+    BSLODMultiIndexTriShape* pkObject = new BSLODMultiIndexTriShape;
+    BSMultiIndexTriShape::CopyMembers(pkObject, kCloning);
     size_t level = 0;
     do
     {
-        clone->uiNumPrimitivesA[0][level] = uiNumPrimitivesA[0][level];
-        clone->uiNumPrimitivesA[1][level] = uiNumPrimitivesA[1][level];
-        clone->uiNumPrimitivesA[2][level] = uiNumPrimitivesA[2][level];
+        pkObject->uiNumPrimitivesA[0][level] = uiNumPrimitivesA[0][level];
+        pkObject->uiNumPrimitivesA[1][level] = uiNumPrimitivesA[1][level];
+        pkObject->uiNumPrimitivesA[2][level] = uiNumPrimitivesA[2][level];
     } while (++level != 2);
-    return clone;
+    return pkObject;
 }
 }   // namespace ns_BSLODMultiIndexTriShape_CreateClone
 

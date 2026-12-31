@@ -225,8 +225,8 @@ bool MissileProjectile::ProcessBounce()
         }
 
         NiAVObject* p3D = __vftable->Get3D(this);
-        bhkWorld* pWorld = pParentCell ? pParentCell->GetbhkWorld() : nullptr;
-        if (p3D != nullptr && pWorld != nullptr && spModelCollision.m_pObject != nullptr)
+        bhkWorld* pworld = pParentCell ? pParentCell->GetbhkWorld() : nullptr;
+        if (p3D != nullptr && pworld != nullptr && spModelCollision.m_pObject != nullptr)
         {
             __vftable->DetachHavok(this, nullptr);
             p3D->SetCollisionObject(spModelCollision.m_pObject);
@@ -298,7 +298,7 @@ bool MissileProjectile::ProcessBounce()
             int lockMode = 1;
             if (bhkAutoWorldMark_UseEmptyMarks == 0)
             {
-                pLockedWorld = pWorld->spWorldNP.val();
+                pLockedWorld = pworld->spWorldNP.val();
                 if (pLockedWorld != nullptr)
                     hknpBSWorld_markForWrite(pLockedWorld);
             }
@@ -309,7 +309,7 @@ bool MissileProjectile::ProcessBounce()
             }
 
             bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, false, true);
-            pWorld->AddObjects(p3D, true, true, 0, false, nullptr);
+            pworld->AddObjects(p3D, true, true, 0, false, nullptr);
             CFilter filter = spModelCollision.m_pObject->GetCollisionFilterInfo();
             filter.uiFilter = (filter.uiFilter & 0xffffff80) | 4;
             bhkNPCollisionObject* pModelCollision = spModelCollision.m_pObject;

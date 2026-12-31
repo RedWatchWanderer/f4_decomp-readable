@@ -730,9 +730,9 @@ struct Ptr {
 ForEachResult PeakValueModifierEffect_lambda_0ee65758_operator_call(PeakLambda* l, const Ptr& arspEffect) {
     if (arspEffect && ActiveEffect_QEffectSetting(arspEffect.get())->archetype == 0x22) {
         ActiveEffect* e = arspEffect.get();
-        bool found = e->target == l->self;
-        found |= (e->CheckFlag(10) && PeakValueModifierEffect_IsPeakValueMatch(l->self, e));
-        if (found) *l->result = e;
+        bool bfound = e->target == l->self;
+        bfound |= (e->CheckFlag(10) && PeakValueModifierEffect_IsPeakValueMatch(l->self, e));
+        if (bfound) *l->result = e;
     }
     return (ForEachResult)(*l->result == 0);
 }

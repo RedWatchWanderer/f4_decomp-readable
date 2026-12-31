@@ -134,8 +134,8 @@ public:
 // src: PDB 1.10.155 (function name)
 bool BSImagespaceShader::SetupTechnique(uint32_t)
 {
-    bool ready = BeginTechnique(0, 0, 0, 0);
-    if (ready) {
+    bool bok = BeginTechnique(0, 0, 0, 0);
+    if (bok) {
         BSGraphics::RendererShadowState& blendState = BSGraphics::GetRendererShadowState();
         BSGraphics::AlphaBlendWriteMode writeMode = BSImagespaceShader_kAlphaBlendWriteMode;
         if (blendState.eAlphaBlendWriteMode != writeMode) {
@@ -148,7 +148,7 @@ bool BSImagespaceShader::SetupTechnique(uint32_t)
             depthState.eDepthStencilDepthMode = BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED;
         }
     }
-    return ready;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShader_SetupTechnique
 
@@ -460,9 +460,9 @@ void ImageSpaceTexture_ClearFromDevice(void* pass, uint32_t index);
 void BSImagespaceShader_RestoreGeometry(BSImagespaceShader* object)
 {
     for (uint32_t i = 0; i < object->TextureNamesA_iSize; ++i) {
-        void* pass = object->pTextures_m_pBase[i + 1];
-        if (pass) {
-            ImageSpaceTexture_ClearFromDevice(pass, i);
+        void* pimagespacetex = object->pTextures_m_pBase[i + 1];
+        if (pimagespacetex) {
+            ImageSpaceTexture_ClearFromDevice(pimagespacetex, i);
         }
     }
 }
@@ -558,7 +558,7 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
     unsigned int textureIndex = 0;
     if (aUpdateConstantBuffers)
     {
-        BSGraphics::ConstantGroup* group =
+        BSGraphics::ConstantGroup* pcomputeGroup =
             BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentComputeShader, BSGraphics::kGeometry);
         unsigned int index = 0;
         if (index < PixelConstantNamesA.size)
@@ -572,7 +572,7 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
                 {
                     const uint8_t* constants =
                         reinterpret_cast<const uint8_t*>(pCurrentParam->pixelConstants);
-                    float* destination = group->data + offset;
+                    float* destination = pcomputeGroup->data + offset;
                     const ImageSpaceConstant& source =
                         *reinterpret_cast<const ImageSpaceConstant*>(constants + sourceOffset);
                     destination[0] = source.values[0];
@@ -587,11 +587,11 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
         }
 
         BSGraphics::CheckCurrentThread();
-        if (group->buffer)
-            BSGraphics_pContext->Unmap(group->buffer, 0);
+        if (pcomputeGroup->buffer)
+            BSGraphics_pContext->Unmap(pcomputeGroup->buffer, 0);
 
         BSGraphics::CheckCurrentThread();
-        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::kGeometry, 1, &group->buffer);
+        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::kGeometry, 1, &pcomputeGroup->buffer);
     }
 
     for (; textureIndex < TextureNamesA.size; ++textureIndex)
@@ -696,9 +696,9 @@ void BSBatchRenderer_EndPass();
 void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, void* aUseAsyncPipe, uint32_t aEffect, EffectDesc* apEffectDesc)
 {
 	pCurrentParam = apParam ? apParam : &BSImagespaceShader_DefaultParam;
-	int target = ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[0]);
+	int uiMainRenderTarget = ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[0]);
 	bool clear = pCurrentParam->clearTarget;
-	if (target == 0 && BSGraphics_gState_bLetterbox)
+	if (uiMainRenderTarget == 0 && BSGraphics_gState_bLetterbox)
 	{
 		clear = true;
 		BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, real_3f800000);
@@ -710,21 +710,21 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 	}
 	if (clear)
 	{
-		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, target, BSGraphics::SRTM_CLEAR);
+		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, uiMainRenderTarget, BSGraphics::SRTM_CLEAR);
 		BSGraphics_Renderer_ClearColor(&BSGraphics_gRenderer);
 	}
 	BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
 
 	RenderOwner* owner = (RenderOwner*)((char*)self - 0x118);
 	owner->vtbl->Begin(owner);
-	ImageSpaceEffect* pass = apEffectDesc ? apEffectDesc->pParentEffect : 0;
-	owner->vtbl->SetDefaultPass(owner, pass == 0);
+	ImageSpaceEffect* pparent = apEffectDesc ? apEffectDesc->pParentEffect : 0;
+	owner->vtbl->SetDefaultPass(owner, pparent == 0);
 	if (!BSShader_pCurrentComputeShader)
 		return;
 	for (uint32_t i = 0; i < self->targetCount; ++i)
 		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[i]));
-	if (pass)
-		pass->vtbl->Apply(pass, aEffect);
+	if (pparent)
+		pparent->vtbl->Apply(pparent, aEffect);
 	BSGraphics_Renderer_RunComputeShader(&BSGraphics_gRenderer, BSShader_pCurrentComputeShader, pCurrentParam->width, pCurrentParam->height, 1);
 	owner->vtbl->End(owner);
 	for (uint32_t i = 0; i < self->targetCount; ++i)
@@ -980,14 +980,14 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	unsigned __int64 v0 = computeShader->pBuffer;
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	unsigned __int64 v0 = pgroup->pBuffer;
 	if (v0)
 	{
 	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
-	computeShader->pData = mappedData.u0;
+	pgroup->pData = mappedData.u0;
 	}
-	return computeShader;
+	return pgroup;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader
 

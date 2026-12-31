@@ -163,11 +163,11 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
                                               MultiActivateManager::BUTTON_INDEX aeButtonIndex)
 {
     const BSFixedString& rUserEvent = apEvent->QUserEvent();
-    const bool bHandled = rUserEvent == arTestName;
+    const bool handleEvent = rUserEvent == arTestName;
 
     do
     {
-        if (!bHandled)
+        if (!handleEvent)
         {
             break;
         }
@@ -188,7 +188,7 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
         ButtonPressRegistered.Reset();
     } while (false);
 
-    return bHandled;
+    return handleEvent;
 }
 
 // @f4 0x140aba4b0  game/interface/hud/HUDRolloverModel.cpp:304

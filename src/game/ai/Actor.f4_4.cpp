@@ -184,9 +184,9 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
             }
         }
     }
-    if (NiAVObject* object = Get3D()) {
-        if (object != pPlayer_2->Get3D(true))
-            object->localTranslation = arPos;
+    if (NiAVObject* p3d = Get3D()) {
+        if (p3d != pPlayer_2->Get3D(true))
+            p3d->localTranslation = arPos;
     }
 }
 }   // namespace ns_Actor_SetPosition
@@ -1107,8 +1107,8 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
 
     if (desired != PROCESS_TYPE_HIGH) {
         SetCommandState(false, false);
-        TESPackage* package = pCurrentProcess->GetPackageThatIsRunning();
-        if (package && package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_ESCORT_ACTOR &&
+        TESPackage* ppack = pCurrentProcess->GetPackageThatIsRunning();
+        if (ppack && ppack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_ESCORT_ACTOR &&
             pCurrentProcess->GetTarget().get() == PlayerCharacter::GetSingleton()) {
             GetCurrentActorMover();
             StopMoving(real_3f800000);
@@ -1423,11 +1423,11 @@ public:
 bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
 {
     ChangeProcessLock.Lock();
-    bool changed = false;
+    bool bresult = false;
     if (aeProcessLevel == PROCESS_TYPE_NONE) {
         if (currentProcess) {
             PROCESS_TYPE oldLevel = currentProcess->GetProcessLevel();
-            changed = true;
+            bresult = true;
             BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), oldLevel);
             Set3D(0, true);
             delete currentProcess;
@@ -1456,22 +1456,22 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
             }
             switch (aeProcessLevel) {
             case PROCESS_TYPE_HIGH:
-                changed = MovetoHigh();
+                bresult = MovetoHigh();
                 break;
             case PROCESS_TYPE_MIDDLE_HIGH:
-                changed = MovetoMiddleHigh();
+                bresult = MovetoMiddleHigh();
                 break;
             case PROCESS_TYPE_MIDDLE_LOW:
-                changed = MovetoMiddleLow();
+                bresult = MovetoMiddleLow();
                 break;
             case PROCESS_TYPE_LOW:
-                changed = MovetoLow(false);
+                bresult = MovetoLow(false);
                 break;
             }
         }
     }
     ChangeProcessLock.Unlock();
-    return changed;
+    return bresult;
 }
 }   // namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE
 
@@ -1665,18 +1665,18 @@ void Actor::SetProcessMe(bool abFlags, bool abStopVoice)
     }
     if (pCurrentProcess)
     {
-        bhkCharacterController* pController = pCurrentProcess->GetCharController();
-        if (pController)
+        bhkCharacterController* pcon = pCurrentProcess->GetCharController();
+        if (pcon)
         {
-            bhkWorldLock lock(pController->bhkNPCollisionObject_GetWorld(), bhkWorldLock::kWrite);
-            pController->SetImmobile(!abFlags || IsImmobileRace());
+            bhkWorldLock lock(pcon->bhkNPCollisionObject_GetWorld(), bhkWorldLock::kWrite);
+            pcon->SetImmobile(!abFlags || IsImmobileRace());
             hkVector4f velocity;
             velocity(0) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.x;
             velocity(1) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.y;
             velocity(2) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.z;
             velocity(3) = 0.0f;
-            pController->SetLinearVelocity(velocity);
-            pController->bhkNPCollisionObject_SetAngularVelocity(hkVector4f::getZero());
+            pcon->SetLinearVelocity(velocity);
+            pcon->bhkNPCollisionObject_SetAngularVelocity(hkVector4f::getZero());
         }
     }
     if (VirtualSlot140())

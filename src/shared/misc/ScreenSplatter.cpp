@@ -501,18 +501,18 @@ extern "C" ScreenSplatterTextureManager BSTSingletonImplicit_ScreenSplatterTextu
 // src: PDB 1.10.155 BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance
 extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance()
 {
-    long state = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
-    if (state != 2)
+    long witness = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
+    if (witness != 2)
     {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier, 1, 0);
-        if (state == 1)
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier, 1, 0);
+        if (witness == 1)
         {
             unsigned int spin = 0;
             do
             {
                 Sleep(spin < 10000 ? (++spin, 0u) : 1u);
-                state = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;
+            } while (witness == 1);
         }
     }
 
@@ -525,7 +525,7 @@ extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterText
     }
 
     ScreenSplatterTextureManager* instance = &BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_instance;
-    if (state == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier = 2;

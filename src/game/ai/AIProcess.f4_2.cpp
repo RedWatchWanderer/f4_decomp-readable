@@ -296,11 +296,11 @@ void AIProcess::LoadPackageFromExtraData(Actor* apMob)
                                        *apMob);
 
         apMob->AddChangeFlagsForPackage(CurrentPackage.pPackage);
-        int iProcedureIndex = apMob->QExtraList()->GetPackageExtraIndex();
+        int iindex = apMob->QExtraList()->GetPackageExtraIndex();
         PACKAGE_PROCEDURE_TYPE eType = QProcedureType(CurrentPackage.pPackage);
-        if (eType != PACKAGE_PROCEDURE_TYPE_NONE && iProcedureIndex >= Procedure::GetProcedureCount(eType))
-            iProcedureIndex = 0;
-        CurrentPackage.iCurrentProcedureIndex = iProcedureIndex;
+        if (eType != PACKAGE_PROCEDURE_TYPE_NONE && iindex >= Procedure::GetProcedureCount(eType))
+            iindex = 0;
+        CurrentPackage.iCurrentProcedureIndex = iindex;
 
         SetTarget(apMob, apMob->QExtraList()->GetPackageExtraTarget());
         SetLowProcessFlag(LPF_PACKAGE_COMPLETE, apMob->QExtraList()->GetPackageExtraComplete());
@@ -308,11 +308,11 @@ void AIProcess::LoadPackageFromExtraData(Actor* apMob)
         SetLowProcessFlag(LPF_PACKAGE_ACTIVATE, apMob->QExtraList()->GetPackageExtraActivate());
         apMob->QExtraList()->RemovePackageExtra();
 
-        ActorPackageData* pData = apMob->QExtraList()->GetActorPackageData();
-        if (pData)
+        ActorPackageData* pactorPackData = apMob->QExtraList()->GetActorPackageData();
+        if (pactorPackData)
         {
             apMob->QExtraList()->SetActorPackageData(0);
-            CurrentPackage.ReplaceInstanceData(pData);
+            CurrentPackage.ReplaceInstanceData(pactorPackData);
             apMob->QExtraList()->RemoveActorPackageData();
         }
     }

@@ -217,12 +217,12 @@ void IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad) const
     BSFixedString name;
     Variable kself;
     BSScrapArray<Variable> kargs;
-    WritableStringTable* table = saveLoad.GetWritableStringTable();
+    WritableStringTable* rkstringTable = saveLoad.GetWritableStringTable();
     bool ok = GetFunctionCallInfo(ecallType, pobjType, name, kself, kargs);
     if (pobjType.object) {
-        table->AddToStringTable(pobjType.object->name);
+        rkstringTable->AddToStringTable(pobjType.object->name);
     }
-    table->AddToStringTable(name);
+    rkstringTable->AddToStringTable(name);
     kself.PreSave(saveLoad);
     for (uint32_t i = 0; i < kargs.size && ok; ++i) {
         kargs[i].PreSave(saveLoad);

@@ -224,16 +224,16 @@ public:
 
 bool WorkshopMenu::PassesRenderConditionText(int aeReason, void** arCustomRendererName)
 {
-    bool result = IMenu_PassesRenderConditionText();
+    bool bpassesTest = IMenu_PassesRenderConditionText();
     if (aeReason == MRC_RENDER_COPYQUADS && IMenu_IsMenuDisplayEnabled() && flag63 && (menuFlags & 0x8000) > 0 && BSFixedString_QLength(arCustomRendererName) && *arCustomRendererName == strWorkshopMenu3D)
     {
         void* guard = lock;
         BSReadWriteLock_LockForRead(guard);
-        result |= (count188 != 0 || count1a0 != 0);
+        bpassesTest |= (count188 != 0 || count1a0 != 0);
         if (guard)
             BSReadWriteLock_UnlockRead(guard);
     }
-    return result;
+    return bpassesTest;
 }
 }   // namespace ns_WorkshopMenu_PassesRenderConditionText
 
@@ -288,10 +288,10 @@ void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, con
         return;
     }
     if (arRendererName.source == strWorkshopMenu3D) {
-        WorkshopEventTarget* target = Interface3D_Renderer_GetByName(&strWorkshopMenu3D);
-        if (target) {
+        WorkshopEventTarget* prenderer = Interface3D_Renderer_GetByName(&strWorkshopMenu3D);
+        if (prenderer) {
             WorkshopAutoLock locker(menu->lock);
-            Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(target, menu->unk178, menu->unk190);
+            Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(prenderer, menu->unk178, menu->unk190);
         }
     }
 }
@@ -412,10 +412,10 @@ extern const float real_3f800000;
 void WorkshopMenu::CheckAndSetItemForPlacement()
 {
     unsigned int uicolumn = 0;
-    Workshop::WorkshopMenuNode* pNode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
+    Workshop::WorkshopMenuNode* pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
     if (Workshop::HasActiveEditItem() && !Workshop::CanScrapPlacementRef(true))
         return;
-    if (pNode && pNode->pForm && !(Workshop::GetBudgetFraction() >= real_3f800000))
+    if (pnode && pnode->pForm && !(Workshop::GetBudgetFraction() >= real_3f800000))
     {
         Workshop::ContextData workshopContext(*pPlayer_2);
         NiPointer<TESObjectREFR> spref;
@@ -577,12 +577,12 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const PickRefUpdateEvent& event,
             BSUIMessageData::SendUIStringMessage(InterfaceStrings::QWorkshopMenu(), kUpdate, strUpdateButtons);
     }
 
-    const bool powerConnection = reference && (PowerUtils::ItemIsPowerConnection(*reference) || reference->IsSpline());
-    if (event.referenceChanged && powerConnectionContext != powerConnection) {
+    const bool bisElectricalDevice = reference && (PowerUtils::ItemIsPowerConnection(*reference) || reference->IsSpline());
+    if (event.referenceChanged && powerConnectionContext != bisElectricalDevice) {
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kWorkshopPower);
-        if (powerConnection)
+        if (bisElectricalDevice)
             BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kWorkshopPower);
-        powerConnectionContext = powerConnection;
+        powerConnectionContext = bisElectricalDevice;
     }
     if (reference)
         reference->DecRefCount();
@@ -1398,13 +1398,13 @@ extern "C" uint32_t WorkshopMenu_lambda_aedd03bc_operator_call(void* self, void*
     void* target = *reinterpret_cast<void**>(inner);
     void* obj = apGeom;
     reinterpret_cast<void(*)(void*, void*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x150))(obj, target);
-    void* node = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apGeom) + 0x138);
-    if (node != nullptr) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 0x58);
-        BSShaderProperty_SetMaterial(node, p, true);
-        void* nvtable = *reinterpret_cast<void**>(node);
+    void* psp = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apGeom) + 0x138);
+    if (psp != nullptr) {
+        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psp) + 0x58);
+        BSShaderProperty_SetMaterial(psp, p, true);
+        void* nvtable = *reinterpret_cast<void**>(psp);
         float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
-        reinterpret_cast<void(*)(void*, float)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(nvtable) + 0x190))(node, f);
+        reinterpret_cast<void(*)(void*, float)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(nvtable) + 0x190))(psp, f);
     }
     return BSVisit::Continue;
 }
@@ -1543,10 +1543,10 @@ struct Array {
 };
 
 void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, Array* arOutA) {
-    TESConditionItem* node = arRecipe.Conditions;
-    while (node) {
-        if (static_cast<uint32_t>(node->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
-            void* val = node->m_o20;
+    TESConditionItem* pitem = arRecipe.Conditions;
+    while (pitem) {
+        if (static_cast<uint32_t>(pitem->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
+            void* val = pitem->m_o20;
             if (val) {
                 Functor functor;
                 functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1561,7 +1561,7 @@ void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecip
                 }
             }
         }
-        node = node->pNext;
+        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe
@@ -2594,19 +2594,19 @@ struct Lambda
 // src: public symbol name, PC_PDB_2019 0x140bf99e0
 uint32_t WorkshopMenu_lambda_bce7471d_operator_call(Lambda* self, TESForm* apForm, uint32_t auiCount)
 {
-    uint32_t count = 0;
+    uint32_t uihas = 0;
     if (*self->ppRef) {
         if (apForm->IsBoundObject())
         {
             TESObjectREFR* ref = *self->ppRef;
-            count = ref->TESObjectREFR_GetInventoryObjectCount(apForm);
+            uihas = ref->TESObjectREFR_GetInventoryObjectCount(apForm);
         }
         if (apForm->data1a == 8)
-            count += (*self->ppRef)->TESObjectREFR_GetComponentItemCount(apForm, true);
+            uihas += (*self->ppRef)->TESObjectREFR_GetComponentItemCount(apForm, true);
     }
     if (BSTSingletonSDMBase_pinstanceS_FavoritesManager->FavoritesManager_IsComponentFavorite(apForm)) {
         *self->pFlags |= 1;
-    } else if (count < auiCount) {
+    } else if (uihas < auiCount) {
         *self->pFlags |= 2;
     }
     return *self->pFlags == 0 ? 1 : 0;
@@ -3968,10 +3968,10 @@ unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Objec
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm48(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -3979,7 +3979,7 @@ unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Objec
 	v1->f8 = aP2;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float
 
@@ -4025,17 +4025,17 @@ unsigned int BSTArray_Add_WorkshopMenuItemLoadTask(LoadTaskArray* arr, WorkshopM
                            NiPoint3 aP1)
 {
     unsigned int cap = arr->capacity;
-    unsigned int index = arr->base.AddUninitialized(
+    unsigned int iindex = arr->base.AddUninitialized(
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(arr), cap, 0x18);
-    if (index != 0xffffffff)
+    if (iindex != 0xffffffff)
     {
         NiPoint3 point;
         point.x = aP1.x;
         point.y = aP1.y;
         point.z = aP1.z;
-        BSTArray_ConstructItems_nsInventory3DManager(arr, index, 1, aP0, point);
+        BSTArray_ConstructItems_nsInventory3DManager(arr, iindex, 1, aP0, point);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_WorkshopMenuItemLoadTask
 
@@ -5321,9 +5321,9 @@ void BGSKeywordForm_ForEachKeyword_lambda_000af948(BGSKeywordForm* container, Co
             index = container->uiNumKeywords;
         ++index;
     }
-    void* next = container->GetDefaultKeyword();
-    if (next != 0)
-        WorkshopMenu_lambda_000af948_operator_call(arFunc, next);
+    void* pdef = container->GetDefaultKeyword();
+    if (pdef != 0)
+        WorkshopMenu_lambda_000af948_operator_call(arFunc, pdef);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_000af948
 
@@ -5597,9 +5597,9 @@ void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(BGSKeywordForm* owner, Contex
         if (*arFunc->flag50Ptr != 1)
             index = owner->uiNumKeywords;
     }
-    void* result = owner->GetDefaultKeyword();
-    if (result)
-        WorkshopMenu_lambda_e9665da7_operator_call(arFunc, result);
+    void* pdef = owner->GetDefaultKeyword();
+    if (pdef)
+        WorkshopMenu_lambda_e9665da7_operator_call(arFunc, pdef);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_e9665da7
 
@@ -5964,11 +5964,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = WorkshopMenu_lambda_aedd03bc_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = WorkshopMenu_lambda_aedd03bc_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7944,18 +7944,18 @@ struct ElementArray { Element* m_pData; };
 
 void ReleaseRange(ElementArray* self, uint32_t index, uint32_t aiCount)
 {
-    Element* element = self->m_pData + index;
+    Element* ploc = self->m_pData + index;
     if (aiCount == 0)
         return;
     size_t remaining = aiCount;
     do {
-        IOTask* ref = element->m_pRef;
+        IOTask* ref = ploc->m_pRef;
         if (ref != NULL) {
             long left = _InterlockedDecrement(&ref->iRefCount);
             if (left == 0)
                 ref->DeleteThis(1);
         }
-        element = (Element*)((char*)element + 0x18);
+        ploc = (Element*)((char*)ploc + 0x18);
     } while (--remaining);
 }
 }   // namespace ns_BSTArray_DestructItems_nsInventory3DManager

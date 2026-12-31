@@ -83,13 +83,13 @@ void ExtraDataList::SetUniqueID(uint16_t ausUniqueID, uint32_t auiBaseID)
     if (ausUniqueID == 0 && auiBaseID == 0) {
         RemoveExtra(kExtraData_UniqueID);
     } else {
-        ExtraUniqueID* pExtra = static_cast<ExtraUniqueID*>(ExtraDataList_GetExtraData(this, kExtraData_UniqueID));
-        if (!pExtra) {
-            pExtra = new ExtraUniqueID();
-            AddExtra(pExtra);
+        ExtraUniqueID* pextra = static_cast<ExtraUniqueID*>(ExtraDataList_GetExtraData(this, kExtraData_UniqueID));
+        if (!pextra) {
+            pextra = new ExtraUniqueID();
+            AddExtra(pextra);
         }
-        pExtra->usID = ausUniqueID;
-        pExtra->uiOwnerFormID = auiBaseID;
+        pextra->usID = ausUniqueID;
+        pextra->uiOwnerFormID = auiBaseID;
     }
 }
 }   // namespace ns_ExtraDataList_SetUniqueID

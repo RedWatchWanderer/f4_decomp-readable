@@ -401,14 +401,14 @@ Object2* BSVirtualPathingNode::Copy()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result2 = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
-    if (result2 != 0)
+    Object2* pretNode = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    if (pretNode != 0)
     {
-        BSPathingLocation_ctor_2(result2, this);
-        Help_1(result2, ((&spActionAtNode)[0]));
-        { ret_p2 = result2; goto exit_p2;
+        BSPathingLocation_ctor_2(pretNode, this);
+        Help_1(pretNode, ((&spActionAtNode)[0]));
+        { ret_p2 = pretNode; goto exit_p2;
         }
-        return result2;
+        return pretNode;
     }
     ret_p2 = 0;
     exit_p2:

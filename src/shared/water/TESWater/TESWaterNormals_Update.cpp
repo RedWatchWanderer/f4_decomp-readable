@@ -137,42 +137,42 @@ static __forceinline void Scroll(float &u, float &v, float angle,
 
 // src: PC_PDB_2019 0x1407dc720
 void TESWaterNormals::Update() {
-  TESWaterForm *w = pWaterType;
-  if (!w)
+  TESWaterForm *ptype = pWaterType;
+  if (!ptype)
     return;
-  if (w->bResetNoiseTextures) {
-    if (TESWaterForm_GetNoiseTextureNameLength(w, 0))
-      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 0), hNormalMap01, false, false, 0, 0,
+  if (ptype->bResetNoiseTextures) {
+    if (TESWaterForm_GetNoiseTextureNameLength(ptype, 0))
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(ptype, 0), hNormalMap01, false, false, 0, 0,
                     false, false, true);
-    if (TESWaterForm_GetNoiseTextureNameLength(w, 1))
-      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 1), hNormalMap02, false, false, 0, 0,
+    if (TESWaterForm_GetNoiseTextureNameLength(ptype, 1))
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(ptype, 1), hNormalMap02, false, false, 0, 0,
                     false, false, true);
-    if (TESWaterForm_GetNoiseTextureNameLength(w, 2))
-      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 2), hNormalMap03, false, false, 0, 0,
+    if (TESWaterForm_GetNoiseTextureNameLength(ptype, 2))
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(ptype, 2), hNormalMap03, false, false, 0, 0,
                     false, false, true);
-    w->bResetNoiseTextures = false;
+    ptype->bResetNoiseTextures = false;
   }
   SetTex(hNormalMap01, 0);
   SetTex(hNormalMap02, 1);
   SetTex(hNormalMap03, 2);
-  float windDirection0 = w->Data.NoiseWindDirectionA[0];
-  float dt = BSShaderManager_St_fTimerValues_1;
-  float windDirection1 = w->Data.NoiseWindDirectionA[1];
-  float windDirection2 = w->Data.NoiseWindDirectionA[2];
+  float windDirection0 = ptype->Data.NoiseWindDirectionA[0];
+  float ftime = BSShaderManager_St_fTimerValues_1;
+  float windDirection1 = ptype->Data.NoiseWindDirectionA[1];
+  float windDirection2 = ptype->Data.NoiseWindDirectionA[2];
   float radians = windDirection0 * degreesToRadians;
-  float firstOffset = w->fTexScroll0.r += sinf(radians) * (dt * w->Data.NoiseWindSpeedA[0]);
-  w->fTexScroll0.g += cosf(radians) * (dt * w->Data.NoiseWindSpeedA[0]);
-  Scroll(w->fTexScroll1.r, w->fTexScroll1.g, windDirection1, w->Data.NoiseWindSpeedA[1], dt);
-  Scroll(w->fTexScroll2.r, w->fTexScroll2.g, windDirection2, w->Data.NoiseWindSpeedA[2], dt);
+  float firstOffset = ptype->fTexScroll0.r += sinf(radians) * (ftime * ptype->Data.NoiseWindSpeedA[0]);
+  ptype->fTexScroll0.g += cosf(radians) * (ftime * ptype->Data.NoiseWindSpeedA[0]);
+  Scroll(ptype->fTexScroll1.r, ptype->fTexScroll1.g, windDirection1, ptype->Data.NoiseWindSpeedA[1], ftime);
+  Scroll(ptype->fTexScroll2.r, ptype->fTexScroll2.g, windDirection2, ptype->Data.NoiseWindSpeedA[2], ftime);
 
-  if (firstOffset > 1.0f) w->fTexScroll0.r = fmodf(firstOffset, 1.0f);
-  else if (firstOffset < 0.0f) w->fTexScroll0.r = fmodf(firstOffset, 1.0f) + 1.0f;
-  Wrap(w->fTexScroll0.g);
-  Wrap(w->fTexScroll1.r);
-  Wrap(w->fTexScroll1.g);
-  Wrap(w->fTexScroll2.r);
-  Wrap(w->fTexScroll2.g);
-  spWaterMaterial->kNormalsScroll1 = NiColorA(w->fTexScroll0.r, w->fTexScroll0.g, w->fTexScroll1.r, w->fTexScroll1.g);
-  spWaterMaterial->kNormalsScroll2 = NiColorA(w->fTexScroll2.r, w->fTexScroll2.g, spWaterMaterial->kNormalsScroll2.b, spWaterMaterial->kNormalsScroll2.a);
+  if (firstOffset > 1.0f) ptype->fTexScroll0.r = fmodf(firstOffset, 1.0f);
+  else if (firstOffset < 0.0f) ptype->fTexScroll0.r = fmodf(firstOffset, 1.0f) + 1.0f;
+  Wrap(ptype->fTexScroll0.g);
+  Wrap(ptype->fTexScroll1.r);
+  Wrap(ptype->fTexScroll1.g);
+  Wrap(ptype->fTexScroll2.r);
+  Wrap(ptype->fTexScroll2.g);
+  spWaterMaterial->kNormalsScroll1 = NiColorA(ptype->fTexScroll0.r, ptype->fTexScroll0.g, ptype->fTexScroll1.r, ptype->fTexScroll1.g);
+  spWaterMaterial->kNormalsScroll2 = NiColorA(ptype->fTexScroll2.r, ptype->fTexScroll2.g, spWaterMaterial->kNormalsScroll2.b, spWaterMaterial->kNormalsScroll2.a);
 }
 

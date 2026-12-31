@@ -555,8 +555,8 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         break;
                     BSTSmartPointer<ExtraDataList> spextra;
                     unsigned int uinumber = pstack->uiCount < static_cast<unsigned int>(arData.iNumber) ? pstack->uiCount : arData.iNumber;
-                    bool bwholeStack = uinumber == pstack->uiCount;
-                    if (bwholeStack) {
+                    bool bremoveEntireStack = uinumber == pstack->uiCount;
+                    if (bremoveEntireStack) {
                         spextra = pstack->spExtra;
                     } else {
                         spextra = new ExtraDataList;
@@ -568,7 +568,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                     if (arData.pOtherContainer)
                         arData.pOtherContainer->AddChange(0x20);
                     bunequip |= pstack->IsEquipped();
-                    if (bunequip && bwholeStack) {
+                    if (bunequip && bremoveEntireStack) {
                         bool bonlyStack = true;
                         IsOnlyEquippedStack onlyFunctor(pstack, bonlyStack);
                         pitem->ForEachStack(onlyFunctor);

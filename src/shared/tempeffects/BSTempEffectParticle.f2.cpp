@@ -74,9 +74,9 @@ public:
 float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
 {
     float fLifetime = -1.0f;
-    for (NiTimeController* pController = apAVObject->GetControllers(); pController; pController = pController->GetNext())
+    for (NiTimeController* ptimecontroller = apAVObject->GetControllers(); ptimecontroller; ptimecontroller = ptimecontroller->GetNext())
     {
-        float fControllerLifetime = pController->GetEndKeyTime() - pController->GetBeginKeyTime();
+        float fControllerLifetime = ptimecontroller->GetEndKeyTime() - ptimecontroller->GetBeginKeyTime();
         if (fLifetime <= fControllerLifetime)
             fLifetime = fControllerLifetime;
     }
@@ -84,8 +84,8 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
     NiNode* pNode = apAVObject->IsNode();
     if (pNode)
     {
-        unsigned int uiCount = pNode->GetArrayCount();
-        for (unsigned int i = 0; i < uiCount; i++)
+        unsigned int uichild = pNode->GetArrayCount();
+        for (unsigned int i = 0; i < uichild; i++)
         {
             NiAVObject* pChild = pNode->GetAt(i);
             if (pChild)
@@ -209,12 +209,12 @@ void BSTempEffectParticle::Init()
     {
         if ((uiFlags & 4) != 0)
         {
-            float fControllerLifetime = BSTempEffectParticle_GetControllerLifetime(this, spParticleObject);
-            if (fControllerLifetime != real_bf800000)
+            float fcontrollerLifetime = BSTempEffectParticle_GetControllerLifetime(this, spParticleObject);
+            if (fcontrollerLifetime != real_bf800000)
             {
-                if (fControllerLifetime < real_3dcccccd)
-                    fControllerLifetime = real_3dcccccd;
-                fLifetime = fControllerLifetime;
+                if (fcontrollerLifetime < real_3dcccccd)
+                    fcontrollerLifetime = real_3dcccccd;
+                fLifetime = fcontrollerLifetime;
             }
         }
 

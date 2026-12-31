@@ -150,8 +150,8 @@ protected:
 void CookingMenu::AdvanceMovie(float afTimeDelta, uint64_t auiTime) {
     ExamineMenu::AdvanceMovie(afTimeDelta, auiTime);
     if (highlightPending) {
-        if (NiAVObject* object = GetCurrent3D()) {
-            BSVisit_TraverseScenegraphGeometries_lambda_d922b752(object, AddVatsHighlight());
+        if (NiAVObject* p3d = GetCurrent3D()) {
+            BSVisit_TraverseScenegraphGeometries_lambda_d922b752(p3d, AddVatsHighlight());
             highlightPending = false;
         }
     }
@@ -231,10 +231,10 @@ extern void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusi
 
 void CookingMenu_CreateModdedInventoryItem(CookingMenu* menu)
 {
-    CraftingEntry* entry = 0;
+    CraftingEntry* pdata = 0;
     if (menu->bSelectedValidRecipe)
-        entry = menu->CurrentEntry();
-    void* item = entry ? entry->item : 0;
+        pdata = menu->CurrentEntry();
+    void* item = pdata ? pdata->item : 0;
     void* inventory = menu->spExtraDataList;
     menu->ModdedInventoryItem_pObject = item;
     Stack* selection = menu->ModdedInventoryItem_spStackData;
@@ -753,11 +753,11 @@ struct NameCompare {
 
 int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const Named* b) const
 {
-    const char* nameA = NameOf(a);
-    const char* nameB = NameOf(b);
+    const char* pfn1 = NameOf(a);
+    const char* pfn2 = NameOf(b);
     int result = 0;
-    if (nameA && nameB)
-        result = _stricmp(nameA, nameB);
+    if (pfn1 && pfn2)
+        result = _stricmp(pfn1, pfn2);
     return result;
 }
 
@@ -1374,14 +1374,14 @@ unsigned int ArrayPartitionRecursive_BGSConstructibleObject(SortedRange* range, 
 void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BGSConstructibleObject(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject
@@ -1393,14 +1393,14 @@ unsigned int ArrayPartitionRecursive_lambda_49c371bf(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_49c371bf(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_49c371bf
@@ -1412,14 +1412,14 @@ unsigned int ArrayPartitionRecursive_lambda_139aa64f(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_139aa64f(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_139aa64f
@@ -1898,11 +1898,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = CookingMenu_lambda_d922b752_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = CookingMenu_lambda_d922b752_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -2100,11 +2100,11 @@ uint32_t BSTTupleNiAVObjectBGSKeywordArray::Add(const BSTTupleNiAVObjectBGSKeywo
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleNiAVObjectBGSKeyword));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleNiAVObjectBGSKeyword*>(data)[index]) BSTTupleNiAVObjectBGSKeyword(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleNiAVObjectBGSKeyword));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleNiAVObjectBGSKeyword*>(data)[iindex]) BSTTupleNiAVObjectBGSKeyword(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_CookingMenu
 
@@ -2131,15 +2131,15 @@ uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Arra
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x38);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x38);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(idx) * 0x38);
+    if (iindex != 0xFFFFFFFF) {
+        uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(iindex) * 0x38);
         if (elem) {
             WorkbenchMenuBase_ModChoiceData_ctor(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add
 

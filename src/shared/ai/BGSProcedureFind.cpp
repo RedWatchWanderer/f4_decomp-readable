@@ -213,12 +213,12 @@ public:
 
 void BGSProcedureFind::InitActorLocation(BGSProcessContext* arContext)
 {
-    Result* result = arContext->rExecState;
-    bool empty = result->target == 0;
+    Result* rexecState = arContext->rExecState;
+    bool empty = rexecState->target == 0;
     InitExecState(arContext);
     if (empty && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !arContext->rParams->bPackageDone)
     {
-        result->found = 1;
+        rexecState->found = 1;
         Process(arContext);
     }
 }

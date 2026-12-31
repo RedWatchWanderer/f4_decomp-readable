@@ -1257,9 +1257,9 @@ uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
         *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult941);
         return callResult941;
     } else {
-        const uint64_t callResult781 = NiFile_DoRead(self, apBuffer, auiBytes);
-        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult781);
-        return callResult781;
+        const uint64_t ibytesRead = NiFile_DoRead(self, apBuffer, auiBytes);
+        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + ibytesRead);
+        return ibytesRead;
     }
 }
 
@@ -1696,10 +1696,10 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsign
 
 void* AllocatePageCachePages(unsigned int blocks)
 {
-    unsigned long long size = (unsigned long long)blocks << 16;
-    void* p = VirtualAlloc(0, size, 0x2000, 4);
+    unsigned long long amount = (unsigned long long)blocks << 16;
+    void* p = VirtualAlloc(0, amount, 0x2000, 4);
     if (p)
-        VirtualAlloc(p, size, 0x1000, 4);
+        VirtualAlloc(p, amount, 0x1000, 4);
     return p;
 }
 
@@ -2108,7 +2108,7 @@ bool BSString::Set(const wchar_t* apString, size_t auiMaxLen) {
     } else {
         ++auiMaxLen;
     }
-    wchar_t* oldData = data;
+    wchar_t* poldString = data;
     if (auiMaxLen > cap) {
         size_t newCap = DynamicMemoryManagementPol_wchar_t_1_Allocate(this, auiMaxLen, &data);
         size_t clamped = static_cast<uint16_t>(newCap <= 0xffff ? newCap : 0xffff);
@@ -2142,11 +2142,11 @@ bool BSString::Set(const wchar_t* apString, size_t auiMaxLen) {
             len = 0;
             cap = 0;
         }
-        if (oldData != data && oldData) {
+        if (poldString != data && poldString) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldData, false);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldString, false);
         }
     }
     return slen != 0;

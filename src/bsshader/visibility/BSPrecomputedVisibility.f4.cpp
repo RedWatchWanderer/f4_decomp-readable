@@ -125,13 +125,13 @@ void BSPrecomputedVisibility::CellVisibilityData::Save(const char* apFilename)
 {
     if (pUmbraTome && apFilename && *apFilename)
     {
-        unsigned int uiSize = pUmbraTome->getSize();
-        if (uiSize)
+        unsigned int uisize = pUmbraTome->getSize();
+        if (uisize)
         {
-            BSFile outfile(apFilename, NiFile::WRITE_ONLY, uiSize, false);
+            BSFile outfile(apFilename, NiFile::WRITE_ONLY, uisize, false);
             if (outfile.Open(false, false))
             {
-                outfile.Write(pUmbraTome, uiSize);
+                outfile.Write(pUmbraTome, uisize);
                 outfile.Close();
             }
         }

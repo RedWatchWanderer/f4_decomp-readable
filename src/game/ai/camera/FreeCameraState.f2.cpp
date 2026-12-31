@@ -230,9 +230,9 @@ static inline void wrapAngle(float &angle, float period) {
 
 // src: FreeCameraState layout and call from its update method
 void FreeCameraState::UpdateMovement() {
-    float speed = fFreeCameraTranslationSpeed_G.value.number;
+    float fmul = fFreeCameraTranslationSpeed_G.value.number;
     if (runInput)
-        speed *= fFreeCameraRunSpeed_G.value.number;
+        fmul *= fFreeCameraRunSpeed_G.value.number;
     NiPoint3 movement;
     movement.z = upDown.x + upDown.y;
     CameraVector2 rotationVec;
@@ -253,7 +253,7 @@ void FreeCameraState::UpdateMovement() {
     wrapAngle(rotation.x, period);
     wrapAngle(rotation.y, period);
 
-    movement *= speed;
+    movement *= fmul;
     CameraMatrix yaw, pitch = NiMatrix3_IDENTITY;
     CameraMatrix headingRot = pitch;
     yaw.set(RotationMatrix::aroundZ(-rotation.y));

@@ -826,9 +826,9 @@ public:
 void CombatTargetLocationSearch::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   pTargetLocationSearchResult =
       static_cast<CombatTargetLocationSearchResult *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
-  unsigned keys = apLoadGameBuffer->LoadVariableSizedValue();
-  GoalTriangleKeyArray.SetSize(keys);
-  for (unsigned i = 0; i < keys; ++i)
+  unsigned saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+  GoalTriangleKeyArray.SetSize(saveGameArrayCount);
+  for (unsigned i = 0; i < saveGameArrayCount; ++i)
     apLoadGameBuffer->Read(GoalTriangleKeyArray[i]);
   unsigned locations = apLoadGameBuffer->LoadVariableSizedValue();
   GoalLocationArray.SetSize(locations);
@@ -3301,9 +3301,9 @@ void BSTScatterTableBase_KillTable_uint_CombatTargetReservation(PoolOwner* owner
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -3391,32 +3391,32 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFuncto
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -13388,7 +13388,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatTargetReservation() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -13410,19 +13410,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatTargetReservation() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatTargetReservation
@@ -13679,11 +13679,11 @@ void CombatPathT_SaveGame_CombatTargetMap(uint8_t* self, void* arg)
     CombatPathDestinationActor_SaveGame(self + 208, arg);
     if (*reinterpret_cast<uint32_t*>(self + 184) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, arg);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -13692,7 +13692,7 @@ void CombatPathT_SaveGame_CombatTargetMap(uint8_t* self, void* arg)
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 
@@ -13719,11 +13719,11 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     CombatPathDestinationActor_SaveGame(self + 152, arg);
     if (*reinterpret_cast<uint32_t*>(self + 128) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, arg);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -13732,7 +13732,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 
@@ -13759,11 +13759,11 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
     CombatPathDestinationActor_SaveGame(self + 120, arg);
     if (*reinterpret_cast<uint32_t*>(self + 64) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, arg);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -13772,7 +13772,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 
@@ -14050,7 +14050,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
                      CombatPathingSearchPolicyTunnel<
                          CombatPathingSearchPolicyStandard>>::Search() {
   if (eState != Failed) {
-    STATE result = Failed;
+    STATE eresult = Failed;
     SetupSearch();
     bool started = InProgress();
     if (!started)
@@ -14058,14 +14058,14 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
     if (started) {
       if (AStarSearch_Search_CombatNavmeshSearchNode(this, NodeArray, LinkArray,
                         (spRequest->searchFlags & 1) != 0))
-        result = Success;
+        eresult = Success;
       else
-        result = !InProgress() ? Failed : Searching;
-      if (result == Failed && pAlternateGoalNode) {
+        eresult = !InProgress() ? Failed : Searching;
+      if (eresult == Failed && pAlternateGoalNode) {
         AStarSearch_GetPathToNode_CombatNavmeshSearchNode(this, pAlternateGoalNode, NodeArray, LinkArray);
-        result = Success;
+        eresult = Success;
       }
-      if (result == Success && NodeArray.size) {
+      if (eresult == Success && NodeArray.size) {
         if (NodeArray.size == 2 && Triangle(NodeArray[0].triangle) ==
                                        Triangle(NodeArray.back().triangle))
           LinkArray.Clear();
@@ -14080,10 +14080,10 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
             !CombatPathingRequest_CheckLocationBlocked(request, goalLocation, radius))
           NodeArray[NodeArray.size - 1].position = goalLocation;
         else
-          result = Failed;
+          eresult = Failed;
       }
     }
-    eState = result;
+    eState = eresult;
   }
   if (eState != Searching && !spRequest->methods->FinishSearch(spRequest, this))
     eState = Failed;
@@ -14255,7 +14255,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
                      CombatPathingSearchPolicyStandard>::Search() {
   if (eState != Failed) {
-    STATE result = Failed;
+    STATE eresult = Failed;
     SetupSearch();
     bool started = InProgress();
     if (!started)
@@ -14263,14 +14263,14 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
     if (started) {
       if (AStarSearch_Search_CombatNavmeshSearchNode(this, NodeArray, LinkArray,
                         (spRequest->searchFlags & 1) != 0))
-        result = Success;
+        eresult = Success;
       else
-        result = !InProgress() ? Failed : Searching;
-      if (result == Failed && pAlternateGoalNode) {
+        eresult = !InProgress() ? Failed : Searching;
+      if (eresult == Failed && pAlternateGoalNode) {
         AStarSearch_GetPathToNode_CombatNavmeshSearchNode(this, pAlternateGoalNode, NodeArray, LinkArray);
-        result = Success;
+        eresult = Success;
       }
-      if (result == Success && NodeArray.size) {
+      if (eresult == Success && NodeArray.size) {
         if (NodeArray.size == 2 && Triangle(NodeArray[0].triangle) ==
                                        Triangle(NodeArray.back().triangle))
           LinkArray.Clear();
@@ -14285,10 +14285,10 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
             !CombatPathingRequest_CheckLocationBlocked(request, goalLocation, radius))
           NodeArray[NodeArray.size - 1].position = goalLocation;
         else
-          result = Failed;
+          eresult = Failed;
       }
     }
-    eState = result;
+    eState = eresult;
   }
   if (eState != Searching && !spRequest->methods->FinishSearch(spRequest, this))
     eState = Failed;
@@ -14375,29 +14375,29 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllo
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatTargetReservation(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -14640,17 +14640,17 @@ CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPat
 
 bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, void* apSearch)
 {
-    bool result = CombatPathingRequest_SetupSearch(owner, apSearch);
-    if (result)
+    bool bresult = CombatPathingRequest_SetupSearch(owner, apSearch);
+    if (bresult)
     {
-        void* object = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation(apSearch);
-        if (object)
-            CombatPathingGoalPolicyFindTargetLocation_operator_assign(object, owner->unk168);
+        void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation(apSearch);
+        if (pgoalPolicy)
+            CombatPathingGoalPolicyFindTargetLocation_operator_assign(pgoalPolicy, owner->unk168);
         CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (destination)
             *destination = owner->unk198;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation
 
@@ -14729,11 +14729,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
@@ -14752,11 +14752,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 

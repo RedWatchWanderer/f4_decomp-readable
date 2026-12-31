@@ -216,12 +216,12 @@ void BGSSceneActionRadio::EndAction(BGSScene* apParentScene)
     // its own constructor keeps the action in another saved register and reloads the reference at the release.
     BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(apParentScene->pParentQuest->GetAliasedRef(iActorID)));
     if (spref) {
-        ExtraSayToTopicInfo* pSayTo = spref->pExtraList->GetSayToExtra();
+        ExtraSayToTopicInfo* psayextra = spref->pExtraList->GetSayToExtra();
         Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
-        if (pSayTo) {
+        if (psayextra) {
             // The reference is saying this action's line: mark it done and stop the scene's radio sounds.
-            if (pSayTo->pTopic == pCurrentTopic && uiSoundID == pSayTo->uiSoundID) {
-                pSayTo->bDone = true;
+            if (psayextra->pTopic == pCurrentTopic && uiSoundID == psayextra->uiSoundID) {
+                psayextra->bDone = true;
                 RadioManager::StopSceneSounds(apParentScene->iFormID);
             }
         } else if (pActor && pActor->pCurrentProcess && pActor->pCurrentProcess->GetSpeakingTopic() == pCurrentTopic) {

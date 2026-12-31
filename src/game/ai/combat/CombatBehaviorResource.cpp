@@ -712,18 +712,18 @@ void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(CombatBehaviorThr
         pOwner = 0;
         if (!entries.empty())
         {
-            void* x = entries.back().second;
+            void* pnewThread = entries.back().second;
             if (!stack.empty())
             {
                 pOwner = stack.back();
                 CombatBehaviorThread_Unsuspend(pOwner);
-                if (!CombatBehaviorThread_CheckRelated(pOwner, x))
+                if (!CombatBehaviorThread_CheckRelated(pOwner, pnewThread))
                     CombatBehaviorThread_Abort(pOwner);
                 --stack.size;
             }
             else
             {
-                CombatBehaviorThread_Resume(x);
+                CombatBehaviorThread_Resume(pnewThread);
             }
         }
     }
@@ -928,16 +928,16 @@ void CombatBehaviorResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&uiownerThreadID, sizeof(uiownerThreadID), sizeof(uiownerThreadID));
     pOwner = uiownerThreadID != (uint32_t)-1 ? pController->GetThread(uiownerThreadID) : 0;
 
-    uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    InterruptedThreadStack.SetSize(uicount);
-    for (uint32_t i = 0; i < uicount; ++i) {
+    uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+    InterruptedThreadStack.SetSize(isaveGameCount);
+    for (uint32_t i = 0; i < isaveGameCount; ++i) {
         CombatBehaviorThread*& pThread = InterruptedThreadStack[i];
         uint32_t uithreadID = 0;
         apLoadGameBuffer->LoadDataEndian(&uithreadID, sizeof(uithreadID), sizeof(uithreadID));
         pThread = pController->GetThread(uithreadID);
         if (!pThread) {
             InterruptedThreadStack.RemoveAt(i);
-            --uicount;
+            --isaveGameCount;
             --i;
         }
     }
@@ -1744,17 +1744,17 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned int)auiArg1;
 	v1->u8 = auiArg2;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x1410c6fb0  bscore/bstarrayalg.inl:262

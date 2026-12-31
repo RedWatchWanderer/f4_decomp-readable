@@ -101,9 +101,9 @@ float NavMesh_HavokPick(void* cell, const Point3* point1, const Point3* point2)
     Query query;
     bhkPickData_ctor_NiPoint3(&query, 0x6002a, point1, point2);
 
-    void* world = TESObjectCELL_GetbhkWorld(cell);
+    void* pw = TESObjectCELL_GetbhkWorld(cell);
     float result;
-    if (bhkWorld_PickObject(world, &query))
+    if (bhkWorld_PickObject(pw, &query))
     {
         float fraction = bhkPickData_GetHitFraction_bhkWorld(&query);
         result = fraction * sqrtf(dy * dy + dx * dx + dz * dz);

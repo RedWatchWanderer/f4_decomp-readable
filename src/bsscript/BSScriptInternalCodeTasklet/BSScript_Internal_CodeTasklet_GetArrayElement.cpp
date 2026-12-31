@@ -318,8 +318,8 @@ bool BSScript::Internal::CodeTasklet::GetArrayElement(Variable& arkArrayVar, int
         BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> sparray(arkArrayVar.AsArrayReference());
         if (sparray)
         {
-            unsigned int uiSize = sparray->Elements.size;
-            if (aiElementIndex >= 0 && (unsigned int)aiElementIndex < uiSize)
+            unsigned int uielementCount = sparray->Elements.size;
+            if (aiElementIndex >= 0 && (unsigned int)aiElementIndex < uielementCount)
             {
                 bResult = true;
                 arpVariable = &sparray->Elements.QData()[(unsigned int)aiElementIndex];
@@ -327,8 +327,8 @@ bool BSScript::Internal::CodeTasklet::GetArrayElement(Variable& arkArrayVar, int
             else
             {
                 unsigned int uiMax = 0;
-                if (uiSize)
-                    uiMax = uiSize - 1;
+                if (uielementCount)
+                    uiMax = uielementCount - 1;
                 char serror[1024];
                 FormatTextBuffer(serror, sizeof(serror), "Array index %d is out of range (0-%u)", aiElementIndex, uiMax);
                 char serrorText[1024];

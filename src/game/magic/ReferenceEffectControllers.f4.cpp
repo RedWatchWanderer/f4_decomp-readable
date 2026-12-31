@@ -345,10 +345,10 @@ void OwnedController::UpdateAttachRootOverride()
         AIProcess* pProcess = pActor ? pActor->GetCurrentProcess() : 0;
         if (pActor)
         {
-            ExtraDismemberedLimbs* pLimbs = pActor->pExtraList->GetDismembermentExtra();
-            if (pLimbs && pLimbs->iCount == 1 && pProcess)
+            ExtraDismemberedLimbs* pdismemberExtra = pActor->pExtraList->GetDismembermentExtra();
+            if (pdismemberExtra && pdismemberExtra->iCount == 1 && pProcess)
             {
-                DismemberedLimb* pLimb = pLimbs->GetDismemberedLimb(pLimbs->eLimb);
+                DismemberedLimb* pLimb = pdismemberExtra->GetDismemberedLimb(pdismemberExtra->eLimb);
                 if (pLimb)
                 {
                     pLimb->bAttached = true;

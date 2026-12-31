@@ -2536,7 +2536,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t value = 0;
-    uint8_t success = object->unknown060(&value);
+    uint8_t bret = object->unknown060(&value);
     if (value != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
@@ -2545,7 +2545,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingS
     {
         *arpVal = NULL;
     }
-    return success;
+    return bret;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities
 
@@ -2784,11 +2784,11 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFindCover(uin
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 152, arg);
     if (*reinterpret_cast<uint32_t*>(self + 128) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, arg);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -2797,7 +2797,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFindCover(uin
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 
@@ -2862,11 +2862,11 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindCover_CombatPathDestination
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 64, arg);
     if (*reinterpret_cast<uint32_t*>(self + 20) == 8) {
         typedef void (*VFn)(void*, void**);
-        VFn* tmp[2];
-        PathingStreamSaveGame_ctor(tmp, arg);
+        VFn* stream[2];
+        PathingStreamSaveGame_ctor(stream, arg);
         void* p = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &p);
-        tmp[0][0x68 / 8](tmp, &p);
+        stream[0][0x68 / 8](stream, &p);
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
@@ -2875,7 +2875,7 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindCover_CombatPathDestination
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
         }
-        PathingStreamSaveGame_dtor(tmp);
+        PathingStreamSaveGame_dtor(stream);
     }
 }
 
@@ -3125,20 +3125,20 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         if (StartSearch()) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -3156,12 +3156,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -3380,20 +3380,20 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         if (StartSearch()) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -3411,12 +3411,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -3631,18 +3631,18 @@ struct Cls {
 
 extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover(Cls* self, void* apSearch)
 {
-    bool result = CombatPathingRequest_SetupSearch(self, apSearch);
-    if (result) {
-        void* p1 = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(apSearch);
-        if (p1 != nullptr) {
-            *reinterpret_cast<void**>(p1) = self->unk_168;
-            void* old = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p1) + 8);
+    bool bresult = CombatPathingRequest_SetupSearch(self, apSearch);
+    if (bresult) {
+        void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(apSearch);
+        if (pgoalPolicy != nullptr) {
+            *reinterpret_cast<void**>(pgoalPolicy) = self->unk_168;
+            void* old = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pgoalPolicy) + 8);
             void* nw = self->unk_170;
             if (old != nw) {
                 if (nw != nullptr) {
                     _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
                 }
-                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p1) + 8) = nw;
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pgoalPolicy) + 8) = nw;
                 if (old != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount) == 0) {
                         void** vtbl = *reinterpret_cast<void***>(old);
@@ -3651,14 +3651,14 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyF
                 }
             }
         }
-        void* p2 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (p2 != nullptr) {
-            *reinterpret_cast<void**>(p2) = self->unk_178;
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p2) + 8) = self->unk_180;
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p2) + 0x10) = self->unk_188;
+        void* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (psearchPolicy != nullptr) {
+            *reinterpret_cast<void**>(psearchPolicy) = self->unk_178;
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psearchPolicy) + 8) = self->unk_180;
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psearchPolicy) + 0x10) = self->unk_188;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover
 

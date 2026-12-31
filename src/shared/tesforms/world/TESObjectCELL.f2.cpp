@@ -168,9 +168,9 @@ bool TESObjectCELL::Load(TESFile* apFile)
         context.Restore();
         return false;
     }
-    uint32_t index = 0;
+    uint32_t iformoffset = 0;
     if (TESFile_GetMaster(apFile))
-        index = apFile->loadOrderIndex;
+        iformoffset = apFile->loadOrderIndex;
     TESForm_LoadForm(this, apFile);
     do {
         switch (TESFile_GetTESChunk(apFile)) {
@@ -193,8 +193,8 @@ bool TESObjectCELL::Load(TESFile* apFile)
                 if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->keepFlag40)
                     cellFlags &= ~0x40;
                 TESObjectCELL_CreateCellData(this);
-                if ((cellFlags & 1) && index)
-                    TESObjectCELL_SetInteriorOffset(this, apFile, index);
+                if ((cellFlags & 1) && iformoffset)
+                    TESObjectCELL_SetInteriorOffset(this, apFile, iformoffset);
             }
             break;
         case 'BMCP':
@@ -292,9 +292,9 @@ bool TESObjectCELL::Load(TESFile* apFile)
                 if (heights) {
                     uint32_t highest = 0;
                     for (uint32_t i = 4; i < size; ++i) {
-                        uint32_t h = (uint32_t)heights[i] << 7;
-                        if (h > highest)
-                            highest = h;
+                        uint32_t uidelta = (uint32_t)heights[i] << 7;
+                        if (uidelta > highest)
+                            highest = uidelta;
                     }
                     float height = (float)highest + *(float*)heights;
                     TESObjectCELL_GetExteriorData(this)->MaxHeight = height;
@@ -319,9 +319,9 @@ bool TESObjectCELL::Load(TESFile* apFile)
         case 'LMBO':
         case 'TLBO':
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         case 'WLCX':
@@ -406,13 +406,13 @@ static void cellBounds(CellBounds &result, int x, int y) {
 }
 void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax,
                    CellList *arOUTOverlappingCellsA) {
-  TESObjectCELL *current = TES_GetCurrentCell(tes_2);
-  if (!current)
+  TESObjectCELL *pcell = TES_GetCurrentCell(tes_2);
+  if (!pcell)
     return;
   CellBounds query = {arBoundsMin, arBoundsMax};
   const NiPoint3 &lo = query.lo, &hi = query.hi;
-  if (current->flags & 1) {
-    append(arOUTOverlappingCellsA, current);
+  if (pcell->flags & 1) {
+    append(arOUTOverlappingCellsA, pcell);
   } else {
     float mx = (hi.x + lo.x) * 0.5f, my = (hi.y + lo.y) * 0.5f;
     short cx = static_cast<short>(cellCoordinate(mx));
@@ -421,14 +421,14 @@ void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint
     short radius = static_cast<short>(
         static_cast<int>(ceilf(sqrtf(dy * dy + dx * dx) / 4096.f)));
     for (short x = cx - radius; x <= cx + radius; ++x) {
-      for (short y = cy - radius; y <= cy + radius; ++y) {
-        TESWorldSpace *world = TESObjectCELL_GetWorldSpace(current);
+      for (short cellY = cy - radius; cellY <= cy + radius; ++cellY) {
+        TESWorldSpace *world = TESObjectCELL_GetWorldSpace(pcell);
         TESObjectCELL *cell =
             TESWorldSpace_GetCellFromKey(world, (static_cast<unsigned>(x) << 16) |
-                                     static_cast<unsigned short>(y));
+                                     static_cast<unsigned short>(cellY));
         if (cell && cell->state == 8) {
           CellBounds bounds = {{0, 0, 0}, {0, 0, 0}};
-          cellBounds(bounds, x, y);
+          cellBounds(bounds, x, cellY);
           if (query.intersects(bounds))
             append(arOUTOverlappingCellsA, cell);
         }
@@ -705,24 +705,24 @@ struct TESObjectCELL {
 bool TESObjectCELL::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& aStartPt, const NiPoint3& aEndPt)
 {
     int cellX;
-    int cellY;
+    int icelly;
     if (!(sCellFlags & 1) && pCellData) {
         cellX = pCellData->cellX;
-        cellY = pCellData->cellY;
+        icelly = pCellData->cellY;
     } else {
         cellX = 0;
-        cellY = 0;
+        icelly = 0;
     }
-    if (ToCellIndex(aStartPt.x) == cellX && ToCellIndex(aStartPt.y) == cellY) {
+    if (ToCellIndex(aStartPt.x) == cellX && ToCellIndex(aStartPt.y) == icelly) {
         return true;
     }
-    if (ToCellIndex(aEndPt.x) == cellX && ToCellIndex(aEndPt.y) == cellY) {
+    if (ToCellIndex(aEndPt.x) == cellX && ToCellIndex(aEndPt.y) == icelly) {
         return true;
     }
     NiPoint3 intersectpt;
     tagRECT cellrect;
     cellrect.left = cellX << 12;
-    cellrect.bottom = cellY << 12;
+    cellrect.bottom = icelly << 12;
     cellrect.right = cellrect.left + 0x1000;
     cellrect.top = cellrect.bottom + 0x1000;
     if (!TES_LineVsRect(cellrect, aStartPt, aEndPt, intersectpt)) {
@@ -834,47 +834,47 @@ public:
 
 // src: PC_PDB_2019 0x1403bc8e0
 float TESObjectCELL::GetDistanceFromPoint(const NiPoint3& aPos) {
-    float fMinX;
-    float fMinY;
+    float flowX;
+    float flowY;
     if (!IsInteriorCell() && pCellDataExterior) {
-        fMinX = pCellDataExterior->fWorldX;
-        fMinY = pCellDataExterior->fWorldY;
+        flowX = pCellDataExterior->fWorldX;
+        flowY = pCellDataExterior->fWorldY;
     } else {
-        fMinX = 0.0f;
-        fMinY = 0.0f;
+        flowX = 0.0f;
+        flowY = 0.0f;
     }
 
-    float fMaxX = fMinX + 4096.0f;
-    float fMaxY = fMinY + 4096.0f;
-    if (aPos.x < fMinX) {
-        if (aPos.y > fMaxY) {
-            float dx = aPos.x - fMinX;
-            float dy = aPos.y - fMaxY;
+    float fhiX = flowX + 4096.0f;
+    float fhiY = flowY + 4096.0f;
+    if (aPos.x < flowX) {
+        if (aPos.y > fhiY) {
+            float dx = aPos.x - flowX;
+            float dy = aPos.y - fhiY;
             return sqrtf(dx * dx + dy * dy);
-        } else if (aPos.y < fMinY) {
-            float dx = aPos.x - fMinX;
-            float dy = aPos.y - fMinY;
+        } else if (aPos.y < flowY) {
+            float dx = aPos.x - flowX;
+            float dy = aPos.y - flowY;
             return sqrtf(dx * dx + dy * dy);
         } else {
-            return fMinX - aPos.x;
+            return flowX - aPos.x;
         }
-    } else if (aPos.x > fMaxX) {
-        if (aPos.y > fMaxY) {
-            float dx = aPos.x - fMaxX;
-            float dy = aPos.y - fMaxY;
+    } else if (aPos.x > fhiX) {
+        if (aPos.y > fhiY) {
+            float dx = aPos.x - fhiX;
+            float dy = aPos.y - fhiY;
             return sqrtf(dx * dx + dy * dy);
-        } else if (aPos.y < fMinY) {
-            float dx = aPos.x - fMaxX;
-            float dy = aPos.y - fMinY;
+        } else if (aPos.y < flowY) {
+            float dx = aPos.x - fhiX;
+            float dy = aPos.y - flowY;
             return sqrtf(dx * dx + dy * dy);
         } else {
-            return fMinX - aPos.x;
+            return flowX - aPos.x;
         }
     } else {
-        if (aPos.y > fMaxY) {
-            return aPos.y - fMaxY;
-        } else if (aPos.y < fMinY) {
-            return fMinY - aPos.y;
+        if (aPos.y > fhiY) {
+            return aPos.y - fhiY;
+        } else if (aPos.y < flowY) {
+            return flowY - aPos.y;
         } else {
             return 0.0f;
         }
@@ -1140,33 +1140,33 @@ void TESObjectCELL_UpdateSeenDataForPlayerLoc(const NiPoint3 &aWorldCoord, TESOb
     TESObjectCELL *pcells[4];
     memset(pcells, 0, sizeof(pcells));
     pcells[0] = apParentCell;
-    TESWorldSpace *world = apParentCell->worldSpace;
-    if (world) {
+    TESWorldSpace *pworld = apParentCell->worldSpace;
+    if (pworld) {
       const int column = cellCoordinate(shiftcoord.x);
       const int row = cellCoordinate(shiftcoord.y);
       const int x = static_cast<short>(column);
       const int y = static_cast<short>(row);
       Point2 lower(static_cast<float>(x * 4096), static_cast<float>(y * 4096));
       Point2 upper(lower.x + 4096.0f, lower.y + 4096.0f);
-      short dx = 0, dy = 0;
+      short ixshift = 0, iyshift = 0;
       if (shiftcoord.x - TESObjectCELL_fSeenDataUpdateRadius_uValue_str <= lower.x)
-        dx = -1;
+        ixshift = -1;
       else if (shiftcoord.x + TESObjectCELL_fSeenDataUpdateRadius_uValue_str >= upper.x)
-        dx = 1;
+        ixshift = 1;
       if (shiftcoord.y - TESObjectCELL_fSeenDataUpdateRadius_uValue_str <= lower.y)
-        dy = -1;
+        iyshift = -1;
       else if (shiftcoord.y + TESObjectCELL_fSeenDataUpdateRadius_uValue_str >= upper.y)
-        dy = 1;
-      int count = 1;
-      if (dx)
-        pcells[count++] = TESWorldSpace_GetCellFromKey(
-            world, cellKey(x + dx, static_cast<unsigned short>(row)));
-      if (dy)
-        pcells[count++] = TESWorldSpace_GetCellFromKey(
-            world, cellKey(x, static_cast<unsigned short>(y + dy)));
-      if (dx && dy)
-        pcells[count++] = TESWorldSpace_GetCellFromKey(
-            world, cellKey(x + dx, static_cast<unsigned short>(y + dy)));
+        iyshift = 1;
+      int iindex = 1;
+      if (ixshift)
+        pcells[iindex++] = TESWorldSpace_GetCellFromKey(
+            pworld, cellKey(x + ixshift, static_cast<unsigned short>(row)));
+      if (iyshift)
+        pcells[iindex++] = TESWorldSpace_GetCellFromKey(
+            pworld, cellKey(x, static_cast<unsigned short>(y + iyshift)));
+      if (ixshift && iyshift)
+        pcells[iindex++] = TESWorldSpace_GetCellFromKey(
+            pworld, cellKey(x + ixshift, static_cast<unsigned short>(y + iyshift)));
     }
     for (int i = 0; i < 4 && pcells[i]; ++i)
       TESObjectCELL_UpdateSeenData(pcells[i], shiftcoord);
@@ -1421,14 +1421,14 @@ namespace
                     TESForm* pBase = (TESForm*)aspRef.m_pObject->data.pObjectReference;
                     if (pBase->cFormType == 0x20 && pBase != pJailMarker)
                     {
-                        DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(aspRef.m_pObject);
-                        if (pTeleport)
+                        DoorTeleportData* ptel = TESObjectREFR_GetTeleport(aspRef.m_pObject);
+                        if (ptel)
                         {
-                            TESWorldSpace* pWorldSpace = pTeleport->GetTeleportWorldSpace();
-                            TESObjectCELL* pCell = pTeleport->GetTeleportCell();
+                            TESWorldSpace* ptelworld = ptel->GetTeleportWorldSpace();
+                            TESObjectCELL* pCell = ptel->GetTeleportCell();
                             if (pCell && !(pCell->cCellFlags & 1))
                                 pCell = 0;
-                            if (pWorldSpace)
+                            if (ptelworld)
                             {
                                 float fScore = FLT_MAX;
                                 if (fRadius1 != FLT_MAX)
@@ -1446,8 +1446,8 @@ namespace
                                 if (!pBestWorldSpace || fScore > *pBestDistance)
                                 {
                                     *pBestDistance = fScore;
-                                    *pBestPosition = pTeleport->GetTeleportPosition();
-                                    const_cast<BuildTeleportDoorsA*>(this)->pBestWorldSpace = pWorldSpace;
+                                    *pBestPosition = ptel->GetTeleportPosition();
+                                    const_cast<BuildTeleportDoorsA*>(this)->pBestWorldSpace = ptelworld;
                                 }
                             }
                             else if (pCell)
@@ -1579,18 +1579,18 @@ int CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor* this_, NiAVObj
     bool update = this_->rData.bAllowTransformUpdates != 0 &&
                   (((unsigned char)(apObject->m_uFlags.Flags >> 2)) & 1) != 0;
 
-    NiNode* node = apObject->IsNode_2();
+    NiNode* pnode = apObject->IsNode_2();
 
     if (update && apObject->m_kWorld.m_fScale <= 0.0f)
         update = false;
 
-    if (node != nullptr)
+    if (pnode != nullptr)
     {
         if (update)
             apObject->UpdateWorldData(this_->rUpdateData);
-        NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(node, this_);
+        NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(pnode, this_);
         if (update)
-            node->UpdateWorldBound();
+            pnode->UpdateWorldBound();
     }
     else
     {

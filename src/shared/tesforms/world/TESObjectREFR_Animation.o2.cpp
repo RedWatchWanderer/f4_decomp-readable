@@ -97,15 +97,15 @@ void TESObjectREFR::InitAnimation()
     if (((unsigned char)(flags >> 5) & 1) != 0)
         return;
 
-    NiAVObject* object3D = TESObjectREFR_Get3D(self);
-    if (object3D != nullptr)
+    NiAVObject* pobj = TESObjectREFR_Get3D(self);
+    if (pobj != nullptr)
     {
-        NiNode* node = object3D->vtable->getNode(object3D);
-        if (node != nullptr && !TESObjectREFR_GetEditorDead(self))
+        NiNode* obj3D = pobj->vtable->getNode(pobj);
+        if (obj3D != nullptr && !TESObjectREFR_GetEditorDead(self))
         {
-            bool hasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->graphManagerHolder);
+            bool bgraphManagerCreated = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->graphManagerHolder);
             NiUpdateData updateData;
-            if (!hasGraph)
+            if (!bgraphManagerCreated)
             {
                 context.previous = etMemContextS;
                 etMemContextS = 115;
@@ -120,8 +120,8 @@ void TESObjectREFR::InitAnimation()
                 functor.allocator = &updateData;
                 BSTArrayBase_InitialReserve(&updateData.fadeNodeDepth, &functor, 2, 0x118);
 
-                if (self->vtable->populateGraphProjectsToLoad(self, node, &updateData))
-                    hasGraph = IAnimationGraphManagerHolder_CreateAnimationGraphManager_BSScrapArray(&self->graphManagerHolder, &updateData);
+                if (self->vtable->populateGraphProjectsToLoad(self, obj3D, &updateData))
+                    bgraphManagerCreated = IAnimationGraphManagerHolder_CreateAnimationGraphManager_BSScrapArray(&self->graphManagerHolder, &updateData);
 
                 if (updateData.pCamera != nullptr)
                 {
@@ -144,12 +144,12 @@ void TESObjectREFR::InitAnimation()
                 etMemContextS = context.previous;
             }
 
-            if (hasGraph)
+            if (bgraphManagerCreated)
                 IAnimationGraphManagerHolder_SetAnimationGraphTargets(&self->graphManagerHolder, true);
 
-            if (!hasGraph)
+            if (!bgraphManagerCreated)
             {
-                if (TESObjectREFR_InitKFAnimation(self, node))
+                if (TESObjectREFR_InitKFAnimation(self, obj3D))
                     goto forceChange;
             }
             else
@@ -162,11 +162,11 @@ void TESObjectREFR::InitAnimation()
                     updateData.renderObjects = 0;
                     updateData.fadeNodeDepth.size = 0;
                     updateData.fTime = 0.0f;
-                    NiAVObject_Update(node, &updateData);
+                    NiAVObject_Update(obj3D, &updateData);
                 }
             }
 
-            if (hasGraph)
+            if (bgraphManagerCreated)
             {
         forceChange:
                 TESForm_ForceChange(self, 0x10000000);

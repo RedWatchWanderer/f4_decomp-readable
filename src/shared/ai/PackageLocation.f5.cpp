@@ -279,7 +279,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
 {
     // The answer stays false unless the test that belongs to the location's type is met.
     bool bAtLocation = false;
-    TESObjectCELL* pActorCell = apActor->parentCell;
+    TESObjectCELL* pparent = apActor->parentCell;
     // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
     // function compiles to different code (4 bytes longer).
     switch (eLocType) {
@@ -305,7 +305,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
         TESWorldSpace* pWorld = static_cast<TESWorldSpace*>(GetTypedExtraForm74(apActor));
         // Without a start cell, or while the actor is in an interior cell, the worldspace is not used; otherwise
         // the cell is not used.
-        if (!pCell || (pActorCell && pActorCell->IsInterior()))
+        if (!pCell || (pparent && pparent->IsInterior()))
             pWorld = 0;
         else
             pCell = 0;
@@ -314,7 +314,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
         if (fRadius <= fAIDistanceRadiusMinLocation.uValue.f)
             fRadius = fAIDistanceRadiusMinLocation.uValue.f;
         // In that cell or worldspace, and within the radius of the point the package started at.
-        if ((pCell && pCell == pActorCell) || (pWorld && pWorld == apActor->GetWorldSpace())) {
+        if ((pCell && pCell == pparent) || (pWorld && pWorld == apActor->GetWorldSpace())) {
             if (apActor->GetDistanceSqFromPoint(apActor->GetPackageStartLocationCoord()) <= fRadius * fRadius)
                 bAtLocation = true;
         }
@@ -331,20 +331,20 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
             // cell; otherwise it is taken as a worldspace.
             TESObjectCELL* pCell = 0;
             TESWorldSpace* pWorld = 0;
-            if (pform->formType == 63 && pActorCell && pActorCell->IsInterior())
+            if (pform->formType == 63 && pparent && pparent->IsInterior())
                 pCell = static_cast<TESObjectCELL*>(pform);
             else
                 pWorld = static_cast<TESWorldSpace*>(pform);
             if (eLocType == PACK_LOC_NEAR_EDITOR_LOCATION_CELL && pCell) {
                 // The cell location is met by being in that cell.
-                bAtLocation = pCell == pActorCell;
+                bAtLocation = pCell == pparent;
             } else {
                 // The radius is at least the game setting.
                 float fRadius = (float)aiRadius;
                 if (fRadius <= fAIDistanceRadiusMinLocation.uValue.f)
                     fRadius = fAIDistanceRadiusMinLocation.uValue.f;
                 // In that cell or worldspace, and within the radius of the point the actor was placed at.
-                if ((pCell && pCell == pActorCell) || (pWorld && pWorld == apActor->GetWorldSpace())) {
+                if ((pCell && pCell == pparent) || (pWorld && pWorld == apActor->GetWorldSpace())) {
                     if (apActor->GetDistanceSqFromPoint(point) <= fRadius * fRadius)
                         bAtLocation = true;
                 }
@@ -355,7 +355,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
     case PACK_LOC_IN_CELL: {
         // In the location's cell.
         TESObjectCELL* pLocCell = GetLocCell();
-        if (pLocCell && pActorCell == pLocCell)
+        if (pLocCell && pparent == pLocCell)
             bAtLocation = true;
         break;
     }

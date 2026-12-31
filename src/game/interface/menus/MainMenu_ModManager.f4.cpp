@@ -166,11 +166,11 @@ void ModManagerPluginUtility::GetPluginFilesFromManifest(const BSSystemFileStora
         BSFixedString stringHolder;
         while (arManifestFile.ReadString(stringHolder, true) == BSStorageDefs::kSuccess) {
             const char* slash = strrchr(stringHolder.QString(), '/');
-            const char* dot = strrchr(stringHolder.QString(), '.');
+            const char* pext = strrchr(stringHolder.QString(), '.');
             if (!slash)
                 slash = strrchr(stringHolder.QString(), '\\');
-            if (dot && *dot && slash && *slash) {
-                if (!_stricmp(dot, ".esm") || !_stricmp(dot, ".esp") || !_stricmp(dot, ".esl"))
+            if (pext && *pext && slash && *slash) {
+                if (!_stricmp(pext, ".esm") || !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl"))
                     aPluginFiles.Add(BSFixedString(slash + 1));
             }
         }
@@ -372,19 +372,19 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
                 break;
 
             const char* pSlash = strrchr(strpath.QString(), '/');
-            const char* pExtension = strrchr(strpath.QString(), '.');
+            const char* pext = strrchr(strpath.QString(), '.');
             if (!pSlash)
                 pSlash = strrchr(strpath.QString(), '\\');
 
-            if (pExtension && *pExtension && pSlash && *pSlash) {
-                if (!_stricmp(pExtension, ".esm") || !_stricmp(pExtension, ".esp") || !_stricmp(pExtension, ".esl")) {
+            if (pext && *pext && pSlash && *pSlash) {
+                if (!_stricmp(pext, ".esm") || !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")) {
                     TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pSlash + 1);
                     if (pFile) {
                         pFile->SetChecked(false);
                         pFile->CloseTES(true);
                         BSTSingletonSDMBase_pinstanceS_TESDataHandler->RemoveListFile(pFile);
                     }
-                } else if (!_stricmp(pExtension, ".ba2")) {
+                } else if (!_stricmp(pext, ".ba2")) {
                     BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseRegisteredArchive(pSlash + 1);
                 }
             }
@@ -3618,9 +3618,9 @@ void ModManager::InstallMod_NonBNet(Scaleform::GFx::Value& arModEntry)
 {
     Scaleform::GFx::Value pluginNameVal;
     arModEntry.GetMember("filename", &pluginNameVal);
-    TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString());
-    if (file) {
-        file->SetChecked(true);
+    TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString());
+    if (pfile) {
+        pfile->SetChecked(true);
     }
     SetLoadedPlugins(true);
 }
@@ -4394,17 +4394,17 @@ void ModManager::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEntry
     ModManager_ModsCategoryArray.GetElement(2, &categoryObj);
     categoryObj.GetMember("entries", &entryArray);
     arModEntry.GetMember("contentId", &matchContentIdObj);
-    uint32_t found = (uint32_t)-1;
+    uint32_t foundIdx = (uint32_t)-1;
     uint32_t count = entryArray.GetArraySize();
-    for (uint32_t i = 0; found == (uint32_t)-1 && i < count; ++i) {
-        entryArray.GetElement(i, &entryObj);
+    for (uint32_t modIdx = 0; foundIdx == (uint32_t)-1 && modIdx < count; ++modIdx) {
+        entryArray.GetElement(modIdx, &entryObj);
         entryObj.GetMember("contentId", &currContentIdObj);
         if (currContentIdObj.GetString() == matchContentIdObj.GetString()) {
-            found = i;
+            foundIdx = modIdx;
         }
     }
-    if (found != (uint32_t)-1) {
-        entryArray.RemoveElement(found);
+    if (foundIdx != (uint32_t)-1) {
+        entryArray.RemoveElement(foundIdx);
     }
     Scaleform::GFx::Value categoryVal(2u);
     ModManager_ManagerObj.Invoke("onDataCategoryUpdate", 0, &categoryVal, 1);
@@ -5449,13 +5449,13 @@ void ModManager_LoadThumbnail(Scaleform::GFx::Value& arDataObj)
         }
         else
         {
-            ModManager::DownloadImageRequest* request = new ModManager::DownloadImageRequest(contentIdVal.GetString());
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(&request->textureName, imageNameVal.GetString(), 0);
-            request->size = thumbnailSizeVal.GetUInt();
-            request->buffer = operator_new_array(thumbnailSizeVal.GetUInt());
-            request->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURLVal.GetString(), request->buffer, thumbnailSizeVal.GetUInt(),
+            ModManager::DownloadImageRequest* pnewImageReq = new ModManager::DownloadImageRequest(contentIdVal.GetString());
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(&pnewImageReq->textureName, imageNameVal.GetString(), 0);
+            pnewImageReq->size = thumbnailSizeVal.GetUInt();
+            pnewImageReq->buffer = operator_new_array(thumbnailSizeVal.GetUInt());
+            pnewImageReq->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURLVal.GetString(), pnewImageReq->buffer, thumbnailSizeVal.GetUInt(),
                                         BNetRequestCallback(ModManager_StandardBnetCallbackFn));
-            ModManager_AddAsyncRequest_NoCreate(request);
+            ModManager_AddAsyncRequest_NoCreate(pnewImageReq);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1));
         }
     }
@@ -5722,11 +5722,11 @@ void ModManager::LoadDetailedImage(Scaleform::GFx::Value& arDataObj, const char*
     Scaleform::GFx::Value imageURLVal;
     Scaleform::GFx::Value imageSizeVal;
     if (arDataObj.GetMember("imageURL", &imageURLVal) && arDataObj.GetMember("imageSize", &imageSizeVal)) {
-        DownloadedTextureData* texture;
+        DownloadedTextureData* psearchThumb;
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
-            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
-            ++texture->_UserCount;
-            texture->_Usage = DownloadedTextureData::kInUse;
+            && (psearchThumb = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
+            ++psearchThumb->_UserCount;
+            psearchThumb->_Usage = DownloadedTextureData::kInUse;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2u));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadDetailedImage, astrContentId);
@@ -5981,13 +5981,13 @@ void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
     Scaleform::GFx::Value imageNameVal;
     arDataObj.GetMember("imageTextureName", &imageNameVal);
     if (imageNameVal.IsString()) {
-        DownloadedTextureData* texture = GetDownloadedTexture(imageNameVal.GetString());
-        if (texture) {
-            if (texture->refCount) {
-                --texture->refCount;
+        DownloadedTextureData* punuseTex = GetDownloadedTexture(imageNameVal.GetString());
+        if (punuseTex) {
+            if (punuseTex->refCount) {
+                --punuseTex->refCount;
             }
-            if (texture->refCount == 0) {
-                texture->state = 2;
+            if (punuseTex->refCount == 0) {
+                punuseTex->state = 2;
             }
         }
         ModManager_AsyncLogLock.LockForWrite();
@@ -6501,8 +6501,8 @@ namespace ModManager {
 void ModManager::DisableAllMods()
 {
     Scaleform::GFx::Value pluginDataEntry;
-    unsigned int count = ModManager_LibraryPluginArray.IsArray() ? ModManager_LibraryPluginArray.GetArraySize() : 0;
-    for (unsigned int i = 0; i < count; ++i) {
+    unsigned int pluginArraySize = ModManager_LibraryPluginArray.IsArray() ? ModManager_LibraryPluginArray.GetArraySize() : 0;
+    for (unsigned int i = 0; i < pluginArraySize; ++i) {
         Scaleform::GFx::Value dataObjVal;
         ModManager_LibraryPluginArray.GetElement(i, &pluginDataEntry);
         pluginDataEntry.GetMember("dataObj", &dataObjVal);

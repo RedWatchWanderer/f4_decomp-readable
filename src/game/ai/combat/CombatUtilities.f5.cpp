@@ -312,7 +312,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
     else
     {
         Actor* pBestTarget = 0;
-        float fBestDelta = FLT_MAX;
+        float fclosestDelta = FLT_MAX;
         NiPointer<Actor> spmount;
         Actor_GetMount(apAttacker, spmount);
 
@@ -336,10 +336,10 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
                         ? fCombatMeleeStrikeAngleDeadPenalty.Float()
                         : (Actor_GetHostileToActor(spactor, apAttacker) ? 0.0f : fCombatMeleeStrikeAngleNonHostilePenalty.Float()))
                     : 0.0f;
-                if (bFacing && fdelta <= fBestDelta)
+                if (bFacing && fdelta <= fclosestDelta)
                 {
                     pBestTarget = spactor;
-                    fBestDelta = fdelta;
+                    fclosestDelta = fdelta;
                 }
             }
         }
@@ -355,7 +355,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
                                                      apAttackData, 1.0f, &fPlayerDelta, true);
             if (MeleeRange(apAttacker, pPlayer_2) <= afRadius && bFacing)
             {
-                if (fBestDelta >= fPlayerDelta)
+                if (fclosestDelta >= fPlayerDelta)
                 {
                     pBestTarget = pPlayer_2;
                 }
@@ -807,9 +807,9 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
             CFilter kFilter;
             kFilter.uiFilter = 6;
             COL_LAYER eLayer = apProjectile ? apProjectile->GetCollisionLayer() : (COL_LAYER)6;
-            uint64_t uiFilter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->LayerBitfields[eLayer];
-            uiFilter |= 1ULL << 30;
-            uiFilter &= ~(apProjectile && apProjectile->CollidesWithSmallTransparentLayer() ? 0x1C15160ULL : 0x15C15160ULL);
+            uint64_t uilayerFlags = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->LayerBitfields[eLayer];
+            uilayerFlags |= 1ULL << 30;
+            uilayerFlags &= ~(apProjectile && apProjectile->CollidesWithSmallTransparentLayer() ? 0x1C15160ULL : 0x15C15160ULL);
 
             if (apActor->HasLoadedDataFlag(1))
                 kFilter.uiFilter = apActor->GetCurrentCollisionGroup();
@@ -831,7 +831,7 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
             pickData.pCollector = &collector;
             pickData.RayCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
             pickData.eCollectorType = 1;
-            pickData.uiCustomCollideLayers = uiFilter;
+            pickData.uiCustomCollideLayers = uilayerFlags;
 
             unsigned int uiSegmentCount = 1;
             unsigned int uiSegment = 1;
@@ -860,16 +860,16 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
                 }
                 targetVector.z = 0.0f;
                 float fHorizontalLength = targetVector.Length();
-                float fAzimuth = 0.0f;
+                float faimHeading = 0.0f;
                 if (targetVector.x != 0.0f || targetVector.y != 0.0f)
-                    fAzimuth = targetVector.GetUnclampedZAngleFromVector();
+                    faimHeading = targetVector.GetUnclampedZAngleFromVector();
 
                 uiSegmentCount = apActor == TESObjectREFR::GetPlayerReference()
                                      ? iBallisticProjectilePathPickSegmentsPlayer.uValue.u
                                      : iBallisticProjectilePathPickSegments.uValue.u;
                 float fStep = fHorizontalLength / (float)uiSegmentCount;
-                float fStepX = sinf(fAzimuth) * fStep;
-                float fStepY = cosf(fAzimuth) * fStep;
+                float fStepX = sinf(faimHeading) * fStep;
+                float fStepY = cosf(faimHeading) * fStep;
                 float fTanElevation = tanf(fElevation);
                 float fCosElevation = cosf(fElevation);
                 if (uiSegmentCount > 0)
@@ -1214,9 +1214,9 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
     NiPoint3A moveVector(arEndLocation - arStartLocation);
     moveVector.z = 0.0f;
     moveVector.Unitize();
-    float fRadius = NiMax(pActor ? Actor_GetForwardLength(pActor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
+    float fradius = NiMax(pActor ? Actor_GetForwardLength(pActor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
     bool bResult = false;
-    NiPoint3A extendedEndLocation = moveVector * fRadius + arEndLocation;
+    NiPoint3A extendedEndLocation = moveVector * fradius + arEndLocation;
     FindTriangleForLocationTraversableFilter filter(pActor ? pActor->GetTraversalFlags() : 3,
                                                     (pActor && pActor->IsFlyer()) ? real_7f7fffff : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
@@ -1224,7 +1224,7 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
         startPathingLocation.IsWithinHeight(filter.fMaxHeight)) {
         if (!(startTriangleLocation.navmesh->triangles[startTriangleLocation.triangle].traversalFlags & 4) ||
             (pActor && (pActor->FightsInWater() || pActor->GoesOverWater()))) {
-            float fMinDistanceSq = afMinDistance < 0.0f ? real_7f7fffff : (fRadius + afMinDistance) * (fRadius + afMinDistance);
+            float fMinDistanceSq = afMinDistance < 0.0f ? real_7f7fffff : (fradius + afMinDistance) * (fradius + afMinDistance);
             BSPathingLocation intersection;
             CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter losFilter(apRef);
             float fDistanceSq = real_7f7fffff;
@@ -1235,7 +1235,7 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
             }
             if (fDistanceSq >= fMinDistanceSq) {
                 if (fDistanceSq < real_7f7fffff)
-                    arEndLocation = moveVector * (sqrtf(fDistanceSq) - fRadius) + arStartLocation;
+                    arEndLocation = moveVector * (sqrtf(fDistanceSq) - fradius) + arStartLocation;
                 BSPathingLocation intersection2;
                 bResult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(intersection, arEndLocation, intersection2);
                 if (!bResult)
@@ -1719,19 +1719,19 @@ bool CalculateAnticipatedPathLocationAndDirection(Actor* apActor, float afTime, 
     Actor* pActor = GetControllingActor(apActor);
     if (pActor && pActor->QMovementControllerNPC().GetPtr())
     {
-        IMovementQueryPathFollowing* pPathFollowing =
+        IMovementQueryPathFollowing* ppathFollowingQuery =
             pActor->QMovementControllerNPC()->GetInterface<IMovementQueryPathFollowing>();
-        if (pPathFollowing && pPathFollowing->CalculateAnticipatedLocationAndDirection(afTime, arLocation, arDirection))
+        if (ppathFollowingQuery && ppathFollowingQuery->CalculateAnticipatedLocationAndDirection(afTime, arLocation, arDirection))
         {
             NiPoint3 lookAtTarget = NiPoint3_ZERO;
             if (pActor->GetLookAtTarget(lookAtTarget) && (arDirection.x != 0.0f || arDirection.y != 0.0f))
             {
                 NiPoint3 vec = lookAtTarget - arLocation;
-                float fdirectionAngle = arDirection.GetZAngleFromVector();
-                float flookAngle = fdirectionAngle;
+                float fdirection = arDirection.GetZAngleFromVector();
+                float flookAngle = fdirection;
                 if (vec.x != 0.0f || vec.y != 0.0f)
                     flookAngle = vec.GetUnclampedZAngleFromVector();
-                arDirection *= NiAbs(GetAngleDelta(flookAngle, fdirectionAngle)) > fBackPedalAngle.uValue.f * DEG_1_CombatUtilities
+                arDirection *= NiAbs(GetAngleDelta(flookAngle, fdirection)) > fBackPedalAngle.uValue.f * DEG_1_CombatUtilities
                                    ? -1.0f
                                    : 1.0f;
             }

@@ -239,10 +239,10 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
     bool isType3 = aeUpdateType == CELL_GRID_SHIFT;
     UpdateNodeFade();
     if (BGSTerrainManager_bEnabled && bUseNewTerrainSystem_uValue_str) {
-        BGSTerrainManager* prev = BGSTerrainManager_pActiveManager;
-        if (prev && prev != this) {
-            prev->UnloadAll(true, false);
-            prev->bStaticDataLoaded = false;
+        BGSTerrainManager* poldManager = BGSTerrainManager_pActiveManager;
+        if (poldManager && poldManager != this) {
+            poldManager->UnloadAll(true, false);
+            poldManager->bStaticDataLoaded = false;
         }
         BGSTerrainManager_pActiveManager = this;
         if (!bStaticDataLoaded) {

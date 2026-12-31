@@ -877,11 +877,11 @@ extern "C" void BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(Container* conta
 // src: reasoned name
 bool Visitor_VisitEntries(Visitor* visitor, Container* container)
 {
-    int32_t count;
-    visitor->vtable->getCount(visitor, &count);
-    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)count);
+    int32_t isize;
+    visitor->vtable->getCount(visitor, &isize);
+    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)isize);
 
-    for (uint32_t i = 0; i < (uint32_t)count; ++i) {
+    for (uint32_t i = 0; i < (uint32_t)isize; ++i) {
         Entry* entry = &container->entries[i];
         visitor->vtable->visit(visitor, &entry->field0);
         visitor->vtable->visit(visitor, &entry->field4);

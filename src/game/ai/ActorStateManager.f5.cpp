@@ -627,11 +627,11 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
             {
                 pActor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
 
-                Actor* pTarget = arData.spTargetRef ? arData.spTargetRef->IsActor() : 0;   // Q14: the kill-move target as an actor, kept for the bytes (the PDB lists no such local)
-                if (pTarget)
+                Actor* ptarget = arData.spTargetRef ? arData.spTargetRef->IsActor() : 0;   // Q14: the kill-move target as an actor, kept for the bytes (the PDB lists no such local)
+                if (ptarget)
                 {
                     pActor->StartKillMove(0);
-                    pTarget->StartKillMove(pActor);
+                    ptarget->StartKillMove(pActor);
                 }
             }
             else if (arData.AnimEvent.pData == fsBowAttackStart.pData)
@@ -671,10 +671,10 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
             arData.AnimEvent.pData == fsblockStart.pData && pActor->GetCurrentShield().QObject())
     {
         BGSEquipIndex equipIndex(arData.ActionData.uiData);   // Q14: the equip index carried through the weapon calls, kept for the bytes (the PDB lists no such local)
-        TESObjectWEAP* pWeapon = pActor->GetCurrentWeapon(equipIndex).QObject();   // Q14: the weapon in hand for the blocking test, kept for the bytes (the PDB lists no such local)
+        TESObjectWEAP* pweap = pActor->GetCurrentWeapon(equipIndex).QObject();   // Q14: the weapon in hand for the blocking test, kept for the bytes (the PDB lists no such local)
         ATTACK_STATE_ENUM attackState = pActor->GetAttackState(equipIndex);
 
-        if (!(pActor == TESObjectREFR_pPlayerRefr && pWeapon && pWeapon->QWeaponType() == WEAPON_BOW &&
+        if (!(pActor == TESObjectREFR_pPlayerRefr && pweap && pweap->QWeaponType() == WEAPON_BOW &&
                 attackState != ATTACK_STATE_NONE &&
                 pActor->GetActionPoints() <= 0.0f))
             pActor->SetWantBlocking(true);

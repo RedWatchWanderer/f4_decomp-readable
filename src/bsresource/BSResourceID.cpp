@@ -12,12 +12,12 @@
 // Builds the path-normalising table: lower case, '/' to '\\'.
 char* BSResource_RemapTable_ctor(char* table) {
     char* entry = table;
-    for (int32_t i = 0; static_cast<size_t>(i) < 256; ++i, ++entry) {
-        if (i != '/') {
-            if (i >= 'A' && i <= 'Z') {
-                *entry = static_cast<char>(tolower(i));
+    for (int32_t c = 0; static_cast<size_t>(c) < 256; ++c, ++entry) {
+        if (c != '/') {
+            if (c >= 'A' && c <= 'Z') {
+                *entry = static_cast<char>(tolower(c));
             } else {
-                *entry = static_cast<char>(i);
+                *entry = static_cast<char>(c);
             }
         } else {
             *entry = '\\';

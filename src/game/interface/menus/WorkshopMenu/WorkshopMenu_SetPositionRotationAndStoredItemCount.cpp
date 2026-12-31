@@ -256,11 +256,11 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         position.y += dy;
         NiPoint2 screenPoint = {(width / 1920.f) * position.x, (height / 1080.f) * position.y};
         NiPoint3 worldLoc;
-        NiPoint3 translation = pobj->local.m_Translate;
-        Interface3D::Renderer *renderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
-        if (renderer)
-          renderer->GetWorldPointFromScreenPoint(worldLoc, screenPoint,
-                                                 translation.Length() * fWorkshopMenuItem3DScale_uValue_str, true);
+        NiPoint3 objLoc = pobj->local.m_Translate;
+        Interface3D::Renderer *p3DRenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
+        if (p3DRenderer)
+          p3DRenderer->GetWorldPointFromScreenPoint(worldLoc, screenPoint,
+                                                 objLoc.Length() * fWorkshopMenuItem3DScale_uValue_str, true);
         pobj->local.m_Translate = worldLoc;
         pobj->Update(updateData);
         NiMatrix3 rot, addedRot;
@@ -270,11 +270,11 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         pobj->local.m_Rotate = multiply(rot, addedRot);
         pobj->Update(updateData);
         NiPoint3 center = pobj->worldBoundCenter;
-        const BSConnectPoint::Parents *parents =
+        const BSConnectPoint::Parents *pconPoints =
             reinterpret_cast<const BSConnectPoint::Parents *>(
                 pobj->GetExtraData(BSConnectPoint_Parents_TagS));
-        if (parents) {
-          BSConnectPoint::ParentPtr ppoint = parents->FindMatch(FixedStrings_strRotationPointString, 0);
+        if (pconPoints) {
+          BSConnectPoint::ParentPtr ppoint = pconPoints->FindMatch(FixedStrings_strRotationPointString, 0);
           if (ppoint.pPtr) {
             AlignedPoint location;
             center = NiTransform_operator_mul_NiPoint3(&pobj->world, location, ppoint.pPtr->kTranslation);

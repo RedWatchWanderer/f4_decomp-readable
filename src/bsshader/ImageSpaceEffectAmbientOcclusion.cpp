@@ -220,33 +220,33 @@ void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* ef
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     ImageShader* shader;
-    ShaderPass* pass;
-    pass = NewShaderPass();
+    ShaderPass* pparam;
+    pparam = NewShaderPass();
     shader = static_cast<ImageShader*>(apManager->effects[165]);
     shader->enabled = true;
-    ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
-    effect->passes.SetAt(0, pass);
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
+    effect->passes.SetAt(0, pparam);
     ImageSpaceEffect_SetEffectInputs_3(effect, 0, 1, 2, 6, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 3);
+    ImageSpaceEffect_SetEffect(effect, 0, *shader, pparam, 3);
     shader = static_cast<ImageShader*>(apManager->effects[72]);
     shader->enabled = true;
-    pass = NewShaderPass();
-    ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
-    effect->passes.SetAt(1, pass);
+    pparam = NewShaderPass();
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
+    effect->passes.SetAt(1, pparam);
     ImageSpaceEffect_SetEffectInputs_2(effect, 1, 3, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 4);
+    ImageSpaceEffect_SetEffect(effect, 1, *shader, pparam, 4);
     shader = static_cast<ImageShader*>(apManager->effects[166]);
     shader->enabled = true;
-    pass = NewShaderPass();
-    ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
-    effect->passes.SetAt(2, pass);
+    pparam = NewShaderPass();
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
+    effect->passes.SetAt(2, pparam);
     ImageSpaceEffect_SetEffectInputs_3(effect, 2, 4, 2, 6, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 5);
-    pass = NewShaderPass();
-    ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
-    effect->passes.SetAt(3, pass);
+    ImageSpaceEffect_SetEffect(effect, 2, *shader, pparam, 5);
+    pparam = NewShaderPass();
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
+    effect->passes.SetAt(3, pparam);
     ImageSpaceEffect_SetEffectInputs_3(effect, 3, 5, 2, 6, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
+    ImageSpaceEffect_SetEffect(effect, 3, *shader, pparam, 0);
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_Setup
 
@@ -284,47 +284,47 @@ void ImageSpaceShaderParam_SetPixelConstant_3(ConstantBuffer* constants, uint32_
 
 bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceEffectAmbientOcclusion* effect) {
     const float nearPlane = BSShaderManager_spCamera->nearPlane;
-    const float farPlane = BSShaderManager_spCamera->farPlane;
-    const float depthRange = farPlane - nearPlane;
-    const float depthProduct = farPlane * nearPlane;
+    const float ffar = BSShaderManager_spCamera->farPlane;
+    const float ffar_near = ffar - nearPlane;
+    const float ffarnear = ffar * nearPlane;
     ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[3], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
     ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[4], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
     ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[5], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceShaderParam_SetPixelConstant_2(effect->pEffectParamList_m_pBase[0], 1, -100000000.0f, nearPlane, depthRange, depthProduct);
+    ImageSpaceShaderParam_SetPixelConstant_2(effect->pEffectParamList_m_pBase[0], 1, -100000000.0f, nearPlane, ffar_near, ffarnear);
 
-    ConstantBuffer* pass = effect->pEffectParamList_m_pBase[0];
+    ConstantBuffer* pparam = effect->pEffectParamList_m_pBase[0];
     const int32_t targetIndex = ImageSpaceTexture_GetRenderTarget(effect->pTextures_m_pBase[0]);
     const float width = static_cast<float>(static_cast<uint32_t>(BSGraphics_gRenderTargetManager[targetIndex].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
     const float height = static_cast<float>(static_cast<uint32_t>(BSGraphics_gRenderTargetManager[targetIndex].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     const float texelWidth = 1.0f / width, texelHeight = 1.0f / height;
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, texelWidth, texelHeight, width, height);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, ImageSpaceEffectAmbientOcclusion_fRadius, 0, 0, 0);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, texelWidth, texelHeight, width, height);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, ImageSpaceEffectAmbientOcclusion_fRadius, 0, 0, 0);
     const float inverseWidth = 1.0f / BSGraphics_gRenderTargetManager_pRenderTargetDataA_38_uiWidth;
     const float inverseHeight = 1.0f / BSGraphics_gRenderTargetManager_pRenderTargetDataA_38_uiHeight;
     float unitWeight = 1.0f;
-    pass = effect->pEffectParamList_m_pBase[2];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, -100000000.0f, nearPlane, depthRange, depthProduct);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, 1, 0, 0, 0);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
-    ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
+    pparam = effect->pEffectParamList_m_pBase[2];
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, 1, 0, 0, 0);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
+    ImageSpaceShaderParam_SetPixelConstant_3(pparam, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
     if (ImageSpaceEffectAmbientOcclusion_bBlurEnabled) {
-        ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_3(pparam, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
     } else {
-        ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, 1, 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, &unitWeight, sizeof(unitWeight));
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, 1, 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_3(pparam, 4, &unitWeight, sizeof(unitWeight));
     }
-    pass = effect->pEffectParamList_m_pBase[3];
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, -100000000.0f, nearPlane, depthRange, depthProduct);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, 0, 1, 0, 0);
+    pparam = effect->pEffectParamList_m_pBase[3];
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, 0, 1, 0, 0);
     if (ImageSpaceEffectAmbientOcclusion_bBlurEnabled) {
-        ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, static_cast<float>(BlurKernel_iSize), 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_3(pparam, 4, BlurKernel, BlurKernel_iSize * sizeof(float));
     } else {
-        ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, 1, 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, &unitWeight, sizeof(unitWeight));
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, 1, 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_3(pparam, 4, &unitWeight, sizeof(unitWeight));
     }
     return true;
 }

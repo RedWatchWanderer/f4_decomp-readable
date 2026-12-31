@@ -220,9 +220,9 @@ void BGSMusicType::DoPrepare()
     if (TrackHistoryA.QAllocSize() > uiNewAllocSize) uiNewAllocSize = TrackHistoryA.QAllocSize();
     TrackHistoryA.SetAllocSize(uiNewAllocSize);
 
-    for (unsigned int uiTrackIndex = 0; uiTrackIndex < TracksA.size; ++uiTrackIndex)
+    for (unsigned int i = 0; i < TracksA.size; ++i)
     {
-        TrackHistoryA.Add(uiTrackIndex);
+        TrackHistoryA.Add(i);
     }
 
     if (!QUseTrackOrder()) Shuffle(TrackHistoryA);

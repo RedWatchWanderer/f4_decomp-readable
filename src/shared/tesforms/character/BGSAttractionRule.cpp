@@ -268,9 +268,9 @@ bool BGSAttractionRule::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_AORD: {

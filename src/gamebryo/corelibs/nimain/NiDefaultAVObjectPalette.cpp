@@ -69,16 +69,16 @@ void RecurseAndAddObjectsToPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette
     NiAVObject* parent = ((NiAVObject* (__fastcall *)(NiAVObject*))objVtable[0x20 / 8])(apObj3D);
     if (parent)
     {
-        uint32_t index = 0;
+        uint32_t i = 0;
         uint32_t count = parent->m_usNumChildren;
-        if (index < count)
+        if (i < count)
         {
             do
             {
-                RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(parent->m_ppkChildren[index], apPalette);
-                ++index;
+                RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(parent->m_ppkChildren[i], apPalette);
+                ++i;
                 count = parent->m_usNumChildren;
-            } while (index < count);
+            } while (i < count);
         }
     }
 }
@@ -170,10 +170,10 @@ void RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAVObjectPa
         if (BSFixedString_QString(reinterpret_cast<NameString*>(&apObj3D->name))) {
             apPalette->VisitName(reinterpret_cast<NameString*>(&apObj3D->name), 0);
         }
-        NiNode* node = apObj3D->GetAsNiNode();
-        if (node) {
-            for (uint32_t i = 0; i < node->children.GetSize(); ++i) {
-                RecurseAndRemoveObjectsFromPalette(node->children.GetAt(i), apPalette);
+        NiNode* pnode = apObj3D->GetAsNiNode();
+        if (pnode) {
+            for (uint32_t i = 0; i < pnode->children.GetSize(); ++i) {
+                RecurseAndRemoveObjectsFromPalette(pnode->children.GetAt(i), apPalette);
             }
         }
     }
@@ -457,14 +457,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint64_t** arFunctor)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -483,10 +483,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor
 
@@ -564,23 +564,23 @@ inline void FreeEntries(TableEntry* entries)
 
 void BSTScatterTableBase_KillTable_BSFixedString_NiAVObject(ScatterTable* table, void (*aFunctor)(void** key, void** value), bool abFreeMemory)
 {
-    TableEntry* entry = table->entries;
-    if (entry)
+    TableEntry* pentry = table->entries;
+    if (pentry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        uint32_t uisize = table->capacity;
+        if (uisize)
         {
             do
             {
-                --remaining;
-                if (entry->next)
+                --uisize;
+                if (pentry->next)
                 {
-                    aFunctor(&entry->key, &entry->value);
-                    entry->next = 0;
-                    BSFixedString_dtor(entry);
+                    aFunctor(&pentry->key, &pentry->value);
+                    pentry->next = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining);
+                ++pentry;
+            } while (uisize);
         }
         if (abFreeMemory)
         {
@@ -628,17 +628,17 @@ void BSTScatterTableBase_KillTable_BSFixedString_char(Container* container, void
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -2055,7 +2055,7 @@ void BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAll
 void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2074,24 +2074,24 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiAVObject
 
@@ -2129,7 +2129,7 @@ void BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
 void BSTScatterTableBase_Rehash_BSFixedString_char(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2148,24 +2148,24 @@ void BSTScatterTableBase_Rehash_BSFixedString_char(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_char
 
@@ -2390,29 +2390,29 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAll
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -2440,29 +2440,29 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_char(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_char(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

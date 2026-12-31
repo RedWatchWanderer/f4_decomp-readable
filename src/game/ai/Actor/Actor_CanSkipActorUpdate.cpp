@@ -149,10 +149,10 @@ bool Actor::CanSkipActorUpdate()
     if (GetQuestObject())
         return false;
 
-    TESPackage* pPackage = pCurrentProcess->CurrentPackage.pPackage;
-    if (pPackage != nullptr
-        && (pPackage->PackData.cPackType != 5 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0)
-        && (pPackage->PackData.cPackType != 6 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0))
+    TESPackage* ppack = pCurrentProcess->CurrentPackage.pPackage;
+    if (ppack != nullptr
+        && (ppack->PackData.cPackType != 5 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0)
+        && (ppack->PackData.cPackType != 6 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0))
     {
         return false;
     }
@@ -166,10 +166,10 @@ bool Actor::CanSkipActorUpdate()
     NiAVObject* p3D = Get3D();
     if (p3D != nullptr)
     {
-        BSFadeNode* pFadeNode;
+        BSFadeNode* pfn;
         return static_cast<bool>((p3D->m_uFlags >> 14) & 1)
-            && (pFadeNode = p3D->IsFadeNode()) != nullptr
-            && !pFadeNode->ShouldUpdate(Main_WorldRootCamera(), real_3f4ccccd);
+            && (pfn = p3D->IsFadeNode()) != nullptr
+            && !pfn->ShouldUpdate(Main_WorldRootCamera(), real_3f4ccccd);
     }
     return false;
 }

@@ -24,18 +24,18 @@ struct BGSSoundKeywordMapping
 bool BGSSoundKeywordMapping::TESAudio_GetAttackDescriptor(float aTimeMult, void** arpDescriptor, bool* near)
 {
     void* m;
-    bool n;
+    bool useVatsSound;
     if (pVATSDescriptor && !(aTimeMult > fVATSDescThreshold))
     {
         m = pVATSDescriptor;
-        n = true;
+        useVatsSound = true;
     }
     else
     {
         m = pDescriptor;
-        n = false;
+        useVatsSound = false;
     }
     *arpDescriptor = m;
-    *near = n;
+    *near = useVatsSound;
     return *arpDescriptor != NULL;
 }

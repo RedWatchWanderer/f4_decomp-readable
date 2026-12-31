@@ -194,9 +194,9 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   saveBuffer.SaveString(plocation, 0);
   BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager, pplayTime, true);
   saveBuffer.SaveString(pplayTime, 0);
-  TESNPC *pNPC = reinterpret_cast<TESNPC *>(pPlayer_2->data.pObjectReference);
-  saveBuffer.SaveString(pNPC->pRace->GetName(), 0);
-  unsigned short isex = static_cast<unsigned short>(TESActorBase_GetSex(pNPC));
+  TESNPC *pplayerRef = reinterpret_cast<TESNPC *>(pPlayer_2->data.pObjectReference);
+  saveBuffer.SaveString(pplayerRef->pRace->GetName(), 0);
+  unsigned short isex = static_cast<unsigned short>(TESActorBase_GetSex(pplayerRef));
   saveBuffer.SaveData(&isex, sizeof(isex));
   float fprogress = PlayerCharacter_GetLevelProgress(pPlayer_2);
   float fthreshold = PlayerCharacter_GetLevelThreshold(pPlayer_2);

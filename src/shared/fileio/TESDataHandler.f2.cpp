@@ -106,14 +106,14 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
         NiPoint3 loc(aLocation.x, aLocation.y, aLocation.z);
         NiPoint3 dir(aDirection.x, aDirection.y, aDirection.z);
         if (abCalcLocation) {
-            float radius = apObject->GetBoundSize();
-            if (radius <= 0.0f && TESModel::GetModelLength(apObject)) {
+            float fbound = apObject->GetBoundSize();
+            if (fbound <= 0.0f && TESModel::GetModelLength(apObject)) {
                 NiPointer<NiAVObject> sptemp;
                 apObject->Clone3D(0, sptemp);
                 apObject->UnClone3D(0);
-                radius = apObject->GetBoundSize();
+                fbound = apObject->GetBoundSize();
             }
-            float distance = radius * 2.5f + 60.0f;
+            float distance = fbound * 2.5f + 60.0f;
             if (distance > 0.0f) {
                 if (distance > 2048.0f) distance = 2048.0f;
                 if (!apAddPrimitive) {

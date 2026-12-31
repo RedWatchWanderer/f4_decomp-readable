@@ -1630,10 +1630,10 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
 
     NiPoint3 origPoint;
-    NiAVObject* pFireNode = GetFireNode(BGSEquipIndex_DEFAULT);
-    if (pFireNode)
+    NiAVObject* pprojectile = GetFireNode(BGSEquipIndex_DEFAULT);
+    if (pprojectile)
     {
-        origPoint = pFireNode->m_kWorld.m_Translate;
+        origPoint = pprojectile->m_kWorld.m_Translate;
     }
     else
     {
@@ -1663,20 +1663,20 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     SetPickStartEnd(pickData, origPoint, pickEnd);
     TESObjectCELL* pCell = pParentCell;
     bhkWorld* pWorld = pCell ? pCell->GetHavokWorld() : 0;
-    NiAVObject* pPicked;
+    NiAVObject* phit;
     {
         bhkWorldLock worldLock(pWorld, bhkWorldLock::kRead);
         pickData.npCastQuery.m_filterData.m_collisionFilterInfo = CFilter(41, GetCollisionFilter().GetGroup(), 0).uiFilter;
-        bool bOldOverride = bhkWorld_bPickCountOverride;
+        bool bprevPickOverride = bhkWorld_bPickCountOverride;
         bhkWorld::SetPickCountOverride(true);
-        pPicked = tes->Pick(pickData);
-        bhkWorld::SetPickCountOverride(bOldOverride);
+        phit = tes->Pick(pickData);
+        bhkWorld::SetPickCountOverride(bprevPickOverride);
     }
 
-    NiPointer<TESObjectREFR> spPickedRef = TESObjectREFR::FindReferenceFor3D(pPicked);
-    spTargeted3D = pPicked;
+    NiPointer<TESObjectREFR> spPickedRef = TESObjectREFR::FindReferenceFor3D(phit);
+    spTargeted3D = phit;
     NiPoint3 pickDir = pickEnd - origPoint;
-    if (pPicked && pickData.GetHitFraction() < 1.0f)
+    if (phit && pickData.GetHitFraction() < 1.0f)
         pickDir *= pickData.GetHitFraction();
     BulletAutoAim = origPoint + pickDir;
 
@@ -1689,7 +1689,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
         {
             AlignedPoint3A kDirection = pickEnd - origPoint;
             float fDistance = UnitizePoint(kDirection);
-            if (Projectile::PickSceneGraph(pPicked, origPoint, kDirection, fDistance, false))
+            if (Projectile::PickSceneGraph(phit, origPoint, kDirection, fDistance, false))
             {
                 // Q14: the x sum has the step first, for its operand order
                 const AlignedPoint3A kStep = kDirection * fDistance;

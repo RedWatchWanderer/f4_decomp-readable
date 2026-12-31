@@ -268,8 +268,8 @@ namespace BSScript
 				if (elementType >= TypeInfo::kObjectArray && elementType <= TypeInfo::kStructArray)
 					elementType -= 10;
 				bool result = arStorage.WriteValue<unsigned int>(extractedArray.size) == BSStorageDefs::kSuccess;
-				for (unsigned int i = 0; result && i < extractedArray.size; ++i)
-					result = WriteSingleValue(static_cast<TypeInfo::RawType>(elementType), arStorage, aHandleReaderWriter, extractedArray[i]);
+				for (unsigned int uicurElement = 0; result && uicurElement < extractedArray.size; ++uicurElement)
+					result = WriteSingleValue(static_cast<TypeInfo::RawType>(elementType), arStorage, aHandleReaderWriter, extractedArray[uicurElement]);
 				return result;
 			}
 		default:

@@ -873,12 +873,12 @@ hkResult buildJacobianFromAngLimitAtom(const hkpAngLimitConstraintAtom &atom,
     hkSimdFloat32 ca = hkVector4UtilImpl<float>::atan2(sinAngle, cosx);
 
     // Choose the equivalent angle nearest the last solver angle.
-    const float la = -1.0f * out->m_constraintRuntime->internalSolverData;
-    const hkSimdFloat32 lastAngle = hkSimdFloat32::fromFloat(la);
+    const float lastAngle = -1.0f * out->m_constraintRuntime->internalSolverData;
+    const hkSimdFloat32 la = hkSimdFloat32::fromFloat(lastAngle);
     const hkSimdFloat32 turn = hkSimdFloat32::getConstant<HK_QUADREAL_TWO_PI>();
     const hkSimdFloat32 pi = hkSimdFloat32::getConstant<HK_QUADREAL_PI>();
     hkSimdFloat32 revolutions;
-    hkVector4UtilImpl<float>::toRange(ca - lastAngle, pi, turn, revolutions);
+    hkVector4UtilImpl<float>::toRange(ca - la, pi, turn, revolutions);
     ali.angle = (ca - revolutions * turn).getReal();
     return HK_SUCCESS;
   }

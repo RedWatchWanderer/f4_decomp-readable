@@ -612,23 +612,23 @@ CombatCoverLocation* CombatCoverUtilities::CheckCoverLocation(const CombatCoverE
     NiPoint3 attackLocation;
     CombatCoverSearchData& data = apCoverSearch->SearchData;
 
-    float fResult = CalculateCoverLocations(arCoverEdge, arCoverEdgeSegment, data, afCoverOffset, coverLocation,
+    float fattackOffset = CalculateCoverLocations(arCoverEdge, arCoverEdgeSegment, data, afCoverOffset, coverLocation,
                                             attackLocation);
 
-    bool bUseAttack = (data.ucFlags & 1) && fResult != -FLT_MAX && GetOffsetAttackFlag(afCoverOffset);
+    bool bUseAttack = (data.ucFlags & 1) && fattackOffset != -FLT_MAX && GetOffsetAttackFlag(afCoverOffset);
     NiPoint3& rChosen = bUseAttack ? attackLocation : coverLocation;
-    bool bCheckAttack = fResult != -FLT_MAX && !bUseAttack;
+    bool bCheckAttack = fattackOffset != -FLT_MAX && !bUseAttack;
 
     if (apCoverSearch->CheckSearchArea(rChosen)) {
-        unsigned int uiDir = GetOffsetOrient(afCoverOffset);
+        unsigned int uidirection = GetOffsetOrient(afCoverOffset);
 
         int iFlags = arCoverEdgeSegment.sFlags;
         bool bOffsetCover = (bool)(((unsigned)iFlags >> 2) & 1) &&
-            !(!uiDir ? (bool)(((unsigned)iFlags >> 4) & 1) : (bool)(((unsigned)iFlags >> 3) & 1));
-        NiPoint3 kCheckLoc = bOffsetCover ? (rChosen + MulScalarLeft((arCoverEdgeSegment.uiType == 6) ? data.fExtentA : data.fExtentB, !uiDir ? -arCoverEdge.EdgeVector : arCoverEdge.EdgeVector) * 0.5f) : rChosen;
+            !(!uidirection ? (bool)(((unsigned)iFlags >> 4) & 1) : (bool)(((unsigned)iFlags >> 3) & 1));
+        NiPoint3 kCheckLoc = bOffsetCover ? (rChosen + MulScalarLeft((arCoverEdgeSegment.uiType == 6) ? data.fExtentA : data.fExtentB, !uidirection ? -arCoverEdge.EdgeVector : arCoverEdge.EdgeVector) * 0.5f) : rChosen;
 
-        if (fResult != FLT_MAX && CheckCover(arCoverEdge, arCoverEdgeSegment, kCheckLoc, uiDir, data.ThreatLocation)) {
-            if (CheckCoverAngle(arCoverEdge, attackLocation, data.ThreatLocation, GetCoverOffsetEdge(afCoverOffset), uiDir,
+        if (fattackOffset != FLT_MAX && CheckCover(arCoverEdge, arCoverEdgeSegment, kCheckLoc, uidirection, data.ThreatLocation)) {
+            if (CheckCoverAngle(arCoverEdge, attackLocation, data.ThreatLocation, GetCoverOffsetEdge(afCoverOffset), uidirection,
                                 DEG_1_CombatCoverUtilities * fCombatCoverSearchCheckAngleOffset_uValue_str) &&
                 data.CheckRange(rChosen, 0.0f)) {
                 if (!bCheckAttack || CheckAttackRangeSq(attackLocation, data.ThreatLocation, data)) {
@@ -649,11 +649,11 @@ CombatCoverLocation* CombatCoverUtilities::CheckCoverLocation(const CombatCoverE
                                         ActorStance stance;
                                         stance.eStance = (unsigned char)data.GetActorStance(arCoverEdgeSegment, afCoverOffset);
                                         stance.ucOne = 1;
-                                        stance.ucFlip = (uiDir == 0);
+                                        stance.ucFlip = (uidirection == 0);
                                         if (data.CheckAim(stance, arCoverEdge.GetHeading(), attackLocation)) {
                                             pLocation = BSTSingletonSDMBase_pinstanceS_CombatCoverMap->ReserveCover(arCoverEdge, arCoverEdgeSegment, apCoverSearch, afCoverOffset);
                                             if (pLocation) {
-                                                pLocation->Initialize(data, coverLocation, attackLocation, fResult, (ACTOR_STANCE)stance.eStance);
+                                                pLocation->Initialize(data, coverLocation, attackLocation, fattackOffset, (ACTOR_STANCE)stance.eStance);
                                             }
                                         }
                                     }
@@ -1599,8 +1599,8 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
         coverEdgeVertexArray[0] = pNavMesh->pVertices[rStartEdge.usVertexArray[0]].Location;
         coverEdgeVertexArray[1] = pNavMesh->pVertices[rStartEdge.usVertexArray[1]].Location;
 
-        COVER_TYPE eCoverType = arSearchData.GetCoverType(ucHeight, (coverEdgeVertexArray[1] - coverEdgeVertexArray[0]).Length());
-        if (eCoverType != COVER_NONE && arSearchData.CheckUseCoverType(eCoverType))
+        COVER_TYPE etype = arSearchData.GetCoverType(ucHeight, (coverEdgeVertexArray[1] - coverEdgeVertexArray[0]).Length());
+        if (etype != COVER_NONE && arSearchData.CheckUseCoverType(etype))
         {
             arCoverEdge = CombatCoverEdge(
                 arNavmeshEdge.hEdge,
@@ -1611,12 +1611,12 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
 
             if (arCoverEdge.fLength >= arSearchData.fActorRadius)
             {
-                segmentArray.Add(usCoverEdgeIndex, usCoverEdgeIndex, eCoverType, ucHeight, ucHeight);
-                if (eCoverType == COVER_VERY_LOW)
+                segmentArray.Add(usCoverEdgeIndex, usCoverEdgeIndex, etype, ucHeight, ucHeight);
+                if (etype == COVER_VERY_LOW)
                 {
                     segmentArray.Add(usCoverEdgeIndex, usCoverEdgeIndex, COVER_LOW, ucHeight, ucHeight);
                 }
-                if ((eCoverType == COVER_VERY_LOW || eCoverType == COVER_LOW || eCoverType == COVER_HIGH) &&
+                if ((etype == COVER_VERY_LOW || etype == COVER_LOW || etype == COVER_HIGH) &&
                     rStartEdge.QHasLOS() &&
                     (arSearchData.ucActorMidCoverHeight < 0xFF && !arSearchData.Flags.Check(0x800)))
                 {

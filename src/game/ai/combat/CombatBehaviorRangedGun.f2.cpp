@@ -1517,7 +1517,7 @@ void CombatBehaviorGunBurstFire::Update()
         return;
 
     CombatBehaviorThread* const pThread = CombatBehaviorThread::GetCurrentThread();
-    CombatBehaviorContextGun* const pContext = GetCurrentContext<CombatBehaviorContextGun>(pThread);
+    CombatBehaviorContextGun* const pcontext = GetCurrentContext<CombatBehaviorContextGun>(pThread);
 
     if (FireTimer.IsRunning())
     {
@@ -1541,15 +1541,15 @@ void CombatBehaviorGunBurstFire::Update()
             pAttacker = kRef.pActor;
         spattacker.pActor = pAttacker;
 
-        const bool bBlindFiring = pAttacker->IsBlindFiring();
-        if (FireTimer.Elapsed() && !bBlindFiring)
+        const bool bblindFiring = pAttacker->IsBlindFiring();
+        if (FireTimer.Elapsed() && !bblindFiring)
         {
-            pContext->StopFiring();
+            pcontext->StopFiring();
             FireTimer.Clear();
             CooldownTimer.Reset(GetContext()->CalcCooldownTime());
-            if (!pContext->CheckDetection() ||
-                (pContext->pCurrentAimController != 0 &&
-                 !pContext->pCurrentAimController->CheckRange()))
+            if (!pcontext->CheckDetection() ||
+                (pcontext->pCurrentAimController != 0 &&
+                 !pcontext->pCurrentAimController->CheckRange()))
             {
                 if ((reinterpret_cast<uintptr_t>(pAttacker) & 1) != 0)
                     CombatBehaviorAccessors::Fail();
@@ -1558,15 +1558,15 @@ void CombatBehaviorGunBurstFire::Update()
             }
         }
         else if (pAttacker->GetBoolFlag(kActorBoolFlagInterrupted) ||
-                 !(bBlindFiring ? pAttacker->IsAttacking(pContext->EquipIndex)
-                                : pAttacker->IsAttacking(pContext->EquipIndex)) ||
-                 (!bBlindFiring && !pContext->CheckAim()))
+                 !(bblindFiring ? pAttacker->IsAttacking(pcontext->EquipIndex)
+                                : pAttacker->IsAttacking(pcontext->EquipIndex)) ||
+                 (!bblindFiring && !pcontext->CheckAim()))
         {
             CombatBehaviorThread* const pFailedThread = CombatBehaviorThread::GetCurrentThread();
             pFailedThread->SetFailed(true);
             pFailedThread->Ascend();
         }
-        else if (pContext->ShouldStopSuppression())
+        else if (pcontext->ShouldStopSuppression())
         {
             CombatBehaviorThread::GetCurrentThread()->Ascend();
         }
@@ -1764,10 +1764,10 @@ void CombatBehaviorGunFire::Update() throw() {
   if (!WaitTimer.IsSet() && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
     ActorRef spattacker(
         CombatBehaviorController_pCurrentThread->pController->pCombatController->Attacker());
-    CombatBehaviorContextGun *context = CombatBehaviorController_pCurrentThread->Context();
-    if (spattacker.actor->GetAttackState(context->EquipIndex) != 15 &&
+    CombatBehaviorContextGun *pcontext = CombatBehaviorController_pCurrentThread->Context();
+    if (spattacker.actor->GetAttackState(pcontext->EquipIndex) != 15 &&
         !spattacker.actor->IsBlindFiring())
-      WaitTimer.Start(context->CheckAmmo() ? context->CalcFireWaitTime()
+      WaitTimer.Start(pcontext->CheckAmmo() ? pcontext->CalcFireWaitTime()
                                            : 0.0f);
   }
   if (WaitTimer.IsSet() && WaitTimer.Elapsed()) {

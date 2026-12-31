@@ -129,20 +129,20 @@ extern "C" uint32_t BSSystemFile_DoGetSize(uint32_t* flags, uint64_t* result);
 
 uint64_t BSSystemFileStorage_GetSize(BSSystemFileStorage* object)
 {
-    uint64_t result = 0;
+    uint64_t fileSize = 0;
     if (object->FileIsGood != 0)
     {
-        uint32_t value = BSSystemFile_DoGetSize(&object->TheFile_uiFlags, &result);
+        uint32_t value = BSSystemFile_DoGetSize(&object->TheFile_uiFlags, &fileSize);
         object->TheFile_uiFlags &= 0x80000000;
         object->TheFile_uiFlags |= value;
         if (value == 0)
         {
             object->FileIsGood = 1;
-            return result;
+            return fileSize;
         }
     }
     object->FileIsGood = 0;
-    return result;
+    return fileSize;
 }
 }   // namespace ns_BSSystemFileStorage_GetSize
 
@@ -225,21 +225,21 @@ public:
 // src: PC_PDB_2019 0x141b62bf0
 BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDefs::SeekMode aSeekMode) const
 {
-    BSSystemFile::SeekMode mode = BSSystemFile::FROM_BEGIN;
+    BSSystemFile::SeekMode translatedSeekMode = BSSystemFile::FROM_BEGIN;
     switch (aSeekMode)
     {
     case BSStorageDefs::SEEK_BEGIN:
-        mode = BSSystemFile::FROM_BEGIN;
+        translatedSeekMode = BSSystemFile::FROM_BEGIN;
         break;
     case BSStorageDefs::SEEK_CURRENT:
-        mode = BSSystemFile::FROM_CURRENT;
+        translatedSeekMode = BSSystemFile::FROM_CURRENT;
         break;
     case BSStorageDefs::SEEK_END:
-        mode = BSSystemFile::FROM_END;
+        translatedSeekMode = BSSystemFile::FROM_END;
         break;
     }
     unsigned __int64 newPosition = 0;
-    BSSystemFile::ErrorCode err = TheFile.Seek(aOffset, mode, newPosition);
+    BSSystemFile::ErrorCode err = TheFile.Seek(aOffset, translatedSeekMode, newPosition);
     FileIsGood = FileIsGood && err == BSSystemFile::ERR_NONE;
     return FileIsGood ? BSStorageDefs::ERROR_NONE : BSStorageDefs::ERROR_FAILED;
 }
@@ -266,19 +266,19 @@ uint32_t BSSystemFile_DoRead(uint32_t* flags, const void* buf, uint64_t size, ui
 uint32_t FileStorage::Write(uint64_t size, const void* buf)
 {
     if (enabled) {
-        uint8_t stop = 0;
+        uint8_t hitEOF = 0;
         uint64_t done = 0;
         while (size != 0) {
-            if (!ok || stop)
+            if (!ok || hitEOF)
                 break;
             uint32_t r = BSSystemFile_DoRead(&flags, (const char*)buf + done, size, &done);
             flags = (flags & 0x80000000) | r;
             ok = r == 0;
             if (done == 0)
-                stop = 1;
+                hitEOF = 1;
             size -= done;
         }
-        if (!ok || stop)
+        if (!ok || hitEOF)
             return 1;
         return 0;
     }

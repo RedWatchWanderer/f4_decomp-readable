@@ -189,10 +189,10 @@ void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShk
         for (uint32_t i = 0; i < oldCache.GetSize(); ++i) {
             const AnimVariableCacheInfo* previousEntries = oldCache.GetData();
             BShkbAnimationGraph* activeGraph = graph.get();
-            hkbVariableValue* slot = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
+            hkbVariableValue* pvalue = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
                 ? activeGraph->GetVariableSlot(previousEntries[i].name)
                 : nullptr;
-            cachedVariables.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, slot);
+            cachedVariables.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, pvalue);
         }
         for (uint32_t i = 0; i < NumVarIds; ++i) {
             BShkbAnimationGraph* activeGraph = graph.get();
@@ -271,8 +271,8 @@ bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &name, int &value,
         BSAutoLock<BSSpinLock> guard(lock);
         entry = findCachedVariable(cache, key);
         if (!entry && cache.size < cache.QAllocSize()) {
-          hkbVariableValue *slot = GetVariableSlotFromGraph(name, *graph.pPtr);
-          entry = &cache[BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot)];
+          hkbVariableValue *pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
+          entry = &cache[BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue)];
         }
       }
       queryGraph = !entry;
@@ -334,8 +334,8 @@ template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name
                 BSAutoLock<BSSpinLock> guard(lock);
                 entry = FindEntry(cache, key);
                 if (!entry && cache.size < cache.capacity) {
-                    hkbVariableValue* slot = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot);
+                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue);
                     entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
                 }
             }
@@ -397,8 +397,8 @@ template<> bool GetGraphVariableFromCacheHelper<bool>(const BSFixedString& name,
                 BSAutoLock<BSSpinLock> guard(lock);
                 entry = FindEntry(cache, key);
                 if (!entry && cache.size < cache.capacity) {
-                    hkbVariableValue* slot = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot);
+                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue);
                     entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
                 }
             }

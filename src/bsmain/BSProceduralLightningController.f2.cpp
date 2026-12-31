@@ -58,8 +58,8 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     {
     if(controller->flags.reset()) controller->time=NiInterpController_INVALID_TIME;
     NiObjectNET* target=controller->m_pkTarget;
-    Node* node=0;
-    if(target) node=target->methods->GetNode(target);
+    Node* ptargetNode=0;
+    if(target) ptargetNode=target->methods->GetNode(target);
     float time=*clock;
     if(!controller->flags.active() || (time==controller->lastTime && !controller->flags.dirty())) goto done;
     if(controller->flags.scaled()) {
@@ -68,7 +68,7 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
         controller->time=scaled;
     }
     controller->flags.bits &= 0xff7f;
-    if(!node) goto done;
+    if(!ptargetNode) goto done;
     bool visible=false,alternate=false,sample=false;
     Track* track=controller->visibleTrack;
     if(track && track->methods->Sample(track,controller->time,0,&sample)) visible=sample;
@@ -94,8 +94,8 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
                 BSGeometry_AttachProperty_NiShadeProperty(child,model->material);
                 child->methods->SetProperty(child,model->property);
             }
-            if(QueueAddGeom) QueueAddGeom(child,node);
-            else node->methods->Attach(node,child,true);
+            if(QueueAddGeom) QueueAddGeom(child,ptargetNode);
+            else ptargetNode->methods->Attach(ptargetNode,child,true);
             Child* current=child;
             BSTEventSource_BSProceduralGeomEvent_Notify(controller->children,&current);
         }

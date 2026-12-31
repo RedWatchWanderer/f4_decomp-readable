@@ -524,7 +524,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
     if (aBodyId.isValid())
     {
         const hknpBody& rBody = apPhysicsWorld->getBody(aBodyId);
-        bool bCamera = false;
+        bool isCamera = false;
         bool bTrackBody = false;
         TESObjectREFR* pRef = 0;
         switch (static_cast<COL_LAYER>(rBody.m_collisionFilterInfo & 0x7F))
@@ -550,7 +550,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
             {
                 TESWaterForm* pWater = pWaterType;
                 pRef = pPlayer_2;
-                bCamera = true;
+                isCamera = true;
                 BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetCurrentWaterType(pWater);
                 if (pWater->pImageSpace)
                     ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, pWater->pImageSpace + 0x20);
@@ -568,11 +568,11 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
                 const unsigned int uiIndex = Find(ObjectA, htarget, 0, &BGSWaterCollisionManager_FindByHandle);
                 if (uiIndex != 0xFFFFFFFF)
                 {
-                    bResult = static_cast<RefInWater**>(ObjectA.QBuffer())[uiIndex]->AddIfNew(aBodyId, bCamera);
+                    bResult = static_cast<RefInWater**>(ObjectA.QBuffer())[uiIndex]->AddIfNew(aBodyId, isCamera);
                 }
                 else
                 {
-                    RefInWater* pRefInWater = new RefInWater(htarget, aBodyId, bCamera);
+                    RefInWater* pRefInWater = new RefInWater(htarget, aBodyId, isCamera);
                     AddToArray(ObjectA, pRefInWater);
                     bResult = true;
                 }
@@ -832,21 +832,21 @@ extern void* hkSignal2_subscribe_AutoWater(hknpEventSignal*, BGSWaterCollisionMa
 
 // src: PC_PDB_2019 0x1407d8950
 BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& arPhysicsWorld) : Aabb(arAabb) {
-    hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
-    hknpBodyCinfo& body = data->m_bodyCinfos.expandOne();
-    body.m_collisionFilterInfo = 0x2000b;
-    body.m_motionId = hknpMotionId::invalid();
-    body.m_shape = hknpConvexShape::createFromAabb(arAabb, 0.01f, hknpConvexShape::BuildConfig());
-    body.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
-    body.m_materialId = hknpMaterialId(data->m_materials.getSize());
-    hknpMaterial& material = data->m_materials.expandOne();
+    hknpPhysicsSystemData* psystemData = new hknpPhysicsSystemData();
+    hknpBodyCinfo& bodyCinfo = psystemData->m_bodyCinfos.expandOne();
+    bodyCinfo.m_collisionFilterInfo = 0x2000b;
+    bodyCinfo.m_motionId = hknpMotionId::invalid();
+    bodyCinfo.m_shape = hknpConvexShape::createFromAabb(arAabb, 0.01f, hknpConvexShape::BuildConfig());
+    bodyCinfo.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
+    bodyCinfo.m_materialId = hknpMaterialId(psystemData->m_materials.getSize());
+    hknpMaterial& material = psystemData->m_materials.expandOne();
     material.m_triggerType = 2;
     material.synchronizeFlags();
-    data->m_referencedObjects.pushBack(body.m_shape);
-    body.m_shape->removeReference();
-    bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
-    data->removeReference();
-    bhkNPCollisionObject* object = new bhkNPCollisionObject(0,*system);
+    psystemData->m_referencedObjects.pushBack(bodyCinfo.m_shape);
+    bodyCinfo.m_shape->removeReference();
+    bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*psystemData);
+    psystemData->removeReference();
+    bhkNPCollisionObject* object = new bhkNPCollisionObject(0,*psystem);
     bhkNPCollisionObject* previous = spColObj;
     if (previous != object) {
         if (object) _InterlockedIncrement(&object->refCount);
@@ -1117,23 +1117,23 @@ namespace BGSWaterCollisionManager
 // src: PC_PDB_2019 0x1407d9070
 void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* apRef, hknpBodyId aBodyId, const BSCurrent::ActionArray& arCurrents)
 {
-    hknpBSWorld* pWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
-    const hknpBody& body = pWorld->getBody(aBodyId);
-    const hknpMaterialLibrary* pMaterials = pWorld->getMaterialLibrary();
-    const bool bCharacter = (body.m_collisionFilterInfo & 0x7f) == 30;
+    hknpBSWorld* pphysicsWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
+    const hknpBody& body = pphysicsWorld->getBody(aBodyId);
+    const hknpMaterialLibrary* pMaterials = pphysicsWorld->getMaterialLibrary();
+    const bool bchar = (body.m_collisionFilterInfo & 0x7f) == 30;
 
     hkVector4f hkangVel;
     hkVector4f hkpos;
     hkVector4f linVel;
     hkSimdFloat32 mass;
-    if (!bCharacter)
+    if (!bchar)
     {
         if (pMaterials->getEntry(body.m_materialId).m_triggerType != 0)
             return;
         hkpos = body.getTransform().getTranslation();
-        linVel = pWorld->getBodyLinearVelocity(aBodyId);
-        pWorld->getBodyAngularVelocity(aBodyId, hkangVel);
-        const hknpMotion& motion = pWorld->getMotion(body.m_motionId);
+        linVel = pphysicsWorld->getBodyLinearVelocity(aBodyId);
+        pphysicsWorld->getBodyAngularVelocity(aBodyId, hkangVel);
+        const hknpMotion& motion = pphysicsWorld->getMotion(body.m_motionId);
         hkSimdFloat32 motionMass;
         motionMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(motion.getInverseMass());
         mass = hkSimdFloat32(motionMass.getReal());
@@ -1154,7 +1154,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
     {
         const hkVector4f linVel2 = myPoint.kLinVel;
         const hkVector4f hkangPoint = myPoint.kAngVel;
-        if (bCharacter)
+        if (bchar)
         {
             apRef->ApplyCurrent(afDeltaTime, linVel2, hkangPoint);
         }

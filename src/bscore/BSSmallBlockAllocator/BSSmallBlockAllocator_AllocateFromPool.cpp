@@ -46,24 +46,24 @@ private:
 // src: PC_PDB_2019 0x141b1c640
 void* BSSmallBlockAllocator::AllocateFromPool(BSSmallBlockAllocatorUtil::Pool& arPool, bool abAddPages)
 {
-    __declspec(align(16)) BSSmallBlockAllocatorUtil::BlockPage* __restrict pPage;
+    __declspec(align(16)) BSSmallBlockAllocatorUtil::BlockPage* __restrict pallocPage;
     if ((&arPool.TotalFreeBlocks)[0])
     {
-        pPage = (&arPool.pCurrAlloc)[0];
-        if (pPage == nullptr || !pPage->usField)
-            pPage = (&arPool.pPageList)[0];
+        pallocPage = (&arPool.pCurrAlloc)[0];
+        if (pallocPage == nullptr || !pallocPage->usField)
+            pallocPage = (&arPool.pPageList)[0];
     }
     else
     {
         char* pbuffer = 0;
         {
             BSAutoLockCS kLock(Lock);
-            pPage = AllocBlockPage(pbuffer, abAddPages);
+            pallocPage = AllocBlockPage(pbuffer, abAddPages);
         }
-        if (pPage)
-            arPool.AddPage(pPage, pbuffer);
+        if (pallocPage)
+            arPool.AddPage(pallocPage, pbuffer);
     }
-    if (!pPage)
+    if (!pallocPage)
         return 0;
-    return arPool.AllocateFromPage(pPage);
+    return arPool.AllocateFromPage(pallocPage);
 }

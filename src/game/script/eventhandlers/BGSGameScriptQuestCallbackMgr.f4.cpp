@@ -3447,9 +3447,9 @@ bool WaitingOnQuestStageScripts::AddWaitingScript(unsigned int auiStageToWaitFor
 {
     BSTSmartPointer<WaitingOnQuestStageItemScripts> pwaitingScripts;
     if (!kStages.GetAt(auiStageToWaitFor, pwaitingScripts) || !pwaitingScripts) {
-        TESForm* form = TESForm_GetFormByNumericID(uiQuestFormID);
-        if (form->cFormType == 0x50) {
-            pwaitingScripts = new WaitingOnQuestStageItemScripts(reinterpret_cast<TESQuest*>(form), auiStageToWaitFor);
+        TESForm* pquestForm = TESForm_GetFormByNumericID(uiQuestFormID);
+        if (pquestForm->cFormType == 0x50) {
+            pwaitingScripts = new WaitingOnQuestStageItemScripts(reinterpret_cast<TESQuest*>(pquestForm), auiStageToWaitFor);
             kStages.SetAt(auiStageToWaitFor, pwaitingScripts);
         }
     }

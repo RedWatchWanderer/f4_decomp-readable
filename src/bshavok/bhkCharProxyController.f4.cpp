@@ -389,20 +389,20 @@ extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 // src: PC_PDB_2019 0x141dc5130
 void bhkCharProxyController::InitPhysicsSystemImpl(const bhkCharacterControllerCinfo& arInfo) {
   const bhkCharProxyControllerCinfo& info = static_cast<const bhkCharProxyControllerCinfo&>(arInfo);
-  hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
-  hknpBodyCinfo& body = data->m_bodyCinfos.expandOne();
+  hknpPhysicsSystemData* pdata = new hknpPhysicsSystemData();
+  hknpBodyCinfo& body = pdata->m_bodyCinfos.expandOne();
   body.m_flags.orWith(PROXY_BODY_FLAGS);
   body.m_collisionFilterInfo = info.iColFilter;
   body.m_position = info.ProxyInfo.m_position;
   body.m_orientation = info.ProxyInfo.m_orientation;
   body.m_shape = GetShape();
-  body.m_motionId = hknpMotionId(data->m_motionCinfos.getSize());
-  data->m_referencedObjects.pushBack(body.m_shape);
-  hknpMotionCinfo& motion = data->m_motionCinfos.expandOne();
+  body.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
+  pdata->m_referencedObjects.pushBack(body.m_shape);
+  hknpMotionCinfo& motion = pdata->m_motionCinfos.expandOne();
   motion.initializeAsKeyFramed(&body, 1);
   motion.m_motionPropertiesId = hknpMotionPropertiesId(0xffff);
-  data->m_materials.expandOne();
-  bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
+  pdata->m_materials.expandOne();
+  bhkPhysicsSystem* system = new bhkPhysicsSystem(*pdata);
   bhkPhysicsSystem* previous = spSystem;
   if (previous != system) {
     if (system) system->IncRefCount();
@@ -410,7 +410,7 @@ void bhkCharProxyController::InitPhysicsSystemImpl(const bhkCharacterControllerC
     if (previous) previous->DecRefCount();
   }
   spSystem->ActivateOnAdd = true;
-  data->removeReference();
+  pdata->removeReference();
   uiSystemBodyIdx = 0;
   if (info.pWorld) spSystem->CreateInstance(*info.pWorld, g_vectorfConstants_29_m128_f32_0);
 }

@@ -291,9 +291,9 @@ bool ModelReferenceEffect::CheckArtReady()
                     BSUtilities_ProcessSelectiveUpdate(spArtObject3D);
                     NiUpdateData UpdateData = { appTimer_uiLastTime * 0.001f, 0, 1, 0, 0 };
                     spArtObject3D->Update(UpdateData);
-                    NiControllerManager* pManager =
+                    NiControllerManager* pmanager =
                         NiControllerManager::GetNiControllerManager((NiObjectNET*)(NiAVObject*)spArtObject3D);
-                    if (pManager)
+                    if (pmanager)
                     {
                         if (!(S19_ModelReferenceEffect & 1))
                         {
@@ -301,12 +301,12 @@ bool ModelReferenceEffect::CheckArtReady()
                             new (&name_ModelReferenceEffect) BSFixedString("SpecialIdle_HitEffect");
                             atexit(atexit_ModelReferenceEffect_CheckArtReady_name);
                         }
-                        NiControllerSequence* pSequence = pManager->GetSequenceByName(name_ModelReferenceEffect);
+                        NiControllerSequence* pSequence = pmanager->GetSequenceByName(name_ModelReferenceEffect);
                         if (pSequence)
                         {
-                            pManager->DeactivateAll(0.0f);
+                            pmanager->DeactivateAll(0.0f);
                             pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
-                            pManager->usFlags |= 8;
+                            pmanager->usFlags |= 8;
                             if (fAge > 0.0f)
                                 pSequence->SetPhase(fAge, false);
                         }

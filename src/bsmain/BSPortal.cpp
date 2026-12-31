@@ -261,13 +261,13 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess& kCuller) {
     if (m_kChildren.GetEffectiveSize() > 0) {
         BSCompoundFrustum* pOldFrustum = kCuller.pCompoundFrustum;
         BSPortalGraphEntry* pEntry = kCuller.pPortalGraphEntry;
-        BSCompoundFrustum* pFrustum = pEntry ? pEntry->GetVisibilityFromMap(this) : 0;
-        if (pFrustum || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_BACK || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_COUNT) {
-            kCuller.pCompoundFrustum = pFrustum;
-            if (pFrustum)
-                pFrustum->PrethreadOpList();
-            const uint32_t uiCount = m_kChildren.GetSize();
-            for (uint32_t i = 0; i < uiCount; ++i) {
+        BSCompoundFrustum* pcompoundfrustum = pEntry ? pEntry->GetVisibilityFromMap(this) : 0;
+        if (pcompoundfrustum || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_BACK || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_COUNT) {
+            kCuller.pCompoundFrustum = pcompoundfrustum;
+            if (pcompoundfrustum)
+                pcompoundfrustum->PrethreadOpList();
+            const uint32_t isize = m_kChildren.GetSize();
+            for (uint32_t i = 0; i < isize; ++i) {
                 NiAVObject* pChild = m_kChildren.GetAt(i);
                 if (pChild)
                     pChild->Cull(kCuller);

@@ -593,13 +593,13 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
     Actor_InitLightingPropertyPtr(this, this->sp1stPerson3D.m_pObject);
     this->InitHavok();
 
-    bhkCharacterController* pController = Actor_GetCharController(this);
-    if ( pController )
+    bhkCharacterController* pcon = Actor_GetCharController(this);
+    if ( pcon )
     {
-        bhkAutoWorldMark worldLock(bhkNPCollisionObject_GetWorld(pController), bhkAutoWorldMark::Write);
-        pController->iPriority = bhkCharacterController::PlayerPriority;
+        bhkAutoWorldMark worldLock(bhkNPCollisionObject_GetWorld(pcon), bhkAutoWorldMark::Write);
+        pcon->iPriority = bhkCharacterController::PlayerPriority;
         SetAvoidanceDisabled(true);
-        bhkCharacterController_SetCollisionGroup(pController, 8);
+        bhkCharacterController_SetCollisionGroup(pcon, 8);
         bhkNPCollisionObject* pPoseBound = (bhkNPCollisionObject*)AIProcess_GetPoseBound(this->pCurrentProcess);
         if ( pPoseBound )
         {
@@ -609,12 +609,12 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D(this), L_UNIDENTIFIED, 8);
     }
 
-    NiAVObject* pThird3D = TESObjectREFR_Get3D(this);
-    if ( pThird3D )
+    NiAVObject* p3rdObj = TESObjectREFR_Get3D(this);
+    if ( p3rdObj )
     {
-        if ( pThird3D->HasFadeNodeFlag() )
+        if ( p3rdObj->HasFadeNodeFlag() )
         {
-            BSFadeNode* pFadeNode = pThird3D->IsFadeNode();
+            BSFadeNode* pFadeNode = p3rdObj->IsFadeNode();
             if ( pFadeNode )
                 ResetThirdPersonFade(pFadeNode->m_uFlags, pFadeNode->fCurrentFade);
         }

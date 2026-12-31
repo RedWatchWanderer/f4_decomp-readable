@@ -142,13 +142,13 @@ float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* apActor, float afMo
     const float clampedRating = afEquippedWeight > maximum ? maximum : afEquippedWeight;
 
     const float adjustment = fMoveWeightMin_uValue_str;
-    float amount = (1.0f - ((adjustment + clampedRating) / (maximum - adjustment)) * fMoveEncumEffect_uValue_str) * afMovementBase;
+    float fspeed = (1.0f - ((adjustment + clampedRating) / (maximum - adjustment)) * fMoveEncumEffect_uValue_str) * afMovementBase;
     ActorValueCatalog* catalog = BSTSingletonImplicit_ActorValue_QInstance();
     const ValueOwnerDispatch* dispatch = apActor->dispatch;
-    const float multiplier = dispatch->readValue(apActor, catalog->entries[0x238 / sizeof(void*)]) * 0.01f;
-    if (multiplier > 0.0f)
-        amount *= multiplier;
-    return amount;
+    const float fspeedMult = dispatch->readValue(apActor, catalog->entries[0x238 / sizeof(void*)]) * 0.01f;
+    if (fspeedMult > 0.0f)
+        fspeed *= fspeedMult;
+    return fspeed;
 }
 }   // namespace ns_GamePlayFormulas_GetMovementSpeedBase
 
@@ -467,16 +467,16 @@ void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue)
 
 float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
-    float value;
+    float result;
     TESObjectREFR* target = 0;
     if (form.cFormType == 0x41)
         target = &form;
-    value = fActorSwimBreathTime_uValue_str;
+    result = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)
-        BGSEntryPoint_HandleEntryPoint(0, target, &value);
+        BGSEntryPoint_HandleEntryPoint(0, target, &result);
 
-    return value;
+    return result;
 }
 }   // namespace ns_GamePlayFormulas_SwimBreathTime
 
@@ -918,13 +918,13 @@ float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner,
     float scale = fVATSCriticalChargeMult_uValue_str;
     float offset = fVATSCriticalChargeBase_uValue_str;
     ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->actorValue;
-    float value = owner->GetActorValue(info) * scale + offset;
+    float fvalue = owner->GetActorValue(info) * scale + offset;
     if (arWeapon->base)
     {
-        value += (arWeapon->extra ? arWeapon->extra->weight : arWeapon->base->weight) * fVATSCriticalChargeBonusMult_uValue_str;
+        fvalue += (arWeapon->extra ? arWeapon->extra->weight : arWeapon->base->weight) * fVATSCriticalChargeBonusMult_uValue_str;
     }
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE, pPlayer_2, &value);
-    return value;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE, pPlayer_2, &fvalue);
+    return fvalue;
 }
 }   // namespace ns_GamePlayFormulas_CalculateVATSCriticalChargeReward
 

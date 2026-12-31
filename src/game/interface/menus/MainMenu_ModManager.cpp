@@ -2980,16 +2980,16 @@ public:
 
 unsigned int ModManagerPluginUtility::GetNumberOfModsInDataFolder()
 {
-    unsigned int count = 0;
-    for (BSSimpleList<TESFile*>* node = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles; node; node = node->m_pkNext) {
-        if (!node->m_pkNext && !node->m_item)
+    unsigned int filecount = 0;
+    for (BSSimpleList<TESFile*>* plist = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles; plist; plist = plist->m_pkNext) {
+        if (!plist->m_pkNext && !plist->m_item)
             break;
-        if (!BSGameDataSystemUtility::IsDLCMasterOrCCFile(node->m_item->cFileName))
-            ++count;
+        if (!BSGameDataSystemUtility::IsDLCMasterOrCCFile(plist->m_item->cFileName))
+            ++filecount;
     }
-    if (count)
-        --count;
-    return count;
+    if (filecount)
+        --filecount;
+    return filecount;
 }
 }   // namespace ns_ModManagerPluginUtility_GetNumberOfModsInDataFolder
 
@@ -3034,13 +3034,13 @@ namespace ModManager {
 bool CanInstallPlugin(TESFile* apPluginFile) {
     if (!apPluginFile || !apPluginFile->HasAllMasters())
         return false;
-    BSSimpleList<char*>* pNode = &apPluginFile->listMasters;
-    if (pNode) {
-        while (pNode->m_pkNext || pNode->m_item) {
-            if (FindInstalledPlugin(BSFixedString(pNode->m_item)) != -1)
+    BSSimpleList<char*>* pmasterList = &apPluginFile->listMasters;
+    if (pmasterList) {
+        while (pmasterList->m_pkNext || pmasterList->m_item) {
+            if (FindInstalledPlugin(BSFixedString(pmasterList->m_item)) != -1)
                 return false;
-            pNode = pNode->m_pkNext;
-            if (!pNode)
+            pmasterList = pmasterList->m_pkNext;
+            if (!pmasterList)
                 break;
         }
         return true;
@@ -3505,13 +3505,13 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
 void ModManager_AddModDataToPluginArray(const char* astrPluginName, Value* arModDataObj)
 {
-    unsigned int count;
+    unsigned int pluginArraySize;
     if ((ModManager_LibraryPluginArray.Type & 0x8f) == 9)
-        count = Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data);
+        pluginArraySize = Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data);
     else
-        count = 0;
+        pluginArraySize = 0;
 
-    for (unsigned int i = 0; i < count; ++i) {
+    for (unsigned int i = 0; i < pluginArraySize; ++i) {
         Value pluginObj;
         Value currentText;
         Value tempVal;
@@ -3640,9 +3640,9 @@ extern "C" void ModManager_UninstallMod_NonBNet(Value* arModEntry)
     else
         name = (const char*)pluginNameVal.payload;
 
-    void* entry = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
-    if (entry != NULL)
-        TESFile_SetChecked(entry, false);
+    void* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
+    if (pfile != NULL)
+        TESFile_SetChecked(pfile, false);
 
     ModManager_SetLoadedPlugins(true);
 
@@ -4186,11 +4186,11 @@ void ModManager_OnDisplayImage(Value* arDataObj)
         else
             name = imageNameVal.data.string;
 
-        DownloadedTextureData* entry = ModManager_GetDownloadedTexture(name);
-        if (entry != 0)
+        DownloadedTextureData* puseTex = ModManager_GetDownloadedTexture(name);
+        if (puseTex != 0)
         {
-            entry->_Usage = 0;
-            entry->id = ModManager_DownloadedTextureData_AgeCounter_S;
+            puseTex->_Usage = 0;
+            puseTex->id = ModManager_DownloadedTextureData_AgeCounter_S;
             ++ModManager_DownloadedTextureData_AgeCounter_S;
         }
     }
@@ -4754,22 +4754,22 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDe
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pixels, false);
 
-    NiTexture* texture;
+    NiTexture* pthumbNiTexture;
     {
         FixedStringStorage name;
         const char* textureName = request->name ? request->name : str_empty;
-        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
+        pthumbNiTexture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
         BSFixedString_dtor(&name);
     }
 
     const int rgbaComponents = 4;
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
-        texture->pRendererTexture =
+        pthumbNiTexture->pRendererTexture =
             BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, BSGraphics::USAGE_DEFAULT, rgba8UnormFormat, false);
     }
 
-    BSScaleformExternalTexture_SetTexture(apDestData, texture);
+    BSScaleformExternalTexture_SetTexture(apDestData, pthumbNiTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apDestData);
 
     void* encodedData = request->data;
@@ -5839,10 +5839,10 @@ extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestV
     Scaleform::GFx::Value modDataObj;
     const char* name = strrchr(apFilePath, '/') + 1;
     const char* dash = strchr(apFilePath, '-');
-    const char* extension = strrchr(apFilePath, '.');
+    const char* pext = strrchr(apFilePath, '.');
     memset(captures->nameBuffer, 0, sizeof(captures->nameBuffer));
 
-    if (dash && extension && _stricmp(extension, str_manifest) == 0)
+    if (dash && pext && _stricmp(pext, str_manifest) == 0)
     {
         const size_t nameLength = dash - name;
         CopyManifestPart(captures->nameBuffer, name, nameLength);
@@ -5857,7 +5857,7 @@ extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestV
                 if (request != 0)
                 {
                     memset(captures->nameBuffer, 0, sizeof(captures->nameBuffer));
-                    CopyManifestPart(captures->nameBuffer, 1 + dash, (extension - (dash + 1)));
+                    CopyManifestPart(captures->nameBuffer, 1 + dash, (pext - (dash + 1)));
                     request->manifestVersion = atoi(captures->nameBuffer);
                 }
             }
@@ -6096,13 +6096,13 @@ template<class T, class Functor, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
               unsigned aiStartIndex, const Functor& arFunctor)
 {
-    unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned iretIndex = ~0u;
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -10421,7 +10421,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         T* pData = GetData();
@@ -10435,7 +10435,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else
     {
@@ -10443,10 +10443,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
         if (aiNewSize > uiCapacity)
         {
             if (uiCapacity == 0)
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
             else
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-            if (bResult)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            if (bres)
                 BSTArray_ConstructDefaultItems_BSPlatform_BSUserContent(this, size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -10458,9 +10458,9 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             BSTArray_ConstructDefaultItems_BSPlatform_BSUserContent(this, size, aiNewSize - size);
         }
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 
 template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);

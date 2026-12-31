@@ -1166,21 +1166,21 @@ namespace {
 bool FindTypeForFunctionDefinition(const BSTSmartPointer<ObjectTypeInfo>& apSourceType, const BSFixedString& asFunctionName,
                                    BSTSmartPointer<ObjectTypeInfo>& arOutType)
 {
-    bool found = false;
+    bool bretVal = false;
     arOutType.Reset();
     if (apSourceType) {
         BSTSmartPointer<ObjectTypeInfo> pparentType;
         pparentType = apSourceType->GetParent();
         if (pparentType && FindTypeForFunctionDefinition(pparentType, asFunctionName, arOutType)) {
-            found = true;
+            bretVal = true;
         } else {
             BSTSmartPointer<IFunction> pdummy;
-            found = apSourceType->GetStateFunction(sEmptyStateNameC_BSScriptInternalEventRelay, asFunctionName, pdummy, true);
-            if (found)
+            bretVal = apSourceType->GetStateFunction(sEmptyStateNameC_BSScriptInternalEventRelay, asFunctionName, pdummy, true);
+            if (bretVal)
                 arOutType = apSourceType;
         }
     }
-    return found;
+    return bretVal;
 }
 
 }  // namespace

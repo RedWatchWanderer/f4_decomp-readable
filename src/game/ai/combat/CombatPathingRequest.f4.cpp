@@ -1048,21 +1048,21 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
     const BSTSmartPointer<BSPathingRequest>& aspRequest,
     BSTSmartPointer<BSPathingSolution> aspRetSolution) const
 {
-    bool bResult;
+    bool bret;
     if (aspRequest.get() != 0 && aspRequest->GetType() == CombatPathingRequestMultiGoal::GetClassType())
     {
         CombatPathingRequest* request = static_cast<CombatPathingRequest*>(aspRequest.get());
         ScopedPathingRequestReference castReference(request);
         BSTSmartPointer<CombatPathingRequest> typedRequest(request);
         ScopedPathingRequestReference argumentReference(request);
-        bResult = CombatPathingRequestBuilder::BuildPath(typedRequest, aspRetSolution);
+        bret = CombatPathingRequestBuilder::BuildPath(typedRequest, aspRetSolution);
     }
     else
     {
-        bResult = false;
+        bret = false;
     }
 
-    return bResult;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal
 
@@ -1231,21 +1231,21 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingR
     const BSTSmartPointer<BSPathingRequest>& aspRequest,
     BSTSmartPointer<BSPathingSolution> aspRetSolution) const
 {
-    bool bResult;
+    bool bret;
     if (aspRequest.get() != 0 && aspRequest->GetType() == CombatPathingRequestStandard::GetClassType())
     {
         CombatPathingRequest* request = static_cast<CombatPathingRequest*>(aspRequest.get());
         ScopedPathingRequestReference castReference(request);
         BSTSmartPointer<CombatPathingRequest> typedRequest(request);
         ScopedPathingRequestReference argumentReference(request);
-        bResult = CombatPathingRequestBuilder::BuildPath(typedRequest, aspRetSolution);
+        bret = CombatPathingRequestBuilder::BuildPath(typedRequest, aspRetSolution);
     }
     else
     {
-        bResult = false;
+        bret = false;
     }
 
-    return bResult;
+    return bret;
 }
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard

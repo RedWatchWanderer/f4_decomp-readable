@@ -167,29 +167,29 @@ public:
 namespace ScenegraphUtils {
 // src: PC_PDB_2019 0x140d562f0
 bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom, const BSFixedString& arTo, unsigned int auiChildIndex) {
-    NiAVObject* pFromObj = BSUtilities::GetObjectByName(apSceneRoot, arFrom, true, true);
-    NiAVObject* pToObj = BSUtilities::GetObjectByName(apSceneRoot, arTo, true, true);
-    NiNode* pFrom = pFromObj ? pFromObj->AsNode() : 0;
-    NiNode* pTo = pToObj ? pToObj->AsNode() : 0;
-    bool bResult = false;
-    if (pFrom && pTo) {
+    NiAVObject* pfrom = BSUtilities::GetObjectByName(apSceneRoot, arFrom, true, true);
+    NiAVObject* pto = BSUtilities::GetObjectByName(apSceneRoot, arTo, true, true);
+    NiNode* pfromNode = pfrom ? pfrom->AsNode() : 0;
+    NiNode* ptoNode = pto ? pto->AsNode() : 0;
+    bool bret = false;
+    if (pfromNode && ptoNode) {
         if (auiChildIndex == (unsigned int)-1) {
-            for (unsigned int i = 0; i < pFrom->m_usSize; ++i) {
-                NiAVObject* pChild = pFrom->m_data[i];
+            for (unsigned int ui = 0; ui < pfromNode->m_usSize; ++ui) {
+                NiAVObject* pChild = pfromNode->m_data[ui];
                 if (pChild) {
-                    pTo->AttachChild(pChild, true);
-                    bResult = true;
+                    ptoNode->AttachChild(pChild, true);
+                    bret = true;
                 }
             }
-        } else if (auiChildIndex < pFrom->m_usSize) {
-            NiAVObject* pChild = pFrom->m_data[auiChildIndex];
+        } else if (auiChildIndex < pfromNode->m_usSize) {
+            NiAVObject* pChild = pfromNode->m_data[auiChildIndex];
             if (pChild) {
-                pTo->AttachChild(pChild, true);
-                bResult = true;
+                ptoNode->AttachChild(pChild, true);
+                bret = true;
             }
         }
     }
-    return bResult;
+    return bret;
 }
 }
 }   // namespace ns_ScenegraphUtils_ReparentChildrenByName
@@ -432,24 +432,24 @@ namespace BSVisit
     template <class T>
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, T& visitor)
     {
-        BSVisitControl eControl = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject)
         {
-            eControl = visitor(apAVObject);
-            if (eControl == kSkipChildren)
-                eControl = kContinue;
+            econtrol = visitor(apAVObject);
+            if (econtrol == kSkipChildren)
+                econtrol = kContinue;
             else
             {
                 NiNode* pNode = apAVObject->IsNode();
                 if (pNode)
                 {
-                    const unsigned int uiCount = pNode->GetArrayCount();
-                    for (unsigned int i = 0; i < uiCount && eControl != kStop; ++i)
-                        eControl = TraverseScenegraphAVObjects(pNode->GetAt(i), visitor);
+                    const unsigned int icount = pNode->GetArrayCount();
+                    for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                        econtrol = TraverseScenegraphAVObjects(pNode->GetAt(i), visitor);
                 }
             }
         }
-        return eControl;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphAVObjects<FindCollisionObjectFunctor>(NiAVObject* apAVObject, FindCollisionObjectFunctor& visitor);

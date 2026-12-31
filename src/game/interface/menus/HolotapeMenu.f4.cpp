@@ -1301,12 +1301,12 @@ protected:
 // src: PC_PDB_2019 0x140b83550
 const TESForm* HolotapeMenu::GetTextReplaceForm(const char* apStringKey)
 {
-    ExtraTextDisplayData* textData = TerminalMenuUtils_spTerminalRef ? TerminalMenuUtils_spTerminalRef->spExtraList->GetTextData() : nullptr;
+    ExtraTextDisplayData* ptextextra = TerminalMenuUtils_spTerminalRef ? TerminalMenuUtils_spTerminalRef->spExtraList->GetTextData() : nullptr;
     // Q14: Keep the result across the destruction of strKey.
     const TESForm* form = nullptr;
-    if (textData) {
+    if (ptextextra) {
         BSFixedString strKey(apStringKey);
-        form = textData->GetTextPairValue(strKey);
+        form = ptextextra->GetTextPairValue(strKey);
     }
     return form;
 }

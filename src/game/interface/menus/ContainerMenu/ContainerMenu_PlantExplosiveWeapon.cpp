@@ -195,12 +195,12 @@ bool ContainerMenu::PlantExplosiveWeapon(
       TESForm *object = arItem.pObject;
       TESObjectWEAP *weapon =
           object->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(object) : 0;
-      BGSProjectile *projectile =
+      BGSProjectile *pprojectile =
           weapon && (unsigned char)(weapon->type - 10) <= 1
               ? weapon->GetProjectile(weapon->ammo, 0)
               : 0;
-      if (target && projectile &&
-          Projectile::SpawnProjectileInInventory(projectile, pPlayer_2,
+      if (target && pprojectile &&
+          Projectile::SpawnProjectileInInventory(pprojectile, pPlayer_2,
                                                  target, weapon)) {
         char pname[260];
         const char *prefix = sActiveExplosiveDescription.uValue.str;

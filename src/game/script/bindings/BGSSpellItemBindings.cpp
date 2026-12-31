@@ -174,14 +174,14 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
             GameScript_LogFormError_TESForm(apSpell, str_Spell_is_permanent_e_g_an_ability_addict, apVM, auiStackID, 2);
             return;
         }
-        MagicCaster* caster = apCaster->vt->GetMagicCaster(apCaster, 3);
-        if (caster)
+        MagicCaster* pcaster = apCaster->vt->GetMagicCaster(apCaster, 3);
+        if (pcaster)
         {
-            CastCell* cell = apCaster->parentCell;
-            if (cell && TES_IsCellLoaded(tes_2, cell, true) && TES_IsCellLoaded(tes_2, cell, false))
+            CastCell* pparentCell = apCaster->parentCell;
+            if (pparentCell && TES_IsCellLoaded(tes_2, pparentCell, true) && TES_IsCellLoaded(tes_2, pparentCell, false))
             {
-                MagicCaster_InterruptCast(caster, 0);
-                caster->vt->CastSpellImmediate(caster, apSpell, false, apTarget, real_3f800000, false, 0.0f, apBlameActor);
+                MagicCaster_InterruptCast(pcaster, 0);
+                pcaster->vt->CastSpellImmediate(pcaster, apSpell, false, apTarget, real_3f800000, false, 0.0f, apBlameActor);
             }
             else
             {
@@ -286,11 +286,11 @@ bool CastFunctor::LoadImpl(const BSStorage& aStorage, unsigned int auiVersion, b
     bool bLoaded;
     if (ReadFormIDFromSave(aStorage, formID)) {
         if (formID != 0) {
-            TESForm* pForm = TESForm::GetFormByNumericID(formID);
+            TESForm* pform = TESForm::GetFormByNumericID(formID);
             bool bValid;
-            if (pForm && pForm->formType == 0x19) {
+            if (pform && pform->formType == 0x19) {
                 bValid = true;
-                pSpell = pForm;
+                pSpell = pform;
             } else {
                 bValid = false;
             }
@@ -305,11 +305,11 @@ bool CastFunctor::LoadImpl(const BSStorage& aStorage, unsigned int auiVersion, b
     formID = 0;
     bool bResult = bLoaded && ReadFormIDFromSave(aStorage, formID);
     if (bResult && formID != 0) {
-        TESForm* pForm = TESForm::GetFormByNumericID(formID);
+        TESForm* pform = TESForm::GetFormByNumericID(formID);
         bool bValid;
-        if (pForm && pForm->formType == 0x41) {
+        if (pform && pform->formType == 0x41) {
             bValid = true;
-            hBlameActor = static_cast<Actor*>(pForm)->GetActorHandle();
+            hBlameActor = static_cast<Actor*>(pform)->GetActorHandle();
         } else {
             bValid = false;
         }

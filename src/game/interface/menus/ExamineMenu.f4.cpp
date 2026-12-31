@@ -1770,9 +1770,9 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
     case 23:
     {
         bool bShowScrapButton = true;
-         const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).hInvHandle);
-        if (pItem)
-            bShowScrapButton = pItem->pObject && pItem->pObject->GetPlayable(0);
+         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).hInvHandle);
+        if (pitem)
+            bShowScrapButton = pitem->pObject && pitem->pObject->GetPlayable(0);
         MenuObj.SetMember("showScrapButton", bShowScrapButton);
         CreateModdedInventoryItem();
         ShowCurrent3D();
@@ -1910,8 +1910,8 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
     }
     case 30:
     {
-        BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordForm(ModdedInventoryItem.pObject);
-        if (pKeywordForm && pKeywordForm->HasKeyword(static_cast<BGSKeyword*>(UnscrappableObject_DO.QForm()), ModdedInventoryItem.GetInstanceData(0)))
+        BGSKeywordForm* pkeywordForm = BGSKeywordForm::GetFormAsKeywordForm(ModdedInventoryItem.pObject);
+        if (pkeywordForm && pkeywordForm->HasKeyword(static_cast<BGSKeyword*>(UnscrappableObject_DO.QForm()), ModdedInventoryItem.GetInstanceData(0)))
         {
             SendHUDMessage::ShowHUDMessage(SettingString(sCannotScrap), 0, true, true);
             break;
@@ -3046,9 +3046,9 @@ void ExamineMenu::ShowCurrent3D() {
   BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hattachPointSource3D, 0);
   BGSInventoryItem *item = GetModdedItem();
   if (item) {
-    TESBoundObject *base = GetSelectedObject();
-    if (base && base->cFormType == 0x1d) {
-      TESObjectARMO *armor = static_cast<TESObjectARMO *>(base);
+    TESBoundObject *pobj = GetSelectedObject();
+    if (pobj && pobj->cFormType == 0x1d) {
+      TESObjectARMO *armor = static_cast<TESObjectARMO *>(pobj);
       InstancePtr spcurrentExtra;
       const BGSObjectInstanceExtra *extra = GetInstanceExtra();
       BGSInventoryItem *modded = GetModdedItem();
@@ -3091,9 +3091,9 @@ void ExamineMenu::ShowCurrent3D() {
         TESDescription_GetDescription(&message->description, description, 0);
     }
     if (!description.Length()) {
-      LegendaryMod *mod = ExtraDataList_GetLegendaryMod(item->GetExtraDataAt(0));
-      if (mod)
-        TESDescription_GetDescription(&mod->description, description, 0);
+      LegendaryMod *plegendaryMod = ExtraDataList_GetLegendaryMod(item->GetExtraDataAt(0));
+      if (plegendaryMod)
+        TESDescription_GetDescription(&plegendaryMod->description, description, 0);
     }
   }
   const char *text =
@@ -5082,22 +5082,22 @@ void ExamineMenu::HighlightWeaponPart()
             BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::kVATSTarget);
             VatsEffectControl::ClearTargets();
             VatsEffectControl::Disable(true);
-            NiNode* pSelected;
+            NiNode* pnode;
             if (SlotObjects.base.size && uiSlotObjectIndex < SlotObjects.base.size) {
-                pSelected = SlotObjects[uiSlotObjectIndex].first->IsNode();
+                pnode = SlotObjects[uiSlotObjectIndex].first->IsNode();
             } else {
-                pSelected = nullptr;
+                pnode = nullptr;
             }
             for (uint32_t i = 0; i < SlotObjects.base.size; ++i) {
                 NiNode* pNode = SlotObjects[i].first->IsNode();
-                if (pNode && pNode == pSelected) {
-                    RecursiveWeaponTree(pSelected);
+                if (pNode && pNode == pnode) {
+                    RecursiveWeaponTree(pnode);
                 } else {
                     VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(SlotObjects[i].first));
-                    RecursiveWeaponTreeReparentedOnly(pNode, pSelected, false);
+                    RecursiveWeaponTreeReparentedOnly(pNode, pnode, false);
                 }
             }
-            RecursiveWeaponTreeReparentedOnly(GetCurrent3D()->IsNode(), pSelected, false);
+            RecursiveWeaponTreeReparentedOnly(GetCurrent3D()->IsNode(), pnode, false);
         }
         _3DModelManager.CenterOnBoundCenter();
     }
@@ -5460,22 +5460,22 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
 {
     for (uint32_t i = 0; i < apNode->m_kChildren.m_usSize; ++i) {
         bool bFound = aFoundOrigin;
-        NiAVObject* pChild = apNode->m_kChildren.m_pBase[i];
-        if (pChild) {
-            NiNode* pChildNode = pChild->IsNode();
-            Unknown_ParentExtra* pExtra = static_cast<Unknown_ParentExtra*>(pChild->GetExtraData(BSConnectPoint_ChildOrigin_TagS));
+        NiAVObject* pobj = apNode->m_kChildren.m_pBase[i];
+        if (pobj) {
+            NiNode* pChildNode = pobj->IsNode();
+            Unknown_ParentExtra* pExtra = static_cast<Unknown_ParentExtra*>(pobj->GetExtraData(BSConnectPoint_ChildOrigin_TagS));
             if (pExtra && pExtra->pParent == apDesiredParent) {
                 bFound = true;
             }
             bool bIsPart = pChildNode && strlen(pChildNode->m_kName.QString()) > 2 && pChildNode->m_kName.QString()[0] == 'P'
                 && pChildNode->m_kName.QString()[1] == '-';
             if (bFound) {
-                Unknown_TargetPtr sptarget(new VatsEffectTarget(pChild));
+                Unknown_TargetPtr sptarget(new VatsEffectTarget(pobj));
                 VatsEffectControl::AddTarget(sptarget);
                 return;
             }
             if (!pChildNode) {
-                VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(pChild));
+                VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(pobj));
             } else if (!bIsPart) {
                 RecursiveWeaponTreeReparentedOnly(pChildNode, apDesiredParent, false);
             }
@@ -6415,16 +6415,16 @@ protected:
 // src: PC_PDB_2019 0x140b1e910
 bool ExamineMenu::TryCreate()
 {
-    bool bResult = false;
+    bool bretVal = false;
     if (GetCurrentModChoiceData())
     {
         Scaleform::GFx::Value autoBuild;
         MenuObj.GetMember(str_autoBuild, &autoBuild);
-        bResult = CheckRequirements(*GetCurrentModChoiceData(), true);
-        if (bResult)
+        bretVal = CheckRequirements(*GetCurrentModChoiceData(), true);
+        if (bretVal)
         {
             ConsumedItemArray consumedItems;
-            bResult = GenerateBestRecipe(GetCurrentModChoiceData()->pRequirements, *(const BGSInventoryList*)InventoryList, consumedItems);
+            bretVal = GenerateBestRecipe(GetCurrentModChoiceData()->pRequirements, *(const BGSInventoryList*)InventoryList, consumedItems);
             char buildQuestion[0x104];
             memset(buildQuestion, 0, sizeof(buildQuestion));
             GetBuildConfirmQuestion(buildQuestion, sizeof(buildQuestion));
@@ -6438,7 +6438,7 @@ bool ExamineMenu::TryCreate()
             OnTryCreateFailed();
         }
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_ExamineMenu_TryCreate
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -6645,8 +6645,8 @@ public:
 NiAVObject* ExamineMenu::GetCurrent3D() const
 {
     NiAVObject* pCurrent3D = 0;
-    const TESBoundObject* pBaseObject = ModdedInventoryItem.QObject();
-    if (pBaseObject && pBaseObject->cFormType == 29)  // armor: its 3D is the attach-point source model
+    const TESBoundObject* pobj = ModdedInventoryItem.QObject();
+    if (pobj && pobj->cFormType == 29)  // armor: its 3D is the attach-point source model
         pCurrent3D = BSResource::QAvailable(hattachPointSource3D) ? hattachPointSource3D->QData() : NiPointer<NiNode>();
     else
         pCurrent3D = _3DModelManager.GetModelAvailable() ? _3DModelManager.GetLastInventoryModel()->spModel : NiPointer<NiAVObject>();
@@ -6814,7 +6814,7 @@ void ExamineMenu::SetFilter()
 {
     Scaleform::GFx::Value filterer;
     ItemList.GetMember("filterer", &filterer);
-    int filterFlag = GetInventoryFilterFlag();
+    int ifilterFlag = GetInventoryFilterFlag();
     const InventoryUserUIInterfaceEntry* it = InvInterface.begin();
     const InventoryUserUIInterfaceEntry* end = InvInterface.end();
     for (; it != end; ++it) {
@@ -6829,15 +6829,15 @@ void ExamineMenu::SetFilter()
                 }
             }
             if (found != -1 && !spWorkbenchRef) {
-                filterFlag = it->GetFilterFlag();
+                ifilterFlag = it->GetFilterFlag();
             }
         }
-        if (filterFlag) {
+        if (ifilterFlag) {
             break;
         }
     }
-    if (filterFlag) {
-        filterer.SetMember("itemFilter", Scaleform::GFx::Value(filterFlag));
+    if (ifilterFlag) {
+        filterer.SetMember("itemFilter", Scaleform::GFx::Value(ifilterFlag));
     }
 }
 }   // namespace ns_ExamineMenu_SetFilter
@@ -7092,16 +7092,16 @@ extern const char str_RepositionCurrentModsList[];
 // src: PC_PDB_2019 0x140b20110
 void ExamineMenu::UpdateModSlotList()
 {
-    TESBoundObject* object = GetCurrentObj();
-    if (object) {
+    TESBoundObject* pobj = GetCurrentObj();
+    if (pobj) {
         ComponentFunctor.components.clear();
         SlotObjects.reset();
-        unsigned char type = object->formType;
+        unsigned char type = pobj->formType;
         if (type == kMISC) {
-            FindMiscItemComponents(object);
+            FindMiscItemComponents(pobj);
         } else if (type == kWEAP || type == kARMO) {
             Scaleform::GFx::Value* list = InspectMode ? &CurrentModsList : &ModSlotList;
-            FindWeaponMods(object, *list);
+            FindWeaponMods(pobj, *list);
             Scaleform::GFx::Value currentSlotObjectIndex;
             Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
             if (list->GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
@@ -7357,12 +7357,12 @@ protected:
 void ExamineMenu::BuildWeaponScrappingArray() {
   ScrapArray localscrapA;
   Collector addtolocalscrapfunc = {localscrapA};
-  if (void *weapon = methods->getWeapon(this)) {
+  if (void *pmodextra = methods->getWeapon(this)) {
     RecipeVisitor recipe = {addtolocalscrapfunc};
     bool done = false;
     StackVisitor stack = {done, recipe};
     ModVisitor visitor = {stack};
-    BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(weapon, &visitor);
+    BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(pmodextra, &visitor);
   }
   int index = GetSelectedIndex();
   const unsigned &handle =
@@ -9218,14 +9218,14 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
     Scaleform::GFx::Value slotName(atuple.second->GetDisplayName());
     obj.SetMember(str_slotName, slotName);
     obj.SetMember(str_enabled, Scaleform::GFx::Value(true));
-    BGSObjectInstanceExtra* pExtra = pMenu->VirtualSlot38();
-    if (pExtra)
+    BGSObjectInstanceExtra* pmodextra = pMenu->VirtualSlot38();
+    if (pmodextra)
     {
         ExamineSlotModLambda kModFunc = { atuple, rpEntry, pMenu, obj, rslotList, bnameFound };
         bool bStop = false;
         ExamineSlotModWrapper kWrapper = { bStop, kModFunc };
         lambda_a687f2d4cab31158512ee36627f26c91 kFunc = { kWrapper };
-        pExtra->ForEachModIndexData(kFunc);
+        pmodextra->ForEachModIndexData(kFunc);
     }
     if (!pMenu->bFlag5ed && !bnameFound && atuple.second->GetDisplayName() && strlen(atuple.second->GetDisplayName()))
     {
@@ -10530,12 +10530,12 @@ struct ExamineFunctor {
 
 int ExamineFunctor::operator()(const ArgObj& arg) const {
     int result = 1;
-    ExtraDataList* extraList = arg.extraList;
-    if (extraList) {
+    ExtraDataList* pextraData = arg.extraList;
+    if (pextraData) {
         BSExtraData* data;
         {
-            BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extraList->lock);
-            data = extraList->list.GetExtraData(0x35);
+            BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(pextraData->lock);
+            data = pextraData->list.GetExtraData(0x35);
         }
         if (data && *ppData && !(*ppData)->Compare(data)) {
             pTarget->handle = *pNewHandle;
@@ -11762,15 +11762,15 @@ int EntryLambda::operator()(const InventoryEntry &arEntry) const {
     TESForm *form = apItem->object;
     BGSAttachParentArray *comp =
         static_cast<BGSAttachParentArray *>(TESForm_GetFormComponent_2(form, 'APPA'));
-    bool shouldShowASlot = !comp || comp->parents.size == 0;
-    if (comp && !shouldShowASlot) {
+    bool hideItem = !comp || comp->parents.size == 0;
+    if (comp && !hideItem) {
       bool shown = false;
       SlotVisitor visitor = {&shown, const_cast<BGSInventoryItem **>(&apItem),
                              &arEntry, ref};
       BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(&comp->parents, &visitor);
-      shouldShowASlot = !shown;
+      hideItem = !shown;
     }
-    if (!menu->flagX && shouldShowASlot)
+    if (!menu->flagX && hideItem)
       entryObj.SetMember("filterFlag", Value(0));
     if (menu->flagX) {
       Value filterFlagVal(0);
@@ -14719,27 +14719,27 @@ void ApplyChangesFunctor::WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack
     if (bCheckStackFlags && arStack.HasFlag5())
         return;
 
-    ExtraDataList* extra = arStack.spExtra.ptr;
-    extra->RemoveExtra(0x35);
-    extra->RemoveExtra(0xBA);
+    ExtraDataList* rextralist = arStack.spExtra.ptr;
+    rextralist->RemoveExtra(0x35);
+    rextralist->RemoveExtra(0xBA);
 
     if (!pInstanceExtra)
         pInstanceExtra = new BGSObjectInstanceExtra;
     if (pMod) {
-        unsigned char rank = cRank;
-        if (!rank)
-            rank = BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(*pObject, *pMod);
+        unsigned char crank = cRank;
+        if (!crank)
+            crank = BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(*pObject, *pMod);
         if (bRemoveMod)
             pInstanceExtra->RemoveMod(pMod, 0xFF);
         else
-            pInstanceExtra->AddMod(*pMod, 0, rank, true);
+            pInstanceExtra->AddMod(*pMod, 0, crank, true);
     }
 
     pInstanceExtra->RemoveInvalidMods(TESForm_GetFormComponent_2(pObject, 'APPA'));
-    extra->AddExtra(pInstanceExtra);
-    extra->CreateInstanceData(pObject, true);
+    rextralist->AddExtra(pInstanceExtra);
+    rextralist->CreateInstanceData(pObject, true);
     if (cFavorite != -2)
-        extra->SetFavorite(cFavorite);
+        rextralist->SetFavorite(cFavorite);
 }
 }   // namespace ns_ApplyChangesFunctor_WriteDataImpl
 

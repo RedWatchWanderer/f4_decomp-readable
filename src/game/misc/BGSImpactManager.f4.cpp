@@ -517,8 +517,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCollisionSoundEvent
         unsigned __int64 uiTime = appTimer_uiLastTime;   // src: reasoned; Q14: read once before the item, as the game loads it first
         CollisionSoundHistoryItem historyItem(arEvt.Material1, arEvt.Material2, uiTime);
         if (!CollisionSoundPlayedRecently(historyItem, uiTime)) {
-            bool bPlayed = PlayCollisionSound(*pMaterial1, *pMaterial2, arEvt);   // src: reasoned
-            if (PlayCollisionSound(*pMaterial2, *pMaterial1, arEvt) || bPlayed) {
+            bool bsoundPlayed = PlayCollisionSound(*pMaterial1, *pMaterial2, arEvt);   // src: reasoned
+            if (PlayCollisionSound(*pMaterial2, *pMaterial1, arEvt) || bsoundPlayed) {
                 CollisionSoundHistory.AddBack(historyItem);
             }
         }

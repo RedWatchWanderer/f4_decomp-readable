@@ -783,9 +783,9 @@ BSGeometrySegmentData* BSGeometrySegmentData_CreateObject()
 	ContextSlot context(0x3b);
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSGeometrySegmentData), 0, false);
-	if (memory) {
-		BSGeometrySegmentData* data = new (memory) BSGeometrySegmentData;
+	void* pkObject = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSGeometrySegmentData), 0, false);
+	if (pkObject) {
+		BSGeometrySegmentData* data = new (pkObject) BSGeometrySegmentData;
 		data->Reset();
 		context.Restore();
 		return data;

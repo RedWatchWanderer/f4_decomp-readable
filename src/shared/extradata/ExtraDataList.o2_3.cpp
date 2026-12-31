@@ -45,29 +45,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -1175,22 +1175,22 @@ private:
 template <>
 bool BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(ExtraAttachedArrows3D::DataItem));
+            bres = Allocate(aiNewSize, sizeof(ExtraAttachedArrows3D::DataItem));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(ExtraAttachedArrows3D::DataItem));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(ExtraAttachedArrows3D::DataItem));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -1201,9 +1201,9 @@ bool BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::SetSize(u
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -417,14 +417,14 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
         if (!self->vtable->isValid(self, i))
             continue;
 
-        ProcedureEntry* entry = &self->entries[i];
-        ResolvedProcedure* procedure;
+        ProcedureEntry* p = &self->entries[i];
+        ResolvedProcedure* ppackData;
         if (self->pointerEntries)
-            procedure = *(ResolvedProcedure**)entry;
+            ppackData = *(ResolvedProcedure**)p;
         else
-            procedure = (ResolvedProcedure*)BGSPackageDataList_GetByUID(manager, entry->id);
+            ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(manager, p->id);
 
-        if (procedure && procedure->vtable->accept(procedure, &validateContext)) {
+        if (ppackData && ppackData->vtable->accept(ppackData, &validateContext)) {
             ok = true;
         } else {
             ok = false;

@@ -554,13 +554,13 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
             return;
     }
 
-    TESObjectARMO* pArmor = PowerArmor::GetPowerArmorArmorObject(*arSearchData.pAttacker, false);
+    TESObjectARMO* parmor = PowerArmor::GetPowerArmorArmorObject(*arSearchData.pAttacker, false);
     ArmorInstancePtr spinstanceData;
     BSExtraData* pInstanceExtra = ExtraDataList_GetExtraData(apArmorRef->spExtraList.pPtr, 0x35);
     if (pInstanceExtra)
-        DispatchIfValid(pInstanceExtra, pArmor, &spinstanceData);
+        DispatchIfValid(pInstanceExtra, parmor, &spinstanceData);
     const auto* pArmorInstance = static_cast<const TESObjectARMO::InstanceData*>(spinstanceData.pPtr);
-    float fScore = pArmorInstance ? pArmorInstance->usArmorRating : pArmor->usBaseArmorRating;
+    float fScore = pArmorInstance ? pArmorInstance->usArmorRating : parmor->usBaseArmorRating;
 
     ActorUtils::ArmorRatingVisitor visitor(*arSearchData.pAttacker, false);
     if (BGSInventoryList* pInventory = apArmorRef->pInventoryList)

@@ -2804,12 +2804,12 @@ public:
 
 // src: PC_PDB_2019 0x1410f5dc0
 void CombatBehaviorContext_CombatBehaviorContextMelee_Abort(CombatBehaviorContext<CombatBehaviorContextMelee>* context) {
-    CombatBehaviorThreadState* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->status == 2 && thread->IsAborting()) {
-        CombatBehaviorThreadState* parent = thread->parent;
+    CombatBehaviorThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->status == 2 && pthread->IsAborting()) {
+        CombatBehaviorThreadState* parent = pthread->parent;
         if (!parent || parent->status != 2) {
-            thread->status = 0;
-            thread->flags &= ~8u;
+            pthread->status = 0;
+            pthread->flags &= ~8u;
         }
     }
     context->Fail();
@@ -4205,18 +4205,18 @@ struct InitializationWait
 
 TransferList* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
-    if (state != 2)
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
+    if (witness != 2)
     {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee, 1, 0);
-        if (state == 1)
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee, 1, 0);
+        if (witness == 1)
         {
             InitializationWait wait = { 0 };
             do
             {
                 wait.Pause();
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
+            } while (witness == 1);
         }
     }
 
@@ -4228,7 +4228,7 @@ TransferList* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMelee);
     }
 
-    if (state == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee = 2;

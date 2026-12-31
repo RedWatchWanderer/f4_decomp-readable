@@ -191,13 +191,13 @@ float CombatFormulas::CalcWeaponAnimationSpeed(const Actor *apActor,
         float fRawMult = apActor->avOwner.GetActorValue(*pAV);
         float fSpeedMult = (fRawMult > 0.0f && fabsf(fRawMult) > 0.001f) ? fRawMult : 1.0f;
 
-        TESObjectWEAPData *pData = arWeapon.pInstanceData
+        TESObjectWEAPData *pdata = arWeapon.pInstanceData
                                        ? arWeapon.pInstanceData
                                        : (arWeapon.pObject ? arWeapon.pObject->GetDefaultInstanceData() : 0);
 
-        if (pData)
+        if (pdata)
         {
-            int iType = pData->cAnimType;
+            int iType = pdata->cAnimType;
             if (iType >= 5 && iType <= 7)
             {
                 // Q14: Retain the animation category check inside the ranged type test.
@@ -222,7 +222,7 @@ float CombatFormulas::CalcWeaponAnimationSpeed(const Actor *apActor,
 
         if (apActor == TESObjectREFR::pPlayerRefr)
         {
-            bool bFlag = pData ? static_cast<bool>(pData->bFlag22) : static_cast<bool>(arWeapon.pObject->bFlag22);
+            bool bFlag = pdata ? static_cast<bool>(pdata->bFlag22) : static_cast<bool>(arWeapon.pObject->bFlag22);
             if (bFlag && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1)
             {
                 fResult *= fVATSBoltActionAnimSpeedMult_uValue_str;
@@ -278,9 +278,9 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
     {
         if (afResistancePoints > 0.0f)
         {
-            float fDenominator = factors.fResistanceFactor * afResistancePoints + factors.fResistanceBase;
-            if (fDenominator != 0.0f)
-                fReduction = powf((factors.fDamageFactor * afDamage + factors.fDamageBase) / fDenominator, factors.fReductionExp);
+            float fdivisor = factors.fResistanceFactor * afResistancePoints + factors.fResistanceBase;
+            if (fdivisor != 0.0f)
+                fReduction = powf((factors.fDamageFactor * afDamage + factors.fDamageBase) / fdivisor, factors.fReductionExp);
             if (fReduction >= factors.fMaxDamageReduction)
                 fReduction = factors.fMaxDamageReduction;
             if (fReduction > factors.fMinDamageReduction)
@@ -389,12 +389,12 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 {
     *second = false;
     *first = false;
-    const uint32_t roll = BSRandom_UnsignedInt_uint(-1) % 100;
-    const int32_t firstChance = flat ? skill + firstBase
+    const uint32_t idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
+    const int32_t iexplodeChance = flat ? skill + firstBase
                                      : static_cast<int32_t>(static_cast<float>(skill + iCombatExplodePartChance_uValue_str) * (static_cast<float>(firstBase) * 0.01f));
-    if (static_cast<float>(static_cast<int32_t>(roll)) < static_cast<float>(firstChance) * scale) {
+    if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iexplodeChance) * scale) {
         *first = true;
-    } else if (static_cast<float>(static_cast<int32_t>(roll)) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
+    } else if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
         *second = true;
     }
     if (context->actor && (*first || *second)) {
@@ -788,13 +788,13 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
     float afDistance)
 {
     float one = real_3f800000;
-    float base = 0.0f;
+    float ffixedPct = 0.0f;
     float factor = one;
     if (arWeapon.object) {
         if (arWeapon.instanceData)
-            base = arWeapon.instanceData->fRangeBase;
+            ffixedPct = arWeapon.instanceData->fRangeBase;
         else
-            base = arWeapon.object->fRangeBase;
+            ffixedPct = arWeapon.object->fRangeBase;
 
         float entry = one;
         if (apShooter)
@@ -817,7 +817,7 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
         else
             factor = (high - afDistance) / (high - low);
     }
-    return (one - base) * factor + base;
+    return (one - ffixedPct) * factor + ffixedPct;
 }
 }   // namespace ns_CombatFormulas_CalcWeaponRangeDamageMult
 

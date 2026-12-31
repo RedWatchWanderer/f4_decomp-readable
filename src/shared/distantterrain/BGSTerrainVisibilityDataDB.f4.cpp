@@ -250,16 +250,16 @@ bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(Node*
 {
     SpinGuard guard(&lock);
     bool added = false;
-    for (Node* node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending); node;
-         node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending))
+    for (Node* preq = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending); preq;
+         preq = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending))
     {
         _mm_mfence();
-        Target* target = node->target;
+        Target* target = preq->target;
         uint32_t type = target ? target->flags & 0x70000000 : 0;
         if (target && type != 0x30000000 && type != 0x40000000 && type != 0x50000000)
         {
-            BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(node);
-            uint32_t index = ((uint64_t)node->target >> 4) & 0x7f;
+            BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(preq);
+            uint32_t index = ((uint64_t)preq->target >> 4) & 0x7f;
             uint32_t found = 0x80;
             uint32_t remaining = 0x80;
             do
@@ -274,14 +274,14 @@ bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(Node*
             } while (found == 0x80);
             added = true;
             Node** slot = &slots[found];
-            node->slot = slot;
-            *slot = node;
+            preq->slot = slot;
+            *slot = preq;
             ++used;
         }
         else
         {
-            node->next = *appDeadHead;
-            *appDeadHead = node;
+            preq->next = *appDeadHead;
+            *appDeadHead = preq;
         }
     }
     return added;
@@ -404,10 +404,10 @@ namespace BSResource {
 // src: PC_PDB_2019 0x1407ce9e0
 void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
   ThisTraits::CArgs cargs;
-  ThisEntry* pEntry;
-  while ((pEntry = EStreamer.PopBestRequest(cargs)) != 0) {
-    if (TryFailEntryAction((EntryBase*)pEntry) == TFA_REQUEUE)
-      ReleaseQueue.Push(pEntry);
+  ThisEntry* pentry;
+  while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
+    if (TryFailEntryAction((EntryBase*)pentry) == TFA_REQUEUE)
+      ReleaseQueue.Push(pentry);
   }
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB
@@ -600,10 +600,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -913,11 +913,11 @@ template <class Traits>
 bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy)
 {
     CArgs cargs;
-    Entry_t* entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = entry != 0;
-    if (popped && !LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
-        while ((entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
-            if (LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
+    Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool popped = pentry != 0;
+    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+        while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
+            if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }

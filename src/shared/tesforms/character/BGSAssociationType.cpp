@@ -421,11 +421,11 @@ uint64_t BSFixedStringCS_QString(uint64_t);
 void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
 
 {
-  char *destination1;
+  char *ptext;
 
-  destination1 = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
+  ptext = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
                                                  8));
-  if (((destination1 == (char *)0x0) || (*destination1 == '\0')) && (aeSex == 1)) {
+  if (((ptext == (char *)0x0) || (*ptext == '\0')) && (aeSex == 1)) {
     BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeMember + 2) * 0x10));
   }
   return;

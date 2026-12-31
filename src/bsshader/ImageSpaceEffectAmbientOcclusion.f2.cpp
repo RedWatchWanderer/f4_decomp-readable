@@ -63,11 +63,11 @@ bool ComputeAOBlurKernel(float afSigma) {
 
   BlurKernel.resize(width);
   float sum = 0.0f;
-  float upper = 3.0f * afSigma;
-  float lower = -upper;
+  float fstart = 3.0f * afSigma;
+  float lower = -fstart;
   for (unsigned i = 0; i < width; ++i) {
     float t = static_cast<float>(i) / (width - 1);
-    double x = lower + t * (upper - lower);
+    double x = lower + t * (fstart - lower);
     double deviation = afSigma;
     float weight =
         static_cast<float>(exp(-(x * x / (2.0 * deviation * deviation))) /

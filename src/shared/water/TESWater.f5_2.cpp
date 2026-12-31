@@ -804,17 +804,17 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
             for (int index = (int)WaterObjects.QSize() - 1; index >= 0; --index)
             {
                 TESWaterObject* waterObject = WaterObjects[index];
-                BSGeometry* geometry = waterObject->spWaterObject_m_pObject->IsGeometry();
-                if (geometry)
+                BSGeometry* pwaterGeom = waterObject->spWaterObject_m_pObject->IsGeometry();
+                if (pwaterGeom)
                 {
-                    if (geometry->GetRefCount() == 1)
+                    if (pwaterGeom->GetRefCount() == 1)
                     {
                         NiObjectGarbage::Add(NiPointer<NiRefObject>(WaterObjects[index]));
                         WaterObjects.RemoveFast(index, 1);
                     }
                     else
                     {
-                        WaterGeometryData* geometryData = geometry->unknown138;
+                        WaterGeometryData* geometryData = pwaterGeom->unknown138;
                         geometryData->unknown074 = 0;
                         if (!(waterObject->spWaterObject_m_pObject->m_uFlags_Flags & 1) && ComputeWaterVisibility(waterObject, viewPoint, apCullingProcess))
                         {

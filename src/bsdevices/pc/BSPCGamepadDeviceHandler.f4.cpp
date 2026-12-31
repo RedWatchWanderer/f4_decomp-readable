@@ -143,7 +143,7 @@ public:
 
 // src: PC_PDB_2019 0x141b31cf0
 void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
-    BSPCGamepadDeviceDelegate* newDelegate = nullptr;
+    BSPCGamepadDeviceDelegate* pnewDeviceDelegate = nullptr;
     bool wasConnected = (deviceID != -1);
     deviceID = -1;
     connected = false;
@@ -157,14 +157,14 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
         XINPUT_CAPABILITIES caps;
         if (XInputGetCapabilities(i, 1, &caps) == 0) {
             deviceID = i;
-            newDelegate = new BSPCGamepadDevice();
+            pnewDeviceDelegate = new BSPCGamepadDevice();
         } else if (deviceID < 0) {
             deviceID = scePadOpen(i + 1, 0, 0, nullptr);
             if (deviceID > 0) {
                 ScePadData testState;
                 if (scePadReadState(deviceID, &testState) == 0) {
                     if (testState.connected) {
-                        newDelegate = new BSPCOrbisGamepadDevice();
+                        pnewDeviceDelegate = new BSPCOrbisGamepadDevice();
                     } else {
                         scePadClose(deviceID);
                         deviceID = -1;
@@ -173,15 +173,15 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
             }
         }
 
-        if (newDelegate) {
+        if (pnewDeviceDelegate) {
             connected = true;
             if (pCurrentPCGamePadDelegate) {
                 delete pCurrentPCGamePadDelegate;
                 pCurrentPCGamePadDelegate = nullptr;
             }
             if (!pCurrentPCGamePadDelegate) {
-                pCurrentPCGamePadDelegate = newDelegate;
-                newDelegate->pGamepadHandler = this;
+                pCurrentPCGamePadDelegate = pnewDeviceDelegate;
+                pnewDeviceDelegate->pGamepadHandler = this;
                 pCurrentPCGamePadDelegate->deviceID = deviceID;
                 pCurrentPCGamePadDelegate->Initialize();
             }

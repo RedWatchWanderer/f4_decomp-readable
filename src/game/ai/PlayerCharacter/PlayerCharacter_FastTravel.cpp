@@ -318,10 +318,10 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
     Actor_StopInteractingQuick(this, true, true, true);
   if (arTargetLocationData.fFastTravelDist == FLT_MAX)
     arTargetLocationData.fFastTravelDist = 0;
-  float speed = Actor_GetWalkSpeed(pPlayer_2);
-  if (!(speed > 0))
-    speed = 1;
-  float elapsed = arTargetLocationData.fFastTravelDist / (speed * fFastTravelSpeedMult_uValue_str);
+  float fwalkspeed = Actor_GetWalkSpeed(pPlayer_2);
+  if (!(fwalkspeed > 0))
+    fwalkspeed = 1;
+  float elapsed = arTargetLocationData.fFastTravelDist / (fwalkspeed * fFastTravelSpeedMult_uValue_str);
   bIsSleeping = false;
   uiSleepSeconds = static_cast<unsigned>(elapsed);
   TES_ShowLoadingMenu(tes_2, TESObjectREFR_GetCurrentLocation(apRef), false, false);
@@ -329,12 +329,12 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   BSTEventSource_PositionPlayerEvent_Notify(&positionPlayerEvents, before);
   Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, elapsed);
   Actor_UpdateMagic(pPlayer_2, elapsed);
-  ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-  ProcessLists_UpdateLowProcessStaticGameTimeValues(lists);
-  ProcessLists_RunActorUpdates(lists, elapsed, true);
-  ProcessLists_UpdateActorsMovementImmediate(lists, elapsed);
-  ProcessLists_UpdateNonHighActors(lists, elapsed, true, 7);
-  ProcessLists_ChangeProcessLevelTempList(lists);
+  ProcessLists *rpl = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+  ProcessLists_UpdateLowProcessStaticGameTimeValues(rpl);
+  ProcessLists_RunActorUpdates(rpl, elapsed, true);
+  ProcessLists_UpdateActorsMovementImmediate(rpl, elapsed);
+  ProcessLists_UpdateNonHighActors(rpl, elapsed, true, 7);
+  ProcessLists_ChangeProcessLevelTempList(rpl);
   Actor_RestoreHealth(pPlayer_2, 2);
   Actor_RestoreCondition(pPlayer_2, 2);
   uiSleepSeconds = 0;
@@ -353,8 +353,8 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
     if (previous)
       previous->DecRefCount();
   }
-  BGSLocation *location = TESObjectREFR_GetCurrentLocation(apRef);
-  ObjectHandle marker(location ? location->getMarker() : ObjectHandle());
+  BGSLocation *ploc = TESObjectREFR_GetCurrentLocation(apRef);
+  ObjectHandle marker(ploc ? ploc->getMarker() : ObjectHandle());
   NiPointer<TESObjectREFR> sphorseMarker;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(marker, sphorseMarker);
   bool sameWorld;

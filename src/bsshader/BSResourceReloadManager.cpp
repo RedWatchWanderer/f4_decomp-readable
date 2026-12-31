@@ -829,17 +829,17 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(List* self)
 {
     Node* node = self->head;
     if (node != nullptr) {
-        Node* cur = node->next;
-        if (cur != node) {
+        Node* pcurrent = node->next;
+        if (pcurrent != node) {
             do {
-                Node* next = cur->next;
-                BSFixedString_dtor(&cur->unk10);
+                Node* pnext = pcurrent->next;
+                BSFixedString_dtor(&pcurrent->unk10);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-                cur = next;
-            } while (cur != self->head);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
+                pcurrent = pnext;
+            } while (pcurrent != self->head);
         }
         Node* head = self->head;
         head->prev = head;

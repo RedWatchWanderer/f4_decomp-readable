@@ -706,44 +706,44 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
             ObjectivesByQuest.BSTScatterTableBase_Rehash_BGSInstancedQuestObjective();
     }
 
-    PipboyObject* object = &rQuestArray.CreateElement<PipboyObject>();
-    object->CreateMember<BSFixedStringCS>(PipboyQuestData_TextKeySC, BSFixedStringCS(sMiscQuestName_uValue_str));
-    object->CreateMember<BSFixedString>(PipboyQuestData_SWFFileKeySC, BSShaderDataEmptyPath());
+    PipboyObject* rnewQuestData = &rQuestArray.CreateElement<PipboyObject>();
+    rnewQuestData->CreateMember<BSFixedStringCS>(PipboyQuestData_TextKeySC, BSFixedStringCS(sMiscQuestName_uValue_str));
+    rnewQuestData->CreateMember<BSFixedString>(PipboyQuestData_SWFFileKeySC, BSShaderDataEmptyPath());
     // Each primitive is placement-constructed in its allocation only when one succeeded.
     {
         PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, object) : nullptr;
-        object->AddMember(PipboyQuestData_FormIDKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_FormIDKeySC, value);
     }
     {
         PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, object) : nullptr;
-        object->AddMember(PipboyQuestData_InstanceKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_InstanceKeySC, value);
     }
     {
         PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<bool>(false, object) : nullptr;
-        object->AddMember(PipboyQuestData_ActiveKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<bool>(false, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_ActiveKeySC, value);
     }
     {
         PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<bool>(true, object) : nullptr;
-        object->AddMember(PipboyQuestData_EnableKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<bool>(true, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_EnableKeySC, value);
     }
     {
         PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(6, object) : nullptr;
-        object->AddMember(PipboyQuestData_TypeKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(6, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_TypeKeySC, value);
     }
     {
         PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
-        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0xffffffff, object) : nullptr;
-        object->AddMember(PipboyQuestData_SortValKeySC, value);
+        value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0xffffffff, rnewQuestData) : nullptr;
+        rnewQuestData->AddMember(PipboyQuestData_SortValKeySC, value);
     }
-    object->CreateMember<BSFixedStringCS>(PipboyQuestData_DescriptionKeySC, BSFixedStringCS::QEmptyString());
+    rnewQuestData->CreateMember<BSFixedStringCS>(PipboyQuestData_DescriptionKeySC, BSFixedStringCS::QEmptyString());
     void* arrayStorage = MemoryManager::Instance().Allocate(sizeof(PipboyArray), 0, false);
-    PipboyArray* objectivesArray = arrayStorage ? new (arrayStorage) PipboyArray(object) : nullptr;
-    object->AddMember(PipboyQuestData_ObjectiveArrayKeySC, objectivesArray);
+    PipboyArray* objectivesArray = arrayStorage ? new (arrayStorage) PipboyArray(rnewQuestData) : nullptr;
+    rnewQuestData->AddMember(PipboyQuestData_ObjectiveArrayKeySC, objectivesArray);
 
     for (BGSInstancedQuestObjective* it = pPlayer->listObjectives.begin(); it != pPlayer->listObjectives.end(); ++it)
     {
@@ -756,7 +756,7 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
         }
     }
 
-    return object;
+    return rnewQuestData;
 }
 }   // namespace ns_PipboyQuestData_GenerateMiscQuest
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2664,16 +2664,16 @@ public:
 BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator()(TESQuestTarget *apTarget) {
   BSContainer::ForEachResult eResult = BSContainer::kContinue;
   if (rActiveTargets.GetItemIndex(apTarget) != -1 && apTarget->refDataSize > 0) {
-    TESQuestTarget::REF_DATA *pRefData = apTarget->refData[0];
-    if (pRefData) {
-      RefHandle htargetRef = pRefData->GetReference(true);
+    TESQuestTarget::REF_DATA *pdata = apTarget->refData[0];
+    if (pdata) {
+      RefHandle htargetRef = pdata->GetReference(true);
       NiPointer<TESObjectREFR> sptargetRef;
       RefManager::GetSmartPointer(htargetRef, sptargetRef);
       MapMarker::MARKER_SCOPE eScope =
           (sptargetRef && pPlayer_2->GetInterior() && sptargetRef->parentCell == pPlayer_2->parentCell)
               ? MapMarker::kScopeInterior
               : MapMarker::kScopeExterior;
-      RefHandle htrackingRef = MapMarker::GetTrackingRef(htargetRef, pRefData, eScope, true);
+      RefHandle htrackingRef = MapMarker::GetTrackingRef(htargetRef, pdata, eScope, true);
       NiPointer<TESObjectREFR> sptrackingRef;
       RefManager::GetSmartPointer(htrackingRef, sptrackingRef);
       if (sptrackingRef) {

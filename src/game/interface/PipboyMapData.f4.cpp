@@ -936,13 +936,13 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
         SetPipboyValue(*pVisible, bVisible);
 
         PipboyPrimitiveValue<unsigned int>* pmarkerType = pMarker->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_MarkerIconTypeKeySC);
-        if (BGSLocation* pLocation = spmarkerRef.m_pObject->GetEditorLocation())
+        if (BGSLocation* pmarkerLoc = spmarkerRef.m_pObject->GetEditorLocation())
         {
             bool bmarkerToUpdateIsWorkshop = false;
             bool bexcluded = false;
             BGSKeyword* raider = MapMarkerRaider_DO_pForm;
             const WorkshopDataFunctor addWorkshopDataFunc(bmarkerToUpdateIsWorkshop, bexcluded, raider, pmarkerType, evt);
-            BGSLocation_ForEachSpecialRef_lambda_ab494eda(pLocation, addWorkshopDataFunc);
+            BGSLocation_ForEachSpecialRef_lambda_ab494eda(pmarkerLoc, addWorkshopDataFunc);
             if (pmarkerType->value != 0x42 && pmarkerType->value != 0x43 && !bexcluded)
             {
                 bool checkCurrent = false;
@@ -1998,10 +1998,10 @@ void PipboyMapData::PopulateDoors(PipboyArray& arDoorMarkers) {
     }
 
     DoorList doorList;
-    TES* world = tes_2;
-    if (TESObjectCELL* interior = world->interiorCell) {
+    TES* tes = tes_2;
+    if (TESObjectCELL* interior = tes->interiorCell) {
         interior->BuildLocalMapDoorList(doorList);
-    } else if (GridCellArray* grid = world->gridCells) {
+    } else if (GridCellArray* grid = tes->gridCells) {
         for (unsigned int x = 0; x < grid->GetLength(); ++x) {
             for (unsigned int y = 0; y < grid->GetLength(); ++y) {
                 TESObjectCELL* cell = grid->Get(x, y)->cell;
@@ -2150,10 +2150,10 @@ class PipboyMapData {
 // src: PC_PDB_2019 0x140c25e90
 void PipboyMapData::AddDoorMarker(RefHandle aDoor, PipboyArray &arDoorMarkers) {
     NiPointer<TESObjectREFR> spdoorRef(ResolveDoor(aDoor));
-    DoorTeleportData *teleport = spdoorRef->GetTeleport();
+    DoorTeleportData *pdoorData = spdoorRef->GetTeleport();
     BGSLocalizedString doorName = ExtraDataList_GetTeleportName(spdoorRef->extraList);
     if (doorName.QEmpty())
-        doorName = teleport->GetTeleportCellMapName();
+        doorName = pdoorData->GetTeleportCellMapName();
     MarkerLock lock(&criticalSection);
     PipboyObject &marker = arDoorMarkers.CreateElement<PipboyObject>();
     marker.SetMember(PipboyMapData_MarkerNameKeySC, doorName);
@@ -4251,9 +4251,9 @@ NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> aObjec
     NiPointer<TESObjectREFR> spObjectRefr;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aObjectRefr, spObjectRefr);
     NiPoint3 kPosition = spObjectRefr->QLocation();
-    TESWorldSpace* pWorldSpace = spObjectRefr->GetWorldspace();
-    if (pWorldSpace && (aeScope == MapMarker::MARKER_SCOPE_WORLD || !(pWorldSpace->QFlags() & 0x40)))
-        pWorldSpace->AdjustMapMarkerCoord(kPosition, false);
+    TESWorldSpace* pmarkerWorldSpace = spObjectRefr->GetWorldspace();
+    if (pmarkerWorldSpace && (aeScope == MapMarker::MARKER_SCOPE_WORLD || !(pmarkerWorldSpace->QFlags() & 0x40)))
+        pmarkerWorldSpace->AdjustMapMarkerCoord(kPosition, false);
     return kPosition;
 }
 }   // namespace ns_PipboyMapData_GetPositionFromRef
@@ -4611,7 +4611,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Ins
 struct PipboyObject;
 struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,PipboyObject*,void*);};
 struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
-Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,object);return object;}
+Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* pmember=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,pmember);return pmember;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
 // @f4 0x140c2bf30  bscore/BSTGlobalEvent.h:112

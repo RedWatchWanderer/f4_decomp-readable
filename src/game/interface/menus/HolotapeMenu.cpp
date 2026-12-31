@@ -2127,12 +2127,12 @@ uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (&Data()[index]) Unknown_Item(aValue);
+    if (iindex != 0xffffffff) {
+        new (&Data()[iindex]) Unknown_Item(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Add
 

@@ -460,17 +460,17 @@ void __cdecl atexit_CheckShouldSearch_searchLinkName();
 bool CheckShouldSearch(Actor* apActor)
 {
     bool bResult = false;
-    CombatController* pController = apActor->pCombatController;
-    if (pController && pController->pTreeData->uiSearchCount > 0) {
-        const CombatBehaviorTreeNode* pNode = CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode();
+    CombatController* pcombatController = apActor->pCombatController;
+    if (pcombatController && pcombatController->pTreeData->uiSearchCount > 0) {
+        const CombatBehaviorTreeNode* pnode = CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode();
         if (!(S2_CombatBehaviorMovementTree & 1)) {
             S2_CombatBehaviorMovementTree |= 1;
             ::new (&searchLinkName) BSFixedString("Search Link");
             atexit(atexit_CheckShouldSearch_searchLinkName);
         }
-        if (pNode && !(pNode->GetName() == searchLinkName)) {
-            CombatHandlePtr<Actor> spattacker(pController->GetAttacker());
-            if (pController->eState != 3) {
+        if (pnode && !(pnode->GetName() == searchLinkName)) {
+            CombatHandlePtr<Actor> spattacker(pcombatController->GetAttacker());
+            if (pcombatController->eState != 3) {
                 Actor* pAttacker = spattacker.GetPointer();
                 if (!pAttacker->IsPathing() && !pAttacker->IsAttacking(BGSEquipIndex_INVALID))
                     bResult = true;

@@ -166,17 +166,17 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
   unsigned clip = 0, total = 0;
   BGSObjectInstanceT<TESObjectWEAP> currentWeapon =
       player->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-  TESAmmo *ammo = player->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
-  TESAmmo *baseAmmo = currentWeapon.pObject ? currentWeapon.GetAmmo() : 0;
+  TESAmmo *pammo = player->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+  TESAmmo *pbaseAmmo = currentWeapon.pObject ? currentWeapon.GetAmmo() : 0;
   if (currentWeapon.pObject &&
       static_cast<unsigned>(currentWeapon.pObject->WeaponData.eType + 1) > 7 &&
-      baseAmmo &&
-      (baseAmmo->IsPlayable() || TESAmmo::GetReloadsWithAmmoRef(ammo))) {
-    if (ammo) {
+      pbaseAmmo &&
+      (pbaseAmmo->IsPlayable() || TESAmmo::GetReloadsWithAmmoRef(pammo))) {
+    if (pammo) {
       clip = player->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
-      total = TESAmmo::GetReloadsWithAmmoRef(ammo)
+      total = TESAmmo::GetReloadsWithAmmoRef(pammo)
                   ? clip
-                  : player->GetInventoryObjectCount(ammo);
+                  : player->GetInventoryObjectCount(pammo);
     }
     PlayerAmmoCounts nextAmmoCount;
     bool infinite = currentWeapon.IsFlagSet(20);
@@ -185,7 +185,7 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
       nextAmmoCount.clip = total;
     } else
       nextAmmoCount.clip = clip;
-    if (!infinite && (!ammo || !(ammo->uiHealth > 0)))
+    if (!infinite && (!pammo || !(pammo->uiHealth > 0)))
       total -= clip;
     nextAmmoCount.reserve = total;
     NextAmmoCount.SetValueIfDifferent(nextAmmoCount);

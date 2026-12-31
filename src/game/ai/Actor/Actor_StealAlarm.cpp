@@ -410,7 +410,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         return;
 
     bool bDetected = false;
-    bool bIsPlayer = (this == TESObjectREFR::pPlayerRefr);
+    bool bplayer = (this == TESObjectREFR::pPlayerRefr);
 
     bool bNoWarning;
     if ((apObj && apObj->pObject->cFormType == 0x2d) ||
@@ -423,10 +423,10 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         bNoWarning = false;
     }
 
-    if (bIsPlayer && !(pPlayer->ucFlagsDFF & 0x20))
+    if (bplayer && !(pPlayer->ucFlagsDFF & 0x20))
         return;
 
-    if (!IsCommandedActor() && !bIsPlayer)
+    if (!IsCommandedActor() && !bplayer)
         return;
 
     bool bWarn = false;
@@ -549,13 +549,13 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     pCrime->pCrimeFaction = pVictim->GetCrimeTrackingFaction();
 
-    bool bVictimHighProcess = false;
+    bool binhigh = false;
     if (pVictim->GetProcessLevel() == 0)
-        bVictimHighProcess = true;
+        binhigh = true;
 
     if (bDetected &&
         !GetShouldAttackActor(pPlayer, -1) &&
-        bVictimHighProcess &&
+        binhigh &&
         !pVictim->GetVFunc2E0() &&
         abAllowWarning &&
         pPlayer->iStealWarnings < iStealWarnings.uValue.i &&
@@ -577,7 +577,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     if (!pWarnOwner && pTargetActor)
         pWarnOwner = pTargetActor->GetOwner();
 
-    if (bVictimHighProcess && bDetected)
+    if (binhigh && bDetected)
     {
         ActorHandle hact = MakeActorHandle(pVictim);
         pVictim->ForceDetect(this, false, -1.0f);
@@ -592,8 +592,8 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         int iStamp = iThiefCrimeStamp;
         if (iStamp > 0)
         {
-            int iDay = (BSTSingletonSDMBase_pinstanceS_Calendar ? (iStamp & 0x1ff) : (iStamp & 0x1ff));
-            if (iDay != (int)BSTSingletonSDMBase_pinstanceS_Calendar->GetDay())
+            int iday = (BSTSingletonSDMBase_pinstanceS_Calendar ? (iStamp & 0x1ff) : (iStamp & 0x1ff));
+            if (iday != (int)BSTSingletonSDMBase_pinstanceS_Calendar->GetDay())
                 m_uFlags &= ~0x8000u;
             else
                 bWarn = false;
@@ -626,7 +626,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         pVictim->AddFactionMinorCrime(1);
         SayCrimeDialogue(pCrime->eType, spcriminal, apRef, kDialogueSubtype2E);
 
-        if (bVictimHighProcess && bDetected)
+        if (binhigh && bDetected)
         {
             char strTemp[260];
             BSsprintf(strTemp, 0x104, "%s", sStealAttack.uValue.str);
@@ -655,9 +655,9 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
                 NiPointer<Actor> spactor = hactor.get_nc();
                 if (spactor && spactor != apRef)
                 {
-                    TESFaction* pActorFaction = spactor->GetCrimeTrackingFaction();
-                    if (!pBackupFaction && pActorFaction && pCrimeFaction != pActorFaction &&
-                        !(0.0f >= pActorFaction->fCrimeGoldMultiplier) &&
+                    TESFaction* pcrimfaction = spactor->GetCrimeTrackingFaction();
+                    if (!pBackupFaction && pcrimfaction && pCrimeFaction != pcrimfaction &&
+                        !(0.0f >= pcrimfaction->fCrimeGoldMultiplier) &&
                         spactor->HasFactionThatCaresAboutCrime(pCrimeFaction) &&
                         spactor->RequestDetectionLevel(pPlayer, kDetectionPriority3) > 0)
                     {

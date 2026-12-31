@@ -216,36 +216,36 @@ private:
 
 uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::unique_ptr<BSStorage> aupSource,
                                               UploadCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) && apContentId &&
       *apContentId && aupSource.get() && aupSource->GetSize()) {
     uint64_t uiSize = aupSource->GetSize();
-    uint64_t uiChunk = uiChunkSize;
-    uint64_t uiChunkCount = (uiChunk - 1 + uiSize) / uiChunk;
-    if (uiChunkCount == 1)
-      uiChunk = uiSize;
+    uint64_t uichunkSize = uiChunkSize;
+    uint64_t uichunkCount = (uichunkSize - 1 + uiSize) / uichunkSize;
+    if (uichunkCount == 1)
+      uichunkSize = uiSize;
 
-    std::unique_ptr<uint8_t[]> upbuffer(new uint8_t[uiChunk]);
-    aupSource->Read(uiChunk, upbuffer.get());
+    std::unique_ptr<uint8_t[]> upbuffer(new uint8_t[uichunkSize]);
+    aupSource->Read(uichunkSize, upbuffer.get());
 
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Ugc_UploadContentByChunks(
-        pAccountManager->GetAccount(), apContentId, "Mod.ckm", uiChunkCount, upbuffer.get(), uiChunk, uiSize,
+        pAccountManager->GetAccount(), apContentId, "Mod.ckm", uichunkCount, upbuffer.get(), uichunkSize, uiSize,
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSModsManager>(
             this, &BSModsManager::OnUploadBinaryData));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
       std::unique_ptr<BSPlatform_BSUploadRequest_ctor_bnet_> upuploadRequest(
           new BSPlatform_BSUploadRequest_ctor_bnet_(asyncProxy, aCallback));
       upuploadRequest->upSource = std::move(aupSource);
       upuploadRequest->uiSize = uiSize;
       upuploadRequest->upBuffer = std::move(upbuffer);
-      upuploadRequest->uiChunkSize = uiChunk;
-      upuploadRequest->uiChunkCount = uiChunkCount;
-      pPlatform->AddRequest(uiRequest, upuploadRequest.release());
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::Ugc::UploadContentByChunks");
+      upuploadRequest->uiChunkSize = uichunkSize;
+      upuploadRequest->uiChunkCount = uichunkCount;
+      pPlatform->AddRequest(uirequestId, upuploadRequest.release());
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::UploadContentByChunks");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }

@@ -672,11 +672,11 @@ const BSFixedString& QfHUD_RadsCounterTens();  // QfHUD_RadsCounterTens
 void PowerArmorGeometry::UpdatePowerArmorHUD()
 {
     bool visible = pPlayer_2->GetRace() == PowerArmor::GetPowerArmorRace() && ValidHUDModes.bCanBeVisible;
-    bool firstPerson = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0);
-    if (bPrevShouldBeVisible != visible || bPrevIsFirstPerson != firstPerson)
+    bool curFirstPerson = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0);
+    if (bPrevShouldBeVisible != visible || bPrevIsFirstPerson != curFirstPerson)
     {
         bPrevShouldBeVisible = visible;
-        bPrevIsFirstPerson = firstPerson;
+        bPrevIsFirstPerson = curFirstPerson;
         if (visible)
         {
             bQueueInit = true;
@@ -703,12 +703,12 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
         {
             if (GetPowerArmorShouldBeVisible())
             {
-                bool culled = !firstPerson;
+                bool cullDashAndPlane = !curFirstPerson;
                 GetRenderer(QPowerArmorRenderer())->Enable(false);
                 if (pPADash)
-                    pPADash->SetAppCulled(culled);
+                    pPADash->SetAppCulled(cullDashAndPlane);
                 if (pPlane)
-                    pPlane->SetAppCulled(culled);
+                    pPlane->SetAppCulled(cullDashAndPlane);
                 spPADashDials->SetAppCulled(false);
                 pPADashLightSpot->SetAppCulled(!pPlayer_2->IsPipboyLightOn());
                 UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -731,12 +731,12 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
     if (pPlayer_2->GetRace() != PowerArmor::GetPowerArmorRace() || !instance->ValidHUDModes.bCanBeVisible)
         return;
 
-    float heading = RAD_TO_DEG_HUDMenu * BSTSingletonSDMBase_pinstanceS_PlayerCamera->fHeading;
-    if (heading > 360.0f)
-        heading = fmodf(heading, 360.0f);
-    else if (heading < 0.0f)
-        heading = fmodf(heading, 360.0f) + 360.0f;
-    SetGraphVariable(QfHUD_CompassDial(), 1.0f - heading / 360.0f);
+    float fcompassAngle = RAD_TO_DEG_HUDMenu * BSTSingletonSDMBase_pinstanceS_PlayerCamera->fHeading;
+    if (fcompassAngle > 360.0f)
+        fcompassAngle = fmodf(fcompassAngle, 360.0f);
+    else if (fcompassAngle < 0.0f)
+        fcompassAngle = fmodf(fcompassAngle, 360.0f) + 360.0f;
+    SetGraphVariable(QfHUD_CompassDial(), 1.0f - fcompassAngle / 360.0f);
 
     SetGraphVariable(QfHUD_HPDial(), HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH) * 0.01f);
     SetGraphVariable(QfHUD_PowerDial(), HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(*BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) * 0.01f);
@@ -791,21 +791,21 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
     }
 
     PlayerCharacter* inventoryOwner = pPlayer_2;
-    uint32_t count = inventoryOwner->GetInventoryObjectCount(PowerArmor::GetDefaultBatteryObject());
-    if (count == 0)
+    uint32_t fusionCoreCount = inventoryOwner->GetInventoryObjectCount(PowerArmor::GetDefaultBatteryObject());
+    if (fusionCoreCount == 0)
     {
         SetGraphVariable(QfHUD_RadsCounterOnes(), 0.0f);
         SetGraphVariable(QfHUD_RadsCounterTens(), 0.0f);
     }
-    else if (count > 99)
+    else if (fusionCoreCount > 99)
     {
         SetGraphVariable(QfHUD_RadsCounterOnes(), 0.9f);
         SetGraphVariable(QfHUD_RadsCounterTens(), 0.9f);
     }
     else
     {
-        SetGraphVariable(QfHUD_RadsCounterOnes(), (float)(count % 10) * 0.1f);
-        SetGraphVariable(QfHUD_RadsCounterTens(), (float)((count / 10 * 10) % 100) * 0.01f);
+        SetGraphVariable(QfHUD_RadsCounterOnes(), (float)(fusionCoreCount % 10) * 0.1f);
+        SetGraphVariable(QfHUD_RadsCounterTens(), (float)((fusionCoreCount / 10 * 10) % 100) * 0.01f);
     }
 
     UpdateAmmoCount();
@@ -1107,18 +1107,18 @@ void PowerArmorGeometry::InitializePAHUDGeom()
     renderer->unk48 = fHUDOpacity_uValue_str;
     renderer->Offscreen_SetRenderTargetSize(Interface3D::kOffscreenMenuSizePowerArmor);
 
-    NiAVObject* marker = spPADashDials->GetObjectByName(BSFixedString("LocMarker"));
-    if (marker)
-        marker->SetDisable(true);
-    marker = spPADashDials->GetObjectByName(BSFixedString("LocMarkerDiscovered"));
-    if (marker)
-        marker->SetDisable(true);
-    marker = spPADashDials->GetObjectByName(BSFixedString("QuestMarker"));
-    if (marker)
-        marker->SetDisable(true);
-    marker = spPADashDials->GetObjectByName(BSFixedString("EnemyMarker"));
-    if (marker)
-        marker->SetDisable(true);
+    NiAVObject* pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarker"));
+    if (pmarker)
+        pmarker->SetDisable(true);
+    pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarkerDiscovered"));
+    if (pmarker)
+        pmarker->SetDisable(true);
+    pmarker = spPADashDials->GetObjectByName(BSFixedString("QuestMarker"));
+    if (pmarker)
+        pmarker->SetDisable(true);
+    pmarker = spPADashDials->GetObjectByName(BSFixedString("EnemyMarker"));
+    if (pmarker)
+        pmarker->SetDisable(true);
 }
 }   // namespace ns_PowerArmorGeometry_InitializePAHUDGeom
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

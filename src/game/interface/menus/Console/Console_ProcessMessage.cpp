@@ -456,10 +456,10 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
     }
     case 5:
         if (arMessage.QData() && !bMinimized) {
-            const Scaleform::GFx::Event *pEvent = static_cast<BSUIScaleformData *>(arMessage.QData())->pEvent;
-            if (pEvent->Type == Scaleform::GFx::Event::CharEvent) {
+            const Scaleform::GFx::Event *pevent = static_cast<BSUIScaleformData *>(arMessage.QData())->pEvent;
+            if (pevent->Type == Scaleform::GFx::Event::CharEvent) {
                 const Scaleform::GFx::CharEvent *pCharEvent =
-                    static_cast<const Scaleform::GFx::CharEvent *>(pEvent);
+                    static_cast<const Scaleform::GFx::CharEvent *>(pevent);
                 if (pCharEvent->WcharCode == 0x16) {
                     if (OpenClipboard(GetMain()->QWindow())) {
                         if (IsClipboardFormatAvailable(1) || IsClipboardFormatAvailable(7)) {
@@ -501,25 +501,25 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                         }
                     }
                 } else if (pCharEvent->WcharCode != 0x60) {
-                    uiMovie->HandleEvent(*pEvent);
+                    uiMovie->HandleEvent(*pevent);
                 }
-            } else if (pEvent->Type == Scaleform::GFx::Event::KeyDown) {
-                const Scaleform::GFx::KeyEvent *pKeyEvent = static_cast<const Scaleform::GFx::KeyEvent *>(pEvent);
+            } else if (pevent->Type == Scaleform::GFx::Event::KeyDown) {
+                const Scaleform::GFx::KeyEvent *pKeyEvent = static_cast<const Scaleform::GFx::KeyEvent *>(pevent);
                 if (pKeyEvent->KeyCode == 0x26)
                     menuObj.Invoke("PreviousCommand");
                 else if (pKeyEvent->KeyCode == 0x28)
                     menuObj.Invoke("NextCommand");
                 else
-                    uiMovie->HandleEvent(*pEvent);
-            } else if (pEvent->Type == Scaleform::GFx::Event::MouseDown) {
+                    uiMovie->HandleEvent(*pevent);
+            } else if (pevent->Type == Scaleform::GFx::Event::MouseDown) {
                 Console_CalculateConsolePickRefs();
                 SetCurrentPickREFR(ObjectRefHandle(GetConsolePickRef(Console_iCurrentPickIndex).iBits == Console_hPickRef.iBits
                                                   ? ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull)
                                                   : ObjectRefHandle(GetConsolePickRef(Console_iCurrentPickIndex))));
             } else {
-                if (pEvent->Type != Scaleform::GFx::Event::Type8 && pEvent->Type != Scaleform::GFx::Event::Type9 &&
-                    pEvent->Type != Scaleform::GFx::Event::MouseUp)
-                    uiMovie->HandleEvent(*pEvent);
+                if (pevent->Type != Scaleform::GFx::Event::Type8 && pevent->Type != Scaleform::GFx::Event::Type9 &&
+                    pevent->Type != Scaleform::GFx::Event::MouseUp)
+                    uiMovie->HandleEvent(*pevent);
             }
         }
         break;

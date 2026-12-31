@@ -609,9 +609,9 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
         return;
     }
 
-    uint32_t uiFormID = apForm->iFormID;
+    uint32_t iformID = apForm->iFormID;
     BGSFormChanges changes;
-    if (!pChangesMap->GetChanges(uiFormID, changes))
+    if (!pChangesMap->GetChanges(iformID, changes))
     {
         return;
     }
@@ -621,7 +621,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
         SaveGameWarning(
             "FORMS: Form '%s' (%08X) is unloading, but it already has a buffer.  This unload will be skipped.",
             apForm->GetFormEditorID(),
-            uiFormID);
+            iformID);
     }
     else
     {
@@ -634,7 +634,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
         BGSSaveFormBuffer saveFormBuffer;
         ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
         saveFormBuffer.SetHeader(
-            uiFormID,
+            iformID,
             changes.ChangeFlags,
             eFormType,
             pSaveLoadManager->GetMinorVersion());
@@ -642,7 +642,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 
         if (!apForm->CheckSaveGame(&saveFormBuffer))
         {
-            pChangesMap->RemoveChanges(uiFormID);
+            pChangesMap->RemoveChanges(iformID);
             return;
         }
 
@@ -650,7 +650,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
         if (kRemovedFlags.QHasFlags())
         {
             changes.ChangeFlags &= ~kRemovedFlags;
-            if (pChangesMap->RemoveChangeFlags(uiFormID, kRemovedFlags))
+            if (pChangesMap->RemoveChangeFlags(iformID, kRemovedFlags))
             {
                 return;
             }
@@ -660,7 +660,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
             BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changes.ChangeFlags);
         apForm->SaveGame(&saveFormBuffer);
         changes.Buffer.Initialize(&saveFormBuffer);
-        pChangesMap->SetChanges(uiFormID, changes);
+        pChangesMap->SetChanges(iformID, changes);
 
         if (eInitialDataType == kInitialData_Created || eInitialDataType == kInitialData_Moved)
         {
@@ -670,23 +670,23 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 
             if (pCell && (pCell->IsInterior() || pCell->IsPermanent()))
             {
-                ReferencesMap.AddReference(pCell->iFormID, uiFormID);
+                ReferencesMap.AddReference(pCell->iFormID, iformID);
             }
             else if (pWorldSpace)
             {
-                ReferencesMap.AddReference(pWorldSpace->iFormID, uiFormID, pRef->kLocation);
+                ReferencesMap.AddReference(pWorldSpace->iFormID, iformID, pRef->kLocation);
             }
             else
             {
                 SaveGameWarning(
                     "FORMS: No Worldspace or Cell could not be found while unloading reference '%s' (%08X)",
                     apForm->GetFormEditorID(),
-                    uiFormID);
+                    iformID);
             }
 
             if (eInitialDataType == kInitialData_Moved)
             {
-                ReferencesMap.AddMovedReference(uiFormID);
+                ReferencesMap.AddMovedReference(iformID);
             }
         }
     }
@@ -1583,8 +1583,8 @@ bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Objec
     unsigned int crc;
     BSCRC32_GenerateCRC_2(&crc, id, 0);
     void* data = *(void**)(base + 0x20);
-    bool result = BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(base, data, crc, &aiFormID, handler);
-    return result;
+    bool bresult = BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(base, data, crc, &aiFormID, handler);
+    return bresult;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor
 
@@ -1623,13 +1623,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const HandleVal* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1643,18 +1643,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    if (phead == home) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

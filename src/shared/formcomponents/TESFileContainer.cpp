@@ -219,11 +219,11 @@ TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<
 {
     self->data = 0;
     self->size = 0;
-    uint32_t newSize = arArray->size + (apEnd ? 1 : -1);
-    self->SetSize(newSize);
+    uint32_t uisize = arArray->size + (apEnd ? 1 : -1);
+    self->SetSize(uisize);
     uint32_t i = 0;
     for (; i < arArray->size; ++i) {
-        if (i >= newSize)
+        if (i >= uisize)
             break;
         self->data[i] = arArray->data[i];
     }
@@ -315,8 +315,8 @@ extern BufferArray ArrayA;
 
 // Frees every buffer in the global list and empties it.
 void TESFileContainer_KillAll() {
-    for (uint32_t i = 0; i < ArrayA.base.size; ++i) {
-        OwnedBuffer* buffer = static_cast<OwnedBuffer**>(ArrayA.allocator.data)[i];
+    for (uint32_t I = 0; I < ArrayA.base.size; ++I) {
+        OwnedBuffer* buffer = static_cast<OwnedBuffer**>(ArrayA.allocator.data)[I];
         if (buffer) {
             void* data = buffer->data;
             if (data) {

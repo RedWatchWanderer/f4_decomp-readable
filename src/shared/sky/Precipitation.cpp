@@ -1066,14 +1066,14 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
             apGeom->SetAppCulled(true);
         } else {
             apGeom->SetAppCulled(false);
-            float fParam1 = -1.0f;
-            float fParam2 = -1.0f;
+            float fwindMagnitude = -1.0f;
+            float fwindAngle = -1.0f;
             if ((Sky::GetInstance()->uiFlags & Sky::kFlagParticlesActive) > 0) {
-                fParam1 = fPrecipWindMult_uValue_str * Sky::GetInstance()->fParticleDensity;
-                fParam2 = Sky::GetInstance()->fParticleFade;
+                fwindMagnitude = fPrecipWindMult_uValue_str * Sky::GetInstance()->fParticleDensity;
+                fwindAngle = Sky::GetInstance()->fParticleFade;
             }
             BGSShaderParticleGeometryData::UpdateShaderGeometry(apGeom, Main_spWorldRoot->pCamera, afDelta, afCubeSize, afDensity,
-                                                                fParam1, fParam2);
+                                                                fwindMagnitude, fwindAngle);
         }
     }
 }
@@ -2014,7 +2014,7 @@ struct List {
 extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t abFreeMemory)
 {
     Node* head = self->head;
-    Node* saved = *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(head) + 0x400);
+    Node* pnext = *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(head) + 0x400);
 
     if (head == self->unk10) {
         self->unk08 = reinterpret_cast<Node*>(self);
@@ -2022,19 +2022,19 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t abF
         self->unk28 = nullptr;
         self->unk10 = nullptr;
     } else {
-        self->unk28 = saved;
+        self->unk28 = pnext;
     }
 
     if (abFreeMemory != 0) {
         BSCullingGroup_CullerArenaAlloc_Deallocate();
-        self->head = saved;
+        self->head = pnext;
         return;
     }
 
     Node* unk18 = self->unk18;
     *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(head) + 0x400) = unk18;
     Node* oldHead = self->head;
-    self->head = saved;
+    self->head = pnext;
     self->unk18 = oldHead;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob

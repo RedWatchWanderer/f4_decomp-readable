@@ -37,12 +37,12 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* other)
 // equal and the bound's geometry matches.
 bool IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(bound, apObject);
-    if (equal) {
-        equal = SamePoint(bound->center, apObject->center);
-        equal &= SamePoint(bound->halfExtent, apObject->halfExtent);
+    bool bres = BSMultiBoundShape_IsEqual(bound, apObject);
+    if (bres) {
+        bres = SamePoint(bound->center, apObject->center);
+        bres &= SamePoint(bound->halfExtent, apObject->halfExtent);
     }
-    return equal;
+    return bres;
 }
 }   // namespace ns_BSMultiBoundAABB_IsEqual
 
@@ -118,15 +118,15 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
   if (type == 1) {
     const BSMultiBoundShape *other = aTargetBound.shape;
     __m128 delta = _mm_sub_ps(center.packed(), other->center.packed());
-    float dx = fabsf(_mm_cvtss_f32(delta)) - extents.x;
-    float dy =
+    float fx = fabsf(_mm_cvtss_f32(delta)) - extents.x;
+    float fy =
         fabsf(_mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0x55))) - extents.y;
-    float dz =
+    float fz =
         fabsf(_mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0xaa))) - extents.z;
-    if (dx > other->extents.x || dy > other->extents.y || dz > other->extents.z)
+    if (fx > other->extents.x || fy > other->extents.y || fz > other->extents.z)
       return ::BSMultiBoundShape::BS_INTERSECT_NONE;
-    if (dx > -other->extents.x || dy > -other->extents.y ||
-        dz > -other->extents.z)
+    if (fx > -other->extents.x || fy > -other->extents.y ||
+        fz > -other->extents.z)
       return ::BSMultiBoundShape::BS_INTERSECT_PARTIAL;
     return ::BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
   }
@@ -355,12 +355,12 @@ bool BSMultiBoundAABB::MoveToWorld(const NiTransform& akWorld)
     _mm_store_ps(&kCenter.x, akWorld * Center);
     SetCenter(kCenter);
     HalfExtents *= akWorld.m_fScale;
-    float fSum0 = akWorld.m_Rotate.RowSum(0);
-    float fSum1 = akWorld.m_Rotate.RowSum(1);
-    float fSum2 = akWorld.m_Rotate.RowSum(2);
-    if ((fabs(fSum0 - real_bf800000) > 0.001f && fabs(fSum0 - real_3f800000) > 0.001f)
-        || (fabs(fSum1 - real_bf800000) > 0.001f && fabs(fSum1 - real_3f800000) > 0.001f)
-        || (fabs(fSum2 - real_bf800000) > 0.001f && fabs(fSum2 - real_3f800000) > 0.001f))
+    float fr0 = akWorld.m_Rotate.RowSum(0);
+    float fr1 = akWorld.m_Rotate.RowSum(1);
+    float fr2 = akWorld.m_Rotate.RowSum(2);
+    if ((fabs(fr0 - real_bf800000) > 0.001f && fabs(fr0 - real_3f800000) > 0.001f)
+        || (fabs(fr1 - real_bf800000) > 0.001f && fabs(fr1 - real_3f800000) > 0.001f)
+        || (fabs(fr2 - real_bf800000) > 0.001f && fabs(fr2 - real_3f800000) > 0.001f))
         return false;
     _mm_store_ps(&HalfExtents.x, akWorld.m_Rotate * HalfExtents);
     HalfExtents.x = fabs(HalfExtents.x);

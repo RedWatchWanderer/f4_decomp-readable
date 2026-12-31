@@ -91,14 +91,14 @@ public:
 // Reads the bones of the pose and the root rotation.  src: PC_PDB_2019 0x1401e31b0
 bool RagDollData::Load(TESFile* apFile)
 {
-    bool bResult = false;
+    bool bretval = false;
     if (apFile->GetTESChunk() == CHUNK_XRGD) {
-        uint32_t uiSize = apFile->m_actualChunkSize;
-        iBoneCount = static_cast<uint8_t>(uiSize / sizeof(RagDollBone));
-        if (uiSize % iBoneCount == 0) {
+        uint32_t isize = apFile->m_actualChunkSize;
+        iBoneCount = static_cast<uint8_t>(isize / sizeof(RagDollBone));
+        if (isize % iBoneCount == 0) {
             pBoneArray = new (MemoryManager_Instance_cbuffer) RagDollBone[iBoneCount];
-            apFile->GetChunkData(pBoneArray, uiSize);
-            bResult = true;
+            apFile->GetChunkData(pBoneArray, isize);
+            bretval = true;
         } else {
             iBoneCount = 0;
         }
@@ -107,5 +107,5 @@ bool RagDollData::Load(TESFile* apFile)
         apFile->GetChunkData(&Bip01Rot, sizeof(NiPoint3));
         return true;
     }
-    return bResult;
+    return bretval;
 }

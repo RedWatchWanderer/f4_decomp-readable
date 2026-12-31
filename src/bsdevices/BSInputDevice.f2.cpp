@@ -71,14 +71,14 @@ void BSInputDevice::CreateButtonEvent(int aiButtonID, float afDelta, float afPre
 {
     if (afPrevValue != 0.0f || afCurrValue != 0.0f) {
         float heldDownSecs = 0.0f;
-        InputButton* inputButton;
-        if (FindButton(aiButtonID, inputButton) && afPrevValue != 0.0f) {
+        InputButton* pbutton;
+        if (FindButton(aiButtonID, pbutton) && afPrevValue != 0.0f) {
             if (afCurrValue != 0.0f) {
-                heldDownSecs = afDelta + inputButton->heldDownSecs;
-                inputButton->heldDownSecs = heldDownSecs;
+                heldDownSecs = afDelta + pbutton->heldDownSecs;
+                pbutton->heldDownSecs = heldDownSecs;
             } else {
-                heldDownSecs = inputButton->heldDownSecs;
-                inputButton->heldDownSecs = 0.0f;
+                heldDownSecs = pbutton->heldDownSecs;
+                pbutton->heldDownSecs = 0.0f;
             }
         }
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, aiButtonID, afCurrValue, heldDownSecs);

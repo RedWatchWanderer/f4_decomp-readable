@@ -422,18 +422,18 @@ private:
 void TESObjectCELL::ChangeWorldSpace(TESWorldSpace* apWorld)
 {
     if (!(sCellFlags & 1)) {
-        TESWorldSpace* pOldWorld = pWorldSpace;
-        if (pOldWorld != apWorld) {
+        TESWorldSpace* poldWorld = pWorldSpace;
+        if (poldWorld != apWorld) {
             bool bRemoveFromSky = (iFormFlags >> 13) & 1;
             pWorldSpace = apWorld;
-            if (pOldWorld && apWorld) {
+            if (poldWorld && apWorld) {
                 Unknown_RefArray removeFromSkyArray(16);
                 CellRefLockEnter();
                 for (int32_t i = ReferencesA.size - 1; i >= 0; --i) {
                     TESObjectREFR* pRef = static_cast<TESObjectREFR**>(ReferencesAllocator.data)[i];
                     if (pRef) {
                         Unknown_RefPtr spRef(pRef);
-                        if (pRef->spExtraList->GetPersistentCell() == pOldWorld->GetPersistentCell()) {
+                        if (pRef->spExtraList->GetPersistentCell() == poldWorld->GetPersistentCell()) {
                             if (bRemoveFromSky && !pRef->AsActor() && !pRef->GetFullLODRef() && pRef->spExtraList->GetStartingWorldOrCell() != reinterpret_cast<TESForm*>(apWorld)) {
                                 Unknown_Functor functor;
                                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -447,14 +447,14 @@ void TESObjectCELL::ChangeWorldSpace(TESWorldSpace* apWorld)
                                     }
                                 }
                             } else {
-                                pOldWorld->RemovePersistentRef(pRef);
+                                poldWorld->RemovePersistentRef(pRef);
                                 UpdateUnlockedReferenceOwner(pWorldSpace, pRef);
                             }
                         }
                     }
                 }
                 for (uint32_t i = 0; i < removeFromSkyArray.size; ++i) {
-                    pOldWorld->RemoveFromSky(removeFromSkyArray[i]);
+                    poldWorld->RemoveFromSky(removeFromSkyArray[i]);
                 }
                 CellRefLockExit();
             }

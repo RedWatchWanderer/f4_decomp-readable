@@ -689,7 +689,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
     __int64 v1006;
     __int64 v1007;
     unsigned int v1008;
-    unsigned char v1009;
+    unsigned char isStimpak;
     __int64 v1010;
     unsigned char v1011;
     unsigned int v1012;
@@ -716,13 +716,13 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
             if (v1007 != (__int64)0) {
                 v1008 = (unsigned int)(*(int*)((char*)(v1007) + 20));
                 if ((int)*(int*)((char*)(v1006) + 20) == (int)(v1008)) {
-                    v1009 = (unsigned char)((unsigned char)1);
+                    isStimpak = (unsigned char)((unsigned char)1);
                     v1010 = (unsigned int)((unsigned int)0);
                     goto LocalL;
                 }
             }
             v1010 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-            v1009 = (unsigned char)((unsigned char)0);
+            isStimpak = (unsigned char)((unsigned char)0);
             LocalL:;
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1010 != (__int64)0) {
                 v1010 = (unsigned int)(*(int*)((char*)(v1010) + 20));
@@ -733,7 +733,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
             }
             v1011 = (unsigned char)((unsigned char)0);
             LCopy:;
-            if (v1009 == (unsigned char)0) {
+            if (isStimpak == (unsigned char)0) {
                 if (v1011 == (unsigned char)0) {
                     v1012 = (unsigned int)((unsigned int)0);
                     return (int)((int)(v1012));
@@ -742,7 +742,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
             v1015 = (__int64)((__int64)(self) + (__int64)(-184));
             PipboyDataGroup_LockDataGroup((__int64)(v1015));
             v1029 = (__int64)((__int64)(*(__int64*)pPlayer_2));
-            if (v1009 != (unsigned char)0) {
+            if (isStimpak != (unsigned char)0) {
                 v1030 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
                 inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
                 v1044 = (__int64)((__int64)PipboyStatsData_StimpakCountKeySC);
@@ -1166,13 +1166,13 @@ void PipboyStatsData::RemoveEffect(ActiveEffect *const &arspEffect) {
     PipboyValue *group = 0;
     groupMap.find(key, group);
     if (group) {
-      PipboyArray *children = group->PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyStatsData_ActiveEffectsArrayKeySC);
-      for (unsigned i = 0; i < children->GetSize(); ++i)
-        if (children->items[i] == peffectEntry) {
-          children->RemoveElement(i);
+      PipboyArray *effectEntries = group->PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyStatsData_ActiveEffectsArrayKeySC);
+      for (unsigned i = 0; i < effectEntries->GetSize(); ++i)
+        if (effectEntries->items[i] == peffectEntry) {
+          effectEntries->RemoveElement(i);
           break;
         }
-      if (!children->GetSize()) {
+      if (!effectEntries->GetSize()) {
         for (unsigned i = 0; i < pActiveEffectsArray->GetSize(); ++i)
           if (pActiveEffectsArray->items[i] == group) {
             pActiveEffectsArray->RemoveElement(i);
@@ -1716,13 +1716,13 @@ int nsPipboyStatsData_GetEffectIconID(Object* arspEffect)
         void* value2 = arspEffect->m0->pSpell;
         if (arspEffect->m0->pSpell != 0)
         {
-            void* value = arspEffect->m0->pSpell;
+            void* peffectSource = arspEffect->m0->pSpell;
             if (arspEffect->m0->pSpell->GetSpellType() == 0xa)
             {
                 auto t1 = arspEffect->m0->pDisplacementSpell;
                 return PipboyInventoryData_GetItemIconID(t1, 0);
             }
-            value2 = value;
+            value2 = peffectSource;
         }
         return PipboyInventoryData_GetItemIconID(value2, 0);
     }
@@ -3460,7 +3460,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_MagicItem_PipboyObject() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -3482,19 +3482,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_MagicItem_PipboyObject() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_MagicItem_PipboyObject
@@ -3552,7 +3552,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -3574,19 +3574,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_PipboyStatsData_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_PipboyStatsData_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ActiveEffect
@@ -3791,28 +3791,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_MagicItem_PipboyObject(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_MagicItem_PipboyObject(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -3853,28 +3853,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_PipboyStatsData_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_ActiveEffect(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_ActiveEffect(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

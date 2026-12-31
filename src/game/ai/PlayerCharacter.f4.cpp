@@ -158,10 +158,10 @@ void PlayerCharacter_Sleep(PlayerCharacter* __restrict apThis, int aiHours)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &spfurptr);
     if (spfurptr.ptr != 0)
     {
-        Object3* furn = (Object3*)spfurptr.ptr->data.pObjectReference;
-        if (furn != 0 && furn->m180 != 0 && furn->m180->m1a == 0x19)
+        Object3* pfurniture = (Object3*)spfurptr.ptr->data.pObjectReference;
+        if (pfurniture != 0 && pfurniture->m180 != 0 && pfurniture->m180->m1a == 0x19)
         {
-            Actor_ApplySpell(apThis, furn->m180, apThis, furn);
+            Actor_ApplySpell(apThis, pfurniture->m180, apThis, pfurniture);
         }
     }
     float daysPassed = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -926,18 +926,18 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR*
         ucPlayerFlags |= 2;
         pCurrentProcess->SetRunOncePackage(nullptr, this);
         pCurrentProcess->ClearActionHeadTrackTarget(this, false);
-        TESPackage* pFeedPackage = TESPackage::CreatePackage(PTYPE_VAMPIRE_FEED);
-        pFeedPackage->uiPackFlags |= 6;
+        TESPackage* ppack = TESPackage::CreatePackage(PTYPE_VAMPIRE_FEED);
+        ppack->uiPackFlags |= 6;
         PackageLocation loc;
         loc.SetLocType(PACK_LOC_NEAR_REFERENCE);
         loc.SetLocReference(this);
-        pFeedPackage->SetPackageLocation(&loc);
+        ppack->SetPackageLocation(&loc);
         PackageTarget newPTarget;
-        pFeedPackage->SetPackageTarget(&newPTarget);
-        pFeedPackage->eProcedureType = 0x1B;
-        pFeedPackage->GetPackageTarget()->SetTargType(PACK_TARG_SPECIFIC_REFERENCE);
-        pFeedPackage->GetPackageTarget()->SetTargReference(ahTarget);
-        pFeedPackage->GetPackageTarget()->SetTargValue(0);
+        ppack->SetPackageTarget(&newPTarget);
+        ppack->eProcedureType = 0x1B;
+        ppack->GetPackageTarget()->SetTargType(PACK_TARG_SPECIFIC_REFERENCE);
+        ppack->GetPackageTarget()->SetTargReference(ahTarget);
+        ppack->GetPackageTarget()->SetTargValue(0);
         pCurrentProcess->ComputeLastTimeProcessed();
         Unk_0E2(true);
         pCurrentProcess->SetFurniture(*this, RefHandleManager::GetHandle(apFurniture));
@@ -949,7 +949,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR*
         pCurrentProcess->SetFurnitureEntryAngle(fEntryAngle);
         uint32_t uiIndex = apTarget->pCurrentProcess->GetFurnitureIndex();
         AIProcess_SetFurnitureIndex(pCurrentProcess, uiIndex);
-        PutCreatedPackage(pFeedPackage, false, true, false);
+        PutCreatedPackage(ppack, false, true, false);
         TESPackage* pFindPackage = TESPackage::CreatePackage(PTYPE_FIND);
         pFindPackage->uiPackFlags |= 4;
         pFindPackage->CalculateProcedureType(nullptr);
@@ -1041,27 +1041,27 @@ inline NiPointer<Actor> GetActorPointer(const BSPointerHandle<Actor>& arHandle)
 // src: PC_PDB_2019 0x140e9a510
 void PlayerCharacter::CheckForClosestConversation(Actor* apSpeaker, Actor* apTarget, DialoguePackage* apDialogPack)
 {
-    float fNewDist = apSpeaker->GetDistanceSqFromReference(pPlayer, false, false, true);
+    float fdistancespeakerSq = apSpeaker->GetDistanceSqFromReference(pPlayer, false, false, true);
     float fTargetDist = apTarget->GetDistanceSqFromReference(pPlayer, false, false, true);
-    if (!(fTargetDist >= fNewDist))
-        fNewDist = fTargetDist;
+    if (!(fTargetDist >= fdistancespeakerSq))
+        fdistancespeakerSq = fTargetDist;
 
-    float fCloseDist = 3.402823466e+38f;
+    float fdistcloseconversationSq = 3.402823466e+38f;
     if (pPlayer->pClosestConversation) {
         NiPointer<Actor> spcloseactor = GetActorPointer(pPlayer->pClosestConversation->GetActorStartedConversation());
         NiPointer<Actor> sptargetactor = GetActorPointer(pPlayer->pClosestConversation->GetTargetOfConversation());
         if (spcloseactor)
-            fCloseDist = spcloseactor->GetDistanceSqFromReference(pPlayer, false, false, true);
+            fdistcloseconversationSq = spcloseactor->GetDistanceSqFromReference(pPlayer, false, false, true);
         if (sptargetactor) {
             float fDist = sptargetactor->GetDistanceSqFromReference(pPlayer, false, false, true);
-            if (!(fDist >= fCloseDist))
-                fCloseDist = fDist;
+            if (!(fDist >= fdistcloseconversationSq))
+                fdistcloseconversationSq = fDist;
         }
     }
 
     if (apTarget == pPlayer || apSpeaker == pPlayer) {
         pPlayer->pClosestConversation = 0;
-    } else if ((!pPlayer->pClosestConversation && !(fNewDist > 1440000.0f)) || (pPlayer->pClosestConversation && fCloseDist >= fNewDist)) {
+    } else if ((!pPlayer->pClosestConversation && !(fdistancespeakerSq > 1440000.0f)) || (pPlayer->pClosestConversation && fdistcloseconversationSq >= fdistancespeakerSq)) {
         pPlayer->pClosestConversation = apDialogPack;
     }
 }
@@ -1447,10 +1447,10 @@ void PlayerCharacter::ResetHavokPhysics()
 {
     const uint32_t playerCollisionGroup = 8;
     Actor::ResetHavokPhysics();
-    bhkCharacterController* controller = GetCharController();
-    if (controller) {
-        const bhkWorldLock lock(controller->GetWorld());
-        controller->SetCollisionGroup(playerCollisionGroup);
+    bhkCharacterController* pcon = GetCharController();
+    if (pcon) {
+        const bhkWorldLock lock(pcon->GetWorld());
+        pcon->SetCollisionGroup(playerCollisionGroup);
     }
 
     if (currentProcess) {
@@ -2883,11 +2883,11 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     if (Actor_GetMount(this, &spmount)) {
       Actor_Dismount(this, INTERACTION_EXIT_QUICK);
       NiPointer<TESObjectREFR> spmountmarker;
-      auto loc = TESObjectREFR_GetCurrentLocation(this);
-      while (loc && loc->horseMarker.value == BSUntypedPointerHandle_21_5_hNull)
-        loc = loc->parentLocation;
-      if (loc) {
-        const RefrHandle handle = loc->horseMarker;
+      auto ploc = TESObjectREFR_GetCurrentLocation(this);
+      while (ploc && ploc->horseMarker.value == BSUntypedPointerHandle_21_5_hNull)
+        ploc = ploc->parentLocation;
+      if (ploc) {
+        const RefrHandle handle = ploc->horseMarker;
         BSPointerHandleManagerInterface<
             TESObjectREFR, HandleManager>::GetSmartPointer(handle,
                                                            spmountmarker);
@@ -3763,7 +3763,7 @@ extern const float real_3f800000;
 bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >& aspActivateRef)
 {
     bool bClearActivating = false;
-    bool bActivated = false;
+    bool bactivationSuccess = false;
     if (!(uiRefFlags & 0xc0000) && aspActivateRef.get() && !aspActivateRef->IsActivationBlocked()
         && (aspActivateRef->IsFurniture() || (aspActivateRef->AsActor() && aspActivateRef->AsActor()->IsChild())))
     {
@@ -3802,21 +3802,21 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
         if (aspActivateRef.get() && aspActivateRef->pExtraList->GetOpenCloseActivateRef().IsNull() && !aspActivateRef->GetExtraList()->GetExtraFlag(EXTRA_FLAG_BLOCKED))
         {
             TESObjectREFR* pRef = aspActivateRef.get();
-            bActivated = pRef->ActivateRef(this, 0, (short)GetExtraDataStackCount(pRef->pExtraList), false, false, false);
-            if (bActivated && (!GetActorDoingPlayerCommand() || CloseEnoughForPlayerToActivate(aspActivateRef.get())))
+            bactivationSuccess = pRef->ActivateRef(this, 0, (short)GetExtraDataStackCount(pRef->pExtraList), false, false, false);
+            if (bactivationSuccess && (!GetActorDoingPlayerCommand() || CloseEnoughForPlayerToActivate(aspActivateRef.get())))
             {
-                DoorTeleportData* pTeleport = aspActivateRef->GetTeleport();
-                if (pTeleport && pTeleport->hDoor && !pTeleport->pLinkedDoor)
+                DoorTeleportData* pteleport = aspActivateRef->GetTeleport();
+                if (pteleport && pteleport->hDoor && !pteleport->pLinkedDoor)
                 {
                     fBusyTimer = fTeleportDoorActivatePlayerBusyTimer.uValue.f + AITimer_fTimer;
                     DisableInputForPlayer("BusyActivatingTeleportDoor", 0x924);
                 }
             }
-            BGSScene* pScene = aspActivateRef->GetCurrentScene();
-            if (pScene && pScene->QAllowDialogueCamera())
+            BGSScene* pscene = aspActivateRef->GetCurrentScene();
+            if (pscene && pscene->QAllowDialogueCamera())
                 pLastActivatedRef = aspActivateRef.get();
         }
-        if (aspActivateRef.get() && bActivated)
+        if (aspActivateRef.get() && bactivationSuccess)
         {
             if (aspActivateRef->pObjectReference->formType != 0x20 || !aspActivateRef->GetTeleport())
                 SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_QUIET : SOUND_LEVEL_NORMAL, real_3f800000));
@@ -3826,7 +3826,7 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
     }
     if (bClearActivating)
         aspActivateRef->pExtraList->SetExtraFlag(EXTRA_FLAG_ACTIVATING, false);
-    return bActivated;
+    return bactivationSuccess;
 }
 }   // namespace ns_PlayerCharacter_ActivateReference
 
@@ -6481,11 +6481,11 @@ void PlayerCharacter::GoToInteriorPrison() {
   ucFlagsDFC |= 8;
   TESFaction *pfaction = pCurrentPrisonFaction;
   if (pfaction) {
-    TESObjectREFR *pjailMarker = pfaction->pInteriorJailMarker;
-    if (pjailMarker) {
-      DoorTeleportData *pteleport = TESObjectREFR_GetTeleport(pjailMarker);
-      BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleport->linkedDoor);
-      BSTSingletonSDMBase_pinstanceS_ProcessLists->MoveActorsToJailMarker(pjailMarker, 0, true);
+    TESObjectREFR *pprisonmarker = pfaction->pInteriorJailMarker;
+    if (pprisonmarker) {
+      DoorTeleportData *pteleportData = TESObjectREFR_GetTeleport(pprisonmarker);
+      BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleportData->linkedDoor);
+      BSTSingletonSDMBase_pinstanceS_ProcessLists->MoveActorsToJailMarker(pprisonmarker, 0, true);
       if (IsOnMount())
         Dismount(INTERACTION_EXIT_2);
       NiPointer<Actor> spmount;
@@ -6493,12 +6493,12 @@ void PlayerCharacter::GoToInteriorPrison() {
       if (spmount)
         PlaceMountAtClosestMountMarker(spmount);
       kQueuedTargetLoc.Reset();
-      kQueuedTargetLoc.location = pteleport->GetTeleportPosition();
-      kQueuedTargetLoc.angle.z = pteleport->GetTeleportRotation().z;
-      kQueuedTargetLoc.angle.x = pteleport->GetTeleportRotation().x;
+      kQueuedTargetLoc.location = pteleportData->GetTeleportPosition();
+      kQueuedTargetLoc.angle.z = pteleportData->GetTeleportRotation().z;
+      kQueuedTargetLoc.angle.x = pteleportData->GetTeleportRotation().x;
       kQueuedTargetLoc.resetWeather = true;
-      kQueuedTargetLoc.world = pteleport->GetTeleportWorldSpace();
-      TESObjectCELL *pcell = pteleport->GetTeleportCell();
+      kQueuedTargetLoc.world = pteleportData->GetTeleportWorldSpace();
+      TESObjectCELL *pcell = pteleportData->GetTeleportCell();
       if (pcell && pcell->IsInterior()) {
         if (TESObjectCELL_GetDetachTime(pcell) || pcell->cCellState == 8) {
           pcell->SetDetachTime(0xffffffff, false);
@@ -6999,8 +6999,8 @@ void PlayerCharacter::SayCommand()
     {
         NiPointer<TESObjectREFR> spactor = pActor;
         NiPointer<TESObjectREFR> target = pCommandTarget;
-        COMMAND_TYPE eCommandType = PlayerCurrentCommandType.QValue();  // Q14: the current command type, read once for both event calls, kept for the bytes (the PDB lists no such local; reading it at each call makes the target DIFFER)
-        TESObjectREFR_Events::SendCommandModeGiveCommand(spactor, target, eCommandType);
+        COMMAND_TYPE ecommandType = PlayerCurrentCommandType.QValue();  // Q14: the current command type, read once for both event calls, kept for the bytes (the PDB lists no such local; reading it at each call makes the target DIFFER)
+        TESObjectREFR_Events::SendCommandModeGiveCommand(spactor, target, ecommandType);
         if (target.getPtr())
         {
             if (target->CheckInGameFormFlags(0x10))
@@ -7010,7 +7010,7 @@ void PlayerCharacter::SayCommand()
             }
             else if (target->CalculateWouldDoFavor(pActor) == COMMAND_REFUSAL_NONE)
             {
-                pActor->InitiateFavorPackage(target.getPtr(), eCommandType);
+                pActor->InitiateFavorPackage(target.getPtr(), ecommandType);
             }
         }
         if (target.getPtr() == pActor)
@@ -8540,9 +8540,9 @@ void PlayerCharacter::SetLastDialogueInput(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeI
           AIProcess_SkipRestofGreeting(pActor->pCurrentProcess);
           pActor->StopCurrentDialogue();
         } else {
-          ExtraSayToTopicInfo *pSayTo = ExtraDataList_GetSayToExtra(spspeaker.ptr->spExtraList);
-          if (pSayTo)
-            pSayTo->bVoicePaused = true;
+          ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spspeaker.ptr->spExtraList);
+          if (psayextra)
+            psayextra->bVoicePaused = true;
         }
       }
       if (pPlayer_2->IsInDialogueWithPlayer() && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera) &&
@@ -9399,13 +9399,13 @@ inline void Send(PlayerCharacter* attacker, TESForm* weapon, bool sneak) {
 
 // src: PC_PDB_2019 0x140ebc170
 BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*) {
-    TESObjectREFR* target = arEvent.GetTarget();
-    if (target && this == arEvent.GetCause() && this != target &&
-        (target->cFormType == 65 ? target : 0) && !target->MethodsTable()->IsDead(target, false) && arEvent.bUsesHitData) {
+    TESObjectREFR* ptargetref = arEvent.GetTarget();
+    if (ptargetref && this == arEvent.GetCause() && this != ptargetref &&
+        (ptargetref->cFormType == 65 ? ptargetref : 0) && !ptargetref->MethodsTable()->IsDead(ptargetref, false) && arEvent.bUsesHitData) {
         if (arEvent.hitData.HasFlag(HitData::CriticalHit)) {
             char pstring[500] = "";
             const char* message = sCriticalStrike.uValue.str;
-            FormatTextBuffer(pstring, sizeof(pstring), "%s %s", message, target->GetDisplayFullName());
+            FormatTextBuffer(pstring, sizeof(pstring), "%s %s", message, ptargetref->GetDisplayFullName());
             SendHUDMessage::ShowHUDMessage(pstring, "UISneakAttack", true, true);
             CriticalHitEvent::Send(this, arEvent.hitData.Weapon.pObject, false);
         }
@@ -9546,20 +9546,20 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const UserEventEnabledEvent& 
             BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSheathe, ActionInput::kNormal);
     }
 
-    AIProcess* process = currentProcess;
-    if (process) {
+    AIProcess* pprocess = currentProcess;
+    if (pprocess) {
         const bool wasMoving = (arEvent.previouslyEnabled & UserEventEnabledEvent::kMovement) != 0;
         const bool canMove = (arEvent.enabled & UserEventEnabledEvent::kMovement) != 0;
-        if (arEvent.reason == 3 || process->GetIgnoringCombat()) {
+        if (arEvent.reason == 3 || pprocess->GetIgnoringCombat()) {
             BGSScene* scene = GetCurrentScene();
             if (!canMove && wasMoving) {
                 if (scene)
                     scene->EvaluateOutsideActorAction(this, kMovementAction, true);
-                process->SetIgnoringCombat(true);
+                pprocess->SetIgnoringCombat(true);
             } else if (canMove && !wasMoving) {
                 if (scene)
                     scene->EvaluateOutsideActorAction(this, kMovementAction, false);
-                process->SetIgnoringCombat(false);
+                pprocess->SetIgnoringCombat(false);
             }
         }
     }
@@ -10688,30 +10688,30 @@ void PlayerCharacter::UpdatePlayerActions()
             bSayingHello=false;
             pCurrentProcess->ClearDefaultHeadTrackTarget(pPlayer_2);
             Actor* actorTarget=target->cFormType==65 ? static_cast<Actor*>(target) : 0;
-            TESTopicInfo* greetingInfo=0;
+            TESTopicInfo* pgreetInfo=0;
             if(actorTarget)
             {
                 if(actorTarget->CanTalk() && actorTarget->pCurrentProcess)
                 {
-                    AIProcess* process=actorTarget->pCurrentProcess;
-                    process->SetTalkingtoPC(true);
-                    if(!(process->GetAwarePlayerTimer()>0.0f)) greetingInfo=actorTarget->GetTopicInfoForPlayerGreeting();
+                    AIProcess* pproc=actorTarget->pCurrentProcess;
+                    pproc->SetTalkingtoPC(true);
+                    if(!(pproc->GetAwarePlayerTimer()>0.0f)) pgreetInfo=actorTarget->GetTopicInfoForPlayerGreeting();
                     DialogueItem greetDialogue;
-                    bool initialized=false;
-                    if(greetingInfo)
-                        initialized=greetingInfo->pParentTopic->InitDialogueItem(greetDialogue,target,pPlayer_2,greetingInfo,0,0);
-                    process->SetTalkingtoPC(false);
-                    if(greetingInfo && GetCurrentScene())
+                    bool bhasGreetDialogue=false;
+                    if(pgreetInfo)
+                        bhasGreetDialogue=pgreetInfo->pParentTopic->InitDialogueItem(greetDialogue,target,pPlayer_2,pgreetInfo,0,0);
+                    pproc->SetTalkingtoPC(false);
+                    if(pgreetInfo && GetCurrentScene())
                     {
                         BGSScene* currentScene=GetCurrentScene();
                         const bool dialogueFlag=currentScene->pTemplateScene ? BGSScene_QPlayerDialogueScene(currentScene->pTemplateScene) : ((currentScene->uiFlags>>5)&1)!=0;
-                        if(dialogueFlag && greetingInfo->GetScene())
+                        if(dialogueFlag && pgreetInfo->GetScene())
                         {
                             currentScene=GetCurrentScene();
-                            if(greetingInfo->GetScene()!=currentScene) GetCurrentScene()->SetPlayerWalkAway(true);
+                            if(pgreetInfo->GetScene()!=currentScene) GetCurrentScene()->SetPlayerWalkAway(true);
                         }
                     }
-                    if(initialized && greetDialogue.FirstResponse() && !greetDialogue.NextResponse() && !actorTarget->ReadMoreFlag(3))
+                    if(bhasGreetDialogue && greetDialogue.FirstResponse() && !greetDialogue.NextResponse() && !actorTarget->ReadMoreFlag(3))
                     {
                         actorTarget->ForceDetect(pPlayer_2,false,-1.0f);
                         actorTarget->StartGreetingPlayer(greetDialogue.pInfo,true);
@@ -10720,7 +10720,7 @@ void PlayerCharacter::UpdatePlayerActions()
                     {
                         InterruptAttack();
                         actorTarget->InterruptAttack();
-                        NiPointer<TESObjectREFR> sptarget=process->GetTarget().get();
+                        NiPointer<TESObjectREFR> sptarget=pproc->GetTarget().get();
                         actorTarget->InterruptCast(false);
                         BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(false,false,false);
                         bool dialogueFlag=false;

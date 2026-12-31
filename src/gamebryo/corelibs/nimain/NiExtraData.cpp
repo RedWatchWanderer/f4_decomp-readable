@@ -605,10 +605,10 @@ public:
 bool LockedCollection141b96aa0::Remove(LockedItem* arKey)
 {
     BSAutoWriteLock guard(&lock);
-    int index = NiExtraDataContainer_FindIndex(arKey);
-    bool found = index >= 0;
+    int iindex = NiExtraDataContainer_FindIndex(arKey);
+    bool found = iindex >= 0;
     if (found)
-        BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(index, 1);
+        BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(iindex, 1);
     return found;
 }
 }   // namespace ns_NiExtraDataContainer_RemoveExtra

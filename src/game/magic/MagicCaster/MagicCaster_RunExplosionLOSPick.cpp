@@ -64,10 +64,10 @@ bool MagicCaster::RunExplosionLOSPick(NiPoint3 const& arLocation, Actor* apTarge
     if (!apTarget)
         return false;
 
-    bhkWorld* pHavokWorld = 0;
+    bhkWorld* pw = 0;
     if (apTarget->pParentCell)
-        pHavokWorld = apTarget->pParentCell->GetHavokWorld();
-    if (!pHavokWorld)
+        pw = apTarget->pParentCell->GetHavokWorld();
+    if (!pw)
         return false;
 
     NiPoint3 targetLocation = apTarget->data.Location;
@@ -83,7 +83,7 @@ bool MagicCaster::RunExplosionLOSPick(NiPoint3 const& arLocation, Actor* apTarge
     }
 
     bhkPickData pd(filter, arLocation, targetLocation);
-    bool bResult = !pHavokWorld->PickObject(pd);
+    bool bResult = !pw->PickObject(pd);
     if (pd.spCastWorld)
         pd.spCastWorld->removeReference();
     return bResult;

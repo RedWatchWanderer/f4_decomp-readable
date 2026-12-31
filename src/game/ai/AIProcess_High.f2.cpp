@@ -59,14 +59,14 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
     Node* node = object->node;
     if (node != NULL)
     {
-        float first = node->unknown378;
-        float second = node->unknown380;
-        if (first <= value)
-            first = value;
-        object->node->unknown378 = first;
-        if (second <= value)
-            second = value;
-        object->node->unknown380 = second;
+        float fpackEvalTimer = node->unknown378;
+        float fprocEvalTimer = node->unknown380;
+        if (fpackEvalTimer <= value)
+            fpackEvalTimer = value;
+        object->node->unknown378 = fpackEvalTimer;
+        if (fprocEvalTimer <= value)
+            fprocEvalTimer = value;
+        object->node->unknown380 = fprocEvalTimer;
     }
 }
 
@@ -372,10 +372,10 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
         } else if (fadeState == kTeleportFadeOut) {
             if (apActor == pPlayer_2) {
                 middleHigh->fadeAlpha = 1.0f;
-                TESObjectREFR* reference = middleHigh->fadeActivateRef;
+                TESObjectREFR* ptempref = middleHigh->fadeActivateRef;
                 middleHigh->fadeActivateRef = nullptr;
-                if (reference) {
-                    reference->ActivateRef(apActor, nullptr, 1, false, false, false);
+                if (ptempref) {
+                    ptempref->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
                 middleHigh->fadeState = kNoFade;
                 return true;
@@ -383,12 +383,12 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
             middleHigh->fadeAlpha -= alphaStep;
             if (middleHigh->fadeAlpha < 0.0f) {
                 middleHigh->fadeAlpha = 0.0f;
-                TESObjectREFR* reference = middleHigh->fadeActivateRef;
+                TESObjectREFR* ptempref = middleHigh->fadeActivateRef;
                 middleHigh->fadeActivateRef = nullptr;
-                if (reference) {
+                if (ptempref) {
                     middleHigh->activationTimestamp = BSUntypedPointerHandle_21_5_hNull;
                     apActor->ClearMovementBlockedPackage();
-                    reference->ActivateRef(apActor, nullptr, 1, false, false, false);
+                    ptempref->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
                 if (apActor != pPlayer_2 && apActor->GetDesiredProcessLevel() != kHighProcess) {
                     if (middleHigh) {
@@ -677,7 +677,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
   if (tracker->history && dt > 0.0f) {
     success = true;
     float invTime = 1.0f / dt;
-    float speed = sqrtf(sample.current.x * sample.current.x +
+    float fspeed = sqrtf(sample.current.x * sample.current.x +
                         sample.current.y * sample.current.y) *
                   invTime;
     if (sample.current.x != 0.0f || sample.current.y != 0.0f) {
@@ -696,19 +696,19 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
       MotionStep difference = sample.current - sample.previous;
       difference.x *= invTime;
       difference.y *= invTime;
-      float headingChange = 0.0f;
+      float fdiffAngle = 0.0f;
       if (sample.current.planarSquared() > 0.1f * 0.1f &&
           sample.previous.planarSquared() > 0.1f * 0.1f) {
         float current = NiPoint3_GetUnclampedZAngleFromVector(sample.current);
-        headingChange = current - NiPoint3_GetUnclampedZAngleFromVector(sample.previous);
+        fdiffAngle = current - NiPoint3_GetUnclampedZAngleFromVector(sample.previous);
         {
           const float pi = real_40490fdb;
           const float lower = -3.14159265358979323846f;
           const float period = -2.0f * lower;
-          if (headingChange > pi)
-            headingChange = fmodf(headingChange - lower, period) - pi;
-          else if (headingChange < lower)
-            headingChange = fmodf(headingChange - lower, period) + pi;
+          if (fdiffAngle > pi)
+            fdiffAngle = fmodf(fdiffAngle - lower, period) - pi;
+          else if (fdiffAngle < lower)
+            fdiffAngle = fmodf(fdiffAngle - lower, period) + pi;
         }
       }
       difference.y *= difference.y;
@@ -719,28 +719,28 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
       const float minimumSpeedDeltaSquared =
           minimumSpeedDelta * minimumSpeedDelta;
       if (speedDeltaSquared > minimumSpeedDeltaSquared ||
-          fabsf(headingChange) > DEG_TO_RAD_AIProcess_High * fMotionFeedbackMinAngleDelta_uValue_str)
+          fabsf(fdiffAngle) > DEG_TO_RAD_AIProcess_High * fMotionFeedbackMinAngleDelta_uValue_str)
         tracker->history->stableTime = 0.0f;
       if (tracker->history->stableTime < fMotionFeedbackMinTime_uValue_str) {
-        if (speed < fMotionFeedbackMinSpeed_uValue_str) {
-          speed = 0.0f;
+        if (fspeed < fMotionFeedbackMinSpeed_uValue_str) {
+          fspeed = 0.0f;
           turn = 0.0f;
         } else {
-          float limit = dt * TWOPI_AIProcess_High;
-          float lower = -limit;
-          if (turn > limit)
-            turn = limit;
+          float fmaxRotThisFrame = dt * TWOPI_AIProcess_High;
+          float lower = -fmaxRotThisFrame;
+          if (turn > fmaxRotThisFrame)
+            turn = fmaxRotThisFrame;
           else if (turn < lower)
             turn = lower;
         }
-        out.speed = speed;
+        out.speed = fspeed;
         out.heading = turn + sample.heading;
       } else {
         out.speed = sample.previous.length() * invTime;
         if (out.speed > fMotionFeedbackMinSpeed_uValue_str) {
-          float heading = NiPoint3_GetZAngleFromVector(sample.previous);
-          if (heading != FLT_MAX)
-            out.heading = heading - sample.headingOffset;
+          float fzAngle = NiPoint3_GetZAngleFromVector(sample.previous);
+          if (fzAngle != FLT_MAX)
+            out.heading = fzAngle - sample.headingOffset;
         } else {
           out.heading = sample.heading;
         }
@@ -894,21 +894,21 @@ extern bool Actor_IsPathingComplete(const Actor *);
 void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
     if (!package || !package->pPackTarg) return;
-    PackageTarget *target = package->pPackTarg;
-    int type = PackageTarget_GetTargType(target);
+    PackageTarget *ptarg = package->pPackTarg;
+    int type = PackageTarget_GetTargType(ptarg);
     bool single = type == 0 || type == 3;
     bool byObject = type == 1;
     EscortActorPackageData *data = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
-    TESBoundObject *object = PackageTarget_GetTargObject(target);
+    TESBoundObject *ptype = PackageTarget_GetTargObject(ptarg);
     ActorHandle player = MakeHandle(pPlayer_2);
     BSSimpleList<ActorHandle> *node = &data->EscortedActors;
     while (node && node->m_item.iBits != player.iBits) node = node->m_pkNext;
     bool escortPlayer = node != 0;
     NiPointer<TESObjectREFR> sptarget;
     RefManager::GetSmartPointer(hTarget,sptarget);
-    int needed = single ? 1 : target->GetTargValue();
+    int needed = single ? 1 : ptarg->GetTargValue();
     int count = needed;
-    if (byObject) count -= data->GetNumEscortedActorsOfType(apActor,object);
+    if (byObject) count -= data->GetNumEscortedActorsOfType(apActor,ptype);
     for (int i=0; i<count; ++i) {
         SetTarget(apActor,MakeHandle(package->GetEscortTargetForPackage(apActor,true)));
         RefManager::GetSmartPointer(hTarget,sptarget);
@@ -932,7 +932,7 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     }
     if (escortPlayer) SetTarget(apActor,hPlayer_2);
     RefManager::GetSmartPointer(hTarget,sptarget);
-    if (needed > 0) needed -= data->GetNumEscortedActorsOfType(apActor,object);
+    if (needed > 0) needed -= data->GetNumEscortedActorsOfType(apActor,ptype);
     float start = (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) ? pMiddleHigh->RunOncePackage : CurrentPackage).fPackageStartTime;
     if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar)-start) >= 0.15f || (sptarget && needed<=0))
         AddToProcedureIndexRunning(apActor,1);
@@ -999,13 +999,13 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
     void* a = BSTSingletonImplicit_ActorValue_QInstance();
     void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0xe8);
     void* b = BSTSingletonImplicit_ActorValue_QInstance();
-    void* rbp = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0xf0);
+    void* maxInfo = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0xf0);
 
     void** vtbl = *reinterpret_cast<void***>(self->unk58);
     float xmm7 = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self->unk58, rdi);
 
     void** vtbl2 = *reinterpret_cast<void***>(self->unk58);
-    float xmm6 = reinterpret_cast<float(*)(void*, void*)>(vtbl2[1])(self->unk58, rbp);
+    float fmax = reinterpret_cast<float(*)(void*, void*)>(vtbl2[1])(self->unk58, maxInfo);
 
     __m128 zero = _mm_setzero_ps();
 
@@ -1016,14 +1016,14 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
         }
     }
 
-    if (xmm6 == reinterpret_cast<Race*>(rbp)->unk_184) {
+    if (fmax == reinterpret_cast<Race*>(maxInfo)->unk_184) {
         float v = TESRace_GetChatterMaxValue(self->unk_418);
         if (v != _mm_cvtss_f32(zero)) {
-            xmm6 = v;
+            fmax = v;
         }
     }
 
-    BSRandom_Float(xmm7, xmm6);
+    BSRandom_Float(xmm7, fmax);
 }
 
 // @f4 0x140e64460  game/ai/AIProcess_High.cpp:9215
@@ -1538,7 +1538,7 @@ namespace
 // src: PC_PDB_2019 0x140e646c0
 bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
 {
-    bool bShouldAvoid = false;
+    bool bresult = false;
     if (!apOwner->IsInCombat() && !apTarget->IsDead(false)) {
         unsigned int uiLifeState = (apTarget->uiFlags01 >> 17) & 0xF;
         if (uiLifeState != 3 && uiLifeState != 6) {  // guess: 3 = unconscious, 6 = restrained
@@ -1546,17 +1546,17 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
             if (apOwner->GetActorValue(*pAggressionInfo) <= 0.0f
                 && apTarget->GetShouldAttackActor(apOwner, -1)) {
                 float fOwnerStrength = apOwner->CalculateCombatStrength(apTarget);
-                float fTargetStrength = apTarget->CalculateCombatStrength(apOwner);
-                if (fTargetStrength == 0.0f)
-                    fTargetStrength = 1.0f;
+                float ftargetCombatStrength = apTarget->CalculateCombatStrength(apOwner);
+                if (ftargetCombatStrength == 0.0f)
+                    ftargetCombatStrength = 1.0f;
                 const ActorValueInfo* pConfidenceInfo = ActorValue::QInstance().pConfidence;
                 float fConfidence = apOwner->GetActorValue(*pConfidenceInfo);
-                if (fOwnerStrength / fTargetStrength < TESAIForm::GetConfidenceLevel((unsigned char)fConfidence))
-                    bShouldAvoid = true;
+                if (fOwnerStrength / ftargetCombatStrength < TESAIForm::GetConfidenceLevel((unsigned char)fConfidence))
+                    bresult = true;
             }
         }
     }
-    return bShouldAvoid;
+    return bresult;
 }
 
 }
@@ -1749,16 +1749,16 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
         const BGSKeyword* pKeyword = TESObjectREFR_CheckKeywordAttraction(&arRef, *apOwner);
         if (pKeyword)
         {
-            BGSAttractionRule* pRule = BGSKeyword::GetAttractionRuleForKeyword(pKeyword);
-            if (!pRule || !pRule->Data.bCombatTarget)
+            BGSAttractionRule* prule = BGSKeyword::GetAttractionRuleForKeyword(pKeyword);
+            if (!prule || !prule->Data.bCombatTarget)
             {
                 AITimeStamp delay;
                 if (!AttractionKeywordDelayMap.GetAt(pKeyword, delay) || (delay.fTimeStamp - AITimer_fTimer) <= 0.0f)
                 {
-                    const float fRadius = pRule ? pRule->Data.fRadius : fDistanceforAttractionObject.uValue.f;
+                    const float fRadius = prule ? prule->Data.fRadius : fDistanceforAttractionObject.uValue.f;
                     if (TESObjectREFR_GetDistanceSqFromReference(&arRef, apOwner, false, false, true) <= fRadius * fRadius)
                     {
-                        if (!pRule || !pRule->Data.bRequiresLOS ||
+                        if (!prule || !prule->Data.bRequiresLOS ||
                             BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager->CalculateAttractionObjectLOS(apOwner, &arRef, -1.0f))
                         {
                             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;

@@ -313,12 +313,12 @@ uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(c
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSVirtualPathingNode));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSVirtualPathingNode));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSVirtualPathingNode*>(GetData()) + index) BSVirtualPathingNode(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSVirtualPathingNode*>(GetData()) + iindex) BSVirtualPathingNode(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Add
 

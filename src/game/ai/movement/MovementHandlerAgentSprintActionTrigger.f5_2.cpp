@@ -325,18 +325,18 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                     float fDistance = 0.0f;
                                     if (pQuery->GetPointOnPath(location, fDistance, pointOnPath, tangentOnPath)) {
                                         const float fDistSq = SqrLength(pointOnPath - location);
-                                        float fMaxDist = pMovementController->GetWidth() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
-                                        fMaxDist *= fMaxDist;
+                                        float fdistToPathThresholdSqr = pMovementController->GetWidth() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
+                                        fdistToPathThresholdSqr *= fdistToPathThresholdSqr;
                                         if (tangentOnPath.x == 0.0f && tangentOnPath.y == 0.0f) {
                                             bStart = true;
                                         } else {
-                                            float fAngle = tangentOnPath.GetZAngleFromVector() - euler.z;
-                                            if (fAngle > real_40490fdb)
-                                                fAngle = fmodf(fAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-                                            else if (fAngle < real_c0490fdb)
-                                                fAngle = fmodf(fAngle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
-                                            if (spactor->IsRunning() && fDistSq < fMaxDist &&
-                                                fabsf(fAngle) < fSprintAngleToPathThresholdSC.uValue.f * 0.017453292f)
+                                            float feulerDelta = tangentOnPath.GetZAngleFromVector() - euler.z;
+                                            if (feulerDelta > real_40490fdb)
+                                                feulerDelta = fmodf(feulerDelta - real_c0490fdb, real_40c90fdb) - real_40490fdb;
+                                            else if (feulerDelta < real_c0490fdb)
+                                                feulerDelta = fmodf(feulerDelta - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+                                            if (spactor->IsRunning() && fDistSq < fdistToPathThresholdSqr &&
+                                                fabsf(feulerDelta) < fSprintAngleToPathThresholdSC.uValue.f * 0.017453292f)
                                                 bStart = true;
                                         }
                                     } else {

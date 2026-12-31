@@ -334,10 +334,10 @@ namespace VATSUtils {
 void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSource aeCastingSource, NiPointer<Projectile>& aspProjectile)
 {
     aspProjectile = 0;
-    bool bDualCasting = pPlayer->GetIsDualCasting();
-    EffectSetting* pEffect = arSpell.GetAVEffect();
-    if (pEffect) {
-        BGSProjectile* pProjectile = pEffect->GetProjectile(bDualCasting);
+    bool bisDualCasting = pPlayer->GetIsDualCasting();
+    EffectSetting* peffect = arSpell.GetAVEffect();
+    if (peffect) {
+        BGSProjectile* pProjectile = peffect->GetProjectile(bisDualCasting);
         if (pProjectile) {
             BGSProjectile::BGSProjectileFlags eType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->uiFlags & 0x7f0000);
             if (eType == BGSProjectile::kMissile || eType == BGSProjectile::kBeam) {
@@ -349,7 +349,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
 
                 NiNode* pMagicNode = 0;   // the caster's magic node, used again for the origin and the rotation below (the PDB lists no such local)
                 MagicCaster* pCaster;   // the player's magic caster for the chosen hand, used for the casting source and the node (the PDB lists no such local)
-                if (bDualCasting)
+                if (bisDualCasting)
                     pCaster = pPlayer->GetMagicCaster(MagicSystem::kLeftHand);
                 else
                     pCaster = pPlayer->GetMagicCaster(aeCastingSource);
@@ -379,7 +379,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
 
                 CreatePredictionProjectile(eType, data, aspProjectile);
                 if (aspProjectile.m_pObject) {
-                    if (bDualCasting)
+                    if (bisDualCasting)
                         aspProjectile.m_pObject->uiFlags |= 0x10000000;
                     else
                         aspProjectile.m_pObject->uiFlags &= ~0x10000000ui64;

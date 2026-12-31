@@ -180,19 +180,19 @@ void NiObjectGarbage::Update()
         udTimer_iTargetTime = 0;
     }
 
-    float maxTime = NiObjectGarbage_fMaxTime;
+    float ftime = NiObjectGarbage_fMaxTime;
     if (NiObjectGarbage_ObjectGarbageA_Size > 0x4E20)
     {
-        maxTime += real_3dcccccd;
+        ftime += real_3dcccccd;
     }
     else if (NiObjectGarbage_ObjectGarbageA_Size > 0xC8)
     {
-        maxTime += real_3ca3d70a;
+        ftime += real_3ca3d70a;
     }
 
     udTimer = BSPrecisionTimer_GetTimer();
     NiObjectGarbage_bClearing = true;
-    for (udTimer_iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * maxTime); NiObjectGarbage_ObjectGarbageA_Size != 0; --NiObjectGarbage_ObjectGarbageA_Size)
+    for (udTimer_iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * ftime); NiObjectGarbage_ObjectGarbageA_Size != 0; --NiObjectGarbage_ObjectGarbageA_Size)
     {
         if (BSPrecisionTimer_GetTimer() - udTimer > udTimer_iTargetTime)
             break;
@@ -751,23 +751,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048141ba6220* queue, Q
 void DiscardFrontQueuePage2048_141ba6220(PagedPointerQueue2048141ba6220* queue, bool abFreeMemory)
 {
     QueuePage2048141ba6220* page = queue->first;
-    QueuePage2048141ba6220* next = page->next;
+    QueuePage2048141ba6220* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048141ba6220* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }

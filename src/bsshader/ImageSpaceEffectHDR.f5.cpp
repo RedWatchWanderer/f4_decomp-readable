@@ -240,7 +240,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     float fheight = static_cast<float>(iheight);
     pdst.GetDimensions(iwidth, iheight);
 
-    BSTriShape* pgeometry = ImageSpaceManager_pInstance->pScreenTriShape;
+    BSTriShape* fullScreenTri = ImageSpaceManager_pInstance->pScreenTriShape;
     ImageSpaceEffect* peffect = pEffectList.GetAt(4);
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(4));
     pparam->SetBlurClearMode();
@@ -249,7 +249,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     pparam->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
     pparam->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
                              2.0f / (static_cast<float>(iheight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
-    peffect->Render(pgeometry, pparam);
+    peffect->Render(fullScreenTri, pparam);
     pblursrc = psrc = pdst;
 
     int itarget = 0x47;
@@ -295,7 +295,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
             BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
             pparam->SetPixelConstant(1, 1.0f / fw, 1.0f / fh, 0.0f, 0.0f);
             pparam->SetPixelConstant(0, 1.0f, 1.0f, 1.0f, 1.0f);
-            peffect->Render(pgeometry, pparam);
+            peffect->Render(fullScreenTri, pparam);
             psrc = pdst;
         }
         bfirst = false;
@@ -316,7 +316,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
         peffect->SetTexture(2, &ImageSpaceEffectHDR_spAdaptedLight, BSGraphics::TEXTURE_FILTER_NEAREST);
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
         pparam->SetPixelConstant(2, 1.0f / fw, 1.0f / fh, 0.0f, 0.0f);
-        peffect->Render(pgeometry, pparam);
+        peffect->Render(fullScreenTri, pparam);
         ImageSpaceEffectHDR_spAdaptedLight = pdst;
     }
 
@@ -341,7 +341,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     for (unsigned int i = 0; i < peffect->pEffectList.GetSize(); i++)
         peffect->pEffectList.GetAt(i)->bUseDynamicResolution = false;
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
-    peffect->Render(pgeometry, pparam);
+    peffect->Render(fullScreenTri, pparam);
     for (unsigned int i = 0; i < peffect->pEffectList.GetSize(); i++)
         peffect->pEffectList.GetAt(i)->bUseDynamicResolution = true;
 

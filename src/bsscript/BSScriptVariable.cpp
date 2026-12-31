@@ -747,7 +747,7 @@ struct Variable {
 unsigned Variable::CountRefsToRef(const void *auiRef,
                        VisitedSet &arCountedRefs, unsigned auiRecursionLeft) const {
   const Variable &value = *this;
-  unsigned count = 0;
+  unsigned uirefsToRef = 0;
   if (!value.isNone()) {
     unsigned raw = value.type.rawType();
     if (!value.type.isArray()) {
@@ -756,20 +756,20 @@ unsigned Variable::CountRefsToRef(const void *auiRef,
             value.BSScript_TypeInfo_GetRawType() == 1 ? value.object : pInvalidObjValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
         if (entry == auiRef)
-          count = 1;
+          uirefsToRef = 1;
         if (!arCountedRefs.lookup(key)) {
           arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-          count += entry->BSScript_Object_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
+          uirefsToRef += entry->BSScript_Object_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
         }
       } else if (raw == 7) {
         ScriptStruct *const &entry =
             value.BSScript_TypeInfo_GetRawType() == 7 ? value.record : pInvalidStructValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
         if (entry == auiRef)
-          count = 1;
+          uirefsToRef = 1;
         if (!arCountedRefs.lookup(key)) {
           arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-          count += entry->BSScript_Struct_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
+          uirefsToRef += entry->BSScript_Struct_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
         }
       }
     } else {
@@ -777,14 +777,14 @@ unsigned Variable::CountRefsToRef(const void *auiRef,
           value.type.isArray() ? value.array : pInvalidArrayValueC;
       uintptr_t key = reinterpret_cast<uintptr_t>(entry);
       if (entry == auiRef)
-        count = 1;
+        uirefsToRef = 1;
       if (!arCountedRefs.lookup(key)) {
         arCountedRefs.BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(key, key);
-        count += entry->BSScript_Array_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
+        uirefsToRef += entry->BSScript_Array_CountRefsToRef(auiRef, arCountedRefs, auiRecursionLeft);
       }
     }
   }
-  return count;
+  return uirefsToRef;
 }
 }   // namespace ns_BSScript_Variable_CountRefsToRef
 

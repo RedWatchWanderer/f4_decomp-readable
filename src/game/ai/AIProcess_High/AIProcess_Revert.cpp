@@ -1083,11 +1083,11 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             pMiddleHigh->bUsingPathingFaceTargetWhileTrackingOutOfRange = false;
             MiddleHighUtil::ClearPerks(*pMiddleHigh);
             MiddleHighUtil::ClearCommandedActors(pMiddleHigh->CommandedActorsA);
-            bhkCharacterController* pCharController = GetCharController();
-            if (pCharController)
+            bhkCharacterController* pcon = GetCharController();
+            if (pcon)
             {
-                pCharController->fPitchAngle = 0.0f;
-                pCharController->fRollAngle = 0.0f;
+                pcon->fPitchAngle = 0.0f;
+                pcon->fRollAngle = 0.0f;
             }
             if (pHigh)
             {

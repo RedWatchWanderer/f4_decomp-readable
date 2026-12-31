@@ -363,11 +363,11 @@ bool BSAnimationGraphManager::BSAnimationGraphManager_RegisterChannels(void* asp
     BSSpinLock* spinLock = &lock;
     SpinLockScope scope = { spinLock };
     BSSpinLock_Lock(spinLock, 0);
-    bool result = BSAnimationGraphManager_RegisterChannelsHelper_BSScrapArrayAllocator(aspGraphChanA, false);
+    bool breturnVal = BSAnimationGraphManager_RegisterChannelsHelper_BSScrapArrayAllocator(aspGraphChanA, false);
     for (BSAnimationGraphChannel* listener : spBoundChannelA)
         listener->ResetImpl();
     scope.Unlock();
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_BSAnimationGraphManager_RegisterChannels
 
@@ -1344,15 +1344,15 @@ struct EntryArray {
 
 uint32_t EntryArray::Find_BSAnimationGraphChannel(SearchContext* arValue, uint32_t aiStartIndex, EntryPredicate arFunctor)
 {
-    const uint32_t end = count;
+    const uint32_t isize = count;
     const uint32_t missing = uint32_t(-1);
-    uint32_t found = missing;
-    for (uint32_t index = aiStartIndex; index < end && found == missing; ++index)
+    uint32_t iretIndex = missing;
+    for (uint32_t index = aiStartIndex; index < isize && iretIndex == missing; ++index)
     {
         if (arFunctor(entries[index], arValue))
-            found = index;
+            iretIndex = index;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_BSAnimationGraphChannel
 
@@ -1490,19 +1490,19 @@ extern void BSFixedString_dtor(SlotEntry* entry);
 
 void BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper(SlotTable* table, SlotCallback aFunctor, bool abFreeMemory)
 {
-    SlotEntry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    SlotEntry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                remaining--;
-                if (entry->payload != 0) {
-                    aFunctor(entry, entry->field_8);
-                    entry->payload = 0;
-                    BSFixedString_dtor(entry);
+                uisize--;
+                if (pentry->payload != 0) {
+                    aFunctor(pentry, pentry->field_8);
+                    pentry->payload = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                entry++;
-            } while (remaining != 0);
+                pentry++;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             table->count = 0;
@@ -1597,20 +1597,20 @@ namespace BSStringPool
 template <class T, class P, class Allocator, class Key>
 unsigned int ReverseFind(const BSTArray<T, Allocator>& arArray, const Key& arValue, P& arFunctor)
 {
-    unsigned int i = arArray.size - 1;
-    unsigned int found = (unsigned int)-1;
-    if (i != found)
+    unsigned int ui = arArray.size - 1;
+    unsigned int iretIndex = (unsigned int)-1;
+    if (ui != iretIndex)
     {
         do
         {
-            if (found != (unsigned int)-1)
+            if (iretIndex != (unsigned int)-1)
                 break;
-            if (arFunctor(((T*)arArray.data)[i], arValue))
-                found = i;
-            --i;
-        } while (i != (unsigned int)-1);
+            if (arFunctor(((T*)arArray.data)[ui], arValue))
+                iretIndex = ui;
+            --ui;
+        } while (ui != (unsigned int)-1);
     }
-    return found;
+    return iretIndex;
 }
 
 typedef BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> ChannelPtr;
@@ -2867,12 +2867,12 @@ struct Owner
 
 void BSTArray_DestructItems_BSTTuple_BSFixedString(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor(&entry->unk08);
-        BSFixedString_dtor(&entry->unk00);
-        ++entry;
+        BSFixedString_dtor(&ploc->unk08);
+        BSFixedString_dtor(&ploc->unk00);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString_BSScrapArrayAllocator
@@ -3174,12 +3174,12 @@ bool ScrapArrayContainer::BSTArray_InitialSetup_BSTObjectArena(uint32_t aiReserv
     uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     array.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    bool ok = BSTArrayBase_InitialReserve(&array, functor, capacity, 0x40);
-    if (ok && aiInitialSize != 0) {
+    bool bres = BSTArrayBase_InitialReserve(&array, functor, capacity, 0x40);
+    if (bres && aiInitialSize != 0) {
         BSTArray_ConstructDefaultItems_BSTObjectArena(this, 0, aiInitialSize);
         array.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_BSTObjectArena
 
@@ -3405,11 +3405,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -3423,8 +3423,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper;
+            } while (witness == 1);
         }
     }
 
@@ -3435,7 +3435,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_BSAnimationGraphLoadScrapper = 2;

@@ -334,7 +334,7 @@ namespace ModManager
 // src: PC_PDB_2019 0x140b69f40
 bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 {
-    bool bInstalled = true;
+    bool canInstallMod = true;
 
     BSFixedString strmanifestName;
     ModManagerPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
@@ -344,7 +344,7 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
         BSScrapArray<BSFixedString> pluginFiles;
         ModManagerPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
 
-        for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); bInstalled && itFile != pluginFiles.end(); ++itFile)
+        for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); canInstallMod && itFile != pluginFiles.end(); ++itFile)
         {
             TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
             if (!pFile)
@@ -358,7 +358,7 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 
             if (!ModManager::CanInstallPlugin(pFile))
             {
-                bInstalled = false;
+                canInstallMod = false;
                 BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", "$CantInstallMod_Dependency", 0, WARN_MENUS, false);
             }
         }
@@ -366,16 +366,16 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
         Scaleform::GFx::Value wasDisabledVal;
         if (arModEntry.GetMember("update_wasDisabled", &wasDisabledVal) && wasDisabledVal.IsBool() &&
             wasDisabledVal.GetBool())
-            bInstalled = false;
+            canInstallMod = false;
 
-        for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); bInstalled && itFile != pluginFiles.end(); ++itFile)
+        for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); canInstallMod && itFile != pluginFiles.end(); ++itFile)
         {
             TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
             if (pFile)
                 pFile->SetChecked(true);
         }
 
-        if (bInstalled)
+        if (canInstallMod)
         {
             Scaleform::GFx::Value undefVal;
             arModEntry.SetMember("uninstallQueued", undefVal);
@@ -383,5 +383,5 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
         }
     }
 
-    return bInstalled;
+    return canInstallMod;
 }

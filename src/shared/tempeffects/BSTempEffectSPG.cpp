@@ -320,16 +320,16 @@ bool BSTempEffectSPG::Update(float afTimeDelta)
     {
         KeepVisible();
         float windSpeed = -1.0f;
-        float windAngle = -1.0f;
+        float fwindAngle = -1.0f;
         if ((Sky::GetInstance()->uiFlags & 0x100000) > 0)
         {
             windSpeed = fPrecipWindMult.uValue.f * Sky::GetInstance()->fWindSpeed;
-            windAngle = Sky::GetInstance()->fWindAngle;
+            fwindAngle = Sky::GetInstance()->fWindAngle;
         }
 
         BGSShaderParticleGeometryData::UpdateShaderGeometry(spGeometry, Main_spWorldRoot->pCamera,
             afTimeDelta, static_cast<float>(pSPGData->GetValue(BGSShaderParticleGeometryData::kParticleCount).u),
-            alpha, windSpeed, windAngle);
+            alpha, windSpeed, fwindAngle);
     }
     else
         visible = false;
@@ -415,15 +415,15 @@ extern HashTable0 BSTempEffectSPG_AllEffectsMap;
 
 void BSTempEffectSPG_FadeOutSPG(unsigned __int64 apData, float afFadeOutTime)
 {
-	Value0* hv0;
-	bool r0 = Get(BSTempEffectSPG_AllEffectsMap, apData, hv0);
+	Value0* peffect;
+	bool r0 = Get(BSTempEffectSPG_AllEffectsMap, apData, peffect);
 	if (r0)
 	{
-	if (hv0)
+	if (peffect)
 	{
-	hv0->f40 = afFadeOutTime;
-	hv0->u44 = 0;
-	hv0->u48 = 0;
+	peffect->f40 = afFadeOutTime;
+	peffect->u44 = 0;
+	peffect->u48 = 0;
 	}
 	}
 }
@@ -1131,10 +1131,10 @@ void HashTable::BSTScatterTableBase_KillTable_BGSShaderParticleGeometryData(void
     HashEntry* entry = entries;
     if (entry)
     {
-        uint32_t count = capacity;
-        while (count)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
-            --count;
+            --uisize;
             if (entry->next)
             {
                 aFunctor(&entry->key, &entry->value);
@@ -1820,7 +1820,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -1842,19 +1842,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData()
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometryData(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometryData(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData
@@ -1921,27 +1921,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometry
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

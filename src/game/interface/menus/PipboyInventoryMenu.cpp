@@ -1062,8 +1062,8 @@ bool PipboyInventoryMenu::ShouldLoadItem3D(const PipboyObject* item)
 {
     if (item) {
         const unsigned handle = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
-        const BGSInventoryItem* entry = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handle);
-        return entry && entry->object->FormType() != 0x1d;
+        const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handle);
+        return apItem && apItem->object->FormType() != 0x1d;
     }
     return false;
 }
@@ -1207,16 +1207,16 @@ void PipboyInventoryMenu::LoadCurrentItem3D(const PipboyObject* apItemDataEntry)
     const unsigned int handleID = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
     const PipboyArray* stacks = apItemDataEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
+    const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
     const PipboyPrimitiveValue<unsigned int>* count = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_CountKeySC);
-    if (item && item->GetExtraDataAt(stackIndex)) {
+    if (apItem && apItem->GetExtraDataAt(stackIndex)) {
         BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D.StoreModelXRotation();
         PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         manager->Inventory3D.EnableRendering(InterfaceStrings::QInventoryMenu());
         const unsigned int itemCount = count->Value;
-        TESForm* form = item->pObject;
+        TESForm* form = apItem->pObject;
         manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-        const ExtraDataList* extra = item->GetExtraDataAt(stackIndex);
+        const ExtraDataList* extra = apItem->GetExtraDataAt(stackIndex);
         manager->Inventory3D.LoadInventoryItem(form, extra, itemCount);
     } else {
         Inventory3DManager& preview = BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;
@@ -1595,17 +1595,17 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
 
             if (PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryMenu(arguments, &PipboyInventoryData_FilterFlagKeySC)->data.integer & 2)
             {
-                ArgumentValue* children = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(arguments, &PipboyInventoryData_ItemCardInfoKeySC);
+                ArgumentValue* pitemCardSection = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(arguments, &PipboyInventoryData_ItemCardInfoKeySC);
                 uint32_t index = 0;
                 bool found = false;
                 do
                 {
-                    if (index >= PipboyArray_GetSize(children))
+                    if (index >= PipboyArray_GetSize(pitemCardSection))
                         break;
 
-                    ArgumentTable* child = children->data.children[index];
-                    ArgumentValue* kind = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryMenu(child, &PipboyInventoryData_DamageTypeKeySC);
-                    if (kind && kind->data.integer == 10)
+                    ArgumentTable* child = pitemCardSection->data.children[index];
+                    ArgumentValue* pammoEntry = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryMenu(child, &PipboyInventoryData_DamageTypeKeySC);
+                    if (pammoEntry && pammoEntry->data.integer == 10)
                     {
                         PipboySubMenu_UpdateCSStringDataEntry(child, &PipboyInventoryData_TextKeySC, &PipboyInventoryMenu_ScaleformAmmoTextKeySC, &result);
                         ArgumentValue* format=child->Find(PipboyInventoryData_ValueTypeKeySC.data,hash);

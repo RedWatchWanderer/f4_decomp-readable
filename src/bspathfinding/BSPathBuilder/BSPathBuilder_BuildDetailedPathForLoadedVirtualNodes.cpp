@@ -91,15 +91,15 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
 
     {
         bool detailed = (spRequest->flagBA >> 1) & 1;
-        for (uint32_t index = 0; index < segments.base.size; ++index)
+        for (uint32_t i = 0; i < segments.base.size; ++i)
         {
             VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(segments.allocator.pBuffer);
-            VirtualNodeSegment* segment = &data[index];
+            VirtualNodeSegment* segment = &data[i];
             if (segment->flag == 0)
                 goto straightPath;
-            if (index == 0)
+            if (i == 0)
                 goto navMeshPath;
-            if (data[index - 1].flag == 0)
+            if (data[i - 1].flag == 0)
                 goto navMeshPath;
             if (!detailed)
                 goto setWaypointFlag;

@@ -172,13 +172,13 @@ bool FindIntersectionsTriBasedGeom(const NiPoint3 &kOrigin, const NiPoint3 &kDir
     NiPoint3 diff = pkTBG->m_kWorldBound.m_kCenter - kOrigin;
     if (diff.Dot(kDir) < 0.0f)
         return false;
-    NiPick::Record *record = kPick.m_pickResults.AddNew(pkTBG);
-    record->m_fDistance = diff.Length();
+    NiPick::Record *pkRecord = kPick.m_pickResults.AddNew(pkTBG);
+    pkRecord->m_fDistance = diff.Length();
     if (kPick.m_eIntersectType == NiPick::TRIANGLE_INTERSECT) {
         NiPoint3 hit(kDir);
-        hit *= record->m_fDistance;
+        hit *= pkRecord->m_fDistance;
         hit += kOrigin;
-        record->m_intersect = hit;
+        pkRecord->m_intersect = hit;
     }
     return true;
 }

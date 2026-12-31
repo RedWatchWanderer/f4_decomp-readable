@@ -245,18 +245,18 @@ void ActiveEffect::Restart()
     if (!spcaster)
         return;
 
-    bool bIsDualCast = spcaster->GetIsDualCasting();
-    if (bIsDualCast)
+    bool bcurrentlyDualCast = spcaster->GetIsDualCasting();
+    if (bcurrentlyDualCast)
         uiFlags |= 0x1000;
     else
         uiFlags &= ~0x1000u;
 
-    if (bIsDualCast != bWasDualCast)
+    if (bcurrentlyDualCast != bWasDualCast)
     {
-        float fMult = MagicFormulas_CalcDualCastingEffectivenessMult(spcaster, pSpell->GetCost(spcaster));
+        float fadjust = MagicFormulas_CalcDualCastingEffectivenessMult(spcaster, pSpell->GetCost(spcaster));
         if (bWasDualCast)
-            fMult = 1.0f / fMult;
-        Adjust(fMult, false);
+            fadjust = 1.0f / fadjust;
+        Adjust(fadjust, false);
     }
 }
 }   // namespace ns_ActiveEffect_Restart

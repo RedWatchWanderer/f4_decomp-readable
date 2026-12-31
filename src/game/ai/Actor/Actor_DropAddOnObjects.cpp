@@ -334,27 +334,27 @@ void Actor::DropAddOnObjects()
     {
         bool bdying = lifeState == 1 || vtable->IsDead(this, true);
         NiPointer<NiAVObject> sp3d;
-        const BIPED_OBJECT shieldSlot = TESObjectREFR_GetShieldObject(this);
+        const BIPED_OBJECT eshield = TESObjectREFR_GetShieldObject(this);
         BGSObjectInstance addonObj(nullptr, nullptr);
-        if (shieldSlot != BO_NONE)
+        if (eshield != BO_NONE)
         {
-            addonObj = GetEquippedObject(shieldSlot, NO_FORM);
+            addonObj = GetEquippedObject(eshield, NO_FORM);
             if (addonObj.object && TESObjectREFR_CanUnequipObject(this, &addonObj, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addonObj))
                 && addonObj.object && (addonObj.object->cFormType != 0x1d
                     || addonObj.object->GetPlayable(addonObj.instanceData.object)))
             {
                 const BipedAnim* biped = vtable->GetBiped(this, false);
-                NiNode* shieldBone = AIProcess_GetShieldBone(currentProcess, biped);
-                const NiPoint3& origin = shieldBone ? shieldBone->world.translation : location;
+                NiNode* pnode = AIProcess_GetShieldBone(currentProcess, biped);
+                const NiPoint3& origin = pnode ? pnode->world.translation : location;
                 NiPoint3 point;
                 point.x = origin.x;
                 point.y = origin.y;
                 point.z = origin.z;
                 NiPoint3 rotate;
-                if (shieldBone)
+                if (pnode)
                 {
-                    NiMatrix3_ToEulerAnglesXYZ(&shieldBone->world.rotation, &rotate.x, &rotate.y, &rotate.z);
-                    sp3d = shieldBone->GetChildAt(0);
+                    NiMatrix3_ToEulerAnglesXYZ(&pnode->world.rotation, &rotate.x, &rotate.y, &rotate.z);
+                    sp3d = pnode->GetChildAt(0);
                 }
                 else
                 {

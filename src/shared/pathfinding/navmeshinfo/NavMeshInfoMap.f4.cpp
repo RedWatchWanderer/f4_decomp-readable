@@ -824,8 +824,8 @@ void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
     bool altered = false;
     MeshPtr mesh;
     if (info->GetNavMesh(mesh)) {
-      TESFile *file = TESForm_GetFile(mesh.ptr, 0);
-      if (file && TESFile_GetMaster(file))
+      TESFile *pfile = TESForm_GetFile(mesh.ptr, 0);
+      if (pfile && TESFile_GetMaster(pfile))
         altered = true;
     }
     delete info;
@@ -1327,10 +1327,10 @@ void NavMeshInfoMap::AddInfoToCellKeyMap(BSNavmeshInfo* apNavMeshInfo)
 
     TESObjectCELL* pInterior = static_cast<PathingCell*>(apNavMeshInfo->spCell.get())->GetInteriorCell();
     uint32_t uiCellID = pInterior ? pInterior->iFormID : static_cast<PathingCell*>(apNavMeshInfo->spCell.get())->Info.uiCellID;
-    PathingCell* pCell = static_cast<PathingCell*>(apNavMeshInfo->spCell.get());
+    PathingCell* pcell = static_cast<PathingCell*>(apNavMeshInfo->spCell.get());
     uint32_t uiSpaceID = 0;
-    if (!pCell->GetInteriorCell())
-        uiSpaceID = pCell->GetWorldSpace()->iFormID;
+    if (!pcell->GetInteriorCell())
+        uiSpaceID = pcell->GetWorldSpace()->iFormID;
     unsigned __int64 uikey = ((unsigned __int64)uiSpaceID << 32) | uiCellID;
 
     InfoArray* thearray;
@@ -1409,14 +1409,14 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   MemoryContext context;
   TESObjectCELL *interior = PathingCell_GetInteriorCell(apNavMeshInfo->spCell);
   unsigned cell = interior ? interior->formID : apNavMeshInfo->spCell->cellKey;
-  PathingCell *p = apNavMeshInfo->spCell;
-  if (!p)
+  PathingCell *pparentCell = apNavMeshInfo->spCell;
+  if (!pparentCell)
     return;
   unsigned world;
-  if (PathingCell_GetInteriorCell(p))
+  if (PathingCell_GetInteriorCell(pparentCell))
     world = 0;
   else {
-    TESWorldSpace *space = PathingCell_GetWorldSpace(p);
+    TESWorldSpace *space = PathingCell_GetWorldSpace(pparentCell);
     if (!space)
       return;
     world = space->formID;
@@ -1612,15 +1612,15 @@ struct ClearPrecomputedPathFlag : BSNavmeshInfoMap::IVisitor {
 // src: PC_PDB_2019 0x140754de0
 BSContainer::ForEachResult ClearPrecomputedPathFlag::Visit(const BSNavmeshInfo& arInfo) {
     unsigned int uiKey = arInfo.NavMeshID;
-    NavMeshInfo* pInfo = 0;
+    NavMeshInfo* pactualInfo = 0;
     NavMeshInfoMap* pMap = tes_2->GetNavMeshInfoMap();
     {
         BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kGuard(pMap->kLock);
-        pMap->GetAt(uiKey, pInfo);
+        pMap->GetAt(uiKey, pactualInfo);
     }
-    if ((pInfo->uiFlags & 0x40) != 0) {
-        pInfo->uiFlags &= ~0x40;
-        pInfo->SetAltered(true);
+    if ((pactualInfo->uiFlags & 0x40) != 0) {
+        pactualInfo->uiFlags &= ~0x40;
+        pactualInfo->SetAltered(true);
     }
     return BSContainer::kContinue;
 }

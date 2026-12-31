@@ -338,13 +338,13 @@ namespace GameScript
         Value pvalue;
         if (arMap.GetAt(arKeyToFind, pvalue))
         {
-            bool bEmpty = pvalue.empty();
-            if (!bEmpty)
+            bool bcleanup = pvalue.empty();
+            if (!bcleanup)
             {
                 aFunctor(pvalue);
-                bEmpty = pvalue->empty();
+                bcleanup = pvalue->empty();
             }
-            if (bEmpty)
+            if (bcleanup)
                 arMap.Remove(arKeyToFind);
         }
     }

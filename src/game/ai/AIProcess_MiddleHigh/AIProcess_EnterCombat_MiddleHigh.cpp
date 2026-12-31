@@ -194,11 +194,11 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
     if (uiLifeState == 6 || uiLifeState == 3)
         return false;
 
-    bool bStarted = false;
+    bool bresult = false;
     NiPointer<Actor> sprider;
     if (Actor_GetRider(apActor, sprider) && sprider && sprider != TESObjectREFR_pPlayerRefr && !Actor_IsPassengerOnMount(sprider)) {
         if (sprider->pCurrentProcess)
-            bStarted = sprider->pCurrentProcess->EnterCombat(sprider, apTarget, apAlly);
+            bresult = sprider->pCurrentProcess->EnterCombat(sprider, apTarget, apAlly);
     } else {
         bool bInterrupt = false;
         TESActorBase* pBase = Actor_GetActorBase(apActor);
@@ -242,7 +242,7 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
                 pSavedAcquireObject = pAcquireObject;
                 pAcquireObject = 0;
             }
-            bStarted = Actor_StartCombat(apActor, apTarget, apAlly);
+            bresult = Actor_StartCombat(apActor, apTarget, apAlly);
             if (!bWasInCombat && !GetIgnoringCombat()) {
                 AIProcess_SetDetectAlert(this, false);
                 if ((bool)((apActor->uiFlags >> 1) & 1)) {
@@ -272,7 +272,7 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
                 }
             }
 
-            if (bStarted && bInterrupt) {
+            if (bresult && bInterrupt) {
                 TESPackage* pPackage = CurrentPackage.pPackage;
                 if (pPackage && reinterpret_cast<PackageTypeView*>(pPackage)->cType == 0x12)
                     ProcessCustom(apActor, true, false, 0.0f);
@@ -283,5 +283,5 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
         }
     }
 
-    return bStarted;
+    return bresult;
 }

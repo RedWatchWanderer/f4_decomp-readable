@@ -672,10 +672,10 @@ extern const float BSPathingRequest_fDefaultActorRadiusC;
 // src: PC_PDB_2019 0x1406ef2c0
 void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
                                              bool abRideHorse) const throw() {
-  Actor *actor = arContext.pData->rProcessingActor;
+  Actor *ractor = arContext.pData->rProcessingActor;
   BGSProcedurePatrolExecState *state = arContext.pExecState;
-  AIProcess *process = actor->pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = ractor->pCurrentProcess;
+  if (!pproc)
     return;
   ReferenceHandle href = state->pPatrolData->GetCurrentReference();
 
@@ -685,7 +685,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
     arContext.SetNodeFailed();
     return;
   }
-  process->SetTarget(actor, href);
+  pproc->SetTarget(ractor, href);
   NiPointer<TESObjectREFR> sppatrolDestination(
       state->pPatrolData->GetCurrentReference());
 
@@ -694,32 +694,32 @@ void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
   if (!pPlayer_2->IsSleepingorResting() &&
       !BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse)) {
     MemoryContextScope scope(0x4a);
-    float radius = BSPathingRequest_fDefaultActorRadiusC;
+    float fradius = BSPathingRequest_fDefaultActorRadiusC;
     if (flying) {
       BSTSmartPointer<PathingRequestFly> request(new PathingRequestFly);
-      request->hRef = actor->GetHandle();
+      request->hRef = ractor->GetHandle();
       state->spPathRequest = request;
-      radius = FLT_MAX;
+      fradius = FLT_MAX;
     } else
       state->spPathRequest = new PathingRequest;
-    actor->BuildRequest(state->spPathRequest, spref->GetPosition(),
-                        spref->GetParentCell(), spref->GetWorldSpace(), radius,
+    ractor->BuildRequest(state->spPathRequest, spref->GetPosition(),
+                        spref->GetParentCell(), spref->GetWorldSpace(), fradius,
                         0, false);
     PathingRequest *request = state->spPathRequest.ptr;
     bool marker = spref->IsMarker();
     request->Goal.uiClientData &= ~3;
     request->Goal.uiClientData |= marker ? 1 : 2;
-    if (actor->DoesFloat() && spref->DoesFloat())
+    if (ractor->DoesFloat() && spref->DoesFloat())
       state->spPathRequest->Goal.uiClientData |= 16;
     if (flying)
-      state->spPathRequest->fRadius = actor->GetFlightRadius();
+      state->spPathRequest->fRadius = ractor->GetFlightRadius();
     if (spref->data.pObjectReference->cFormType == 0x31) {
       state->spPathRequest->Goal.SetHeading(spref->data.Angle.z,
                                             DEG_TO_RAD_BGSProcedurePatrol * fIdleMarkerAngleTolerance_uValue_str);
     } else if (spref->data.pObjectReference->IsHeadingMarker()) {
       state->spPathRequest->Goal.SetHeading(spref->data.Angle.z);
     }
-    actor->SetPathfindingGoal(state->spPathRequest);
+    ractor->SetPathfindingGoal(state->spPathRequest);
   }
   state->pPatrolData->eState = ::PatrolActorPackageData::PATROL_STATE_TRAVELING_TO_NEXT_REF;
 }
@@ -936,10 +936,10 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
                                                 bool abRideHorse,
                                                 float afTimeRemaining) const
     throw() {
-  Actor *actor = arContext.pData->rProcessingActor;
+  Actor *ractor = arContext.pData->rProcessingActor;
   BGSProcedurePatrolExecState *state = arContext.pExecState;
-  AIProcess *process = actor->pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = ractor->pCurrentProcess;
+  if (!pproc)
     return 0;
   ReferenceHandle href = state->pPatrolData->GetCurrentReference();
   NiPointer<TESObjectREFR> spref;
@@ -951,50 +951,50 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
   bool teleport = false;
   if (PlayerCharacter_IsSleepingorResting(pPlayer_2))
     teleport = true;
-  else if (Actor_DidPathingFail(actor)) {
+  else if (Actor_DidPathingFail(ractor)) {
     StartTravelToRefLow(arContext, abRideHorse);
     return 0;
   }
-  int mode = 65;
-  ActorPackage *package = AIProcess_GetActorPackageThatIsRunning(process);
+  int emoveMode = 65;
+  ActorPackage *package = AIProcess_GetActorPackageThatIsRunning(pproc);
   bool alwaysRun = false;
   if (package->HasFlag(13)) {
-    float distSq = TESObjectREFR_GetDistanceSqFromReference(actor, spref, false, false, true);
-    alwaysRun = distSq > 4096;
+    float fcurrentDistanceSq = TESObjectREFR_GetDistanceSqFromReference(ractor, spref, false, false, true);
+    alwaysRun = fcurrentDistanceSq > 4096;
     if (alwaysRun) {
       float radius = state->GetPatrolPointRadius();
       float shortDist = radius * radius;
-      mode = AIProcess_CalculateMoveMode(process, actor, distSq, shortDist, shortDist * 4,
+      emoveMode = AIProcess_CalculateMoveMode(pproc, ractor, fcurrentDistanceSq, shortDist, shortDist * 4,
                            false, false);
     }
   }
-  AIProcess_SetActorsAnimation(process, actor, mode, alwaysRun);
+  AIProcess_SetActorsAnimation(pproc, ractor, emoveMode, alwaysRun);
   if (teleport) {
-    bool sameSpace = TESObjectREFR_Util_ExistInSameSpace(actor, spref, true);
-    float speed = Actor_GetMoveModeSpeed(actor);
-    speed = speed > 1.f ? speed : 1.f;
+    bool sameSpace = TESObjectREFR_Util_ExistInSameSpace(ractor, spref, true);
+    float fspeed = Actor_GetMoveModeSpeed(ractor);
+    fspeed = fspeed > 1.f ? fspeed : 1.f;
     float distance;
     if (sameSpace) {
-      NiPoint3 delta = spref->Location - actor->Location;
+      NiPoint3 delta = spref->Location - ractor->Location;
       distance =
           sqrtf(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
     } else {
-      PathingLockData actorLockData(actor->GetActorHandle().QHandle(), true);
-      BSPathingLocation start = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(actor);
+      PathingLockData actorLockData(ractor->GetActorHandle().QHandle(), true);
+      BSPathingLocation start = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor);
       BSPathingLocation end = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref);
       distance =
           Pathing_ComputeTeleportDoorPathLength(BSTSingletonSDMBase_pinstanceS_Pathing, start, end, 4096, &actorLockData, 0);
     }
     if (distance != FLT_MAX) {
-      afTimeRemaining -= distance / speed;
+      afTimeRemaining -= distance / fspeed;
       arContext.AtReference();
-      Actor_ClearPath(actor);
-      Actor_WarpActorAndFollowers_TESObjectREFR(actor, spref, true, false, false);
-      if (actor->HasFormFlag(5))
+      Actor_ClearPath(ractor);
+      Actor_WarpActorAndFollowers_TESObjectREFR(ractor, spref, true, false, false);
+      if (ractor->HasFormFlag(5))
         afTimeRemaining = 0;
     } else
       afTimeRemaining = 0;
-  } else if (Actor_IsPathingComplete(actor))
+  } else if (Actor_IsPathingComplete(ractor))
     arContext.AtReference();
   else
     afTimeRemaining = 0;
@@ -1325,7 +1325,7 @@ struct BGSProcedurePatrolExecState
 
 float BGSProcedurePatrolExecState::GetPatrolPointRadius()
 {
-    float result = fStandardPatrolPointRadius;
+    float fradius = fStandardPatrolPointRadius;
     uint32_t handle;
     SmartPtr spref;
     const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(pPatrolData, &handle);
@@ -1336,17 +1336,17 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
     {
         TESBoundObject* base = refr->baseObject;
         if (base->cFormType == 0x31)
-            result = BSPathingRequest_fDefaultActorRadiusC;
-        else if (result == 0.0f || base->Check())
+            fradius = BSPathingRequest_fDefaultActorRadiusC;
+        else if (fradius == 0.0f || base->Check())
         {
-            if (!(result > BSPathingRequest_fDefaultActorRadiusC))
-                result = BSPathingRequest_fDefaultActorRadiusC;
+            if (!(fradius > BSPathingRequest_fDefaultActorRadiusC))
+                fradius = BSPathingRequest_fDefaultActorRadiusC;
         }
         NiRefObject* o = &refr->handleRefObject;
         if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
             o->DeleteThis();
     }
-    return result;
+    return fradius;
 }
 }   // namespace ns_BGSProcedurePatrolExecState_GetPatrolPointRadius
 

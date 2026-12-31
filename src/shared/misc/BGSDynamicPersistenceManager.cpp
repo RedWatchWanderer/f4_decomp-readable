@@ -1110,10 +1110,10 @@ class DemoteArray : public BSTArrayHeapAllocator, public BSTArrayBase
 uint32_t BSTArray_Add_QueuedDemote(DemoteArray* array, TESForm* aP0, void* aP1)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t result = array->AddUninitialized(functor, array->capacity, 0x10);
-    if (result != 0xFFFFFFFF)
+    uint32_t iindex = array->AddUninitialized(functor, array->capacity, 0x10);
+    if (iindex != 0xFFFFFFFF)
     {
-        void* dst = (uint8_t*)array->data + (((uint64_t)result) << 4);
+        void* dst = (uint8_t*)array->data + (((uint64_t)iindex) << 4);
         uint32_t field = aP0->value;
         if (dst != 0)
         {
@@ -1122,7 +1122,7 @@ uint32_t BSTArray_Add_QueuedDemote(DemoteArray* array, TESForm* aP0, void* aP1)
             (&item->form)[0] = aP1;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_QueuedDemote
 
@@ -1190,26 +1190,26 @@ void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
 int BSTBTreePolicy_ClearNode_uint_BSTScrapSet(Pool* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
-  Node* node = *appNode;
-  if (node != nullptr) {
-    unsigned int count = node->count_0x68;
-    if (count != 0) {
-      Node** cursor = node->children_0x20;
+  Node* pnode = *appNode;
+  if (pnode != nullptr) {
+    unsigned int uientry = pnode->count_0x68;
+    if (uientry != 0) {
+      Node** ppcurr = pnode->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, arFunctor, abFreeMemory);
-        ++cursor;
-      } while (--count != 0);
-      BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, cursor, arFunctor, abFreeMemory);
+        BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, ppcurr, arFunctor, abFreeMemory);
+        ++ppcurr;
+      } while (--uientry != 0);
+      BSTBTreePolicy_ClearNode_uint_BSTScrapSet(pool, ppcurr, arFunctor, abFreeMemory);
     }
     if (abFreeMemory) {
-      BSTObjectArenaScrapAlloc_Deallocate(pool, node);
+      BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->used_bytes_0x0c -= 8;
       *appNode = nullptr;
       return 0;
     }
-    node->children_0x20[0] = pool->free_head_0x18;
-    node->count_0x68 = 0;
-    pool->free_head_0x18 = node;
+    pnode->children_0x20[0] = pool->free_head_0x18;
+    pnode->count_0x68 = 0;
+    pool->free_head_0x18 = pnode;
     *appNode = nullptr;
     return 0;
   }

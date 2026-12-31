@@ -60,11 +60,11 @@ void BSPCMouseDevice::Poll(float afPollDelta) {
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddMouseMoveEvent(m_deviceId, m_dx, m_dy);
     }
     unsigned int mask = 1;
-    for (int i = 0; i < 5; ++i) {
+    for (int ibuttonCt = 0; ibuttonCt < 5; ++ibuttonCt) {
         bool down = (m_prevButtons & mask) != 0;
         bool cur = (m_curButtons & mask) != 0;
         if (down || cur) {
-            CreateButtonEvent(i, afPollDelta, down, cur);
+            CreateButtonEvent(ibuttonCt, afPollDelta, down, cur);
         }
         mask = (mask << 1) | (mask >> 31);
     }

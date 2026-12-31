@@ -434,9 +434,9 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             if (pBase->cFormType == 0x22 && TESObjectREFR::HasAddonNodes(static_cast<NiNode*>(apModel)))
                 apRequester->SetFireOff(true);
             if (apRequester->GetFormFlag(7)) {
-                NiAVObject* pObject = BSUtilities::GetObjectByName(apModel, FixedStrings_strTorchFire, true, true);
-                if (pObject)
-                    pObject->SetAppCulled(true);
+                NiAVObject* pfireRoot = BSUtilities::GetObjectByName(apModel, FixedStrings_strTorchFire, true, true);
+                if (pfireRoot)
+                    pfireRoot->SetAppCulled(true);
                 StopParticlesRecursive(static_cast<NiNode*>(apModel));
                 TESObjectREFR::RemoveMasterParticleAddonNodes(static_cast<NiNode*>(apModel));
             }
@@ -485,8 +485,8 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
         pLight->m_kSpec = temp;
         pLight->m_kDiff = tint;
 
-        for (NiTimeController* pController = apModel->m_spControllers; pController; pController = pController->m_spNext) {
-            if (pController->IsTransformController() || pController->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI) {
+        for (NiTimeController* pkCtrl = apModel->m_spControllers; pkCtrl; pkCtrl = pkCtrl->m_spNext) {
+            if (pkCtrl->IsTransformController() || pkCtrl->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI) {
                 data.flags |= 1;
                 break;
             }
@@ -555,14 +555,14 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             } else if (bSpotShadow || bSpotlight) {
                 params.kShape = BSLight::BSL_SHAPE_CONE;
             } else if (apRequester) {
-                TESObjectREFR* pLinked = apRequester->spExtraList->GetLinkedRef(LightBoxLink_DO_pForm, true);
-                if (pLinked) {
-                    BGSPrimitive* pPrimitive = pLinked->spExtraList->GetPrimitive();
-                    if (pPrimitive) {
+                TESObjectREFR* plink = apRequester->spExtraList->GetLinkedRef(LightBoxLink_DO_pForm, true);
+                if (plink) {
+                    BGSPrimitive* pprim = plink->spExtraList->GetPrimitive();
+                    if (pprim) {
                         params.kShape = BSLight::BSL_SHAPE_BOX;
-                        params.kPrimitiveHalfExtents = pPrimitive->GetRadii();
-                        params.kPrimitiveCenter = pLinked->Location;
-                        params.kPrimitiveRot.FromEulerAnglesZXY(pLinked->Angle.z, pLinked->Angle.x, pLinked->Angle.y);
+                        params.kPrimitiveHalfExtents = pprim->GetRadii();
+                        params.kPrimitiveCenter = plink->Location;
+                        params.kPrimitiveRot.FromEulerAnglesZXY(plink->Angle.z, plink->Angle.x, plink->Angle.y);
                     }
                 }
             }

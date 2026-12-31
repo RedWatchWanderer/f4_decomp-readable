@@ -582,10 +582,10 @@ static inline Actor* asActor(TESObjectREFR* object)
 bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjectile)
 {
     ScopedPickContext memoryContext;
-    bhkWorld* world =
+    bhkWorld* pphysicsWorld =
         (apProjectile && apProjectile->pParentCell) ? apProjectile->pParentCell->GetbhkWorld() : nullptr;
     bool result = false;
-    if ((arPickData.eCollectorType & 0xFFFFFFFD) == 0 && world)
+    if ((arPickData.eCollectorType & 0xFFFFFFFD) == 0 && pphysicsWorld)
     {
         const hkcdRay& ray = arPickData.npCastQuery.m_ray;
         const hkVector4f& direction = ray.m_direction;
@@ -628,8 +628,8 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                     sgRayCollector.reset();
                     actorPick.pnpCollector = &sgRayCollector;
                     actorPick.eCollectorType = bhkPickData::kAllHits;
-                    NiAVObject* obj = arPickData.GetNiAVObject(point);
-                    bool hitFound = collectTrigger(obj, actorPick, false);
+                    NiAVObject* pactor3D = arPickData.GetNiAVObject(point);
+                    bool hitFound = collectTrigger(pactor3D, actorPick, false);
                     actorPick.SortAllCollectorHits();
                     if (hitFound)
                     {
@@ -658,16 +658,16 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 continue;
             }
 
-            hkBool32 validBody = isBodyValid(world->world, bodyId);
+            hkBool32 validBody = isBodyValid(pphysicsWorld->world, bodyId);
             if (!validBody)
             {
                 continue;
             }
 
             CFilter contactFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
-            const hknpBody& body = getBody(world->world, point.m_hitBodyInfo.m_bodyId);
-            bhkNPCollisionObject* colObj = bhkNPCollisionObject::Getbhk(body);
-            NiAVObject* avObj = colObj ? colObj->sceneObject : nullptr;
+            const hknpBody& body = getBody(pphysicsWorld->world, point.m_hitBodyInfo.m_bodyId);
+            bhkNPCollisionObject* pnpcolobj = bhkNPCollisionObject::Getbhk(body);
+            NiAVObject* avObj = pnpcolobj ? pnpcolobj->sceneObject : nullptr;
             NiPointer<TESObjectREFR> ref = TESObjectREFR_FindReferenceFor3D(avObj);
             if (!avObj || !ref || !lastActor || lastActor != asActor(ref))
             {
@@ -688,7 +688,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                         bool isBackface = false;
                         if (uint8_t(apProjectile->uiFlags) & 1)
                         {
-                            isBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(point, *world);
+                            isBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(point, *pphysicsWorld);
                             if (isBackface)
                             {
                                 normal = _mm_mul_ps(hitNormal, xmm_bf800000bf800000bf800000bf800000);
@@ -715,10 +715,10 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                         impactCData.backface = isBackface;
                         if (ref && apProjectile->pSpell)
                         {
-                            BGSMaterialType* mat = apProjectile->GetMaterialAtImpact(
+                            BGSMaterialType* pmat = apProjectile->GetMaterialAtImpact(
                                 ref, contact, impactCData.filter, impactCData.bodyId, impactCData.shapeKey, nullptr,
                                 BGSBodyPartDefs::kNone);
-                            uint32_t matId = mat ? mat->materialID : 0;
+                            uint32_t matId = pmat ? pmat->materialID : 0;
                             impactCData.spellCollision = apProjectile->HandleSpellCollision(
                                 ref, contact, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
                         }

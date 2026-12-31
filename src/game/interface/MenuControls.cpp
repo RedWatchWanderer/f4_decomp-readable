@@ -2378,10 +2378,10 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, uint8_t* apEvent)
 {
     UI_UpdateControllerType(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    uint8_t value = apEvent[0x28];
-    UIUtils_UpdateGamepadDependentButtonCodes(value);
+    uint8_t bconnected = apEvent[0x28];
+    UIUtils_UpdateGamepadDependentButtonCodes(bconnected);
     uint8_t* target = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_ControlMap);
-    target[0x141] = value;
+    target[0x141] = bconnected;
     *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 1;
 }
 }   // namespace ns_DisconnectHandler_HandleEvent

@@ -169,16 +169,16 @@ Result1* TESRegionDataWeather_Copy(TESRegionDataWeather* apThis)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	if (r1)
+	Result1* pdata = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	if (pdata)
 	{
-	TESRegionData_ctor_2(r1, apThis);
-	r1->pVtable = TESRegionDataWeather_vftable;
-	TESWeatherList_ctor(&r1->k10);
-	TESWeatherList_CopyComponent(&r1->k10, &apThis->k10, 0);
-	return r1;
+	TESRegionData_ctor_2(pdata, apThis);
+	pdata->pVtable = TESRegionDataWeather_vftable;
+	TESWeatherList_ctor(&pdata->k10);
+	TESWeatherList_CopyComponent(&pdata->k10, &apThis->k10, 0);
+	return pdata;
 	}
-	return r1;
+	return pdata;
 }
 }   // namespace ns_TESRegionDataWeather_Copy
 

@@ -389,10 +389,10 @@ uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* 
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
     functor.alloc = rcx;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)rcx + 0x20, &functor, cap, 0x18);
-    if (idx != 0xFFFFFFFFu) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)rcx + 0x20, &functor, cap, 0x18);
+    if (iindex != 0xFFFFFFFFu) {
         void* buf = (*(uint32_t*)rcx & 0x80000000u) ? (void*)((char*)rcx + 8) : *(void**)((char*)rcx + 8);
-        BSActorPathingMessage* dst = (BSActorPathingMessage*)((char*)buf + (uint64_t)idx * 0x18);
+        BSActorPathingMessage* dst = (BSActorPathingMessage*)((char*)buf + (uint64_t)iindex * 0x18);
         if (dst) {
             dst->msgType = aValue->msgType;
             dst->spRequest = aValue->spRequest;
@@ -405,7 +405,7 @@ uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* 
             }
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add
 
@@ -438,15 +438,15 @@ uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* self, const voi
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o08 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x48);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x48);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        Elem* dst = self->m_o08 + idx;
+    if (iindex != 0xFFFFFFFF) {
+        Elem* dst = self->m_o08 + iindex;
         if (dst) {
             BSPathingNode_ctor_2(dst, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add
 
@@ -485,9 +485,9 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -596,26 +596,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x1ff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x1ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x1ff] = item;
-    long tail = writeTail;
-    if (items[tail & 0x1ff]) {
+    items[i & 0x1ff] = item;
+    long j = writeTail;
+    if (items[j & 0x1ff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x1ff]);
+            j = writeTail;
+        } while (items[j & 0x1ff]);
     }
 }
 
@@ -763,13 +763,13 @@ struct State
 
 bool PathManagerServer_AttachTask(State* state, Item** item)
 {
-    bool acquired;
+    bool bresult;
     if (state->enabled)
-        acquired = _InterlockedCompareExchange(&state->lock, 1, 0) == 0;
+        bresult = _InterlockedCompareExchange(&state->lock, 1, 0) == 0;
     else
-        acquired = false;
+        bresult = false;
 
-    if (acquired)
+    if (bresult)
     {
         _mm_mfence();
         _InterlockedIncrement(&(*item)->refCount);
@@ -786,7 +786,7 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
     {
         (*item)->unk6c = 1;
     }
-    return acquired;
+    return bresult;
 }
 
 // @f4 0x1424aac00  bscore/BSTObjectArena.h:554

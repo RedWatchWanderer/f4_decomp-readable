@@ -221,7 +221,7 @@ void BGSInventoryList::AddItem_PostLock(
     unsigned int* apuiOldCount,
     unsigned int* apuiNewCount)
 {
-    bool bFound = false;
+    bool bfound = false;
     char cQuickkey = -2;
 
     if (apuiOldCount) {
@@ -232,7 +232,7 @@ void BGSInventoryList::AddItem_PostLock(
     }
 
     uint32_t uiItemIdx = 0;
-    for (; !bFound && uiItemIdx < DataA.size; ++uiItemIdx) {
+    for (; !bfound && uiItemIdx < DataA.size; ++uiItemIdx) {
         if (apObj == DataA[uiItemIdx].pObject) {
             BGSInventoryItem::Stack* pStack = 0;
             uint32_t uiStackID = 0;
@@ -249,7 +249,7 @@ void BGSInventoryList::AddItem_PostLock(
                     if (apuiNewCount) {
                         *apuiNewCount = pStack->uiCount;
                     }
-                    bFound = true;
+                    bfound = true;
                     Notify(BGSInventoryListEvent::Event(1, GetOwner(), apObj, pStack->uiCount, uiStackID));
                 } else if (cQuickkey == -2) {
                     if (!pStack->spExtra->CompareListForUI(*arStack.spExtra)) {
@@ -257,9 +257,9 @@ void BGSInventoryList::AddItem_PostLock(
                     }
                 }
                 ++uiStackID;
-            } while (!bFound && pStack->spNextStack);
+            } while (!bfound && pStack->spNextStack);
 
-            if (!bFound) {
+            if (!bfound) {
                 EnterCriticalSection(&BGSInventoryItem_InventoryCS);
                 pStack->spNextStack = new BGSInventoryItem::Stack(arStack);
                 if (pStack->spNextStack && cQuickkey != -2) {
@@ -268,14 +268,14 @@ void BGSInventoryList::AddItem_PostLock(
                 if (apuiNewCount) {
                     *apuiNewCount = arStack.uiCount;
                 }
-                bFound = true;
+                bfound = true;
                 Notify(BGSInventoryListEvent::Event(0, GetOwner(), apObj, 0, uiStackID));
                 LeaveCriticalSection(&BGSInventoryItem_InventoryCS);
             }
         }
     }
 
-    if (!bFound) {
+    if (!bfound) {
         EnterCriticalSection(&BGSInventoryItem_InventoryCS);
         unsigned int uiIdx = DataA.Add(apObj, BGSInventoryItem::Stack(arStack));
         if (apuiNewCount && uiIdx < DataA.size) {

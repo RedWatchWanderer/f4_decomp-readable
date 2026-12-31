@@ -155,37 +155,37 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::CreateStandardContext(
     unsigned int outputSize = UncompressedSize > 0x400 ? UncompressedSize : 0x400;
     outputSize = outputSize < 0x20000 ? outputSize : 0x20000;
 
-    unsigned int bufferSize = inputSize + static_cast<unsigned int>(sizeof(StandardContext)) + outputSize;
+    unsigned int totalSize = inputSize + static_cast<unsigned int>(sizeof(StandardContext)) + outputSize;
     if (spSource->DoQTaggedPrioritizedReadSupported())
     {
         Flags |= CtxMultiplexedC;
         if (CompressedSize > 0x10000)
         {
             inputCount = 2;
-            bufferSize += inputSize;
+            totalSize += inputSize;
         }
     }
 
-    void* buffer;
+    void* pctxBuffer;
     if (uiFlags & UseReadBuffer)
     {
-        buffer = ReadBuffer::Allocate(bufferSize);
-        if (buffer)
+        pctxBuffer = ReadBuffer::Allocate(totalSize);
+        if (pctxBuffer)
         {
             Flags |= CtxInFullReadC;
         }
         else
         {
-            buffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bufferSize, 8);
+            pctxBuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(totalSize, 8);
             Flags |= CtxInScrapHeapC;
         }
     }
     else
     {
-        buffer = MemoryManager::Instance().Allocate(bufferSize, 0, false);
+        pctxBuffer = MemoryManager::Instance().Allocate(totalSize, 0, false);
     }
 
-    pStandardCtx = buffer ? new (buffer) StandardContext(static_cast<char*>(buffer) + sizeof(StandardContext),
+    pStandardCtx = pctxBuffer ? new (pctxBuffer) StandardContext(static_cast<char*>(pctxBuffer) + sizeof(StandardContext),
                                                          inputSize, inputCount, outputSize, CompressedSize)
                           : 0;
 

@@ -564,23 +564,23 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
             kDiff = BulletAutoAim - Get3D(false)->m_kWorldBound.m_kCenter;
         }
     } else if (spvatsTargetRef && spcurrentVATSAction) {
-        Actor* pTarget = (spvatsTargetRef->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spvatsTargetRef)) : 0;
-        if (pTarget) {
+        Actor* pactor = (spvatsTargetRef->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spvatsTargetRef)) : 0;
+        if (pactor) {
             NiPoint3 targetPos = NiPoint3::ZERO;
-            NiAVObject* pLimbObj = 0;
+            NiAVObject* ptargetAVObj = 0;
             if (spcurrentVATSAction->eLimb != BGSBodyPartDefs::LIMB_NONE) {
-                BGSBodyPartData* pBodyPartData = pTarget->GetBodyPartData();
+                BGSBodyPartData* pBodyPartData = pactor->GetBodyPartData();
                 BGSBodyPart* pBodyPart = pBodyPartData ? pBodyPartData->GetBodyPart(spcurrentVATSAction->eLimb) : 0;
                 if (pBodyPart) {
-                    NiAVObject* p3D = pTarget->Get3D();
-                    pLimbObj = BSUtilities::GetObjectByName(p3D, pBodyPart->TargetName, true, true);
+                    NiAVObject* p3D = pactor->Get3D();
+                    ptargetAVObj = BSUtilities::GetObjectByName(p3D, pBodyPart->TargetName, true, true);
                 }
             }
-            if (!pLimbObj) {
-                ACTOR_LOS_LOCATION eLocation = RequestLOSLocation(pTarget, DETECTION_PRIORITY_3);
-                targetPos = pTarget->CalculateLOSLocation(eLocation);
+            if (!ptargetAVObj) {
+                ACTOR_LOS_LOCATION eLocation = RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
+                targetPos = pactor->CalculateLOSLocation(eLocation);
             }
-            kDiff = (pLimbObj ? pLimbObj->m_kWorld.m_Translate : targetPos) - startPos;
+            kDiff = (ptargetAVObj ? ptargetAVObj->m_kWorld.m_Translate : targetPos) - startPos;
         }
     } else {
         NiPointer<Actor> spautoAimActor;

@@ -102,9 +102,9 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
   float fangleX = 0, fangleY = 0, fangleZ = 0;
   if (state->mode == 1 && state->view) {
     View *v = state->view;
-    AlternateView *c = v->count > 0 ? v->views[0] : 0;
-    if (c)
-      c->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
+    AlternateView *pcamera = v->count > 0 ? v->views[0] : 0;
+    if (pcamera)
+      pcamera->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
     else
       v->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
   }

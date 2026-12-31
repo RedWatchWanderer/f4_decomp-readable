@@ -1964,14 +1964,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_Data(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3);
+                BSResource_Streamer_ScheduleRequest_Data(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3);
                 uint32_t slot = 0x4;
                 uint32_t probes = 0x4;
                 do {
@@ -1987,14 +1987,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x4);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -2428,10 +2428,10 @@ namespace BSResource {
 // src: PC_PDB_2019 0x14036a400
 void BSResource::EntryDBBase<CCGTraits>::EmptyLoadQueue() {
   CCGTraits::CArgs cargs;
-  CCGEntry* pEntry;
-  while ((pEntry = EStreamer.PopBestRequest(cargs)) != 0) {
-    if (TryFailEntryAction((EntryBase*)pEntry) == TFA_REQUEUE)
-      ReleaseQueue.Push(pEntry);
+  CCGEntry* pentry;
+  while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
+    if (TryFailEntryAction((EntryBase*)pentry) == TFA_REQUEUE)
+      ReleaseQueue.Push(pentry);
   }
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB
@@ -2653,10 +2653,10 @@ namespace BSResource {
     void EntryDBBase<EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > >::EmptyLoadQueue()
     {
         CArgs cargs;
-        EntryType* pEntry;
-        while ((pEntry = EStreamer.PopBestRequest(cargs)) != 0) {
-            if (EntryDBBaseUtil::TryFailEntryAction(pEntry) == 1)
-                ReleaseQueue.Push(pEntry, 3);
+        EntryType* pentry;
+        while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
+            if (EntryDBBaseUtil::TryFailEntryAction(pentry) == 1)
+                ReleaseQueue.Push(pentry, 3);
         }
     }
 }
@@ -3037,10 +3037,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -3512,11 +3512,11 @@ template <class Traits>
 bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy)
 {
     CArgs cargs;
-    Entry_t* entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = entry != 0;
-    if (popped && !LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
-        while ((entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
-            if (LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
+    Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool popped = pentry != 0;
+    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+        while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
+            if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
@@ -3669,11 +3669,11 @@ private:
 // src: PC_PDB_2019 0x14036c6d0
 bool EntryDBBase<CCGEntryTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy) {
     CCGEntryTraits::CArgs cargs;
-    CCGEntry* pEntry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool bResult = pEntry != 0;
-    if (bResult && !LoadEntryFromQueue(pEntry, cargs, abSkipIfBusy)) {
-        while ((pEntry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
-            if (LoadEntryFromQueue(pEntry, cargs, abSkipIfBusy))
+    CCGEntry* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool bResult = pentry != 0;
+    if (bResult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+        while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
+            if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
                 break;
         }
     }

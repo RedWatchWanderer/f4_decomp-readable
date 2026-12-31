@@ -838,17 +838,17 @@ void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortableArray* arArray
 {
     while (aiLowIndex < aiHighIndex)
     {
-        const uint32_t pivot = ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0)
+        const uint32_t pivotPosition = ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0)
         {
-            ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(arArray, arFunctor, aiLowIndex, pivot - 1);
+            ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
 
-        if (pivot >= arArray->size - 1)
+        if (pivotPosition >= arArray->size - 1)
         {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra
@@ -1393,14 +1393,14 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     int *v2;
     int64_t *v3;
     uint8_t *v4;
-    int v5;
+    int uisize;
     int64_t v6;
 
     v6 = *(int64_t *)(self + 0x20);
     if (v6 != 0) {
-        v5 = *(int *)(self + 4);
-        while (v5 != 0) {
-            v5 = v5 + -1;
+        uisize = *(int *)(self + 4);
+        while (uisize != 0) {
+            uisize = uisize + -1;
             if (*(int64_t *)(v6 + 0x10) != 0) {
                 ((void (*)(int64_t, int64_t))(aFunctor))(v6,v6 + 8);
                 v2 = *(int **)(v6 + 8);
@@ -1673,30 +1673,30 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_c
 
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(NiAVObject* ap3D, ScenegraphVisitor visitor)
 {
-    BSVisit::BSVisitControl result = BSVisit::Continue;
+    BSVisit::BSVisitControl econtrol = BSVisit::Continue;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = visitor(node);
-            if (result == BSVisit::SkipChildren)
+            econtrol = visitor(pnode);
+            if (econtrol == BSVisit::SkipChildren)
             {
-                result = BSVisit::Continue;
+                econtrol = BSVisit::Continue;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != BSVisit::Stop; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        econtrol = BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject
 
@@ -2397,11 +2397,11 @@ uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArray
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ScoredEntry));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<ScoredEntry*>(data)[index]) ScoredEntry(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ScoredEntry));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<ScoredEntry*>(data)[iindex]) ScoredEntry(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSAddonNodeSoundHandleExtra
 
@@ -3003,7 +3003,7 @@ extern "C" void BSTScatterTableKernel_SetAt_BGSAddonNode_2(
 template <>
 void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
-    Entry* oldEntries = entries;
+    Entry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
@@ -3025,19 +3025,19 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
         }
     }
 
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSAddonNode_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSAddonNode_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra
@@ -3201,28 +3201,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

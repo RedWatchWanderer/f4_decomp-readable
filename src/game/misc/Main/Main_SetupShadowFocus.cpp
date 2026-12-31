@@ -646,46 +646,46 @@ static bool IsFocusCandidate(TESObjectREFR* apRef)
 // src: PC_PDB_2019 0x140d3dc10
 void Main::SetupShadowFocus()
 {
-    bool bResult = true;
+    bool bmorefocusshadows = true;
     BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState);
-    bool bDialogue = spState.pPtr && spState->uiId == 12;
+    bool bdialogue = spState.pPtr && spState->uiId == 12;
     if (pPlayer->Get3D(false) && !pPlayer->Get3D(false)->GetAppCulled())
     {
-        bResult = DrawWorld::SetSunShadowFocusTarget(static_cast<BSFadeNode*>(pPlayer->Get3D(false)), bDialogue);
-        if (!bResult)
+        bmorefocusshadows = DrawWorld::SetSunShadowFocusTarget(static_cast<BSFadeNode*>(pPlayer->Get3D(false)), bdialogue);
+        if (!bmorefocusshadows)
             return;
     }
 
-    if (bDialogue)
+    if (bdialogue)
     {
         DialogueCameraState* pDialogueState = static_cast<DialogueCameraState*>(spState.pPtr);
         TESObjectREFR* pSpeaker = pDialogueState->pSpeaker;
         if (IsFocusCandidate(pSpeaker))
         {
-            NiAVObject* p3D = pSpeaker->Get3D(false);
-            if (p3D && (unsigned char)(p3D->uFlags >> 14) & 1)
+            NiAVObject* p3d = pSpeaker->Get3D(false);
+            if (p3d && (unsigned char)(p3d->uFlags >> 14) & 1)
             {
-                BSFadeNode* pFadeNode = p3D->IsFadeNode();
+                BSFadeNode* pFadeNode = p3d->IsFadeNode();
                 if (pFadeNode && !((unsigned char)(pFadeNode->uFlags >> 29) & 1))
-                    bResult = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bDialogue);
+                    bmorefocusshadows = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue);
             }
         }
         TESObjectREFR* pTarget = pDialogueState->pTarget;
         if (IsFocusCandidate(pTarget))
         {
-            if (!bResult)
+            if (!bmorefocusshadows)
                 return;
-            NiAVObject* p3D = pTarget->Get3D(false);
-            if (p3D && (unsigned char)(p3D->uFlags >> 14) & 1)
+            NiAVObject* p3d = pTarget->Get3D(false);
+            if (p3d && (unsigned char)(p3d->uFlags >> 14) & 1)
             {
-                BSFadeNode* pFadeNode = p3D->IsFadeNode();
+                BSFadeNode* pFadeNode = p3d->IsFadeNode();
                 if (pFadeNode && !((unsigned char)(pFadeNode->uFlags >> 29) & 1))
-                    bResult = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bDialogue);
+                    bmorefocusshadows = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue);
             }
         }
     }
 
-    if (!bResult || !sortedVisibleHighActorsA.size)
+    if (!bmorefocusshadows || !sortedVisibleHighActorsA.size)
         return;
 
     float fMaxDistanceSquared = fMaxFocusShadowMapDistance.Float() * fMaxFocusShadowMapDistance.Float();
@@ -723,7 +723,7 @@ void Main::SetupShadowFocus()
         if (spactor && spactor->Get3D())
         {
             BSFadeNode* pFadeNode = spactor->Get3D()->IsFadeNode();
-            if (!((unsigned char)(pFadeNode->uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pFadeNode, bDialogue))
+            if (!((unsigned char)(pFadeNode->uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue))
                 break;
         }
     }

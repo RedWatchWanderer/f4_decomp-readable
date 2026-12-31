@@ -145,12 +145,12 @@ static_assert(sizeof(NiPoint3Interpolator) == 56, "layout");
 NiObject* NiPoint3Interpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiPoint3Interpolator* clone = new NiPoint3Interpolator;
-    NiKeyBasedInterpolator_CopyMembers(this, clone, kCloning);
-    clone->m_kPoint3Value = m_kPoint3Value;
-    clone->m_spPoint3Data.AssignFrom(m_spPoint3Data);
-    clone->m_uiLastIdx = m_uiLastIdx;
-    return clone;
+    NiPoint3Interpolator* pkObject = new NiPoint3Interpolator;
+    NiKeyBasedInterpolator_CopyMembers(this, pkObject, kCloning);
+    pkObject->m_kPoint3Value = m_kPoint3Value;
+    pkObject->m_spPoint3Data.AssignFrom(m_spPoint3Data);
+    pkObject->m_uiLastIdx = m_uiLastIdx;
+    return pkObject;
 }
 }   // namespace ns_NiPoint3Interpolator_CreateClone
 
@@ -196,16 +196,16 @@ private:
 // that range.
 NiInterpolator* NiPoint3Interpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
-    NiPoint3Interpolator* sequenceInterpolator =
+    NiPoint3Interpolator* pseqInterp =
         static_cast<NiPoint3Interpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (m_spPoint3Data && sequenceInterpolator)
+    if (m_spPoint3Data && pseqInterp)
     {
         NiPointer<NiPosData> spnewPoint3Data;
         m_spPoint3Data->GetSequenceData(aStartTime, aEndTime, spnewPoint3Data);
-        sequenceInterpolator->SetPoint3Data(spnewPoint3Data);
-        sequenceInterpolator->m_uiLastIdx = 0;
+        pseqInterp->SetPoint3Data(spnewPoint3Data);
+        pseqInterp->m_uiLastIdx = 0;
     }
 
-    return sequenceInterpolator;
+    return pseqInterp;
 }
 }   // namespace ns_NiPoint3Interpolator_GetSequenceInterpolator

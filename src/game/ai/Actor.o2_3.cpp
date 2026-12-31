@@ -79,21 +79,21 @@ int Actor_lambda_4f954974_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = Actor_lambda_4f954974_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = Actor_lambda_4f954974_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(item, visitor);
                 }
             }
@@ -248,23 +248,23 @@ namespace BSVisit
     BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const Functor& visitor)
     {
         uint32_t i = 0;
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
             bhkNPCollisionObject* collision = apAVObject->m_spCollisionObject;
             if (collision)
                 visitor(collision);
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                uint32_t count = node->m_childrenSize;
-                for (; i < count; ++i) {
-                    if (result == kStop)
+                uint32_t icount = node->m_childrenSize;
+                for (; i < icount; ++i) {
+                    if (econtrol == kStop)
                         break;
                     NiAVObject* child = node->m_children[i];
-                    result = TraverseScenegraphNPCollision(child, visitor);
+                    econtrol = TraverseScenegraphNPCollision(child, visitor);
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphNPCollision<StopCollisionVelocityFunctor>(NiAVObject* apAVObject, const StopCollisionVelocityFunctor& visitor);
@@ -423,21 +423,21 @@ int Actor_lambda_bfcd35c4_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = Actor_lambda_bfcd35c4_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = Actor_lambda_bfcd35c4_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(item, visitor);
                 }
             }
@@ -474,21 +474,21 @@ int Actor_lambda_c16cb036_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = Actor_lambda_c16cb036_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = Actor_lambda_c16cb036_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(item, visitor);
                 }
             }
@@ -8826,15 +8826,15 @@ struct LocalFindNPCActorInFactionFunctor {
 };
 
 ForEachResult LocalFindNPCActorInFactionFunctor::operator()(TESNPC* apForm) {
-    TESNPC* pForm = apForm->cFormType == 0x2d ? apForm : 0;
-    if (pForm && pForm->GetUniqueFlag()) {
-        if (!pNPC && pForm->kActorBaseData.TESActorBaseData_IsInFaction(pFaction)) {
-            pNPC = pForm;
+    TESNPC* pnpc = apForm->cFormType == 0x2d ? apForm : 0;
+    if (pnpc && pnpc->GetUniqueFlag()) {
+        if (!pNPC && pnpc->kActorBaseData.TESActorBaseData_IsInFaction(pFaction)) {
+            pNPC = pnpc;
         }
-        pActor = TESNPC::TESNPC_GetUniqueActor(pForm);
+        pActor = TESNPC::TESNPC_GetUniqueActor(pnpc);
         if (pActor) {
             if (pActor->IsInFaction(pFaction)) {
-                pNPC = pForm;
+                pNPC = pnpc;
                 return kStop;
             }
         }
@@ -11138,13 +11138,13 @@ uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_24_Add(Struct* pThis, const u
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
     functor.ptr = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o20, &functor, pThis->m_o00 & 0x7FFFFFFF, 4);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o20, &functor, pThis->m_o00 & 0x7FFFFFFF, 4);
     uint32_t* pData = (pThis->m_o00 & 0x80000000) ? (uint32_t*)&pThis->m_o08 : (uint32_t*)pThis->m_o08;
-    uint32_t* pElem = &pData[idx];
+    uint32_t* pElem = &pData[iindex];
     if (pElem) {
         *pElem = *amValue;
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Add
 
@@ -13575,10 +13575,10 @@ struct EntryScrapArray
 
 void EntryScrapArray::DestroyItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* item = data + aiStartIndex;
+    Entry* ploc = data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        item->~Entry();
-        ++item;
+        ploc->~Entry();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSPathingSolution

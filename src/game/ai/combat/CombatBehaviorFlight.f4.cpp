@@ -3282,11 +3282,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_FLY_STATE(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_FLY_STATE(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -3314,11 +3314,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc2(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorFunc2(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorFunc2(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -3360,11 +3360,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -3917,12 +3917,12 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add(const B
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(BSPathingGoal));
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(BSPathingGoal));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSPathingGoal*>(allocator.data) + index) BSPathingGoal(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSPathingGoal*>(allocator.data) + iindex) BSPathingGoal(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add
 

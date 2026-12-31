@@ -105,10 +105,10 @@ void NiBlendInterpolator::CopyMembers(NiBlendInterpolator* pkDest, NiCloningProc
 
     if (!GetManagerControlled())
     {
-        for (unsigned char index = 0; index < m_ucArraySize; index++)
+        for (unsigned char uc = 0; uc < m_ucArraySize; uc++)
         {
-            InterpArrayItem& source = m_pkInterpArray[index];
-            InterpArrayItem& destination = pkDest->m_pkInterpArray[index];
+            InterpArrayItem& source = m_pkInterpArray[uc];
+            InterpArrayItem& destination = pkDest->m_pkInterpArray[uc];
             if (source.m_spInterpolator)
             {
                 destination.m_spInterpolator = static_cast<NiInterpolator*>(source.m_spInterpolator->CreateClone(kCloning));

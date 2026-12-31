@@ -371,9 +371,9 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
         case kOBTE:
         case kOBLT:
         case kOBML: {
-            void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
-            if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, apFile);
+            void* ptemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
+            if (ptemplate)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case kSTCP:
@@ -798,9 +798,9 @@ void BGSImpactData::CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrie
         }
         else
         {
-            NiPoint3A kSurfaceNormal = arSurfaceNormal;
-            kSurfaceNormal.Unitize();
-            arOrientationVec = arProjectileMovement - kSurfaceNormal * (arProjectileMovement.Dot(kSurfaceNormal) * 2.0f);
+            NiPoint3A normalVec = arSurfaceNormal;
+            normalVec.Unitize();
+            arOrientationVec = arProjectileMovement - normalVec * (arProjectileMovement.Dot(normalVec) * 2.0f);
         }
         break;
     default:

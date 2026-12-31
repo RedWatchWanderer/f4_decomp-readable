@@ -696,10 +696,10 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
                 ScaleToHkVector(startPos, kstart);
                 SetRayOriginDirection(arPickData.npCastQuery.m_ray, kstart, kdirection, klength);
                 TESObjectCELL* pcell = pPlayer->pParentCell;
-                NiAVObject* ppicked = pcell->Pick(arPickData);
-                if (ppicked)
+                NiAVObject* pinitialObjHit = pcell->Pick(arPickData);
+                if (pinitialObjHit)
                 {
-                    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(ppicked);
+                    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pinitialObjHit);
                     if (pref)
                     {
                         NiPointer<TESObjectREFR> sppickRef(pref);
@@ -725,8 +725,8 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
                         }
                         else
                         {
-                            TESWorldSpace* pworld = pPlayer->GetWorldSpace();
-                            *apTargetCell = pworld ? pworld->GetCellFromWorldCoord(atargetLocation) : pPlayer->pParentCell;
+                            TESWorldSpace* pworldSpace = pPlayer->GetWorldSpace();
+                            *apTargetCell = pworldSpace ? pworldSpace->GetCellFromWorldCoord(atargetLocation) : pPlayer->pParentCell;
                         }
                     }
                 }

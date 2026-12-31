@@ -65,13 +65,13 @@ struct EnableOwner {
 // src: reasoned name (enables the target when the current value is zero, only when its state bit differs)
 void EnableOwner_Sync(EnableOwner* owner)
 {
-    NiAVObject* target = owner->target;
-    if (target) {
-        float value = BShkFloatController_GetRawValue();
-        bool enabled = target->enabled;
-        bool enable = value == 0.0f;
-        if (enabled != enable) {
-            target->SetEnabled(enable);
+    NiAVObject* ptarget = owner->target;
+    if (ptarget) {
+        float fvalue = BShkFloatController_GetRawValue();
+        bool enabled = ptarget->enabled;
+        bool bdesired = fvalue == 0.0f;
+        if (enabled != bdesired) {
+            ptarget->SetEnabled(bdesired);
         }
     }
 }

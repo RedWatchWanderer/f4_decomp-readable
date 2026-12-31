@@ -978,9 +978,9 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                                 BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler->OnCharacterBumped(this, pOther);
                         }
 
-                        hkVector4f velocity = InitialVelocity;
-                        velocity.zeroComponent<2>();
-                        if (velocity.allEqualZero<3>(hkSimdFloat32(0.0001f))) {
+                        hkVector4f vel = InitialVelocity;
+                        vel.zeroComponent<2>();
+                        if (vel.allEqualZero<3>(hkSimdFloat32(0.0001f))) {
                             if (pOther->iPriority < iPriority)
                                 bUseInputVelocity = true;
                         }

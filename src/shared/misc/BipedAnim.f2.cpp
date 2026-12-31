@@ -329,22 +329,22 @@ private:
 // src: PC_PDB_2019 0x1401c4b90
 BSVisit::BSVisitControl lambda_b548809170cc7245b61d6187626d0412::operator()(NiAVObject* apObj) const {
     if (apObj) {
-        NiLight* light = apObj->AsLight();
-        if (!light || shadowScene->GetLight(light))
+        NiLight* plight = apObj->AsLight();
+        if (!plight || shadowScene->GetLight(plight))
             return BSVisit::kContinue;
 
-        if (light->IsKindOf(&NiPointLight_ms_RTTI)) {
-            NiPointLight* pointLight = static_cast<NiPointLight*>(light);
+        if (plight->IsKindOf(&NiPointLight_ms_RTTI)) {
+            NiPointLight* pointLight = static_cast<NiPointLight*>(plight);
             if (0.0f == pointLight->m_fAtten2)
                 pointLight->m_fAtten2 = 2.0f;
         }
 
-        shadowScene->AddLight(light, true);
+        shadowScene->AddLight(plight, true);
         if (reference == TESObjectREFR_pPlayerRefr) {
-            PlayerCharacter_AddPlayerLight(pPlayer_2, light, firstPerson);
+            PlayerCharacter_AddPlayerLight(pPlayer_2, plight, firstPerson);
 
             const bool appCulled = pPlayer_2->Get3D(false)->GetAppCulled();
-            light->SetAppCulled(appCulled != firstPerson || BipedAnim::FadeNodeOrParentCulled(light));
+            plight->SetAppCulled(appCulled != firstPerson || BipedAnim::FadeNodeOrParentCulled(plight));
         }
         return BSVisit::kContinue;
     }

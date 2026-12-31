@@ -555,8 +555,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
     if (CurrentProcess()) CurrentProcess()->SetKillQueued(false);
     if (IsDeferredKill()) {
         unsigned state = (State() >> 14) & 7;
-        void* combat = Member<void*>(this, 0x418);
-        if (state && state != 5 && combat && HasBit(Member<unsigned>(combat, 0x1d8), 0x8000u))
+        void* praceC = Member<void*>(this, 0x418);
+        if (state && state != 5 && praceC && HasBit(Member<unsigned>(praceC, 0x1d8), 0x8000u))
             InitiateProceduralFlightCrashLanding();
         Actor_AddDeferredKill(this);
         unsigned handle;
@@ -592,8 +592,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
     Flags() &= ~4u;
     Actor* eventActor = this;
     CombatManager_ForEachCombatant_lambda_c1df2447(BSTSingletonSDMBase_pinstanceS_CombatManager, &eventActor);
-    bool active = false;
-    if (CurrentProcess() && AIProcess_GetIsAggressor(CurrentProcess())) active = true;
+    bool bAggressor = false;
+    if (CurrentProcess() && AIProcess_GetIsAggressor(CurrentProcess())) bAggressor = true;
     SetState(false);
     Actor_EndInterruptPackage(this, false);
     if (CurrentProcess()) {
@@ -674,9 +674,9 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 AVOwner()->ModValue(2, stat3, desired - actual);
                 return;
             }
-            void* package = Actor_GetCurrentEditorPackage(this);
+            void* ppack = Actor_GetCurrentEditorPackage(this);
             ExtraDataList_RemovePlayerCrimeListExtra(Member<void*>(this, 0x100), this);
-            if (package && Member<unsigned char>(package, 0x24) != 15) Actor_EndInterruptPackage(this, false);
+            if (ppack && Member<unsigned char>(ppack, 0x24) != 15) Actor_EndInterruptPackage(this, false);
             if (CurrentProcess()) {
                 AIProcess_SetBreathTimer(CurrentProcess(), real_41a00000);
                 unsigned handle;
@@ -712,7 +712,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             Counted::Release(victim.instance);
         }
         if (apAttacker && (!Member<void*>(this, 0x328) || CombatController_IsActoraCombatTarget(Member<void*>(this, 0x328), apAttacker))) {
-            if (active || Actor_ShouldAttackWithoutCrime(this, apAttacker)) Flags() &= ~4u;
+            if (bAggressor || Actor_ShouldAttackWithoutCrime(this, apAttacker)) Flags() &= ~4u;
             else if (Actor_GetCrimeTrackingFaction(this)) Flags() |= 4;
             if (playerAttacker) {
                 unsigned rel = Actor_GetFactionFightReaction(this, pPlayer_2);
@@ -842,12 +842,12 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (playerVictim) {
             UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
             if (bVATSPlayerDeath_uValue_str) {
-                bool change = !pPlayer_2->CheckPlayer();
-                if (change) bhkNPCollisionObject_ResetSim(TESObjectREFR_Get3D(this), true);
+                bool previouslyInFirstPerson = !pPlayer_2->CheckPlayer();
+                if (previouslyInFirstPerson) bhkNPCollisionObject_ResetSim(TESObjectREFR_Get3D(this), true);
                 void* spcommand = 0;
                 if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) != 1 || !VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand) || Member<unsigned>(spcommand, 4) != 9) {
                     VATS_InitPlayerDeath(BSTSingletonSDMBase_pinstanceS_VATS);
-                    if (change) {
+                    if (previouslyInFirstPerson) {
                         void* cell = Member<void*>(this, 0xb8);
                         void* setWorldFunc = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
                         WorldLock worldLock(setWorldFunc);
@@ -889,8 +889,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             float time = Calendar_GetHoursPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
             AIProcess_SetDeathTime(CurrentProcess(), time);
         }
-        void* base = ExtraDataList_GetLevCreaOriginalBase(Member<void*>(this, 0x100));
-        TES_AddDeadCount(tes_2, base ? base : Member<void*>(this, 0xe0), 1);
+        void* pdeadbase = ExtraDataList_GetLevCreaOriginalBase(Member<void*>(this, 0x100));
+        TES_AddDeadCount(tes_2, pdeadbase ? pdeadbase : Member<void*>(this, 0xe0), 1);
         if (TESObjectREFR_HasLocationRefType(this, false)) {
             BGSLocation_SetRefMetaDataFlag(Member<unsigned>(this, 0x14), SpecialRefMetaData::DEAD, true);
             if (Member<void*>(this, 0x2f8) && !Member<bool>(Member<void*>(this, 0x2f8), 0x134) && BGSLocation_IsBoss(this))
@@ -980,8 +980,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                         NiAVObject_Update(character, &update);
                         bhkWorld_SetMotion(character, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
                     }
-                    bool applyImpulse = CurrentProcess() ? AIProcess_GetAllowDeathForce(CurrentProcess()) : true;
-                    if (GetProcessLevel() == 0 && applyImpulse) {
+                    bool ballowDeathForce = CurrentProcess() ? AIProcess_GetAllowDeathForce(CurrentProcess()) : true;
+                    if (GetProcessLevel() == 0 && ballowDeathForce) {
                         if (abRagdollInstant) {
                             AIProcess_ClearDeathForce(CurrentProcess());
                             hkSimdFloat32 minSq;
@@ -990,10 +990,10 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                             if (charVelocity.length<3>().isLess(minLen))
                                 bhkUtilFunctions::AddVelocity(character, MinDynamicMotionLinVel, false);
                         } else {
-                            float magnitude = AIProcess_GetDeathForce(CurrentProcess());
-                            if (magnitude != fDeathForceCleared_uValue_str) {
+                            float fdeathForce = AIProcess_GetDeathForce(CurrentProcess());
+                            if (fdeathForce != fDeathForceCleared_uValue_str) {
                                 float forceMult = fDeathForceSpellImpactMult_uValue_str;
-                                Actor_DoWeaponKillForce_float(this, apAttacker, magnitude, forceMult, AIProcess_GetDeathForceDirection(CurrentProcess()),
+                                Actor_DoWeaponKillForce_float(this, apAttacker, fdeathForce, forceMult, AIProcess_GetDeathForceDirection(CurrentProcess()),
                                               &Member<NiPoint3>(this, 0xd0), true, 0);
                                 AIProcess_ClearDeathForce(CurrentProcess());
                             } else {

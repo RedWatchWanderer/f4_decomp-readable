@@ -427,12 +427,12 @@ struct NiMatrix3 {
 // src: PC_PDB_2019 0x141b91600
 void NiMatrix3::FromEulerAnglesYZX(float fYAngle, float fZAngle, float fXAngle)
 {
-    DirectX::XMMATRIX aroundX = DirectX::XMMatrixRotationX(-fXAngle);
+    DirectX::XMMATRIX X = DirectX::XMMatrixRotationX(-fXAngle);
     DirectX::XMMATRIX aroundY = DirectX::XMMatrixRotationY(-fYAngle);
-    DirectX::XMMATRIX aroundZ = DirectX::XMMatrixRotationZ(-fZAngle);
-    aroundX *= aroundZ;
-    aroundX = aroundX * aroundY;
-    *this = NiMatrix3(aroundX);
+    DirectX::XMMATRIX Z = DirectX::XMMatrixRotationZ(-fZAngle);
+    X *= Z;
+    X = X * aroundY;
+    *this = NiMatrix3(X);
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYZX
 

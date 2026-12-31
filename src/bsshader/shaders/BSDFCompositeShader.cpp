@@ -320,10 +320,10 @@ void BSGraphics_CheckCurrentThread();
 // src: RTTI (BSDFCompositeShader, virtual slot 2): sets up the shaders and render state for a technique
 bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
 {
-    uint32_t vertexShader = BSDFCompositeShaderMacros_GetVertexShaderID(auiCurrentPass);
+    uint32_t uivsid = BSDFCompositeShaderMacros_GetVertexShaderID(auiCurrentPass);
     uint32_t pixelShader = BSDFCompositeShaderMacros_GetPixelShaderID(auiCurrentPass);
-    bool ok = BSShader_BeginTechnique(this, vertexShader, 0, 0, pixelShader);
-    if (ok) {
+    bool bok = BSShader_BeginTechnique(this, uivsid, 0, 0, pixelShader);
+    if (bok) {
 
         RenderField<uint32_t>(this, 0x118) = auiCurrentPass;
         RenderField<uint32_t>(this, 0x11c) = auiCurrentPass & 7;
@@ -384,7 +384,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
             }
         }
 
-        ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ShaderBufferSlot* ppixelgroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         if ((auiCurrentPass & 0x800) || (auiCurrentPass & 0x100)) {
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xa, 2, 0);
             {
@@ -403,7 +403,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
         if (RenderField<uint32_t>(this, 0x118) & 0x800) {
             uint8_t index = BSShader_pCurrentPixelShader->GetParameterIndex(9);
             if (index != UINT8_MAX) {
-                float* values = slot->constants + index;
+                float* values = ppixelgroup->constants + index;
                 values[0] = fSSLRIntensity_uValue_str;
                 values[1] = fSSLRAngleThreshold_uValue_str;
                 values[2] = fSSLREdgeFadeFactor_uValue_str;
@@ -411,7 +411,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
             }
             index = BSShader_pCurrentPixelShader->GetParameterIndex(10);
             if (index != UINT8_MAX) {
-                float* values = slot->constants + index;
+                float* values = ppixelgroup->constants + index;
                 values[0] = fSSLRVerticalAlignmentPower_uValue_str;
                 values[1] = fSSLRRayStepScale_uValue_str;
                 values[2] = fSSLRBlendingPower_uValue_str;
@@ -421,7 +421,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
         if (RenderField<uint32_t>(this, 0x118) & 0x100) {
             uint8_t index = BSShader_pCurrentPixelShader->GetParameterIndex(7);
             if (index != UINT8_MAX) {
-                float* values = slot->constants + index;
+                float* values = ppixelgroup->constants + index;
                 values[0] = fSSSSSPower_uValue_str;
                 values[1] = fSSSSSDepthCorrection_uValue_str;
                 values[2] = fSSSSS1stPersonDepthMultiplier_uValue_str;
@@ -486,19 +486,19 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
         }
 
         BSGraphics_CheckCurrentThread();
-        if (slot->buffer)
-            BSGraphics_pContext->Unmap(slot->buffer);
+        if (ppixelgroup->buffer)
+            BSGraphics_pContext->Unmap(ppixelgroup->buffer);
 
         BSGraphics_CheckCurrentThread();
         const uint32_t constantBufferSlot = 0;
         CURRENT_STAGE(s);
         GpuBuffer*& binding = s->GetPixelConstantBuffer(constantBufferSlot);
-        if (slot->buffer != binding) {
-            BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &slot->buffer);
-            binding = slot->buffer;
+        if (ppixelgroup->buffer != binding) {
+            BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &ppixelgroup->buffer);
+            binding = ppixelgroup->buffer;
         }
     }
-    return ok;
+    return bok;
 }
 }   // namespace ns_BSDFCompositeShader_SetupTechnique
 #pragma pop_macro("CURRENT_STAGE")
@@ -1143,23 +1143,23 @@ struct BSDFCompositeShader {
 
 void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int uiInstanceStartIdx, bool abDecalTSNormal) {
     bool masked = false;
-    uint32_t newTechnique = 0x1010;
+    uint32_t uitechniqueID = 0x1010;
     StringEntry* overlay = material->overlayTexture.entry;
     if (overlay) {
         uint32_t kind = overlay->flags & 0x70000000;
         if (kind == 0x30000000 || kind == 0x40000000) {
             masked = true;
-            newTechnique = material->bParallaxOcclusionShadows ? 0xc1010 : 0x41010;
+            uitechniqueID = material->bParallaxOcclusionShadows ? 0xc1010 : 0x41010;
         }
     }
     if (!(0.0f >= BSShaderManager_St->effectStrength))
-        newTechnique |= 0x20000;
+        uitechniqueID |= 0x20000;
     if (abDecalTSNormal)
-        newTechnique |= 0x2000;
-    if (newTechnique != technique) {
-        technique = newTechnique;
-        uint32_t vertexShader = BSDFCompositeShaderMacros_GetVertexShaderID(newTechnique);
-        if (!BSShader_BeginTechnique(vertexShader, 0, 0, BSDFCompositeShaderMacros_GetPixelShaderID(technique)))
+        uitechniqueID |= 0x2000;
+    if (uitechniqueID != technique) {
+        technique = uitechniqueID;
+        uint32_t uivsid = BSDFCompositeShaderMacros_GetVertexShaderID(uitechniqueID);
+        if (!BSShader_BeginTechnique(uivsid, 0, 0, BSDFCompositeShaderMacros_GetPixelShaderID(technique)))
             return;
     }
     ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);

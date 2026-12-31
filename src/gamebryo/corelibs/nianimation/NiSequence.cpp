@@ -86,27 +86,27 @@ void NiSequence::LoadBinary(NiStream& kStream)
     NiTPrimitiveArrayCharPtr* pArray = &m_kObjectName;
     NiTArray_char_NiTMallocInterface_char_SetSize(pArray, uiNumKeys);
 
-    for (unsigned int i = 0; i < uiNumKeys; ++i)
+    for (unsigned int ui = 0; ui < uiNumKeys; ++ui)
     {
         char* pcKeyName = nullptr;
         NiStream_LoadCString(&kStream, &pcKeyName);
 
-        if (i >= pArray->m_usSize)
+        if (ui >= pArray->m_usSize)
         {
-            pArray->m_usSize = (unsigned short)(i + 1);
+            pArray->m_usSize = (unsigned short)(ui + 1);
             if (pcKeyName != nullptr)
                 ++pArray->m_usESize;
         }
         else if (pcKeyName != nullptr)
         {
-            if (pArray->m_pBase[i] == nullptr)
+            if (pArray->m_pBase[ui] == nullptr)
                 ++pArray->m_usESize;
         }
-        else if (pArray->m_pBase[i] != nullptr)
+        else if (pArray->m_pBase[ui] != nullptr)
         {
             --pArray->m_usESize;
         }
-        pArray->m_pBase[i] = pcKeyName;
+        pArray->m_pBase[ui] = pcKeyName;
 
         NiStream_ReadLinkID(&kStream);
     }
@@ -140,12 +140,12 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
     __int64 objectFromLinkID;
     __int64 v1038;
     __int64 v1039;
-    unsigned int v1053;
+    unsigned int uiSize;
     __int64 v1054;
     unsigned int v1055;
     __int64 v1060;
     __int64 v1069;
-    unsigned int v1070;
+    unsigned int ui;
     __int64 v1071;
     unsigned int v1072;
     __int64 v1073;
@@ -195,13 +195,13 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             }
         }
     }
-    v1053 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 42));
+    uiSize = (unsigned int)(*(unsigned short*)((char*)(v1010) + 42));
     v1054 = (__int64)(v1010 + (__int64)48);
-    v1055 = (unsigned int)(v1053);
+    v1055 = (unsigned int)(uiSize);
     v1060 = (__int64)NiTArray_SetSize_NiTransformController((__int64)(v1054), (int)((int)(v1055)));
     v1069 = (unsigned int)((unsigned int)0);
-    v1070 = (unsigned int)((unsigned int)(v1069));
-    if (v1053 != (unsigned int)0) {
+    ui = (unsigned int)((unsigned int)(v1069));
+    if (uiSize != (unsigned int)0) {
         v1071 = (unsigned int)((unsigned int)(v1069));
         v1072 = (unsigned int)((int)65535);
         do {
@@ -222,8 +222,8 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
                 atexit_atonexit((__int64)(v1090));
             }
             v1104 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
-            if (v1070 >= v1104) {
-                v1105 = (unsigned int)(v1070 + (unsigned int)1);
+            if (ui >= v1104) {
+                v1105 = (unsigned int)(ui + (unsigned int)1);
                 *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)((unsigned short)(v1105));
                 if (v1087 == (__int64)(*(__int64*)NiTArray_tcmp_NiTransformController)) goto LocalL;
                 *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
@@ -266,9 +266,9 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
                     v1060 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1122) + 8)))((__int64)(v1123));
                 }
             }
-            v1070 = (unsigned int)(v1070 + (unsigned int)1);
+            ui = (unsigned int)(ui + (unsigned int)1);
             v1071 = (__int64)(v1071 + (__int64)8);
-        } while (v1070 < v1053);
+        } while (ui < uiSize);
     }
     (__int64)(v1060);
 }
@@ -580,16 +580,16 @@ struct NiSequence
 
 unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* apcName, NiRefObject* apController)
 {
-    unsigned int index = names.size;
+    unsigned int uiIndex = names.size;
     size_t length = strlen(apcName) + 1;
     char* copy = static_cast<char*>(NiMalloc_uint64(length));
     strcpy_s(copy, length, apcName);
-    names.SetAtGrow(index, copy);
-    objects.SetAtGrow(index, NiObjectPointer(apController));
+    names.SetAtGrow(uiIndex, copy);
+    objects.SetAtGrow(uiIndex, NiObjectPointer(apController));
     // Drop the reference the temporary took; the array holds its own.
     if (apController && _InterlockedDecrement(&apController->refCount) == 0)
         apController->DeleteThis();
-    return index;
+    return uiIndex;
 }
 }   // namespace ns_NiSequence_AddNameControllerPair
 

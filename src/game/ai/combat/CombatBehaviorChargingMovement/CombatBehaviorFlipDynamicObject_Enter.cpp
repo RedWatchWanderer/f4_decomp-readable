@@ -1263,13 +1263,13 @@ void CombatBehaviorFlipDynamicObject::Enter()
     GetContext()->bKeepTryingToFlipThrow = true;
 
     const NiPoint3& rTargetLocation = ptarget->Position;
-    NiAVObject* const p3D = pRefToFlip->Get3D();
-    bhkNPCollisionObject* const pObstacle =
-        p3D != 0 ? bhkUtilFunctions::FindFirstCollisionObject(p3D) : 0;
-    const hknpShape* const pShape = pObstacle->GetShape();
+    NiAVObject* const pav = pRefToFlip->Get3D();
+    bhkNPCollisionObject* const pcol =
+        pav != 0 ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;
+    const hknpShape* const pShape = pcol->GetShape();
     if (pShape != 0)
     {
-        pObstacle->GetTransform(hktransform);
+        pcol->GetTransform(hktransform);
         pShape->CalcAabb(hkTransformf::getIdentity(), localAabb);
 
         const __m128& kMask3 = DirectX::g_XMMask3.v;

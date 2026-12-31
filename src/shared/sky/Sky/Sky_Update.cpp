@@ -420,9 +420,9 @@ void Sky::Update(float afSecondsPassed)
         fCurrentGameHour = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
         RefHandle hroom;
         hroom.iBits = BSUntypedPointerHandle_21_5_hNull.iBits;
-        BSMultiBoundRoom* pRoom = appMain->GetCameraRootMultiBound();
-        if (pRoom && pPlayer->GetParentCell() && pPlayer->GetParentCell()->GetRefMultiboundMap())
-            pPlayer->GetParentCell()->GetRefMultiboundMap()->GetAt(reinterpret_cast<BSMultiBoundNode*>(pRoom), hroom);
+        BSMultiBoundRoom* prootroom = appMain->GetCameraRootMultiBound();
+        if (prootroom && pPlayer->GetParentCell() && pPlayer->GetParentCell()->GetRefMultiboundMap())
+            pPlayer->GetParentCell()->GetRefMultiboundMap()->GetAt(reinterpret_cast<BSMultiBoundNode*>(prootroom), hroom);
 
         bool bResetLUT = false;
 
@@ -477,31 +477,31 @@ void Sky::Update(float afSecondsPassed)
 
         NiPointer<TESObjectREFR> spcurroom;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hCurrentRoom, spcurroom);
-        TESImageSpace* pCurrentImageSpace;
+        TESImageSpace* pcurIS;
         if (spcurroom)
-            pCurrentImageSpace = spcurroom->spExtraList.pPtr->GetRoomImageSpace();
+            pcurIS = spcurroom->spExtraList.pPtr->GetRoomImageSpace();
         else if (tes->GetCurrentCell())
-            pCurrentImageSpace = tes->GetCurrentCell()->GetImageSpace();
+            pcurIS = tes->GetCurrentCell()->GetImageSpace();
         else
-            pCurrentImageSpace = 0;
+            pcurIS = 0;
 
         NiPointer<TESObjectREFR> spprevroom;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hPreviousRoom, spprevroom);
-        TESImageSpace* pPreviousImageSpace;
+        TESImageSpace* pprevIS;
         if (spprevroom)
-            pPreviousImageSpace = spprevroom->spExtraList.pPtr->GetRoomImageSpace();
+            pprevIS = spprevroom->spExtraList.pPtr->GetRoomImageSpace();
         else
-            pPreviousImageSpace = pPrevImageSpace;
+            pprevIS = pPrevImageSpace;
 
         // Q14: a flag that skips the blend after the cell's own LUT is set
         bool bBlend = true;
         if (tes->GetCurrentCell() && tes->GetCurrentCell()->IsInterior() && tes->GetCurrentCell()->UsesSkyLighting() &&
             (!spcurroom || !spcurroom->spExtraList.pPtr->GetRoomImageSpace()))
         {
-            pPreviousImageSpace = 0;
-            pCurrentImageSpace = 0;
+            pprevIS = 0;
+            pcurIS = 0;
         }
-        else if (!pPreviousImageSpace && !pCurrentImageSpace && !bResetLUT)
+        else if (!pprevIS && !pcurIS && !bResetLUT)
         {
             ImageSpaceLUTData kLUTData;
             ImageSpaceManager_pInstance->SetLUTData(tes->GetCurrentCell()->GetImageSpaceLUTData(&kLUTData));
@@ -510,12 +510,12 @@ void Sky::Update(float afSecondsPassed)
 
         if (bBlend)
         {
-            const ImageSpaceBaseData* pPreviousBaseData = pPreviousImageSpace ? &pPreviousImageSpace->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
-            const ImageSpaceBaseData* pCurrentBaseData = pCurrentImageSpace ? &pCurrentImageSpace->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
+            const ImageSpaceBaseData* pPreviousBaseData = pprevIS ? &pprevIS->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
+            const ImageSpaceBaseData* pCurrentBaseData = pcurIS ? &pcurIS->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
             ImageSpaceLUTData previsld;
             ImageSpaceLUTData curisld;
-            const ImageSpaceLUTData* pPreviousLUTData = pPreviousImageSpace ? pPreviousImageSpace->GetImageSpaceLUTData(&previsld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&previsld);
-            const ImageSpaceLUTData* pCurrentLUTData = pCurrentImageSpace ? pCurrentImageSpace->GetImageSpaceLUTData(&curisld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&curisld);
+            const ImageSpaceLUTData* pPreviousLUTData = pprevIS ? pprevIS->GetImageSpaceLUTData(&previsld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&previsld);
+            const ImageSpaceLUTData* pCurrentLUTData = pcurIS ? pcurIS->GetImageSpaceLUTData(&curisld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&curisld);
             if (fLightingTransition > 0.0f)
             {
                 ImageSpaceBaseData::Blend(TESWeather_kImageSpaceBaseData, *pPreviousBaseData, *pCurrentBaseData, fLightingTransition);

@@ -957,15 +957,15 @@ namespace GameScript
 // src: PC_PDB_2019 0x1413b99b0
 void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString& arg1)
 {
-    Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
-    if (pProfiler)
+    Profiler* pprofiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
+    if (pprofiler)
     {
         BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType;
         if (apVM->GetScriptObjectType(arg1, pobjType) && pobjType)
         {
             if ((pobjType->uiFlags & 3) == 3)
             {
-                pProfiler->RegisterScriptForProfile(arg1);
+                pprofiler->RegisterScriptForProfile(arg1);
             }
             else
             {
@@ -1110,9 +1110,9 @@ extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
 void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t auiStackID, void* a_unused, void* arg1)
 {
-	Profiler* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-	if (object) {
-		object->GameScript_Profiler_UnregisterScriptForProfile(arg1);
+	Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+	if (pprofiler) {
+		pprofiler->GameScript_Profiler_UnregisterScriptForProfile(arg1);
 	} else {
 		BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Script_profiling_is_disabled_profiling_r);
 		apVM->PostError(message, auiStackID, 1);
@@ -3696,21 +3696,21 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
             break;
         case kReference:
         {
-            TESForm* pForm = TESForm::GetFormByEditorID(astrDest);
-            TESObjectREFR* pRef = pForm ? pForm->IsReference() : 0;
-            if (pRef)
+            TESForm* dest = TESForm::GetFormByEditorID(astrDest);
+            TESObjectREFR* destRef = dest ? dest->IsReference() : 0;
+            if (destRef)
             {
                 PLAYER_TARGET_LOC loc;
-                loc.Location = pRef->data.Location;
-                loc.Angle = pRef->data.Angle;
+                loc.Location = destRef->data.Location;
+                loc.Angle = destRef->data.Angle;
                 loc.bResetWeather = true;
                 loc.bIsValid = true;
-                TESObjectCELL* pCell = pRef->pParentCell;
-                TESWorldSpace* pWorld = pRef->GetWorldspace();
+                TESObjectCELL* pcell = destRef->pParentCell;
+                TESWorldSpace* pWorld = destRef->GetWorldspace();
                 if (pWorld)
                     loc.pWorld = pWorld;
-                else if (pCell && pCell->IsInterior())
-                    loc.pInterior = pCell;
+                else if (pcell && pcell->IsInterior())
+                    loc.pInterior = pcell;
                 pPlayer_2->RequestPositionPlayer(loc);
             }
             else

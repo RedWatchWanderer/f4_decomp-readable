@@ -179,10 +179,10 @@ void Profiler::RegisterObjectForProfile(unsigned __int64 ahCObj) {
             BSFixedString sobjName;
             BSFixedString_ctor(&sobjName);
             vm->GetObjectHandlePolicy()->GetHandleName(handle, sobjName);
-            unsigned bytes = static_cast<unsigned>(strlen(BSFixedString_QString(&sobjName))) + 5;
-            char* name = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bytes,8));
-            FormatTextBuffer(name,bytes,str_Obj_s,BSFixedString_QString(&sobjName));
-            unsigned length = bytes - 1;
+            unsigned uibufferSize = static_cast<unsigned>(strlen(BSFixedString_QString(&sobjName))) + 5;
+            char* name = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibufferSize,8));
+            FormatTextBuffer(name,uibufferSize,str_Obj_s,BSFixedString_QString(&sobjName));
+            unsigned length = uibufferSize - 1;
             if (length >= 36) { name[36] = 0; length = 36; }
             for (unsigned i = 0; i < length; ++i) {
                 char c = name[i];

@@ -202,10 +202,10 @@ public:
 // src: PC_PDB_2019 0x14030abb0
 bool DoorLock::IsAnOwner(const ActorLockData& arActorLockData, bool abUseFaction) const
 {
-    bool bResult = false;
+    bool bretval = false;
     if (pOwnershipForm)
     {
-        bResult = true;
+        bretval = true;
         if (pOwnershipForm != reinterpret_cast<TESForm*>(arActorLockData.pActorBase))
         {
             TESFaction* pFaction = 0;
@@ -214,12 +214,12 @@ bool DoorLock::IsAnOwner(const ActorLockData& arActorLockData, bool abUseFaction
             if (!pFaction || !abUseFaction)
             {
                 if (!pOwnershipGlobal || 0.0f == pOwnershipGlobal->fValue)
-                    bResult = false;
+                    bretval = false;
             }
             if (pFaction && arActorLockData.pActorBase && arActorLockData.pActorBase->kActorBaseData.GetFactionRank(pFaction, false) < iOwnershipRank)
-                bResult = false;
+                bretval = false;
         }
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_DoorLock_IsAnOwner_ActorLockData

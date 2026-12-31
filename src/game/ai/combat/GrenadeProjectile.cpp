@@ -574,19 +574,19 @@ public:
 // src: PC_PDB_2019 0x140fb92b0
 void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, const NiPoint3A& arContactPoint, const NiPoint3A& arContactNormal)
 {
-    bhkWorld* pWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
-    if (kImpacts.size == 0 && pWorld && arEvent.m_status == hknpContactImpulseEvent::STATUS_STARTED)
+    bhkWorld* pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
+    if (kImpacts.size == 0 && pworld && arEvent.m_status == hknpContactImpulseEvent::STATUS_STARTED)
     {
-        unsigned int uiIndex = 1;
-        TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[1]);
-        if (pRef == this)
+        unsigned int uibodyIndex = 1;
+        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pworld->pWorld, arEvent.m_bodyIds[1]);
+        if (pref == this)
         {
-            uiIndex = 0;
-            pRef = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[0]);
+            uibodyIndex = 0;
+            pref = TESHavokUtilities::FindBodyIdRef(*pworld->pWorld, arEvent.m_bodyIds[0]);
         }
-        const hknpBody& kBody = pWorld->pWorld->getBody(arEvent.m_bodyIds[uiIndex]);
-        hknpShapeKey uiShapeKey = uiIndex == 1 ? arEvent.getShapeKeyB() : arEvent.getShapeKeyA();
-        ImpactCreation impactCData(arContactPoint, uiIndex == 1 ? arContactNormal : -arContactNormal, pRef, kBody.m_44, arEvent.m_bodyIds[uiIndex], uiShapeKey);
+        const hknpBody& kBody = pworld->pWorld->getBody(arEvent.m_bodyIds[uibodyIndex]);
+        hknpShapeKey shapeKey = uibodyIndex == 1 ? arEvent.getShapeKeyB() : arEvent.getShapeKeyA();
+        ImpactCreation impactCData(arContactPoint, uibodyIndex == 1 ? arContactNormal : -arContactNormal, pref, kBody.m_44, arEvent.m_bodyIds[uibodyIndex], shapeKey);
         AddImpact(impactCData);
     }
 }
@@ -980,9 +980,9 @@ public:
 // Reports a collision with an actor as an impact unless impacts are suppressed.
 void GrenadeProjectile::ReportCollision(Actor* apActor, const NiPoint3A& arContactPoint, const NiPoint3A& arContactNormal)
 {
-    bhkCharacterController* controller = apActor ? apActor->GetCharController() : 0;
-    if (!ImpactsA_iSize && controller) {
-        CFilter filter = controller->GetCollisionFilter();
+    bhkCharacterController* pcon = apActor ? apActor->GetCharController() : 0;
+    if (!ImpactsA_iSize && pcon) {
+        CFilter filter = pcon->GetCollisionFilter();
         ImpactCreation impactCData(arContactPoint, arContactNormal, apActor, apActor->GetCollisionFilter(), filter);
         AddImpact(impactCData);
     }
@@ -1237,9 +1237,9 @@ public:
 
 bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* apActionActor, bool abSilent)
 {
-    bool result = Projectile::Projectile_TurnOff(apActionActor, abSilent);
+    bool bsuccess = Projectile::Projectile_TurnOff(apActionActor, abSilent);
     Process3D();
-    return result;
+    return bsuccess;
 }
 }   // namespace ns_GrenadeProjectile_TurnOff
 

@@ -169,17 +169,17 @@ bool Actor::IsOnMovingObject(bool aCheckMinimumSpeed) const
 {
     hkVector4f supportBodyPrevVel;
     supportBodyPrevVel.setZero();
-    bhkCharacterController* pController = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
-    bhkNPCollisionObject* pSupportBody = pController ? pController->GetSupportBody() : 0;
+    bhkCharacterController* pcon = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
+    bhkNPCollisionObject* psupportBody = pcon ? pcon->GetSupportBody() : 0;
     bool bOnMovingObject = false;
-    if (pSupportBody)
+    if (psupportBody)
     {
-        hknpBSWorld* pWorld = pSupportBody->GetWorld();
+        hknpBSWorld* pWorld = psupportBody->GetWorld();
         bhkWorldReadScope kReadScope(pWorld);
-        const bool bKeyframed = pSupportBody->IsBodyKeyframed();
-        if (pWorld && pSupportBody->IsAddedToWorld() && bKeyframed && pSupportBody->GetPreviousLinearVelocity(supportBodyPrevVel))
+        const bool bKeyframed = psupportBody->IsBodyKeyframed();
+        if (pWorld && psupportBody->IsAddedToWorld() && bKeyframed && psupportBody->GetPreviousLinearVelocity(supportBodyPrevVel))
         {
-            TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld, pSupportBody->GetBodyId());
+            TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld, psupportBody->GetBodyId());
             TESBoundObject* pBase = pRef ? pRef->GetObjectReference() : 0;
             // activators (0x1b) and statics, static collections and movable statics (0x24-0x26) count only when they
             // carry form flag 0x800; anything else under the actor is moving
@@ -988,14 +988,14 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   TESObjectCELL *cell = pPlayer_2->pParentCell;
   bhkWorld *world = TESObjectCELL_GetbhkWorld(cell);
   bhkWorld_PickObject(world, pd);
-  for (int i = 0; !blocked && i < collector.m_hits.getSize(); ++i) {
-    const hknpRayCastQueryResult &hit =
-        static_cast<const hknpRayCastQueryResult &>(collector.m_hits[i]);
-    NiAVObject *object = bhkPickData_GetNiAVObject_hknpRayCastQueryResult(&pd, hit);
+  for (int j = 0; !blocked && j < collector.m_hits.getSize(); ++j) {
+    const hknpRayCastQueryResult &point =
+        static_cast<const hknpRayCastQueryResult &>(collector.m_hits[j]);
+    NiAVObject *object = bhkPickData_GetNiAVObject_hknpRayCastQueryResult(&pd, point);
     NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(object));
-    if (object && !bhkPickData_IsHitTriggerVolume(&pd, hit) && ref.m_pObject != this) {
+    if (object && !bhkPickData_IsHitTriggerVolume(&pd, point) && ref.m_pObject != this) {
       blocked = true;
-      distance = bhkPickData_GetHitFraction_hknpRayCastQueryResult(&pd, hit) * maxDistance;
+      distance = bhkPickData_GetHitFraction_hknpRayCastQueryResult(&pd, point) * maxDistance;
     }
   }
   return distance;
@@ -1470,17 +1470,17 @@ public:
 // src: PC_PDB_2019 0x140da8ba0
 void Actor::SetRotation(const NiPoint3 &arRot) {
   if (pCurrentProcess) {
-    bhkCharacterController *controller = AIProcess_GetCharController(pCurrentProcess);
-    if (controller) {
-      WorldLock lock(bhkNPCollisionObject_GetWorld(controller));
+    bhkCharacterController *pcon = AIProcess_GetCharController(pCurrentProcess);
+    if (pcon) {
+      WorldLock lock(bhkNPCollisionObject_GetWorld(pcon));
       hkQuaternionf yawRot, pitchRot, rollRot, rot;
       hkQuaternionf_setAxisAngle_float(&yawRot, hkVector4f(xmm_000000003f8000000000000000000000), arRot.z);
       hkQuaternionf_setAxisAngle_float(&pitchRot, hkVector4f(xmm_0000000000000000000000003f800000), arRot.x);
       hkQuaternionf_setAxisAngle_float(&rollRot, hkVector4f(xmm_00000000000000003f80000000000000), arRot.y);
       rot.setMul(yawRot, pitchRot);
       rot.mul(rollRot);
-      bhkCharacterController_ApplyRotation(controller, rot, true);
-      bhkNPCollisionObject_SetAngularVelocity(controller, g_vectorfConstants_2_m128_f32_0);
+      bhkCharacterController_ApplyRotation(pcon, rot, true);
+      bhkNPCollisionObject_SetAngularVelocity(pcon, g_vectorfConstants_2_m128_f32_0);
     }
   }
   NiPoint3 rotation(arRot);
@@ -2671,10 +2671,10 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
         !BGSSynchronizedAnimationManager::QInstance()->IsReferenceInSynchronizedScene(GetHandle()) &&
         !(GetGraphVariableBool(ManualGraphChange, bmanualGraphChange) && bmanualGraphChange))
     {
-        ArchetypePendingChangeType eType = pCurrentProcess->GetArchetypeChangeType();
-        if (eType != ARCHETYPE_CHANGE_NONE)
+        ArchetypePendingChangeType etype = pCurrentProcess->GetArchetypeChangeType();
+        if (etype != ARCHETYPE_CHANGE_NONE)
         {
-            BGSAction* pAction = eType == ARCHETYPE_CHANGE_FLAVOR ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
+            BGSAction* pAction = etype == ARCHETYPE_CHANGE_FLAVOR ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
             bool bFailed;
             {
                 TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, pAction, 0, ActionInput::Data());

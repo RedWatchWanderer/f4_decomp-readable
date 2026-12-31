@@ -270,10 +270,10 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
         !Actor_IsPathing(&arAttacker)) {
       float fRange = fReach + fMaxAttackDistance + CombatBehaviorController_pCurrentThread->pController->pCombatController->pInventory->fReach + fCombatAttackCheckTargetRangeDistance_uValue_str;
       if (CombatUtilities::CalculateDistanceSquared(&arAttacker, &arTarget) < fRange * fRange) {
-        float fTargetAttackTime = 3.402823466e+38f;
+        float fmaxAttackTime = 3.402823466e+38f;
         if (CombatUtilities::CalculateAnticipatedMeleeAttackResult(&arTarget, &arAttacker) &&
             CombatFormulas::CalcAttackStagger(&arTarget, &arAttacker, arTarget.GetCurrentMeleeAttackWeapon()) > 0)
-          fTargetAttackTime = CombatAnimation::CalculateEventTime(arTarget, FixedStrings_strHitFrame);
+          fmaxAttackTime = CombatAnimation::CalculateEventTime(arTarget, FixedStrings_strHitFrame);
         float fTotalChance = 0.0f;
         const ActorValueInfo *pActionPoints = BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints;
         bool bHasActionPoints = arAttacker.GetActorValue(*pActionPoints) > 0.0f;
@@ -281,7 +281,7 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
         for (unsigned int i = 0; i < AttackDataArray.size; ++i) {
           CombatAttackData &rAttackData = AttackDataArray[i];
           if (rAttackData.fAttackTime > 0.0f && AITimer_fTimer - rAttackData.Timer.fStart >= rAttackData.Timer.fLength &&
-              rAttackData.fAttackTime < fTargetAttackTime) {
+              rAttackData.fAttackTime < fmaxAttackTime) {
             if (!bHasActionPoints &&
                 CombatFormulas::CalcAttackActionPointsDrain(&arAttacker, rAttackData.pAttackData, arAttacker.GetCurrentWeapon(EquipIndex)) > 0.0f)
               continue;

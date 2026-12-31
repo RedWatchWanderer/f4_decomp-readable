@@ -35,10 +35,10 @@ struct Timer
 float Timer::GetElapsed() const
 {
     Global* global = TESForm_GetFormByNumericID(0x3a);
-    float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-    if (now < startHour)
-        now += real_41c00000;
-    return (real_45610000 / global->value) * (now - startHour);
+    float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+    if (fhour < startHour)
+        fhour += real_41c00000;
+    return (real_45610000 / global->value) * (fhour - startHour);
 }
 
 // @f4 0x140e33a70  game/ai/AIProcess.cpp:3214
@@ -141,7 +141,7 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
   TESForm *object = arItem.object;
   if (object) {
     int kind = arItem.object->type();
-    TESObjectARMO *armor =
+    TESObjectARMO *parmo =
         kind == TESForm::ArmorForm ? static_cast<TESObjectARMO *>(object) : 0;
     TESObjectWEAP *weapon =
         kind == TESForm::WeaponForm ? static_cast<TESObjectWEAP *>(object) : 0;
@@ -168,28 +168,28 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
         matches = true;
       break;
     case Wearable:
-      matches = ammo || armor || weapon;
+      matches = ammo || parmo || weapon;
       break;
     case Armor:
-      matches = armor && static_cast<float>(armor->rating) > 0.f;
+      matches = parmo && static_cast<float>(parmo->rating) > 0.f;
       break;
     case Clothing:
-      matches = armor && static_cast<float>(armor->rating) == 0.f;
+      matches = parmo && static_cast<float>(parmo->rating) == 0.f;
       break;
     }
     if (matches) {
-      FoundItem *result = new FoundItem();
-      result->object = arItem.object;
-      result->count = arItem.SumStackCounts();
-      result->owner = query.owner;
-      result->type = 2;
+      FoundItem *pacquire = new FoundItem();
+      pacquire->object = arItem.object;
+      pacquire->count = arItem.SumStackCounts();
+      pacquire->owner = query.owner;
+      pacquire->type = 2;
       FoundItemList &head = *query.results;
       if (head.item) {
         FoundItemList *node = new FoundItemList(head.item);
         node->next = head.next;
         head.next = node;
       }
-      head.item = result;
+      head.item = pacquire;
     }
   }
   return BSContainer::Continue;

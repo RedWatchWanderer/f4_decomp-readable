@@ -161,12 +161,12 @@ void BGSProcedurePlayIdle_ProcessHigh(void*, void*);
 void BGSProcedurePlayIdle_Process(void* self, void** arContext)
 {
     void* p0 = arContext[0];
-    Out* o = (Out*)arContext[1];
-    Entry* e = *(Entry**)p0;
+    Out* rexecState = (Out*)arContext[1];
+    Entry* ractor = *(Entry**)p0;
     char tmp[8];
-    void* r = TESObjectREFR_GetHandle(e, tmp);
-    o->f10 = *(uint32_t*)r;
-    if (e->f300 && Actor_GetProcessLevel(e) <= 1)
+    void* r = TESObjectREFR_GetHandle(ractor, tmp);
+    rexecState->f10 = *(uint32_t*)r;
+    if (ractor->f300 && Actor_GetProcessLevel(ractor) <= 1)
         BGSProcedurePlayIdle_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedurePlayIdle_Process
@@ -342,11 +342,11 @@ public:
 
 void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* self)
 {
-    Inner* inner = reinterpret_cast<Inner*>(self->data);
-    void* p = inner->obj;
-    if (!p)
+    Inner* ractor = reinterpret_cast<Inner*>(self->data);
+    void* pproc = ractor->obj;
+    if (!pproc)
         return;
-    AIProcess_StopCurrentIdle(p, inner, 0, true);
+    AIProcess_StopCurrentIdle(pproc, ractor, 0, true);
 }
 
 // @f4 0x140013250  shared/ai/BGSProcedurePlayIdle.cpp:332

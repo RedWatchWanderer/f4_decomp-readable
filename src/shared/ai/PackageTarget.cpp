@@ -1246,15 +1246,15 @@ void PackageTarget::InitItem(TESForm* apOwner)
         {
             uint32_t uitempint = iRefHandle;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
-            TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
-            if (!ref) {
+            TESObjectREFR* preference = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
+            if (!preference) {
                 if (apOwner)
                     apOwner->MarkMissingForm();
             } else {
                 // the game creates the reference's handle once here as well; the result is not used
-                BSPointerHandle<TESObjectREFR> check(ref);
+                BSPointerHandle<TESObjectREFR> check(preference);
             }
-            BSPointerHandle<TESObjectREFR> handle(ref);
+            BSPointerHandle<TESObjectREFR> handle(preference);
             iRefHandle = handle.m_handle.m_handle;
         }
         break;

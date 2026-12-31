@@ -298,25 +298,25 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
         return;
 
     bool bCheckLocation = true;
-    bool bInteriorCell = false;
-    TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(self);
-    float fRadius = afRadius > 0.0f ? afRadius : static_cast<float>(pPackage->GetLocationRadius(apActor));
+    bool bcellwander = false;
+    TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(self);
+    float fRadius = afRadius > 0.0f ? afRadius : static_cast<float>(pPack->GetLocationRadius(apActor));
 
     bool bWandering = true;
     SIT_SLEEP_STATE iSitSleepState = GetSitSleepState(apActor);
-    if (pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER) {
+    if (pPack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER) {
         bWandering = false;
-        switch (pPackage->PackData.cPackType) {
+        switch (pPack->PackData.cPackType) {
         case 0:
         case 17:
-            if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
+            if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
             }
             break;
         case 3: {
             TESBoundObject *pFood = Actor_GetBestFoodItem(apActor);
-            if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
+            if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
             }
@@ -335,7 +335,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
             break;
         }
         case 4:
-            if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
+            if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
             }
@@ -353,15 +353,15 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     }
 
     TESObjectREFR *pTarget = 0;
-    NiPoint3 pPackPoint = pPackage->GetLocationCoord(apActor);
-    PackageLocation *pLocation = pPackage->pPackLoc;
+    NiPoint3 pPackPoint = pPack->GetLocationCoord(apActor);
+    PackageLocation *ploc = pPack->pPackLoc;
     NiPointer<TESObjectREFR> spgeneric;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spgeneric);
-    if (pLocation) {
-        pTarget = PackageLocation_GetLocReference(pLocation);
+    if (ploc) {
+        pTarget = PackageLocation_GetLocReference(ploc);
         if (!pTarget) {
-            if (PackageLocation_GetAsInteriorCell(pLocation, *apActor)) {
-                bInteriorCell = true;
+            if (PackageLocation_GetAsInteriorCell(ploc, *apActor)) {
+                bcellwander = true;
                 pPackPoint = apActor->data.Location;
             }
             pTarget = spgeneric;
@@ -375,8 +375,8 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     if (apCenter)
         pPackPoint = *apCenter;
 
-    if (fRadius < 60.0f && bWandering && !bInteriorCell && bCheckLocation) {
-        if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
+    if (fRadius < 60.0f && bWandering && !bcellwander && bCheckLocation) {
+        if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
             AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
         } else if (pTarget && pTarget->data.pObjectReference->IsHeadingMarker()) {
             Actor_RequestRotate(apActor, pTarget->data.Angle.z,
@@ -411,7 +411,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
             return;
         }
         if (pCell->IsInterior()) {
-            if (bInteriorCell)
+            if (bcellwander)
                 fRadius = 800.0f;
             if (!(TESObjectREFR_GetDistanceSqFromPoint(apActor, pointB) > 400.0f)) {
                 FindWanderPoint(pCell, pPackPoint, fRadius, pointB);

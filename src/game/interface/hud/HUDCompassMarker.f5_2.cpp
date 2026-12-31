@@ -161,14 +161,14 @@ inline bool operator==(const BSFixedStringCS &lhs, const BSFixedStringCS &rhs) {
 void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
     HUDMarkerData &marker = CompassMarkerData;
     marker = arMarkerData;
-    bool major = UpdateMarkerField(MajorFrameLabel, CompassMarkerData.GetMajorFrame());
-    bool distance = UpdateMarkerField(MarkerDistanceSqr, CompassMarkerData.fDistanceToPlayerSqr) || major;
+    bool bupdateMajorFrame = UpdateMarkerField(MajorFrameLabel, CompassMarkerData.GetMajorFrame());
+    bool bupdateMarkerDistance = UpdateMarkerField(MarkerDistanceSqr, CompassMarkerData.fDistanceToPlayerSqr) || bupdateMajorFrame;
     bool color = UpdateMarkerField(bShowHUDWarningColor, CompassMarkerData.bHostile);
-    bool type = UpdateMarkerField(eMapMarkerType, CompassMarkerData.eMapMarkerType);
-    bool minor = UpdateMarkerField(MinorFrameLabel, CompassMarkerData.GetMinorFrame()) || major || type;
-    if (major)
+    bool bupdateMapMarkerType = UpdateMarkerField(eMapMarkerType, CompassMarkerData.eMapMarkerType);
+    bool minor = UpdateMarkerField(MinorFrameLabel, CompassMarkerData.GetMinorFrame()) || bupdateMajorFrame || bupdateMapMarkerType;
+    if (bupdateMajorFrame)
         BSGFxDisplayObject_GotoAndStop(this, MajorFrameLabel.QString());
-    if (type) {
+    if (bupdateMapMarkerType) {
         spLocationIcon_mc = std::unique_ptr<BSGFxDisplayObject>(
             eMapMarkerType == 90 ? 0
                                  : new BSGFxDisplayObject(
@@ -177,7 +177,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
     }
     BSGFxDisplayObject MarkerIcon_mc(spLocationIcon_mc ? ManagedValue(*spLocationIcon_mc)
                                                        : GetMember("MarkerIcon_mc"));
-    if (major) {
+    if (bupdateMajorFrame) {
         spMarkerShape_mc = std::unique_ptr<BSGFxDisplayObject>(
             marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET
                 ? new BSGFxDisplayObject(MarkerIcon_mc.GetMember("MarkerShape_mc"))
@@ -185,7 +185,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
     }
     if (minor && MinorFrameLabel.QLength())
         BSGFxDisplayObject_GotoAndStop(&MarkerIcon_mc, MinorFrameLabel.QString());
-    if (spLocationIcon_mc && (type || distance)) {
+    if (spLocationIcon_mc && (bupdateMapMarkerType || bupdateMarkerDistance)) {
         {
             BSGFxDisplayObjectScopedUpdate displayInfo(*spLocationIcon_mc);
             displayInfo.ScaleToHeight(CompassMarkerData.CalculateLocationMarkerScale());
@@ -196,7 +196,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
             displayInfo.AlignVertical(BSGFxDisplayObjectScopedUpdate::Top, fCompMarkerY_uValue_str);
         }
     }
-    if (distance && marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET) {
+    if (bupdateMarkerDistance && marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET) {
         BSGFxDisplayObject Distance_tf(MarkerIcon_mc.GetMember("Distance_tf"));
         Distance_tf.SetMemberString("autoSize", "center");
         unsigned meters = static_cast<unsigned>(CompassMarkerData.fMarkerDisplayDistance);
@@ -206,10 +206,10 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
             BSGFxDisplayObject_SetText(&Distance_tf, distanceText.text ? distanceText.text : str_empty);
         } else
             BSGFxDisplayObject_SetText(&Distance_tf, str_empty_11);
-        float scale = CompassMarkerData.CalculateQuestMarkerDisplayScale();
+        float markerScale = CompassMarkerData.CalculateQuestMarkerDisplayScale();
         BSGFxDisplayObjectScopedUpdate displayInfo(*spMarkerShape_mc);
-        BSGFxDisplayObjectScopedUpdate_SetXScale(&displayInfo, scale);
-        displayInfo.SetYScale(scale);
+        BSGFxDisplayObjectScopedUpdate_SetXScale(&displayInfo, markerScale);
+        displayInfo.SetYScale(markerScale);
     }
     if (color)
         SetToHUDColor(bShowHUDWarningColor);

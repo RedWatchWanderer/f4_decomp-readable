@@ -184,13 +184,13 @@ void NiPSysEmitterCtlr::LinkObject(NiStream &kStream)
         NiPSysEmitterCtlrData *data = static_cast<NiPSysEmitterCtlrData *>(NiStream_GetObjectFromLinkID(&kStream));
         if (!data) return;
         data->AddRef();
-        NiFloatInterpolator *rate = new NiFloatInterpolator(0);
-        NiFloatInterpolator_ReplaceKeys(rate, data->birthRateKeys, data->birthRateCount, data->birthRateType);
+        NiFloatInterpolator *pkFloatInterp = new NiFloatInterpolator(0);
+        NiFloatInterpolator_ReplaceKeys(pkFloatInterp, data->birthRateKeys, data->birthRateCount, data->birthRateType);
         data->birthRateCount = 0;
         data->birthRateKeys = 0;
         data->birthRateType = 0;
         data->birthRateKeySize = 0;
-        SetInterpolator(rate, 0);
+        SetInterpolator(pkFloatInterp, 0);
         NiBoolInterpolator *active = new NiBoolInterpolator(0);
         NiBoolInterpolator_ReplaceKeys(active, data->activeKeys, data->activeType, data->activeCount);
         data->activeCount = 0;

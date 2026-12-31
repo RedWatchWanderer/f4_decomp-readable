@@ -8354,10 +8354,10 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 // src: PC_PDB_2019 0x140868670
 template <> void CombatBehaviorContext<CombatBehaviorContextCloseMovement>::Abort() {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->state() == CombatBehaviorThread::Aborted && thread->flags().abortDuringUpdate() && (!thread->parent() || thread->parent()->state() != CombatBehaviorThread::Aborted)) {
-            thread->state() = CombatBehaviorThread::Normal;
-            thread->flags().clearAbort();
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
+            pthread->state() = CombatBehaviorThread::Normal;
+            pthread->flags().clearAbort();
         }
     Fail();
 }
@@ -9098,28 +9098,28 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *aValue)
 {
-    uint32_t addUninitialized;
+    uint32_t iindex;
     uint8_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable);
     m_s18.f1 = self;
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
-    if (addUninitialized != 0xffffffff) {
+    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
+    if (iindex != 0xffffffff) {
         if ((*(uint32_t *)self & 0x80000000) != 0) {
             v2 = self + 8;
         }
         else {
             v2 = *(uint8_t **)(self + 8);
         }
-        v2 = v2 + (uint64_t)addUninitialized * 0x18;
+        v2 = v2 + (uint64_t)iindex * 0x18;
         if (v2 != (uint8_t *)0x0) {
             *(uint64_t *)v2 = *(uint64_t *)aValue;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
             *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
         }
     }
-    return addUninitialized;
+    return iindex;
 }
 
 // @f4 0x140868d40  bscore/BSTArray.inl:584
@@ -11514,9 +11514,9 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1f8, 0, false);
-    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(mem) : 0;
-    self->ptr->Attach(obj);
-    return self->Assign(obj);
+    CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(mem) : 0;
+    self->ptr->Attach(pnewRequest);
+    return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge
 

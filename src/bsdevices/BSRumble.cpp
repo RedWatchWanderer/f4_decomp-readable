@@ -206,9 +206,9 @@ extern "C" void PlatformRumble(float x, float y)
     uint16_t a = (uint16_t)((float)uiLeftMotorMax * x);
     uint16_t b = (uint16_t)((float)uiRightMotorMax * y);
 
-    Object* object = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
-    if (object != 0)
-        ((void (*)(Object*, float, float))object->vtable[6])(object, (float)a, (float)b);
+    Object* pgamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
+    if (pgamepad != 0)
+        ((void (*)(Object*, float, float))pgamepad->vtable[6])(pgamepad, (float)a, (float)b);
 }
 
 // @f4 0x141b26c50  bsdevices/BSRumble.cpp:264

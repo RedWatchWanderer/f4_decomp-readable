@@ -370,12 +370,12 @@ public:
 // src: PC_PDB_2019 0x1411d7590
 void CombatBehaviorUsePotion::Enter()
 {
-    bool used = false;
+    bool bsuccess = false;
     CombatBehaviorContextUsePotion* context = GetContext();
     if (context->CheckUsePotion() && context->UsePotion())
-        used = true;
+        bsuccess = true;
     CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    thread->SetFailed(!used);
+    thread->SetFailed(!bsuccess);
     thread->Ascend();
 }
 }   // namespace ns_CombatBehaviorUsePotion_Enter

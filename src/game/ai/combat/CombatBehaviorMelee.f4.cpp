@@ -3867,8 +3867,8 @@ public:
 void CombatBehaviorSpecialAttack::Update()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    ATTACK_STATE_ENUM eState = spattacker.pPointer->GetAttackState();
-    if (eState == kNone || eState == kState4)
+    ATTACK_STATE_ENUM eattackState = spattacker.pPointer->GetAttackState();
+    if (eattackState == kNone || eattackState == kState4)
     {
         CombatBehaviorContextMelee* pContext = GetContext();
         pContext->FinishedAttack(0);

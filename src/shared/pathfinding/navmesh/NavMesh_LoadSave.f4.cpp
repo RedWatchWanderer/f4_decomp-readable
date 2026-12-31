@@ -218,9 +218,9 @@ void NavMesh::InitItemImpl()
     bool valid = true;
     for (uint16_t i = 0; i < QCoverEdgeCount() && valid; ++i)
     {
-        const BSNavmeshCoverEdge& edge = QCoverEdge(i);
-        uint16_t vertexA = (edge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) ? 0xffff : edge.usVertexA;
-        uint16_t vertexB = (edge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : edge.usVertexB;
+        const BSNavmeshCoverEdge& coverEdge = QCoverEdge(i);
+        uint16_t vertexA = (coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) ? 0xffff : coverEdge.usVertexA;
+        uint16_t vertexB = (coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : coverEdge.usVertexB;
         valid = (vertexA < Vertices.size || vertexA == 0xffff) && (vertexB < Vertices.size || vertexB == 0xffff);
     }
 
@@ -343,11 +343,11 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
     table.freeCount = 0;
     table.lastFree = 0;
 
-    unsigned size = apFile->uiChunkSize;
-    MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
+    unsigned chunkSize = apFile->uiChunkSize;
+    MemoryManager::AutoScrapBuffer autoBuffer(chunkSize, 8);
     char *pointer = static_cast<char *>(autoBuffer.pPtr);
-    apFile->GetChunkData(pointer, size);
-    char *end = pointer + size;
+    apFile->GetChunkData(pointer, chunkSize);
+    char *end = pointer + chunkSize;
     while (pointer < end) {
         unsigned formID = *reinterpret_cast<unsigned *>(pointer);
         pointer += sizeof(formID);

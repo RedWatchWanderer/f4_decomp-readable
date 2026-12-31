@@ -230,18 +230,18 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
         static_cast<TESObjectACTI*>(pBase)->QReceiverData(baseReceiverData);
         bHasBaseData = true;
     }
-    ExtraRadioReceiver* pReceiver = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
-    if (pReceiver)
+    ExtraRadioReceiver* pextra = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
+    if (pextra)
     {
         if (bHasBaseData && newReceiverData == baseReceiverData)
             spExtraList->RemoveExtra(0xc0);
         else
-            pReceiver->kData = newReceiverData;
+            pextra->kData = newReceiverData;
     }
     else if (!bHasBaseData || !(newReceiverData == baseReceiverData))
     {
-        pReceiver = new ExtraRadioReceiver(newReceiverData);
-        spExtraList->AddExtraLocked(pReceiver);
+        pextra = new ExtraRadioReceiver(newReceiverData);
+        spExtraList->AddExtraLocked(pextra);
         AddChange(0x80000000);
     }
     if (IsCellAttached())

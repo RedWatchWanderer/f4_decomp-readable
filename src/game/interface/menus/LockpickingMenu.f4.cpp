@@ -280,9 +280,9 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
       LockpickingMenu_uiRotateLockRumbleID_S = Rumble_AddContinuousRumble(Rumble::SMALL_MOTOR, 0);
     if (LockpickingMenu_uiPickDamageRumbleID_S == ~0u)
       LockpickingMenu_uiPickDamageRumbleID_S = Rumble_AddContinuousRumble(Rumble::BIG_MOTOR, 0);
-    BGSSoundDescriptorForm *desc = BGSAudio_GetSoundDescriptor_char("UILockpickingPickTensionLPM");
-    if (desc) {
-      const BSISoundDescriptor &sound = desc->sound;
+    BGSSoundDescriptorForm *psndDesc = BGSAudio_GetSoundDescriptor_char("UILockpickingPickTensionLPM");
+    if (psndDesc) {
+      const BSISoundDescriptor &sound = psndDesc->sound;
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hPickTensionSound, sound, 0, 0, 0);
       BSSoundHandle_SetOutputModel(&hPickTensionSound, BGSAudio_QUIOutputModel());
     }

@@ -84,44 +84,44 @@ void bhkBlockStreamAllocator<2048>::blockAllocBatch(
     hkBlockStreamBase::Block **apBlocksOutA, int ainBlocks) {
   if (ainBlocks <= 0)
     return;
-  int allocated = 0, nonRoots = 0;
+  int iout = 0, iallocatedNonRoots = 0;
   while (ainBlocks > 0) {
     hkBlockStreamBase::Block *block = pBlockQueue->Next();
-    apBlocksOutA[allocated] = block;
+    apBlocksOutA[iout] = block;
     if (!block)
       break;
     --ainBlocks;
-    nonRoots += !isRootBlock(block);
+    iallocatedNonRoots += !isRootBlock(block);
     block->m_next = 0;
-    ++allocated;
+    ++iout;
   }
   if (ainBlocks > 0) {
     if (pFreeRootBlocks) {
       BSNonReentrantAutoLock lock(FreeRootBlocksProtect);
       while (pFreeRootBlocks && ainBlocks > 0) {
-        apBlocksOutA[allocated] = pFreeRootBlocks;
+        apBlocksOutA[iout] = pFreeRootBlocks;
         pFreeRootBlocks = pFreeRootBlocks->m_next;
-        apBlocksOutA[allocated++]->m_next = 0;
+        apBlocksOutA[iout++]->m_next = 0;
         --ainBlocks;
       }
     }
     while (ainBlocks-- > 0) {
-      apBlocksOutA[allocated++] = static_cast<hkBlockStreamBase::Block *>(
+      apBlocksOutA[iout++] = static_cast<hkBlockStreamBase::Block *>(
           hkMemoryRouter::alignedAlloc(hkMemoryRouter::getInstance().heap(),
                                        sizeof(hkBlockStreamBase::Block), 128));
     }
   }
-  if (nonRoots) {
+  if (iallocatedNonRoots) {
     int prior = iNonRootsOnQueue;
     for (;;) {
       int expected = prior;
       prior = _InterlockedCompareExchange(&iNonRootsOnQueue,
-                                          expected - nonRoots, expected);
+                                          expected - iallocatedNonRoots, expected);
       if (prior == expected)
         break;
     }
   }
-  int size = allocated * sizeof(hkBlockStreamBase::Block);
+  int size = iout * sizeof(hkBlockStreamBase::Block);
   int prior = iAllocatedBytes;
   for (;;) {
     int expected = prior;
@@ -130,11 +130,11 @@ void bhkBlockStreamAllocator<2048>::blockAllocBatch(
     if (prior == expected)
       break;
   }
-  int total = prior + size;
+  int itotal = prior + size;
   int peak = iMaxAllocatedBytes;
-  while (total > peak) {
+  while (itotal > peak) {
     int observed =
-        _InterlockedCompareExchange(&iMaxAllocatedBytes, total, peak);
+        _InterlockedCompareExchange(&iMaxAllocatedBytes, itotal, peak);
     if (observed == peak)
       break;
     peak = observed;

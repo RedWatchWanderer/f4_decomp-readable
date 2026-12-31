@@ -941,9 +941,9 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
         bool found = false;
         if (slots)
         {
-            uint32_t index = 0;
+            uint32_t i = 0;
             uint32_t bit = 1;
-            for (; index < 13; ++index)
+            for (; i < 13; ++i)
             {
                 if (found)
                     break;
@@ -1350,10 +1350,10 @@ void TESActorBaseData::SetFlag(uint32_t aiFlag, bool abVal, bool abAddChange)
     bool current = (flags & aiFlag) != 0;
     if (current != abVal) {
         if (aiFlag == 1) {
-            TESForm* form = dynamic_cast<TESForm*>(this);
-            if (form) {
+            TESForm* pform = dynamic_cast<TESForm*>(this);
+            if (pform) {
                 BGSChangeFlags change = { 0x1000000 };
-                bool changed = pSaveLoadGame->GetChange(form, change);
+                bool changed = pSaveLoadGame->GetChange(pform, change);
                 TESNPC* npc = static_cast<TESNPC*>(this);
                 if (!changed) {
                     if (npc)
@@ -2708,16 +2708,16 @@ struct Map {
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_TESLevCharacter(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* e = m->entries;
-    if (e) {
-        uint32_t n = m->cap;
-        while (n) {
-            --n;
-            if (e->next) {
-                aFunctor(&e->key, &e->val);
-                e->next = 0;
+    Entry* pentry = m->entries;
+    if (pentry) {
+        uint32_t uisize = m->cap;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(&pentry->key, &pentry->val);
+                pentry->next = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(m->alloc, m->entries);
@@ -4526,27 +4526,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_T
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevCharacter(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESLevCharacter(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

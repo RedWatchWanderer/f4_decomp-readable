@@ -219,30 +219,30 @@ void Actor_StopMoving(Actor* actor, float delay);                               
 // ends the procedure at once when there are no waypoints.
 void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, BGSProcessContext* arContext)
 {
-    Actor* actor = arContext->rParams->rProcessingActor;
-    if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0x300)) {
+    Actor* ractor = arContext->rParams->rProcessingActor;
+    if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(ractor) + 0x300)) {
         return;
     }
-    EscortExecState* state = arContext->rExecState;
-    if (state->started) {
+    EscortExecState* rexecState = arContext->rExecState;
+    if (rexecState->started) {
         return;
     }
-    if (!state->target || !state->target->IsUsable()) {
-        BGSProcedureBase_AllocateLocation(procedure, arContext, 2, &state->target);
-        if (!state->target || !state->target->IsUsable()) {
+    if (!rexecState->target || !rexecState->target->IsUsable()) {
+        BGSProcedureBase_AllocateLocation(procedure, arContext, 2, &rexecState->target);
+        if (!rexecState->target || !rexecState->target->IsUsable()) {
             BGSProcessContext_SetNodeFailed(arContext);
-            if (!Actor_IsPathingComplete(actor)) {
-                Actor_StopMoving(actor, 1.0f);
+            if (!Actor_IsPathingComplete(ractor)) {
+                Actor_StopMoving(ractor, 1.0f);
             }
             return;
         }
     }
     void* package = arContext->rParams->PackageData;
     EscortPackageData* data = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 7, package);
-    state->unk79 = data ? data->waitForTarget : true;
+    rexecState->unk79 = data ? data->waitForTarget : true;
     BGSProcedureEscort_InitFollowers(procedure, arContext);
-    state->started = true;
-    if (!state->waypointCount) {
+    rexecState->started = true;
+    if (!rexecState->waypointCount) {
         BGSProcessContext_SetNodeFailed(arContext);
     }
 }
@@ -341,10 +341,10 @@ void BGSProcedureEscort::InitActorAnimPose(BGSProcessContext& arContext) const
     unsigned char canMount = EscortCanMount(*param);
     if (canMount == 0)
         return;
-    void* actor = arContext.rParams.rProcessingActor;
-    if (!Actor_CanUseMount(actor))
+    void* ractor = arContext.rParams.rProcessingActor;
+    if (!Actor_CanUseMount(ractor))
         return;
-    Actor_FindHorsetoRideOnLoad(actor);
+    Actor_FindHorsetoRideOnLoad(ractor);
 }
 }   // namespace ns_BGSProcedureEscort_InitActorAnimPose
 
@@ -728,10 +728,10 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
   } else {
     leader.actorState.methods->SetSitSleepState(&leader.actorState, 0);
   }
-  AIProcess *process = leader.pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = leader.pCurrentProcess;
+  if (!pproc)
     return;
-  TESPackage *running = AIProcess_GetPackageThatIsRunning_2(process);
+  TESPackage *running = AIProcess_GetPackageThatIsRunning_2(pproc);
   BGSProcedureEscortExecState *state = arContext.state;
   TargetData *target = static_cast<TargetData *>(Param(arContext, 0));
   CountData *count = static_cast<CountData *>(Param(arContext, 1));
@@ -764,7 +764,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
       --remaining;
       if (sptarget.ptr == pPlayer_2) {
         preferred = htarget;
-        AIProcess_SetEscortingPlayer(process, true);
+        AIProcess_SetEscortingPlayer(pproc, true);
       } else {
         IPackageDataAIWorldLocationHandle *destination =
             static_cast<IPackageDataAIWorldLocationHandle *>(
@@ -785,9 +785,9 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     Actor *follower = AsActor(spref.ptr);
     if (follower) {
       BSTArray_Add_BGSProcedureEscort(&state->EscortedActorsA, follower->GetActorHandle());
-      process->SetTarget(&leader, href);
+      pproc->SetTarget(&leader, href);
       if (follower == TESObjectREFR_pPlayerRefr)
-        AIProcess_SetEscortingPlayer(process, true);
+        AIProcess_SetEscortingPlayer(pproc, true);
     }
   }
 }

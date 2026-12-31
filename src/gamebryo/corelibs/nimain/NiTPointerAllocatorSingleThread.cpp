@@ -248,21 +248,21 @@ int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
 int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread(Object* object, Object* arPool)
 {
-    Entry* target;
+    Entry* pallocPage;
     if (arPool->unknown010 != 0)
     {
-        target = arPool->unknown008;
-        if (target == nullptr || target->unknown01a == 0)
-            target = arPool->unknown000;
+        pallocPage = arPool->unknown008;
+        if (pallocPage == nullptr || pallocPage->unknown01a == 0)
+            pallocPage = arPool->unknown000;
     }
     else
     {
-        Buffer* buffer = NiMalloc_uint64(0x2000);
-        target = &buffer->unknown1fe0;
-        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, target);
+        Buffer* pbase = NiMalloc_uint64(0x2000);
+        pallocPage = &pbase->unknown1fe0;
+        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
-    if (target)
-        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, target);
+    if (pallocPage)
+        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, pallocPage);
     return 0;
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread

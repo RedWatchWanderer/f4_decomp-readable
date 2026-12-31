@@ -133,18 +133,18 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         reuseEdge(apMeatCapData, i, arV1, arV2, eV1, face);
         reuseEdge(apMeatCapData, i, arV2, arV0, eV2, face);
     }
-    float u = FLT_MAX, v = FLT_MAX, w = FLT_MAX;
+    float u = FLT_MAX, fisect1 = FLT_MAX, fisect2 = FLT_MAX;
     if (eV0.meshIndex == 0xffff)
         u = BSDismember_EdgePlaneIntersect(cutplane, arV0, arV1, eV0);
     if (eV1.meshIndex == 0xffff)
-        v = BSDismember_EdgePlaneIntersect(cutplane, arV1, arV2, eV1);
+        fisect1 = BSDismember_EdgePlaneIntersect(cutplane, arV1, arV2, eV1);
     if (eV2.meshIndex == 0xffff)
-        w = BSDismember_EdgePlaneIntersect(cutplane, arV2, arV0, eV2);
+        fisect2 = BSDismember_EdgePlaneIntersect(cutplane, arV2, arV0, eV2);
     for (VertexIndex i = 0; i < apMeatCapData.edgeCount; ++i) {
         const float epsilon = 0.01f;
         reusePosition(apMeatCapData, i, eV0, u, epsilon, arV0, arV1, arV2);
-        reusePosition(apMeatCapData, i, eV1, v, epsilon, arV0, arV1, arV2);
-        reusePosition(apMeatCapData, i, eV2, w, epsilon, arV0, arV1, arV2);
+        reusePosition(apMeatCapData, i, eV1, fisect1, epsilon, arV0, arV1, arV2);
+        reusePosition(apMeatCapData, i, eV2, fisect2, epsilon, arV0, arV1, arV2);
     }
     BSDismember_StoreTriData(arV0, eV0, eV2, apMeatCapData, 4);
     BSDismember_StoreTriData(eV0, arV1, eV1, apMeatCapData, 4);
@@ -160,21 +160,21 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         }
         ++apMeatCapData.edgeCount;
     }
-    if (v != FLT_MAX) {
+    if (fisect1 != FLT_MAX) {
         apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV1.sourceIndex, arV2.sourceIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV1.sourceIndex, arV2.sourceIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV1.meshIndex;
-        if (v >= 0 && v <= 1) {
+        if (fisect1 >= 0 && fisect1 <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }
         ++apMeatCapData.edgeCount;
     }
-    if (w != FLT_MAX) {
+    if (fisect2 != FLT_MAX) {
         apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV2.sourceIndex, arV0.sourceIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV2.sourceIndex, arV0.sourceIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV2.meshIndex;
-        if (w >= 0 && w <= 1) {
+        if (fisect2 >= 0 && fisect2 <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }

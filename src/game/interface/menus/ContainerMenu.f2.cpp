@@ -228,19 +228,19 @@ struct _lambda_22f1914c3f3dfb16fe491be57ef60eec_ {
 BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerMenu_lambda_22f1914c_operator_call(
     const InventoryUserUIInterfaceEntry& arEntry) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.id);
     if (item && !menu->IsPlantedExplosiveWeapon(*item, arEntry.GetFirstStack())) {
-        float weight = GetStackWeight(*item, arEntry.GetFirstStack());
-        weight = weight > 0.0f ? weight : 0.0f;
+        float fweight = GetStackWeight(*item, arEntry.GetFirstStack());
+        fweight = fweight > 0.0f ? fweight : 0.0f;
         unsigned int value = item->GetInventoryValue(arEntry.GetFirstStack(), false);
-        if (fPackratRatio.uValue.f == FLT_MAX || !(weight > 0.0f) || float(value) / weight > fPackratRatio.uValue.f) {
+        if (fPackratRatio.uValue.f == FLT_MAX || !(fweight > 0.0f) || float(value) / fweight > fPackratRatio.uValue.f) {
             ContainerMenu::TRANSFER_RESULT transfer = menu->TransferItem(arEntry, unsigned int(-1), true);
             if (transfer == ContainerMenu::kTransferFailed || transfer == ContainerMenu::kTransferTooHeavy) {
-                result = BSContainer::kStop;
+                eresult = BSContainer::kStop;
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_ContainerMenu_lambda_22f1914c_operator_call

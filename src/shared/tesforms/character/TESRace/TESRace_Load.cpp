@@ -514,7 +514,7 @@ bool TESRace::Load(TESFile* apFile)
     unsigned ipart = 0;
     bool bheadData = false;
     bool bbodyData = false;
-    int ibipedName = 0;
+    int ibipedIndex = 0;
     unsigned currentBoneScaleSex = 0;
     BSFixedString currentBoneScaleBone;
     bool bscales = false;
@@ -666,8 +666,8 @@ bool TESRace::Load(TESFile* apFile)
             char cname[0x104];
             apFile->GetChunkData(cname, 0x103);
             if (cname[0])
-                cBipedObjectNameA[ibipedName] = cname;
-            ++ibipedName;
+                cBipedObjectNameA[ibipedIndex] = cname;
+            ++ibipedIndex;
             break;
         }
         case 'DNBO':

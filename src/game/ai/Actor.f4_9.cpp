@@ -179,8 +179,8 @@ void Actor::KillDying() {
       static_cast<IKeywordFormBase *>(&keywords)->HasKeyword(InteractionUtils_GetStayInFurnitureOnDeathKeyword(),
                                                              0))
     return;
-  NiAVObject *model = TESObjectREFR_Get3D(this);
-  if (model) {
+  NiAVObject *p3dObj = TESObjectREFR_Get3D(this);
+  if (p3dObj) {
     RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct = {false};
     {
       BSTSmartPointer<BSAnimationGraphManager> manager;
@@ -193,7 +193,7 @@ void Actor::KillDying() {
     bhkWorld *world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
     if (world) {
       WorldLock lock(world);
-      bhkWorld_SetMotion(model, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
+      bhkWorld_SetMotion(p3dObj, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
       NiPoint3 direction = NiPoint3_ZERO;
       NiMatrix3 rotation;
       XMStoreFloat3x4A(
@@ -205,7 +205,7 @@ void Actor::KillDying() {
       direction.x = aligned.x * scale;
       direction.y = aligned.y * scale;
       direction.z = aligned.z * scale;
-      bhkUtilFunctions_AddVelocity_NiPoint3(model, direction, false);
+      bhkUtilFunctions_AddVelocity_NiPoint3(p3dObj, direction, false);
     }
     AddChange(4);
   }

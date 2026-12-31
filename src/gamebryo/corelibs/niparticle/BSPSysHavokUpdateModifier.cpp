@@ -782,10 +782,10 @@ extern NiPoint3 NiPoint3_ZERO;
 void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short ausNewParticle, NiPoint3* apVerts)
 {
     NiPSysMeshUpdateModifier::Initialize(apData, ausNewParticle, apVerts);
-    NiAVObject* mesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes.m_pObject->m_kChildren.m_pBase[ausNewParticle].m_pObject;
+    NiAVObject* pmesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes.m_pObject->m_kChildren.m_pBase[ausNewParticle].m_pObject;
     const NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].velocity;
-    mesh->m_kLocal.m_Translate = apVerts[ausNewParticle];
-    mesh->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
+    pmesh->m_kLocal.m_Translate = apVerts[ausNewParticle];
+    pmesh->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
     NiPoint3 linearVelocity;
     linearVelocity.x = velocity.x;
     linearVelocity.y = velocity.y;
@@ -806,7 +806,7 @@ void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short au
         angularVelocity.z = NiPoint3_ZERO.z;
     }
     if (pCollisionObjectHandler)
-        pCollisionObjectHandler->UnknownVirtual08(mesh, linearVelocity, angularVelocity);
+        pCollisionObjectHandler->UnknownVirtual08(pmesh, linearVelocity, angularVelocity);
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_Initialize
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -956,7 +956,7 @@ void NiPSysMeshUpdateModifier_SetMeshAt(__int64, int, __int64, __int64);
 
 void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshModifier)
 {
-    unsigned int v1008;
+    unsigned int uinumMeshes;
     struct { __int64 q[15]; } lframe;
 
     __int64 v1009;
@@ -966,7 +966,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
 
     unsigned int v1015;
     unsigned int v1014;
-    unsigned int v1016;
+    unsigned int i;
     __int64 v1017;
     unsigned int v1018;
     __int64 v1020;
@@ -983,7 +983,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
 
     __int64 v1084;
 
-    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arMeshModifier)) + 0x42));
+    uinumMeshes = (unsigned int)(*(unsigned short*)((char*)((__int64)(arMeshModifier)) + 0x42));
     v1009 = (unsigned int)((unsigned int)0);
     v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1010);
@@ -1003,12 +1003,12 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
     *(unsigned char*)((char*)((__int64)&lframe) + 100) = (unsigned char)((unsigned char)(v1015));
     *(int*)((char*)((__int64)&lframe) + 108) = (int)((int)1065353216);
     *(int*)((char*)((__int64)&lframe) + 104) = (int)((int)1065353216);
-    v1016 = (unsigned int)((unsigned int)(v1009));
-    if (v1008 != (unsigned int)0) {
+    i = (unsigned int)((unsigned int)(v1009));
+    if (uinumMeshes != (unsigned int)0) {
         v1017 = (unsigned int)((unsigned int)(v1009));
         do {
             v1018 = (unsigned int)(*(unsigned short*)((char*)(v1012) + 66));
-            if (v1016 < v1018) {
+            if (i < v1018) {
                 v1019 = (__int64)(*(__int64*)((char*)(v1012) + 56));
                 v1020 = (__int64)(*(__int64*)((char*)(v1017) + v1019));
                 if (v1020 != (__int64)0) {
@@ -1016,7 +1016,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
                     v1022 = (__int64)((__int64)&lframe);
                     v1027 = (__int64)((vc0*)(v1020))->s26((__int64)(v1022));
                     v1036 = (__int64)((__int64)&v_lh2);
-                    v1037 = (unsigned int)(v1016);
+                    v1037 = (unsigned int)(i);
                     v1038 = (__int64)(((__int64)((__int64)(self))));
                     v1039 = (__int64)(v1027);
                     v_lh2.m_p = v1009;
@@ -1029,9 +1029,9 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
                     }
                 }
             }
-            v1016 = (unsigned int)(v1016 + (unsigned int)1);
+            i = (unsigned int)(i + (unsigned int)1);
             v1017 = (__int64)(v1017 + (__int64)8);
-        } while (v1008 > v1016);
+        } while (uinumMeshes > i);
     }
     v1070 = (__int64)((__int64)&lframe + (__int64)56);
     BSTScatterTableBase_dtor_NiObject_bool_256((__int64)(v1070));

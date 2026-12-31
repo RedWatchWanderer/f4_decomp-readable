@@ -1717,8 +1717,8 @@ struct UI {
 bool UI::RemoveFromMenuStack(Item* item)
 {
     void* found;
-    bool result = UI_GetMenuOpen_BSTArrayIterator(this, item->base, &found);
-    if (result)
+    bool bMenuWasOpen = UI_GetMenuOpen_BSTArrayIterator(this, item->base, &found);
+    if (bMenuWasOpen)
     {
         BSReadWriteLock_LockForWrite(&MenuStackRWLock);
         uint8_t** arr = &MenuStack_pBuffer;
@@ -1732,7 +1732,7 @@ bool UI::RemoveFromMenuStack(Item* item)
     {
         Scaleform_RefCountImpl_Release(item->base);
     }
-    return result;
+    return bMenuWasOpen;
 }
 }   // namespace ns_UI_RemoveFromMenuStack
 
@@ -2378,11 +2378,11 @@ int NodeStateVisitor::UI_lambda_98c18928_operator_call(IMenu* arMenu)
 {
     if (arMenu->Matches(4, context))
     {
-        bool active = IMenu_IsMenuDisplayEnabled(arMenu);
-        if (active)
+        bool bDisplayEnabled = IMenu_IsMenuDisplayEnabled(arMenu);
+        if (bDisplayEnabled)
             *anyActive = true;
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->lock);
-        IMenu_DisplayMenu(arMenu, *enable && active);
+        IMenu_DisplayMenu(arMenu, *enable && bDisplayEnabled);
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->lock);
     }
     return BSContainer::Continue;
@@ -3785,12 +3785,12 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(Object* apArg1, void* aFunctor, u
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->m4;
-        if (count != 0)
+        uint32_t uisize = (uint32_t)apArg1->m4;
+        if (uisize != 0)
         {
             do
             {
-                --count;
+                --uisize;
                 if (pTable->m20 != zero)
                 {
                     ((void (*)(void*, void*))aFunctor)(pTable, (uint8_t*)pTable + 8);
@@ -3802,7 +3802,7 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(Object* apArg1, void* aFunctor, u
                     BSFixedString_dtor(pTable);
                 }
                 pTable = (Object2*)((uint8_t*)pTable + 0x28);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0)
         {
@@ -6839,9 +6839,9 @@ void BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAl
 
 void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6860,23 +6860,23 @@ void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIM
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_UIMenuEntry* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_UIMenuEntry* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_UIMenuEntry
@@ -7183,27 +7183,27 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAl
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

@@ -113,10 +113,10 @@ bool BGSPackageDataObjectList::Compare(IPackageData const* apCompare) const
     std::atomic_signal_fence(std::memory_order_seq_cst);
     if (!differs)
     {
-        const ObjectListView* pOther =
+        const ObjectListView* pvalidComparison =
             (const ObjectListView*)dynamic_cast<const BGSPackageDataObjectList*>(apCompare);
-        if (pOther == 0 || fRadius != pOther->fRadius
-            || !CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(Array, pOther->Array))
+        if (pvalidComparison == 0 || fRadius != pvalidComparison->fRadius
+            || !CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(Array, pvalidComparison->Array))
             return true;
         return false;
     }

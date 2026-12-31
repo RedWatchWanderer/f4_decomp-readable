@@ -993,13 +993,13 @@ inline bool IsEmpty(const char* apString)
 unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int auiOutputSize)
 {
     char pword[1024];
-    unsigned int uiCount = 0;
+    unsigned int uimacroCount = 0;
     const char* pPrevious = NULL;
-    const char* pObjectStart = apInput;
-    const char* pStatementStart = apInput;
+    const char* plastWord = apInput;
+    const char* plastLine = apInput;
     while (GetNextWord(apInput, pword, pConsoleWordDelimiters, NULL, true)) {
         unsigned int uiMacro =
-            FindMacro_bool(pword, !pPrevious || pPrevious[-1] == ';' || _strnicmp(pStatementStart, "ForEachRef[", 11) == 0);
+            FindMacro_bool(pword, !pPrevious || pPrevious[-1] == ';' || _strnicmp(plastLine, "ForEachRef[", 11) == 0);
         if (uiMacro < 0xffffffff) {
             const ConsoleMacro& kMacro = static_cast<const ConsoleMacro*>(ConsoleMacroArray.QBuffer())[uiMacro];
             char macroText[1024];
@@ -1008,7 +1008,7 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
                 // Every line of the macro is applied to the object named before the dot.
                 char pobject[1024];
                 memset(pobject, 0, sizeof(pobject));
-                strncpy_s(pobject, pPrevious - pObjectStart + 1, pObjectStart, pPrevious - pObjectStart);
+                strncpy_s(pobject, pPrevious - plastWord + 1, plastWord, pPrevious - plastWord);
                 const char* pLine = kMacro.Text.QString();
                 while (GetNextWord(pLine, pword, ";", NULL, true)) {
                     strcat_s(macroText, sizeof(macroText), pword);
@@ -1023,9 +1023,9 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
                 // The arguments follow the macro name up to the end of the statement.
                 char parguments[9][1024];
                 memset(parguments, 0, sizeof(parguments));
-                const char* pEnd = strchr(apInput - 1, ';');
+                const char* pnextLine = strchr(apInput - 1, ';');
                 for (int i = 0; i < kMacro.iArgumentCount; ++i)
-                    GetNextWord(apInput, parguments[i], " ;", pEnd, true);
+                    GetNextWord(apInput, parguments[i], " ;", pnextLine, true);
 
                 // Each %N in the text is replaced by argument N, or by its =(default).
                 const char* pText = macroText;
@@ -1040,7 +1040,7 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
             } else {
                 strcat_s(apOutput, auiOutputSize, macroText);
             }
-            ++uiCount;
+            ++uimacroCount;
         } else {
             strcat_s(apOutput, auiOutputSize, pword);
         }
@@ -1048,12 +1048,12 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
         // Copy the delimiter that ended the word, unless the input ended without one.
         strncat_s(apOutput, auiOutputSize,
                   (IsEmpty(apInput) && !strchr(pConsoleWordDelimiters, apInput[-1])) ? apInput : apInput - 1, 1);
-        pObjectStart = pPrevious ? pPrevious : pObjectStart;
+        plastWord = pPrevious ? pPrevious : plastWord;
         if (pPrevious && apInput[-1] == ';')
-            pStatementStart = apInput;
+            plastLine = apInput;
         pPrevious = apInput;
     }
-    return uiCount;
+    return uimacroCount;
 }
 }   // namespace ns_ProcessMacros
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1768,14 +1768,14 @@ unsigned int ArrayPartitionRecursive_lambda_18d7ce68(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_18d7ce68(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68
@@ -1787,14 +1787,14 @@ unsigned int ArrayPartitionRecursive_lambda_56de112c(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_56de112c(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_56de112c
@@ -1806,14 +1806,14 @@ unsigned int ArrayPartitionRecursive_lambda_d8c81905(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_d8c81905(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_d8c81905
@@ -1825,14 +1825,14 @@ unsigned int ArrayPartitionRecursive_lambda_6eb8d344(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_6eb8d344(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344
@@ -1870,11 +1870,11 @@ public:
 
 unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const BSTArray<ConsoleHotkey>& arArray, const char* const& arValue, uint32_t aiStartIndex)
 {
-    uint32_t iSize = arArray.size;
+    uint32_t isize = arArray.size;
     int index = -1;
     uint32_t i = aiStartIndex;
 
-    if (i >= iSize)
+    if (i >= isize)
         goto done;
     const ConsoleHotkey* pBuffer;
 scan:
@@ -1885,7 +1885,7 @@ scan:
     if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
         index = (int)i;
     ++i;
-    if (i < iSize)
+    if (i < isize)
         goto scan;
 done:
     return index;
@@ -1993,13 +1993,13 @@ struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
 // src: PC_PDB_2019 0x1412603d0
 unsigned int Find_ConsoleMacro_lambda_da4e898f_BSTArrayHeapAllocator_char(const BSTArray<ConsoleMacro>& arArray, const char* const& arValue, unsigned int aiStartIndex, const MacroCompare& arFunctor)
 {
-    unsigned int uiIndex = (unsigned int)-1;
-    const unsigned int uiSize = arArray.GetSize();
-    for (unsigned int i = aiStartIndex; i < uiSize && uiIndex == (unsigned int)-1; ++i) {
+    unsigned int iretIndex = (unsigned int)-1;
+    const unsigned int isize = arArray.GetSize();
+    for (unsigned int i = aiStartIndex; i < isize && iretIndex == (unsigned int)-1; ++i) {
         if (arFunctor(arArray[i], arValue))
-            uiIndex = i;
+            iretIndex = i;
     }
-    return uiIndex;
+    return iretIndex;
 }
 }   // namespace ns_Find_ConsoleMacro_lambda_da4e898f_BSTArrayHeapAllocator_char
 
@@ -2033,10 +2033,10 @@ unsigned int Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char(BSTArr
                            unsigned int aiStartIndex,
                            FindFunctor const& arFunctor)
 {
-    unsigned int count = arArray.size;
+    unsigned int isize = arArray.size;
     unsigned int result = -1;
     unsigned int i = aiStartIndex;
-    if (i < count)
+    if (i < isize)
     {
         do
         {
@@ -2046,7 +2046,7 @@ unsigned int Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char(BSTArr
             if (arFunctor(m, arValue))
                 result = i;
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return result;
 }
@@ -2294,16 +2294,16 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
     {
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
-            TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != entry)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_059ee313(entry, *arFunctor);
+                ok = TESObjectCELL_ForEachReference_lambda_059ee313(pcell, *arFunctor);
             }
         }
     }
@@ -2340,9 +2340,9 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     } else {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(this);
-            if (pSky && pSky->cCellState == 8)
-                iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pSky, arFunc);
+            TESObjectCELL* pskyCell = TES_GetSkyCell(this);
+            if (pskyCell && pskyCell->cCellState == 8)
+                iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pskyCell, arFunc);
         }
     }
     return iResult;
@@ -2924,9 +2924,9 @@ ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* apMacro, const char* a
     iLineCount = 1;
     bDefault = abDefault;
 
-    for (const char* percent = strchr(apText, '%'); percent; percent = strchr(percent + 1, '%'))
+    for (const char* pargument = strchr(apText, '%'); pargument; pargument = strchr(pargument + 1, '%'))
     {
-        int argument = percent[1] - '0';
+        int argument = pargument[1] - '0';
         iArgumentCount = iArgumentCount > argument ? iArgumentCount : argument;
     }
     iArgumentCount = iArgumentCount < 9 ? iArgumentCount : 9;
@@ -3486,11 +3486,11 @@ uint32_t ConsoleHotkeyArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ConsoleHotkey));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<ConsoleHotkey*>(data)[index]) ConsoleHotkey;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ConsoleHotkey));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<ConsoleHotkey*>(data)[iindex]) ConsoleHotkey;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add
 
@@ -3518,11 +3518,11 @@ uint32_t ConsoleMacroArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ConsoleMacro));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<ConsoleMacro*>(data)[index]) ConsoleMacro;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ConsoleMacro));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<ConsoleMacro*>(data)[iindex]) ConsoleMacro;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 

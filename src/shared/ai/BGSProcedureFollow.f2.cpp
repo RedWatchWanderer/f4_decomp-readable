@@ -416,40 +416,40 @@ protected:
 
 bool BGSProcedureFollowExecState::ValidateTargetNotFollowingPathRequest(BGSProcessContext& arContext, bool aRideHorseC, const Actor* apTarget, float aMinRadiusSqr) const
 {
-    bool bInvalid = BGSProcedureBase::MountOrDismountHorse(arContext, aRideHorseC);
-    if (!bInvalid) {
+    bool abortPath = BGSProcedureBase::MountOrDismountHorse(arContext, aRideHorseC);
+    if (!abortPath) {
         if (spTargetNotFollowingPathRequest && !spTargetNotFollowingPathNextPath) {
             // Still building: give up when the target stops while we wait, or moves once the build has started.
-            bool bTargetMoving = apTarget && apTarget->movementState.RequestedMoving();
+            bool targetMoving = apTarget && apTarget->movementState.RequestedMoving();
             uint8_t buildState = spTargetNotFollowingPathRequest->GetBuildState();
-            bool bWaiting = buildState == PathingRequest::kBuildStateQueued;
-            bInvalid = !apTarget || (bWaiting && !bTargetMoving) ||
-                       (buildState != 0 && !bWaiting && bTargetMoving);
+            bool hasGoalAngleToFace = buildState == PathingRequest::kBuildStateQueued;
+            abortPath = !apTarget || (hasGoalAngleToFace && !targetMoving) ||
+                       (buildState != 0 && !hasGoalAngleToFace && targetMoving);
         } else if (spTargetNotFollowingPathRequest && spTargetNotFollowingPathNextPath && apTarget) {
-            const BSPathingPoint* pLastPoint = spTargetNotFollowingPathNextPath->GetLastPoint();
+            const BSPathingPoint* pgoalNode = spTargetNotFollowingPathNextPath->GetLastPoint();
             const NiPoint3A& targetPosition = apTarget->position;
-            if (pLastPoint && (pLastPoint->direction.x != 0.0f || pLastPoint->direction.y != 0.0f)) {
-                const NiPoint3A lastPoint(pLastPoint->position);
+            if (pgoalNode && (pgoalNode->direction.x != 0.0f || pgoalNode->direction.y != 0.0f)) {
+                const NiPoint3A lastPoint(pgoalNode->position);
                 if ((lastPoint - targetPosition).SqrLength() > aMinRadiusSqr &&
-                    BSNavmeshMath::SqrDistanceFromLine(targetPosition, lastPoint, NiPoint3A(pLastPoint->direction)) > aMinRadiusSqr) {
+                    BSNavmeshMath::SqrDistanceFromLine(targetPosition, lastPoint, NiPoint3A(pgoalNode->direction)) > aMinRadiusSqr) {
                     NiPoint3A closestPointOnPath;
                     NiPoint3A closestPointTangent;
                     float closestParameter = real_bf800000;
                     spTargetNotFollowingPathNextPath->FindClosestPointOnPath(targetPosition, 0.0f, closestParameter, closestPointOnPath);
                     if (spTargetNotFollowingPathNextPath->FindTangentOnPath(closestParameter, closestPointTangent)) {
                         if (closestParameter == float(spTargetNotFollowingPathNextPath->GetPointCount() - 1)) {
-                            bInvalid = true;
+                            abortPath = true;
                         } else {
                             NiPoint3A targetDirection_WS = NiPoint3_ZERO;
                             apTarget->movementState.GetDirectionAngles(targetDirection_WS, true);
-                            bInvalid = MovementUtils::ComputeAngleBetweenVectors(closestPointTangent, targetDirection_WS) > fMaxAngleToConsiderForwardC_BGSProcedureFollow;
+                            abortPath = MovementUtils::ComputeAngleBetweenVectors(closestPointTangent, targetDirection_WS) > fMaxAngleToConsiderForwardC_BGSProcedureFollow;
                         }
                     }
                 }
             }
         }
     }
-    return !bInvalid;
+    return !abortPath;
 }
 }   // namespace ns_BGSProcedureFollowExecState_ValidateTargetNotFollowingPathRequest
 
@@ -518,7 +518,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
         {
             __declspec(align(16)) NiPoint3A angular(NiPoint3::ZERO);
             methods->angularVelocity(&motion, angular);
-            float rotationalSpeed = angular.z;
+            float yawRotationSpeed = angular.z;
             Velocity movement_WS;
             {
                 __declspec(align(16)) NiPoint3A targetDirection_WS;
@@ -537,7 +537,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
             movementVector_WS.y = moveY;
             movementVector_WS.x = moveX;
             movementVector_WS.z = 0;
-            float turn = fabsf(rotationalSpeed);
+            float turn = fabsf(yawRotationSpeed);
             if (turn < fSmallAngleSpeedS_BGSProcedureFollow)
                 arAnticipatedLocation = MotionVector(_mm_load_ps(&arAnticipatedLocation.x)) +
 #ifdef __clang__
@@ -547,18 +547,18 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
 #endif
             else
             {
-                float angle = rotationalSpeed * aTimeDelta, period = TWOPI_BGSProcedureFollow;
+                float rotationAmount = yawRotationSpeed * aTimeDelta, period = TWOPI_BGSProcedureFollow;
                 if (period >= 0)
                 {
-                    if (angle > period)
-                        angle = fmodf(angle, period);
-                    else if (angle < 0)
-                        angle = fmodf(angle, period) + period;
+                    if (rotationAmount > period)
+                        rotationAmount = fmodf(rotationAmount, period);
+                    else if (rotationAmount < 0)
+                        rotationAmount = fmodf(rotationAmount, period) + period;
                 }
                 float radius = speed / turn;
                 __declspec(align(16)) NiPoint3A accelerationVector;
-                float ny = rotationalSpeed > 0 ? -movementVector_WS.x : movementVector_WS.x;
-                float nx = rotationalSpeed > 0 ? movementVector_WS.y : -movementVector_WS.y;
+                float ny = yawRotationSpeed > 0 ? -movementVector_WS.x : movementVector_WS.x;
+                float nx = yawRotationSpeed > 0 ? movementVector_WS.y : -movementVector_WS.y;
                 accelerationVector.y = ny;
                 accelerationVector.x = nx;
                 accelerationVector.z = 0;
@@ -571,7 +571,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
                          _mm_mul_ps(unit, _mm_set1_ps(radius));
 #endif
                 float sine, cosine;
-                DirectX::XMScalarSinCos(&sine, &cosine, -angle);
+                DirectX::XMScalarSinCos(&sine, &cosine, -rotationAmount);
                 MotionVector x = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));
                 MotionVector y = _mm_mul_ps(_mm_shuffle_ps(x, x, 0xe1), DirectX_g_XMNegateX);
                 __m128 radial = (MotionVector(_mm_shuffle_ps(unit, unit, 0x55)) * y +

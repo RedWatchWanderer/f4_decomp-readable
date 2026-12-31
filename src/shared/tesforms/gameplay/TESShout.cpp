@@ -354,7 +354,7 @@ bool TESShout::Load(TESFile* apFile)
     if (apFile->GetTESForm() != 0x7b)
         return false;
     LoadForm(apFile);
-    uint32_t variation = 0;
+    uint32_t iVarCursor = 0;
     ChunkID chunk = apFile->TESFile_GetTESChunk();
     while (chunk) {
         switch (chunk) {
@@ -378,9 +378,9 @@ bool TESShout::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
@@ -402,8 +402,8 @@ bool TESShout::Load(TESFile* apFile)
             static_cast<TESDescription*>(this)->LoadDescriptionData(apFile);
             break;
         case CHUNK_SNAM:
-            TESFile_GetChunkDataStructStream_TESShout_Variation(apFile, &m_variations[variation]);
-            ++variation;
+            TESFile_GetChunkDataStructStream_TESShout_Variation(apFile, &m_variations[iVarCursor]);
+            ++iVarCursor;
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -589,12 +589,12 @@ struct TESShout
 
 int TESShout::GetHighestVariation()
 {
-    for (int index = 2; index >= 0; --index)
+    for (int i = 2; i >= 0; --i)
     {
-        Variation* entry = &entries[index];
+        Variation* entry = &entries[i];
         if (entry->unknown000 && entry->unknown008)
         {
-            return index;
+            return i;
         }
     }
     return 0;
@@ -659,18 +659,18 @@ struct TESShout
 // TESShout::GetKnown  // src: PDB 1.10.155
 bool GetKnown(TESShout* self)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     Variation* current = self->pVariationsA;
     do
     {
         if (current->pWord != nullptr)
         {
-            TESWordOfPower* word = self->pVariationsA[index].pWord;
+            TESWordOfPower* word = self->pVariationsA[i].pWord;
             return word->knownFlag;
         }
-        ++index;
+        ++i;
         ++current;
-    } while (index < 3);
+    } while (i < 3);
     return false;
 }
 }   // namespace ns_TESShout_GetKnown
@@ -718,8 +718,8 @@ public:
 // src: PC_PDB_2019 0x140558a80
 bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
 {
-    bool result = false;
-    bool needSeparator = false;
+    bool bretVal = false;
+    bool baddSpace = false;
     apDisplayString[0] = 0;
 
     int wordCount = 0;
@@ -733,7 +733,7 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
 
     for (int i = 0; i <= wordCount - 1; ++i)
     {
-        if (needSeparator)
+        if (baddSpace)
             strcat_s(apDisplayString, uiLength, " ");
         TESWordOfPower* word = variations[i].word;
         if (word)
@@ -742,12 +742,12 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
             if (name)
             {
                 strcat_s(apDisplayString, uiLength, name);
-                needSeparator = true;
-                result = true;
+                baddSpace = true;
+                bretVal = true;
             }
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_TESShout_BuildWordDisplayString
 

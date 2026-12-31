@@ -5975,7 +5975,7 @@ bool BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition
               BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
     typedef BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area> T;
-    bool success = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -5986,17 +5986,17 @@ bool BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition
         const uint32_t oldSize = size;
         if (aiNewSize == oldSize)
         {
-            success = true;
+            bres = true;
         }
         else
         {
             if (aiNewSize > capacity)
             {
                 if (capacity == 0)
-                    success = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+                    bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
                 else
-                    success = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(T));
-                if (success)
+                    bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(T));
+                if (bres)
                 {
                     const uint32_t reloadSize = size;
                     BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(this, reloadSize, aiNewSize - reloadSize);
@@ -6008,7 +6008,7 @@ bool BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition
             }
         }
     }
-    return CommitSize(aiNewSize, success);
+    return CommitSize(aiNewSize, bres);
 }
 }   // namespace ns_BSTArray_SetSize_CombatAreaHoldPosition
 

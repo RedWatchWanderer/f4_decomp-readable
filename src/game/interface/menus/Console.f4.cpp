@@ -1773,7 +1773,7 @@ namespace
 // src: PC_PDB_2019 0x14125dba0
 uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
 {
-    uint32_t uiCount = 0;
+    uint32_t uicount = 0;
     BSFile consoleFile(apFileName, NiFile::READ_ONLY, 0x2800, false);
     if (bUseConsoleHotkeys_uValue_str && consoleFile && consoleFile.Open(false, false))
     {
@@ -1801,7 +1801,7 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
                         uiIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray_2);
                     ConsoleHotkeyArray_2[uiIndex] = ConsoleHotkey(pName, pCommand, abDefault);
                 }
-                ++uiCount;
+                ++uicount;
             }
             else if (!_strnicmp(pline, "[Hotkeys]", 9))
             {
@@ -1843,7 +1843,7 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
             }
         }
     }
-    return uiCount;
+    return uicount;
 }
 }
 }   // namespace ns_ReadConsoleFile
@@ -2228,11 +2228,11 @@ namespace
             strcpy_s(apOutput, auiOutputSize, apInput);
         }
 
-        VMBridge* pExec = Console_pVMBridge;
-        if (pExec && pExec->GetOn())
+        VMBridge* pbridge = Console_pVMBridge;
+        if (pbridge && pbridge->GetOn())
         {
             strcpy_s(apOutput, auiOutputSize, apInput);
-            return pExec->ProcessCommand(apOutput);
+            return pbridge->ProcessCommand(apOutput);
         }
 
         char* pFound = strpbrk(apOutput, ";#");

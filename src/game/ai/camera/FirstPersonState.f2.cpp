@@ -142,13 +142,13 @@ void FirstPersonState::FirstPersonState_UpdateSittingRotation()
             fSittingRotation += fFirstPersonSittingRotationSpeedX_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookX;
             fSittingPitch -= fFirstPersonSittingRotationSpeedY_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookY;
         }
-        float maxYaw = fFirstPersonSittingAngleLimit_G.uValue.f;
-        Seat* seat = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->seat;
-        if (seat && seat->maxYaw > 0.0f)
-            maxYaw = seat->maxYaw;
-        float minYaw = -maxYaw;
-        if (fSittingRotation > maxYaw)
-            fSittingRotation = maxYaw;
+        float flimit = fFirstPersonSittingAngleLimit_G.uValue.f;
+        Seat* pdoLimit = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->seat;
+        if (pdoLimit && pdoLimit->maxYaw > 0.0f)
+            flimit = pdoLimit->maxYaw;
+        float minYaw = -flimit;
+        if (fSittingRotation > flimit)
+            fSittingRotation = flimit;
         else if (fSittingRotation < minYaw)
             fSittingRotation = minYaw;
         float maxDown = fSittingMaxLookingDown.uValue.f * DEG_TO_RAD_FirstPersonState;
@@ -276,12 +276,12 @@ private:
 void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     const float frameTime = appTimer_fDelta;
     const float updateMult = BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
-    const float deltaTime = updateMult * frameTime;
-    if (!(deltaTime >= FLT_EPSILON))
+    const float fframeDelta = updateMult * frameTime;
+    if (!(fframeDelta >= FLT_EPSILON))
         return;
 
     const float current = fPitchOffsetMult;
-    const float velocity = (current - fLastPitchOffsetMult) / deltaTime;
+    const float velocity = (current - fLastPitchOffsetMult) / fframeDelta;
     fLastPitchOffsetMult = current;
 
     float acceleration;
@@ -293,7 +293,7 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
         acceleration = f1stPitchOffsetMultOnAccel_G.uValue.f;
         maxSpeed = f1stPitchOffsetMultOnMaxSpeed_G.uValue.f;
     }
-    fPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, deltaTime, acceleration,
+    fPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, acceleration,
                                                         maxSpeed, afTarget * 0.01f, maxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
     if (fPitchOffsetMult > 1.01f)
@@ -387,13 +387,13 @@ struct FirstPersonState {
 void FirstPersonState::FirstPersonState_CalculatePitchOffsetChaseValue() {
     if (fCurrentPitchOffset != fTargetPitchOffset) {
         if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-            float step = appTimer_fRealTimeDelta * f1stPitchOffsetMouseFollowSpeed_uValue_str;
-            if (fabsf(step) > fabsf(fTargetPitchOffset - fCurrentPitchOffset)) {
+            float fdelta = appTimer_fRealTimeDelta * f1stPitchOffsetMouseFollowSpeed_uValue_str;
+            if (fabsf(fdelta) > fabsf(fTargetPitchOffset - fCurrentPitchOffset)) {
                 fCurrentPitchOffset = fTargetPitchOffset;
             } else if (fTargetPitchOffset < fCurrentPitchOffset) {
-                fCurrentPitchOffset = fCurrentPitchOffset - step;
+                fCurrentPitchOffset = fCurrentPitchOffset - fdelta;
             } else {
-                fCurrentPitchOffset = fCurrentPitchOffset + step;
+                fCurrentPitchOffset = fCurrentPitchOffset + fdelta;
             }
             float lag = f1stPitchOffsetMouseMaxLag_uValue_str;
             if (fCurrentPitchOffset - fTargetPitchOffset > lag) {

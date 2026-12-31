@@ -293,8 +293,8 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'LMBO':
         case 'ETBO':
         case 'TLBO':
-            if (BGSMod::Template::Items* pItems = GetObjectTemplate())
-                BGSMod_Template_Items_Load(pItems, apFile);
+            if (BGSMod::Template::Items* ptemplate = GetObjectTemplate())
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         case 'PCTS':
             TESForm_LoadSoundTagComponent(this, apFile);

@@ -2375,16 +2375,16 @@ unsigned int BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Add(Struct* p
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
     functor.m_o08 = pThis;
-    unsigned int idx = BSTArrayBase_AddUninitialized((char*)pThis + 0x108, &functor, pThis->m_o00 & 0x7FFFFFFF, 8);
+    unsigned int iindex = BSTArrayBase_AddUninitialized((char*)pThis + 0x108, &functor, pThis->m_o00 & 0x7FFFFFFF, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         unsigned long long* arr = (pThis->m_o00 & 0x80000000) ? (unsigned long long*)&pThis->m_o08 : (unsigned long long*)pThis->m_o08;
-        unsigned long long* elem = arr + idx;
+        unsigned long long* elem = arr + iindex;
         if (elem) {
             BSFixedString_ctor_2(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Add
 
@@ -2406,16 +2406,16 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Add(void* self, co
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
     functor.allocator = self;
     uint32_t cap = *reinterpret_cast<uint32_t*>(self) & 0x7FFFFFFF;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x20, &functor, cap, 8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x20, &functor, cap, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         char* base = (*reinterpret_cast<uint32_t*>(self) & 0x80000000) ? (static_cast<char*>(self) + 8) : *reinterpret_cast<char**>(static_cast<char*>(self) + 8);
-        char* elem = base + static_cast<uint64_t>(idx) * 8;
+        char* elem = base + static_cast<uint64_t>(iindex) * 8;
         if (elem) {
             BSFixedString_ctor_2(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Add
 
@@ -2437,17 +2437,17 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Add(void* pThis, c
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
     functor.m_o8 = pThis;
 
-    uint32_t uIdx = BSTArrayBase_AddUninitialized((char*)pThis + 0x30, &functor, uSize, 8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)pThis + 0x30, &functor, uSize, 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (uIdx != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         void* pData = (*(uint32_t*)pThis & 0x80000000) ? (void*)((char*)pThis + 8) : *(void**)((char*)pThis + 8);
-        void* pElem = (char*)pData + (uint64_t)uIdx * 8;
+        void* pElem = (char*)pData + (uint64_t)iindex * 8;
         if (pElem) {
             BSFixedString_ctor_2(pElem, aValue);
         }
     }
-    return uIdx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Add
 
@@ -2864,14 +2864,14 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_De
         : (BSFixedString*)heapBlock;
 
     uint64_t index = aiStartIndex;
-    BSFixedString* item = &base[index];
+    BSFixedString* ploc = &base[index];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            BSFixedString_dtor(item);
-            item++;
+            BSFixedString_dtor(ploc);
+            ploc++;
         } while (--remaining != 0);
     }
 }
@@ -2897,14 +2897,14 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_De
         : (BSFixedString*)heapBlock;
 
     uint64_t index = aiStartIndex;
-    BSFixedString* item = &base[index];
+    BSFixedString* ploc = &base[index];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            BSFixedString_dtor(item);
-            item++;
+            BSFixedString_dtor(ploc);
+            ploc++;
         } while (--remaining != 0);
     }
 }

@@ -293,10 +293,10 @@ namespace NVFlex
         if (_strnicmp("Effects\\ImpactBallistic", nifName, 23) != 0)
             return;
 
-        size_t pathLength = strlen(nifName);
+        size_t nifNameLen = strlen(nifName);
         unsigned long stamp = (unsigned long)_time64(0) % 1000000;
         char fileName[260];
-        FormatTextBuffer(fileName, 260, "FlexScreenShot\\%.*s_%s_%s_%6lu.png", pathLength - 27, nifName + 23,
+        FormatTextBuffer(fileName, 260, "FlexScreenShot\\%.*s_%s_%s_%6lu.png", nifNameLen - 27, nifName + 23,
                          matName.QString(), collildeeName, stamp);
 
         if (takeShot)
@@ -304,7 +304,7 @@ namespace NVFlex
         else if (CalculateBaseDebrisType(nifName, matName, collildeeName) != DEBRIS_TYPE_UNKNOWN)
             return;
 
-        printf("%.*s: %s: %s\n", pathLength - 27, nifName + 23, matName.QString(), collildeeName);
+        printf("%.*s: %s: %s\n", nifNameLen - 27, nifName + 23, matName.QString(), collildeeName);
 
         char message[260];
         if (takeShot)
@@ -1182,9 +1182,9 @@ uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray
 {
     uint32_t capacity = self->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
-    uint32_t index = self->base.AddUninitialized(functor, capacity, sizeof(Item));
-    if (index != 0xffffffff) {
-        Item* dst = (Item*)self->allocator.data + index;
+    uint32_t iindex = self->base.AddUninitialized(functor, capacity, sizeof(Item));
+    if (iindex != 0xffffffff) {
+        Item* dst = (Item*)self->allocator.data + iindex;
         if (dst != 0) {
             dst->p0 = item->p0;
             dst->p8 = item->p8;
@@ -1197,7 +1197,7 @@ uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray
             dst->d28 = item->d28;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14026a5f0  bscore/BSTArray.inl:731

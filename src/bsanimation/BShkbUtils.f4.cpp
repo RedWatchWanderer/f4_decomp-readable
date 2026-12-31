@@ -2158,25 +2158,25 @@ void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFil
 	if (snormAssetPath.QLength() > 0)
 		snormAssetPath.SetChar(static_cast<unsigned __int64>(snormAssetPath.QLength()) - 1, 't');
 
-	const BSFixedString& rDBDataType = bIsProjectData ? BShkbHkxDBUtils::QProjecthkxDBDataName() : BShkbHkxDBUtils::QhkxDBDataName();
-	BSResource::ErrorCode eError;
+	const BSFixedString& rdbCreationType = bIsProjectData ? BShkbHkxDBUtils::QProjecthkxDBDataName() : BShkbHkxDBUtils::QhkxDBDataName();
+	BSResource::ErrorCode errorCode;
 	{
-		LoadArgs* args = new (&input.textInput) LoadArgs(&bLoadedToken, rDBDataType);
-		eError = BShkbHkxDB::Demand(snormAssetPath.QString(), handle, false, *args);
+		LoadArgs* args = new (&input.textInput) LoadArgs(&bLoadedToken, rdbCreationType);
+		errorCode = BShkbHkxDB::Demand(snormAssetPath.QString(), handle, false, *args);
 		args->~LoadArgs();
 	}
-	if (eError != 0)
+	if (errorCode != 0)
 	{
 		if (snormAssetPath.QLength() > 0)
 		{
 			snormAssetPath.SetChar(static_cast<unsigned __int64>(snormAssetPath.QLength()) - 1, 'x');
-			LoadArgs* args = new (&input.binaryInput) LoadArgs(&bLoadedToken, rDBDataType);
-			eError = BShkbHkxDB::Demand(snormAssetPath.QString(), handle, false, *args);
+			LoadArgs* args = new (&input.binaryInput) LoadArgs(&bLoadedToken, rdbCreationType);
+			errorCode = BShkbHkxDB::Demand(snormAssetPath.QString(), handle, false, *args);
 			args->~LoadArgs();
 		}
 	}
 
-	hkRootLevelContainer* pContainer = eError ? 0 : (handle.GetPtr()->Data ? static_cast<BShkbHkxDB::hkxDBData*>(handle.GetPtr()->Data)->pContainer : 0);
+	hkRootLevelContainer* pContainer = errorCode ? 0 : (handle.GetPtr()->Data ? static_cast<BShkbHkxDB::hkxDBData*>(handle.GetPtr()->Data)->pContainer : 0);
 	bFoundLastFile = pContainer != 0;
 	if (pContainer)
 	{
@@ -2466,12 +2466,12 @@ void LoadCharacterData(const char* apRootPath, hkbProjectData& arhkbProjectData,
     if (pStringData->m_characterFilenames.getSize() >= 1) {
         hkbCharacterData* pData = static_cast<hkbCharacterData*>(arResourceAssetLoader.loadAsset(scharacterPath.c_str(), pStringData->m_characterFilenames[0].cString(), hkbCharacterDataClass));
         if (pData) {
-            hkbCharacterSetup* pSetup = new hkbCharacterSetup();
-            pSetup->setData(pData);
+            hkbCharacterSetup* pcharacterSetup = new hkbCharacterSetup();
+            pcharacterSetup->setData(pData);
             reinterpret_cast<hkReferencedObject*>(pData)->removeReference();
-            arhkbCharacter.m_setup = pSetup;
+            arhkbCharacter.m_setup = pcharacterSetup;
             arhkbCharacter.refreshOutput();
-            pSetup->removeReference();
+            pcharacterSetup->removeReference();
 
             hkArray<hkStringPtr> loadedFilesA;
             hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(arhkbCharacter.m_setup, arResourceAssetLoader, pStringData->m_animationPath.cString(), loadedFilesA);
@@ -2800,12 +2800,12 @@ void ConvertAnnotationsToTriggers(hkbClipGenerator& arClipGenerator,
     if (arAnnotationToEventIdMap.size() == 0)
         return;
 
-    hkaAnimation* pAnimation = (arClipGenerator.m_animationControl && arClipGenerator.m_animationControl->m_binding)
+    hkaAnimation* anim = (arClipGenerator.m_animationControl && arClipGenerator.m_animationControl->m_binding)
         ? arClipGenerator.m_animationControl->m_binding->m_animation : hkRefPtr<hkaAnimation>();
 
-    const int iNumTracks = pAnimation ? pAnimation->m_annotationTracks.getSize() : 0;
-    for (int i = 0; i < iNumTracks; ++i) {
-        const hkaAnnotationTrack& track = pAnimation->m_annotationTracks[i];
+    const int numAnnotationTracks = anim ? anim->m_annotationTracks.getSize() : 0;
+    for (int i = 0; i < numAnnotationTracks; ++i) {
+        const hkaAnnotationTrack& track = anim->m_annotationTracks[i];
         const int iNumAnnotations = track.m_annotations.getSize();
         for (int j = 0; j < iNumAnnotations; ++j) {
             const hkaAnnotationTrack::Annotation& annotation = track.m_annotations[j];

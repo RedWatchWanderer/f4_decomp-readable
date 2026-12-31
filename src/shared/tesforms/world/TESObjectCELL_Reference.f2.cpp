@@ -210,9 +210,9 @@ public:
 BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) {
     BSMultiBoundNode* parent = 0;
     if (pLoadedData) {
-        TESObjectREFR* boundRef = apRef->GetMultiBoundRef();
-        if (boundRef) {
-            parent = GetMultiBoundNode(boundRef->GetHandle());
+        TESObjectREFR* pboundref = apRef->GetMultiBoundRef();
+        if (pboundref) {
+            parent = GetMultiBoundNode(pboundref->GetHandle());
         }
         if (!parent) {
             NiBound refbound = apRef->Get3D()->m_kWorldBound;

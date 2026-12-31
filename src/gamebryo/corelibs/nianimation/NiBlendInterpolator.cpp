@@ -81,8 +81,8 @@ bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& kStream)
         return false;
     }
     if (!(interpolator->flags & 1)) {
-        for (uint8_t i = 0; i < interpolator->arraySize; ++i) {
-            InterpArrayItem& item = interpolator->items[i];
+        for (uint8_t uc = 0; uc < interpolator->arraySize; ++uc) {
+            InterpArrayItem& item = interpolator->items[uc];
             if (item.interpolator) {
                 item.interpolator->RegisterStreamables(kStream);
             }
@@ -100,7 +100,7 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
 {
   int64_t *value1;
   int64_t value2;
-  uint8_t value3;
+  uint8_t uc;
 
   NiInterpolator_SaveBinary();
   value1 = (int64_t *)kStream[0x74];
@@ -137,8 +137,8 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
     value1 = (int64_t *)kStream[0x74];
     value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
     value1[1] = value1[1] + value2;
-    for (value3 = 0; value3 < ((fields::NiBlendInterpolator *)self)->m_ucArraySize; ++value3) {
-      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)value3 * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray), (uint64_t)(kStream));
+    for (uc = 0; uc < ((fields::NiBlendInterpolator *)self)->m_ucArraySize; ++uc) {
+      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)uc * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray), (uint64_t)(kStream));
     }
     (*(void (**)(uint64_t,uint64_t))(*kStream + 0x58))((uint64_t)(kStream), (uint64_t)(*(uint64_t *)&((fields::NiBlendInterpolator *)self)->m_pkSingleInterpolator));
   }
@@ -297,22 +297,22 @@ private:
 unsigned char NiBlendInterpolator::AddInterpInfo(NiInterpolator* pkInterpolator, float fWeight, char cPriority,
                                                  float fEaseSpinner)
 {
-    unsigned char index;
-    for (index = 0; index < m_ucArraySize; index++)
+    unsigned char ucIndex;
+    for (ucIndex = 0; ucIndex < m_ucArraySize; ucIndex++)
     {
-        if (!m_pkInterpArray[index].m_spInterpolator)
+        if (!m_pkInterpArray[ucIndex].m_spInterpolator)
             break;
     }
-    if (index == m_ucArraySize && !ReallocateArrays())
+    if (ucIndex == m_ucArraySize && !ReallocateArrays())
         return INVALID_INDEX;
 
-    InterpArrayItem& item = m_pkInterpArray[index];
-    item.m_spInterpolator = pkInterpolator;
-    item.m_fWeight = fWeight;
-    item.m_fNormalizedWeight = 0.0f;
-    item.m_cPriority = cPriority;
-    item.m_fEaseSpinner = fEaseSpinner;
-    item.m_fUpdateTime = -FLT_MAX;
+    InterpArrayItem& kNewItem = m_pkInterpArray[ucIndex];
+    kNewItem.m_spInterpolator = pkInterpolator;
+    kNewItem.m_fWeight = fWeight;
+    kNewItem.m_fNormalizedWeight = 0.0f;
+    kNewItem.m_cPriority = cPriority;
+    kNewItem.m_fEaseSpinner = fEaseSpinner;
+    kNewItem.m_fUpdateTime = -FLT_MAX;
 
     if (cPriority > m_cNextHighPriority)
     {
@@ -329,7 +329,7 @@ unsigned char NiBlendInterpolator::AddInterpInfo(NiInterpolator* pkInterpolator,
 
     if (++m_ucInterpCount == 1)
     {
-        m_ucSingleIdx = index;
+        m_ucSingleIdx = ucIndex;
         m_pkSingleInterpolator = pkInterpolator;
     }
     else
@@ -342,7 +342,7 @@ unsigned char NiBlendInterpolator::AddInterpInfo(NiInterpolator* pkInterpolator,
     ClearWeightSums();
     SetComputeNormalizedWeights(true);
 
-    return index;
+    return ucIndex;
 }
 }   // namespace ns_NiBlendInterpolator_AddInterpInfo
 
@@ -578,8 +578,8 @@ void ChildGroup::NiBlendInterpolator_Collapse() {
         single->Update();
         return;
     }
-    for (uint8_t i = 0; i < childCount; ++i) {
-        UpdateEntry(children[i]);
+    for (uint8_t uc = 0; uc < childCount; ++uc) {
+        UpdateEntry(children[uc]);
     }
 }
 
@@ -795,12 +795,12 @@ void NiBlendInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
         return;
     }
 
-    for (unsigned char index = 0; index < m_ucArraySize; index++)
+    for (unsigned char uc = 0; uc < m_ucArraySize; uc++)
     {
-        InterpArrayItem& item = m_pkInterpArray[index];
-        if (item.m_spInterpolator != 0)
+        InterpArrayItem& kItem = m_pkInterpArray[uc];
+        if (kItem.m_spInterpolator != 0)
         {
-            item.m_spInterpolator->GuaranteeTimeRange(fStartTime, fEndTime);
+            kItem.m_spInterpolator->GuaranteeTimeRange(fStartTime, fEndTime);
         }
     }
 }

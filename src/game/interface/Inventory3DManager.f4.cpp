@@ -900,16 +900,16 @@ static_assert(sizeof(LoadedInventoryModel) == 0xa0, "layout");
 // src: PC_PDB_2019 0x14128d350
 void Inventory3DManager::UnloadModel(LoadedInventoryModel& aLoadedModel)
 {
-    TESBoundObject* pObj = GetBoundObj(aLoadedModel.pItem);
-    if (pObj) {
-        ENUM_FORM_ID eType = aLoadedModel.pItem->GetFormType();
-        if (eType == ENUM_FORM_ID(0x19) || eType == ENUM_FORM_ID(0x7b) || eType == ENUM_FORM_ID(0x15)) {
-            pObj->UnClone3D(0);
-        } else if (eType != ENUM_FORM_ID(0x1e)) {
-            pTempRef->SetObjectReference(pObj);
+    TESBoundObject* pboundObj = GetBoundObj(aLoadedModel.pItem);
+    if (pboundObj) {
+        ENUM_FORM_ID etype = aLoadedModel.pItem->GetFormType();
+        if (etype == ENUM_FORM_ID(0x19) || etype == ENUM_FORM_ID(0x7b) || etype == ENUM_FORM_ID(0x15)) {
+            pboundObj->UnClone3D(0);
+        } else if (etype != ENUM_FORM_ID(0x1e)) {
+            pTempRef->SetObjectReference(pboundObj);
             TESObjectREFR** ppRef = &pTempRef;
             (*ppRef)->SetExtra(spOriginalExtra);
-            pObj->UnClone3D(pTempRef);
+            pboundObj->UnClone3D(pTempRef);
         }
     }
     if (pTempRef)
@@ -1034,8 +1034,8 @@ extern void BSVisit_TraverseScenegraphGeometries_lambda_cf545824(NiAVObject *, B
 void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
   if (LoadedModelsA.size <= 0)
     return;
-  NiAVObject *model = LoadedModelsA.back().spModel;
-  if (model && apItemBase) {
+  NiAVObject *pitemModel = LoadedModelsA.back().spModel;
+  if (pitemModel && apItemBase) {
     ScatterTable objsToIgnore;
     objsToIgnore.table.capacity = 0;
     objsToIgnore.table.freeList = 0;
@@ -1044,9 +1044,9 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
     objsToIgnore.table.allocator = GetMemoryManager().GetThreadScrapHeap();
     objsToIgnore.table.entries = 0;
     ScatterBase &t = objsToIgnore.table;
-    if (model->methods->IsNode(model)) {
+    if (pitemModel->methods->IsNode(pitemModel)) {
       Closure fn = {objsToIgnore};
-      BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(model, fn);
+      BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(pitemModel, fn);
       Entry *first = 0, *bound = 0;
       if (t.entries) {
         bound = t.entries + t.capacity;
@@ -1065,10 +1065,10 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
       }
     }
     NiUpdateData updateData;
-    model->Update(updateData);
+    pitemModel->Update(updateData);
     float horizontalBoundSqr = 0, minZ = FLT_MAX, maxZ = -FLT_MAX;
     BoundsVisitor visitor = {horizontalBoundSqr, minZ, maxZ};
-    BSVisit_TraverseScenegraphGeometries_lambda_cf545824(model, visitor);
+    BSVisit_TraverseScenegraphGeometries_lambda_cf545824(pitemModel, visitor);
     Entry *first2 = 0, *bound2 = 0;
     if (t.entries) {
       bound2 = t.entries + t.capacity;
@@ -1085,7 +1085,7 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
         ++iter2.p;
       } while (IsEmpty(iter2.p, limit2));
     }
-    model->Update(updateData);
+    pitemModel->Update(updateData);
   }
 }
 }   // namespace ns_Inventory3DManager_SetupItemForDisplay
@@ -1588,8 +1588,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         }
         else if (pModel)
         {
-            BGSModelMaterialSwap* pModelSwap = pModel->GetAsModelMaterialSwap();
-            BGSMaterialSwap* pSwap = pModelSwap ? pModelSwap->GetMaterialSwap() : 0;
+            BGSModelMaterialSwap* pmodelMaterialSwap = pModel->GetAsModelMaterialSwap();
+            BGSMaterialSwap* pSwap = pmodelMaterialSwap ? pmodelMaterialSwap->GetMaterialSwap() : 0;
             if (pSwap)
             {
                 void* pTexMem = operator_new(0xd8);

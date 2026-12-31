@@ -378,7 +378,7 @@ class BGSMusicSingleTrack : public BGSMusicTrack {
 // src: PC_PDB_2019 0x1404b9350
 void BGSMusicSingleTrack::DoUpdate()
 {
-    uint32_t position = hTrackHandle.GetPlaybackPosition();
+    uint32_t uicurrentTime = hTrackHandle.GetPlaybackPosition();
     if ((GetStatus() == Playing || GetStatus() == Finishing) &&
         !BSSoundHandle_IsValid(&hTrackHandle) && !BSSoundHandle_IsValid(&hFinaleHandle)) {
         eStatus = Finished;
@@ -388,26 +388,26 @@ void BGSMusicSingleTrack::DoUpdate()
     }
 
     if (GetStatus() == Finishing) {
-        uint32_t lastCue = BSAudioUtil::SecondsToMilliseconds(CuePointsA[CuePointsA.QSize() - 1]);
-        if (lastCue > uiLastKnownPlaybackPosition) {
+        uint32_t uicueTime = BSAudioUtil::SecondsToMilliseconds(CuePointsA[CuePointsA.QSize() - 1]);
+        if (uicueTime > uiLastKnownPlaybackPosition) {
             uint32_t nextCue = BSAudioUtil::SecondsToMilliseconds(CuePointsA[uiNextCuePoint]);
-            if (position >= nextCue || nextCue - position < 50) {
+            if (uicurrentTime >= nextCue || nextCue - uicurrentTime < 50) {
                 if (CuePointsA.QSize() && FinaleID.uiFile)
                     DoCrossFade(&hTrackHandle, &hFinaleHandle);
                 else
-                    hTrackHandle.Seek(lastCue);
-                uiLastKnownPlaybackPosition = lastCue;
+                    hTrackHandle.Seek(uicueTime);
+                uiLastKnownPlaybackPosition = uicueTime;
             } else {
-                uiLastKnownPlaybackPosition = position;
+                uiLastKnownPlaybackPosition = uicurrentTime;
             }
         }
     } else if (GetStatus() == Playing && uiLoopsRemaining && pLoopData &&
                uiLastKnownPlaybackPosition != hTrackHandle.GetPlaybackPosition()) {
         uint32_t end = BSAudioUtil::SecondsToMilliseconds(pLoopData->fEnd);
-        if (position >= end || end - position < 50) {
+        if (uicurrentTime >= end || end - uicurrentTime < 50) {
             hTrackHandle.Seek(BSAudioUtil::SecondsToMilliseconds(pLoopData->fStart));
             --uiLoopsRemaining;
-            uiLastKnownPlaybackPosition = position;
+            uiLastKnownPlaybackPosition = uicurrentTime;
         }
     }
 }
@@ -795,14 +795,14 @@ unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* ra
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(range, items, low, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(range, items, low, high);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(range, items, low, pivotPosition - 1);
         }
-        if (split >= range->count - 1) {
+        if (pivotPosition >= range->count - 1) {
             break;
         }
-        low = split + 1;
+        low = pivotPosition + 1;
     }
 }
 

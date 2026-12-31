@@ -326,12 +326,12 @@ static __forceinline bool InSameSpace(TESObjectREFR* apA, TESObjectREFR* apB)
 void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
 {
     IProcedureTreeExecState& rState = arContext.rExecState;
-    Actor* pActor = arContext.rParams.pActor;
+    Actor* ractor = arContext.rParams.pActor;
     BSTSmartPointer<BSPathingRequest> spactorCurrentRequest;
-    pActor->GetCurrentPathingRequest(spactorCurrentRequest);
+    ractor->GetCurrentPathingRequest(spactorCurrentRequest);
     if (spactorCurrentRequest && spactorCurrentRequest.get() == rState.spRequest.get())
     {
-        if (!pActor->IsPathingComplete())
+        if (!ractor->IsPathingComplete())
             goto done;
         TESPackage* pPackage = arContext.rParams.pPackage;
         BGSPackageParam* pParam = kParams.GetParam(2, pPackage);
@@ -346,8 +346,8 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
     }
     if (rState.pPatrolData->iState == 0)
     {
-        ActorMover* pMover = pActor->GetCurrentActorMover();
-        if (pMover)
+        ActorMover* pmover = ractor->GetCurrentActorMover();
+        if (pmover)
         {
             InitExecState(arContext);
             if (rState.pPatrolData->QHasPatrolPoints())
@@ -356,19 +356,19 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.pPatrolData->kPatrolPoints.QData()[0], spstart);
                 if (spstart)
                 {
-                    if (InSameSpace(pActor, spstart))
+                    if (InSameSpace(ractor, spstart))
                     {
                         rState.pPatrolData->iState = 2;
                         BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>& rPoints = rState.pPatrolData->kPatrolPoints;
                         BSScrapArray<BSPathingLocation> pointsA(rPoints.size + 1);
                         BSTSmartPointer<BSPathingSolution> sppath;
-                        pointsA.Add(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
+                        pointsA.Add(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor));
                         BuildPathingLocationArrayFromRefs addToArray(pointsA);
                         BSTArray_ForEach_BuildPathingLocationArrayFromRefs(&rPoints, addToArray);
                         BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->MakeSimplePathFromPoints(pointsA, sppath);
                         if (sppath)
                         {
-                            pMover->SetStaticPath(sppath, spactorCurrentRequest);
+                            pmover->SetStaticPath(sppath, spactorCurrentRequest);
                             rState.spRequest = (PathingRequest*)spactorCurrentRequest.get();
                         }
                     }
@@ -381,8 +381,8 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
         }
     }
 done:
-    if (pActor->currentProcess)
-        pActor->currentProcess->SetActorsAnimation(pActor, 0x41, true);
+    if (ractor->currentProcess)
+        ractor->currentProcess->SetActorsAnimation(ractor, 0x41, true);
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessStaticPath
 

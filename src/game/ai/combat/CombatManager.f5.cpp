@@ -307,11 +307,11 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       apLoadGameBuffer->LoadDataEndian(&igroupNum, 4, 4);
       unsigned igroupID = 0;
       apLoadGameBuffer->LoadDataEndian(&igroupID, 4, 4);
-      CombatGroup *group = new CombatGroup(0);
-      group->uiGroupNum = igroupNum;
-      group->uiGroupID = igroupID;
-      group->LoadGame(apLoadGameBuffer);
-      groups->SetAt(igroupNum, group);
+      CombatGroup *pgroup = new CombatGroup(0);
+      pgroup->uiGroupNum = igroupNum;
+      pgroup->uiGroupID = igroupID;
+      pgroup->LoadGame(apLoadGameBuffer);
+      groups->SetAt(igroupNum, pgroup);
     } while (--left);
   }
   CombatThreatMap_LoadGame(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, apLoadGameBuffer);

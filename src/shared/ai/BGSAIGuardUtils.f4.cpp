@@ -336,10 +336,10 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
         if (pActor != pGuardedRef && !pActor->IsDead(false) && pActor->GetLifeState() != 1 && !pActor->IsKnockedOut()
             && !static_cast<bool>((pActor->uiFlags2d0 >> 31) & 1) && pActor->GetLifeState() != 3
             && (!pSuspiciousOf || CheckSuspicions(pActor))) {
-            DetectionState* pState = arspKnowledge->RequestDetectionState((DETECTION_PRIORITY)3);
-            if (pState) {
-                short sLevel = pState->sLevelA > pState->sLevelB ? pState->sLevelA : pState->sLevelB;
-                if (sLevel > 0 || !(AITimeStamp(pState->kLastSeen).GetAge() >= fWarningTimer_uValue_str)) {
+            DetectionState* pstate = arspKnowledge->RequestDetectionState((DETECTION_PRIORITY)3);
+            if (pstate) {
+                short sLevel = pstate->sLevelA > pstate->sLevelB ? pstate->sLevelA : pstate->sLevelB;
+                if (sLevel > 0 || !(AITimeStamp(pstate->kLastSeen).GetAge() >= fWarningTimer_uValue_str)) {
                     float fDistance2;
                     bool bInLocation = false;
                     if (pWarnAttackLocation) {

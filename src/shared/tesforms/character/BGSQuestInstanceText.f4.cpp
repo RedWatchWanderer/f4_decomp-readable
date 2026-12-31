@@ -402,9 +402,9 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(const BGSBaseAlias*
     }
     else
     {
-        BGSLocation* pLocation = apQuest->GetAliasedLoc(apAlias->uiAliasID);
-        if (pLocation)
-            uiFormID = pLocation->iFormID;
+        BGSLocation* ploc = apQuest->GetAliasedLoc(apAlias->uiAliasID);
+        if (ploc)
+            uiFormID = ploc->iFormID;
     }
     return uiFormID;
 }
@@ -693,10 +693,10 @@ const char* InstanceDataParserFunc::GetRelationshipText(const char* apSubTag, co
     TESNPC* pSecond = 0;
     const BSFixedString label(apLabel);
     GetNPCForName(label, pSecond);
-    const BGSRelationship* pRelationship = BGSRelationship::GetRelationship(pFirst, pSecond);
-    if (pRelationship)
+    const BGSRelationship* prel = BGSRelationship::GetRelationship(pFirst, pSecond);
+    if (prel)
     {
-        pLabel = pRelationship->pParent == pFirst ? pRelationship->GetParentAssociationLabel() : pRelationship->GetChildAssociationLabel();
+        pLabel = prel->pParent == pFirst ? prel->GetParentAssociationLabel() : prel->GetChildAssociationLabel();
     }
     return pLabel;
 }

@@ -200,17 +200,17 @@ namespace VelocityObstacle
             const NiPoint3& arV0 = Vertices[i];
             const NiPoint3& arV1 = Vertices[i + 1];
 
-            float fSide1 = (arRayStart.x - arV1.x) * (arRayEnd.y - arV1.y)
+            float fa1 = (arRayStart.x - arV1.x) * (arRayEnd.y - arV1.y)
                          - (arRayEnd.x - arV1.x) * (arRayStart.y - arV1.y);
-            float fSide0 = (arRayStart.x - arV0.x) * (arRayEnd.y - arV0.y)
+            float fa2 = (arRayStart.x - arV0.x) * (arRayEnd.y - arV0.y)
                          - (arRayEnd.x - arV0.x) * (arRayStart.y - arV0.y);
-            if (fSide0 * fSide1 <= 0.0f)
+            if (fa2 * fa1 <= 0.0f)
             {
                 float fCross = (arV0.x - arRayStart.x) * (arV1.y - arRayStart.y)
                              - (arV1.x - arRayStart.x) * (arV0.y - arRayStart.y);
-                if (fabsf(fCross - (fCross + fSide0 - fSide1)) > s_kfDenomEpsilon)
+                if (fabsf(fCross - (fCross + fa2 - fa1)) > s_kfDenomEpsilon)
                 {
-                    float fT = fCross / (fCross - (fCross + fSide0 - fSide1));
+                    float fT = fCross / (fCross - (fCross + fa2 - fa1));
                     if (!abPositiveOnly || fT >= 0.0f)
                     {
                         if (fT < arResult.fRetFirstIntersection)

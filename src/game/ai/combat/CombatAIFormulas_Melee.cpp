@@ -87,18 +87,18 @@ public:
 // src: PC_PDB_2019 0x14123e160
 float CombatAIFormulas::CalcAttackChance(Actor* apActor, Actor* apTarget, BGSAttackData* apAttackData)
 {
-    float fChance = apAttackData->fAttackChance;
+    float fchance = apAttackData->fAttackChance;
     if (CombatUtilities::IsTargetIncapacitated(apTarget))
     {
-        TESCombatStyle* pStyle = apActor->GetCombatStyle();
-        fChance *= apAttackData->IsBlockable() ? pStyle->fMultB : pStyle->fMultA;
+        TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
+        fchance *= apAttackData->IsBlockable() ? pcombatStyle->fMultB : pcombatStyle->fMultA;
     }
     else if (apAttackData->IsBlockable())
     {
         if (apTarget->GetBlocking() && CombatUtilities::IsTargetWithinStrikeAngle(apTarget, apActor, 0, real_3f800000, 0, false))
-            fChance *= apActor->GetCombatStyle()->fMultC;
+            fchance *= apActor->GetCombatStyle()->fMultC;
     }
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatAIFormulas_CalcAttackChance
 
@@ -249,22 +249,22 @@ inline float GetCrippleAttackChanceMult(const Actor* apActor) {
 
 // src: PC_PDB_2019 0x14123e230
 float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
-    float fChance = 0.0f;
+    float fchance = 0.0f;
     if (apActor->GetCombatStyle()->AllowMeleeRetarget()) {
-        fChance = LerpByFactor(CalcModifiedOffensiveMult(apActor), fCombatRetargetAttackChanceMin_uValue_str, fCombatRetargetAttackChanceMax_uValue_str);
-        fChance *= GetCrippleAttackChanceMult(apActor);
+        fchance = LerpByFactor(CalcModifiedOffensiveMult(apActor), fCombatRetargetAttackChanceMin_uValue_str, fCombatRetargetAttackChanceMax_uValue_str);
+        fchance *= GetCrippleAttackChanceMult(apActor);
 
-        CombatController* pController = apActor->pCombatController;
-        if (pController) {
+        CombatController* pcombatController = apActor->pCombatController;
+        if (pcombatController) {
             float fMaxTime = fCombatAttackChanceLastAttackBonusTime_uValue_str;
-            float fElapsed = pController->pCombatState->GetLastAttackTime().GetElapsedTime();
-            if (fElapsed >= fMaxTime) {
-                fElapsed = fMaxTime;
+            float flastAttackTime = pcombatController->pCombatState->GetLastAttackTime().GetElapsedTime();
+            if (flastAttackTime >= fMaxTime) {
+                flastAttackTime = fMaxTime;
             }
-            fChance *= MapRangeClamped(fElapsed, 0.0f, fMaxTime, real_3f800000, fCombatAttackChanceLastAttackBonus_uValue_str);
+            fchance *= MapRangeClamped(flastAttackTime, 0.0f, fMaxTime, real_3f800000, fCombatAttackChanceLastAttackBonus_uValue_str);
         }
     }
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatAIFormulas_CalcMeleeRetargetAttackChance
 
@@ -442,20 +442,20 @@ bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* subject, void* first, int 
 
 float CombatAIFormulas::CalcBashChanceMult(Actor* first, Actor* second)
 {
-    Result* result = Actor_GetCombatStyle(first, second);
-    float value = result->unk5c;
+    Result* pcombatStyle = Actor_GetCombatStyle(first, second);
+    float fmult = pcombatStyle->unk5c;
 
     if (second->unk134 & 0xc0)
-        value *= result->unk60;
+        fmult *= pcombatStyle->unk60;
     else if (Actor_IsPowerAttacking(second))
-        value *= result->unk68;
+        fmult *= pcombatStyle->unk68;
     else if (Actor_IsAttacking(second, BGSEquipIndex_INVALID))
-        value *= result->unk64;
+        fmult *= pcombatStyle->unk64;
     else if (Actor_GetBlocking(second))
         if (CombatUtilities_IsTargetWithinStrikeAngle(second, first, 0, real_3f800000, 0, false))
-            value *= fCombatBashTargetBlockingMult_uValue_str;
+            fmult *= fCombatBashTargetBlockingMult_uValue_str;
 
-    return value;
+    return fmult;
 }
 
 

@@ -437,7 +437,7 @@ private:
 uint64_t BSCreationClubManager::GetPurchasedCreationsListAsync(const BSSearchParams& arSearchParams,
                                                               PurchasedCreationsCallback aCallback)
 {
-    uint64_t requestId = uint64_t(-1);
+    uint64_t uirequestId = uint64_t(-1);
     if (pParent && pParent->initialized && pAccountManager && pAccountManager->IsLoggedIn(true)) {
         const int count = arSearchParams.iCount;
         const int page = arSearchParams.iPage;
@@ -457,18 +457,18 @@ uint64_t BSCreationClubManager::GetPurchasedCreationsListAsync(const BSSearchPar
         bnet::AsyncOperationProxy asyncProxy =
             bnet_Ugc_ListSubscribed_UgcBrowseInfo(pAccountManager->GetUgc(), browseInfo,
                           Callback(this, &BSCreationClubManager::OnGetPurchasedCreationsList));
-        requestId = asyncProxy.requestId;
-        if (requestId != uint64_t(-1)) {
+        uirequestId = asyncProxy.requestId;
+        if (uirequestId != uint64_t(-1)) {
             typedef BSAsyncRequest<PurchasedCreationsCallback> Request;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             BSAsyncRequestBase* request = new Request(std::move(asyncProxy), std::move(aCallback));
-            pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, "bnet::Ugc::ListSubscribed");
+            pParent->AddRequest(uirequestId, request);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::ListSubscribed");
         }
     }
-    return requestId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform

@@ -936,9 +936,9 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   if (fPlayerActionCommentTimer <= 0 && eAction == PLAYER_ACTION_SWING_MELEE_WEAPON)
     PlayerCharacter_RemovePlayerAction(pPlayer_2, eAction, 0);
   if (speaker) {
-    TESTopicInfo *info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, speaker, pPlayer_2, 0, 0, 0);
-    if (info)
-      Actor_StartGreetingPlayer(speaker, info, false);
+    TESTopicInfo *pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, speaker, pPlayer_2, 0, 0, 0);
+    if (pinfo)
+      Actor_StartGreetingPlayer(speaker, pinfo, false);
     fPlayerActionCommentTimer = fCommentOnPlayerActionsTimer_uValue_str;
   }
 }

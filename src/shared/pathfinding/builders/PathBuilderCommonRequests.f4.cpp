@@ -125,17 +125,17 @@ public:
 
 bool RotatePathBuilderFactory::AutoRegisterPathBuilderFactory_BuildPath_PathingRequestRotate(const BSTSmartPointer<BSPathingRequest>& aspRequest, BSTSmartPointer<BSPathingSolution> aspRetSolution) const
 {
-    bool result;
+    bool bret;
     if (aspRequest && aspRequest->GetClassType() == PathingRequestRotate_GetClassType())   // PathingRequestRotate::GetClassType
     {
         BSTSmartPointer<PathingRequestRotate> spRequest(aspRequest);
-        result = PathBuilderRotatePath::BuildPath(spRequest, aspRetSolution);
+        bret = PathBuilderRotatePath::BuildPath(spRequest, aspRetSolution);
     }
     else
     {
-        result = false;   // Q14: the result is assigned in both arms and returned once, as the game's single epilogue shows
+        bret = false;   // Q14: the result is assigned in both arms and returned once, as the game's single epilogue shows
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestRotate
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

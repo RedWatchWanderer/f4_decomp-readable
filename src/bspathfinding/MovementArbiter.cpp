@@ -281,10 +281,10 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_Movem
         }
     }
 
-    bool matched = (found != NULL);
-    if (matched)
+    bool result = (found != NULL);
+    if (result)
         BSFixedString_operator_assign(aValue, &found->unknown008);
-    return matched;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
@@ -307,21 +307,21 @@ struct Elem {
 
 extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback)(void*, void*), uint8_t flag)
 {
-    void* rdi = self->unk_d8;
-    if (rdi != nullptr) {
-        uint32_t esi = self->unk04;
-        if (esi != 0) {
-            Elem* rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rdi) + 8);
+    void* pentry = self->unk_d8;
+    if (pentry != nullptr) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
+            Elem* rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 8);
             do {
-                --esi;
+                --uisize;
                 if (rbx->unk08 != nullptr) {
-                    callback(rdi, rbx);
+                    callback(pentry, rbx);
                     rbx->unk08 = nullptr;
                     BSFixedString_dtor(rbx);
                 }
-                rdi = reinterpret_cast<uint8_t*>(rdi) + 0x18;
+                pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
                 rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
-            } while (esi != 0);
+            } while (uisize != 0);
         }
         if (flag != 0) {
             self->unk04 = 0;
@@ -783,28 +783,28 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            bucket->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC(&existingHash, bucket, 0x1, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC(&existingHash, phead, 0x1, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
         }
         result = true;

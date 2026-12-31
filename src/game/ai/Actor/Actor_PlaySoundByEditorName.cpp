@@ -34,19 +34,19 @@ BSSoundHandle* Actor_PlaySoundByEditorName(Actor* actor, BSSoundHandle* result, 
     handle.valid = false;
     handle.loaded = false;
 
-    BGSSoundDescriptorForm* descriptor = BGSAudio::GetSoundDescriptor(apEditorName);
-    if (descriptor) {
-        bool follow;
-        float distance;
+    BGSSoundDescriptorForm* psndDesc = BGSAudio::GetSoundDescriptor(apEditorName);
+    if (psndDesc) {
+        bool bhasObjToFollow;
+        float fdistance;
         if ((*reinterpret_cast<ActorVirtualFn**>(actor))[0x458 / 8](actor, 0) && !(aiSoundType & 2)) {
-            follow = true;
-            distance = BSAudioManager_QInstance()->GetListenerDistance(actor->data.Location);
+            bhasObjToFollow = true;
+            fdistance = BSAudioManager_QInstance()->GetListenerDistance(actor->data.Location);
         } else {
-            follow = false;
-            distance = 0.0f;
+            bhasObjToFollow = false;
+            fdistance = 0.0f;
         }
-        BSAudioManager_QInstance()->GetSoundHandle(handle, *reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<char*>(descriptor) + 0x20), distance, aiSoundType, nullptr);
-        if (follow) {
+        BSAudioManager_QInstance()->GetSoundHandle(handle, *reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<char*>(psndDesc) + 0x20), fdistance, aiSoundType, nullptr);
+        if (bhasObjToFollow) {
             handle.SetObjectToFollow(static_cast<NiAVObject*>((*reinterpret_cast<ActorGetNodeFn**>(actor))[0x460 / 8](actor)));
         }
         handle.Play();

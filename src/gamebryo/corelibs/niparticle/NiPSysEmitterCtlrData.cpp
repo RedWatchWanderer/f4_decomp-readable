@@ -52,8 +52,8 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
         KeyType eBirthRateKeyType;
         kStream.Read(eBirthRateKeyType);
         unsigned char size = NiAnimationKey_ms_keysizes[eBirthRateKeyType];
-        auto create = NiAnimationKey_ms_loaders[eBirthRateKeyType];
-        NiFloatKey* keys = create(kStream, uiNumBirthRateKeys);
+        auto pfnCreateFunc = NiAnimationKey_ms_loaders[eBirthRateKeyType];
+        NiFloatKey* keys = pfnCreateFunc(kStream, uiNumBirthRateKeys);
         NiAnimationKey_ms_fillderived[eBirthRateKeyType](keys, uiNumBirthRateKeys, size);
         NiPSysEmitterCtlrData_ReplaceBirthRateKeys(this, keys, uiNumBirthRateKeys, eBirthRateKeyType);
     }
@@ -64,8 +64,8 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
         if (kStream.fileVersion >= 0x0a010068)
             kStream.Read(eEmitterActiveKeyType);
         unsigned char size = NiAnimationKey_ms_keysizes_30[eEmitterActiveKeyType];
-        auto create = NiAnimationKey_ms_loaders_30[eEmitterActiveKeyType];
-        NiBoolKey* keys = create(kStream, uiNumEmitterActiveKeys);
+        auto pfnCreateFunc = NiAnimationKey_ms_loaders_30[eEmitterActiveKeyType];
+        NiBoolKey* keys = pfnCreateFunc(kStream, uiNumEmitterActiveKeys);
         NiAnimationKey_ms_fillderived_30[eEmitterActiveKeyType](keys, uiNumEmitterActiveKeys, size);
         NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys(this, keys, uiNumEmitterActiveKeys, eEmitterActiveKeyType);
     }
@@ -158,7 +158,7 @@ void NiPSysEmitterCtlrData_SaveBinary(SerializedRecord* record, Archive* archive
     }
 
     archive->ReadUInt32(&record->secondary.count);
-    for (uint32_t index = 0; index < record->secondary.count; ++index)
+    for (uint32_t ui = 0; ui < record->secondary.count; ++ui)
     {
         if (record->secondary.count)
         {
@@ -210,15 +210,15 @@ bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtl
 		return false;
 	if (pkObject->birthRateKeySize != self->birthRateKeySize)
 		return false;
-	KeyEqualFunction equal = NiAnimationKey_ms_equals[self->birthRateKeyType];
+	KeyEqualFunction pfnEqualFunc = NiAnimationKey_ms_equals[self->birthRateKeyType];
 	for (unsigned int i = 0; i < self->numBirthRateKeys; ++i) {
 		unsigned int offset = self->birthRateKeySize * i;
-		if (!equal((NiAnimationKey*)(pkObject->birthRateKeys + offset), (NiAnimationKey*)(self->birthRateKeys + offset)))
+		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->birthRateKeys + offset), (NiAnimationKey*)(self->birthRateKeys + offset)))
 			return false;
 	}
 	for (unsigned int i = 0; i < self->numVisibilityKeys; ++i) {
 		unsigned int offset = self->visibilityKeySize * i;
-		if (!equal((NiAnimationKey*)(pkObject->visibilityKeys + offset), (NiAnimationKey*)(self->visibilityKeys + offset)))
+		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->visibilityKeys + offset), (NiAnimationKey*)(self->visibilityKeys + offset)))
 			return false;
 	}
 	return true;

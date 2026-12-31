@@ -215,8 +215,8 @@ extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, BGSL
     uint32_t handle = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &handle);
     void* obj = TESForm_GetFormByNumericID(handle);
-    void* cast = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSMusicType_RTTI_Type_Descriptor, 0);
-    void* rbx = cast;
+    void* psavedType = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSMusicType_RTTI_Type_Descriptor, 0);
+    void* rbx = psavedType;
     void* old = self->pLastCellMusic;
     if (old != rbx) {
         void* a;

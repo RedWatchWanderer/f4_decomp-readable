@@ -540,18 +540,18 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCin
             combinedData.ConvexShapesA.getSize());
         shape = new hknpCompressedMeshShape(combinedMeshInfo);
 
-        hknpBSMaterialProperties* matProps = new hknpBSMaterialProperties();
-        matProps->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
+        hknpBSMaterialProperties* pmaterialProperties = new hknpBSMaterialProperties();
+        pmaterialProperties->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
 
         for (const auto& entry : combinedData.MaterialMap)
         {
             const unsigned short index = entry.QValue();
-            matProps->m_MaterialA[index].m_uiFilterInfo = entry.QKey().FilterInfo;
-            matProps->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
+            pmaterialProperties->m_MaterialA[index].m_uiFilterInfo = entry.QKey().FilterInfo;
+            pmaterialProperties->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
         }
 
-        shape->setProperty(0xf601, matProps);
-        matProps->removeReference();
+        shape->setProperty(0xf601, pmaterialProperties);
+        pmaterialProperties->removeReference();
     }
 
     return shape;
@@ -1011,18 +1011,18 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo
             combinedData.ConvexShapesA.getSize());
         shape = new hknpCompressedMeshShape(combinedMeshInfo);
 
-        hknpBSMaterialProperties* matProps = new hknpBSMaterialProperties();
-        matProps->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
+        hknpBSMaterialProperties* pmaterialProperties = new hknpBSMaterialProperties();
+        pmaterialProperties->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
 
         for (const auto& entry : combinedData.MaterialMap)
         {
             const unsigned short index = entry.QValue();
-            matProps->m_MaterialA[index].m_uiFilterInfo = entry.QKey().FilterInfo;
-            matProps->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
+            pmaterialProperties->m_MaterialA[index].m_uiFilterInfo = entry.QKey().FilterInfo;
+            pmaterialProperties->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
         }
 
-        shape->setProperty(0xf601, matProps);
-        matProps->removeReference();
+        shape->setProperty(0xf601, pmaterialProperties);
+        pmaterialProperties->removeReference();
     }
 
     return shape;

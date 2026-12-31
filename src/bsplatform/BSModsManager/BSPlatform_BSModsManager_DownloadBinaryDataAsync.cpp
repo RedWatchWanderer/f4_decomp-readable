@@ -170,7 +170,7 @@ extern bnet::AsyncOperationProxy bnet_Ugc_DownloadContent(bnet::User *, const ch
 uint64_t BSModsManager::DownloadBinaryDataAsync(const char *apContentId, int aiProjectId, int aiBranchId,
                                                 const char *apFileName, uint64_t auiFileSize,
                                                 Completion aCallback) {
-    uint64_t id = uint64_t(-1);
+    uint64_t uirequestId = uint64_t(-1);
     if (pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) &&
         apContentId && *apContentId && aiProjectId != -1 && aiBranchId != -1 && apFileName && *apFileName &&
         auiFileSize > 0) {
@@ -180,8 +180,8 @@ uint64_t BSModsManager::DownloadBinaryDataAsync(const char *apContentId, int aiP
             bnet::AsyncOperationProxy asyncProxy =
                 bnet_Ugc_DownloadContent(pAccountManager->GetUser(), apContentId, aiProjectId, aiBranchId, auiFileSize,
                               upbuffer.get(), uiDownloadBufferSize, DownloadCallback(this));
-            id = asyncProxy.m_operationId;
-            if (id != uint64_t(-1)) {
+            uirequestId = asyncProxy.m_operationId;
+            if (uirequestId != uint64_t(-1)) {
                 std::unique_ptr<BSDownloadRequest> updownloadRequest(
                     new BSDownloadRequest(std::move(asyncProxy), std::move(aCallback)));
                 updownloadRequest->upBuffer = std::move(upbuffer);
@@ -189,12 +189,12 @@ uint64_t BSModsManager::DownloadBinaryDataAsync(const char *apContentId, int aiP
                 updownloadRequest->uiDownloadSize = auiFileSize;
                 updownloadRequest->upStorageOut = std::move(upstorage);
                 updownloadRequest->sFileName.Set(apFileName, 0);
-                pParent->AddRequest(id, updownloadRequest.release());
-                BSBNetLogger::SubmitRequestForLogging(id, "bnet::Ugc::DownloadContent");
+                pParent->AddRequest(uirequestId, updownloadRequest.release());
+                BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::DownloadContent");
             } else {
                 BSSystemFile::DeleteFileA(apFileName);
             }
         }
     }
-    return id;
+    return uirequestId;
 }

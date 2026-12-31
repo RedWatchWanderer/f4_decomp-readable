@@ -336,9 +336,9 @@ bool BGSDialogueBranch::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_DNAM:
@@ -410,13 +410,13 @@ void BGSDialogueBranch_InitItemImpl(BGSDialogueBranch* self)
     if (((uint8_t)(self->flags >> 3) & 1) != 0)
         return;
 
-    uint32_t index = (uint32_t)self->formOrIndex;
+    uint32_t tempID = (uint32_t)self->formOrIndex;
     TESFile* file = self->GetFile(-1);
-    TESForm::AddCompileIndex(index, file);
+    TESForm::AddCompileIndex(tempID, file);
     self->formOrIndex = 0;
-    void* form = TESForm_GetFormByNumericID(index);
-    if (form && ((uint8_t*)form)[0x1a] == 0x4e) {
-        self->formOrIndex = (uint64_t)form;
+    void* ptest = TESForm_GetFormByNumericID(tempID);
+    if (ptest && ((uint8_t*)ptest)[0x1a] == 0x4e) {
+        self->formOrIndex = (uint64_t)ptest;
         TESForm_SetInitialized(self, true);
     } else {
         self->formOrIndex = 0;
@@ -458,9 +458,9 @@ void BGSDialogueBranch::SetAltered(bool abVal)
     if (!isTemporary && abVal) {
         const bool initialized = (flags >> 3) & 1;
         if (initialized && startingTopic) {
-            TESQuest* topic = startingTopic;
+            TESQuest* powner = startingTopic;
             const size_t stateSetterSlot = 41;
-            reinterpret_cast<TopicStateSetter>(topic->dispatch[stateSetterSlot])(topic, true);
+            reinterpret_cast<TopicStateSetter>(powner->dispatch[stateSetterSlot])(powner, true);
         }
     }
     TESForm_SetAltered(this, abVal);
@@ -646,12 +646,12 @@ void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apPare
         apOutGroupFORM->form = 0;
         if (apParentGroup)
         {
-            TESQuest* owner = quest;
-            if (owner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
+            TESQuest* powner = quest;
+            if (powner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 apOutGroupFORM->form = formEnumString_0_iFormString[2].recordCode;
                 apOutGroupFORM->formID = 10;
-                apOutGroupFORM->flags = owner->formID;
+                apOutGroupFORM->flags = powner->formID;
                 apOutGroupFORM->length = 0;
                 apOutGroupFORM->versionControl = 0;
             }

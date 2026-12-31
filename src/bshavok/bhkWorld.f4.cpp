@@ -1230,10 +1230,10 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
     ResizeClothBuffer(auiThreadCount);
     if (bhkWorld_fStepTimeS > 0.0f) {
         float delta = bhkWorld_fDeltaTimeS;
-        float accumulated = bhkWorld_fClothUpdateRemainderS + delta;
-        if (!(accumulated >= bhkWorld_fStepTimeS)) {
+        float fframeLength = bhkWorld_fClothUpdateRemainderS + delta;
+        if (!(fframeLength >= bhkWorld_fStepTimeS)) {
             delta = bhkWorld_fStepTimeS - bhkWorld_fClothUpdateRemainderS;
-            accumulated = bhkWorld_fStepTimeS;
+            fframeLength = bhkWorld_fStepTimeS;
         }
         if (bGlobalWindActivated) {
             for (unsigned i = 0; i < bhkWorld_uiactionPoolSize; ++i) {
@@ -1243,9 +1243,9 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
             }
         }
         float previous = bhkWorld_fClothUpdateRemainderS;
-        unsigned steps = static_cast<unsigned>(accumulated / bhkWorld_fStepTimeS);
+        unsigned steps = static_cast<unsigned>(fframeLength / bhkWorld_fStepTimeS);
         bhkWorld_uiNumClothStepsS = steps < 6 ? steps : 6;
-        bhkWorld_fClothUpdateRemainderS = accumulated - bhkWorld_uiNumClothStepsS * bhkWorld_fStepTimeS;
+        bhkWorld_fClothUpdateRemainderS = fframeLength - bhkWorld_uiNumClothStepsS * bhkWorld_fStepTimeS;
         float factor = 1.0f / BSTimer_fGlobalTimeMultiplier;
         float slowMotion = factor;
         if (!(slowMotion >= 1.0f))
@@ -2649,35 +2649,35 @@ void SolveClothJob(void *apData) {
   const hclClothData *clothData = data.executionData.m_clothInstance->m_clothData;
   int state = data.executionData.m_clothInstance->m_currentState;
   const hclClothState *clothState = clothData->m_clothStateDatas[state];
-  BSClothUtils::BSTransformSet *transformSet =
+  BSClothUtils::BSTransformSet *ptransformSet =
       static_cast<BSClothUtils::BSTransformSet *>(
           data.executionData.m_clothInstance->m_transformSets[0]);
-  if (transformSet->bSettleOnTransitionToSim &&
-      transformSet->eTargetLodLevel == ::BSClothUtils::LOD_SIMULATED &&
-      transformSet->TransitionToSimulateStage != 0 &&
-      transformSet->bFirstFrame && transformSet->bFirstStep) {
+  if (ptransformSet->bSettleOnTransitionToSim &&
+      ptransformSet->eTargetLodLevel == ::BSClothUtils::LOD_SIMULATED &&
+      ptransformSet->TransitionToSimulateStage != 0 &&
+      ptransformSet->bFirstFrame && ptransformSet->bFirstStep) {
     uiNumSteps = BSClothJobs_uNumSimSettleSteps_uValue_str;
-    transformSet->BeginFrame(0.0f, 0.0f, uiNumSteps * bhkWorld_fStepTimeS,
+    ptransformSet->BeginFrame(0.0f, 0.0f, uiNumSteps * bhkWorld_fStepTimeS,
                              bhkWorld_fStepTimeS, uiNumSteps);
   }
   for (unsigned step = 0; step < uiNumSteps; ++step) {
     {
       hkTimeFunctionHelper switchTimer(hkMonitorStream::getInstancePtr(),
                                        "TtSwitchClothState");
-      int targetLod = transformSet->eTargetLodLevel;
-      if (transformSet->QClothSupportsLOD()) {
+      int targetLod = ptransformSet->eTargetLodLevel;
+      if (ptransformSet->QClothSupportsLOD()) {
         if (targetLod == 0) {
-          if (state == transformSet->SimulateStateIndex) {
-            state = transformSet->AnimateStateIndex;
+          if (state == ptransformSet->SimulateStateIndex) {
+            state = ptransformSet->AnimateStateIndex;
             data.executionData.m_clothInstance->setCurrentState(state);
             clothState = clothData->m_clothStateDatas[state];
-            transformSet->ResetPrediction();
+            ptransformSet->ResetPrediction();
           }
-          transformSet->TransitionToSimulateStage = 0;
-        } else if (state == transformSet->AnimateStateIndex) {
-          if (transformSet->TransitionToSimulateStage == -1) {
-            transformSet->TransitionToSimulateStage = 0;
-          } else if (transformSet->TransitionToSimulateStage == 0) {
+          ptransformSet->TransitionToSimulateStage = 0;
+        } else if (state == ptransformSet->AnimateStateIndex) {
+          if (ptransformSet->TransitionToSimulateStage == -1) {
+            ptransformSet->TransitionToSimulateStage = 0;
+          } else if (ptransformSet->TransitionToSimulateStage == 0) {
             hclClothInstance *clothInstance = data.executionData.m_clothInstance;
             for (hclSimClothInstance **it = clothInstance->m_simClothInstances.begin(),
                                      **itEnd = clothInstance->m_simClothInstances.end();
@@ -2687,9 +2687,9 @@ void SolveClothJob(void *apData) {
               hclCharacterUtils::resetPreviousTransferMotionTransform(
                   clothInstance, simCloth);
             }
-            transformSet->TransitionToSimulateStage = 1;
+            ptransformSet->TransitionToSimulateStage = 1;
           } else {
-            transformSet->bFirstStepInSimulate = true;
+            ptransformSet->bFirstStepInSimulate = true;
             hclClothInstance *clothInstance = data.executionData.m_clothInstance;
             for (hclSimClothInstance **it = clothInstance->m_simClothInstances.begin(),
                                      **itEnd = clothInstance->m_simClothInstances.end();
@@ -2711,10 +2711,10 @@ void SolveClothJob(void *apData) {
                     1.0f, 1.0f);
               }
             }
-            state = transformSet->SimulateStateIndex;
+            state = ptransformSet->SimulateStateIndex;
             data.executionData.m_clothInstance->setCurrentState(state);
             clothState = clothData->m_clothStateDatas[state];
-            transformSet->TransitionToSimulateStage = 0;
+            ptransformSet->TransitionToSimulateStage = 0;
           }
         }
       }

@@ -530,9 +530,9 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
 
     const TESObjectWEAP::InstanceData* pInstanceData = turretWeapon.QInstanceDataAs<TESObjectWEAP::InstanceData>();
     const NiPoint3& rTargetLocation = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->TargetLastVisibleLocation;
-    TESAmmo* pAmmo = pInstanceData ? pInstanceData->pAmmo : turretWeapon.QObject()->WeaponData.pAmmo;
-    BGSProjectile* pProjectile = turretWeapon.QObject()->GetProjectile(pAmmo, pInstanceData);
-    float fMaxRange = pProjectile ? CombatUtilities::CalculateItemMaxRange(arSearchData.pAttacker, turretWeapon, pAmmo) : 0.0f;
+    TESAmmo* pturretAmmo = pInstanceData ? pInstanceData->pAmmo : turretWeapon.QObject()->WeaponData.pAmmo;
+    BGSProjectile* pProjectile = turretWeapon.QObject()->GetProjectile(pturretAmmo, pInstanceData);
+    float fMaxRange = pProjectile ? CombatUtilities::CalculateItemMaxRange(arSearchData.pAttacker, turretWeapon, pturretAmmo) : 0.0f;
 
     if (CombatUtilities::CalculateDistanceSquared(apTurret, rTargetLocation) > fMaxRange * fMaxRange)
         return;
@@ -545,9 +545,9 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
     if (!InteractionUtils::GetAllAvailableEntryPoints(*arSearchData.pAttacker, *pRace, arSearchData.pAttacker->GetSex(), false, false, *apTurret, markerArray)) return;
     if (apTurret->GetMarkerUsed(markerArray[0].iMarkerId, false)) return;
     ACQUIRE_RESULT eResult = ACQUIRE_RESULT_VALID;
-    if (pAmmo && apTurret->GetInventoryObjectCount(pAmmo) == 0 && !arSearchData.pCombatController->GetCombatInventory()->HasItem(pAmmo))
+    if (pturretAmmo && apTurret->GetInventoryObjectCount(pturretAmmo) == 0 && !arSearchData.pCombatController->GetCombatInventory()->HasItem(pturretAmmo))
     {
-        FindObjectIterator ammoIterator(pAmmo, arSearchData.pAttacker, apTurret->data.Location, fCombatAcquireTurretFindAmmoDistance_uValue_str);
+        FindObjectIterator ammoIterator(pturretAmmo, arSearchData.pAttacker, apTurret->data.Location, fCombatAcquireTurretFindAmmoDistance_uValue_str);
         pLoadedReferenceCollection->GatherObjects(ammoIterator, 3 | (!arSearchData.pAttacker->IsPlayerTeammate() << 3));
 
         for (unsigned int uiIndex = 0; uiIndex < ammoIterator.ObjectArray.size; ++uiIndex)
@@ -561,13 +561,13 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
                 continue;
             if (arSearchData.CheckLocation(spammoRef->GetWorldLocation(), ammoIterator.ObjectArray[uiIndex].fDistanceSquared) == ACQUIRE_RESULT_DESTROYED)
                 continue;
-            ammoItem = CombatAcquireObject(spammoRef->GetHandle(), BGSObjectInstanceT<TESAmmo>(pAmmo, 0), TESObjectREFR_GetModelBoundXYSize(spammoRef), NiPoint3::ZERO, -FLT_MAX);
+            ammoItem = CombatAcquireObject(spammoRef->GetHandle(), BGSObjectInstanceT<TESAmmo>(pturretAmmo, 0), TESObjectREFR_GetModelBoundXYSize(spammoRef), NiPoint3::ZERO, -FLT_MAX);
         }
 
         eResult = ammoItem.hRef.iBits != 0 ? ACQUIRE_RESULT_VALID : ACQUIRE_RESULT_NO_AMMO;
     }
     if (eResult == ACQUIRE_RESULT_VALID) {
-    float fScore = arSearchData.pCombatController->GetCombatInventory()->CalculateItemScore(turretWeapon, pAmmo);
+    float fScore = arSearchData.pCombatController->GetCombatInventory()->CalculateItemScore(turretWeapon, pturretAmmo);
     fScore *= ammoItem.hRef.iBits != 0 ? fCombatAcquireObjectPickupSecondaryItemScoreMult_uValue_str : real_3f800000;
     if (fScore <= fCombatAcquireObjectMinimumOffensiveScoreMult_uValue_str * arSearchData.fCurrentOffensiveScore) return;
     float fAdjustedRange = arSearchData.AcquireRange.fMaxRange;

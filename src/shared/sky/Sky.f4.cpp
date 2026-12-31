@@ -1111,39 +1111,39 @@ void Sky::HandleClimateChange()
 
         if (pSun && (eMode == SM_SKYDOME_ONLY || eMode == SM_FULL))
         {
-            BSSkyShaderProperty* pProperty = pSun->spSunBase->GetShaderProperty();
+            BSSkyShaderProperty* pprop = pSun->spSunBase->GetShaderProperty();
             BSString strfilename;
             NiTexture* pTexture = 0;
             // Q14: the climate's sun texture taken after the string and the texture pointer are set up (taken first, it
             // holds the zero register's place and rotates rsi, r14 and r15)
-            TESTexture* pSkyTexture = &pCurrentClimate->txSkyObjects[0];
-            if (pSkyTexture && pSkyTexture->textureName.QLength())
+            TESTexture* ptestexture = &pCurrentClimate->txSkyObjects[0];
+            if (ptestexture && ptestexture->textureName.QLength())
             {
                 NiPointer<NiTexture> spTex;
-                strfilename.Set(pSkyTexture->GetDefaultPath());
-                strfilename += pSkyTexture->textureName.QString();
+                strfilename.Set(ptestexture->GetDefaultPath());
+                strfilename += ptestexture->textureName.QString();
                 BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
                 // Q14: the texture in its own local, handed on to pTexture after SetTexture (as in the verified
                 // Sky::ReloadAllTextures; assigning pTexture first gives it the load's register and rotates three
                 // callee-saved registers)
                 NiTexture* pNewTexture = spTex;
                 if (pNewTexture)
-                    pProperty->SetTexture(0, pNewTexture);
+                    pprop->SetTexture(0, pNewTexture);
                 pTexture = pNewTexture;
             }
             pSun->spSunBaseNode->SetDisplayObject(pTexture != 0);
 
-            pProperty = pSun->spSunGlare->GetShaderProperty();
-            pSkyTexture = &pCurrentClimate->txSkyObjects[1];
-            if (pSkyTexture && pSkyTexture->textureName.QLength())
+            pprop = pSun->spSunGlare->GetShaderProperty();
+            ptestexture = &pCurrentClimate->txSkyObjects[1];
+            if (ptestexture && ptestexture->textureName.QLength())
             {
-                strfilename.Set(pSkyTexture->GetDefaultPath());
-                strfilename += pSkyTexture->textureName.QString();
+                strfilename.Set(ptestexture->GetDefaultPath());
+                strfilename += ptestexture->textureName.QString();
                 NiPointer<NiTexture> spTex;
                 BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
                 NiTexture* pNewTexture = spTex;   // Q14: as for the sun's base texture
                 if (pNewTexture)
-                    pProperty->SetTexture(0, pNewTexture);
+                    pprop->SetTexture(0, pNewTexture);
                 pTexture = pNewTexture;
             }
             pSun->spSunGlareNode->SetDisplayObject(pTexture != 0);
@@ -1678,15 +1678,15 @@ private:
 // src: PC_PDB_2019 0x140654680
 void Sky::Preload(TESObjectCELL* apCell, const NiPoint3& arLoc) {
     if (pClouds && !pCurrentWeather) {
-        TESWeather* weather = pOverrideWeather;
-        if (!weather) {
+        TESWeather* puseWeather = pOverrideWeather;
+        if (!puseWeather) {
             if (apCell) {
                 PlayerRegionState::Data regionData;
                 PlayerRegionState::DetermineRegionStateFromLocation(*apCell, arLoc, regionData);
                 if (regionData.weatherRegion)
-                    weather = regionData.weatherRegion->SelectWeather();
+                    puseWeather = regionData.weatherRegion->SelectWeather();
             }
-            if (!weather && pCurrentClimate) {
+            if (!puseWeather && pCurrentClimate) {
                 if (!pDefaultWeather) {
                     TESWeatherList* weatherList = reinterpret_cast<TESWeatherList*>(
                         reinterpret_cast<char*>(pCurrentClimate) + 0x50);
@@ -1694,11 +1694,11 @@ void Sky::Preload(TESObjectCELL* apCell, const NiPoint3& arLoc) {
                     if (!pDefaultWeather)
                         pDefaultWeather = reinterpret_cast<TESWeather*>(TESForm::GetFormByNumericID(0x15e));
                 }
-                weather = pDefaultWeather;
+                puseWeather = pDefaultWeather;
             }
         }
-        if (weather)
-            pClouds->SetBaseTexturesFromWeather(*weather);
+        if (puseWeather)
+            pClouds->SetBaseTexturesFromWeather(*puseWeather);
     }
     InitMoons();
     ReloadAllTextures();

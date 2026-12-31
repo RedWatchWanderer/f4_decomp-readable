@@ -182,7 +182,7 @@ void BShkbAnimationGraph::UseContextEventQueue(const hkbContext &arContext,
   hkbEventQueue heqtempQueue;
   if (sphkbBehaviorGraph->m_isActive) {
     BSAutoLock<BSSpinLock> lock(SwapDataLock);
-    for (unsigned short pass = 0; queue->m_numElements && pass < 5; ++pass) {
+    for (unsigned short us = 0; queue->m_numElements && us < 5; ++us) {
       if (apEventQueue)
         heqtempQueue.enqueueAll(*queue);
       hkbUtils::removeDuplicateEvents(*queue);

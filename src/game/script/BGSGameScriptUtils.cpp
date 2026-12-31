@@ -946,11 +946,11 @@ bool GameScript_DetectionLOSToTarget(Actor* apActorViewer, TESObjectREFR* apTarg
         {
             return PlayerCharacter_HasLOSToTarget(pPlayer_2, apTargetRefr, arbPickPerformed);
         }
-        Actor* targetActor = apTargetRefr->AsActor();
-        if (targetActor)
+        Actor* pactor = apTargetRefr->AsActor();
+        if (pactor)
         {
             arbPickPerformed = true;
-            return Actor_RequestLOS(apActorViewer, targetActor, DETECTION_PRIORITY_NORMAL);
+            return Actor_RequestLOS(apActorViewer, pactor, DETECTION_PRIORITY_NORMAL);
         }
     }
     return false;
@@ -1026,14 +1026,14 @@ bool GameScript_LoadObjectReferenceHandle(BSStorage* aStorage, BSPointerHandle* 
     {
         unsigned int numericID = BGSNumericIDIndex_GetNumericID(&numericId);
         void* handlePolicy = (void*)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x1e0);
-        unsigned int savedFormId = GameScript_HandlePolicy_GetSaveRemappedFormID(handlePolicy, numericID);
-        if (savedFormId != 0)
+        unsigned int formID = GameScript_HandlePolicy_GetSaveRemappedFormID(handlePolicy, numericID);
+        if (formID != 0)
         {
-            TESForm* form = TESForm_GetFormByNumericID(savedFormId);
-            bool valid = form != nullptr;
+            TESForm* pform = TESForm_GetFormByNumericID(formID);
+            bool valid = pform != nullptr;
             if (valid)
             {
-                TESObjectREFR* reference = form->vtable->IsReference_2(form);
+                TESObjectREFR* reference = pform->vtable->IsReference_2(pform);
                 if (reference != nullptr)
                     arObj->iBits = TESObjectREFR_GetHandle(reference, (BSPointerHandle*)&numericId)->iBits;
                 else
@@ -1436,10 +1436,10 @@ namespace GameScript {
         NiPoint3A retVal = aRefr.data.location;
         if (asNode.QLength())
         {
-            NiAVObject* p3D = aRefr.Get3D(false);
-            if (p3D)
+            NiAVObject* prefr3D = aRefr.Get3D(false);
+            if (prefr3D)
             {
-                NiAVObject* pNode = p3D->GetObjectByName(asNode);
+                NiAVObject* pNode = prefr3D->GetObjectByName(asNode);
                 if (pNode)
                     retVal = pNode->world.translate;
             }

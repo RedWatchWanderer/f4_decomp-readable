@@ -1372,10 +1372,10 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         if (!pickedIDA.GetIsElement(gooddataA[uipick].uiFormID) && (apAlias->QAllowReuse() || !IsRefInAlias(gooddataA[uipick].uiFormID)))
                         {
                             NiPointer<TESObjectREFR> spref;
-                            TESForm* pform = TESForm_GetFormByNumericID(gooddataA[uipick].uiFormID);
-                            if (pform && pform->IsReference() && pform->IsReference()->MustRefPersist(true))
+                            TESForm* ploadedform = TESForm_GetFormByNumericID(gooddataA[uipick].uiFormID);
+                            if (ploadedform && ploadedform->IsReference() && ploadedform->IsReference()->MustRefPersist(true))
                             {
-                                spref = pform->IsReference();
+                                spref = ploadedform->IsReference();
                             }
                             else
                             {
@@ -1634,7 +1634,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     bool bfoundtimedout = false;
                     TESObjectCELL* pfirstcell = 0;
                     TESWorldSpace* pfirstworld = 0;
-                    unsigned int uifirstkey = 0x7fff7fff;
+                    unsigned int uistartkey = 0x7fff7fff;
                     if (state.ConditionChecker.uiTimedOutRefID)
                     {
                         NiPointer<TESObjectREFR> sptimeoutref;
@@ -1646,7 +1646,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                             pfirstcell = sptimeoutref->pParentCell;
                             pfirstworld = sptimeoutref->GetWorldSpace();
                             if (pfirstworld && TESWorldSpace::IsFixedRef(sptimeoutref))
-                                uifirstkey = TESWorldSpace::GetKeyForWorldCoord(sptimeoutref->GetLocation());
+                                uistartkey = TESWorldSpace::GetKeyForWorldCoord(sptimeoutref->GetLocation());
                         }
                     }
                     if (!bfoundtimedout)
@@ -1663,7 +1663,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     else if (!apAlias->QLoadedOnly())
                     {
                         if (!apAlias->QActorsOnly())
-                            ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(state.ConditionChecker, pfirstcell, pfirstworld, uifirstkey);
+                            ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(state.ConditionChecker, pfirstcell, pfirstworld, uistartkey);
                         else
                             BSTSingletonSDMBase_pinstanceS_ProcessLists->ForAllActors(state.ConditionChecker);
                     }

@@ -581,15 +581,15 @@ void Explosion::FindTargets()
 
     Explosion::ExplosionTarget* pplayerEntry = AddTarget(pPlayer_2, false, true, (pPlayer_2->location - this->location).SqrLength());
 
-    Actor* powner;
+    Actor* pownerActor;
     {
         SmartPtr spexp;
         ResolveHandle(&hExplodedRef, spexp);
-        powner = 0;
+        pownerActor = 0;
         if (spexp.ptr)
         {
             if (spexp.ptr->formType == 0x41)
-                powner = static_cast<Actor*>(spexp.ptr);
+                pownerActor = static_cast<Actor*>(spexp.ptr);
             spexp.ptr->Release();
         }
     }
@@ -643,18 +643,18 @@ void Explosion::FindTargets()
         hknpBodyId bodyId;
         bodyId.value = hit.m_hitBodyInfo_m_bodyId;
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pphysicsWorld, bodyId);
-        NiAVObject* pnode = pcolObj ? pcolObj->sceneObject : 0;
-        TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pnode);
+        NiAVObject* pav = pcolObj ? pcolObj->sceneObject : 0;
+        TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pav);
         if (pref)
         {
             pref->AddRef();
             Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
-            if (!pactor || (!pactor->GetGhost() && (!powner || powner->IsTargetable(pactor))))
+            if (!pactor || (!pactor->GetGhost() && (!pownerActor || pownerActor->IsTargetable(pactor))))
             {
                 bool bbodyFlag = (pcolObj && !pcolObj->IsTrigger()) ? !pcolObj->IsBodyStaticOrKeyframed() : false;
                 Explosion::ExplosionTarget* ptargetEntry = 0;
                 bool bvalid = true;
-                if (pref != pPlayer_2 && pref != powner)
+                if (pref != pPlayer_2 && pref != pownerActor)
                 {
                     NiPoint3A hitLocation(_mm_mul_ps(_mm_load_ps(reinterpret_cast<const float*>(&hit)), vHk2BSScaleSC_Explosion));
                     ptargetEntry = AddTarget(pref, false, bbodyFlag, (hitLocation - this->location).SqrLength());
@@ -666,7 +666,7 @@ void Explosion::FindTargets()
                 if (bvalid && ptargetEntry && !ptargetEntry->IsProcessed() && pactor && pactor->pCurrentProcess && GetDamage() > 0.0f)
                 {
                     FindTargetsVisitor visitor = { &pactor, &pquerySphere, &query, &pphysicsWorld, &queryTransf, this, &ptargetEntry };
-                    BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(pnode, visitor);
+                    BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(pav, visitor);
                     ptargetEntry->bProcessed = 1;
                 }
             }

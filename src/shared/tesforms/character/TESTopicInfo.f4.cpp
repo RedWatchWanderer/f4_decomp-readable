@@ -1161,8 +1161,8 @@ const char* TESTopicInfo::GetPrompt() const {
     BGSLocalizedString prompt;
     if (AllPromptMap_at_8.GetAt(this, prompt)) {
         retval = prompt.QString();
-    } else if (TESTopicInfo* parent = GetParentInfoGroup()) {
-        retval = parent->GetPrompt();
+    } else if (TESTopicInfo* pgroup = GetParentInfoGroup()) {
+        retval = pgroup->GetPrompt();
     }
     return retval;
 }
@@ -2040,58 +2040,58 @@ public:
 
 void TESTopicInfo::StartScene(TESObjectREFR* apRef)
 {
-    BGSScene* pScene = GetScene();
-    if (!pScene)
+    BGSScene* pscene = GetScene();
+    if (!pscene)
         return;
-    BGSScene* pCurrent = apRef->GetCurrentScene();
-    if (pCurrent && pCurrent != pScene)
+    BGSScene* pcurrentscene = apRef->GetCurrentScene();
+    if (pcurrentscene && pcurrentscene != pscene)
     {
-        if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pCurrent->QFlag6() && pCurrent->QFlag5()) || !pCurrent->ComputeSceneActorFlagValue(apRef, SCENE_ACTOR_FLAG_1))
+        if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pcurrentscene->QFlag6() && pcurrentscene->QFlag5()) || !pcurrentscene->ComputeSceneActorFlagValue(apRef, SCENE_ACTOR_FLAG_1))
         {
-            if (pCurrent->QFlag5() && pScene->QFlag5())
+            if (pcurrentscene->QFlag5() && pscene->QFlag5())
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSceneStarting = true;
-            BGSScene* pSceneTemplate = pScene->pTemplateScene;
-            if (BGSScene::Flag5Of(pScene, pSceneTemplate) && !(pCurrent->QFlag5() && BGSScene::Flag5Of(pScene, pSceneTemplate)))
+            BGSScene* pSceneTemplate = pscene->pTemplateScene;
+            if (BGSScene::Flag5Of(pscene, pSceneTemplate) && !(pcurrentscene->QFlag5() && BGSScene::Flag5Of(pscene, pSceneTemplate)))
             {
-                pCurrent->EvaluateOutsideActorAction(apRef, ACTOR_ACTION_TYPE_2, false);
+                pcurrentscene->EvaluateOutsideActorAction(apRef, ACTOR_ACTION_TYPE_2, false);
                 apRef->SetCurrentScene(0);
             }
             else
             {
-                pCurrent->SetActive();
+                pcurrentscene->SetActive();
             }
-            if (pCurrent->IsActive())
+            if (pcurrentscene->IsActive())
             {
-                uint32_t uiPhase = pCurrent->uiCurrentPhase;
-                if (uiPhase < pCurrent->uiPhaseCount)
+                uint32_t uiPhase = pcurrentscene->uiCurrentPhase;
+                if (uiPhase < pcurrentscene->uiPhaseCount)
                 {
-                    BGSScenePhase* pPhase = pCurrent->pPhases[uiPhase];
-                    if (pPhase && !pPhase->EndRun())
-                        pPhase->RunEndScript(pCurrent, uiPhase);
+                    BGSScenePhase* pphase = pcurrentscene->pPhases[uiPhase];
+                    if (pphase && !pphase->EndRun())
+                        pphase->RunEndScript(pcurrentscene, uiPhase);
                 }
             }
         }
     }
-    uint32_t uiAlias = GetForcedAlias();
-    if (uiAlias != 0xffffffff && pScene->pParentQuest)
-        pScene->pParentQuest->ForceRefIntoAlias(uiAlias, apRef);
-    pScene->SetDelete(false);
-    pScene->CompleteAllActions(GetSceneStartPhaseIndex());
-    pScene->SetSceneActive(true);
-    pScene->uiStartPhase = GetSceneStartPhaseIndex();
-    pScene->SetLastSpeakerID(pScene->GetReferencesSceneID(apRef));
-    Actor* pActor = apRef->formType == 0x41 ? (Actor*)apRef : 0;
-    if (pActor)
+    uint32_t iid = GetForcedAlias();
+    if (iid != 0xffffffff && pscene->pParentQuest)
+        pscene->pParentQuest->ForceRefIntoAlias(iid, apRef);
+    pscene->SetDelete(false);
+    pscene->CompleteAllActions(GetSceneStartPhaseIndex());
+    pscene->SetSceneActive(true);
+    pscene->uiStartPhase = GetSceneStartPhaseIndex();
+    pscene->SetLastSpeakerID(pscene->GetReferencesSceneID(apRef));
+    Actor* pact = apRef->formType == 0x41 ? (Actor*)apRef : 0;
+    if (pact)
     {
-        BSPointerHandle<TESObjectREFR> hTarget(pActor->hActorTarget);
+        BSPointerHandle<TESObjectREFR> hTarget(pact->hActorTarget);
         NiPointer<TESObjectREFR> spactortarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, spactortarget);
         if (spactortarget)
-            pScene->SetLastTarget(spactortarget);
+            pscene->SetLastTarget(spactortarget);
     }
     else
     {
-        pScene->SetLastTarget(pPlayer_2);
+        pscene->SetLastTarget(pPlayer_2);
     }
 }
 }   // namespace ns_TESTopicInfo_StartScene
@@ -2172,8 +2172,8 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
         arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(str_empty));
     }
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
-        arSplitStrings.Push(BSFixedStringCS(token));
+    for (char* pcharSplitOn = strtok_s(text, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(nullptr, apSplitOn, &ptokContext)) {
+        arSplitStrings.Push(BSFixedStringCS(pcharSplitOn));
         if (abAllowEmptyFields) {
             while (*ptokContext && strchr(apSplitOn, *ptokContext)) {
                 *ptokContext = '\0';

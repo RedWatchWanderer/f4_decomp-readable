@@ -1030,8 +1030,8 @@ struct PathManagerImpl
 bool PathManagerImpl::PathManagerImpl_Resume()
 {
     BSAutoLock guard(&lock);
-    bool last = --uiRequestPauseCount == 0;
-    if (last)
+    bool bresumed = --uiRequestPauseCount == 0;
+    if (bresumed)
     {
         switch (state)
         {
@@ -1049,7 +1049,7 @@ bool PathManagerImpl::PathManagerImpl_Resume()
             wait.Yield();
         }
     }
-    return last;
+    return bresumed;
 }
 }   // namespace ns_PathManagerImpl_Resume
 
@@ -1419,11 +1419,11 @@ struct PathManagerImpl {
 
 bool PathManagerImpl::TaskTryLock() {
     LockGuard guard(&lock);
-    bool empty = (eState == 0);
-    if (empty) {
+    bool bret = (eState == 0);
+    if (bret) {
         ++iCurrentTaskCount;
     }
-    return empty;
+    return bret;
 }
 }   // namespace ns_PathManagerImpl_TaskTryLock
 
@@ -1630,14 +1630,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -1655,10 +1655,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData
 
@@ -2357,17 +2357,17 @@ int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map,
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     aFunctor(entry, &entry->value);
                     entry->next = 0;
                     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             MapEntry* released = map->buckets;
@@ -2422,17 +2422,17 @@ int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunct
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     ClearDataMapFunctor_operator_call(aFunctor, entry->key, &entry->value);
                     entry->next = 0;
                     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             MapEntry* released = map->buckets;

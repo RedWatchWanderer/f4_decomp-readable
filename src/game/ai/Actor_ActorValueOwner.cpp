@@ -586,9 +586,9 @@ struct Actor {
 
 // Applies the scaled strength when positive.
 void Actor::Actor_HandleRestoreActorValue(Target* arInfo, float afSecondsElapsed) {
-    float strength = Actor_GetRestoreActorValueRate(arInfo, afSecondsElapsed);
-    if (strength > 0.0f) {
-        effect.Apply(arInfo, strength * afSecondsElapsed);
+    float frate = Actor_GetRestoreActorValueRate(arInfo, afSecondsElapsed);
+    if (frate > 0.0f) {
+        effect.Apply(arInfo, frate * afSecondsElapsed);
     }
 }
 }   // namespace ns_Actor_HandleRestoreActorValue
@@ -748,21 +748,21 @@ private:
 // src: PC_PDB_2019 0x140df6dd0
 float Actor::GetPermanentActorValue(const ActorValueInfo& info) const
 {
-    const bool useCache = info.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
+    const bool buseCache = info.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
     float value = 0.0f;
-    float cachedValue = 0.0f;
+    float fcachedValue = 0.0f;
     bool foundInCache = false;
-    if (useCache) {
+    if (buseCache) {
         CachedValues* cache = pCurrentProcess->pCachedValues;
-        foundInCache = cache->GetCachedPermanentActorValue(info, cachedValue);
+        foundInCache = cache->GetCachedPermanentActorValue(info, fcachedValue);
     }
     if (!foundInCache) {
         const float baseValue = ReadBaseActorValue(info);
         value = GetPermanentModifier(info, value) + baseValue;
-        if (useCache)
+        if (buseCache)
             pCurrentProcess->pCachedValues->SetCachedPermanentActorValue(info, value);
     } else {
-        value = cachedValue;
+        value = fcachedValue;
     }
     return info.IsClamped() ? info.ClampActorValue(value) : value;
 }
@@ -852,11 +852,11 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
     if (!AVStorage.GetBaseValueAt(info, fresult)) {
         if (GetActorBase())
             initialValue = GetActorBase()->GetActorValue(info);
-        float implicitValue = 0.0f;
-        if (!info.HasImplicitBaseValue(implicitValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
-            EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &implicitValue);
+        float fbaseValue = 0.0f;
+        if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
+            EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
         }
-        fresult = implicitValue + initialValue;
+        fresult = fbaseValue + initialValue;
         if (!pSaveLoadGame->IsLoading())
             AVStorage.SetBaseActorValue(info, fresult);
     }
@@ -1150,17 +1150,17 @@ private:
 // src: PC_PDB_2019 0x140df7790
 bool Actor::IsCrippled() const
 {
-    bool crippled = false;
+    bool bresult = false;
     const BGSBodyPartData* bodyPartData = GetBodyPartData();
     if (bodyPartData) {
         const ActorValueInfo& ignoreConditions = *ActorValue::QInstance().ignoreCrippledLimbs;
         const ActorValueOwner& values = actorValues;
         if (!(values.GetActorValue(ignoreConditions) > 0.0f)) {
-            const CrippledLimbVisitor visitor(values, crippled);
+            const CrippledLimbVisitor visitor(values, bresult);
             bodyPartData->ForEachBodyPart(visitor);
         }
     }
-    return crippled;
+    return bresult;
 }
 }   // namespace ns_Actor_IsCrippled_Actor_ActorValueOwner
 
@@ -1283,16 +1283,16 @@ void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo,
 
     const float thresholdRatio = apActor->race->injuredHealthThreshold;
     const ActorValueInfo& health = *ActorValue::QInstance().health;
-    const float maxHealth = apActor->GetPermanentActorValue(health);
+    const float fpermanentHealth = apActor->GetPermanentActorValue(health);
     if (thresholdRatio > 0.0f) {
-        const float threshold = maxHealth * thresholdRatio;
-        if (threshold >= afOriginalValue && !(threshold >= afOriginalValue + afDelta))
+        const float finjuredHealth = fpermanentHealth * thresholdRatio;
+        if (finjuredHealth >= afOriginalValue && !(finjuredHealth >= afOriginalValue + afDelta))
             apActor->SetInjured(false);
-        else if (!(afOriginalValue <= threshold) && threshold >= afOriginalValue + afDelta)
+        else if (!(afOriginalValue <= finjuredHealth) && finjuredHealth >= afOriginalValue + afDelta)
             apActor->SetInjured(true);
     }
-    if (apActor == TESObjectREFR_pPlayerRefr && maxHealth > 0.0f) {
-        const float healthRatio = (afOriginalValue + afDelta) / maxHealth;
+    if (apActor == TESObjectREFR_pPlayerRefr && fpermanentHealth > 0.0f) {
+        const float healthRatio = (afOriginalValue + afDelta) / fpermanentHealth;
         TESAudio::UpdatePlayerHeartbeatSound(healthRatio);
         pPlayer_2->UpdateLowHealthIMod(healthRatio);
     }
@@ -1714,8 +1714,8 @@ void Actor::SPECIALModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
     if (afDelta >= 0.0f)
         return;
 
-    for (uint32_t index = 0; index < arInfo.numDependentActorValues; ++index) {
-        const ActorValueInfo* dependent = index < arInfo.numDependentActorValues ? arInfo.dependentActorValues[index] : nullptr;
+    for (uint32_t i = 0; i < arInfo.numDependentActorValues; ++i) {
+        const ActorValueInfo* dependent = i < arInfo.numDependentActorValues ? arInfo.dependentActorValues[i] : nullptr;
         if (dependent == ActorValue::QInstance().health) {
             const ActorValueInfo& healthValue = *ActorValue::QInstance().health;
             afDelta = apActor->GetActorValue(healthValue);
@@ -1813,8 +1813,8 @@ public:
 void Actor::NotifyOfActorValueChanged(const ActorValueInfo& arValueInfo) {
     ActorValueEvents::ActorValueChangedEvent kEvent = { &arValueInfo, this };
     ActorValueChangedSource.Notify(kEvent);
-    for (unsigned int i = 0; i < arValueInfo.uiNumDependentActorValues; ++i) {
-        const ActorValueInfo* pDependent = arValueInfo.GetDependentActorValue(i);
+    for (unsigned int deriveIdx = 0; deriveIdx < arValueInfo.uiNumDependentActorValues; ++deriveIdx) {
+        const ActorValueInfo* pDependent = arValueInfo.GetDependentActorValue(deriveIdx);
         if (pDependent) {
             kEvent.pActorValue = pDependent;
             kEvent.pOwner = this;
@@ -2376,10 +2376,10 @@ struct Actor {
 extern "C" void Actor_CheckActorValueDamaged_Actor_ActorValueOwner(Actor* self, void* arInfo)
 {
     void* vt = self->vtable58;
-    float f0 = reinterpret_cast<float(__fastcall*)(void*)>(reinterpret_cast<void**>(vt)[2])(reinterpret_cast<char*>(self) + 0x58);
+    float fpermanent = reinterpret_cast<float(__fastcall*)(void*)>(reinterpret_cast<void**>(vt)[2])(reinterpret_cast<char*>(self) + 0x58);
     void* vt2 = self->vtable58;
     float f1 = reinterpret_cast<float(__fastcall*)(void*, void*)>(reinterpret_cast<void**>(vt2)[1])(reinterpret_cast<char*>(self) + 0x58, arInfo);
-    Actor_CheckActorValueDamaged_float(self, arInfo, f0, f1 - f0);
+    Actor_CheckActorValueDamaged_float(self, arInfo, fpermanent, f1 - fpermanent);
 }
 }   // namespace ns_Actor_CheckActorValueDamaged_Actor_ActorValueOwner
 
@@ -2955,15 +2955,15 @@ extern UnknownCopy* AttackInjuredAlt2_pForm;
 void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCrippleStatusChanged)
 {
     if (abCrippleStatusChanged && apActor) {
-        bool depleted = !(apActor->unk58.GetFormComponentType(arInfo) > 0.0f);
+        bool bcrippled = !(apActor->unk58.GetFormComponentType(arInfo) > 0.0f);
         if (apActor == TESObjectREFR_pPlayerRefr) {
             Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             apActor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.GetFormComponentType(current));
-            if (depleted && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
+            if (bcrippled && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
                 ActorUtils_UnequipItems(apActor, arInfo);
             }
-        } else if (depleted && !apActor->pRace->IsFlag19Set()) {
+        } else if (bcrippled && !apActor->pRace->IsFlag19Set()) {
             if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
                 Actor_DropAddOnObjects(apActor);
             }
@@ -2980,7 +2980,7 @@ void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCripp
             sound = AttackInjuredAlt2_pForm;
         }
         if (sound) {
-            if (depleted) {
+            if (bcrippled) {
                 TESObjectREFR_AddKeyword(apActor, sound);
             } else {
                 TESObjectREFR_RemoveKeyword(apActor, sound);
@@ -4770,13 +4770,13 @@ int Actor_ActorValueOwner_lambda_2af2606a_operator_call(void* target, Item* item
 
 // Walks one list and stops at the first matching item the target rejects.
 void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(TESDataHandler* owner, int aeType, Query* arFunc) {
-    for (Item* item : owner->lists[aeType]) {
-        if (item) {
+    for (Item* pform : owner->lists[aeType]) {
+        if (pform) {
             int kind = *arFunc->wanted;
-            if (kind == 10 || item->kind == kind) {
-                bool disabled = ((item->flags >> 1) & 1) != 0;
+            if (kind == 10 || pform->kind == kind) {
+                bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(arFunc->target, item) == 0)
+                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(arFunc->target, pform) == 0)
                         break;
                 }
             }
@@ -4944,7 +4944,7 @@ struct CrippledVisitor
 void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVisitor* visitor)
 {
     bool keepGoing = true;
-    unsigned int index = 0;
+    unsigned int i = 0;
     BodyPart** part = self->parts;
     do
     {
@@ -4959,9 +4959,9 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVis
             *visitor->result = static_cast<uint8_t>(crippled);
             keepGoing = !*visitor->result;
         }
-        ++index;
+        ++i;
         ++part;
-    } while (index < 26);
+    } while (i < 26);
 }
 
 // @f4 0x140dfb9b0  bscore/bstarrayalg.h:305
@@ -5150,11 +5150,11 @@ extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, void** 
     if (p != nullptr) {
         void* r = ActiveEffect_QEffectSetting(p);
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r) + 0xd0) == 0x20) {
-            void* q = *arspEffect;
+            void* peffect = *arspEffect;
             void* s = BSTSingletonImplicit_ActorValue_QInstance();
             void* t = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(s) + 0x270);
-            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x98) == t) {
-                AccumulatingValueModifierEffect_BeginHold(q);
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(peffect) + 0x98) == t) {
+                AccumulatingValueModifierEffect_BeginHold(peffect);
             }
         }
     }
@@ -5413,11 +5413,11 @@ struct Cls {
 
 extern "C" float ModBaseActorValueFunctor_operator_call(Cls* self)
 {
-    float local = 0.0f;
-    ActorValueStorage_GetBaseValueAt(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, &local);
-    float value = local + self->unk10;
-    ActorValueStorage_SetBaseActorValue(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, value);
-    return value - local;
+    float foldBase = 0.0f;
+    ActorValueStorage_GetBaseValueAt(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, &foldBase);
+    float fnewBase = foldBase + self->unk10;
+    ActorValueStorage_SetBaseActorValue(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, fnewBase);
+    return fnewBase - foldBase;
 }
 }   // namespace ns_ModBaseActorValueFunctor_operator_call
 

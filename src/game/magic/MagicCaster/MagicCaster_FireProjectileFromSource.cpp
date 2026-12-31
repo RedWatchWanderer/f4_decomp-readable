@@ -304,12 +304,12 @@ protected:
 
 // src: PC_PDB_2019 0x140c66f60
 BGSProjectile *MagicCaster::FireProjectileFromSource() {
-  MagicItem *pSpell = pCurrentSpell;
-  if (!pSpell)
+  MagicItem *pcurrentSpell = pCurrentSpell;
+  if (!pcurrentSpell)
     return 0;
-  EffectItem *pEffect = MagicItem_GetCostliestEffect(pSpell, MagicSystem::AIMED, false);
-  EffectSetting *pSetting = MagicItem_GetAVEffect(pSpell);
-  BGSProjectile *pProjectile = pSetting ? EffectSetting_GetProjectile(pSetting, GetIsDualCasting()) : 0;
+  EffectItem *pEffect = MagicItem_GetCostliestEffect(pcurrentSpell, MagicSystem::AIMED, false);
+  EffectSetting *pavEffect = MagicItem_GetAVEffect(pcurrentSpell);
+  BGSProjectile *pProjectile = pavEffect ? EffectSetting_GetProjectile(pavEffect, GetIsDualCasting()) : 0;
   if (pEffect && pProjectile) {
     Actor *pcasterActor = 0;
     TESObjectREFR *pCaster = GetCasterStatsObject(pcasterActor);
@@ -321,13 +321,13 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
       NiPoint3 offset(NiPoint3_ZERO);
       NiTransform magicNodeTransform;
       magicNodeTransform.m_fScale = 1.0f;
-      bool bHasNode = false;
+      bool hasMagicNode = false;
       if (BSFlattenedBoneTree_GetBoneByName(Bounds(pCaster)->Get3D(), FixedStrings_strProjectileNode, magicNodeBone)) {
         copyTransform(magicNodeTransform, magicNodeBone.GetWorldTransform());
-        bHasNode = true;
+        hasMagicNode = true;
       }
       if (pcasterActor) {
-        if (bHasNode) {
+        if (hasMagicNode) {
           origin = magicNodeTransform.m_Translate;
         } else {
           origin = pcasterActor->data.Location;
@@ -336,7 +336,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
           offset.z = (fMaxZ - fMinZ) * 0.7f;
           origin += offset;
         }
-        if (UsesMagicNodeAim(pcasterActor) && bHasNode) {
+        if (UsesMagicNodeAim(pcasterActor) && hasMagicNode) {
           float fy;
           float fz;
           float fx;
@@ -350,7 +350,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
             angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, 2);
         }
       } else {
-        if (bHasNode) {
+        if (hasMagicNode) {
           origin = magicNodeTransform.m_Translate;
           if (!sptargetObject) {
             float fy;

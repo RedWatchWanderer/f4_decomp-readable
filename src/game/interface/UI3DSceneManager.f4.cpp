@@ -185,9 +185,9 @@ void UI3DSceneManager::CreateUICamera() {
   BSShaderManager_SetShadowSceneNode(1, shadow);
   sp3dInterfaceAccum->pActiveShadowSceneNode = pShadowNode;
   for (unsigned i = 0; i < 8; ++i) {
-    NiNode *node = new NiNode(0);
-    pShadowNode->methods->AttachChild(pShadowNode, node, true);
-    pSchemeParentNodesA[i] = node;
+    NiNode *pnewParent = new NiNode(0);
+    pShadowNode->methods->AttachChild(pShadowNode, pnewParent, true);
+    pSchemeParentNodesA[i] = pnewParent;
   }
 }
 }   // namespace ns_UI3DSceneManager_CreateUICamera

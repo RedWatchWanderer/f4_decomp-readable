@@ -339,7 +339,7 @@ bool TESWeather::Load(TESFile *apFile) {
   SetInitialized(false);
   unsigned int uiLightingIndex = 0;
   unsigned int uiLightingCount = 0;
-  unsigned int uiTexturesLoaded = 0;
+  unsigned int uienables = 0;
   unsigned int uiChunk = apFile->GetTESChunk();
   while (uiChunk) {
     switch (uiChunk) {
@@ -428,23 +428,23 @@ bool TESWeather::Load(TESFile *apFile) {
     }
     case ANAM_ID:
       TESTexture::LoadTextureChunk(&cloudTexture[2], apFile);
-      uiTexturesLoaded |= 4;
+      uienables |= 4;
       break;
     case CNAM_ID:
       TESTexture::LoadTextureChunk(&cloudTexture[1], apFile);
-      uiTexturesLoaded |= 2;
+      uienables |= 2;
       break;
     case DNAM_ID:
       TESTexture::LoadTextureChunk(&cloudTexture[0], apFile);
-      uiTexturesLoaded |= 1;
+      uienables |= 1;
       break;
     case BNAM_ID:
       TESTexture::LoadTextureChunk(&cloudTexture[3], apFile);
-      uiTexturesLoaded |= 8;
+      uienables |= 8;
       break;
     case ENAM_ID:
       TESTexture::LoadTextureChunk(&cloudTexture[4], apFile);
-      uiTexturesLoaded |= 0x10;
+      uienables |= 0x10;
       break;
     case ONAM_ID:
       apFile->GetChunkData(ucCloudLayerSpeedY, 0x20);
@@ -594,7 +594,7 @@ bool TESWeather::Load(TESFile *apFile) {
       unsigned int uiLayer = uiChunk - TX00_ID;
       if (uiLayer <= 31) {
         TESTexture::LoadTextureChunk(&cloudTexture[uiLayer], apFile);
-        uiTexturesLoaded |= 1 << uiLayer;
+        uienables |= 1 << uiLayer;
       }
       break;
     }
@@ -603,7 +603,7 @@ bool TESWeather::Load(TESFile *apFile) {
       break;
     uiChunk = apFile->GetTESChunk();
   }
-  uiCloudLayerDisabledBits |= ~uiTexturesLoaded;
+  uiCloudLayerDisabledBits |= ~uienables;
   if (uiLightingCount < 8) {
     unsigned int *pColor = DirectionalAmbientLightingColors[3].uiColorValuesA;
     for (unsigned int i = 0; i < 7; ++i, ++pColor) {
@@ -656,11 +656,11 @@ bool TESFile_GetChunkDataStructStream_TESWeather_SpellData(SaveSource* a_source,
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         TESWeather_SpellData_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x14048e470  shared/fileio/TESFile.h:638

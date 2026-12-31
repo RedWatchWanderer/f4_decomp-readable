@@ -126,8 +126,8 @@ bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
     BinkUIView* ui = pMoviePlayer;
     if (ui->HasMenus() && !ui->unk41 && (menu->flagsF0 & 1)) {
         if (event->eventType == 0 || event->eventType == 3) {
-            const BinkControlName* name = event->GetUserEvent();
-            if (menu->unkE0 > 0 && name->data != UserEvents_QYButton()->data) {
+            const BinkControlName* revent = event->GetUserEvent();
+            if (menu->unkE0 > 0 && revent->data != UserEvents_QYButton()->data) {
                 return false;
             }
             return true;

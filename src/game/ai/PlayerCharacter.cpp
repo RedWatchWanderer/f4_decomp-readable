@@ -2195,8 +2195,8 @@ extern "C" void PlayerCharacter_PlayerSleep(PlayerCharacter* player);
 void PlayerCharacter::PassTime(int aiHours, bool abAllowAutoSave)
 {
     PlayerCharacter* player = this;
-    uint8_t savedWait = bSaveOnWait_uValue_str;
-    uint8_t savedRest = bSaveOnRest_uValue_str;
+    uint8_t bsaveonwait = bSaveOnWait_uValue_str;
+    uint8_t bsaveonRest = bSaveOnRest_uValue_str;
 
     if (!abAllowAutoSave) {
         bSaveOnWait_uValue_str = 0;
@@ -2207,9 +2207,9 @@ void PlayerCharacter::PassTime(int aiHours, bool abAllowAutoSave)
 
     PlayerCharacter_Wait(player, aiHours);
 
-    bSaveOnWait_uValue_str = savedWait;
+    bSaveOnWait_uValue_str = bsaveonwait;
     SettingHandlerMap_SettingUpdated(&bSaveOnWait);
-    bSaveOnRest_uValue_str = savedRest;
+    bSaveOnRest_uValue_str = bsaveonRest;
     SettingHandlerMap_SettingUpdated(&bSaveOnRest);
 
     Sky* sky = Sky_GetInstance();
@@ -2471,8 +2471,8 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
     uint8_t flags = self->unkdfe;
     if ((flags & 1) != 0 || (self->unkdfd & 0x80) != 0 || (flags & 2) != 0) {
         void* p = self->unk300;
-        void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20);
-        if (q != nullptr && *(reinterpret_cast<uint8_t*>(q) + 0x24) == 0x26) {
+        void* ppack = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20);
+        if (ppack != nullptr && *(reinterpret_cast<uint8_t*>(ppack) + 0x24) == 0x26) {
             return true;
         }
     }
@@ -2494,8 +2494,8 @@ extern "C" bool PlayerCharacter_GetVampireFeed(PlayerCharacter* self)
 {
     uint8_t al = self->b0dfe;
     if ((al & 1) != 0 || (self->b0dfd & 0x80) != 0 || (al & 2) != 0) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pCurrentProcess) + 0x20);
-        if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x24) == 0x25) {
+        void* ppack = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pCurrentProcess) + 0x20);
+        if (ppack != nullptr && *(reinterpret_cast<uint8_t*>(ppack) + 0x24) == 0x25) {
             return true;
         }
     }
@@ -2826,16 +2826,16 @@ void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apDoor)
         BGSOpenCloseForm_SetOpenState(pWalkThroughDoor, 1, 0);
         AIProcess_SetRunOncePackage(pCurrentProcess, 0, this);
         AIProcess_ClearActionHeadTrackTarget(pCurrentProcess, this, 0);
-        Object4* result8 = TESPackage_CreatePackage(PTYPE_TRAVEL);
-        result8->m20 |= 6;
+        Object4* ppack = TESPackage_CreatePackage(PTYPE_TRAVEL);
+        ppack->m20 |= 6;
         PackageLocation_ctor(loc);
         PackageLocation_SetLocType(loc, PLT_REFERENCE);
         PackageLocation_SetLocReference(loc, apDoor);
-        TESPackage_SetPackageLocation(result8, loc);
+        TESPackage_SetPackageLocation(ppack, loc);
         PackageTarget_ctor(newPTarget);
-        TESPackage_SetPackageTarget(result8, newPTarget);
+        TESPackage_SetPackageTarget(ppack, newPTarget);
         AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
-        PutCreatedPackage(result8, 0, 1, 0);
+        PutCreatedPackage(ppack, 0, 1, 0);
         PackageTarget_dtor(newPTarget);
         PackageLocation_dtor(loc);
     }
@@ -3198,22 +3198,22 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             Actor_SetRotation(this, &tmp2);
             AIProcess_SetRunOncePackage(this->m300, 0, this);
             AIProcess_ClearActionHeadTrackTarget(this->m300, this, 0);
-            Object5* result11 = TESPackage_CreatePackage(PTYPE_CANNIBAL);
-            result11->m20 |= 6;
+            Object5* ppack = TESPackage_CreatePackage(PTYPE_CANNIBAL);
+            ppack->m20 |= 6;
             PackageLocation_ctor(loc);
             PackageLocation_SetLocType(loc, PLT_REFERENCE);
             PackageLocation_SetLocReference(loc, this);
-            TESPackage_SetPackageLocation(result11, loc);
+            TESPackage_SetPackageLocation(ppack, loc);
             PackageTarget_ctor(newtarget);
-            TESPackage_SetPackageTarget(result11, newtarget);
-            result11->mc0 = 0x2d;
-            PackageTarget_SetTargType(result11->m40, 0);
-            void* value21 = result11->m40;
+            TESPackage_SetPackageTarget(ppack, newtarget);
+            ppack->mc0 = 0x2d;
+            PackageTarget_SetTargType(ppack->m40, 0);
+            void* value21 = ppack->m40;
             PackageTarget_SetTargReference_BSPointerHandle(value21, (TESObjectREFR_GetHandle(apArg2, &tmp5)));
-            auto t1 = result11->m40;
+            auto t1 = ppack->m40;
             PackageTarget_SetTargValue(t1, 0);
             AIProcess_ComputeLastTimeProcessed(this->m300);
-            this->PutCreatedPackage(result11, 0, 1, 0);
+            this->PutCreatedPackage(ppack, 0, 1, 0);
             PackageTarget_dtor(newtarget);
             PackageLocation_dtor(loc);
         }
@@ -3279,47 +3279,47 @@ struct TESObjectREFR {
 };
 
 TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float afCheckRadius) const {
-  bool wide = false;
+  bool blargecheck = false;
   if (afCheckRadius > 2048.0f) {
     afCheckRadius = 2048.0f;
-    wide = true;
+    blargecheck = true;
   }
-  TESObjectCELL *cell = parentCell;
-  if (!cell || (!cell->interior() && !cell->hasWater() &&
+  TESObjectCELL *pretcell = parentCell;
+  if (!pretcell || (!pretcell->interior() && !pretcell->hasWater() &&
                 tes_2->GetWorldSpace())) {
     float px = x, py = y;
-    int cx = cellCoordinate(px), cy = cellCoordinate(py);
-    CellPoint low(float(cx * 4096), float(cy * 4096));
+    int icellx = cellCoordinate(px), icelly = cellCoordinate(py);
+    CellPoint low(float(icellx * 4096), float(icelly * 4096));
     CellPoint span(CELL_WIDTH_FLOAT, CELL_WIDTH_FLOAT);
     CellPoint high = span + low;
-    int dx = 0;
+    int ixshift = 0;
     if (!(px - afCheckRadius > low.x))
-      dx = -1;
+      ixshift = -1;
     else if (px + afCheckRadius >= high.x)
-      dx = 1;
-    if (dx)
-      cell = tes_2->GetGridCellCell(cx + dx, cy);
-    if (!cell || !cell->hasWater()) {
-      int dy = 0;
+      ixshift = 1;
+    if (ixshift)
+      pretcell = tes_2->GetGridCellCell(icellx + ixshift, icelly);
+    if (!pretcell || !pretcell->hasWater()) {
+      int iyshift = 0;
       if (!(py - afCheckRadius > low.y))
-        dy = -1;
+        iyshift = -1;
       else if (py + afCheckRadius >= high.y)
-        dy = 1;
-      if (dy)
-        cell = tes_2->GetGridCellCell(cx, cy + dy);
-      if ((!cell || !cell->hasWater()) && dx && dy) {
-        cell = tes_2->GetGridCellCell(cx + dx, cy + dy);
-        if ((!cell || !cell->hasWater()) && wide) {
+        iyshift = 1;
+      if (iyshift)
+        pretcell = tes_2->GetGridCellCell(icellx, icelly + iyshift);
+      if ((!pretcell || !pretcell->hasWater()) && ixshift && iyshift) {
+        pretcell = tes_2->GetGridCellCell(icellx + ixshift, icelly + iyshift);
+        if ((!pretcell || !pretcell->hasWater()) && blargecheck) {
           TESObjectCELL **found = tes_2->FindFirstGridCellWithWater();
           if (found)
-            cell = *found;
+            pretcell = *found;
         }
       }
     }
   }
-  if (cell && !cell->hasWater())
-    cell = 0;
-  return cell;
+  if (pretcell && !pretcell->hasWater())
+    pretcell = 0;
+  return pretcell;
 }
 }   // namespace ns_PlayerCharacter_GetWaterCell
 
@@ -3412,9 +3412,9 @@ bool PlayerCharacter::CenterOnCell(const char *apCellID,
                                    TESObjectCELL *apCellIn) {
   Main_DoBeforeNewOrLoad();
   if (!apCellIn) {
-    TESForm *form = TESForm_GetFormByEditorID_char(apCellID);
-    if (form && form->type == 63)
-      apCellIn = static_cast<TESObjectCELL *>(form);
+    TESForm *pform = TESForm_GetFormByEditorID_char(apCellID);
+    if (pform && pform->type == 63)
+      apCellIn = static_cast<TESObjectCELL *>(pform);
   }
   TES_CancelMasterFileLoads(tes_2);
   if (!apCellIn) {
@@ -3539,26 +3539,26 @@ extern "C" void SendHUDMessage_OnPlayerReloaded();
 bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* arWeapon, BGSEquipIndex aEquipIndex)
 {
     Source* first = arWeapon->first;
-    bool result = false;
-    TESAmmo* target = first != nullptr
+    bool bres = false;
+    TESAmmo* pammo = first != nullptr
         ? (arWeapon->second != nullptr ? arWeapon->second->target : first->target)
         : nullptr;
 
-    if (TESAmmo_GetReloadsWithAmmoRef(target))
+    if (TESAmmo_GetReloadsWithAmmoRef(pammo))
     {
         void* owner = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         void* item = InterfaceStrings_QVATSMenu();
         if (!UI_GetMenuOpen_BSFixedString(owner, item) || BSTSingletonSDMBase_pinstanceS_VATS->unk40 != 0)
         {
-            int32_t mode = target == AmmoJunkJet_DO_pForm ? 5 : 7;
+            int32_t mode = pammo == AmmoJunkJet_DO_pForm ? 5 : 7;
             ContainerMenu_OpenContainerMenu(self->pWeaponAmmoRef, mode, 0);
-            result = true;
+            bres = true;
         }
     }
     else
     {
-        result = Actor_ReloadWeapon(self, arWeapon, aEquipIndex);
-        if (self->EquippingAmmoCount >= 0 && target != nullptr && target->data_uiHealth == 0)
+        bres = Actor_ReloadWeapon(self, arWeapon, aEquipIndex);
+        if (self->EquippingAmmoCount >= 0 && pammo != nullptr && pammo->data_uiHealth == 0)
         {
             unsigned int limit = Actor_GetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT);
             int32_t count = self->EquippingAmmoCount;
@@ -3568,7 +3568,7 @@ bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* arWeapon, BGSEq
     }
 
     SendHUDMessage_OnPlayerReloaded();
-    return result;
+    return bres;
 }
 }   // namespace ns_PlayerCharacter_ReloadWeapon
 
@@ -4047,10 +4047,10 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* sel
         }
     }
 
-    void* rdi = self->pParentCell;
-    if (rdi != nullptr) {
-        TESObjectCELL_RemoveReference(rdi, pPlayer_2);
-        self->pParentCell = rdi;
+    void* pparentCell = self->pParentCell;
+    if (pparentCell != nullptr) {
+        TESObjectCELL_RemoveReference(pparentCell, pPlayer_2);
+        self->pParentCell = pparentCell;
         TES_DetachAllCells(tes_2);
         self->pParentCell = nullptr;
         void** vtbl = *reinterpret_cast<void***>(pPlayer_2);
@@ -4058,15 +4058,15 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* sel
     }
 
     void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* rbx = reinterpret_cast<void*(*)(void*, uint8_t)>(vtbl2[0x8b])(self, 1);
-    if (rbx != nullptr) {
-        void** vtbl3 = *reinterpret_cast<void***>(rbx);
-        void* rax = reinterpret_cast<void*(*)(void*)>(vtbl3[4])(rbx);
-        if (rax != nullptr) {
-            void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x28);
+    void* p3D = reinterpret_cast<void*(*)(void*, uint8_t)>(vtbl2[0x8b])(self, 1);
+    if (p3D != nullptr) {
+        void** vtbl3 = *reinterpret_cast<void***>(p3D);
+        void* pnode = reinterpret_cast<void*(*)(void*)>(vtbl3[4])(p3D);
+        if (pnode != nullptr) {
+            void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pnode) + 0x28);
             if (rcx != nullptr) {
                 void** vtbl4 = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl4[0x3d])(rcx, rbx);
+                reinterpret_cast<void(*)(void*, void*)>(vtbl4[0x3d])(rcx, p3D);
             }
         }
     }
@@ -4318,8 +4318,8 @@ void PlayerCharacter::UpdateCamera()
 {
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInVATSState())
     {
-        BGSCameraShot* shot = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
-        if (!shot || !shot->IsInitialized())
+        BGSCameraShot* pcs = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
+        if (!pcs || !pcs->IsInitialized())
             return;
     }
 
@@ -4336,20 +4336,20 @@ void PlayerCharacter::UpdateCamera()
     BSAudioManager_QInstance()->OrientListener(camera->worldRotate.GetRow(0), camera->worldRotate.GetRow(1));
     BSPrecomputedVisibility_SetAccurateOcclusionThreshold(BSTSingletonSDMBase_pinstanceS_PlayerRegionState->accurateOcclusionThreshold);
 
-    TESObjectCELL* cell = parentCell;
-    if (!cell)
+    TESObjectCELL* pcell = parentCell;
+    if (!pcell)
         return;
-    if (!(cell->cellFlags & TESObjectCELL::kInterior))
-        cell = cell->worldSpace->GetCellFromWorldCoord(cameraPos);
-    if (!cell || !BSPreCulledObjects_QWantEnabled())
+    if (!(pcell->cellFlags & TESObjectCELL::kInterior))
+        pcell = pcell->worldSpace->GetCellFromWorldCoord(cameraPos);
+    if (!pcell || !BSPreCulledObjects_QWantEnabled())
         return;
 
     const bool wasEnabled = BSPreCulledObjects::QEnabled();
     bool enabled;
-    if (cell->visibilityDataCount && !(playerFlags & kDisablePrecomputedVisibility))
+    if (pcell->visibilityDataCount && !(playerFlags & kDisablePrecomputedVisibility))
     {
         BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData> spvis;
-        cell->GetPrecomputedVisibilityData(spvis);
+        pcell->GetPrecomputedVisibilityData(spvis);
         if (spvis && spvis->CheckPointInTome(cameraPos))
         {
             NiPointer<Actor> spmount;
@@ -4371,7 +4371,7 @@ void PlayerCharacter::UpdateCamera()
         {
             BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Update(false);
             BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->TrySwapTomes();
-            enabled = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->IsCellVisibilityActive(cell->formID);
+            enabled = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->IsCellVisibilityActive(pcell->formID);
         }
         BSPreCulledObjects::SetTempDisabled(!enabled, true);
     }
@@ -4465,16 +4465,16 @@ void PlayerCharacter::ModifyMovementData(float afDelta, NiPoint3& arMoveDelta, N
         if (actorState.GetSitSleepState() == kNormal)
             arAngleDelta += UpdateMagnetism(arMoveDelta, arAngleDelta);
 
-        if (AimModel* model = GetAimModel(BGSEquipIndex_DEFAULT)) {
+        if (AimModel* paimModel = GetAimModel(BGSEquipIndex_DEFAULT)) {
             NiPoint2 recoil = NiPoint2_ZERO;
-            model->ApplyAimAdjust(recoil);
+            paimModel->ApplyAimAdjust(recoil);
             arAngleDelta.x = recoil.y + arAngleDelta.x;
             arAngleDelta.z = recoil.x + arAngleDelta.z;
         }
 
-        IMovementMotionDrivenControl* control = static_cast<IMovementMotionDrivenControl*>(
+        IMovementMotionDrivenControl* pmotionControl = static_cast<IMovementMotionDrivenControl*>(
             QMovementControllerNPC()->GetInterface(IMovementMotionDrivenControl_TypeString));
-        if (control && control->IsAnimationRotationDriven() && !control->AllowsPitchAdjustment())
+        if (pmotionControl && pmotionControl->IsAnimationRotationDriven() && !pmotionControl->AllowsPitchAdjustment())
             arAngleDelta.x = 0.0f;
     }
     Actor::ModifyMovementData(afDelta, arMoveDelta, arAngleDelta);
@@ -4812,10 +4812,10 @@ void PlayerCharacter::UpdateAlpha()
     Actor_UpdateAlpha(this);
     if (AIProcess_GetFadeState(state) == 0)
     {
-        float value = GetValue();
-        if (!(value >= fMagicPlayerMinimumInvisibility_uValue_str))
-            value = fMagicPlayerMinimumInvisibility_uValue_str;
-        SetValue(value);
+        float fupdatedAlpha = GetValue();
+        if (!(fupdatedAlpha >= fMagicPlayerMinimumInvisibility_uValue_str))
+            fupdatedAlpha = fMagicPlayerMinimumInvisibility_uValue_str;
+        SetValue(fupdatedAlpha);
     }
 }
 }   // namespace ns_PlayerCharacter_UpdateAlpha
@@ -5044,8 +5044,8 @@ void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* ap3rdAV, BSFlattenedBo
         }
     }
 
-    if (NiNode* node = ap3rdAV->IsNode()) {
-        node->ForEachChild([&](NiAVObject* child) -> BSContainer::ForEachResult {
+    if (NiNode* p3rdNode = ap3rdAV->IsNode()) {
+        p3rdNode->ForEachChild([&](NiAVObject* child) -> BSContainer::ForEachResult {
             Generate1stTo3rdBoneMap(child, ap1stBoneTree, ap3rdBoneTree, apNeckAV);
             return BSContainer::ForEachResult::kContinue;
         });
@@ -5807,14 +5807,14 @@ public:
 
 void PlayerCharacter_140ea0650::PlayerCharacter_SetRefraction(bool abEnable, float afRefractionPower)
 {
-    float fPower = afRefractionPower;
+    float fpower = afRefractionPower;
     if (abEnable && !(afRefractionPower > 0.0f) && currentProcess)
-        fPower = currentProcess->AIProcess_GetScriptRefractionPower();
+        fpower = currentProcess->AIProcess_GetScriptRefractionPower();
     bool bEnable = abEnable;
-    if (abEnable && !(fPower > 0.0f))
+    if (abEnable && !(fpower > 0.0f))
         bEnable = false;
-    BSLightingShaderProperty_SetRefractionRecurse(v139(true), bEnable, fPower, true);
-    BSLightingShaderProperty_SetRefractionRecurse(v139(false), bEnable, fPower, true);
+    BSLightingShaderProperty_SetRefractionRecurse(v139(true), bEnable, fpower, true);
+    BSLightingShaderProperty_SetRefractionRecurse(v139(false), bEnable, fpower, true);
     extraList->ExtraDataList_SetRefractionPropertyExtra(bEnable, afRefractionPower);
     if (BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_QPipboyActive())
         BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_RefreshPipboyRenderSurface();
@@ -6463,10 +6463,10 @@ public:
 void PlayerCharacter::RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex, bool abQueue3DTasks)
 {
     if (TESObjectREFR::Get3D()) {
-        BipedHolder* holder = GetBiped(true);
+        BipedHolder* spbiped = GetBiped(true);
         if (BSTSingletonSDMBase_pinstanceS_VATS && BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == 1)
             BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(false, true, false);
-        BipedAnim* biped = holder->pBiped;
+        BipedAnim* biped = spbiped->pBiped;
         if (biped) {
             BIPED_OBJECT slot = BipedAnim::GetBipedObject(this, arWeapon.pObject, aEquipIndex);
             biped->RemoveBipedWeapon(slot, abQueue3DTasks);
@@ -6681,18 +6681,18 @@ extern float appTimer_fDelta;
 void PlayerCharacter::PlayerSleep()
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t v1;
+    uint32_t isecondsToSleep;
     uint8_t *v2;
     float v3;
     float v4;
-    float v5;
+    float fgameTimeToPass;
 
     ((Actor *)(self))->InterruptCast(false);
-    v1 = iSecondsToSleepPerUpdate_uValue_str;
-    v5 = (float)iSecondsToSleepPerUpdate_uValue_str;
+    isecondsToSleep = iSecondsToSleepPerUpdate_uValue_str;
+    fgameTimeToPass = (float)iSecondsToSleepPerUpdate_uValue_str;
     v3 = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetTimeScale();
     v2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    v3 = v5 / v3;
+    v3 = fgameTimeToPass / v3;
     v4 = ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->GetSystemTimeClock();
     ((ProcessLists *)(v2))->SetSystemTimeClock(v4 + v3);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
@@ -6702,10 +6702,10 @@ void PlayerCharacter::PlayerSleep()
             v2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             if (v2[0x214] != (uint8_t)0x0) {
                 ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
-                ((ProcessLists *)(v2))->RunActorUpdates(v5, true);
-                ((ProcessLists *)(v2))->UpdateActorsMovementPlayerSleepWait(v5);
-                ((ProcessLists *)(v2))->UpdateNonHighActors(v5, true, (ProcessLists::LevelFlags)(6));
-                isecondsToSleepLow = isecondsToSleepLow + v1;
+                ((ProcessLists *)(v2))->RunActorUpdates(fgameTimeToPass, true);
+                ((ProcessLists *)(v2))->UpdateActorsMovementPlayerSleepWait(fgameTimeToPass);
+                ((ProcessLists *)(v2))->UpdateNonHighActors(fgameTimeToPass, true, (ProcessLists::LevelFlags)(6));
+                isecondsToSleepLow = isecondsToSleepLow + isecondsToSleep;
                 if (0xe10 <= isecondsToSleepLow) {
                     ((ProcessLists *)(v2))->UpdateNonHighActors((float)isecondsToSleepLow, true, (ProcessLists::LevelFlags)(1));
                     isecondsToSleepLow = 0;
@@ -6722,8 +6722,8 @@ void PlayerCharacter::PlayerSleep()
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
     ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
-    if (*(uint32_t *)(self + 0xb6c) > v1) {
-        *(uint32_t *)(self + 0xb6c) = *(uint32_t *)(self + 0xb6c) - v1;
+    if (*(uint32_t *)(self + 0xb6c) > isecondsToSleep) {
+        *(uint32_t *)(self + 0xb6c) = *(uint32_t *)(self + 0xb6c) - isecondsToSleep;
     }
     else {
         ((PlayerCharacter *)(self))->WakeUp();
@@ -7313,8 +7313,8 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, floa
     uint16_t index = Actor_GetLevel(self);
     float high = GamePlayFormulas_GetRequiredExperiencePoints(index + 1);
     float low = GamePlayFormulas_GetRequiredExperiencePoints(index);
-    float span = high - low;
-    if (span > 0.0f) {
+    float flevelThreshold = high - low;
+    if (flevelThreshold > 0.0f) {
         if (!(afProgress >= 0.0f)) {
             GameManager* manager = BSTSingletonImplicit_ActorValue_QInstance();
             Provider* provider = &self->provider;
@@ -7324,7 +7324,7 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, floa
             afProgress = afProgress - GamePlayFormulas_GetRequiredExperiencePoints(current);
         }
 
-        float result = afProgress / span;
+        float result = afProgress / flevelThreshold;
         if (result > 1.0f)
             return 1.0f;
         if (!(result >= 0.0f))
@@ -7570,8 +7570,8 @@ void PlayerCharacter::RaiseLevelTo(unsigned int aDesiredLevel)
     const float minimumXP = GamePlayFormulas::GetRequiredExperiencePoints(currentLevel);
     const float nextLevelXP = GamePlayFormulas::GetRequiredExperiencePoints(currentLevel + 1);
     const ActorValueInfo& experience = *BSTSingletonImplicit<ActorValue>::QInstance().experience;
-    const float currentXP = GetActorValue(experience);
-    if (!(currentXP >= minimumXP) || currentXP >= nextLevelXP) {
+    const float curExperience = GetActorValue(experience);
+    if (!(curExperience >= minimumXP) || curExperience >= nextLevelXP) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Fixing Experience/Level Mismatch.  Please see warnings.txt logfile for information.");
         SynchronizePlayerLevelAndExperience();
     }
@@ -7581,8 +7581,8 @@ void PlayerCharacter::RaiseLevelTo(unsigned int aDesiredLevel)
     } else if (aDesiredLevel == currentLevel) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level is not changed.  Player is already at the requested level of %u.", aDesiredLevel);
     } else {
-        const float award = GamePlayFormulas::GetRequiredExperiencePoints(aDesiredLevel) - currentXP + 1.0f;
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Current Level is %u, Current XP is %0.f", currentLevel, currentXP);
+        const float award = GamePlayFormulas::GetRequiredExperiencePoints(aDesiredLevel) - curExperience + 1.0f;
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Current Level is %u, Current XP is %0.f", currentLevel, curExperience);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Awarding %0.f XP", award);
         const ActorValueInfo& experienceToAward = *BSTSingletonImplicit<ActorValue>::QInstance().experience;
         ModBaseActorValue(experienceToAward, award);
@@ -7991,8 +7991,8 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* apActor)
         if (pCurrentProcess->GetEndAlarm() && !AIProcess_QTalkingtoPC(apActor->pCurrentProcess))
             apActor->EndInterruptPackage(false);
         TESPackage* running = AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess);
-        TESPackage* runOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(apActor->pCurrentProcess);
-        if ((!runOnce || runOnce->PackData.cPackType != 32) && (!running || running->PackData.cPackType != 1))
+        TESPackage* prunpack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(apActor->pCurrentProcess);
+        if ((!prunpack || prunpack->PackData.cPackType != 32) && (!running || running->PackData.cPackType != 1))
             apActor->pCurrentProcess->CheckforNewPackage(apActor, true);
         TESPackage* current = apActor->GetPackageSetAsPcurrent();
         if (current) {
@@ -8244,7 +8244,7 @@ struct PlayerCharacter
 
 bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 {
-    bool result = false;
+    bool bflag = false;
     if (!Actor_IsWaiting(apActor) && !apActor->Query600(0)
         && !apActor->IsFlag10()
         && !apActor->IsFlag2d0()
@@ -8252,10 +8252,10 @@ bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
         uint32_t tmp;
         if (*AIProcess_GetFollowTarget(apActor->pCurrentProcess, &tmp) == hPlayer_2) {
             if (!Actor_IsWaiting(apActor))
-                result = true;
+                bflag = true;
         }
     }
-    return result;
+    return bflag;
 }
 }   // namespace ns_PlayerCharacter_IsActorFollowingPlayer
 
@@ -9598,8 +9598,8 @@ extern int32_t iDeferredHitEffectCount;
 
 bool PlayerCharacter_AllowHitEffects(const ActiveEffect& arEffect)
 {
-    void* target = MagicTarget_GetTargetAsActor(arEffect.pTarget);
-    if (target == 0 || target != TESObjectREFR_pPlayerRefr)
+    void* ptarget = MagicTarget_GetTargetAsActor(arEffect.pTarget);
+    if (ptarget == 0 || ptarget != TESObjectREFR_pPlayerRefr)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count1e0 <= 0)
         return true;
@@ -9647,15 +9647,15 @@ public:
 // src: PC_PDB_2019 0x140ea41a0
 void PlayerCharacter::OnQuestCompleted(TESQuest& arQuest)
 {
-    float fExperience = arQuest.QCompletionXP();
+    float completionXP = arQuest.QCompletionXP();
     if (!arQuest.QShowsCompletion())
     {
-        RewardExperience(fExperience, false, 0, 0);
+        RewardExperience(completionXP, false, 0, 0);
         return;
     }
     QuestCompleteData& rData = kQuestCompleteData;
     bQuestCompleting = true;
-    RewardExperience(fExperience, false, 0, 0);
+    RewardExperience(completionXP, false, 0, 0);
     SendHUDMessage_DisplayQuestComplete(&arQuest, &rData);
     bQuestCompleting = false;
     if (rData.bPending)
@@ -11428,9 +11428,9 @@ bool PlayerCharacter::ActivatePickRef()
         if (travelCommand)
             target->SetOwner(pPlayer_2->GetNPC());
 
-        const bool activated = ActivateReference(spref);
+        const bool success = ActivateReference(spref);
         target->DecRefCount();
-        return activated;
+        return success;
     }
     return false;
 }
@@ -11835,16 +11835,16 @@ public:
 // src: PC_PDB_2019 0x140eb02c0
 void PlayerCharacter::SetPlayerStartSpells()
 {
-    TESActorBase* pBase = GetActorBase();
-    if (pBase)
+    TESActorBase* pbase = GetActorBase();
+    if (pbase)
     {
         EffectSettingCollection::ClearKnownEffects();
         uint32_t i = 0;
-        while (i < pBase->spellList.GetSpellCount())
+        while (i < pbase->spellList.GetSpellCount())
         {
-            SpellItem* pSpell = pBase->spellList.GetNthSpell(i);
+            SpellItem* pSpell = pbase->spellList.GetNthSpell(i);
             if (pSpell->GetData()->iFlags & 0x20000)
-                pBase->spellList.RemoveSpell(pSpell, false);
+                pbase->spellList.RemoveSpell(pSpell, false);
             else
                 ++i;
         }
@@ -12025,11 +12025,11 @@ bool PlayerCharacter::CheckInBorderRegion(bool *apbOutClose) const {
   NiPoint3 loc(static_cast<unsigned char>(mounted) ? mount->location
                                                    : location);
 
-  bool inside;
+  bool binBorderRegion;
   if (mount && !mount->grounded()) {
-    inside = true;
+    binBorderRegion = true;
   } else {
-    inside = PlayerRegionState_CurrentBorderRegionPointTest(BSTSingletonSDMBase_pinstanceS_PlayerRegionState, loc);
+    binBorderRegion = PlayerRegionState_CurrentBorderRegionPointTest(BSTSingletonSDMBase_pinstanceS_PlayerRegionState, loc);
     if (apbOutClose) {
       CameraNode *camera = Main_spWorldRoot->node;
       NiPoint3 origin(camera->origin);
@@ -12043,13 +12043,13 @@ bool PlayerCharacter::CheckInBorderRegion(bool *apbOutClose) const {
       float y = dir.y * distance;
       float z = dir.z * distance;
       origin = NiPoint3(start.x + x, start.y + y, start.z + z);
-      *apbOutClose = !(PlayerRegionState_CurrentBorderRegionPointTest(BSTSingletonSDMBase_pinstanceS_PlayerRegionState, origin) && inside);
+      *apbOutClose = !(PlayerRegionState_CurrentBorderRegionPointTest(BSTSingletonSDMBase_pinstanceS_PlayerRegionState, origin) && binBorderRegion);
     }
   }
   Actor *held = spmount.ptr;
   if (held)
     held->handle.release();
-  return inside;
+  return binBorderRegion;
 }
 }   // namespace ns_PlayerCharacter_CheckInBorderRegion
 
@@ -13311,26 +13311,26 @@ public:
 // src: PC_PDB_2019 0x140eb12e0
 void PlayerCharacter::ReAddLights()
 {
-    ShadowSceneNode* pShadowSceneNode = BSShaderManager_St;
-    if (!pShadowSceneNode)
+    ShadowSceneNode* pssn = BSShaderManager_St;
+    if (!pssn)
         return;
 
-    if (spPipboyLight && spNiPipboyLight && !pShadowSceneNode->GetLight(spNiPipboyLight))
-        pShadowSceneNode->AddLight(spPipboyLight);
+    if (spPipboyLight && spNiPipboyLight && !pssn->GetLight(spNiPipboyLight))
+        pssn->AddLight(spPipboyLight);
 
     if (sp1stPersonLight)
-        pShadowSceneNode->AddLight(sp1stPersonLight);
+        pssn->AddLight(sp1stPersonLight);
 
     if (sp3rdPersonLight)
-        pShadowSceneNode->AddLight(sp3rdPersonLight);
+        pssn->AddLight(sp3rdPersonLight);
 
     for (BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator>::iterator it = PlayerLights.begin(), itEnd = PlayerLights.end(); it != itEnd; ++it)
     {
-        if (!pShadowSceneNode->GetLight(it->first))
-            pShadowSceneNode->AddLight(it->first, false);
+        if (!pssn->GetLight(it->first))
+            pssn->AddLight(it->first, false);
     }
 
-    Actor_ReAddCasterLights(this, pShadowSceneNode);
+    Actor_ReAddCasterLights(this, pssn);
 }
 }   // namespace ns_PlayerCharacter_ReAddLights
 
@@ -14533,10 +14533,10 @@ public:
 void PlayerCharacter_PlayPickUpSound(PlayerCharacter* player, void* argument)
 {
     if (argument && !player->iJailSentence) {
-        PlayerSoundSource* source = Actor_GetPickUpSound();
-        if (source) {
+        PlayerSoundSource* psoundData = Actor_GetPickUpSound();
+        if (psoundData) {
             PlayerSoundHandle handle;
-            BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &handle, source->descriptor, 0.0f, 0x10, 0);
+            BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &handle, psoundData->descriptor, 0.0f, 0x10, 0);
             BSSoundHandle_SetObjectToFollow(&handle, player->v140());
             BSSoundHandle_Play(&handle);
         }
@@ -15056,21 +15056,21 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apA
         BSTSingletonSDMBase_pinstanceS_ProcessLists->playerActionCommentTimer = 0.1f;
     }
 
-    PLAYER_ACTION current = recentAction;
+    PLAYER_ACTION ecurr = recentAction;
     PLAYER_ACTION previous = kNoPlayerAction;
     PlayerActionObject& entry = playerActions[aeAction];
-    while (current < kNoPlayerAction) {
-        if (current == aeAction) {
-            if (recentAction == current) {
+    while (ecurr < kNoPlayerAction) {
+        if (ecurr == aeAction) {
+            if (recentAction == ecurr) {
                 recentAction = entry.next == kUnusedPlayerAction ? kNoPlayerAction : entry.next;
             } else {
                 playerActions[previous].next = entry.next == kUnusedPlayerAction ? kNoPlayerAction : entry.next;
             }
             break;
         }
-        const PlayerActionObject& currentEntry = playerActions[current];
-        previous = current;
-        current = currentEntry.next;
+        const PlayerActionObject& currentEntry = playerActions[ecurr];
+        previous = ecurr;
+        ecurr = currentEntry.next;
     }
 
     entry.fTimer = fAICommentTimeWindow_uValue_str;
@@ -15728,13 +15728,13 @@ struct Payload
 // src: reasoned name — resolves the payload's category, or the default one.
 uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* apActor)
 {
-    Payload* payload = (Payload*)Actor_GetActorBase(apActor);
+    Payload* pnpc = (Payload*)Actor_GetActorBase(apActor);
 
     if (Actor_GetIntimidatedbyPlayer(apActor))
         return BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND);
 
-    if (payload != NULL && (uint8_t)((payload->m_uiFlags >> 5) & 1) != 0)
-        return BGSRelationship_GetRelationshipLevelValue(Actor_GetActorBase(owner), payload);
+    if (pnpc != NULL && (uint8_t)((pnpc->m_uiFlags >> 5) & 1) != 0)
+        return BGSRelationship_GetRelationshipLevelValue(Actor_GetActorBase(owner), pnpc);
 
     return 0;
 }
@@ -16097,9 +16097,9 @@ unsigned int PlayerCharacter_ModCrimeGoldValue(PlayerCharacter* self, TESFaction
     unsigned int uiNewValue = 0;
     if (apFaction)
     {
-        int iSum = (abViolent ? self->vtbl->unk9a0(self, apFaction)
+        int itempvalue = (abViolent ? self->vtbl->unk9a0(self, apFaction)
                               : self->vtbl->unk9a8(self, apFaction)) + aiValue;
-        uiNewValue = iSum > 0 ? iSum : 0;
+        uiNewValue = itempvalue > 0 ? itempvalue : 0;
         self->vtbl->unk6b0(self, apFaction, abViolent, uiNewValue);
     }
     return uiNewValue;
@@ -17818,18 +17818,18 @@ void PlayerCharacter::ServePrisonTime()
 {
     if (pPrison)
     {
-        BGSLocation* loc = 0;
+        BGSLocation* plocation = 0;
         BGSLocation* show = 0;
         if (pPrison->unk60)
         {
-            loc = pPrison->unk60->GetCurrentLocation();
-            show = loc;
+            plocation = pPrison->unk60->GetCurrentLocation();
+            show = plocation;
         }
         if (!show)
             show = pPlayer_2->GetCurrentLocation();
         tes_2->ShowLoadingMenu(show, false, false);
-        unsigned id = GetPrisonId(pPrison);
-        BGSServedTime servetime(id, pPrison, loc, uiDaysJailed);
+        unsigned uicrimeGold = GetPrisonId(pPrison);
+        BGSServedTime servetime(uicrimeGold, pPrison, plocation, uiDaysJailed);
         BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSServedTime_uiIndex, &servetime);
         DaysJailed::Event ev;
         ev.days = uiDaysJailed;
@@ -19000,17 +19000,17 @@ void PlayerCharacter::GoToOutsidePrisonMarker() {
     if (pjailMarker) {
       BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(pPlayer_2, false);
       BSTSingletonSDMBase_pinstanceS_ProcessLists->MoveActorsToJailMarker(pjailMarker, pjailMarker, false);
-      DoorTeleportData *pteleport = TESObjectREFR_GetTeleport(pjailMarker);
-      BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleport->linkedDoor);
-      pteleport = TESObjectREFR_GetTeleport(spinsideprison);
-      if (pteleport) {
+      DoorTeleportData *pteleportData = TESObjectREFR_GetTeleport(pjailMarker);
+      BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleportData->linkedDoor);
+      pteleportData = TESObjectREFR_GetTeleport(spinsideprison);
+      if (pteleportData) {
         kQueuedTargetLoc.Reset();
-        kQueuedTargetLoc.location = pteleport->GetTeleportPosition();
-        kQueuedTargetLoc.angle.z = pteleport->GetTeleportRotation().z;
-        kQueuedTargetLoc.angle.x = pteleport->GetTeleportRotation().x;
+        kQueuedTargetLoc.location = pteleportData->GetTeleportPosition();
+        kQueuedTargetLoc.angle.z = pteleportData->GetTeleportRotation().z;
+        kQueuedTargetLoc.angle.x = pteleportData->GetTeleportRotation().x;
         kQueuedTargetLoc.resetWeather = true;
-        kQueuedTargetLoc.world = pteleport->GetTeleportWorldSpace();
-        TESObjectCELL *pcell = pteleport->GetTeleportCell();
+        kQueuedTargetLoc.world = pteleportData->GetTeleportWorldSpace();
+        TESObjectCELL *pcell = pteleportData->GetTeleportCell();
         if (pcell && pcell->IsInterior())
           kQueuedTargetLoc.interior = pcell;
         kQueuedTargetLoc.isValid = true;
@@ -19047,14 +19047,14 @@ extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
     uint32_t divisor = iCrimeDaysInPrisonMod_uValue_str;
     uint32_t result = self->vtable->func_6c8(self);
     uint32_t limit = iCrimeMaxNumberofDaysinJail_uValue_str;
-    uint32_t quotient = result / divisor;
-    if ((int32_t)quotient > (int32_t)limit) {
+    uint32_t ijailsentence = result / divisor;
+    if ((int32_t)ijailsentence > (int32_t)limit) {
         return limit;
     }
-    if ((int32_t)quotient < 1) {
-        quotient = 1;
+    if ((int32_t)ijailsentence < 1) {
+        ijailsentence = 1;
     }
-    return quotient;
+    return ijailsentence;
 }
 }   // namespace ns_PlayerCharacter_CalculateDaysInJail
 
@@ -19687,7 +19687,7 @@ struct PlayerCharacter
 
 bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) const
 {
-    bool bCloseEnough = false;
+    bool bretVal = false;
 
     // Reachable when the actor is carrying out a pick-up command, or when the
     // target is a character reference.
@@ -19704,10 +19704,10 @@ bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) cons
 
         float fSqrDist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (fSqrDist <= fMax * fMax)
-            bCloseEnough = true;
+            bretVal = true;
     }
 
-    return bCloseEnough;
+    return bretVal;
 }
 }   // namespace ns_PlayerCharacter_ObjectCloseEnoughToPickUp
 
@@ -20370,8 +20370,8 @@ bool PlayerCharacter::IsFriendAnOwner(TESForm* apOwner, int aiValue) const
         }
         else if (apOwner->formType == 14)
         {
-            int value = PlayerCharacter_GetOwnerFactionFriendshipValue(this, reinterpret_cast<TESFaction*>(apOwner));
-            if (value > 1 && aiValue <= value)
+            int ivalue = PlayerCharacter_GetOwnerFactionFriendshipValue(this, reinterpret_cast<TESFaction*>(apOwner));
+            if (ivalue > 1 && aiValue <= ivalue)
                 result = true;
             else
                 result = reinterpret_cast<PlayerCharacterVTable*>(*reinterpret_cast<void**>(const_cast<PlayerCharacter*>(this)))
@@ -20379,9 +20379,9 @@ bool PlayerCharacter::IsFriendAnOwner(TESForm* apOwner, int aiValue) const
         }
         else
         {
-            int value = BGSRelationship_GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer_2), reinterpret_cast<TESNPC*>(apOwner));
-            int cmpValue = value;
-            if (value > 1)
+            int ivalue = BGSRelationship_GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer_2), reinterpret_cast<TESNPC*>(apOwner));
+            int cmpValue = ivalue;
+            if (ivalue > 1)
             {
                 if (aiValue <= cmpValue)
                     result = true;
@@ -21770,10 +21770,10 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
             formID = entry->formID;
         }
 
-        TESForm* form = TESForm_GetFormByNumericID(formID);
-        if (form && form->formType == 0x4f)
+        TESForm* pform = TESForm_GetFormByNumericID(formID);
+        if (pform && pform->formType == 0x4f)
         {
-            if (form->TESTopicInfo_GetSuccessLevel() != -1)
+            if (pform->TESTopicInfo_GetSuccessLevel() != -1)
             {
                 // The record stays until its stamp, pushed one day ahead, is reached by the current date and hour.
                 bool expired = false;
@@ -21807,8 +21807,8 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
                     continue;
                 }
             }
-            form->TESTopicInfo_SetSuccessLevel(CC_SUCCESS_NONE);
-            form->TESTopicInfo_SetHasPlayerHeardAlready(false);
+            pform->TESTopicInfo_SetSuccessLevel(CC_SUCCESS_NONE);
+            pform->TESTopicInfo_SetHasPlayerHeardAlready(false);
         }
         if (entry)
         {
@@ -23217,23 +23217,23 @@ static inline void QueueCell(TESObjectCELL *cell) {
 
 // src: PC_PDB_2019 0x140eb9030
 void PlayerCharacter::UpdateHighSpeedLoadingFlag() {
-  bool bHighSpeed = false;
+  bool bwanthighspeed = false;
   bool bRequeue = false;
   if (!TESObjectREFR_GetInterior(this)) {
     NiPointer<Actor> spmount;
     if (Actor_GetMount(this, spmount) && spmount->GetFlyState() == 2) {
-      bHighSpeed = true;
+      bwanthighspeed = true;
       if (!bHighSpeedLoading) {
-        TESWeather *weather = VertibirdWeather_DO_pForm;
-        if (weather)
-          Sky_SetWeatherExternal(Sky_GetInstance(), weather, bHighSpeed, false);
+        TESWeather *poverrideWeather = VertibirdWeather_DO_pForm;
+        if (poverrideWeather)
+          Sky_SetWeatherExternal(Sky_GetInstance(), poverrideWeather, bwanthighspeed, false);
       }
     } else if (bHighSpeedLoading && !pSaveLoadGame->GetFlag1()) {
       bRequeue = true;
       Sky_ReleaseWeatherOverride(Sky_GetInstance());
     }
   }
-  bHighSpeedLoading = bHighSpeed;
+  bHighSpeedLoading = bwanthighspeed;
   if (bRequeue) {
     TES *tes = tes_2;
     TESObjectCELL *interior = tes->pInteriorCell;
@@ -23508,20 +23508,20 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
         BSFixedString_ctor_char(&strRadLevelVar, &str_fRadLevel);
         atexit_atonexit(&atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar);
     }
-    float radLevel = nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
+    float frads = nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
     Container* first = unk508(true);
     if (first->data != 0) {
         Container* second = unk508(true);
         Element* element = second->data->element + index;
         if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, radLevel);
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
         }
     }
     Container* third = unk508(false);
     if (third->data != 0) {
         Element* element = third->data->element + index;
         if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, radLevel);
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
         }
     }
 }
@@ -23930,15 +23930,15 @@ void PlayerCharacter_PlayHoloTapeSound(PlayerCharacter* apArg1, bool abPlay)
         void* value5 = HoloTapeFSound_DO_pForm;
         if (0 != HoloTapeFSound_DO_pForm)
         {
-            Object* value = HoloTapeFSound_DO_pForm;
+            Object* pholotapeSD = HoloTapeFSound_DO_pForm;
             unsigned char result = BSSoundHandle_IsValid(hholotapesound, abPlay);
             if (result == 0)
             {
-                BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hholotapesound, &value->m20, 0.0f, 0x10, 0);
+                BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hholotapesound, &pholotapeSD->m20, 0.0f, 0x10, 0);
                 BSSoundHandle_Play(hholotapesound);
                 return;
             }
-            value5 = value;
+            value5 = pholotapeSD;
         }
         return;
     }
@@ -24762,11 +24762,11 @@ private:
 // src: offline symbol metadata
 bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle ahTerminal)
 {
-    bool lockedOut = true;
+    bool blockedOut = true;
     const float now = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassedExact();
     while (terminalLockouts.size && now > terminalLockouts[0].expiryHour) {
         if (terminalLockouts[0].terminal == ahTerminal)
-            lockedOut = false;
+            blockedOut = false;
         terminalLockouts.Remove(0);
     }
 
@@ -24776,7 +24776,7 @@ bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle ahTerminal)
         if (terminalLockouts[index].terminal == ahTerminal)
             found = index;
     }
-    return static_cast<bool>((found != notFound) & lockedOut);
+    return static_cast<bool>((found != notFound) & blockedOut);
 }
 }   // namespace ns_PlayerCharacter_IsLockedOutOfTerminal
 
@@ -26002,9 +26002,9 @@ extern "C" void PerkUtilities_PreloadGrenadeTrajectory();
 
 extern "C" int32_t PlayerCharacter_ProcessEvent_PerkValueEvents(uint8_t* self)
 {
-    float value = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_COUNT, pPlayer_2, &value);
-    *reinterpret_cast<int32_t*>(self + 0x898) = static_cast<int32_t>(value);
+    float fmaxCritCount = 0.0f;
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_COUNT, pPlayer_2, &fmaxCritCount);
+    *reinterpret_cast<int32_t*>(self + 0x898) = static_cast<int32_t>(fmaxCritCount);
     PerkUtilities_PreloadGrenadeTrajectory();
     return Continue;
 }
@@ -26173,29 +26173,29 @@ void PlayerCharacter::PositionPlayerExterior(const NiPoint3& aPos, const NiPoint
         return;
 
     tes_2->CancelMasterFileLoads();
-    const int x = static_cast<int>(FloorCoordinate(aPos.x)) >> 12;
-    const int y = static_cast<int>(FloorCoordinate(aPos.y)) >> 12;
-    const unsigned int key = (static_cast<unsigned int>(static_cast<short>(x)) << 16) | static_cast<unsigned short>(y);
-    TESObjectCELL* cell = apWorld->GetCellFromKey(key);
-    BGSLocation* location = cell ? cell->GetLocation() : apWorld->GetLocationForWorldCoord(aPos);
-    if (location && location->loadCount > 0)
-        location->LoadLocation();
+    const int icellx = static_cast<int>(FloorCoordinate(aPos.x)) >> 12;
+    const int icelly = static_cast<int>(FloorCoordinate(aPos.y)) >> 12;
+    const unsigned int key = (static_cast<unsigned int>(static_cast<short>(icellx)) << 16) | static_cast<unsigned short>(icelly);
+    TESObjectCELL* ptelcell = apWorld->GetCellFromKey(key);
+    BGSLocation* plocation = ptelcell ? ptelcell->GetLocation() : apWorld->GetLocationForWorldCoord(aPos);
+    if (plocation && plocation->loadCount > 0)
+        plocation->LoadLocation();
     else
-        location = 0;
+        plocation = 0;
 
     SetZoneAttachDetachTimes(static_cast<BGSEncounterZone*>(ResolveCachedOrCreatedData(apWorld)));
-    ClearCellsIfTargetNotLoaded(cell, apWorld);
-    if (!cell) {
-        cell = apWorld->LoadCell(x, y);
-        if (!cell)
-            cell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NewCell(0, x, y, apWorld);
+    ClearCellsIfTargetNotLoaded(ptelcell, apWorld);
+    if (!ptelcell) {
+        ptelcell = apWorld->LoadCell(icellx, icelly);
+        if (!ptelcell)
+            ptelcell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NewCell(0, icellx, icelly, apWorld);
     }
 
-    if (location)
-        location->UnloadLocation();
+    if (plocation)
+        plocation->UnloadLocation();
     tes_2->ResumeMasterFileLoads();
-    if (cell)
-        pPlayer_2->PositionPlayer(aPos, aAngle, cell, abResetWeather);
+    if (ptelcell)
+        pPlayer_2->PositionPlayer(aPos, aAngle, ptelcell, abResetWeather);
 }
 }   // namespace ns_PlayerCharacter_PositionPlayerExterior
 

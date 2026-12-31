@@ -1316,12 +1316,12 @@ uint32_t Unknown_Array::BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayH
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_State));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_State));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown_State*>(data) + index) Unknown_State();
+    if (iindex != 0xffffffff) {
+        new (static_cast<Unknown_State*>(data) + iindex) Unknown_State();
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayHeapAllocator_Add
 

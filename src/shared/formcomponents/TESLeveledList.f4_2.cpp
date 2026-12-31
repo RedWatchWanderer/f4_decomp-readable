@@ -285,9 +285,9 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                 if (pSpecial) {
                     int itargetlevel = asLevel;
                     unsigned uiRoll = BSRandom::UnsignedInt(100);
-                    unsigned short usPlayerLevel = Actor_GetLevel(pPlayer_2);
+                    unsigned short usplayerLevel = Actor_GetLevel(pPlayer_2);
                     if (uiRoll < static_cast<unsigned>(pSpecial->value)) {
-                        RunEpicAdjustment(usPlayerLevel, itargetlevel, *instancefilter);
+                        RunEpicAdjustment(usplayerLevel, itargetlevel, *instancefilter);
                         instancefilter->epic = true;
                         asLevel = static_cast<unsigned short>(itargetlevel);
                     }

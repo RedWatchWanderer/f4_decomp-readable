@@ -129,8 +129,8 @@ BSContainer::ForEachResult lambda_28899d4a1dd87cda080105e5209b22bb::operator()(T
 {
     if (arObject.data.pObjectReference != 0)
     {
-        BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordForm(arObject.data.pObjectReference);
-        if (pKeywordForm != 0 && pKeywordForm->HasKeyword(ExplodableCar_DO_pForm, 0))
+        BGSKeywordForm* pkeywordForm = BGSKeywordForm::GetFormAsKeywordForm(arObject.data.pObjectReference);
+        if (pkeywordForm != 0 && pkeywordForm->HasKeyword(ExplodableCar_DO_pForm, 0))
         {
             __declspec(align(16)) NiPoint3A delta;
             __m128 vDelta = _mm_sub_ps(
@@ -145,17 +145,17 @@ BSContainer::ForEachResult lambda_28899d4a1dd87cda080105e5209b22bb::operator()(T
             float distanceSquared = _mm_cvtss_f32(vSquare);
             if (distanceSquared < evalRangeSquared)
             {
-                BGSDestructibleObjectForm* pDestructionForm = BGSDestructibleObjectForm::GetDestructionForm(arObject.data.pObjectReference);
+                BGSDestructibleObjectForm* pdof = BGSDestructibleObjectForm::GetDestructionForm(arObject.data.pObjectReference);
                 float currentHealth = arObject.spExtraList.pPtr->GetObjectHealth();
-                float maxHealth = (float)pDestructionForm->GetMaxHealth(&arObject);
+                float maxHealth = (float)pdof->GetMaxHealth(&arObject);
                 bool objectIsBeingDestroyed = false;
-                float healthPercentage = currentHealth / maxHealth * 100.0f;
+                float healthPerc = currentHealth / maxHealth * 100.0f;
 
                 float requiredRadius = sqrtf(distanceSquared) - explosiveIndicatorRadiusBuffer;
                 if (requiredRadius < 0.0f) requiredRadius = 0.0f;
 
-                float terminalTime = pDestructionForm->CalculateDangerousExplosionTerminalTime(
-                    (int)healthPercentage, requiredRadius, explosiveIndicatorMinDamage, 0,
+                float terminalTime = pdof->CalculateDangerousExplosionTerminalTime(
+                    (int)healthPerc, requiredRadius, explosiveIndicatorMinDamage, 0,
                     &objectIsBeingDestroyed);
 
                 if (objectIsBeingDestroyed && terminalTime >= 0.0f && terminalTime < fExplosiveIndicatorMinTime.uValue.f)

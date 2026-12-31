@@ -1233,14 +1233,14 @@ void CombatBehaviorFindObject::EvaluateWeapon(
   if (arSearchData.CheckLocation(apWeaponRef->GetWorldLocation(),
                                  afDistanceSquared) != 13)
     return;
-  TESAmmo *ammo =
+  TESAmmo *pammo =
       arWeapon.get()->GetAmmo(static_cast<const TESObjectWEAP::InstanceData *>(
           arWeapon.spInstanceData.ptr));
   int result = 13;
-  if (ammo && !ExtraDataList_GetAmmoCount(apWeaponRef->extraList) &&
+  if (pammo && !ExtraDataList_GetAmmoCount(apWeaponRef->extraList) &&
       !arSearchData.pCombatController->GetInventory()->HasItem(
-          BGSObjectInstanceT<TESAmmo>(ammo))) {
-    FindObjectIterator ammoIterator(ammo,
+          BGSObjectInstanceT<TESAmmo>(pammo))) {
+    FindObjectIterator ammoIterator(pammo,
                                     arSearchData.pAttacker,
                                     apWeaponRef->Location, fCombatAcquireWeaponFindAmmoDistance_uValue_str);
     BGSLoadedReferenceCollection_GatherObjects(pLoadedReferenceCollection, ammoIterator,
@@ -1256,7 +1256,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
                 ammoIterator.ObjectArray[i].fDistanceSquared) != 0) {
           ammoItem = CombatAcquireObject(spammoRef.ptr->GetHandle(),
                                          spammoRef.ptr->GetModelBoundXYSize(),
-                                         BGSObjectInstanceT<TESAmmo>(ammo));
+                                         BGSObjectInstanceT<TESAmmo>(pammo));
         }
       }
     }
@@ -1266,7 +1266,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
   if (result != 13)
     return;
   float score = CombatInventory_CalculateItemScore(arSearchData.pCombatController->GetInventory(),
-                              arWeapon, ammo);
+                              arWeapon, pammo);
   score *= static_cast<unsigned>(arWeapon.get()->weaponType + 1) <= 7
                ? fCombatAcquireWeaponMeleeScoreMult_uValue_str
                : 1.0f;

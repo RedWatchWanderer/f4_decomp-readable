@@ -146,10 +146,10 @@ extern "C" {
 
 float CombatAIFormulas::CalcRestorePercentage(Actor* apActor, const ActorValueInfo* apActorValue)
 {
-    float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor, apActorValue);
+    float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor, apActorValue);
     ActorValueSingleton* values = BSTSingletonImplicit_ActorValue_QInstance();
     if (values->currentValue == apActorValue) {
-        return CombatAIFormulas_Interpolate(defensiveMult, fCombatRestoreHealthPercentMin_uValue_str, fCombatRestoreHealthPercentMax_uValue_str);
+        return CombatAIFormulas_Interpolate(fbaseMult, fCombatRestoreHealthPercentMin_uValue_str, fCombatRestoreHealthPercentMax_uValue_str);
     }
     return 0.0f;
 }

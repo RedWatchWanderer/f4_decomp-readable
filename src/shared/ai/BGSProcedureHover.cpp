@@ -326,22 +326,22 @@ void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisit
         arVisitor.bResult = false;
         return;
     }
-    BGSProcedureHoverExecState *pState = arContext.state;
-    if (!pState->pLocation || !pState->pLocation->IsValid())
+    BGSProcedureHoverExecState *rexecState = arContext.state;
+    if (!rexecState->pLocation || !rexecState->pLocation->IsValid())
         InitExecState(arContext);
-    if (pState->pLocation && pState->pLocation->IsValid()) {
-        Actor *pActor = arContext.package->rProcessingActor;
-        const IAIWorldLocation *pLocation = pState->pLocation;
-        NiPoint3 elevatedPos = pLocation->GetLocation();
+    if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
+        Actor *ractor = arContext.package->rProcessingActor;
+        const IAIWorldLocation *loc = rexecState->pLocation;
+        NiPoint3 elevatedPos = loc->GetLocation();
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
-        pActor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pCell = pLocation->GetCell();
-        TESWorldSpace *pWorld = pLocation->GetWorldSpace();
-        float fHeading = pLocation->HasAngle() ? pLocation->GetAngle() : pActor->vtbl->GetHeading(pActor);
-        TaskQueueInterface_pInstance->QueueActorSetPosition(pActor, pCell, elevatedPos, fHeading, false, false);
-        pActor->StartFlight(FLY_STATE_HOVERING);
-        TESObjectREFR::MoveRefToNewSpace(pActor, pCell, pWorld);
-        pState->spPath.reset();
+        ractor->SetLocationOnReference(elevatedPos);
+        TESObjectCELL *pintcell = loc->GetCell();
+        TESWorldSpace *pWorld = loc->GetWorldSpace();
+        float fHeading = loc->HasAngle() ? loc->GetAngle() : ractor->vtbl->GetHeading(ractor);
+        TaskQueueInterface_pInstance->QueueActorSetPosition(ractor, pintcell, elevatedPos, fHeading, false, false);
+        ractor->StartFlight(FLY_STATE_HOVERING);
+        TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pWorld);
+        rexecState->spPath.reset();
     }
 }
 }   // namespace ns_BGSProcedureHover_InitActorLocation
@@ -446,24 +446,24 @@ extern "C" void BGSProcedureHover_ProcessLow(BGSProcedureHover* self, BGSProcess
 // Runs the hover procedure for the current state.
 extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessContext* arContext)
 {
-    Actor* object = *arContext->rParams;
-    Holder* holder = arContext->rExecState;
-    void* state = object->pCurrentProcess;
-    Helper* helper = holder->helper;
+    Actor* ractor = *arContext->rParams;
+    Holder* rexecState = arContext->rExecState;
+    void* pproc = ractor->pCurrentProcess;
+    Helper* helper = rexecState->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
         ((SelfSlot)self->vtable[9])(self, arContext);
 
-    helper = holder->helper;
+    helper = rexecState->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
     {
         BGSProcessContext_SetNodeFailed(arContext);
         return;
     }
 
-    if (state == 0)
+    if (pproc == 0)
         return;
 
-    int32_t value = Actor_GetProcessLevel(object);
+    int32_t value = Actor_GetProcessLevel(ractor);
     if (value < 0)
         return;
     if (value > 1)
@@ -1031,14 +1031,14 @@ struct Actor
 
 void Actor::UpdateActorSpeed()
 {
-    ActorProcess* currentProcess = process;
-    if (currentProcess)
+    ActorProcess* pproc = process;
+    if (pproc)
     {
-        ActorPackage* animation = AIProcess_GetActorPackageThatIsRunning(currentProcess);
-        const uint32_t state = animation && animation->HasActiveSlot()
-            ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), animation->ucPreferredSpeed)
+        ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
+        const uint32_t state = pactorPackC && pactorPackC->HasActiveSlot()
+            ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), pactorPackC->ucPreferredSpeed)
             : 0x41;
-        AIProcess_SetActorsAnimation(currentProcess, this, state, true);
+        AIProcess_SetActorsAnimation(pproc, this, state, true);
     }
 }
 }   // namespace ns_UpdateActorSpeed

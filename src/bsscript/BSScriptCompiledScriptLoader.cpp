@@ -996,19 +996,19 @@ extern void BSFixedString_dtor(Entry* entry);
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
 void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->object) {
-                    aFunctor(entry, &entry->value);
-                    entry->object = 0;
-                    BSFixedString_dtor(entry);
+                --uisize;
+                if (pentry->object) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->object = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -1049,19 +1049,19 @@ extern void BSFixedString_dtor(Entry* entry);
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
 void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->object) {
-                    aFunctor(entry, &entry->value);
-                    entry->object = 0;
-                    BSFixedString_dtor(entry);
+                --uisize;
+                if (pentry->object) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->object = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -1102,19 +1102,19 @@ extern void BSFixedString_dtor(Entry* entry);
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
 void BSTScatterTableBase_KillTable_BSTScrapHashMap_Function(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->object) {
-                    aFunctor(entry, &entry->value);
-                    entry->object = 0;
-                    BSFixedString_dtor(entry);
+                --uisize;
+                if (pentry->object) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->object = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -1170,18 +1170,18 @@ void __fastcall ScrapHeap_Deallocate(void *pHeap, void *pMemory);  // ScrapHeap:
 
 void __fastcall BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BSTScatterTableScrapAllocator(KillTableScatterTable *table, KillTableFunctor aFunctor, bool abFreeMemory)
 {
-    KillTableEntry *pTable = table->pTable;
-    if (pTable != nullptr)
+    KillTableEntry *pentry = table->pTable;
+    if (pentry != nullptr)
     {
-        unsigned int i = table->uiSize;
-        for (; i != 0; ++pTable)
+        unsigned int uisize = table->uiSize;
+        for (; uisize != 0; ++pentry)
         {
-            --i;
-            if (pTable->pNext != nullptr)
+            --uisize;
+            if (pentry->pNext != nullptr)
             {
-                aFunctor(&pTable->Key, &pTable->Value);
-                pTable->pNext = nullptr;
-                BSFixedString_dtor(&pTable->Key);
+                aFunctor(&pentry->Key, &pentry->Value);
+                pentry->pNext = nullptr;
+                BSFixedString_dtor(&pentry->Key);
             }
         }
         if (abFreeMemory)
@@ -1292,10 +1292,10 @@ extern "C" void BSTScatterTableBase_KillTable_ByteCode(Cls* self, void (*aFuncto
 {
     Elem* elem = static_cast<Elem*>(self->unk20);
     if (elem != nullptr) {
-        uint32_t count = self->unk04;
-        if (count != 0) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
             do {
-                --count;
+                --uisize;
                 if (elem->unk18 != nullptr) {
                     aFunctor(elem, &elem->unk08);
                     elem->unk18 = nullptr;
@@ -1308,7 +1308,7 @@ extern "C" void BSTScatterTableBase_KillTable_ByteCode(Cls* self, void (*aFuncto
                     BSFixedString_dtor(elem);
                 }
                 elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x20);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->unk18, self->unk20);
@@ -1352,10 +1352,10 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BS
     uint32_t r14d = 0;
     uint8_t r15b = abFreeMemory;
     if (rbx != nullptr) {
-        uint32_t edi = self->unk04;
-        if (edi != 0) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
             do {
-                --edi;
+                --uisize;
                 if (rbx->unk10 != nullptr) {
                     void* rbp = rbx->unk08;
                     if (rbp != nullptr) {
@@ -1366,7 +1366,7 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BS
                     BSFixedString_dtor(rbx);
                 }
                 rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
-            } while (edi != 0);
+            } while (uisize != 0);
         }
         if (r15b != 0) {
             ScrapHeap_Deallocate(self->unk18, self->unk20);
@@ -2592,21 +2592,21 @@ bool BSTBTreePolicy_Search_BSFixedString_BSTScrapSet(Node* apNode, const uint64_
 {
     do
     {
-        uint32_t count = apNode->keyCount;
+        uint32_t uiused = apNode->keyCount;
         uint32_t lo = 0;
-        uint32_t hi = count;
-        while (lo < hi)
+        uint32_t uiright = uiused;
+        while (lo < uiright)
         {
-            uint32_t mid = (lo + hi) >> 1;
+            uint32_t uiindex = (lo + uiright) >> 1;
             uint64_t keyHash = BSFixedString_QString(arKey);
-            if (keyHash <= BSFixedString_QString(apNode->keys[mid]))
-                hi = mid;
+            if (keyHash <= BSFixedString_QString(apNode->keys[uiindex]))
+                uiright = uiindex;
             else
-                lo = mid + 1;
+                lo = uiindex + 1;
         }
-        if (hi < count && apNode->keys[hi] == arKey)
+        if (uiright < uiused && apNode->keys[uiright] == arKey)
             return true;
-        apNode = apNode->children[hi];
+        apNode = apNode->children[uiright];
     } while (apNode);
     return false;
 }
@@ -2945,16 +2945,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_ByteCode(freeEntry, entry->next, aKey, aValue);
                         entry->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != entry) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        pcoll->next = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_ByteCode(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -3230,14 +3230,14 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTy
     unsigned int computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, (unsigned __int64)aKey->pData, 0);
     unsigned int hash = computedHash;
-    int status;
-    for (status = BSTScatterTableKernel_SetAtIfNotPresent_ObjStruct(table, table->pTable, hash, aKey, aValue, arPreviousValue);
-         status == 0;
-         status = BSTScatterTableKernel_SetAtIfNotPresent_ObjStruct(table, table->pTable, hash, aKey, aValue, arPreviousValue))
+    int iresult;
+    for (iresult = BSTScatterTableKernel_SetAtIfNotPresent_ObjStruct(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+         iresult == 0;
+         iresult = BSTScatterTableKernel_SetAtIfNotPresent_ObjStruct(table, table->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_ObjStruct(table);
     }
-    return status == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader
 
@@ -3269,12 +3269,12 @@ struct HashMap
 bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader_2(void** aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t hash = CalculateHash(*aKey);
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_Property(entries, hash, aKey, aValue, arPreviousValue);
-    while (result == 0) {
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_Property(entries, hash, aKey, aValue, arPreviousValue);
+    while (iresult == 0) {
         BSTScatterTableBase_Rehash_Property();
-        result = BSTScatterTableKernel_SetAtIfNotPresent_Property(entries, hash, aKey, aValue, arPreviousValue);
+        iresult = BSTScatterTableKernel_SetAtIfNotPresent_Property(entries, hash, aKey, aValue, arPreviousValue);
     }
-    return result == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader_2
 
@@ -3306,12 +3306,12 @@ struct HashMap
 bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader_3(void** aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t hash = CalculateHash(*aKey);
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_ObjVariable(entries, hash, aKey, aValue, arPreviousValue);
-    while (result == 0) {
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_ObjVariable(entries, hash, aKey, aValue, arPreviousValue);
+    while (iresult == 0) {
         BSTScatterTableBase_Rehash_ObjVariable();
-        result = BSTScatterTableKernel_SetAtIfNotPresent_ObjVariable(entries, hash, aKey, aValue, arPreviousValue);
+        iresult = BSTScatterTableKernel_SetAtIfNotPresent_ObjVariable(entries, hash, aKey, aValue, arPreviousValue);
     }
-    return result == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader_3
 
@@ -10496,9 +10496,9 @@ struct ResourceTable {
 
 void ResourceTable::BSTScatterTableBase_Rehash_ObjVariable()
 {
-    uint32_t oldCapacity = capacity;
+    uint32_t uioldsize = capacity;
     ResourceEntry* oldEntries = entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
     ResourceEntry* newEntries = ScrapHeap_Allocate(allocator, sizeof(ResourceEntry) * newCapacity, 16);
     capacity = newCapacity;
     freeCount = newCapacity;
@@ -10516,16 +10516,16 @@ void ResourceTable::BSTScatterTableBase_Rehash_ObjVariable()
 
     if (oldEntries) {
         ResourceEntry* entry = oldEntries;
-        if (oldCapacity) {
+        if (uioldsize) {
             do {
-                --oldCapacity;
+                --uioldsize;
                 if (entry->next) {
                     uint32_t hash;
                     BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
                     BSTScatterTableKernel_SetAt_ObjVariable(entries, hash, entry);
                 }
                 ++entry;
-            } while (oldCapacity);
+            } while (uioldsize);
         }
         ScrapHeap_Deallocate(allocator, oldEntries);
     }
@@ -10561,9 +10561,9 @@ struct HashTable
 
 void HashTable::BSTScatterTableBase_Rehash_ByteCode()
 {
-    unsigned int oldCapacity = capacity;
+    unsigned int uioldsize = capacity;
     HashEntry* oldEntries = entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     HashEntry* newEntries = (HashEntry*)ScrapHeap_Allocate(allocator, (unsigned long long)newCapacity * sizeof(HashEntry), 16);
     capacity = newCapacity;
@@ -10579,8 +10579,8 @@ void HashTable::BSTScatterTableBase_Rehash_ByteCode()
 
     if (oldEntries) {
         HashEntry* entry = oldEntries;
-        while (oldCapacity) {
-            --oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
             if (entry->next) {
                 unsigned int hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
@@ -10677,29 +10677,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_uchar_BSScr
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_BSTScatterTableScrapAllocator(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uchar_BSTScatterTableScrapAllocator(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -10727,29 +10727,29 @@ bool BSTScatterTableKernel_SetAt_ObjStruct(ScatterTable* table, ScatterEntry* en
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ObjStruct(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_ObjStruct(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -10777,29 +10777,29 @@ bool BSTScatterTableKernel_SetAt_Property(ScatterTable* table, ScatterEntry* ent
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Property(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_Property(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -10827,29 +10827,29 @@ bool BSTScatterTableKernel_SetAt_BSScriptCompiledScriptLoader_2(ScatterTable* ta
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScrapHashMap_Function(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTScrapHashMap_Function(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -10877,29 +10877,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BS
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UnlinkedTypes_Function(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_UnlinkedTypes_Function(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -10948,29 +10948,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_ObjVariable(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -11018,29 +11018,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_4(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

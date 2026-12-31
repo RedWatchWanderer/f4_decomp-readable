@@ -252,23 +252,23 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
         if (manager->uiActiveGraph == 0 && !(movementFlags & kKeepThirdPersonGraph))
             manager->SetActiveGraph(1);
 
-        const unsigned int inactiveGraph = (manager->uiActiveGraph - 1) & 1;
+        const unsigned int uiunusedIndex = (manager->uiActiveGraph - 1) & 1;
         DisableFootIKFunctor setVarFunctor;
         {
             BSTEventSource<BSAnimationGraphEvent>* animationEvents = nullptr;
-            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, inactiveGraph, animationEvents))
+            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, animationEvents))
                 animationEvents->UnregisterSink(BSTSingletonSDMBase_pinstanceS_ActorMediator);
         }
 
         {
             BSTEventSource<BSMovementDataChangedEvent>* movementEvents = nullptr;
-            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, inactiveGraph, movementEvents))
+            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, movementEvents))
                 movementEvents->UnregisterSink(this);
         }
 
         {
             BSTEventSource<BSTransformDeltaEvent>* transformEvents = nullptr;
-            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, inactiveGraph, transformEvents))
+            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, transformEvents))
                 transformEvents->UnregisterSink(this);
         }
 
@@ -882,10 +882,10 @@ bool PlayerCharacter_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSF
     bool resolved = false;
     if (player->HasOverridePath())
         return Actor_GetBehaviorRootNameReplacement(player, arRootNameReplacement);
-    PathOwner* owner = BGSAnimationSystemUtils_GetProjectForActor(player);
-    BSFixedString path;
-    BSFixedString_ctor(&path);
-    if (AnimationSystemUtils_GetPotentialFirstPersonProject(owner, &path)) {
+    PathOwner* pactorProject = BGSAnimationSystemUtils_GetProjectForActor(player);
+    BSFixedString firstPersonProject;
+    BSFixedString_ctor(&firstPersonProject);
+    if (AnimationSystemUtils_GetPotentialFirstPersonProject(pactorProject, &firstPersonProject)) {
         StringBuffer rootDir;
         rootDir.heapData = 0;
         rootDir.length = 0;
@@ -895,13 +895,13 @@ bool PlayerCharacter_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSF
         StringBuffer firstPersonBehaviorRoot;
         firstPersonBehaviorRoot.heapData = 0;
         firstPersonBehaviorRoot.length = 0;
-        FilePathUtilities_SplitPath(BSFixedString_QString(&path), &rootDir, &fileName);
+        FilePathUtilities_SplitPath(BSFixedString_QString(&firstPersonProject), &rootDir, &fileName);
         if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(rootDir.heapData ? rootDir.heapData : "", fileName.heapData ? fileName.heapData : "", &firstPersonBehaviorRoot)) {
             BSFixedString_operator_shl(arRootNameReplacement, firstPersonBehaviorRoot.heapData ? firstPersonBehaviorRoot.heapData : "");
             resolved = true;
         }
     }
-    BSFixedString_dtor(&path);
+    BSFixedString_dtor(&firstPersonProject);
     return resolved;
 }
 }   // namespace ns_PlayerCharacter_GetBehaviorRootNameReplacement
@@ -1110,8 +1110,8 @@ public:
 
 bool LocalPlayerCharacter::PlayerCharacter_GetBehaviorRootData(bool abOnlyCollectActiveRoots, BehaviorRootArray& arBehaviorRootA) const
 {
-    bool bResult = LocalActor::Actor_GetBehaviorRootData(abOnlyCollectActiveRoots, arBehaviorRootA);
-    if (bResult && abOnlyCollectActiveRoots)
+    bool breturnVal = LocalActor::Actor_GetBehaviorRootData(abOnlyCollectActiveRoots, arBehaviorRootA);
+    if (breturnVal && abOnlyCollectActiveRoots)
     {
         BehaviorRootArray::iterator iter(arBehaviorRootA, 0);
         while (abOnlyCollectActiveRoots && iter != BehaviorRootArray::iterator(arBehaviorRootA, arBehaviorRootA.uiSize))
@@ -1128,7 +1128,7 @@ bool LocalPlayerCharacter::PlayerCharacter_GetBehaviorRootData(bool abOnlyCollec
             }
         }
     }
-    return bResult;
+    return breturnVal;
 }
 
 // @f4 0x140ec07b0  game/ai/PlayerCharacter.cpp:13754
@@ -4674,7 +4674,7 @@ inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 
 void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
-    uint32_t v1;
+    uint32_t itime;
     uint8_t *self;
     uint8_t *v2;
 
@@ -4690,12 +4690,12 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
         }
     }
     if (self != apNewZone) {
-        v1 = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetHoursPassed();
+        itime = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetHoursPassed();
         if (self != (uint8_t *)0x0) {
-            ((BGSEncounterZone *)(self))->SetDetachTime(v1);
+            ((BGSEncounterZone *)(self))->SetDetachTime(itime);
         }
         if (apNewZone != (uint8_t *)0x0) {
-            ((BGSEncounterZone *)(apNewZone))->SetAttachTime(v1);
+            ((BGSEncounterZone *)(apNewZone))->SetAttachTime(itime);
         }
     }
     return;
@@ -4929,11 +4929,11 @@ int SetStartSpellFunctor(SpellItem* apForm)
     if ((a->flags & 0x20000) == 0)
         return BSContainer::Continue;
 
-    B* b = apForm->vtbl->slot3d0(apForm);
-    if (b->field170 == 2) {
+    B* pinfo = apForm->vtbl->slot3d0(apForm);
+    if (pinfo->field170 == 2) {
         Iface* iface = pPlayer_2;
         Sub* sub = (Sub*)((char*)iface + 0x58);
-        float value = sub->vtbl->get(sub, b);
+        float value = sub->vtbl->get(sub, pinfo);
         if ((int)value < iPCStartSpellSkillLevel_uValue_str)
             return BSContainer::Continue;
     }
@@ -5219,10 +5219,10 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
         {
             if (rtti == &BSValueNode_ms_RTTI)
             {
-                BGSAddonNode* addon = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(apObject->uiValue);
-                if (addon)
+                BGSAddonNode* paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(apObject->uiValue);
+                if (paddonNode)
                 {
-                    rpTarget = addon->pTarget;
+                    rpTarget = paddonNode->pTarget;
                     if (rpTarget && rpTarget->IsFlag5())
                         rspNode = (NiNode*)apObject;
                 }
@@ -6107,7 +6107,7 @@ namespace PerkUtilities
     // src: PC_PDB_2019 0x140ec7d10
     bool CanShowTrajectory()
     {
-        const bool inMenuMode = appMain->inMenuMode
+        const bool binMenuMode = appMain->inMenuMode
             || IsMenuOpen(InterfaceStrings::QContainerMenu)
             || IsMenuOpen(InterfaceStrings::QCookingMenu)
             || IsMenuOpen(InterfaceStrings::QCraftingMenu)
@@ -6119,11 +6119,11 @@ namespace PerkUtilities
             && !pPlayer_2->IsJumping()
             && !pPlayer_2->actorState.IsSwimming()
             && pPlayer_2->actorState.GetFlyState() == 0
-            && !inMenuMode
-            && bwasInMenuModeS == inMenuMode
+            && !binMenuMode
+            && bwasInMenuModeS == binMenuMode
             && !Workshop::QEnabled();
 
-        bwasInMenuModeS = inMenuMode;
+        bwasInMenuModeS = binMenuMode;
         return canShow;
     }
 }
@@ -6241,11 +6241,11 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 
         BSString message;
 
-        const char* pName = TESFullName::GetFullName(apItem);
-        if (!pName || !*pName)
-            pName = sMiscUnknownEffect_uValue_str;
+        const char* peffectName = TESFullName::GetFullName(apItem);
+        if (!peffectName || !*peffectName)
+            peffectName = sMiscUnknownEffect_uValue_str;
 
-        FormatBSString(&message, sChemsWornOff_uValue_str, pName);
+        FormatBSString(&message, sChemsWornOff_uValue_str, peffectName);
 
         char* pText = message.m_data;
         SendHUDMessage::ShowHUDMessage(pText ? pText : str_empty, nullptr, true, true);
@@ -7447,9 +7447,9 @@ struct RefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Appends a pointer to the array, taking a handle reference on the object first.
 uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringAction* aP0) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(hknpBSMouseSpringAction*));
-    if (index != (uint32_t)-1) {
-        hknpBSMouseSpringAction** slot = static_cast<hknpBSMouseSpringAction**>(data) + index;
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(hknpBSMouseSpringAction*));
+    if (iindex != (uint32_t)-1) {
+        hknpBSMouseSpringAction** slot = static_cast<hknpBSMouseSpringAction**>(data) + iindex;
         if (slot) {
             if (aP0 != 0 && aP0->word.handleFlags != 0) {
                 uint32_t old, next;
@@ -7461,7 +7461,7 @@ uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringA
             *slot = aP0;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_hknpBSMouseSpringAction
 
@@ -7509,11 +7509,11 @@ uint32_t BSTArray_Add_PlayerCharacter(ElementArray* array, const PointerHandle& 
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
-    if (index != 0xFFFFFFFF) {
-        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + index, aP0, aP1);
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
+    if (iindex != 0xFFFFFFFF) {
+        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + iindex, aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PlayerCharacter
 
@@ -10732,10 +10732,10 @@ BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestO
     Page* pPage = pHead;
     BGSQuestObjective** ppEnd = pPage->Buffer + 32;
     BGSQuestObjective** ppIter = pCurrHeadPos;
-    unsigned int uiRemaining = uiSize;
-    while (uiRemaining)
+    unsigned int uinumObj = uiSize;
+    while (uinumObj)
     {
-        --uiRemaining;
+        --uinumObj;
         if (eResult != BSContainer::FOR_EACH_CONTINUE)
             break;
         eResult = aFunctor(*ppIter);
@@ -11077,20 +11077,20 @@ uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, TESObje
 uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
+    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
     {
-        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
+        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != occupant)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                result = PlayerCharacter_lambda_09d1b657_operator_call(arFunctor, occupant);
+                result = PlayerCharacter_lambda_09d1b657_operator_call(arFunctor, pcell);
             }
         }
     }

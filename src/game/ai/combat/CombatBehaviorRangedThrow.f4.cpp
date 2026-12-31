@@ -227,13 +227,13 @@ public:
 bool CombatBehaviorContextThrow::StartThrow()
 {
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	bool bResult = CombatAnimation::Execute(spattacker, CombatAnimation::ANIM_THROW, ActionInput::Data(EquipIndex));
-	if (bResult && spAimController)
+	bool bresult = CombatAnimation::Execute(spattacker, CombatAnimation::ANIM_THROW, ActionInput::Data(EquipIndex));
+	if (bresult && spAimController)
 	{
 		spAimController->StartFiring();
 		fLastThrowTimeStamp = AITimeStamp::GetCurrent();
 	}
-	return bResult;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorContextThrow_StartThrow
 
@@ -661,15 +661,15 @@ public:
 // src: PC_PDB_2019 0x14089a000
 void CombatBehaviorThrow::Enter() {
   ActorRef spattacker(CurrentController()->Attacker());
-  CombatBehaviorContextThrow *context = CombatBehaviorContextThrow::GetContext();
+  CombatBehaviorContextThrow *pcontext = CombatBehaviorContextThrow::GetContext();
   if (spattacker.actor->IsStartingAttack(BGSEquipIndex_INVALID) ||
-      !spattacker.actor->CanThrow(context->EquipIndex) || !context->CheckShouldThrow() ||
+      !spattacker.actor->CanThrow(pcontext->EquipIndex) || !pcontext->CheckShouldThrow() ||
       !CurrentController()->pCombatState->bCanAttack ||
-      (context->pAimController &&
-       (!context->pAimController->CheckRange() ||
-        (context->pAimController &&
-         !context->pAimController->CheckAim(fCombatRangedThrowProjectileFiringArc.uValue.f)))) ||
-      !context->StartThrow()) {
+      (pcontext->pAimController &&
+       (!pcontext->pAimController->CheckRange() ||
+        (pcontext->pAimController &&
+         !pcontext->pAimController->CheckAim(fCombatRangedThrowProjectileFiringArc.uValue.f)))) ||
+      !pcontext->StartThrow()) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
     thread->Ascend();

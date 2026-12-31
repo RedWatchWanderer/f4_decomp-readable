@@ -445,9 +445,9 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
-                    if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, apFile);
+                    void* ptemplate = GetObjectTemplate();
+                    if (ptemplate)
+                        BGSMod_Template_Items_Load(ptemplate, apFile);
                 }
                 break;
             case 'PCTS':

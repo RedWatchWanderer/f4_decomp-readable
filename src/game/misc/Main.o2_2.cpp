@@ -1860,8 +1860,8 @@ bool Main_DrawGamePause(Main* owner)
 		ImageSpaceManager_pInstance->pEffectList_m_pBase->unk68->unk08 = false;
 	}
 
-	bool result = UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-	if (result)
+	bool bgameIsRenderingPause = UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
+	if (bgameIsRenderingPause)
 	{
 		DrawWorld_Begin();
 		if (!bPauseRoutineInitialized)
@@ -1880,7 +1880,7 @@ bool Main_DrawGamePause(Main* owner)
 			ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_FULLSCREEN_BLUR, 1, 1, 0);
 			ImageSpaceManager_Copy(1, 0x36);
 			BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady = true;
-			return result;
+			return bgameIsRenderingPause;
 		}
 		ImageSpaceManager_Copy(0x36, 1);
 		DrawWorld_NotifyDoneRendering();
@@ -1903,7 +1903,7 @@ bool Main_DrawGamePause(Main* owner)
 		ImageSpaceManager_bEOFEnabled = saved;
 		BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady = false;
 	}
-	return result;
+	return bgameIsRenderingPause;
 }
 }   // namespace ns_Main_DrawGamePause
 
@@ -4024,11 +4024,11 @@ unsigned int BSTArray<BSTTuple<float, BSPointerHandle<Actor> >, BSTArrayHeapAllo
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSTTuple<float, BSPointerHandle<Actor> >));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<float, BSPointerHandle<Actor> >(uiIndex, 1, aP0, aP1);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(BSTTuple<float, BSPointerHandle<Actor> >));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<float, BSPointerHandle<Actor> >(iindex, 1, aP0, aP1);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_BSPointerHandle_Actor
 
@@ -4133,14 +4133,14 @@ unsigned int ArrayPartitionRecursive_BSPointerHandle_Actor(SortedRange* range, v
 void ArrayQuickSortRecursive_BSPointerHandle_Actor(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BSPointerHandle_Actor(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSPointerHandle_Actor(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSPointerHandle_Actor(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSPointerHandle_Actor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSPointerHandle_Actor
@@ -4503,9 +4503,9 @@ struct ProcessLists
 void ProcessLists::ForHighProcessArray(SwitchToLoadedSetControllerFunctor* aVisitor)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
+    for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
     {
-        uint32_t value = HighActorHandleArray_pBuffer[index];
+        uint32_t value = HighActorHandleArray_pBuffer[j];
         keepGoing = aVisitor->unknown000(&value);
     }
 }
@@ -4818,17 +4818,17 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_M
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->occupied) {
                     uint32_t key = entry->key;
                     aFunctor(&key, &entry->value);
                     entry->occupied = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             Entry* storage = table->entries;
@@ -4875,17 +4875,17 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_M
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->occupied) {
                     uint32_t key = entry->key;
                     aFunctor(&key, &entry->value);
                     entry->occupied = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             Entry* storage = table->entries;

@@ -931,8 +931,8 @@ PackageLocation* TESPackage::GetPackageSearchLocation()
     case 8:
     case 16:
         {
-            PackageLocation* location = GetPackageSecondLocation();
-            if (location && location->GetLocType() == 7)
+            PackageLocation* psecLoc = GetPackageSecondLocation();
+            if (psecLoc && psecLoc->GetLocType() == 7)
                 return pPackLoc;
         }
         return GetPackageSecondLocation();
@@ -987,9 +987,9 @@ void* TESPackage::GetDialogueTopic() const
     void* result = NULL;
     if (data.packType == 0xF || data.packType == 0x1C)
     {
-        const TESDialoguePackageData* dialogue = static_cast<const TESDialoguePackageData*>(packData);
-        if (dialogue)
-            result = dialogue->ptopic;
+        const TESDialoguePackageData* pdata = static_cast<const TESDialoguePackageData*>(packData);
+        if (pdata)
+            result = pdata->ptopic;
     }
     return result;
 }
@@ -1078,9 +1078,9 @@ uint8_t TESPackage::GetDialogueDoNotControlTarget() const
     uint8_t result = 0;
     if (data.packType == 0xF || data.packType == 0x1C)
     {
-        const TESDialoguePackageData* dialogue = static_cast<const TESDialoguePackageData*>(packData);
-        if (dialogue)
-            result = dialogue->bDoNotControlTarget;
+        const TESDialoguePackageData* pdata = static_cast<const TESDialoguePackageData*>(packData);
+        if (pdata)
+            result = pdata->bDoNotControlTarget;
     }
     return result;
 }
@@ -1138,9 +1138,9 @@ float GetReferencedFormFloat(TESFormRef* ref)
 {
     uint8_t typeCode = ref->typeCode;
     if (typeCode == 0xf || typeCode == 0x1c) {
-        void* form = ref->form;
-        if (form) {
-            return *(float*)((char*)form + 0x24);
+        void* pdata = ref->form;
+        if (pdata) {
+            return *(float*)((char*)pdata + 0x24);
         }
     }
     return 0.0f;
@@ -3581,9 +3581,9 @@ const NiPoint3 TESPackage::GetLocationCoord(Actor* apActor)
             // without one, the cell's world X and Y at height 0.
             TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pLocation->GetLocCell());
             if (pCell) {
-                TESObjectREFR* pFirstRef = pCell->GetFirstRefr();
-                if (pFirstRef) {
-                    result = pFirstRef->location;
+                TESObjectREFR* pref = pCell->GetFirstRefr();
+                if (pref) {
+                    result = pref->location;
                 } else if (!pCell->IsInterior()) {
                     // Q14: the cell is fetched from the location a second time; calling through pCell compiles
                     // to different code (one call less, 8 bytes shorter).
@@ -3596,11 +3596,11 @@ const NiPoint3 TESPackage::GetLocationCoord(Actor* apActor)
         case PACK_LOC_NEAR_REFERENCE: {
             // The position of the location's reference; for the player, when that reference has teleport
             // data, the teleport position of the door it is linked to instead.
-            TESObjectREFR* pRef = pLocation->GetLocReference();
-            if (pRef) {
-                result = pRef->location;
-                if (apActor == pPlayer_2 && pRef->GetTeleport())
-                    result = pRef->GetLinkedDoorTeleportPosition();
+            TESObjectREFR* preferenceLocation = pLocation->GetLocReference();
+            if (preferenceLocation) {
+                result = preferenceLocation->location;
+                if (apActor == pPlayer_2 && preferenceLocation->GetTeleport())
+                    result = preferenceLocation->GetLinkedDoorTeleportPosition();
             }
             break;
         }
@@ -3687,11 +3687,11 @@ unsigned int TESPackage::GetLocationBoundingRadius()
 	unsigned __int64 u382 = pPackLoc;
 	if (u382)
 	{
-	Result0* runningPackageLocReference = PackageLocation_GetRunningPackageLocReference(u382);
-	if (runningPackageLocReference)
+	Result0* pref = PackageLocation_GetRunningPackageLocReference(u382);
+	if (pref)
 	{
-	Type2_e0* pe02 = runningPackageLocReference->pe0;
-	if (runningPackageLocReference->pe0->u1a == 0x1b)
+	Type2_e0* pe02 = pref->pe0;
+	if (pref->pe0->u1a == 0x1b)
 	{
 	float boundSize = TESBoundObject_GetBoundSize(pe02);
 	return (unsigned int)(__int64)(boundSize);
@@ -4080,10 +4080,10 @@ extern const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 0x14071b0e0
 const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
 {
-    PackageLocation* pLocation = GetPackageSecondLocation();
+    PackageLocation* pLoc = GetPackageSecondLocation();
     // The answer starts as the point declared above and stays that when nothing below applies.
     NiPoint3 result(NiPoint3_ZERO);
-    if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
+    if (!pLoc || pLoc->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a second location, or near the package start: the point kept as the actor's package start
         // location.
         if (apActor)
@@ -4091,19 +4091,19 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
     } else {
         // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
         // function compiles to different code, 4 bytes longer.
-        switch (pLocation->GetLocType()) {
+        switch (pLoc->GetLocType()) {
         case PACK_LOC_IN_CELL: {
             // The location's object is the cell: the position of its first reference or, for an exterior cell
             // without one, the cell's world X and Y at height zero.
-            TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pLocation->GetLocCell());
+            TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pLoc->GetLocCell());
             if (pCell) {
-                TESObjectREFR* pFirstRef = pCell->GetFirstRefr();
-                if (pFirstRef) {
-                    result = pFirstRef->location;
+                TESObjectREFR* pref = pCell->GetFirstRefr();
+                if (pref) {
+                    result = pref->location;
                 } else if (!pCell->IsInterior()) {
                     // Q14: the cell is fetched from the location a second time; calling through pCell compiles
                     // to different code (one call less, 4 bytes shorter).
-                    static_cast<TESObjectCELL*>(pLocation->GetLocCell())->GetWorldXandY(result.x, result.y);
+                    static_cast<TESObjectCELL*>(pLoc->GetLocCell())->GetWorldXandY(result.x, result.y);
                     result.z = 0.0f;
                 }
             }
@@ -4111,8 +4111,8 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
         }
         case PACK_LOC_NEAR_REFERENCE:
             // The position of the location's reference.
-            if (pLocation->GetLocReference())
-                result = pLocation->GetLocReference()->location;
+            if (pLoc->GetLocReference())
+                result = pLoc->GetLocReference()->location;
             break;
         case PACK_LOC_NEAR_LINKED_REFERENCE:
             // The position of the actor's linked reference.
@@ -4503,11 +4503,11 @@ struct Pkg {
     int TESPackage_GetInitialTargetCount();
 };
 int Pkg::TESPackage_GetInitialTargetCount() {
-    Info* i = info;
-    if (!i) return 0;
-    if (i->PackageTarget_GetTargType() == 0 || i->PackageTarget_GetTargType() == 3 || i->PackageTarget_GetTargType() == 6) return 1;
-    int n = i->PackageTarget_GetTargValue();
-    if (n > 0) return n;
+    Info* ptarget = info;
+    if (!ptarget) return 0;
+    if (ptarget->PackageTarget_GetTargType() == 0 || ptarget->PackageTarget_GetTargType() == 3 || ptarget->PackageTarget_GetTargType() == 6) return 1;
+    int count = ptarget->PackageTarget_GetTargValue();
+    if (count > 0) return count;
     if (type == 0x1a) return 1;
     if (type == 2 || type == 3 || type == 0x18) return 0x7fffffff;
     return 0;
@@ -4821,8 +4821,8 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
     case 1:
         if (location)
         {
-            PackageProcedure* p = GetPackageSecondLocation();
-            if (p && (PackageLocation_GetLocType(p) == 6 || PackageLocation_GetLocReference(p) || PackageLocation_GetLocObject(p) || PackageLocation_GetLocObjectType(p)))
+            PackageProcedure* ploc = GetPackageSecondLocation();
+            if (ploc && (PackageLocation_GetLocType(ploc) == 6 || PackageLocation_GetLocReference(ploc) || PackageLocation_GetLocObject(ploc) || PackageLocation_GetLocObjectType(ploc)))
                 procedureType = 7;
             else
                 procedureType = 0x2B;
@@ -5255,18 +5255,18 @@ bool TESPackage::EvaluateEscortReference(TESObjectREFR* apRef, __int64 aiEnumDat
     if (!search)
         return false;
     TESBoundObject* object = search->pObject;
-    const bool checkFollowers = search->bCheckFollowers;
-    Actor* escorter = search->pEscorter;
+    const bool bSkipExistingFollowers = search->bCheckFollowers;
+    Actor* pRequester = search->pEscorter;
     if (object->IsBoundObject() && apRef->GetIsOfType(object) && !apRef->IsDeleted()) {
         Actor* actor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
         if (actor) {
-            if (actor == escorter || actor->IsDead(true))
+            if (actor == pRequester || actor->IsDead(true))
                 return false;
-            if (checkFollowers) {
-                TESPackage* package = actor->GetCurrentPackage();
-                if (package && package->PackData.cPackType == 1)
+            if (bSkipExistingFollowers) {
+                TESPackage* ppack = actor->GetCurrentPackage();
+                if (ppack && ppack->PackData.cPackType == 1)
                     return false;
-                if (escorter->HasFollower(actor))
+                if (pRequester->HasFollower(actor))
                     return false;
             }
         }
@@ -5298,24 +5298,24 @@ public:
 // Orders the packages by the start in their schedule; a package that starts at any time goes last.
 int ComparePackageSchedules(TESPackage* apPack1, TESPackage* apPack2)
 {
-    int result = 0;
+    int ires = 0;
     if (apPack1 && apPack2) {
         if ((apPack1->schedule.month == MONTH_NONE && apPack2->schedule.month == MONTH_NONE) || apPack1->schedule.month == apPack2->schedule.month) {
             if ((apPack1->schedule.date == 0 && apPack2->schedule.date == -1) || apPack1->schedule.date == apPack2->schedule.date) {
                 if ((apPack1->schedule.dayOfWeek == -1 && apPack2->schedule.dayOfWeek == -1) || apPack1->schedule.dayOfWeek == apPack2->schedule.dayOfWeek) {
                     if (!((apPack1->schedule.hour == -1 && apPack2->schedule.hour == -1) || apPack1->schedule.hour == apPack2->schedule.hour))
-                        result = (apPack1->schedule.hour != -1 && (apPack2->schedule.hour == -1 || apPack1->schedule.hour < apPack2->schedule.hour)) ? -1 : 1;
+                        ires = (apPack1->schedule.hour != -1 && (apPack2->schedule.hour == -1 || apPack1->schedule.hour < apPack2->schedule.hour)) ? -1 : 1;
                 } else {
-                    result = (apPack1->schedule.dayOfWeek != -1 && (apPack2->schedule.dayOfWeek == -1 || apPack1->schedule.dayOfWeek < apPack2->schedule.dayOfWeek)) ? -1 : 1;
+                    ires = (apPack1->schedule.dayOfWeek != -1 && (apPack2->schedule.dayOfWeek == -1 || apPack1->schedule.dayOfWeek < apPack2->schedule.dayOfWeek)) ? -1 : 1;
                 }
             } else {
-                result = (apPack1->schedule.date != -1 && (apPack2->schedule.date == -1 || apPack1->schedule.date < apPack2->schedule.date)) ? -1 : 1;
+                ires = (apPack1->schedule.date != -1 && (apPack2->schedule.date == -1 || apPack1->schedule.date < apPack2->schedule.date)) ? -1 : 1;
             }
         } else {
-            result = (apPack1->schedule.month != MONTH_NONE && (apPack2->schedule.month == MONTH_NONE || apPack1->schedule.month < apPack2->schedule.month)) ? -1 : 1;
+            ires = (apPack1->schedule.month != MONTH_NONE && (apPack2->schedule.month == MONTH_NONE || apPack1->schedule.month < apPack2->schedule.month)) ? -1 : 1;
         }
     }
-    return result;
+    return ires;
 }
 }   // namespace ns_TESPackage_ComparePackageSchedules
 
@@ -5471,10 +5471,10 @@ public:
 bool TESPackage::IsTargetAnActor(Actor* apActor)
 {
     bool result = false;
-    PackageTarget* target = pPackTarg;
-    if (!target)
+    PackageTarget* pTarget = pPackTarg;
+    if (!pTarget)
         return false;
-    switch (target->GetTargType()) {
+    switch (pTarget->GetTargType()) {
         case 3:
             if (apActor->GetLinkedRef(0)) {
                 TESObjectREFR* linked = apActor->GetLinkedRef(0);
@@ -5482,16 +5482,16 @@ bool TESPackage::IsTargetAnActor(Actor* apActor)
             }
             break;
         case 2:
-            target->GetTargObjectType();
+            pTarget->GetTargObjectType();
         case 6:
             result = true;
             break;
         case 1:
-            if (target->GetTargObject()->GetFormType() == 0x2d)
+            if (pTarget->GetTargObject()->GetFormType() == 0x2d)
                 result = true;
             break;
         case 0: {
-            NiPointer<TESObjectREFR> sptarg = GetRefFromHandle(target->GetTargReference());
+            NiPointer<TESObjectREFR> sptarg = GetRefFromHandle(pTarget->GetTargReference());
             TESObjectREFR* ref = sptarg.m_pObject;
             if (ref) {
                 if ((ref->GetFormType() == 0x41 ? ref : 0) != 0)
@@ -5584,55 +5584,55 @@ bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay)
         if (cDay < 0)
             cDay = DAY_SATURDAY;
     }
-    bool bResult = false;
+    bool abflag = false;
     switch (packSched.SchedData.cDayOfWeek) {
         case SCHED_SUNDAY:
             if (cDay == DAY_SUNDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_MONDAY:
             if (cDay == DAY_MONDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_TUESDAY:
             if (cDay == DAY_TUESDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_WEDNESDAY:
             if (cDay == DAY_WEDNESDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_THURSDAY:
             if (cDay == DAY_THURSDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_FRIDAY:
             if (cDay == DAY_FRIDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_SATURDAY:
             if (cDay == DAY_SATURDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_WEEKDAYS:
-            bResult = true;
+            abflag = true;
             if (cDay == DAY_SUNDAY || cDay == DAY_SATURDAY)
-                bResult = false;
+                abflag = false;
             break;
         case SCHED_WEEKENDS:
             if (cDay == DAY_SUNDAY || cDay == DAY_SATURDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_MWF:
             if (cDay == DAY_MONDAY || cDay == DAY_WEDNESDAY || cDay == DAY_FRIDAY)
-                bResult = true;
+                abflag = true;
             break;
         case SCHED_TT:
             if (cDay == DAY_TUESDAY || cDay == DAY_THURSDAY)
-                bResult = true;
+                abflag = true;
             break;
     }
-    return bResult;
+    return abflag;
 }
 }   // namespace ns_TESPackage_IsitDayofTheWeek
 
@@ -6078,7 +6078,7 @@ public:
 // src: PC_PDB_2019 0x14071dfa0
 void TESPackage::InitializeChosenPackage(Actor* apActor)
 {
-    TESPackage* pCurrent;
+    TESPackage* pcurrentPack;
     NiPointer<TESObjectREFR> spref;
     TESObjectREFR* ref;
     Actor* pLeader;
@@ -6086,9 +6086,9 @@ void TESPackage::InitializeChosenPackage(Actor* apActor)
     if (ePROCEDURE_TYPE == (uint32_t)-1)
         CalculateProcedureType(apActor->GetLinkedRef(0));
     if (apActor) {
-        pCurrent = apActor->GetCurrentPackage();
-        if (pCurrent && pCurrent != this) {
-            if (pCurrent->PackData.cPackType == 1) {
+        pcurrentPack = apActor->GetCurrentPackage();
+        if (pcurrentPack && pcurrentPack != this) {
+            if (pcurrentPack->PackData.cPackType == 1) {
                 spref = GetRefFromHandle(apActor->pCurrentProcess->GetTarget());
                 ref = spref.m_pObject;
                 if (ref) {
@@ -6100,7 +6100,7 @@ void TESPackage::InitializeChosenPackage(Actor* apActor)
                     ref->DecRefHandle();
                 }
             }
-            apActor->pCurrentProcess->ChangePackage(apActor, pCurrent);
+            apActor->pCurrentProcess->ChangePackage(apActor, pcurrentPack);
             apActor->pCurrentProcess->SetPackageDoneOnce(false);
         }
     }
@@ -6710,9 +6710,9 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
         } else if (spref.m_pObject->pObjectReference->IsHeadingMarker() || spref.m_pObject->pObjectReference == pXMarker) {
             iRadius = 20;
         } else {
-            TESPackage* pPackage = pActor->pExtraList->GetPackageExtra();
-            if (PackData.cPackType == 0x1c && pPackage && pPackage->pPackTarg)
-                iRadius = pPackage->pPackTarg->GetTargValue();
+            TESPackage* pedipack = pActor->pExtraList->GetPackageExtra();
+            if (PackData.cPackType == 0x1c && pedipack && pedipack->pPackTarg)
+                iRadius = pedipack->pPackTarg->GetTargValue();
             else if (pPackTarg && ePROCEDURE_TYPE != 0x18)
                 iRadius = pPackTarg->GetTargValue();
             if (!iRadius) {
@@ -6721,9 +6721,9 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
                     iRadius = (int)spref.m_pObject->TESObjectREFR_GetModelBoundSize();
                     const int type = spref.m_pObject->pObjectReference->cFormType;
                     if (type != 0x1b && type != 0x1f && type != 0x24 && type != 0x25) {
-                        float fReach = pActor->GetReach();
-                        iRadius += (int)fReach;
-                        float fHeight = pActor->GetEyeLevel() + pActor->location.z - fReach;
+                        float freach = pActor->GetReach();
+                        iRadius += (int)freach;
+                        float fHeight = pActor->GetEyeLevel() + pActor->location.z - freach;
                         if (fHeight > spref.m_pObject->location.z) {
                             fHeight -= spref.m_pObject->location.z;
                             if (!(fHeight >= apMobileObject->GetBoundMax().z * 0.5f))

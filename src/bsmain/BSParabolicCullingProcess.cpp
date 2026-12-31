@@ -303,12 +303,12 @@ void Context::BSParabolicCullingProcess_Process(Worker* current,Handler* handler
  if(current && handler) {
   worker=current;
   NiCullingProcess_SetFrustum(&current->view);
-  void* previous=0;
+  void* pkSaveVisibleSet=0;
   count=0;
-  if(replacement) { previous=temporary; temporary=replacement; }
+  if(replacement) { pkSaveVisibleSet=temporary; temporary=replacement; }
   if(!temporary && hook)hook->Apply(current);
   handler->NiAVObject_Cull(this);
-  if(replacement)temporary=previous;
+  if(replacement)temporary=pkSaveVisibleSet;
  }
 }
 

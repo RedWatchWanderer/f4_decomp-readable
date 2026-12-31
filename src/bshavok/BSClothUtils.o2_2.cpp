@@ -33,13 +33,13 @@ template<> template<>
 unsigned int BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Add<NiPoint3>(NiPoint3 aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    const unsigned int index = AddUninitialized(allocator, capacity, sizeof(NiPoint3A));
-    if (index != ~0u)
+    const unsigned int iindex = AddUninitialized(allocator, capacity, sizeof(NiPoint3A));
+    if (iindex != ~0u)
     {
         NiPoint3 point(aP0);
-        new (static_cast<NiPoint3A*>(data) + index) NiPoint3A(point);
+        new (static_cast<NiPoint3A*>(data) + iindex) NiPoint3A(point);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3
 

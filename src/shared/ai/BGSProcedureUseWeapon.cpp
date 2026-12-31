@@ -199,11 +199,11 @@ extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* self, void* arg);
 extern "C" void BGSProcedureUseWeapon_Process(void* self, void* arg)
 {
     void* vtable = *reinterpret_cast<void**>(arg);
-    void* obj = *reinterpret_cast<void**>(vtable);
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300) == nullptr) {
+    void* ractor = *reinterpret_cast<void**>(vtable);
+    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ractor) + 0x300) == nullptr) {
         return;
     }
-    int result = Actor_GetProcessLevel(obj);
+    int result = Actor_GetProcessLevel(ractor);
     if (result < 0) {
         return;
     }
@@ -855,25 +855,25 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
     if (!rActor.pCurrentProcess)
         return;
 
-    BGSProcedureUseWeaponExecState& rExecState = static_cast<BGSProcedureUseWeaponExecState&>(arContext.rExecState);
-    if (!rExecState.QInitialized())
+    BGSProcedureUseWeaponExecState& rexecState = static_cast<BGSProcedureUseWeaponExecState&>(arContext.rExecState);
+    if (!rexecState.QInitialized())
         InitExecState(arContext);
-    if (rExecState.QInitialized())
+    if (rexecState.QInitialized())
     {
         arContext.SetNodeFailed();
         return;
     }
 
-    if (rExecState.pLocation && !rExecState.pLocation->IsInSameSpaceAs(&rActor))
+    if (rexecState.pLocation && !rexecState.pLocation->IsInSameSpaceAs(&rActor))
     {
-        if (!rExecState.pTravelExecState)
+        if (!rexecState.pTravelExecState)
         {
-            rExecState.pTravelExecState =
+            rexecState.pTravelExecState =
                 static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(BGSTypedItem_TypeName_BGSProcedureTravelExecState));
-            rExecState.pTravelExecState->Init(rExecState.pLocation);
+            rexecState.pTravelExecState->Init(rexecState.pLocation);
         }
-        if (rExecState.pTravelExecState)
-            rExecState.pTravelExecState->Process(arContext, false);
+        if (rexecState.pTravelExecState)
+            rexecState.pTravelExecState->Process(arContext, false);
     }
 }
 }   // namespace ns_BGSProcedureUseWeapon_ProcessLow

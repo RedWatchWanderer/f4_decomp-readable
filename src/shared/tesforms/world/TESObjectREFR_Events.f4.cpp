@@ -165,17 +165,17 @@ bool REFREventCallbacks::IEventCallback::LoadAndCreate(const BSStorage& akStorag
 {
     arpNewCallback = 0;
     BSFixedString stype;
-    bool success = akStorage.ReadString(stype, false) == BSStorageDefs::kSuccess;
-    if (success) {
-        IEventCallbackFactory* factory = IEventCallbackFactory::GetFactory(stype.QString());
-        success = factory != 0;
-        if (success) {
-            factory->Create(arpNewCallback);
+    bool bretVal = akStorage.ReadString(stype, false) == BSStorageDefs::kSuccess;
+    if (bretVal) {
+        IEventCallbackFactory* pfactory = IEventCallbackFactory::GetFactory(stype.QString());
+        bretVal = pfactory != 0;
+        if (bretVal) {
+            pfactory->Create(arpNewCallback);
             if (arpNewCallback.pPtr)
-                success = arpNewCallback.pPtr->Load(akStorage);
+                bretVal = arpNewCallback.pPtr->Load(akStorage);
         }
     }
-    return success && arpNewCallback.pPtr;
+    return bretVal && arpNewCallback.pPtr;
 }
 }   // namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate
 

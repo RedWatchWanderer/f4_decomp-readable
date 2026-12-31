@@ -128,7 +128,7 @@ public:
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) {
-	IMovementMotionDrivenControl* control = pRegisterInterface ? pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString) : 0;
+	IMovementMotionDrivenControl* pmotionControl = pRegisterInterface ? pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString) : 0;
 	if (State.state == 1) {
 		NiPointer<TESObjectREFR> sprefr;
 		BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefr, sprefr);
@@ -140,8 +140,8 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 		if (refr) {
 			ReferenceGuard reference = { *refr };
 			if (!AnimationSystemUtils::IsActiveGraphInTransition(*refr)) {
-				if (control) {
-					control->SetDriven(true);
+				if (pmotionControl) {
+					pmotionControl->SetDriven(true);
 					State.state = 2;
 				} else {
 					State.state = 0;
@@ -151,7 +151,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 	}
 	driver->WriteOutput(arUpdateData.rOutputDataSoFar);
 	arUpdateData.rOutputDataSoFar.speed = driver->GetCurrentSpeed();
-	if (!control || !control->IsControlled())
+	if (!pmotionControl || !pmotionControl->IsControlled())
 		driver->ApplyTranslation(arUpdateData.rOutputDataSoFar.translation);
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta

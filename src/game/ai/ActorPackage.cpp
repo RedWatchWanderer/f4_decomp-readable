@@ -430,11 +430,11 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     PackageLock.Lock();
 
     if ((ucActorPackageFlags & 1) != 0) {
-        uint32_t changedId = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame, (uint32_t)pPackage);
-        TESForm* form = (TESForm*)TESForm_GetFormByNumericID(changedId);
-        if (form != nullptr && form->cFormType == 0x52) {
-            pPackage = (TESPackage*)form;
-            _InterlockedIncrement(&form->uiRefCount);
+        uint32_t ipackageID = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame, (uint32_t)pPackage);
+        TESForm* pform = (TESForm*)TESForm_GetFormByNumericID(ipackageID);
+        if (pform != nullptr && pform->cFormType == 0x52) {
+            pPackage = (TESPackage*)pform;
+            _InterlockedIncrement(&pform->uiRefCount);
         } else {
             pPackage = nullptr;
         }
@@ -449,9 +449,9 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (package != nullptr) {
         if (package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
             TESPackage_CalculateProcedureType(package, nullptr);
-        int procedureCount = Procedure_GetProcedureCount(pPackage->ePROCEDURE_TYPE);
-        if (iCurrentProcedureIndex >= procedureCount)
-            iCurrentProcedureIndex = procedureCount - 1;
+        int irange = Procedure_GetProcedureCount(pPackage->ePROCEDURE_TYPE);
+        if (iCurrentProcedureIndex >= irange)
+            iCurrentProcedureIndex = irange - 1;
     }
 
     if (pData != nullptr) {

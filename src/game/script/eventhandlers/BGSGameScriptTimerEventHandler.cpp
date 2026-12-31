@@ -6393,9 +6393,9 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -7979,10 +7979,10 @@ bool BSTBinaryHeap_PushImpl_BSTSmartPointer(TimerHeap* this_, const ScriptTimerR
                 _InterlockedIncrement(reinterpret_cast<long*>(arElement->pPtr));
         }
     }
-    bool ok = (index != 0xFFFFFFFFu);
-    if (ok)
+    bool bresult = (index != 0xFFFFFFFFu);
+    if (bresult)
         BSTBinaryHeap_MoveUp_BSTSmartPointer(this_, index);
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBinaryHeap_PushImpl_BSTSmartPointer
 

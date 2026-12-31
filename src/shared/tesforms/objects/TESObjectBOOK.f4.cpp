@@ -42,11 +42,11 @@ bool TESFile_GetChunkDataStructStream_OBJ_BOOK(SaveSource* a_source, void* a_tar
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         OBJ_BOOK_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x140337b40  shared/formcomponents/TESForm.h:231

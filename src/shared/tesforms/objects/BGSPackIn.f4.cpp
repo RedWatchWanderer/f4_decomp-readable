@@ -202,9 +202,9 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
         case 0x4c4d424f:
         case 0x544c424f:
         case 0x4554424f: {
-            void* result = object->Slot68();
-            if (result != 0) {
-                BGSMod_Template_Items_Load(result, file);
+            void* ptemplate = object->Slot68();
+            if (ptemplate != 0) {
+                BGSMod_Template_Items_Load(ptemplate, file);
             }
             break;
         }

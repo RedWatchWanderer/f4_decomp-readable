@@ -668,7 +668,7 @@ private:
 // src: PC_PDB_2019 0x1410a3c20
 bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttacker) const
 {
-    bool detected = false;
+    bool bresult = false;
     NiPoint3 targetLocation = NiPoint3::ZERO;
     const CombatState& state = *controller->state;
     if (state.GetTargetLastSuspectedLocation(targetLocation)) {
@@ -686,12 +686,12 @@ bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttack
             if (BSTSingletonSDMBase_pinstanceS_CombatPositionMap->GetReservedPosition(&arAttacker, destination, CombatPositionMap::kDestination)) {
                 const NiPoint3 offset = destination - targetLocation;
                 if (offset.Dot(offset) < distances.radiusSquared) {
-                    detected = true;
+                    bresult = true;
                 }
             }
         }
     }
-    return detected;
+    return bresult;
 }
 }   // namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

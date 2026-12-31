@@ -263,9 +263,9 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
     LoadedBounds.m_max = maxExtent;
     LoadedBounds.m_min = minExtent;
 
-    bhkWorld* cellWorld = arCell.GetHavokWorld();
+    bhkWorld* pbhkWorld = arCell.GetHavokWorld();
     if (!pWorld)
-        pWorld = cellWorld ? cellWorld->world : 0;
+        pWorld = pbhkWorld ? pbhkWorld->world : 0;
 
     if (pWorld) {
         WorldLock lock(pWorld->pOwner);
@@ -315,7 +315,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
                 break;
             }
 
-            hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
+            hknpPhysicsSystemData* psystemData = new hknpPhysicsSystemData();
 
             hkVector4f halfExtents;
             halfExtents.setSub(wallMax, wallMin);
@@ -327,26 +327,26 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
             hknpScaledConvexShape* shape =
                 new hknpScaledConvexShape(spUnitBoxShapeS, halfExtents, hknpShape::SCALE_SURFACE);
 
-            hknpBodyCinfo& bodyCinfo = data->m_bodyCinfos.expandOne();
-            bodyCinfo.m_qualityId = hknpBodyQualityId(0);
-            bodyCinfo.m_collisionFilterInfo = 0;
-            bodyCinfo.m_shape = shape;
-            bodyCinfo.m_position = center;
-            bodyCinfo.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
-            bodyCinfo.m_motionId = hknpMotionId::invalid();
-            bodyCinfo.m_materialId = hknpMaterialId(data->m_materials.getSize());
+            hknpBodyCinfo& bodyCInfo = psystemData->m_bodyCinfos.expandOne();
+            bodyCInfo.m_qualityId = hknpBodyQualityId(0);
+            bodyCInfo.m_collisionFilterInfo = 0;
+            bodyCInfo.m_shape = shape;
+            bodyCInfo.m_position = center;
+            bodyCInfo.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
+            bodyCInfo.m_motionId = hknpMotionId::invalid();
+            bodyCInfo.m_materialId = hknpMaterialId(psystemData->m_materials.getSize());
 
-            hknpMaterial& material = data->m_materials.expandOne();
+            hknpMaterial& material = psystemData->m_materials.expandOne();
             material.m_triggerType = 1;
             material.synchronizeFlags();
 
-            data->m_referencedObjects.pushBack(shape);
+            psystemData->m_referencedObjects.pushBack(shape);
             shape->removeReference();
 
-            bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
-            data->removeReference();
+            bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*psystemData);
+            psystemData->removeReference();
 
-            bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(0, *system);
+            bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(0, *psystem);
             if (arCell.GetHavokWorld())
                 collisionObject->vtable->SetWorld(collisionObject, arCell.GetHavokWorld());
             LoadedAreaBound_pBoundCollisionsAS[i] = collisionObject;
@@ -477,9 +477,9 @@ bool LoadedAreaBound::WarpPhysicsBody(
   bool warped = false;
   const hknpBody &body = arWorld.getBody(aBodyId);
   if ((body.m_collisionFilterInfo & 0x7f) == 30) {
-    TESObjectREFR *ref = TESHavokUtilities::FindBodyIdRef(arWorld, aBodyId);
-    if (ref) {
-      Actor *actor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+    TESObjectREFR *pref = TESHavokUtilities::FindBodyIdRef(arWorld, aBodyId);
+    if (pref) {
+      Actor *actor = pref->cFormType == 65 ? static_cast<Actor *>(pref) : 0;
       if (actor && (!actor->pParentCell || !actor->pParentCell->TestFlag(13))) {
         hkAabb bodyAabb;
         arWorld.getBodyAabb(aBodyId, bodyAabb);
@@ -740,11 +740,11 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
     // This local transform is the only source of the original position.
     const NiPoint3* __restrict origin = &nitransf.m_Translate;
     NiPoint3 warpLoc;
-    bhkNPCollisionObject* collision = bhkNPCollisionObject::Getbhk(body);
+    bhkNPCollisionObject* pcol = bhkNPCollisionObject::Getbhk(body);
     const __m128 mask = _mm_load_ss(&xmm_7fffffff7fffffff7fffffff7fffffff);
     bool handled = false;
 
-    if (collision && (collision->IsBodyConstrained() || collision->IsCompoundBody())) {
+    if (pcol && (pcol->IsBodyConstrained() || pcol->IsCompoundBody())) {
         hkLocalArray<hknpBodyId> constrainedBodyIdA(50);
         bhkUtilFunctions::GatherAttachedAndConstrainedSystemBodies(*pWorld, arBodyId, constrainedBodyIdA);
         if (constrainedBodyIdA.getSize()) {
@@ -981,8 +981,8 @@ class LoadedAreaBound : public NiRefObject {
 
 // src: PC_PDB_2019 0x140638cf0
 bool LoadedAreaBound::GetBoundFromCell(TESObjectCELL *apCell, GridCellArray *apCellGrid, hkAabb &arBound) {
-    bhkWorld *world = apCell->GetbhkWorld();
-    pWorld = world ? world->spWorldNP : 0;
+    bhkWorld *pbhkWorld = apCell->GetbhkWorld();
+    pWorld = pbhkWorld ? pbhkWorld->spWorldNP : 0;
     if (pWorld) {
         hkAabb worldAabb;
         worldAabb.setEmpty();

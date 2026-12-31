@@ -1737,14 +1737,14 @@ BSContainer::ForEachResult lambda_f660576b5ebea5e87e1331fefea895a5::operator()(c
 {
     if (arItem.pObject->cFormType == FORM_TYPE_ARMO)
     {
-        const unsigned int uiStackID = arItem.GetEquippedStackID();
+        const unsigned int equipStackID = arItem.GetEquippedStackID();
         const TESObjectARMO* pArmor = static_cast<const TESObjectARMO*>(arItem.pObject);
-        const unsigned int uiMatches = PipboyInventoryUtils::GetNumSlotMatches(pArmor);
-        for (unsigned int uiSlot = 0; uiMatches && uiSlot < 9; ++uiSlot)
+        const unsigned int numSlotsMatched = PipboyInventoryUtils::GetNumSlotMatches(pArmor);
+        for (unsigned int slotIdx = 0; numSlotsMatched && slotIdx < 9; ++slotIdx)
         {
-            if (PipboyInventoryUtils::MatchesSlot(static_cast<const TESObjectARMO*>(arItem.pObject), uiSlot))
-                PipboyInventoryUtils::FillResistTypeInfo(arItem, arItem.GetStackAt(uiStackID), pSlotResists[uiSlot],
-                    1.0f / uiMatches);
+            if (PipboyInventoryUtils::MatchesSlot(static_cast<const TESObjectARMO*>(arItem.pObject), slotIdx))
+                PipboyInventoryUtils::FillResistTypeInfo(arItem, arItem.GetStackAt(equipStackID), pSlotResists[slotIdx],
+                    1.0f / numSlotsMatched);
         }
     }
     return BSContainer::Continue;
@@ -1765,9 +1765,9 @@ void PipboyInventoryUtils_FillDamageTypeInfo(void* h, void* y, void* arr);
 int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
 {
     Handle* hb = (Handle*)arItem;
-    int x = BGSInventoryItem_GetEquippedStackID(arItem);
-    void* y = BGSInventoryItem_GetStackAt(arItem, x);
-    int r = PipboyInventoryData_GetItemIconID(hb->entry, y);
+    int uiStackID = BGSInventoryItem_GetEquippedStackID(arItem);
+    void* pstack = BGSInventoryItem_GetStackAt(arItem, uiStackID);
+    int r = PipboyInventoryData_GetItemIconID(hb->entry, pstack);
     __annotation(L"");
     unsigned char kind = ((const unsigned char*)hb->entry)[0x1a];
     unsigned char isPlus = (kind == 0x2b);
@@ -1775,7 +1775,7 @@ int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
     unsigned int rangeVal = (unsigned int)(r - 0x1e);
     if (rangeVal > 0xa && *pIsPlus)
     {
-        PipboyInventoryUtils_FillDamageTypeInfo(arItem, y, *a);
+        PipboyInventoryUtils_FillDamageTypeInfo(arItem, pstack, *a);
     }
     return BSContainer::Continue;
 }
@@ -2474,13 +2474,13 @@ int PipboyPlayerInfoData_lambda_bb1b755a_operator_call(void* target, Item* item)
 
 // Walks one list and stops at the first matching item the target rejects.
 void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int aeType, Query* arFunc) {
-    for (Item* item : owner->lists[aeType]) {
-        if (item) {
+    for (Item* pform : owner->lists[aeType]) {
+        if (pform) {
             int kind = *arFunc->wanted;
-            if (kind == 10 || item->kind == kind) {
-                bool disabled = ((item->flags >> 1) & 1) != 0;
+            if (kind == 10 || pform->kind == kind) {
+                bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (PipboyPlayerInfoData_lambda_bb1b755a_operator_call(arFunc->target, item) == 0)
+                    if (PipboyPlayerInfoData_lambda_bb1b755a_operator_call(arFunc->target, pform) == 0)
                         break;
                 }
             }

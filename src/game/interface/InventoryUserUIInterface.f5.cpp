@@ -564,9 +564,9 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 delta=otherForm ? range-CombatFormulas_GetWeaponDisplayRange(BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance)) : 0;
                 Number(entryVal,range);
                 IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardRangeKeySC,&entryVal,delta,notCompared,notCompared);
-                float accuracy=CombatFormulas_GetWeaponDisplayAccuracy(&weapInstance,0);
-                delta=otherForm ? accuracy-CombatFormulas_GetWeaponDisplayAccuracy(BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance),0) : 0;
-                Number(entryVal,accuracy);
+                float itemAcc=CombatFormulas_GetWeaponDisplayAccuracy(&weapInstance,0);
+                delta=otherForm ? itemAcc-CombatFormulas_GetWeaponDisplayAccuracy(BSTCachedCalculation_lambda_6e506556_operator_call(&compareWeapInstance),0) : 0;
+                Number(entryVal,itemAcc);
                 IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardAccuracyKeySC,&entryVal,delta,notCompared,notCompared);
             }
             {

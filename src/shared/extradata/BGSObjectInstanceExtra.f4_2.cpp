@@ -516,9 +516,9 @@ public:
 // src: PC_PDB_2019 0x14003ce90
 bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& arActor, const ActorValueInfo& arActorValue, uint32_t& arModsRemaining, BSScrapArray<const BGSMod::Attachment::Mod*>* apModsRemoved)
 {
-    BGSBodyPartData* bodyPartData = arActor.GetBodyPartData();
-    if (bodyPartData) {
-        BGSBodyPart* pbodyPart = bodyPartData->GetBodyPart(&arActorValue);
+    BGSBodyPartData* pbodyPartData = arActor.GetBodyPartData();
+    if (pbodyPartData) {
+        BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(&arActorValue);
         if (pbodyPart) {
             arModsRemaining = 0xFFFFFFFF;
             ModArray modsToRemoveA(32);
@@ -876,15 +876,15 @@ inline BGSKeyword* AsKeyword(TESForm* form) {
 bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const ActorValueInfo& arActorValue, float aOriginalCondition, float aNewCondition) {
     bool changed = false;
     const BGSKeyword* exclusionKeyword = AsKeyword(ActorPreventSubsegmentDamage_DO_pForm);
-    const BGSKeyword* inclusionKeyword = AsKeyword(ActorAllowSubsegmentDamage_DO_pForm);
-    if (actor.keywords.HasKeyword(inclusionKeyword) ||
+    const BGSKeyword* pallowSubsegmentDamage = AsKeyword(ActorAllowSubsegmentDamage_DO_pForm);
+    if (actor.keywords.HasKeyword(pallowSubsegmentDamage) ||
         (!actor.ExcludesLimbDamage() && !actor.keywords.HasKeyword(exclusionKeyword))) {
         NiAVObject* const model = actor.Get3D(false);
         if (model) {
             BSScrapArray<LimbSubsegmentDamage> modData;
-            BGSBodyPartData* bodyParts = actor.GetBodyPartData();
-            if (bodyParts) {
-                BGSBodyPart* part = bodyParts->GetBodyPart(&arActorValue);
+            BGSBodyPartData* pbodyPartData = actor.GetBodyPartData();
+            if (pbodyPartData) {
+                BGSBodyPart* part = pbodyPartData->GetBodyPart(&arActorValue);
                 if (part) {
                     DoUpdate_BSScrapArray(modData, *model, *part, aNewCondition);
                     if (aOriginalCondition > aNewCondition) {

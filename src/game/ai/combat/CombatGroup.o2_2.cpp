@@ -43,17 +43,17 @@ struct Ctx {
 };
 
 int lambda(Ctx* ctx, const Actor* arMember) {
-    float scale = arMember->HasLookAtTarget() ? fCombatClusterHeadingLookAtTargetWeight_uValue_str : real_3f800000;
+    float fweight = arMember->HasLookAtTarget() ? fCombatClusterHeadingLookAtTargetWeight_uValue_str : real_3f800000;
     float heading = arMember->GetAimHeading();
     NiPoint3& hp = CombatUtilities::CalculateHeadingVector(heading, *ctx->m_hevec);
     NiPoint3 scaled;
-    scaled.x = scale * hp.x;
-    scaled.y = scale * hp.y;
-    scaled.z = scale * hp.z;
+    scaled.x = fweight * hp.x;
+    scaled.y = fweight * hp.y;
+    scaled.z = fweight * hp.z;
     NiPoint3* acc = ctx->m_accum;
     acc->x += scaled.x; acc->y += scaled.y; acc->z += scaled.z;
     __m128 aimv = _mm_load_ps((const float*)&arMember->m_aimPoint);
     ((BSTArray<NiPoint3, BSScrapArrayAllocator>*)ctx->m_arr)->Add(*(NiPoint3A*)&aimv);
-    *ctx->m_floatOut += scale;
+    *ctx->m_floatOut += fweight;
     return BSContainer::Continue;
 }

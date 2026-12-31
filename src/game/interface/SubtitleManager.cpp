@@ -441,14 +441,14 @@ unsigned int ArrayPartitionRecursive_SubtitleInfo(SortedRange* range, void* item
 void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_SubtitleInfo(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_SubtitleInfo(range, items, low, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_SubtitleInfo(range, items, low, high);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_SubtitleInfo(range, items, low, pivotPosition - 1);
         }
-        if (split >= range->count - 1) {
+        if (pivotPosition >= range->count - 1) {
             break;
         }
-        low = split + 1;
+        low = pivotPosition + 1;
     }
 }
 
@@ -798,8 +798,8 @@ static inline bool Equal(Optional* self, const HUDSubtitleDisplayData* other)
 
 bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const HUDSubtitleDisplayData* arValue)
 {
-    bool changed = !Equal(self, arValue);
-    if (changed) {
+    bool bisDifferent = !Equal(self, arValue);
+    if (bisDifferent) {
         if (self->hasValue) {
             BSFixedStringCS_operator_assign(&self->first, &arValue->first);
             BSFixedStringCS_operator_assign(&self->second, &arValue->second);
@@ -809,7 +809,7 @@ bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, cons
             self->hasValue = true;
         }
     }
-    return changed;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent
 

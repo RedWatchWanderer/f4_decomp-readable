@@ -154,14 +154,14 @@ void ModFuncLookAtRefr::Execute(StateOutput &arOutput, Data &arInput) {
   }
   arOutput.Rotation.FromEulerAnglesZXY(MovementUtils::ComputeHeadingFromVector(targetDir),
                                        -MovementUtils::ComputePitchFromVector(targetDir), 0.0f);
-  float fov = atanf(extent * 0.5f / distance) * RAD_TO_DEG_VATSCameraStates * 2.0f;
+  float ffov = atanf(extent * 0.5f / distance) * RAD_TO_DEG_VATSCameraStates * 2.0f;
   const float aspect = float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight);
-  fov *= aspect > 1.0f ? aspect : 1.0f;
-  if (fov > fDefaultFOV_uValue_str)
-    fov = fDefaultFOV_uValue_str;
-  else if (fov < fVATSTargetSelectMinFOVDegrees_uValue_str)
-    fov = fVATSTargetSelectMinFOVDegrees_uValue_str;
-  arOutput.fFOV = fov;
+  ffov *= aspect > 1.0f ? aspect : 1.0f;
+  if (ffov > fDefaultFOV_uValue_str)
+    ffov = fDefaultFOV_uValue_str;
+  else if (ffov < fVATSTargetSelectMinFOVDegrees_uValue_str)
+    ffov = fVATSTargetSelectMinFOVDegrees_uValue_str;
+  arOutput.fFOV = ffov;
   if (Actor_IsOnMovingObject(pPlayer_2, false)) {
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(arOutput.Translation);
     NiPoint3 &position = arOutput.Translation;

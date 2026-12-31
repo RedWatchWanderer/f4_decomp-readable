@@ -714,8 +714,8 @@ private:
 void FurnitureCameraState::SetFurniture(const TESObjectREFR* apFurniture)
 {
     if (apFurniture && apFurniture->IsFurniture()) {
-        const TESFurniture* workbench = reinterpret_cast<const TESFurniture*>(apFurniture->data.pObjectReference);
-        if (workbench && workbench->IsWorkbench(apFurniture)) {
+        const TESFurniture* pfurniture = reinterpret_cast<const TESFurniture*>(apFurniture->data.pObjectReference);
+        if (pfurniture && pfurniture->IsWorkbench(apFurniture)) {
             fZoom = fWorkbenchCameraZoom_G.uValue.f;
             fPitch = fWorkbenchCameraPitch_G.uValue.f;
             fYaw = fWorkbenchCameraYaw_G.uValue.f;

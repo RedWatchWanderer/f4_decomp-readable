@@ -370,12 +370,12 @@ public:
 
 bool CombatController::CombatMagicCasterReanimate_IsTargetValid(void* apMagicItem, Actor* apTarget)
 {
-	bool result = false;
+	bool bresult = false;
 	if (apTarget && (apTarget->stateFlags & 0x1E0000) == 0x40000 && !apTarget->IsDisabled() && !apTarget->IsDeleted()) {
 		if (CombatMagicCaster_CheckTargetValid_Actor(apTarget, apMagicItem))
-			result = true;
+			bresult = true;
 	}
-	return result;
+	return bresult;
 }
 }   // namespace ns_CombatMagicCasterReanimate_IsTargetValid
 
@@ -632,7 +632,7 @@ public:
 bool CombatMagicCasterScript::CheckShouldEquip(
     const CombatController *apCombatController,
     const CombatInventoryItemMagic *apMagicItem) throw() {
-  bool result = false;
+  bool bresult = false;
   if (!apCombatController->IsFleeing() &&
       apCombatController->pBlackboard->GetValue(MagicScriptRestrictionTimerKey).IsExpired()) {
     ActorSource target = apMagicItem->GetMagicItem()->GetDelivery() == 0
@@ -642,9 +642,9 @@ bool CombatMagicCasterScript::CheckShouldEquip(
     if (CheckCost(apCombatController, apMagicItem) &&
         !CheckAlreadyCast(sptarget.actor, apMagicItem->GetMagicItem()) &&
         CheckTargetValid(apCombatController, sptarget.actor, apMagicItem))
-      result = true;
+      bresult = true;
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_CombatMagicCasterScript_CheckShouldEquip
 
@@ -966,28 +966,28 @@ extern "C" float real_3e4ccccd;
 
 float GetEffectScoreDamageStaminaMagicka(CombatMagicItemData* apMagicItem, void* apEffect, CombatMagicEffectData* apEffectData)
 {
-    float value = GetEffectScoreStandard(apMagicItem, apEffect, apEffectData);
-    if (value > 0.0f)
+    float fscore = GetEffectScoreStandard(apMagicItem, apEffect, apEffectData);
+    if (fscore > 0.0f)
     {
         uint32_t id = apEffectData->id;
-        void* form = id ? TESForm_GetFormByNumericID(id) : 0;
+        void* pinfo = id ? TESForm_GetFormByNumericID(id) : 0;
 
         Target_141059e00* target = apMagicItem->spTarget;
         if (target)
         {
-            if (!form || Actor_GetActorValuePercentage(target, form) > real_3e4ccccd)
+            if (!pinfo || Actor_GetActorValuePercentage(target, pinfo) > real_3e4ccccd)
             {
                 if (BSTSingletonImplicit_ActorValue_QInstance()->unk08->id != apEffectData->id &&
                     BSTSingletonImplicit_ActorValue_QInstance()->unk240->id != apEffectData->id)
-                    return value;
+                    return fscore;
 
                 if (CombatUtilities_IsActorUsingMelee(apMagicItem->spTarget))
-                    return value;
+                    return fscore;
             }
         }
         return 0.0f;
     }
-    return value;
+    return fscore;
 }
 }   // namespace ns_GetEffectScoreDamageStaminaMagicka
 
@@ -1149,14 +1149,14 @@ bool Query_141059fb0::CheckForHostileCasterFunctor_operator_call(Source_141059fb
         uint32_t type = apMagicCaster->type;
         if (type - 3 <= 1 || (allowType2 && type == 2))
         {
-            MagicItem* target = apMagicCaster->target;
-            if (target && target->iHostileCount > 0 && target->GetDelivery() == 2)
+            MagicItem* pmagic = apMagicCaster->target;
+            if (pmagic && pmagic->iHostileCount > 0 && pmagic->GetDelivery() == 2)
             {
-                Inner_141059fb0* inner = MagicItem_GetAVEffect(target);
-                if (inner && inner->data)
+                Inner_141059fb0* peffect = MagicItem_GetAVEffect(pmagic);
+                if (peffect && peffect->data)
                 {
-                    float value = CombatUtilities_GetProjectileMaximumRange(inner->data, 0.0f);
-                    if (value * value > threshold)
+                    float fmaxRange = CombatUtilities_GetProjectileMaximumRange(peffect->data, 0.0f);
+                    if (fmaxRange * fmaxRange > threshold)
                         found = true;
                 }
             }
@@ -3064,7 +3064,7 @@ float CombatUtilities_GetProjectileMaximumRange(void*, float);
 void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
 {
     unsigned char cur;
-    int cur2;
+    int i;
     Object2* cur3;
     void* value9;
     void* value8;
@@ -3073,7 +3073,7 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
     Object6* result2;
     float result3;
     cur = 1;
-    cur2 = 0;
+    i = 0;
     cur3 = (Object2*)&m3c8;
     do
     {
@@ -3114,9 +3114,9 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
         }
         L_99: ;
         cur = (visitor->bHostileCaster == 0);
-        cur2 = cur2 + 1;
+        i = i + 1;
         cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
-    } while (((unsigned int)(cur2)) < 4);
+    } while (((unsigned int)(i)) < 4);
 }
 }   // namespace ns_Actor_ForEachMagicCaster_CheckForHostileCasterFunctor
 
@@ -3175,9 +3175,9 @@ void BSTScatterTableBase_KillTable_CombatMagicEffectData(PoolOwner* owner, void 
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;

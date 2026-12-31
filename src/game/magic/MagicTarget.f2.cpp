@@ -131,8 +131,8 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
   Actor *actor = MagicTargetIsActor() ? static_cast<Actor *>(this) : 0;
   if (!actor)
     return false;
-  EffectItem *effect = apSpell->GetUsageMonitorEffect();
-  if (effect) {
+  EffectItem *pusageMonitor = apSpell->GetUsageMonitorEffect();
+  if (pusageMonitor) {
     float magnitude = GetUsageMonitorEffectMagnitude(apSpell);
     if (magnitude <= fAddictionUsageMonitorThreshold_uValue_str)
       return false;
@@ -141,17 +141,17 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
   BGSObjectInstance spellInstance(apSpell, 0);
   BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAddictionChance, actor,
                                   &spellInstance, &faddictionChance);
-  int roll = BSRandom::UnsignedInt(~0u) % 100;
-  if (faddictionChance * 100.0f <= roll) {
+  int idieRoll = BSRandom::UnsignedInt(~0u) % 100;
+  if (faddictionChance * 100.0f <= idieRoll) {
     EvaluateSpellConditions();
     return false;
   }
   bool notify = actor == TESObjectREFR_pPlayerRefr && !actor->IsAddicted(apSpell);
-  if (effect)
-    Dispel(effect, apSpell, 0, false);
-  MagicCaster *caster = actor->GetCaster(3);
-  if (caster)
-    caster->CastAddiction(apSpell->pAddictionItem, false);
+  if (pusageMonitor)
+    Dispel(pusageMonitor, apSpell, 0, false);
+  MagicCaster *pcaster = actor->GetCaster(3);
+  if (pcaster)
+    pcaster->CastAddiction(apSpell->pAddictionItem, false);
   TaskQueueInterface *queue = TaskQueueInterface_pInstance;
   queue->QueueSetDisplacementSpell(actor->GetActorHandle(), apSpell);
   if (notify) {
@@ -160,10 +160,10 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
         dynamic_cast<TESImageSpaceModifier *>(GetFormByNumericID(0x19482)),
         1.0f, 0);
     char cbuffer[1024] = "";
-    const char *name = apSpell->strAddictionName.QString();
-    if (!name || !*name)
-      name = apSpell->GetFullName();
-    BSsprintf(cbuffer, sizeof(cbuffer), sChemsAddicted_uValue_str, name);
+    const char *paddictionName = apSpell->strAddictionName.QString();
+    if (!paddictionName || !*paddictionName)
+      paddictionName = apSpell->GetFullName();
+    BSsprintf(cbuffer, sizeof(cbuffer), sChemsAddicted_uValue_str, paddictionName);
     SendHUDMessage::ShowHUDMessage(cbuffer, 0, true, true);
     UIUtils::PlayMenuSound("UIHealthChemsAddicted");
     return true;

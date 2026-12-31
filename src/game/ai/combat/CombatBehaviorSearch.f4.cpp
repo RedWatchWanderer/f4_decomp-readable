@@ -761,30 +761,30 @@ void CombatBehaviorSearch::Enter() {
   CombatController *controller = CurrentController();
   ActorRef spattacker(
       ActorSource(controller->spCachedAttacker, controller->hAttacker));
-  CombatGroup *group = CurrentController()->pCombatGroup;
+  CombatGroup *pcombatGroup = CurrentController()->pCombatGroup;
   BGSWorldLocation attackerWorldLoc = spattacker.actor->GetWorldLocation();
-  if (!group->spPathingLOSGridMap || attackerWorldLoc.GetDistanceSquared(
-                                         group->SearchCenter) > real_4c800000) {
+  if (!pcombatGroup->spPathingLOSGridMap || attackerWorldLoc.GetDistanceSquared(
+                                         pcombatGroup->SearchCenter) > real_4c800000) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
     thread->Ascend();
     return;
   }
-  if (group->hSearchingMember.value) {
+  if (pcombatGroup->hSearchingMember.value) {
     CombatBehaviorController_pCurrentThread->Restart();
     return;
   }
   CombatSearchLocation searchLocation;
-  group->FindSearchLocation(spattacker.actor, 1, searchLocation, -FLT_MAX,
+  pcombatGroup->FindSearchLocation(spattacker.actor, 1, searchLocation, -FLT_MAX,
                             FLT_MAX);
   TESForm *space = searchLocation.WorldLoc.pSpace;
   const NiPoint3 &center = space == spattacker.actor->GetSpace()
                                ? searchLocation.WorldLoc.Point
                                : NiPoint3_ZERO;
   CombatPathingGoalPolicySearch goalPolicy(spattacker.actor->GetActorHandle(),
-                                           group->spPathingLOSGridMap, center);
-  for (unsigned i = 0; i < group->memberCount; ++i) {
-    ActorRef spmember(group->members[i].hActor);
+                                           pcombatGroup->spPathingLOSGridMap, center);
+  for (unsigned i = 0; i < pcombatGroup->memberCount; ++i) {
+    ActorRef spmember(pcombatGroup->members[i].hActor);
     NiPoint3 goalLocation;
     if (spmember.actor && Actor_GetCurrentPathfindingGoal_NiPoint3(spmember.actor, goalLocation))
       goalPolicy.IgnoreLocationArray.Append(goalLocation);
@@ -808,7 +808,7 @@ void CombatBehaviorSearch::Enter() {
                     CombatSearchLockData(CurrentController()->hAttacker))
           : RequestPointer<BSPathingLockData>());
   spPath.ptr->Start();
-  group->SetSearchingMember(spattacker.actor);
+  pcombatGroup->SetSearchingMember(spattacker.actor);
   float interval = fCombatSearchCheckDestinationTime_uValue_str;
   CheckTimer.fStartTime = AITimer_fTimer;
   CheckTimer.fTargetTime = interval;
@@ -1409,11 +1409,11 @@ void CombatBehaviorSearchCenter::Enter()
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     BGSWorldLocation searchCenter;
     {
-        CombatGroup* pGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
-        searchCenter.Point.x = pGroup->SearchCenter.Point.x;
-        searchCenter.Point.y = pGroup->SearchCenter.Point.y;
-        searchCenter.Point.z = pGroup->SearchCenter.Point.z;
-        searchCenter.pSpace = pGroup->SearchCenter.pSpace;
+        CombatGroup* pcombatGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
+        searchCenter.Point.x = pcombatGroup->SearchCenter.Point.x;
+        searchCenter.Point.y = pcombatGroup->SearchCenter.Point.y;
+        searchCenter.Point.z = pcombatGroup->SearchCenter.Point.z;
+        searchCenter.pSpace = pcombatGroup->SearchCenter.pSpace;
     }
     if (searchCenter.pSpace)
     {
@@ -2015,7 +2015,7 @@ CombatPath::SPEED CalculateSearchMovementSpeed()
     int32_t iSearchType = CombatBehaviorController_pCurrentThread->GetCurrentData<CombatBehaviorSearchData>()->iSearchType;
     // Q14: the target is held in an inner block so it is released before the table is read; with the holder
     // living to the end of the function the table is read before the release and the function is 2 bytes shorter.
-    bool bObserved;
+    bool btargetObserved;
     {
         // Look up the target of the combat controller.
         CombatHandlePtrProxy<Actor> target(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
@@ -2024,9 +2024,9 @@ CombatPath::SPEED CalculateSearchMovementSpeed()
         BSScopedHandleRef<Actor> sptarget(target.spObject);
         // Whether the combat group sees the target picks the column.
         CombatController* pCombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        bObserved = pCombatController->GetCombatGroup()->GetTargetObserved(target.GetPointer());
+        btargetObserved = pCombatController->GetCombatGroup()->GetTargetObserved(target.GetPointer());
     }
-    return eMovementSpeedArray[iSearchType][bObserved];
+    return eMovementSpeedArray[iSearchType][btargetObserved];
 }
 }
 }   // namespace ns_CalculateSearchMovementSpeed
@@ -2480,11 +2480,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextSearch(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextSearch(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextSearch(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -2512,11 +2512,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_Actor_ActorState(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_ActorState(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_Actor_ActorState(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -2544,11 +2544,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc1(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatGroup(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatGroup(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -3909,8 +3909,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation(Source* 
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation
 
@@ -3980,8 +3980,8 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
-    bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicySearch
 
@@ -4051,8 +4051,8 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
-    bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicySearchWander
 

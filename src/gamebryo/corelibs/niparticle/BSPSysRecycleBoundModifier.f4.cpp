@@ -73,14 +73,14 @@ private:
 NiObject* BSPSysRecycleBoundModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kParticle);
-    BSPSysRecycleBoundModifier* clone = new BSPSysRecycleBoundModifier;
-    NiPSysModifier::CopyMembers(clone, kCloning);
-    clone->BoundOffset.x = BoundOffset.x;
-    clone->BoundOffset.y = BoundOffset.y;
-    clone->BoundOffset.z = BoundOffset.z;
-    clone->BoundExtents.x = BoundExtents.x;
-    clone->BoundExtents.y = BoundExtents.y;
-    clone->BoundExtents.z = BoundExtents.z;
-    return clone;
+    BSPSysRecycleBoundModifier* pkObject = new BSPSysRecycleBoundModifier;
+    NiPSysModifier::CopyMembers(pkObject, kCloning);
+    pkObject->BoundOffset.x = BoundOffset.x;
+    pkObject->BoundOffset.y = BoundOffset.y;
+    pkObject->BoundOffset.z = BoundOffset.z;
+    pkObject->BoundExtents.x = BoundExtents.x;
+    pkObject->BoundExtents.y = BoundExtents.y;
+    pkObject->BoundExtents.z = BoundExtents.z;
+    return pkObject;
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_CreateClone

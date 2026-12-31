@@ -81,12 +81,12 @@ void LoadingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
         RightStickWasPreviouslyActive = true;
       return;
     }
-    float fX = apEvent->xValue;
-    if (fabsf(fX) <= fLoadingModel_ThumbstickAxisMin_uValue_str)
+    float dx = apEvent->xValue;
+    if (fabsf(dx) <= fLoadingModel_ThumbstickAxisMin_uValue_str)
       return;
-    float fDelta = fX * fFrameTimeDelta * fLoadingModel_ThumbstickToRotateSpeed_uValue_str;
+    float fx = dx * fFrameTimeDelta * fLoadingModel_ThumbstickToRotateSpeed_uValue_str;
     LastUserInteractTime = LastAdvanceMovieTime;
-    RotateModel(-fDelta);
+    RotateModel(-fx);
   } else if (apEvent->idCode == 11) {
     if (!LeftStickReady) {
       if (apEvent->xValue == 0.0f && apEvent->yValue == 0.0f)
@@ -95,11 +95,11 @@ void LoadingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
         LeftStickWasPreviouslyActive = true;
       return;
     }
-    float fX = fabsf(apEvent->xValue) >= fLoadingModel_ThumbstickAxisMin_uValue_str ? apEvent->xValue : 0.0f;
-    float fY = fabsf(apEvent->yValue) < fLoadingModel_ThumbstickAxisMin_uValue_str ? 0.0f : apEvent->yValue;
+    float dx = fabsf(apEvent->xValue) >= fLoadingModel_ThumbstickAxisMin_uValue_str ? apEvent->xValue : 0.0f;
+    float dy = fabsf(apEvent->yValue) < fLoadingModel_ThumbstickAxisMin_uValue_str ? 0.0f : apEvent->yValue;
     NiPoint2 delta;
-    delta.x = fFrameTimeDelta * fX * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
-    delta.y = fFrameTimeDelta * fY * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
+    delta.x = fFrameTimeDelta * dx * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
+    delta.y = fFrameTimeDelta * dy * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
     AdjustPan(delta);
     LastUserInteractTime = LastAdvanceMovieTime;
   } else {
@@ -546,29 +546,29 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
     ktrans.rotate = apGeom->kWorld.rotate;
     ktrans.scale = 1.0f;
     ktrans.setVector(apGeom->kWorld.vector());
-    unsigned int count = tri->usVertexCount;
+    unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *verts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
     NiPoint3 *world = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
-    BSGraphics::TriShapeDataAccess *access =
+    BSGraphics::TriShapeDataAccess *paccess =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
-    unsigned char *data = access->pVertexData;
+    unsigned char *pvertices = paccess->pVertexData;
     unsigned int stride = (tri->vertexDesc << 2) & 0x3c;
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     uint64_t flags = desc & 0x40100000000000ULL;
     int r = (flags == 0x40100000000000ULL || flags == 0) ? 1 : 0;
     bool full = r == 1;
-    for (unsigned int i = 0; i < count; ++i) {
+    for (unsigned int i = 0; i < vertCount; ++i) {
       if (full)
-        verts[i] = *reinterpret_cast<const NiPoint3 *>(data + i * stride);
+        verts[i] = *reinterpret_cast<const NiPoint3 *>(pvertices + i * stride);
       else
-        StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(data + i * stride)));
+        StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, count, verts, world);
-    for (; j < count; ++j) {
+    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, vertCount, verts, world);
+    for (; j < vertCount; ++j) {
       if (world[j].x > maxX)
         maxX = world[j].x;
       if (world[j].y > maxY)
@@ -576,7 +576,7 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
       minZ = Min(world[j].z, minZ);
       maxZ = Max(world[j].z, maxZ);
     }
-    BSGraphics_gRenderer.ReleaseTriShapeDataAccess(access);
+    BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
   }
@@ -613,11 +613,11 @@ template<class Eval> float BinarySearch(float, float, float, const Eval&);
 template<> float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingScreenTopEdge& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        float midpoint = (aMin + aMax) * 0.5f;
-        int side = arEval(midpoint);
-        if (side < 0) aMin = midpoint;
-        else if (side > 0) aMax = midpoint;
-        else aMax = aMin = midpoint;
+        float mid = (aMin + aMax) * 0.5f;
+        int side = arEval(mid);
+        if (side < 0) aMin = mid;
+        else if (side > 0) aMax = mid;
+        else aMax = aMin = mid;
     }
     return (aMin + aMax) * 0.5f;
 }
@@ -648,11 +648,11 @@ template<class Eval> float BinarySearch(float, float, float, const Eval&);
 template<> float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingScreenLeftEdge& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        float midpoint = (aMin + aMax) * 0.5f;
-        int side = arEval(midpoint);
-        if (side < 0) aMin = midpoint;
-        else if (side > 0) aMax = midpoint;
-        else aMax = aMin = midpoint;
+        float mid = (aMin + aMax) * 0.5f;
+        int side = arEval(mid);
+        if (side < 0) aMin = mid;
+        else if (side > 0) aMax = mid;
+        else aMax = aMin = mid;
     }
     return (aMin + aMax) * 0.5f;
 }
@@ -689,11 +689,11 @@ template<class Eval> float BinarySearch(float, float, float, const Eval&);
 template<> float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingScreenRightEdge& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        float midpoint = (aMin + aMax) * 0.5f;
-        int side = arEval(midpoint);
-        if (side < 0) aMin = midpoint;
-        else if (side > 0) aMax = midpoint;
-        else aMax = aMin = midpoint;
+        float mid = (aMin + aMax) * 0.5f;
+        int side = arEval(mid);
+        if (side < 0) aMin = mid;
+        else if (side > 0) aMax = mid;
+        else aMax = aMin = mid;
     }
     return (aMin + aMax) * 0.5f;
 }

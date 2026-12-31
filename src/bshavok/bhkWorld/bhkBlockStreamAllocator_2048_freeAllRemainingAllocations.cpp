@@ -74,14 +74,14 @@ public:
 // src: PC_PDB_2019 0x141d7d600
 template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
   hkBlockStreamBase::Block *proots = 0;
-  int iRoots = 0;
+  int iroots = 0;
   if (iNonRootsOnQueue > 0) {
     int iFreed = 0;
     for (hkBlockStreamBase::Block *pBlock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue); pBlock;
          pBlock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue)) {
       if (pBlock >= pRootBlocks && pBlock < pRootBlocks + 2048) {
         pBlock->m_next = proots;
-        ++iRoots;
+        ++iroots;
         proots = pBlock;
       } else {
         hkMemoryRouter_alignedFree(hkMemoryRouter::getInstance().heap(), pBlock);
@@ -96,7 +96,7 @@ template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
         break;
     }
   }
-  if (iRoots) {
+  if (iroots) {
     hkBlockStreamBase::Block **ppLink = &proots;
     hkBlockStreamBase::Block *pBlock = proots;
     do {
@@ -106,7 +106,7 @@ template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
       else
         ppLink = &pBlock->m_next;
       pBlock = pNext;
-    } while (--iRoots);
+    } while (--iroots);
     if (proots) {
       BSNonReentrantAutoLock lock(FreeRootBlocksProtect);
       while (proots) {

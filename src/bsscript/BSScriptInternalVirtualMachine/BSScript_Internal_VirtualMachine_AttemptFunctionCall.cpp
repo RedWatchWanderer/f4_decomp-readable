@@ -340,7 +340,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
     bool proceed = true;
     bool fail = false;
     bool unlockOnError = false;
-    FunctionCallStatus status = Waiting;
+    FunctionCallStatus ecallStatus = Waiting;
     IFuncCallQuery::CallType ecallType = IFuncCallQuery::Method;
     TypePtr pobjType;
     BSFixedString sfuncName;
@@ -537,9 +537,9 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                             }
                             fail = true;
                         } else {
-                            IFunction::CallResult result =
+                            IFunction::CallResult eresult =
                                 pfunc->Call(StackPtr(apStack), rkErrorLogger, *this, abInScriptTasklet);
-                            if (result == IFunction::Retry) {
+                            if (eresult == IFunction::Retry) {
                                 apStack->PopFrame();
                                 if (locked && pself.pPtr)
                                     pself.pPtr->UnlockForRunning(apStack);
@@ -554,14 +554,14 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                                     }
                                     fail = true;
                                 }
-                            } else if (result == IFunction::Failed) {
+                            } else if (eresult == IFunction::Failed) {
                                 apStack->PopFrame();
                                 fail = true;
-                            } else if (result == IFunction::Completed) {
+                            } else if (eresult == IFunction::Completed) {
                                 if (AttemptFunctionReturn(apStack, true, abInScriptTasklet))
-                                    status = Returned;
+                                    ecallStatus = Returned;
                             } else {
-                                status = result == IFunction::InProgress ? Running : Waiting;
+                                ecallStatus = eresult == IFunction::InProgress ? Running : Waiting;
                             }
                         }
                     } else {
@@ -583,9 +583,9 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
         if (unlockOnError && pself.pPtr)
             pself.pPtr->UnlockForRunning(apStack);
         apStack->kReturnValue.Assign(EmptyVariable());
-        status = AttemptFunctionReturn(apStack, false, abInScriptTasklet) ? Returned : Waiting;
+        ecallStatus = AttemptFunctionReturn(apStack, false, abInScriptTasklet) ? Returned : Waiting;
     }
-    return status;
+    return ecallStatus;
 }
 }
 }

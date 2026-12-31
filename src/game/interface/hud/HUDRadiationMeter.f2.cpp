@@ -70,12 +70,12 @@ inline float Clamp(float aValue, float aMin, float aMax)
 void HUDRadiationMeter::OnDamagedByRadiation(float aRadsMagnitude)
 {
     BSStringT<char, 16, FixedLengthMemoryManagementPol> nextRadsText;
-    float sign = aRadsMagnitude > 0.0f ? 1.0f : -1.0f;
+    float radsSign = aRadsMagnitude > 0.0f ? 1.0f : -1.0f;
     float magnitude = Clamp(fabsf(aRadsMagnitude), 0.0f, 9999.0f);
     if (magnitude >= 1.0f)
-        nextRadsText.SPrintF("%+.0f", floorf(magnitude * sign));
+        nextRadsText.SPrintF("%+.0f", floorf(magnitude * radsSign));
     else
-        nextRadsText.SPrintF("<%.0f", sign);
+        nextRadsText.SPrintF("<%.0f", radsSign);
 
     if (CurrentRadsText != nextRadsText.c_str()) {
         CurrentRadsText.Set(nextRadsText.c_str());

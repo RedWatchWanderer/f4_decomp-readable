@@ -1052,30 +1052,30 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
 {
     unsigned int kind = BSWaterShaderUniqueFeatures::GetUniqueFeature(uiCurrentTechniqueID);
     unsigned int technique = uiCurrentTechniqueID;
-    bool pixelConstants = true;
+    bool hasPixelShader = true;
     bool stencilPass = false;
     if ((technique & 0x800) && !(technique & 0x1000))
-        pixelConstants = false;
+        hasPixelShader = false;
     if (kind == 9 || kind == 10)
         stencilPass = true;
 
-    const NiTransform& world = apCurrentPass->pGeometry->GetWorldTransform();
+    const NiTransform& transform = apCurrentPass->pGeometry->GetWorldTransform();
     BSWaterShaderProperty* pproperty = static_cast<BSWaterShaderProperty*>(apCurrentPass->GetShaderProperty());
     BSWaterShaderMaterial* pmaterial = pproperty->QWaterShaderMaterial();
 
     BSGraphics::ConstantGroup* pvertexGroup =
         BSGraphics::gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-    BSGraphics::ConstantGroup* ppixelGroup = pixelConstants
+    BSGraphics::ConstantGroup* ppixelGroup = hasPixelShader
         ? BSGraphics::gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY)
         : 0;
 
-    GeometrySetupConstantWorldViewProj(pvertexGroup, world);
+    GeometrySetupConstantWorldViewProj(pvertexGroup, transform);
     if (BSShader_pCurrentVertexShader->ConstantTable[1] != 0xFF)
-        GeometrySetupConstantWorld(pvertexGroup, world);
+        GeometrySetupConstantWorld(pvertexGroup, transform);
 
-    if (pixelConstants && !stencilPass) {
+    if (hasPixelShader && !stencilPass) {
         if (BSShader_pCurrentPixelShader->ConstantTable[0] != 0xFF)
-            GeometrySetupConstantTextureProj(ppixelGroup, world);
+            GeometrySetupConstantTextureProj(ppixelGroup, transform);
 
         if (BSShader_pCurrentPixelShader->ConstantTable[10] != 0xFF) {
             // the water plane, with the eye's distance to it
@@ -1131,7 +1131,7 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
         *pvertexColor = pproperty->GetWaterFlag(8) ? 1.0f : 0.0f;
     }
 
-    if (pixelConstants && !stencilPass) {
+    if (hasPixelShader && !stencilPass) {
         BSGraphics::gRenderer.FlushConstantGroup(pvertexGroup, ppixelGroup);
         BSGraphics::gRenderer.ApplyConstantGroupVSPS(pvertexGroup, ppixelGroup, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     } else {

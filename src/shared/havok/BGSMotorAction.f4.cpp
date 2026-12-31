@@ -57,15 +57,15 @@ extern Sub20* ExtraInitActions_Find(void* entry, uint32_t idx);
 // src: PC_PDB_2019 0x140059c20
 bool LocalFn(Obj0059c20* arReference, __m128* arVelForce) {
     Inner100* inner = arReference->inner100;
-    void* e;
+    void* pextra;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x16);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, 0x16);
     }
-    if (e) {
-        Sub20* s = ExtraInitActions_Find(e, 1);
-        if (s) {
-            *arVelForce = s->vec20;
+    if (pextra) {
+        Sub20* pfan = ExtraInitActions_Find(pextra, 1);
+        if (pfan) {
+            *arVelForce = pfan->vec20;
             return true;
         }
     }
@@ -124,15 +124,15 @@ struct TESObjectREFR
 bool TESObjectREFR::BGSMotorAction_IsOn()
 {
     ExtraDataList* t = spExtraList;
-    Found* found;
+    Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        found = BaseExtraList_GetExtraData(t->entries, 0x16);
+        pextra = BaseExtraList_GetExtraData(t->entries, 0x16);
     }
-    if (found)
+    if (pextra)
     {
-        Result* r = ExtraInitActions_Find(found, 1);
-        if (r && r->flag)
+        Result* pfan = ExtraInitActions_Find(pextra, 1);
+        if (pfan && pfan->flag)
             return true;
     }
     return false;
@@ -370,10 +370,10 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
         if (p3D) {
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree::GetBoneByName(p3D, Target, refData)) {
-                bhkNPCollisionObject* pcollisionObject =
+                bhkNPCollisionObject* pcol =
                     refData.spBone ? bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBone) : 0;
-                if (pcollisionObject) {
-                    hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld(pcollisionObject);
+                if (pcol) {
+                    hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld(pcol);
                     if (pworld) {
                         spAction->Detach(pworld);
                         spAction = 0;
@@ -453,23 +453,23 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
     // Q4: the shared TESObjectREFR layout omits the Get3D virtual slot.
     typedef NiAVObject* (*Get3DFn)(TESObjectREFR*);
     unsigned int result = 1;
-    NiAVObject* root = (*reinterpret_cast<Get3DFn**>(&arReference))[140](&arReference);
-    if (root) {
+    NiAVObject* pobject = (*reinterpret_cast<Get3DFn**>(&arReference))[140](&arReference);
+    if (pobject) {
         BSFlattenedBoneRef refData;
-        if (BSFlattenedBoneTree::GetBoneByName(root, Target, refData) && refData.spBone) {
-            bhkNPCollisionObject* col = bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBone);
-            if (col) {
-                hknpBSWorld* world = bhkNPCollisionObject_AccessWorld(col);
-                if (world) {
+        if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData) && refData.spBone) {
+            bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBone);
+            if (pcol) {
+                hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld(pcol);
+                if (pworld) {
                     if (!spAction) {
-                        hknpBodyId id = col->GetBodyId();
+                        hknpBodyId id = pcol->GetBodyId();
                         spAction = new Action(id, VelForce);
                         spAction->bOn = bOn;
                     } else {
                         spAction->VelForce = VelForce;
                         spAction->bOn = bOn;
                     }
-                    result = spAction->Attach(world) ? 0 : 4;
+                    result = spAction->Attach(pworld) ? 0 : 4;
                 } else {
                     result = 3;
                 }
@@ -558,11 +558,11 @@ BGSMotorAction::Errors BGSMotorAction::FanMotor::Remove(TESObjectREFR& arReferen
     if (spAction)
     {
         result = ERR_NO_3D;
-        NiAVObject* p3D = (*(TESObjectREFR_VTable**)&arReference)->Get3D(&arReference);
-        if (p3D)
+        NiAVObject* pobject = (*(TESObjectREFR_VTable**)&arReference)->Get3D(&arReference);
+        if (pobject)
         {
             BSFlattenedBoneRef refData;
-            if (BSFlattenedBoneTree_GetBoneByName(p3D, Target, refData))
+            if (BSFlattenedBoneTree_GetBoneByName(pobject, Target, refData))
             {
                 if (refData.spBone.m_pObject)
                 {

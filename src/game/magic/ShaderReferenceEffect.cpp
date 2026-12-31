@@ -380,8 +380,8 @@ bool ShaderReferenceEffect::Init() throw() {
     if (sptarget.pObject && pEffectData) {
         initialized = true;
         if (pEffectData->pAmbientSound && !sptarget.pObject->IsDisabled() && sptarget.pObject->Get3D()) {
-            float distance = BSAudioManager_QInstance().GetListenerDistance(sptarget.pObject->location);
-            BSAudioManager_QInstance().GetSoundHandle(hSoundHandle, *pEffectData->pAmbientSound, distance, 16, 0);
+            float fdistance = BSAudioManager_QInstance().GetListenerDistance(sptarget.pObject->location);
+            BSAudioManager_QInstance().GetSoundHandle(hSoundHandle, *pEffectData->pAmbientSound, fdistance, 16, 0);
             hSoundHandle.SetObjectToFollow(sptarget.pObject->Get3D());
             hSoundHandle.Play();
         }
@@ -1347,8 +1347,8 @@ static_assert(sizeof(ShaderReferenceEffect) == 0x120, "Shader reference effect l
 // src: PC_PDB_2019 0x140c81710
 void ShaderReferenceEffect::ClearTextureRequests()
 {
-    for (unsigned int index = 0; index < textureRequests.GetSize(); ++index)
-        textureRequests[index].first.Reset();
+    for (unsigned int i = 0; i < textureRequests.GetSize(); ++i)
+        textureRequests[i].first.Reset();
     textureRequests.Clear(true);
 }
 }   // namespace ns_ShaderReferenceEffect_ClearTextureRequests
@@ -1748,12 +1748,12 @@ void ShaderReferenceEffect::StartParticleShaders()
             TESObjectCELL_AttachReference3D(target->pParentCell, target, false, true);
     }
 
-    bool flag = targetObj ? targetObj->GetIsRootActor() : false;
+    bool bactorRoot = targetObj ? targetObj->GetIsRootActor() : false;
 
     if (target)
         matched = (target->cFormType == 0x41) ? target : 0;
-    if (matched && !flag && !targetObj)
-        flag = true;
+    if (matched && !bactorRoot && !targetObj)
+        bactorRoot = true;
 
     if (target == reinterpret_cast<TESObjectREFR*>(pPlayer_2))
     {
@@ -1771,7 +1771,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     {
         if (!shaderData)
             shaderData = effectShader->CreateEffectShaderData(root, shaderTexture, blockOutTexture, paletteTexture);
-        if (flag)
+        if (bactorRoot)
         {
             uint8_t selector = static_cast<uint8_t>(effectShader->Data_uiFlags >> 10) & 1;
             shaderData->pNodeFilterFunction = selector
@@ -2461,12 +2461,12 @@ uint32_t Add(Array* self, Tuple* amValue) {
     void** pb = &amValue->b;
     Functor f; f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable; f.allocator = self;
     uint32_t index = BSTArrayBase_AddUninitialized(&self->base, &f, self->capacity, 16);
-    Tuple* dst = (Tuple*)((char*)self->data + (uint64_t)index * 16);
-    if (dst) {
+    Tuple* ploc = (Tuple*)((char*)self->data + (uint64_t)index * 16);
+    if (ploc) {
         uint64_t ha = amValue->a.h;
-        dst->a.h = ha;
+        ploc->a.h = ha;
         amValue->a.h = 0;
-        dst->b = *pb;
+        ploc->b = *pb;
     }
     return index;
 }
@@ -2643,9 +2643,9 @@ template<>
 // src: PC_PDB_2019 0x140c82ae0
 void BSTArray<Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    Item* first = static_cast<Item*>(data) + aiStartIndex;
+    Item* ploc = static_cast<Item*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~Item();
+        ploc[i].~Item();
 }
 }   // namespace ns_BSTArray_DestructItems_NiTexture
 

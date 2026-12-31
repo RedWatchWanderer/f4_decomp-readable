@@ -570,9 +570,9 @@ struct PipboyStatsMenu {
 void PipboyStatsMenu::PipboyStatsMenu_PlayPerkSound(uint32_t aPerkID)
 {
     BGSSoundDescriptor* descriptor = 0;
-    TESForm* form = TESForm_GetFormByNumericID(aPerkID);
-    if (form && form->formType == 0x5f) {
-        descriptor = static_cast<BGSSoundDescriptorForm*>(form)->GetDescriptor();
+    TESForm* pform = TESForm_GetFormByNumericID(aPerkID);
+    if (pform && pform->formType == 0x5f) {
+        descriptor = static_cast<BGSSoundDescriptorForm*>(pform)->GetDescriptor();
     }
     sound.BSSoundHandle_Stop();
     if (descriptor) {

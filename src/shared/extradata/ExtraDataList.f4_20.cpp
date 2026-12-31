@@ -1702,8 +1702,8 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         case EXTRA_OBJECT_HEALTH: {
             ExtraObjectHealth* const pobjectHealth = GetLoadingExtra<ExtraObjectHealth>(bpreexistingLoadingExtra, cextraType);
             apLoadGameBuffer->LoadData(&pobjectHealth->fHealth);
-            if (const unsigned uidamage = BGSDestructibleObjectForm::GetSelfDamage(pref, pobjectHealth->fHealth))
-                BGSDestructibleObjectForm::SetSelfDamage(pref, uidamage);
+            if (const unsigned iselfDamage = BGSDestructibleObjectForm::GetSelfDamage(pref, pobjectHealth->fHealth))
+                BGSDestructibleObjectForm::SetSelfDamage(pref, iselfDamage);
             break;
         }
         case EXTRA_MODEL_SWAP: {
@@ -1848,13 +1848,13 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_PACKAGE_DATA: {
-            ExtraPackageData* const ppackageData = GetLoadingExtra<ExtraPackageData>(bpreexistingLoadingExtra, cextraType);
+            ExtraPackageData* const pextraPackageData = GetLoadingExtra<ExtraPackageData>(bpreexistingLoadingExtra, cextraType);
             char cpackDataType = -1;
             apLoadGameBuffer->LoadData(&cpackDataType);
             if (cpackDataType != -1) {
-                ppackageData->pActorPackageData = ActorPackageData::CreateActorPackageDataFromType(static_cast<PTYPE>(cpackDataType));
+                pextraPackageData->pActorPackageData = ActorPackageData::CreateActorPackageDataFromType(static_cast<PTYPE>(cpackDataType));
                 ActorPackageLoadFormBuffer ploadBuffer(apLoadGameBuffer);
-                ppackageData->pActorPackageData->LoadGame(&ploadBuffer);
+                pextraPackageData->pActorPackageData->LoadGame(&ploadBuffer);
             }
             break;
         }
@@ -1862,9 +1862,9 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             unsigned char cflags = 0;
             apLoadGameBuffer->LoadData(&cflags);
             if (bpreexistingLoadingExtra[cextraType]) {
-                ExtraMapMarker* const pmapMarker = static_cast<ExtraMapMarker*>(GetExtraData(cextraType));
-                if (pmapMarker && pmapMarker->pMapData)
-                    pmapMarker->pMapData->cFlags = cflags;
+                ExtraMapMarker* const pextraMapMarker = static_cast<ExtraMapMarker*>(GetExtraData(cextraType));
+                if (pextraMapMarker && pextraMapMarker->pMapData)
+                    pextraMapMarker->pMapData->cFlags = cflags;
             }
             break;
         }
@@ -2062,13 +2062,13 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             apLoadGameBuffer->LoadFormID(uisavedID);
             unsigned iactorBaseChangeFlags = 0;
             apLoadGameBuffer->LoadData(&iactorBaseChangeFlags);
-            const bool bchanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
-            if ((pactor && pactor->QProcess() && bchanged) || !pSaveLoadGame->QFlag1())
+            const bool btemplatechanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
+            if ((pactor && pactor->QProcess() && btemplatechanged) || !pSaveLoadGame->QFlag1())
                 pactor->SetObjectChanged(0, true);
             TESActorBase* ptempData = nullptr;
             bool bdeleteBase = false;
             bool bresetInventory = false;
-            if (bchanged && !apLoadGameBuffer->CheckChangeFlags(0x8000020)) {
+            if (btemplatechanged && !apLoadGameBuffer->CheckChangeFlags(0x8000020)) {
                 bresetInventory = true;
                 if (PowerArmor::QActorInPowerArmor(*pactor))
                     PowerArmor::ResetActorInPowerArmor(*pactor, false);

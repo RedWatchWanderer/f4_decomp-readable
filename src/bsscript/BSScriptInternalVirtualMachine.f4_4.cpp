@@ -43,12 +43,12 @@ struct Context {
 // Builds the display text of the object.  src: reasoned name
 void Context_BuildText(Context* self, BSFixedString* arsError)
 {
-    BSFixedString temp;
-    BSFixedString_ctor(&temp);
+    BSFixedString soriginalError;
+    BSFixedString_ctor(&soriginalError);
 
-    self->source->vtable->GetText(self->source, &temp);
+    self->source->vtable->GetText(self->source, &soriginalError);
 
-    const char* text = BSFixedString_QString(&temp);
+    const char* text = BSFixedString_QString(&soriginalError);
     char serrorText[0x400];
     BSScript_FormatError_BSScriptErrorLogger(text, *self->index, serrorText, 0x400);
 

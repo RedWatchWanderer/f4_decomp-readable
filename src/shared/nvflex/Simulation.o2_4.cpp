@@ -104,22 +104,22 @@ private:
 template <>
 bool BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(NVFlex::Simulation::Instance));
+            bres = Allocate(aiNewSize, sizeof(NVFlex::Simulation::Instance));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(NVFlex::Simulation::Instance));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(NVFlex::Simulation::Instance));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -130,8 +130,8 @@ bool BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>::SetSize(unsi
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

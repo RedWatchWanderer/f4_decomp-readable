@@ -202,7 +202,7 @@ private:
 // src: PC_PDB_2019 0x1403ef360
 bool TESObjectREFR::CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-	bool bsaving = TESForm_CheckSaveGame(apSaveGameBuffer);
+	bool bresult = TESForm_CheckSaveGame(apSaveGameBuffer);
 	BGSSaveLoadFormHeader& header = apSaveGameBuffer->Header;
 	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_CREATE_EXTRADATA))
 	{
@@ -225,6 +225,6 @@ bool TESObjectREFR::CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 	if (header.iChangeFlags.CheckFlags(CHANGE_REFR_INVENTORY | CHANGE_REFR_LEVELED_ITEM) && !pInventoryList)
 		header.iChangeFlags.RemoveFlags(CHANGE_REFR_INVENTORY | CHANGE_REFR_LEVELED_ITEM);
 	if (IsDeleted())
-		bsaving = false;
-	return bsaving;
+		bresult = false;
+	return bresult;
 }

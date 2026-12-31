@@ -560,8 +560,8 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
         pWriter->m_uiBytesWritten += pWriter->Write(&m_uiSegmentCount, 4);
     }
 
-    for (uint32_t i = 0; i < m_uiSegmentCount; ++i) {
-        Segment* pSegment = &m_pkSegments[i];
+    for (uint32_t uiarrayIndex = 0; uiarrayIndex < m_uiSegmentCount; ++uiarrayIndex) {
+        Segment* pSegment = &m_pkSegments[uiarrayIndex];
         {
             NiBinaryStream* pWriter = kStream.m_pkWriter;
             pWriter->m_uiBytesWritten += pWriter->Write(&pSegment->m_uiStartIndex, 4);
@@ -823,8 +823,8 @@ void BSGeometrySegmentData::CopyFrom(const BSGeometrySegmentData &arOther) {
       pSegmentDrawData=new DrawData[uiTotalNumSegments];
     }
   }
-  for (unsigned i=0;i<uiTotalNumSegments;++i)
-    pSegments[i]=arOther.pSegments[i];
+  for (unsigned uiarrayIndex=0;uiarrayIndex<uiTotalNumSegments;++uiarrayIndex)
+    pSegments[uiarrayIndex]=arOther.pSegments[uiarrayIndex];
   uiTotalNumPrimitives=arOther.uiTotalNumPrimitives;
   bIgnoreSegments=arOther.bIgnoreSegments;
   memset(pSegmentDrawData,0,sizeof(DrawData)*uiTotalNumSegments);
@@ -1156,9 +1156,9 @@ void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* ar
         slot = spSharedData ? spSharedData->pSegmentStarts[index] : index;
 
     uint32_t first = slot + 1;
-    uint32_t end = pSegments[slot].count + first;
+    uint32_t uiendChildArrayIndex = pSegments[slot].count + first;
 
-    for (uint32_t i = first; i < end; ++i)
+    for (uint32_t i = first; i < uiendChildArrayIndex; ++i)
     {
         if (spSharedData->pPerSegmentSharedData[i].uiBoneID == hash)
         {
@@ -1747,8 +1747,8 @@ void BSGeometrySegmentData::BSGeometrySegmentData_DisableSegment(uint32_t auiSeg
             BSGeometrySegmentData_DisableSegment(auiSegmentIndex, 0xFF, false);
     }
     if (abChildrenToo && entry->parent == -1) {
-        for (uint32_t i = 0; i < entry->childCount; ++i)
-            BSGeometrySegmentData_DisableSegment(auiSegmentIndex, i, false);
+        for (uint32_t uichildIndex = 0; uichildIndex < entry->childCount; ++uichildIndex)
+            BSGeometrySegmentData_DisableSegment(auiSegmentIndex, uichildIndex, false);
     }
 }
 }   // namespace ns_BSGeometrySegmentData_DisableSegment
@@ -2758,19 +2758,19 @@ inline void BSGeometrySegmentData::MergeOverlappingDraws()
 void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t auiNumPrimitives)
 {
     const uint32_t start = auiStartIndex / 3;
-    const uint32_t end = start + auiNumPrimitives;
+    const uint32_t uinewEndPrimitive = start + auiNumPrimitives;
     if (drawCount != 0) {
-        for (uint32_t index = 0; index < drawCount; ++index) {
-            DrawData& draw = drawData[index];
+        for (uint32_t uidrawIndex = 0; uidrawIndex < drawCount; ++uidrawIndex) {
+            DrawData& draw = drawData[uidrawIndex];
             const uint32_t drawStart = draw.startIndex / 3;
             const uint32_t drawEnd = drawStart + draw.numPrimitives;
-            if ((start >= drawStart && start <= drawEnd) || (end >= drawStart && end <= drawEnd) ||
-                (start < drawStart && end > drawEnd)) {
-                if (start >= drawStart && end <= drawEnd) {
+            if ((start >= drawStart && start <= drawEnd) || (uinewEndPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) ||
+                (start < drawStart && uinewEndPrimitive > drawEnd)) {
+                if (start >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
                 const uint32_t firstIndex = draw.startIndex < auiStartIndex ? draw.startIndex : auiStartIndex;
-                const uint32_t last = end > drawEnd ? end : drawEnd;
+                const uint32_t last = uinewEndPrimitive > drawEnd ? uinewEndPrimitive : drawEnd;
                 draw.startIndex = firstIndex;
                 draw.numPrimitives = last - firstIndex / 3;
                 MergeOverlappingDraws();
@@ -5009,14 +5009,14 @@ Iter Table::RemoveAtImpl(Iter aWhere) {
             if (next == sentinel) {
                 uint32_t h;
                 BSCRC32_GenerateCRC_2(&h, cur->key, 0);
-                Entry* bucket = &entries[h & (capacity - 1)];
-                if (bucket != cur) {
-                    if (bucket->next != cur) {
+                Entry* pprev = &entries[h & (capacity - 1)];
+                if (pprev != cur) {
+                    if (pprev->next != cur) {
                         do {
-                            bucket = bucket->next;
-                        } while (bucket->next != cur);
+                            pprev = pprev->next;
+                        } while (pprev->next != cur);
                     }
-                    bucket->next = sentinel;
+                    pprev->next = sentinel;
                 }
                 toFree = cur;
                 ++cur;

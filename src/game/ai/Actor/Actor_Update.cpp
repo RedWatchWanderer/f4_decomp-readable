@@ -1035,15 +1035,15 @@ struct PathingMemoryContext
 // src: PC_PDB_2019 0x140d7b020
 void Actor::Update(float afDelta)
 {
-    AIProcess* pprocess = this->pCurrentProcess;
+    AIProcess* pproc = this->pCurrentProcess;
     NiAVObject* p3d = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
-    TESObjectCELL* pcell = this->pParentCell;
-    if (!p3d || !pcell || pcell->cCellState != TESObjectCELL::CELL_STATE_ATTACHED)
+    TESObjectCELL* pparent = this->pParentCell;
+    if (!p3d || !pparent || pparent->cCellState != TESObjectCELL::CELL_STATE_ATTACHED)
         return;
     if (afDelta >= real_44610000)
     {
-        if (pprocess)
-            AIProcess_SetForceNextUpdate(pprocess, true);
+        if (pproc)
+            AIProcess_SetForceNextUpdate(pproc, true);
         return;
     }
 
@@ -1145,9 +1145,9 @@ void Actor::Update(float afDelta)
         if (this->pCurrentProcess)
             AIProcess_GetPackageThatIsRunning_2(this->pCurrentProcess);
         bool bshouldSneak = false;
-        ActorPackage* ppackage = AIProcess_GetActorPackageThatIsRunning(this->pCurrentProcess);
+        ActorPackage* pactorpack = AIProcess_GetActorPackageThatIsRunning(this->pCurrentProcess);
         // The flag is read as a bool, as ActorState's bit getters return it (GetTalkingToPlayer, src: PC_PDB_2019 0x140deb800).
-        if (static_cast<bool>(this->bForceSneak) || (ppackage && TestBit(ppackage->iModifiedPackageFlag, 17))
+        if (static_cast<bool>(this->bForceSneak) || (pactorpack && TestBit(pactorpack->iModifiedPackageFlag, 17))
             || (TestBit(FlagWord(this), ACTOR_FOLLOWS_PLAYER_SNEAK_BIT)
                 && Actor_IsSneaking(reinterpret_cast<PlayerCharacter*>(pPlayer_2))
                 && reinterpret_cast<PlayerCharacter*>(pPlayer_2)->IsActorFollowingEscortingPlayer(this)))
@@ -1167,14 +1167,14 @@ void Actor::Update(float afDelta)
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcollidedWater;
         __declspec(align(16)) NiPoint3A arPoint;   // NiPoint3A is 16-byte aligned in the engine (the shared header omits it)
-        float fdepth = Actor_IsPointDeepUnderWater(this, Actor_GetUnderWaterLocationOnReference(this, &arPoint), pcell, &hcollidedWater);
+        float fdepth = Actor_IsPointDeepUnderWater(this, Actor_GetUnderWaterLocationOnReference(this, &arPoint), pparent, &hcollidedWater);
         bool bfeetInWater = fdepth >= fFeetUnderwaterThreshold_uValue_str;
         bool bshouldersInWater = fdepth >= fShouldersUnderwaterThreshold_uValue_str;
         bool bneckInWater = fdepth >= fNecksUnderwaterThreshold_uValue_str;
         float fbreathTime = GamePlayFormulas_SwimBreathTime(this);
         bool benteredWater = !TestBit(FlagWord(this), ACTOR_IN_WATER_BIT) && bfeetInWater;
         bool bleftWater = TestBit(FlagWord(this), ACTOR_IN_WATER_BIT) && !bfeetInWater;
-        bool binPowerArmor = PowerArmor_QActorInPowerArmor(this);
+        bool bunderWaterWalking = PowerArmor_QActorInPowerArmor(this);
         if ((!TESObjectREFR_HasInteraction(this) && !TestBit(this->uiFlags, FLAG_MOUNTED_BIT)) || (TESObjectREFR_HasInteraction(this) && !Actor_IsPassengerOnMount(this)) || bleftWater)
         {
             if (((bool (__fastcall*)(Actor*))GetVtable(this)[0x2d0 / 8])(this)
@@ -1193,7 +1193,7 @@ void Actor::Update(float afDelta)
 
             bool bonWaterNavmesh = false;
 
-            if (pprocess && pprocess->ucProcessLevel <= 1)
+            if (pproc && pproc->ucProcessLevel <= 1)
             {
                 {
                     // The calling thread's memory context while the pathing location is built and read.
@@ -1239,7 +1239,7 @@ void Actor::Update(float afDelta)
                         }
                     }
                     if (!pwaterType)
-                        pwaterType = TESObjectCELL_GetWaterType(pcell);
+                        pwaterType = TESObjectCELL_GetWaterType(pparent);
                 }
                 if (pwaterType)
                 {
@@ -1384,7 +1384,7 @@ void Actor::Update(float afDelta)
                             else
                                 this->pLoadedData->fRelevantWaterHeight = TES_GetWaterHeight(tes_2, &this->data.Location);
                         }
-                        if (!binPowerArmor)
+                        if (!bunderWaterWalking)
                             pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
                     }
                     if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_SWIMMING && 0.01f > pcontroller->fVelocityTime && bfeetInWater
@@ -1427,14 +1427,14 @@ void Actor::Update(float afDelta)
                     if (!ActorState_DoGetMoveModeBits(this, MOVE_MODE_SWIMMING))
                     {
                         Actor_SetSwimming(this, true);
-                        if (!binPowerArmor)
+                        if (!bunderWaterWalking)
                             pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
                         EnterWaterItemLambda lambda = { this };
                         AIProcess_ForEachEquippedItem_lambda_5ce2c1dc(this->pCurrentProcess, BIPED_FORM_ARMOR, lambda);
                     }
                     else
                     {
-                        if (!binPowerArmor && GetState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_ON_GROUND)
+                        if (!bunderWaterWalking && GetState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_ON_GROUND)
                             pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
                     }
                     pcontroller->fFallStartHeight = 0.0f;
@@ -1459,8 +1459,8 @@ void Actor::Update(float afDelta)
                                 BSSoundHandle_SetPosition(&soundHand, &rlocation);
                                 BSSoundHandle_SetVolume(&soundHand, powf_2(fvolume, 3.0f));
                                 BSSoundHandle_Play(&soundHand);
-                                if (TESObjectCELL_GetWaterType(pcell)
-                                    && !TESObjectCELL_GetWaterType(pcell)->GetDangerous())
+                                if (TESObjectCELL_GetWaterType(pparent)
+                                    && !TESObjectCELL_GetWaterType(pparent)->GetDangerous())
                                 {
                                     NiPoint3 location;
                                     location = rlocation;
@@ -1470,7 +1470,7 @@ void Actor::Update(float afDelta)
                                     _mm_store_ps(rotation.m_pEntry[0].m_pt, M.r[0]);
                                     _mm_store_ps(rotation.m_pEntry[1].m_pt, M.r[1]);
                                     _mm_store_ps(rotation.m_pEntry[2].m_pt, M.r[2]);
-                                    BSTempEffectParticle_Spawn_NiMatrix3(pcell, 1.0f, sSplashParticles_uValue_str, &rotation, &location, fSplashScale1_uValue_str, 1, 0);
+                                    BSTempEffectParticle_Spawn_NiMatrix3(pparent, 1.0f, sSplashParticles_uValue_str, &rotation, &location, fSplashScale1_uValue_str, 1, 0);
                                     BGSWaterCollisionManager_PlaySplashEffects(((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this)->fWorldBoundRadius,
                                                   &rlocation);
                                 }
@@ -1508,8 +1508,8 @@ void Actor::Update(float afDelta)
         else
             felapsed = fhour - felapsed;
         bool bdiedRecently = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0025f > felapsed;
-        NiAVObject* pbody = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
-        if (pbody && pbody->IsNode())
+        NiAVObject* pn1 = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
+        if (pn1 && pn1->IsNode())
             Actor_ClearPath(this);
         if (this->pCurrentProcess && !BSSoundHandle_IsValid(AIProcess_GetSoundHandle(this->pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE)))
             AIProcess_CloseEyes(this->pCurrentProcess, this);
@@ -1526,14 +1526,14 @@ void Actor::Update(float afDelta)
 
     Actor_UpdateCombatData(this);
     Actor_UpdateWeaponState(this);
-    if (pprocess)
+    if (pproc)
     {
-        AIProcess_UpdateGunState(pprocess, this);
+        AIProcess_UpdateGunState(pproc, this);
         EquippedWeaponResult result = EquippedWeaponResult();
         EquippedWeaponLambda lambda = { &result };
         EquippedWeaponItemLambda itemLambda = { &lambda };
-        AIProcess_ForEachEquippedItem_lambda_6c638dbb(pprocess, BIPED_FORM_WEAPON, itemLambda);
-        if (AIProcess_GetQueuedModifyInitialAnimationPose(pprocess) && AIProcess_AreInitialSubGraphsLoaded(pprocess, this, IO_TASK_PRIORITY_HIGH))
+        AIProcess_ForEachEquippedItem_lambda_6c638dbb(pproc, BIPED_FORM_WEAPON, itemLambda);
+        if (AIProcess_GetQueuedModifyInitialAnimationPose(pproc) && AIProcess_AreInitialSubGraphsLoaded(pproc, this, IO_TASK_PRIORITY_HIGH))
             ((void (__fastcall*)(IAnimationGraphManagerHolder*, bool))GetVtable(static_cast<IAnimationGraphManagerHolder*>(this))[0x18 / 8])(
                 this, false);
     }

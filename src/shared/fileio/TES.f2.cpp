@@ -497,71 +497,71 @@ bool TES::LineVsRect(const tagRECT &aTestRect, const NiPoint3 &aStartPt,
       aEndPt.y < static_cast<float>(aTestRect.top))
     return false;
   if (aEndPt.x != aStartPt.x && aEndPt.y != aStartPt.y) {
-    NiPoint3 first(FLT_MAX, FLT_MAX, FLT_MAX),
-        second(FLT_MAX, FLT_MAX, FLT_MAX);
-    int count = 0;
+    NiPoint3 intersect1(FLT_MAX, FLT_MAX, FLT_MAX),
+        intersect2(FLT_MAX, FLT_MAX, FLT_MAX);
+    int intersectsFound = 0;
     float dx = aEndPt.x - aStartPt.x, dy = aEndPt.y - aStartPt.y;
     float slope = dy / dx, intercept = aEndPt.y - aEndPt.x * slope;
     float y = static_cast<float>(aTestRect.left) * slope + intercept;
     if (y <= static_cast<float>(aTestRect.top) &&
         y >= static_cast<float>(aTestRect.bottom)) {
-      first = NiPoint3(static_cast<float>(aTestRect.left), y, 0);
-      ++count;
+      intersect1 = NiPoint3(static_cast<float>(aTestRect.left), y, 0);
+      ++intersectsFound;
     }
     float inverseSlope = 1.0f / slope;
     float x = (static_cast<float>(aTestRect.top) - intercept) * inverseSlope;
     if (x <= static_cast<float>(aTestRect.right) &&
         x >= static_cast<float>(aTestRect.left)) {
-      if (count == 0)
-        first = NiPoint3(x, static_cast<float>(aTestRect.top), 0);
+      if (intersectsFound == 0)
+        intersect1 = NiPoint3(x, static_cast<float>(aTestRect.top), 0);
       else
-        second = NiPoint3(x, static_cast<float>(aTestRect.top), 0);
-      ++count;
+        intersect2 = NiPoint3(x, static_cast<float>(aTestRect.top), 0);
+      ++intersectsFound;
     }
-    if (count < 2) {
+    if (intersectsFound < 2) {
       y = static_cast<float>(aTestRect.right) * slope + intercept;
       if (y <= static_cast<float>(aTestRect.top) &&
           y >= static_cast<float>(aTestRect.bottom)) {
-        if (count == 0)
-          first = NiPoint3(static_cast<float>(aTestRect.right), y, 0);
+        if (intersectsFound == 0)
+          intersect1 = NiPoint3(static_cast<float>(aTestRect.right), y, 0);
         else
-          second = NiPoint3(static_cast<float>(aTestRect.right), y, 0);
-        ++count;
+          intersect2 = NiPoint3(static_cast<float>(aTestRect.right), y, 0);
+        ++intersectsFound;
       }
     }
-    if (count < 2) {
+    if (intersectsFound < 2) {
       x = (static_cast<float>(aTestRect.bottom) - intercept) * inverseSlope;
       if (x <= static_cast<float>(aTestRect.right) &&
           x >= static_cast<float>(aTestRect.left)) {
-        if (count == 0)
-          first = NiPoint3(x, static_cast<float>(aTestRect.bottom), 0);
+        if (intersectsFound == 0)
+          intersect1 = NiPoint3(x, static_cast<float>(aTestRect.bottom), 0);
         else
-          second = NiPoint3(x, static_cast<float>(aTestRect.bottom), 0);
-        ++count;
+          intersect2 = NiPoint3(x, static_cast<float>(aTestRect.bottom), 0);
+        ++intersectsFound;
       }
     }
-    if (count) {
+    if (intersectsFound) {
       intersects = true;
-      if (count == 2) {
+      if (intersectsFound == 2) {
         if (aStartPt.x > static_cast<float>(aTestRect.left) &&
             aStartPt.x < static_cast<float>(aTestRect.right) &&
             aStartPt.y > static_cast<float>(aTestRect.bottom) &&
             aStartPt.y < static_cast<float>(aTestRect.top)) {
           NiPoint3 linevect(aEndPt.x - aStartPt.x, aEndPt.y - aStartPt.y, 0);
-          NiPoint3 intersect1vect(first.x - aStartPt.x, first.y - aStartPt.y,
+          NiPoint3 intersect1vect(intersect1.x - aStartPt.x, intersect1.y - aStartPt.y,
                                   0);
           linevect.Unitize();
           intersect1vect.Unitize();
           if ((linevect + intersect1vect).Length() > 1.0f)
-            aOutputIntersectPt = first;
+            aOutputIntersectPt = intersect1;
           else
-            aOutputIntersectPt = second;
-        } else if ((first - aStartPt).Length() < (second - aStartPt).Length())
-          aOutputIntersectPt = first;
+            aOutputIntersectPt = intersect2;
+        } else if ((intersect1 - aStartPt).Length() < (intersect2 - aStartPt).Length())
+          aOutputIntersectPt = intersect1;
         else
-          aOutputIntersectPt = second;
+          aOutputIntersectPt = intersect2;
       } else
-        aOutputIntersectPt = first;
+        aOutputIntersectPt = intersect1;
     }
   } else if (aEndPt.x == aStartPt.x && aStartPt.y == aEndPt.y) {
     if (aStartPt.x <= static_cast<float>(aTestRect.right) &&
@@ -761,10 +761,10 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
   acollisionPoint.x = astart.x;
   acollisionPoint.y = astart.y;
   acollisionPoint.z = astart.z;
-  int count = int(length / stepSize);
+  int icount = int(length / stepSize);
   step *= stepSize;
   float elevation;
-  for (int i = 0; i < count; ++i) {
+  for (int i = 0; i < icount; ++i) {
     int x = TES::coordinate(acollisionPoint.x);
     int y = TES::coordinate(acollisionPoint.y);
     elevation = real_c5000000;
@@ -856,7 +856,7 @@ public:
 void TES::InitFadeOutMultipliers()
 {
     FadeOutMultiplierHolder* holder = (FadeOutMultiplierHolder*)pPlayer_2;
-    float fadeOut = fLODFadeOutMultActors_uValue_str;
+    float fmult = fLODFadeOutMultActors_uValue_str;
     float distant = fLODFadeOutMultItems_uValue_str;
     BSFadeNode_pfFadeOutMultiplierA_2 = distant;
     if (holder)
@@ -866,11 +866,11 @@ void TES::InitFadeOutMultipliers()
         {
             float multiplier = source->fadeOutMultiplier;
             if (multiplier != 0.0f)
-                fadeOut *= multiplier;
+                fmult *= multiplier;
         }
     }
     float common = fLODFadeOutMultObjects_uValue_str;
-    BSFadeNode_pfFadeOutMultiplierA_3 = fadeOut;
+    BSFadeNode_pfFadeOutMultiplierA_3 = fmult;
     BSFadeNode_pfFadeOutMultiplierA = common;
     BSFadeNode_pfFadeOutMultiplierA_1 = common;
     BSFadeNode_pfFadeOutMultiplierA_4 = common;
@@ -1087,20 +1087,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
@@ -1313,20 +1313,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
@@ -1539,20 +1539,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
@@ -1765,20 +1765,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const ClosestByRadiusFunc&, const NiPoint3&,
@@ -1991,20 +1991,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
@@ -2217,20 +2217,20 @@ template <class F>
 BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc, const NiPoint3& arAABBCenter,
                                                                  float afHalfWidth) const
 {
-    BSContainer::ForEachResult result;
+    BSContainer::ForEachResult eres;
     TESObjectCELL* pInterior = tes_2->pInteriorCell;
     if (pInterior) {
-        result = arFunc(pInterior);
+        eres = arFunc(pInterior);
     } else {
         float fMinX = arAABBCenter.x - afHalfWidth;
         float fMaxX = arAABBCenter.x + afHalfWidth;
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
-        result = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (result == BSContainer::kContinue)
-            result = arFunc(GetSkyCell());
+        eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
+        if (eres == BSContainer::kContinue)
+            eres = arFunc(GetSkyCell());
     }
-    return result;
+    return eres;
 }
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
@@ -2402,13 +2402,13 @@ extern BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet_CollectRef
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
     if (apRef)
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
                            : (apRef->data.Location - rCenter).SqrLength();
 
     if (bOriginOnly) {
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = FilterReferencesForAllKeywordsOfSet_CollectReferences_operator_call(&rFunc, spref);
@@ -2417,7 +2417,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
     } else if (apRef) {
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
         radius *= radius;
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = FilterReferencesForAllKeywordsOfSet_CollectReferences_operator_call(&rFunc, spref);
@@ -2557,17 +2557,17 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
     BSContainer::ForEachResult result = BSContainer::kContinue;
 
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
 
     if (apRef)
 
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
 
                            : (apRef->data.Location - rCenter).SqrLength();
 
     if (bOriginOnly) {
 
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
@@ -2585,7 +2585,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
         radius *= radius;
 
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
@@ -2733,17 +2733,17 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
     BSContainer::ForEachResult result = BSContainer::kContinue;
 
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
 
     if (apRef)
 
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
 
                            : (apRef->data.Location - rCenter).SqrLength();
 
     if (bOriginOnly) {
 
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
@@ -2761,7 +2761,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
         radius *= radius;
 
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
@@ -2907,25 +2907,25 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
 {
 
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult eres = BSContainer::kContinue;
 
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
 
     if (apRef)
 
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
 
                            : (apRef->data.Location - rCenter).SqrLength();
 
     if (bOriginOnly) {
 
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
             if (apRef) apRef->IncRefCount();
 
-            result = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
+            eres = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
 
             if (apRef) apRef->DecRefCount();
 
@@ -2937,13 +2937,13 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
         radius *= radius;
 
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
 
             NiPointer<TESObjectREFR> spref = { apRef };
 
             if (apRef) apRef->IncRefCount();
 
-            result = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
+            eres = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
 
             if (apRef) apRef->DecRefCount();
 
@@ -2951,7 +2951,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
     }
 
-    return result;
+    return eres;
 
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences
@@ -3032,12 +3032,12 @@ template<> __forceinline BSContainer::ForEachResult KeywordFilter::operator()(Ni
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
     if (apRef)
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
                            : (apRef->data.Location - rCenter).SqrLength();
     if (bOriginOnly) {
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = rFunc(spref);
@@ -3046,7 +3046,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
     } else if (apRef) {
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
         radius *= radius;
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = rFunc(spref);

@@ -34,26 +34,26 @@ extern const float real_3f800000;
 // src: PC_PDB_2019 0x140f9a9d0
 void BGShkMatFadeController::Sync(const hkbGeneratorOutput& arOutput)
 {
-    NiAVObject* object = target;
-    if (!object)
+    NiAVObject* ptarget = target;
+    if (!ptarget)
         return;
 
-    const float rawFade = GetRawValue(arOutput);
-    float alpha = rawFade;
-    if (rawFade == real_7f7fffee && real_7f7fffee == fLastFade)
+    const float foriginalValue = GetRawValue(arOutput);
+    float fvalue = foriginalValue;
+    if (foriginalValue == real_7f7fffee && real_7f7fffee == fLastFade)
         return;
 
-    if (rawFade > real_3f800000)
-        alpha = real_3f800000;
-    else if (rawFade < 0.0f)
-        alpha = 0.0f;
+    if (foriginalValue > real_3f800000)
+        fvalue = real_3f800000;
+    else if (foriginalValue < 0.0f)
+        fvalue = 0.0f;
 
-    if (alpha == fLastFade)
+    if (fvalue == fLastFade)
         return;
 
-    const bool culled = alpha == 0.0f;
-    object->SetAppCulled(culled);
-    fLastFade = rawFade;
-    if (!culled)
-        BSShaderUtil::SetMaterialAlpha(object, alpha, false);
+    const bool bcull = fvalue == 0.0f;
+    ptarget->SetAppCulled(bcull);
+    fLastFade = foriginalValue;
+    if (!bcull)
+        BSShaderUtil::SetMaterialAlpha(ptarget, fvalue, false);
 }

@@ -160,8 +160,8 @@ TESObjectCELL::~TESObjectCELL() {
     if (!(sCellFlags & 1) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
       tes_2->pGridCellA->ReleaseCell(this);
     ClearPortalGraph();
-    BSTArray<CellGrassData *> *grass = spExtraList->GetGrassHandleArray(false);
-    if (grass && grass->size) {
+    BSTArray<CellGrassData *> *pgrassHandleA = spExtraList->GetGrassHandleArray(false);
+    if (pgrassHandleA && pgrassHandleA->size) {
       BSTSingletonSDMBase_pinstanceS_BGSGrassManager->RemoveCellGrass(*this);
       spExtraList->ClearGrassHandleArray();
     }

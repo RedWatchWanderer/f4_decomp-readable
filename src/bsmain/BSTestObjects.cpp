@@ -129,13 +129,13 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arExtents, const NiColorA* 
     unsigned short ptrilist[36];
     for (int i = 0; i < 36; ++i)
         ptrilist[i] = Box_BSTestObjects[i];
-    BSTriShape* pShape = IRendererResourceManager_pInstance->methods->CreateTriShape(IRendererResourceManager_pInstance, 12, ptrilist, 8, pvertex,
+    BSTriShape* shape = IRendererResourceManager_pInstance->methods->CreateTriShape(IRendererResourceManager_pInstance, 12, ptrilist, 8, pvertex,
         0, 0, 0, 0, 0, apColor ? pcolorA : 0, 0, 0, 0, 0, 0, false);
     BSEffectShaderProperty* pProperty = IRendererResourceManager_pInstance->methods->CreateEffectShaderProperty(IRendererResourceManager_pInstance, false, false);
     if (pProperty)
-        pProperty->methods->SetupGeometry(pProperty, pShape);
-    pShape->spProperties[1] = pProperty;
-    return pShape;
+        pProperty->methods->SetupGeometry(pProperty, shape);
+    shape->spProperties[1] = pProperty;
+    return shape;
 }
 }   // namespace ns_BSTestObjects_CreateBox
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -32,15 +32,15 @@ inline bool IsDisabled(const TESForm* apForm) { return (apForm->iFormFlags >> 11
 // src: PC_PDB_2019 0x1400fa9e0
 bool TES::CanAttach3D(TESObjectREFR* apRef)
 {
-    bool bCanAttach = !IsDeleted(apRef) && !IsDisabled(apRef);
-    if (bCanAttach)
+    bool bcanAttach = !IsDeleted(apRef) && !IsDisabled(apRef);
+    if (bcanAttach)
     {
-        Actor* pActor = (apRef->cFormType == FORM_TYPE_ACHR) ? static_cast<Actor*>(apRef) : 0;
-        if (pActor && pActor->pLoadedData && pActor->pCurrentProcess)
+        Actor* pactor = (apRef->cFormType == FORM_TYPE_ACHR) ? static_cast<Actor*>(apRef) : 0;
+        if (pactor && pactor->pLoadedData && pactor->pCurrentProcess)
         {
-            if (pActor->pCurrentProcess->Get3DUpdateFlag(RESET_3D_SKELETON))
-                bCanAttach = false;
+            if (pactor->pCurrentProcess->Get3DUpdateFlag(RESET_3D_SKELETON))
+                bcanAttach = false;
         }
     }
-    return bCanAttach;
+    return bcanAttach;
 }

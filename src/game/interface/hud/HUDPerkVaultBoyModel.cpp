@@ -5675,22 +5675,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData

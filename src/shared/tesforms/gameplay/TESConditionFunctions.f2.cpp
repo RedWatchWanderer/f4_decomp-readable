@@ -193,16 +193,16 @@ bool Cmd_GetRelativeAngle_Eval(ConditionCheckParams& arData, TESObjectREFR* apPa
 {
     TESObjectREFR* ref = arData.m_actionRef;
     if (ref && apParam1) {
-        NiPoint3 angle = ref->m_angle - apParam1->m_angle;
+        NiPoint3 diffAngle = ref->m_angle - apParam1->m_angle;
         switch (apParam2) {
         case 'X':
-            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.x);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(diffAngle.x);
             break;
         case 'Y':
-            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.y);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(diffAngle.y);
             break;
         case 'Z':
-            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(angle.z);
+            arfReturnValue = RAD_TO_DEG_TESConditionFunctions * NormalizeAngle(diffAngle.z);
             break;
         }
         if (Script_m_bSystemOutput)
@@ -542,16 +542,16 @@ bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& arData, void* apParam1, void
 {
     afReturnValue = 0;
     if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+        Actor* pmobile = arData.m_actionRef->AsActor();
         TESObjectREFR* target = (TESObjectREFR*)apParam1;
-        if (actor && target) {
-            const __m128 d = _mm_sub_ps(target->m_position, actor->m_position);
+        if (pmobile && target) {
+            const __m128 d = _mm_sub_ps(target->m_position, pmobile->m_position);
             NiPoint3 headingToTarget;
             headingToTarget.x = _mm_cvtss_f32(d);
             headingToTarget.y = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0x55));
             headingToTarget.z = _mm_cvtss_f32(_mm_shuffle_ps(d, d, 0xaa));
             if (headingToTarget.x != 0.0f || headingToTarget.y != 0.0f) {
-                const float angle = NiPoint3_GetZAngleFromVector(headingToTarget) - actor->GetHeading();
+                const float angle = NiPoint3_GetZAngleFromVector(headingToTarget) - pmobile->GetHeading();
                 const float pi = DEG_180_TESConditionFunctions;
                 const float twoPi = DEG_360_TESConditionFunctions;
                 afReturnValue = angle;
@@ -1357,15 +1357,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetWantBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
-    if (actor) {
-        if (actor->WantsToBlock())
+    Actor* pact = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    if (pact) {
+        if (pact->WantsToBlock())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             const char* wants = afReturnValue != 0.0f ? "wants" : "doesn't want";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(actor), wants,
-                actor->GetBlocking() ? "" : "not ");
+            log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(pact), wants,
+                pact->GetBlocking() ? "" : "not ");
         }
     }
     return true;
@@ -1823,8 +1823,8 @@ bool Cmd_GetActorCrimePlayerEnemy_Eval(ConditionCheckParams& arData, void* apPar
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
-            CrimeEnemyData* data = actor->m_extraList->GetPlayerCrimeList();
-            if (data && (data->m_second || data->m_first))
+            CrimeEnemyData* pcrime = actor->m_extraList->GetPlayerCrimeList();
+            if (pcrime && (pcrime->m_second || pcrime->m_first))
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -2345,8 +2345,8 @@ bool Cmd_HasAssociationType_Eval(ConditionCheckParams& arData, void* apParam1, v
     BGSAssociationType* type = (BGSAssociationType*)apParam2;
     if (!actor || !other || !type)
         return true;
-    BGSRelationship* relationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
-    if (relationship && type == relationship->m_associationType)
+    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
+    if (prelationship && type == prelationship->m_associationType)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
@@ -2410,8 +2410,8 @@ bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& arData, void* apParam1
     Actor* other = (Actor*)apParam1;
     if (!actor || !other)
         return true;
-    BGSRelationship* relationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
-    if (relationship && relationship->GetFamilyRelationship())
+    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(actor->m_baseObject, other->m_baseObject);
+    if (prelationship && prelationship->GetFamilyRelationship())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
@@ -2467,16 +2467,16 @@ bool Script_HasParentRelationshipConditionFunction(ConditionContext* arData, Rel
 
     RelationshipForm* first = AsParticipantForm(arData->subject);
     if (first && apParam1) {
-        RelationshipParticipant* participant = first->participant;
-        Relationship* relationship = BGSRelationship_GetRelationship(participant, apParam1->participant);
-        if (relationship && relationship->parent == participant)
+        RelationshipParticipant* pnpc1 = first->participant;
+        Relationship* prelationship = BGSRelationship_GetRelationship(pnpc1, apParam1->participant);
+        if (prelationship && prelationship->parent == pnpc1)
             *afReturnValue = 1.0f;
 
         if (Script_m_bSystemOutput) {
             if (*afReturnValue != 0.0f) {
                 DiagnosticOutput* output = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 ConsoleLog_PrintLine(output, "%s is the parent  of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(apParam1));
-            } else if (relationship) {
+            } else if (prelationship) {
                 DiagnosticOutput* output = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 ConsoleLog_PrintLine(output, "%s is the child of %s", TESObjectREFR_GetBaseFullName(first), TESObjectREFR_GetBaseFullName(apParam1));
             } else {
@@ -2660,13 +2660,13 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 		{
 		if (Actor_GetProcessLevel(actor) == 0)
 		{
-		void* process = actor->middleProcess;
+		void* pprocess = actor->middleProcess;
 		float value;
 		switch ((int)apParam1)
 		{
 		case 'X':
 			{
-				const PathPoint3* v = AIProcess_QPathingDesiredMovementSpeed(process);
+				const PathPoint3* v = AIProcess_QPathingDesiredMovementSpeed(pprocess);
 				float z = v->z;
 				float flat = v->x * v->x + v->y * v->y;
 				float angle = SafeAcos(sqrtf(flat) / sqrtf(z * z + flat));
@@ -2677,13 +2677,13 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			break;
 		case 'Z':
 			{
-				const PathPoint2* v = AIProcess_QPathingCurrentMovementSpeed(process);
+				const PathPoint2* v = AIProcess_QPathingCurrentMovementSpeed(pprocess);
 				if (v->x == 0.0f && v->y == 0.0f)
 				{
 					value = 0.0f;
 					goto store;
 				}
-				value = NiPoint3_GetZAngleFromVector(AIProcess_QPathingCurrentMovementSpeed(process)) * RAD_TO_DEG_TESConditionFunctions;
+				value = NiPoint3_GetZAngleFromVector(AIProcess_QPathingCurrentMovementSpeed(pprocess)) * RAD_TO_DEG_TESConditionFunctions;
 			}
 			break;
 		default:
@@ -2816,11 +2816,11 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *arData,
     Actor *actor = arData->reference->asActor();
     if (actor) {
       if (Actor_GetProcessLevel(actor) == 0) {
-        AIProcess *process = actor->currentProcess;
+        AIProcess *pprocess = actor->currentProcess;
         float degrees = 0.0f;
         switch (static_cast<int>(apParam1)) {
         case 'X': {
-          const Velocity &v = AIProcess_QPathingCurrentMovementSpeed(process);
+          const Velocity &v = AIProcess_QPathingCurrentMovementSpeed(pprocess);
           float horizontal = v.x * v.x + v.y * v.y;
           float cosine = sqrtf(horizontal) / sqrtf(horizontal + v.z * v.z);
           float angle = cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f)
@@ -2834,9 +2834,9 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *arData,
           degrees = 0.0f;
           break;
         case 'Z': {
-          const Velocity &velocity = AIProcess_QPathingCurrentMovementSpeed(process);
+          const Velocity &velocity = AIProcess_QPathingCurrentMovementSpeed(pprocess);
           if (velocity.x != 0.0f || velocity.y != 0.0f)
-            degrees = AIProcess_QPathingCurrentMovementSpeed(process).NiPoint3_GetZAngleFromVector() * RAD_TO_DEG_TESConditionFunctions;
+            degrees = AIProcess_QPathingCurrentMovementSpeed(pprocess).NiPoint3_GetZAngleFromVector() * RAD_TO_DEG_TESConditionFunctions;
           break;
         }
         default:
@@ -2908,14 +2908,14 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1,
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             if (actor->m_currentProcess) {
-                float direction = actor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
-                if (direction > 360.0f)
-                    direction = fmodf(direction, 360.0f);
-                else if (direction < 0)
-                    direction = fmodf(direction, 360.0f) + 360.0f;
-                afReturnValue = direction;
+                float freturnValue = actor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
+                if (freturnValue > 360.0f)
+                    freturnValue = fmodf(freturnValue, 360.0f);
+                else if (freturnValue < 0)
+                    freturnValue = fmodf(freturnValue, 360.0f) + 360.0f;
+                afReturnValue = freturnValue;
                 if (Script_m_bSystemOutput)
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", direction);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", freturnValue);
             } else {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection: actor does not have a process");
             }
@@ -3443,9 +3443,9 @@ bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam
 {
     arReturnValue = 0;
     if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
-        if (actor) {
-            BGSObjectInstance weapon = actor->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        Actor* pactor = arData.m_actionRef->AsActor();
+        if (pactor) {
+            BGSObjectInstance weapon = pactor->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             if (weapon.m_object) {
                 if (weapon.m_instanceData ? weapon.m_instanceData->HasScope() : weapon.m_object->m_weaponData.HasScope())
                     arReturnValue = 1.0f;
@@ -3525,9 +3525,9 @@ bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& arData, TESForm* apParam1, 
     if (apParam1 && apParam1->m_formType == 0x3d) {
         PlayerCharacter* player = pPlayer_2;
         if (player && player->m_parentCell && !player->IsInChargen() && !player->IsTeleporting()) {
-            TESRegionList* regions = player->m_parentCell->GetRegionList(false);
-            if (regions) {
-                for (TESRegionList::Node* node = &regions->m_head; node; node = node->m_next) {
+            TESRegionList* preglist = player->m_parentCell->GetRegionList(false);
+            if (preglist) {
+                for (TESRegionList::Node* node = &preglist->m_head; node; node = node->m_next) {
                     if (node->m_item == apParam1) {
                         afReturnValue = 1.0f;
                         break;
@@ -3590,9 +3590,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_LastCrippledCondition_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* pactor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     ActorValueInfo* actorValue = (ActorValueInfo*)apParam1;
-    if (actorValue && actor && actor->m_currentProcess && actor->m_currentProcess->GetLastCrippledValue() == actorValue)
+    if (actorValue && pactor && pactor->m_currentProcess && pactor->m_currentProcess->GetLastCrippledValue() == actorValue)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput && actorValue) {
         if (afReturnValue != 0.0f) {
@@ -3757,15 +3757,15 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* apParam1, void* param2,
     afReturnValue = 0;
     if (!params.m_actionRef)
         return true;
-    Actor* actor = params.m_actionRef->AsActor();
+    Actor* pact = params.m_actionRef->AsActor();
     TESObjectREFR* ref = (TESObjectREFR*)apParam1;
-    if (actor && ref) {
+    if (pact && ref) {
         const uint8_t type = ref->m_baseObject->m_formType;
         if (type == 0x1f || type == 0x20 || type == 0x37) {
-            REFR_LOCK* lock = ref->GetLock();
-            if (lock) {
+            REFR_LOCK* plock = ref->GetLock();
+            if (plock) {
                 int32_t count = 0;
-                if (lock->m_key && actor->HasObjects(lock->m_key, 0, 1, 0, &count))
+                if (plock->m_key && pact->HasObjects(plock->m_key, 0, 1, 0, &count))
                     afReturnValue = 1.0f;
             }
         }

@@ -222,19 +222,19 @@ int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* aP0)
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = apArg1;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, apArg1->m10, 0x10);
-    if (result != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, apArg1->m10, 0x10);
+    if (iindex != -1)
     {
         void* __restrict value = aP0->m0;
         unsigned short value2 = aP0->m8;
-        Object3* dst = (Object3*)((uint8_t*)apArg1->m8 + (((uint64_t)result) << 4));
+        Object3* dst = (Object3*)((uint8_t*)apArg1->m8 + (((uint64_t)iindex) << 4));
         if (dst != 0)
         {
             dst->m0 = value;
             dst->m8 = value2;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSFastNavmeshTriHandle
 
@@ -358,8 +358,8 @@ struct Unknown_Policy {
 
 Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor)
 {
-    uint32_t count = apNode->count;
-    if (count != 0) {
+    uint32_t uientry = apNode->count;
+    if (uientry != 0) {
         const Unknown_MapEntry* pEntry = apNode->entries;
         Unknown_Node* const* ppChild = apNode->children;
         do {
@@ -375,7 +375,7 @@ Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const Unknow
             }
             ++pEntry;
             ++ppChild;
-        } while (--count);
+        } while (--uientry);
         Unknown_Result result;
         if (*ppChild) {
             result = BSTBTreePolicy_IterateNode_AStarNode(*ppChild, arFunctor);

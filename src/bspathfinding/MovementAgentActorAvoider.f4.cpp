@@ -396,8 +396,8 @@ private:
 void MovementAgentActorAvoider::AddRestrictionsForRepath(
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
 {
-    IMovementQueryPathingState* pPathingState = pRegisterInterface ? pRegisterInterface->unknown018(IMovementQueryPathingState_TypeString) : 0;
-    if (!pPathingState || pPathingState->GetCurrentPathingState() != 2)
+    IMovementQueryPathingState* pquery = pRegisterInterface ? pRegisterInterface->unknown018(IMovementQueryPathingState_TypeString) : 0;
+    if (!pquery || pquery->GetCurrentPathingState() != 2)
         UpdateAvoidActors(0.0f);
 
     if (AvoidActorsA.size == 0)

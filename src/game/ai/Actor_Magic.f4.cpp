@@ -914,9 +914,9 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
   for (SpellItem *spell : AddedSpellsA)
     if (spell && IsPermanentSpell(spell))
       Dispel(spell, ActorHandle(), 0);
-  if (ExtraAliasInstanceArray *aliases = ExtraDataList_GetExtraAliasInstanceArray(extraList)) {
+  if (ExtraAliasInstanceArray *paliasextra = ExtraDataList_GetExtraAliasInstanceArray(extraList)) {
     DispelAliasSpellVisitor visitor = {DispelAliasSpellVisitor_vftable, this};
-    ExtraAliasInstanceArray_ForEachAlias(aliases, &visitor);
+    ExtraAliasInstanceArray_ForEachAlias(paliasextra, &visitor);
   }
   if (abEvery)
     if (TESForm *form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
@@ -2037,10 +2037,10 @@ void Actor::TransferCommandedActor(Actor* apNewCommander)
         {
             StopCombatAlarmAndMusic();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(this, false);
-            ActiveEffect* pEffect = CheckSummonedActor(false);
-            if (pEffect)
-                spoldCommander->TransferEffect(pEffect, apNewCommander);
-            InitCommandedActor(apNewCommander, pEffect);
+            ActiveEffect* psummonEffect = CheckSummonedActor(false);
+            if (psummonEffect)
+                spoldCommander->TransferEffect(psummonEffect, apNewCommander);
+            InitCommandedActor(apNewCommander, psummonEffect);
         }
     }
 }

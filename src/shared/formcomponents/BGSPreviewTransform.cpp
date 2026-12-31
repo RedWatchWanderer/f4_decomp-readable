@@ -112,9 +112,9 @@ struct TESForm { VT* vt; };
 void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
 {
     if (apForm) {
-        void* r = apForm->vt->fn(apForm);
-        if (r) {
-            void* p = *(void**)((char*)r + 8);
+        void* ptranscomp = apForm->vt->fn(apForm);
+        if (ptranscomp) {
+            void* p = *(void**)((char*)ptranscomp + 8);
             if (p)
                 return p;
         }

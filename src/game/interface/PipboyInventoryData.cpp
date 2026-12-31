@@ -190,7 +190,7 @@ namespace PipboyInventoryUtils
 // src: PC_PDB_2019 0x140c0a7d0
 bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 {
-    unsigned int filledSlots = apArmor != nullptr ? apArmor->GetFilledSlots() : 0;
+    unsigned int uifilledSlots = apArmor != nullptr ? apArmor->GetFilledSlots() : 0;
     bool result = false;
 
     if (aSlot < 9)
@@ -198,35 +198,35 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
         switch (aSlot)
         {
         case 0:
-            if ((filledSlots & 0x7C0) == 0)
+            if ((uifilledSlots & 0x7C0) == 0)
             {
                 if (apArmor == nullptr || !apArmor->keywordForm.HasKeyword(PowerArmor_GetFrameKeyword(), nullptr))
                     return false;
             }
             return true;
         case 1:
-            result = (filledSlots & 0x4000) != 0;
+            result = (uifilledSlots & 0x4000) != 0;
             break;
         case 2:
-            result = (filledSlots & 0x8000) != 0;
+            result = (uifilledSlots & 0x8000) != 0;
             break;
         case 3:
-            result = (filledSlots & 0x1000) != 0;
+            result = (uifilledSlots & 0x1000) != 0;
             break;
         case 4:
-            result = (filledSlots & 0x2000) != 0;
+            result = (uifilledSlots & 0x2000) != 0;
             break;
         case 5:
-            result = (filledSlots & 0x800) != 0;
+            result = (uifilledSlots & 0x800) != 0;
             break;
         case 6:
-            result = (filledSlots & 0x10001) != 0;
+            result = (uifilledSlots & 0x10001) != 0;
             break;
         case 7:
-            result = (filledSlots & 0x20000) != 0;
+            result = (uifilledSlots & 0x20000) != 0;
             break;
         case 8:
-            result = (filledSlots & 0xC0000) == 0xC0000;
+            result = (uifilledSlots & 0xC0000) == 0xC0000;
             break;
         default:
             result = false;
@@ -296,20 +296,20 @@ inline bool MatchesSlot(const TESObjectARMO* armor, unsigned slot)
 // src: PC_PDB_2019 0x140c0a960
 unsigned GetNumSlotMatches(const TESObjectARMO* armor)
 {
-    unsigned count = 0;
+    unsigned numSlotsMatched = 0;
     if (MatchesSlot(armor, 0)) {
-        count = 5;
+        numSlotsMatched = 5;
     } else {
         if (MatchesSlot(armor, 5))
-            ++count;
+            ++numSlotsMatched;
         if (MatchesSlot(armor, 3))
-            ++count;
+            ++numSlotsMatched;
         if (MatchesSlot(armor, 4))
-            ++count;
+            ++numSlotsMatched;
         if (MatchesSlot(armor, 1))
-            ++count;
+            ++numSlotsMatched;
         if (MatchesSlot(armor, 2))
-            ++count;
+            ++numSlotsMatched;
     }
     bool coversHead = MatchesSlot(armor, 6);
     if (!coversHead)
@@ -317,8 +317,8 @@ unsigned GetNumSlotMatches(const TESObjectARMO* armor)
     if (!coversHead)
         coversHead = MatchesSlot(armor, 8);
     if (coversHead)
-        ++count;
-    return count;
+        ++numSlotsMatched;
+    return numSlotsMatched;
 }
 }
 }   // namespace ns_PipboyInventoryUtils_GetNumSlotMatches
@@ -698,10 +698,10 @@ int GetFilterFlag(const BGSInventoryItem* apInventoryItem, const BGSInventoryIte
         filter = kMisc | kNote;
         break;
     case kMiscForm: {
-        const TESObjectMISC* misc = object->AsMisc();
-        if (misc->IsLooseMod())
+        const TESObjectMISC* pmisc = object->AsMisc();
+        if (pmisc->IsLooseMod())
             filter = kMod;
-        else if ((!apStack || !apStack->extra->HasQuestObjectAlias()) && misc->HasComponents())
+        else if ((!apStack || !apStack->extra->HasQuestObjectAlias()) && pmisc->HasComponents())
             filter = kJunk;
         else
             filter = kMisc;
@@ -967,18 +967,18 @@ public:
 
 unsigned int PipboyInventoryData::PipboyInventoryData_GetIndexFromObjectID(unsigned int aValueID) const
 {
-    unsigned int index = 0;
-    bool found = false;
+    unsigned int itemIndex = 0;
+    bool foundItem = false;
 
-    for (Iter it(!m_sortedItems.size ? 0 : m_sortedItems.data); !found && it != Iter(m_sortedItems.size, m_sortedItems.data); ++it)
+    for (Iter it(!m_sortedItems.size ? 0 : m_sortedItems.data); !foundItem && it != Iter(m_sortedItems.size, m_sortedItems.data); ++it)
     {
         if (PipboyValue_GetId(*it) == aValueID)
-            found = true;
+            foundItem = true;
         else
-            ++index;
+            ++itemIndex;
     }
 
-    return found ? index : 0xFFFFFFFF;
+    return foundItem ? itemIndex : 0xFFFFFFFF;
 }
 }   // namespace ns_PipboyInventoryData_GetIndexFromObjectID
 
@@ -1180,10 +1180,10 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, &str_empty, 0);
     void* effectData = *(void* *)&(apEffect)->pEffectSetting;
-    void* info = *(void**)((uint8_t*)effectData + 0xd8);
-    if (info == 0)
+    void* pinfo = *(void**)((uint8_t*)effectData + 0xd8);
+    if (pinfo == 0)
         return;
-    if (ActorValueInfo_QAbbreviation(info) != 0)
+    if (ActorValueInfo_QAbbreviation(pinfo) != 0)
     {
         void* effect = *(void* *)&(apEffect)->pEffectSetting;
         if (*(uint32_t*)((uint8_t*)effect + 0xd0) == 0x22)
@@ -1193,7 +1193,7 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
             if (*(void**)((uint8_t*)instance + 0xd8) == value)
             {
                 const char* format = sItemCardMax_uValue_str;
-                const char* abbrev = ActorValueInfo_QAbbreviation(info);
+                const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&arOutAbbrev, format, abbrev);
                 return;
             }
@@ -1203,16 +1203,16 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
             if (*(void**)((uint8_t*)instance + 8) == value)
             {
                 const char* format = sItemCardMax_uValue_str;
-                const char* abbrev = ActorValueInfo_QAbbreviation(info);
+                const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&arOutAbbrev, format, abbrev);
                 return;
             }
         }
-        const char* abbrev = ActorValueInfo_QAbbreviation(info);
+        const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, abbrev, 0);
         return;
     }
-    const char* name = ActorValueInfo_GetActorValueName(info);
+    const char* name = ActorValueInfo_GetActorValueName(pinfo);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, name, 0);
 }
 }   // namespace ns_PipboyInventoryData_GetAbbrev
@@ -1273,27 +1273,27 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_BGSInventoryListEvent(
         }
         else if (arEvent->object)
         {
-            void* list = TESObjectREFR_GetInventoryItem(pPlayer_2, arEvent->object);
-            Stack* item = BGSInventoryItem_GetStackAt(list, arEvent->itemID);
+            void* pinventoryItem = TESObjectREFR_GetInventoryItem(pPlayer_2, arEvent->object);
+            Stack* pstack = BGSInventoryItem_GetStackAt(pinventoryItem, arEvent->itemID);
             uint16_t type = arEvent->type;
-            if (type == 3 || (item && !(bool)((item->usFlags >> 5) & 1)))
+            if (type == 3 || (pstack && !(bool)((pstack->usFlags >> 5) & 1)))
             {
                 if (type == 2)
                 {
-                    if (InventoryUserUIUtils_IsValidItem_Stack(list, item))
-                        PipboyInventoryData_RepopulateItem(data, list);
+                    if (InventoryUserUIUtils_IsValidItem_Stack(pinventoryItem, pstack))
+                        PipboyInventoryData_RepopulateItem(data, pinventoryItem);
                 }
                 else if (type == 1)
                 {
-                    PipboyInventoryData_RepopulateItem(data, list);
+                    PipboyInventoryData_RepopulateItem(data, pinventoryItem);
                 }
                 else if (type == 0)
                 {
-                    PipboyInventoryData_RepopulateItem(data, list);
+                    PipboyInventoryData_RepopulateItem(data, pinventoryItem);
                 }
                 else if (type == 3)
                 {
-                    PipboyInventoryData_RemoveItem(data, list);
+                    PipboyInventoryData_RemoveItem(data, pinventoryItem);
                 }
             }
         }
@@ -1341,9 +1341,9 @@ extern "C" int PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent(PipboyInv
         void* p = *reinterpret_cast<void**>(arEvent->unk08);
         uint32_t edi = *(reinterpret_cast<uint8_t*>(p) + 0x1a);
         if (edi == 0x1d || edi == 0x2b) {
-            void* r = TESObjectREFR_GetInventoryItem(reinterpret_cast<void*>(pPlayer_2));
-            if (r != nullptr) {
-                PipboyInventoryData_RepopulateItem(base, r);
+            void* pinventoryItem = TESObjectREFR_GetInventoryItem(reinterpret_cast<void*>(pPlayer_2));
+            if (pinventoryItem != nullptr) {
+                PipboyInventoryData_RepopulateItem(base, pinventoryItem);
             }
             PipboyInventoryData_PopulateComparisonInfoForSection(base, edi);
         }
@@ -1672,16 +1672,16 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const BGSInventoryItemEve
     (void)apSource;
     if (rEvent.hOwner == hPlayer_2) {
         PipboyDataGroup_LockDataGroup(this);
-        const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEvent.hItem);
-        if (item) {
-            uint32_t key = item->pObject->uiFormID;
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEvent.hItem);
+        if (pitem) {
+            uint32_t key = pitem->pObject->uiFormID;
             uint32_t hash;
             BSCRC32::GenerateCRC(hash, key, 0);
             ItemEntryMap::Entry* entry = ItemEntries.GetBucket(hash);
             if (entry && entry->pNext) {
                 do {
                     if (entry->key == key) {
-                        RepopulateItem(item);
+                        RepopulateItem(pitem);
                         break;
                     }
                     entry = entry->pNext;
@@ -1832,8 +1832,8 @@ void PipboyInventoryData::AddItemToData(const BGSInventoryItem* apInventoryItem,
         return;
     }
 
-    PipboyArray* array = static_cast<PipboyArray*>(ScatterTableFindValue(entry->object, PipboyInventoryData_StackIDKeySC));
-    array->CreateElement(auiStackID);
+    PipboyArray* pstackids = static_cast<PipboyArray*>(ScatterTableFindValue(entry->object, PipboyInventoryData_StackIDKeySC));
+    pstackids->CreateElement(auiStackID);
     UpdateMergeableData(apStack, entry->object);
 }
 }   // namespace ns_PipboyInventoryData_AddItemToData
@@ -2357,7 +2357,7 @@ void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* apStack, ui
 {
     uint8_t* pipboyInventoryData;
     uint64_t t1;
-    int8_t quickkeyIndex;
+    int8_t quickkeyIdx;
     uint8_t* r3;
     uint64_t t4;
     if (((uint64_t)apStack != (uint64_t)0)) {
@@ -2368,12 +2368,12 @@ void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* apStack, ui
                 ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pipboyInventoryData) + 0x28))(pipboyInventoryData);
             }
             t1 = *(uint64_t*)(apStack + 0x18);
-            quickkeyIndex = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
-            if (((int8_t)quickkeyIndex >= (int8_t)0x0)) {
+            quickkeyIdx = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
+            if (((int8_t)quickkeyIdx >= (int8_t)0x0)) {
                 r3 = PipboyObject_GetMember_PipboyPrimitiveValue_int(apData, PipboyInventoryData_FavoriteKeySC);
-                if ((*(uint32_t*)(r3 + 0x18) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIndex)) {
+                if ((*(uint32_t*)(r3 + 0x18) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx)) {
                     t4 = *(uint64_t*)(r3);
-                    *(uint32_t*)(r3 + 0x18) = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIndex;
+                    *(uint32_t*)(r3 + 0x18) = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx;
                     ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(r3);
                     return;
                 } else {
@@ -2493,12 +2493,12 @@ void* PipboyInventoryData_AddItemCardInfoEntry(PipboyInventoryData* self, const 
 {
     __int64 slotA[1];
     void* element = BSFixedStringCS_ctor_2(slotA, apString);
-    void* result = PipboyInventoryData_BaseAddItemCardInfoEntry(self, element, arItemCardSection);
+    void* cardInfoEntry = PipboyInventoryData_BaseAddItemCardInfoEntry(self, element, arItemCardSection);
     BSFixedStringCS_dtor(slotA);
 
     __int64 slotB[1];
     void* value2 = BSFixedStringCS_ctor_2(slotB, aValue);
-    PipboyObject_CreateMember_BSFixedStringCS(result, PipboyInventoryData_ValueKeySC, value2);
+    PipboyObject_CreateMember_BSFixedStringCS(cardInfoEntry, PipboyInventoryData_ValueKeySC, value2);
     BSFixedStringCS_dtor(slotB);
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2507,7 +2507,7 @@ void* PipboyInventoryData_AddItemCardInfoEntry(PipboyInventoryData* self, const 
     Primitive* value = (Primitive*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
     if (value)
     {
-        PipboyValue_ctor(value, result);
+        PipboyValue_ctor(value, cardInfoEntry);
         value->m_kind = 1;
         value->m_vtbl = PipboyPrimitiveValue_unsigned_int_vftable;
     }
@@ -2516,9 +2516,9 @@ void* PipboyInventoryData_AddItemCardInfoEntry(PipboyInventoryData* self, const 
         value = 0;
     }
 
-    PipboyObject_AddMember(result, PipboyInventoryData_ValueTypeKeySC, value);
+    PipboyObject_AddMember(cardInfoEntry, PipboyInventoryData_ValueTypeKeySC, value);
     BSFixedStringCS_dtor((void*)aValue);
-    return result;
+    return cardInfoEntry;
 }
 }   // namespace ns_PipboyInventoryData_AddItemCardInfoEntry
 
@@ -2942,7 +2942,7 @@ void PipboyInventoryData::RepopulateItem(const BGSInventoryItem* apInventoryItem
     BSsprintf_char_uint64(arrayKeyChar, sizeof(arrayKeyChar), "%d", 43);
     BSFixedString arrayKey(arrayKeyChar);
     PipboyArray* items = rInventoryObject.Get<PipboyArray>(arrayKey);
-    const TESAmmo* ammo = static_cast<const TESAmmo*>(apInventoryItem->object);
+    const TESAmmo* pammo = static_cast<const TESAmmo*>(apInventoryItem->object);
     if (items) {
       for (unsigned i = 0; i < PipboyArray_GetSize(items); ++i) {
         PipboyObject* item = static_cast<PipboyObject*>(items->data[i]);
@@ -2954,10 +2954,10 @@ void PipboyInventoryData::RepopulateItem(const BGSInventoryItem* apInventoryItem
           bool same;
           {
             BSFixedStringCS text(name->value);
-            same = operator_eq_char_BSFixedStringCS(BGSLocalizedString_QString(&ammo->shortDesc), text);
+            same = operator_eq_char_BSFixedStringCS(BGSLocalizedString_QString(&pammo->shortDesc), text);
           }
           if (!same) continue;
-          if (TESAmmo_GetReloadsWithAmmoRef(ammo) && pPlayer_2->weaponAmmoRef) {
+          if (TESAmmo_GetReloadsWithAmmoRef(pammo) && pPlayer_2->weaponAmmoRef) {
             PipboyString* amount = PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(stats->GetObject(j), PipboyInventoryData_ValueKeySC);
             if (amount) amount->Set("-");
           } else {
@@ -4012,13 +4012,13 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
     EffectSetting* object = arg->object;
     if (object != 0 && !((uint8_t)(object->data_iFlags >> 15) & 1))
     {
-    void* handle = EffectSetting_GetResistanceVariable(object);
-    float value = EffectItem_GetMagnitude(arg);
-    BGSEntryPoint_HandleEntryPoint(0x1d, (*&pPlayer_2), context->unk00, context->unk08, &value);
+    void* pinfo = EffectSetting_GetResistanceVariable(object);
+    float mag = EffectItem_GetMagnitude(arg);
+    BGSEntryPoint_HandleEntryPoint(0x1d, (*&pPlayer_2), context->unk00, context->unk08, &mag);
 
-    if (handle != 0 && value > 0.0f)
+    if (pinfo != 0 && mag > 0.0f)
     {
-        int match = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(handle);
+        int match = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(pinfo);
         ElementArray* array = context->array;
         uint32_t count = array->count;
         uint32_t index = 0xFFFFFFFF;
@@ -4030,7 +4030,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
                 index = i;
         }
         if (index != 0xFFFFFFFF)
-            array->items[index].amount += value;
+            array->items[index].amount += mag;
     }
     }
     return BSContainer::Continue;
@@ -4955,17 +4955,17 @@ int PipboyInventoryData_lambda_2be16369_operator_call(Ctx* self, Ref* ref)
     {
         if (TESCondition_IsTrue_TESObjectREFR(ref->sub, pPlayer_2, pPlayer_2) && EffectSetting_CheckConditions(ref->form, pPlayer_2, pPlayer_2))
         {
-            void* effect = *(void**)((char*)ref->form + 0xd8);
-            float v = EffectItem_GetMagnitude(ref);
-            if (effect && v > 0.0f)
+            void* pinfo = *(void**)((char*)ref->form + 0xd8);
+            float mag = EffectItem_GetMagnitude(ref);
+            if (pinfo && mag > 0.0f)
             {
-                const char* n = ActorValueInfo_QAbbreviation(effect);
+                const char* n = ActorValueInfo_QAbbreviation(pinfo);
                 if (n && *n)
                 {
                     Str_BSFixedStringCS_dtor tmp;
-                    const char* nn = ActorValueInfo_QAbbreviation(effect);
+                    const char* nn = ActorValueInfo_QAbbreviation(pinfo);
                     Str_BSFixedStringCS_dtor* r = BSFixedStringCS_ctor_char(&tmp, nn);
-                    PipboyInventoryData_AddItemCardInfoEntry_float(*(void**)self->b, r, v, self->a);
+                    PipboyInventoryData_AddItemCardInfoEntry_float(*(void**)self->b, r, mag, self->a);
                 }
             }
         }
@@ -5048,13 +5048,13 @@ struct PipboyInventoryData_lambda_c53eda14_operator_call_Struct {
 
 extern "C" int PipboyInventoryData_lambda_c53eda14_operator_call(PipboyInventoryData_lambda_c53eda14_operator_call_Struct* self, void* arStack)
 {
-    void* result = PipboyInventoryData_GetMergeableStackEntry(self->unk00, *self->unk08, arStack);
-    if (result != nullptr) {
+    void* pstackEntry = PipboyInventoryData_GetMergeableStackEntry(self->unk00, *self->unk08, arStack);
+    if (pstackEntry != nullptr) {
         void** p = self->unk08;
         void* v = *p;
         void* inner = *static_cast<void**>(v);
         uint8_t flag = *(static_cast<uint8_t*>(inner) + 0x1A);
-        PipboyInventoryData_PopulateComparisonInfoForItem(self->unk00, flag, *static_cast<void**>(result));
+        PipboyInventoryData_PopulateComparisonInfoForItem(self->unk00, flag, *static_cast<void**>(pstackEntry));
     }
     return BSContainer::Continue;
 }
@@ -5375,14 +5375,14 @@ unsigned int ArrayPartitionRecursive_PipboyObject(SortedRange* range, void* item
 void ArrayQuickSortRecursive_PipboyObject(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_PipboyObject(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_PipboyObject(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_PipboyObject(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_PipboyObject(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_PipboyObject
@@ -5653,9 +5653,9 @@ static inline void* AllocateView()
 MenuView* PipboyArray_CreateElement_PipboyObject(Menu* menu)
 {
     void* storage = AllocateView();
-    MenuView* view = storage ? PipboyObject_ctor(storage, menu) : 0;
-    PipboyArray_AddElement(menu, view);
-    return view;
+    MenuView* pelement = storage ? PipboyObject_ctor(storage, menu) : 0;
+    PipboyArray_AddElement(menu, pelement);
+    return pelement;
 }
 }   // namespace ns_PipboyArray_CreateElement_PipboyObject
 
@@ -5734,26 +5734,26 @@ inline void* AllocateValue(size_t size)
 
 PipboyUnsignedValue* PipboyArray_CreateElementAt_unsigned_int(PipboyArray* array, uint32_t aiIndex, uint32_t aValue, bool abReplace)
 {
-    PipboyUnsignedValue* entry = static_cast<PipboyUnsignedValue*>(AllocateValue(sizeof(PipboyUnsignedValue)));
-    if (entry)
+    PipboyUnsignedValue* pelement = static_cast<PipboyUnsignedValue*>(AllocateValue(sizeof(PipboyUnsignedValue)));
+    if (pelement)
     {
-        PipboyValue_ctor(entry, array);
-        entry->value = aValue;
-        entry->dispatch = PipboyPrimitiveValue_unsigned_int_vftable;
+        PipboyValue_ctor(pelement, array);
+        pelement->value = aValue;
+        pelement->dispatch = PipboyPrimitiveValue_unsigned_int_vftable;
     }
     else
     {
-        entry = 0;
+        pelement = 0;
     }
     if (abReplace)
     {
-        PipboyArray_SetElement(array, aiIndex, entry);
+        PipboyArray_SetElement(array, aiIndex, pelement);
     }
     else
     {
-        PipboyArray_InsertElement(array, entry, aiIndex);
+        PipboyArray_InsertElement(array, pelement, aiIndex);
     }
-    return entry;
+    return pelement;
 }
 }   // namespace ns_PipboyArray_CreateElementAt_unsigned_int
 
@@ -7727,12 +7727,12 @@ struct ForEachStackFunctor {
 
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const ForEachStackFunctor& arFunctor) const {
 	BSContainer::ForEachResult eResult = BSContainer::kContinue;
-	Stack* pStack = spStackData.get();
+	Stack* pstack = spStackData.get();
 	do {
-		if (!pStack)
+		if (!pstack)
 			break;
-		eResult = arFunctor(pStack);
-		pStack = pStack->spNextStack.get();
+		eResult = arFunctor(pstack);
+		pstack = pstack->spNextStack.get();
 	} while (eResult == BSContainer::kContinue);
 	return eResult;
 }
@@ -8338,16 +8338,16 @@ void BSTScatterTableBase_KillTable_BGSInventoryItem(EntryTable* table, void (*aF
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -8466,32 +8466,32 @@ bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousV
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -8744,13 +8744,13 @@ public:
 bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint32_t& aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    uint32_t result = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(entries, hash, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(entries, hash, aKey, aValue, arPreviousValue);
+    while (iresult == 0)
     {
         BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy();
-        result = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(entries, hash, aKey, aValue, arPreviousValue);
+        iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(entries, hash, aKey, aValue, arPreviousValue);
     }
-    return result == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
@@ -11495,9 +11495,9 @@ void BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTab
 
 void BSTScatterTableBase_Rehash_PipboyInventoryData(Table_BSTScatterTableBase_Rehash_PipboyInventoryData* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_PipboyInventoryData* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_PipboyInventoryData* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11516,23 +11516,23 @@ void BSTScatterTableBase_Rehash_PipboyInventoryData(Table_BSTScatterTableBase_Re
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_PipboyInventoryData* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_PipboyInventoryData* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PipboyInventoryData
@@ -11590,7 +11590,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSComponent() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -11612,19 +11612,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSComponent() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSComponent
@@ -11664,9 +11664,9 @@ void BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BST
 
 void BSTScatterTableBase_Rehash_BGSInventoryItem(Table_BSTScatterTableBase_Rehash_BGSInventoryItem* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BGSInventoryItem* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BGSInventoryItem* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11685,23 +11685,23 @@ void BSTScatterTableBase_Rehash_BGSInventoryItem(Table_BSTScatterTableBase_Rehas
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BGSInventoryItem* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BGSInventoryItem* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSInventoryItem
@@ -11742,9 +11742,9 @@ void BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScat
 
 void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11763,23 +11763,23 @@ void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatt
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy
@@ -12368,29 +12368,29 @@ bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTab
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -12431,28 +12431,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSComponent(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSComponent(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -12500,29 +12500,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -12554,29 +12554,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

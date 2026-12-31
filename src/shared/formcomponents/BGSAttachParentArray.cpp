@@ -439,11 +439,11 @@ void BGSAttachParentArray::Load(BSStreamer::ScrapStreamer& arStream, TESForm* ap
             TESFile* pFile = apOwner->GetFile(-1);
             TESForm::AddCompileIndex(uiid, pFile);
 
-            TESForm* pForm = TESForm::GetFormByNumericID(uiid);
-            if (!pForm || pForm->cFormType != 4)
+            TESForm* pform = TESForm::GetFormByNumericID(uiid);
+            if (!pform || pform->cFormType != 4)
                 continue;
 
-            SetParentGroupNumber((BGSKeyword*)pForm, uinum);
+            SetParentGroupNumber((BGSKeyword*)pform, uinum);
         }
     }
 }
@@ -627,15 +627,15 @@ uint32_t BSTArray_Add_BSTTuple_BGSKeyword(ArrayWrapper* array, void* aP0, uint32
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != -1) {
-        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (iindex != -1) {
+        Entry* entry = &static_cast<Entry*>(array->allocator.data)[iindex];
         if (entry != 0) {
             entry->field_00 = aP0;
             entry->field_08 = aP1;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BGSKeyword
 
@@ -1009,7 +1009,7 @@ void BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword(unsigned char
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -2050,7 +2050,7 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2067,8 +2067,8 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2079,7 +2079,7 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword
@@ -2224,27 +2224,27 @@ bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(HashTable* table, HashEn
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

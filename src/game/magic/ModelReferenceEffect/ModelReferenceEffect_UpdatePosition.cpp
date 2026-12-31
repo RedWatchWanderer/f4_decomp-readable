@@ -518,16 +518,16 @@ void ModelReferenceEffect::UpdatePosition()
                     NiNode* pkNode = pkTarget3D->IsNode();
                     if (pkNode && pkNode->GetArrayCount() > 0)
                     {
-                        NiAVObject* pkChild = pkNode->GetAt(0);
-                        if (pkChild)
+                        NiAVObject* pchild = pkNode->GetAt(0);
+                        if (pchild)
                         {
-                            pkNode = pkChild->IsNode();
+                            pkNode = pchild->IsNode();
                             if (pkNode && pkNode->GetArrayCount() > 0)
                             {
-                                pkChild = pkNode->GetAt(0);
-                                if (pkChild)
+                                pchild = pkNode->GetAt(0);
+                                if (pchild)
                                 {
-                                    pkNode = pkChild->IsNode();
+                                    pkNode = pchild->IsNode();
                                     if (pkNode && NiPoint3::ZERO != pkNode->m_kLocal.m_Translate)
                                         bUseAimLocation = false;
                                 }

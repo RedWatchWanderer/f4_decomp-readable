@@ -85,11 +85,11 @@ bool NiExtraData_RegisterStreamables(void* object, NiStream* stream);   // the b
 // streamables, then the string.
 bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& arStream)
 {
-    bool registered = NiExtraData_RegisterStreamables(object, &arStream);
-    if (registered) {
+    bool bsuccess = NiExtraData_RegisterStreamables(object, &arStream);
+    if (bsuccess) {
         arStream.RegisterFixedString(object + 3);
     }
-    return registered;
+    return bsuccess;
 }
 }   // namespace ns_BSBehaviorGraphExtraData_RegisterStreamables
 

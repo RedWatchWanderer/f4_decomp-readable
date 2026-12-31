@@ -118,9 +118,9 @@ bool Projectile::CheckExplosionProximity()
     float radius = base->Data.fExplosionProximity;
     if (pParentCell && !(pParentCell->sCellFlags & 1))
         radius *= fMineExteriorRadiusMult_uValue_str;
-    float radiusSquared = radius * radius;
-    bool triggered = false;
-    TESFaction* ownerFaction = 0;
+    float fsqrProximity = radius * radius;
+    bool bretVal = false;
+    TESFaction* pownerFaction = 0;
     Actor* target = 0;
     {
         NiPointer<TESObjectREFR> spshooter;
@@ -128,7 +128,7 @@ bool Projectile::CheckExplosionProximity()
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(shooterHandle, spshooter);
         Actor* shooter = spshooter ? AsActor(spshooter) : 0;
         if (!shooter)
-            ownerFaction = TESObjectREFR_GetOwnerAsFaction(this);
+            pownerFaction = TESObjectREFR_GetOwnerAsFaction(this);
 
         for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
             {
@@ -142,28 +142,28 @@ bool Projectile::CheckExplosionProximity()
             const ActorVTable* table = *reinterpret_cast<const ActorVTable* const*>(target);
             if (table->IsChild(target) || Actor_GetGhost(target) || TestActorFlag(*target, 26))
                 continue;
-            if (SquaredDistance(target->data.Location, data.Location) < radiusSquared &&
-                Projectile_GetMineReactsToTarget(this, target, shooter, ownerFaction)) {
-                triggered = true;
+            if (SquaredDistance(target->data.Location, data.Location) < fsqrProximity &&
+                Projectile_GetMineReactsToTarget(this, target, shooter, pownerFaction)) {
+                bretVal = true;
                 break;
             }
         }
 
-        if (!TestFlag(14) && !triggered &&
-            SquaredDistance(pPlayer_2->data.Location, data.Location) < radiusSquared &&
-            Projectile_GetMineReactsToTarget(this, pPlayer_2, shooter, ownerFaction)) {
+        if (!TestFlag(14) && !bretVal &&
+            SquaredDistance(pPlayer_2->data.Location, data.Location) < fsqrProximity &&
+            Projectile_GetMineReactsToTarget(this, pPlayer_2, shooter, pownerFaction)) {
             float ftriggerChance = real_42c80000;
             BGSObjectInstance projectileBaseInstance(data.pObjectReference, 0);
             BGSEntryPoint_HandleEntryPoint(3, pPlayer_2, &projectileBaseInstance, &ftriggerChance);
             if (BSRandom_UnsignedInt_uint(UINT_MAX) % 100 < static_cast<unsigned int>(ftriggerChance)) {
                 Actor* player = pPlayer_2;
                 AssignTarget(target, player);
-                triggered = true;
+                bretVal = true;
             } else {
                 uiFlags |= 0x4000;
             }
         }
-        if (triggered && target) {
+        if (bretVal && target) {
             fExplosionTimer = (target == TESObjectREFR_pPlayerRefr
                 ? static_cast<BGSProjectile*>(data.pObjectReference)->Data.fExplosionTimer : 0.0f) + fMinesDelayMin_uValue_str;
             RefHandle handle;
@@ -172,5 +172,5 @@ bool Projectile::CheckExplosionProximity()
     }
     if (target)
         target->DecRefCount();
-    return triggered;
+    return bretVal;
 }

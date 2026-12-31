@@ -338,25 +338,25 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
         return true;
     };
 
-    BS_TASK_STATE ePrevState = eTaskState;
-    bool bKeepNotifying = QQueueing();
-    if (!bKeepNotifying &&
-        (ePrevState == BS_TASK_STATE_PENDING || ePrevState == BS_TASK_STATE_QUEUED) &&
-        _InterlockedCompareExchange((VolatileLong*)&eTaskState, BS_TASK_STATE_LOCKED, ePrevState) == ePrevState) {
+    BS_TASK_STATE eoldState = eTaskState;
+    bool bresult = QQueueing();
+    if (!bresult &&
+        (eoldState == BS_TASK_STATE_PENDING || eoldState == BS_TASK_STATE_QUEUED) &&
+        _InterlockedCompareExchange((VolatileLong*)&eTaskState, BS_TASK_STATE_LOCKED, eoldState) == eoldState) {
         _mm_mfence();
         if (DoGetBusyHandleCount() == 0 && CanCompleteOnCurrentThread()) {
             uiBusyCount = 0;
             eTaskState = BS_TASK_STATE_FINISHING;
             CheckFinished();
             eTaskState = BS_TASK_STATE_FINISHED;
-            if (ePrevState == BS_TASK_STATE_QUEUED)
+            if (eoldState == BS_TASK_STATE_QUEUED)
                 pIOManager_2->RemoveTask(this);
         } else {
-            eTaskState = ePrevState;
-            bKeepNotifying = true;
+            eTaskState = eoldState;
+            bresult = true;
         }
     }
-    return bKeepNotifying;
+    return bresult;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnNotify
 

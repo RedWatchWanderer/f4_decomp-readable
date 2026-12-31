@@ -613,11 +613,11 @@ int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* apvBuffer, size_t auiBytes,
 
         if (!ReadFileEx(file, apvBuffer, static_cast<DWORD>(auiBytes), &arFunctor.Data, BSSystemFileIOCompletionRoutine))
         {
-            const DWORD error = GetLastError();
+            const DWORD dwlastError = GetLastError();
             arFunctor.status = 0;
             const DWORD endOfFile = 38;
-            if (error != endOfFile)
-                return BSTranslateFileError_ulong(error);
+            if (dwlastError != endOfFile)
+                return BSTranslateFileError_ulong(dwlastError);
         }
         return ::BSSystemFile::EC_NONE;
     }

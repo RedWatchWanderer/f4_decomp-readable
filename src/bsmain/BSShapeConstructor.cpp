@@ -272,7 +272,7 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVer
     __int64 v1025;
     __int64 v1026;
     __int64 v1031;
-    uint32_t v1040;
+    uint32_t i;
     __int64 v1041;
     __int64 v1043;
     __int64 v1044;
@@ -292,8 +292,8 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVer
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1024);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1007);
     v1031 = (unsigned char)BSTArrayBase_SetAllocSize((__int64)(v1026), (__int64)(v1025), (int)(v1023), (int)(v1022), (int)2);
-    v1040 = (uint32_t)((uint32_t)0);
-    if ((uint32_t)*(int*)((char*)(v1008) + 24) > v1040) {
+    i = (uint32_t)((uint32_t)0);
+    if ((uint32_t)*(int*)((char*)(v1008) + 24) > i) {
         v1041 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
         do {
             v1043 = (__int64)((__int64)&lframe);
@@ -307,10 +307,10 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVer
             t11 = (__int64)(v1059 << (int)1);
             v1060 = (__int64)(v1031 + t11);
             if (v1060 != (__int64)0) {
-                *(uint16_t*)((char*)(v1060)) = (uint16_t)((uint16_t)(v1040));
+                *(uint16_t*)((char*)(v1060)) = (uint16_t)((uint16_t)(i));
             }
-            v1040 = (uint32_t)(v1040 + (uint32_t)1);
-        } while (v1040 < (uint32_t)*(int*)((char*)(v1008) + 24));
+            i = (uint32_t)(i + (uint32_t)1);
+        } while (i < (uint32_t)*(int*)((char*)(v1008) + 24));
     }
     v1064 = (unsigned char)((unsigned char)1);
     return (unsigned char)(v1064);
@@ -449,10 +449,10 @@ unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Objec
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm48(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm48, capacity2, 0xc);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm48, capacity2, 0xc);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f0 = afArg1;
@@ -460,7 +460,7 @@ unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Objec
 	v1->f8 = afArg3;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x141d08a40  bscore/BSTArray.inl:629
@@ -489,14 +489,14 @@ uint32_t ScrapByteArray_Add(ScrapByteArray* self, uint8_t aP0)
 {
     uint32_t capacity = self->m_uiCapacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(self);
-    uint32_t slot = self->m_base.AddUninitialized(allocator, capacity, sizeof(uint8_t));
-    if (slot != 0xFFFFFFFF)
+    uint32_t iindex = self->m_base.AddUninitialized(allocator, capacity, sizeof(uint8_t));
+    if (iindex != 0xFFFFFFFF)
     {
-        uint8_t* element = &self->m_pItems[slot];
+        uint8_t* element = &self->m_pItems[iindex];
         if (element)
             *element = aP0;
     }
-    return slot;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add_bool
 
@@ -563,11 +563,11 @@ uint32_t NiColorAArrayScrap::Add(const NiColorA& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColorA));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiColorA*>(data)[index]) NiColorA(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColorA));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiColorA*>(data)[iindex]) NiColorA(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add
 
@@ -593,11 +593,11 @@ uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, co
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
     uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, sizeof(NiPoint3));
-    NiPoint3* entry = self->allocator.data + index;
-    if (entry) {
-        entry->x = amValue->x;
-        entry->y = amValue->y;
-        entry->z = amValue->z;
+    NiPoint3* ploc = self->allocator.data + index;
+    if (ploc) {
+        ploc->x = amValue->x;
+        ploc->y = amValue->y;
+        ploc->z = amValue->z;
     }
     return index;
 }

@@ -367,13 +367,13 @@ public:
 
 bool Crime::ShouldCrimeBeRemoved()
 {
-    bool bRemove = false;
-    const float fElapsed = AITimer_fTimer - fCrimeTimeStamp;
-    if (fElapsed > real_3f800000) {
+    bool bflag = false;
+    const float felapstime = AITimer_fTimer - fCrimeTimeStamp;
+    if (felapstime > real_3f800000) {
         PlayerCharacter* pPlayer = pPlayer_2;
         if (this == pPlayer->pCurrentCrime && (pPlayer->crimeFlags & 4)) {
             bCanNotRemove = true;
-        } else if (bCanNotRemove || fElapsed >= fKillWitnessesTimerSetting_uValue_str) {
+        } else if (bCanNotRemove || felapstime >= fKillWitnessesTimerSetting_uValue_str) {
             if (!bCanNotRemove) {
                 bCanNotRemove = true;
                 NiPointer<Actor> spcriminal;
@@ -387,10 +387,10 @@ bool Crime::ShouldCrimeBeRemoved()
                 const uint32_t uiCrimeDay = iCrimeDay;
                 const uint32_t uiDaysToExpire = iAINumberDaysToStayAngryforCrime_uValue_str;
                 if (uiCrimeDay + uiDaysToExpire <= Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar))
-                    bRemove = true;
+                    bflag = true;
             }
         } else if (uiActorsknowofCrimeSize < 1) {
-            bRemove = true;
+            bflag = true;
         } else {
             bool bNoneReacting = true;
             BSAutoReadLock locker(&Lock);
@@ -402,10 +402,10 @@ bool Crime::ShouldCrimeBeRemoved()
                     bNoneReacting = false;
             }
             if (bNoneReacting)
-                bRemove = true;
+                bflag = true;
         }
     }
-    return bRemove;
+    return bflag;
 }
 }   // namespace ns_Crime_ShouldCrimeBeRemoved
 

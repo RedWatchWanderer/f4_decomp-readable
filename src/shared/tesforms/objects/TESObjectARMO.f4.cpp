@@ -813,8 +813,8 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<ArmorPropertyVis
     efilter = abInOpOrder ? Property::Set : Property::All;
     for (unsigned pass = 0; pass < 3;) {
       if (apObject && cpri == 0) {
-        for (const Template::Item *item = BGSObjectInstanceExtra_GetItem(this, *apObject); item; item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.ForEachPropertyMod(propvisitor);
+        for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
+          pitem->properties.ForEachPropertyMod(propvisitor);
         }
       }
       RankedModVisitor visit(abInOpOrder, cpri, pcurrentmod, ccurrentrank, propvisitor);

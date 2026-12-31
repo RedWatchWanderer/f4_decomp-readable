@@ -447,9 +447,9 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
         }
 
         BSFixedString& camTarget = camTarget_FurnitureCameraState;
-        NiAVObject* pcamTarget = BSUtilities::GetObjectByName(sptarget->Get3D(), camTarget, true, true);
-        if (pcamTarget) {
-            NiNode* pparent = pcamTarget->m_pkParent;
+        NiAVObject* ptargetBone = BSUtilities::GetObjectByName(sptarget->Get3D(), camTarget, true, true);
+        if (ptargetBone) {
+            NiNode* pparent = ptargetBone->m_pkParent;
             if (pparent) {
                 if (bFreeRotationEnabled) {
                     NiMatrix3 rotParent;
@@ -468,7 +468,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
                     else if (fPercent < 0.5f)
                         fPercent = 0.5f;
                     fPercent -= 1.0f;
-                    NiPoint3 offset(pcamTarget->m_kLocal.m_Translate.x, pcamTarget->m_kLocal.m_Translate.y, 0.0f);
+                    NiPoint3 offset(ptargetBone->m_kLocal.m_Translate.x, ptargetBone->m_kLocal.m_Translate.y, 0.0f);
                     offset.x *= fPercent;
                     offset.y *= fPercent;
                     if (sptarget->UseScreenSpaceMovement()) {
@@ -482,14 +482,14 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
                 }
 
                 if (p3rdPersonCameraObj)
-                    fCameraHeightAdjust = p3rdPersonCameraObj->m_kLocal.m_Translate.z - pcamTarget->m_kLocal.m_Translate.z;
+                    fCameraHeightAdjust = p3rdPersonCameraObj->m_kLocal.m_Translate.z - ptargetBone->m_kLocal.m_Translate.z;
             }
 
-            CameraParentUpdate(pcamTarget);
+            CameraParentUpdate(ptargetBone);
 
             const NiPoint3 kUp = NiPoint3_UNIT_Z;
             NiPoint3 dir = Translation;
-            dir -= pcamTarget->m_kWorld.m_Translate;
+            dir -= ptargetBone->m_kWorld.m_Translate;
             dir.Unitize();
             NiPoint3 right;
             right = UnitCross(kUp, dir);

@@ -245,9 +245,9 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
   NiPoint3 *pPositions = new NiPoint3[iMaxVerts];
   NiColorA *pColors = new NiColorA[iMaxVerts];
   float fSliceAngle = 6.2831855f / aiSlices;
-  float fStackAngle = 6.2831855f / (aiStacks * 2);
-  float fCos = cosf(fStackAngle);
-  float fSin = sinf(fStackAngle);
+  float fstackStep = 6.2831855f / (aiStacks * 2);
+  float fCos = cosf(fstackStep);
+  float fSin = sinf(fstackStep);
   afRadius = afRadius * (1.0f / cosf(3.1415927f / aiSlices));
 
   for (int i = aiSlices; i > 0; --i) {
@@ -265,9 +265,9 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
 
   for (int iStack = 1; iStack < aiStacks - 1; ++iStack) {
     float fPrevCos = fCos;
-    fCos = cosf((iStack + 1) * fStackAngle);
+    fCos = cosf((iStack + 1) * fstackStep);
     float fPrevSin = fSin;
-    fSin = sinf((iStack + 1) * fStackAngle);
+    fSin = sinf((iStack + 1) * fstackStep);
     for (int iSlice = 0; iSlice < aiSlices; ++iSlice) {
       float fUpperZ = fPrevCos * afRadius;
       float fLowerZ = fCos * afRadius;
@@ -321,8 +321,8 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
   for (int i = 0; i < iNumVerts; ++i)
     pIndices[i] = (unsigned short)i;
 
-  NiNode *pNode = new NiNode(0);
-  BSTriShape *pShape = BSGraphics::Utility::CreateTriShape(iNumTris, pIndices, iNumVerts, pPositions, 0, 0, 0, 0, 0,
+  NiNode *pnode = new NiNode(0);
+  BSTriShape *ptrishape = BSGraphics::Utility::CreateTriShape(iNumTris, pIndices, iNumVerts, pPositions, 0, 0, 0, 0, 0,
                                                            pColors, 0, 0, 0, 0, 0, false);
   delete[] pPositions;
   delete[] pColors;
@@ -332,20 +332,20 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
   pAlpha->SetAlphaBlending(true);
   pAlpha->SetSrcBlendMode(NiAlphaProperty::ALPHA_SRCALPHA);
   pAlpha->SetDestBlendMode(NiAlphaProperty::ALPHA_INVSRCALPHA);
-  pShape->AttachProperty(pAlpha);
+  ptrishape->AttachProperty(pAlpha);
 
-  BSEffectShaderProperty *pShader = new BSEffectShaderProperty;
-  pShader->SetFlag(3, true);
-  pShader->SetFlag(31, true);
-  pShader->SetFlag(32, false);
-  if (pShader)
-    pShader->SetupGeometry(pShape);
-  pShape->spProperties[1] = pShader;
+  BSEffectShaderProperty *pshaderProp = new BSEffectShaderProperty;
+  pshaderProp->SetFlag(3, true);
+  pshaderProp->SetFlag(31, true);
+  pshaderProp->SetFlag(32, false);
+  if (pshaderProp)
+    pshaderProp->SetupGeometry(ptrishape);
+  ptrishape->spProperties[1] = pshaderProp;
 
   NiCloningProcess kcloneproc;
-  BSTriShape *pClone = static_cast<BSTriShape *>(pShape->Clone(kcloneproc));
+  BSTriShape *pClone = static_cast<BSTriShape *>(ptrishape->Clone(kcloneproc));
   static_cast<BSShaderProperty *>(static_cast<NiProperty *>(pClone->spProperties[1]))->SetFlag(48, true);
-  pNode->AttachChild(pShape, true);
-  pNode->AttachChild(pClone, true);
-  return pNode;
+  pnode->AttachChild(ptrishape, true);
+  pnode->AttachChild(pClone, true);
+  return pnode;
 }

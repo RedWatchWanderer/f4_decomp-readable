@@ -385,18 +385,18 @@ extern bool BGSSaveLoadGame_SetThreadAllowChanges(BGSSaveLoadGame *self, bool ab
 // src: PC_PDB_2019 0x140cdc6f0
 bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
     if (GetFlag(1)) return false;
-    unsigned formID = apForm->formID;
+    unsigned iformID = apForm->formID;
     bool loaded = false;
     BGSFormChanges changes;
-    if (BGSSaveLoadChangesMap_GetChanges(pChangesMap, formID, changes) && changes.unloaded.buffer) {
+    if (BGSSaveLoadChangesMap_GetChanges(pChangesMap, iformID, changes) && changes.unloaded.buffer) {
         int savedType = BGSSaveLoadFormInfo_GetFormType(changes.unloaded.buffer);
         if (apForm->formType != savedType) {
             const char* currentName = formEnumString[apForm->formType].name;
             const char* savedName = savedType < 159 ? formEnumString[savedType].name : "";
             SaveGameWarning_char("(Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
-                apForm->methods->GetEditorID(apForm), formID,
+                apForm->methods->GetEditorID(apForm), iformID,
                 savedName, currentName);
-            BGSSaveLoadChangesMap_RemoveChanges(pChangesMap, formID);
+            BGSSaveLoadChangesMap_RemoveChanges(pChangesMap, iformID);
             return false;
         }
         bool allowChanges = !(BGSSaveLoadGame_iThreadSpecificFlags & 1);
@@ -404,7 +404,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
         bool loading = ((BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1) != 0;
         BGSSaveLoadGame_iThreadSpecificFlags |= 8;
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&changes.unloaded, arBuffer);
-        BGSSaveLoadChangesMap_SetChanges(pChangesMap, formID, changes);
+        BGSSaveLoadChangesMap_SetChanges(pChangesMap, iformID, changes);
         arBuffer.form = apForm;
         arBuffer.flags = changes.flags;
         apForm->flags |= 0x200000;
@@ -416,13 +416,13 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             TESObjectCELL* cell = ref->parentCell;
             TESWorldSpace* world = TESObjectREFR_GetWorldSpace(ref);
             if (cell && ((cell->cellFlags & 1) || cell->HasFlag(13)))
-                BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame(&ReferencesMap, cell->formID, formID);
+                BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame(&ReferencesMap, cell->formID, iformID);
             else if (world)
-                BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, world->formID, formID, ref->location);
+                BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, world->formID, iformID, ref->location);
             else
-                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), formID);
+                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), iformID);
             if (initialType == 6)
-                BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, formID);
+                BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, iformID);
         }
         BGSSaveLoadGame_SetLoadingSaveData(this, loading);
         BGSSaveLoadGame_SetThreadAllowChanges(this, allowChanges);
@@ -699,12 +699,12 @@ bool BGSSaveLoadGame::ShouldUnloadForm(TESForm* apForm)
 {
     if (apForm->IsTemporary())
         return false;
-    TESObjectREFR* pRef = apForm->AsReference();
-    if (pRef)
+    TESObjectREFR* pref = apForm->AsReference();
+    if (pref)
     {
-        if (pRef->IsProjectile() && !pRef->IsLoadedFromFile())
+        if (pref->IsProjectile() && !pref->IsLoadedFromFile())
             return false;
-        if (pRef->IsExplosion() || (pRef->sInGameFormFlags & 1))
+        if (pref->IsExplosion() || (pref->sInGameFormFlags & 1))
             return false;
     }
     return true;
@@ -893,10 +893,10 @@ bool BGSSaveLoadGame::BGSSaveLoadGame_ShouldAddChanges(TESForm* apForm, bool abF
         {
             if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
             {
-                void* p = apForm->GetP();
-                if (!p)
+                void* pref = apForm->GetP();
+                if (!pref)
                     return false;
-                if (!TESObjectREFR_GetRefPersists(p))
+                if (!TESObjectREFR_GetRefPersists(pref))
                     return false;
             }
         }
@@ -1347,17 +1347,17 @@ void* BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
 {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 
-    SubObject* sub = (SubObject*)arg->unk198();
+    SubObject* pref = (SubObject*)arg->unk198();
 
-    if (sub != 0) {
-        if (TESObjectREFR_GetPersistFlagValue(sub) && (TESObjectREFR_GetTemporarilyPersistent(sub) || TESForm_IsCreated(sub)))
-            TESObjectREFR_SetRefPersists(sub, 0);
+    if (pref != 0) {
+        if (TESObjectREFR_GetPersistFlagValue(pref) && (TESObjectREFR_GetTemporarilyPersistent(pref) || TESForm_IsCreated(pref)))
+            TESObjectREFR_SetRefPersists(pref, 0);
 
-        if (sub->unkB8)
-            TESObjectCELL_RemoveReference(sub->unkB8, sub);
+        if (pref->unkB8)
+            TESObjectCELL_RemoveReference(pref->unkB8, pref);
 
         uint32_t result;
-        return DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(sub, &result));
+        return DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(pref, &result));
     }
 
     return arg->unk00(1);
@@ -2703,12 +2703,12 @@ void ArrayQuickSortRecursive_SaveForm(Sorter* arArray, void* arFunctor, uint32_t
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_SaveForm(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_SaveForm(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_SaveForm(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_SaveForm(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -2759,26 +2759,26 @@ struct Tree {
 };
 
 void Tree::BSTBTreePolicy_ClearNode_int64(Node*& appNode, void* arFunctor, bool abFreeMemory) {
-    Node* node = appNode;
-    if (node != nullptr) {
-        uint32_t n = node->count;
-        if (n != 0) {
-            Node** p = node->children;
+    Node* pnode = appNode;
+    if (pnode != nullptr) {
+        uint32_t uientry = pnode->count;
+        if (uientry != 0) {
+            Node** p = pnode->children;
             do {
                 BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
                 ++p;
-            } while (--n != 0);
+            } while (--uientry != 0);
             BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, node);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
             cap -= 4;
             appNode = nullptr;
             return;
         }
-        node->next = freeList;
-        node->count = 0;
-        freeList = node;
+        pnode->next = freeList;
+        pnode->count = 0;
+        freeList = pnode;
         appNode = nullptr;
         return;
     }
@@ -3616,9 +3616,9 @@ void OwnerStub::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*aFunc
     NodeStub *node = this->list;
 
     if (node != 0) {
-        unsigned int count = this->count;
-        while (count != 0) {
-            --count;
+        unsigned int uisize = this->count;
+        while (uisize != 0) {
+            --uisize;
             if (node->field8 != 0) {
                 aFunctor(node, &node->field4);
                 node->field8 = 0;
@@ -3683,12 +3683,12 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
     Table* s = self;
     if (entries)
     {
-        unsigned int remaining = s->count;
-        if (remaining)
+        unsigned int uisize = s->count;
+        if (uisize)
         {
             do
             {
-                --remaining;
+                --uisize;
                 if (entries->next != (void*)z)
                 {
                     unsigned int h = entries->value;
@@ -3696,7 +3696,7 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
                     entries->next = (void*)z;
                 }
                 ++entries;
-            } while (remaining);
+            } while (uisize);
         }
         if (abFreeMemory)
         {
@@ -4223,10 +4223,10 @@ SaveForm::SaveForm(unsigned int aiFormID, const BGSFormChanges& arChanges)
 {
     uiFormID = aiFormID;
     if (!arChanges.UnloadedFormBuffer) {
-        TESForm* pForm = TESForm::GetFormByNumericID(aiFormID);
-        if (pForm) {
-            unsigned int type = pForm->formType;
-            uiType = type + (pForm->AsReference() ? 0x9f : 0);
+        TESForm* pform = TESForm::GetFormByNumericID(aiFormID);
+        if (pform) {
+            unsigned int type = pform->formType;
+            uiType = type + (pform->AsReference() ? 0x9f : 0);
             return;
         }
     }
@@ -5727,9 +5727,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(Table_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5748,23 +5748,23 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor
@@ -5978,29 +5978,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

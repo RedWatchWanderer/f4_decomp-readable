@@ -408,16 +408,16 @@ bool NiPSysColliderManager::Update(float fTime, NiPSysData* pkData, NiPoint3* ap
     if (m_spColliders && pkData->GetActiveVertexCount() > 0)
         m_spColliders->SetResolveConstants();
 
-    for (unsigned short index = 0; index < pkData->GetActiveVertexCount(); ++index) {
-        const float lastTime = m_pkTarget->GetLastTime();
+    for (unsigned short us = 0; us < pkData->GetActiveVertexCount(); ++us) {
+        const float fTimeStepStart = m_pkTarget->GetLastTime();
         float fCollisionTime = fTime;
-        NiPSysCollider* collider;
+        NiPSysCollider* pkFirstCollider;
         if (m_spColliders &&
-            (collider = m_spColliders->Resolve(lastTime, fCollisionTime, pkData, index, apVerts[index])))
-            collider->Update(fTime, pkData, index, apVerts, apNormals, apColors);
+            (pkFirstCollider = m_spColliders->Resolve(fTimeStepStart, fCollisionTime, pkData, us, apVerts[us])))
+            pkFirstCollider->Update(fTime, pkData, us, apVerts, apNormals, apColors);
         else
-            fCollisionTime = lastTime;
-        pkData->GetParticleInfo()[index].m_fLastUpdate = fCollisionTime;
+            fCollisionTime = fTimeStepStart;
+        pkData->GetParticleInfo()[us].m_fLastUpdate = fCollisionTime;
     }
     return true;
 }

@@ -121,17 +121,17 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
         plastWorldSpace = this;
         lastMapName = BGSLocalizedString::QEmptyString();
 
-        TESObjectCELL* pCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromWorldCoord(arWorldLoc.x, arWorldLoc.y, const_cast<TESWorldSpace*>(this), false);
-        if (pCell) {
+        TESObjectCELL* pcell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromWorldCoord(arWorldLoc.x, arWorldLoc.y, const_cast<TESWorldSpace*>(this), false);
+        if (pcell) {
             TESRegionDataMap* pMap = 0;
-            if (pCell->GetRegionList(true)) {
+            if (pcell->GetRegionList(true)) {
                 TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
-                pMap = pManager->GetAsMap(pCell->GetRegionList(true)->GetDerivedData(RDT_MAP, arWorldLoc, this));
+                pMap = pManager->GetAsMap(pcell->GetRegionList(true)->GetDerivedData(RDT_MAP, arWorldLoc, this));
             }
             if (pMap)
                 lastMapName = pMap->MapName;
             else
-                lastMapName = pCell->FullName;
+                lastMapName = pcell->FullName;
         } else {
             BSSimpleList<TESRegion*>* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
             TESRegionPoint regpt;

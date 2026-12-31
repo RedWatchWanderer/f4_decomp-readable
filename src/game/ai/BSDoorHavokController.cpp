@@ -72,12 +72,12 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
         return;
     }
     void** vtbl = *reinterpret_cast<void***>(apDoor);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apDoor);
-    if (r == nullptr) {
+    void* pav = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apDoor);
+    if (pav == nullptr) {
         return;
     }
-    void** vtbl2 = *reinterpret_cast<void***>(r);
-    void* obj = reinterpret_cast<void*(*)(void*)>(vtbl2[4])(r);
+    void** vtbl2 = *reinterpret_cast<void***>(pav);
+    void* obj = reinterpret_cast<void*(*)(void*)>(vtbl2[4])(pav);
     if (obj == nullptr) {
         return;
     }
@@ -408,10 +408,10 @@ public:
 void BSDoorHavokController::ReenableDoors()
 {
     BSSimpleList<TESObjectREFR*>* node = DoorsToReenable.m_pkNext;
-    TESObjectREFR* item = DoorsToReenable.m_item;
-    while (node || item)
+    TESObjectREFR* pref = DoorsToReenable.m_item;
+    while (node || pref)
     {
-        item->Reenable();
+        pref->Reenable();
         node = DoorsToReenable.m_pkNext;
         if (node)
         {
@@ -427,7 +427,7 @@ void BSDoorHavokController::ReenableDoors()
         {
             DoorsToReenable.m_item = 0;
         }
-        item = DoorsToReenable.m_item;
+        pref = DoorsToReenable.m_item;
         node = DoorsToReenable.m_pkNext;
     }
 }

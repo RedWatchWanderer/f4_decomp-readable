@@ -32,17 +32,17 @@ void AIProcess_ClearFurniture(AIProcess* apProcess, Actor& arActor, int aeSitSle
 // Actor::ReserveFurniture (Actor.h does not declare it)
 bool Actor::ReserveFurniture(TESObjectREFR* apFurniture)
 {
-    bool bResult = false;
+    bool bsuccess = false;
     int iLevel = pCurrentProcess ? pCurrentProcess->GetProcessLevel() : 0;
     if (iLevel <= 1) {
         ObjectRefHandle kHandle;
         AIProcess_SetFurniture(pCurrentProcess, *this, TESObjectREFR_GetHandle(apFurniture, &kHandle));
         if (*AIProcess_GetCurrentFurniture(pCurrentProcess, &kHandle.iBits) != BSUntypedPointerHandle_21_5_hNull
             && AIProcess_CalculateFurnitureEntryPointandAnimation(pCurrentProcess, *this, false)) {
-            bResult = TESObjectREFR_SetMarkerReserved(apFurniture, AIProcess_GetFurnitureIndex(pCurrentProcess), this, true, false);
-            if (!bResult)
+            bsuccess = TESObjectREFR_SetMarkerReserved(apFurniture, AIProcess_GetFurnitureIndex(pCurrentProcess), this, true, false);
+            if (!bsuccess)
                 AIProcess_ClearFurniture(pCurrentProcess, *this, SIT_SLEEP_COUNT);
         }
     }
-    return bResult;
+    return bsuccess;
 }

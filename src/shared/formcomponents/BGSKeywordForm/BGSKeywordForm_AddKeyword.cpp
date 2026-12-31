@@ -69,12 +69,12 @@ void BGSKeywordForm::AddKeyword(BGSKeyword* apKeyword)
     if (bFound)
         return;
 
-    BGSKeyword** pNewKeywords = new BGSKeyword*[uiNumKeywords + 1];
+    BGSKeyword** pnewkeywords = new BGSKeyword*[uiNumKeywords + 1];
     for (unsigned int i = 0; i < uiNumKeywords; ++i)
-        pNewKeywords[i] = pKeywordsA[i];
-    pNewKeywords[uiNumKeywords] = apKeyword;
+        pnewkeywords[i] = pKeywordsA[i];
+    pnewkeywords[uiNumKeywords] = apKeyword;
 
     delete[] pKeywordsA;
     ++uiNumKeywords;
-    pKeywordsA = pNewKeywords;
+    pKeywordsA = pnewkeywords;
 }

@@ -67,17 +67,17 @@ NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* kCloning
     if (m_spControllers)
     {
         void* storage = AllocateFogProperty();
-        NiFogProperty* copy = storage ? NiFogProperty_ctor(storage) : 0;
-        NiProperty_CopyMembers(this, copy, kCloning);
-        copy->m_uFlags = m_uFlags;
-        copy->m_fDepth = m_fDepth;
-        copy->m_kNearColor_r = m_kNearColor_r;
-        copy->m_kNearColor_g = m_kNearColor_g;
-        copy->m_kNearColor_b = m_kNearColor_b;
-        copy->m_kFarColor_r = m_kFarColor_r;
-        copy->m_kFarColor_g = m_kFarColor_g;
-        copy->m_kFarColor_b = m_kFarColor_b;
-        return copy;
+        NiFogProperty* pkObject = storage ? NiFogProperty_ctor(storage) : 0;
+        NiProperty_CopyMembers(this, pkObject, kCloning);
+        pkObject->m_uFlags = m_uFlags;
+        pkObject->m_fDepth = m_fDepth;
+        pkObject->m_kNearColor_r = m_kNearColor_r;
+        pkObject->m_kNearColor_g = m_kNearColor_g;
+        pkObject->m_kNearColor_b = m_kNearColor_b;
+        pkObject->m_kFarColor_r = m_kFarColor_r;
+        pkObject->m_kFarColor_g = m_kFarColor_g;
+        pkObject->m_kFarColor_b = m_kFarColor_b;
+        return pkObject;
     }
     NiObject_CopyMembers(this, this, kCloning);
     return this;

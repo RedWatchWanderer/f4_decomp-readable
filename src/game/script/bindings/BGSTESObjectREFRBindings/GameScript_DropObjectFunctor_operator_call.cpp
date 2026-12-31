@@ -194,11 +194,11 @@ BSScript::Variable DropObjectFunctor::operator()() throw() {
   if (!holder.ptr)
     vm->PostError("Cannot drop from a None object", stackID);
   else {
-    TESForm *pitem = TESForm_GetFormByNumericID(itemID);
-    if (!pitem)
+    TESForm *pitemToDrop = TESForm_GetFormByNumericID(itemID);
+    if (!pitemToDrop)
       BSScript_IVirtualMachine_PostErrorToLogger_char_26(vm, "Cannot drop a None object", stackID, 2);
-    else if (pitem->IsBoundObject()) {
-      RemoveItemData data(pitem, count);
+    else if (pitemToDrop->IsBoundObject()) {
+      RemoveItemData data(pitemToDrop, count);
       RefHandle removed;
       const RefHandle &handle = *RefActions::of(holder.ptr).RemoveItem(holder.ptr, &removed, data);
       NiPointer<TESObjectREFR> result;
@@ -207,7 +207,7 @@ BSScript::Variable DropObjectFunctor::operator()() throw() {
       if (disable && dropped)
         RefActions::of(dropped).Disable(dropped);
     } else
-      GameScript_LogFormError_TESForm(pitem, "cannot be dropped, it has no 3d", vm, stackID, 2);
+      GameScript_LogFormError_TESForm(pitemToDrop, "cannot be dropped, it has no 3d", vm, stackID, 2);
   }
   BSScript::Variable value;
   BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, dropped, vm);

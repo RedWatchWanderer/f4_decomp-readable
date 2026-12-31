@@ -134,15 +134,15 @@ private:
 // src: PC_PDB_2019 0x141e1e9b0
 void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& arVel, float afTimeStep)
 {
-    hknpBSCharacterRigidBody* character = spCharacter;
-    if (character) {
-        const bhkWorldLock lock(character->getWorld());
-        bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* deferred = character->GetDeferredCommands();
+    hknpBSCharacterRigidBody* pp = spCharacter;
+    if (pp) {
+        const bhkWorldLock lock(pp->getWorld());
+        bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* deferred = pp->GetDeferredCommands();
         if (deferred) {
-            const bhkCharRigidBodyManager::SetCharRBLinVelCmd command = { character, arVel, afTimeStep };
+            const bhkCharRigidBodyManager::SetCharRBLinVelCmd command = { pp, arVel, afTimeStep };
             deferred->setLinearVelocity.Add(command);
         } else {
-            character->setLinearVelocity(arVel, hkSimdFloat32(afTimeStep), false);
+            pp->setLinearVelocity(arVel, hkSimdFloat32(afTimeStep), false);
         }
     }
 }

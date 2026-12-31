@@ -315,11 +315,11 @@ void TaskQueueInterface_QueueActorKnockParalyze(ProcessLists* lists, Actor* acto
 void ParalysisEffect_Start(ParalysisEffect* effect)
 {
     if (effect->pTarget) {
-        Actor* actor = MagicTarget_GetTargetAsActor(effect->pTarget);
-        if (actor && !actor->IsDead(true)) {
+        Actor* ptargetActor = MagicTarget_GetTargetAsActor(effect->pTarget);
+        if (ptargetActor && !ptargetActor->IsDead(true)) {
             ValueModifierEffect_Start(effect);
-            TaskQueueInterface_QueueActorKnockParalyze(TaskQueueInterface_pInstance, actor, 0);
-            actor->StopCurrentDialogue(0);
+            TaskQueueInterface_QueueActorKnockParalyze(TaskQueueInterface_pInstance, ptargetActor, 0);
+            ptargetActor->StopCurrentDialogue(0);
         }
     }
 }
@@ -534,8 +534,8 @@ void ParalysisEffect_Update(ParalysisEffect *node)
     ValueModifierEffect_Update(node);
     if (node->pTarget)
     {
-        Actor *resolver = MagicTarget_GetTargetAsActor(node->pTarget);
-        if (resolver && resolver->IsDead(true))
+        Actor *ptargetActor = MagicTarget_GetTargetAsActor(node->pTarget);
+        if (ptargetActor && ptargetActor->IsDead(true))
         {
             ActiveEffect_Dispel(node, true);
             return;
@@ -639,17 +639,17 @@ public:
 namespace {
 // src: PC_PDB_2019 0x140c79240
 bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
- bool baseValid=ValueModifierEffect::CheckTarget(arArgs);
- if(baseValid) {
+ bool bresult=ValueModifierEffect::CheckTarget(arArgs);
+ if(bresult) {
  if(arArgs.pTarget) {
-  Actor* actor=arArgs.pTarget->GetTargetAsActor();
-  if(actor && !actor->IsDeferredKill() && actor->state.nLifeState!=1 && actor->CanKnockDown(false)) {
-   if(!actor->ShouldBeRagdolled() || actor->m_uFlags.IsSet(31))return true;
+  Actor* ptargetActor=arArgs.pTarget->GetTargetAsActor();
+  if(ptargetActor && !ptargetActor->IsDeferredKill() && ptargetActor->state.nLifeState!=1 && ptargetActor->CanKnockDown(false)) {
+   if(!ptargetActor->ShouldBeRagdolled() || ptargetActor->m_uFlags.IsSet(31))return true;
   }
  }
- baseValid=false;
+ bresult=false;
  }
- return baseValid;
+ return bresult;
 }
 }
 }   // namespace ns_CheckTarget

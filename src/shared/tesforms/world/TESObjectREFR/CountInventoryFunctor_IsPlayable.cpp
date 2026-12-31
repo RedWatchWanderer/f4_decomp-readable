@@ -63,22 +63,22 @@ enum {
 // src: PC_PDB_2019 0x14042ba40
 bool CountInventoryFunctor::IsPlayable(TESBoundObject* apObj, const TBO_InstanceData* apData)
 {
-    bool bPlayable = true;
+    bool bplayable = true;
     if (!TESFullName::GetFullNameLength(apObj)) {
-        bPlayable = false;
+        bplayable = false;
     } else {
         switch (apObj->cFormType) {
         default:
             if (!apObj->GetPlayable(apData))
-                bPlayable = false;
+                bplayable = false;
             break;
         case kFormType_AMMO:
             if (!static_cast<TESAmmo*>(apObj)->QPlayable())
-                bPlayable = false;
+                bplayable = false;
             break;
         case kFormType_ARMO:
             if (!static_cast<TESObjectARMO*>(apObj)->QPlayable())
-                bPlayable = false;
+                bplayable = false;
             break;
         case kFormType_WEAP: {
             bool bNotPlayable;
@@ -87,10 +87,10 @@ bool CountInventoryFunctor::IsPlayable(TESBoundObject* apObj, const TBO_Instance
             else
                 bNotPlayable = ((static_cast<TESObjectWEAP*>(apObj)->QFlags() >> 20) & 1) != 0;
             if (bNotPlayable)
-                bPlayable = false;
+                bplayable = false;
             break;
         }
         }
     }
-    return bPlayable;
+    return bplayable;
 }

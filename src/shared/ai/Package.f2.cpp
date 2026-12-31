@@ -69,14 +69,14 @@ public:
 // src: PC_PDB_2019 0x14071a940
 uint32_t TESPackage::GetLocationRadius(Actor* apActor)
 {
-    PackageLocation* location = pPackLoc;
-    if (location) {
-        TESObjectREFR* ref = location->GetRunningPackageLocReference(apActor);
-        if (ref) {
-            TESBoundObject* object = ref->pObjectReference;
-            if (object->cFormType == 0x1b && (float)location->GetRadius() == 0.0f) {
-                NiPoint3 dimensions = object->GetBoundMax();
-                dimensions -= object->GetBoundMin();
+    PackageLocation* pLoc = pPackLoc;
+    if (pLoc) {
+        TESObjectREFR* pref = pLoc->GetRunningPackageLocReference(apActor);
+        if (pref) {
+            TESBoundObject* pbound = pref->pObjectReference;
+            if (pbound->cFormType == 0x1b && (float)pLoc->GetRadius() == 0.0f) {
+                NiPoint3 dimensions = pbound->GetBoundMax();
+                dimensions -= pbound->GetBoundMin();
                 float smallest = dimensions.x;
                 if (smallest >= dimensions.y)
                     smallest = dimensions.y;
@@ -85,7 +85,7 @@ uint32_t TESPackage::GetLocationRadius(Actor* apActor)
                 return (uint32_t)(smallest * 0.5f);
             }
         }
-        return location->GetRadius();
+        return pLoc->GetRadius();
     }
     return 0;
 }
@@ -471,40 +471,40 @@ public:
 // src: PC_PDB_2019 0x14071b6f0
 bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float afExtraRadius, bool bInfurniture)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (pPackLoc && apActor) {
-        const SIT_SLEEP_STATE eState = apActor->actorState.GetSitSleepState();
-        if (!bInfurniture && (eState == 3 || eState == 7))
+        const SIT_SLEEP_STATE esitSleepState = apActor->actorState.GetSitSleepState();
+        if (!bInfurniture && (esitSleepState == 3 || esitSleepState == 7))
             bInfurniture = true;
         if (pPackLoc->GetLocType() == 3 && !apActor->HasEditorLocation()) {
-            bResult = true;
+            bresult = true;
         } else {
             TESWorldSpace* pWorld = GetLocationWorld(apActor);
-            TESObjectCELL* pCell = GetLocationCell(apActor);
-            if (pCell && !pCell->IsInterior())
-                pCell = 0;
-            TESWorldSpace* pActorWorld = apActor->GetWorldspace();
-            TESObjectCELL* pActorCell = apActor->parentCell;
-            bool bSameArea = false;
+            TESObjectCELL* plocintcell = GetLocationCell(apActor);
+            if (plocintcell && !plocintcell->IsInterior())
+                plocintcell = 0;
+            TESWorldSpace* pactorworld = apActor->GetWorldspace();
+            TESObjectCELL* pactorintcell = apActor->parentCell;
+            bool bsamespace = false;
             bool bInteriorHit = false;
-            if (pActorCell && pActorCell->IsInterior()) {
-                if (pActorCell == pCell) {
+            if (pactorintcell && pactorintcell->IsInterior()) {
+                if (pactorintcell == plocintcell) {
                     if (pPackLoc && pPackLoc->GetAsInteriorCell(*apActor))
                         bInteriorHit = true;
                     else
-                        bSameArea = true;
+                        bsamespace = true;
                 }
-            } else if (!pCell) {
-                bSameArea = pActorWorld == pWorld;
+            } else if (!plocintcell) {
+                bsamespace = pactorworld == pWorld;
             }
             if (bInteriorHit) {
-                bResult = true;
-            } else if (!bSameArea) {
-                bResult = false;
+                bresult = true;
+            } else if (!bsamespace) {
+                bresult = false;
             } else {
                 bool btriggered = false;
                 if (pPackLoc && (float)pPackLoc->GetRadius() == 0.0f && pPackLoc->IsRefAtLocationTrigger(apActor, apActor, btriggered)) {
-                    bResult = btriggered;
+                    bresult = btriggered;
                 } else {
                     int iRadius = GetLocationRadius(apActor);
                     if (bignoredistance) {
@@ -515,7 +515,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                         if (iRadius > 0)
                             bInfurniture = false;
                     }
-                    bool bExactRadius = false;
+                    bool bexactpos = false;
                     NiPoint3 loccoord = GetLocationCoord(apActor);
                     TESObjectREFR* pRef = 0;
                     if (pPackLoc)
@@ -526,20 +526,20 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                 if (apActor->GetProcessLevel() == 0)
                                     loccoord = *apActor->currentProcess->GetFurnitureEntryPosition();
                                 iRadius = 20;
-                                bExactRadius = true;
+                                bexactpos = true;
                             } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker) {
                                 iRadius = 20;
-                                bExactRadius = true;
+                                bexactpos = true;
                             } else {
-                                Actor* pRefActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                                if (pRefActor) {
-                                    if (apActor->GetProcessLevel() == 0 && apActor->IsMountingActor() && pRefActor->IsMountable()) {
+                                Actor* pact = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                                if (pact) {
+                                    if (apActor->GetProcessLevel() == 0 && apActor->IsMountingActor() && pact->IsMountable()) {
                                         loccoord = *apActor->currentProcess->GetActorMountEntryPosition();
                                         iRadius = 20;
-                                        bExactRadius = true;
-                                    } else if (pRefActor->actorState.GetSitSleepState() == 7) {
+                                        bexactpos = true;
+                                    } else if (pact->actorState.GetSitSleepState() == 7) {
                                         iRadius = 90;
-                                        bExactRadius = true;
+                                        bexactpos = true;
                                     } else {
                                         iRadius = (int)pRef->GetModelBoundSize() + 20;
                                     }
@@ -554,29 +554,29 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                             }
                         } else if (pPackLoc->GetLocType() == 3) {
                             iRadius = 10;
-                            bExactRadius = true;
+                            bexactpos = true;
                         }
                     }
                     if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker))
-                        bExactRadius = true;
-                    float fRadius;
+                        bexactpos = true;
+                    float fradius;
                     if (iRadius)
-                        fRadius = (float)iRadius;
+                        fradius = (float)iRadius;
                     else
-                        fRadius = 100.0f;
+                        fradius = 100.0f;
                     if (bInfurniture && pRef && pRef->IsFurniture() && apActor->currentProcess) {
                         const float fDX = loccoord.x - apActor->location.x;
                         const float fDY = loccoord.y - apActor->location.y;
-                        if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (eState == 3 || eState == 7))
-                            bResult = true;
+                        if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (esitSleepState == 3 || esitSleepState == 7))
+                            bresult = true;
                     } else {
-                        bResult = apActor->IsInRange(loccoord, fRadius, !bExactRadius, true);
+                        bresult = apActor->IsInRange(loccoord, fradius, !bexactpos, true);
                     }
                 }
             }
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_TESPackage_IsActorAtLocation
 
@@ -715,15 +715,15 @@ bool TESPackage::IsTargetAtLocation(Actor* apActor, int aiExtraRadius)
     } else if (ptargetCell || plocWorld != ptargetWorld) {
         return false;
     }
-    PackageLocation* ploc = pPackLoc;
+    PackageLocation* pLoc = pPackLoc;
     bool btriggered = false;
-    if (ploc && ploc->IsRefAtLocationTrigger(apActor, ptarget, btriggered))
+    if (pLoc && pLoc->IsRefAtLocationTrigger(apActor, ptarget, btriggered))
         return btriggered;
     int iradius = GetLocationRadius(apActor);
-    if (!iradius && ploc) {
-        TESObjectREFR* plocRef = GetLocationReference(apActor);
-        if (plocRef)
-            iradius = static_cast<int>(TESObjectREFR_GetModelBoundSize(plocRef));
+    if (!iradius && pLoc) {
+        TESObjectREFR* pRef = GetLocationReference(apActor);
+        if (pRef)
+            iradius = static_cast<int>(TESObjectREFR_GetModelBoundSize(pRef));
     }
     float fradius = iradius > 0 ? static_cast<float>(iradius) : fAIDistanceRadiusMinLocation_uValue_str;
     bool bresult = false;

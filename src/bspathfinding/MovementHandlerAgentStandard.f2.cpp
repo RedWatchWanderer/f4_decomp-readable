@@ -141,10 +141,10 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
     bool bCancelController = false;
     if (State.eState == kControllerActive)
     {
-        IMovementSelectIdle* pController = pRegisterInterface ? pRegisterInterface->QueryState(&IMovementSelectIdle_TypeString) : 0;
-        if (pController)
+        IMovementSelectIdle* pselectIdle = pRegisterInterface ? pRegisterInterface->QueryState(&IMovementSelectIdle_TypeString) : 0;
+        if (pselectIdle)
         {
-            if (!pController->IsDone())
+            if (!pselectIdle->IsDone())
             {
                 if (abMotionDrivenC)
                 {
@@ -455,8 +455,8 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     bool bDampenOrientation = true;
     bool bUpdateOrientation = true;
     bool bDampenMovement = true;
-    IMovementQueryState* pInterface = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
-    const bool bInterfaceControlled = pInterface && (!pInterface->CanIgnoreFaceTarget() || !pController->DoCanRotate());
+    IMovementQueryState* pqueryState = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
+    const bool bInterfaceControlled = pqueryState && (!pqueryState->CanIgnoreFaceTarget() || !pController->DoCanRotate());
 
     // Q14: the branch without the interface is written first
     if (!bInterfaceControlled)

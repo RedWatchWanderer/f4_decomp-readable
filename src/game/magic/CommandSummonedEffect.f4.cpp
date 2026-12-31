@@ -112,9 +112,9 @@ namespace {
 bool CheckCommandSummonedTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
     if (arArgs.pTarget) {
-        Actor* pActor = arArgs.pTarget->GetTargetAsActor();
-        if (pActor && ActiveEffectFactory::CheckTargetLevelMagnitude(pActor->GetLevel(), arArgs)) {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(pActor->GetCommandingActor());
+        Actor* ptargetActor = arArgs.pTarget->GetTargetAsActor();
+        if (ptargetActor && ActiveEffectFactory::CheckTargetLevelMagnitude(ptargetActor->GetLevel(), arArgs)) {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(ptargetActor->GetCommandingActor());
             return spcommander && spcommander != arArgs.pCaster;
         }
     }

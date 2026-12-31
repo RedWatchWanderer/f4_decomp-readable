@@ -98,11 +98,11 @@ public:
 
 void BGSCraftingUseSound::InitComponent(TESForm* owner)
 {
-    uint32_t id = soundId;
-    if (id && owner)
+    uint32_t uitempID = soundId;
+    if (uitempID && owner)
     {
-        TESForm::AddCompileIndex(id, owner->GetFile(-1));
-        sound = BGSAudio_GetSoundDescriptor_uint(id);
+        TESForm::AddCompileIndex(uitempID, owner->GetFile(-1));
+        sound = BGSAudio_GetSoundDescriptor_uint(uitempID);
     }
 }
 

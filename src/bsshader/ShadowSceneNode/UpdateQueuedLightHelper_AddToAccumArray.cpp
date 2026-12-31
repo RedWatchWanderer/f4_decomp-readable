@@ -690,9 +690,9 @@ void UpdateQueuedLightHelper(ShadowSceneNode* apSSNode, BSLight* apSSLight, BSTA
                 if (Find(*apAccumA, pSharedNode) == 0xFFFFFFFF)
                     apAccumA->Add(pSharedNode);
 
-                BSCompoundFrustum* pFrustum = BSShaderManager_St->BuildSharedCompoundFrustum(pCullingProcess, pPortal);
-                if (pFrustum)
-                    pCullingProcess->pPortalGraphEntry->SetVisibility(pPortal->spSharedGeometry, pFrustum);
+                BSCompoundFrustum* pfrustum = BSShaderManager_St->BuildSharedCompoundFrustum(pCullingProcess, pPortal);
+                if (pfrustum)
+                    pCullingProcess->pPortalGraphEntry->SetVisibility(pPortal->spSharedGeometry, pfrustum);
             }
         }
 

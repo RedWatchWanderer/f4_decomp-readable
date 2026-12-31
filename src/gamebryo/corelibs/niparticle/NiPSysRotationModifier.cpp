@@ -431,10 +431,10 @@ void PostLinkObject(NiPSysRotationModifier* modifier, NiStream& kStream)
 {
     NiObject_PostLinkObject(modifier, kStream);
     if (kStream.fileVersion < 0x14000002) {
-        float* speeds = modifier->target->data->rotationSpeeds;
-        if (speeds) {
-            for (uint16_t i = 0; i < modifier->target->data->activeCount; ++i) {
-                speeds[i] = modifier->initialRotationSpeed;
+        float* pfRotationSpeeds = modifier->target->data->rotationSpeeds;
+        if (pfRotationSpeeds) {
+            for (uint16_t us = 0; us < modifier->target->data->activeCount; ++us) {
+                pfRotationSpeeds[us] = modifier->initialRotationSpeed;
             }
         }
     }

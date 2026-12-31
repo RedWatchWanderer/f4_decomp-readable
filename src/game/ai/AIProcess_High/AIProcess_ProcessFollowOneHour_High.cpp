@@ -159,13 +159,13 @@ extern bool Actor_SetPathfindingGoal_NiPoint3(Actor *self, class NiPoint3 const 
 
 // src: PC_PDB_2019 0x140e50090
 bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) throw() {
-    TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
-    if (!package) return false;
-    if (package->IsWaiting()) {
+    TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
+    if (!pPack) return false;
+    if (pPack->IsWaiting()) {
         if (PlayerCharacter_IsPlayerFollower(pPlayer_2, apActor)) return false;
         int maxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
         if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) >= maxFollowers) return false;
-        TESPackage_SetWaiting(package, false);
+        TESPackage_SetWaiting(pPack, false);
     }
     NiPointer<TESObjectREFR> sptarget;
     ReferenceHandles::GetSmartPointer(hTarget, sptarget);
@@ -179,22 +179,22 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
     }
     TESObjectREFR* target = sptarget;
     if (target->IsDeleted() || target->IsDisabled()) {
-        if (target->IsDeleted()) TESPackage_SetNeverRun(package, target, true);
+        if (target->IsDeleted()) TESPackage_SetNeverRun(pPack, target, true);
         if (abInterateIndex) AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
     } else if (target->IsDead(true)) {
-        TESPackage_SetNeverRun(package, target, true);
+        TESPackage_SetNeverRun(pPack, target, true);
     } else {
-        if (package->pPackLoc && PackageLocation_GetLocType(package->pPackLoc) < 2 &&
-            package->IsActorAtLocation(apActor, false, real_bf800000, false)) {
+        if (pPack->pPackLoc && PackageLocation_GetLocType(pPack->pPackLoc) < 2 &&
+            pPack->IsActorAtLocation(apActor, false, real_bf800000, false)) {
             if (abInterateIndex) AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
-            if (TESPackage_GetIsCreated(package)) {
+            if (TESPackage_GetIsCreated(pPack)) {
                 AIProcess_ClearCurrentPackage(this, *apActor);
                 AIProcess_CheckforNewPackage(this, apActor, false);
                 return false;
             }
         }
         Actor* targetActor = target->cFormType == 65 ? static_cast<Actor*>(target) : 0;
-        if (TESPackage_GetIsCreated(package)) {
+        if (TESPackage_GetIsCreated(pPack)) {
             ActorPackage* running = CurrentPackage.pPackage ? &CurrentPackage : 0;
             if (running) {
                 TESObjectCELL* cell = apActor->pParentCell;
@@ -203,11 +203,11 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
                     return false;
             }
         }
-        float radius = TESPackage_GetPackageRadiusActorToRefTarget(package, apActor, false);
-        if (TESObjectREFR_GetDistanceSqFromReference(apActor, target, false, false, true) > radius * radius &&
+        float fdistance = TESPackage_GetPackageRadiusActorToRefTarget(pPack, apActor, false);
+        if (TESObjectREFR_GetDistanceSqFromReference(apActor, target, false, false, true) > fdistance * fdistance &&
             (target != pPlayer_2 || !Actor_IsPathing(apActor))) {
-            Actor_SetPathfindingGoal_NiPoint3(apActor, package->GetLocationCoord(apActor),
-                TESPackage_GetLocationCell(package, apActor), TESPackage_GetLocationWorld(package, apActor), radius, 0);
+            Actor_SetPathfindingGoal_NiPoint3(apActor, pPack->GetLocationCoord(apActor),
+                TESPackage_GetLocationCell(pPack, apActor), TESPackage_GetLocationWorld(pPack, apActor), fdistance, 0);
         }
     }
     return false;

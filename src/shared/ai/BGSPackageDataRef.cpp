@@ -198,19 +198,19 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
     SmartRef spUser(arContext.rUser);
     AITargetContext targContext = { arContext.rUser, arContext.pQuest };
     SmartRef spRef(target->PackageTarget_GetRef(targContext));
-    float radius = fAIDistanceRadiusMinLocation_uValue_str;
-    IAIWorldLocation* result;
+    float fradius = fAIDistanceRadiusMinLocation_uValue_str;
+    IAIWorldLocation* presult;
     if (spRef) {
         TESObjectREFR* ref = spRef.ptr->formType == 0x41 ? spRef.ptr : 0;
-        if (ref) radius += TESObjectREFR_GetRadius(spRef.ptr);
+        if (ref) fradius += TESObjectREFR_GetRadius(spRef.ptr);
     }
     if (spRef && ExtraDataList_GetPrimitive(spRef.ptr->extraDataList)) {
-        result = BGSAIWorldLocationPrimitive_Allocate(spRef);
+        presult = BGSAIWorldLocationPrimitive_Allocate(spRef);
     } else {
         const SmartRef& location = spRef ? spRef : spUser;
-        result = BGSAIWorldLocationRefRadius_Allocate(location, radius);
+        presult = BGSAIWorldLocationRefRadius_Allocate(location, fradius);
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BGSPackageDataRef_AllocateLocation
 
@@ -1122,11 +1122,11 @@ struct Cls {
 
 extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* apSource)
 {
-    void* casted = RTDynamicCast(apSource, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_IAITarget, 0);
-    if (casted == nullptr) {
+    void* pvalidSource = RTDynamicCast(apSource, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_IAITarget, 0);
+    if (pvalidSource == nullptr) {
         return;
     }
-    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(casted) + 0x18);
+    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x18);
     if (rsi == nullptr) {
         return;
     }

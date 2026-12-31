@@ -775,19 +775,19 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
     bool ready = true;
     if (apActor && arspInteraction.ptr && arspInteraction.ptr->CanBeginInteraction(apActor) &&
         apActor->pCurrentProcess) {
-        AIProcess *process = apActor->pCurrentProcess;
-        process->SetFurniture(*apActor, arspInteraction.ptr->hTargetRefr);
-        process->SetFurnitureMarkerID(arspInteraction.ptr->GetFurnMarkerIndex());
-        process->SetCurrentFurnitureToOccupied();
-        process->SetSitSleepState(apActor, arspInteraction.ptr->GetSitSleepState());
+        AIProcess *pprocess = apActor->pCurrentProcess;
+        pprocess->SetFurniture(*apActor, arspInteraction.ptr->hTargetRefr);
+        pprocess->SetFurnitureMarkerID(arspInteraction.ptr->GetFurnMarkerIndex());
+        pprocess->SetCurrentFurnitureToOccupied();
+        pprocess->SetSitSleepState(apActor, arspInteraction.ptr->GetSitSleepState());
         if (abInstant) {
-            process->ReleaseFurnitureSubGraphs(*apActor, true, true);
-            ready = process->LoadInstantInteractionAnimations(*apActor);
+            pprocess->ReleaseFurnitureSubGraphs(*apActor, true, true);
+            ready = pprocess->LoadInstantInteractionAnimations(*apActor);
             if (ready)
-                process->SetSitSleepState(apActor, Sitting);
+                pprocess->SetSitSleepState(apActor, Sitting);
         } else {
-            process->SwapFurnitureSubGraphs();
-            process->ReleaseFurnitureSubGraphs(*apActor, true, false);
+            pprocess->SwapFurnitureSubGraphs();
+            pprocess->ReleaseFurnitureSubGraphs(*apActor, true, false);
         }
         NiPointer<TESObjectREFR> sptarget(ObjectRefHandle(arspInteraction.ptr->hTargetRefr));
         BGSAction *action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[138];
@@ -1065,15 +1065,15 @@ bool RefrInteraction::EndInteraction(
   NiPointer<TESObjectREFR> sptarget(
       ObjectRefHandle(arspInteraction.ptr->hTargetRefr));
   if (spactor.ptr && sptarget.ptr && spactor.ptr->pCurrentProcess) {
-    SIT_SLEEP_STATE state = spactor.ptr->state.DoGetSitSleepState();
-    if (state > Standing) {
-      if (state > SitExit) {
-        if (state <= SleepExit)
-          state = SleepExit;
+    SIT_SLEEP_STATE estate = spactor.ptr->state.DoGetSitSleepState();
+    if (estate > Standing) {
+      if (estate > SitExit) {
+        if (estate <= SleepExit)
+          estate = SleepExit;
       } else
-        state = SitExit;
+        estate = SitExit;
     }
-    spactor.ptr->pCurrentProcess->SetSitSleepState(spactor.ptr, state);
+    spactor.ptr->pCurrentProcess->SetSitSleepState(spactor.ptr, estate);
     bool instant = false;
     BGSAction *action = 0;
     switch (aeExitType) {

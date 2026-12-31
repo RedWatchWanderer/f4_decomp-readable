@@ -51,18 +51,18 @@ NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProc
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysDragModifier), 0, false);
-	NiPSysDragModifier* clone;
+	NiPSysDragModifier* pkObject;
 	if (memory)
-		clone = NiPSysDragModifier_ctor(memory);
+		pkObject = NiPSysDragModifier_ctor(memory);
 	else
-		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, &kCloning);
-	clone->dragAxis = self->dragAxis;
-	clone->percentage = self->percentage;
-	clone->range = self->range;
-	clone->rangeFalloff = self->rangeFalloff;
+		pkObject = 0;
+	NiPSysModifier_CopyMembers(self, pkObject, &kCloning);
+	pkObject->dragAxis = self->dragAxis;
+	pkObject->percentage = self->percentage;
+	pkObject->range = self->range;
+	pkObject->rangeFalloff = self->rangeFalloff;
 	save.Restore();
-	return (NiObject*)clone;
+	return (NiObject*)pkObject;
 }
 }   // namespace ns_NiPSysDragModifier_CreateClone
 

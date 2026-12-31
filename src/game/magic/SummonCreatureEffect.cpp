@@ -540,7 +540,7 @@ public:
 };
 // src: PC_PDB_2019 0x140c85880
 void SummonCreatureEffect::Update(float) {
-    Actor* owner = pTarget ? pTarget->GetTargetAsActor() : 0;
+    Actor* pownerActor = pTarget ? pTarget->GetTargetAsActor() : 0;
     if (!spSummonVisual.ptr && !bSummonVisualPlaced) {
         Dispel(false);
         return;
@@ -549,7 +549,7 @@ void SummonCreatureEffect::Update(float) {
         return;
     if (!bSummonVisualPlaced) {
         bSummonVisualPlaced = true;
-        NiNode* root = owner->pParentCell->Get3D();
+        NiNode* root = pownerActor->pParentCell->Get3D();
         NiNode* parent = root ? root->m_kChildren.GetAt(4) : 0;
         AttachPlacementVisual(spSummonVisual.ptr, parent);
     } else if (spSummonVisual.ptr && spSummonVisual.ptr->bAnimationComplete) {
@@ -559,18 +559,18 @@ void SummonCreatureEffect::Update(float) {
     NiPointer<Actor> spsummonedCreature;
     ActorManager::GetSmartPointer(ActorHandle(hSummonedCreature), spsummonedCreature);
 
-    if (owner && (!bPlacement || (spsummonedCreature && !spsummonedCreature->IsDead(false)))) {
+    if (pownerActor && (!bPlacement || (spsummonedCreature && !spsummonedCreature->IsDead(false)))) {
         if (!(fElapsedSeconds < fMagicSummonMaxAppearTime_uValue_str) && !bPlacement)
             DoSummon();
         if (spsummonedCreature && !spsummonedCreature->IsDead(false)) {
             if (bSummonStarted) {
-                spsummonedCreature->UpdateCommandedActor(owner, this);
+                spsummonedCreature->UpdateCommandedActor(pownerActor, this);
                 if (spsummonedCreature->IsBeingRidden() && IsExpired())
                     fElapsedSeconds *= 0.9f;
             } else {
                 if (spsummonedCreature->pCurrentProcess &&
                     spsummonedCreature->GetCommandingActor().value == BSUntypedPointerHandle_21_5_hNull.value) {
-                    ActorHandle hownerActor = owner->GetActorHandle();
+                    ActorHandle hownerActor = pownerActor->GetActorHandle();
                     spsummonedCreature->pCurrentProcess->SetCommandingActor(
                         hownerActor, spsummonedCreature, this);
                 }
@@ -1445,10 +1445,10 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         AnimationStreamSaveGame* saveStream = new (saveStreamStorage) AnimationStreamSaveGame(apSaveGameBuffer);
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
-        const uint32_t uistart = apSaveGameBuffer->StartVariableSizedValue();
+        const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
         const uint32_t uiposition = apSaveGameBuffer->m_size;
         SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs());
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, uistart);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
 }
@@ -1623,9 +1623,9 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
     LoadedDataSubBuffer.LoadGame(apLoadGameBuffer);
 
     if (target != 0) {
-        BaseObject* base = target->GetBaseObject();
-        if (base != 0) {
-            if (base->model.GetModel() != 0) {
+        BaseObject* phitEffectArt = target->GetBaseObject();
+        if (phitEffectArt != 0) {
+            if (phitEffectArt->model.GetModel() != 0) {
                 BSModelDB::HandleType handle;
                 BSModelDB::DBTraits::ArgsType args;
                 args.unk00 = 0;
@@ -1635,7 +1635,7 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
                 args.bit3 = 1;
                 args.bit4 = 0;
                 args.bit5 = 1;
-                BSModelDB::Request(base->model.GetModel(), handle, args, 1);
+                BSModelDB::Request(phitEffectArt->model.GetModel(), handle, args, 1);
             }
         }
     }
@@ -1730,10 +1730,10 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
                 artObject3D->m_kLocal_m_Translate_x = apThis->FixedLocation_x;
                 artObject3D->m_kLocal_m_Translate_y = apThis->FixedLocation_y;
                 artObject3D->m_kLocal_m_Translate_z = apThis->FixedLocation_z;
-                void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
-                if (controllerManager != 0)
+                void* pmanager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
+                if (pmanager != 0)
                 {
-                    TESObjectREFR_LoadControllerManager(controllerManager, &lfb, real_bf800000);
+                    TESObjectREFR_LoadControllerManager(pmanager, &lfb, real_bf800000);
                 }
             }
         }

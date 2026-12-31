@@ -252,35 +252,35 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
 {
     PathingRequest_Read(request, &stream);
     char* self = reinterpret_cast<char*>(request);
-    bool hasActor = false;
-    stream.ReadBool(&hasActor);
-    if (hasActor) {
+    bool bhasRef = false;
+    stream.ReadBool(&bhasRef);
+    if (bhasRef) {
         uint32_t formID;
         stream.ReadFormID(&formID);
-        TESForm* form = TESForm_GetFormByNumericID(formID);
-        TESObjectREFR* actor = NULL;
-        if (form) {
-            actor = PathingFlyAsActor(form);
+        TESForm* pform = TESForm_GetFormByNumericID(formID);
+        TESObjectREFR* pRef = NULL;
+        if (pform) {
+            pRef = PathingFlyAsActor(pform);
         }
         uint32_t handle;
-        if (actor && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(actor) + 0x28) & 0x3FF) == 0) {
+        if (pRef && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(pRef) + 0x28) & 0x3FF) == 0) {
             handle = BSUntypedPointerHandle_21_5_hNull;
         } else {
             uint32_t made;
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, actor);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, pRef);
             handle = made;
         }
         *reinterpret_cast<uint32_t*>(self + 0x140) = handle;
     }
-    bool hasFurniture = false;
-    stream.ReadBool(&hasFurniture);
-    if (hasFurniture) {
+    bool bhasIdle = false;
+    stream.ReadBool(&bhasIdle);
+    if (bhasIdle) {
         uint32_t formID;
         stream.ReadFormID(&formID);
-        TESForm* form = TESForm_GetFormByNumericID(formID);
+        TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESForm* furniture = NULL;
-        if (form && reinterpret_cast<const uint8_t*>(form)[0x1A] == 0x51) {
-            furniture = form;
+        if (pform && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x51) {
+            furniture = pform;
         }
         *reinterpret_cast<TESForm**>(self + 0x148) = furniture;
     }

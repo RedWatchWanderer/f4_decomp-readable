@@ -233,12 +233,12 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
   MemoryContext context;
   if (abForceGreet)
     Methods(self).StopCurrentDialogue(self, false);
-  bool arrest = IsFlagSet(self, 30) && self->pCurrentProcess &&
+  bool barresting = IsFlagSet(self, 30) && self->pCurrentProcess &&
                 self->pCurrentProcess->CurrentPackage.pPackage &&
                 self->pCurrentProcess->CurrentPackage.pPackage->cPackType == 21;
   if (abFlag && self->pCurrentProcess)
     AIProcess_ClearQueueofGreetings(self->pCurrentProcess);
-  if (!self->pCurrentProcess || (abForceGreet && MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) && !arrest))
+  if (!self->pCurrentProcess || (abForceGreet && MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) && !barresting))
     return false;
   bool handled;
   {
@@ -259,7 +259,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
       handled = false;
     } else {
       TESTopicInfo *greeting = 0;
-      bool started = true;
+      bool bvaliddialogue = true;
       if (abFlag) {
         AIProcess_SetTalkingtoPC(self->pCurrentProcess, true);
         if (self->pCombatController)
@@ -268,16 +268,16 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           greeting = apTopicInfo;
           if (!greeting)
             greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
-          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, true, greeting, false);
+          bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, true, greeting, false);
           Actor_DispelAlteredStates(self, EffectArchetypes::ARCHETYPE_NONE);
         } else {
           TESTopicInfo *last = AIProcess_GetLastGreeting(self->pCurrentProcess);
           greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
           AIProcess_SetAwarePlayerTimer(pPlayer_2->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
-          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, last, true);
+          bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, last, true);
         }
       }
-      if (abFlag && started) {
+      if (abFlag && bvaliddialogue) {
         if (greeting)
           AIProcess_SetLastGreeting(self->pCurrentProcess, greeting);
         AIProcess_ModAwarePlayerTimer(self->pCurrentProcess, fAIInDialogueModewithPlayerTimer_uValue_str);
@@ -291,7 +291,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
         }
         if (abForceGreet) {
           Actor_InterruptCast(pPlayer_2, true);
-          if (arrest)
+          if (barresting)
             PlayerCharacter_AttemptYield(pPlayer_2, true);
         }
         ControllerReference controller(self->spMovementController.pPtr);
@@ -309,16 +309,16 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           Actor_SetFaceToArchetypeExpression(self);
           self->pSpeakingAnimArchType = 0;
         }
-        if (!started && !Methods(self).IsTalking(self)) {
+        if (!bvaliddialogue && !Methods(self).IsTalking(self)) {
           DialogueMenuUtils_CloseMenu();
           if (!greeting) {
             TESTopicInfo *candidate =
                 BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, self, pPlayer_2, 0, 0, 0);
             greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_HELLO, self, pPlayer_2, 0, 0, 0);
             if (candidate) {
-              TESTopicInfo *response =
+              TESTopicInfo *pplayergreet =
                   BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, self, 0, 0, 0);
-              if (!response || response->pParentTopic->pOwnerQuest->ucPriority <=
+              if (!pplayergreet || pplayergreet->pParentTopic->pOwnerQuest->ucPriority <=
                                    candidate->pParentTopic->pOwnerQuest->ucPriority)
                 greeting = candidate;
             }

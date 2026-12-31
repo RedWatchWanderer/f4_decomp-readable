@@ -140,9 +140,9 @@ void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, v
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -195,17 +195,17 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, vo
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedStringCS_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;

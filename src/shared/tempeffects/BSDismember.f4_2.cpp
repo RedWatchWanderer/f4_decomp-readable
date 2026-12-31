@@ -253,15 +253,15 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
                     ((static_cast<unsigned __int64>(NewStride) | 0x40000000000000ull) >> 2) |
                     (static_cast<unsigned __int64>(OriginalStride) << 34);
 
-    BSGeometrySegmentData *segData = pOriginalTri->GetSegmentData();
+    BSGeometrySegmentData *psegData = pOriginalTri->GetSegmentData();
     NewLimbIndexBufferSize = 0;
     NewSubsegmentBufferSize = 0;
     bool prevBypass = BSGraphics::EnableBypassHeap(true);
-    if (segData->GetSubSegmentCount(SegmentId) != 0) {
-        for (unsigned i = 0; i < segData->GetSubSegmentCount(SegmentId); ++i)
-            NewLimbIndexBufferSize += segData->GetNumPrimitives(SegmentId, i) * 3;
+    if (psegData->GetSubSegmentCount(SegmentId) != 0) {
+        for (unsigned i = 0; i < psegData->GetSubSegmentCount(SegmentId); ++i)
+            NewLimbIndexBufferSize += psegData->GetNumPrimitives(SegmentId, i) * 3;
     } else {
-        NewLimbIndexBufferSize = segData->GetNumPrimitives(SegmentId, 0xff) * 3;
+        NewLimbIndexBufferSize = psegData->GetNumPrimitives(SegmentId, 0xff) * 3;
     }
     CreatedVertexBufferSize = NewLimbIndexBufferSize * 2;
     NewSubsegmentBufferSize = NewLimbIndexBufferSize * 4;

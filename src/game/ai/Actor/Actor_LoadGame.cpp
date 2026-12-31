@@ -585,11 +585,11 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (iLastSeenTime == 0 && eprocessLevel == PROCESS_TYPE_MIDDLE_HIGH && Actor_GetDesiredProcessLevel(this) > 1)
     Actor_SetLastSeenTime(this, GetDetachTime());
 
-  TESNPC *npc = reinterpret_cast<TESNPC *>(data.pObjectReference);
+  TESNPC *pnpc = reinterpret_cast<TESNPC *>(data.pObjectReference);
   NiPoint3 knewWeight = TESNPC_QDefaultMorphWeight();
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &knewWeight, 12, 4);
   NiPoint3 koldWeight = TESNPC_QDefaultMorphWeight();
-  TESNPC_GetWeight(npc, *this, koldWeight);
+  TESNPC_GetWeight(pnpc, *this, koldWeight);
   if (koldWeight != knewWeight) {
     BipedPointer &biped = GetBiped(false);
     if (biped.pPtr)

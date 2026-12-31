@@ -12799,8 +12799,8 @@ public:
 template <class T>
 bool BSTOptional<T>::SetValueIfDifferent(const T& arValue)
 {
-    const bool bDifferent = !(*this == arValue);
-    if (bDifferent) {
+    const bool bisDifferent = !(*this == arValue);
+    if (bisDifferent) {
         if (hasValue) {
             Value() = arValue;
         } else {
@@ -12808,7 +12808,7 @@ bool BSTOptional<T>::SetValueIfDifferent(const T& arValue)
             hasValue = true;
         }
     }
-    return bDifferent;
+    return bisDifferent;
 }
 
 template bool BSTOptional<ShowRolloverParameters>::SetValueIfDifferent(const ShowRolloverParameters&);
@@ -12855,11 +12855,11 @@ void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(LockedValueOwner38
 bool BSTValueEventSource_HUDRolloverStateEvent_SetValueIfDifferent(LockedValueOwner38* owner, const void* arValue)
 {
     BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_ShowRolloverParameters_SetValueIfDifferent(owner->value, arValue);
-    if (changed) {
+    bool valueSet = BSTOptional_ShowRolloverParameters_SetValueIfDifferent(owner->value, arValue);
+    if (valueSet) {
         BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(owner);
     }
-    return changed;
+    return valueSet;
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_SetValueIfDifferent
 

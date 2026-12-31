@@ -877,8 +877,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     unsigned char uiNewStagePercent = static_cast<unsigned char>(FloatCeil(fRemainingHealth * 100.0f * fPercentFactor));
     if (uiNewStagePercent == 0 && fRemainingHealth > 0.0f) uiNewStagePercent = 1;
 
-    NiPointer<NiAVObject> spNode(apRef->Get3D());
-    TESModel* pModelSwap = 0;
+    NiPointer<NiAVObject> spPrevious3D(apRef->Get3D());
+    TESModel* preplacementModel = 0;
     unsigned int uiModelSwapStage = 0xFFFFFFFF;
     unsigned int uiNewStageData = 0;
     unsigned int uiOldStage = 0;
@@ -893,7 +893,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         if (uiOldStagePercent > pStage->ucHealthPercent && pStage->ucHealthPercent >= uiNewStagePercent)
         {
             if (pStage->ucStageIndex) uiNewStageIndex = pStage->ucStageIndex;
-            if (pStage->pModel) { pModelSwap = pStage->pModel; uiModelSwapStage = uiStage; }
+            if (pStage->pModel) { preplacementModel = pStage->pModel; uiModelSwapStage = uiStage; }
             uiNewStageData = pStage->iSelfDamagePerSecond;
             uiNewStage = uiStage + 1;
             DestructibleObjectStage* pNextStage = GetStage(uiStage + 1);
@@ -926,7 +926,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     apRef->AddChange(0x80000000);
     if (uiNewStage > uiOldStage)
     {
-        if (!apRef->IsDisabled() && !pModelSwap && uiNewStageIndex > uiOldStageIndex)
+        if (!apRef->IsDisabled() && !preplacementModel && uiNewStageIndex > uiOldStageIndex)
         {
             UpdateDamageStageNodes(apRef->TESObjectREFR::Get3D(), uiNewStageIndex);
             apRef->UpdateAddonNodeSounds(false);
@@ -947,9 +947,9 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     {
         DestructibleObjectStage* pStage = GetStage(uiStage);
         if (pStage->ucStageIndex) uiOldStageIndex = pStage->ucStageIndex;
-        if (pModelSwap && uiStage == uiModelSwapStage)
+        if (preplacementModel && uiStage == uiModelSwapStage)
         {
-            bool bOldExtraFlag = apRef->spExtraList->GetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4));
+            bool boldval = apRef->spExtraList->GetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4));
             apRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4), true);
             BSTArray<NiNode*, BSTArrayHeapAllocator> oldModelSwapNodes;
             NiTransform oldModelSwapNodeTransform;
@@ -973,7 +973,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             BSShaderManager_St->ProcessQueuedLights(0);
             if (bUnderwater) apRef->SetUnderwater(true);
             pSaveLoadGame->SetThreadAllowChanges(bAllowChanges);
-            apRef->spExtraList->SetModelSwap(pModelSwap, apRef->data.pObjectReference);
+            apRef->spExtraList->SetModelSwap(preplacementModel, apRef->data.pObjectReference);
             apRef->AddChange(0x80000000);
             apRef->spExtraList->RemoveSavedHavokData();
             tes_2->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
@@ -982,12 +982,12 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                 NiAVObject* pNode = apRef->Get3D();
                 if (pNode)
                 {
-                    NiNode* pNiNode = pNode->IsNode();
-                    if (pNiNode)
+                    NiNode* pnode = pNode->IsNode();
+                    if (pnode)
                     {
-                        if (pNiNode->GetFlag(14))
+                        if (pnode->GetFlag(14))
                         {
-                            BSFadeNode* pFadeNode = pNiNode->IsFadeNode();
+                            BSFadeNode* pFadeNode = pnode->IsFadeNode();
                             if (pFadeNode)
                             {
                                 pFadeNode->ResetFade();
@@ -1032,7 +1032,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                 apRef->AttachAllChildRef3D();
             }
             if (bHasReplacement) UnloadReplacementModels();
-            apRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4), bOldExtraFlag);
+            apRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4), boldval);
         }
 
         if ((pStage->ucFlags & 2) != 0)
@@ -1049,7 +1049,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
 
         if (pStage->pDebris && pStage->uiDebrisCount != 0)
         {
-            unsigned int uiSpawned = SpawnDebrisAtDebrisNodes(spNode, pStage->pDebris, uiOldStageIndex, apRef, pStage->uiDebrisCount);
+            unsigned int uiSpawned = SpawnDebrisAtDebrisNodes(spPrevious3D, pStage->pDebris, uiOldStageIndex, apRef, pStage->uiDebrisCount);
             if (uiSpawned == 0)
             {
                 NiPoint3 loc(apRef->data.Location.x, apRef->data.Location.y, apRef->data.Location.z);
@@ -1061,7 +1061,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
 
         if (pStage->pExplosion)
         {
-            unsigned int uiSpawned = SpawnExplosionsAtBlastNodes(spNode, pStage->pExplosion, uiOldStageIndex, apRef);
+            unsigned int uiSpawned = SpawnExplosionsAtBlastNodes(spPrevious3D, pStage->pExplosion, uiOldStageIndex, apRef);
             if (uiSpawned == 0)
             {
                 AlignedPoint3A loc;
@@ -1115,11 +1115,11 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                         NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(pNode);
                         if (pManager)
                         {
-                            NiControllerSequence* pSequence = pManager->GetSequenceByName(pStage->kAnimationEvent);
-                            if (pSequence)
+                            NiControllerSequence* psequence = pManager->GetSequenceByName(pStage->kAnimationEvent);
+                            if (psequence)
                             {
                                 pManager->m_uFlags_Flags |= 8;
-                                pSequence->Activate(0, true, 1.0f, 0.0f, 0, false);
+                                psequence->Activate(0, true, 1.0f, 0.0f, 0, false);
                             }
                         }
                     }

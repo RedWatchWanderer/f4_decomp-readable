@@ -482,11 +482,11 @@ public:
 // src: PC_PDB_2019 0x1427acba0
 void ScriptFunction::InsertLocals(StackFrame& arFrame) const
 {
-	unsigned int page = arFrame.rkParent->GetPageForFrame(&arFrame);
-	for (unsigned int i = kDescTable.paramCount; i < kDescTable.totalCount; ++i) {
-		const VDescEntry& entry = kDescTable.Get(i);
+	unsigned int uipage = arFrame.rkParent->GetPageForFrame(&arFrame);
+	for (unsigned int uicurLocal = kDescTable.paramCount; uicurLocal < kDescTable.totalCount; ++uicurLocal) {
+		const VDescEntry& entry = kDescTable.Get(uicurLocal);
 		Variable local(entry.type);
-		Variable& slot = arFrame.rkParent->GetStackFrameVariable(&arFrame, i, page);
+		Variable& slot = arFrame.rkParent->GetStackFrameVariable(&arFrame, uicurLocal, uipage);
 		TypeInfo t = local.varType;
 		local.varType = slot.varType;
 		slot.varType = t;

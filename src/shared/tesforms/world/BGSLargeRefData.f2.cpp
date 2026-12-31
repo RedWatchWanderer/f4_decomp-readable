@@ -77,18 +77,18 @@ public:
 
 bool BGSLargeRefData::IsLargeRef(TESObjectREFR* apRef)
 {
-    bool bLargeRef = false;
+    bool blarge = false;
     if (apRef && apRef->data.pObjectReference && apRef->data.pObjectReference->eFormType == FORM_TYPE_STAT)
     {
-        float fSize;
-        BGSPrimitive* pPrimitive = apRef->spExtraList->GetPrimitive();
-        if (pPrimitive)
-            fSize = pPrimitive->kRadii.Length();
+        float frad;
+        BGSPrimitive* pprim = apRef->spExtraList->GetPrimitive();
+        if (pprim)
+            frad = pprim->kRadii.Length();
         else
-            fSize = apRef->data.pObjectReference->GetBoundSize() * apRef->GetScale();
+            frad = apRef->data.pObjectReference->GetBoundSize() * apRef->GetScale();
 
-        if (fSize > fLargeRefMinSize.uValue.f)
-            bLargeRef = true;
+        if (frad > fLargeRefMinSize.uValue.f)
+            blarge = true;
     }
-    return bLargeRef;
+    return blarge;
 }

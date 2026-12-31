@@ -115,10 +115,10 @@ void TESObjectLAND::InitDistantTextureBlending() {
       TES_GetWorldSpace(tes_2)
           ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
           : 0;
-  TerrainTile *tile = manager ? BGSTerrainManager_GetChunkForPoint(manager, kcellcenter, 0) : 0;
-  NiTexture *diffuse = tile ? BGSTerrainChunk_GetTexture(tile, BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE) : 0;
-  NiTexture *normal = BGSTerrainChunk_QNoiseTexture();
-  NiTexture *noise = BGSTerrainChunk_QDetailNormalTexture();
+  TerrainTile *pchunk = manager ? BGSTerrainManager_GetChunkForPoint(manager, kcellcenter, 0) : 0;
+  NiTexture *pdiffuse = pchunk ? BGSTerrainChunk_GetTexture(pchunk, BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE) : 0;
+  NiTexture *pnoise = BGSTerrainChunk_QNoiseTexture();
+  NiTexture *pdetailnorm = BGSTerrainChunk_QDetailNormalTexture();
   NiPoint2 kcellOffset = NiPoint2_ZERO;
   for (int i = 0; i < 4; ++i) {
     NiNode *node = this->data->quadrants[i];
@@ -131,13 +131,13 @@ void TESObjectLAND::InitDistantTextureBlending() {
     TerrainMaterial *material = shader->material;
     if (material->diffuse.ptr && material->diffuse.ptr != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
       continue;
-    material->diffuse = diffuse;
-    if (normal)
-      material->normal = normal;
+    material->diffuse = pdiffuse;
+    if (pnoise)
+      material->normal = pnoise;
     else
       material->normal = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (noise)
-      material->noise = noise;
+    if (pdetailnorm)
+      material->noise = pdetailnorm;
     else
       material->noise = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     TexCoord kbaseCoord = NiColorA_BLACK;
@@ -155,9 +155,9 @@ void TESObjectLAND::InitDistantTextureBlending() {
       kcellOffset = NiPoint2(0.5f, 0.5f);
       break;
     }
-    if (tile) {
+    if (pchunk) {
       LoadedLandData *data = this->data;
-      TerrainBlock *block = tile->block;
+      TerrainBlock *block = pchunk->block;
       float cx = static_cast<float>(data->cellX),
             cy = static_cast<float>(data->cellY);
       float scale = 1.0f / ((block->flags >> 21) & 0x3fcu);

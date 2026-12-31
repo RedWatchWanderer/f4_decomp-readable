@@ -338,10 +338,10 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
     case 0x52:
         {
             TESPackage* package = static_cast<TESPackage*>(apScopeForm);
-            TESCustomPackageData* data = package->GetCustomPackageData();
+            TESCustomPackageData* pcustomPackData = package->GetCustomPackageData();
             pScopeQuest = package->ownerQuest;
-            if (data)
-                pRunningPackageData = &data->Data_pDataA;
+            if (pcustomPackData)
+                pRunningPackageData = &pcustomPackData->Data_pDataA;
         }
         break;
     case 0x7E:
@@ -529,13 +529,13 @@ void TESCondition::Load(RecordReader* apFile)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESConditionItem), 0, false);
-        TESConditionItem* condition = storage ? TESConditionItem_ctor(storage) : 0;
-        TESConditionItem_Load(condition, apFile);
+        TESConditionItem* pCondItem = storage ? TESConditionItem_ctor(storage) : 0;
+        TESConditionItem_Load(pCondItem, apFile);
 
         TESConditionItem** link = &pHead;
         while (*link)
             link = &(*link)->pNext;
-        *link = condition;
+        *link = pCondItem;
     }
 }
 }   // namespace ns_TESCondition_Load
@@ -638,17 +638,17 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
     TESCondition_ClearAllConditionItems(out, apCopy);
     if (apCopy && *apCopy)
     {
-        Node* item = *apCopy;
+        Node* pCopyList = *apCopy;
         void** slot = out;
-        while (item)
+        while (pCopyList)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
             void* node = memory ? TESConditionItem_ctor(memory) : 0;
-            TESConditionItem_Copy(node, item, apOwner);
+            TESConditionItem_Copy(node, pCopyList, apOwner);
             *slot = node;
-            item = item->next;
+            pCopyList = pCopyList->next;
             slot = (void**)node;
         }
     }
@@ -1457,7 +1457,7 @@ template <class T>
 bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const
 {
     const TESConditionItem* pItem = pHead;
-    bool bResult = true;
+    bool bretval = true;
     aParamData.bOutDispFailure = false;
     if (pItem) {
         const TESQuest* pOldQuest = Script_pScopeQuest;
@@ -1475,25 +1475,25 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFun
             if (!bOr) {
                 bItemTrue = arIsTrueFunc(*pItem, aParamData);
                 if (pItem->Data.condFlags & 1) bOr = true;
-                else bResult &= bItemTrue;
+                else bretval &= bItemTrue;
             } else {
                 if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
                 if (!(pItem->Data.condFlags & 1)) {
                     bOr = false;
-                    bResult &= bItemTrue;
+                    bretval &= bItemTrue;
                 }
             }
-            if (!(bOr | bResult)) break;
+            if (!(bOr | bretval)) break;
             pItem = pItem->pNext;
         } while (pItem);
-        if (bOr) bResult &= bItemTrue;
+        if (bOr) bretval &= bItemTrue;
 
         Script_pScopeQuest = pOldQuest;
         Script_pScopeEvent = pOldEvent;
         Script_pScopeActor = pOldActor;
         Script_pScopePackageDataList = pOldPackageData;
     }
-    return bResult;
+    return bretval;
 }
 
 template bool TESCondition::IsTrue<ConditionItemIsTrue>(ConditionCheckParams& aParamData, const ConditionItemIsTrue& arIsTrueFunc) const;
@@ -1572,7 +1572,7 @@ public:
 bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemIsTrueForAllButFunction& arIsTrueFunc) const
 {
     const TESConditionItem* pItem = pHead;
-    bool bResult = true;
+    bool bretval = true;
     aParamData.bOutDispFailure = false;
     if (pItem) {
         const TESQuest* pOldQuest = Script_pScopeQuest;
@@ -1590,25 +1590,25 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemI
             if (!bOr) {
                 bItemTrue = arIsTrueFunc(*pItem, aParamData);
                 if (pItem->Data.condFlags & 1) bOr = true;
-                else bResult &= bItemTrue;
+                else bretval &= bItemTrue;
             } else {
                 if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
                 if (!(pItem->Data.condFlags & 1)) {
                     bOr = false;
-                    bResult &= bItemTrue;
+                    bretval &= bItemTrue;
                 }
             }
-            if (!(bOr | bResult)) break;
+            if (!(bOr | bretval)) break;
             pItem = pItem->pNext;
         } while (pItem);
-        if (bOr) bResult &= bItemTrue;
+        if (bOr) bretval &= bItemTrue;
 
         Script_pScopeQuest = pOldQuest;
         Script_pScopeEvent = pOldEvent;
         Script_pScopeActor = pOldActor;
         Script_pScopePackageDataList = pOldPackageData;
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_TESCondition_IsTrue_lambda_b348be30
 

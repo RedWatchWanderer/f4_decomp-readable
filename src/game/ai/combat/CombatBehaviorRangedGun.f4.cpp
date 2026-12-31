@@ -1550,9 +1550,9 @@ public:
 float CombatBehaviorContextGun::CalcSuppressiveFireTime() const
 {
 	CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
-	CombatState* pState = pController->pCombatState;
+	CombatState* pcombatState = pController->pCombatState;
 	float fTime;
-	if (pState->bTargetUnreachable21)
+	if (pcombatState->bTargetUnreachable21)
 	{
 		float fDelay = fCombatRangedGunSuppressiveFireLastAttackedTime_uValue_str;
 		Actor* pTarget = ActorSmartPtr<Actor>(pController->GetTarget());
@@ -1561,7 +1561,7 @@ float CombatBehaviorContextGun::CalcSuppressiveFireTime() const
 	}
 	else
 		fTime = 0.0f;
-	AITimeStamp kStamp = pState->kTimeStamp48;
+	AITimeStamp kStamp = pcombatState->kTimeStamp48;
 	float fRemaining = fCombatRangedGunSuppressiveFireLastSeenTime_uValue_str - (AITimer_fTimer - kStamp.fTime);
 	if (!(fRemaining > fTime))
 		fRemaining = fTime;
@@ -1990,11 +1990,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

@@ -810,7 +810,7 @@ protected:
 bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatController, Actor* apTarget,
     const CombatInventoryItemMagic* apMagicItem)
 {
-    bool bValid = false;
+    bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
     EffectSetting* pBaseEffect = apMagicItem->pEffect->pEffectSetting;
     if (pBaseEffect->CheckConditions(apTarget, spattacker.pPointer))
@@ -821,9 +821,9 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
         ActiveEffectFactory::CheckTargetArgs checkTarget(pMagicTarget, spattacker.pPointer, pEffect->GetMagnitude(), pEffectSetting,
             apMagicItem->GetMagicItem());
         if (ActiveEffectFactory::CheckTargetOverride(apMagicItem->pEffect, checkTarget))
-            bValid = true;
+            bresult = true;
     }
-    return bValid;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCaster_CheckTargetValid_Actor
 
@@ -2509,19 +2509,19 @@ public:
 // src: PC_PDB_2019 0x141055ed0
 bool CombatMagicCasterRestore::CheckShouldEquip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem)
 {
-    bool bShouldEquip = false;
+    bool bresult = false;
     if (apCombatController->pBlackboard->GetValue<AITimer>(MagicRestoreRestrictionTimerKey).IsDone() && CheckCost(apCombatController, apMagicItem))
     {
-        const MagicItem* pMagicItem = apMagicItem->GetMagicItem();
-        CombatHandlePtr<Actor> sptarget(pMagicItem->GetDelivery() == MagicSystem::DELIVERY_SELF ? apCombatController->GetAttacker()
+        const MagicItem* pmagic = apMagicItem->GetMagicItem();
+        CombatHandlePtr<Actor> sptarget(pmagic->GetDelivery() == MagicSystem::DELIVERY_SELF ? apCombatController->GetAttacker()
                                                                                               : apCombatController->GetTarget());
-        if (sptarget && !CheckAlreadyCast(sptarget, pMagicItem) && CheckTargetValid(apCombatController, sptarget, apMagicItem))
+        if (sptarget && !CheckAlreadyCast(sptarget, pmagic) && CheckTargetValid(apCombatController, sptarget, apMagicItem))
         {
             const EffectSetting* pEffectSetting = apMagicItem->pEffect->pEffectSetting;
-            bShouldEquip = CheckRestoreTarget(apCombatController, sptarget, *pEffectSetting, pEffectSetting->pPrimaryAV, false);
+            bresult = CheckRestoreTarget(apCombatController, sptarget, *pEffectSetting, pEffectSetting->pPrimaryAV, false);
         }
     }
-    return bShouldEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckShouldEquip
 
@@ -4516,10 +4516,10 @@ bool CombatMagicCasterArmor::CheckStopCast(const CombatController *apCombatContr
     bool result = false;
     ActorRef spattacker(apCombatController->Attacker());
     ActorRef sptarget(apCombatController->Target());
-    float fRange = CombatUtilities_CalculatePhysicalAttackRange(sptarget, spattacker);
-    if (!(fRange > 0.0f) ||
+    float fphysicalAttackRange = CombatUtilities_CalculatePhysicalAttackRange(sptarget, spattacker);
+    if (!(fphysicalAttackRange > 0.0f) ||
         CombatUtilities::CheckDistance(spattacker, sptarget, fCombatMagicArmorDistanceMax.Float())
-            .Exceeds(fRange))
+            .Exceeds(fphysicalAttackRange))
         result = true;
     return result;
 }
@@ -4960,7 +4960,7 @@ enum { kLifeStateMask = 0x1E0000, kLifeStateReanimated = 0x80000 };  // guess: s
 bool CombatMagicCasterReanimate::CheckShouldEquip(const CombatController* apCombatController,
     const CombatInventoryItemMagic* apMagicItem)
 {
-    bool bEquip = false;
+    bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
     if (!apCombatController->IsFleeing() && (spattacker.pPointer->uiStateFlags & kLifeStateMask) != kLifeStateReanimated
         && apCombatController->pCombatBlackboard->GetValue(MagicReanimateRestrictionTimerKey).IsExpired()
@@ -4968,9 +4968,9 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(const CombatController* apComb
         && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagicItem()))
     {
         if (FindTarget(apCombatController, apMagicItem).iHandle)
-            bEquip = true;
+            bresult = true;
     }
-    return bEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterReanimate_CheckShouldEquip
 
@@ -5229,7 +5229,7 @@ public:
 // src: PC_PDB_2019 0x141059650
 // Equips paralyze when the timer has run out and the target is valid and out of the optimal range.
 bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem) {
-    bool bShouldEquip = false;
+    bool bresult = false;
     if (!apCombatController->IsFleeing() && apCombatController->pBlackboard->GetValue(MagicParalyzeRestrictionTimerKey).IsExpired()) {
         CombatTargetPtr sptarget(apMagicItem->GetMagicItem()->GetDelivery() == 0 ? apCombatController->GetAttacker() : apCombatController->GetTarget());
         if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(sptarget.pActor, apMagicItem->GetMagicItem()) &&
@@ -5238,11 +5238,11 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apComba
             float fDistance = CombatUtilities_CalculateAttackRange(sptarget.pActor, spattacker.pActor);
             float fRange = fDistance > apCombatController->pInventory->fOptimalRange ? fDistance : apCombatController->pInventory->fOptimalRange;
             if (fCombatMagicParalyzeDistance_uValue_str + fRange > apCombatController->pInventory->fMaximumRange) {
-                bShouldEquip = true;
+                bresult = true;
             }
         }
     }
-    return bShouldEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterParalyze_CheckShouldEquip
 

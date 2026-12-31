@@ -595,21 +595,21 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
         pContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
     Actor* pActor = cFormType == 0x41 ? (Actor*)this : 0;
     if (pContainer) {
-        ContainerObject** pEntries = pContainer->pContainerObjectA;
-        uint32_t uiCount = pContainer->uiNumContainerObjects;
+        ContainerObject** pcontainerObjectsA = pContainer->pContainerObjectA;
+        uint32_t uinumcontainerObjects = pContainer->uiNumContainerObjects;
         // A qualifying entry ends the scan by moving the index past the end.
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            ContainerObject* pEntry = pEntries[i];
-            if (pEntry && pEntry->pObj) {
+        for (uint32_t i = 0; i < uinumcontainerObjects; ++i) {
+            ContainerObject* pcont = pcontainerObjectsA[i];
+            if (pcont && pcont->pObj) {
                 BGSKeywordForm* pKeywords;
-                if (pEntry->pObj->cFormType == 0x38) {
+                if (pcont->pObj->cFormType == 0x38) {
                     bInit = true;
-                    i = uiCount;
-                } else if ((pKeywords = (BGSKeywordForm*)TESForm_GetFormComponent_2(pEntry->pObj, 0x544a424f)) != 0 && pKeywords->uiNumKeywords) {
+                    i = uinumcontainerObjects;
+                } else if ((pKeywords = (BGSKeywordForm*)TESForm_GetFormComponent_2(pcont->pObj, 0x544a424f)) != 0 && pKeywords->uiNumKeywords) {
                     bInit = true;
-                    i = uiCount;
-                } else if (!bInit && pEntry->pObj->cFormType == 0x2b) {
-                    bInit = pEntry->pObj->pTemplateData != 0;
+                    i = uinumcontainerObjects;
+                } else if (!bInit && pcont->pObj->cFormType == 0x2b) {
+                    bInit = pcont->pObj->pTemplateData != 0;
                 }
             }
         }

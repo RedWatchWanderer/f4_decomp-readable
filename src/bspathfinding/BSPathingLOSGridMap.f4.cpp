@@ -701,22 +701,22 @@ private:
 // src: PC_PDB_2019 0x14251c1c0
 void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
 {
-    const uint32_t cellCount = aspNavMesh->GetGridCellCount();
-    if (pNavMeshInfo && LOSGridCells.size == cellCount)
+    const uint32_t igridCellCount = aspNavMesh->GetGridCellCount();
+    if (pNavMeshInfo && LOSGridCells.size == igridCellCount)
         return;
 
     LOSGridCells.Clear();
-    LOSGridCells.SetAllocSize(cellCount);
-    uint32_t cellIndex = 0;
-    if (cellCount) {
+    LOSGridCells.SetAllocSize(igridCellCount);
+    uint32_t i = 0;
+    if (igridCellCount) {
         do {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             MemoryManager& manager = MemoryManager_Instance_cbuffer;
             void* memory = manager.Allocate(sizeof(BSPathingLOSGridCell), 0, false);
             LOSGridCells.Add(new (memory) BSPathingLOSGridCell(
-                aspNavMesh->QNavmeshInfo(), cellIndex));
-        } while (++cellIndex < cellCount);
+                aspNavMesh->QNavmeshInfo(), i));
+        } while (++i < igridCellCount);
     }
     pNavMeshInfo = aspNavMesh->QNavmeshInfo();
 }
@@ -1026,8 +1026,8 @@ private:
 // src: PC_PDB_2019 0x14251ca80
 bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap) {
     const unsigned int navmeshID = navmesh->navmeshID;
-    char* visibility = aspLOSMap->GetArrayForNavMesh(navmeshID);
-    if (!visibility)
+    char* pdestArray = aspLOSMap->GetArrayForNavMesh(navmeshID);
+    if (!pdestArray)
         return false;
 
     BSTSmartPointer<BSNavmesh> spmesh;
@@ -1042,15 +1042,15 @@ bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingL
     if (seenTriangles.size) {
         const unsigned int count = seenTriangles.size < triangles->size ? seenTriangles.size : triangles->size;
         for (unsigned int index = 0; index < count; ++index)
-            visibility[(*triangles)[index]] = seenTriangles[index];
+            pdestArray[(*triangles)[index]] = seenTriangles[index];
     } else if (allTrianglesSeen) {
         for (unsigned int index = 0; index < triangles->size; ++index)
-            visibility[(*triangles)[index]] = kSeen;
+            pdestArray[(*triangles)[index]] = kSeen;
     } else {
         for (unsigned int index = 0; index < triangles->size; ++index) {
             const unsigned short triangle = (*triangles)[index];
-            if (visibility[triangle] == kUnknown)
-                visibility[triangle] = kUnseen;
+            if (pdestArray[triangle] == kUnknown)
+                pdestArray[triangle] = kUnseen;
         }
     }
     return true;

@@ -347,11 +347,11 @@ public:
 BarterMenu::BarterMenu(const UIMessage&)
     : ContainerMenuBase(InterfaceStrings::QBarterMenu().QString()), ConfirmingTrade(false)
 {
-    BSGFxShaderFXTarget& menu = *filterHolder;
-    BSGFxObject::make_unique_ptr(pCapsTransferBackground_mc, menu, "Menu_mc.CapsTransferInfo_mc.Background_mc");
+    BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
+    BSGFxObject::make_unique_ptr(pCapsTransferBackground_mc, rfilterHolder, "Menu_mc.CapsTransferInfo_mc.Background_mc");
     pCapsTransferBackground_mc->EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
     shaderFXObjects.push_back(pCapsTransferBackground_mc.get());
-    BSGFxObject::make_unique_ptr(pCapsTransferInfo_mc, menu, "Menu_mc.CapsTransferInfo_mc");
+    BSGFxObject::make_unique_ptr(pCapsTransferInfo_mc, rfilterHolder, "Menu_mc.CapsTransferInfo_mc");
     pCapsTransferInfo_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(pCapsTransferInfo_mc.get());
     ++ImageSpaceManager_pInstance->uiContainerMenusOpened;
@@ -1106,8 +1106,8 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
             spvendorActor = static_cast<NiPointer<Actor>&&>(found);
         }
         const char* name;
-        TESNPC* npc;
-        if (!spvendorActor.pObject || !(npc = spvendorActor.pObject->GetNPC()) || !(name = npc->GetShortName()) || !*name) {
+        TESNPC* pnpc;
+        if (!spvendorActor.pObject || !(pnpc = spvendorActor.pObject->GetNPC()) || !(name = pnpc->GetShortName()) || !*name) {
             name = spvendorActor.pObject->GetDisplayFullName();
         }
         {

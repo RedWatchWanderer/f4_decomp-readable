@@ -147,15 +147,15 @@ extern "C" void* NVFlex_getHavokWorld()
     if (global == nullptr) {
         return nullptr;
     }
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
-    if (cell == nullptr) {
+    void* parentCell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
+    if (parentCell == nullptr) {
         return nullptr;
     }
-    void* world = TESObjectCELL_GetbhkWorld(cell);
-    if (world == nullptr) {
+    void* havokWorld = TESObjectCELL_GetbhkWorld(parentCell);
+    if (havokWorld == nullptr) {
         return nullptr;
     }
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(world) + 0x60);
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(havokWorld) + 0x60);
 }
 
 // @f4 0x140279ac0  shared/nvflex/utility.cpp:534
@@ -590,14 +590,14 @@ unsigned int ArrayPartitionRecursive_NVFlex(SortedRange* range, void* items, uns
 void ArrayQuickSortRecursive_NVFlex(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_NVFlex(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_NVFlex(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_NVFlex(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_NVFlex(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_NVFlex
@@ -687,7 +687,7 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 destroy(entry, entry + 12);
@@ -1429,11 +1429,11 @@ uint32_t NVFlexQuaternionArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NVFlexQuaternion));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NVFlexQuaternion*>(data)[index]) NVFlexQuaternion;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NVFlexQuaternion));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NVFlexQuaternion*>(data)[iindex]) NVFlexQuaternion;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Add
 
@@ -1460,12 +1460,12 @@ extern "C" uint32_t BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add(Array* se
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->capacity, 0xc);
-    Triangle* dest = reinterpret_cast<Triangle*>(
+    Triangle* ploc = reinterpret_cast<Triangle*>(
         reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 0xc);
-    if (dest != nullptr) {
-        dest->unk00 = amValue->unk00;
-        dest->unk04 = amValue->unk04;
-        dest->unk08 = amValue->unk08;
+    if (ploc != nullptr) {
+        ploc->unk00 = amValue->unk00;
+        ploc->unk04 = amValue->unk04;
+        ploc->unk08 = amValue->unk08;
     }
     return index;
 }
@@ -1875,9 +1875,9 @@ void BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator(Table_BST
 
 void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_NiPoint3_uint* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_NiPoint3_uint* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_NiPoint3_uint* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1896,23 +1896,23 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_NiPoint3_uint* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_NiPoint3_uint* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC(&hash, e->key, sizeof(e->key), 0);
-                BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC(&hash, pentry->key, sizeof(pentry->key), 0);
+                BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint
@@ -1938,28 +1938,28 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            bucket->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC(&existingHash, bucket, 0xc, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC(&existingHash, phead, 0xc, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -2017,29 +2017,29 @@ struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool NVFlex_TriangleArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NVFlex::Triangle) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NVFlex::Triangle) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NVFlex::Triangle) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NVFlex::Triangle) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_SetSize
 

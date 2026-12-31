@@ -110,12 +110,12 @@ extern bool ExtraUsedMarkers_HasUsedMarker(void* e);
 bool LocalFn(Obj47bbd0* self) {
     ScopedReadLock outerGuard(&self->inner100->lock20);
     Inner100* inner = self->inner100;
-    void* e;
+    void* pextra;
     {
         ScopedReadLock innerGuard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, 0x12);
     }
-    return e && ExtraUsedMarkers_HasUsedMarker(e);
+    return pextra && ExtraUsedMarkers_HasUsedMarker(pextra);
 }
 }   // namespace ns_TESObjectREFR_HasUsedMarker
 
@@ -162,29 +162,29 @@ extern bool ExtraReservedMarkers_GetMarkerReserved(void* e2, uint32_t val);
 // src: PC_PDB_2019 0x14047bc70
 bool LocalFn(Obj47bc70* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
     ScopedReadLock outerGuard(&self->inner100->lock20);
-    bool ok = false;
+    bool bretval = false;
     Inner100* i1 = self->inner100;
-    void* e1;
+    void* pextra;
     {
         ScopedReadLock g1(&i1->lock20);
-        e1 = BaseExtraList_GetExtraData(i1->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(i1->sub8, 0x12);
     }
     Inner100* i2 = self->inner100;
-    void* e2;
+    void* preserved;
     {
         ScopedReadLock g2(&i2->lock20);
-        e2 = BaseExtraList_GetExtraData(i2->sub8, 0x7e);
+        preserved = BaseExtraList_GetExtraData(i2->sub8, 0x7e);
     }
-    if (e1) {
+    if (pextra) {
         SubE0* sub = self->subE0;
         if (sub && (sub->b1a == 0x2a || sub->b1a == 0x37)) {
-            ok = ExtraUsedMarkers_GetMarkerUsed(e1, aiMarkerIndex);
+            bretval = ExtraUsedMarkers_GetMarkerUsed(pextra, aiMarkerIndex);
         }
     }
-    if (e2 && !ok && !abIgnoreReservations) {
-        ok = ExtraReservedMarkers_GetMarkerReserved(e2, aiMarkerIndex);
+    if (preserved && !bretval && !abIgnoreReservations) {
+        bretval = ExtraReservedMarkers_GetMarkerReserved(preserved, aiMarkerIndex);
     }
-    return ok;
+    return bretval;
 }
 }   // namespace ns_TESObjectREFR_GetMarkerUsed
 
@@ -226,26 +226,26 @@ extern uint32_t* ExtraReservedMarkers_GetMarkerReserver(void* e, uint32_t* tmp, 
 // src: PC_PDB_2019 0x14047bd90
 uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
     ScopedReadLock guard(&self->inner100->lock20);
-    void* e1;
+    void* pextra;
     {
         Inner47bd90* in1 = self->inner100;
         *pOut = 0;
         ScopedReadLock g1(&in1->lock20);
-        e1 = BaseExtraList_GetExtraData(in1->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(in1->sub8, 0x12);
     }
-    void* e2;
+    void* preserved;
     {
         Inner47bd90* in2 = self->inner100;
         ScopedReadLock g2(&in2->lock20);
-        e2 = BaseExtraList_GetExtraData(in2->sub8, 0x7e);
+        preserved = BaseExtraList_GetExtraData(in2->sub8, 0x7e);
     }
-    if (e1 && self->subE0 && (self->subE0->b1a == 0x2a || self->subE0->b1a == 0x37)) {
+    if (pextra && self->subE0 && (self->subE0->b1a == 0x2a || self->subE0->b1a == 0x37)) {
         uint32_t tmp;
-        *pOut = *ExtraUsedMarkers_GetMarkerUser(e1, &tmp, aiMarkerIndex);
+        *pOut = *ExtraUsedMarkers_GetMarkerUser(pextra, &tmp, aiMarkerIndex);
     }
-    if (e2 && *pOut == BSUntypedPointerHandle_21_5_hNull && !abIgnoreReservations) {
+    if (preserved && *pOut == BSUntypedPointerHandle_21_5_hNull && !abIgnoreReservations) {
         uint32_t tmp;
-        *pOut = *ExtraReservedMarkers_GetMarkerReserver(e2, &tmp, aiMarkerIndex);
+        *pOut = *ExtraReservedMarkers_GetMarkerReserver(preserved, &tmp, aiMarkerIndex);
     }
     return pOut;
 }
@@ -518,14 +518,14 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
     BSAutoWriteLock kLock(spExtraList->ExtraRWLock);
     bool bResult = true;
     AddChange(0x80000000);
-    ExtraUsedMarkers* pUsed = static_cast<ExtraUsedMarkers*>(spExtraList->GetByType(0x12));
-    bool bWasUsed = pUsed && pUsed->GetMarkerUsed(aiMarkerIndex);
-    if (abVal && !pUsed)
+    ExtraUsedMarkers* pextra = static_cast<ExtraUsedMarkers*>(spExtraList->GetByType(0x12));
+    bool bWasUsed = pextra && pextra->GetMarkerUsed(aiMarkerIndex);
+    if (abVal && !pextra)
     {
-        pUsed = new ExtraUsedMarkers;
-        spExtraList->AddExtraLocked(pUsed);
+        pextra = new ExtraUsedMarkers;
+        spExtraList->AddExtraLocked(pextra);
     }
-    if (pUsed)
+    if (pextra)
     {
         if (!abIgnoreReservations)
         {
@@ -535,7 +535,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
         }
         if (bResult)
         {
-            NiPointer<Actor> spuser = LookupActorByHandle(pUsed->GetMarkerUser(aiMarkerIndex));
+            NiPointer<Actor> spuser = LookupActorByHandle(pextra->GetMarkerUser(aiMarkerIndex));
             if (spuser && spuser != &arActor)
             {
                 bResult = false;
@@ -543,7 +543,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
             else
             {
                 bResult = true;
-                pUsed->SetMarkerUsed(aiMarkerIndex, arActor, abVal);
+                pextra->SetMarkerUsed(aiMarkerIndex, arActor, abVal);
             }
         }
     }
@@ -965,14 +965,14 @@ private:
 // src: PC_PDB_2019 0x14047ca00
 void TESObjectREFR::SetRadioStation(float afVal)
 {
-    ExtraRadioData* radioData = static_cast<ExtraRadioData*>(extraList->GetExtraData(kExtraRadioData));
+    ExtraRadioData* pextra = static_cast<ExtraRadioData*>(extraList->GetExtraData(kExtraRadioData));
     if (afVal > 0.0f) {
-        if (!radioData) {
-            radioData = new ExtraRadioData;
-            extraList->AddExtra(radioData);
+        if (!pextra) {
+            pextra = new ExtraRadioData;
+            extraList->AddExtra(pextra);
         }
-        radioData->data.station = afVal;
-    } else if (radioData) {
+        pextra->data.station = afVal;
+    } else if (pextra) {
         extraList->RemoveExtra(kExtraRadioData);
     }
 }
@@ -1028,13 +1028,13 @@ struct TESObjectREFR
 float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
 {
     ExtraDataList* t = spExtraList;
-    Found* found;
+    Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        found = BaseExtraList_GetExtraData(t->entries, 0x64);
+        pextra = BaseExtraList_GetExtraData(t->entries, 0x64);
     }
-    if (found)
-        return found->value;
+    if (pextra)
+        return pextra->value;
     return real_bf800000;
 }
 }   // namespace ns_TESObjectREFR_GetRadioMinWeakSignalDistance
@@ -1128,18 +1128,18 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
     bool found = false;
     ExtraRadioData* radio = static_cast<ExtraRadioData*>(spExtraList->GetExtraData(kExtraRadioData));
     if (!radio) {
-        ExtraRadioRepeater* repeater = static_cast<ExtraRadioRepeater*>(spExtraList->GetExtraData(kExtraRadioRepeater));
-        if (repeater) {
+        ExtraRadioRepeater* prepeaterExtra = static_cast<ExtraRadioRepeater*>(spExtraList->GetExtraData(kExtraRadioRepeater));
+        if (prepeaterExtra) {
             NiPointer<TESObjectREFR> sptransRef;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(repeater->transmitter, sptransRef);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(prepeaterExtra->transmitter, sptransRef);
             if (TESObjectREFR* source = sptransRef.get()) {
                 ExtraRadioData* sourceRadio = static_cast<ExtraRadioData*>(ExtraDataList_GetExtraData(source->spExtraList, kExtraRadioData));
                 if (sourceRadio) {
                     found = true;
                     arOutData.stationFormID = sourceRadio->data.stationFormID;
-                    arOutData.radius = repeater->radius;
-                    arOutData.staticPercentage = repeater->staticPercentage;
-                    arOutData.useEmitterLocation = repeater->useEmitterLocation;
+                    arOutData.radius = prepeaterExtra->radius;
+                    arOutData.staticPercentage = prepeaterExtra->staticPercentage;
+                    arOutData.useEmitterLocation = prepeaterExtra->useEmitterLocation;
                 }
                 source->DecRefCount();
             }
@@ -1321,10 +1321,10 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
     bool found = false;
     {
         ReadGuard guard(spExtraList.pPtr->lock);
-        const ExtraRadioReceiver* receiver =
+        const ExtraRadioReceiver* pextra =
             static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(0xc0));
-        if (receiver) {
-            arOutData = receiver->data;
+        if (pextra) {
+            arOutData = pextra->data;
             found = true;
         }
     }
@@ -1598,16 +1598,16 @@ private:
 void TESObjectREFR::AddAnimSound(const BSFixedString& arSoundKey, const BSFixedString& arNodeName,
     unsigned int aDescriptorID)
 {
-    ExtraAnimSounds* pSounds = static_cast<ExtraAnimSounds*>(spExtraList->GetExtraData(ExtraAnimSounds::TYPE));
-    if (!pSounds) {
-        pSounds = new ExtraAnimSounds;
-        spExtraList->AddExtra(pSounds);
+    ExtraAnimSounds* pextra = static_cast<ExtraAnimSounds*>(spExtraList->GetExtraData(ExtraAnimSounds::TYPE));
+    if (!pextra) {
+        pextra = new ExtraAnimSounds;
+        spExtraList->AddExtra(pextra);
         AddChange(0x80000000u);
     }
 
     ExtraAnimSounds::SoundData* pData = new ExtraAnimSounds::SoundData(arNodeName, aDescriptorID);
     BSTScatterTableBase<ExtraAnimSounds::SoundTraits>::InsertData data(pData);
-    pSounds->kSounds.SetAt(arSoundKey, data);
+    pextra->kSounds.SetAt(arSoundKey, data);
     ExtraAnimSounds::SoundPtr::Release(pData);
 }
 }   // namespace ns_TESObjectREFR_AddAnimSound
@@ -1819,11 +1819,11 @@ void TESObjectREFR::SetRank(int aiRank)
 {
     pExtraList->SetRank(aiRank);
     AddChange(0x40);
-    DoorTeleportData* pTeleport = pExtraList->GetTeleport();
+    DoorTeleportData* ptel = pExtraList->GetTeleport();
     BSPointerHandle<TESObjectREFR> hDoor = BSUntypedPointerHandle_21_5_hNull;
     ObjectRefSmartPointer spdoor;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hDoor, spdoor);
-    GetLinkedDoorFromTeleportData(pTeleport, spdoor);
+    GetLinkedDoorFromTeleportData(ptel, spdoor);
     if (spdoor)
     {
         spdoor->pExtraList->SetRank(-1);
@@ -1992,11 +1992,11 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   }
   if (data.objectReference->cFormType == Container ||
       data.objectReference->cFormType == Door) {
-    REFR_LOCK *lock = GetLock();
-    if (lock && (lock->flags & 1)) {
+    REFR_LOCK *plock = GetLock();
+    if (plock && (plock->flags & 1)) {
       PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
-      if (lock->key && apTestOwner &&
-          apTestOwner->HasObjects(lock->key, POT_NONE, 1, 0, eUseItem)) {
+      if (plock->key && apTestOwner &&
+          apTestOwner->HasObjects(plock->key, POT_NONE, 1, 0, eUseItem)) {
         result = true;
         goto done;
       }
@@ -2152,10 +2152,10 @@ void TESObjectREFR::RemoveLock()
         }(refr->TESObjectREFR_GetHandle()), &spdoor);
         TESObjectREFR_Events_SendLockChanged(&spdoor);
     }
-    DoorTeleportData* teleport = ExtraDataList_GetTeleport(refr->spExtraList);
-    if (teleport)
+    DoorTeleportData* ptel = ExtraDataList_GetTeleport(refr->spExtraList);
+    if (ptel)
     {
-        uint32_t handle = teleport->uiHandle;
+        uint32_t handle = ptel->uiHandle;
         NiPointer spdoor;
         spdoor.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spdoor);
@@ -2428,17 +2428,17 @@ public:
 // src: PC_PDB_2019 0x140480070
 const ExtraLock* TESObjectREFR::GetExtraLock() const
 {
-    const ExtraLock* pLock = static_cast<const ExtraLock*>(spExtraList->GetByType(0x2a));
-    if (!pLock) {
-        DoorTeleportData* pTeleportData = spExtraList->GetTeleport();
-        if (pTeleportData) {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spdoor(pTeleportData->hLinkedDoor);
+    const ExtraLock* plock = static_cast<const ExtraLock*>(spExtraList->GetByType(0x2a));
+    if (!plock) {
+        DoorTeleportData* ptel = spExtraList->GetTeleport();
+        if (ptel) {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spdoor(ptel->hLinkedDoor);
             if (spdoor) {
-                pLock = static_cast<const ExtraLock*>(spdoor->GetExtraData(0x2a));
+                plock = static_cast<const ExtraLock*>(spdoor->GetExtraData(0x2a));
             }
         }
     }
-    return pLock;
+    return plock;
 }
 }   // namespace ns_TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2
 
@@ -2676,17 +2676,17 @@ private:
 void TESObjectREFR::InitChildActivates(TESObjectREFR* apActionRef)
 {
     bool hasDelayedChildren = false;
-    BSSimpleList<REF_ACTIVATE_DATA*>* child = extraDataList->GetActivateRefChildren();
-    if (!child) {
+    BSSimpleList<REF_ACTIVATE_DATA*>* plist = extraDataList->GetActivateRefChildren();
+    if (!plist) {
         return;
     }
     do {
-        auto* nextLink = &child->m_pkNext;
-        if (!*nextLink && !child->m_item) {
+        auto* nextLink = &plist->m_pkNext;
+        if (!*nextLink && !plist->m_item) {
             break;
         }
 
-        REF_ACTIVATE_DATA* data = child->m_item;
+        REF_ACTIVATE_DATA* data = plist->m_item;
         NiPointer<TESObjectREFR> reference(ResolveChild(data->reference));
         if (TESObjectREFR* target = reference.get()) {
             const float delay = target->extraDataList->GetActivateDelay(this);
@@ -2697,8 +2697,8 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* apActionRef)
                 hasDelayedChildren = true;
             }
         }
-        child = *nextLink;
-    } while (child);
+        plist = *nextLink;
+    } while (plist);
 
     if (hasDelayedChildren) {
         if (TESObjectCELL* cell = parentCell) {
@@ -2992,11 +2992,11 @@ static inline void DeleteNode(ObjectRefHandleList *apNode) {
 
 // src: PC_PDB_2019 0x140482090
 void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
-  ObjectRefHandleList *pIter = ExtraDataList_GetEnableStateChildren(spExtraList);
-  while (pIter && (pIter->m_pkNext || pIter->m_item.iBits)) {
+  ObjectRefHandleList *plist = ExtraDataList_GetEnableStateChildren(spExtraList);
+  while (plist && (plist->m_pkNext || plist->m_item.iBits)) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-        pIter->m_item, spref);
+        plist->m_item, spref);
     if (spref) {
       bool bDisabled = IsDisabled();
       if (ExtraDataList_IsEnableStateInverse(spref->spExtraList))
@@ -3013,16 +3013,16 @@ void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
         }
         spref->UpdateEnableStateChildrenFlagsRecursive();
       }
-      pIter = pIter->m_pkNext;
+      plist = plist->m_pkNext;
     } else {
-      ObjectRefHandleList *pNext = pIter->m_pkNext;
+      ObjectRefHandleList *pNext = plist->m_pkNext;
       if (pNext) {
-        pIter->m_pkNext = pNext->m_pkNext;
-        pIter->m_item = pNext->m_item;
+        plist->m_pkNext = pNext->m_pkNext;
+        plist->m_item = pNext->m_item;
         pNext->m_pkNext = 0;
         DeleteNode(pNext);
       } else {
-        pIter->m_item.iBits = 0;
+        plist->m_item.iBits = 0;
       }
     }
   }
@@ -3207,8 +3207,8 @@ void TESObjectREFR::AttachToParentRef3D()
             bool bHasPhysics = pLoadedData ? (pLoadedData->usFlags & 1) != 0 : false;   // flag meaning is a guess
             if (bHasPhysics)
             {
-                bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(Get3D());
-                hknpBSWorld* pWorld = pCollisionObject ? bhkNPCollisionObject_GetWorld(pCollisionObject) : 0;
+                bhkNPCollisionObject* pchildColObj = bhkUtilFunctions::FindFirstCollisionObject(Get3D());
+                hknpBSWorld* pWorld = pchildColObj ? bhkNPCollisionObject_GetWorld(pchildColObj) : 0;
                 int eMode = 1;
                 if (!bhkAutoWorldMark_UseEmptyMarks)
                 {
@@ -3381,12 +3381,12 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
   if (!GetChildMarkersUpdated())
     return;
   bool bUpdated = false;
-  ObjectRefHandleList *pIter = ExtraDataList_GetAttachRefChildren(spExtraList);
-  if (pIter) {
-    while (pIter && (pIter->m_pkNext || pIter->m_item.iBits)) {
+  ObjectRefHandleList *plist = ExtraDataList_GetAttachRefChildren(spExtraList);
+  if (plist) {
+    while (plist && (plist->m_pkNext || plist->m_item.iBits)) {
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-          pIter->m_item, spref);
+          plist->m_item, spref);
       if (spref) {
         if (spref->IsMarker() && spref->Get3D()) {
           bUpdated = true;
@@ -3395,16 +3395,16 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
           spref->Get3D()->worldRotate.ToEulerAnglesXYZ(angle.x, angle.y, angle.z);
           spref->SetAngleOnReference(angle);
         }
-        pIter = pIter->m_pkNext;
+        plist = plist->m_pkNext;
       } else {
-        ObjectRefHandleList *pNext = pIter->m_pkNext;
+        ObjectRefHandleList *pNext = plist->m_pkNext;
         if (pNext) {
-          pIter->m_pkNext = pNext->m_pkNext;
-          pIter->m_item = pNext->m_item;
+          plist->m_pkNext = pNext->m_pkNext;
+          plist->m_item = pNext->m_item;
           pNext->m_pkNext = 0;
           DeleteNode(pNext);
         } else {
-          pIter->m_item.iBits = 0;
+          plist->m_item.iBits = 0;
         }
       }
     }
@@ -3681,14 +3681,14 @@ struct lambda_0f9d7db6086c1673a2e2331a09f182b8
 // src: PC_PDB_2019 0x140483180
 BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(unsigned int aiIndex) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eretval = BSContainer::kContinue;
     // Find the actor using this marker of the reference; another actor there ends the search.
     // Q14: both lookups go through an inline helper; an owning pointer handed straight to the lookup is cleared
     // before the marker's handle is read and keeps other registers.
     BSScopedHandleRef<Actor> spuser(LookupActorByHandle(pRef->GetMarkerUser(aiIndex, true)));
     if (spuser && spuser != rpActor) {
         rbOtherActor = true;
-        eResult = BSContainer::kStop;
+        eretval = BSContainer::kStop;
     } else if (rpMarkers) {
         // Otherwise find the actor that reserved this marker; another actor there ends the search too.
         // Q14: the reserver is held by a holder made only once the lookup found it, which releases without a
@@ -3698,11 +3698,11 @@ BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(u
             BSFoundHandleRef<Actor> spreserver(spres);
             if (spreserver != rpActor) {
                 rbOtherActor = true;
-                eResult = BSContainer::kStop;
+                eretval = BSContainer::kStop;
             }
         }
     }
-    return eResult;
+    return eretval;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_0f9d7db6_operator_call
 

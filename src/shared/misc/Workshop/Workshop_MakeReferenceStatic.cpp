@@ -293,20 +293,20 @@ void MakeReferenceStatic(TESObjectREFR &arRef);
 // src: PC_PDB_2019 0x1401fb390
 void Workshop::MakeReferenceStatic(TESObjectREFR &arRef) {
   if (!AsActor(arRef)) {
-    NiAVObject *object = arRef.Get3D();
-    if (object) {
-      TESWorldSpace *world = arRef.GetWorldspace();
-      if (world) {
+    NiAVObject *pworkshopItem3d = arRef.Get3D();
+    if (pworkshopItem3d) {
+      TESWorldSpace *prefWorld = arRef.GetWorldspace();
+      if (prefWorld) {
         TESObjectCELL *cell =
-            world->GetCellFromWorldCoord(object->m_kWorld.m_Translate);
+            prefWorld->GetCellFromWorldCoord(pworkshopItem3d->m_kWorld.m_Translate);
         if (cell && cell != arRef.pParentCell)
-          TESObjectREFR::MoveRefToNewSpace(&arRef, 0, world);
+          TESObjectREFR::MoveRefToNewSpace(&arRef, 0, prefWorld);
       }
       if (TESObjectCELL *cell = arRef.pParentCell) {
-        if (bhkWorld *physics = cell->GetHavokWorld())
-          physics->AddObjects(object, true, true,
+        if (bhkWorld *pphysicsWorld = cell->GetHavokWorld())
+          pphysicsWorld->AddObjects(pworkshopItem3d, true, true,
                               BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->GetNewSystemGroup(), false, 0);
-        NiNode *parent = object->m_pkParent;
+        NiNode *parent = pworkshopItem3d->m_pkParent;
         NiNode *root = cell->Get3D();
         NiNode *target = root && 3 < root->m_kChildren.m_usSize
                              ? root->m_kChildren.m_pBase[3]
@@ -315,7 +315,7 @@ void Workshop::MakeReferenceStatic(TESObjectREFR &arRef) {
           TESObjectCELL::QueueAttachChild(&arRef, cell->StaticNode(), true);
       }
       if (!Workshop_bEditMode || !PowerUtils::ItemIsPowerReceiver(arRef))
-        object->m_uFlags |= 8;
+        pworkshopItem3d->m_uFlags |= 8;
       TaskQueueInterface_pInstance->QueueUpdate3D(&arRef, 0);
     }
   }

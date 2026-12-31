@@ -209,7 +209,7 @@ void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   DirectX::XMMATRIX kobjmat;
   const NiTransform &world = apCurrentPass->pGeometry->m_kWorld;
   __m128 packed = _mm_load_ps(&world.m_Translate.x);
-  unsigned technique = uiCurrentTechniqueID;
+  unsigned uitechniqueID = uiCurrentTechniqueID;
   const __m128 &origin = currentState().origin;
   __m128 scale = _mm_shuffle_ps(packed, packed, 0xff);
   const __m128 one = DirectX_g_XMOne;
@@ -233,7 +233,7 @@ void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   float *alpha = offset != 255 ? pixel.data + offset : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
   BSBloodSplatterShaderProperty *property = apCurrentPass->pShaderProperty;
   float fade = *property->pfFadeAlpha * property->fAlpha * BSBloodSplatterShader_fGlobalAlpha;
-  if (technique == 1) {
+  if (uitechniqueID == 1) {
     fade *= BSBloodSplatterShader_fAlpha * BSBloodSplatterShader_fFlareMult;
     *vertexConstant(vertex, 2) = BSBloodSplatterShader_fFlareOffsetScale;
   }
@@ -256,7 +256,7 @@ void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
                                                  &pixel.buffer);
     bindings.pixelConstants = pixel.buffer;
   }
-  if (technique == 1) {
+  if (uitechniqueID == 1) {
     bindTexture(2, property->spTexture[2].m_pObject);
     setTextureMode(2);
   } else {

@@ -284,9 +284,9 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
     if (effect && !EffectSetting_IsProjectileScaleOverridden(effect))
       data.fScale = effect->fDualCastScale;
   }
-  Actor *actor = GetCasterActor();
-  if (IsDualCasting() && pCurrentSpell && actor)
-    data.fPower = MagicFormulas_CalcDualCastingEffectivenessMult(actor, MagicItem_GetCost(data.pSpell, actor));
+  Actor *pcaster = GetCasterActor();
+  if (IsDualCasting() && pCurrentSpell && pcaster)
+    data.fPower = MagicFormulas_CalcDualCastingEffectivenessMult(pcaster, MagicItem_GetCost(data.pSpell, pcaster));
   ProjectileHandle hproj = Projectile_Launch(data);
   NiPointer<Projectile> spprojectile;
   BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(
@@ -307,9 +307,9 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
   }
   if (spprojectile.ptr && spprojectile.ptr->IsMine() && apPickData &&
       !apPickData->bPickFailed) {
-    BGSMaterialType *material = Projectile_GetMaterialAtImpact_hknpCollisionResult(spprojectile.ptr, 0, arOrigin,
+    BGSMaterialType *pmat = Projectile_GetMaterialAtImpact_hknpCollisionResult(spprojectile.ptr, 0, arOrigin,
                                               apPickData->npResult, 0, -1);
-    unsigned id = material ? material->materialID : 0;
+    unsigned id = pmat ? pmat->materialID : 0;
     const hkVector4f &normal = apPickData->npResult.normal;
     float nx = normal.getComponent(0).getReal();
     NiPoint3 ptnormal;

@@ -1577,7 +1577,7 @@ protected:
 void CombatBehaviorFindCover::StartPath() {
     void* enterMem = MemoryManager::GetSingleton()->Allocate(sizeof(CombatEnterCoverPathController), 0, false);
     float defaultParam = real_ff7fffff;
-    CombatEnterCoverPathController* enterController = enterMem
+    CombatEnterCoverPathController* penterCoverController = enterMem
         ? ::new (enterMem) CombatEnterCoverPathController(
             spCoverLocation,
             defaultParam,
@@ -1585,7 +1585,7 @@ void CombatBehaviorFindCover::StartPath() {
             defaultParam,
             defaultParam)
         : 0;
-    spPath->AddPathController(enterController);
+    spPath->AddPathController(penterCoverController);
 
     CombatFindCoverPathSpeedController* speedController = new CombatFindCoverPathSpeedController();
     spPath->AddPathController(speedController);
@@ -1596,7 +1596,7 @@ void CombatBehaviorFindCover::StartPath() {
             CombatBehaviorController_pCurrentThread->GetCombatController(),
             CombatAimController::kPriorityDisable,
             CombatFlagsT<int>(static_cast<int>(0x80000000u)));
-        enterController->SetDisableAimController(disableAim);
+        penterCoverController->SetDisableAimController(disableAim);
     }
 
     CombatBehaviorContextCover* coverContext = CombatBehaviorController_pCurrentThread->pStack->GetCoverContext(CombatBehaviorController_pCurrentThread->uiContextIndex);
@@ -3001,16 +3001,16 @@ void CombatBehaviorChangeCoverStance::Enter()
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
-		ACTOR_STANCE eStance = (ACTOR_STANCE)spattacker.pPointer->kActorState.uiStance;
-		CombatAimController* pSearch = CombatBehaviorController_pCurrentThread->pTree->pController->pCoverSearch;
+		ACTOR_STANCE ecurrentStance = (ACTOR_STANCE)spattacker.pPointer->kActorState.uiStance;
+		CombatAimController* paimController = CombatBehaviorController_pCurrentThread->pTree->pController->pCoverSearch;
 		const NiPoint3& kTargetLocation = sptarget.pPointer->kLocation;
-		if (eStance >= ACTOR_STANCE_2 && eStance <= ACTOR_STANCE_5 && pSearch && pSearch->QFlag(7)
+		if (ecurrentStance >= ACTOR_STANCE_2 && ecurrentStance <= ACTOR_STANCE_5 && paimController && paimController->QFlag(7)
 			&& (!spattacker.pPointer->kActorState.IsAttackingFromCover() || pContext->pCoverLocation->QFlag(10)))
 		{
 			ACTOR_STANCE eNewStance = (ACTOR_STANCE)pContext->pCoverLocation->eStance;
-			if (eStance == eNewStance)
+			if (ecurrentStance == eNewStance)
 			{
-				if (eStance == ACTOR_STANCE_4)
+				if (ecurrentStance == ACTOR_STANCE_4)
 				{
 					if (pContext->pCoverLocation->QFlag(5))
 						eNewStance = ACTOR_STANCE_2;
@@ -3022,14 +3022,14 @@ void CombatBehaviorChangeCoverStance::Enter()
 					eNewStance = ACTOR_STANCE_4;
 				}
 			}
-			bool bMirrored = spattacker.pPointer->IsMirrored();
-			if (spattacker.pPointer->GetStanceHeight(ActorStance(eNewStance, false, bMirrored)) > 0.0f
-				&& CombatCoverUtilities::CheckCoverAngle(pContext->pCoverLocation->kEdge, pContext->pCoverLocation->kLocation, kTargetLocation, eNewStance != ACTOR_STANCE_3, !bMirrored, 0.0f)
-				&& ((eNewStance == pContext->pCoverLocation->eStance && bMirrored != pContext->pCoverLocation->QFlag(3))
-					|| pSearch->vf07(ActorStance(eNewStance, true, bMirrored), pContext->pCoverLocation->kLocation))
+			bool bdirection = spattacker.pPointer->IsMirrored();
+			if (spattacker.pPointer->GetStanceHeight(ActorStance(eNewStance, false, bdirection)) > 0.0f
+				&& CombatCoverUtilities::CheckCoverAngle(pContext->pCoverLocation->kEdge, pContext->pCoverLocation->kLocation, kTargetLocation, eNewStance != ACTOR_STANCE_3, !bdirection, 0.0f)
+				&& ((eNewStance == pContext->pCoverLocation->eStance && bdirection != pContext->pCoverLocation->QFlag(3))
+					|| paimController->vf07(ActorStance(eNewStance, true, bdirection), pContext->pCoverLocation->kLocation))
 				&& eNewStance != ACTOR_STANCE_6)
 			{
-				CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover()->ChangeCoverStance(eNewStance, bMirrored);
+				CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover()->ChangeCoverStance(eNewStance, bdirection);
 				bResult = true;
 			}
 			else
@@ -3567,22 +3567,22 @@ void CombatBehaviorChangeCoverDirection::Enter() {
       thread->pController->GetCombatController()
           ->GetState()
           ->GetTargetLastSuspectedLocation(targetLocation)) {
-    bool mirrored = Actor_IsMirrored(attacker);
-    float sign = mirrored ? real_bf800000 : real_3f800000;
+    bool bcurrentDirection = Actor_IsMirrored(attacker);
+    float sign = bcurrentDirection ? real_bf800000 : real_3f800000;
     CombatCoverLocation *cover = context->spCoverLocation;
     float angle = CombatCoverEdge_GetHeadingDelta(&cover->CoverEdge,
                                 cover->attacking() ? cover->AttackLocation
                                                    : cover->CoverLocation,
                                 targetLocation);
     if (angle * sign > DEG_1_CombatBehaviorUseCover * fCombatCoverChangeDirectionAngle_uValue_str) {
-      CombatAimController *aim =
+      CombatAimController *paimController =
           CombatBehaviorController_pCurrentThread->pController->pCombatController->pActiveAimController;
-      if (aim && aim->canChange()) {
+      if (paimController && paimController->canChange()) {
         CoverStance next = {static_cast<unsigned char>(stance), true,
-                            !mirrored};
-        if (aim->methods->change(aim, next,
+                            !bcurrentDirection};
+        if (paimController->methods->change(paimController, next,
                                  context->spCoverLocation->AttackLocation)) {
-          CombatBehaviorContextCover_ChangeCoverStance(CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover(this), stance, !mirrored);
+          CombatBehaviorContextCover_ChangeCoverStance(CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover(this), stance, !bcurrentDirection);
           WaitTimer.start(fCombatCoverChangeDirectionWaitTime_uValue_str);
           changed = true;
         }
@@ -4254,11 +4254,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_float(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_OpLessThan(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_OpLessThan(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -4300,11 +4300,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -4346,11 +4346,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorUnaryExpression(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorContextCover(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorContextCover(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -5029,8 +5029,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(Source* sourc
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover
 

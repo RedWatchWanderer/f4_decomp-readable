@@ -132,10 +132,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetFeaturedCreationsLi
 
     if (pParent && pParent->initialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
-        const uint64_t request = BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(this, FeaturedCreationsCapture(eresult, arCreationsOut));
-        if (request != uint64_t(-1))
+        const uint64_t uirequestId = BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(this, FeaturedCreationsCapture(eresult, arCreationsOut));
+        if (uirequestId != uint64_t(-1))
         {
-            BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, request);
+            BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
             return eresult;
         }
         return RequestRejected;

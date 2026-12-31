@@ -166,8 +166,8 @@ bool TESFurniture::GetActivateText(
     REFR_LOCK* pLock = apItemActivated->GetLock();
     if (pLock && pLock->IsLocked())
     {
-        LOCK_LEVEL eLevel = pLock->GetLockLevel(apItemActivated);
-        if (eLevel == kLockLevel_Inaccessible)
+        LOCK_LEVEL elevel = pLock->GetLockLevel(apItemActivated);
+        if (elevel == kLockLevel_Inaccessible)
         {
             const char* pLockName = pLockLevelNames[kLockLevel_Inaccessible]->uValue.str;
             arstrResultString.SPrintF("%s\n[%s]", apItemActivated->GetDisplayFullName(), pLockName);
@@ -181,7 +181,7 @@ bool TESFurniture::GetActivateText(
             }
             else
             {
-                pLockName = pLockLevelNames[eLevel]->uValue.str;
+                pLockName = pLockLevelNames[elevel]->uValue.str;
             }
             arstrResultString.SPrintF(
                 "%s\n%s\n[%s]",

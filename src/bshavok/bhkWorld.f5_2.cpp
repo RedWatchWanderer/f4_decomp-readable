@@ -389,17 +389,17 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         float fStepped = static_cast<float>(uiSteps) * fDelta;
         bhkWorld_fPhysicsUpdateRemainderS += fTotal - fStepped;
         bhkWorld_ScaleSolverInfo(this);
-        unsigned uiThreads = bhkMultithreadedSystem_QMaxNumHavokJobThreads(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem);
+        unsigned numThreads = bhkMultithreadedSystem_QMaxNumHavokJobThreads(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem);
         unsigned uiJobThreads = BSJobs_GetNumJobThreads();
-        if (uiJobThreads < uiThreads)
-            uiThreads = uiJobThreads;
-        TheadLocalColObjDeferredReleaseA.SetSize(uiThreads + 1);
+        if (uiJobThreads < numThreads)
+            numThreads = uiJobThreads;
+        TheadLocalColObjDeferredReleaseA.SetSize(numThreads + 1);
 
         StepInput stepInput;
         stepInput.fDeltaTime = fDelta;
         stepInput.pStepAllocator = pStepLocalAlloc;
         stepInput.uiFlags = 0;
-        stepInput.uiNumThreads = uiThreads + 1;
+        stepInput.uiNumThreads = numThreads + 1;
         hkTaskGraph taskGraph;
         BSJobs::JobList* pJobList = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->pJobList;
         {
@@ -410,8 +410,8 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 for (unsigned i = 0; i < StepListenerA.size; ++i) {
                     bhkIWorldStepListener* pListener = StepListenerA[i];
                     pListener->pCollisionObjectArrays = &TheadLocalColObjDeferredReleaseA;
-                    pListener->BeforeWholePhysicsUpdateTasks(uiThreads, taskGraph);
-                    StepHelper_lambda_9506c988(taskGraph, pJobList, uiThreads, true, BeforeWholeUpdateStep());
+                    pListener->BeforeWholePhysicsUpdateTasks(numThreads, taskGraph);
+                    StepHelper_lambda_9506c988(taskGraph, pJobList, numThreads, true, BeforeWholeUpdateStep());
                     StepListenerA[i]->BeforeWholePhysicsUpdate();
                 }
             }
@@ -433,8 +433,8 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->BeforeAnyPhysicsStepTasks(uiThreads, taskGraph, fFraction, fDelta);
-                        StepHelper_lambda_eb280a05(taskGraph, pJobList, uiThreads, true, BeforeAnyStep());
+                        StepListenerA[i]->BeforeAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fDelta);
+                        StepHelper_lambda_eb280a05(taskGraph, pJobList, numThreads, true, BeforeAnyStep());
                         StepListenerA[i]->BeforeAnyPhysicsStep(fFraction, fDelta);
                     }
                 }
@@ -445,7 +445,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 hkMonitorStream& stream = hkMonitorStream::getInstance();
                 stream.timer("TtCollide");
                 CollideStep collide = { pworld, &stepInput, &pcollideData };
-                StepHelper_lambda_d99e8107(taskGraph, pJobList, uiThreads, true, collide);
+                StepHelper_lambda_d99e8107(taskGraph, pJobList, numThreads, true, collide);
                 stream.timer("Et");
             }
             {
@@ -454,8 +454,8 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->BetweenPhysicsCollideAndSolveTasks(uiThreads, taskGraph, pcollideData, fFraction, fDelta);
-                        StepHelper_lambda_b42a698c(taskGraph, pJobList, uiThreads, true, BetweenCollideAndSolveStep());
+                        StepListenerA[i]->BetweenPhysicsCollideAndSolveTasks(numThreads, taskGraph, pcollideData, fFraction, fDelta);
+                        StepHelper_lambda_b42a698c(taskGraph, pJobList, numThreads, true, BetweenCollideAndSolveStep());
                         StepListenerA[i]->BetweenPhysicsCollideAndSolve(pcollideData, fFraction, fDelta);
                     }
                 }
@@ -464,7 +464,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
             {
                 hkMonitorStream& stream = hkMonitorStream::getInstance();
                 stream.timer("TtSolve");
-                StepHelper_lambda_e182d59b(taskGraph, pJobList, uiThreads, true, solve);
+                StepHelper_lambda_e182d59b(taskGraph, pJobList, numThreads, true, solve);
                 stream.timer("Et");
             }
             {
@@ -473,8 +473,8 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->AfterAnyPhysicsStepTasks(uiThreads, taskGraph, fFraction, fDelta);
-                        StepHelper_lambda_a931b903(taskGraph, pJobList, uiThreads, true, AfterAnyStep());
+                        StepListenerA[i]->AfterAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fDelta);
+                        StepHelper_lambda_a931b903(taskGraph, pJobList, numThreads, true, AfterAnyStep());
                         StepListenerA[i]->AfterAnyPhysicsStep(fFraction, fDelta);
                     }
                 }
@@ -488,8 +488,8 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
             {
                 BSAutoReadLock listenerLock(StepListenerALock);
                 for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                    StepListenerA[i]->AfterWholePhysicsUpdateTasks(uiThreads, taskGraph);
-                    StepHelper_lambda_6bb8fd84(taskGraph, pJobList, uiThreads, true, AfterWholeUpdateStep());
+                    StepListenerA[i]->AfterWholePhysicsUpdateTasks(numThreads, taskGraph);
+                    StepHelper_lambda_6bb8fd84(taskGraph, pJobList, numThreads, true, AfterWholeUpdateStep());
                     StepListenerA[i]->AfterWholePhysicsUpdate();
                 }
             }

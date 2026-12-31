@@ -417,8 +417,8 @@ void TESDataHandler::CleanUpBadForms()
             if (pp) form = *pp;
             node = node->next;
             form->iFormFlags &= 0xffdfffff;
-            if (TESObjectREFRStub* ref = form->FUN_v51()) {
-                BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ref->TESObjectREFR_GetHandle());
+            if (TESObjectREFRStub* pref = form->FUN_v51()) {
+                BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(pref->TESObjectREFR_GetHandle());
             } else {
                 form->FUN_v00(1);
             }
@@ -445,8 +445,8 @@ uint8_t TESDataHandler_NotUniqueID(TESDataHandler* unused, const char* newID)
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, size, 8);
     char* text = buff;
     strcpy_s(text, size, newID);
-    Form* form = TESForm_GetFormByEditorID_char(text);
-    uint8_t result = form ? form->type : 0;
+    Form* pForm = TESForm_GetFormByEditorID_char(text);
+    uint8_t result = pForm ? pForm->type : 0;
     MemoryManager_AutoScrapBuffer_dtor(&buff);
     return result;
 }
@@ -569,10 +569,10 @@ void TESWorldSpace_EnumReferencesCloseToPoint(EventSource* source, void* sender,
 
 // Forwards the event to the manager's override target when one is set, otherwise to its current source.
 void TESDataHandler_EnumReferencesCloseToPoint(TESDataHandler* unused, void* aPoint1, float afRadius1, void* aPoint2, float afRadius2, void* apfnEnumFunc, void* aiEnumData) {
-    TES* manager = tes_2;
-    if (manager->pInteriorCell) {
-        TESObjectCELL_EnumReferencesCloseToPointFromInterior(manager->pInteriorCell, aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
-    } else if (TES_GetWorldSpace(manager)) {
+    TES* tes = tes_2;
+    if (tes->pInteriorCell) {
+        TESObjectCELL_EnumReferencesCloseToPointFromInterior(tes->pInteriorCell, aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
+    } else if (TES_GetWorldSpace(tes)) {
         TESWorldSpace_EnumReferencesCloseToPoint(TES_GetWorldSpace(tes_2), aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
     }
 }
@@ -631,12 +631,12 @@ void ForwardImpactEffect(void* self, ImpactEffectOwner* apRef, float afRadius1, 
 {
     if (!apRef)
         return;
-    ImpactEffectTarget* target = apRef->effectTarget;
-    if (target && !(target->flags & 1))
-        target = 0;
+    ImpactEffectTarget* pint = apRef->effectTarget;
+    if (pint && !(pint->flags & 1))
+        pint = 0;
     void* handler = TESObjectREFR_GetWorldSpace(apRef);
-    if (target)
-        TESObjectCELL_EnumReferencesCloseToPointFromInterior(target, apRef->position, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
+    if (pint)
+        TESObjectCELL_EnumReferencesCloseToPointFromInterior(pint, apRef->position, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
     else if (handler)
         TESWorldSpace_EnumReferencesCloseToPoint(handler, apRef->position, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
 }
@@ -1709,8 +1709,8 @@ bool TESDataHandler::TESDataHandler_PlaceInExterior(TESObjectREFR* apRef, TESWor
     if (!apRef)
         return false;
     bool bcellCreated;
-    TESObjectCELL* cell = TESDataHandler_SelectCell(this, apRef->location, &bcellCreated, apWorldSpace);
-    return TESDataHandler_AssignToCell(this, cell, apRef);
+    TESObjectCELL* pcell = TESDataHandler_SelectCell(this, apRef->location, &bcellCreated, apWorldSpace);
+    return TESDataHandler_AssignToCell(this, pcell, apRef);
 }
 }   // namespace ns_TESDataHandler_PlaceInExterior
 
@@ -1778,20 +1778,20 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
                                                                       TESWorldSpace *apWorld, bool abForcePersist) {
     Hazard *pHazard = 0;
     if (apObject && apObject->formType == 0x34) {
-        TESObjectCELL *pCell;
+        TESObjectCELL *pnewparent;
         if (apWorld) {
             short x = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.x)) >> 12);
             short y = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.y)) >> 12);
-            pCell = TESWorldSpace_GetCellFromKey(apWorld, (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y));
-            if (!pCell)
+            pnewparent = TESWorldSpace_GetCellFromKey(apWorld, (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y));
+            if (!pnewparent)
                 TESObjectREFR_GetWorldSpace(pPlayer_2);
         } else {
-            pCell = apInterior;
+            pnewparent = apInterior;
         }
-        if (pCell) {
+        if (pnewparent) {
             SpawnData spawnData;
             spawnData.pHazard = reinterpret_cast<BGSHazard *>(apObject);
-            spawnData.pCell = pCell;
+            spawnData.pCell = pnewparent;
             spawnData.Location = aLocation;
             spawnData.bMustSpawn = true;
             spawnData.bPersistent = abForcePersist;
@@ -2161,8 +2161,8 @@ void TESDataHandler::FindAndInsertFiles(const char *apDirectory) throw() {
       continue;
     const char *extension = 0;
     const char *p = dir.entry.cFileName + 1;
-    for (int ch = dir.entry.cFileName[0]; ch; ch = *p++)
-      if (ch == '.')
+    for (int c = dir.entry.cFileName[0]; c; c = *p++)
+      if (c == '.')
         extension = p;
     if (!extension || tolower(extension[0]) != 'e' ||
         tolower(extension[1]) != 's')
@@ -2883,7 +2883,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
     unsigned __int8 ucOk;        // 1 when every record was handled  src: PDB 1.10.155
     bool abAdvanceForm;          // skip this record's payload and step on  src: PDB 1.10.155
     bool abReadForm;             // false ends the loop  src: PDB 1.10.155
-    unsigned int iFormID;        // current record's form ID  src: PDB 1.10.155
+    unsigned int ioffset;        // current record's form ID  src: PDB 1.10.155
     TESForm* pForm;              // created form, looked up by ID  src: PDB 1.10.155
     TESForm* pCreated;           // same pointer, kept for the map insert  src: reasoned
     int cFormType;               // the created form's type  src: PDB 1.10.155
@@ -2919,13 +2919,13 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
         }
         else if ( TESFile_GetTESForm(pFile) == 0x59 )
         {
-            iFormID = pFile->m_currentform.iFormID;
-            if ( iFormID == -1 )
+            ioffset = pFile->m_currentform.iFormID;
+            if ( ioffset == -1 )
             {
                 abAdvanceForm = 0;
                 abReadForm = false;
             }
-            else if ( iFormID == -2 )
+            else if ( ioffset == -2 )
             {
                 TESFile_AddAuxBuffer(pFile, pFile->m_fileoffset + 24, pFile->m_currentform.length);
                 abAdvanceForm = 0;
@@ -2933,11 +2933,11 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
             }
             else if ( pLastLoadedWorld != nullptr )
             {
-                TESWorldSpace_AdjustCellOffsets(pLastLoadedWorld, pFile, iFormID - pFile->m_fileoffset + 24);
+                TESWorldSpace_AdjustCellOffsets(pLastLoadedWorld, pFile, ioffset - pFile->m_fileoffset + 24);
             }
             else if ( pLastLoadedCell != nullptr && (pLastLoadedCell->sCellFlags & 1) != 0 )
             {
-                TESObjectCELL_SetTempDataOffset(pLastLoadedCell, pFile, iFormID);
+                TESObjectCELL_SetTempDataOffset(pLastLoadedCell, pFile, ioffset);
             }
         }
         else if ( !TESDataHandler_ConstructObject(this, pFile, abNoExistingForms, nullptr, false) )
@@ -3003,29 +3003,29 @@ public:
 // src: PC_PDB_2019 0x140119d70
 bool TESDataHandler::FormGroupLoadsInGame(TESFile* apFile, FORM* apFormGroup)
 {
-    bool result = true;
+    bool bretval = true;
     if (apFormGroup != 0) {
         uint32_t groupType = apFormGroup->groupType;
         if (groupType >= 4) {
             if (groupType <= 5 || groupType == 9) {
                 if (apFile != 0 && !TESFile_GetMaster(apFile))
-                    result = true;
+                    bretval = true;
                 else
-                    result = false;
+                    bretval = false;
             } else if (groupType == 10) {
-                TESForm* form = TESForm_GetFormByNumericID(apFormGroup->formID);
-                if (form != 0 && form->formType == 0x50) {
-                    uint16_t flags = form->flags;
+                TESForm* pform = TESForm_GetFormByNumericID(apFormGroup->formID);
+                if (pform != 0 && pform->formType == 0x50) {
+                    uint16_t flags = pform->flags;
                     uint8_t bit = static_cast<uint8_t>(flags >> 4);
-                    if (result && (bit & 1) && form->unkD8 == 0)
-                        form->flags = static_cast<uint16_t>(flags | 0x8000);
+                    if (bretval && (bit & 1) && pform->unkD8 == 0)
+                        pform->flags = static_cast<uint16_t>(flags | 0x8000);
                     else
-                        result = false;
+                        bretval = false;
                 }
             }
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESDataHandler_FormGroupLoadsInGame
 
@@ -4905,9 +4905,9 @@ extern "C" void* TESObjectREFR_GetTeleport(const void*);
 extern "C" void* DoorTeleportData_GetTeleportCell(void*);
 unsigned int TESDataHandler_lambda_4760523d_operator_call(bool** self, const void* apRef) {
     if (apRef) {
-        void* teleport = TESObjectREFR_GetTeleport(apRef);
-        if (teleport) {
-            **self = DoorTeleportData_GetTeleportCell(teleport) && *((unsigned char*)DoorTeleportData_GetTeleportCell(teleport) + 0x44) == 8;
+        void* ptel = TESObjectREFR_GetTeleport(apRef);
+        if (ptel) {
+            **self = DoorTeleportData_GetTeleportCell(ptel) && *((unsigned char*)DoorTeleportData_GetTeleportCell(ptel) + 0x44) == 8;
         }
     }
     return **self == false;
@@ -4979,18 +4979,18 @@ struct Closure
 
 int Closure::TESDataHandler_lambda_39c10eae_operator_call(void* arFilename)
 {
-    TESFile* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(arFilename));
-    if (file && file->HasAllMasters())
+    TESFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(arFilename));
+    if (pfile && pfile->HasAllMasters())
     {
         ScrapArray* array = files;
         uint32_t capacity = array->capacity;
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
         uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(TESFile*));
         if (index != 0xffffffff)
-            new (array->data + index) TESFile*(file);
+            new (array->data + index) TESFile*(pfile);
         if (!*failed && IsInArray_BSFixedString_BSTArrayHeapAllocator_BSFixedString(context, arFilename))
         {
-            file->SetChecked(true);
+            pfile->SetChecked(true);
             *found = true;
         }
     }
@@ -5755,11 +5755,11 @@ extern "C" int SortRaceArray(Obj* apName1, Obj* apName2)
 {
     const char* a = apName2->vtbl->getString(&apName2->vtbl);
     const char* b = apName1->vtbl->getString(&apName1->vtbl);
-    int cmp = imp_stricmp(b, a);
-    if (cmp > 0) {
+    int icmp = imp_stricmp(b, a);
+    if (icmp > 0) {
         return 1;
     }
-    return cmp >= 0 ? 0 : -1;
+    return icmp >= 0 ? 0 : -1;
 }
 }   // namespace ns_SortRaceArray
 
@@ -6206,14 +6206,14 @@ unsigned int ArrayPartitionRecursive_TESForm_int(SortedRange* range, void* items
 void ArrayQuickSortRecursive_TESForm_int(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_TESForm_int(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_TESForm_int(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_TESForm_int(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_TESForm_int(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESForm_int
@@ -7012,21 +7012,21 @@ void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* form);
 
 uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apStartCell)
 {
-    for (uint32_t row = 0; row < iDimension; ++row)
+    for (uint32_t x = 0; x < iDimension; ++x)
     {
-        for (uint32_t column = 0; column < iDimension; ++column)
+        for (uint32_t y = 0; y < iDimension; ++y)
         {
-            TESObjectCELL* form = *GridCellArray_Get(this, row, column);
-            if (form && form->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(this, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (!apStartCell)
                 {
-                    TESObjectCELL_AddObstaclesAndDoors(form);
+                    TESObjectCELL_AddObstaclesAndDoors(pcell);
                 }
-                else if (apStartCell == form)
+                else if (apStartCell == pcell)
                 {
                     apStartCell = 0;
-                    TESObjectCELL_AddObstaclesAndDoors(form);
+                    TESObjectCELL_AddObstaclesAndDoors(pcell);
                 }
             }
         }
@@ -7059,20 +7059,20 @@ void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL* occupant);
 
 uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apStartCell)
 {
-    for (uint32_t column = 0; column < iDimension; ++column)
+    for (uint32_t x = 0; x < iDimension; ++x)
     {
-        for (uint32_t row = 0; row < iDimension; ++row)
+        for (uint32_t y = 0; y < iDimension; ++y)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(this, column, row);
-            if (occupant && occupant->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(this, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != occupant)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                TESObjectCELL_RemoveObstaclesAndDoors(occupant);
+                TESObjectCELL_RemoveObstaclesAndDoors(pcell);
             }
         }
     }
@@ -7955,9 +7955,9 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleAdder>(const ObstacleA
         result = pGridCellA->ForEachAttachedCell(arFunc, apStartCell);
         if (result == BSContainer::Continue)
         {
-            TESObjectCELL* psky = GetSkyCell();
-            if (psky && psky->GetAttached())
-                result = arFunc(*psky);
+            TESObjectCELL* pskyCell = GetSkyCell();
+            if (pskyCell && pskyCell->GetAttached())
+                result = arFunc(*pskyCell);
         }
     }
     return result;
@@ -8080,9 +8080,9 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
         result = pGridCellA->ForEachAttachedCell(arFunc, apStartCell);
         if (result == BSContainer::Continue)
         {
-            TESObjectCELL* psky = GetSkyCell();
-            if (psky && psky->GetAttached())
-                result = arFunc(*psky);
+            TESObjectCELL* pskyCell = GetSkyCell();
+            if (pskyCell && pskyCell->GetAttached())
+                result = arFunc(*pskyCell);
         }
     }
     return result;
@@ -8143,9 +8143,9 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
         ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
         result = r;
         if (r == BSContainer::kContinue) {
-            TESObjectCELL* sky = GetSkyCell();
-            if (sky && sky->cCellState == 8) {
-                result = arFunc.TESDataHandler_lambda_48af346b_operator_call(sky);
+            TESObjectCELL* pskyCell = GetSkyCell();
+            if (pskyCell && pskyCell->cCellState == 8) {
+                result = arFunc.TESDataHandler_lambda_48af346b_operator_call(pskyCell);
             }
         }
     }
@@ -8979,7 +8979,7 @@ void BSTScatterTableBase_KillTable_uint_TESForm(unsigned char* table, void (*aFu
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -9022,7 +9022,7 @@ void BSTScatterTableBase_KillTable_TESDataHandler(unsigned char* table, void (*a
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
                 aFunctor(entry, entry + 4);
@@ -9077,20 +9077,20 @@ struct HashMap
 // clear: runs the visitor on every used entry and frees the slots (and the entry block when asked).
 void HashMap::BSTScatterTableBase_KillTable_BSPointerHandle_char(void (*aFunctor)(uint32_t* key, uint64_t* value), bool abFreeMemory)
 {
-    Entry* entry = entries;
-    if (entry)
+    Entry* pentry = entries;
+    if (pentry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
-            --remaining;
-            if (entry->next)
+            --uisize;
+            if (pentry->next)
             {
-                uint32_t key = entry->key;
-                aFunctor(&key, &entry->value);
-                entry->next = NULL;
+                uint32_t key = pentry->key;
+                aFunctor(&key, &pentry->value);
+                pentry->next = NULL;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -9126,7 +9126,7 @@ void BSTScatterTableBase_KillTable_BGSRelationship(unsigned char* table, void (*
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -9472,13 +9472,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint8_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -9489,21 +9489,21 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_bool(this, entries);
-                if (freeEntry) {
+                ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_bool(this, entries);
+                if (pentry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    if (phead == home) {
+                        pentry->Set(*aKey, *aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != entry) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        home->next = pentry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -14604,11 +14604,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_BSAnimationDBData(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -15204,9 +15204,9 @@ template <>
 void BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
-    BSFixedStringCS* first = static_cast<BSFixedStringCS*>(data) + aiStartIndex;
+    BSFixedStringCS* ploc = static_cast<BSFixedStringCS*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
-        first[i].~BSFixedStringCS();
+        ploc[i].~BSFixedStringCS();
 }
 }   // namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_DestructItems
 
@@ -15519,11 +15519,11 @@ void InitJL_DoIntInit()
     BGSLoadGameBuffer_ctor(&lfb);
     BGSLoadFormData_ctor(lfb.m28);
     lfb.m0 = BGSLoadFormBuffer_vftable;
-    Object2* value8 = (Object2*)(*((uint64_t*)InitJL_spInitJL + 1));
-    int count = value8->mf6a;
+    Object2* rcellsA = (Object2*)(*((uint64_t*)InitJL_spInitJL + 1));
+    int count = rcellsA->mf6a;
     if (count != 0)
     {
-        Object2* value4 = value8;
+        Object2* value4 = rcellsA;
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)count;
         do

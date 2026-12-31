@@ -165,32 +165,32 @@ public:
 
 // src: PC_PDB_2019 0x140e92f70
 void HighActorCuller::Operate(Actor *apMob) {
-  NiAVObject *obj = TESObjectREFR_Get3D(apMob);
-  unsigned flags = 0;
-  if (obj) {
-    BSFadeNode *fade;
-    if (obj->HasFlag(14) && (fade = obj->methods->IsFadeNode(obj)) != 0) {
-      flags = 2;
-      Culler.methods->Process(&Culler, obj);
-      if (!(fade->fCurrentFade < 0.00001f))
-        flags |= 4;
-      if (!fade->HasFlag(39) && (flags & 4)) {
-        flags |= 1;
-        NiBound kbound = fade->m_kWorldBound;
+  NiAVObject *pobj = TESObjectREFR_Get3D(apMob);
+  unsigned uiflags = 0;
+  if (pobj) {
+    BSFadeNode *pn;
+    if (pobj->HasFlag(14) && (pn = pobj->methods->IsFadeNode(pobj)) != 0) {
+      uiflags = 2;
+      Culler.methods->Process(&Culler, pobj);
+      if (!(pn->fCurrentFade < 0.00001f))
+        uiflags |= 4;
+      if (!pn->HasFlag(39) && (uiflags & 4)) {
+        uiflags |= 1;
+        NiBound kbound = pn->m_kWorldBound;
         spMBSphere->methods->SetCenter(spMBSphere, kbound.center);
         const NiCamera *camera = Culler.m_pkCamera;
         BSMultiBound *bound = spMB;
         spMBSphere->Radius = kbound.radius;
         if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(camera->worldTranslate, Culler, bound)) {
-          if (!fade->HasFlag(11))
-            fade->m_uFlags |= 1ULL << 39;
-          flags &= ~2u;
+          if (!pn->HasFlag(11))
+            pn->m_uFlags |= 1ULL << 39;
+          uiflags &= ~2u;
         }
       }
     } else
-      obj->m_uFlags |= 1ULL << 39;
+      pobj->m_uFlags |= 1ULL << 39;
   }
-  apMob->nVisFlags = flags;
+  apMob->nVisFlags = uiflags;
 }
 }   // namespace ns_HighActorCuller_Operate
 

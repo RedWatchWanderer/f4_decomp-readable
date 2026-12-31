@@ -379,12 +379,12 @@ void BSTempEffectGeometryDecal::Attach()
     }
     else if (spDecalParent)
     {
-        BGSDecalNode* pDecalNode = static_cast<BGSDecalNode*>(spDecalParent->m_pParent);
+        BGSDecalNode* pdecalnode = static_cast<BGSDecalNode*>(spDecalParent->m_pParent);
         NiAVObject* p3D = Get3D();
         spDecalParent->AttachChild(p3D, true);
-        pDecalNode->AddDecal(this);
+        pdecalnode->AddDecal(this);
         NiUpdateData UpdateData;
-        pDecalNode->Update(UpdateData);
+        pdecalnode->Update(UpdateData);
         if (!bDecalLoaded)
             BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(this);
         spParent = 0;

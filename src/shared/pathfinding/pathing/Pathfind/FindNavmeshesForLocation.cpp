@@ -301,8 +301,8 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
 {
     // Q14: a named reference to the location, declared before the cell lookup, gives the game's frame (spill and save slots)
     const NiPoint3& rLocation = aLocation.Location;
-    TESObjectCELL* pCell = static_cast<const PathingCell*>(aLocation.GetCell().get())->GetCell();
-    bool bResult = pCell != nullptr;
+    TESObjectCELL* pcell = static_cast<const PathingCell*>(aLocation.GetCell().get())->GetCell();
+    bool bResult = pcell != nullptr;
     if (bResult) {
         NiPoint3 searchAABBMin;
         searchAABBMin.x = rLocation.x - afRadius;
@@ -316,10 +316,10 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
         bool bFound;
         if (!abConnected) {
             BSScrapArray<TESObjectCELL*> cells(25);
-            if (!pCell->IsInterior()) {
+            if (!pcell->IsInterior()) {
                 int icellx;
                 int icelly;
-                pCell->GetDataXandY(icellx, icelly);
+                pcell->GetDataXandY(icellx, icelly);
                 for (int x = icellx - 1; x < icellx + 2; ++x) {
                     for (int y = icelly - 1; y < icelly + 2; ++y) {
                         NiPoint3 cellmin;
@@ -331,7 +331,7 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
                         cellmax.y = CELL_WIDTH_FLOAT + cellmin.y;
                         cellmax.z = FLT_MAX;
                         if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->DoAABBsOverlap(cellmin, cellmax, searchAABBMin, searchAABBMax))
-                            cells.Add(pCell->GetWorldSpace()->GetCellFromCoordinates(static_cast<int16_t>(x), static_cast<int16_t>(y)));
+                            cells.Add(pcell->GetWorldSpace()->GetCellFromCoordinates(static_cast<int16_t>(x), static_cast<int16_t>(y)));
                     }
                 }
             } else {
@@ -366,14 +366,14 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
                 uint32_t uiLinks = BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkCount();
                 for (uint16_t k = 0; k < uiLinks; ++k) {
                     BSNavmeshInfoMap* pInfoMap = GetNavmeshInfoMap();
-                    BSNavmeshInfo* pOtherInfo = pInfoMap->GetNavmeshInfo(BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkedNavmeshID(k));
-                    if (pOtherInfo) {
+                    BSNavmeshInfo* pportal = pInfoMap->GetNavmeshInfo(BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkedNavmeshID(k));
+                    if (pportal) {
                         BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spotherMesh;
-                        if (pOtherInfo->GetNavMesh(spotherMesh) && arRetNavMeshes.GetIndex(spotherMesh) == 0xFFFFFFFF) {
-                            TESObjectCELL* pOtherCell = static_cast<const PathingCell*>(BSNavmesh_QParentCell(spotherMesh.get()).get())->GetCell();
-                            if (pOtherCell) {
-                                if ((pCell->IsInterior() && pOtherCell == pCell)
-                                    || (!pCell->IsInterior() && pCell->GetWorldSpace() == (pOtherCell->IsInterior() ? nullptr : pOtherCell->pWorldSpace))) {
+                        if (pportal->GetNavMesh(spotherMesh) && arRetNavMeshes.GetIndex(spotherMesh) == 0xFFFFFFFF) {
+                            TESObjectCELL* potherNavMeshCell = static_cast<const PathingCell*>(BSNavmesh_QParentCell(spotherMesh.get()).get())->GetCell();
+                            if (potherNavMeshCell) {
+                                if ((pcell->IsInterior() && potherNavMeshCell == pcell)
+                                    || (!pcell->IsInterior() && pcell->GetWorldSpace() == (potherNavMeshCell->IsInterior() ? nullptr : potherNavMeshCell->pWorldSpace))) {
                                     NiPoint3 boundsMin;
                                     NiPoint3 boundsMax;
                                     if (spotherMesh->GetBounds(boundsMin, boundsMax)

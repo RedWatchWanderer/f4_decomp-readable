@@ -1442,11 +1442,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BSFixedString(V
 	bool (*apStub)(IVirtualMachine_141437f20*, unsigned int, Self_141437f20*, const Param_141437f20&), const Param_141437f20& p1,
 	VirtualMachine_141437f20* apVM, unsigned int auiStackID, Variable_141437f20& arRetValue)
 {
-	Self_141437f20* pSelf = reinterpret_cast<Self_141437f20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141437f20* self = reinterpret_cast<Self_141437f20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_141437f20 kResult(apStub(reinterpret_cast<IVirtualMachine_141437f20*>(apVM), auiStackID, pSelf, p1));
+		Variable_141437f20 kResult(apStub(reinterpret_cast<IVirtualMachine_141437f20*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1629,11 +1629,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_Actor(Vari
 	bool (*apStub)(IVirtualMachine_1414387d0*, unsigned int, Self_1414387d0*, const Param_1414387d0&), const Param_1414387d0& p1,
 	VirtualMachine_1414387d0* apVM, unsigned int auiStackID, Variable_1414387d0& arRetValue)
 {
-	Self_1414387d0* pSelf = reinterpret_cast<Self_1414387d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1414387d0* self = reinterpret_cast<Self_1414387d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_1414387d0 kResult(apStub(reinterpret_cast<IVirtualMachine_1414387d0*>(apVM), auiStackID, pSelf, p1));
+		Variable_1414387d0 kResult(apStub(reinterpret_cast<IVirtualMachine_1414387d0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1720,11 +1720,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_BGSKeyword
 	bool (*apStub)(IVirtualMachine_141438c20*, unsigned int, Self_141438c20*, const Param_141438c20&), const Param_141438c20& p1,
 	VirtualMachine_141438c20* apVM, unsigned int auiStackID, Variable_141438c20& arRetValue)
 {
-	Self_141438c20* pSelf = reinterpret_cast<Self_141438c20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141438c20* self = reinterpret_cast<Self_141438c20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_141438c20 kResult(apStub(reinterpret_cast<IVirtualMachine_141438c20*>(apVM), auiStackID, pSelf, p1));
+		Variable_141438c20 kResult(apStub(reinterpret_cast<IVirtualMachine_141438c20*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1811,11 +1811,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSLocationRefT
 	bool (*apStub)(IVirtualMachine_141439090*, unsigned int, Self_141439090*, const Param_141439090&), const Param_141439090& p1,
 	VirtualMachine_141439090* apVM, unsigned int auiStackID, Variable_141439090& arRetValue)
 {
-	Self_141439090* pSelf = reinterpret_cast<Self_141439090*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141439090* self = reinterpret_cast<Self_141439090*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_141439090 kResult(apStub(reinterpret_cast<IVirtualMachine_141439090*>(apVM), auiStackID, pSelf, p1));
+		Variable_141439090 kResult(apStub(reinterpret_cast<IVirtualMachine_141439090*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1998,11 +1998,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESOb
 	bool (*apStub)(IVirtualMachine_141439570*, unsigned int, Self_141439570*, const Param_141439570&), const Param_141439570& p1,
 	VirtualMachine_141439570* apVM, unsigned int auiStackID, Variable_141439570& arRetValue)
 {
-	Self_141439570* pSelf = reinterpret_cast<Self_141439570*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141439570* self = reinterpret_cast<Self_141439570*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_141439570 kResult(apStub(reinterpret_cast<IVirtualMachine_141439570*>(apVM), auiStackID, pSelf, p1));
+		Variable_141439570 kResult(apStub(reinterpret_cast<IVirtualMachine_141439570*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -10361,10 +10361,10 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixed
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_int(NativeFunctionOwner* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t value = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
+    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->count > 0) {
-        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, value)));
+        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, uipageHint)));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10535,10 +10535,10 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFix
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_float(NativeFunctionOwner* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t value = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
+    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->count > 0) {
-        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, value)));
+        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, uipageHint)));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -11509,10 +11509,10 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BSFixedStri
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_bool(NativeFunctionOwner* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t value = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
+    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->object, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->uiSize > 0) {
-        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, value)));
+        name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->object, arStackFrame, 0, uipageHint)));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12005,28 +12005,28 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
 
-    const BSFixedString* a0;
+    const BSFixedString* p1;
     if (0 < arStackFrame.GetSize()) {
-        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, baseIdx));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, uipageHint));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
         }
-        a0 = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
     }
 
     void* a1;
     if (1 < arStackFrame.GetSize()) {
-        a1 = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, baseIdx), arVM);
+        a1 = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, uipageHint), arVM);
     } else {
         a1 = 0;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm(&arSelf, this->callback, a0, a1, arVM, auiStackID, &arRetVal);
+    return BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm(&arSelf, this->callback, p1, a1, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_GameScript_RefrOrInventoryObj_TESForm
 
@@ -13332,12 +13332,12 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
                    unsigned int auiStackID, void* arRetVal, const StackFrame* arStackFrame)
 {
     const BSFixedString* firstName;
-    const BSFixedString* secondName;
-    unsigned int pool = BSScript_Stack_GetPageForFrame(arStackFrame->strings, arStackFrame);
+    const BSFixedString* p2;
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->strings, arStackFrame);
 
     if (arStackFrame->argumentCount > 0)
     {
-        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 0, pool));
+        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 0, uipageHint));
     }
     else
     {
@@ -13352,7 +13352,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
 
     if (arStackFrame->argumentCount > 1)
     {
-        secondName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 1, pool));
+        p2 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 1, uipageHint));
     }
     else
     {
@@ -13362,10 +13362,10 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        secondName = &BSFixedString_QEmptyString_empty;
+        p2 = &BSFixedString_QEmptyString_empty;
     }
 
-    BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(arSelf, self->function, firstName, secondName, arVM, auiStackID,
+    BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(arSelf, self->function, firstName, p2, arVM, auiStackID,
                   arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString
@@ -13420,22 +13420,22 @@ uint64_t BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_int(void* t
 
 uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
-    void* name;
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
+    void* p1;
 
     if (arStackFrame->count > 0)
     {
-        void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, index);
-        name = BSScript_Variable_AsStringReference(item);
+        void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, uipageHint);
+        p1 = BSScript_Variable_AsStringReference(item);
     }
     else
     {
         uint32_t initFlags = BSFixedString_QEmptyString_local_static_guard;
-        name = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
         if ((initFlags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
-            BSFixedString_ctor_char(name, &str_empty);
+            BSFixedString_ctor_char(p1, &str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -13443,7 +13443,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* 
     uint32_t extra;
     if (arStackFrame->count > 1)
     {
-        void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, index);
+        void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, uipageHint);
         extra = (BSScript_TypeInfo_GetRawType(item) == 3) ? ((Item*)item)->value : 0;
     }
     else
@@ -13451,7 +13451,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* 
         extra = 0;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_int(arSelf, source->unk50, name, extra, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_int(arSelf, source->unk50, p1, extra, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_int
 
@@ -13491,21 +13491,21 @@ extern "C" uint64_t BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_
 
 uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->reader, arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->reader, arStackFrame);
 
-    BSFixedString* name;
+    BSFixedString* p1;
     if (arStackFrame->count > 0)
     {
-        name = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->reader, arStackFrame, 0, index));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->reader, arStackFrame, 0, uipageHint));
     }
     else
     {
         uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
-        name = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
         if ((guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
-            BSFixedString_ctor_char(name, str_empty);
+            BSFixedString_ctor_char(p1, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
@@ -13513,7 +13513,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source
     float number;
     if (arStackFrame->count > 1)
     {
-        void* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->reader, arStackFrame, 1, index);
+        void* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->reader, arStackFrame, 1, uipageHint);
         number = (BSScript_TypeInfo_GetRawType(value) == 4) ? ((ValueEntry*)value)->number : 0.0f;
     }
     else
@@ -13521,7 +13521,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source
         number = 0.0f;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString_float(arSelf, source->unk50, name, number, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString_float(arSelf, source->unk50, p1, number, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_float
 
@@ -13559,16 +13559,16 @@ void BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(void* a, v
 
 void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bool(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
 
-    BSFixedString* name;
+    BSFixedString* p1;
     if (arStackFrame->unk38 > 0)
     {
-        name = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, index));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, uipageHint));
     }
     else
     {
-        name = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -13580,7 +13580,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     bool flag;
     if (arStackFrame->unk38 > 1)
     {
-        Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, index);
+        Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == 5)
             flag = item->unk08 != 0;
         else
@@ -13589,7 +13589,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     else
         flag = false;
 
-    BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(arSelf, source->unk50, name, flag, arVM, auiStackID, arRetVal);
+    BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(arSelf, source->unk50, p1, flag, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool
 
@@ -14547,12 +14547,12 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BSFixedStri
                    unsigned int auiStackID, void* arRetVal, const StackFrame* arStackFrame)
 {
     const BSFixedString* firstName;
-    const BSFixedString* secondName;
-    unsigned int pool = BSScript_Stack_GetPageForFrame(arStackFrame->strings, arStackFrame);
+    const BSFixedString* p2;
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->strings, arStackFrame);
 
     if (arStackFrame->argumentCount > 0)
     {
-        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 0, pool));
+        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 0, uipageHint));
     }
     else
     {
@@ -14567,7 +14567,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BSFixedStri
 
     if (arStackFrame->argumentCount > 1)
     {
-        secondName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 1, pool));
+        p2 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->strings, arStackFrame, 1, uipageHint));
     }
     else
     {
@@ -14577,10 +14577,10 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BSFixedStri
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        secondName = &BSFixedString_QEmptyString_empty;
+        p2 = &BSFixedString_QEmptyString_empty;
     }
 
-    BSScript_NativeFunction2_StubHandler_CallStub_bool_BSFixedString(arSelf, self->function, firstName, secondName, arVM, auiStackID,
+    BSScript_NativeFunction2_StubHandler_CallStub_bool_BSFixedString(arSelf, self->function, firstName, p2, arVM, auiStackID,
                   arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_bool_BSFixedString
@@ -15157,11 +15157,11 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    void* a0 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 0, baseIdx, arVM);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
-    const BSFixedString* a2 = UnpackString(arStackFrame, 2, baseIdx);
-    return BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString(&arSelf, this->callback, a0, a1, a2, arVM, auiStackID, &arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    void* a0 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 0, uipageHint, arVM);
+    const BSFixedString* a1 = UnpackString(arStackFrame, 1, uipageHint);
+    const BSFixedString* p3 = UnpackString(arStackFrame, 2, uipageHint);
+    return BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString(&arSelf, this->callback, a0, a1, p3, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_GameScript_RefrOrInventoryObj_BSFixedString
 
@@ -15292,11 +15292,11 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
 
     const BSFixedString* a0;
     if (0 < arStackFrame.GetSize()) {
-        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, baseIdx));
+        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, uipageHint));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -15308,24 +15308,24 @@ bool NativeFunction::MarshallAndDispatch(
 
     void* a1;
     if (1 < arStackFrame.GetSize()) {
-        a1 = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, baseIdx), arVM);
+        a1 = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, uipageHint), arVM);
     } else {
         a1 = 0;
     }
 
-    const BSFixedString* a2;
+    const BSFixedString* p3;
     if (2 < arStackFrame.GetSize()) {
-        a2 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 2, baseIdx));
+        p3 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 2, uipageHint));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty));
         }
-        a2 = &BSFixedString_QEmptyString_empty;
+        p3 = &BSFixedString_QEmptyString_empty;
     }
 
-    return BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings(&arSelf, this->callback, a0, a1, a2, arVM, auiStackID, &arRetVal);
+    return BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings(&arSelf, this->callback, a0, a1, p3, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings
 
@@ -15385,23 +15385,23 @@ void BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float(void* rec
 void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, void* arSelf, void* arVM,
                    uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int index = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame));
+    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame));
 
-    BSFixedString* name;
+    BSFixedString* p1;
     if (arStackFrame->count > 0) {
-        name = reinterpret_cast<BSFixedString*>(BSScript_Variable_AsStringReference(reinterpret_cast<Item*>(reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 0, index)))));
+        p1 = reinterpret_cast<BSFixedString*>(BSScript_Variable_AsStringReference(reinterpret_cast<Item*>(reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 0, uipageHint)))));
     } else {
-        name = reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
+        p1 = reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(reinterpret_cast<Object*>(name), str_empty);
+            BSFixedString_ctor_char(reinterpret_cast<Object*>(p1), str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
 
     bool flag;
     if (arStackFrame->count > 1) {
-        Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 1, index));
+        Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 1, uipageHint));
         if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == 5) {
             flag = second->unk08.pointer != 0;
         } else {
@@ -15413,13 +15413,13 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
 
     float number;
     if (arStackFrame->count > 2) {
-        Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 2, index));
+        Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 2, uipageHint));
         number = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == 4 ? third->unk08.number : 0.0f;
     } else {
         number = 0.0f;
     }
 
-    BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float(arSelf, source->unk50, name, flag, number, arVM, auiStackID, arRetVal);
+    BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float(arSelf, source->unk50, p1, flag, number, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString_float
 
@@ -15495,11 +15495,11 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    void* a0 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 0, baseIdx, arVM);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
-    const BSFixedString* a2 = UnpackString(arStackFrame, 2, baseIdx);
-    return BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2(&arSelf, this->callback, a0, a1, a2, arVM, auiStackID, &arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    void* a0 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 0, uipageHint, arVM);
+    const BSFixedString* a1 = UnpackString(arStackFrame, 1, uipageHint);
+    const BSFixedString* p3 = UnpackString(arStackFrame, 2, uipageHint);
+    return BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2(&arSelf, this->callback, a0, a1, p3, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2
 
@@ -15798,18 +15798,18 @@ bool NativeFunction3<T1, T2, T3, T4, T5>::MarshallAndDispatch(Variable& arSelf, 
                                                              unsigned int auiStackID, Variable& arRetVal,
                                                              StackFrame const& arStackFrame) const
 {
-    unsigned int uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
 
     __declspec(align(16)) unsigned char buf[16];
     {
-        GameScript::FormOrInventoryObj tmp = TypeTraits<GameScript::FormOrInventoryObj>::GetFromStackFrame(arStackFrame, 0, uiPage, arVM);
+        GameScript::FormOrInventoryObj tmp = TypeTraits<GameScript::FormOrInventoryObj>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
         memcpy(buf, &tmp, 16);
     }
     GameScript::FormOrInventoryObj& p1 = *(GameScript::FormOrInventoryObj*)buf;
     unsigned int p2;
     if (arStackFrame.uiSize > 1)
     {
-        Variable& rVar = arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uiPage);
+        Variable& rVar = arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uipageHint);
         if (rVar.VarType.GetRawType() == TypeInfo::kInt)
             p2 = ((int)rVar.uiValue < 0) ? 0 : (unsigned int)rVar.uiValue;
         else
@@ -15823,7 +15823,7 @@ bool NativeFunction3<T1, T2, T3, T4, T5>::MarshallAndDispatch(Variable& arSelf, 
     bool p3;
     if (arStackFrame.uiSize > 2)
     {
-        Variable& rVar = arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, uiPage);
+        Variable& rVar = arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, uipageHint);
         if (rVar.VarType.GetRawType() == TypeInfo::kBool)
             p3 = rVar.uiValue != 0;
         else
@@ -16665,15 +16665,15 @@ template<> bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventory
     Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID,
     Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    const unsigned int page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    const unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
     GameScript::FormOrInventoryObj p1;
     {
-        GameScript::FormOrInventoryObj kTmp = TypeTraits<GameScript::FormOrInventoryObj>::GetFromStackFrame(arStackFrame, 0, page, arVM);
+        GameScript::FormOrInventoryObj kTmp = TypeTraits<GameScript::FormOrInventoryObj>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
         p1 = kTmp;
     }
-    int p2 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 1, page, arVM);
-    bool p3 = TypeTraits<bool>::GetFromStackFrame(arStackFrame, 2, page, arVM);
-    TESObjectREFR* p4 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 3, page, arVM);
+    int p2 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
+    bool p3 = TypeTraits<bool>::GetFromStackFrame(arStackFrame, 2, uipageHint, arVM);
+    TESObjectREFR* p4 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 3, uipageHint, arVM);
 
     typedef StubHandler<bool, GameScript::FormOrInventoryObj, int, bool, TESObjectREFR*,
                         0, DummyStruct> Handler;
@@ -17291,13 +17291,13 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    const BSFixedString* a0 = UnpackString(arStackFrame, 0, baseIdx);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
-    void* a2 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 2, baseIdx, arVM);
-    const BSFixedString* a3 = UnpackString(arStackFrame, 3, baseIdx);
-    const BSFixedString* a4 = UnpackString(arStackFrame, 4, baseIdx);
-    return BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString(&arSelf, this->callback, a0, a1, a2, a3, a4, arVM, auiStackID, &arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
+    const BSFixedString* a1 = UnpackString(arStackFrame, 1, uipageHint);
+    void* p3 = UnpackObj_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arStackFrame, 2, uipageHint, arVM);
+    const BSFixedString* a3 = UnpackString(arStackFrame, 3, uipageHint);
+    const BSFixedString* p5 = UnpackString(arStackFrame, 4, uipageHint);
+    return BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString(&arSelf, this->callback, a0, a1, p3, a3, p5, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_bool_BSFixedString
 
@@ -17375,63 +17375,63 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.GetParent(), &arStackFrame);
 
-    const BSFixedString* a0;
+    const BSFixedString* p1;
     if (0 < arStackFrame.GetSize()) {
-        a0 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, baseIdx));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 0, uipageHint));
     } else {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
             atexit_atonexit(reinterpret_cast<void (*)()>(&atexit_BSFixedString_QEmptyString_empty_address));
         }
-        a0 = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
     }
 
-    void* a1;
+    void* p2;
     if (1 < arStackFrame.GetSize()) {
-        a1 = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, baseIdx), arVM);
+        p2 = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 1, uipageHint), arVM);
     } else {
-        a1 = 0;
+        p2 = 0;
     }
 
-    uint32_t a2;
+    uint32_t p3;
     if (2 < arStackFrame.GetSize()) {
-        a2 = UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 2, baseIdx));
+        p3 = UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 2, uipageHint));
     } else {
-        a2 = 0;
+        p3 = 0;
     }
 
     bool a3;
     if (3 < arStackFrame.GetSize()) {
-        a3 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 3, baseIdx));
+        a3 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 3, uipageHint));
     } else {
         a3 = false;
     }
 
     bool a4;
     if (4 < arStackFrame.GetSize()) {
-        a4 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 4, baseIdx));
+        a4 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 4, uipageHint));
     } else {
         a4 = false;
     }
 
     bool a5;
     if (5 < arStackFrame.GetSize()) {
-        a5 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 5, baseIdx));
+        a5 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 5, uipageHint));
     } else {
         a5 = false;
     }
 
     bool a6;
     if (6 < arStackFrame.GetSize()) {
-        a6 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 6, baseIdx));
+        a6 = UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.GetParent(), &arStackFrame, 6, uipageHint));
     } else {
         a6 = false;
     }
 
-    return BSScript_NativeFunction7_StubHandler_CallStub(&arSelf, this->callback, a0, a1, a2, a3, a4, a5, a6, arVM, auiStackID, &arRetVal);
+    return BSScript_NativeFunction7_StubHandler_CallStub(&arSelf, this->callback, p1, p2, p3, a3, a4, a5, a6, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction7_MarshallAndDispatch
 
@@ -17694,17 +17694,17 @@ namespace BSScript
         Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID,
         Variable& arRetVal, const StackFrame& arStackFrame) const
     {
-        unsigned int page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+        unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
 
         BGSImpactDataSet* impactData = arStackFrame.uiSize > 0
             ? TypeTraits<BGSImpactDataSet*>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, uipageHint), arVM)
             : 0;
         const BSFixedString* nodeName;
         if (arStackFrame.uiSize > 1)
         {
             nodeName = &TypeTraits<const BSFixedString&>::ExtractFromVariable(
-                arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, page), arVM);
+                arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uipageHint), arVM);
         }
         else
         {
@@ -17721,27 +17721,27 @@ namespace BSScript
         }
         float pickDirectionX = arStackFrame.uiSize > 2
             ? TypeTraits<float>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, uipageHint), arVM)
             : 0.0f;
         float pickDirectionY = arStackFrame.uiSize > 3
             ? TypeTraits<float>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, uipageHint), arVM)
             : 0.0f;
         float pickDirectionZ = arStackFrame.uiSize > 4
             ? TypeTraits<float>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, uipageHint), arVM)
             : 0.0f;
         float pickLength = arStackFrame.uiSize > 5
             ? TypeTraits<float>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 5, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 5, uipageHint), arVM)
             : 0.0f;
         bool applyNodeRotation = arStackFrame.uiSize > 6
             ? TypeTraits<bool>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 6, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 6, uipageHint), arVM)
             : false;
         bool useNodeLocalRotation = arStackFrame.uiSize > 7
             ? TypeTraits<bool>::ExtractFromVariable(
-                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 7, page), arVM)
+                  arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 7, uipageHint), arVM)
             : false;
 
         return StubHandler<bool, BGSImpactDataSet*, const BSFixedString&, float, float, float,

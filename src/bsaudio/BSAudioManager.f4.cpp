@@ -2441,21 +2441,21 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
       }
       sound->QueueMessage(msg);
     }
-    const BSISoundOutputModel *model = 0;
+    const BSISoundOutputModel *poverrideModel = 0;
     BSGameSound::Output *out = sound->output;
     if (!out || !out->methods->hasOverride(out)) {
       {
         BSAutoLock<BSSpinLock> guard(OutputOverrideLock);
-        OutputOverrideMap.GetOverride(arspObj.ptr, model);
+        OutputOverrideMap.GetOverride(arspObj.ptr, poverrideModel);
       }
-      if (model) {
+      if (poverrideModel) {
         if (sound->IsSynchronous()) {
-          sound->SetOutputModel(model);
+          sound->SetOutputModel(poverrideModel);
           soundID = auiSoundID;
         } else {
           soundID = auiSoundID;
           BSSoundMessage *msg = AcquireMessage(
-              SetOutput, soundID, 0, const_cast<BSISoundOutputModel *>(model), 0, NiPoint3::ZERO);
+              SetOutput, soundID, 0, const_cast<BSISoundOutputModel *>(poverrideModel), 0, NiPoint3::ZERO);
           sound->QueueMessage(msg);
         }
       } else

@@ -448,8 +448,8 @@ public:
 // src: PC_PDB_2019 0x1414a6690
 bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 {
-    bool bResult = _InterlockedCompareExchange(&uiLoadedState, 1, 0) == 0;
-    if (bResult)
+    bool bresult = _InterlockedCompareExchange(&uiLoadedState, 1, 0) == 0;
+    if (bresult)
     {
         arpHandleA = &HandleA;
     }
@@ -470,7 +470,7 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
             }
         }
     }
-    return bResult;
+    return bresult;
 }
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginPopulateHandles
@@ -525,8 +525,8 @@ struct ProjectDBData : hkxDBData {
 
 bool ProjectDBData::BeginInit(InitData& arInitData)
 {
-    bool won = _InterlockedCompareExchange((long*)&uiLoadedState, 3, 2) == 2;
-    if (won) {
+    bool bresult = _InterlockedCompareExchange((long*)&uiLoadedState, 3, 2) == 2;
+    if (bresult) {
         arInitData.pStateMachineTemplateMap = StateMachineTemplateMap;
         arInitData.pHandleA = HandleA;
         arInitData.pNameToVariableID = mNameToVariableID;
@@ -559,7 +559,7 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
             }
         }
     }
-    return won;
+    return bresult;
 }
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginInit
@@ -643,13 +643,13 @@ struct ProjectDBData
 // src: reasoned name — resolves and references the target of the resolver.
 bool BShkbHkxDB_ProjectDBData_LoadImpl(ProjectDBData* self)
 {
-    bool ok = BShkbHkxDB_hkxDBData_LoadImpl(self);
-    if (ok)
+    bool bloaded = BShkbHkxDB_hkxDBData_LoadImpl(self);
+    if (bloaded)
     {
-        void* source = self->m_pField08;
+        void* pcontainer = self->m_pField08;
         RefTarget* target;
-        if (source)
-            target = (RefTarget*)hkRootLevelContainer_findObjectByType(source,
+        if (pcontainer)
+            target = (RefTarget*)hkRootLevelContainer_findObjectByType(pcontainer,
                                                 hkClass_getName(hkbProjectDataClass), 0);
         else
             target = NULL;
@@ -664,7 +664,7 @@ bool BShkbHkxDB_ProjectDBData_LoadImpl(ProjectDBData* self)
             return true;
         }
     }
-    return ok;
+    return bloaded;
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_LoadImpl
 
@@ -872,17 +872,17 @@ struct PreparedName {
 BSResource::ErrorCode BShkbHkxDB::Request(const char* apNameText, HandleType& arResult, bool abCreateIfNotExist,
                                           unsigned int auiPriority, const DBTraits::ArgsType& arArgs)
 {
-    BSResource::ErrorCode eResult = BSResource::RC_NOT_FOUND;
+    BSResource::ErrorCode eresult = BSResource::RC_NOT_FOUND;
     if (apNameText && *apNameText) {
         PreparedName ctx;
         ctx.pName = BSResource::PrepareName(ctx.acBuffer, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
-        eResult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(ctx.pName, arResult, abCreateIfNotExist, auiPriority, arArgs);
-        if (eResult == BSResource::RC_NOT_FOUND)
-            eResult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(apNameText, arResult, abCreateIfNotExist, auiPriority, arArgs);
-        if (eResult != BSResource::RC_OK && eResult != BSResource::RC_PENDING)
+        eresult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(ctx.pName, arResult, abCreateIfNotExist, auiPriority, arArgs);
+        if (eresult == BSResource::RC_NOT_FOUND)
+            eresult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(apNameText, arResult, abCreateIfNotExist, auiPriority, arArgs);
+        if (eresult != BSResource::RC_OK && eresult != BSResource::RC_PENDING)
             arResult = 0;
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BShkbHkxDB_Request_char
 
@@ -1750,8 +1750,8 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
       ResourceEntry **slots = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
       memset(slots, 0, size_t(count) * sizeof(*slots));
-      for (unsigned i = 0; i < TableSize; ++i) {
-        ResourceEntry *old = ppTable[i];
+      for (unsigned ui = 0; ui < TableSize; ++ui) {
+        ResourceEntry *old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_BSAnimationDBData)
           insert(slots, count, old);
       }
@@ -1962,8 +1962,8 @@ ResourceEntry *Cache::Acquire<lambda_4bc9d576278549ebf2537419c9bbb321>(
       ResourceEntry **slots = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
       memset(slots, 0, size_t(count) * sizeof(*slots));
-      for (unsigned i = 0; i < TableSize; ++i) {
-        ResourceEntry *const &old = ppTable[i];
+      for (unsigned ui = 0; ui < TableSize; ++ui) {
+        ResourceEntry *const &old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_BSAnimationDBData)
           insert(slots, count, old);
       }
@@ -2050,16 +2050,16 @@ void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*aFunctor)
 {
     if (entries)
     {
-        MapEntry* entry = entries;
-        uint32_t remaining = capacity;
-        while (remaining--)
+        MapEntry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(&entry->key, &entry->value);
-                entry->next = 0;
+                aFunctor(&pentry->key, &pentry->value);
+                pentry->next = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -2106,17 +2106,17 @@ void BSTScatterTableBase_KillTable_BSFixedString_int(Container* container, void 
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -2155,17 +2155,17 @@ struct EntryTable {
 
 // ScatterTable::ClearWithCallback  // src: reasoned
 void EntryTable::ClearEntries(void (*aFunctor)(TableEntry*, uint64_t*), bool abFreeMemory) {
-    TableEntry* entry = entries;
-    if (entry) {
-        uint32_t remaining = capacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != 0) {
-                aFunctor(entry, &entry->value);
-                entry->next = 0;
-                BSFixedString_dtor(entry);
+    TableEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize != 0) {
+            --uisize;
+            if (pentry->next != 0) {
+                aFunctor(pentry, &pentry->value);
+                pentry->next = 0;
+                BSFixedString_dtor(pentry);
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             capacity = 0;
@@ -2215,11 +2215,11 @@ void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(SlotRing* ring, NodeSin
     } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* bucket = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2228,20 +2228,20 @@ void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        QueueNode* first = bucket->head;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
+            bucket->head = first->next;
             first->next = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!bucket->head)
+                bucket->tail = &bucket->head;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&bucket->lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(aFunctor->target, node, index);
@@ -2422,17 +2422,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->entryList_318, index, item, arg3, arg4);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->entryList_318, index, item, arg3, arg4);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->entryList_318, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->entryList_318, index, item, arg3, arg4);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x1414a8df0  bssystem/bstcreatefactory.h:124
@@ -5770,11 +5770,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSAnimationDBData;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_BSAnimationDBData;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSAnimationDBData, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSAnimationDBData, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -5788,8 +5788,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_BSAnimationDBData;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_BSAnimationDBData;
+            } while (witness == 1);
         }
     }
 
@@ -5800,7 +5800,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_BSAnimationDBData);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_BSAnimationDBData = 2;
@@ -6489,21 +6489,21 @@ void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long siz
 void** BSTObjectArena_Reserve_BSAnimationDBData(SlotQueue* queue)
 {
     if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
-        SlotBlock* block = queue->spare;
-        if (block != 0) {
-            queue->spare = block->next;
+        SlotBlock* pallocAddr = queue->spare;
+        if (pallocAddr != 0) {
+            queue->spare = pallocAddr->next;
         } else {
-            block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
+            pallocAddr = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
         }
-        if (block != 0) {
-            block->next = 0;
-            *queue->linkTail = block;
-            queue->linkTail = &block->next;
+        if (pallocAddr != 0) {
+            pallocAddr->next = 0;
+            *queue->linkTail = pallocAddr;
+            queue->linkTail = &pallocAddr->next;
         }
-        queue->current = block;
-        queue->cursor = block->slots;
+        queue->current = pallocAddr;
+        queue->cursor = pallocAddr->slots;
         if (queue->first == 0) {
-            queue->first = block;
+            queue->first = pallocAddr;
         }
     }
     void** slot = queue->cursor;

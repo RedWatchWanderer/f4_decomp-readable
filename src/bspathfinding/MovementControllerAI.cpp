@@ -806,17 +806,17 @@ uint32_t BSTArray_Add_IMovementInterface(void* self, void* aP0, uint64_t aP1) {
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
     functor.m_o08 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)self + 0xb8, &functor, *(uint32_t*)self & 0x7FFFFFFF, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)self + 0xb8, &functor, *(uint32_t*)self & 0x7FFFFFFF, 0x10);
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         char* base = (*(uint32_t*)self & 0x80000000) ? ((char*)self + 8) : *(char**)((char*)self + 8);
-        char* elem = base + (uint64_t)idx * 0x10;
+        char* elem = base + (uint64_t)iindex * 0x10;
         if (elem) {
             BSFixedString_ctor_2(elem, aP0);
             *(uint64_t*)(elem + 8) = aP1;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_IMovementInterface
 
@@ -912,10 +912,10 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 uint32_t ScrapPairArray::BSTArray_Add_char_uint(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(aP0, aP1);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
+    if (iindex != 0xFFFFFFFF)
+        new (&static_cast<ScrapPairItem*>(data)[iindex]) ScrapPairItem(aP0, aP1);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_char_uint
 
@@ -1160,13 +1160,13 @@ public:
 template<class T, class F, class A, class V>
 // src: PC_PDB_2019 0x1424efc00
 unsigned Find(const BSTArray<T, A>& arArray, const V& arValue, unsigned aiStartIndex, F& arFunctor) {
-    unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned iretIndex = ~0u;
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 typedef MovementControllerAI::ActiveAgentSmartPtr AgentPtr;
 typedef bool AgentPredicate(const MovementAgent*, const BSFixedString&);
@@ -1191,10 +1191,10 @@ typedef bool (*FindPredicate)(void* item, void* context);
 
 uint32_t Find_MovementControllerAI(TaggedPointerArray* arArray, void* arValue, uint32_t aiStartIndex, FindPredicate arFunctor)
 {
-    uint32_t count = arArray->base.size;
-    uint32_t found = UINT32_MAX;
+    uint32_t isize = arArray->base.size;
+    uint32_t iretIndex = UINT32_MAX;
 
-    for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
+    for (uint32_t index = aiStartIndex; index < isize && iretIndex == UINT32_MAX; ++index)
     {
         uintptr_t* slots;
         if (arArray->flags & 0x80000000)
@@ -1203,10 +1203,10 @@ uint32_t Find_MovementControllerAI(TaggedPointerArray* arArray, void* arValue, u
             slots = arArray->heapItems;
         void* item = reinterpret_cast<void*>(slots[index] & ~static_cast<uintptr_t>(1));
         if (arFunctor(item, arValue))
-            found = index;
+            iretIndex = index;
     }
 
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_ActiveArbiterSmartPtr
 

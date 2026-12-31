@@ -489,7 +489,7 @@ public:
 // src: PC_PDB_2019 0x14076aea0
 bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDestination, TeleportPath* apRetPath,
     BSPathingLockData* apActorLockData, DOOR_LOCK_DISPOSITION aeDoorLockDisp, bool abRunTeleportSearchIfNoNavmeshPath) {
-    bool found = false;
+    bool bpathFound = false;
     if (aOrigin.ResolveNavMeshInfo() && aDestination.ResolveNavMeshInfo()) {
         if (aDestination.usTriangle == 0xffff) {
             BSPathingLocation scraplocation(aDestination.Location, aDestination.GetCell());
@@ -504,9 +504,9 @@ bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDesti
             filter.table = FindTriangleForLocationFilter_vftable;
         }
         BSScrapNavmeshInfoPath infoPath;
-        found = BuildNavmeshInfoPathUsingPrecomputedPaths(apActorLockData, aOrigin.Location, aOrigin.GetNavmesh(),
+        bpathFound = BuildNavmeshInfoPathUsingPrecomputedPaths(apActorLockData, aOrigin.Location, aOrigin.GetNavmesh(),
             aDestination.Location, aDestination.GetNavmesh(), infoPath, aeDoorLockDisp);
-        if (found) {
+        if (bpathFound) {
             PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[0]->spCell.ptr);
             ParentSpaceNode space(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());
             apRetPath->Spaces.append(space);
@@ -524,10 +524,10 @@ bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDesti
             apRetPath->End = aDestination.Location;
         }
     }
-    if (!found && abRunTeleportSearchIfNoNavmeshPath) {
+    if (!bpathFound && abRunTeleportSearchIfNoNavmeshPath) {
         TeleportDoorSearch teleSearch;
-        found = TeleportDoorSearch_BuildNodePath(&teleSearch, aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
+        bpathFound = TeleportDoorSearch_BuildNodePath(&teleSearch, aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
     }
-    return found;
+    return bpathFound;
 }
 }   // namespace ns_Pathing_BuildLowPath

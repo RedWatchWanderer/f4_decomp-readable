@@ -255,9 +255,9 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
     case CHUNK_COED:
     case CHUNK_CNTO:
     case CHUNK_COCT: {
-      TESContainer *pContainer = GetOrAddContainer();
+      TESContainer *pcont = GetOrAddContainer();
       if (TESContainer::IsContainerChunk(eChunk))
-        pContainer->LoadContainerChunk(apFile);
+        pcont->LoadContainerChunk(apFile);
       break;
     }
     case CHUNK_NAM1: {
@@ -1319,9 +1319,9 @@ void TESFurniture::HandleMultiActorFurniture(TESObjectREFR& arFurnitureRef, TESO
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spleadRefr(BSUntypedPointerHandle_21_5_hNull);
     BSTSmartPointer<BSAnimationGraphManager> spleadAnimGraphMgr;
 
-    for (unsigned int i = 0; i < MarkersArray.size; ++i)
+    for (unsigned int ui = 0; ui < MarkersArray.size; ++ui)
     {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(arFurnitureRef.GetMarkerUser(i, true));
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(arFurnitureRef.GetMarkerUser(ui, true));
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(spactor ? spactor->GetHandle() : BSUntypedPointerHandle_21_5_hNull);
         if (!spref && !abEntering)
             spref = &arInteractingRefr;
@@ -1542,9 +1542,9 @@ void TESFurniture::HandleMultiActorFurnitureFullOnLoad(
       BSPointerHandle<Actor>(), spleadRefr);
   BSTSmartPointer<BSAnimationGraphManager> spleadAnimGraphMgr;
 
-  for (unsigned int i = 0; i < MarkersArray.size(); ++i) {
+  for (unsigned int ui = 0; ui < MarkersArray.size(); ++ui) {
     NiPointer<Actor> spactor =
-        ResolveActor(arFurnitureRef.GetMarkerUser(i, true));
+        ResolveActor(arFurnitureRef.GetMarkerUser(ui, true));
 
     if (spactor) {
       if (!spleadRefr) {
@@ -1742,9 +1742,9 @@ void TESFurniture::HandleMultiActorFurnitureFullRevert(
       BSPointerHandle<Actor>(), spleadRefr);
   BSTSmartPointer<BSAnimationGraphManager> spleadAnimGraphMgr;
 
-  for (unsigned int i = 0; i < MarkersArray.size(); ++i) {
+  for (unsigned int ui = 0; ui < MarkersArray.size(); ++ui) {
     NiPointer<Actor> spactor =
-        ResolveActor(arFurnitureRef.GetMarkerUser(i, true));
+        ResolveActor(arFurnitureRef.GetMarkerUser(ui, true));
 
     if (spactor) {
       if (!spleadRefr) {
@@ -2358,8 +2358,8 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<FurniturePropert
     efilter = abInOpOrder ? Property::Set : Property::All;
     for (unsigned pass = 0; pass < 3;) {
       if (apObject && cpri == 0) {
-        for (const Template::Item *item = BGSObjectInstanceExtra_GetItem(this, *apObject); item; item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.ForEachPropertyMod(propvisitor);
+        for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
+          pitem->properties.ForEachPropertyMod(propvisitor);
         }
       }
       RankedModVisitor visit(abInOpOrder, cpri, pcurrentmod, ccurrentrank, propvisitor);

@@ -102,9 +102,9 @@ void TweenMenuCameraState::SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition
         else
             fAngle = -1.5707964f;
 
-        float fLimit = DEG_45_TweenMenuCameraState - fAngle;
-        if (fAngle < fLimit)
-            TargetAddedRot.x = -fLimit;
+        float ftargetRot = DEG_45_TweenMenuCameraState - fAngle;
+        if (fAngle < ftargetRot)
+            TargetAddedRot.x = -ftargetRot;
         else
             { __m128 vcopy = _mm_load_ss(&CurrentAddedRot.x); _mm_store_ss(&TargetAddedRot.x, vcopy); }
         TargetAddedRot.y = 0.0f;

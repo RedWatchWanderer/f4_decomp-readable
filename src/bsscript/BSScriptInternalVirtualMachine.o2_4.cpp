@@ -336,7 +336,7 @@ bool VirtualMachine::DispatchStaticCall(const BSFixedString& aObjName, const BSF
     const BSTThreadScrapFunction<bool(BSScrapArray<Variable>&)>& aArguments,
     const BSTSmartPointer<IStackCallbackFunctor>& aspCallback) throw()
 {
-    bool dispatched = false;
+    bool retVal = false;
     BSTSmartPointer<ObjectTypeInfo> spobjectType;
 
     if (aspCallback.get())
@@ -351,7 +351,7 @@ bool VirtualMachine::DispatchStaticCall(const BSFixedString& aObjName, const BSF
                 if (aspCallback.get())
                     (*aspCallback.get())(Variable::QNoneValue());
 
-                dispatched = true;
+                retVal = true;
             } else {
                 BSScrapArray<Variable> functionArguments;
                 if (aArguments(functionArguments)) {
@@ -362,10 +362,10 @@ bool VirtualMachine::DispatchStaticCall(const BSFixedString& aObjName, const BSF
                     CreateStack(Stack::kNormal, aspCallback, BSTSmartPointer<Object>(), spstack);
 
                     if (spstack.get() && QueueFunctionCall(spstack.get(), sprawFuncQuery)) {
-                        dispatched = true;
+                        retVal = true;
                     } else {
                         {
-                            dispatched = false;
+                            retVal = false;
                             const StaticCallErrorFormatter names = {aFuncName, aObjName};
                             ErrorLogger& logger = rkErrorLogger;
                             CachedErrorMessageImpl<StaticCallErrorFormatter> error(names, BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_vftable);
@@ -378,10 +378,10 @@ bool VirtualMachine::DispatchStaticCall(const BSFixedString& aObjName, const BSF
         }
     }
 
-    if (!dispatched && aspCallback.get())
+    if (!retVal && aspCallback.get())
         aspCallback->OnDispatchFailed();
 
-    return dispatched;
+    return retVal;
 }
 
 } // namespace Internal

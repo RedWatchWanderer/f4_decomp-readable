@@ -931,15 +931,15 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
     if (!apActionRef)
         return false;
 
-    bool result = true;
-    REFR_LOCK* entry = TESObjectREFR_GetLock(apItemActivated);
+    bool bopen = true;
+    REFR_LOCK* plock = TESObjectREFR_GetLock(apItemActivated);
     ExtraLock* holder = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
     uint32_t eUseItem = POTYPE_NONE;
-    bool isPlayer = apActionRef == TESObjectREFR_pPlayerRefr;
+    bool bplayerActivated = apActionRef == TESObjectREFR_pPlayerRefr;
 
     if (apActionRef->flags134 & 0xc0000)
     {
-        if (isPlayer)
+        if (bplayerActivated)
         {
             pPlayer_2->state = 0;
             SitWaitMenu_OnExitFurniture();
@@ -958,28 +958,28 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
     }
     else if (BGSTerminal_IsTerminalRefInUse(apItemActivated))
     {
-        if (isPlayer)
+        if (bplayerActivated)
             SendHUDMessage_ShowHUDMessage(sObjectInUse_uValue_str, 0, true, true);
-        result = false;
+        bopen = false;
     }
     else
     {
-        if (isPlayer)
+        if (bplayerActivated)
             AIProcess_ProcessGreet_DIALOGUE_TYPE(apActionRef->process, apActionRef, 7, 0x78, apItemActivated, 0, false, false, false, false);
 
-        if (entry && (entry->cFlags & 1) && (isPlayer || !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0)))
+        if (plock && (plock->cFlags & 1) && (bplayerActivated || !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0)))
         {
             int state = BGSTerminal_GetHackDifficultyLockLevel(this, apItemActivated);
             bool known;
             uint32_t tmp;
             PlayerData_BGSTerminal_Activate* data;
-            if (isPlayer && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
+            if (bplayerActivated && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
                 known = true;
             else
                 known = false;
             bool blocked = (unsigned)(state - 4) <= 1 || known;
 
-            if (state != 5 && entry->pKey && Actor_HasObjects(apActionRef, entry->pKey, 0, 1, 0, &eUseItem))
+            if (state != 5 && plock->pKey && Actor_HasObjects(apActionRef, plock->pKey, 0, 1, 0, &eUseItem))
             {
                 if (holder)
                 {
@@ -989,43 +989,43 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
             }
             else if (blocked)
             {
-                if (isPlayer)
+                if (bplayerActivated)
                 {
                     if (state != 5)
                     {
                         FixedStringBuffer260 message;
                         if (known)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalLockout_uValue_str, 0);
-                        else if (entry->pKey)
+                        else if (plock->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
-                            FormatFixedString260(&message, format, entry->pKey->name.GetName());
+                            FormatFixedString260(&message, format, plock->pKey->name.GetName());
                         }
                         else if (state == 4)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);
                         SendHUDMessage_ShowHUDMessage(message.c_str(), 0, true, true);
                     }
-                    result = false;
+                    bopen = false;
                 }
             }
-            else if (isPlayer && !GamePlayFormulas_CanHackGateCheck(state))
+            else if (bplayerActivated && !GamePlayFormulas_CanHackGateCheck(state))
             {
                 SendHUDMessage_ShowHUDMessage(sHackingGateFail_uValue_str, 0, true, true);
-                result = false;
+                bopen = false;
             }
         }
 
         uint32_t uiLOSCount = 1;
-        if (isPlayer && apItemActivated && TESObjectREFR_GetHasOwner(apItemActivated) && !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0) &&
+        if (bplayerActivated && apItemActivated && TESObjectREFR_GetHasOwner(apItemActivated) && !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0) &&
             ProcessLists_RequestHighestDetectionLevelAgainstActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, &uiLOSCount) > 0)
         {
             Actor_TrespassAlarm(apActionRef, apItemActivated, TESObjectREFR_GetOwner(apItemActivated), -1);
         }
 
-        if (result)
+        if (bopen)
             TESFurniture_Activate(this, apItemActivated, apActionRef, apObjectToGet, aiCount);
     }
-    return result;
+    return bopen;
 }
 }   // namespace ns_BGSTerminal_Activate
 
@@ -1997,16 +1997,16 @@ uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(LocalS1* se
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x10);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != (uint32_t)-1) {
-        Elem* e = &self->m_o0[idx];
+    if (iindex != (uint32_t)-1) {
+        Elem* e = &self->m_o0[iindex];
         if (e) {
             BGSLocalizedString_ctor(e);
             TESCondition_ctor(e->m_o8);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add
 
@@ -2051,13 +2051,13 @@ uint32_t AddRecord(RecordArray* self)
     functor.allocator = &self->allocator;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-    uint32_t index = self->base.AddUninitialized(
+    uint32_t iindex = self->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         self->allocator.capacity, sizeof(StoredRecord));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != (uint32_t)-1) {
-        StoredRecord* record = &reinterpret_cast<StoredRecord*>(self->allocator.data)[index];
+    if (iindex != (uint32_t)-1) {
+        StoredRecord* record = &reinterpret_cast<StoredRecord*>(self->allocator.data)[iindex];
         if (record != NULL) {
             BGSLocalizedString_ctor(&record->first);
             BGSLocalizedString_ctor(&record->second);
@@ -2068,7 +2068,7 @@ uint32_t AddRecord(RecordArray* self)
         }
     }
 
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Add
 

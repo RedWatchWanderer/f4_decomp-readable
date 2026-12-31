@@ -332,8 +332,8 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                         RemoveItemVirtual(spact, data);
                     }
                 } else {
-                    TESForm* pOwner = TESObjectREFR_GetOwner(spref2);
-                    if (pOwner && pOwner->cFormType == 0x2d) {
+                    TESForm* pownerform = TESObjectREFR_GetOwner(spref2);
+                    if (pownerform && pownerform->cFormType == 0x2d) {
                         TESForm* pOwner2 = TESObjectREFR_GetOwner(spref2);
                         if (pOwner2) {
                             NiPointer<Actor> spOwner;

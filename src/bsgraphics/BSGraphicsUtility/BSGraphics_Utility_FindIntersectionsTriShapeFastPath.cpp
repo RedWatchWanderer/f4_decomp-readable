@@ -317,10 +317,10 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
                                        NiPick &aPick, BSTriShape *apTriShape) {
     bool found = false;
     if (apTriShape->pRendererData) {
-        VertexDesc desc = apTriShape->GetVertexDesc();
+        VertexDesc uidesc = apTriShape->GetVertexDesc();
         const VertexDesc precisionMask = 0x40100000000000ULL;
         // Q14: Keep the masked precision and the integer choice before the full-width test.
-        VertexDesc precision = desc & precisionMask;
+        VertexDesc precision = uidesc & precisionMask;
         int positionSource;
         if (precision == precisionMask || precision == 0)
             positionSource = 1;
@@ -333,16 +333,16 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
         // Q14: Read the stored descriptor once here and keep the static stride apart from the normal stride.
         const VertexDesc attributes = apTriShape->uiVertexDesc;
         unsigned normalOff = unsigned(attributes >> 14) & 60;
-        unsigned normalStream = vertexStream(desc, 0x800000000000ULL);
+        unsigned normalStream = vertexStream(uidesc, 0x800000000000ULL);
         unsigned uvOff = unsigned(attributes >> 6) & 60;
-        unsigned uvStream = vertexStream(desc, 0x200000000000ULL);
+        unsigned uvStream = vertexStream(uidesc, 0x200000000000ULL);
         unsigned normalStride = unsigned(attributes << 2) & 60;
-        unsigned vertexBytes = normalStride;
+        unsigned uitexcoordStep = normalStride;
         const Byte *normals;
-        const Byte *uvs = 0;
+        const Byte *ptexcoords = 0;
         const Half *indices = 0;
         unsigned stride;
-        TriShapeDataAccess *view;
+        TriShapeDataAccess *pda;
         BSDynamicTriShape *dynamic = 0;
         if (apTriShape->ucType == 4) {
             dynamic = static_cast<BSDynamicTriShape *>(apTriShape);
@@ -358,26 +358,26 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
             }
             dynamic->UnlockDynamicData();
             stride = (unsigned(apTriShape->uiVertexDesc >> 2) & 60) / componentSize;
-            view = gRenderer.GetDynamicTriShapeStaticDataAccess(renderer, true);
+            pda = gRenderer.GetDynamicTriShapeStaticDataAccess(renderer, true);
             if (normalStream == 0)
-                normals = view->pData + normalOff;
+                normals = pda->pData + normalOff;
             else if (normalStream == 1) {
                 normals = copy + normalOff;
                 normalStride = unsigned(apTriShape->uiVertexDesc >> 2) & 60;
             } else
                 normals = 0;
-            indices = view->indexData();
+            indices = pda->indexData();
         } else {
-            view = gRenderer.GetTriShapeDataAccess(apTriShape->pRendererData, true);
+            pda = gRenderer.GetTriShapeDataAccess(apTriShape->pRendererData, true);
             // Q14: Name the static vertex base before selecting streams.
-            const Byte *vertices = view->pData;
+            const Byte *vertices = pda->pData;
             if (full)
                 floats = reinterpret_cast<const float *>(vertices);
             else
                 halves = reinterpret_cast<const Half *>(vertices);
             normals = normalStream != ~0u ? vertices + normalOff : 0;
-            indices = view->indexData();
-            uvs = uvStream != ~0u ? vertices + uvOff : 0;
+            indices = pda->indexData();
+            ptexcoords = uvStream != ~0u ? vertices + uvOff : 0;
             stride = (unsigned(apTriShape->uiVertexDesc << 2) & 60) / componentSize;
         }
         if ((halves || floats) && indices) {
@@ -450,21 +450,21 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
                     record->m_normal.y = NiPoint3::ZERO.y;
                     record->m_normal.z = NiPoint3::ZERO.z;
                 }
-                if (aPick.m_bReturnTexture && uvs) {
+                if (aPick.m_bReturnTexture && ptexcoords) {
                     Vector fromB = DirectX::XMVectorSubtract(a, b), fromC = DirectX::XMVectorSubtract(a, c);
-                    Vector ap = DirectX::XMVectorSubtract(a, hit), bp = DirectX::XMVectorSubtract(b, hit),
+                    Vector f0 = DirectX::XMVectorSubtract(a, hit), f1 = DirectX::XMVectorSubtract(b, hit),
                            cp = DirectX::XMVectorSubtract(c, hit);
                     Vector total = cross3(fromB, fromC);
-                    Vector x = cross3(bp, cp), y = cross3(cp, ap), z = cross3(ap, bp);
+                    Vector va0 = cross3(f1, cp), va1 = cross3(cp, f0), va2 = cross3(f0, f1);
                     Vector invArea = DirectX::XMVectorDivide(DirectX_g_XMOne, length3(total));
                     // Q14: Evaluate lengths and signs in Y, X, Z order and pack both in X, Y, Z order.
-                    Vector areaY = length3(y);
-                    Vector areaX = length3(x);
-                    Vector areaZ = length3(z);
+                    Vector areaY = length3(va1);
+                    Vector areaX = length3(va0);
+                    Vector areaZ = length3(va2);
                     Vector areas = packXYZ(areaX, areaY, areaZ);
-                    Vector signY = dot3(y, total);
-                    Vector signX = dot3(x, total);
-                    Vector signZ = dot3(z, total);
+                    Vector signY = dot3(va1, total);
+                    Vector signX = dot3(va0, total);
+                    Vector signZ = dot3(va2, total);
                     Vector signedArea = packXYZ(signX, signY, signZ);
                     Vector orientation = DirectX::XMVectorDivide(
                         signedArea, DirectX::XMVectorMax(
@@ -472,9 +472,9 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
                     // Q14: Use SSE for the weights and the nested texture sum after the vector division.
                     Vector weights = _mm_mul_ps(_mm_mul_ps(areas, invArea), orientation);
                     Vector
-                        ta = reinterpret_cast<const HalfTexCoord *>(uvs + ia * vertexBytes)->load(),
-                        tb = reinterpret_cast<const HalfTexCoord *>(uvs + ib * vertexBytes)->load(),
-                        tc = reinterpret_cast<const HalfTexCoord *>(uvs + ic * vertexBytes)->load();
+                        ta = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ia * uitexcoordStep)->load(),
+                        tb = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ib * uitexcoordStep)->load(),
+                        tc = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ic * uitexcoordStep)->load();
                     Vector tex = _mm_add_ps(
                         _mm_add_ps(_mm_mul_ps(ta, _mm_shuffle_ps(weights, weights, 0)),
                                    _mm_mul_ps(tb, _mm_shuffle_ps(weights, weights, 0x55))),
@@ -489,12 +489,12 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
                 if (aPick.m_ePickType == 1 && aPick.m_eSortType == 1) {
                     if (dynamic)
                         dynamic->UnlockDynamicData();
-                    gRenderer.ReleaseTriShapeDataAccess(view);
+                    gRenderer.ReleaseTriShapeDataAccess(pda);
                     return true;
                 }
             }
         }
-        gRenderer.ReleaseTriShapeDataAccess(view);
+        gRenderer.ReleaseTriShapeDataAccess(pda);
         if (apTriShape->ucType == 4) {
             if (halves)
                 MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(const_cast<Half *>(halves));

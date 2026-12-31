@@ -289,15 +289,15 @@ bool ObjectListItem::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjec
 
     RefGuard guard(spref.m_pObject);
 
-    float radius = fRadius;
-    if (!(radius > 0.0f)) {
-        radius = fAIDistanceRadiusMinLocation_uValue_str;
+    float fadjustedRadius = fRadius;
+    if (!(fadjustedRadius > 0.0f)) {
+        fadjustedRadius = fAIDistanceRadiusMinLocation_uValue_str;
         RefHolder* cond = (*(unsigned char*)((char*)guard.p + 0x1a) == 0x41) ? guard.p : 0;
         if (cond)
-            radius += ((TESObjectREFR*)guard.p)->GetRadius();
+            fadjustedRadius += ((TESObjectREFR*)guard.p)->GetRadius();
     }
 
-    return BGSAIWorldLocationUtils::IsRefAtLocationRef(*(TESObjectREFR*)guard.p, *apThatRef, radius);
+    return BGSAIWorldLocationUtils::IsRefAtLocationRef(*(TESObjectREFR*)guard.p, *apThatRef, fadjustedRadius);
 }
 }   // namespace ns_ObjectListItem_IsRefAtLocation
 
@@ -1424,9 +1424,9 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count
 void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* apSaveGameBuffer)
 {
     const ObjectListArray* list = &entries;
-    uint32_t count = list ? entries.count() : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t saveGameArrayCount = list ? entries.count() : 0;
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         list->items()[i].data.SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_BGSPackageDataObjectList_SaveGame
@@ -1732,11 +1732,11 @@ bool ObjectListItem_operator_eq(const ObjectListItem* a, const ObjectListItem* b
 
 // CompareArrays<ObjectListItem,ArrayEqualFunctor<...>,BSTArrayHeapAllocator,BSTArrayHeapAllocator> // src: PDB 1.10.155
 bool CompareArrays_ObjectListItem(const BSTArray_ObjectListItem* arArray, const BSTArray_ObjectListItem* arOtherArray) {
-    uint32_t iSize = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     bool result = false;
-    if (arOtherArray->iSize == iSize) {
+    if (arOtherArray->iSize == isize) {
         result = true;
-        for (uint32_t i = 0; i < iSize; i++) {
+        for (uint32_t i = 0; i < isize; i++) {
             if (!result) break;
             result = ObjectListItem_operator_eq(
                 arArray->pBuffer + i,
@@ -2474,11 +2474,11 @@ unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Add(const ObjectLi
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(ObjectListItem));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<const ObjectListItem&>(uiIndex, 1, aValue);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(ObjectListItem));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<const ObjectListItem&>(iindex, 1, aValue);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add
 
@@ -2914,18 +2914,18 @@ struct DynArray : public ArrAlloc {
 };
 
 bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -2933,10 +2933,10 @@ bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t ai
     } else {
         BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize
 

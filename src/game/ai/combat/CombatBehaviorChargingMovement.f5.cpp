@@ -533,9 +533,9 @@ void CombatBehaviorContextChargingMovement::Update()
     float fRelentDistance = CombatAIFormulas::CalcRelentDistance(spattacker.pPointer, sptarget.pPointer);
     float fGoCloseDistance = CombatAIFormulas::CalcGoCloseIfNotHittingDistance(spattacker.pPointer, sptarget.pPointer);
     float fGoCloseDistanceSq = fGoCloseDistance * fGoCloseDistance;
-    float fDistanceSq = spattacker.pPointer->GetDistanceSqFromReference(sptarget.pPointer, false, false, true);
+    float fdistSqFromTarget = spattacker.pPointer->GetDistanceSqFromReference(sptarget.pPointer, false, false, true);
 
-    if (fDistanceSq <= fRelentDistance * fRelentDistance)
+    if (fdistSqFromTarget <= fRelentDistance * fRelentDistance)
     {
         float fTime = appTimer_fDelta + fTimeInCloseProximityToTarget;
         fTimeInCloseProximityToTarget = fCombatChargingRelentTime_uValue_str < fTime ? fCombatChargingRelentTime_uValue_str : fTime;
@@ -546,7 +546,7 @@ void CombatBehaviorContextChargingMovement::Update()
         fTimeInCloseProximityToTarget = fTime >= 0.0f ? fTime : 0.0f;
     }
 
-    if (fDistanceSq <= fGoCloseDistanceSq)
+    if (fdistSqFromTarget <= fGoCloseDistanceSq)
     {
         float fTime = appTimer_fDelta + fTimeNearTargetWithoutHitting;
         fTimeNearTargetWithoutHitting = fCombatChargingGoCloseIfNotHittingTime_uValue_str < fTime ? fCombatChargingGoCloseIfNotHittingTime_uValue_str : fTime;
@@ -1751,8 +1751,8 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         const NiPoint3& attackerLoc = spattacker.pPointer->GetLocationOnActor();
         const NiPoint3& targetLoc = sptarget.pPointer->GetLocationOnActor();
         NiPoint3 kDirection(targetLoc.x - attackerLoc.x, targetLoc.y - attackerLoc.y, 0.0f);
-        float fTargetWidth = Actor_GetWidth(sptarget.pPointer);
-        float fDistance = Actor_GetWidth(spattacker.pPointer) * 1.41421354f + fTargetWidth;
+        float ftargetWidth = Actor_GetWidth(sptarget.pPointer);
+        float fDistance = Actor_GetWidth(spattacker.pPointer) * 1.41421354f + ftargetWidth;
         kDirection.Unitize();
         kDirection *= fDistance;
         NiPoint3 kSide(kDirection.y, -kDirection.x, 0.0f);
@@ -1766,8 +1766,8 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         BSPathingLocation pathingPointB2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB2, sptarget.pPointer);
         BSPathingLocation endPathingLocation;
 
-        if (!BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB1, fTargetWidth, 0, 0, false)
-            && !BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB2, fTargetWidth, 0, 0, false))
+        if (!BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB1, ftargetWidth, 0, 0, false)
+            && !BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB2, ftargetWidth, 0, 0, false))
         {
             fChance = 1.0f;
         }
@@ -1996,9 +1996,9 @@ bool CombatBehaviorContextChargingMovement::CheckShouldFlipThrow(bool abVeryNear
     Actor *attacker = spattacker.actor;
     if (attacker && GetController()->pCombatState->bTargetKnown && !Actor_GetMobilityCrippled(attacker) &&
         CombatAnimation::CanExecute(attacker, CombatAnimation::FlipThrow)) {
-        CombatGroup *group = GetCombatGroup(attacker);
-        const unsigned count = group ? group->targetCount : 0;
-        if (!group || count <= CombatAIFormulas::CalcThrowMaxTargets(attacker)) {
+        CombatGroup *pgroup = GetCombatGroup(attacker);
+        const unsigned count = pgroup ? pgroup->targetCount : 0;
+        if (!pgroup || count <= CombatAIFormulas::CalcThrowMaxTargets(attacker)) {
             if (abVeryNear || HasEnoughHealth(attacker, fCombatChargingHealthLow_uValue_str)) {
                 bresult = bKeepTryingToFlipThrow && BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(hDynamicObjectThatTargetIsNear);
                 controller = GetController();
@@ -2954,15 +2954,15 @@ void CombatSharedPathT<CombatCoveredPath>::UpdatePartner() {
     BeginPath();
   } else if (spMovementRequest->Type() == 1 &&
              AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime) {
-    float follow = CombatPathUtilities::CalculateFollowDistance(*sppartner.pActor, *spactor.pActor, 0);
+    float ffollowDistanceOffset = CombatPathUtilities::CalculateFollowDistance(*sppartner.pActor, *spactor.pActor, 0);
     bool near = CheckDistance(sppartner.pActor, spactor.pActor,
-                              fCombatSharedPathStartPartnerDistance.Float()) < follow ||
+                              fCombatSharedPathStartPartnerDistance.Float()) < ffollowDistanceOffset ||
                 CheckDistance(sppartner.pActor, spPath.ptr->firstLocation(),
-                              fCombatSharedPathStartPartnerDistance.Float()) < follow;
+                              fCombatSharedPathStartPartnerDistance.Float()) < ffollowDistanceOffset;
     if (!near) {
       CombatPathingSolution path(spPath.ptr);
       near =
-          IsNearPath(path, sppartner.pActor, follow, fCombatSharedPathStartPartnerPathDistance.Float());
+          IsNearPath(path, sppartner.pActor, ffollowDistanceOffset, fCombatSharedPathStartPartnerPathDistance.Float());
     }
     if (near) {
       SolutionPtr sppartnerPath;
@@ -3238,20 +3238,20 @@ template <> void CombatSharedPathT<CombatPath>::UpdatePartner() {
   } else if (spMovementRequest->Type() == 1 &&
              AITimer_fTimer - UpdateTimer.fStartTime >=
                  UpdateTimer.fTargetTime) {
-    float follow = CombatPathUtilities::CalculateFollowDistance(
+    float ffollowDistanceOffset = CombatPathUtilities::CalculateFollowDistance(
         *sppartner.pActor, *spactor.pActor, 0);
     bool near = CombatUtilities::CheckDistance(sppartner.pActor, spactor.pActor,
-                                               PartnerOffset()) < follow ||
+                                               PartnerOffset()) < ffollowDistanceOffset ||
                 CombatUtilities::CheckDistance(
                     sppartner.pActor, spPath.ptr->first()->Location.Location,
-                    PartnerOffset()) < follow;
+                    PartnerOffset()) < ffollowDistanceOffset;
     if (!near) {
       CombatPathingSolution path(spPath.ptr);
       ScopedLocation partnerLocation;
       near = IsNearPath(
           path,
           *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &partnerLocation, sppartner.pActor),
-          follow, fCombatSharedPathStartPartnerPathDistance_uValue_str);
+          ffollowDistanceOffset, fCombatSharedPathStartPartnerPathDistance_uValue_str);
     }
     if (near) {
       SolutionPtr sppartnerPath;

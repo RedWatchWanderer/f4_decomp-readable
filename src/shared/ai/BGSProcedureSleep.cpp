@@ -460,14 +460,14 @@ void __fastcall BGSProcedureSitSleepExecState_ProcessLow(BGSProcedureSitSleepExe
 
 void BGSProcedureSit::Process(BGSProcessContext& arContext)
 {
-    BGSProcedureSitSleepExecState* rExecState = (BGSProcedureSitSleepExecState*)arContext.rExecState;
-    if (rExecState->pFurniture == nullptr)
+    BGSProcedureSitSleepExecState* rsitSleepExecState = (BGSProcedureSitSleepExecState*)arContext.rExecState;
+    if (rsitSleepExecState->pFurniture == nullptr)
     {
         BGSProcessParams* rParams = arContext.rParams;
         BGSPackageDataList* pPackageData = rParams->PackageData;
         IPackageData* pParam = BGSProcedureBase_ParameterArray_GetParam_2(&this->Parameters, 0, pPackageData);
-        rExecState->pFurniture = pParam != nullptr ? (IAITarget*)pParam : nullptr;
-        rExecState->bSleep = false;
+        rsitSleepExecState->pFurniture = pParam != nullptr ? (IAITarget*)pParam : nullptr;
+        rsitSleepExecState->bSleep = false;
     }
 
     Actor* rProcessingActor = arContext.rParams->rProcessingActor;
@@ -479,11 +479,11 @@ void BGSProcedureSit::Process(BGSProcessContext& arContext)
             if (eProcessLevel > PROCESS_TYPE_MIDDLE_HIGH)
             {
                 if (eProcessLevel <= PROCESS_TYPE_LOW)
-                    BGSProcedureSitSleepExecState_ProcessLow(rExecState, &arContext);
+                    BGSProcedureSitSleepExecState_ProcessLow(rsitSleepExecState, &arContext);
             }
             else
             {
-                BGSProcedureSitSleepExecState_ProcessHigh(rExecState, &arContext);
+                BGSProcedureSitSleepExecState_ProcessHigh(rsitSleepExecState, &arContext);
             }
         }
     }
@@ -804,11 +804,11 @@ public:
 // Makes sure the context's state has its procedure instance: creates it for the owner's target when it is missing.
 void BGSProcedureSleep::InitExecState(BGSProcessContext& arContext)
 {
-    ProcedureState* state = arContext.rExecState;
-    if (!state->instance) {
+    ProcedureState* rsitSleepExecState = arContext.rExecState;
+    if (!rsitSleepExecState->instance) {
         void* target = arContext.rParams->PackageData;
-        state->instance = static_cast<BGSProcedureSleep*>(BGSProcedureBase_ParameterArray_GetParam_2(0, target));
-        state->instanceCreated = true;
+        rsitSleepExecState->instance = static_cast<BGSProcedureSleep*>(BGSProcedureBase_ParameterArray_GetParam_2(0, target));
+        rsitSleepExecState->instanceCreated = true;
     }
 }
 }   // namespace ns_BGSProcedureSleep_InitExecState
@@ -1348,11 +1348,11 @@ extern "C" void BGSProcedureSitSleepExecState_ProcessHigh(void* self, void* arg)
 extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecState* self, void* arContext)
 {
     void* vtable = *reinterpret_cast<void**>(arContext);
-    void* obj = *reinterpret_cast<void**>(vtable);
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300) == nullptr) {
+    void* ractor = *reinterpret_cast<void**>(vtable);
+    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ractor) + 0x300) == nullptr) {
         return;
     }
-    int result = Actor_GetProcessLevel(obj);
+    int result = Actor_GetProcessLevel(ractor);
     if (result < 0) {
         return;
     }

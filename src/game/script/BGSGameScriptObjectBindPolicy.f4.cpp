@@ -1492,7 +1492,7 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 // src: PC_PDB_2019 0x14131e200
 void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
+    GameScript::FragmentSystem& rfragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     AutoMemContext kContext(0x16);
     unsigned short usCount = 0;
     {
@@ -1509,7 +1509,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
     {
         BSTSmartPointer<BSScript::BoundScript> pfragmentScript;
         ReadBoundInfo(akStorage, akHandleReaderWriter, ausHandleVersion, pfragmentScript);
-        rFragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
+        rfragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
     }
     unsigned int uiStage = 0;
     unsigned int uiLogEntry = 0;
@@ -1531,7 +1531,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetQuestFragment(auiFormID, uiStage, uiLogEntry, sobjectName, sfunctionName);
+        rfragmentSystem.SetQuestFragment(auiFormID, uiStage, uiLogEntry, sobjectName, sfunctionName);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadQuestFragmentExtraInfo
@@ -1804,7 +1804,7 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
     AutoMemContext kContext(0x16);
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
+    GameScript::FragmentSystem& rfragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     unsigned char ucFlags = 0;
     {
         unsigned char ucTmp;
@@ -1820,7 +1820,7 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
     {
         BSTSmartPointer<BSScript::BoundScript> pfragmentScript;
         ReadBoundInfo(akStorage, akHandleReaderWriter, ausHandleVersion, pfragmentScript);
-        rFragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
+        rfragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
     }
     BSFixedString sobjectName;
     BSFixedString sfunctionName;
@@ -1833,7 +1833,7 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetSceneBeginFragment(auiFormID, sobjectName, sfunctionName);
+        rfragmentSystem.SetSceneBeginFragment(auiFormID, sobjectName, sfunctionName);
     }
     if (ucFlags & 2)
     {
@@ -1844,7 +1844,7 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetSceneEndFragment(auiFormID, sobjectName, sfunctionName);
+        rfragmentSystem.SetSceneEndFragment(auiFormID, sobjectName, sfunctionName);
     }
     unsigned short usCount = 0;
     {
@@ -1874,13 +1874,13 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
         switch (ucType)
         {
         case 0:
-            rFragmentSystem.SetSceneActionFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
+            rfragmentSystem.SetSceneActionFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
             break;
         case 1:
-            rFragmentSystem.SetScenePhaseBeginFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
+            rfragmentSystem.SetScenePhaseBeginFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
             break;
         case 2:
-            rFragmentSystem.SetScenePhaseEndFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
+            rfragmentSystem.SetScenePhaseEndFragment(auiFormID, uiIndex, sobjectName, sfunctionName);
             break;
         }
     }
@@ -1979,7 +1979,7 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 // src: PC_PDB_2019 0x14131ea90
 void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
+    GameScript::FragmentSystem& rfragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     AutoMemContext kContext(0x16);
     unsigned char ucFlags = 0;
     {
@@ -1996,7 +1996,7 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
     {
         BSTSmartPointer<BSScript::BoundScript> pfragmentScript;
         ReadBoundInfo(akStorage, akHandleReaderWriter, ausHandleVersion, pfragmentScript);
-        rFragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
+        rfragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
     }
     BSFixedString sobjectName;
     BSFixedString sfunctionName;
@@ -2009,7 +2009,7 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetPackageBeginFragment(auiFormID, sobjectName, sfunctionName);
+        rfragmentSystem.SetPackageBeginFragment(auiFormID, sobjectName, sfunctionName);
     }
     if (ucFlags & 2)
     {
@@ -2020,7 +2020,7 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetPackageEndFragment(auiFormID, sobjectName, sfunctionName);
+        rfragmentSystem.SetPackageEndFragment(auiFormID, sobjectName, sfunctionName);
     }
     if (ucFlags & 4)
     {
@@ -2032,7 +2032,7 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rFragmentSystem.SetPackageChangeFragment(auiFormID, sobjectName, sfunctionName);
+        rfragmentSystem.SetPackageChangeFragment(auiFormID, sobjectName, sfunctionName);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo
@@ -3603,9 +3603,9 @@ template<>
 // src: PC_PDB_2019 0x141325100
 void BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    BoundScriptPtr* first = static_cast<BoundScriptPtr*>(pBuffer) + aiStartIndex;
+    BoundScriptPtr* ploc = static_cast<BoundScriptPtr*>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~BoundScriptPtr();
+        ploc[i].~BoundScriptPtr();
 }
 }   // namespace ns_BSTArray_DestructItems_BSScript_BoundScript
 

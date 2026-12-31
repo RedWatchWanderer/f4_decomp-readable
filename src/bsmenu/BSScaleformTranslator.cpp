@@ -202,51 +202,51 @@ template <class T>
 bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& arToken, const T* apDelimiters)
 {
     bool bFound = false;
-    T cChar;
+    T c;
 
     if (pReadPosition)
     {
         // mark the delimiters in the thread's table
-        const T* pMark = apDelimiters;
+        const T* pdelim = apDelimiters;
         if (apDelimiters)
         {
-            while ((cChar = *pMark) != NullValueC)
+            while ((c = *pdelim) != NullValueC)
             {
-                SetDelimiterBit(cChar);
-                ++pMark;
+                SetDelimiterBit(c);
+                ++pdelim;
             }
         }
 
         while (*pReadPosition != NullValueC || BufferStream())
         {
             // skip the delimiters before a token (not inside a token carried over from the last buffer)
-            while ((cChar = *pReadPosition) != NullValueC && !bFound && GetDelimiterBit(cChar))
+            while ((c = *pReadPosition) != NullValueC && !bFound && GetDelimiterBit(c))
                 ++pReadPosition;
 
-            if (cChar != NullValueC)
+            if (c != NullValueC)
             {
-                T* pStart = pReadPosition;
-                while ((cChar = *pReadPosition) != NullValueC && !GetDelimiterBit(cChar))
+                T* pstart = pReadPosition;
+                while ((c = *pReadPosition) != NullValueC && !GetDelimiterBit(c))
                     ++pReadPosition;
 
-                if (cChar != NullValueC)
+                if (c != NullValueC)
                 {
                     // the token ends at a delimiter in this buffer
                     *pReadPosition = NullValueC;
                     ++pReadPosition;
                     if (!bFound)
-                        arToken.Set(pStart, 0);
+                        arToken.Set(pstart, 0);
                     else
-                        arToken += pStart;
+                        arToken += pstart;
                     bFound = true;
                     break;
                 }
 
                 // the buffer ends inside the token: keep what was read and buffer the rest
                 if (!bFound)
-                    arToken.Set(pStart, 0);
+                    arToken.Set(pstart, 0);
                 else
-                    arToken += pStart;
+                    arToken += pstart;
                 bFound = arToken.QLength() != 0;
             }
         }
@@ -254,11 +254,11 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
         // clear the marks again
         if (apDelimiters)
         {
-            pMark = apDelimiters;
-            while ((cChar = *pMark) != NullValueC)
+            pdelim = apDelimiters;
+            while ((c = *pdelim) != NullValueC)
             {
-                ClearDelimiterBit(cChar);
-                ++pMark;
+                ClearDelimiterBit(c);
+                ++pdelim;
             }
         }
     }

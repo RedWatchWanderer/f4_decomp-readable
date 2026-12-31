@@ -217,9 +217,9 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* apActor, float afRadius)
     if (afRadius < 0.0f) {
         int iRadius = GetSecondLocationRadius();
         if (!iRadius && pSecondLoc) {
-            TESObjectREFR* pLocRef = GetSecondLocationReference(apActor);
-            if (pLocRef)
-                iRadius = (int)pLocRef->GetModelBoundSize();
+            TESObjectREFR* pRef = GetSecondLocationReference(apActor);
+            if (pRef)
+                iRadius = (int)pRef->GetModelBoundSize();
         }
         afRadius = iRadius > 0 ? (float)iRadius : 100.0f;
     }
@@ -545,7 +545,7 @@ public:
 // src: PC_PDB_2019 0x14071dca0
 bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
 {
-    bool bQualify = false;
+    bool retVal = false;
 
     // A travel or patrol package whose location is near the linked reference is tied to the actor's linked
     // reference, and so is a sandbox package that has bit 6 of its package specific flags set or such a location.
@@ -584,7 +584,7 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
         // flags are cleared in another order.
         bool bDayYesterday = false;
         bool bMonthYesterday = false;
-        bool bDateYesterday = false;
+        bool overlapDay = false;
 
         // When the start time plus the duration (minutes, turned into hours) lies beyond 24, the package runs
         // past midnight. Then note whether the day of the week fitted yesterday, whether the scheduled month is
@@ -602,14 +602,14 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
             if (iDate < 1)
                 iDate = Date_GetDaysInMonth(iMonth);
             if (packSched.GetDate() == iDate)
-                bDateYesterday = true;
+                overlapDay = true;
         }
 
         // The schedule fits when its month, its date and its day of the week each are unset (0 for the month and
         // the date, -1 for the day of the week), fit the calendar now or were noted above, and its hour is unset
         // (-1) or TestHour accepts the start time, the duration and the calendar's hour.
         if ((!packSched.GetMonth() || packSched.GetMonth() == BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth() || bMonthYesterday) &&
-            (!packSched.GetDate() || packSched.GetDate() == BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() || bDateYesterday) &&
+            (!packSched.GetDate() || packSched.GetDate() == BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() || overlapDay) &&
             (packSched.GetDayOfWeek() == -1 || IsitDayofTheWeek(false) || bDayYesterday) &&
             (packSched.GetHour() == -1 ||
              TestHour(packSched.GetPackageStartTime(), packSched.GetDuration(), BSTSingletonSDMBase_pinstanceS_Calendar->GetHour()))) {
@@ -623,7 +623,7 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
                 paramdata.pTargetRef = sptempref;
             }
             if (packConditions.IsTrue(paramdata)) {
-                bQualify = true;
+                retVal = true;
                 // A package of the package or package template type whose data names a template package must
                 // pass the conditions of that package as well.
                 if (PackData.cPackType == PACKAGE_TYPE_PACKAGE ||
@@ -631,12 +631,12 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
                     TESCustomPackageData* pCustomData = static_cast<TESCustomPackageData*>(pPackData);
                     if (pCustomData && pCustomData->pTemplateParent) {
                         if (!pCustomData->pTemplateParent->packConditions.IsTrue(paramdata))
-                            bQualify = false;
+                            retVal = false;
                     }
                 }
             }
         }
     }
-    return bQualify;
+    return retVal;
 }
 }   // namespace ns_TESPackage_QualifyAsCurrentPackage

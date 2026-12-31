@@ -2023,18 +2023,18 @@ void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
     info.m_data = (info.m_data & 0xffff) | ifilter;
     SetCollisionFilterInfo(info);
 
-    hknpShape* shape = GetShape();
-    hknpBSMaterialProperties* materials = shape && shape->m_properties ?
-        static_cast<hknpBSMaterialProperties*>(shape->m_properties->accessProperty(0xf601)) : 0;
+    hknpShape* phknpShape = GetShape();
+    hknpBSMaterialProperties* pmatProp = phknpShape && phknpShape->m_properties ?
+        static_cast<hknpBSMaterialProperties*>(phknpShape->m_properties->accessProperty(0xf601)) : 0;
     int i = 0;
-    if (materials)
+    if (pmatProp)
     {
-        for (; i < materials->m_materials.getSize(); ++i)
+        for (; i < pmatProp->m_materials.getSize(); ++i)
         {
             // Q14: the material is addressed through its words (the reference-count word of material i, the filter info
             // 8 bytes behind it), which keeps the data pointer as the base and the byte offset as the index of the store.
             hknpBSMaterialBody& body = *reinterpret_cast<hknpBSMaterialBody*>(
-                &reinterpret_cast<hkUint64*>(materials->m_materials.begin())[i * 3 + 1]);
+                &reinterpret_cast<hkUint64*>(pmatProp->m_materials.begin())[i * 3 + 1]);
             body.uiFilterInfo = (body.uiFilterInfo & 0xffff) | ifilter;
         }
     }
@@ -2583,11 +2583,11 @@ public:
 
 void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiKey)
 {
-	void* handle = GetInfo() ? GetInfo()->handle : 0;
+	void* pworld = GetInfo() ? GetInfo()->handle : 0;
 	Result body;
 	GetResult(&body);
-	if (handle)
-		return bhkCharacterController_FindBSReference(aiKey, handle, &body);
+	if (pworld)
+		return bhkCharacterController_FindBSReference(aiKey, pworld, &body);
 	return 0;
 }
 }   // namespace ns_bhkCharacterController_GetBSReference
@@ -3665,13 +3665,13 @@ void bhkCharacterController::SetSupportMaterial(const hknpCharacterProxy::Contac
 {
     if (material == 0 && arResultC.bodyIndex != 0x7fffffff)
     {
-        PhysicsWorld* world = (*GetWorldHolder()).world;
+        PhysicsWorld* pworld = (*GetWorldHolder()).world;
         int32_t index = arResultC.bodyIndex;
         std::atomic_signal_fence(std::memory_order_seq_cst);
 
-        world->lock.hknpThreadSafetyCheck_acquireReadAccess();
-        BodyEntry* body = &world->bodies[index];
-        world->lock.hknpThreadSafetyCheck_releaseReadAccess();
+        pworld->lock.hknpThreadSafetyCheck_acquireReadAccess();
+        BodyEntry* body = &pworld->bodies[index];
+        pworld->lock.hknpThreadSafetyCheck_releaseReadAccess();
         layer = body->filterInfo & 0x7f;
         material = bhkUtilFunctions_GetMaterialForShape(body->shape, arResultC.shapeKey);
         if (bhkUtilFunctions_GetMaterialIsStairs(material))
@@ -5266,9 +5266,9 @@ void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFu
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -5340,13 +5340,13 @@ struct ScatterTableBase {
 
 // src: PC_PDB_2019 0x141da0930
 void ScatterTableBase::KillTable(Deleter& aFunctor, bool abFreeMemory) {
-    ScatterEntry* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                DamageImpactData* d = cur->value;
+    ScatterEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                DamageImpactData* d = pentry->value;
                 if (d) {
                     bhkNPCollisionObject* o = d->spColObj;
                     if (o) {
@@ -5357,9 +5357,9 @@ void ScatterTableBase::KillTable(Deleter& aFunctor, bool abFreeMemory) {
                     }
                     BSFree(d, true);
                 }
-                cur->next = 0;
+                pentry->next = 0;
             }
-            ++cur;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSFree(entries, false);
@@ -8413,13 +8413,13 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
     // Q14: Construct each point from its components and retain the unshrunk radius for the tip.
     const float fFullRadius = fBS2HkScaleSC_bhkCharacterController * afRadius;
     float fRadius = fFullRadius;
-    NiPoint3 kTop(arTop.x, arTop.y, arTop.z);
-    NiPoint3 kBottom(arBottom.x, arBottom.y, arBottom.z);
+    NiPoint3 top(arTop.x, arTop.y, arTop.z);
+    NiPoint3 bottom(arBottom.x, arBottom.y, arBottom.z);
     if (abShrinkConvex)
     {
         fRadius -= fDefaultHeightOffsetSC;
-        kBottom.z += fDefaultHeightOffsetBS;
-        kTop.z -= fDefaultHeightOffsetBS;
+        bottom.z += fDefaultHeightOffsetBS;
+        top.z -= fDefaultHeightOffsetBS;
     }
 
     // Two rings of eight vertices, two tips and two duplicate vertices for SIMD alignment.
@@ -8440,9 +8440,9 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
 
     // Bottom tip and lower ring.
     hkVector4f temp;
-    temp(0) = kBottom.x * fScale;
-    temp(1) = kBottom.y * fScale;
-    temp(2) = fScale * kBottom.z - fRadius;
+    temp(0) = bottom.x * fScale;
+    temp(1) = bottom.y * fScale;
+    temp(2) = fScale * bottom.z - fRadius;
     temp(3) = 0.0f;
     v[0] = temp;
 
@@ -8470,9 +8470,9 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
     }
 
     // Q14: Scalar XYZ conversion order and the two half-radius steps match the upper ring and cap.
-    temp(0) = kTop.x * fScale;
-    temp(1) = kTop.y * fScale;
-    temp(2) = kTop.z * fScale;
+    temp(0) = top.x * fScale;
+    temp(1) = top.y * fScale;
+    temp(2) = top.z * fScale;
     temp(3) = 0.0f;
     temp(2) += fFullRadius * 0.5f;
     for (int i = 0; i < 8; ++i)
@@ -9333,7 +9333,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -9346,17 +9346,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -9444,29 +9444,29 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            entry->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DamageImpactData(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_DamageImpactData(this, entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (entry == home) {
-                memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = entry->next;
-                entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != entry) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                entry->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             result = true;
         }

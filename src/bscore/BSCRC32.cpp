@@ -99,7 +99,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
                          ForceCaseMode eForceCase, unsigned int aInitialValue)
 {
     unsigned int uiCRC = aInitialValue;
-    unsigned int uiCount = 0;
+    unsigned int uilen = 0;
     switch (eForceCase) {
     case kForceCaseLower:
         while (auiNBytes) {
@@ -108,7 +108,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
             if (!c)
                 break;
             c = tolower(c);
-            ++uiCount;
+            ++uilen;
             uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
@@ -119,7 +119,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
             if (!c)
                 break;
             c = toupper(c);
-            ++uiCount;
+            ++uilen;
             uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
@@ -129,13 +129,13 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
             int c = *apString++;
             if (!c)
                 break;
-            ++uiCount;
+            ++uilen;
             uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
     }
     aiCRC = uiCRC;
-    return uiCount;
+    return uilen;
 }
 }  // namespace BSCRC32
 }   // namespace ns_BSCRC32_GenerateCRC_char_uint64_ForceCaseMode

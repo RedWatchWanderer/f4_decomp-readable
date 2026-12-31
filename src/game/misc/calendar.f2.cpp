@@ -24,42 +24,42 @@ void Calendar::Update(float afSeconds)
 {
     uint8_t *self = (uint8_t *)this;
     float v1;
-    uint16_t daysInMonth;
+    uint16_t sDaysInMonth;
     uint8_t *this_00;
     uint8_t *this_01;
-    float v3;
-    float v4;
-    float v5;
+    float fHour;
+    float fDay;
+    float fMonth;
     uint32_t home_10;
 
-    v3 = afSeconds * *(float *)(*(int64_t *)(self + 0x30) + 0x30) * 0.00027777778f + *(float *)(*(int64_t *)(self + 0x20) + 0x30);
-    if (v3 > 24.0f) {
-        v4 = *(float *)(*(int64_t *)(self + 0x18) + 0x30);
-        v5 = *(float *)(*(int64_t *)(self + 0x10) + 0x30);
+    fHour = afSeconds * *(float *)(*(int64_t *)(self + 0x30) + 0x30) * 0.00027777778f + *(float *)(*(int64_t *)(self + 0x20) + 0x30);
+    if (fHour > 24.0f) {
+        fDay = *(float *)(*(int64_t *)(self + 0x18) + 0x30);
+        fMonth = *(float *)(*(int64_t *)(self + 0x10) + 0x30);
         v1 = *(float *)(*(int64_t *)(self + 8) + 0x30);
-        daysInMonth = Date_GetDaysInMonth((int)(char)(int)v5);
+        sDaysInMonth = Date_GetDaysInMonth((int)(char)(int)fMonth);
         do {
-            v3 = v3 + -24.0f;
-            v4 = v4 + 1.0f;
-        } while (24.0f < v3);
-        if (v4 > (float)daysInMonth) {
-            v5 = v5 + 1.0f;
-            v4 = v4 - (float)daysInMonth;
-            if (v5 >= 13.0f) {
-                v5 = v5 + -12.0f;
+            fHour = fHour + -24.0f;
+            fDay = fDay + 1.0f;
+        } while (24.0f < fHour);
+        if (fDay > (float)sDaysInMonth) {
+            fMonth = fMonth + 1.0f;
+            fDay = fDay - (float)sDaysInMonth;
+            if (fMonth >= 13.0f) {
+                fMonth = fMonth + -12.0f;
                 *(float *)(*(int64_t *)(self + 8) + 0x30) = v1 + 1.0f;
             }
-            *(float *)(*(int64_t *)(self + 0x10) + 0x30) = v5;
+            *(float *)(*(int64_t *)(self + 0x10) + 0x30) = fMonth;
         }
         home_10 = 1;
-        *(float *)(*(int64_t *)(self + 0x18) + 0x30) = v4;
+        *(float *)(*(int64_t *)(self + 0x18) + 0x30) = fDay;
         *(int *)(self + 0x38) = *(int *)(self + 0x38) + 1;
         this_00 = ((uint8_t *)(GetEventSource()));
         BSTEventSource_DaysPassed_Event_Notify(this_00,(uint8_t *)&home_10);
         *(float *)(self + 0x3c) = *(float *)(self + 0x3c) + 1.0f;
     }
-    *(float *)(*(int64_t *)(self + 0x28) + 0x30) = v3 * 0.041666668f + *(float *)(self + 0x3c);
-    *(float *)(*(int64_t *)(self + 0x20) + 0x30) = v3;
+    *(float *)(*(int64_t *)(self + 0x28) + 0x30) = fHour * 0.041666668f + *(float *)(self + 0x3c);
+    *(float *)(*(int64_t *)(self + 0x20) + 0x30) = fHour;
     this_01 = ((uint8_t *)(LocalGetEventSource()));
     BSTEventSource_HourPassed_Event_Notify(this_01,(uint8_t *)&home_10);
     return;
@@ -77,8 +77,8 @@ public:
 };
 unsigned int Calendar::GetHoursPassed() const
 {
-    float days = pDaysPassed ? pDaysPassed->value : 1.0f;
-    return (unsigned int)floorf(days * 24.0f);
+    float fdays = pDaysPassed ? pDaysPassed->value : 1.0f;
+    return (unsigned int)floorf(fdays * 24.0f);
 }
 }   // namespace ns_Calendar_GetHoursPassed
 
@@ -122,14 +122,14 @@ extern SettingT<GameSettingCollection> sTimePM;
 // src: PC_PDB_2019 0x140d1dca0
 void Calendar::GetTimeDateString(char* apDest, unsigned int auiMax, bool) const
 {
-    float fHour = GetHour();
-    unsigned char ucHour = (unsigned char)floorf(fHour);
-    unsigned char ucMinutes = (unsigned char)floorf((fHour - ucHour) * 60.0f);
+    float fhour = GetHour();
+    unsigned char ucHour = (unsigned char)floorf(fhour);
+    unsigned char ucMinutes = (unsigned char)floorf((fhour - ucHour) * 60.0f);
     char cDay = (char)GetDay();
     unsigned char ucHour12 = ucHour % 12;
     if (!ucHour12)
         ucHour12 = 12;
-    const char* pSuffix = fHour < 12.0f ? sTimeAM.uValue.str : sTimePM.uValue.str;
+    const char* pSuffix = fhour < 12.0f ? sTimeAM.uValue.str : sTimePM.uValue.str;
     FormatTextBuffer(apDest, auiMax, "%d.%02d.2%u    %u:%02u%s", (char)pGameMonth->value, cDay, GetYear(),
         ucHour12, ucMinutes, pSuffix);
 }

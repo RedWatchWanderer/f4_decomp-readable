@@ -169,9 +169,9 @@ void TESObjectREFR::UpdateDynamicNavmesh(bool aIsActive)
         if (aIsActive)
         {
             BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spnewNavmesh;
-            BGSNavmeshableObject* pNavmeshable = BGSNavmeshableObject::GetAsNavmeshableObject(data.pObjectReference);
-            if (pNavmeshable)
-                pNavmeshable->GetEmbeddedNavmesh(spnewNavmesh);
+            BGSNavmeshableObject* pnavmeshable = BGSNavmeshableObject::GetAsNavmeshableObject(data.pObjectReference);
+            if (pnavmeshable)
+                pnavmeshable->GetEmbeddedNavmesh(spnewNavmesh);
 
             NiTransform parentXF;
             GetOrientation(parentXF.m_Rotate);

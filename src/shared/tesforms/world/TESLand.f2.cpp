@@ -96,67 +96,67 @@ void TESObjectLAND::AdjustTextureArrays() {
     const float grassPenalty = 1000.0f;
     const float unusedDefault = -2000.0f;
     if (!pLoadedData) return;
-    for (unsigned char block = 0; block < numBlocks; ++block) {
-        for (unsigned short tex = 0; tex < layersPerBlock; ++tex) {
-            if (pLoadedData->pQuadTextureArray[block][tex]) {
+    for (unsigned char iblock = 0; iblock < numBlocks; ++iblock) {
+        for (unsigned short itex = 0; itex < layersPerBlock; ++itex) {
+            if (pLoadedData->pQuadTextureArray[iblock][itex]) {
                 float total = 0.0f;
-                if (block < numBlocks && tex < layersPerBlock && pLoadedData) {
+                if (iblock < numBlocks && itex < layersPerBlock && pLoadedData) {
                     for (unsigned short vertex = 0; vertex < verticesPerBlock; ++vertex)
-                        total += GetTexturePercent(block, vertex, tex);
+                        total += GetTexturePercent(iblock, vertex, itex);
                 }
-                const float meanCoverage = total * inverseVertexCount;
-                if (meanCoverage < minimumCoverage)
-                    pLoadedData->pQuadTextureArray[block][tex] = 0;
+                const float fblockuse = total * inverseVertexCount;
+                if (fblockuse < minimumCoverage)
+                    pLoadedData->pQuadTextureArray[iblock][itex] = 0;
             }
         }
-        unsigned short count = layersPerBlock;
-        for (unsigned short tex = 0; tex < count; ++tex) {
-            while (!pLoadedData->pQuadTextureArray[block][tex] && tex < count) {
-                RemoveTextureFromArrays(block, tex, pLoadedData, true);
-                --count;
+        unsigned short itexcount = layersPerBlock;
+        for (unsigned short itex = 0; itex < itexcount; ++itex) {
+            while (!pLoadedData->pQuadTextureArray[iblock][itex] && itex < itexcount) {
+                RemoveTextureFromArrays(iblock, itex, pLoadedData, true);
+                --itexcount;
             }
         }
         MemoryManager* memory = MemoryManager::GetSingleton();
-        const size_t textureSlots = count + 1;
+        const size_t textureSlots = itexcount + 1;
         const size_t bytes = textureSlots * sizeof(float);
-        float* usage = static_cast<float*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
-        memset(usage, 0, bytes);
+        float* ptotaluse = static_cast<float*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
+        memset(ptotaluse, 0, bytes);
         for (unsigned short vertex = 0; vertex < verticesPerBlock; ++vertex) {
-            float sum = 0.0f;
-            for (unsigned short tex = 0; tex < count; ++tex) {
-                float percent = GetTexturePercent(block, vertex, tex);
-                usage[tex] += percent;
-                sum += percent;
+            float fnondefault = 0.0f;
+            for (unsigned short itex = 0; itex < itexcount; ++itex) {
+                float percent = GetTexturePercent(iblock, vertex, itex);
+                ptotaluse[itex] += percent;
+                fnondefault += percent;
             }
-            if (sum < 1.0f) {
-                const float defaultPercent = 1.0f - sum;
-                usage[count] += defaultPercent;
+            if (fnondefault < 1.0f) {
+                const float defaultPercent = 1.0f - fnondefault;
+                ptotaluse[itexcount] += defaultPercent;
             }
         }
         const unsigned short noTexture = 0xffff;
-        unsigned short best = noTexture;
-        TESLandTexture* texture = block < numBlocks && pLoadedData ? pLoadedData->pDefQuadTexture[block] : 0;
+        unsigned short inewdefault = noTexture;
+        TESLandTexture* texture = iblock < numBlocks && pLoadedData ? pLoadedData->pDefQuadTexture[iblock] : 0;
         BSSimpleList<TESGrass*>* grass = texture ? texture->GetGrassList() : 0;
-        float bestScore = usage[count];
+        float bestScore = ptotaluse[itexcount];
         const float defaultMean = bestScore * inverseVertexCount;
         if (defaultMean < minimumCoverage) bestScore = unusedDefault;
         else {
             bool defaultHasGrass = grass && grass->m_item;
             bestScore -= defaultHasGrass ? grassPenalty : 0.0f;
         }
-        for (unsigned short tex = 0; tex < count; ++tex) {
-            TESLandTexture* layer = block < numBlocks && tex < layersPerBlock && pLoadedData ? pLoadedData->pQuadTextureArray[block][tex] : 0;
+        for (unsigned short itex = 0; itex < itexcount; ++itex) {
+            TESLandTexture* layer = iblock < numBlocks && itex < layersPerBlock && pLoadedData ? pLoadedData->pQuadTextureArray[iblock][itex] : 0;
             BSSimpleList<TESGrass*>* layerGrass = layer ? layer->GetGrassList() : 0;
             const bool layerHasGrass = layerGrass && layerGrass->m_item;
-            const float penalty = layerHasGrass ? grassPenalty : 0.0f;
-            float score = usage[tex] - penalty;
+            const float fgrasstexoffset = layerHasGrass ? grassPenalty : 0.0f;
+            float score = ptotaluse[itex] - fgrasstexoffset;
             if (score > bestScore) {
                 bestScore = score;
-                best = tex;
+                inewdefault = itex;
             }
         }
-        if (best != noTexture) SetNewDefaultTexture(block, best);
-        MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(usage);
+        if (inewdefault != noTexture) SetNewDefaultTexture(iblock, inewdefault);
+        MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(ptotaluse);
     }
 }
 }   // namespace ns_TESObjectLAND_AdjustTextureArrays
@@ -203,18 +203,18 @@ void TESObjectLAND::SetNewDefaultTexture(unsigned char acBlock, unsigned short a
 {
     if (acBlock < 4 && asNewDefaultIndex < 12 && pLoadedData)
     {
-        TESLandTexture* pOldDefault = pLoadedData->pDefQuadTexture[acBlock];
+        TESLandTexture* polddefault = pLoadedData->pDefQuadTexture[acBlock];
         pLoadedData->pDefQuadTexture[acBlock] = pLoadedData->pQuadTextureArray[acBlock][asNewDefaultIndex];
-        pLoadedData->pQuadTextureArray[acBlock][asNewDefaultIndex] = pOldDefault;
-        for (unsigned short i = 0; i < 289; ++i)
+        pLoadedData->pQuadTextureArray[acBlock][asNewDefaultIndex] = polddefault;
+        for (unsigned short ivert = 0; ivert < 289; ++ivert)
         {
-            float fTotal = 0.0f;
-            for (unsigned short j = 0; j < 12; ++j)
-                fTotal += GetQuadTextureAlpha(acBlock, i, j);
-            float fNewAlpha = 1.0f - fTotal;
-            if (fNewAlpha < 0.0f)
-                fNewAlpha = 0.0f;
-            pLoadedData->ucQuadTextureAlpha[acBlock][i][asNewDefaultIndex] = (unsigned char)(fNewAlpha * 255.0f);
+            float foldtotal = 0.0f;
+            for (unsigned short itex = 0; itex < 12; ++itex)
+                foldtotal += GetQuadTextureAlpha(acBlock, ivert, itex);
+            float folddefpercent = 1.0f - foldtotal;
+            if (folddefpercent < 0.0f)
+                folddefpercent = 0.0f;
+            pLoadedData->ucQuadTextureAlpha[acBlock][ivert][asNewDefaultIndex] = (unsigned char)(folddefpercent * 255.0f);
         }
     }
 }
@@ -663,13 +663,13 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
             BSPreCulledObjects_AddVisibilityCallBackForObj(obj, &cb);
         }
     } else {
-        uint32_t targetId = IsFlag10() ? parentCell->formId : formId;
+        uint32_t cullingID = IsFlag10() ? parentCell->formId : formId;
         NiAVObject* landNode = parentCell->GetLandNode();
-        BSPreCulledObjects_UpdateIDto3DMap(targetId, landNode);
+        BSPreCulledObjects_UpdateIDto3DMap(cullingID, landNode);
         LandCallback cb;
         cb.callback = &UpdateGrassVisibility;
         cb.cell = parentCell;
-        BSPreCulledObjects_AddVisibilityCallBackForID(targetId, &cb);
+        BSPreCulledObjects_AddVisibilityCallBackForID(cullingID, &cb);
     }
 
     hknpBSMaterialProperties* materialProperties = 0;
@@ -698,10 +698,10 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
 
                 if (abCreateHavokData) {
                     for (uint16_t vert = 0; vert < 289; ++vert) {
-                        void* texSet = TESObjectLAND_GetMainTexture_uchar(this, quad, vert);
+                        void* ptex = TESObjectLAND_GetMainTexture_uchar(this, quad, vert);
                         uint32_t matId = 0;
-                        if (texSet) {
-                            matId = TESLandTexture_GetHavokMaterialType(texSet);
+                        if (ptex) {
+                            matId = TESLandTexture_GetHavokMaterialType(ptex);
                         }
                         tagA[quad][vert] = bhkUtilFunctions_AddTagForMaterial(materialProperties, matId);
                     }
@@ -854,16 +854,16 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
 
     GetCellXY(ix, iy);
 
-    float fCellX = (float)ix * 4096.0f;
-    float fCellY = (float)iy * 4096.0f;
+    float xorig = (float)ix * 4096.0f;
+    float yorig = (float)iy * 4096.0f;
 
     if (!pLoadedData)
         return false;
-    if (coord.x < fCellX || coord.x > fCellX + 4096.0f || coord.y < fCellY || coord.y > fCellY + 4096.0f)
+    if (coord.x < xorig || coord.x > xorig + 4096.0f || coord.y < yorig || coord.y > yorig + 4096.0f)
         return false;
 
-    cdata->Cellpoint.x = coord.x - fCellX;
-    cdata->Cellpoint.y = coord.y - fCellY;
+    cdata->Cellpoint.x = coord.x - xorig;
+    cdata->Cellpoint.y = coord.y - yorig;
     cdata->Block.x = (int)(cdata->Cellpoint.x / 2048.0f);
     if (!((int)cdata->Cellpoint.x % 2048) && (int)cdata->Cellpoint.x)
         cdata->Block.x--;
@@ -875,8 +875,8 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
     if (auiFlags & 8)
         return true;
 
-    float fBlockX = (float)(cdata->Block.x * 2048) + fCellX;
-    float fBlockY = (float)(cdata->Block.y * 2048) + fCellY;
+    float fBlockX = (float)(cdata->Block.x * 2048) + xorig;
+    float fBlockY = (float)(cdata->Block.y * 2048) + yorig;
     cdata->Blockpoint.x = coord.x - fBlockX;
     cdata->Blockpoint.y = coord.y - fBlockY;
 
@@ -940,10 +940,10 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
             for (int i = 0; i < 3; ++i)
             {
                 GetVertex(cdata->iBlock, cdata->iTrivertidx[i], point);
-                float fDist = (point.x - fX) * (point.x - fX) + (point.y - fY) * (point.y - fY);
-                if (fDist < fBest)
+                float distance = (point.x - fX) * (point.x - fX) + (point.y - fY) * (point.y - fY);
+                if (distance < fBest)
                 {
-                    fBest = fDist;
+                    fBest = distance;
                     iBest = i;
                 }
             }
@@ -1350,26 +1350,26 @@ void TESObjectLAND::GetLandData(const COORD_DATA& arData, float& arHeight, NiPoi
     }
     else
     {
-        float fWeightX = fmodf(kWorld.x, 128.0f) / 128.0f;
+        float fpx = fmodf(kWorld.x, 128.0f) / 128.0f;
         float fWeightY = fmodf(kWorld.y, 128.0f) / 128.0f;
-        NiPoint3 kNormal = NiPoint3::UNIT_Z;
+        NiPoint3 n = NiPoint3::UNIT_Z;
 
-        NiPoint3 normal0;
+        NiPoint3 n0;
         NiPoint3 normal1;
-        NiPoint3 normal2;
-        GetNormal(arData.iBlock, arData.iTrivertidx[0], normal0);
+        NiPoint3 n2;
+        GetNormal(arData.iBlock, arData.iTrivertidx[0], n0);
         GetNormal(arData.iBlock, arData.iTrivertidx[1], normal1);
-        GetNormal(arData.iBlock, arData.iTrivertidx[2], normal2);
+        GetNormal(arData.iBlock, arData.iTrivertidx[2], n2);
 
         if (!arData.bTriright && !arData.bTriupper)
-            kNormal = ((1.0f - fWeightX) * normal1 + normal0 * fWeightX) * (1.0f - fWeightY) + normal2 * fWeightY;
+            n = ((1.0f - fpx) * normal1 + n0 * fpx) * (1.0f - fWeightY) + n2 * fWeightY;
         if (!arData.bTriright && arData.bTriupper)
-            kNormal = ((1.0f - fWeightX) * normal0 + normal2 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+            n = ((1.0f - fpx) * n0 + n2 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
         if (arData.bTriright && !arData.bTriupper)
-            kNormal = (1.0f - fWeightY) * ((1.0f - fWeightX) * normal0 + normal1 * fWeightX) + normal2 * fWeightY;
+            n = (1.0f - fWeightY) * ((1.0f - fpx) * n0 + normal1 * fpx) + n2 * fWeightY;
         if (arData.bTriright && arData.bTriupper)
-            kNormal = (normal2 * (1.0f - fWeightX) + normal0 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
-        arLandNormal = kNormal;
+            n = (n2 * (1.0f - fpx) + n0 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
+        arLandNormal = n;
         arLandNormal.Unitize();
 
         NiPoint3 kEdge1 = vert0 - vert1;
@@ -1505,35 +1505,35 @@ bool TESObjectLAND::GetLandNormal(const COORD_DATA& cdata, NiPoint3& aNormal, Ni
         }
     }
 
-    float fWeightX = fmodf(kPos.x, 128.0f) / 128.0f;
+    float fpx = fmodf(kPos.x, 128.0f) / 128.0f;
     float fWeightY = fmodf(kPos.y, 128.0f) / 128.0f;
-    NiPoint3 kNormal = NiPoint3::UNIT_Z;
+    NiPoint3 n = NiPoint3::UNIT_Z;
 
-    NiPoint3 normal0;
+    NiPoint3 n0;
     NiPoint3 normal1;
     NiPoint3 normal2;
-    GetNormal(cdata.iBlock, cdata.iTrivertidx[0], normal0);
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[0], n0);
     GetNormal(cdata.iBlock, cdata.iTrivertidx[1], normal1);
     GetNormal(cdata.iBlock, cdata.iTrivertidx[2], normal2);
 
     if (!cdata.bTriright && !cdata.bTriupper)
     {
-        kNormal = normal2 * fWeightY;
-        kNormal = kNormal + (normal1 * (1.0f - fWeightX) + normal0 * fWeightX) * (1.0f - fWeightY);
+        n = normal2 * fWeightY;
+        n = n + (normal1 * (1.0f - fpx) + n0 * fpx) * (1.0f - fWeightY);
     }
     if (!cdata.bTriright && cdata.bTriupper)
     {
-        kNormal = (normal0 * (1.0f - fWeightX) + normal2 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+        n = (n0 * (1.0f - fpx) + normal2 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
     }
     if (cdata.bTriright && !cdata.bTriupper)
     {
-        kNormal = (normal0 * (1.0f - fWeightX) + normal1 * fWeightX) * (1.0f - fWeightY) + fWeightY * normal2;
+        n = (n0 * (1.0f - fpx) + normal1 * fpx) * (1.0f - fWeightY) + fWeightY * normal2;
     }
     if (cdata.bTriright && cdata.bTriupper)
     {
-        kNormal = (normal2 * (1.0f - fWeightX) + normal0 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+        n = (normal2 * (1.0f - fpx) + n0 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
     }
-    aNormal = kNormal;
+    aNormal = n;
     aNormal.Unitize();
 
     NiPoint3 kEdge1;

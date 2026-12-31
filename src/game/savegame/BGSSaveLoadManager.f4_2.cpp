@@ -337,10 +337,10 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
             BSScrapStringArray::iterator end = missingfilesA.end();
             for (; it != end; ++it) {
               msgText += str_empty_12;
-              const char *title = BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(BSFixedString_QString(it.item));
-              if (!title)
-                title = BSFixedString_QString(it.item);
-              msgText += title;
+              const char *pdisplayname = BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(BSFixedString_QString(it.item));
+              if (!pdisplayname)
+                pdisplayname = BSFixedString_QString(it.item);
+              msgText += pdisplayname;
               if (--remaining == 0) {
                 msgText += str_empty_37;
                 break;
@@ -385,9 +385,9 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
       }
       if (!BGSSaveLoadManager_UpdatePlayerIDUsed(this, DisplayPlayerID)) {
         BGSSaveLoadManager_BuildSaveGameList(this, DisplayPlayerID);
-        BGSSaveLoadFileEntry *entry = SaveGameListA.lookup(SaveGameListA.length() - 1);
-        if (entry)
-          BGSSaveLoadManager_SetMostRecentSaveGame(this, entry->fileName, aiDeviceID);
+        BGSSaveLoadFileEntry *psave = SaveGameListA.lookup(SaveGameListA.length() - 1);
+        if (psave)
+          BGSSaveLoadManager_SetMostRecentSaveGame(this, psave->fileName, aiDeviceID);
       }
     } else {
       BGSSaveLoadManager_SetMostRecentSaveGame(this, pfileNameCopy, aiDeviceID);
@@ -672,8 +672,8 @@ void BGSSaveLoadManager::ConvertSaveGames() {
   CreateDirectoryA(psavesDirectory, 0);
   strcpy_s(searchPath, "XBoxSaves\\*");
   strcat_s(searchPath, ".fos");
-  HANDLE files = FindFirstFileA(searchPath, &data);
-  if (files != reinterpret_cast<HANDLE>(-1)) {
+  HANDLE handle = FindFirstFileA(searchPath, &data);
+  if (handle != reinterpret_cast<HANDLE>(-1)) {
     do {
       if (data.nFileSizeLow) {
         char poldSavePath[MAX_PATH], pnewSavePath[MAX_PATH];
@@ -713,8 +713,8 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), buffer, false);
         DeleteFileA(poldSavePath);
       }
-    } while (FindNextFileA(files, &data));
-    FindClose(files);
+    } while (FindNextFileA(handle, &data));
+    FindClose(handle);
   }
 }
 }   // namespace ns_BGSSaveLoadManager_ConvertSaveGames

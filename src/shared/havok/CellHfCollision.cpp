@@ -297,11 +297,11 @@ static void Release(hkReferencedObject* p)
 
 void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 {
-    unsigned int size = reader.m_actualChunkSize;
+    unsigned int uibufferSizeC = reader.m_actualChunkSize;
     char* buffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-    TESFile_GetChunkData_uint(&reader, buffer, size);
-    hkReferencedObject* entry = hkSerializeUtil_loadObject_hknpShape(buffer, size, 0);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uibufferSizeC, 8);
+    TESFile_GetChunkData_uint(&reader, buffer, uibufferSizeC);
+    hkReferencedObject* entry = hkSerializeUtil_loadObject_hknpShape(buffer, uibufferSizeC, 0);
     AddRef(entry);
     hkReferencedObject* argument = entry;
     BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(arLoadHfDataA, &argument);

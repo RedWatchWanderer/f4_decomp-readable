@@ -334,9 +334,9 @@ void match(Target0C20420* self) {
             msg.m18 = 0;
             msg.f00 = fCellAppTime;
             typedef void* (*VFn458)(GlobalAA4388*, uint8_t);
-            void* p = ((VFn458)pPlayer_2->vtbl[0x458 / 8])(pPlayer_2, 1);
-            if (p) {
-                NiAVObject_Update(p, &msg);
+            void* pplayer3D = ((VFn458)pPlayer_2->vtbl[0x458 / 8])(pPlayer_2, 1);
+            if (pplayer3D) {
+                NiAVObject_Update(pplayer3D, &msg);
             }
             typedef void (*VFn18)(GlobalEB28*);
             ((VFn18)BSTSingletonSDMBase_pinstanceS_PlayerCamera->vtbl[0x18 / 8])(BSTSingletonSDMBase_pinstanceS_PlayerCamera);

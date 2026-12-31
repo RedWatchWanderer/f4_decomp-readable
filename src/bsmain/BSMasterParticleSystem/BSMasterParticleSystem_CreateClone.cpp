@@ -60,4 +60,4 @@ class BSMasterParticleSystem:public NiObject{public:
     unsigned short usActiveEmitterObjCount,usMaxEmitterObj,usMaxParticlesPerFrame;bool bDestroyWhenNotInUse;
     BSMasterParticleSystem();virtual NiObject*CreateClone(NiCloningProcess&);
 };
-NiObject*BSMasterParticleSystem::CreateClone(NiCloningProcess&kCloning){MemoryCategory category;BSMasterParticleSystem*result=new BSMasterParticleSystem;NiNode_CopyMembers(result,kCloning);result->usMaxEmitterObj=usMaxEmitterObj;return result;}
+NiObject*BSMasterParticleSystem::CreateClone(NiCloningProcess&kCloning){MemoryCategory category;BSMasterParticleSystem*pkObject=new BSMasterParticleSystem;NiNode_CopyMembers(pkObject,kCloning);pkObject->usMaxEmitterObj=usMaxEmitterObj;return pkObject;}

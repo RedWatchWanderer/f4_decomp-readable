@@ -763,9 +763,9 @@ void ThirdPersonState::Begin()
 
     if (!spAnimatedBone && AnimatedBoneName.QLength())
     {
-        NiAVObject* pRoot = pPlayer_2->Get3D(false);
-        if (pRoot)
-            spAnimatedBone = BSUtilities::GetObjectByName(pRoot, AnimatedBoneName, true, true);
+        NiAVObject* pplayer3D = pPlayer_2->Get3D(false);
+        if (pplayer3D)
+            spAnimatedBone = BSUtilities::GetObjectByName(pplayer3D, AnimatedBoneName, true, true);
     }
 
     pPlayer_2->TryDialogueCamera((pPlayer_2->ucUnknownE01 & 0x40) == 0, false);
@@ -1412,12 +1412,12 @@ void ThirdPersonState::UpdateTranslation(const NiMatrix3& arRotation, NiAVObject
             if (pMiddleHigh)
                 pMiddleHigh->uiFlags &= ~0x200;
         }
-        NiAVObject* p3D = sptarget->Get3D(false);
+        NiAVObject* p3d = sptarget->Get3D(false);
         NiPoint3& rkTranslation = Translation;
-        if (p3D) {
-            rkTranslation.x = p3D->m_kWorld.m_Translate.x + rkTranslation.x;
-            rkTranslation.y = p3D->m_kWorld.m_Translate.y + rkTranslation.y;
-            rkTranslation.z = p3D->m_kWorld.m_Translate.z + rkTranslation.z;
+        if (p3d) {
+            rkTranslation.x = p3d->m_kWorld.m_Translate.x + rkTranslation.x;
+            rkTranslation.y = p3d->m_kWorld.m_Translate.y + rkTranslation.y;
+            rkTranslation.z = p3d->m_kWorld.m_Translate.z + rkTranslation.z;
         } else {
             rkTranslation.x = sptarget->kLocation.x + rkTranslation.x;
             rkTranslation.y = sptarget->kLocation.y + rkTranslation.y;
@@ -1577,13 +1577,13 @@ void ThirdPersonState::UpdateRotation() {
   NiPointer<Actor> sptarget;
   if (camera->GetCameraTarget(sptarget)) {
     if (eID == 7) {
-      NiAVObject *root = (*reinterpret_cast<ActorMethods **>(sptarget.ptr))
+      NiAVObject *p3d = (*reinterpret_cast<ActorMethods **>(sptarget.ptr))
                              ->Get3D(sptarget.ptr, false);
-      if (root)
-        Rotation.FromRotation(root->worldRotation);
+      if (p3d)
+        Rotation.FromRotation(p3d->worldRotation);
       sptarget.ptr->SetLooking(0.0f);
     } else {
-      float pitch = 0.0f;
+      float fpitch = 0.0f;
       fTargetYaw =
           (*reinterpret_cast<ActorMethods **>(sptarget.ptr))
                   ->ShouldPivotToFaceCamera(sptarget.ptr)
@@ -1606,7 +1606,7 @@ void ThirdPersonState::UpdateRotation() {
         specialFurniture = keywords.HasKeyword(Chargen3rdPersonCamera_pForm, instance);
       }
       if (!specialFurniture && bApplyOffsets) {
-        pitch = sptarget.ptr == TESObjectREFR_pPlayerRefr ? sptarget.ptr->GetLooking()
+        fpitch = sptarget.ptr == TESObjectREFR_pPlayerRefr ? sptarget.ptr->GetLooking()
                                               : FreeRotation.y;
         if (GetFreeRotationMode() && bApplyOffsets) {
           fTargetYaw += FreeRotation.x;
@@ -1614,7 +1614,7 @@ void ThirdPersonState::UpdateRotation() {
           BSWrap(fCurrentYaw, 0, 6.28318548f);
         }
       }
-      Rotation.FromEulerAnglesXYZ(pitch, 0.0f, fCurrentYaw);
+      Rotation.FromEulerAnglesXYZ(fpitch, 0.0f, fCurrentYaw);
     }
   }
 }

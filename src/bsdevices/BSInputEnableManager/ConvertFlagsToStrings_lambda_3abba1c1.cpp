@@ -44,10 +44,10 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t auiFlags, bool abFlagsAreFor
     BSFixedStringStorage sflagName;
     BSFixedString* name = (BSFixedString*)&sflagName;
 
-    for (uint8_t index = 0; index < 32; ++index)
+    for (uint8_t uccurBit = 0; uccurBit < 32; ++uccurBit)
     {
-        uint32_t mask = 1u << index;
-        uint8_t cond = abFlagsAreForceEnable ? (auiFlags & mask) != 0 : (auiFlags & mask) == 0;
+        uint32_t uicurFlag = 1u << uccurBit;
+        uint8_t cond = abFlagsAreForceEnable ? (auiFlags & uicurFlag) != 0 : (auiFlags & uicurFlag) == 0;
         if (cond)
         {
             BSFixedString_ctor(name);
@@ -68,7 +68,7 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t auiFlags, bool abFlagsAreFor
             {
                 if (entryIndex >= 11)
                     break;
-                found = (kFlagReferenceMapC_BSInputEnableManager[entryIndex].mask == mask);
+                found = (kFlagReferenceMapC_BSInputEnableManager[entryIndex].mask == uicurFlag);
                 if (found)
                     BSFixedString_operator_shl(name, kFlagReferenceMapC_BSInputEnableManager[entryIndex].name);
                 ++entryIndex;

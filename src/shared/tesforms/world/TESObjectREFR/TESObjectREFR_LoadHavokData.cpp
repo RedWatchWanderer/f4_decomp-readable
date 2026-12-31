@@ -728,18 +728,18 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
     unsigned char refrFlags = 0;
     apLoadGameBuffer->LoadDataEndian(&refrFlags, 1, 1);
     const unsigned int uiBoneCount = apLoadGameBuffer->LoadVariableSizedValue();
-    unsigned int uiDismemberedCount = 0;
+    unsigned int dismemberedBodyCount = 0;
     if (apLoadGameBuffer->GetVersion() >= 0x3B && (refrFlags & 0x20) != 0)
     {
-        uiDismemberedCount = apLoadGameBuffer->LoadVariableSizedValue();
+        dismemberedBodyCount = apLoadGameBuffer->LoadVariableSizedValue();
     }
 
     BGSHavokSaveData havokSaveData;
     havokSaveData.pSaveLoadBuffer = apLoadGameBuffer;
     GatherHavokSaveData(*apThis, havokSaveData);
 
-    bhkNPCollisionObject* pFirstCol = bhkUtilFunctions::FindFirstCollisionObject(p3D);
-    ScopedBSWorldLock kWorldLock(pFirstCol ? bhkNPCollisionObject_GetWorld(pFirstCol) : 0, 1);
+    bhkNPCollisionObject* pfirstColObj = bhkUtilFunctions::FindFirstCollisionObject(p3D);
+    ScopedBSWorldLock kWorldLock(pfirstColObj ? bhkNPCollisionObject_GetWorld(pfirstColObj) : 0, 1);
 
     Actor* pActor = (apThis->cFormType == 0x41) ? static_cast<Actor*>(apThis) : 0;
     hknpMotionPropertiesId::Preset eMotionPreset = hknpMotionPropertiesId::PRESET_DYNAMIC;
@@ -819,7 +819,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
         bDismemberApplied = bAllApplied;
     }
 
-    if ((!bDismemberApplied && (uiBoneCount - uiDismemberedCount) == uiCurCount) ||
+    if ((!bDismemberApplied && (uiBoneCount - dismemberedBodyCount) == uiCurCount) ||
         (bDismemberApplied && uiBoneCount == uiCurCount))
     {
         havokSaveData.Flags = refrFlags;
@@ -947,11 +947,11 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
             saveGameColObjA.push_back(colObjLoad);
         }
 
-        if (!bDismemberApplied && uiDismemberedCount != 0)
+        if (!bDismemberApplied && dismemberedBodyCount != 0)
         {
             BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32> dismemberLimbPhysicsData;
             const unsigned char cRefrFlags = refrFlags;
-            for (unsigned int i = 0; i < uiDismemberedCount; ++i)
+            for (unsigned int i = 0; i < dismemberedBodyCount; ++i)
             {
                 HavokBodySaveLoad cachedDismemBodyData;
                 apLoadGameBuffer->LoadDataEndian(&cachedDismemBodyData.Pos, 12, 4);

@@ -76,8 +76,8 @@ bool IsLocationSafe(Actor *self, NiPoint3 &aLocation) {
   from.z = heights.top;
   to.z = heights.bottom;
   bhkPickData positionFinder(CollisionFilter(self), from, to);
-  TESObjectCELL *cell = self->pParentCell;
-  if (cell && !TESObjectCELL_GetbhkWorld(cell)->PickObject(positionFinder))
+  TESObjectCELL *pcell = self->pParentCell;
+  if (pcell && !TESObjectCELL_GetbhkWorld(pcell)->PickObject(positionFinder))
     return false;
 
   footPoint.x =
@@ -86,20 +86,20 @@ bool IsLocationSafe(Actor *self, NiPoint3 &aLocation) {
       MaskedComponent(hkVector4fComparison_maskToComparison_8_Actor, positionFinder.npResult.m_position.m_quad) * fHk2BSScaleSC_Actor;
   footPoint.z =
       MaskedComponent(hkVector4fComparison_maskToComparison_16_Actor, positionFinder.npResult.m_position.m_quad) * fHk2BSScaleSC_Actor;
-  TESWaterForm *water = cell ? cell->GetWaterType() : 0;
-  if (water && water->GetDangerous()) {
+  TESWaterForm *pwater = pcell ? pcell->GetWaterType() : 0;
+  if (pwater && pwater->GetDangerous()) {
     float waterHeight = 0.0f;
-    cell->GetWaterHeight(footPoint, waterHeight, 0);
+    pcell->GetWaterHeight(footPoint, waterHeight, 0);
     if (waterHeight > footPoint.z) {
       float actorHeight = Actor_GetHeight(self);
       if (actorHeight != 0 && (waterHeight - footPoint.z) / actorHeight >= 0.01f)
         return false;
     }
   }
-  bhkCharacterController *controller = GetController(self);
-  if (controller) {
+  bhkCharacterController *pcon = GetController(self);
+  if (pcon) {
     bhkCharacterController::CheckGoodType checks = {true, true, true, true, false};
-    return controller->CheckGoodPos(footPoint, checks, false);
+    return pcon->CheckGoodPos(footPoint, checks, false);
   }
   return true;
 }

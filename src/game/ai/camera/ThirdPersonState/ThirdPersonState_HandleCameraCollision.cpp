@@ -238,7 +238,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
         return;
 
     Actor* pActor = sptarget.m_pObject;
-    bool bInPowerArmor = PowerArmor::QActorInPowerArmor(*pActor);
+    bool inPowerArmor = PowerArmor::QActorInPowerArmor(*pActor);
 
     float fYaw = sptarget.m_pObject->data.Angle.z;
     NiPoint3 targetPos = sptarget.m_pObject->data.Location;
@@ -252,7 +252,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     float fEyeAdj = Actor_GetEyeLevel(sptarget.m_pObject) - fCameraHeightAdjust;
     pActor = sptarget.m_pObject;
     casterEndPos.z += fEyeAdj;
-    if (bInPowerArmor)
+    if (inPowerArmor)
         casterEndPos.z += f3rdPersonPowerArmorCameraAdjust_uValue_str;
 
     float startingDistance;
@@ -267,7 +267,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     if (pChecked && (pCell2 = pChecked->pParentCell)) pWorld = pCell2->GetHavokWorld(); else pWorld = 0;
 
     if (apTargetBone) {
-        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.translate, pWorld, bInPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
+        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.translate, pWorld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
         SearchForClosestCollisionPoint(casterEndPos, sptarget.m_pObject->data.Angle, pWorld, closestDistance, casterOrigin);
         CopyPoint(sideOffset, casterhalfPoint);
     }
@@ -311,7 +311,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
         NiPoint3 castDir = rayCastEnd - casterEndPos;
         float castLen = castDir.UnitizeGetLength();
 
-        float threshold = bInPowerArmor ? 60.0f : 40.0f;
+        float threshold = inPowerArmor ? 60.0f : 40.0f;
         float measured = fabsf(VecDot(castDir, NiPoint3_UNIT_Z)) * threshold + castLen;
         if (!Actor_UseScreenSpaceMovement(sptarget.m_pObject) && measured < threshold) {
             float remaining = threshold - measured;

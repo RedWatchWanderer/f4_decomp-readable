@@ -2205,13 +2205,13 @@ void TESFaction::TESFaction_ClearRankDataList()
 {
     while (pending || current)
     {
-        RANK_DATA* request = current;
-        if (request)
+        RANK_DATA* rankData = current;
+        if (rankData)
         {
-            request->TextureInsignia.TESTexture_dtor();
-            request->FemaleRankTitle.BSFixedStringCS_dtor();
-            request->MaleRankTitle.BSFixedStringCS_dtor();
-            MemoryManager_Deallocate(&MemoryManager::GetSingleton(), request, false);
+            rankData->TextureInsignia.TESTexture_dtor();
+            rankData->FemaleRankTitle.BSFixedStringCS_dtor();
+            rankData->MaleRankTitle.BSFixedStringCS_dtor();
+            MemoryManager_Deallocate(&MemoryManager::GetSingleton(), rankData, false);
         }
         Node* node = pending;
         if (node)
@@ -2271,30 +2271,30 @@ static __forceinline void FreeNode(BSSimpleList<RANK_DATA*>* pNext)
 // src: PC_PDB_2019 0x1405a6300
 void TESFaction::RemoveRankData(RANK_DATA* apRemove)
 {
-    BSSimpleList<RANK_DATA*>* pPrev = 0;
-    BSSimpleList<RANK_DATA*>* pNode = &m_rankDataList;
-    while (pNode) {
-        if (!pNode->m_pkNext && !pNode->m_item)
+    BSSimpleList<RANK_DATA*>* pLastList = 0;
+    BSSimpleList<RANK_DATA*>* pList = &m_rankDataList;
+    while (pList) {
+        if (!pList->m_pkNext && !pList->m_item)
             return;
-        if (pNode->m_item == apRemove)
+        if (pList->m_item == apRemove)
             break;
-        pPrev = pNode;
-        pNode = pNode->m_pkNext;
+        pLastList = pList;
+        pList = pList->m_pkNext;
     }
-    if (!pNode)
+    if (!pList)
         return;
-    if (pPrev) {
-        BSSimpleList_RANK_DATA_Remove(pPrev, &apRemove, 0, 0);
+    if (pLastList) {
+        BSSimpleList_RANK_DATA_Remove(pLastList, &apRemove, 0, 0);
         return;
     }
-    BSSimpleList<RANK_DATA*>* pNext = pNode->m_pkNext;
+    BSSimpleList<RANK_DATA*>* pNext = pList->m_pkNext;
     if (pNext) {
-        pNode->m_pkNext = pNext->m_pkNext;
-        pNode->m_item = pNext->m_item;
+        pList->m_pkNext = pNext->m_pkNext;
+        pList->m_item = pNext->m_item;
         pNext->m_pkNext = 0;
         FreeNode(pNext);
     } else {
-        pNode->m_item = 0;
+        pList->m_item = 0;
     }
 }
 }   // namespace ns_TESFaction_RemoveRankData
@@ -2351,26 +2351,26 @@ void TESFaction::AddRankDataAtIndex(int aiRank, RANK_DATA* apData)
     if (!apData)
         return;
     BSSimpleList<RANK_DATA*>* head = &m_rankDataList;
-    int index = 0;
-    BSSimpleList<RANK_DATA*>* last = 0;
-    for (BSSimpleList<RANK_DATA*>* node = head; node; node = node->m_pkNext)
+    int iIndex = 0;
+    BSSimpleList<RANK_DATA*>* pLastList = 0;
+    for (BSSimpleList<RANK_DATA*>* pList = head; pList; pList = pList->m_pkNext)
     {
-        if (!node->m_pkNext && !node->m_item)
+        if (!pList->m_pkNext && !pList->m_item)
             break;
-        if (index == aiRank)
+        if (iIndex == aiRank)
         {
-            AddHeadItem(node, apData);
+            AddHeadItem(pList, apData);
             return;
         }
-        ++index;
-        last = node;
+        ++iIndex;
+        pLastList = pList;
     }
-    if (!last)
+    if (!pLastList)
     {
         AddHeadItem(head, apData);
         return;
     }
-    BSSimpleList_RANK_DATA_AddTail(last, &apData, 0, 0);
+    BSSimpleList_RANK_DATA_AddTail(pLastList, &apData, 0, 0);
 }
 }   // namespace ns_TESFaction_AddRankDataAtIndex
 
@@ -2762,9 +2762,9 @@ void BSTScatterTableBase_KillTable_TESNPC_uint(PoolOwner* owner, void (*aFunctor
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -2833,32 +2833,32 @@ bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* tabl
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESNPC_uint(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESNPC_uint(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -4052,7 +4052,7 @@ extern "C" void BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(
 template <>
 void BSTScatterTable<uint64_t, uint64_t, ActorProcessDataMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
-    Entry* oldEntries = entries;
+    Entry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
@@ -4074,19 +4074,19 @@ void BSTScatterTable<uint64_t, uint64_t, ActorProcessDataMapTag>::Grow() {
         }
     }
 
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESNPC_uint
@@ -4221,10 +4221,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_RANK_DATA_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -4235,8 +4235,8 @@ void BSSimpleList_RANK_DATA_RemoveAll(void** self, void (*apDeallocateFn)(void*,
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }
@@ -4331,27 +4331,27 @@ bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* 
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESNPC_uint(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESNPC_uint(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

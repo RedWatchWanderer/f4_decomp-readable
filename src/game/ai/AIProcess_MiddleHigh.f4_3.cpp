@@ -347,15 +347,15 @@ public:
 
 bool AIProcess::ProcessGetUp(Actor* apActor)
 {
-    bool bContinue = true;
+    bool bresult = true;
     if (pMiddleHigh)
     {
     if (apActor->CanFly())
     {
         NiPointer<TESObjectREFR> spTarget;
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this);
-        if (pPackage && pPackage->pTarget)
-            spTarget = NiPointer<TESObjectREFR>(pPackage->pTarget->GetTargReference());
+        TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
+        if (pPack && pPack->pTarget)
+            spTarget = NiPointer<TESObjectREFR>(pPack->pTarget->GetTargReference());
 
         if (!spTarget || spTarget->IsPerch())
         {
@@ -371,24 +371,24 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
             }
             if ((apActor->actorState.uiFlags1 & 0x1C000) == 0x8000)
                 AddToProcedureIndexRunning(apActor, 1);
-            bContinue = false;
+            bresult = false;
         }
     }
 
-    if (bContinue)
+    if (bresult)
     {
         NiPointer<TESObjectREFR> spcurrentFurniture;
         RefHandleManager::GetSmartPointer(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
         if (spcurrentFurniture)
         {
-        SIT_SLEEP_STATE eState = apActor->actorState.GetSitSleepState();
-        bool bSleeping = (eState == SIT_SLEEP_STATE_IS_SLEEPING);
-        switch (eState)
+        SIT_SLEEP_STATE esitSleepState = apActor->actorState.GetSitSleepState();
+        bool bsleeping = (esitSleepState == SIT_SLEEP_STATE_IS_SLEEPING);
+        switch (esitSleepState)
         {
         case SIT_SLEEP_STATE_NORMAL:
             pMiddleHigh->kGetUpTimeStamp = BSUntypedPointerHandle_21_5_hNull;
             AddToProcedureIndexRunning(apActor, 1);
-            bContinue = false;
+            bresult = false;
             break;
 
         case SIT_SLEEP_STATE_IS_SITTING:
@@ -415,7 +415,7 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
                 }
             }
 
-            if (bSleeping)
+            if (bsleeping)
             {
                 BSFaceGenAnimationData* pFaceData = GetFaceAnimationData(*apActor);
                 if (pFaceData && pFaceData->bDead)
@@ -443,7 +443,7 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
             break;
 
         default:
-            if (bSleeping)
+            if (bsleeping)
                 apActor->actorState.SetSitSleepState(SIT_SLEEP_STATE_IS_SLEEPING);
             else
                 apActor->actorState.SetSitSleepState(SIT_SLEEP_STATE_IS_SITTING);
@@ -454,12 +454,12 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
         {
             SetSitSleepState(apActor, SIT_SLEEP_STATE_NORMAL);
             AddToProcedureIndexRunning(apActor, 1);
-            bContinue = false;
+            bresult = false;
         }
     }
     }
 
-    return bContinue;
+    return bresult;
 }
 }   // namespace ns_AIProcess_ProcessGetUp
 #pragma pop_macro("DUMMY_VFUNC")

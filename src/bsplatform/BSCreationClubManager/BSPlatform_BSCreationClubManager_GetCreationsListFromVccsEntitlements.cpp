@@ -237,10 +237,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetCreationsListFromVc
     arCreationsOut.Clear();
     if (pParent && pParent->bFlag0A)
     {
-        const uint64_t uiRequestID = GetCreationsListFromVccsEntitlementsAsync(arEntitlementIdList, CreationsListLambda(eresult, arCreationsOut));
-        if (uiRequestID != (uint64_t)-1)
+        const uint64_t uirequestId = GetCreationsListFromVccsEntitlementsAsync(arEntitlementIdList, CreationsListLambda(eresult, arCreationsOut));
+        if (uirequestId != (uint64_t)-1)
         {
-            pParent->FlushRequest(uiRequestID);
+            pParent->FlushRequest(uirequestId);
             return eresult;
         }
         return static_cast<BNetResult>(2);

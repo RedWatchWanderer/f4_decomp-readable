@@ -211,12 +211,12 @@ void AIProcess_SetEating(void* item, int index);
 
 void BGSProcedureEatExecState_CleanUp(void* object, Container* const& containerRef)
 {
-    Container* container = containerRef;
-    void* item = container->unknown300;
-    if (item != NULL)
+    Container* ractor = containerRef;
+    void* pproc = ractor->unknown300;
+    if (pproc != NULL)
     {
-        AIProcess_StopCurrentIdle(item, container, 0, true);
-        AIProcess_SetEating(item, 0);
+        AIProcess_StopCurrentIdle(pproc, ractor, 0, true);
+        AIProcess_SetEating(pproc, 0);
     }
 }
 

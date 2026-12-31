@@ -264,7 +264,7 @@ public:
 
 // src: PC_PDB_2019 0x1410e0190
 bool CombatBehaviorContextAvoidThreat::CheckShouldEvade() const {
-  bool bShouldEvade = false;
+  bool bresult = false;
   CombatController *pController = GetCombatController();
   ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   float fEvadeChance = CombatAIFormulas::CalcEvadeChance(spattacker);
@@ -274,10 +274,10 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldEvade() const {
         Actor_IsPathing(spattacker) && (spattacker->flyState == 0 || spattacker->flyState == 5) &&
         !Actor_IsStartingMeleeAttack(spattacker) && !CombatUtilities::IsTargetIncapacitated(spattacker) &&
         !CombatCoverActorUtilities::IsActorUsingCover(*spattacker)) {
-      if (spattacker != BSTSingletonSDMBase_pinstanceS_VATS->target) bShouldEvade = true;
+      if (spattacker != BSTSingletonSDMBase_pinstanceS_VATS->target) bresult = true;
     }
   }
-  return bShouldEvade;
+  return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade
 
@@ -452,7 +452,7 @@ public:
 
 // src: PC_PDB_2019 0x1410e0590
 bool CombatBehaviorContextAvoidThreat::CheckShouldAvoid() const {
-  bool bShouldAvoid = false;
+  bool bresult = false;
   CombatController *pController = GetCombatController();
   ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   CombatThreat *pThreat = spThreat;
@@ -460,9 +460,9 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldAvoid() const {
   if (pThreat->GetClassTypeNT() == uiExplosion) {
     float fDodgeChance = CombatAIFormulas_CalcAvoidThreatChance(spattacker);
     if (fDodgeChance >= BSRandom::Float0To1())
-      bShouldAvoid = true;
+      bresult = true;
   }
-  return bShouldAvoid;
+  return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldAvoid
 
@@ -1531,10 +1531,10 @@ void CombatBehaviorAvoidThreatCover::Enter()
             }
             if (bBlocked == (rContext.spThreat->GetClassType() == CombatThreatExplosion_GetClassType()))
             {
-                const bool bHiding = pattacker->State.IsHidingBehindCover();
-                if (bHiding || CombatCoverActorUtilities::DodgeBehindCover(*pattacker))
+                const bool bhiding = pattacker->State.IsHidingBehindCover();
+                if (bhiding || CombatCoverActorUtilities::DodgeBehindCover(*pattacker))
                 {
-                    WaitTimer.Reset(bHiding ? fCombatAvoidThreatCoverHideWaitTime_uValue_str : fCombatAvoidThreatCoverWaitTime_uValue_str);
+                    WaitTimer.Reset(bhiding ? fCombatAvoidThreatCoverHideWaitTime_uValue_str : fCombatAvoidThreatCoverWaitTime_uValue_str);
                     return;
                 }
             }
@@ -1653,11 +1653,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidThreat(void* result, void* apName, void* arCondition, void* apNode)
 {
-    CombatBehaviorTreeNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextAvoidThreat(arCondition, true);
+    CombatBehaviorTreeNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextAvoidThreat(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -1992,8 +1992,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat(Source* source, 
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat
 

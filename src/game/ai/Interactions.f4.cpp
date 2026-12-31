@@ -764,7 +764,7 @@ private:
 // src: PC_PDB_2019 0x140e941d0
 SyncQueueObj::SYNC_STATUS MountInteraction::QueuedSync()
 {
-    SYNC_STATUS result = kSyncFailed;
+    SYNC_STATUS eresult = kSyncFailed;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(GetActorHandle(), spactor);
     NiPointer<Actor> spmount;
@@ -772,7 +772,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::QueuedSync()
     if (Actor* actor = spactor.get()) {
         if (actor->GetProcessLevel() <= 1 && GetTargetAsActor(spmount)) {
             if (actor->GetSitSleepState() == kSitting || actor->GetSitSleepState() == kSleeping) {
-                result = SyncWithMount(spactor, spmount);
+                eresult = SyncWithMount(spactor, spmount);
             } else {
                 EndInteraction(BSTSmartPointer<RefrInteraction>(this), kExitInstant);
             }
@@ -782,7 +782,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::QueuedSync()
         spactor.ReleaseKnownReference();
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_MountInteraction_QueuedSync
 
@@ -1152,9 +1152,9 @@ void MountInteraction::FinishLoadGameImpl()
         spmount->spExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
     }
 
-    NiAVObject* p3D = spactor->Get3D(false);
-    if (p3D && uiGroup)
-        bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_33, uiGroup);
+    NiAVObject* pav = spactor->Get3D(false);
+    if (pav && uiGroup)
+        bhkUtilFunctions::SetLayerAndGroup(pav, COL_LAYER_33, uiGroup);
 }
 }   // namespace ns_MountInteraction_FinishLoadGameImpl
 
@@ -1756,11 +1756,11 @@ void MountInteraction::EndMountState()
     if (spactor->GetCharController())
     {
         BGSBodyPartDefs::LIMB_ENUM eLimb = BGSBodyPartDefs::LIMB_19;
-        NiAVObject* p3D = ActorUtils::GetBodyPart3D(*spactor, eLimb, false, false);
-        const NiPoint3& kPartPos = p3D ? p3D->m_kWorld.m_Translate : NiPoint3_ZERO;
+        NiAVObject* pcom = ActorUtils::GetBodyPart3D(*spactor, eLimb, false, false);
+        const NiPoint3& rtPos = pcom ? pcom->m_kWorld.m_Translate : NiPoint3_ZERO;
         NiPoint3 pos(spactor->data.Location);
-        pos.x = kPartPos.x;
-        pos.y = kPartPos.y;
+        pos.x = rtPos.x;
+        pos.y = rtPos.y;
         spactor->SetLocationOnReference(pos);
         TaskQueueInterface_pInstance->QueueActorMoveCharController(spactor, false);
     }

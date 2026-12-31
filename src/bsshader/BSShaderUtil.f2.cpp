@@ -341,15 +341,15 @@ extern int count_BSShaderUtil_BSShaderUtil_SetCameraFOV_BSSceneGraph; // src: PC
 void BSShaderUtil::SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool abForce,
                                NiCamera* apCamera, bool abSetLODMult)
 {
-    NiCamera* camera = apCamera;
+    NiCamera* pcamera = apCamera;
     if (!apCamera)
     {
-        camera = apSceneGraph->spCamera;
+        pcamera = apSceneGraph->spCamera;
         // A cached projection can still need its LOD multiplier refreshed.
         if (!abForce && afFOV == apSceneGraph->fCurrentFOV)
         {
             if (abSetLODMult)
-                camera->m_fLODAdjust = afFOV / fDefaultFOV_uValue_str;
+                pcamera->m_fLODAdjust = afFOV / fDefaultFOV_uValue_str;
             return;
         }
         apSceneGraph->fCurrentFOV = afFOV;
@@ -362,10 +362,10 @@ void BSShaderUtil::SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool ab
 
     const NiRect<float> viewport = { 0.0f, 1.0f, 1.0f, 0.0f };
 
-    camera->m_fMaxFarNearRatio = fr.m_fFar / fr.m_fNear;
+    pcamera->m_fMaxFarNearRatio = fr.m_fFar / fr.m_fNear;
 
-    camera->SetViewPort(viewport);
-    const NiRect<float>* __restrict port = &camera->m_kPort;
+    pcamera->SetViewPort(viewport);
+    const NiRect<float>* __restrict port = &pcamera->m_kPort;
     const NiRect<float>& view = *port;
     float scale;
     const float screenWidth = static_cast<float>(BSGraphics_gRenderTargetManager);
@@ -407,11 +407,11 @@ void BSShaderUtil::SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool ab
     else
         ++count_BSShaderUtil_BSShaderUtil_SetCameraFOV_BSSceneGraph;
 
-    camera->SetViewFrustum(fr);
+    pcamera->SetViewFrustum(fr);
     NiUpdateData UpdateData;
-    camera->Update(UpdateData);
+    pcamera->Update(UpdateData);
 
     if (abSetLODMult)
-        camera->m_fLODAdjust = afFOV / fDefaultFOV_uValue_str;
+        pcamera->m_fLODAdjust = afFOV / fDefaultFOV_uValue_str;
 }
 }   // namespace ns_BSShaderUtil_SetCameraFOV_BSSceneGraph

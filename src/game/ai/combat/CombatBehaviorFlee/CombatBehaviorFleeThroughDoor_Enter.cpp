@@ -315,7 +315,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
   if (!IsFlagSet(spattacker.actor->pRace->Data.iFlags, 20) && RandomChance(fCombatFleeUseDoorChance_uValue_str) &&
       TESObjectREFR_GetSpace(sptarget.actor) == TESObjectREFR_GetSpace(spattacker.actor)) {
     CombatController *pController = CurrentController();
-    float fRadius = Actor_GetRadius(spattacker.actor);
+    float fattackerRadius = Actor_GetRadius(spattacker.actor);
     float fSpeed = CombatPath_CalculateSpeed_Actor(spattacker.actor, 5);
     DoorTimeTuple lastFleeDoorData;
     CombatBlackboard_GetValue_BSTTuple_TESObjectREFR_AITimeStamp(pController->pCombatBlackboard, lastFleeDoorData, &LastFleeDoorKey);
@@ -354,7 +354,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
           continue;
         float fDistanceSq = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.actor, pDoor);
         if (CombatThreatMap_CheckLocationForThreats(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, ActorHandle(CurrentController()->hAttacker), doorWorldLocation.Point,
-                          fRadius, sqrtf(fDistanceSq) / fSpeed))
+                          fattackerRadius, sqrtf(fDistanceSq) / fSpeed))
           continue;
         if (fDistanceSq < fClosestDistanceSq) {
           fClosestDistanceSq = fDistanceSq;

@@ -162,16 +162,16 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
-        entry_type* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                entry->~entry_type();
+        entry_type* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                pentry->~entry_type();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             allocator.Deallocate(entries);

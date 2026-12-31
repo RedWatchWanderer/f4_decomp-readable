@@ -712,22 +712,22 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
     BSContainer::ForEachResult eresult;
     if (arStack.IsEquipped())
     {
-        float fdamage = CalculateLimbArmorDamage(
+        float farmorDamage = CalculateLimbArmorDamage(
             arHitActor, arHitData, *parmorObj,
             *static_cast<const TESObjectARMO::InstanceData*>(arStack.QExtra().GetInstanceData()));
-        fdamage *= (&arHitActor == TESObjectREFR_pPlayerRefr) ? fPowerArmorPCArmorDamageMultiplier.uValue.f
+        farmorDamage *= (&arHitActor == TESObjectREFR_pPlayerRefr) ? fPowerArmorPCArmorDamageMultiplier.uValue.f
                                                    : fPowerArmorNPCArmorDamageMultiplier.uValue.f;
 
         const unsigned int uimaxHealth = TESHealthForm::GetFormHealth(parmorObj, arStack.QExtra().GetInstanceData());
         const float fcurrentHealth = arStack.QExtra().GetHealth(parmorObj);
-        if (fcurrentHealth < fdamage)
-            fdamage = fcurrentHealth;
+        if (fcurrentHealth < farmorDamage)
+            farmorDamage = fcurrentHealth;
 
-        const float fnewHealth =
-            static_cast<float>(static_cast<unsigned int>(fcurrentHealth - fdamage)) / static_cast<float>(uimaxHealth);
+        const float fnewHealthPerc =
+            static_cast<float>(static_cast<unsigned int>(fcurrentHealth - farmorDamage)) / static_cast<float>(uimaxHealth);
 
         BGSInventoryItem::CheckStackIDFunctor findStackFunctor(uistackcount);
-        BGSInventoryItem::SetHealthFunctor setHealthFunctor(fnewHealth);
+        BGSInventoryItem::SetHealthFunctor setHealthFunctor(fnewHealthPerc);
         arHitActor.FindAndWriteStackDataForInventoryItem(parmorObj, findStackFunctor, setHealthFunctor, CompareObjects, true);
 
         if (arStack.QExtra().IsBroken())
@@ -759,12 +759,12 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
         else if (&arHitActor == TESObjectREFR_pPlayerRefr)
         {
             const float fcriticalHealth = fPowerArmorCriticalDamagePercent.uValue.f * 0.01f;
-            if (fcurrentHealth / static_cast<float>(uimaxHealth) > fcriticalHealth && fnewHealth < fcriticalHealth)
+            if (fcurrentHealth / static_cast<float>(uimaxHealth) > fcriticalHealth && fnewHealthPerc < fcriticalHealth)
                 UIUtils::PlayMenuSound("UIPowerArmorPartStatusRed");
         }
 
         if (arExternalBodyPart.QActorValue())
-            arHitActor.SetActorValue(*arExternalBodyPart.QActorValue(), fnewHealth * 100.0f);
+            arHitActor.SetActorValue(*arExternalBodyPart.QActorValue(), fnewHealthPerc * 100.0f);
 
         eresult = BSContainer::Stop;
     }

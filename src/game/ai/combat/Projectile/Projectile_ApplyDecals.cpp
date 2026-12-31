@@ -537,17 +537,17 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
         } else if (pAVEffect) {
             pImpactSet = pAVEffect->GetImpactDataSet(((uiFlags >> 28) & 1) != 0);
         }
-        BGSMaterialType *pMaterial = BGSMaterialType::GetMaterialFromID(aeMaterial);
-        if (!pImpactSet || !pMaterial)
+        BGSMaterialType *pmaterialType = BGSMaterialType::GetMaterialFromID(aeMaterial);
+        if (!pImpactSet || !pmaterialType)
             return;
-        apImpactData = pImpactSet->GetImpactData(pMaterial);
+        apImpactData = pImpactSet->GetImpactData(pmaterialType);
         if (!apImpactData)
             return;
     }
 
     BGSTextureSet *pDecalTexSet = apImpactData->pDecalTextureSet;
-    bhkWorld *pWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
-    if (!pDecalTexSet || !pWorld)
+    bhkWorld *pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
+    if (!pDecalTexSet || !pworld)
         return;
 
     hknpAllHitsCollector collector;
@@ -556,12 +556,12 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
         fDecalSize = apImpactInstance->fDecalSize;
         if (apImpactInstance->hImpactDecalQuery.ullData != ~0ui64) {
             bhkCollisionQueryResult decalResults;
-            bhkCollisionQuery::ResultsState eState =
+            bhkCollisionQuery::ResultsState estate =
                 bhkCollisionQuery::GetResults(apImpactInstance->hImpactDecalQuery, decalResults, 0);
-            if (eState == bhkCollisionQuery::RESULTS_READY) {
+            if (estate == bhkCollisionQuery::RESULTS_READY) {
                 decalResults.FillCollector(collector);
                 apImpactInstance->hImpactDecalQuery.ullData = ~0ui64;
-            } else if (eState != bhkCollisionQuery::RESULTS_PENDING) {
+            } else if (estate != bhkCollisionQuery::RESULTS_PENDING) {
                 apImpactInstance->hImpactDecalQuery.ullData = ~0ui64;
             }
         } else {
@@ -584,7 +584,7 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             ullLayers = customDecalCollision_Projectile;
         }
         NiPoint3A hkpos(arContactPoint);
-        DecalCaster::GetPenetrations(pWorld, hkpos, fDecalSize, collector, ullLayers);
+        DecalCaster::GetPenetrations(pworld, hkpos, fDecalSize, collector, ullLayers);
     }
 
     if (collector.m_hits.getSize() > 0) {
@@ -610,16 +610,16 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
         unsigned int uiNumHits = static_cast<unsigned int>(collector.m_hits.getSize());
         for (unsigned int i = 0; i < uiNumHits; ++i) {
             const hknpCollisionResult &rHit = collector.getHitsArray()[i];
-            if (!pWorld->spWorldNP->isBodyValid(rHit.m_hitBodyInfo.m_bodyId))
+            if (!pworld->spWorldNP->isBodyValid(rHit.m_hitBodyInfo.m_bodyId))
                 continue;
-            const hknpBody &rBody = pWorld->spWorldNP->getBody(rHit.m_hitBodyInfo.m_bodyId);
+            const hknpBody &rBody = pworld->spWorldNP->getBody(rHit.m_hitBodyInfo.m_bodyId);
             if (!rBody.m_shape || rBody.m_id == lastBodyId)
                 continue;
             if (bhkUtilFunctions::GetMaterialForShape(rBody.m_shape, rHit.m_hitBodyInfo.m_shapeKey) != aeMaterial)
                 continue;
 
             lastBodyId = rBody.m_id;
-            NiAVObject *pavobj = bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld->spWorldNP, rHit.m_hitBodyInfo.m_bodyId);
+            NiAVObject *pavobj = bhkUtilFunctions::GetAVObjectFromBodyID(*pworld->spWorldNP, rHit.m_hitBodyInfo.m_bodyId);
             DECAL_CREATION_DATA data;
             data.bPermanent = abPermanent;
             data.pParentCell = tes->GetCellForPoint(arContactPoint);
@@ -650,10 +650,10 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
 
             NiPointer<TESObjectREFR> spRef(TESObjectREFR_FindReferenceFor3D(pavobj));
             if (spRef && BGSDecalManager::IsValidDecalImpact(spRef)) {
-                BSFadeNode *pFadeNode = BSFadeNode::FindParentFadeNode(pavobj);
+                BSFadeNode *pfadenode = BSFadeNode::FindParentFadeNode(pavobj);
                 // Q14: Ternary form preserves shr cx, 0xd; and cl, 1; je (0x1403ee090 pattern).
-                bool battachRef = pFadeNode && (spRef->pLoadedData ? spRef->pLoadedData->GetFlag(13) : false);
-                BSXFlags *pFlags = pFadeNode ? BSXFlags::Find(pFadeNode) : 0;
+                bool battachRef = pfadenode && (spRef->pLoadedData ? spRef->pLoadedData->GetFlag(13) : false);
+                BSXFlags *pFlags = pfadenode ? BSXFlags::Find(pfadenode) : 0;
                 // Q14: Ternary form preserves mov eax, [rax+0x18]; and eax, 2; je without folding to test byte.
                 if (pFlags ? (pFlags->m_iValue & 2) : 0) {
                     bool dynamicApplied = false;
@@ -669,21 +669,21 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                             dynamicApplied = true;
                         }
                     }
-                    BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(pFadeNode, TraverseCapture(pcol, pavobj, avObjectHasGeometry, battachRef,
+                    BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(pfadenode, TraverseCapture(pcol, pavobj, avObjectHasGeometry, battachRef,
                                                              dynamicApplied, data, abForceAdd, apDecalGroup,
                                                              bstaticapplied));
                     if (!bstaticapplied && !dynamicApplied) {
-                        data.spAVObj = battachRef ? pFadeNode : 0;
+                        data.spAVObj = battachRef ? pfadenode : 0;
                         data.bDynamic = battachRef;
                         BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
                     }
                 } else {
                     if (battachRef) {
-                        data.spAVObj = pFadeNode;
+                        data.spAVObj = pfadenode;
                         data.bDynamic = true;
                     } else {
-                        BSTriShape *pTri = pavobj ? pavobj->IsTriShape() : 0;
-                        bool bSkinned = pTri && pTri->spSkin;
+                        BSTriShape *ptri = pavobj ? pavobj->IsTriShape() : 0;
+                        bool bSkinned = ptri && ptri->spSkin;
                         data.spAVObj = bSkinned ? pavobj : 0;
                         data.bDynamic = false;
                     }

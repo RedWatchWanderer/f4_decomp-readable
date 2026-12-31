@@ -331,15 +331,15 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
 
     const IAIWorldLocation* location = state->location;
     NiPoint3 centerPos = location->GetPosition();
-    bool hasPosition = location->HasPosition();
+    bool bspherical = location->HasPosition();
     const BGSPackageDataFloat* height = params.GetFloat(1, arContext.GetCustomData());
-    const float altitude = hasPosition && height ? height->value : 0.0f;
+    const float altitude = bspherical && height ? height->value : 0.0f;
     const ActorStateVTable* stateMethods = actorState.vtable;
     centerPos.z += altitude;
 
     bool atGoal;
     if (stateMethods->IsHovering(&actorState) &&
-        (hasPosition ? (actor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
+        (bspherical ? (actor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
                      : location->IsRefAt(actor))) {
         atGoal = true;
     } else {
@@ -352,19 +352,19 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
             goto checkHoverGoal;
         }
 
-        IMovementQueryPathingState* query =
+        IMovementQueryPathingState* pqueryPathingState =
             static_cast<IMovementQueryPathingState*>(controller->GetInterface(IMovementQueryPathingState_TypeString));
-        if (query) {
+        if (pqueryPathingState) {
             BSTSmartPointer<BSPathingRequest> sprequest;
-            query->GetCurrentRequest(sprequest);
+            pqueryPathingState->GetCurrentRequest(sprequest);
             if (sprequest.get() && state->activeRequest.get() == sprequest.get()) {
-                if (query->IsRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
+                if (pqueryPathingState->IsRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
                     checkGoal = false;
                     if (atGoal) {
                         arContext.SetNodeSucceeded();
                     }
                 } else {
-                    checkGoal = query->CanRetryRequest(sprequest) == IMovementQueryPathingState::kYes;
+                    checkGoal = pqueryPathingState->CanRetryRequest(sprequest) == IMovementQueryPathingState::kYes;
                 }
             }
         }
@@ -705,33 +705,33 @@ extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: shared symbol map, BGSProcedureHover::ProcessLow
 void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
-    Actor* actor = arContext.processData->rProcessingActor;
+    Actor* ractor = arContext.processData->rProcessingActor;
     BGSProcedureHoverExecState* state = arContext.execState;
-    if (!actor->currentProcess) {
+    if (!ractor->currentProcess) {
         return;
     }
     UpdateExecState(arContext);
-    if (!actor->CanFly()) {
+    if (!ractor->CanFly()) {
         return;
     }
 
     const IAIWorldLocation* location = state->location;
     NiPoint3 centerPos = location->GetPosition();
-    const bool hasPosition = location->HasPosition();
+    const bool bspherical = location->HasPosition();
     const BGSPackageDataFloat* height = params.GetFloat(1, arContext.processData->PackageData);
-    const float altitude = hasPosition && height ? height->value : 0.0f;
+    const float altitude = bspherical && height ? height->value : 0.0f;
     const float baseZ = centerPos.z;
-    const uint32_t stateBits = actor->actorState.stateBits;
+    const uint32_t stateBits = ractor->actorState.stateBits;
     centerPos.z = baseZ + altitude;
     const bool hovering = (stateBits & ActorState::kFlyStateMask) == (kHovering << ActorState::kFlyStateShift);
 
     const bool atGoal = hovering &&
-        (hasPosition ? (actor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
-                     : location->IsRefAt(actor));
+        (bspherical ? (ractor->position - NiPoint3A(centerPos)).Length() <= location->GetRadius()
+                     : location->IsRefAt(ractor));
 
     bool needsRequest = true;
     if (state->activeRequest.get()) {
-        const BSTSmartPointer<MovementControllerNPC> controller = actor->QMovementControllerNPC();
+        const BSTSmartPointer<MovementControllerNPC> controller = ractor->QMovementControllerNPC();
         if (controller.get()) {
             const IMovementQueryPathingState* query =
                 static_cast<IMovementQueryPathingState*>(controller->GetInterface(IMovementQueryPathingState_TypeString));
@@ -760,17 +760,17 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
     }
 
     ScopedPathingCategory category(kPackagePathing);
-    actor->SetFlyState(kCruising);
+    ractor->SetFlyState(kCruising);
     const BSTSmartPointer<PathingRequestFlyHover> request = new PathingRequestFlyHover;
-    actor->BuildRequest(request.get(), centerPos, location->GetCell(), location->GetWorldSpace(),
+    ractor->BuildRequest(request.get(), centerPos, location->GetCell(), location->GetWorldSpace(),
         location->GetRadius(), nullptr, false);
-    request->actorHandle = actor->GetHandle();
+    request->actorHandle = ractor->GetHandle();
     const BSPathingFaceTarget faceTarget(location->GetAngleZ());
     request->goal.SetFaceTarget(faceTarget);
-    if (actor->SetPathfindingGoal(request.get())) {
+    if (ractor->SetPathfindingGoal(request.get())) {
         state->activeRequest = request.get();
     }
-    UpdateActorSpeed(actor);
+    UpdateActorSpeed(ractor);
 }
 }   // namespace ns_BGSProcedureHover_ProcessLow
 
@@ -866,11 +866,11 @@ void BGSProcedureHoverExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
 {
     if (!apLoadGameBuffer->GetFlag5() && bStarted)
     {
-        Actor* pActor = apLoadGameBuffer->kFormData.GetActor();
-        if (pActor)
+        Actor* pactor = apLoadGameBuffer->kFormData.GetActor();
+        if (pactor)
         {
             BSTSmartPointer<BSPathingSolution> sprequest;
-            pActor->GetCurrentPathingRequest(sprequest);
+            pactor->GetCurrentPathingRequest(sprequest);
             spPathing = sprequest;
         }
     }

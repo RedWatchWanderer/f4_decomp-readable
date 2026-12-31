@@ -233,19 +233,19 @@ ObjectHandle MapMarker::GetTrackingRef(ObjectHandle ahTarget, const TeleportPath
         {
             if (sptargetRef && sptargetRef->GetInterior())
             {
-                bool success = false;
-                TESObjectREFR* pWorldLocationMarkerRef = sptargetRef->GetWorldLocationMarkerRef();
-                if (pWorldLocationMarkerRef && !pWorldLocationMarkerRef->GetInterior())
+                bool bfound = false;
+                TESObjectREFR* pworldLocMarker = sptargetRef->GetWorldLocationMarkerRef();
+                if (pworldLocMarker && !pworldLocMarker->GetInterior())
                 {
-                    checkParents.MapMarker_lambda_4960f988_operator_call(pWorldLocationMarkerRef->GetHandle());
+                    checkParents.MapMarker_lambda_4960f988_operator_call(pworldLocMarker->GetHandle());
                     if (matchingParents)
                     {
-                        hTrackingRef = ObjectHandleManager::GetHandle(pWorldLocationMarkerRef);
-                        success = true;
+                        hTrackingRef = ObjectHandleManager::GetHandle(pworldLocMarker);
+                        bfound = true;
                     }
                 }
 
-                for (int i = (int)apPathToRef->Spaces.size - 1; !success && i >= 0; --i) // stop as soon as a tracking ref is found
+                for (int i = (int)apPathToRef->Spaces.size - 1; !bfound && i >= 0; --i) // stop as soon as a tracking ref is found
                 {
                     if (!apPathToRef->Spaces[i].bWorldSpace)
                         continue;
@@ -256,11 +256,11 @@ ObjectHandle MapMarker::GetTrackingRef(ObjectHandle ahTarget, const TeleportPath
                     if (matchingParents)
                     {
                         hTrackingRef = ObjectHandleManager::GetHandle(apPathToRef->Doors[i].pDoor);
-                        success = true;
+                        bfound = true;
                     }
                 }
 
-                if (success)
+                if (bfound)
                 {
                     BSPointerHandleSmartPointer<ObjectHandleManager> sptrackingRef(hTrackingRef);
                     if (!matchingParents)
@@ -416,9 +416,9 @@ void MapMarker::CreatePlayerMarker()
 {
     if (!IsHandleValid(MapMarker_hPlayerMarkerLoc_S))
     {
-        TESObjectREFR* marker = new (AllocateMemory(0x110, 0x10)) TESObjectREFR;
-        MapMarker_hPlayerMarkerLoc_S = marker->GetHandle();
-        marker->SetTemporary();
+        TESObjectREFR* pplayerLoc = new (AllocateMemory(0x110, 0x10)) TESObjectREFR;
+        MapMarker_hPlayerMarkerLoc_S = pplayerLoc->GetHandle();
+        pplayerLoc->SetTemporary();
     }
 }
 }   // namespace ns_MapMarker_CreatePlayerMarker
@@ -555,18 +555,18 @@ void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointe
 {
     NiPointer<TESObjectREFR> spcheckRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahHandle, spcheckRef);
-    TESWorldSpace* pPlayerWorld = pPlayer_2->GetWorldspace();
-    if (!pPlayerWorld)
-        pPlayerWorld = pPlayer_2->pCachedWorldSpace;
-    while (spcheckRef.pObject && !rbSameWorld && pPlayerWorld)
+    TESWorldSpace* ptestWorld2 = pPlayer_2->GetWorldspace();
+    if (!ptestWorld2)
+        ptestWorld2 = pPlayer_2->pCachedWorldSpace;
+    while (spcheckRef.pObject && !rbSameWorld && ptestWorld2)
     {
-        TESWorldSpace* pRefWorld = spcheckRef.pObject->GetWorldspace();
-        while (!rbSameWorld && pRefWorld)
+        TESWorldSpace* ptestWorld1 = spcheckRef.pObject->GetWorldspace();
+        while (!rbSameWorld && ptestWorld1)
         {
-            rbSameWorld = pRefWorld == pPlayerWorld;
-            pRefWorld = pRefWorld->GetParentWorldSimple();
+            rbSameWorld = ptestWorld1 == ptestWorld2;
+            ptestWorld1 = ptestWorld1->GetParentWorldSimple();
         }
-        pPlayerWorld = pPlayerWorld->GetParentWorldSimple();
+        ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
 }
 }   // namespace ns_MapMarker_lambda_4960f988_operator_call

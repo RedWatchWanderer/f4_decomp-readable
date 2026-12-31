@@ -656,28 +656,28 @@ void CombatBehaviorSearchInvestigateDoor::Enter()
     TESRace* __restrict pRace = pAttacker->pRace;
     if (!pRace->kData.QFlag(20))
     {
-        CombatGroup* pGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
-        bool bHighProcess = Actor_GetProcessLevel(pAttacker) == 0;
-        TESObjectREFR* pDoor = pGroup->FindSearchDoor(pAttacker, bHighProcess ? fCombatSearchDoorDistance.uValue.f : fCombatSearchDoorDistanceLow.uValue.f);
-        if (pDoor)
+        CombatGroup* pcombatGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
+        bool bhighProcess = Actor_GetProcessLevel(pAttacker) == 0;
+        TESObjectREFR* pdoor = pcombatGroup->FindSearchDoor(pAttacker, bhighProcess ? fCombatSearchDoorDistance.uValue.f : fCombatSearchDoorDistanceLow.uValue.f);
+        if (pdoor)
         {
             CombatPath::SPEED eSpeed = CalculateSearchMovementSpeed();
-            if (bHighProcess)
+            if (bhighProcess)
             {
-                spPath = CombatPathUtilities::CreatePath(pAttacker, TESObjectREFR_GetLinkedDoorTeleportPosition(pDoor), -1.0f, CombatFlagsT<__int64>(eSpeed | 0x400));
-                spPath->SetGoalHeading(TESObjectREFR_GetLinkedDoorTeleportRotation(pDoor).z, fDefaultAngleTolerance.uValue.f);
+                spPath = CombatPathUtilities::CreatePath(pAttacker, TESObjectREFR_GetLinkedDoorTeleportPosition(pdoor), -1.0f, CombatFlagsT<__int64>(eSpeed | 0x400));
+                spPath->SetGoalHeading(TESObjectREFR_GetLinkedDoorTeleportRotation(pdoor).z, fDefaultAngleTolerance.uValue.f);
                 CombatPath_SetSearchRadius(spPath, fCombatSearchDoorSearchRadius.uValue.f);
                 CombatPath_SetSearchDistance(spPath, fCombatSearchDoorSearchDistance.uValue.f);
             }
             else
             {
-                DoorTeleportData* pTeleport = pDoor->GetTeleport();
+                DoorTeleportData* pTeleport = pdoor->GetTeleport();
                 BGSWorldLocation teleportWorldLoc(pTeleport->GetTeleportPosition(), pTeleport->GetTeleportSpace());
                 spPath = CombatPathUtilities::CreatePath(pAttacker, teleportWorldLoc, -1.0f, CombatFlagsT<__int64>(eSpeed | 0x400));
             }
             spPath->Start();
-            hSearchDoor = pDoor->GetHandle();
-            CombatGroup_ReserveSearchDoor(pGroup, pDoor);
+            hSearchDoor = pdoor->GetHandle();
+            CombatGroup_ReserveSearchDoor(pcombatGroup, pdoor);
         }
     }
     if (!spPath)

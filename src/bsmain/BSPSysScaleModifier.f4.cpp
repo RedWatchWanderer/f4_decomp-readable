@@ -86,18 +86,18 @@ public:
 NiObject* BSPSysScaleModifier::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3b);
-    BSPSysScaleModifier* clone = new BSPSysScaleModifier;
-    CopyMembers(clone, kCloning);
-    NiRefObject* old = clone->curve.p;
+    BSPSysScaleModifier* pkObject = new BSPSysScaleModifier;
+    CopyMembers(pkObject, kCloning);
+    NiRefObject* old = pkObject->curve.p;
     NiRefObject* incoming = curve.p;
     if (old != incoming)
     {
         if (incoming)
             _InterlockedIncrement(&incoming->refCount);
-        clone->curve.p = incoming;
+        pkObject->curve.p = incoming;
         if (old && AtomicDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
-    return clone;
+    return pkObject;
 }
 }   // namespace ns_BSPSysScaleModifier_CreateClone

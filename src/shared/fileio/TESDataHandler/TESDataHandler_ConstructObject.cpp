@@ -952,13 +952,13 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
     AutoSetConstructingObjectFlag setConstructingObjectFlag;
 
     bool bAddRefToCell = true;
-    ENUM_FORM_ID eFormType = pFile->GetTESForm();
+    ENUM_FORM_ID eformID = pFile->GetTESForm();
 
-    if (ucGameSettingsLoadState == 0 && eFormType == GMST_ID)
+    if (ucGameSettingsLoadState == 0 && eformID == GMST_ID)
     {
         ucGameSettingsLoadState = 1;
     }
-    else if (ucGameSettingsLoadState == 1 && eFormType != GMST_ID)
+    else if (ucGameSettingsLoadState == 1 && eformID != GMST_ID)
     {
         ucGameSettingsLoadState = 2;
         Main::OnGameSettingsLoaded();
@@ -972,9 +972,9 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         }
         if (pForm)
         {
-            if (pForm->cFormType != eFormType)
+            if (pForm->cFormType != eformID)
             {
-                if ((eFormType != ARMO_ID && eFormType != ARMA_ID) ||
+                if ((eformID != ARMO_ID && eformID != ARMA_ID) ||
                     (pForm->cFormType != ARMO_ID && pForm->cFormType != ARMA_ID))
                 {
                     return false;
@@ -1096,7 +1096,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
 
     ClearOutOfDateDataFunctor clearOutOfDateDataFunc(pFile);
 
-    switch (eFormType)
+    switch (eformID)
     {
     case TES4_ID:
     {
@@ -1114,10 +1114,10 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 for (unsigned int i = 0; i < uiCount; ++i)
                 {
                     unsigned int iformID = pIDs[i];
-                    TESFile* pIndexFile = pFile->GetIndexFile((iformID >> 24) + 1);
-                    if (!pIndexFile)
-                        pIndexFile = pFile;
-                    pIndexFile->AdjustFormIDFileIndex(iformID);
+                    TESFile* plistfile = pFile->GetIndexFile((iformID >> 24) + 1);
+                    if (!plistfile)
+                        plistfile = pFile;
+                    plistfile->AdjustFormIDFileIndex(iformID);
                     TESFile::SetTempIDOwnedByFile(iformID, pFile);
                 }
                 break;
@@ -1131,10 +1131,10 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 for (unsigned int i = 1; i < uiCount; ++i)
                 {
                     unsigned int iformID = pData[i];
-                    TESFile* pIndexFile = pFile->GetIndexFile((iformID >> 24) + 1);
-                    if (!pIndexFile)
-                        pIndexFile = pFile;
-                    pIndexFile->AdjustFormIDFileIndex(iformID);
+                    TESFile* plistfile = pFile->GetIndexFile((iformID >> 24) + 1);
+                    if (!plistfile)
+                        plistfile = pFile;
+                    plistfile->AdjustFormIDFileIndex(iformID);
                     TESFile::SetTypeForTransientFormID(iformID, static_cast<ENUM_FORM_ID>(pData[0]));
                 }
                 break;
@@ -1240,7 +1240,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         else
         {
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href =
-                TESObjectREFR::CreateReference(static_cast<unsigned char>(eFormType), !TESObjectCELL::GetLoadingTempData());
+                TESObjectREFR::CreateReference(static_cast<unsigned char>(eformID), !TESObjectCELL::GetLoadingTempData());
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
         }
 
@@ -1254,7 +1254,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 }
                 if (!spref->data.pObjectReference)
                 {
-                    spref->cFormType = static_cast<unsigned char>(eFormType);
+                    spref->cFormType = static_cast<unsigned char>(eformID);
                 }
                 if (pLastLoadedCell->GetPersistentCell())
                 {
@@ -1269,11 +1269,11 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                     listBadForms.AddHead(spref);
                 }
                 bAddRefToCell = false;
-                Actor* pActor = dynamic_cast<Actor*>(static_cast<TESObjectREFR*>(spref));
-                if (pActor)
+                Actor* pmob = dynamic_cast<Actor*>(static_cast<TESObjectREFR*>(spref));
+                if (pmob)
                 {
                     ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-                    pLists->RemoveReference(pActor->GetActorHandle(), PROCESS_TYPE_LOW);
+                    pLists->RemoveReference(pmob->GetActorHandle(), PROCESS_TYPE_LOW);
                 }
             }
 
@@ -1308,12 +1308,12 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                             TESObjectCELL* pParentCell = spref->pParentCell;
                             if (pParentCell)
                             {
-                                TESObjectCELL* pCoordCell = pLastLoadedCell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location);
-                                if (pParentCell != pCoordCell)
+                                TESObjectCELL* pnewparent = pLastLoadedCell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location);
+                                if (pParentCell != pnewparent)
                                 {
-                                    if (pCoordCell)
+                                    if (pnewparent)
                                     {
-                                        pCoordCell->AddReference(spref, false);
+                                        pnewparent->AddReference(spref, false);
                                     }
                                     else if (!spref->GetFullLODRef())
                                     {
@@ -1423,7 +1423,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
     case CPTH_ID:
         if (!pForm)
         {
-            TESForm* pNewForm = TESDataHandler::CreateFormOfType(eFormType);
+            TESForm* pNewForm = TESDataHandler::CreateFormOfType(eformID);
             TESDataHandler::LoadForm(pNewForm, pFile);
         }
         else
@@ -1493,12 +1493,12 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         }
         else
         {
-            pForm = TESDataHandler::CreateFormOfType(eFormType);
+            pForm = TESDataHandler::CreateFormOfType(eformID);
             bNewForm = true;
         }
         if (!pForm)
         {
-            if (pFile->m_currentform.form != 0 || eFormType == NO_FORM)
+            if (pFile->m_currentform.form != 0 || eformID == NO_FORM)
             {
                 BSCoreMessage::Command("ShowNext", 0, 0, 0);
             }

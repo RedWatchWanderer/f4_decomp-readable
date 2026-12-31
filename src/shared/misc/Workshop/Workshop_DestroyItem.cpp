@@ -127,11 +127,11 @@ namespace Workshop
         bool bSpline = TESObjectREFR_IsSpline(arspRefr);
         if (aPreExisting && !bStoreInWorkshop && !bSpline && spworkshop)
         {
-            ExtraData* pExtra = (ExtraData*)TESObjectREFR_GetExtraData(spworkshop, 0xbf);
-            if (pExtra)
+            ExtraData* pextra = (ExtraData*)TESObjectREFR_GetExtraData(spworkshop, 0xbf);
+            if (pextra)
             {
                 Workshop_PerformBedChecksG = true;
-                pExtra->AddDeletedItem(*arspRefr);
+                pextra->AddDeletedItem(*arspRefr);
                 if (!aBatch)
                     UIUtils::PlayMenuSound("UIWorkshopModeItemStore");
             }

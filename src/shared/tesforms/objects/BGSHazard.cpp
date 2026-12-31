@@ -567,9 +567,9 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
         case 0x4c4d424f: // template
         case 0x544c424f: // template
         {
-            Items* items = self->GetObjectTemplate();
-            if (items != nullptr)
-                BGSMod_Template_Items_Load(items, apFile);
+            Items* ptemplate = self->GetObjectTemplate();
+            if (ptemplate != nullptr)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
 

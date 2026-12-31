@@ -621,13 +621,13 @@ struct LevelUpMenu
 
 void LevelUpMenu::LevelUpMenu_PlayPerkSound(uint32_t auiFormID)
 {
-    SoundData* sound = 0;
-    LocalTESForm* form = TESForm_GetFormByNumericID(auiFormID);
-    if (form && form->formType == 0x5f)
-        sound = form->sound;
+    SoundData* psndDesc = 0;
+    LocalTESForm* pform = TESForm_GetFormByNumericID(auiFormID);
+    if (pform && pform->formType == 0x5f)
+        psndDesc = pform->sound;
     handle.BSSoundHandle_Stop();
-    if (sound) {
-        BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, sound->descriptor, 0.0f, 0x10, 0);
+    if (psndDesc) {
+        BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, psndDesc->descriptor, 0.0f, 0x10, 0);
         handle.BSSoundHandle_Play();
     }
 }
@@ -709,9 +709,9 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
             uint32_t uimaxPerkRank = 0;
             const BGSPerk* plowestPerkInChain = nullptr;
             PipboyPerksData::GetPerkRankInfo(form, plowestPerkInChain, curRank, uimaxPerkRank);
-            bool hasRank = (curRank != 0);
+            bool bplayerOwned = (curRank != 0);
             if (plowestPerkInChain->GetIsPlayable()) {
-                CreatePerkObject(plowestPerkInChain, curRank, uimaxPerkRank, hasRank);
+                CreatePerkObject(plowestPerkInChain, curRank, uimaxPerkRank, bplayerOwned);
             }
             MarkPerkChainProcessed(plowestPerkInChain);
         }

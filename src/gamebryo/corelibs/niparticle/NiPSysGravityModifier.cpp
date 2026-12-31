@@ -79,21 +79,21 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysGravityModifier), 0, false);
-	NiPSysGravityModifier* clone;
+	NiPSysGravityModifier* pkObject;
 	if (memory)
-		clone = NiPSysGravityModifier_ctor(memory);
+		pkObject = NiPSysGravityModifier_ctor(memory);
 	else
-		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, &kCloning);
-	clone->gravityAxis = self->gravityAxis;
-	clone->decay = self->decay;
-	clone->strength = self->strength;
-	clone->forceType = self->forceType;
-	clone->turbulence = self->turbulence;
-	clone->scale = self->scale;
-	clone->worldAligned = self->worldAligned;
+		pkObject = 0;
+	NiPSysModifier_CopyMembers(self, pkObject, &kCloning);
+	pkObject->gravityAxis = self->gravityAxis;
+	pkObject->decay = self->decay;
+	pkObject->strength = self->strength;
+	pkObject->forceType = self->forceType;
+	pkObject->turbulence = self->turbulence;
+	pkObject->scale = self->scale;
+	pkObject->worldAligned = self->worldAligned;
 	save.Restore();
-	return (NiObject*)clone;
+	return (NiObject*)pkObject;
 }
 }   // namespace ns_NiPSysGravityModifier_CreateClone
 

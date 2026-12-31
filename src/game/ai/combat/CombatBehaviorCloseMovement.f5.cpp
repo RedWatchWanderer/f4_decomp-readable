@@ -246,14 +246,14 @@ void CombatBehaviorCircle::Enter() {
     if (c->pCombatState->bTargetKnown) {
       NiPoint3 vec = spattacker.actor->data.Location - target->data.Location;
       const float squared = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;
-      const float reach = CurrentController()->pCombatInventory->fOptimalMinRange;
-      if (squared < reach * reach)
-        vec *= reach / vec.Length();
+      const float foptimalDistance = CurrentController()->pCombatInventory->fOptimalMinRange;
+      if (squared < foptimalDistance * foptimalDistance)
+        vec *= foptimalDistance / vec.Length();
       NiPoint3 newLocation = NiPoint3::ZERO;
-      bool left = BSRandom_Float0To1() <= 0.5f;
+      bool bleft = BSRandom_Float0To1() <= 0.5f;
       float angle = CombatAIFormulas_CalcCircleAngle(attacker, target);
-      for (unsigned attempt = 0; attempt < 2; left = !left, ++attempt) {
-        BSUtilities_RotateVector_2(vec, left ? -angle : angle, newLocation, 2);
+      for (unsigned attempt = 0; attempt < 2; bleft = !bleft, ++attempt) {
+        BSUtilities_RotateVector_2(vec, bleft ? -angle : angle, newLocation, 2);
         newLocation += targetLoc;
         if (!Actor_IsPointInAimCone(target, newLocation, DEG_1_CombatBehaviorCloseMovement * fCombatCircleViewConeAngle_uValue_str))
           continue;
@@ -261,8 +261,8 @@ void CombatBehaviorCircle::Enter() {
         float radius = Actor_GetRadius(attacker);
         if (!(radius > minimum))
           radius = minimum;
-        float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, left ? 2 : 3);
-        if (!c->CheckStraightPath(newLocation, speed, radius,
+        float fspeed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, bleft ? 2 : 3);
+        if (!c->CheckStraightPath(newLocation, fspeed, radius,
                                   c->pCombatState->bTarget360LOS ? 9 : 1))
           continue;
         NiPoint3 newLocationOffset = newLocation - targetLoc;
@@ -519,10 +519,10 @@ void CombatBehaviorBackoff::Enter() {
       destination.x = pos.x + offset.x;
       destination.y = pos.y + offset.y;
       destination.z = pos.z + offset.z;
-      float speed = CombatPath::CalculateSpeed(
+      float fspeed = CombatPath::CalculateSpeed(
           attacker, static_cast<CombatPath::SPEED>(2),
           static_cast<CombatPath::DIRECTION>(1));
-      if (CurrentController()->CheckStraightPath(destination, speed, 64.f, 1)) {
+      if (CurrentController()->CheckStraightPath(destination, fspeed, 64.f, 1)) {
         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(
                                    attacker, destination, -1.f, 2));
         spPath.ptr->Start();

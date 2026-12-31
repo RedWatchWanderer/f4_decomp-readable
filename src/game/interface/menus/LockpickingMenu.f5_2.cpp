@@ -300,13 +300,13 @@ public:
 
 // src: PC_PDB_2019 0x14129d520
 void LockpickingMenu::CreateSweetSpot() {
-    float fSkill = pPlayer_2->GetClampedActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pLOCKPICKING);
+    float flockpickSkill = pPlayer_2->GetClampedActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pLOCKPICKING);
     float fperkBonuses = 1.0f;
     BGSObjectInstance lockInstance(LockpickingMenu_pLockTarget_S, 0);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_LOCKPICKING_SWEET_SPOT, pPlayer_2, &lockInstance, &fperkBonuses);
 
-    fSweetSpotLength = GamePlayFormulas::GetSweetSpotAngle(fSkill, LockpickingMenu_eLockLevel_S, uiPicksBroken, fperkBonuses);
-    fPartialPickLength = GamePlayFormulas::GetPartialPickAngle(fSkill, LockpickingMenu_eLockLevel_S);
+    fSweetSpotLength = GamePlayFormulas::GetSweetSpotAngle(flockpickSkill, LockpickingMenu_eLockLevel_S, uiPicksBroken, fperkBonuses);
+    fPartialPickLength = GamePlayFormulas::GetPartialPickAngle(flockpickSkill, LockpickingMenu_eLockLevel_S);
 
     float fHalfSweetSpot = fSweetSpotLength * 0.5f;
     float fMinAngle = fHalfSweetSpot - fPickMaxAngle_uValue_str;
@@ -327,7 +327,7 @@ void LockpickingMenu::CreateSweetSpot() {
         fPickAngle = BSRandom::Float(fMinAngle, fMaxAngle);
     }
 
-    fPickBreakSecs = GamePlayFormulas::GetPickBreakSeconds(fSkill, LockpickingMenu_eLockLevel_S, 1.0f);
+    fPickBreakSecs = GamePlayFormulas::GetPickBreakSeconds(flockpickSkill, LockpickingMenu_eLockLevel_S, 1.0f);
 
     Scaleform::GFx::Value params[3];
     params[0].SetNumber(fSweetSpotCenter);

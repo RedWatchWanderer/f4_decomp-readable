@@ -205,36 +205,36 @@ bool Script::TriggerPipboyEffect(const SCRIPT_PARAMETER* apParameters, const cha
     } else if (!strcmp(input, "dumphud")) {
         BSGraphics_RenderTargetManager_SaveRenderTargetToFile(&BSGraphics_gRenderTargetManager, 62, "hud_target.tga", BSGraphics::TEXTURE_FILE_FORMAT_TGA, true);
     } else if (!strcmp(input, "disable")) {
-        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(strparam0);
-        if (renderer)
-            renderer->Disable();
+        Interface3D::Renderer* pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr)
+            pr->Disable();
     } else if (!strcmp(input, "switch")) {
-        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(strparam0);
-        if (renderer) {
-            bool postAA = !renderer->postAA;
-            renderer->postAA = postAA;
-            const char* name = renderer->name.QString();
+        Interface3D::Renderer* pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr) {
+            bool postAA = !pr->postAA;
+            pr->postAA = postAA;
+            const char* name = pr->name.QString();
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s is now rendering %s.", name, postAA ? "after AA" : "before AA");
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("usage: pip switch <renderername>");
         }
     } else if (!strcmp(input, "enable")) {
-        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(strparam0);
-        if (renderer)
-            renderer->Enable(false);
+        Interface3D::Renderer* pr = Interface3D::Renderer::GetByName(strparam0);
+        if (pr)
+            pr->Enable(false);
     } else if (!strcmp(input, "hl")) {
-        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(InterfaceStrings::QExamineMenuItem3D());
-        if (renderer)
-            renderer->Debug_HighlightFirstObjectInOffscreen3D();
+        Interface3D::Renderer* pr = Interface3D::Renderer::GetByName(InterfaceStrings::QExamineMenuItem3D());
+        if (pr)
+            pr->Debug_HighlightFirstObjectInOffscreen3D();
         else
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("couldn't find renderer");
     } else if (!strcmp(input, "testlight")) {
-        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(InterfaceStrings::QBookMenu());
+        Interface3D::Renderer* pr = Interface3D::Renderer::GetByName(InterfaceStrings::QBookMenu());
         float x = static_cast<float>(atof(param2));
         float y = static_cast<float>(atof(param1));
         float z = static_cast<float>(atof(param0));
-        renderer->MainScreen_ClearLights();
-        renderer->MainScreen_AddPointLight(NiPoint3(z, y, x), NiColor(1.0f, 1.0f, 1.0f), 650.0f, 4.0f);
+        pr->MainScreen_ClearLights();
+        pr->MainScreen_AddPointLight(NiPoint3(z, y, x), NiColor(1.0f, 1.0f, 1.0f), 650.0f, 4.0f);
     } else {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unknown pipboy command.");
     }
@@ -1120,19 +1120,19 @@ bool Script::SetPapyrusVariable(const SCRIPT_PARAMETER* apParameters, const char
                                 Script* apScript, ScriptLocals* apScriptLocals,
                                 float& afReturnValue, unsigned int& auiOffset)
 {
-    bool bResult = true;
+    bool bresult = true;
     if (apRefObject)
     {
         char pvarnameA[512] = { 0 };
         char pvarvalueA[512] = { 0 };
 
-        bResult = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pvarnameA, pvarvalueA);
-        if (bResult && pvarnameA[0] && pvarvalueA[0])
+        bresult = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pvarnameA, pvarvalueA);
+        if (bresult && pvarnameA[0] && pvarvalueA[0])
         {
             SmartVM spVM(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
             IObjectHandlePolicy* pPolicy = spVM.ptr->GetObjectHandlePolicy();
             uint32_t uiFormType = apRefObject->cFormType;
-            uint64_t uiHandle = pPolicy->GetHandleForObject(uiFormType, apRefObject);
+            uint64_t hobjHandle = pPolicy->GetHandleForObject(uiFormType, apRefObject);
 
             SetPapyrusVarFunctor kfunctor = { spVM, BSFixedString(), pvarvalueA };
             char* pSuffix = strstr(pvarnameA, "_var");
@@ -1142,11 +1142,11 @@ bool Script::SetPapyrusVariable(const SCRIPT_PARAMETER* apParameters, const char
 
             ThreadScrapFunction kFunc;
             BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(&kFunc, &kfunctor);
-            spVM.ptr->ForEachObject(uiHandle, kFunc);
+            spVM.ptr->ForEachObject(hobjHandle, kFunc);
         }
     }
 
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_Script_SetPapyrusVariable
 
@@ -1573,12 +1573,12 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
                        tes_2->interiorCell->methods->GetFormEditorID(
                            tes_2->interiorCell));
     } else {
-      TESWorldSpace *world = TES_GetWorldSpace(tes_2);
-      if (world) {
+      TESWorldSpace *pworld = TES_GetWorldSpace(tes_2);
+      if (pworld) {
         int y = tes_2->gridY;
         int x = tes_2->gridX;
         FormatTextBuffer(input.data, 512, "%s-%s.%i.%i.txt", "TexDump",
-                         world->methods->GetFormEditorID(world), x, y);
+                         pworld->methods->GetFormEditorID(pworld), x, y);
       } else {
         FormatTextBuffer(input.data, 512, "%s-UNKNOWN.txt", "TexDump");
       }
@@ -2700,9 +2700,9 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, ArS
     ExtraDataList_GetUniqueID(arStack->extraDataList, reinterpret_cast<uint16_t*>(&uniqueID), &baseID);
     if ((uint16_t)uniqueID != 0)
     {
-        uint64_t printTarget = GameScript_HandlePolicy_GetHandleForInventoryID((uint16_t)uniqueID, baseID);
+        uint64_t objHandle = GameScript_HandlePolicy_GetHandleForInventoryID((uint16_t)uniqueID, baseID);
         void* printHeaderPtr = &printItemHeader;
-        PrintPapyrusValues_lambda_81934d21(printTarget, lambda->spVM, lambda->PapyrusVarAndScriptName, &printHeaderPtr);
+        PrintPapyrusValues_lambda_81934d21(objHandle, lambda->spVM, lambda->PapyrusVarAndScriptName, &printHeaderPtr);
     }
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle;
@@ -3494,11 +3494,11 @@ ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* 
 
         if (kpropTypeInfo.index != -1) {
             TESScriptFunctions_Console_lambda_21844c15_operator_call(context->unk18);
-            uint32_t index = static_cast<uint32_t>(kpropTypeInfo.index);
-            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, index, asPropertyName, context->unk28)) {
+            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.index);
+            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, uivarIndex, asPropertyName, context->unk28)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
-                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, index)) {
+                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, uivarIndex)) {
                     uint32_t slot = SortedFind_BSFixedString_int(context->unk30, &variableName, (void*)&CaseInsensitiveCompare);
                     if (slot < context->unk30->count)
                         BSTArray_BSFixedString_BSScrapArrayAllocator_Remove(context->unk30, slot, 1);
@@ -3688,11 +3688,11 @@ ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* 
 
         if (kpropTypeInfo.index != -1) {
             TESScriptFunctions_Console_lambda_f1c41846_operator_call(context->unk18);
-            uint32_t index = static_cast<uint32_t>(kpropTypeInfo.index);
-            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, index, asPropertyName, context->unk28)) {
+            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.index);
+            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, uivarIndex, asPropertyName, context->unk28)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
-                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, index)) {
+                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, uivarIndex)) {
                     uint32_t slot = SortedFind_BSFixedString_int(context->unk30, &variableName, (void*)&CaseInsensitiveCompare);
                     if (slot < context->unk30->count)
                         BSTArray_BSFixedString_BSScrapArrayAllocator_Remove(context->unk30, slot, 1);
@@ -4076,11 +4076,11 @@ ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* 
 
         if (kpropTypeInfo.index != -1) {
             TESScriptFunctions_Console_lambda_74861679_operator_call(context->unk18);
-            uint32_t index = static_cast<uint32_t>(kpropTypeInfo.index);
-            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, index, asPropertyName, context->unk28)) {
+            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.index);
+            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, uivarIndex, asPropertyName, context->unk28)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
-                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, index)) {
+                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, uivarIndex)) {
                     uint32_t slot = SortedFind_BSFixedString_int(context->unk30, &variableName, (void*)&CaseInsensitiveCompare);
                     if (slot < context->unk30->count)
                         BSTArray_BSFixedString_BSScrapArrayAllocator_Remove(context->unk30, slot, 1);
@@ -4270,11 +4270,11 @@ ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* 
 
         if (kpropTypeInfo.index != -1) {
             TESScriptFunctions_Console_lambda_1ff37b2e_operator_call(context->unk18);
-            uint32_t index = static_cast<uint32_t>(kpropTypeInfo.index);
-            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, index, asPropertyName, context->unk28)) {
+            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.index);
+            if (PrintPapyrusVariableToConsole(context->unk20, context->typeInfo, uivarIndex, asPropertyName, context->unk28)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
-                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, index)) {
+                if (BSScript_ObjectTypeInfo_GetNameForVariable(*(TypeInfoPtr*)context->typeInfo, &variableName, uivarIndex)) {
                     uint32_t slot = SortedFind_BSFixedString_int(context->unk30, &variableName, (void*)&CaseInsensitiveCompare);
                     if (slot < context->unk30->count)
                         BSTArray_BSFixedString_BSScrapArrayAllocator_Remove(context->unk30, slot, 1);

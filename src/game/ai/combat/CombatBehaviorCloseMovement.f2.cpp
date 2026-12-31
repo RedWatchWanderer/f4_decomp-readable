@@ -70,16 +70,16 @@ unsigned char CombatInventory_CanChangeEquipment(void*);
 
 int CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged()
 {
-    unsigned char value = 0;
+    unsigned char bresult = 0;
     Object4* inventory = CombatBehaviorController_pCurrentThread->m158->m68->m50;
     if (fCombatRangedDistance_uValue_str < inventory->m1b8)
     {
         if (CombatInventory_CanChangeEquipment(inventory) != 0)
         {
-            value = 1;
+            bresult = 1;
         }
     }
-    return value;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged
 
@@ -519,8 +519,8 @@ void CombatBehaviorFallbackToRanged::Enter()
             }
             const Private::NiPoint3A step(direction.x, direction.y, direction.z);
             NiPoint3 destination = Private::Loc(spattacker.pPointer) + step;
-            float fSpeed = CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_SPRINT, CombatPath::DIRECTION_BACKWARD);
-            if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(destination, fSpeed, real_bf800000, 1))
+            float fspeed = CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_SPRINT, CombatPath::DIRECTION_BACKWARD);
+            if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(destination, fspeed, real_bf800000, 1))
             {
                 NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(spattacker.pPointer, destination, CombatPath_DEFAULT_RADIUS, 2));
                 spPath->Start();

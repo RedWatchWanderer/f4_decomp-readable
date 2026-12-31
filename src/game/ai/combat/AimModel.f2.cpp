@@ -471,23 +471,23 @@ public:
 void AimModel::ApplyAimAdjust(NiPoint2 &arRecoilEulerRad) {
   arRecoilEulerRad = CurrentRecoilRad - PrevRecoilRad;
   if (&rActor == TESObjectREFR_pPlayerRefr) {
-    float pitch = -pPlayer_2->GetLooking();
-    float heading = pPlayer_2->GetAimHeading();
-    float currentSq = CurrentRecoilRad.SqrLength();
-    float targetSq = TargetRecoilRad.SqrLength();
-    if (currentSq < 0.0001f && targetSq < 0.0001f) {
-      PreShotAimRad.x = heading;
-      PreShotAimRad.y = pitch;
-    } else if (targetSq < currentSq) {
-      NiPoint2 delta;
-      delta.x = heading - PreShotAimRad.x;
-      delta.y = pitch - PreShotAimRad.y;
-      float rx = TargetRecoilRad.x > 0.0f ? Clamp(delta.x / TargetRecoilRad.x, 0.0f, 1.0f) : 0.0f;
-      float ry = TargetRecoilRad.y > 0.0f ? Clamp(delta.y / TargetRecoilRad.y, 0.0f, 1.0f) : 0.0f;
-      TargetRecoilRad.x *= rx;
-      TargetRecoilRad.y *= ry;
-      CurrentRecoilRad.x *= rx;
-      CurrentRecoilRad.y *= ry;
+    float fcurrentPitch = -pPlayer_2->GetLooking();
+    float fcurrentYaw = pPlayer_2->GetAimHeading();
+    float fcurrentRecoilSqLength = CurrentRecoilRad.SqrLength();
+    float ftargetRecoilSqLength = TargetRecoilRad.SqrLength();
+    if (fcurrentRecoilSqLength < 0.0001f && ftargetRecoilSqLength < 0.0001f) {
+      PreShotAimRad.x = fcurrentYaw;
+      PreShotAimRad.y = fcurrentPitch;
+    } else if (ftargetRecoilSqLength < fcurrentRecoilSqLength) {
+      NiPoint2 prevToCurrentAim;
+      prevToCurrentAim.x = fcurrentYaw - PreShotAimRad.x;
+      prevToCurrentAim.y = fcurrentPitch - PreShotAimRad.y;
+      float fyawPercent = TargetRecoilRad.x > 0.0f ? Clamp(prevToCurrentAim.x / TargetRecoilRad.x, 0.0f, 1.0f) : 0.0f;
+      float fpitchPercent = TargetRecoilRad.y > 0.0f ? Clamp(prevToCurrentAim.y / TargetRecoilRad.y, 0.0f, 1.0f) : 0.0f;
+      TargetRecoilRad.x *= fyawPercent;
+      TargetRecoilRad.y *= fpitchPercent;
+      CurrentRecoilRad.x *= fyawPercent;
+      CurrentRecoilRad.y *= fpitchPercent;
     }
   }
   PrevRecoilRad = CurrentRecoilRad;

@@ -444,7 +444,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     if (process->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;
     if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(process) != 0) return false;
     TESPackage* activatorPackage = AIProcess_GetPackageThatIsRunning_2(At<void*>(activator, 0x300));
-    TESPackage* targetPackage = AIProcess_GetPackageThatIsRunning_2(process);
+    TESPackage* potherpackage = AIProcess_GetPackageThatIsRunning_2(process);
     if (activator == TESObjectREFR::pPlayerRefr && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) {
         AIProcess_SetDefaultHeadTrackTarget(At<void*>(activator, 0x300), activator, target);
         AIProcess_SetPlayerActivated(process, true);
@@ -536,9 +536,9 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         if (!Actor_GetAllowPickpocket(target)) return true;
         if (Actor_IsAngryWithPlayer(target) || (!Actor_IsKnockedOut(target) && AIProcess_GetPickpocketed(At<void*>(target, 0x300)))) {
             void* name = &At<uint8_t>(Actor_GetNPC(target), 0x120);
-            const char* text = VFn<const char* (*)(void*)>(name, 8)(name);
+            const char* pfullname = VFn<const char* (*)(void*)>(name, 8)(name);
             char strTemp[0x104];
-            FormatTextBuffer(strTemp, 0x104, "%s%s", text ? text : str_empty, sNoPickpocketAgain_uValue_str);
+            FormatTextBuffer(strTemp, 0x104, "%s%s", pfullname ? pfullname : str_empty, sNoPickpocketAgain_uValue_str);
             SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
             return false;
         }
@@ -599,8 +599,8 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     Actor_InterruptAttack(activator);
                     Actor_InterruptAttack(target);
                     NiPointer<TESObjectREFR> sptarget = ResolveHandle(At<AIProcess*>(target, 0x300)->GetTarget());
-                    if (sptarget == pPlayer && targetPackage && targetPackage->type == 0) {
-                        if (targetPackage->GetIdles() && targetPackage->GetIdles()->size == 0)
+                    if (sptarget == pPlayer && potherpackage && potherpackage->type == 0) {
+                        if (potherpackage->GetIdles() && potherpackage->GetIdles()->size == 0)
                             AIProcess_AddToProcedureIndexRunning(process, activator, 2);
                         else
                             AIProcess_AddToProcedureIndexRunning(process, target, 1);

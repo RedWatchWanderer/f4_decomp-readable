@@ -1445,32 +1445,32 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     const float* extent0 = box0.GetExtents();
     const float* extent1 = box1.GetExtents();
 
-    NiPoint3 relativeVelocity;      // of the second box, seen from the first
+    NiPoint3 W;      // of the second box, seen from the first
     NiPoint3 startOffset;           // from the first centre to the second, now
-    NiPoint3 endOffset;             // the same at fTime
+    NiPoint3 D1;             // the same at fTime
     float AB[3][3];            // each axis of the first box with each axis of the second
     float absAxisDot[3][3];
-    float startAlong0[3];           // the start offset along each axis of the first box
+    float AD0[3];           // the start offset along each axis of the first box
     float endAlong0[3];             // the end offset along each axis of the first box
     float startAlong1[3];           // the same along the second box's axes
     float endAlong1[3];
     float radius1Along0[3];         // the second box's radius along each axis of the first
     float radius0Along1[3];         // the first box's radius along each axis of the second
     float radius0;
-    float radius1;
-    float distance;
+    float R1;
+    float R;
     float reach;
 
-    relativeVelocity = kV1;
-    relativeVelocity -= kV0;
+    W = kV1;
+    W -= kV0;
     startOffset = box1.GetCenter();
     startOffset -= box0.GetCenter();
-    endOffset = relativeVelocity;
-    endOffset *= fTime;
-    endOffset += startOffset;
+    D1 = W;
+    D1 *= fTime;
+    D1 += startOffset;
 
     // the axis that stops separating the boxes last, and on which side
-    unsigned int hitAxis = 0;
+    unsigned int uiType = 0;
     int hitSide = 0;
     fIntrTime = 0.0f;
 
@@ -1478,8 +1478,8 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     AB[0][0] = axes0[0].Dot(axes1[0]);
     AB[0][1] = axes0[0].Dot(axes1[1]);
     AB[0][2] = axes0[0].Dot(axes1[2]);
-    startAlong0[0] = axes0[0].Dot(startOffset);
-    endAlong0[0] = axes0[0].Dot(endOffset);
+    AD0[0] = axes0[0].Dot(startOffset);
+    endAlong0[0] = axes0[0].Dot(D1);
     absAxisDot[0][0] = NiAbs(AB[0][0]);
     absAxisDot[0][1] = NiAbs(AB[0][1]);
     absAxisDot[0][2] = NiAbs(AB[0][2]);
@@ -1487,27 +1487,27 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     reach = extent0[0] + radius1Along0[0];
     {
         float crossing;
-        if ((startAlong0[0]) > (reach))
+        if ((AD0[0]) > (reach))
         {
             if ((endAlong0[0]) > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (startAlong0[0])) / ((endAlong0[0]) - (startAlong0[0]));
+            crossing = (fTime) * ((reach) - (AD0[0])) / ((endAlong0[0]) - (AD0[0]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (1);
+                (uiType) = (1);
                 (hitSide) = 1;
             }
         }
-        else if ((startAlong0[0]) < -(reach))
+        else if ((AD0[0]) < -(reach))
         {
             if ((endAlong0[0]) < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (startAlong0[0])) / ((endAlong0[0]) - (startAlong0[0]));
+            crossing = -(fTime) * ((reach) + (AD0[0])) / ((endAlong0[0]) - (AD0[0]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (1);
+                (uiType) = (1);
                 (hitSide) = -1;
             }
         }
@@ -1517,8 +1517,8 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     AB[1][0] = axes0[1].Dot(axes1[0]);
     AB[1][1] = axes0[1].Dot(axes1[1]);
     AB[1][2] = axes0[1].Dot(axes1[2]);
-    startAlong0[1] = axes0[1].Dot(startOffset);
-    endAlong0[1] = axes0[1].Dot(endOffset);
+    AD0[1] = axes0[1].Dot(startOffset);
+    endAlong0[1] = axes0[1].Dot(D1);
     absAxisDot[1][0] = NiAbs(AB[1][0]);
     absAxisDot[1][1] = NiAbs(AB[1][1]);
     absAxisDot[1][2] = NiAbs(AB[1][2]);
@@ -1526,27 +1526,27 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     reach = extent0[1] + radius1Along0[1];
     {
         float crossing;
-        if ((startAlong0[1]) > (reach))
+        if ((AD0[1]) > (reach))
         {
             if ((endAlong0[1]) > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (startAlong0[1])) / ((endAlong0[1]) - (startAlong0[1]));
+            crossing = (fTime) * ((reach) - (AD0[1])) / ((endAlong0[1]) - (AD0[1]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (2);
+                (uiType) = (2);
                 (hitSide) = 1;
             }
         }
-        else if ((startAlong0[1]) < -(reach))
+        else if ((AD0[1]) < -(reach))
         {
             if ((endAlong0[1]) < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (startAlong0[1])) / ((endAlong0[1]) - (startAlong0[1]));
+            crossing = -(fTime) * ((reach) + (AD0[1])) / ((endAlong0[1]) - (AD0[1]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (2);
+                (uiType) = (2);
                 (hitSide) = -1;
             }
         }
@@ -1556,8 +1556,8 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     AB[2][0] = axes0[2].Dot(axes1[0]);
     AB[2][1] = axes0[2].Dot(axes1[1]);
     AB[2][2] = axes0[2].Dot(axes1[2]);
-    startAlong0[2] = axes0[2].Dot(startOffset);
-    endAlong0[2] = axes0[2].Dot(endOffset);
+    AD0[2] = axes0[2].Dot(startOffset);
+    endAlong0[2] = axes0[2].Dot(D1);
     absAxisDot[2][0] = NiAbs(AB[2][0]);
     absAxisDot[2][1] = NiAbs(AB[2][1]);
     absAxisDot[2][2] = NiAbs(AB[2][2]);
@@ -1565,27 +1565,27 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     reach = extent0[2] + radius1Along0[2];
     {
         float crossing;
-        if ((startAlong0[2]) > (reach))
+        if ((AD0[2]) > (reach))
         {
             if ((endAlong0[2]) > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (startAlong0[2])) / ((endAlong0[2]) - (startAlong0[2]));
+            crossing = (fTime) * ((reach) - (AD0[2])) / ((endAlong0[2]) - (AD0[2]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (3);
+                (uiType) = (3);
                 (hitSide) = 1;
             }
         }
-        else if ((startAlong0[2]) < -(reach))
+        else if ((AD0[2]) < -(reach))
         {
             if ((endAlong0[2]) < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (startAlong0[2])) / ((endAlong0[2]) - (startAlong0[2]));
+            crossing = -(fTime) * ((reach) + (AD0[2])) / ((endAlong0[2]) - (AD0[2]));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (3);
+                (uiType) = (3);
                 (hitSide) = -1;
             }
         }
@@ -1593,7 +1593,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the second box's first axis
     startAlong1[0] = axes1[0].Dot(startOffset);
-    endAlong1[0] = axes1[0].Dot(endOffset);
+    endAlong1[0] = axes1[0].Dot(D1);
     radius0Along1[0] = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
     reach = radius0Along1[0] + extent1[0];
     {
@@ -1606,7 +1606,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (4);
+                (uiType) = (4);
                 (hitSide) = 1;
             }
         }
@@ -1618,7 +1618,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (4);
+                (uiType) = (4);
                 (hitSide) = -1;
             }
         }
@@ -1626,7 +1626,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the second box's second axis
     startAlong1[1] = axes1[1].Dot(startOffset);
-    endAlong1[1] = axes1[1].Dot(endOffset);
+    endAlong1[1] = axes1[1].Dot(D1);
     radius0Along1[1] = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
     reach = radius0Along1[1] + extent1[1];
     {
@@ -1639,7 +1639,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (5);
+                (uiType) = (5);
                 (hitSide) = 1;
             }
         }
@@ -1651,7 +1651,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (5);
+                (uiType) = (5);
                 (hitSide) = -1;
             }
         }
@@ -1659,7 +1659,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the second box's third axis
     startAlong1[2] = axes1[2].Dot(startOffset);
-    endAlong1[2] = axes1[2].Dot(endOffset);
+    endAlong1[2] = axes1[2].Dot(D1);
     radius0Along1[2] = (extent0[0] * absAxisDot[0][2]) + ((extent0[1] * absAxisDot[1][2])) + (extent0[2] * absAxisDot[2][2]);
     reach = radius0Along1[2] + extent1[2];
     {
@@ -1672,7 +1672,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (6);
+                (uiType) = (6);
                 (hitSide) = 1;
             }
         }
@@ -1684,7 +1684,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (6);
+                (uiType) = (6);
                 (hitSide) = -1;
             }
         }
@@ -1692,34 +1692,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's first axis crossed with the second box's first
     radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
-    radius1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
-    distance = (startAlong0[2] * AB[1][0]) - (startAlong0[1] * AB[2][0]);
-    reach = radius0 + radius1;
+    R1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
+    R = (AD0[2] * AB[1][0]) - (AD0[1] * AB[2][0]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][0])) - ((endAlong0[1]) * (AB[2][0]));
-            if (endValue > (reach))
+            q = ((endAlong0[2]) * (AB[1][0])) - ((endAlong0[1]) * (AB[2][0]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (7);
+                (uiType) = (7);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][0])) - ((endAlong0[1]) * (AB[2][0]));
-            if (endValue < -(reach))
+            q = ((endAlong0[2]) * (AB[1][0])) - ((endAlong0[1]) * (AB[2][0]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (7);
+                (uiType) = (7);
                 (hitSide) = -1;
             }
         }
@@ -1727,34 +1727,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's first axis crossed with the second box's second
     radius0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
-    radius1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
-    distance = (startAlong0[2] * AB[1][1]) - (startAlong0[1] * AB[2][1]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
+    R = (AD0[2] * AB[1][1]) - (AD0[1] * AB[2][1]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][1])) - ((endAlong0[1]) * (AB[2][1]));
-            if (endValue > (reach))
+            q = ((endAlong0[2]) * (AB[1][1])) - ((endAlong0[1]) * (AB[2][1]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (8);
+                (uiType) = (8);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][1])) - ((endAlong0[1]) * (AB[2][1]));
-            if (endValue < -(reach))
+            q = ((endAlong0[2]) * (AB[1][1])) - ((endAlong0[1]) * (AB[2][1]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (8);
+                (uiType) = (8);
                 (hitSide) = -1;
             }
         }
@@ -1762,34 +1762,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's first axis crossed with the second box's third
     radius0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
-    radius1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
-    distance = (startAlong0[2] * AB[1][2]) - (startAlong0[1] * AB[2][2]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
+    R = (AD0[2] * AB[1][2]) - (AD0[1] * AB[2][2]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][2])) - ((endAlong0[1]) * (AB[2][2]));
-            if (endValue > (reach))
+            q = ((endAlong0[2]) * (AB[1][2])) - ((endAlong0[1]) * (AB[2][2]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (9);
+                (uiType) = (9);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[2]) * (AB[1][2])) - ((endAlong0[1]) * (AB[2][2]));
-            if (endValue < -(reach))
+            q = ((endAlong0[2]) * (AB[1][2])) - ((endAlong0[1]) * (AB[2][2]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (9);
+                (uiType) = (9);
                 (hitSide) = -1;
             }
         }
@@ -1797,34 +1797,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's second axis crossed with the second box's first
     radius0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
-    radius1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
-    distance = (startAlong0[0] * AB[2][0]) - (startAlong0[2] * AB[0][0]);
-    reach = radius0 + radius1;
+    R1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
+    R = (AD0[0] * AB[2][0]) - (AD0[2] * AB[0][0]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][0])) - ((endAlong0[2]) * (AB[0][0]));
-            if (endValue > (reach))
+            q = ((endAlong0[0]) * (AB[2][0])) - ((endAlong0[2]) * (AB[0][0]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (10);
+                (uiType) = (10);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][0])) - ((endAlong0[2]) * (AB[0][0]));
-            if (endValue < -(reach))
+            q = ((endAlong0[0]) * (AB[2][0])) - ((endAlong0[2]) * (AB[0][0]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (10);
+                (uiType) = (10);
                 (hitSide) = -1;
             }
         }
@@ -1832,34 +1832,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's second axis crossed with the second box's second
     radius0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
-    radius1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
-    distance = (startAlong0[0] * AB[2][1]) - (startAlong0[2] * AB[0][1]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
+    R = (AD0[0] * AB[2][1]) - (AD0[2] * AB[0][1]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][1])) - ((endAlong0[2]) * (AB[0][1]));
-            if (endValue > (reach))
+            q = ((endAlong0[0]) * (AB[2][1])) - ((endAlong0[2]) * (AB[0][1]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (11);
+                (uiType) = (11);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][1])) - ((endAlong0[2]) * (AB[0][1]));
-            if (endValue < -(reach))
+            q = ((endAlong0[0]) * (AB[2][1])) - ((endAlong0[2]) * (AB[0][1]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (11);
+                (uiType) = (11);
                 (hitSide) = -1;
             }
         }
@@ -1867,34 +1867,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's second axis crossed with the second box's third
     radius0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
-    radius1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
-    distance = (startAlong0[0] * AB[2][2]) - (startAlong0[2] * AB[0][2]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
+    R = (AD0[0] * AB[2][2]) - (AD0[2] * AB[0][2]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][2])) - ((endAlong0[2]) * (AB[0][2]));
-            if (endValue > (reach))
+            q = ((endAlong0[0]) * (AB[2][2])) - ((endAlong0[2]) * (AB[0][2]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (12);
+                (uiType) = (12);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[0]) * (AB[2][2])) - ((endAlong0[2]) * (AB[0][2]));
-            if (endValue < -(reach))
+            q = ((endAlong0[0]) * (AB[2][2])) - ((endAlong0[2]) * (AB[0][2]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (12);
+                (uiType) = (12);
                 (hitSide) = -1;
             }
         }
@@ -1902,34 +1902,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's third axis crossed with the second box's first
     radius0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
-    radius1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
-    distance = (startAlong0[1] * AB[0][0]) - (startAlong0[0] * AB[1][0]);
-    reach = radius0 + radius1;
+    R1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
+    R = (AD0[1] * AB[0][0]) - (AD0[0] * AB[1][0]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][0])) - ((endAlong0[0]) * (AB[1][0]));
-            if (endValue > (reach))
+            q = ((endAlong0[1]) * (AB[0][0])) - ((endAlong0[0]) * (AB[1][0]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (13);
+                (uiType) = (13);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][0])) - ((endAlong0[0]) * (AB[1][0]));
-            if (endValue < -(reach))
+            q = ((endAlong0[1]) * (AB[0][0])) - ((endAlong0[0]) * (AB[1][0]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (13);
+                (uiType) = (13);
                 (hitSide) = -1;
             }
         }
@@ -1937,34 +1937,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's third axis crossed with the second box's second
     radius0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
-    radius1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
-    distance = (startAlong0[1] * AB[0][1]) - (startAlong0[0] * AB[1][1]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
+    R = (AD0[1] * AB[0][1]) - (AD0[0] * AB[1][1]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][1])) - ((endAlong0[0]) * (AB[1][1]));
-            if (endValue > (reach))
+            q = ((endAlong0[1]) * (AB[0][1])) - ((endAlong0[0]) * (AB[1][1]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (14);
+                (uiType) = (14);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][1])) - ((endAlong0[0]) * (AB[1][1]));
-            if (endValue < -(reach))
+            q = ((endAlong0[1]) * (AB[0][1])) - ((endAlong0[0]) * (AB[1][1]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (14);
+                (uiType) = (14);
                 (hitSide) = -1;
             }
         }
@@ -1972,34 +1972,34 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the first box's third axis crossed with the second box's third
     radius0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
-    radius1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
-    distance = (startAlong0[1] * AB[0][2]) - (startAlong0[0] * AB[1][2]);
-    reach = radius0 + radius1;
+    R1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
+    R = (AD0[1] * AB[0][2]) - (AD0[0] * AB[1][2]);
+    reach = radius0 + R1;
     {
-        float endValue, crossing;
-        if ((distance) > (reach))
+        float q, crossing;
+        if ((R) > (reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][2])) - ((endAlong0[0]) * (AB[1][2]));
-            if (endValue > (reach))
+            q = ((endAlong0[1]) * (AB[0][2])) - ((endAlong0[0]) * (AB[1][2]));
+            if (q > (reach))
                 return false;
-            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            crossing = (fTime) * ((reach) - (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (15);
+                (uiType) = (15);
                 (hitSide) = 1;
             }
         }
-        else if ((distance) < -(reach))
+        else if ((R) < -(reach))
         {
-            endValue = ((endAlong0[1]) * (AB[0][2])) - ((endAlong0[0]) * (AB[1][2]));
-            if (endValue < -(reach))
+            q = ((endAlong0[1]) * (AB[0][2])) - ((endAlong0[0]) * (AB[1][2]));
+            if (q < -(reach))
                 return false;
-            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            crossing = -(fTime) * ((reach) + (R)) / (q - (R));
             if (crossing > (fIntrTime) + FLT_EPSILON)
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (15);
+                (uiType) = (15);
                 (hitSide) = -1;
             }
         }
@@ -2007,10 +2007,10 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the contact point, on the feature the last separating axis names
     int row, column;
-    float coefficient0[3], coefficient1[3], along0, along1, denominator, term;
-    NiPoint3 offsetAtHit;
+    float coefficient0[3], coefficient1[3], along0, bd, denominator, tmp;
+    NiPoint3 D;
 
-    switch (hitAxis)
+    switch (uiType)
     {
         case 0:  // already touching: the middle of the centres
         {
@@ -2030,7 +2030,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         case 2:
         case 3:
         {
-            row = hitAxis - 1;
+            row = uiType - 1;
 
             {
                 if ((AB[row][0]) > 0.0f)
@@ -2082,7 +2082,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         case 5:
         case 6:
         {
-            column = hitAxis - 4;
+            column = uiType - 4;
 
             {
                 if ((AB[0][column]) > 0.0f)
@@ -2167,13 +2167,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[0][0] * AB[0][0]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[0].Dot(offsetAtHit);
-                along1 = axes1[0].Dot(offsetAtHit);
-                term = (AB[1][0] * coefficient0[1]) + (AB[2][0] * coefficient0[2]) - along1;
-                coefficient0[0] = (along0 + (AB[0][0] * term) + (AB[0][1] * coefficient1[1]) + (AB[0][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[0].Dot(D);
+                bd = axes1[0].Dot(D);
+                tmp = (AB[1][0] * coefficient0[1]) + (AB[2][0] * coefficient0[2]) - bd;
+                coefficient0[0] = (along0 + (AB[0][0] * tmp) + (AB[0][1] * coefficient1[1]) + (AB[0][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2236,13 +2236,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[0][1] * AB[0][1]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[0].Dot(offsetAtHit);
-                along1 = axes1[1].Dot(offsetAtHit);
-                term = (AB[1][1] * coefficient0[1]) + (AB[2][1] * coefficient0[2]) - along1;
-                coefficient0[0] = (along0 + (AB[0][1] * term) + (AB[0][0] * coefficient1[0]) + (AB[0][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[0].Dot(D);
+                bd = axes1[1].Dot(D);
+                tmp = (AB[1][1] * coefficient0[1]) + (AB[2][1] * coefficient0[2]) - bd;
+                coefficient0[0] = (along0 + (AB[0][1] * tmp) + (AB[0][0] * coefficient1[0]) + (AB[0][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2305,13 +2305,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[0][2] * AB[0][2]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[0].Dot(offsetAtHit);
-                along1 = axes1[2].Dot(offsetAtHit);
-                term = (AB[1][2] * coefficient0[1]) + (AB[2][2] * coefficient0[2]) - along1;
-                coefficient0[0] = (along0 + (AB[0][2] * term) + (AB[0][0] * coefficient1[0]) + (AB[0][1] * coefficient1[1])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[0].Dot(D);
+                bd = axes1[2].Dot(D);
+                tmp = (AB[1][2] * coefficient0[1]) + (AB[2][2] * coefficient0[2]) - bd;
+                coefficient0[0] = (along0 + (AB[0][2] * tmp) + (AB[0][0] * coefficient1[0]) + (AB[0][1] * coefficient1[1])) / denominator;
             }
             else
             {
@@ -2374,13 +2374,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[1][0] * AB[1][0]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[1].Dot(offsetAtHit);
-                along1 = axes1[0].Dot(offsetAtHit);
-                term = (AB[0][0] * coefficient0[0]) + (AB[2][0] * coefficient0[2]) - along1;
-                coefficient0[1] = (along0 + (AB[1][0] * term) + (AB[1][1] * coefficient1[1]) + (AB[1][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[1].Dot(D);
+                bd = axes1[0].Dot(D);
+                tmp = (AB[0][0] * coefficient0[0]) + (AB[2][0] * coefficient0[2]) - bd;
+                coefficient0[1] = (along0 + (AB[1][0] * tmp) + (AB[1][1] * coefficient1[1]) + (AB[1][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2443,13 +2443,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[1][1] * AB[1][1]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[1].Dot(offsetAtHit);
-                along1 = axes1[1].Dot(offsetAtHit);
-                term = (AB[0][1] * coefficient0[0]) + (AB[2][1] * coefficient0[2]) - along1;
-                coefficient0[1] = (along0 + (AB[1][1] * term) + (AB[1][0] * coefficient1[0]) + (AB[1][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[1].Dot(D);
+                bd = axes1[1].Dot(D);
+                tmp = (AB[0][1] * coefficient0[0]) + (AB[2][1] * coefficient0[2]) - bd;
+                coefficient0[1] = (along0 + (AB[1][1] * tmp) + (AB[1][0] * coefficient1[0]) + (AB[1][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2512,13 +2512,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[1][2] * AB[1][2]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[1].Dot(offsetAtHit);
-                along1 = axes1[2].Dot(offsetAtHit);
-                term = (AB[0][2] * coefficient0[0]) + (AB[2][2] * coefficient0[2]) - along1;
-                coefficient0[1] = (along0 + (AB[1][2] * term) + (AB[1][0] * coefficient1[0]) + (AB[1][1] * coefficient1[1])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[1].Dot(D);
+                bd = axes1[2].Dot(D);
+                tmp = (AB[0][2] * coefficient0[0]) + (AB[2][2] * coefficient0[2]) - bd;
+                coefficient0[1] = (along0 + (AB[1][2] * tmp) + (AB[1][0] * coefficient1[0]) + (AB[1][1] * coefficient1[1])) / denominator;
             }
             else
             {
@@ -2581,13 +2581,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[2][0] * AB[2][0]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[2].Dot(offsetAtHit);
-                along1 = axes1[0].Dot(offsetAtHit);
-                term = (AB[0][0] * coefficient0[0]) + (AB[1][0] * coefficient0[1]) - along1;
-                coefficient0[2] = (along0 + (AB[2][0] * term) + (AB[2][1] * coefficient1[1]) + (AB[2][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[2].Dot(D);
+                bd = axes1[0].Dot(D);
+                tmp = (AB[0][0] * coefficient0[0]) + (AB[1][0] * coefficient0[1]) - bd;
+                coefficient0[2] = (along0 + (AB[2][0] * tmp) + (AB[2][1] * coefficient1[1]) + (AB[2][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2650,13 +2650,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[2][1] * AB[2][1]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[2].Dot(offsetAtHit);
-                along1 = axes1[1].Dot(offsetAtHit);
-                term = (AB[0][1] * coefficient0[0]) + (AB[1][1] * coefficient0[1]) - along1;
-                coefficient0[2] = (along0 + (AB[2][1] * term) + (AB[2][0] * coefficient1[0]) + (AB[2][2] * coefficient1[2])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[2].Dot(D);
+                bd = axes1[1].Dot(D);
+                tmp = (AB[0][1] * coefficient0[0]) + (AB[1][1] * coefficient0[1]) - bd;
+                coefficient0[2] = (along0 + (AB[2][1] * tmp) + (AB[2][0] * coefficient1[0]) + (AB[2][2] * coefficient1[2])) / denominator;
             }
             else
             {
@@ -2719,13 +2719,13 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             denominator = 1.0f - (AB[2][2] * AB[2][2]);
             if (NiAbs(denominator) > tolerance)
             {
-                offsetAtHit = relativeVelocity;
-                offsetAtHit *= fIntrTime;
-                offsetAtHit += startOffset;
-                along0 = axes0[2].Dot(offsetAtHit);
-                along1 = axes1[2].Dot(offsetAtHit);
-                term = (AB[0][2] * coefficient0[0]) + (AB[1][2] * coefficient0[1]) - along1;
-                coefficient0[2] = (along0 + (AB[2][2] * term) + (AB[2][0] * coefficient1[0]) + (AB[2][1] * coefficient1[1])) / denominator;
+                D = W;
+                D *= fIntrTime;
+                D += startOffset;
+                along0 = axes0[2].Dot(D);
+                bd = axes1[2].Dot(D);
+                tmp = (AB[0][2] * coefficient0[0]) + (AB[1][2] * coefficient0[1]) - bd;
+                coefficient0[2] = (along0 + (AB[2][2] * tmp) + (AB[2][0] * coefficient1[0]) + (AB[2][1] * coefficient1[1])) / denominator;
             }
             else
             {
@@ -2756,10 +2756,10 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     if (bCalcNormals)
     {
         // scaled to length 1 only when it is not already
-        const float squaredLength = kNormal0.SqrLength();
-        if (NiAbs(squaredLength - 1.0f) > FLT_EPSILON)
+        const float fNormalSqrLength = kNormal0.SqrLength();
+        if (NiAbs(fNormalSqrLength - 1.0f) > FLT_EPSILON)
         {
-            if (squaredLength > FLT_EPSILON)
+            if (fNormalSqrLength > FLT_EPSILON)
                 kNormal0.Unitize();
             else
                 kNormal0 = NiPoint3_UNIT_X;
@@ -2829,16 +2829,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 {
     const NiBoxBV& box = static_cast<const NiBoxBV&>(kBV0);
 
-    const NiPoint3* axes = box.GetAxes();
-    const float* extents = box.GetExtents();
+    const NiPoint3* A = box.GetAxes();
+    const float* extA = box.GetExtents();
 
     // the triangle's velocity as seen from the box
-    NiPoint3 relativeVelocity = kV1;
-    relativeVelocity -= kV0;
+    NiPoint3 W = kV1;
+    W -= kV0;
 
     // the edges from the first corner (the third is filled in when needed), their normal, and the first corner seen
     // from the box's centre
-    NiPoint3 offset;
+    NiPoint3 D;
     NiPoint3 edges[3];
     NiPoint3 normal;
     edges[0] = kVert1;
@@ -2846,49 +2846,49 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     edges[1] = kVert2;
     edges[1] -= kVert0;
     normal = CrossProduct(edges[0], edges[1]);
-    offset = kVert0;
-    offset -= box.GetCenter();
+    D = kVert0;
+    D -= box.GetCenter();
 
     // the axis that stops separating the box and the triangle last, the triangle's corner there, and the side
-    unsigned int hitAxis = 0;
-    unsigned int hitCorner = 0;
-    int hitSide = 0;
+    unsigned int uiType = 0;
+    unsigned int uiExtr = 0;
+    int iSide = 0;
     fIntrTime = 0.0f;
     int axisIndex;
 
     // the triangle's normal
     float axisNormal[3];
-    axisNormal[0] = axes[0].Dot(normal);
-    axisNormal[1] = axes[1].Dot(normal);
-    axisNormal[2] = axes[2].Dot(normal);
-    float radius = (extents[0] * NiAbs(axisNormal[0])) + (extents[1] * NiAbs(axisNormal[1])) + (extents[2] * NiAbs(axisNormal[2]));
-    float normalOffset = normal.Dot(offset);
+    axisNormal[0] = A[0].Dot(normal);
+    axisNormal[1] = A[1].Dot(normal);
+    axisNormal[2] = A[2].Dot(normal);
+    float radius = (extA[0] * NiAbs(axisNormal[0])) + (extA[1] * NiAbs(axisNormal[1])) + (extA[2] * NiAbs(axisNormal[2]));
+    float NdD = normal.Dot(D);
     {
-        float crossing, approach;
-        if ((normalOffset) > (radius))
+        float crossing, NdW;
+        if ((NdD) > (radius))
         {
-            approach = (normal).Dot(relativeVelocity);
-            if ((normalOffset) + ((fTime) * approach) > (radius))
+            NdW = (normal).Dot(W);
+            if ((NdD) + ((fTime) * NdW) > (radius))
                 return false;
-            crossing = ((radius) - (normalOffset)) / approach;
+            crossing = ((radius) - (NdD)) / NdW;
             if (crossing > (fIntrTime))
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (1);
-                (hitSide) = 1;
+                (uiType) = (1);
+                (iSide) = 1;
             }
         }
-        else if ((normalOffset) < -(radius))
+        else if ((NdD) < -(radius))
         {
-            approach = (normal).Dot(relativeVelocity);
-            if ((normalOffset) + ((fTime) * approach) < -(radius))
+            NdW = (normal).Dot(W);
+            if ((NdD) + ((fTime) * NdW) < -(radius))
                 return false;
-            crossing = -((radius) + (normalOffset)) / approach;
+            crossing = -((radius) + (NdD)) / NdW;
             if (crossing > (fIntrTime))
             {
                 (fIntrTime) = crossing;
-                (hitAxis) = (1);
-                (hitSide) = -1;
+                (uiType) = (1);
+                (iSide) = -1;
             }
         }
     }
@@ -2899,44 +2899,44 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's three axes
     for (axisIndex = 0; axisIndex < 3; axisIndex++)
     {
-        AD[axisIndex] = axes[axisIndex].Dot(offset);
-        AE[axisIndex][0] = axes[axisIndex].Dot(edges[0]);
-        AE[axisIndex][1] = axes[axisIndex].Dot(edges[1]);
-        float axisVelocity = axes[axisIndex].Dot(relativeVelocity);
+        AD[axisIndex] = A[axisIndex].Dot(D);
+        AE[axisIndex][0] = A[axisIndex].Dot(edges[0]);
+        AE[axisIndex][1] = A[axisIndex].Dot(edges[1]);
+        float AidW = A[axisIndex].Dot(W);
         {
             float crossing;
-            if ((AD[axisIndex]) > (extents[axisIndex]))
+            if ((AD[axisIndex]) > (extA[axisIndex]))
             {
                 float lowest;
                 if ((AE[axisIndex][0]) > 0.0f)
                 {
                     if ((AE[axisIndex][1]) >= 0.0f)
                     {
-                        if ((AD[axisIndex]) + ((fTime) * (axisVelocity)) > (extents[axisIndex]))
+                        if ((AD[axisIndex]) + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extents[axisIndex]) - (AD[axisIndex])) / (axisVelocity);
+                        crossing = ((extA[axisIndex]) - (AD[axisIndex])) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 0;
-                            (hitSide) = 1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 0;
+                            (iSide) = 1;
                         }
                     }
                     else
                     {
                         lowest = (AD[axisIndex]) + (AE[axisIndex][1]);
-                        if (lowest > (extents[axisIndex]))
+                        if (lowest > (extA[axisIndex]))
                         {
-                            if (lowest + ((fTime) * (axisVelocity)) > (extents[axisIndex]))
+                            if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                                 return false;
-                            crossing = ((extents[axisIndex]) - lowest) / (axisVelocity);
+                            crossing = ((extA[axisIndex]) - lowest) / (AidW);
                             if (crossing > (fIntrTime))
                             {
                                 (fIntrTime) = crossing;
-                                (hitAxis) = (axisIndex + 2);
-                                (hitCorner) = 2;
-                                (hitSide) = 1;
+                                (uiType) = (axisIndex + 2);
+                                (uiExtr) = 2;
+                                (iSide) = 1;
                             }
                         }
                     }
@@ -2944,70 +2944,70 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 else if ((AE[axisIndex][1]) <= (AE[axisIndex][0]))
                 {
                     lowest = (AD[axisIndex]) + (AE[axisIndex][1]);
-                    if (lowest > (extents[axisIndex]))
+                    if (lowest > (extA[axisIndex]))
                     {
-                        if (lowest + ((fTime) * (axisVelocity)) > (extents[axisIndex]))
+                        if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extents[axisIndex]) - lowest) / (axisVelocity);
+                        crossing = ((extA[axisIndex]) - lowest) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 2;
-                            (hitSide) = 1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 2;
+                            (iSide) = 1;
                         }
                     }
                 }
                 else
                 {
                     lowest = (AD[axisIndex]) + (AE[axisIndex][0]);
-                    if (lowest > (extents[axisIndex]))
+                    if (lowest > (extA[axisIndex]))
                     {
-                        if (lowest + ((fTime) * (axisVelocity)) > (extents[axisIndex]))
+                        if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extents[axisIndex]) - lowest) / (axisVelocity);
+                        crossing = ((extA[axisIndex]) - lowest) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 1;
-                            (hitSide) = 1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 1;
+                            (iSide) = 1;
                         }
                     }
                 }
             }
-            else if ((AD[axisIndex]) < -(extents[axisIndex]))
+            else if ((AD[axisIndex]) < -(extA[axisIndex]))
             {
                 float highest;
                 if ((AE[axisIndex][0]) <= 0.0f)
                 {
                     if ((AE[axisIndex][1]) <= 0.0f)
                     {
-                        if ((AD[axisIndex]) + ((fTime) * (axisVelocity)) < -(extents[axisIndex]))
+                        if ((AD[axisIndex]) + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extents[axisIndex]) + (AD[axisIndex])) / (axisVelocity);
+                        crossing = -((extA[axisIndex]) + (AD[axisIndex])) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 0;
-                            (hitSide) = -1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 0;
+                            (iSide) = -1;
                         }
                     }
                     else
                     {
                         highest = (AD[axisIndex]) + (AE[axisIndex][1]);
-                        if (highest < -(extents[axisIndex]))
+                        if (highest < -(extA[axisIndex]))
                         {
-                            if (highest + ((fTime) * (axisVelocity)) < -(extents[axisIndex]))
+                            if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                                 return false;
-                            crossing = -((extents[axisIndex]) + highest) / (axisVelocity);
+                            crossing = -((extA[axisIndex]) + highest) / (AidW);
                             if (crossing > (fIntrTime))
                             {
                                 (fIntrTime) = crossing;
-                                (hitAxis) = (axisIndex + 2);
-                                (hitCorner) = 2;
-                                (hitSide) = -1;
+                                (uiType) = (axisIndex + 2);
+                                (uiExtr) = 2;
+                                (iSide) = -1;
                             }
                         }
                     }
@@ -3015,34 +3015,34 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 else if ((AE[axisIndex][1]) >= (AE[axisIndex][0]))
                 {
                     highest = (AD[axisIndex]) + (AE[axisIndex][1]);
-                    if (highest < -(extents[axisIndex]))
+                    if (highest < -(extA[axisIndex]))
                     {
-                        if (highest + ((fTime) * (axisVelocity)) < -(extents[axisIndex]))
+                        if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extents[axisIndex]) + highest) / (axisVelocity);
+                        crossing = -((extA[axisIndex]) + highest) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 2;
-                            (hitSide) = -1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 2;
+                            (iSide) = -1;
                         }
                     }
                 }
                 else
                 {
                     highest = (AD[axisIndex]) + (AE[axisIndex][0]);
-                    if (highest < -(extents[axisIndex]))
+                    if (highest < -(extA[axisIndex]))
                     {
-                        if (highest + ((fTime) * (axisVelocity)) < -(extents[axisIndex]))
+                        if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extents[axisIndex]) + highest) / (axisVelocity);
+                        crossing = -((extA[axisIndex]) + highest) / (AidW);
                         if (crossing > (fIntrTime))
                         {
                             (fIntrTime) = crossing;
-                            (hitAxis) = (axisIndex + 2);
-                            (hitCorner) = 1;
-                            (hitSide) = -1;
+                            (uiType) = (axisIndex + 2);
+                            (uiExtr) = 1;
+                            (iSide) = -1;
                         }
                     }
                 }
@@ -3052,74 +3052,74 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's first axis crossed with edge 0
     NiPoint3 cross00;
-    cross00 = CrossProduct(axes[0], edges[0]);
-    float cross00Offset = cross00.Dot(offset);
-    float cross00Velocity = cross00.Dot(relativeVelocity);
-    radius = (extents[1] * NiAbs(AE[2][0])) + (extents[2] * NiAbs(AE[1][0]));
+    cross00 = CrossProduct(A[0], edges[0]);
+    float A0xE0dD = cross00.Dot(D);
+    float A0xE0dW = cross00.Dot(W);
+    radius = (extA[1] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[1][0]));
     {
         float crossing;
-        if ((cross00Offset) > (radius))
+        if ((A0xE0dD) > (radius))
         {
             if ((axisNormal[0]) >= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (cross00Velocity)) > (radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) > (radius))
                     return false;
-                crossing = ((radius) - (cross00Offset)) / (cross00Velocity);
+                crossing = ((radius) - (A0xE0dD)) / (A0xE0dW);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (5);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (5);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
             {
-                float lowest = (cross00Offset) + (axisNormal[0]);
+                float lowest = (A0xE0dD) + (axisNormal[0]);
                 if (lowest > (radius))
                 {
-                    if (lowest + ((fTime) * (cross00Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A0xE0dW)) > (radius))
                         return false;
-                    crossing = ((radius) - lowest) / (cross00Velocity);
+                    crossing = ((radius) - lowest) / (A0xE0dW);
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (5);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (5);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
         }
-        else if ((cross00Offset) < -(radius))
+        else if ((A0xE0dD) < -(radius))
         {
             if ((axisNormal[0]) <= 0.0f)
             {
-                if ((cross00Offset) + ((fTime) * (cross00Velocity)) < -(radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) < -(radius))
                     return false;
-                crossing = -((radius) + (cross00Offset)) / (cross00Velocity);
+                crossing = -((radius) + (A0xE0dD)) / (A0xE0dW);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (5);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (5);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
             {
-                float highest = (cross00Offset) + (axisNormal[0]);
+                float highest = (A0xE0dD) + (axisNormal[0]);
                 if (highest < -(radius))
                 {
-                    if (highest + ((fTime) * (cross00Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A0xE0dW)) < -(radius))
                         return false;
-                    crossing = -((radius) + highest) / (cross00Velocity);
+                    crossing = -((radius) + highest) / (A0xE0dW);
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (5);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (5);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3128,10 +3128,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's first axis crossed with edge 1
     NiPoint3 cross01;
-    cross01 = CrossProduct(axes[0], edges[1]);
-    float cross01Offset = cross01.Dot(offset);
-    float cross01Velocity = cross01.Dot(relativeVelocity);
-    radius = (extents[1] * NiAbs(AE[2][1])) + (extents[2] * NiAbs(AE[1][1]));
+    cross01 = CrossProduct(A[0], edges[1]);
+    float cross01Offset = cross01.Dot(D);
+    float cross01Velocity = cross01.Dot(W);
+    radius = (extA[1] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[1][1]));
     {
         float crossing;
         if ((cross01Offset) > (radius))
@@ -3144,9 +3144,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (6);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (6);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3160,9 +3160,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (6);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (6);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3177,9 +3177,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (6);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (6);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3193,9 +3193,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (6);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (6);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3205,9 +3205,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's first axis crossed with the third edge (edge 1 minus edge 0)
     AE[1][2] = AE[1][1] - AE[1][0];
     AE[2][2] = AE[2][1] - AE[2][0];
-    float cross02Offset = cross01Offset - cross00Offset;
-    float cross02Velocity = cross01Velocity - cross00Velocity;
-    radius = (extents[1] * NiAbs(AE[2][2])) + (extents[2] * NiAbs(AE[1][2]));
+    float cross02Offset = cross01Offset - A0xE0dD;
+    float cross02Velocity = cross01Velocity - A0xE0dW;
+    radius = (extA[1] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[1][2]));
     {
         float crossing;
         if ((cross02Offset) > (radius))
@@ -3220,9 +3220,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (7);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (7);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3236,9 +3236,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (7);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (7);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3253,9 +3253,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (7);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (7);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3269,9 +3269,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (7);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (7);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3280,74 +3280,74 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with edge 0
     NiPoint3 cross10;
-    cross10 = CrossProduct(axes[1], edges[0]);
-    float cross10Offset = cross10.Dot(offset);
-    float cross10Velocity = cross10.Dot(relativeVelocity);
-    radius = (extents[0] * NiAbs(AE[2][0])) + (extents[2] * NiAbs(AE[0][0]));
+    cross10 = CrossProduct(A[1], edges[0]);
+    float A1xE0dD = cross10.Dot(D);
+    float A1xE0dW = cross10.Dot(W);
+    radius = (extA[0] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[0][0]));
     {
         float crossing;
-        if ((cross10Offset) > (radius))
+        if ((A1xE0dD) > (radius))
         {
             if ((axisNormal[1]) >= 0.0f)
             {
-                if ((cross10Offset) + ((fTime) * (cross10Velocity)) > (radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) > (radius))
                     return false;
-                crossing = ((radius) - (cross10Offset)) / (cross10Velocity);
+                crossing = ((radius) - (A1xE0dD)) / (A1xE0dW);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (8);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (8);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
             {
-                float lowest = (cross10Offset) + (axisNormal[1]);
+                float lowest = (A1xE0dD) + (axisNormal[1]);
                 if (lowest > (radius))
                 {
-                    if (lowest + ((fTime) * (cross10Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A1xE0dW)) > (radius))
                         return false;
-                    crossing = ((radius) - lowest) / (cross10Velocity);
+                    crossing = ((radius) - lowest) / (A1xE0dW);
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (8);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (8);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
         }
-        else if ((cross10Offset) < -(radius))
+        else if ((A1xE0dD) < -(radius))
         {
             if ((axisNormal[1]) <= 0.0f)
             {
-                if ((cross10Offset) + ((fTime) * (cross10Velocity)) < -(radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) < -(radius))
                     return false;
-                crossing = -((radius) + (cross10Offset)) / (cross10Velocity);
+                crossing = -((radius) + (A1xE0dD)) / (A1xE0dW);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (8);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (8);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
             {
-                float highest = (cross10Offset) + (axisNormal[1]);
+                float highest = (A1xE0dD) + (axisNormal[1]);
                 if (highest < -(radius))
                 {
-                    if (highest + ((fTime) * (cross10Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A1xE0dW)) < -(radius))
                         return false;
-                    crossing = -((radius) + highest) / (cross10Velocity);
+                    crossing = -((radius) + highest) / (A1xE0dW);
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (8);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (8);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3356,10 +3356,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with edge 1
     NiPoint3 cross11;
-    cross11 = CrossProduct(axes[1], edges[1]);
-    float cross11Offset = cross11.Dot(offset);
-    float cross11Velocity = cross11.Dot(relativeVelocity);
-    radius = (extents[0] * NiAbs(AE[2][1])) + (extents[2] * NiAbs(AE[0][1]));
+    cross11 = CrossProduct(A[1], edges[1]);
+    float cross11Offset = cross11.Dot(D);
+    float cross11Velocity = cross11.Dot(W);
+    radius = (extA[0] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[0][1]));
     {
         float crossing;
         if ((cross11Offset) > (radius))
@@ -3372,9 +3372,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (9);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (9);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3388,9 +3388,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (9);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (9);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3405,9 +3405,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (9);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (9);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3421,9 +3421,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (9);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (9);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3432,9 +3432,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with the third edge (edge 1 minus edge 0)
     AE[0][2] = AE[0][1] - AE[0][0];
-    float cross12Offset = cross11Offset - cross10Offset;
-    float cross12Velocity = cross11Velocity - cross10Velocity;
-    radius = (extents[0] * NiAbs(AE[2][2])) + (extents[2] * NiAbs(AE[0][2]));
+    float cross12Offset = cross11Offset - A1xE0dD;
+    float cross12Velocity = cross11Velocity - A1xE0dW;
+    radius = (extA[0] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[0][2]));
     {
         float crossing;
         if ((cross12Offset) > (radius))
@@ -3447,9 +3447,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (10);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (10);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3463,9 +3463,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (10);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (10);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3480,9 +3480,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (10);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (10);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3496,9 +3496,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (10);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (10);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3507,30 +3507,30 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's third axis crossed with edge 0
     NiPoint3 cross20;
-    cross20 = CrossProduct(axes[2], edges[0]);
-    float cross20Offset = cross20.Dot(offset);
-    float cross20Velocity = cross20.Dot(relativeVelocity);
-    radius = (extents[0] * NiAbs(AE[1][0])) + (extents[1] * NiAbs(AE[0][0]));
+    cross20 = CrossProduct(A[2], edges[0]);
+    float A2xE0dD = cross20.Dot(D);
+    float cross20Velocity = cross20.Dot(W);
+    radius = (extA[0] * NiAbs(AE[1][0])) + (extA[1] * NiAbs(AE[0][0]));
     {
         float crossing;
-        if ((cross20Offset) > (radius))
+        if ((A2xE0dD) > (radius))
         {
             if ((axisNormal[2]) >= 0.0f)
             {
-                if ((cross20Offset) + ((fTime) * (cross20Velocity)) > (radius))
+                if ((A2xE0dD) + ((fTime) * (cross20Velocity)) > (radius))
                     return false;
-                crossing = ((radius) - (cross20Offset)) / (cross20Velocity);
+                crossing = ((radius) - (A2xE0dD)) / (cross20Velocity);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (11);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (11);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
             {
-                float lowest = (cross20Offset) + (axisNormal[2]);
+                float lowest = (A2xE0dD) + (axisNormal[2]);
                 if (lowest > (radius))
                 {
                     if (lowest + ((fTime) * (cross20Velocity)) > (radius))
@@ -3539,31 +3539,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (11);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (11);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
         }
-        else if ((cross20Offset) < -(radius))
+        else if ((A2xE0dD) < -(radius))
         {
             if ((axisNormal[2]) <= 0.0f)
             {
-                if ((cross20Offset) + ((fTime) * (cross20Velocity)) < -(radius))
+                if ((A2xE0dD) + ((fTime) * (cross20Velocity)) < -(radius))
                     return false;
-                crossing = -((radius) + (cross20Offset)) / (cross20Velocity);
+                crossing = -((radius) + (A2xE0dD)) / (cross20Velocity);
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (11);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (11);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
             {
-                float highest = (cross20Offset) + (axisNormal[2]);
+                float highest = (A2xE0dD) + (axisNormal[2]);
                 if (highest < -(radius))
                 {
                     if (highest + ((fTime) * (cross20Velocity)) < -(radius))
@@ -3572,9 +3572,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (11);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (11);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3583,10 +3583,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's third axis crossed with edge 1
     NiPoint3 cross21;
-    cross21 = CrossProduct(axes[2], edges[1]);
-    float cross21Offset = cross21.Dot(offset);
-    float cross21Velocity = cross21.Dot(relativeVelocity);
-    radius = (extents[0] * NiAbs(AE[1][1])) + (extents[1] * NiAbs(AE[0][1]));
+    cross21 = CrossProduct(A[2], edges[1]);
+    float cross21Offset = cross21.Dot(D);
+    float cross21Velocity = cross21.Dot(W);
+    radius = (extA[0] * NiAbs(AE[1][1])) + (extA[1] * NiAbs(AE[0][1]));
     {
         float crossing;
         if ((cross21Offset) > (radius))
@@ -3599,9 +3599,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (12);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (12);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3615,9 +3615,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (12);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (12);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3632,9 +3632,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (12);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (12);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3648,9 +3648,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (12);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (12);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3658,9 +3658,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // the box's third axis crossed with the third edge (edge 1 minus edge 0)
-    float cross22Offset = cross21Offset - cross20Offset;
+    float cross22Offset = cross21Offset - A2xE0dD;
     float cross22Velocity = cross21Velocity - cross20Velocity;
-    radius = (extents[0] * NiAbs(AE[1][2])) + (extents[1] * NiAbs(AE[0][2]));
+    radius = (extA[0] * NiAbs(AE[1][2])) + (extA[1] * NiAbs(AE[0][2]));
     {
         float crossing;
         if ((cross22Offset) > (radius))
@@ -3673,9 +3673,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (13);
-                    (hitCorner) = 0;
-                    (hitSide) = 1;
+                    (uiType) = (13);
+                    (uiExtr) = 0;
+                    (iSide) = 1;
                 }
             }
             else
@@ -3689,9 +3689,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (13);
-                        (hitCorner) = 1;
-                        (hitSide) = 1;
+                        (uiType) = (13);
+                        (uiExtr) = 1;
+                        (iSide) = 1;
                     }
                 }
             }
@@ -3706,9 +3706,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 if (crossing > (fIntrTime))
                 {
                     (fIntrTime) = crossing;
-                    (hitAxis) = (13);
-                    (hitCorner) = 0;
-                    (hitSide) = -1;
+                    (uiType) = (13);
+                    (uiExtr) = 0;
+                    (iSide) = -1;
                 }
             }
             else
@@ -3722,9 +3722,9 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     if (crossing > (fIntrTime))
                     {
                         (fIntrTime) = crossing;
-                        (hitAxis) = (13);
-                        (hitCorner) = 1;
-                        (hitSide) = -1;
+                        (uiType) = (13);
+                        (uiExtr) = 1;
+                        (iSide) = -1;
                     }
                 }
             }
@@ -3733,7 +3733,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the contact point, on the feature the last separating axis names
     float coefficient[3];
-    float numerator;
+    float fNumer;
     float offsetCrossDot[3];
     float crossDot[3][3];
     NiPoint3 offsetCross[3];
@@ -3741,7 +3741,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     NiPoint3 cross12;
     NiPoint3 cross22;
 
-    switch (hitAxis)
+    switch (uiType)
     {
         case 0:  // already touching: a point from the triangle's corners and the box's centre, as the game computes it
         {
@@ -3757,25 +3757,25 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((axisNormal[0]) > 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else if ((axisNormal[0]) < 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((axisNormal[1]) > 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else if ((axisNormal[1]) < 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
             {
                 if ((axisNormal[2]) > 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else if ((axisNormal[2]) < 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
@@ -3802,13 +3802,13 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         case 3:
         case 4:
         {
-            if (hitCorner == 0)
+            if (uiExtr == 0)
             {
                 kIntrPt = kV1;
                 kIntrPt *= fIntrTime;
                 kIntrPt += kVert0;
             }
-            else if (hitCorner == 1)
+            else if (uiExtr == 1)
             {
                 kIntrPt = kV1;
                 kIntrPt *= fIntrTime;
@@ -3828,31 +3828,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[2][0]) > 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else if ((AE[2][0]) < 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
             {
                 if ((AE[1][0]) > 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else if ((AE[1][0]) < 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[0] = CrossProduct(offset, edges[0]);
+            D += (W * fIntrTime);
+            offsetCross[0] = CrossProduct(D, edges[0]);
             offsetCrossDot[0] = cross00.Dot(offsetCross[0]);
             crossDot[0][0] = cross00.Dot(cross00);
             crossDot[1][0] = cross00.Dot(cross10);
             crossDot[2][0] = cross00.Dot(cross20);
-            numerator = offsetCrossDot[0] - (crossDot[1][0] * coefficient[1]) - (crossDot[2][0] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[0] = numerator / crossDot[0][0];
+            fNumer = offsetCrossDot[0] - (crossDot[1][0] * coefficient[1]) - (crossDot[2][0] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[0] = fNumer / crossDot[0][0];
             else
-                coefficient[0] = (numerator - cross00.Dot(normal)) / crossDot[0][0];
+                coefficient[0] = (fNumer - cross00.Dot(normal)) / crossDot[0][0];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -3876,31 +3876,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[2][1]) > 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else if ((AE[2][1]) < 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
             {
                 if ((AE[1][1]) > 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else if ((AE[1][1]) < 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[1] = CrossProduct(offset, edges[1]);
+            D += (W * fIntrTime);
+            offsetCross[1] = CrossProduct(D, edges[1]);
             offsetCrossDot[1] = cross01.Dot(offsetCross[1]);
             crossDot[0][1] = cross01.Dot(cross01);
             crossDot[1][1] = cross01.Dot(cross11);
             crossDot[2][1] = cross01.Dot(cross21);
-            numerator = offsetCrossDot[1] - (crossDot[1][1] * coefficient[1]) - (crossDot[2][1] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[0] = numerator / crossDot[0][1];
+            fNumer = offsetCrossDot[1] - (crossDot[1][1] * coefficient[1]) - (crossDot[2][1] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[0] = fNumer / crossDot[0][1];
             else
-                coefficient[0] = (numerator + cross01.Dot(normal)) / crossDot[0][1];
+                coefficient[0] = (fNumer + cross01.Dot(normal)) / crossDot[0][1];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -3924,37 +3924,37 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             edges[2] = edges[1];
             edges[2] -= edges[0];
-            cross02 = CrossProduct(axes[0], edges[2]);
-            cross12 = CrossProduct(axes[1], edges[2]);
-            cross22 = CrossProduct(axes[2], edges[2]);
+            cross02 = CrossProduct(A[0], edges[2]);
+            cross12 = CrossProduct(A[1], edges[2]);
+            cross22 = CrossProduct(A[2], edges[2]);
 
             {
                 if ((AE[2][2]) > 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else if ((AE[2][2]) < 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
             {
                 if ((AE[1][2]) > 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else if ((AE[1][2]) < 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[2] = CrossProduct(offset, edges[2]);
+            D += (W * fIntrTime);
+            offsetCross[2] = CrossProduct(D, edges[2]);
             offsetCrossDot[2] = cross02.Dot(offsetCross[2]);
             crossDot[0][2] = cross02.Dot(cross02);
             crossDot[1][2] = cross02.Dot(cross12);
             crossDot[2][2] = cross02.Dot(cross22);
-            numerator = offsetCrossDot[2] - (crossDot[1][2] * coefficient[1]) - (crossDot[2][2] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[0] = numerator / crossDot[0][2];
+            fNumer = offsetCrossDot[2] - (crossDot[1][2] * coefficient[1]) - (crossDot[2][2] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[0] = fNumer / crossDot[0][2];
             else
-                coefficient[0] = (numerator + cross02.Dot(normal)) / crossDot[0][2];
+                coefficient[0] = (fNumer + cross02.Dot(normal)) / crossDot[0][2];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -3978,31 +3978,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[2][0]) > 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else if ((AE[2][0]) < 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][0]) > 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else if ((AE[0][0]) < 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[0] = CrossProduct(offset, edges[0]);
+            D += (W * fIntrTime);
+            offsetCross[0] = CrossProduct(D, edges[0]);
             offsetCrossDot[0] = cross10.Dot(offsetCross[0]);
             crossDot[0][0] = cross10.Dot(cross00);
             crossDot[1][0] = cross10.Dot(cross10);
             crossDot[2][0] = cross10.Dot(cross20);
-            numerator = offsetCrossDot[0] - (crossDot[0][0] * coefficient[0]) - (crossDot[2][0] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[1] = numerator / crossDot[1][0];
+            fNumer = offsetCrossDot[0] - (crossDot[0][0] * coefficient[0]) - (crossDot[2][0] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[1] = fNumer / crossDot[1][0];
             else
-                coefficient[1] = (numerator - cross10.Dot(normal)) / crossDot[1][0];
+                coefficient[1] = (fNumer - cross10.Dot(normal)) / crossDot[1][0];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -4026,31 +4026,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[2][1]) > 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else if ((AE[2][1]) < 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][1]) > 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else if ((AE[0][1]) < 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[1] = CrossProduct(offset, edges[1]);
+            D += (W * fIntrTime);
+            offsetCross[1] = CrossProduct(D, edges[1]);
             offsetCrossDot[1] = cross11.Dot(offsetCross[1]);
             crossDot[0][1] = cross11.Dot(cross01);
             crossDot[1][1] = cross11.Dot(cross11);
             crossDot[2][1] = cross11.Dot(cross21);
-            numerator = offsetCrossDot[1] - (crossDot[0][1] * coefficient[0]) - (crossDot[2][1] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[1] = numerator / crossDot[1][1];
+            fNumer = offsetCrossDot[1] - (crossDot[0][1] * coefficient[0]) - (crossDot[2][1] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[1] = fNumer / crossDot[1][1];
             else
-                coefficient[1] = (numerator + cross11.Dot(normal)) / crossDot[1][1];
+                coefficient[1] = (fNumer + cross11.Dot(normal)) / crossDot[1][1];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -4074,37 +4074,37 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             edges[2] = edges[1];
             edges[2] -= edges[0];
-            cross02 = CrossProduct(axes[0], edges[2]);
-            cross12 = CrossProduct(axes[1], edges[2]);
-            cross22 = CrossProduct(axes[2], edges[2]);
+            cross02 = CrossProduct(A[0], edges[2]);
+            cross12 = CrossProduct(A[1], edges[2]);
+            cross22 = CrossProduct(A[2], edges[2]);
 
             {
                 if ((AE[2][2]) > 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else if ((AE[2][2]) < 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][2]) > 0.0f)
-                    (coefficient[2]) = -(hitSide) * (extents[2]);
+                    (coefficient[2]) = -(iSide) * (extA[2]);
                 else if ((AE[0][2]) < 0.0f)
-                    (coefficient[2]) = (hitSide) * (extents[2]);
+                    (coefficient[2]) = (iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[2] = CrossProduct(offset, edges[2]);
+            D += (W * fIntrTime);
+            offsetCross[2] = CrossProduct(D, edges[2]);
             offsetCrossDot[2] = cross12.Dot(offsetCross[2]);
             crossDot[0][2] = cross12.Dot(cross02);
             crossDot[1][2] = cross12.Dot(cross12);
             crossDot[2][2] = cross12.Dot(cross22);
-            numerator = offsetCrossDot[2] - (crossDot[0][2] * coefficient[0]) - (crossDot[2][2] * coefficient[2]);
-            if (hitCorner == 0)
-                coefficient[1] = numerator / crossDot[1][2];
+            fNumer = offsetCrossDot[2] - (crossDot[0][2] * coefficient[0]) - (crossDot[2][2] * coefficient[2]);
+            if (uiExtr == 0)
+                coefficient[1] = fNumer / crossDot[1][2];
             else
-                coefficient[1] = (numerator + cross12.Dot(normal)) / crossDot[1][2];
+                coefficient[1] = (fNumer + cross12.Dot(normal)) / crossDot[1][2];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -4128,31 +4128,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[1][0]) > 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else if ((AE[1][0]) < 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][0]) > 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else if ((AE[0][0]) < 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[0] = CrossProduct(offset, edges[0]);
+            D += (W * fIntrTime);
+            offsetCross[0] = CrossProduct(D, edges[0]);
             offsetCrossDot[0] = cross20.Dot(offsetCross[0]);
             crossDot[0][0] = cross20.Dot(cross00);
             crossDot[1][0] = cross20.Dot(cross10);
             crossDot[2][0] = cross20.Dot(cross20);
-            numerator = offsetCrossDot[0] - (crossDot[0][0] * coefficient[0]) - (crossDot[1][0] * coefficient[1]);
-            if (hitCorner == 0)
-                coefficient[2] = numerator / crossDot[2][0];
+            fNumer = offsetCrossDot[0] - (crossDot[0][0] * coefficient[0]) - (crossDot[1][0] * coefficient[1]);
+            if (uiExtr == 0)
+                coefficient[2] = fNumer / crossDot[2][0];
             else
-                coefficient[2] = (numerator - cross20.Dot(normal)) / crossDot[2][0];
+                coefficient[2] = (fNumer - cross20.Dot(normal)) / crossDot[2][0];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -4176,31 +4176,31 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             {
                 if ((AE[1][1]) > 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else if ((AE[1][1]) < 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][1]) > 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else if ((AE[0][1]) < 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[1] = CrossProduct(offset, edges[1]);
+            D += (W * fIntrTime);
+            offsetCross[1] = CrossProduct(D, edges[1]);
             offsetCrossDot[1] = cross21.Dot(offsetCross[1]);
             crossDot[0][1] = cross21.Dot(cross01);
             crossDot[1][1] = cross21.Dot(cross11);
             crossDot[2][1] = cross21.Dot(cross21);
-            numerator = offsetCrossDot[1] - (crossDot[0][1] * coefficient[0]) - (crossDot[1][1] * coefficient[1]);
-            if (hitCorner == 0)
-                coefficient[2] = numerator / crossDot[2][1];
+            fNumer = offsetCrossDot[1] - (crossDot[0][1] * coefficient[0]) - (crossDot[1][1] * coefficient[1]);
+            if (uiExtr == 0)
+                coefficient[2] = fNumer / crossDot[2][1];
             else
-                coefficient[2] = (numerator + cross21.Dot(normal)) / crossDot[2][1];
+                coefficient[2] = (fNumer + cross21.Dot(normal)) / crossDot[2][1];
 
             {
                 const NiPoint3& middle = (box).GetCenter();
@@ -4224,37 +4224,37 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         {
             edges[2] = edges[1];
             edges[2] -= edges[0];
-            cross02 = CrossProduct(axes[0], edges[2]);
-            cross12 = CrossProduct(axes[1], edges[2]);
-            cross22 = CrossProduct(axes[2], edges[2]);
+            cross02 = CrossProduct(A[0], edges[2]);
+            cross12 = CrossProduct(A[1], edges[2]);
+            cross22 = CrossProduct(A[2], edges[2]);
 
             {
                 if ((AE[1][2]) > 0.0f)
-                    (coefficient[0]) = -(hitSide) * (extents[0]);
+                    (coefficient[0]) = -(iSide) * (extA[0]);
                 else if ((AE[1][2]) < 0.0f)
-                    (coefficient[0]) = (hitSide) * (extents[0]);
+                    (coefficient[0]) = (iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
                 if ((AE[0][2]) > 0.0f)
-                    (coefficient[1]) = (hitSide) * (extents[1]);
+                    (coefficient[1]) = (iSide) * (extA[1]);
                 else if ((AE[0][2]) < 0.0f)
-                    (coefficient[1]) = -(hitSide) * (extents[1]);
+                    (coefficient[1]) = -(iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
-            offset += (relativeVelocity * fIntrTime);
-            offsetCross[2] = CrossProduct(offset, edges[2]);
+            D += (W * fIntrTime);
+            offsetCross[2] = CrossProduct(D, edges[2]);
             offsetCrossDot[2] = cross22.Dot(offsetCross[2]);
             crossDot[0][2] = cross22.Dot(cross02);
             crossDot[1][2] = cross22.Dot(cross12);
             crossDot[2][2] = cross22.Dot(cross22);
-            numerator = offsetCrossDot[2] - (crossDot[0][2] * coefficient[0]) - (crossDot[1][2] * coefficient[1]);
-            if (hitCorner == 0)
-                coefficient[2] = numerator / crossDot[2][2];
+            fNumer = offsetCrossDot[2] - (crossDot[0][2] * coefficient[0]) - (crossDot[1][2] * coefficient[1]);
+            if (uiExtr == 0)
+                coefficient[2] = fNumer / crossDot[2][2];
             else
-                coefficient[2] = (numerator + cross22.Dot(normal)) / crossDot[2][2];
+                coefficient[2] = (fNumer + cross22.Dot(normal)) / crossDot[2][2];
 
             {
                 const NiPoint3& middle = (box).GetCenter();

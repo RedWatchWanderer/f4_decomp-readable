@@ -1203,7 +1203,7 @@ extern "C" float CombatUtilities_CalculateDistanceSquared_NiPoint3(const Actor* 
 
 bool CombatState::CheckTargetEngaged() const
 {
-    bool engaged = false;
+    bool bresult = false;
 
     unsigned int handleBits = pCombatController->targetHandleBits;
     Actor* cached = pCombatController->cachedTarget;
@@ -1233,22 +1233,22 @@ bool CombatState::CheckTargetEngaged() const
     float elapsed = AITimer_fTimer - fTargetLastSeenTimeStamp;
     if (!(elapsed >= fCombatTargetEngagedLastSeenTimeMin_uValue_str))
     {
-        engaged = true;
+        bresult = true;
     }
     else if (bTargetKnown && !bTargetObstructed)
     {
-        engaged = true;
+        bresult = true;
     }
     else if (!bTargetLost && pCombatController->currentStance == 3)
     {
-        engaged = true;
+        bresult = true;
     }
     else if (bTargetKnown && !(elapsed >= fCombatTargetEngagedLastSeenTimeMax_uValue_str))
     {
         float maxDistance = fCombatTargetEngagedLastSeenDistance_uValue_str;
         float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(sptarget.pObject, &TargetLastSeenLocation);
         if (distance < maxDistance * maxDistance)
-            engaged = true;
+            bresult = true;
     }
 
     if (smartActor)
@@ -1257,7 +1257,7 @@ bool CombatState::CheckTargetEngaged() const
         if ((_InterlockedDecrement((long*)&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
-    return engaged;
+    return bresult;
 }
 }   // namespace ns_CombatState_CheckTargetEngaged
 
@@ -2439,10 +2439,10 @@ public:
     unsigned int Add(P0 aP0, P1 aP1, P2 aP2)
     {
         BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            ConstructItem(uiIndex, aP0, aP1, aP2);
-        return uiIndex;
+        unsigned int iindex = AddUninitialized(kFunctor, capacity, sizeof(T));
+        if (iindex != 0xFFFFFFFF)
+            ConstructItem(iindex, aP0, aP1, aP2);
+        return iindex;
     }
 };
 
@@ -2501,16 +2501,16 @@ uint32_t BSTArray_Add_UnreachableLocation(ElementArray* self, const Source* aP0,
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &self->allocator;
 
-    uint32_t index = self->base.AddUninitialized(
+    uint32_t iindex = self->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, sizeof(Element));
 
-    if (index != (uint32_t)-1)
+    if (iindex != (uint32_t)-1)
     {
         float fX = aP0->m_fX;
         float fY = aP0->m_fY;
         float fZ = aP0->m_fZ;
-        Element* pElement = (Element*)((char*)self->allocator.data + (uint64_t)index * sizeof(Element));
+        Element* pElement = (Element*)((char*)self->allocator.data + (uint64_t)iindex * sizeof(Element));
         void* pData = aP0->m_pData;
         if (pElement != NULL)
         {
@@ -2521,7 +2521,7 @@ uint32_t BSTArray_Add_UnreachableLocation(ElementArray* self, const Source* aP0,
             pElement->m_fW = aP1;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_UnreachableLocation
 
@@ -2867,11 +2867,11 @@ struct SearchContainer
 
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
-    uint32_t count = container->count;
+    uint32_t isize = container->count;
     int found = -1;
     uint32_t i = startIndex;
 
-    while (i < count) {
+    while (i < isize) {
         if (found != -1)
             break;
         uint32_t key = target->key;
@@ -3863,7 +3863,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -3874,14 +3874,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3889,10 +3889,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<CombatThreat> , BSTArrayHeapAllocator>::SetSize(uint32_t);
@@ -3917,29 +3917,29 @@ struct CombatUnreachableTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool CombatUnreachableTargetArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 40  /* sizeof(CombatUnreachableTarget) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 40  /* sizeof(CombatUnreachableTarget) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 40  /* sizeof(CombatUnreachableTarget) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 40  /* sizeof(CombatUnreachableTarget) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_CombatUnreachableTarget(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_CombatUnreachableTarget(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_SetSize
 
@@ -3962,28 +3962,28 @@ struct UnreachableLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool UnreachableLocationArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(UnreachableLocation) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(UnreachableLocation) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(UnreachableLocation) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(UnreachableLocation) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize

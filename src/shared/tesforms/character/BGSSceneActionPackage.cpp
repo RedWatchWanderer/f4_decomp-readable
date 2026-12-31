@@ -685,11 +685,11 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
     int64_t v1;
     uint8_t *v2;
     uint8_t *this_00;
-    bool v3;
+    bool bstop;
     bool v4;
     int v5;
 
-    v3 = false;
+    bstop = false;
     if (((apPackage != (uint8_t *)0x0) && (v2 = *(uint8_t **)(self + 8), v2 != (uint8_t *)0x0)) && (*(int64_t *)(v2 + 0x300) != 0)) {
         v4 = ((TESPackage *)(apPackage))->QualifyAsCurrentPackage((Actor *)(v2));
         if (v4) {
@@ -711,18 +711,18 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
             v5 = ((AIProcess *)(this_00))->GetProcedureIndexRunning();
             if (*(int *)((&Procedure_Action)[v1] + (int64_t)v5 * 4) == 0x37) {
                 ((TESObjectREFR *)(*(uint8_t **)(self + 8)))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
-                v3 = true;
+                bstop = true;
             }
             else {
                 ((Actor *)((uint8_t *)*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
-                v3 = true;
+                bstop = true;
             }
             goto LAB;
         }
     }
     *(int *)self = *(int *)self + 1;
 LAB:
-    return (uint32_t)!v3;
+    return (uint32_t)!bstop;
 }
 }   // namespace ns_BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
 

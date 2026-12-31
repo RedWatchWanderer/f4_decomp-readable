@@ -214,13 +214,13 @@ bool Actor::ShouldRotateToTrack() throw() {
   NiPointer<TESObjectREFR> spref(currentProcess->GetCurrentHeadTrackTarget());
   if (currentProcess->GetCurrentHeadTrackType()) {
     TESObjectREFR *target = spref.m_pObject;
-    NiAVObject *head =
+    NiAVObject *phead =
         ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::Head, false, false);
-    if (head) {
-      NiTimeController *controller = head->GetController(&NiFloatExtraDataController_ms_RTTI);
-      if (controller) {
+    if (phead) {
+      NiTimeController *pcontroller = phead->GetController(&NiFloatExtraDataController_ms_RTTI);
+      if (pcontroller) {
         NiInterpolator *interpolator =
-            controller->methods->GetInterpolator(controller, 0);
+            pcontroller->methods->GetInterpolator(pcontroller, 0);
         if (interpolator &&
             interpolator->methods->GetRTTI(interpolator) == &NiBlendFloatInterpolator_ms_RTTI &&
             interpolator->angle >= 90.0f)
@@ -243,12 +243,12 @@ bool Actor::ShouldRotateToTrack() throw() {
                     static_cast<AIProcess::HEAD_TRACK_TYPE>(5))
                 .value)
           return true;
-        TESObjectREFR *location =
+        TESObjectREFR *ppackRef =
             package->pPackLoc ? package->pPackLoc->GetLocReference() : 0;
-        if (!location && package->GetPackageSecondLocation())
-          location = package->GetPackageSecondLocation()->GetLocReference();
-        if (location) {
-          if (location->pObjectReference->IsHeadingMarker() ||
+        if (!ppackRef && package->GetPackageSecondLocation())
+          ppackRef = package->GetPackageSecondLocation()->GetLocReference();
+        if (ppackRef) {
+          if (ppackRef->pObjectReference->IsHeadingMarker() ||
               (package->pPackLoc && package->pPackLoc->GetLocType() == 3) ||
               target->IsFurniture())
             return false;

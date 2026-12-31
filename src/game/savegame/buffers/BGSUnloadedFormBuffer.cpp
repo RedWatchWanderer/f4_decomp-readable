@@ -109,21 +109,21 @@ void BGSUnloadedFormBuffer::Load(Object* apFile)
 
     uint32_t uidataSize = 0;
     uint32_t uiuncompressedSize = 0;
-    uint32_t width = LoadGameSizeFromFile(apFile, uidataSize, sizeType);
+    uint32_t uisizeTypeSize = LoadGameSizeFromFile(apFile, uidataSize, sizeType);
     LoadGameSizeFromFile(apFile, uiuncompressedSize, sizeType);
 
-    BGSSaveLoadBuffer_AllocateBuffer(&Buffer, uidataSize + 2 + width * 2);
+    BGSSaveLoadBuffer_AllocateBuffer(&Buffer, uidataSize + 2 + uisizeTypeSize * 2);
 
     uint8_t* cursor = Buffer.pBuffer;
     cursor[1] = header.unk07[1];
     cursor[0] = header.unk07[0];
     cursor += 2;
     SaveGameSizeToBuffer(cursor, uidataSize, sizeType);
-    cursor += width;
+    cursor += uisizeTypeSize;
     SaveGameSizeToBuffer(cursor, uiuncompressedSize, sizeType);
 
     if (uidataSize)
-        BGSSaveLoadFile_Read(apFile, cursor + width, uidataSize);
+        BGSSaveLoadFile_Read(apFile, cursor + uisizeTypeSize, uidataSize);
 }
 }   // namespace ns_BGSUnloadedFormBuffer_Load
 

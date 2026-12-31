@@ -330,13 +330,13 @@ void BGSSceneActionConversationBase::ComputeCurrentHeadtrackTarget(BGSScene* apP
         return;
 
     // Pick another head-tracking target than the current one.
-    int iNewValue = BSRandom::Int(0, iHeadTrackTargetA.size);
+    int ivalue = BSRandom::Int(0, iHeadTrackTargetA.size);
     // Q14: the scene's quest is kept in a local read right after the first draw; read where the alias is looked
     // up, the quest is loaded after the loop and the function comes out 6 bytes shorter.
-    TESQuest* pQuest = apParentScene->pParentQuest;
-    while (iNewValue == iHeadTargetValue)
-        iNewValue = BSRandom::Int(0, iHeadTrackTargetA.size);
-    iHeadTargetValue = iNewValue;
+    TESQuest* pquest = apParentScene->pParentQuest;
+    while (ivalue == iHeadTargetValue)
+        ivalue = BSRandom::Int(0, iHeadTrackTargetA.size);
+    iHeadTargetValue = ivalue;
     // Wait a random time before the next switch.
     fHeadTrackChangeTimer = CombatFormulas::GetRandomBetween(fAISwitchHeadtrackTargetTimerMin.uValue.f,
         fAISwitchHeadtrackTargetTimerMax.uValue.f);
@@ -345,7 +345,7 @@ void BGSSceneActionConversationBase::ComputeCurrentHeadtrackTarget(BGSScene* apP
     // Q14: the lookup goes through LookupRefByHandle into a second holder; one holder handed straight to
     // GetSmartPointer sets up the alias getter's arguments in another order.
     BSScopedHandleRef<TESObjectREFR> sphead(LookupRefByHandle(
-        pQuest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue])));
+        pquest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue])));
     if (sphead) {
         // Turn the actor's head toward the new target.
         apActor->pCurrentProcess->SetScriptHeadTrackTarget(apActor, sphead);

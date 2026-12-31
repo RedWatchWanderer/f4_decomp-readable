@@ -592,11 +592,11 @@ struct Handler
 // Passes the value to the actor's process, then handles the actor by its state.
 void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
 {
-    Actor* a = **actor;
-    if (a->process)
+    Actor* ractor = **actor;
+    if (ractor->process)
     {
-        AIProcess_SetTarget(a->process, a, value);
-        switch (Actor_GetProcessLevel(a))
+        AIProcess_SetTarget(ractor->process, ractor, value);
+        switch (Actor_GetProcessLevel(ractor))
         {
         case 0:
             BGSProcedureSandboxExecState_ProcessHigh(actor);
@@ -871,9 +871,9 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
     hCurrentTargetObject = ahTarget;
     fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     fProcedureDuration = AiFormulas::ComputeRandomSandboxSubProcessDuration(fEnergy, eProcedure);
-    PackageTarget* target = TargetWrapper.pTarget;
-    target->SetTargType(PTT_REF);
-    target->SetTargReference(hCurrentTargetObject);
+    PackageTarget* ppackTarget = TargetWrapper.pTarget;
+    ppackTarget->SetTargType(PTT_REF);
+    ppackTarget->SetTargReference(hCurrentTargetObject);
 
     IProcedureTreeExecState* state;
     switch (aeProcedure)
@@ -923,28 +923,28 @@ float Calendar_GetHour(Calendar* calendar);
 
 bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 {
-    unsigned int midnightsPassed = Calendar_GetMidnightsPassed(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
-    float hour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
+    unsigned int ithisDay = Calendar_GetMidnightsPassed(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
+    float fthisHour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
     bool justEndedToday = false;
 
     if (eActivity == -1)
         return true;
 
-    unsigned int endDay = iActivityStartDay;
-    float endTime = fActivityDuration + fActivityStartHour;
-    while (endTime >= real_41c00000)
+    unsigned int iactivityEndDay = iActivityStartDay;
+    float factivityEndHour = fActivityDuration + fActivityStartHour;
+    while (factivityEndHour >= real_41c00000)
     {
-        endTime = endTime + real_c1c00000;
-        ++endDay;
+        factivityEndHour = factivityEndHour + real_c1c00000;
+        ++iactivityEndDay;
     }
 
-    if (midnightsPassed == endDay)
+    if (ithisDay == iactivityEndDay)
     {
-        if (!(hour >= endTime))
+        if (!(fthisHour >= factivityEndHour))
             return false;
         justEndedToday = true;
     }
-    else if (midnightsPassed < endDay)
+    else if (ithisDay < iactivityEndDay)
     {
         return false;
     }
@@ -1003,22 +1003,22 @@ protected:
 
 // src: PC_PDB_2019 0x1406f6500
 bool BGSProcedureSandboxExecState::IsActivityActive() const {
-    uint32_t uiDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetMidnightsPassed();
-    float fHour = BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour();
+    uint32_t ithisDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetMidnightsPassed();
+    float fthisHour = BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour();
     if (iActivity == -1)
         return true;
     float fStart = fStartHour;
-    uint32_t uiEndDay = uiStartDay;
-    float fEnd = fStart + fDuration;
-    while (fEnd >= real_41c00000) {
-        fEnd += real_c1c00000;
-        ++uiEndDay;
+    uint32_t iactivityEndDay = uiStartDay;
+    float factivityEndHour = fStart + fDuration;
+    while (factivityEndHour >= real_41c00000) {
+        factivityEndHour += real_c1c00000;
+        ++iactivityEndDay;
     }
-    if (uiDay < uiStartDay || uiDay > uiEndDay)
+    if (ithisDay < uiStartDay || ithisDay > iactivityEndDay)
         return false;
-    if (uiDay == uiStartDay && !(fHour >= fStart))
+    if (ithisDay == uiStartDay && !(fthisHour >= fStart))
         return false;
-    if (uiDay == uiEndDay && fHour >= fEnd)
+    if (ithisDay == iactivityEndDay && fthisHour >= factivityEndHour)
         return false;
     return true;
 }
@@ -1051,7 +1051,7 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
     if (!IsActivityFinished(&bjustEndedToday))
         return;
     const unsigned today = BSTSingletonSDMBase_pinstanceS_Calendar->GetMidnightsPassed();
-    const float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+    const float fthisHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     const bool avoidRepeat = bjustEndedToday;
     float fstart = FLT_MAX;
     float fduration = FLT_MAX;
@@ -1064,20 +1064,20 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
 
     for (int candidate = 0; candidate < 4; ++candidate) {
         AiFormulas::ComputeRandomSandboxActivityStartAndDuration(candidate, fstart, fduration);
-        const bool passed = hour >= fstart + fduration;
-        if (avoidRepeat && !passed && candidate == activity)
+        const bool bwouldStartTomorrow = fthisHour >= fstart + fduration;
+        if (avoidRepeat && !bwouldStartTomorrow && candidate == activity)
             continue;
 
-        const float delay = (passed ? fstart + 24.0f : fstart) - hour;
-        const bool startsNow = !(delay > 0.0f);
-        if (startsNow || !(delay >= bestDelay)) {
+        const float delay = (bwouldStartTomorrow ? fstart + 24.0f : fstart) - fthisHour;
+        const bool bshouldOccurNow = !(delay > 0.0f);
+        if (bshouldOccurNow || !(delay >= bestDelay)) {
             bestDelay = delay;
             bestActivity = candidate;
             bestStart = fstart;
-            bestDay = passed ? today + 1 : today;
+            bestDay = bwouldStartTomorrow ? today + 1 : today;
             bestDuration = fduration;
             found = true;
-            if (startsNow)
+            if (bshouldOccurNow)
                 break;
         }
     }
@@ -3376,18 +3376,18 @@ struct EntryArray
 
 void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &object->entries[aiStartIndex];
+    Entry* ploc = &object->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != nullptr)
+        if (ploc != nullptr)
         {
-            entry->value0 = 0;
-            entry->value1 = 0xffffffff;
-            entry->value2 = 0;
-            entry->value3 = 0xffffffff;
-            entry->value4 = 0;
+            ploc->value0 = 0;
+            ploc->value1 = 0xffffffff;
+            ploc->value2 = 0;
+            ploc->value3 = 0xffffffff;
+            ploc->value4 = 0;
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -4042,11 +4042,11 @@ template <class T, class Compare, class Allocator>
 bool BSTBinaryHeap<T, Compare, Allocator>::PushImpl(const T& arElement)
 {
     uint32_t index = this->Add(arElement);
-    bool added = index != 0xFFFFFFFF;
-    if (added) {
+    bool bresult = index != 0xFFFFFFFF;
+    if (bresult) {
         MoveUp(index);
     }
-    return added;
+    return bresult;
 }
 
 template bool BSTBinaryHeap<BSTTuple<uint32_t, float>, TupleUtils::SecondObjectGreaterThanOperator<uint32_t, float>, BSTArrayHeapAllocator>::PushImpl(const BSTTuple<uint32_t, float>&);
@@ -4312,29 +4312,29 @@ struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool SandBoxTargetArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 20  /* sizeof(SandBoxTarget) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 20  /* sizeof(SandBoxTarget) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 20  /* sizeof(SandBoxTarget) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 20  /* sizeof(SandBoxTarget) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize
 

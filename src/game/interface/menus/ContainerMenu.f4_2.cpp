@@ -640,12 +640,12 @@ uint32_t Unknown_Array::BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAlloc
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(InventoryUserUIInterfaceEntry));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(InventoryUserUIInterfaceEntry));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<InventoryUserUIInterfaceEntry*>(data) + index) InventoryUserUIInterfaceEntry(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<InventoryUserUIInterfaceEntry*>(data) + iindex) InventoryUserUIInterfaceEntry(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_ContainerMenu
 

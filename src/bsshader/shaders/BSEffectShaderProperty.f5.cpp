@@ -317,7 +317,7 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
     if (auiRenderMode >= 13 && auiRenderMode <= 17)
         return 0;
 
-    BSMergeInstancedTriShape* pMergeInstanced = apGeom->IsBSMergeInstancedTriShape();
+    BSMergeInstancedTriShape* mergeInstancedGeom = apGeom->IsBSMergeInstancedTriShape();
     bool bLODChanged = false;
     unsigned char ucLODMode = 3;
     if (apGeom->GetFlag(12)) {
@@ -354,7 +354,7 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
                 uiTechnique |= 0x400;
             if (GetFlag(BSSP_NON_PROJECTIVE_SHADOWS))
                 uiTechnique |= 0x800;
-            if (pMergeInstanced)
+            if (mergeInstancedGeom)
                 uiTechnique |= 0xa00000;
             BSRenderPass* pPass = kRenderPassList.Add(BSUtilityShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
             pPass->SetLights(0, 0);
@@ -362,9 +362,9 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
             return &kRenderPassList;
         }
 
-        NiAlphaProperty* pAlpha = apGeom->GetAlphaProperty();
-        unsigned int uiTechnique = DetermineTechniqueID(apGeom, pAlpha);
-        if (pMergeInstanced)
+        NiAlphaProperty* palphaProp = apGeom->GetAlphaProperty();
+        unsigned int uiTechnique = DetermineTechniqueID(apGeom, palphaProp);
+        if (mergeInstancedGeom)
             uiTechnique |= 0x20000000;
         if (apAccumulator->b1stPerson)
             uiTechnique &= ~0x1000;
@@ -378,22 +378,22 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
         BSRenderPass* pPass = kRenderPassList.Add(BSEffectShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
         pPass->ucLODMode = ucLODMode;
         if (GetFlag(BSSP_DECAL) || GetFlag(BSSP_DYNAMIC_DECAL)) {
-            if (pAlpha && pAlpha->GetAlphaBlending())
+            if (palphaProp && palphaProp->GetAlphaBlending())
                 pPass->eAccumulationHint = 3;
             else
                 pPass->eAccumulationHint = 2;
         } else if (GetFlag(BSSP_GRASS_BILLBOARD)) {
             pPass->eAccumulationHint = 0x14;
-        } else if (fAlpha < 1.0f || (pAlpha && pAlpha->GetAlphaBlending()) || apGeom->IsParticlesGeom() || (uiTechnique & 0x10) ||
+        } else if (fAlpha < 1.0f || (palphaProp && palphaProp->GetAlphaBlending()) || apGeom->IsParticlesGeom() || (uiTechnique & 0x10) ||
                    (uiTechnique & 0x200000)) {
             pPass->eAccumulationHint = 1;
         }
 
         if (uiTechnique & 0x400) {
             BSLight* pplights[5];
-            unsigned int uiLights = GetLightData()->CreateActiveLightList(pplights, BSEffectShaderProperty_bLightingEnabled ? 5 : 1,
+            unsigned int uinumLights = GetLightData()->CreateActiveLightList(pplights, BSEffectShaderProperty_bLightingEnabled ? 5 : 1,
                                                                           apAccumulator->pActiveShadowSceneNode, false);
-            pPass->SetLights(static_cast<unsigned char>(uiLights), pplights);
+            pPass->SetLights(static_cast<unsigned char>(uinumLights), pplights);
         }
 
         if (apGeom->GetFlag(12) && pFadeNode->cMeshLODFadingLevel != 2) {
@@ -428,10 +428,10 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
             pPass->ucExtraParam = 0;
             unsigned int uiPasses = static_cast<unsigned int>(ceilf(pEnvCubeEmitter->fDensity));
             for (unsigned int i = 1; i < uiPasses; ++i) {
-                BSRenderPass* pExtra = kRenderPassList.Add(BSEffectShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
-                pExtra->ucExtraParam = static_cast<unsigned char>(i);
-                pExtra->eAccumulationHint = 1;
-                pExtra->SetLights(pPass->ucNumLights, pPass->ppSceneLights);
+                BSRenderPass* pnewpass = kRenderPassList.Add(BSEffectShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
+                pnewpass->ucExtraParam = static_cast<unsigned char>(i);
+                pnewpass->eAccumulationHint = 1;
+                pnewpass->SetLights(pPass->ucNumLights, pPass->ppSceneLights);
             }
         }
 

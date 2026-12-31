@@ -557,12 +557,12 @@ uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 {
     uint32_t result = room->multiBound->shape->TestSlot43(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
-        MultiBoundListNode* node = room->portals;
+        MultiBoundListNode* kiter = room->portals;
         do {
-            if (!node) {
+            if (!kiter) {
                 break;
             }
-            BSMultiBound* portal = GetNextBound(node);
+            BSMultiBound* portal = GetNextBound(kiter);
             uint32_t portalResult = portal->shape->TestSlot43(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
@@ -714,12 +714,12 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 {
     uint32_t result = room->multiBound->shape->TestSlot42(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
-        MultiBoundListNode* node = room->portals;
+        MultiBoundListNode* kiter = room->portals;
         do {
-            if (!node) {
+            if (!kiter) {
                 break;
             }
-            BSMultiBound* portal = GetNextBound(node);
+            BSMultiBound* portal = GetNextBound(kiter);
             uint32_t portalResult = portal->shape->TestSlot42(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
@@ -870,10 +870,10 @@ void BSMultiBoundRoom::UpdateWorldBound()
         spMultiBound->spShape->GetNiBound(&worldBound);
         if (kJoinedMultiBoundList.size)
         {
-            NiTPointerList<NiPointer<BSMultiBound> >::Item* pos = kJoinedMultiBoundList.head;
-            while (pos)
+            NiTPointerList<NiPointer<BSMultiBound> >::Item* kiter = kJoinedMultiBoundList.head;
+            while (kiter)
             {
-                NiPointer<BSMultiBound>& joined = kJoinedMultiBoundList.GetNext(pos);
+                NiPointer<BSMultiBound>& joined = kJoinedMultiBoundList.GetNext(kiter);
                 BSMultiBoundShape* shape = joined->spShape;
                 NiBound kjbound;
                 shape->GetNiBound(&kjbound);
@@ -883,10 +883,10 @@ void BSMultiBoundRoom::UpdateWorldBound()
         return;
     }
 
-    unsigned int count = children.freeIndex;
+    unsigned int isize = children.freeIndex;
     worldBound.m_iRadiusAsInt = 0;
     unsigned int i = 0;
-    for (; i < count; ++i)
+    for (; i < isize; ++i)
     {
         NiAVObject* child = children[i];
         if (child && child->worldBound.m_iRadiusAsInt)
@@ -896,7 +896,7 @@ void BSMultiBoundRoom::UpdateWorldBound()
             break;
         }
     }
-    for (; i < count; ++i)
+    for (; i < isize; ++i)
     {
         NiAVObject* child = children[i];
         if (child && child->worldBound.m_iRadiusAsInt)

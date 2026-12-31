@@ -2066,8 +2066,8 @@ void SnapPositionToWorld(bhkWorld* apWorld, const NiPoint3A& arStartPos, const f
     for (int i = 0; i < collector.getNumHits(); ++i)
     {
         const hknpCollisionResult& hit = collector.getHits()[i];
-        TESObjectREFR* refr = TESHavokUtilities::FindBodyIdRef(*apWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
-        if (!refr || !refr->IsCreated())
+        TESObjectREFR* phitRef = TESHavokUtilities::FindBodyIdRef(*apWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
+        if (!phitRef || !phitRef->IsCreated())
         {
             unsigned int material = bhkUtilFunctions::GetMaterialForShape(
                 apWorld->spWorldNP->getBodyUnchecked(hit.m_hitBodyInfo.m_bodyId).m_shape, hit.m_hitBodyInfo.m_shapeKey);

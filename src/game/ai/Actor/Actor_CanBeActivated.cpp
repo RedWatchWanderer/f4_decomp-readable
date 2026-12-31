@@ -140,7 +140,7 @@ static inline bool HasFlag(unsigned int flags, unsigned int bit)
 bool Actor::CanBeActivated() const
 {
     bool allowed = true;
-    BGSScene* pScene = GetCurrentScene();
+    BGSScene* pscene = GetCurrentScene();
 
     if (nLifeState == ACTOR_LIFE_STATE_DYING
         || HasFlag(data.pObjectReference->unknown070, 23)
@@ -151,11 +151,11 @@ bool Actor::CanBeActivated() const
     {
         allowed = false;
     }
-    else if (pScene && (pScene->ComputeSceneActorFlagValue(
+    else if (pscene && (pscene->ComputeSceneActorFlagValue(
         cFormType == 0x41 ? this : 0, SAF_NOPLAYERACTIVATION)
-        || pScene->QPlayerDialogueScene()))
+        || pscene->QPlayerDialogueScene()))
     {
-        if (!pScene->QPlayerDialogueScene())
+        if (!pscene->QPlayerDialogueScene())
             SendHUDMessage::ShowHUDMessage(sSceneBlockingActorActivation_uValue_str, 0, true, true);
         allowed = false;
     }

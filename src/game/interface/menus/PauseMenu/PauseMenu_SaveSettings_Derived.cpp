@@ -152,21 +152,21 @@ void PauseMenu::SaveSettings_Derived()
 {
     if (CurrentDisplayDifficultyLevel.QHasValue())
     {
-        DifficultyLevel eDisplayed = CurrentDisplayDifficultyLevel.QValue();
-        DifficultyLevel eCurrent = pPlayer_2->GetDifficultyLevel();
-        if (eCurrent <= DIFFICULTY_VERY_HARD && eDisplayed == DIFFICULTY_TRUE_SURVIVAL)
+        DifficultyLevel newInGameDifficulty = CurrentDisplayDifficultyLevel.QValue();
+        DifficultyLevel currentInGameDifficulty = pPlayer_2->GetDifficultyLevel();
+        if (currentInGameDifficulty <= DIFFICULTY_VERY_HARD && newInGameDifficulty == DIFFICULTY_TRUE_SURVIVAL)
         {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SetToSurvivalConfirmMessage", new DefaultMessageBoxCallback(SetToSurvivalConfirm),
                                   WARN_MENUS, "$No", "$Yes", 0, 0, false);
         }
-        else if (eCurrent == DIFFICULTY_TRUE_SURVIVAL && eDisplayed <= DIFFICULTY_VERY_HARD)
+        else if (currentInGameDifficulty == DIFFICULTY_TRUE_SURVIVAL && newInGameDifficulty <= DIFFICULTY_VERY_HARD)
         {
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$ExitSurvivalConfirmMessage", new ExitSurvivalModeCallback(eDisplayed),
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$ExitSurvivalConfirmMessage", new ExitSurvivalModeCallback(newInGameDifficulty),
                                   WARN_MENUS, "$No", "$Yes", 0, 0, false);
         }
         else
         {
-            pPlayer_2->SetDifficultyLevel(eDisplayed, false, true);
+            pPlayer_2->SetDifficultyLevel(newInGameDifficulty, false, true);
         }
         CurrentDisplayDifficultyLevel.ClearValue();
     }

@@ -939,20 +939,20 @@ void Main_InitSceneGraph(void* owner, void* arg)
     Main_spWorldRoot.Set(world);
 
     mem = HeapAllocate(0x330, 0x10, true);
-    SceneObj* shadow = mem ? ShadowSceneNode_ctor(mem, 0x100, 4) : 0;
-    NiTArray_SetSize_NiAVObject_NiTNewInterface(shadow->unk120, 0xb);
+    SceneObj* pshadowSceneNode = mem ? ShadowSceneNode_ctor(mem, 0x100, 4) : 0;
+    NiTArray_SetSize_NiAVObject_NiTNewInterface(pshadowSceneNode->unk120, 0xb);
     BSShaderManager_Initialize();
     SceneObj* camera = Main_spWorldRoot->camera;
     camera->viewport[0] = BSShaderManager_kFramebufferViewport;
     camera->viewport[1] = BSShaderManager_kFramebufferViewport_m_right;
     camera->viewport[2] = BSShaderManager_kFramebufferViewport_m_top;
     camera->viewport[3] = BSShaderManager_kFramebufferViewport_m_bottom;
-    shadow->unk224 = 0;
-    BSShaderManager_SetShadowSceneNode(0, shadow);
-    BSShaderManager_SetShadowSceneNode(0, shadow);
-    DrawWorld_InitShadowSceneNode(shadow);
+    pshadowSceneNode->unk224 = 0;
+    BSShaderManager_SetShadowSceneNode(0, pshadowSceneNode);
+    BSShaderManager_SetShadowSceneNode(0, pshadowSceneNode);
+    DrawWorld_InitShadowSceneNode(pshadowSceneNode);
     BSShaderManager_spMainCamera.Set(Main_spWorldRoot->camera);
-    Main_spWorldRoot->AttachChild(shadow, true);
+    Main_spWorldRoot->AttachChild(pshadowSceneNode, true);
 
     mem = HeapAllocate(0x88, 0, false);
     Main_spFog.Set(mem ? BSFogProperty_ctor(mem) : 0);
@@ -965,14 +965,14 @@ void Main_InitSceneGraph(void* owner, void* arg)
     Main_spSkyRoot->unk148 = 1;
     Main_spSkyRoot->SetNoCull();
     Main_spSkyRoot->NiObjectNET_SetName_2(BSFixedString("Sky"));
-    shadow->SetAt(0, Main_spSkyRoot);
+    pshadowSceneNode->SetAt(0, Main_spSkyRoot);
 
     mem = HeapAllocate(0x140, 0x10, true);
     Main_spWeatherRoot.Set(mem ? NiNode_ctor(mem, 0) : 0);
     Main_spWeatherRoot->SetFadeNode();
     Main_spWeatherRoot->SetNoCull();
     Main_spWeatherRoot->NiObjectNET_SetName_2(BSFixedString("Weather"));
-    shadow->SetAt(1, Main_spWeatherRoot);
+    pshadowSceneNode->SetAt(1, Main_spWeatherRoot);
 
     Main_CreateMenuRootNode();
     Main_CreateMenuRootNode3D();
@@ -980,7 +980,7 @@ void Main_InitSceneGraph(void* owner, void* arg)
     mem = HeapAllocate(0x150, 0x10, true);
     Main_pLandLOD = mem ? BSClearZNode_ctor(mem) : 0;
     Main_pLandLOD->NiObjectNET_SetName_2(BSFixedString("LODRoot"));
-    shadow->SetAt(2, Main_pLandLOD);
+    pshadowSceneNode->SetAt(2, Main_pLandLOD);
 
     mem = HeapAllocate(0x140, 0x10, true);
     SceneObj* landLOD = mem ? NiNode_ctor(mem, 0) : 0;
@@ -1012,13 +1012,13 @@ void Main_InitSceneGraph(void* owner, void* arg)
     Main_pObjectLOD->SetFadeNode();
     Main_pObjectLOD->SetNoCull();
     Main_pObjectLOD->NiObjectNET_SetName_2(BSFixedString("ObjectLODRoot"));
-    shadow->SetAt(3, Main_pObjectLOD);
+    pshadowSceneNode->SetAt(3, Main_pObjectLOD);
 
     mem = HeapAllocate(0x160, 0x10, true);
-    SceneObj* extra = mem ? BSParticleSystemManager_ctor(mem) : 0;
-    extra->SetFadeNode();
-    BSParticleSystemManager_spInstance.Set(extra);
-    shadow->SetAt(5, extra);
+    SceneObj* ppsmanager = mem ? BSParticleSystemManager_ctor(mem) : 0;
+    ppsmanager->SetFadeNode();
+    BSParticleSystemManager_spInstance.Set(ppsmanager);
+    pshadowSceneNode->SetAt(5, ppsmanager);
 
     SceneObj* first = Main_spWorldRoot->GetAt(0);
     first->translate[0] = 0.0f;
@@ -2028,9 +2028,9 @@ void Main::PerformGameReset()
 		pSaveLoadGame->SetChangesBlocked(true);
 		BSMusicManager::Reset();
 		BSAudioManager_QInstance()->KillAll(true, 5000);
-		bool bCacheEnabled = BSAudioManager_QInstance()->GetCacheEnabled();
+		bool baudiocached = BSAudioManager_QInstance()->GetCacheEnabled();
 		BSAudioManager_QInstance()->SetCacheEnabled(false);
-		BSAudioManager_QInstance()->SetCacheEnabled(bCacheEnabled);
+		BSAudioManager_QInstance()->SetCacheEnabled(baudiocached);
 		BGSAudio::SetESMDataReady(false);
 		BSTSingletonSDMBase_pinstanceS_VATS->ClearVATSActors();
 		BreakableFXManager::KillSDM();

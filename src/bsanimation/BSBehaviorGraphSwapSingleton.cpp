@@ -281,7 +281,7 @@ bool BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_GetSubGraphID(co
     QueryResult* arIdentifier)
 {
     BShkbAnimationGraphSwapData* registry = arAnimationGraph.pSwapData;
-    bool found = false;
+    bool breturnVal = false;
     if (registry)
     {
         SpinLockScope scope;
@@ -297,11 +297,11 @@ bool BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_GetSubGraphID(co
         }
         if (match != uint32_t(-1))
         {
-            found = BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(registry->At(match), arIdentifier);
+            breturnVal = BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(registry->At(match), arIdentifier);
         }
         scope.Leave();
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_GetSubGraphID
 
@@ -334,11 +334,11 @@ public:
 bool BSBehaviorGraphSwapSingleton::PerformQueuedGlobalTransitionRelink(BShkbAnimationGraph& arAnimationGraph)
 {
     bool bResult = false;
-    BShkbAnimationGraphSwapData* pData = arAnimationGraph.pQueuedRelinkData;
-    if (pData)
+    BShkbAnimationGraphSwapData* pswapData = arAnimationGraph.pQueuedRelinkData;
+    if (pswapData)
     {
-        BSAutoLock<BSSpinLock> lock(*pData->rInstanceDataLock);
-        RelinkGlobalTransitions(&arAnimationGraph, pData, &pData->spSwapStateMachineClone);
+        BSAutoLock<BSSpinLock> lock(*pswapData->rInstanceDataLock);
+        RelinkGlobalTransitions(&arAnimationGraph, pswapData, &pswapData->spSwapStateMachineClone);
         bResult = true;
     }
     return bResult;
@@ -551,10 +551,10 @@ hkbSymbolIdMap* BSBehaviorGraphSwapSingleton::GetEventSymbolMapHelper(const hkbB
     }
     else
     {
-        const BShkbAnimationGraph* pAnimationGraph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
-        if (pAnimationGraph)
+        const BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
+        if (panimationGraph)
         {
-            BShkbAnimationGraphSwapData* pSwapData = pAnimationGraph->pSwapData;
+            BShkbAnimationGraphSwapData* pSwapData = panimationGraph->pSwapData;
             if (pSwapData)
             {
                 BSAutoLock<BSSpinLock> lock(pSwapData->rInstanceDataLock);
@@ -881,7 +881,7 @@ private:
 // src: PC_PDB_2019 0x1416f4eb0
 int SubGraphEventSymbolMap::getInternal(int aiExternalID) const
 {
-    const BSFixedString& eventName =
+    const BSFixedString& reventName =
         rAnimationGraph.QEventNameA() && aiExternalID >= 0 &&
                 aiExternalID < static_cast<int>(rAnimationGraph.QEventNameA()->size)
             ? static_cast<const BSFixedString*>(rAnimationGraph.QEventNameA()->QBuffer())[
@@ -889,7 +889,7 @@ int SubGraphEventSymbolMap::getInternal(int aiExternalID) const
             : BSShaderDataEmptyPath();
 
     const EventSymbolTable& symbols = rmSubGraphNameToEventID;
-    const EventSymbolTable::Entry* found = symbols.Find(eventName, BSCRC32::GetStringHandleCRC(eventName));
+    const EventSymbolTable::Entry* found = symbols.Find(reventName, BSCRC32::GetStringHandleCRC(reventName));
     if (!found) {
         return -1;
     }
@@ -1063,18 +1063,18 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                     arSwapData.m_swapData[auiIndex].m8 != 0 &&
                     arSwapData.m_swapData[auiIndex].m8->mC0 != 0)
                 {
-                    void* pGlobalTransitionData = hkbBehaviorGraph_getGlobalTransitionData(pBehaviorGraph);
-                    if (pGlobalTransitionData != 0)
+                    void* pglobalTransitionData = hkbBehaviorGraph_getGlobalTransitionData(pBehaviorGraph);
+                    if (pglobalTransitionData != 0)
                     {
                         void* pTemplateStateMachine = BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
                         int stateMapIndex = (int)hkMapBase_getWithDefault_uint64(
-                            (uint8_t*)pGlobalTransitionData + 0x30,
+                            (uint8_t*)pglobalTransitionData + 0x30,
                             pTemplateStateMachine,
                             UINT64_MAX);
 
                         if (stateMapIndex != -1)
                         {
-                            void* pStates = *(void**)((uint8_t*)pGlobalTransitionData + 0x10);
+                            void* pStates = *(void**)((uint8_t*)pglobalTransitionData + 0x10);
                             int stateIndex = *(int32_t*)((uint8_t*)pStates + (int64_t)stateMapIndex * 0x30 + 0x28);
 
                             if (stateIndex != -1)
@@ -2179,11 +2179,11 @@ bool BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton(ChainTable* table,
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton
 
@@ -4731,28 +4731,28 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(LockFreePointerRing* ring, void* apElement)
 {
-    long reserved = ring->reserveIndex;
+    long i = ring->reserveIndex;
     for (;;) {
-        if (((ring->readIndex ^ (reserved + 1)) & 0x7f) == 0) {
+        if (((ring->readIndex ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-            reserved = ring->reserveIndex;
+            i = ring->reserveIndex;
             continue;
         }
-        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+        if (_InterlockedCompareExchange(&ring->reserveIndex, i + 1, i) == i) {
             break;
         }
-        reserved = ring->reserveIndex;
+        i = ring->reserveIndex;
     }
-    ring->slots[reserved & 0x7f] = apElement;
-    long published = ring->publishIndex;
-    while (ring->slots[published & 0x7f]) {
+    ring->slots[i & 0x7f] = apElement;
+    long j = ring->publishIndex;
+    while (ring->slots[j & 0x7f]) {
         if (ring->publishIndex == ring->reserveIndex) {
             break;
         }
-        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+        if (_InterlockedCompareExchange(&ring->publishIndex, j + 1, j) != j) {
             break;
         }
-        published = ring->publishIndex;
+        j = ring->publishIndex;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr
@@ -6754,23 +6754,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -6808,22 +6808,22 @@ struct ChunkedQueue {
 uint32_t* ChunkedQueue::AddEntry()
 {
     if (!writeBlock || writePos == writeBlock->items + 32) {
-        ChunkedQueueBlock* block;
+        ChunkedQueueBlock* pallocAddr;
         if (freeBlocks) {
-            block = freeBlocks;
-            freeBlocks = block->next;
+            pallocAddr = freeBlocks;
+            freeBlocks = pallocAddr->next;
         } else {
-            block = static_cast<ChunkedQueueBlock*>(allocator.BSTObjectArenaScrapAlloc_Allocate(sizeof(ChunkedQueueBlock)));
+            pallocAddr = static_cast<ChunkedQueueBlock*>(allocator.BSTObjectArenaScrapAlloc_Allocate(sizeof(ChunkedQueueBlock)));
         }
-        if (block) {
-            block->next = 0;
-            *tailLink = block;
-            tailLink = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *tailLink = pallocAddr;
+            tailLink = &pallocAddr->next;
         }
-        writeBlock = block;
-        writePos = block->items;
+        writeBlock = pallocAddr;
+        writePos = pallocAddr->items;
         if (!headBlock)
-            headBlock = block;
+            headBlock = pallocAddr;
     }
     ++count;
     return writePos++;
@@ -6837,21 +6837,21 @@ void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 void** BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
+        PoolBlock* pallocAddr = pool->freeList;
+        if (pallocAddr) {
+            pool->freeList = pallocAddr->next;
         } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
+            pallocAddr = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
         }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *pool->tailLink = pallocAddr;
+            pool->tailLink = &pallocAddr->next;
         }
-        pool->current = block;
-        pool->cursor = block->items;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->items;
         if (!pool->first) {
-            pool->first = block;
+            pool->first = pallocAddr;
         }
     }
     void** slot = pool->cursor;
@@ -6890,28 +6890,28 @@ void* PoolAlloc(Pool* pool)
     Block* block = pool->current;
     if (block == 0 || pool->cursor == block->data + 0x800)
     {
-        Block* fresh = pool->recycled;
-        if (fresh != 0)
+        Block* pallocAddr = pool->recycled;
+        if (pallocAddr != 0)
         {
-            pool->recycled = fresh->next;
+            pool->recycled = pallocAddr->next;
         }
         else
         {
-            fresh = (Block*)BSTObjectArenaHeapAlloc_Allocate(pool, 0x808);
+            pallocAddr = (Block*)BSTObjectArenaHeapAlloc_Allocate(pool, 0x808);
         }
-        if (fresh != 0)
+        if (pallocAddr != 0)
         {
-            Block** link = &fresh->next;
+            Block** link = &pallocAddr->next;
             *link = 0;
             Block** oldTail = pool->tail;
-            *oldTail = fresh;
+            *oldTail = pallocAddr;
             pool->tail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->data;
         if (pool->first == 0)
         {
-            pool->first = fresh;
+            pool->first = pallocAddr;
         }
     }
     unsigned char* result = pool->cursor;

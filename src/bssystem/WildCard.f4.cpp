@@ -94,10 +94,10 @@ bool Match(const char* apString, const char* apPattern, unsigned int aFlags)
     const size_t patternSize = strlen(apPattern) + 1;
     MemoryManager::AutoScrapBuffer buffer(stringSize + patternSize, 8);
     char* string = static_cast<char*>(buffer.pBuffer);
-    char* pattern = string + stringSize;
+    char* cppat = string + stringSize;
     MakeString(string, apString, stringSize, aFlags);
-    MakeString(pattern, apPattern, patternSize, aFlags);
-    return RecMatch(string, pattern, aFlags) == 1;
+    MakeString(cppat, apPattern, patternSize, aFlags);
+    return RecMatch(string, cppat, aFlags) == 1;
 }
 }
 }   // namespace ns_WildCard_Match

@@ -95,8 +95,8 @@ BNetResult BSModsManager::GetFollowedContentList(BSTArray<BSUserContent, BSTArra
     BNetResult eresult = static_cast<BNetResult>(4);
     arContentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetFollowedContentListAsync(std::bind(&BSModsManager::GetFollowedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetFollowedContentListAsync(std::bind(&BSModsManager::GetFollowedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

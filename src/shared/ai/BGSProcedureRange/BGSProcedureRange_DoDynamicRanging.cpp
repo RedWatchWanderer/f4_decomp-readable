@@ -972,7 +972,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
     Actor* pLeader = pLeaderRef ? AsActor(pLeaderRef) : 0;
     Actor* pActor = &arContext.QActor();
 
-    const bool bWasVisible = rState.IsVisible;
+    const bool actorWasVisible = rState.IsVisible;
     rState.IsVisible = pActor->IsVisible();
 
     if (pLeaderRef && pLeader)
@@ -1317,7 +1317,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 break;
             }
 
-            UpdateSpeed(arContext, *pLeader, fSqrGoalDistance, bWasVisible);
+            UpdateSpeed(arContext, *pLeader, fSqrGoalDistance, actorWasVisible);
             break;
         }
         case BGSProcedureRangeExecState::RM_WAIT_FOR_LEADER_PATH:
@@ -1338,7 +1338,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                             // Q14: The arc cutoff and speed calculation each compute this distance in the original.
                             const float fGoalDistance = GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length();
                             rState.spParameters->fSpeed = CalculateRangingSpeed(*pActor, *pLeader, arContext.QSeconds(),
-                                GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length(), bWasVisible);
+                                GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length(), actorWasVisible);
                             rState.spParameters->kRotationSpeedMult = DefaultRotationSpeedMultS_BGSProcedureRange;
                             rState.spParameters->fAcceleration = pActor->GetNormalizedAcceleration();
                             rState.spParameters->fDeceleration = pActor->GetNormalizedDeceleration();

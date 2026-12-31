@@ -65,9 +65,9 @@ protected:
 NiObject* NiBlendAccumTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x74);
-    NiBlendAccumTransformInterpolator* pkClone = new NiBlendAccumTransformInterpolator;
-    CopyMembers(pkClone, kCloning);
-    return (NiObject*)pkClone;
+    NiBlendAccumTransformInterpolator* pkObject = new NiBlendAccumTransformInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return (NiObject*)pkObject;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CreateClone
 

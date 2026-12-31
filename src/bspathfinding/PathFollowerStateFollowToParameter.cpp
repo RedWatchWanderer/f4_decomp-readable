@@ -647,8 +647,8 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(con
     pathDirection = NiPoint3::ZERO;
     XMVECTOR vLength = XMVector3Length(vActorToPath);
     float fDistanceToPath = XMVectorGetX(_mm_and_ps(_mm_cmpneq_ps(DirectX_g_XMInfinity, vLength), vLength));
-    bool bResult = ComputeCurrentPathDirection(*arData.spPath, actorToPathVector, arData.spRequest->fActorRadius, arData.fCurrentParameter, pointOnPath, pathDirection);
-    if (bResult)
+    bool bret = ComputeCurrentPathDirection(*arData.spPath, actorToPathVector, arData.spRequest->fActorRadius, arData.fCurrentParameter, pointOnPath, pathDirection);
+    if (bret)
     {
         if (arbActorVectorToPathContributing)
         {
@@ -659,7 +659,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(con
             goto contributing;
         arRetDirection = pathDirection;
         arbActorVectorToPathContributing = false;
-        return bResult;
+        return bret;
 contributing:
         {
             float fScale = fDistFromPathForFollowingRadiusMultSC_uValue_str;
@@ -671,7 +671,7 @@ contributing:
                 fRatio = 0.0f;
             XMVECTOR vPathTerm = XMVectorMultiply(XMVectorReplicate(1.0f - fRatio), pathDirection);
             vDirection = XMVectorMultiply(vDirection, XMVectorReplicate(fRatio));
-            if (bResult)
+            if (bret)
                 arRetDirection = XMVectorAdd(vPathTerm, vDirection);
             else
                 arRetDirection = XMVectorAdd(vPathTerm, vDirection);
@@ -688,7 +688,7 @@ contributing:
         }
         arbActorVectorToPathContributing = false;
     }
-    return bResult;
+    return bret;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

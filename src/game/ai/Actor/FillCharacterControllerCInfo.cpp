@@ -168,7 +168,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
                                   bool abAllowCustomShapes)
 {
     const Actor* self = &arActorC;
-    TESRace* race = self->pRace;
+    TESRace* praceC = self->pRace;
     NiAVObject* oldModel = TESObjectREFR_Get3D(self);
     NiPointer<NiAVObject> sp3D(oldModel);
     LOADED_REF_DATA* loaded = self->pLoadedData;
@@ -195,7 +195,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
         type = 2;
     else if (view->GetFlag(26))
         type = 1;
-    else if (race && race->GetFlag2(21))
+    else if (praceC && praceC->GetFlag2(21))
         type = 0;
     else
         type = 3;
@@ -203,28 +203,28 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     const KeywordView* keywords =
         reinterpret_cast<const KeywordView*>(static_cast<const IKeywordFormBase*>(self));
     BGSDefaultObjectManager& defaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-    bool hasKeyword = keywords->HasKeyword(defaults.pKeyword, 0);
+    bool bnpc = keywords->HasKeyword(defaults.pKeyword, 0);
     float scale;
-    if (hasKeyword && !view->IsChild())
+    if (bnpc && !view->IsChild())
         scale = real_3f800000;
     else
         scale = TESObjectREFR_GetScale(self);
     arInfo.fScale = scale;
-    bool keepScaledStep = hasKeyword && view->IsChild();
+    bool keepScaledStep = bnpc && view->IsChild();
     arInfo.bKeepScaledCharacterStep = keepScaledStep;
     arInfo.ScaleCustomShape = keywords->HasKeyword(ScaleCustomCharController_DO_pForm, 0);
-    if (race)
+    if (praceC)
     {
-        if (race->GetFlag(3))
+        if (praceC->GetFlag(3))
             arInfo.bit25 = 1;
         else
             arInfo.bit25 = 0;
-        if (race->GetFlag(4))
+        if (praceC->GetFlag(4))
             arInfo.bit26 = 1;
         else
             arInfo.bit26 = 0;
-        arInfo.bCalculateRotationCenter = !((race->Data.uiFlags2 >> 14) & 1);
-        if (race->GetFlag2(20))
+        arInfo.bCalculateRotationCenter = !((praceC->Data.uiFlags2 >> 14) & 1);
+        if (praceC->GetFlag2(20))
             arInfo.bit0 = 1;
         else
             arInfo.bit0 = 0;

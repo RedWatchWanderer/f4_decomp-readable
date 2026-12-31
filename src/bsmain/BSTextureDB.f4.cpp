@@ -101,15 +101,15 @@ private:
 void DBTraits::Create(TextureStreamPtr& arpStream, const char* path, const ArgsType& aArgs, NiPointer<NiTexture>& arpTexture)
 {
     AutoMemContext context(kTextureContext, false, __FILE__, __LINE__);
-    const unsigned int previousLevel = NiTexture::QLoadLevel();
+    const unsigned int uiloadLevel = NiTexture::QLoadLevel();
     NiTexture::SetLoadLevel(aArgs.GetLoadLevel());
     if (!path || !*path) {
-        BSFixedString streamName;
-        if (arpStream->DoGetName(streamName))
-            path = streamName.QString();
+        BSFixedString name;
+        if (arpStream->DoGetName(name))
+            path = name.QString();
     }
     arpTexture = NiTexture::Create(arpStream, path, aArgs.IsDefaultFormat(), aArgs.IsStreamable(), aArgs.IsDeferredLoadingAllowed());
-    NiTexture::SetLoadLevel(previousLevel);
+    NiTexture::SetLoadLevel(uiloadLevel);
 }
 }
 }   // namespace ns_BSTextureDB_DBTraits_Create
@@ -278,12 +278,12 @@ namespace BSTextureDB {
 
 // src: PC_PDB_2019 0x141c95c70
 bool BSTextureDB::DBTraits::UserWaitForEntry(BSResource::EntryBase* apEntry, unsigned int aMaxPriority) {
-    bool bExists = BSTextureStreamer::ExistsIn(apEntry->NameID);
-    if (bExists) {
+    bool bresult = BSTextureStreamer::ExistsIn(apEntry->NameID);
+    if (bresult) {
         TextureHandle h(static_cast<TextureEntry*>(apEntry));
         BSTextureStreamer_WaitForStreamedHandle(h);
     }
-    return bExists;
+    return bresult;
 }
 }   // namespace ns_BSTextureDB_DBTraits_UserWaitForEntry
 
@@ -684,9 +684,9 @@ static __forceinline ErrorCode requestEntry(const ID &arID,
 ErrorCode Request(const ID &arID, TextureHandle &arResult, bool abIsCubeMap,
                   unsigned auiLoadLevel, unsigned auiPriority,
                   bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade) {
-  ErrorCode result = BSTextureDB::StreamerRequest(
+  ErrorCode eresult = BSTextureDB::StreamerRequest(
       arResult, arID, abIsSRGB, auiLoadLevel, auiPriority, aAllowDegrade);
-  if (result == NotFound) {
+  if (eresult == NotFound) {
     DBTraits::ArgsType args;
     args.AllowDegrade = aAllowDegrade;
     args.uiLoadLevel = auiLoadLevel;
@@ -694,11 +694,11 @@ ErrorCode Request(const ID &arID, TextureHandle &arResult, bool abIsCubeMap,
     args.bReplicateCubeMap = abReplicateCubeMap;
     args.bIsDDX = false;
     args.bIsSRGB = abIsSRGB;
-    result = requestEntry(arID, arResult, args, auiPriority);
+    eresult = requestEntry(arID, arResult, args, auiPriority);
   }
-  if (result != Success && result != Busy)
+  if (eresult != Success && eresult != Busy)
     arResult = 0;
-  return result;
+  return eresult;
 }
 } // namespace BSTextureDB
 }   // namespace ns_BSTextureDB_Request_ID
@@ -1832,9 +1832,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSTextureDB::DBTraits, EntryDB<BSTextureDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }
@@ -2036,13 +2036,13 @@ public:
 bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t aPriority, bool abSkipIfBusy)
 {
     SearchState cargs;
-    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs);
-    bool found = entry != NULL;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &cargs, abSkipIfBusy))
+    void* pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs);
+    bool found = pentry != NULL;
+    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(pentry, &cargs, abSkipIfBusy))
     {
-        while ((entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs)) != NULL)
+        while ((pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs)) != NULL)
         {
-            if (BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &cargs, abSkipIfBusy))
+            if (BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(pentry, &cargs, abSkipIfBusy))
                 break;
         }
     }

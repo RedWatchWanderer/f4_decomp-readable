@@ -283,18 +283,18 @@ bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (apRefObject && apRefObject->GetCurrent3D()) {
-        NiAVObject* obj = apRefObject->GetCurrent3D();
-        NiNode* node = 0;
-        if (obj)
-            node = obj->IsNode();
-        afReturnValue = TESObjectREFR_AddAddonNodes(node);
-        if (node && afReturnValue != 0.0f) {
+        NiAVObject* pav = apRefObject->GetCurrent3D();
+        NiNode* pnode = 0;
+        if (pav)
+            pnode = pav->IsNode();
+        afReturnValue = TESObjectREFR_AddAddonNodes(pnode);
+        if (pnode && afReturnValue != 0.0f) {
             NiUpdateData UpdateData;
             UpdateData.m_time = 0;
             UpdateData.m_camera = 0;
             UpdateData.m_flags = 1;
             UpdateData.m_renderObjects = 0;
-            node->NiAVObject_Update(UpdateData);
+            pnode->NiAVObject_Update(UpdateData);
         }
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AddFlames >> %0.2f", afReturnValue);
@@ -327,10 +327,10 @@ bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* apParameters, con
 {
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    const bool ok = Script_GetIgnoreFriendlyHitsConditionFunction(kdata, 0, 0, afReturnValue);
+    const bool bretval = Script_GetIgnoreFriendlyHitsConditionFunction(kdata, 0, 0, afReturnValue);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", afReturnValue != 0.0f ? "Actor ignores friendly hits" : "Actor counts friendly hits");
-    return ok;
+    return bretval;
 }
 }   // namespace ns_Script_GetIgnoreFriendlyHitsFunction
 
@@ -930,7 +930,7 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 {
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    bool evaluated = Script_IsSmallBumpConditionFunction(kdata, NULL, NULL, arReturnValue);
+    bool bresult = Script_IsSmallBumpConditionFunction(kdata, NULL, NULL, arReturnValue);
     if (Script_m_bSystemOutput) {
         const char* answer = "True";
         if (arReturnValue == 0.0f) {
@@ -938,7 +938,7 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Small Bump is: %s", answer);
     }
-    return evaluated;
+    return bresult;
 }
 }   // namespace ns_Script_IsSmallBumpFunction
 
@@ -967,7 +967,7 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 {
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    bool evaluated = Script_IsRotatingConditionFunction(kdata, NULL, NULL, arReturnValue);
+    bool bresult = Script_IsRotatingConditionFunction(kdata, NULL, NULL, arReturnValue);
     if (Script_m_bSystemOutput) {
         const char* answer = "True";
         if (arReturnValue == 0.0f) {
@@ -975,7 +975,7 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The actor is rotating: %s", answer);
     }
-    return evaluated;
+    return bresult;
 }
 }   // namespace ns_Script_IsRotatingFunction
 

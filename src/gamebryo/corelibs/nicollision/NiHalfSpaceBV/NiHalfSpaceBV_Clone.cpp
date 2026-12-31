@@ -61,6 +61,6 @@ private:
 // A copy of this half space.
 NiBoundingVolume* NiHalfSpaceBV::Clone() const
 {
-    NiHalfSpaceBV* clone = new NiHalfSpaceBV(*this);
-    return clone;
+    NiHalfSpaceBV* pkClone = new NiHalfSpaceBV(*this);
+    return pkClone;
 }

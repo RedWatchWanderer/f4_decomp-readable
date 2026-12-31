@@ -106,10 +106,10 @@ void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScen
     BSPointerHandle<TESObjectREFR> hSpeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
     NiPointer<TESObjectREFR> spspeaker;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hSpeaker, spspeaker);
-    for (unsigned char i = 0; i < SCENE_ACTION_PLAYER_RESPONSE_COUNT; ++i)
+    for (unsigned char bytype = 0; bytype < SCENE_ACTION_PLAYER_RESPONSE_COUNT; ++bytype)
     {
-        TESTopicInfo* pInfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
-        if (pInfo && pInfo->GetChallengeLevel() != CHARISMA_CHALLENGE_NONE)
+        TESTopicInfo* pinfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
+        if (pinfo && pinfo->GetChallengeLevel() != CHARISMA_CHALLENGE_NONE)
         {
             NiPointer<TESObjectREFR> spActor(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue());
             TESObjectREFR_Events::SendOnSpeechChallengeAvailable(spActor);
@@ -328,19 +328,19 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
       apParentScene->pParentQuest->GetAliasedRef(iActorID));
   if (spref) {
     if (!spref->AsActor() && bActionComplete) {
-      ExtraSayToTopicInfo *psayTo = ExtraDataList_GetSayToExtra(spref->spExtraList);
-      if (psayTo) {
-        psayTo->bEndSceneAction = true;
+      ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref->spExtraList);
+      if (psayextra) {
+        psayextra->bEndSceneAction = true;
         Methods(spref)->UpdateSayTo(spref, false);
       }
     } else {
-      Actor *pactor = spref->AsActor();
-      if (pactor && pactor->pCurrentProcess) {
-        DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
+      Actor *pact = spref->AsActor();
+      if (pact && pact->pCurrentProcess) {
+        DialogueItem *pitem = AIProcess_GetGreetingInfo(pact->pCurrentProcess);
         if (pitem) {
           DialogueResponse *presponse = DialogueItem_GetCurrentResponse(pitem);
           if (presponse && presponse->bUseEmotion)
-            Methods(pactor)->StopCurrentDialogue(pactor, false);
+            Methods(pact)->StopCurrentDialogue(pact, false);
         }
       }
     }
@@ -780,9 +780,9 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                 }
             } else if (!TestFlag(14)) {
                 if (pactor && V(pactor)->IsTalking()) {
-                    DialogueItem *pgreeting = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
-                    if (pgreeting) {
-                        unsigned short usSubtype = pgreeting->pTopic->m_Data.iSubtype;
+                    DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
+                    if (pitem) {
+                        unsigned short usSubtype = pitem->pTopic->m_Data.iSubtype;
                         if (usSubtype == 0x11 || usSubtype == 0x76 || usSubtype == 0x58)
                             return;
                     }
@@ -1520,15 +1520,15 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
             if (QResponseUsesSubtype(aeType))
             {
                 BGSKeyword* pKeyword = QResponseSubtypeKeyword(aeType);
-                DIALOGUE_SUBTYPE eSubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
+                DIALOGUE_SUBTYPE esubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
                 pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                    DT_PLAYERDIALOGUE, eSubtype, pPlayer_2, apTarget, 0, 0, pKeyword);
-                if (!pTopicInfo && eSubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
+                    DT_PLAYERDIALOGUE, esubtype, pPlayer_2, apTarget, 0, 0, pKeyword);
+                if (!pTopicInfo && esubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
                     pPlayer_2->ClearRumorInfos();
                     pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                        DT_PLAYERDIALOGUE, eSubtype, pPlayer_2, apTarget, 0, 0, QResponseSubtypeKeyword(aeType));
+                        DT_PLAYERDIALOGUE, esubtype, pPlayer_2, apTarget, 0, 0, QResponseSubtypeKeyword(aeType));
                 }
             }
             else
@@ -1543,15 +1543,15 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
             if (QNPCResponseUsesSubtype(aeType))
             {
                 BGSKeyword* pKeyword = QNPCResponseSubtypeKeyword(aeType);
-                DIALOGUE_SUBTYPE eSubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
+                DIALOGUE_SUBTYPE esubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
                 pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                    DT_PLAYERDIALOGUE, eSubtype, spref, pPlayer_2, 0, 0, pKeyword);
-                if (!pTopicInfo && eSubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
+                    DT_PLAYERDIALOGUE, esubtype, spref, pPlayer_2, 0, 0, pKeyword);
+                if (!pTopicInfo && esubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
                     pPlayer_2->ClearRumorInfos();
                     pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                        DT_PLAYERDIALOGUE, eSubtype, spref, pPlayer_2, 0, 0, QNPCResponseSubtypeKeyword(aeType));
+                        DT_PLAYERDIALOGUE, esubtype, spref, pPlayer_2, 0, 0, QNPCResponseSubtypeKeyword(aeType));
                 }
             }
             else

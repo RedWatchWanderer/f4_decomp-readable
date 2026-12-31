@@ -94,16 +94,16 @@ namespace CombatCoverActorUtilities
 // src: PC_PDB_2019 0x141010fa0
 void ExitCoverLocation(Actor* apActor)
 {
-    CombatController* pCombatController = apActor->pCombatController;
+    CombatController* pcombatController = apActor->pCombatController;
     NiPointer<CombatCoverLocation> spcoverLocation;
-    if (pCombatController && (pCombatController->eCurrentStance == COMBAT_STANCE_COVER ||
-                              pCombatController->eCurrentStance == COMBAT_STANCE_COVER_IDLE))
+    if (pcombatController && (pcombatController->eCurrentStance == COMBAT_STANCE_COVER ||
+                              pcombatController->eCurrentStance == COMBAT_STANCE_COVER_IDLE))
     {
-        if (pCombatController->pCombatBlackboard->Get(CombatCurrentCoverLocationKey, spcoverLocation))
+        if (pcombatController->pCombatBlackboard->Get(CombatCurrentCoverLocationKey, spcoverLocation))
         {
             spcoverLocation->uiFlags &= ~0x2000u;
-            pCombatController->pCombatBlackboard->Remove(CombatCurrentCoverLocationKey);
-            pCombatController->ForceStance(COMBAT_STANCE_NORMAL);
+            pcombatController->pCombatBlackboard->Remove(CombatCurrentCoverLocationKey);
+            pcombatController->ForceStance(COMBAT_STANCE_NORMAL);
             *reinterpret_cast<unsigned int*>(apActor->m_uFlags) &= ~0x10u;
 
             ACTOR_STANCE eStance = spcoverLocation->eActorStance;
@@ -114,8 +114,8 @@ void ExitCoverLocation(Actor* apActor)
             }
             else if (eStance == STANCE_SNEAKING && apActor->nStance == STANCE_SNEAKING)
             {
-                pCombatController->ForceStance(COMBAT_STANCE_CROUCH);
-                CombatController_ChangeStance(pCombatController, COMBAT_STANCE_NORMAL);
+                pcombatController->ForceStance(COMBAT_STANCE_CROUCH);
+                CombatController_ChangeStance(pcombatController, COMBAT_STANCE_NORMAL);
             }
         }
     }

@@ -106,9 +106,9 @@ public:
 NiObject* NiNode::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope Context(0x3b);
-    NiNode* pClone = new NiNode;
-    CopyMembers(pClone, kCloning);
-    return reinterpret_cast<NiObject*>(pClone);
+    NiNode* pkObject = new NiNode;
+    CopyMembers(pkObject, kCloning);
+    return reinterpret_cast<NiObject*>(pkObject);
 }
 }   // namespace ns_NiNode_CreateClone
 

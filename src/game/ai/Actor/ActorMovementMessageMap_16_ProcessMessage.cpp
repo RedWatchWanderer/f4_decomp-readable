@@ -139,13 +139,13 @@ template <>
 BSContainer::ForEachResult ActorMovementMessageMap<16>::ProcessMessage(Actor& arActor, const MovementMessage& arMessage) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    BSTFreeListElem<RawMessageHandlerWrapperType>* pWrapper;
+    BSTFreeListElem<RawMessageHandlerWrapperType>* pprevElem;
     const uint32_t uiMessageType = arMessage.GetMessageType();
-    if (MessageTypeToMessageHandlerWrapperMap.GetAt(uiMessageType, pWrapper))
+    if (MessageTypeToMessageHandlerWrapperMap.GetAt(uiMessageType, pprevElem))
     {
-        if (pWrapper)
+        if (pprevElem)
         {
-            const auto* pHandler = reinterpret_cast<const IMessageHandlerWrapper*>(&pWrapper->value.storage);
+            const auto* pHandler = reinterpret_cast<const IMessageHandlerWrapper*>(&pprevElem->value.storage);
             eResult = pHandler->ProcessMessage(arActor, arMessage);
         }
     }

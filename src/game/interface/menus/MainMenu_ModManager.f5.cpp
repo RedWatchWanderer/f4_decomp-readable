@@ -777,10 +777,10 @@ void ModManager::HandleAsyncCallbackResults() {
                     ++pendingDownloads;
                     Value prevProgress;
                     dataObj.GetMember("downloadProgress", &prevProgress);
-                    const unsigned percentage = Clamp(static_cast<unsigned>(std::floor(
+                    const unsigned newProgress = Clamp(static_cast<unsigned>(std::floor(
                         BSBethesdaPlatform::QInstance()->GetRequestProgress(request->requestId) / 0.95f)), 0u, 100u);
-                    if (!prevProgress.IsUInt() || percentage > prevProgress.GetUInt()) {
-                        dataObj.SetMember("downloadProgress", Value(percentage));
+                    if (!prevProgress.IsUInt() || newProgress > prevProgress.GetUInt()) {
+                        dataObj.SetMember("downloadProgress", Value(newProgress));
                     }
                     ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
                 } else if (request->result == Ok) {
@@ -1103,8 +1103,8 @@ void ModManager::HandleAsyncCallbackResults() {
                                 BSScrapArray<BSFixedString> pluginFiles;
                                 ModManagerPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
                                 for (auto file = pluginFiles.begin(), end = pluginFiles.end(); file != end; ++file) {
-                                    TESFile* plugin = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile((*file).QString());
-                                    if (plugin && plugin->GetChecked()) {
+                                    TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile((*file).QString());
+                                    if (pfile && pfile->GetChecked()) {
                                         newModObj.SetMember("installed", Value(true));
                                     }
                                 }

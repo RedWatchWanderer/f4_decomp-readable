@@ -551,13 +551,13 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 28: {
-		Obj base = arTask.pTaskDataA[1].pData;
+		Obj pweap = arTask.pTaskDataA[1].pData;
 		ObjectRefPtr spref(ObjectRefHandle(arTask.pTaskDataA[2].uiData));
 		BGSEquipIndex index = {arTask.pTaskDataA[3].uiData};
 		Obj ammo = arTask.pTaskDataA[4].pData;
-		Obj data = spref && field<Obj>(spref, 0xe0) == base
+		Obj data = spref && field<Obj>(spref, 0xe0) == pweap
 			? ExtraDataList_GetInstanceData(field<Obj>(spref, 0x100)) : 0;
-		WeaponInstance tempInstance(base, data);
+		WeaponInstance tempInstance(pweap, data);
 		TESObjectWEAP_Fire(tempInstance, spref, index, ammo, 0);
 		break;
 	}

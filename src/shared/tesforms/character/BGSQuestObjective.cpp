@@ -481,10 +481,10 @@ public:
 // Switches the owner to a new state, runs the per-state hooks and sends the change event.
 void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
 {
-    TESQuest* current = pOwnerQuest;
-    if (current && (current->IsFlag0() || current->IsFlag7()))
+    TESQuest* powner = pOwnerQuest;
+    if (powner && (powner->IsFlag0() || powner->IsFlag7()))
     {
-        current->AddChange(0x20000000);
+        powner->AddChange(0x20000000);
         if (aeNewState != QOS_DISPLAYED)
         {
             if (aeNewState - 2 <= 3)
@@ -492,10 +492,10 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
         }
         else
         {
-            TESQuest_OnObjectiveDisplayed(current);
+            TESQuest_OnObjectiveDisplayed(powner);
             SendHUDMessage_DisplayObjectiveStarted();
         }
-        if (cState == 1 && (!current->IsFlag1() || current->GetKind() == 6))
+        if (cState == 1 && (!powner->IsFlag1() || powner->GetKind() == 6))
         {
             if (aeNewState == QOS_COMPLETED_DISPLAYED)
                 SendHUDMessage_DisplayObjectiveComplete();
@@ -505,7 +505,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
         StateChangeEvent event = { cState, static_cast<int32_t>(aeNewState), this };
         BSTEventSource_ObjectiveState_Event_Notify(GetEventSource(), &event);
         cState = static_cast<int8_t>(aeNewState);
-        PlayerCharacter_UpdateInstancedQuestObjective(pPlayer_2, this, current->GetID());
+        PlayerCharacter_UpdateInstancedQuestObjective(pPlayer_2, this, powner->GetID());
     }
 }
 }   // namespace ns_BGSQuestObjective_SetState

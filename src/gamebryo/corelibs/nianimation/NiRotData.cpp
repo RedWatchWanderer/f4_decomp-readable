@@ -64,10 +64,10 @@ void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
     if (count > 0) {
         ReadBytes(&stream, &eRotType, 4);
         self->unk24 = NiAnimationKey_ms_keysizes_12[eRotType];
-        MakeFunc make = NiAnimationKey_ms_loaders_12[eRotType];
-        void* data = make(&stream, count);
-        NiAnimationKey_ms_fillderived_12[eRotType](data, count, self->unk24);
-        NiRotData_ReplaceAnim(self, data, count, eRotType);
+        MakeFunc pfnCreateFunc = NiAnimationKey_ms_loaders_12[eRotType];
+        void* pkRotKeys = pfnCreateFunc(&stream, count);
+        NiAnimationKey_ms_fillderived_12[eRotType](pkRotKeys, count, self->unk24);
+        NiRotData_ReplaceAnim(self, pkRotKeys, count, eRotType);
     }
 }
 }   // namespace ns_NiRotData_LoadBinary
@@ -193,9 +193,9 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
     if (data->numKeys != other->numKeys || data->keyType != other->keyType || data->keySize != other->keySize) {
         return false;
     }
-    NiRotDataKeyEqual equal = NiAnimationKey_ms_equals_12[data->keyType];
-    for (unsigned int i = 0; i < data->numKeys; ++i) {
-        if (!equal(*GetKeyAt(data->keys, i, data->keySize), *GetKeyAt(other->keys, i, data->keySize))) {
+    NiRotDataKeyEqual pfnEqualFunc = NiAnimationKey_ms_equals_12[data->keyType];
+    for (unsigned int ui = 0; ui < data->numKeys; ++ui) {
+        if (!pfnEqualFunc(*GetKeyAt(data->keys, ui, data->keySize), *GetKeyAt(other->keys, ui, data->keySize))) {
             return false;
         }
     }

@@ -368,10 +368,10 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, cons
 bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue)
 {
     HashEntry* found = Find(table, apTable, auiHashValue, aKey);
-    bool ok = found != 0;
-    if (ok)
+    bool result = found != 0;
+    if (result)
         BSFixedString_operator_assign(aValue, &found->key);
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy
 
@@ -524,10 +524,10 @@ public:
 bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    uint32_t result;
-    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(entries, hash, aKey, aValue, arPreviousValue)) == 0)
+    uint32_t iresult;
+    while ((iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(entries, hash, aKey, aValue, arPreviousValue)) == 0)
         BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
-    return result == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
 

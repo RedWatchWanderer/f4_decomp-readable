@@ -2244,9 +2244,9 @@ bool CheckIntersection<Capsule, AABB>(const Capsule &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = Support(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -2255,7 +2255,7 @@ bool CheckIntersection<Capsule, AABB>(const Capsule &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }

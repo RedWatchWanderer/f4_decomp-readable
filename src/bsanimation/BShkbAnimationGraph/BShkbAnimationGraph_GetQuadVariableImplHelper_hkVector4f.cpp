@@ -52,8 +52,8 @@ private:
 // src: PC_PDB_2019 0x14162b420
 template<> bool BShkbAnimationGraph::GetQuadVariableImplHelper<hkVector4f>(const BSFixedString& arVarName, hkVector4f& arVal) const
 {
-    hkbVariableValueSet* set = BShkbUtils::GetCurrentVariableSetFromGraph(sphkbBehaviorGraph.val());
-    if (!set) return false;
+    hkbVariableValueSet* pvalueSet = BShkbUtils::GetCurrentVariableSetFromGraph(sphkbBehaviorGraph.val());
+    if (!pvalueSet) return false;
     typedef BShkbHkxDB::VariableEntry Entry;
     BShkbHkxDB::ProjectDBData* db = pProjectDBData;
     unsigned int hash;
@@ -72,11 +72,11 @@ template<> bool BShkbAnimationGraph::GetQuadVariableImplHelper<hkVector4f>(const
         }
     }
     bool ok = found != 0;
-    int index;
-    if (ok) index = found->index;
+    int ivarID;
+    if (ok) ivarID = found->index;
     if (!ok) return false;
-    if (index < 0 || index >= set->words.getSize()) return false;
-    arVal = set->quads[set->words[index]];
+    if (ivarID < 0 || ivarID >= pvalueSet->words.getSize()) return false;
+    arVal = pvalueSet->quads[pvalueSet->words[ivarID]];
     return true;
 }
 

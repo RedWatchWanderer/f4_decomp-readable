@@ -87,11 +87,11 @@ bool BSLagBoneController::IsEqual(NiObject* apObject)
 {
     BSLagBoneController* pObject = (BSLagBoneController*)apObject;
 
-    bool bEqual = NiTimeController::IsEqual(apObject);
-    if (bEqual)
-        bEqual = fLinVelocity == pObject->fLinVelocity && fRotVelocity == pObject->fRotVelocity &&
+    bool bres = NiTimeController::IsEqual(apObject);
+    if (bres)
+        bres = fLinVelocity == pObject->fLinVelocity && fRotVelocity == pObject->fRotVelocity &&
                  fMaxDistance == pObject->fMaxDistance;
-    return bEqual;
+    return bres;
 }
 
 // @f4 0x141cfed40  bsmain/BSLagBoneController.cpp:222
@@ -268,15 +268,15 @@ inline NiTransform NiTransform::operator*(const NiTransform& arxform) const
 // src: PC_PDB_2019 0x141cfed40
 void BSLagBoneController::Update(NiUpdateData& arUpdateData)
 {
-    float fLastTime = m_fLastTime;
+    float fdelta = m_fLastTime;
     float fTime = arUpdateData.fTime;
     m_fLastTime = fTime;
-    if (fLastTime == -FLT_MAX)
+    if (fdelta == -FLT_MAX)
     {
         SetTargetLocalData();
         return;
     }
-    float fDelta = fTime - fLastTime;
+    float fDelta = fTime - fdelta;
     if (fDelta > 0.0f)
     {
         NiAVObject* pTarget = m_pTarget;
@@ -293,8 +293,8 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
             }
             if (kDiff != NiPoint3::ZERO)
             {
-                bool bMove = fLinVelocity > 0.0f;
-                if (bMove)
+                bool bdoLin = fLinVelocity > 0.0f;
+                if (bdoLin)
                 {
                     float fStep = fLinVelocity * fDelta;
                     float fSqrDist = kDiff * kDiff;
@@ -319,7 +319,7 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
                 NiTransform parentInvT;
                 parentWorldT.Invert(parentInvT);
                 NiTransform targetLocalT = parentInvT * targetWorldT;
-                if (bMove)
+                if (bdoLin)
                     pTarget->m_kLocal.m_Translate = targetLocalT.m_Translate;
                 if (fRotVelocity > 0.0f)
                 {

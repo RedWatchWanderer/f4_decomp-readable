@@ -1746,12 +1746,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor(Variable_1413f69
 	Return_1413f6910* (*apStub)(IVirtualMachine_1413f6910*, unsigned int, Self_1413f6910*), VirtualMachine_1413f6910* apVM,
 	unsigned int auiStackID, Variable_1413f6910& arRetValue)
 {
-	Self_1413f6910* pSelf = reinterpret_cast<Self_1413f6910*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f6910* self = reinterpret_cast<Self_1413f6910*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f6910 kResult;
-		BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6910*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6910*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1814,12 +1814,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm(Variable_1
 	Return_1413f69b0* (*apStub)(IVirtualMachine_1413f69b0*, unsigned int, Self_1413f69b0*), VirtualMachine_1413f69b0* apVM,
 	unsigned int auiStackID, Variable_1413f69b0& arRetValue)
 {
-	Self_1413f69b0* pSelf = reinterpret_cast<Self_1413f69b0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f69b0* self = reinterpret_cast<Self_1413f69b0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f69b0 kResult;
-		BSScript_Internal_CreateVarFromValue_BGSListForm(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f69b0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_BGSListForm(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f69b0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1882,12 +1882,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESClass(Variable_1413f6a50& 
 	Return_1413f6a50* (*apStub)(IVirtualMachine_1413f6a50*, unsigned int, Self_1413f6a50*), VirtualMachine_1413f6a50* apVM,
 	unsigned int auiStackID, Variable_1413f6a50& arRetValue)
 {
-	Self_1413f6a50* pSelf = reinterpret_cast<Self_1413f6a50*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f6a50* self = reinterpret_cast<Self_1413f6a50*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f6a50 kResult;
-		BSScript_Internal_CreateVarFromValue_TESClass(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6a50*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESClass(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6a50*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1950,12 +1950,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_TESRace(Variable_1413f
 	Return_1413f6af0* (*apStub)(IVirtualMachine_1413f6af0*, unsigned int, Self_1413f6af0*), VirtualMachine_1413f6af0* apVM,
 	unsigned int auiStackID, Variable_1413f6af0& arRetValue)
 {
-	Self_1413f6af0* pSelf = reinterpret_cast<Self_1413f6af0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f6af0* self = reinterpret_cast<Self_1413f6af0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f6af0 kResult;
-		BSScript_Internal_CreateVarFromValue_TESRace_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6af0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESRace_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6af0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

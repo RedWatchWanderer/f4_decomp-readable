@@ -82,12 +82,12 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Dynami
   if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
     key->set(0.0f, 1.0f);
   if (shape.attackEnd != 0.0f) {
-    float initial = shape.attack[0] * 0.01f;
-    arAttenCurveA.begin()->value = initial;
+    float ffadeInStartVolume = shape.attack[0] * 0.01f;
+    arAttenCurveA.begin()->value = ffadeInStartVolume;
     float start = shape.attackStart;
     if (start != 0.0f) {
       if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
-        key->set(start, initial);
+        key->set(start, ffadeInStartVolume);
     }
     float step = (shape.attackEnd - shape.attackStart) * 0.25f;
     float time = shape.attackStart + step;

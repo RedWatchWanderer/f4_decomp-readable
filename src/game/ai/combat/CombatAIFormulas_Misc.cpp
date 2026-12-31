@@ -109,14 +109,14 @@ public:
 // src: PC_PDB_2019 0x14123ec40
 float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
 {
-    TESCombatStyle* pStyle = apActor->GetCombatStyle();
-    float fDefMult = Interpolate(
+    TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
+    float fbaseMult = Interpolate(
         CombatAIFormulas_CalcDefensiveMultOffset(apActor),
         fCombatMaximumOptimalRangeMultMin_uValue_str,
         fCombatMaximumOptimalRangeMultMid_uValue_str,
         fCombatMaximumOptimalRangeMultMax_uValue_str);
-    float fStyleMult = Interpolate(
-        pStyle->LongRangeData_fRangeMult * 2.0f - 1.0f,
+    float fmult = Interpolate(
+        pcombatStyle->LongRangeData_fRangeMult * 2.0f - 1.0f,
         fCombatOptimalRangeMultMin_uValue_str,
         fCombatOptimalRangeMultMid_uValue_str,
         fCombatOptimalRangeMultMax_uValue_str);
@@ -129,7 +129,7 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
             fCombatOptimalRangeTargetVisibilityMultMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityMultMax_uValue_str);
     }
-    return fStyleMult * fDefMult * fExtraMult;
+    return fmult * fbaseMult * fExtraMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcOptimalRangeMult
 #pragma pop_macro("VPAD10")

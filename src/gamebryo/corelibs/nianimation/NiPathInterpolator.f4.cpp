@@ -47,15 +47,15 @@ private:
 // that range.
 NiInterpolator* NiPathInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
-    NiPathInterpolator* sequenceInterpolator =
+    NiPathInterpolator* pseqInterp =
         static_cast<NiPathInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (m_spPctData && sequenceInterpolator)
+    if (m_spPctData && pseqInterp)
     {
         NiPointer<NiFloatData> spnewPctData;
         m_spPctData->GetSequenceData(aStartTime, aEndTime, spnewPctData);
-        sequenceInterpolator->SetPctData(spnewPctData);
-        sequenceInterpolator->m_uiLastPctIdx = 0;
+        pseqInterp->SetPctData(spnewPctData);
+        pseqInterp->m_uiLastPctIdx = 0;
     }
 
-    return sequenceInterpolator;
+    return pseqInterp;
 }

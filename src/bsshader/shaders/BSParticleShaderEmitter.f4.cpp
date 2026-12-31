@@ -62,9 +62,9 @@ template<>
 void BSTArray<BonePair, BSTArrayHeapAllocator>::ConstructItems<BSFlattenedBoneRef, BSFlattenedBoneRef>(
     unsigned aiStartIndex, unsigned aiCount, BSFlattenedBoneRef aP0, BSFlattenedBoneRef aP1)
 {
-    BonePair* next = static_cast<BonePair*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BonePair(aP0, aP1);
+    BonePair* ploc = static_cast<BonePair*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BonePair(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter
 

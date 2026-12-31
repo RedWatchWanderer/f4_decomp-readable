@@ -464,7 +464,7 @@ private:
 void HUDNotificationsModel::UpdateDisplayTimers(unsigned int aMinTime, unsigned int aMaxTime) {
     bool bHasMore = NotificationsA.size() > 1;
     const nsHUDTypes::NotificationInfo& rFront = NotificationsA[0];
-    bool bHasSyncedXP = rFront.kSyncedXP.bHasValue;
+    bool hasSyncedXP = rFront.kSyncedXP.bHasValue;
 
     if (!DisplayTimer.IsRunning()) {
         DisplayTimer.Start(bHasMore ? aMaxTime : aMinTime);
@@ -475,13 +475,13 @@ void HUDNotificationsModel::UpdateDisplayTimers(unsigned int aMinTime, unsigned 
             DisplayTimer.Update(appTimer_fRealTimeDelta);
         }
     } else if (DisplayTimer.IsFinished()) {
-        if (!bHasSyncedXP || IsExperienceMeterDoneShowingSyncedXP(rFront.kSyncedXP.kValue)) {
+        if (!hasSyncedXP || IsExperienceMeterDoneShowingSyncedXP(rFront.kSyncedXP.kValue)) {
             DisplayTimer.Stop();
             CurrentObjective.ClearValueIfHasValue();
             CurrentNotification.ClearValueIfHasValue();
             CurrentQuestVaultBoy.ClearValueIfHasValue();
             PostDisplayCooldownTimer.Start(uNotificationPostDisplayCooldown_uValue_str);
-            if (bHasSyncedXP) {
+            if (hasSyncedXP) {
                 ClearSyncedXPUpdate();
             }
             NotificationsA.Remove(0, 1);

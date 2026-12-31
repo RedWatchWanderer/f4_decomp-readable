@@ -71,18 +71,18 @@ namespace GameScript
 // src: PC_PDB_2019 0x1412e2650
 unsigned __int64 GameScript::HandlePolicy::GetParentHandle(unsigned __int64 ahChildHandle) const
 {
-    unsigned __int64 hParentHandle = EmptyHandle();
+    unsigned __int64 hparentObj = EmptyHandle();
 
     if (static_cast<unsigned short>(ahChildHandle >> 48) == 0)
     {
-        TESObjectREFR* pRef = static_cast<TESObjectREFR*>(GetObjectForHandle(0x40, ahChildHandle));
-        if (pRef)
+        TESObjectREFR* pobj = static_cast<TESObjectREFR*>(GetObjectForHandle(0x40, ahChildHandle));
+        if (pobj)
         {
-            TESForm* pParentForm = pRef->spExtraList.pPtr->GetLevCreaOriginalBase();
+            TESForm* pParentForm = pobj->spExtraList.pPtr->GetLevCreaOriginalBase();
             if (!pParentForm)
-                pParentForm = pRef->data.pObjectReference;
+                pParentForm = pobj->data.pObjectReference;
             if (pParentForm)
-                hParentHandle = static_cast<unsigned __int64>(pParentForm->iFormID) | 0xffff00000000ULL;
+                hparentObj = static_cast<unsigned __int64>(pParentForm->iFormID) | 0xffff00000000ULL;
         }
     }
     else if (static_cast<unsigned short>(ahChildHandle >> 48) == 1)
@@ -91,7 +91,7 @@ unsigned __int64 GameScript::HandlePolicy::GetParentHandle(unsigned __int64 ahCh
         const HandleParts parts = SplitHandle(ahChildHandle);
         TESForm* pForm = GetInventoryObjectBase(static_cast<unsigned short>(parts.uiHigh), parts.uiLow);
         if (pForm)
-            hParentHandle = static_cast<unsigned __int64>(pForm->iFormID) | 0xffff00000000ULL;
+            hparentObj = static_cast<unsigned __int64>(pForm->iFormID) | 0xffff00000000ULL;
     }
     else if (static_cast<unsigned short>(ahChildHandle >> 48) == 2)
     {
@@ -99,9 +99,9 @@ unsigned __int64 GameScript::HandlePolicy::GetParentHandle(unsigned __int64 ahCh
         if (pEffect && pEffect->QEffectSetting())
         {
             EffectSetting* pSetting = pEffect->QEffectSetting();
-            hParentHandle = static_cast<unsigned __int64>(pSetting->iFormID) | 0xffff00000000ULL;
+            hparentObj = static_cast<unsigned __int64>(pSetting->iFormID) | 0xffff00000000ULL;
         }
     }
 
-    return hParentHandle;
+    return hparentObj;
 }

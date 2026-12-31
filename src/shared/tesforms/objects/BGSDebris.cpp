@@ -526,7 +526,7 @@ bool BGSDebris::Load(TESFile* apFile)
     ClearData();
     LoadForm(apFile);
     SetInitialized(false);
-    BGSDebrisData* lastData = 0;
+    BGSDebrisData* plastDebrisData = 0;
     ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         switch (chunk) {
@@ -553,30 +553,30 @@ bool BGSDebris::Load(TESFile* apFile)
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
             char* data = buffer.m_data;
             apFile->GetChunkData(data, size);
-            const char* end = data + size;
-            if (data < end) {
+            const char* pdataEnd = data + size;
+            if (data < pdataEnd) {
                 const char percentage = *data++;
                 const char* modelName = data;
                 data += strlen(data) + 1;
                 char flags = 0;
-                if (data < end)
+                if (data < pdataEnd)
                     flags = *data;
-                lastData = AddDebrisData(percentage, modelName, flags);
+                plastDebrisData = AddDebrisData(percentage, modelName, flags);
             }
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
         case CHUNK_MODT:
-            if (lastData)
-                TESModel::LoadModelChildDataChunkIntoArrays(lastData, lastData->m_numTextures, lastData->m_addonIDs,
-                                        lastData->m_textureFileIDs, apFile);
+            if (plastDebrisData)
+                TESModel::LoadModelChildDataChunkIntoArrays(plastDebrisData, plastDebrisData->m_numTextures, plastDebrisData->m_addonIDs,
+                                        plastDebrisData->m_textureFileIDs, apFile);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
@@ -679,10 +679,10 @@ void BGSDebris::QueueModelsImpl(
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arQueued,
     IO_TASK_PRIORITY, QueuedFile*, const TBO_InstanceData*)
 {
-    const BSSimpleList<BGSDebrisData*>* pNode = &DataList;
+    const BSSimpleList<BGSDebrisData*>* plist = &DataList;
 
-    while (pNode) {
-        const BGSDebrisData* pData = pNode->m_item;
+    while (plist) {
+        const BGSDebrisData* pData = plist->m_item;
 
         if (pData) {
             BSModelDB::DBTraits::ArgsType arArgs;
@@ -697,7 +697,7 @@ void BGSDebris::QueueModelsImpl(
             arQueued->AddRequest(pData->pFileName, arArgs);
         }
 
-        pNode = pNode->m_pkNext;
+        plist = plist->m_pkNext;
     }
 }
 }   // namespace ns_BGSDebris_QueueModelsImpl
@@ -743,12 +743,12 @@ BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(char acPercentage, const 
         size_t length = strlen(apFileName);
         if (length) {
             void* memory = BGSDebrisData::operator new(sizeof(BGSDebrisData));
-            BGSDebrisData* node = memory ? BGSDebrisData_ctor(memory) : 0;
-            node->cPercentage = acPercentage;
-            node->BGSDebrisData_SetFileName(apFileName);
-            node->cFlags = acFlags;
-            BGSDebris_AddDebrisData_BGSDebrisData(node);
-            return node;
+            BGSDebrisData* pdata = memory ? BGSDebrisData_ctor(memory) : 0;
+            pdata->cPercentage = acPercentage;
+            pdata->BGSDebrisData_SetFileName(apFileName);
+            pdata->cFlags = acFlags;
+            BGSDebris_AddDebrisData_BGSDebrisData(pdata);
+            return pdata;
         }
     }
     return 0;
@@ -1035,21 +1035,21 @@ int BGSDebris_lambda_1ce18dab_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = BGSDebris_lambda_1ce18dab_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = BGSDebris_lambda_1ce18dab_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(item, visitor);
                 }
             }
@@ -1776,10 +1776,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_BGSDebrisData_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -1790,8 +1790,8 @@ void BSSimpleList_BGSDebrisData_RemoveAll(void** self, void (*apDeallocateFn)(vo
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

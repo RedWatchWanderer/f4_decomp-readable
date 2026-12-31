@@ -320,17 +320,17 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
         float fminRadius = 0.0f;
         float fmaxRadius = 0.0f;
 
-        AimModel* pAimModel = Actor_GetAimModel(pPlayer_2, BGSEquipIndex_DEFAULT);
+        AimModel* paimModel = Actor_GetAimModel(pPlayer_2, BGSEquipIndex_DEFAULT);
 
-        if (!pAimModel)
+        if (!paimModel)
             return;
 
-        pAimModel->GetFireConeRadiusExtents(fmaxRadius, fminRadius);
+        paimModel->GetFireConeRadiusExtents(fmaxRadius, fminRadius);
 
         fmaxRadius = fmaxRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
         fminRadius = fminRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 
-        float fRadius = pAimModel->GetFireConeRadius() * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
+        float fRadius = paimModel->GetFireConeRadius() * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 
         if (fRadius != this->fOldRadius)
         {

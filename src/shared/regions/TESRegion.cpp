@@ -149,8 +149,8 @@ void TESRegion_dtor(TESRegion* pThis) {
 
     BSSimpleList_Node* pPointLists = pThis->pPointLists;
     if (pPointLists != nullptr) {
-        void* i = pPointLists->m_item;
-        if (i != nullptr) {
+        void* pcurrentPointList = pPointLists->m_item;
+        if (pcurrentPointList != nullptr) {
             do {
                 void* m_pkNext = pPointLists->m_pkNext;
                 if (m_pkNext != nullptr) {
@@ -166,17 +166,17 @@ void TESRegion_dtor(TESRegion* pThis) {
                     pPointLists->m_item = nullptr;
                 }
 
-                if (i != nullptr) {
-                    TESRegionPointList_dtor(i);
+                if (pcurrentPointList != nullptr) {
+                    TESRegionPointList_dtor(pcurrentPointList);
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, i, 0);
+                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pcurrentPointList, 0);
                 }
 
                 pPointLists = pThis->pPointLists;
-                i = pPointLists->m_item;
-            } while (i != nullptr);
+                pcurrentPointList = pPointLists->m_item;
+            } while (pcurrentPointList != nullptr);
         }
 
         pPointLists = pThis->pPointLists;
@@ -346,9 +346,9 @@ bool TESRegion::Load(TESFile* apFile)
         case 0x4c4d424f:
         case 0x544c424f:
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         case 0x4d414e41:
@@ -1142,9 +1142,9 @@ extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int 
     void* p = self->pDataList;
     if (p != nullptr) {
         void* obj = TESRegionDataList_Find(p, REGION_DATA_WEATHER_ID);
-        void* result = RTDynamicCast(obj, nullptr, &TESRegionData_RTTI_Type_Descriptor, &TESRegionDataWeather_RTTI_Type_Descriptor, 0);
-        if (result != nullptr) {
-            return TESWeatherList_GetWeatherOfType(reinterpret_cast<uint8_t*>(result) + 0x10, auiFlagNum);
+        void* pRDW = RTDynamicCast(obj, nullptr, &TESRegionData_RTTI_Type_Descriptor, &TESRegionDataWeather_RTTI_Type_Descriptor, 0);
+        if (pRDW != nullptr) {
+            return TESWeatherList_GetWeatherOfType(reinterpret_cast<uint8_t*>(pRDW) + 0x10, auiFlagNum);
         }
     }
     return nullptr;
@@ -1265,16 +1265,16 @@ struct TESRegion
 
 float TESRegion::GetRegionMaxX()
 {
-    float best = real_ff7fffff;
-    for (Node* node = pPointLists; node; node = node->unknown008) {
-        void* entry = node->unknown000;
+    float fxMax = real_ff7fffff;
+    for (Node* pcurrent = pPointLists; pcurrent; pcurrent = pcurrent->unknown008) {
+        void* entry = pcurrent->unknown000;
         if (!entry)
             break;
-        float value = TESRegionPointList_GetMaxX(entry);
-        if (value > best)
-            best = value;
+        float ftemp = TESRegionPointList_GetMaxX(entry);
+        if (ftemp > fxMax)
+            fxMax = ftemp;
     }
-    return best;
+    return fxMax;
 }
 }   // namespace ns_TESRegion_GetRegionMaxX
 
@@ -1295,22 +1295,22 @@ struct TESRegion {
 
 extern "C" float TESRegion_GetRegionMaxY(TESRegion* self)
 {
-    Node* node = self->pPointLists;
-    float best = real_ff7fffff;
-    if (node != nullptr) {
+    Node* pcurrent = self->pPointLists;
+    float fyMax = real_ff7fffff;
+    if (pcurrent != nullptr) {
         do {
-            void* item = node->unk00;
+            void* item = pcurrent->unk00;
             if (item == nullptr) {
                 break;
             }
-            float v = TESRegionPointList_GetMaxY(item);
-            if (v > best) {
-                best = v;
+            float ftemp = TESRegionPointList_GetMaxY(item);
+            if (ftemp > fyMax) {
+                fyMax = ftemp;
             }
-            node = node->next;
-        } while (node != nullptr);
+            pcurrent = pcurrent->next;
+        } while (pcurrent != nullptr);
     }
-    return best;
+    return fyMax;
 }
 }   // namespace ns_TESRegion_GetRegionMaxY
 

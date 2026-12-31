@@ -237,8 +237,8 @@ private:
 NiObject* NiBSplineCompPoint3Interpolator::CreateObject()
 {
     AutoMemContext context(kBSplineCompPoint3Interpolator);
-    NiBSplineCompPoint3Interpolator* object = new NiBSplineCompPoint3Interpolator;
-    return object;
+    NiBSplineCompPoint3Interpolator* pkObject = new NiBSplineCompPoint3Interpolator;
+    return pkObject;
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_CreateObject
 

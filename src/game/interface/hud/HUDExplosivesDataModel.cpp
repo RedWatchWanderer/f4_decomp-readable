@@ -304,10 +304,10 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0xc);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0xc);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f4 = afArg2;
@@ -315,7 +315,7 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	v1->u0 = (unsigned int)auiArg1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x140a31860  bscore/bstarrayalg.inl:75
@@ -335,14 +335,14 @@ uint32_t ArrayPartitionRecursive_HUDExplosiveIndicatorData(SortedArray10* array,
 void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(SortedArray10* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_HUDExplosiveIndicatorData

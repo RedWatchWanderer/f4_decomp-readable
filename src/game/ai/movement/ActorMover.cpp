@@ -839,7 +839,7 @@ Object2* Actor_QMovementControllerNPC(void*);
 
 uint8_t ActorMover::DidPathingFail()
 {
-    uint8_t value8 = 0;
+    uint8_t bres = 0;
     Object2* result = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* value9 = result->m0;
     if (result->m0 != 0)
@@ -851,7 +851,7 @@ uint8_t ActorMover::DidPathingFail()
             IMovementQueryPathingState* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
-                value8 = result2->DidPathingFail();
+                bres = result2->DidPathingFail();
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
@@ -859,7 +859,7 @@ uint8_t ActorMover::DidPathingFail()
             }
         }
     }
-    return value8;
+    return bres;
 }
 }   // namespace ns_ActorMover_DidPathingFail
 
@@ -912,7 +912,7 @@ extern "C" Object2* Actor_QMovementControllerNPC(void*);
 
 uint8_t ActorMover::IsPathingComplete()
 {
-    uint8_t result = 1;
+    uint8_t bres = 1;
     Object2* controller = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* movement = controller->m0;
     if (controller->m0 != 0)
@@ -924,7 +924,7 @@ uint8_t ActorMover::IsPathingComplete()
             IMovementQueryPathingState* path = pinned->vf3(&IMovementQueryPathingState_TypeString[0]);
             if (path != 0)
             {
-                result = path->IsPathingComplete();
+                bres = path->IsPathingComplete();
             }
             if (_InterlockedDecrement((long*)&pinned->uiRefCount) == 0)
             {
@@ -932,7 +932,7 @@ uint8_t ActorMover::IsPathingComplete()
             }
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_ActorMover_IsPathingComplete
 
@@ -1007,16 +1007,16 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
 
     if (manager)
     {
-        RefObj* found = ((MovementControllerAI*)manager)->find(&IMovementQueryPathingState_TypeString);
-        if (found)
+        RefObj* pqueryPathingState = ((MovementControllerAI*)manager)->find(&IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState)
         {
             void* sprequest = 0;
-            found->unk08(&sprequest);
+            pqueryPathingState->unk08(&sprequest);
 
             if (sprequest && arRequest.ptr == sprequest)
             {
-                result = ((Entry*)found)->state(&sprequest) == 1;
-                out = ((Entry*)found)->check(&sprequest) == 1;
+                result = ((Entry*)pqueryPathingState)->state(&sprequest) == 1;
+                out = ((Entry*)pqueryPathingState)->check(&sprequest) == 1;
             }
             else
             {
@@ -1108,16 +1108,16 @@ const ControllerReference& Actor_QMovementControllerNPC(ControllerSource* source
 
 bool ActorMover::ActorMover_IsWaitingOnPath()
 {
-    bool ready = false;
+    bool bresult = false;
     ControllerReference retained(Actor_QMovementControllerNPC(pActor));
     if (retained.controller)
     {
-        ControllerState* state = retained.controller->operations->query(retained.controller, IMovementQueryPathingState_TypeString);
-        if (state)
-            ready = state->operations->isReady(state);
+        ControllerState* pqueryPathingState = retained.controller->operations->query(retained.controller, IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState)
+            bresult = pqueryPathingState->operations->isReady(pqueryPathingState);
         retained.ReleaseNonNull();
     }
-    return ready;
+    return bresult;
 }
 }   // namespace ns_ActorMover_IsWaitingOnPath
 
@@ -1175,7 +1175,7 @@ unsigned char ActorMover::IsPathing()
     Object2* result;
     MovementControllerNPC* value3;
     void* value2;
-    IMovementQueryPathingState* result2;
+    IMovementQueryPathingState* pqueryPathingState;
     unsigned char result3;
     void* result4;
     result = Actor_QMovementControllerNPC(pActor);
@@ -1189,12 +1189,12 @@ unsigned char ActorMover::IsPathing()
     unsigned char value6;
     if (value3 != 0)
     {
-        result2 = value3->vf3(IMovementQueryPathingState_TypeString);
-        if (result2 == 0)
+        pqueryPathingState = value3->vf3(IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState == 0)
         {
             goto L_4c;
         }
-        result3 = result2->IsPathing();
+        result3 = pqueryPathingState->IsPathing();
         if (result3 == 0)
         {
             goto L_4c;
@@ -1392,7 +1392,7 @@ Object2* Actor_QMovementControllerNPC(void*);
 
 unsigned char ActorMover::ActorMover_IsPathValid()
 {
-    unsigned char value8 = 0;
+    unsigned char bres = 0;
     Object2* result = Actor_QMovementControllerNPC(this->pActor);
     MovementControllerNPC* value9 = result->m0;
     if (result->m0 != 0)
@@ -1404,7 +1404,7 @@ unsigned char ActorMover::ActorMover_IsPathValid()
             IMovementQueryPathingState* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
-                value8 = result2->IsPathValid();
+                bres = result2->IsPathValid();
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
@@ -1412,7 +1412,7 @@ unsigned char ActorMover::ActorMover_IsPathValid()
             }
         }
     }
-    return value8;
+    return bres;
 }
 }   // namespace ns_ActorMover_IsPathValid
 
@@ -2087,13 +2087,13 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -2101,18 +2101,18 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3333,11 +3333,11 @@ template <>
 MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IMovementParameters;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_IMovementParameters;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IMovementParameters, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IMovementParameters, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -3351,8 +3351,8 @@ MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QIns
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_IMovementParameters;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_IMovementParameters;
+            } while (witness == 1);
         }
     }
 
@@ -3363,7 +3363,7 @@ MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QIns
         atexit(atexit_BSTSingletonImplicit_instance_IMovementParameters);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_IMovementParameters = 2;
@@ -3463,29 +3463,29 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

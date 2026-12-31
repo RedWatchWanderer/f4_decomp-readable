@@ -402,32 +402,32 @@ public:
 // Unlinks the action from the reference's init action chain; drops the extra data once the chain is empty.
 void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apAction) throw()
 {
-    ExtraInitActions* pExtra;
+    ExtraInitActions* pextra;
     {
         ExtraDataList* pList = arReference.spExtraList;
         BSAutoReadLock kLock(&pList->kExtraRWLock);
-        pExtra = static_cast<ExtraInitActions*>(pList->kExtraData.GetExtraData(kInitActions));
+        pextra = static_cast<ExtraInitActions*>(pList->kExtraData.GetExtraData(kInitActions));
     }
-    if (pExtra)
+    if (pextra)
     {
         InitActionI* pAction = apAction;
-        if (pExtra->upHead && pAction)
+        if (pextra->upHead && pAction)
         {
-            if (pAction == pExtra->upHead.get())
+            if (pAction == pextra->upHead.get())
             {
-                pExtra->upHead = std::move(pAction->upNext);
+                pextra->upHead = std::move(pAction->upNext);
             }
             else
             {
                 UnlinkInitActionFunc kFunc = { pAction };
-                pExtra->upHead->ForEach(kFunc);
+                pextra->upHead->ForEach(kFunc);
             }
         }
-        if (!pExtra->upHead)
+        if (!pextra->upHead)
         {
             ExtraDataList* pList = arReference.spExtraList;
             BSAutoWriteLock kLock(&pList->kExtraRWLock);
-            pList->kExtraData.RemoveExtra(pExtra, true);
+            pList->kExtraData.RemoveExtra(pextra, true);
         }
     }
 }
@@ -1020,18 +1020,18 @@ typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
 void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
 {
-    MapEntry* entry = map->buckets;
-    if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+    MapEntry* pentry = map->buckets;
+    if (pentry != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->next != 0) {
-                    callback(entry, &entry->value);
-                    entry->next = 0;
+                --uisize;
+                if (pentry->next != 0) {
+                    callback(pentry, &pentry->value);
+                    pentry->next = 0;
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (freeBuckets) {
             map->count = 0;
@@ -1467,11 +1467,11 @@ template <>
 InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_InitActionI;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_InitActionI;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_InitActionI, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_InitActionI, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -1485,8 +1485,8 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_InitActionI;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_InitActionI;
+            } while (witness == 1);
         }
     }
 
@@ -1497,7 +1497,7 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_InitActionI);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_InitActionI = 2;

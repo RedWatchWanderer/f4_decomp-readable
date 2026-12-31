@@ -109,7 +109,7 @@ void TESIdleForm_dtor(uint8_t* self)
     int32_t indexForForm;
     uint64_t t3;
     uint8_t* looseIdleArray;
-    int32_t indexForForm2;
+    int32_t iindex;
     uint64_t t6;
     uint32_t t7;
     uint64_t t8;
@@ -132,9 +132,9 @@ void TESIdleForm_dtor(uint8_t* self)
                 t3 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
                 looseIdleArray = TESIdleManager_GetLooseIdleArray((uint8_t*)t3, self);
                 if (((uint64_t)looseIdleArray != (uint64_t)0)) {
-                    indexForForm2 = NiFormArray_GetIndexForForm(looseIdleArray, self);
-                    if (((uint32_t)indexForForm2 != 0xffffffffu)) {
-                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, (uint32_t)indexForForm2);
+                    iindex = NiFormArray_GetIndexForForm(looseIdleArray, self);
+                    if (((uint32_t)iindex != 0xffffffffu)) {
+                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, (uint32_t)iindex);
                         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(looseIdleArray);
                     }
                     v0 = looseIdleArray;
@@ -410,26 +410,26 @@ void            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(NiFormA
 
 TESIdleForm* TESIdleForm::CreateDuplicateForm(bool abCreateEditorID, RemapMap* apCopyMap)
 {
-    TESIdleForm* copy = dynamic_cast<TESIdleForm*>(TESForm_CreateDuplicateForm(this));
+    TESIdleForm* pdupidle = dynamic_cast<TESIdleForm*>(TESForm_CreateDuplicateForm(this));
 
-    void* mapped;
-    if (!apCopyMap->Lookup(parent, mapped) || !mapped)
-        mapped = parent;
-    copy->parent = mapped;
+    void* pform;
+    if (!apCopyMap->Lookup(parent, pform) || !pform)
+        pform = parent;
+    pdupidle->parent = pform;
 
-    if (!apCopyMap->Lookup(previous, mapped) || !mapped)
-        mapped = previous;
-    copy->previous = mapped;
+    if (!apCopyMap->Lookup(previous, pform) || !pform)
+        pform = previous;
+    pdupidle->previous = pform;
 
     if (children) {
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(children);
-        uint32_t count = children->m_uiSize;
-        NiFormArray* list = TESIdleForm_CreateChildArray(copy);
-        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(list, count);
-        for (uint32_t i = 0; i < count; ++i)
-            list->SetAt(i, children->m_pBase[i]->Duplicate(abCreateEditorID, apCopyMap));
+        uint32_t icount = children->m_uiSize;
+        NiFormArray* pduparray = TESIdleForm_CreateChildArray(pdupidle);
+        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(pduparray, icount);
+        for (uint32_t i = 0; i < icount; ++i)
+            pduparray->SetAt(i, children->m_pBase[i]->Duplicate(abCreateEditorID, apCopyMap));
     }
-    return copy;
+    return pdupidle;
 }
 }   // namespace ns_TESIdleForm_CreateDuplicateForm
 
@@ -731,9 +731,9 @@ bool TESIdleForm::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
@@ -932,48 +932,48 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
 	char tempstring[0x200];
 
 	for (;;) {
-		unsigned int missing = 0;
-		unsigned int index = 0xffffffff;
-		unsigned int nextIndex = 0xffffffff;
+		unsigned int izerocount = 0;
+		unsigned int iindex = 0xffffffff;
+		unsigned int inextindex = 0xffffffff;
 		TESIdleForm* next = 0;
-		unsigned int size = array->m_uiSize;
+		unsigned int isize = array->m_uiSize;
 
-		for (unsigned int i = 0; i < size; ++i) {
+		for (unsigned int i = 0; i < isize; ++i) {
 			TESForm* form = array->m_pBase[i];
-			TESIdleForm* idle = reinterpret_cast<TESIdleForm*>(
+			TESIdleForm* pidle = reinterpret_cast<TESIdleForm*>(
 				__RTDynamicCast(form, 0, &TESForm_RTTI_Type_Descriptor, &TESIdleForm_RTTI_Type_Descriptor, 0));
-			if (idle) {
-				if (idle == self) {
-					index = i;
-				} else if (idle->pPrevIdle == self) {
+			if (pidle) {
+				if (pidle == self) {
+					iindex = i;
+				} else if (pidle->pPrevIdle == self) {
 					if (!next) {
-						next = idle;
-						nextIndex = i;
+						next = pidle;
+						inextindex = i;
 					} else {
 						self->GetFormDetailedString(tempstring, 0x200);
 					}
 				}
 			} else {
-				++missing;
+				++izerocount;
 			}
 		}
 
-		if (index == 0xffffffff || nextIndex == 0xffffffff || nextIndex == index + 1) {
+		if (iindex == 0xffffffff || inextindex == 0xffffffff || inextindex == iindex + 1) {
 			return;
 		}
 
-		if (nextIndex >= array->m_uiSize) {
-			array->m_uiSize = nextIndex + 1;
-		} else if (array->m_pBase[nextIndex]) {
+		if (inextindex >= array->m_uiSize) {
+			array->m_uiSize = inextindex + 1;
+		} else if (array->m_pBase[inextindex]) {
 			--array->m_uiESize;
 		}
-		array->m_pBase[nextIndex] = 0;
+		array->m_pBase[inextindex] = 0;
 		array->Compact();
-		if (nextIndex < index) {
-			++missing;
+		if (inextindex < iindex) {
+			++izerocount;
 		}
-		index -= missing;
-		array->InsertFormAt(index + 1, next);
+		iindex -= izerocount;
+		array->InsertFormAt(iindex + 1, next);
 		array->Compact();
 		self = next;
 	}
@@ -1027,17 +1027,17 @@ bool TESIdleForm::CheckParents(NiFormArray* apParentArray)
         return false;
 
     char tempstring[0x200];
-    bool succeeded = true;
+    bool bretval = true;
 
     if (pParentIdle && pParentIdle->pChildIdles != apParentArray) {
         DebugName(this, tempstring, 0x200);
-        succeeded = false;
+        bretval = false;
     }
 
     unsigned int index = apParentArray->GetIndexForForm(this);
     if (index == -1) {
         DebugName(this, tempstring, 0x200);
-        succeeded = false;
+        bretval = false;
     }
 
     if (pPrevIdle) {
@@ -1049,7 +1049,7 @@ bool TESIdleForm::CheckParents(NiFormArray* apParentArray)
         DebugName(this, tempstring, 0x200);
         TESForm** forms = (TESForm**)apParentArray->data_;
         pPrevIdle = (TESIdleForm*)forms[index - 1];
-        succeeded = false;
+        bretval = false;
     }
 afterPrev:
     if (pChildIdles) {
@@ -1059,15 +1059,15 @@ afterPrev:
             int off = 0;
             do {
                 TESForm* form = *(TESForm**)((unsigned char*)pChildIdles->data_ + off);
-                TESIdleForm* child = dynamic_cast<TESIdleForm*>(form);
-                if (child) {
-                    if (!child->CheckParents(pChildIdles)) succeeded = false;
+                TESIdleForm* pidle = dynamic_cast<TESIdleForm*>(form);
+                if (pidle) {
+                    if (!pidle->CheckParents(pChildIdles)) bretval = false;
                 }
                 off += 8;
             } while (--n);
         }
     }
-    return succeeded;
+    return bretval;
 }
 }   // namespace ns_TESIdleForm_CheckParents
 
@@ -1471,17 +1471,17 @@ void TESIdleForm::InsertChildAfterIdle(TESIdleForm* apPrevIdle, TESIdleForm* apN
 {
     if (apNewChild)
     {
-        uint32_t index = 0;
+        uint32_t iindex = 0;
         if (apPrevIdle)
         {
             int found = -1;
             if (pChildIdles)
                 found = pChildIdles->GetIndexForForm(apPrevIdle);
-            index = found;
+            iindex = found;
             if (found != -1)
-                index = found + 1;
+                iindex = found + 1;
         }
-        InsertChildAtIndex(index, apNewChild);
+        InsertChildAtIndex(iindex, apNewChild);
     }
 }
 }   // namespace ns_TESIdleForm_InsertChildAfterIdle
@@ -1661,9 +1661,9 @@ void TESIdleForm_DetachFromParent(A9820Object* object)
 {
     if (object->flags & 1) {
         NiFormArray* table = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, object);
-        const uint32_t index = NiFormArray_GetIndexForForm(table, object);
-        if (index != 0xFFFFFFFF) {
-            A9820Remove(table, index);
+        const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
+        if (iindex != 0xFFFFFFFF) {
+            A9820Remove(table, iindex);
         }
         object->flags &= ~1;
         return;
@@ -1671,13 +1671,13 @@ void TESIdleForm_DetachFromParent(A9820Object* object)
     TESIdleForm* holder = object->holder;
     if (holder) {
         NiFormArray* table = holder->pChildIdles;
-        const uint32_t index = NiFormArray_GetIndexForForm(table, object);
-        if (index != 0xFFFFFFFF) {
-            A9820Remove(table, index);
+        const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
+        if (iindex != 0xFFFFFFFF) {
+            A9820Remove(table, iindex);
             object->holder = NULL;
-            A9820Object* next = table->m_pBase[index];
-            if (next) {
-                next->link = object->link;
+            A9820Object* pnextidle = table->m_pBase[iindex];
+            if (pnextidle) {
+                pnextidle->link = object->link;
                 object->link = NULL;
             }
         }

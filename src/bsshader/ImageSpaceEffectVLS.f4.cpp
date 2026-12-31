@@ -118,42 +118,42 @@ static inline void SetBlendMode(uint32_t mode)
 void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectParam*)
 {
     ImageSpaceTexture psrc, pdst, pdst2, depthtex;
-    ImageSpaceShaderParam* constants = static_cast<ImageSpaceShaderParam*>(effectParamList.data[7]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 0, lightConstants[0]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 1, lightConstants[1]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 2, lightConstants[2]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 3, lightConstants[3]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 4, lightConstants[4]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 5, lightConstants[5]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 6, lightConstants[6]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 7, lightConstants[7]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 8, lightConstants[8]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 9, lightConstants[9]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 10, lightConstants[10]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 11, lightConstants[11]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 12, lightConstants[12]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 13, lightConstants[13]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 14, lightConstants[14]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 15, lightConstants[15]);
-    constants->clearColor.Set(0);
-    constants->clearTarget = true;
+    ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(effectParamList.data[7]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 0, lightConstants[0]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 1, lightConstants[1]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 2, lightConstants[2]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 3, lightConstants[3]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 4, lightConstants[4]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 5, lightConstants[5]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 6, lightConstants[6]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 7, lightConstants[7]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 8, lightConstants[8]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 9, lightConstants[9]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 10, lightConstants[10]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 11, lightConstants[11]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 12, lightConstants[12]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 13, lightConstants[13]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 14, lightConstants[14]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 15, lightConstants[15]);
+    pparam->clearColor.Set(0);
+    pparam->clearTarget = true;
     ImageSpaceTexture_SetTextureDepthBuffer(&depthtex, 1);
     ImageSpaceTexture_SetTextureDepthBuffer(&psrc, BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager));
-    ImageSpaceEffect* pass = effectList.data[7];
-    ImageSpaceEffect_SetTexture(pass, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 2, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    pass->Render(apGeometry, constants);
+    ImageSpaceEffect* peffect = effectList.data[7];
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 2, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    peffect->Render(apGeometry, pparam);
     SetBlendMode(2);
-    constants = static_cast<ImageSpaceShaderParam*>(effectParamList.data[8]);
-    ImageSpaceShaderParam_SetPixelConstant(constants, 2, compositeConstants);
-    constants->clearTarget = ImageSpaceEffectVLSLight_bNewFrame;
+    pparam = static_cast<ImageSpaceShaderParam*>(effectParamList.data[8]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 2, compositeConstants);
+    pparam->clearTarget = ImageSpaceEffectVLSLight_bNewFrame;
     ImageSpaceEffectVLSLight_bNewFrame = false;
-    pass = effectList.data[8];
-    ImageSpaceEffect_SetTexture(pass, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    pass->Render(apGeometry, effectParamList.data[8]);
+    peffect = effectList.data[8];
+    ImageSpaceEffect_SetTexture(peffect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    peffect->Render(apGeometry, effectParamList.data[8]);
     SetBlendMode(0);
 }
 
@@ -276,14 +276,14 @@ void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
 {
     SetEffectCount(1);
     SetTexture(1, new ImageSpaceTexture(), static_cast<BSGraphics::TextureFilterMode>(0));
-    ImageSpaceTexture* texture = pTextures[1];
-    ImageSpaceTexture_SetClampMode(texture, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-    ImageSpaceTexture_SetFilterMode(texture, ::BSGraphics::TEXTURE_FILTER_MODE_BILERP);
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    ImageSpaceShader* shader = static_cast<ImageSpaceShader*>(apManager->GetEffect(169));
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    SetEffect(0, shader, reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
-    kEffectParams.SetAt(0, param);
+    ImageSpaceTexture* vlsTex = pTextures[1];
+    ImageSpaceTexture_SetClampMode(vlsTex, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+    ImageSpaceTexture_SetFilterMode(vlsTex, ::BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    ImageSpaceShader* pshader = static_cast<ImageSpaceShader*>(apManager->GetEffect(169));
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    SetEffect(0, pshader, reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
+    kEffectParams.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(1));
 }
 }   // namespace ns_ImageSpaceEffectVLS_Setup
@@ -391,16 +391,16 @@ void ImageSpaceEffectVLS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
 {
     BSGraphics::SetDepthStencilDepthMode(5);
 
-    ImageSpaceEffect* shader = kEffects.m_pBase[0];
+    ImageSpaceEffect* peffect = kEffects.m_pBase[0];
     ImageSpaceTexture psrc;
     ImageSpaceTexture pdst;
     ImageSpaceTexture depthtex;
     depthtex.SetTextureDepthBuffer(1);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 1);
-    shader->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    shader->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    shader->SetTexture(2, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    shader->Render(apGeometry, kEffectParams.m_pBase[0]);
+    peffect->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    peffect->SetTexture(2, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    peffect->Render(apGeometry, kEffectParams.m_pBase[0]);
 
     BSGraphics::SetDepthStencilDepthMode(0);
 }

@@ -139,11 +139,11 @@ extern const float fZKeyHeavyWeight_uValue_str;
 // src: PC_PDB_2019 0x140d72380
 bool Actor::CanRun() const
 {
-    bool result = true;
+    bool bretVal = true;
     if (DoGetMoveModeBits(0x400))
     {
         if (extraList->HasType(0xBB))
-            result = false;
+            bretVal = false;
     }
 
     float foverEncumberedRunAllowed = 0.0f;
@@ -152,22 +152,22 @@ bool Actor::CanRun() const
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_ALLOW_RUNNING_WHILE_OVER_ENCUMBERED,
                                         (Actor*)this, &foverEncumberedRunAllowed);
 
-    if (result)
+    if (bretVal)
     {
         if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer_2->unkb48 != 0 && fZKeyHeavyWeight_uValue_str < pPlayer_2->unkb60))
-            result = false;
+            bretVal = false;
     }
-    if (result)
+    if (bretVal)
     {
         if (GetMobilityCrippled())
-            result = false;
+            bretVal = false;
     }
-    if (result)
+    if (bretVal)
     {
         if (this == TESObjectREFR_pPlayerRefr && !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x100))
-            result = false;
+            bretVal = false;
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_Actor_CanRun
 
@@ -316,31 +316,31 @@ public:
 void Actor::Jump(float afRequestedJumpHeightC) {
   if (GetMobilityCrippled() == uiNumLegsToConsiderFullyCrippledSC)
     return;
-  bhkCharacterController *controller =
+  bhkCharacterController *pcon =
       pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
   NiPointer<Actor> spactor;
-  if (controller && GetControllingActor(spactor) &&
+  if (pcon && GetControllingActor(spactor) &&
       !spactor.ptr->IsJumpRestricted()) {
     BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESActionData actionData(ActionInput::Normal, spactor.ptr,
                              defaults.objects[44], 0, ActionInput::Data(0));
     bool canJump =
-        actionData.DoIt() || controller->GetState() == 5 || IsInActiveCombat();
+        actionData.DoIt() || pcon->GetState() == 5 || IsInActiveCombat();
     if (!bForceJumpingFromGraph_uValue_str && canJump && spactor.ptr == this) {
       float height = afRequestedJumpHeightC;
       if (height <= 0.0f) {
         float baseHeight = fJumpHeightMin_uValue_str;
         height = GetScale() * baseHeight;
-        if (controller->GetState() == 5)
+        if (pcon->GetState() == 5)
           height *= fJumpSwimmingMult_uValue_str;
-        ActorValueInfo *jumpModifier = GetJumpHeightModifier();
-        if (jumpModifier) {
-          float modifier = actorValues.GetActorValue(*jumpModifier);
+        ActorValueInfo *pjumpHeightModAV = GetJumpHeightModifier();
+        if (pjumpHeightModAV) {
+          float modifier = actorValues.GetActorValue(*pjumpHeightModAV);
           if (modifier != 0.0f)
             height *= modifier;
         }
       }
-      controller->Jump(height);
+      pcon->Jump(height);
       if (this == TESObjectREFR_pPlayerRefr && PowerArmor::QActorInPowerArmor(*this))
         PowerArmor::DrainPlayerBattery(fPowerArmorPowerDrainPerJump_uValue_str);
     }
@@ -388,10 +388,10 @@ void Actor_CalculateMountPointClear(Actor *self) { // Actor::CalculateMountPoint
   NiPointer<Actor> sprider;
   if (Actor_GetRider(self, sprider) && (*reinterpret_cast<ReferenceMethods **>(self))->Get3D(self)) {
     NiPoint3 entryPoint = AIProcess_GetActorMountEntryPosition(GetCurrentProcess(sprider));
-    bhkCharacterController *controller = AIProcess_GetCharController(GetCurrentProcess(sprider));
-    if (controller) {
+    bhkCharacterController *pcontroller = AIProcess_GetCharController(GetCurrentProcess(sprider));
+    if (pcontroller) {
       bhkCharacterController::CheckGoodType checkGoodType = {sprider != pPlayer_2, false, false, false, false};
-      if (bhkCharacterController_CheckGoodPos(controller, entryPoint, checkGoodType, false)) {
+      if (bhkCharacterController_CheckGoodPos(pcontroller, entryPoint, checkGoodType, false)) {
         __declspec(align(16)) NiPoint3A entryA;
         entryA.x = entryPoint.x; entryA.y = entryPoint.y; entryA.z = entryPoint.z;
         __m128 diff = _mm_sub_ps(_mm_load_ps(&self->data.Location.x), _mm_load_ps(&entryA.x));
@@ -1212,14 +1212,14 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
     DialogueItem* pItem = pCurrentProcess->GetGreetingInfo();
     if (pItem && pItem->GetCurrentResponse() && pCurrentProcess)
     {
-        DialogueItem* pItem2 = pCurrentProcess->GetGreetingInfo();
-        if (pItem2)
+        DialogueItem* pdialogueItem = pCurrentProcess->GetGreetingInfo();
+        if (pdialogueItem)
         {
-            DialogueResponse* pResponse2 = pItem2->GetCurrentResponse();
-            if (pResponse2 && pResponse2->uiPercent)
+            DialogueResponse* presponse = pdialogueItem->GetCurrentResponse();
+            if (presponse && presponse->uiPercent)
             {
                 bUsePercent = false;
-                fVoiceScale = (float)pResponse2->uiPercent * real_3c23d70a;
+                fVoiceScale = (float)presponse->uiPercent * real_3c23d70a;
             }
         }
     }
@@ -1369,7 +1369,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         if (bInDialogue)
         {
             float fNearDistance = fAIInDialogueModeSlowDownPlayerDistance.Float();   // Q14: near distance, read before the scene call (the PDB lists no such local)
-            float fMaxDistance = fAIInDialogueModeWithPlayerDistance.Float() + GetCurrentScene()->fMaxREFDistanceCenter;
+            float fbreakdistance = fAIInDialogueModeWithPlayerDistance.Float() + GetCurrentScene()->fMaxREFDistanceCenter;
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
 
             BGSScene* pDistanceScene = GetCurrentScene()->QTemplateScene();
@@ -1382,7 +1382,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                 fMaxRaw = pDistanceScene->GetMaxDialogueDistanceRaw();
                 if (fMaxRaw == 0.0f)
                     fMaxRaw = fAIInDialogueModeWithPlayerDistance.Float();
-                fMaxDistance = fMaxRaw + GetCurrentScene()->fMaxREFDistanceCenter;
+                fbreakdistance = fMaxRaw + GetCurrentScene()->fMaxREFDistanceCenter;
             }
 
             if ((pPlayer_2->unknownE00 & 0x20) != 0 && pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) < fNearDistance * fNearDistance && sppickRef == this && !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc))
@@ -1405,7 +1405,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                     }
                     else if (sppickRef == this)
                     {
-                        if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fMaxDistance * fMaxDistance)
+                        if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fbreakdistance * fbreakdistance)
                         {
                             bool bWeaponDrawn = pPlayer_2->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
                             if (bWeaponDrawn && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == real_7f7fffff)
@@ -1438,7 +1438,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 
             if (!GetCurrentScene()->GetBit(9))
             {
-                if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) > fMaxDistance * fMaxDistance)
+                if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) > fbreakdistance * fbreakdistance)
                 {
                     if (!bDialogueDelayMenuExit.uValue.b)
                     {
@@ -1985,12 +1985,12 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         if (!pitem) {
             pitem = ExtraDataList_GetExtraSayToTopicDialogueItem(GetExtraList(this));
             if (pitem && DialogueItem_GetCurrentResponse(pitem)) {
-                ExtraSayToTopicInfo* psayto = ExtraDataList_GetSayToExtra(GetExtraList(this));
+                ExtraSayToTopicInfo* psay = ExtraDataList_GetSayToExtra(GetExtraList(this));
                 const BGSSoundOutput* poutput = 0;
                 const BGSSoundCategory* pcategory = 0;
-                if (psayto) {
-                    poutput = psayto->pSoundOutput;
-                    pcategory = psayto->pCategory;
+                if (psay) {
+                    poutput = psay->pSoundOutput;
+                    pcategory = psay->pCategory;
                 }
                 TESObjectREFR_VoiceSoundFunction(this, handle, 0, this, poutput, pcategory);
                 AIProcess_SetSoundHandle(pCurrentProcess, kVoice, handle);
@@ -2218,17 +2218,17 @@ public:
 bool Actor::IsEscorterBehind() {
     bool bResult = false;
     if (pCurrentProcess) {
-        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
         unsigned hTarget;
         SmartPtr sptarget(AIProcess_GetTarget(pCurrentProcess, &hTarget));
-        if (pPackage && pPackage->type == 2 && sptarget.p == pPlayer_2 && sptarget.p) {
-            NiPoint3A toMe = position - NiPoint3A(pPackage->GetLocationCoord(this));
-            NiPoint3A toTarget = sptarget.p->position - NiPoint3A(pPackage->GetLocationCoord(this));
+        if (ppack && ppack->type == 2 && sptarget.p == pPlayer_2 && sptarget.p) {
+            NiPoint3A toMe = position - NiPoint3A(ppack->GetLocationCoord(this));
+            NiPoint3A toTarget = sptarget.p->position - NiPoint3A(ppack->GetLocationCoord(this));
             TESObjectCELL *pCell = pPlayer_2->parentCell;
             TESObjectCELL *pPlayerCell;
-            if (!(pCell && (pCell->cellFlags & 1) && TESPackage_GetLocationCell(pPackage, this) &&
-                  (TESPackage_GetLocationCell(pPackage, this)->cellFlags & 1) &&
-                  TESPackage_GetLocationCell(pPackage, this) != (pPlayerCell = pPlayer_2->parentCell))) {
+            if (!(pCell && (pCell->cellFlags & 1) && TESPackage_GetLocationCell(ppack, this) &&
+                  (TESPackage_GetLocationCell(ppack, this)->cellFlags & 1) &&
+                  TESPackage_GetLocationCell(ppack, this) != (pPlayerCell = pPlayer_2->parentCell))) {
                 if (toMe.Length() > toTarget.Length())
                     bResult = true;
             }
@@ -2979,16 +2979,16 @@ bool Actor::MovetoHigh() {
       uiFlags |= 0x40;
     if (p3D)
       UpdateAlpha();
-    AIProcess *pProcess = pCurrentProcess ? pCurrentProcess->ResetProcRetThis() : 0;
-    if (pProcess && pProcess->IsAFollower()) {
-      RefSmartPointer sptarget(pProcess->AIProcess_GetTarget());
+    AIProcess *pproc = pCurrentProcess ? pCurrentProcess->ResetProcRetThis() : 0;
+    if (pproc && pproc->IsAFollower()) {
+      RefSmartPointer sptarget(pproc->AIProcess_GetTarget());
       if (sptarget) {
         Actor *pLeader =
             sptarget->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(sptarget)) : 0;
         if (pLeader && pLeader->GetProcessLevel() != 0) {
-          pProcess->AIProcess_SetFollower(false);
+          pproc->AIProcess_SetFollower(false);
           GetProcessLists()->RemoveReference(GetActorHandle(), (PROCESS_TYPE)0);
-          pProcess->AIProcess_SetFollower(true);
+          pproc->AIProcess_SetFollower(true);
         }
       }
     }
@@ -2997,13 +2997,13 @@ bool Actor::MovetoHigh() {
       spMovementController->MovementControllerNPC_OnMoveToHigh();
       spMovementController->OnMoveToHigh();
     }
-    TESObjectCELL *pCell = pParentCell;
-    if (eOldLevel > 1 && pCell && pCell->GetFlag(13))
+    TESObjectCELL *pparentCell = pParentCell;
+    if (eOldLevel > 1 && pparentCell && pparentCell->GetFlag(13))
       Repath(true);
     if (HasAnimationGraphManager())
       AddChange(0x10000000);
-    TESRace *pRaceLocal = pRace;
-    if (flyState != 0 && pRaceLocal && pRaceLocal->GetFlag(13))
+    TESRace *praceC = pRace;
+    if (flyState != 0 && praceC && praceC->GetFlag(13))
       StartDeferredKill(false);
     if (DoGetSitSleepState() != 7)
       uiFlags |= 0x100;
@@ -3551,29 +3551,29 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         __m128 hkorigin;
         SetPhysicsPoint(hkorigin, this->GetPoint(1));
         unsigned elocationArray[3] = {3, 2, 4};
-        unsigned count = 3;
+        unsigned uinumPicks = 3;
         NiPointer<Actor> spcurrentCombatTarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(this->target, spcurrentCombatTarget);
         Actor* retained = spcurrentCombatTarget.m_pObject;
         __m128 hkdestinations[3];
         if (apTarget != pPlayer_2 && apTarget != retained && this != TESObjectREFR_pPlayerRefr) {
-            count = 1;
+            uinumPicks = 1;
             elocationArray[0] = 2;
             SetPhysicsPoint(hkdestinations[0], apTarget->GetPoint(2));
         } else {
             if (Actor_IsMidRangedAttack(this, BGSEquipIndex_INVALID)) {
                 CombatTarget* tracked = this->process ? AIProcess_GetActorKnowledge(this->process, apTarget) : 0;
-                TargetInfo* info = tracked ? tracked->GetDetectionState() : 0;
-                if (info && (info->flags & 0x70) == 0x20) {
+                TargetInfo* pdetectionState = tracked ? tracked->GetDetectionState() : 0;
+                if (pdetectionState && (pdetectionState->flags & 0x70) == 0x20) {
                     elocationArray[1] = 3;
                     elocationArray[0] = 2;
                 }
             }
-            for (unsigned i = 0; i < count; ++i) {
+            for (unsigned i = 0; i < uinumPicks; ++i) {
                 SetPhysicsPoint(hkdestinations[i], apTarget->GetPoint(elocationArray[i]));
             }
         }
-        for (unsigned i = 0; i < count; ++i) {
+        for (unsigned i = 0; i < uinumPicks; ++i) {
             pickRes.SetSegment(hkorigin, hkdestinations[i]);
             void* hit = TES_Pick(tes_2, &pickRes);
             Actor* actor = hit ? TESObjectREFR_FindReferenceFor3D(hit) : 0;
@@ -4905,8 +4905,8 @@ void lambda_7773402c7f93eb5397003fdf64fd34f3::operator()(BGSBodyPart *apBodyPart
         if ((!bone || bone->IsModelRoot()) && damageNode)
             bone = damageNode;
         if (actor->pCurrentProcess->ucProcessLevel == 3 && (!bone || bone->IsModelRoot())) {
-            NiAVObject *part = BSUtilities_GetObjectByName(*root, apBodyPart->NodeName, true, true);
-            bone = part ? part->IsNode() : 0;
+            NiAVObject *pavboneobj = BSUtilities_GetObjectByName(*root, apBodyPart->NodeName, true, true);
+            bone = pavboneobj ? pavboneobj->IsNode() : 0;
             if (alreadyCut)
                 bone->SetAppCulled(false);
         }

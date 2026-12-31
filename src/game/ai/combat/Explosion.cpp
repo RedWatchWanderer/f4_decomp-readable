@@ -1075,10 +1075,10 @@ void Explosion::AttachDistant()
 	unsigned __int64 terrainManager = TESWorldSpace_GetTerrainManager(worldSpace2, 0);
 	if (terrainManager)
 	{
-	NiNode* v0 = BGSTerrainManager_spLODRoot;
-	if (v0)
+	NiNode* pparent = BGSTerrainManager_spLODRoot;
+	if (pparent)
 	{
-	v0->V58(r0, 1);
+	pparent->V58(r0, 1);
 	return;
 	}
 	}
@@ -1772,13 +1772,13 @@ extern "C" void BSSoundHandle_Play(void* handle);
 // Explosion::AddSound  // src: PC_PDB_2019 0x140faf950
 bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
 {
-    NiAVObject* object3D = (NiAVObject*)TESObjectREFR_Get3D(this);
-    float listenerDistance;
-    if (object3D != nullptr) {
-        const NiPoint3* point = &object3D->position;
-        listenerDistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), point);
+    NiAVObject* p3d = (NiAVObject*)TESObjectREFR_Get3D(this);
+    float fdistance;
+    if (p3d != nullptr) {
+        const NiPoint3* point = &p3d->position;
+        fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), point);
     } else {
-        listenerDistance = 0.0f;
+        fdistance = 0.0f;
     }
 
     BSSoundHandle newHandle;
@@ -1790,12 +1790,12 @@ bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
     if (sound != nullptr)
         sound = (const BGSSoundDescriptorForm*)((const char*)sound + 0x20);
 
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &newHandle, sound, listenerDistance, 0x10, nullptr);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &newHandle, sound, fdistance, 0x10, nullptr);
 
     bool isValid = BSSoundHandle_IsValid(&newHandle);
     if (isValid) {
-        if (object3D != nullptr)
-            BSSoundHandle_SetObjectToFollow(&newHandle, object3D);
+        if (p3d != nullptr)
+            BSSoundHandle_SetObjectToFollow(&newHandle, p3d);
         BSSoundHandle_Play(&newHandle);
 
         SoundHandleArray* array = &SoundHandleA;
@@ -2068,22 +2068,22 @@ struct Explosion
 bool Explosion::Explosion_StartSounds()
 {
     Explosion_StopSounds(this);
-    bool found = false;
+    bool baddedSound = false;
     if (owner)
     {
-        void* first = owner->pair.first;
-        void* second = owner->pair.second;
-        found = first && Explosion_AddSound(this, first);
-        found = (second && Explosion_AddSound(this, second)) || found;
+        void* psound1 = owner->pair.first;
+        void* psound2 = owner->pair.second;
+        baddedSound = psound1 && Explosion_AddSound(this, psound1);
+        baddedSound = (psound2 && Explosion_AddSound(this, psound2)) || baddedSound;
     }
     if (pParentCell && HasFlag20() && pWaterExplosion)
     {
-        void* first = pWaterExplosion->pair.first;
-        void* second = pWaterExplosion->pair.second;
-        found = (first && Explosion_AddSound(this, first)) || found;
-        found = (second && Explosion_AddSound(this, second)) || found;
+        void* psound1 = pWaterExplosion->pair.first;
+        void* psound2 = pWaterExplosion->pair.second;
+        baddedSound = (psound1 && Explosion_AddSound(this, psound1)) || baddedSound;
+        baddedSound = (psound2 && Explosion_AddSound(this, psound2)) || baddedSound;
     }
-    return found;
+    return baddedSound;
 }
 }   // namespace ns_Explosion_StartSounds
 
@@ -2269,7 +2269,7 @@ public:
 // src: PC_PDB_2019 0x140fafed0
 BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const* Explosion::GetAffectedLimbArray(TESObjectREFR* apTarget)
 {
-    BSTArray<ExplodedLimb, BSTArrayHeapAllocator>* p_LimbArray = 0;
+    BSTArray<ExplodedLimb, BSTArrayHeapAllocator>* presult = 0;
     BSPointerHandle hTarget;
     if (apTarget != 0 && (apTarget->m_uiRefCount & 0x3FF) == 0) {
         hTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
@@ -2279,17 +2279,17 @@ BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const* Explosion::GetAf
         hTarget = ahTarget;
     }
 
-    BSSimpleList<ExplosionTarget*>* p_TargetList = &TargetList;
+    BSSimpleList<ExplosionTarget*>* ptargets = &TargetList;
     do {
-        if (p_TargetList == 0 || (p_TargetList->m_pkNext == 0 && p_TargetList->m_item == 0))
+        if (ptargets == 0 || (ptargets->m_pkNext == 0 && ptargets->m_item == 0))
             break;
-        ExplosionTarget* m_item = p_TargetList->m_item;
-        if (m_item != 0 && m_item->hRef.iBits == hTarget.iBits)
-            p_LimbArray = &m_item->LimbArray;
-        p_TargetList = p_TargetList->m_pkNext;
-    } while (p_LimbArray == 0);
+        ExplosionTarget* ptarget = ptargets->m_item;
+        if (ptarget != 0 && ptarget->hRef.iBits == hTarget.iBits)
+            presult = &ptarget->LimbArray;
+        ptargets = ptargets->m_pkNext;
+    } while (presult == 0);
 
-    return p_LimbArray;
+    return presult;
 }
 }   // namespace ns_Explosion_GetAffectedLimbArray
 
@@ -2545,10 +2545,10 @@ void bhkWorld_RemoveObjects(void* p, bool a, uint32_t b);
 void Explosion_Release3DRelatedData(Explosion* self)
 {
     TESObjectREFR_Release3DRelatedData(self);
-    void* target = ((void* (*)(Explosion*))self->vtable[0x460 / 8])(self);
-    if (target) {
+    void* p3d = ((void* (*)(Explosion*))self->vtable[0x460 / 8])(self);
+    if (p3d) {
         ContextSave context(0x5d);
-        void* part = ((void* (*)(void*))(*(void***)target)[4])(target);
+        void* part = ((void* (*)(void*))(*(void***)p3d)[4])(p3d);
         if (part && TESObjectREFR_HasAddonFlags(part))
             TESObjectREFR_RemoveMasterParticleAddonNodes(part);
         if (self->spLight) {
@@ -2562,13 +2562,13 @@ void Explosion_Release3DRelatedData(Explosion* self)
             }
         }
         Explosion_StopSounds(self);
-        TESObjectCELL* cell = self->pParentCell;
-        if (cell) {
-            void* thing = TESObjectCELL_GetPortalGraph(cell);
-            if (thing)
-                BSPortalGraph_DetachAlwaysRenderChild(thing, target);
-            if (cell->GetHavokWorld())
-                bhkWorld_RemoveObjects(target, true, 0);
+        TESObjectCELL* pcell = self->pParentCell;
+        if (pcell) {
+            void* pgraph = TESObjectCELL_GetPortalGraph(pcell);
+            if (pgraph)
+                BSPortalGraph_DetachAlwaysRenderChild(pgraph, p3d);
+            if (pcell->GetHavokWorld())
+                bhkWorld_RemoveObjects(p3d, true, 0);
         }
         context.Restore();
     }
@@ -4235,26 +4235,26 @@ void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
 int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
-  Node* node = *appNode;
-  if (node != nullptr) {
-    unsigned int count = node->count_0x68;
-    if (count != 0) {
-      Node** cursor = node->children_0x20;
+  Node* pnode = *appNode;
+  if (pnode != nullptr) {
+    unsigned int uientry = pnode->count_0x68;
+    if (uientry != 0) {
+      Node** ppcurr = pnode->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, arFunctor, abFreeMemory);
-        ++cursor;
-      } while (--count != 0);
-      BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, arFunctor, abFreeMemory);
+        BSTBTreePolicy_ClearNode_hknpBodyId(pool, ppcurr, arFunctor, abFreeMemory);
+        ++ppcurr;
+      } while (--uientry != 0);
+      BSTBTreePolicy_ClearNode_hknpBodyId(pool, ppcurr, arFunctor, abFreeMemory);
     }
     if (abFreeMemory) {
-      BSTObjectArenaScrapAlloc_Deallocate(pool, node);
+      BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->used_bytes_0x0c -= 8;
       *appNode = nullptr;
       return 0;
     }
-    node->children_0x20[0] = pool->free_head_0x18;
-    node->count_0x68 = 0;
-    pool->free_head_0x18 = node;
+    pnode->children_0x20[0] = pool->free_head_0x18;
+    pnode->count_0x68 = 0;
+    pool->free_head_0x18 = pnode;
     *appNode = nullptr;
     return 0;
   }
@@ -4374,8 +4374,8 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
     unsigned aiStartIndex, const ExplosionEqual& arFunctor)
 {
     unsigned found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i)
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i)
         if (arFunctor(static_cast<const ExplosionHandle*>(arArray.data)[i], arValue))
             found = i;
     return found;
@@ -5146,7 +5146,7 @@ int Explosion_lambda_306420c5_operator_call(Context* context, NiAVObject* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
@@ -5158,9 +5158,9 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject
         } else {
             NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    NiAVObject* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    NiAVObject* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, visitor);
                 }
             }
@@ -6686,12 +6686,12 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
                     NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
                     apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
-                    uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
-                    if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
+                    uint32_t ifreeListNext = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
+                    if (ifreeListNext == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = 0xFFFFFFFFu;
                     } else {
-                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = nextFree;
+                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = ifreeListNext;
                     }
                 }
             }
@@ -7010,10 +7010,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -7024,8 +7024,8 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*apDeal
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }
@@ -7247,29 +7247,29 @@ struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArray
 // destructor); false when the block could not grow.
 bool Explosion_Manager_TransientRefDataArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_Explosion(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_Explosion(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_Explosion
 

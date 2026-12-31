@@ -2038,48 +2038,48 @@ void CreateRandomShape(GenericShape &arShape);
 // src: PC_PDB_2019 0x1408cd290
 void CombatMathUtilities::CreateRandomShape(CombatMathUtilities::GenericShape &arShape) {
   unsigned int uiType = BSRandom::UnsignedInt(8);
-  bool bSwept = !(BSRandom::Float0To1() > 0.5f);
+  bool bsweptShape = !(BSRandom::Float0To1() > 0.5f);
   // The box constructor takes references to the endpoints.
   const NiPoint3 kStart(BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f));
   NiPoint3 randomPoint1(kStart);
   const NiPoint3 kEnd(BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f));
   NiPoint3 randomPoint2(kEnd);
-  NiPoint3 kSweep(BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f));
+  NiPoint3 randomVector1(BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f));
   float fRadius1 = BSRandom::Float(1.0f, 33.0f);
   float fRadius2 = BSRandom::Float(0.0f, 33.0f);
   switch (uiType) {
   case 1:
-    arShape = bSwept ? GenericShape(SweptShape<Sphere>(Sphere(kStart, fRadius1), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<Sphere>(Sphere(kStart, fRadius1), randomVector1, false))
                      : GenericShape(Sphere(kStart, fRadius1));
     break;
   case 2:
-    arShape = bSwept ? GenericShape(SweptShape<Capsule>(Capsule(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<Capsule>(Capsule(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), randomVector1, false))
                      : GenericShape(Capsule(kStart, kEnd, fRadius1));
     break;
   case 3:
-    arShape = bSwept ? GenericShape(SweptShape<Cone>(Cone(LineSegment(kStart, kEnd), fRadius1, fRadius2), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<Cone>(Cone(LineSegment(kStart, kEnd), fRadius1, fRadius2), randomVector1, false))
                      : GenericShape(Cone(kStart, kEnd, fRadius1, fRadius2));
     break;
   case 4:
-    arShape = bSwept ? GenericShape(SweptShape<Cylinder>(Cylinder(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<Cylinder>(Cylinder(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), randomVector1, false))
                      : GenericShape(Cone(kStart, kEnd, fRadius1, fRadius1));
     break;
   case 5:
-    arShape = bSwept ? GenericShape(SweptShape<AABB>(AABB(NiPoint3(!(kStart.x >= kEnd.x) ? kStart.x : kEnd.x, !(kStart.y >= kEnd.y) ? kStart.y : kEnd.y, !(kStart.z >= kEnd.z) ? kStart.z : kEnd.z), NiPoint3(kStart.x > kEnd.x ? kStart.x : kEnd.x, kStart.y > kEnd.y ? kStart.y : kEnd.y, kStart.z > kEnd.z ? kStart.z : kEnd.z)), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<AABB>(AABB(NiPoint3(!(kStart.x >= kEnd.x) ? kStart.x : kEnd.x, !(kStart.y >= kEnd.y) ? kStart.y : kEnd.y, !(kStart.z >= kEnd.z) ? kStart.z : kEnd.z), NiPoint3(kStart.x > kEnd.x ? kStart.x : kEnd.x, kStart.y > kEnd.y ? kStart.y : kEnd.y, kStart.z > kEnd.z ? kStart.z : kEnd.z)), randomVector1, false))
                      : GenericShape(AABB(NiPoint3(!(kStart.x >= kEnd.x) ? kStart.x : kEnd.x, !(kStart.y >= kEnd.y) ? kStart.y : kEnd.y, !(kStart.z >= kEnd.z) ? kStart.z : kEnd.z), NiPoint3(kStart.x > kEnd.x ? kStart.x : kEnd.x, kStart.y > kEnd.y ? kStart.y : kEnd.y, kStart.z > kEnd.z ? kStart.z : kEnd.z)));
     break;
   case 6:
-    arShape = bSwept ? GenericShape(SweptShape<Box>(Box(randomPoint1, randomPoint2, fRadius1, fRadius2), kSweep, false))
+    arShape = bsweptShape ? GenericShape(SweptShape<Box>(Box(randomPoint1, randomPoint2, fRadius1, fRadius2), randomVector1, false))
                      : GenericShape(Box(randomPoint1, randomPoint2, fRadius1, fRadius2));
     break;
   case 7: {
-    const NiPoint3 point(kStart), normal(kEnd), sweep(kSweep);
-    arShape = bSwept ? GenericShape(SweptShape<HalfSpace>(HalfSpace(point, normal), sweep, false))
+    const NiPoint3 point(kStart), normal(kEnd), sweep(randomVector1);
+    arShape = bsweptShape ? GenericShape(SweptShape<HalfSpace>(HalfSpace(point, normal), sweep, false))
                      : GenericShape(HalfSpace(point, normal));
     break;
   }
   default:
-    arShape = bSwept ? GenericShape(SweptShape<Point>(Point(kStart), kSweep, false)) : GenericShape(Point(kStart));
+    arShape = bsweptShape ? GenericShape(SweptShape<Point>(Point(kStart), randomVector1, false)) : GenericShape(Point(kStart));
     break;
   }
 }

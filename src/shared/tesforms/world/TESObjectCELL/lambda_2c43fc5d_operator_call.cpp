@@ -132,11 +132,11 @@ ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* 
                     BSMultiBound* pMB = (*aspBoundNode)->pMultiBound;
                     if (pMB && TESObjectREFR_QBoundInsideMultibound(pRef, pMB)) {
                         ObjectRefHandle tmpHandle = ahBoundRef;
-                        BSMultiBoundNode* pMBNode = TESObjectCELL_GetMultiBoundNode((*apClosure->ppRef)->pParentCell, &tmpHandle);
-                        if (pMBNode) {
+                        BSMultiBoundNode* pboundnode = TESObjectCELL_GetMultiBoundNode((*apClosure->ppRef)->pParentCell, &tmpHandle);
+                        if (pboundnode) {
                             TESObjectCELL* pParentCell = (*apClosure->ppRef)->pParentCell;
                             BSPortalGraph* pGraph = apClosure->pCell->GetPortalGraph();
-                            AttachTo(pParentCell, *apClosure->ppRef, reinterpret_cast<NiNode*>(pMBNode), *apClosure->ppObj, pGraph);
+                            AttachTo(pParentCell, *apClosure->ppRef, reinterpret_cast<NiNode*>(pboundnode), *apClosure->ppObj, pGraph);
                             *apClosure->pbAttached = true;
                             TESObjectREFR_SetMultiBoundRef(*apClosure->ppRef, spRef);
                         }

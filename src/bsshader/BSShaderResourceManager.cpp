@@ -220,14 +220,14 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
         if (!child)
             continue;
 
-        NiNode* childNode = child->unk20();
-        BSTriShape* childLeaf = child->IsTriShape();
+        NiNode* pnode = child->unk20();
+        BSTriShape* pgeom = child->IsTriShape();
 
-        if (childNode) {
-            visitor->ConvertBSTriShapeToBSDynamicTriShape(childNode, apObjectPal);
-        } else if (childLeaf && childLeaf->spSkinInstance != 0) {
+        if (pnode) {
+            visitor->ConvertBSTriShapeToBSDynamicTriShape(pnode, apObjectPal);
+        } else if (pgeom && pgeom->spSkinInstance != 0) {
             void** vtable = *(void***)apRoot;
-            void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, apObjectPal);
+            void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(pgeom, apObjectPal);
             ((void (*)(NiNode*, uint32_t, void*))vtable[0x208 / 8])(apRoot, i, result);
         }
     }
@@ -604,15 +604,15 @@ struct NiTexture {
 // renderer data and recomputes the geometry flags that follow from it.
 void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, NiTexture* apTexture)
 {
-    Texture* data = apTexture->pRendererTexture;
-    if (data) {
-        BSGraphics_Renderer_FinishStreamingTexture(&BSGraphics_gRenderer, data);
-        if (apTexture->HasFlag40() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, data)) {
+    Texture* ptex = apTexture->pRendererTexture;
+    if (ptex) {
+        BSGraphics_Renderer_FinishStreamingTexture(&BSGraphics_gRenderer, ptex);
+        if (apTexture->HasFlag40() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, ptex)) {
             apTexture->uiFlags |= 0x40;
         } else {
             apTexture->uiFlags &= ~0x40u;
         }
-        uint8_t value = data->unk3D;
+        uint8_t value = ptex->unk3D;
         apTexture->uiFlags &= ~0x400u;
         apTexture->DesiredDegradeLevel = value;
     }
@@ -968,17 +968,17 @@ extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSSha
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x88, false, false);
-    void* obj;
+    void* pshprop;
     if (mem != nullptr) {
-        obj = BSEffectShaderProperty_ctor(mem);
+        pshprop = BSEffectShaderProperty_ctor(mem);
     } else {
-        obj = nullptr;
+        pshprop = nullptr;
     }
-    BSShaderProperty_SetFlag(obj, 0x1f, 1);
-    BSShaderProperty_SetFlag(obj, 0x20, 1);
-    BSShaderProperty_SetFlag(obj, 0x25, abVertexColors);
-    BSShaderProperty_SetFlag(obj, 1, abSkinned);
-    return obj;
+    BSShaderProperty_SetFlag(pshprop, 0x1f, 1);
+    BSShaderProperty_SetFlag(pshprop, 0x20, 1);
+    BSShaderProperty_SetFlag(pshprop, 0x25, abVertexColors);
+    BSShaderProperty_SetFlag(pshprop, 1, abSkinned);
+    return pshprop;
 }
 }   // namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty
 

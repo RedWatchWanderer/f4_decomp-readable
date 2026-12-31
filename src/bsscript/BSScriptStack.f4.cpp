@@ -384,8 +384,8 @@ void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
         Ref p(self->inner->ref);
         BSScript_Internal_WritableStringTable_AddToStringTable(v->Get(), p.ptr->data);
     }
-    for (Node* n = self->head; n; n = n->next)
-        BSScript_StackFrame_PreSave(n, v, c);
+    for (Node* pcurFrame = self->head; pcurFrame; pcurFrame = pcurFrame->next)
+        BSScript_StackFrame_PreSave(pcurFrame, v, c);
 }
 
 // @f4 0x142704a50  bsscript/BSScriptStack.cpp:1032

@@ -288,19 +288,19 @@ protected:
 // src: PC_PDB_2019 0x142972e60
 NiString NiString::Right(unsigned int uiCount) const
 {
-    unsigned int uiStart = 0;
+    unsigned int uiBegin = 0;
     unsigned int uiEnd = Length();
     int iStart = (int)(uiEnd - uiCount);
     if (iStart > 0)
-        uiStart = iStart;
+        uiBegin = iStart;
     if (uiEnd > Length())
         uiEnd = Length();
 
-    if (uiStart < uiEnd && uiStart < Length() && uiEnd <= Length())
+    if (uiBegin < uiEnd && uiBegin < Length() && uiEnd <= Length())
     {
-        NiString kString(uiEnd - uiStart + 2);
-        strncpy_s(kString.m_kHandle, (size_t)(uiEnd - uiStart) + 1, m_kHandle + uiStart, (size_t)(uiEnd - uiStart));
-        kString.m_kHandle[uiEnd - uiStart] = '\0';
+        NiString kString(uiEnd - uiBegin + 2);
+        strncpy_s(kString.m_kHandle, (size_t)(uiEnd - uiBegin) + 1, m_kHandle + uiBegin, (size_t)(uiEnd - uiBegin));
+        kString.m_kHandle[uiEnd - uiBegin] = '\0';
         kString.CalcLength();
         return kString;
     }

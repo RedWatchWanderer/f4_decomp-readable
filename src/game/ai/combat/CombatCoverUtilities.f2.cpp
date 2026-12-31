@@ -547,7 +547,7 @@ struct CombatCoverSearch
 const CombatCoverEdgeLocation& CombatCoverSearch::CombatCoverSearch_AddCoverEdgeLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset)
 {
     uint32_t edgeIndex;
-    uint32_t segmentIndex;
+    uint32_t uicoverEdgeSegmentIndex;
     bool bAddSegment = true;
     if (CoverEdgeArray.size != 0 && arCoverEdge.uiCoverKey == CoverEdgeArray.back().uiCoverKey)
     {
@@ -560,10 +560,10 @@ const CombatCoverEdgeLocation& CombatCoverSearch::CombatCoverSearch_AddCoverEdge
         edgeIndex = CoverEdgeArray.BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(arCoverEdge);
     }
     if (bAddSegment)
-        segmentIndex = CoverEdgeSegmentArray.BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add(arCoverEdgeSegment);
+        uicoverEdgeSegmentIndex = CoverEdgeSegmentArray.BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add(arCoverEdgeSegment);
     else
-        segmentIndex = CoverEdgeSegmentArray.size - 1;
-    CoverEdgeLocationArray.BSTArray_Add_CombatCoverEdgeLocation_uint(edgeIndex, segmentIndex, afCoverOffset);
+        uicoverEdgeSegmentIndex = CoverEdgeSegmentArray.size - 1;
+    CoverEdgeLocationArray.BSTArray_Add_CombatCoverEdgeLocation_uint(edgeIndex, uicoverEdgeSegmentIndex, afCoverOffset);
     return CoverEdgeLocationArray.back();
 }
 }   // namespace ns_CombatCoverSearch_AddCoverEdgeLocation
@@ -951,9 +951,9 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
     float afMaxDistance,
     BSTSmallArray<CombatConnectedCoverLocation, 16>& arConnectedCoverLocationArray)
 {
-    BSNavmeshInfo* pNavmeshInfo = apCoverLocation->CoverEdge.hEdge.pNavmeshInfo;
-    if (pNavmeshInfo && pNavmeshInfo->pNavmesh) {
-        BSNavmesh* pNavmesh = pNavmeshInfo->pNavmesh;
+    BSNavmeshInfo* pnavmeshInfo = apCoverLocation->CoverEdge.hEdge.pNavmeshInfo;
+    if (pnavmeshInfo && pnavmeshInfo->pNavmesh) {
+        BSNavmesh* pNavmesh = pnavmeshInfo->pNavmesh;
         uint16_t usCoverIndex = GetCoverIndex(apCoverLocation->CoverEdge, apCoverLocation->fCoverOffset);
         if (pNavmesh && usCoverIndex != 0xFFFF) {
             // Q14: high height read first, then the smaller of the two by a conditional

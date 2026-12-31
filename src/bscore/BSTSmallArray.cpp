@@ -365,9 +365,9 @@ struct SmallUIntArray
 uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Add(const uint32_t& amValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.Capacity(), sizeof(uint32_t));
-    new (static_cast<uint32_t*>(allocator.Buffer()) + index) uint32_t(amValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, allocator.Capacity(), sizeof(uint32_t));
+    new (static_cast<uint32_t*>(allocator.Buffer()) + iindex) uint32_t(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add
 

@@ -271,7 +271,7 @@ public:
 // src: PC_PDB_2019 0x1426ef530
 void Variable::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) const
 {
-    TypeInfo::RawType eType = VarType.GetRawType();
+    TypeInfo::RawType erawType = VarType.GetRawType();
     if (IsArray()) {
         if (VarType.IsArray()) {
             unsigned int uiElement = VarType.GetUnmangledRawType();
@@ -290,20 +290,20 @@ void Variable::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) const
                 }
             }
         }
-    } else if (eType == TypeInfo::kObject) {
+    } else if (erawType == TypeInfo::kObject) {
         ObjectTypeInfo* pInfo = VarType.GetObjectTypeInfo();
         if (pInfo) {
             arSaveLoadInterface.GetWritableStringTable().AddToStringTable(pInfo->GetName());
         }
-    } else if (eType == TypeInfo::kStruct) {
+    } else if (erawType == TypeInfo::kStruct) {
         StructTypeInfo* pInfo = VarType.GetStructTypeInfo();
         if (pInfo) {
             arSaveLoadInterface.GetWritableStringTable().AddToStringTable(pInfo->GetName());
         }
-    } else if (eType == TypeInfo::kString) {
+    } else if (erawType == TypeInfo::kString) {
         const BSFixedString& sString = AsStringReference();
         arSaveLoadInterface.GetWritableStringTable().AddToStringTable(sString);
-    } else if (eType == TypeInfo::kVar) {
+    } else if (erawType == TypeInfo::kVar) {
         Variable kVar = AsVar();
         kVar.PreSave(arSaveLoadInterface);
     }
@@ -872,34 +872,34 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
     Cleanup();
 
     bool bthisVariableIsValid;
-    unsigned char ucType = 0;
-    bool bresult = ReadValue(aStorage, ucType)
-        && (ucType <= TypeInfo::kStruct || (ucType >= TypeInfo::kArrayStart && ucType < TypeInfo::kArrayEnd));
+    unsigned char uctype = 0;
+    bool bsuccess = ReadValue(aStorage, uctype)
+        && (uctype <= TypeInfo::kStruct || (uctype >= TypeInfo::kArrayStart && uctype < TypeInfo::kArrayEnd));
     bool bdataValid = true;
     bthisVariableIsValid = true;
-    if (bresult)
-        VarType = TypeInfo(static_cast<TypeInfo::RawType>(ucType));
+    if (bsuccess)
+        VarType = TypeInfo(static_cast<TypeInfo::RawType>(uctype));
     else
         VarType.Clear();
 
-    if (ucType == TypeInfo::kObject || ucType == TypeInfo::kObjectArray) {
+    if (uctype == TypeInfo::kObject || uctype == TypeInfo::kObjectArray) {
         BSTSmartPointer<ObjectTypeInfo> pobjType;
         BSFixedString stypeName;
-        bresult = bresult && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, stypeName);
+        bsuccess = bsuccess && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, stypeName);
         if (arVM.GetScriptObjectType(stypeName, pobjType) && pobjType) {
-            VarType = TypeInfo(pobjType, ucType == TypeInfo::kObjectArray);
+            VarType = TypeInfo(pobjType, uctype == TypeInfo::kObjectArray);
         } else {
             bthisVariableIsValid = false;
             const BSFixedString* const pname = &stypeName;
             Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable, &pname);
             arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
         }
-    } else if (ucType == TypeInfo::kStruct || ucType == TypeInfo::kStructArray) {
+    } else if (uctype == TypeInfo::kStruct || uctype == TypeInfo::kStructArray) {
         BSTSmartPointer<StructTypeInfo> pstructType;
         BSFixedString stypeName;
-        bresult = bresult && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, stypeName);
+        bsuccess = bsuccess && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, stypeName);
         if (arVM.GetScriptStructType(stypeName, pstructType) && pstructType) {
-            VarType = TypeInfo(pstructType, ucType == TypeInfo::kStructArray);
+            VarType = TypeInfo(pstructType, uctype == TypeInfo::kStructArray);
         } else {
             bthisVariableIsValid = false;
             const BSFixedString* const pname = &stypeName;
@@ -910,8 +910,8 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
 
     if (VarType.IsArray()) {
         uint64_t uiobjHandle = 0;
-        bresult = bresult && ReadValue(aStorage, uiobjHandle);
-        if (bresult) {
+        bsuccess = bsuccess && ReadValue(aStorage, uiobjHandle);
+        if (bsuccess) {
             if (!uiobjHandle) {
                 FromArray(BSTSmartPointer<Array>());
             } else {
@@ -930,8 +930,8 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         switch (VarType.GetRawType()) {
         case TypeInfo::kObject: {
             uint64_t uiobjHandle = 0;
-            bresult = bresult && ReadValue(aStorage, uiobjHandle);
-            if (bresult) {
+            bsuccess = bsuccess && ReadValue(aStorage, uiobjHandle);
+            if (bsuccess) {
                 if (!uiobjHandle) {
                     FromObject(BSTSmartPointer<Object>());
                 } else {
@@ -950,22 +950,22 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         }
         case TypeInfo::kString: {
             BSFixedString sstring;
-            bresult = bresult && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, sstring);
-            if (bresult)
+            bsuccess = bsuccess && aSaveLoadInterface.GetReadableStringTable().ReadString(aStorage, sstring);
+            if (bsuccess)
                 FromString(sstring);
             break;
         }
         case TypeInfo::kVar: {
             Variable internalVar;
-            bresult = bresult && internalVar.ReadVariable(aStorage, aSaveLoadInterface, arVM, bdataValid);
-            if (bresult)
+            bsuccess = bsuccess && internalVar.ReadVariable(aStorage, aSaveLoadInterface, arVM, bdataValid);
+            if (bsuccess)
                 FromVar(internalVar);
             break;
         }
         case TypeInfo::kStruct: {
             uint64_t uistructHandle = 0;
-            bresult = bresult && ReadValue(aStorage, uistructHandle);
-            if (bresult) {
+            bsuccess = bsuccess && ReadValue(aStorage, uistructHandle);
+            if (bsuccess) {
                 if (!uistructHandle) {
                     FromStruct(BSTSmartPointer<Struct>());
                 } else {
@@ -984,7 +984,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         }
         default: {
             uint32_t uiData = 0;
-            bresult = bresult && ReadValue(aStorage, uiData);
+            bsuccess = bsuccess && ReadValue(aStorage, uiData);
             uiValue = uiData;
             break;
         }
@@ -993,11 +993,11 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
 
     if (!bthisVariableIsValid)
         VarType = TypeInfo();
-    if (!bresult || !bdataValid || !bthisVariableIsValid)
+    if (!bsuccess || !bdataValid || !bthisVariableIsValid)
         SetToNone();
     arbDataValid = arbDataValid && bdataValid && bthisVariableIsValid;
     scope.Restore();
-    return bresult;
+    return bsuccess;
 }
 }
 }   // namespace ns_BSScript_Variable_ReadVariable

@@ -62,13 +62,13 @@ bool TESSpellList::AddSpell(TESLevSpell* apSpellIn) {
             return false;
         if (!pSpellData)
             pSpellData = new SpellData();
-        TESLevSpell** slots = new TESLevSpell*[pSpellData->leveledCount + 1];
+        TESLevSpell** ppnewlevspells = new TESLevSpell*[pSpellData->leveledCount + 1];
         for (unsigned i = 0; i < pSpellData->leveledCount; ++i)
-            slots[i] = pSpellData->leveled[i];
-        slots[pSpellData->leveledCount] = apSpellIn;
+            ppnewlevspells[i] = pSpellData->leveled[i];
+        ppnewlevspells[pSpellData->leveledCount] = apSpellIn;
         TESLevSpell** old = pSpellData->leveled;
         spellMemory().MemoryManager_Deallocate(old, false);
-        pSpellData->leveled = slots;
+        pSpellData->leveled = ppnewlevspells;
         ++pSpellData->leveledCount;
         return true;
     }

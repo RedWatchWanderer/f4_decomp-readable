@@ -494,8 +494,8 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 	unsigned int root) const
 {
 	TransposedAabb aabbT(aabb);
-	hkVector4f maxDist2;
-	maxDist2.setAll(maxDistanceSquared);
+	hkVector4f distanceSquared;
+	distanceSquared.setAll(maxDistanceSquared);
 	hkUint32 stack[UNARY_STACK_SIZE];
 	stack[UNARY_STACK_SIZE - 1] = 0xcf213844u;
 	hkUint32* top = stack;
@@ -503,12 +503,12 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 	const hkVector4f zero = hkVector4f::getZero();
 	do
 	{
-		hkUint32 cur = *--top;
+		hkUint32 nodeData = *--top;
 		for (;;)
 		{
-			if (false == (cur & 1))
+			if (false == (nodeData & 1))
 			{
-				const Node& node = m_nodes[cur >> 1];
+				const Node& node = m_nodes[nodeData >> 1];
 				hkVector4f dx; dx.setSub(aabbT.m_lx, node.m_hx); dx.setMax(zero, dx);
 				hkVector4f dx1; dx1.setSub(aabbT.m_hx, node.m_lx); dx.setMin(dx, dx1);
 				dx.mul(dx);
@@ -523,20 +523,20 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 
 				hkVector4f dist2; dist2.setAdd(dy, dx); dist2.add(dz);
 				hkVector4fComparison valid = node.m_lx.lessEqual(node.m_hx);
-				hkVector4fComparison hit; hit.setAnd(valid, dist2.lessEqual(maxDist2));
+				hkVector4fComparison hit; hit.setAnd(valid, dist2.lessEqual(distanceSquared));
 				const int mask = hit.getMask();
 				if (mask)
 				{
-					cur = hkcdSimdTreeUtils::sortPush(dist2, mask, top, &node);
+					nodeData = hkcdSimdTreeUtils::sortPush(dist2, mask, top, &node);
 					continue;
 				}
 				break;
 			}
 			else
 			{
-				hkSimdFloat32 d = maxDist2.getComponent<0>();
-				query.processLeaf((int)(cur >> 1), d);
-				maxDist2.setAll(d);
+				hkSimdFloat32 d = distanceSquared.getComponent<0>();
+				query.processLeaf((int)(nodeData >> 1), d);
+				distanceSquared.setAll(d);
 				break;
 			}
 		}

@@ -843,7 +843,7 @@ void BSTScatterTableBase_KillTable_BGSSoundTagComponent(unsigned char* table, vo
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 destroy(entry, entry + 8);
@@ -1421,9 +1421,9 @@ struct HashMap
 // Doubles the slot table (eight slots when empty) and re-inserts every used slot of the old table.
 void HashMap::BSTScatterTableBase_Rehash_BGSSoundTagComponent()
 {
-    uint32_t oldCapacity = capacity;
-    HashEntry* oldEntries = entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uioldsize = capacity;
+    HashEntry* poldTable = entries;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     EnsureMemoryManager();
     HashEntry* newEntries = static_cast<HashEntry*>(
@@ -1442,21 +1442,21 @@ void HashMap::BSTScatterTableBase_Rehash_BGSSoundTagComponent()
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        HashEntry* entry = oldEntries;
-        while (oldCapacity--)
+        HashEntry* pentry = poldTable;
+        while (uioldsize--)
         {
-            if (entry->chain)
+            if (pentry->chain)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
         EnsureMemoryManager();
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSoundTagComponent
@@ -1590,27 +1590,27 @@ bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(HashTable* table, HashEn
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

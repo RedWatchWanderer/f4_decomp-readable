@@ -1767,13 +1767,13 @@ bool BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2(BSS
     dummy.VarType.uData.pComplexTypeInfo = 0;
     dummy.VarType.uData.eRawType = 0;
     dummy.uiValue = 0;
-    bool ok = BSScript_Internal_CodeTasklet_ConvertArgument(pThis, aNewValue, &dummy);
-    if (ok)
+    bool success = BSScript_Internal_CodeTasklet_ConvertArgument(pThis, aNewValue, &dummy);
+    if (success)
     {
-        ok = BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(pThis, aDestArgument, &dummy, aAssignNoneOnMismatch, aGetDestVar, aLockFunc, aUnlockFunc);
+        success = BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(pThis, aDestArgument, &dummy, aAssignNoneOnMismatch, aGetDestVar, aLockFunc, aUnlockFunc);
     }
     BSScript_Variable_Cleanup(&dummy);
-    return ok;
+    return success;
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2
 
@@ -1939,9 +1939,9 @@ bool CodeTasklet::ConvertArgument(Argument* argument,Variable* akVariable) {
             break;
         }
         default: {
-            Variable* receiver=&this->frame->self;
-            if(BSScript_TypeTraits_TypeMatches(receiver,owner) && !BSScript_Variable_IsNone(receiver)) {
-                Instance* instance=*BSScript_Variable_AsObjectReference(receiver);
+            Variable* kself=&this->frame->self;
+            if(BSScript_TypeTraits_TypeMatches(kself,owner) && !BSScript_Variable_IsNone(kself)) {
+                Instance* instance=*BSScript_Variable_AsObjectReference(kself);
                 BSScript_Variable_Assign(akVariable,&instance->fields[index-2]);
             } else success=false;
             break;

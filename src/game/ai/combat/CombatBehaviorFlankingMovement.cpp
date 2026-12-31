@@ -1619,11 +1619,11 @@ float CombatPathingSearchPolicyFlank::CalculateCost(const CombatNavmeshSearchNod
                                                    const CombatNavmeshSearchNode& arEndLocation,
                                                    const BSFastNavmeshEdgeHandle& arConnection, float afDistance)
 {
-    float cost = CombatPathingSearchPolicyStandard::CalculateCost(arStartLocation, arEndLocation, arConnection, afDistance);
+    float fcost = CombatPathingSearchPolicyStandard::CalculateCost(arStartLocation, arEndLocation, arConnection, afDistance);
     const unsigned int tier = static_cast<unsigned int>(search->GetFallbackNode()->GetKey()) & 0xf;
     const unsigned int scaledTier = tier / 2;
     if (scaledTier != 0)
-        cost *= ((scaledTier + 1) / 2) * fCombatFlankingDirectionOffsetCostMult_uValue_str;
+        fcost *= ((scaledTier + 1) / 2) * fCombatFlankingDirectionOffsetCostMult_uValue_str;
 
     const float inverseGridSize = real_3f800000 / fCombatFlankingLocationGridSize_uValue_str;
     const NiPoint3& position = arEndLocation.GetPosition();
@@ -1633,8 +1633,8 @@ float CombatPathingSearchPolicyFlank::CalculateCost(const CombatNavmeshSearchNod
     const unsigned int key = gridKey.GetWord();
     BSTTuple<unsigned char, bool> nodeData;
     if (visitedLocations.Get(key, nodeData) && nodeData.first != 0)
-        cost *= ((nodeData.first + 1) / 2) * fCombatFlankingAngleOffsetCostMult_uValue_str;
-    return cost;
+        fcost *= ((nodeData.first + 1) / 2) * fCombatFlankingAngleOffsetCostMult_uValue_str;
+    return fcost;
 }
 }   // namespace ns_CombatPathingSearchPolicyFlank_CalculateCost
 
@@ -2148,16 +2148,16 @@ void CombatBehaviorTree_AddNode(GraphContext* context, const char* name, GraphNo
 
 GraphContext* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextFlankingMovement(GraphContext* context, const char* apName, GraphBuilder* arCondition, GraphNode* apNode)
 {
-    GraphNode* conditional = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextFlankingMovement(arCondition, false);
+    GraphNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextFlankingMovement(arCondition, false);
     char pname[260];
     BSsprintf_char_uint64(pname, sizeof(pname), "ConditionalNode - %s", apName);
 
     FixedString temporaryName;
     FixedString* formattedName = BSFixedString_ctor_char(&temporaryName, pname);
-    BSFixedString_operator_assign_2(&conditional->name, formattedName);
+    BSFixedString_operator_assign_2(&pnode->name, formattedName);
     BSFixedString_dtor(&temporaryName);
 
-    CombatBehaviorTreeNode_AddChild(conditional, apNode);
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(context, apName, apNode);
     return context;
 }
@@ -12145,12 +12145,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement
 // its part; returns the object.
 LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(LayoutData8* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -13746,8 +13746,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextFlankingMovement(void* obj
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -20666,14 +20666,14 @@ public:
 
 template <>
 void CombatBehaviorContext<CombatBehaviorContextFlankingMovement>::Abort() {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->state == 2) {
-        bool active = (thread->flags >> 3) & 1;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->state == 2) {
+        bool active = (pthread->flags >> 3) & 1;
         if (active) {
-            CombatBehaviorThread* parent = (CombatBehaviorThread*)thread->parent;
+            CombatBehaviorThread* parent = (CombatBehaviorThread*)pthread->parent;
             if (!parent || parent->state != 2) {
-                thread->flags &= ~8;
-                thread->state = 0;
+                pthread->flags &= ~8;
+                pthread->state = 0;
             }
         }
     }

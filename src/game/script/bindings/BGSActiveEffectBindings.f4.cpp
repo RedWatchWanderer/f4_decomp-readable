@@ -311,12 +311,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(Va
 	Return_141385c20* (*apStub)(IVirtualMachine_141385c20*, unsigned int, Self_141385c20*), VirtualMachine_141385c20* apVM,
 	unsigned int auiStackID, Variable_141385c20& arRetValue)
 {
-	Self_141385c20* pSelf = reinterpret_cast<Self_141385c20*>(BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(*reinterpret_cast<const Variable_141385b80*>(&arSelf), *reinterpret_cast<IVirtualMachine_141385b80*>(apVM)));
+	Self_141385c20* self = reinterpret_cast<Self_141385c20*>(BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(*reinterpret_cast<const Variable_141385b80*>(&arSelf), *reinterpret_cast<IVirtualMachine_141385b80*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_141385c20 kResult;
-		BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_141385c20*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_141385c20*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

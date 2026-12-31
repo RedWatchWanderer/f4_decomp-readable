@@ -855,14 +855,14 @@ const REF_ACTIVATE_DATA* ExtraActivateRef::GetData(TESObjectREFR* apRef) const
 bool ExtraActivateRef::CompareImpl(const BSExtraData& arCompare) const
 {
     const ExtraActivateRef& rCompare = static_cast<const ExtraActivateRef&>(arCompare);
-    bool bDifferent; // Q14: the single result flag, kept for the bytes (the PDB lists no such local)
+    bool bresult; // Q14: the single result flag, kept for the bytes (the PDB lists no such local)
     if (cActivateFlags != rCompare.cActivateFlags || CountSimpleListItems(ParentList) != CountSimpleListItems(rCompare.ParentList))
-        bDifferent = true;
+        bresult = true;
     else
     {
-        bDifferent = false;
+        bresult = false;
         const BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &ParentList; // Q14: the current list node, kept for the bytes (the PDB lists no such local)
-        while (pNode && (pNode->m_pkNext || pNode->m_item) && !bDifferent)
+        while (pNode && (pNode->m_pkNext || pNode->m_item) && !bresult)
         {
             REF_ACTIVATE_DATA* pData = pNode->m_item; // Q14: the current entry, kept for the bytes (the PDB lists no such local)
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spdataref(pData->hActivateRef);
@@ -870,10 +870,10 @@ bool ExtraActivateRef::CompareImpl(const BSExtraData& arCompare) const
             if (pFound && !memcmp(pFound, pData, sizeof(REF_ACTIVATE_DATA)))
                 pNode = pNode->m_pkNext;
             else
-                bDifferent = true;
+                bresult = true;
         }
     }
-    return bDifferent;
+    return bresult;
 }
 }   // namespace ns_ExtraActivateRef_CompareImpl
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -1790,11 +1790,11 @@ public:
 // src: PC_PDB_2019 0x1400be7d0
 ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
 {
-    BSSimpleList<SayOnceTopicInfos*>* pList = pListofSaidOnceTopicInfos;
-    while (pList && pList->m_item)
+    BSSimpleList<SayOnceTopicInfos*>* plist = pListofSaidOnceTopicInfos;
+    while (plist && plist->m_item)
     {
-        SayOnceTopicInfos* pInfo = pList->m_item;
-        RemoveHead(pList);
+        SayOnceTopicInfos* pInfo = plist->m_item;
+        RemoveHead(plist);
         MemoryManager::GetSingleton().Deallocate(pInfo, false);
     }
 
@@ -3169,10 +3169,10 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     } else if (pDisplayNameText || pOwnerQuest) {
         DisplayName = BSFixedStringCS::QEmptyString();
     }
-    uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
-    if (count) {
-        pTextPairA = new BSTArray<BSTTuple<BSFixedString, TESForm*>, BSTArrayHeapAllocator>(count);
-        while (count--) {
+    uint32_t uisize = apLoadGameBuffer->LoadVariableSizedValue();
+    if (uisize) {
+        pTextPairA = new BSTArray<BSTTuple<BSFixedString, TESForm*>, BSTArrayHeapAllocator>(uisize);
+        while (uisize--) {
             BSTTuple<BSFixedString, TESForm*> pair;
             apLoadGameBuffer->LoadStringA(ptemp);
             pair.first = ptemp;
@@ -5191,9 +5191,9 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 				}
 				else
 				{
-					bhkNPCollisionObject* pBhkObject = bhkNPCollisionObject::Getbhk(*pBody);
-					if (pBhkObject)
-						pBhkObject->SetMass(pBhkObject->GetMassFromSystemData());
+					bhkNPCollisionObject* phitColObj = bhkNPCollisionObject::Getbhk(*pBody);
+					if (phitColObj)
+						phitColObj->SetMass(phitColObj->GetMassFromSystemData());
 				}
 
 				for (hknpBodyId* pAttachedBody2 = attachedBodiesA.begin(); pAttachedBody2 != attachedBodiesA.end(); ++pAttachedBody2)
@@ -5429,12 +5429,12 @@ public:
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (static_cast<T*>(data) + index) T(aP0);
+        if (iindex != 0xffffffff) {
+            new (static_cast<T*>(data) + iindex) T(aP0);
         }
-        return index;
+        return iindex;
     }
 };
 
@@ -5484,12 +5484,12 @@ uint32_t Unknown_Array::BSTArray_Add_BSTTuple_BSFixedString(const BSFixedString&
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSTTuple<BSFixedString, BSFixedString>));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSTTuple<BSFixedString, BSFixedString>));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSTTuple<BSFixedString, BSFixedString>*>(data) + index) BSTTuple<BSFixedString, BSFixedString>(aP0, aP1);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSTTuple<BSFixedString, BSFixedString>*>(data) + iindex) BSTTuple<BSFixedString, BSFixedString>(aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BSFixedString
 
@@ -5542,12 +5542,12 @@ uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_c
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(Unknown_String));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(Unknown_String));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown_String*>(pBuffer) + index) Unknown_String(aP0);
+    if (iindex != 0xffffffff) {
+        new (static_cast<Unknown_String*>(pBuffer) + iindex) Unknown_String(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char
 
@@ -6668,12 +6668,12 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllo
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSTTuple<BSFixedString, TESForm*>));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSTTuple<BSFixedString, TESForm*>));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSTTuple<BSFixedString, TESForm*>*>(data) + index) BSTTuple<BSFixedString, TESForm*>(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSTTuple<BSFixedString, TESForm*>*>(data) + iindex) BSTTuple<BSFixedString, TESForm*>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add
 

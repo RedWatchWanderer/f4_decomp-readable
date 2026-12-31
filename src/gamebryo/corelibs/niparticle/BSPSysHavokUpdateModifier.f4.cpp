@@ -179,11 +179,11 @@ private:
 NiObject* BSPSysHavokUpdateModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kPSysMeshUpdateModifier);
-    BSPSysHavokUpdateModifier* clone = new BSPSysHavokUpdateModifier;
-    CopyMembers(clone, kCloning);
+    BSPSysHavokUpdateModifier* pkObject = new BSPSysHavokUpdateModifier;
+    CopyMembers(pkObject, kCloning);
     if (spRotationModifier)
-        clone->spRotationModifier = spRotationModifier->CreateClone(kCloning);
-    return clone;
+        pkObject->spRotationModifier = spRotationModifier->CreateClone(kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_CreateClone
 

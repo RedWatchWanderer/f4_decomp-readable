@@ -493,8 +493,8 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
 
     bool bMatched = false;
     TESObjectREFR* pCandidateActor = (apCandidateRef->cFormType == 0x41) ? apCandidateRef : 0;
-    TESBoundObject* pBaseObject = apCandidateRef->data.pObjectReference;
-    unsigned int uiBaseType = pBaseObject->cFormType; // Q14: the base form type, kept for the bytes (the PDB lists no such local)
+    TESBoundObject* pcandidateRefBound = apCandidateRef->data.pObjectReference;
+    unsigned int uiBaseType = pcandidateRefBound->cFormType; // Q14: the base form type, kept for the bytes (the PDB lists no such local)
     switch (pPackTarget->GetTargType())
     {
     case 0:
@@ -511,23 +511,23 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
                 if (pCandidateActor && static_cast<Actor*>(pCandidateActor)->IsInFaction(static_cast<TESFaction*>(pTargObject)))
                     bMatched = true;
             }
-            else if (pBaseObject == pTargObject || (pCandidateActor && apCandidateRef->spExtraList->GetLevCreaOriginalBase() == pTargObject))
+            else if (pcandidateRefBound == pTargObject || (pCandidateActor && apCandidateRef->spExtraList->GetLevCreaOriginalBase() == pTargObject))
                 bMatched = true;
         }
         break;
     case 2:
         {
-            PACKAGE_OBJECT_TYPE eObjectType = pPackTarget->GetTargObjectType();
-            if (eObjectType == 0)
+            PACKAGE_OBJECT_TYPE etargetObjType = pPackTarget->GetTargObjectType();
+            if (etargetObjType == 0)
                 bMatched = true;
-            else if (TESPackage::FormMatchesPackageObjectType(pBaseObject, eObjectType))
+            else if (TESPackage::FormMatchesPackageObjectType(pcandidateRefBound, etargetObjType))
                 bMatched = true;
         }
         break;
     case 7:
         {
-            BGSKeyword* pKeyword = PackageTarget_GetTargKeyword(pPackTarget);
-            if (pKeyword && apCandidateRef->HasKeyword(pKeyword, 0))
+            BGSKeyword* pkeyword = PackageTarget_GetTargKeyword(pPackTarget);
+            if (pkeyword && apCandidateRef->HasKeyword(pkeyword, 0))
                 bMatched = true;
             else
                 bMatched = false;
@@ -540,10 +540,10 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     switch (uiBaseType)
     {
     case 0x1e:
-        if ((pBaseObject->unknown170 & 2) != 0) bMatched = false;
+        if ((pcandidateRefBound->unknown170 & 2) != 0) bMatched = false;
         break;
     case 0x22:
-        if (((uint8_t)(pBaseObject->unknown154 >> 1) & 1) == 0) bMatched = false;
+        if (((uint8_t)(pcandidateRefBound->unknown154 >> 1) & 1) == 0) bMatched = false;
         break;
     case 0x2a:
     case 0x37:

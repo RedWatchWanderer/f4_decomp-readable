@@ -659,9 +659,9 @@ void* UISaveLoadManager_GetContinueCharacter()
     ArrayObject* arr = static_cast<ArrayObject*>(pSaveLoadManager);
     if (static_cast<CountView*>(pSaveLoadManager)->count != 0) {
         void** data = static_cast<void**>(arr->allocator.data);
-        void* entry = data[arr->size - 1];
-        if (entry != nullptr)
-            return nsBGSSaveLoadManager_GetPlayerIDFromFileName(static_cast<ArrayEntry*>(entry)->value);
+        void* psave = data[arr->size - 1];
+        if (psave != nullptr)
+            return nsBGSSaveLoadManager_GetPlayerIDFromFileName(static_cast<ArrayEntry*>(psave)->value);
     }
     return nullptr;
 }
@@ -841,18 +841,18 @@ bool UISaveLoadManager::ContinueLastSavedGame()
             pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->uiListTime);
         }
 
-        BGSSaveLoadFileEntry* pEntry = pSaveLoadManager->ppSaveGames[pSaveLoadManager->uiNumSaveGames - 1];
-        if (!pEntry)
+        BGSSaveLoadFileEntry* psave = pSaveLoadManager->ppSaveGames[pSaveLoadManager->uiNumSaveGames - 1];
+        if (!psave)
         {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
         }
-        else if (pEntry->IsCorrupt() || pEntry->GetNeedsSync())
+        else if (psave->IsCorrupt() || psave->GetNeedsSync())
         {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, kWarningType6, false);
         }
         else
         {
-            QueueLoadGame(pEntry);
+            QueueLoadGame(psave);
             bResult = true;
         }
     }

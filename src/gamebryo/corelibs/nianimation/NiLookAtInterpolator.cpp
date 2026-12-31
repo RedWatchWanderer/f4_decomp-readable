@@ -225,9 +225,9 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& kS
 {
     if (!NiInterpolator::NiInterpolator_RegisterStreamables(kStream))
         return false;
-    for (uint32_t i = 0; i < 3; ++i)
+    for (uint32_t ui = 0; ui < 3; ++ui)
     {
-        NiInterpolator* interpolator = interpolators[i];
+        NiInterpolator* interpolator = interpolators[ui];
         if (interpolator && !interpolator->RegisterStreamables(kStream))
             return false;
     }
@@ -435,10 +435,10 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
     if (m_kTransformValue != pkDest->m_kTransformValue)
         return false;
 
-    for (uint32_t i = 0; i < 3; ++i)
+    for (uint32_t ui = 0; ui < 3; ++ui)
     {
-        NiObject* pkA = m_aspInterpolators[i];
-        NiObject* pkB = pkDest->m_aspInterpolators[i];
+        NiObject* pkA = m_aspInterpolators[ui];
+        NiObject* pkB = pkDest->m_aspInterpolators[ui];
 
         // One of the two slots holds an object, or both hold different ones.
         if ((pkA && (!pkB || !pkA->IsEqual(pkB))) || (!pkA && pkB))
@@ -646,9 +646,9 @@ bool NiLookAtInterpolator_ResolveDependencies(NiLookAtInterpolator* controller, 
     if (controller->m_pkLookAt) {
         return true;
     }
-    void* target = pkPalette->GetAVObject(controller->name);
-    if (target) {
-        controller->m_pkLookAt = target;
+    void* pkTarget = pkPalette->GetAVObject(controller->name);
+    if (pkTarget) {
+        controller->m_pkLookAt = pkTarget;
         return true;
     }
     return false;
@@ -785,7 +785,7 @@ void* field38;
 void* field40;
 void* field48;
 Ptr children[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
-NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* result=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(result){for(int i=0;i<3;++i)if(children[i].data)result->children[i]=children[i].data->GetInterval(aStartTime,aEndTime);}return result;}
+NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* pseqInterp=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(pseqInterp){for(int i=0;i<3;++i)if(children[i].data)pseqInterp->children[i]=children[i].data->GetInterval(aStartTime,aEndTime);}return pseqInterp;}
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c3f380  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:304

@@ -2208,22 +2208,22 @@ inline int Floor(float value)
 void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
 {
     int formType = apForm->GetFormType();
-    TESObjectREFR* preference = apForm->unk198();
-    if (preference) {
+    TESObjectREFR* pref = apForm->unk198();
+    if (pref) {
         NiPoint3 loc;
         NiPoint3 angle;
         TESForm* plocationForm = 0;
         TESObjectCELL* pcell = 0;
         TESWorldSpace* pworld = 0;
 
-        if (preference->GetEditorLocation(loc, angle, plocationForm, 0)) {
+        if (pref->GetEditorLocation(loc, angle, plocationForm, 0)) {
             GetLocationCellOrWorld(plocationForm, pcell, pworld);
         } else {
-            pworld = preference->GetWorldspace();
+            pworld = pref->GetWorldspace();
             if (pworld)
-                loc = preference->GetLocation();
+                loc = pref->GetLocation();
             else
-                pcell = preference->GetParentCell();
+                pcell = pref->GetParentCell();
         }
 
         if (pworld) {

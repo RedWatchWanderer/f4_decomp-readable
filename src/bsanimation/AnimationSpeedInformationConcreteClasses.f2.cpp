@@ -331,15 +331,15 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
     points.find(arRequestedSpeed, pointIndex);
     if (pointIndex != unsigned(-1) && pointIndex < points.size) {
       const SpeedPoint &next = points.at(pointIndex);
-      const SpeedPoint &previous =
+      const SpeedPoint &rspeedLowerBoundC =
           pointIndex ? points.at(pointIndex - 1) : NiPoint2_ZERO;
-      float span = next.key - previous.key;
-      float weight = 1.0f;
-      if (fabsf(span) > FLT_EPSILON)
-        weight = (next.key - arRequestedSpeed) / span;
+      float fgroundSpeedDifferenceC = next.key - rspeedLowerBoundC.key;
+      float fpercentToUpper = 1.0f;
+      if (fabsf(fgroundSpeedDifferenceC) > FLT_EPSILON)
+        fpercentToUpper = (next.key - arRequestedSpeed) / fgroundSpeedDifferenceC;
       SpeedValue result;
-      arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, previous.value * weight +
-                                        next.value * (1.0f - weight));
+      arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, rspeedLowerBoundC.value * fpercentToUpper +
+                                        next.value * (1.0f - fpercentToUpper));
       return AnimationSpeedInformationTypes::GSIR_CAN_BE_REACHED;
     }
     if (pointIndex == points.size) {
@@ -413,12 +413,12 @@ class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour {
 bool SpeedSampledAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float afDirectionC, BSScrapArray<RequestedSpeed>& arOptimalSpeedA) const {
     bool result = false;
     for (const auto& optimal : OptimalDirectionAndSpeedA) {
-        float direction = optimal.first - afDirectionC;
-        if (direction > real_40490fdb)
-            direction = fmodf(direction - -3.1415927f, 6.2831855f) - real_40490fdb;
-        else if (!(direction >= -3.1415927f))
-            direction = fmodf(direction - -3.1415927f, 6.2831855f) + real_40490fdb;
-        if (fabsf(direction) < fDirectionAngleDifferenceToUseBinForSC) {
+        float fdirectionDiff = optimal.first - afDirectionC;
+        if (fdirectionDiff > real_40490fdb)
+            fdirectionDiff = fmodf(fdirectionDiff - -3.1415927f, 6.2831855f) - real_40490fdb;
+        else if (!(fdirectionDiff >= -3.1415927f))
+            fdirectionDiff = fmodf(fdirectionDiff - -3.1415927f, 6.2831855f) + real_40490fdb;
+        if (fabsf(fdirectionDiff) < fDirectionAngleDifferenceToUseBinForSC) {
             arOptimalSpeedA.AddUnique(RequestedSpeed(optimal.second));
             result = true;
         }
@@ -546,18 +546,18 @@ bool SpeedSampledAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(Req
         if (it->SpeedSamplesA.size == 0)
             continue;
 
-        float direction = it->fDirection;
+        float directionForMinMax = it->fDirection;
         if (!DataZeroCentered)
         {
-            if (direction > real_40490fdb)
-                direction = fmodf(direction - fMinAngle, fAngleRange) - real_40490fdb;
-            else if (direction < fMinAngle)
-                direction = fmodf(direction - fMinAngle, fAngleRange) + real_40490fdb;
+            if (directionForMinMax > real_40490fdb)
+                directionForMinMax = fmodf(directionForMinMax - fMinAngle, fAngleRange) - real_40490fdb;
+            else if (directionForMinMax < fMinAngle)
+                directionForMinMax = fmodf(directionForMinMax - fMinAngle, fAngleRange) + real_40490fdb;
         }
 
-        Add(arDirectionMinA, direction, AnimationSpeedInformationTypes::RequestedSpeed(static_cast<const BSTTuple<float, float>*>(it->SpeedSamplesA.data)[0].second));
+        Add(arDirectionMinA, directionForMinMax, AnimationSpeedInformationTypes::RequestedSpeed(static_cast<const BSTTuple<float, float>*>(it->SpeedSamplesA.data)[0].second));
         uint32_t lastIndex = it->SpeedSamplesA.size - 1;
-        Add(arDirectionMaxA, direction, AnimationSpeedInformationTypes::RequestedSpeed(static_cast<const BSTTuple<float, float>*>(it->SpeedSamplesA.data)[lastIndex].second));
+        Add(arDirectionMaxA, directionForMinMax, AnimationSpeedInformationTypes::RequestedSpeed(static_cast<const BSTTuple<float, float>*>(it->SpeedSamplesA.data)[lastIndex].second));
         result = true;
     }
     return result;

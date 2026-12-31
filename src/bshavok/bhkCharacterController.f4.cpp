@@ -2006,22 +2006,22 @@ void bhkCharacterController::ProcessHurtfulBody(
   hkVector4f linVel;
   pcolObj->GetLinearVelocity(linVel);
   NiPoint3 velocity = worldVelocity(linVel.m_quad);
-  float lenSq = velocity.Dot(velocity);
-  if (lenSq > 0.0f) {
+  float objectSpeed = velocity.Dot(velocity);
+  if (objectSpeed > 0.0f) {
     {
       NiPoint3 currentVelocity(NiPoint3::ZERO);
       GetLinearVelocity(currentVelocity);
       float dot = currentVelocity.Dot(velocity);
-      float scale = 1.0f / lenSq;
+      float scale = 1.0f / objectSpeed;
       NiPoint3 projection = velocity;
       projection *= dot;
       projection *= scale;
       if (projection.Dot(velocity) > 0.0f) {
         velocity -= projection;
-        lenSq = velocity.Dot(velocity);
+        objectSpeed = velocity.Dot(velocity);
       }
     }
-    if (lenSq > 0.0f) {
+    if (objectSpeed > 0.0f) {
       ScatterTable<MapEntry> &impacts = DamageImpacts.table;
       MapEntry *match = findImpact(impacts, pcolObj);
       DamageImpactData *phit;

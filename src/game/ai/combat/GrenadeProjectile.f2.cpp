@@ -227,11 +227,11 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
         }
     }
 
-    Explosion* explosion = Projectile_CheckExplosion(this, afDelta);
-    if (explosion) {
-        MagicCaster* caster = Projectile_DetermineMagicCaster(this);
-        if (caster)
-            MagicCaster_FindTargets_Explosion(caster, explosion, this);
+    Explosion* pexplosion = Projectile_CheckExplosion(this, afDelta);
+    if (pexplosion) {
+        MagicCaster* pcaster = Projectile_DetermineMagicCaster(this);
+        if (pcaster)
+            MagicCaster_FindTargets_Explosion(pcaster, pexplosion, this);
     }
 }
 }   // namespace ns_GrenadeProjectile_UpdateImpl

@@ -1000,12 +1000,12 @@ public:
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (static_cast<T*>(data) + index) T(aP0, aP1, aP2, aP3);
+        if (iindex != 0xffffffff) {
+            new (static_cast<T*>(data) + iindex) T(aP0, aP1, aP2, aP3);
         }
-        return index;
+        return iindex;
     }
 };
 
@@ -1055,12 +1055,12 @@ uint32_t BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixed
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSBehaviorRootData));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSBehaviorRootData));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSBehaviorRootData*>(data) + index) BGSBehaviorRootData(first, second, third, fourth);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BGSBehaviorRootData*>(data) + iindex) BGSBehaviorRootData(first, second, third, fourth);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInteractionUtils
 
@@ -1108,12 +1108,12 @@ uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& 
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSBehaviorRootData));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSBehaviorRootData));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        ConstructItem(index, aP0, aP1, aP2, aP3);
+    if (iindex != 0xffffffff) {
+        ConstructItem(iindex, aP0, aP1, aP2, aP3);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInteractionUtils_3
 

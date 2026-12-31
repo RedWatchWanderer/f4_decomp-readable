@@ -117,9 +117,9 @@ extern "C" BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScree
 // src: PC_PDB_2019 0x1409e5a10
 BackgroundScreenModel::~BackgroundScreenModel()
 {
-    void* renderer = Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel());
-    if (renderer != nullptr)
-        Interface3D_Renderer_Release(renderer);
+    void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel());
+    if (prenderer != nullptr)
+        Interface3D_Renderer_Release(prenderer);
 
     NiNode* node = spNode;
     if (node != nullptr)

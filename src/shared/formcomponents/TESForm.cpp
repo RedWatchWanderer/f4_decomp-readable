@@ -1070,10 +1070,10 @@ unsigned char TESFile_GetTypeForTransientFormID(int id);
 
 unsigned char TESForm_GetFormTypeByNumericID(unsigned int aiSearchID)
 {
-    LookupRecord* record = TESForm_GetFormByNumericID(aiSearchID);
-    if (record != nullptr)
+    LookupRecord* pform = TESForm_GetFormByNumericID(aiSearchID);
+    if (pform != nullptr)
     {
-        return record->field1A;
+        return pform->field1A;
     }
     return TESFile_GetTypeForTransientFormID(aiSearchID);
 }
@@ -3422,13 +3422,13 @@ extern unsigned int formEnumString_2_iFormString;
 extern ShaderLookupEntry formEnumString_0_iFormString[];
 
 bool TESForm_BelongsInGroup(const TESEffectShader* shader, const FORM* apGroupFORM) {
-    bool result = false;
+    bool bretval = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString && apGroupFORM->iFormID == 0) {
         if (apGroupFORM->flags == formEnumString_0_iFormString[shader->lookupIndex].identifier) {
-            result = true;
+            bretval = true;
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESForm_BelongsInGroup
 
@@ -3850,15 +3850,15 @@ struct Cls {
 
 extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
 {
-    void* sub = BGSBipedObjectForm_GetFormAsBipedObject(self);
-    if (sub != nullptr) {
-        return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(sub) + 8);
+    void* pform = BGSBipedObjectForm_GetFormAsBipedObject(self);
+    if (pform != nullptr) {
+        return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pform) + 8);
     }
-    uint32_t result = self->vtable->GetSomething(self);
-    if (result == 0xFFFFFFFFU) {
-        result = 0;
+    uint32_t uiretVal = self->vtable->GetSomething(self);
+    if (uiretVal == 0xFFFFFFFFU) {
+        uiretVal = 0;
     }
-    return result;
+    return uiretVal;
 }
 
 // @f4 0x140154e80  shared/formcomponents/TESForm.cpp:6492
@@ -3916,13 +3916,13 @@ namespace ns_TESFormUtils_IsSpellForm {
 // True for forms of type 0x19 or 0x1A.
 bool TESFormUtils_IsSpellForm(TESForm* apForm)
 {
-    bool result = false;
+    bool bspell = false;
     if (apForm) {
         int type = apForm->cFormType;
         if (type >= 0x19 && type <= 0x1A)
-            result = true;
+            bspell = true;
     }
-    return result;
+    return bspell;
 }
 }   // namespace ns_TESFormUtils_IsSpellForm
 
@@ -4362,29 +4362,29 @@ void BGSTypedFormValuePair_SetFormValue(ValueTable* values, const Form* form, ui
 void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, const ModifierContext* apObj,
     const ValueEntries* apOrigPairs, uint8_t acRank)
 {
-    Form* form = BGSMod_Property_Mod_GetPairForm(arMod);
-    if (form)
+    Form* pform = BGSMod_Property_Mod_GetPairForm(arMod);
+    if (pform)
     {
         const int additionalRanks = acRank ? acRank - 1 : 0;
         const float amount = (arMod->sStep * 0.01f) * additionalRanks + arMod->Data_mm_Max;
         switch (arMod->GetMode())
         {
         case Mod::SetValue:
-            BGSTypedFormValuePair_SetFormValue(arpPairs, form, static_cast<uint32_t>(amount));
+            BGSTypedFormValuePair_SetFormValue(arpPairs, pform, static_cast<uint32_t>(amount));
             break;
 
         case Mod::AddScaledSource:
         {
-            float sourceAmount = static_cast<float>(BGSTypedFormValuePair_GetFormValue(apOrigPairs, form)) * amount;
-            sourceAmount += static_cast<float>(BGSTypedFormValuePair_GetFormValue(arpPairs->entries, form));
-            BGSTypedFormValuePair_SetFormValue(arpPairs, form, static_cast<uint32_t>(sourceAmount));
+            float sourceAmount = static_cast<float>(BGSTypedFormValuePair_GetFormValue(apOrigPairs, pform)) * amount;
+            sourceAmount += static_cast<float>(BGSTypedFormValuePair_GetFormValue(arpPairs->entries, pform));
+            BGSTypedFormValuePair_SetFormValue(arpPairs, pform, static_cast<uint32_t>(sourceAmount));
             break;
         }
 
         case Mod::AddValue:
         {
-            const float current = static_cast<float>(BGSTypedFormValuePair_GetFormValue(arpPairs->entries, form));
-            BGSTypedFormValuePair_SetFormValue(arpPairs, form, static_cast<uint32_t>(current + amount));
+            const float current = static_cast<float>(BGSTypedFormValuePair_GetFormValue(arpPairs->entries, pform));
+            BGSTypedFormValuePair_SetFormValue(arpPairs, pform, static_cast<uint32_t>(current + amount));
             break;
         }
         }
@@ -5326,17 +5326,17 @@ void BSTScatterTableBase_KillTable_BSFixedString_TESForm(Container* container, v
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -5399,32 +5399,32 @@ bool BSTScatterTableKernel_SetAt_TESForm(HashTable* table, HashEntry* entries, u
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -6577,11 +6577,11 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESFormBGSTypedFormValuePair_SharedVal));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleTESFormBGSTypedFormValuePair_SharedVal*>(data)[index]) BSTTupleTESFormBGSTypedFormValuePair_SharedVal(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESFormBGSTypedFormValuePair_SharedVal));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleTESFormBGSTypedFormValuePair_SharedVal*>(data)[iindex]) BSTTupleTESFormBGSTypedFormValuePair_SharedVal(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESForm
 
@@ -7241,7 +7241,7 @@ void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7258,8 +7258,8 @@ void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -7270,7 +7270,7 @@ void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_TESForm
@@ -7302,7 +7302,7 @@ void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned ch
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7319,8 +7319,8 @@ void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned ch
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -7331,7 +7331,7 @@ void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned ch
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator
@@ -7772,29 +7772,29 @@ bool BSTScatterTableKernel_SetAt_TESForm_3(ScatterTable* table, ScatterEntry* en
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -7828,27 +7828,27 @@ bool BSTScatterTableKernel_SetAt_TESForm_4(HashTable* table, HashEntry* entries,
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

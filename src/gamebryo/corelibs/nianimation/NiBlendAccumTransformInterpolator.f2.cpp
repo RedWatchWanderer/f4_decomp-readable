@@ -621,27 +621,27 @@ struct NiBlendAccumTransformInterpolator {
 };
 
 void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, NiObjectNET* pkInterpTarget) {
-  NiInterpolator *child = items[singleIndex].interpolator;
-  AccumArrayItem &entry = entries[singleIndex];
-  if (entry.m_fLastTime != time) {
-    if (time < entry.m_fLastTime) {
-      if (entry.previous.invalid()) {
-        float begin, fEndTime;
-        child->GetActiveTimeRange(begin, fEndTime, true);
+  NiInterpolator *pkInterpolator = items[singleIndex].interpolator;
+  AccumArrayItem &kAccumItem = entries[singleIndex];
+  if (kAccumItem.m_fLastTime != time) {
+    if (time < kAccumItem.m_fLastTime) {
+      if (kAccumItem.previous.invalid()) {
+        float fBeginTime, fEndTime;
+        pkInterpolator->GetActiveTimeRange(fBeginTime, fEndTime, true);
         NiQuatTransform kBeginTransform;
-        child->Update(begin, pkInterpTarget, kBeginTransform);
+        pkInterpolator->Update(fBeginTime, pkInterpTarget, kBeginTransform);
         NiQuatTransform kEndTransform;
-        child->Update(fEndTime, pkInterpTarget, kEndTransform);
+        pkInterpolator->Update(fEndTime, pkInterpTarget, kEndTransform);
         NiQuatTransform kInvBegin;
         kBeginTransform.HierInvert(kInvBegin);
-        entry.previous = kEndTransform.HierApply(kInvBegin);
+        kAccumItem.previous = kEndTransform.HierApply(kInvBegin);
       }
       if (!accumulated.invalid())
-        accumulated = accumulated.HierApply(entry.previous);
+        accumulated = accumulated.HierApply(kAccumItem.previous);
     }
-    child->Update(time, pkInterpTarget, entry.current);
+    pkInterpolator->Update(time, pkInterpTarget, kAccumItem.current);
   }
-  entry.m_fLastTime = time;
+  kAccumItem.m_fLastTime = time;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue
 
@@ -787,14 +787,14 @@ static_assert(sizeof(NiBlendAccumTransformInterpolator) == 120, "blend layout");
 // src: PC_PDB_2019 0x141c28df0
 void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, float time, NiObjectNET* pkInterpTarget)
 {
-    NiInterpolator* const source = m_pkInterpArray[index].interpolator;
+    NiInterpolator* const pkInterpolator = m_pkInterpArray[index].interpolator;
     AccumArrayItem& item = items[index];
-    if (source && time != item.lastTime)
+    if (pkInterpolator && time != item.lastTime)
     {
         const float invalid = real_ff7fffff;
         if (reset || item.previous.IsInvalid(invalid))
         {
-            Sample(source, time, pkInterpTarget, item.previous);
+            Sample(pkInterpolator, time, pkInterpTarget, item.previous);
             NiQuaternion chosen = NiQuaternion_IDENTITY;
             if (invalid != accumulated.rotation.components[1])
                 chosen = accumulated.rotation;
@@ -811,13 +811,13 @@ void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, floa
         if (!(time >= item.lastTime) && !reset)
         {
             float beginTime, endTime;
-            source->GetActiveTimeRange(beginTime, endTime, true);
+            pkInterpolator->GetActiveTimeRange(beginTime, endTime, true);
             NiQuatTransform endPose;
-            Sample(source, endTime, pkInterpTarget, endPose);
+            Sample(pkInterpolator, endTime, pkInterpTarget, endPose);
             NiQuatTransform kBeginTransform;
-            Sample(source, beginTime, pkInterpTarget, kBeginTransform);
+            Sample(pkInterpolator, beginTime, pkInterpTarget, kBeginTransform);
             NiQuatTransform kNowTransform;
-            Sample(source, time, pkInterpTarget, kNowTransform);
+            Sample(pkInterpolator, time, pkInterpTarget, kNowTransform);
             NiQuatTransform kInvLast;
             item.previous.Invert(kInvLast);
             item.delta = kInvLast * endPose;
@@ -837,7 +837,7 @@ void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, floa
         else
         {
             NiQuatTransform kNowTransform;
-            Sample(source, time, pkInterpTarget, kNowTransform);
+            Sample(pkInterpolator, time, pkInterpTarget, kNowTransform);
             NiQuatTransform kInvLast;
             item.previous.Invert(kInvLast);
             item.delta = kInvLast * kNowTransform;

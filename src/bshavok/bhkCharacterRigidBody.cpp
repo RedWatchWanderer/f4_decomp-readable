@@ -1213,10 +1213,10 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediat
     int value = apArg1->m8;
     tmp.m8 = apArg1;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x40);
-    if (result != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x40);
+    if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)result << 6));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex << 6));
         if (sub != 0)
         {
             sub->m0 = aValue->m0;
@@ -1227,7 +1227,7 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediat
             sub->m30 = aValue->MaterialFriction;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AddConstraintImmediateCmd
 
@@ -1274,10 +1274,10 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
     int value = apArg1->m8;
     tmp.m8 = apArg1;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);
-    if (result != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);
+    if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)result * 0x30));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex * 0x30));
         if (sub != 0)
         {
             sub->m0 = aValue->pCharRb;
@@ -1285,7 +1285,7 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
             sub->m20 = aValue->TimeStep;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_SetCharRBLinVelCmd
 

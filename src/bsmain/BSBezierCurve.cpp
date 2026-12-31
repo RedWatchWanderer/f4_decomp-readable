@@ -256,11 +256,11 @@ uint32_t BezierSampleArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BezierSample));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BezierSample*>(data)[index]) BezierSample;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BezierSample));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BezierSample*>(data)[iindex]) BezierSample;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add
 
@@ -361,28 +361,28 @@ struct BSBezierCurve_SampleArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool BSBezierCurve_SampleArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSBezierCurve::Sample) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSBezierCurve::Sample) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSBezierCurve::Sample) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSBezierCurve::Sample) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_BSBezierCurve(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_BSBezierCurve(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_SetSize

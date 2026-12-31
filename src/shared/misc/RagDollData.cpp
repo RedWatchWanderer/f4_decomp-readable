@@ -135,7 +135,7 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
     bool success = true;
     if (apRef && apRef->Get3D()) {
         NiAVObject *object = apRef->Get3D();
-        NiNode *node = object ? object->methods->AsNode(object) : 0;
+        NiNode *pnode = object ? object->methods->AsNode(object) : 0;
         if (apRef->AsActor()) {
             NiAVObject *root = apRef->Get3D();
             NiNode *actorNode = root ? root->methods->AsNode(root) : 0;
@@ -147,7 +147,7 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
         if (!iBoneCount)
             RagDollData_CreateRagDollBoneArray(this, apRef);
         if (iBoneCount)
-            success = RagDollData_UpdateRagDollDataFromNode(this, node, ibone, false);
+            success = RagDollData_UpdateRagDollDataFromNode(this, pnode, ibone, false);
         if (!success)
             RagDollData_CreateRagDollBoneArray(this, apRef);
     }
@@ -192,7 +192,7 @@ struct NiNode : ObjectBase
 void* bhkNPCollisionObject_GetbhkNPCollisionObject(NiNode* object);
 uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
 {
-    uint8_t result = 0;
+    uint8_t iretval = 0;
     if (apNode == 0)
         goto done;
 
@@ -204,23 +204,23 @@ uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
             if (apNode->IsFadeNode() != 0)
                 goto done;
         }
-        result = 1;
+        iretval = 1;
     }
 
-    uint32_t count = apNode->m_kChildren_m_usSize;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t icount = apNode->m_kChildren_m_usSize;
+    for (uint32_t i = 0; i < icount; ++i)
     {
         NiObject* entry = apNode->m_kChildren_m_pBase[i];
         if (entry != 0)
         {
-            NiNode* sub = entry->unk20();
-            if (sub != 0)
-                result += RagDollData_CountRagDollBones(sub);
+            NiNode* pnode = entry->unk20();
+            if (pnode != 0)
+                iretval += RagDollData_CountRagDollBones(pnode);
         }
     }
 
 done:
-    return result;
+    return iretval;
 }
 }   // namespace ns_RagDollData_CountRagDollBones
 
@@ -310,7 +310,7 @@ protected:
 bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
                                             unsigned int &aiBoneIndex,
                                             bool abInit) {
-  bool bResult = true;
+  bool bsuccess = true;
   if (apNode && aiBoneIndex < iBoneCount) {
     bhkNPCollisionObject *pCollision =
         bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
@@ -331,12 +331,12 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
       }
       unsigned int count = apNode->children.GetSize();
       for (unsigned int i = 0; i < count; ++i) {
-        NiAVObject *pChild = apNode->children.GetAt(i);
-        if (pChild) {
-          NiNode *pNode = pChild->IsNode();
-          if (pNode) {
-            if (!UpdateRagDollDataFromNode(pNode, aiBoneIndex, abInit))
-              bResult = false;
+        NiAVObject *pav = apNode->children.GetAt(i);
+        if (pav) {
+          NiNode *pnode = pav->IsNode();
+          if (pnode) {
+            if (!UpdateRagDollDataFromNode(pnode, aiBoneIndex, abInit))
+              bsuccess = false;
           }
         }
         if (aiBoneIndex >= iBoneCount)
@@ -344,7 +344,7 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
       }
     }
   }
-  return bResult;
+  return bsuccess;
 }
 }   // namespace ns_RagDollData_UpdateRagDollDataFromNode
 
@@ -533,54 +533,54 @@ protected:
 // src: PC_PDB_2019 0x1401e3cd0
 bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBoneIndex)
 {
-    bool bResult = true;
+    bool bretval = true;
     if (apNode && aiBoneIndex < iBoneCount)
     {
-        bhkNPCollisionObject* pCollision = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
-        bool bWasFlagged = pCollision ? (pCollision->usFlags & 0x80) != 0 : true;
+        bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
+        bool bWasFlagged = pcolObj ? (pcolObj->usFlags & 0x80) != 0 : true;
         bool bSelectiveUpdate = (apNode->m_uFlags >> 14) & 1;
-        if (!pCollision || !bSelectiveUpdate || !apNode->IsFadeNode())
+        if (!pcolObj || !bSelectiveUpdate || !apNode->IsFadeNode())
         {
-            if (pCollision)
+            if (pcolObj)
             {
-                if (pBoneArray[aiBoneIndex].ucLayer != ((pCollision->GetCollisionFilterInfo().uiFilter >> 8) & 0x1F))
+                if (pBoneArray[aiBoneIndex].ucLayer != ((pcolObj->GetCollisionFilterInfo().uiFilter >> 8) & 0x1F))
                     return false;
                 apNode->m_kLocalTranslate = pBoneArray[aiBoneIndex].kPosition;
                 NiMatrix3 rot;
                 rot.FromEulerAnglesXYZ(pBoneArray[aiBoneIndex].kRotation.x, pBoneArray[aiBoneIndex].kRotation.y, pBoneArray[aiBoneIndex].kRotation.z);
                 apNode->m_kLocalRotate = rot;
-                pCollision->usFlags |= 0x40;
-                pCollision->SetMotionType(hknpMotionPropertiesId::DYNAMIC);
-                pCollision->usFlags |= 0x80;
+                pcolObj->usFlags |= 0x40;
+                pcolObj->SetMotionType(hknpMotionPropertiesId::DYNAMIC);
+                pcolObj->usFlags |= 0x80;
                 ++aiBoneIndex;
             }
             {
                 NiUpdateData UpdateData;
                 apNode->UpdateWorldData(&UpdateData);
             }
-            if (pCollision)
+            if (pcolObj)
             {
                 if (bWasFlagged)
-                    pCollision->usFlags |= 0x80;
+                    pcolObj->usFlags |= 0x80;
                 else
-                    pCollision->usFlags &= ~0x80;
+                    pcolObj->usFlags &= ~0x80;
             }
             unsigned int uiCount = apNode->m_kChildren.GetSize();
             for (unsigned int i = 0; i < uiCount; ++i)
             {
-                NiAVObject* pChild = apNode->m_kChildren.GetAt(i);
-                if (pChild)
+                NiAVObject* pav = apNode->m_kChildren.GetAt(i);
+                if (pav)
                 {
-                    NiNode* pChildNode = pChild->IsNode();
-                    if (pChildNode && !UpdateNodeFromRagDollData(pChildNode, aiBoneIndex))
-                        bResult = false;
+                    NiNode* pnode = pav->IsNode();
+                    if (pnode && !UpdateNodeFromRagDollData(pnode, aiBoneIndex))
+                        bretval = false;
                 }
                 if (aiBoneIndex >= iBoneCount)
                     break;
             }
         }
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_RagDollData_UpdateNodeFromRagDollData
 
@@ -643,20 +643,20 @@ void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm
         return;
     }
 
-    NiAVObject* rootObj = apRef->vtable->Get3D(apRef);
-    if (!rootObj) {
+    NiAVObject* p3d = apRef->vtable->Get3D(apRef);
+    if (!p3d) {
         return;
     }
 
-    NiNode* rootNode = rootObj->IsNode();
-    if (!rootNode) {
+    NiNode* pnode = p3d->IsNode();
+    if (!pnode) {
         return;
     }
 
-    if (rootNode->childrenFirstFree > 0) {
-        NiAVObject* firstChild = rootNode->childrenData[0];
-        if (firstChild) {
-            NiMatrix3_ToEulerAnglesXYZ(&firstChild->localRotate, &outAngles->x, &outAngles->y, &outAngles->z);
+    if (pnode->childrenFirstFree > 0) {
+        NiAVObject* pbip = pnode->childrenData[0];
+        if (pbip) {
+            NiMatrix3_ToEulerAnglesXYZ(&pbip->localRotate, &outAngles->x, &outAngles->y, &outAngles->z);
         }
     }
 }
@@ -843,13 +843,13 @@ namespace
 // src: PC_PDB_2019 0x1401e4070
 void ApplyRotationToFirstChild(NiAVObject& arObject, const NiMatrix3& arRot)
 {
-    NiNode* node = arObject.IsNiNode();
-    if (node) {
-        NiAVObject* child = node->GetAt(0);
-        if (child) {
-            child->m_kLocal.m_Rotate = arRot;
+    NiNode* pnode = arObject.IsNiNode();
+    if (pnode) {
+        NiAVObject* pchild = pnode->GetAt(0);
+        if (pchild) {
+            pchild->m_kLocal.m_Rotate = arRot;
             NiUpdateData UpdateData;
-            child->UpdateTransformAndBounds(UpdateData);
+            pchild->UpdateTransformAndBounds(UpdateData);
         }
     }
 }
@@ -1156,21 +1156,21 @@ void bhkNPCollisionObject_ForceNoSync(NiCollisionObject* collision);
 
 VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* apAVObject, const CollisionVisitContext& visitor)
 {
-    uint32_t index = 0;
+    uint32_t i = 0;
     VisitResult result = ContinueVisit;
 
     if (apAVObject)
     {
-        NiCollisionObject* collision = apAVObject->m_spCollisionObject;
-        if (collision && collision->dispatch->GetPhysicsObject(collision))
-            bhkNPCollisionObject_ForceNoSync(collision);
+        NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
+        if (pcolObj && pcolObj->dispatch->GetPhysicsObject(pcolObj))
+            bhkNPCollisionObject_ForceNoSync(pcolObj);
 
         NiNode* node = apAVObject->AsNode();
         if (node)
         {
-            const uint32_t count = node->m_kChildren.firstFreeEntry;
-            for (; index < count && result != StopVisit; ++index)
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[index].Get(), visitor);
+            const uint32_t icount = node->m_kChildren.firstFreeEntry;
+            for (; i < icount && result != StopVisit; ++i)
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[i].Get(), visitor);
         }
     }
     return result;

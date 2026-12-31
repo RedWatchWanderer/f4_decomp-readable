@@ -756,12 +756,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction(Vari
 	Return_1413f9970* (*apStub)(IVirtualMachine_1413f9970*, unsigned int, Self_1413f9970*), VirtualMachine_1413f9970* apVM,
 	unsigned int auiStackID, Variable_1413f9970& arRetValue)
 {
-	Self_1413f9970* pSelf = reinterpret_cast<Self_1413f9970*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f9970* self = reinterpret_cast<Self_1413f9970*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f9970 kResult;
-		BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9970*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9970*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -824,12 +824,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESNPC(Variable
 	Return_1413f9a10* (*apStub)(IVirtualMachine_1413f9a10*, unsigned int, Self_1413f9a10*), VirtualMachine_1413f9a10* apVM,
 	unsigned int auiStackID, Variable_1413f9a10& arRetValue)
 {
-	Self_1413f9a10* pSelf = reinterpret_cast<Self_1413f9a10*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413f9a10* self = reinterpret_cast<Self_1413f9a10*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413f9a10 kResult;
-		BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9a10*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9a10*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

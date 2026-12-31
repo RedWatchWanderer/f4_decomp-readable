@@ -384,9 +384,9 @@ void BGSProcedureFollow::InitActorAnimPose(BGSProcessContext& arContext) const
     const BGSPackageDataBool* useMount = GetParam<BGSPackageDataBool>(params.packageData, kUseMount);
     const bool shouldRide = useMount ? useMount->GetValue() : false;
     if (shouldRide) {
-        Actor& actor = arContext.params.actor;
-        if (actor.CanUseMount())
-            actor.FindHorsetoRideOnLoad();
+        Actor& ractor = arContext.params.actor;
+        if (ractor.CanUseMount())
+            ractor.FindHorsetoRideOnLoad();
     }
 }
 }   // namespace ns_BGSProcedureFollow_InitActorAnimPose
@@ -1118,10 +1118,10 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
 {
     StackObj48_6db2b0 tmp;
     int tmp2;
-    Actor* value = apArg2.rActor;
+    Actor* ractor = apArg2.rActor;
     tmp.m0 = 0;
-    Actor_GetMount(value, &tmp);
-    Object2_6db2b0* result2 = Actor_QMovementControllerNPC(value);
+    Actor_GetMount(ractor, &tmp);
+    Object2_6db2b0* result2 = Actor_QMovementControllerNPC(ractor);
     MovementControllerNPC* value6 = result2->m0;
     if (result2->m0 != 0)
     {
@@ -1152,13 +1152,13 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
             value11 = value8;
         }
     }
-    if (apArg1->bWarnToLeave != 0 && value->pParentCell != 0)
+    if (apArg1->bWarnToLeave != 0 && ractor->pParentCell != 0)
     {
-        TESObjectCELL_SetWarnToLeave(value->pParentCell, 0);
+        TESObjectCELL_SetWarnToLeave(ractor->pParentCell, 0);
     }
-    if (value->pCurrentProcess != 0)
+    if (ractor->pCurrentProcess != 0)
     {
-        void* value13 = value->pCurrentProcess;
+        void* value13 = ractor->pCurrentProcess;
         tmp2 = BSUntypedPointerHandle_21_5_hNull;
         AIProcess_SetFollowTarget(value13, &tmp2);
     }
@@ -1316,13 +1316,13 @@ void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRideHorse)
 {
 	Local10 kLocal10;
-	Actor* v0 = apArg1.p0->p0;
+	Actor* ractor = apArg1.p0->p0;
 	unsigned __int64 u3002 = apArg1.p0->p0->u300;
 	if (u3002)
 	{
 	kLocal10.u0 = hTarget;
 	AIProcess_SetFollowTarget(u3002, &kLocal10);
-	unsigned int processLevel = Actor_GetProcessLevel(v0);
+	unsigned int processLevel = Actor_GetProcessLevel(ractor);
 	if ((unsigned int)processLevel)
 	{
 	if ((unsigned int)processLevel != 1)
@@ -2004,11 +2004,11 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 {
     if (!apLoadGameBuffer->SkipActorInitialization())
     {
-        Actor* actor = apLoadGameBuffer->GetActor();
-        if (actor && actor->currentProcess)
+        Actor* pactor = apLoadGameBuffer->GetActor();
+        if (pactor && pactor->currentProcess)
         {
             ReferenceHandle target = hTarget;
-            AIProcess_SetFollowTarget(actor->currentProcess, target);
+            AIProcess_SetFollowTarget(pactor->currentProcess, target);
         }
     }
     WarpUtil.Initialize(uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, fFollowingCompanionFailsAtDistanceRatio_uValue_str, 150, true);

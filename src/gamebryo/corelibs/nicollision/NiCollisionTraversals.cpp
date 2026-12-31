@@ -1027,30 +1027,30 @@ int Test_ABVvsABV(float time, NiAVObject* object0, NiAVObject* object1, bool& co
 int TestHandleCollisions(float fDeltaTime, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1,
                          bool& bCollision)
 {
-    NiAVObject* object0 = kRecord0.m_pkObject;
-    NiAVObject* object1 = kRecord1.m_pkObject;
-    switch (NiCollisionData::GetCollisionTestType(object0, object1)) {
+    NiAVObject* pkObj1 = kRecord0.m_pkObject;
+    NiAVObject* pkObj2 = kRecord1.m_pkObject;
+    switch (NiCollisionData::GetCollisionTestType(pkObj1, pkObj2)) {
     case NiCollisionData::NIBOUND_VS_NIBOUND:
     case NiCollisionData::OBB_VS_NIBOUND:
     case NiCollisionData::ABV_VS_NIBOUND:
-        return Test_NIBOUNDvsNIBOUND(fDeltaTime, object0, object1, bCollision);
+        return Test_NIBOUNDvsNIBOUND(fDeltaTime, pkObj1, pkObj2, bCollision);
     case NiCollisionData::OBB_VS_OBB:
-        if (Test_OBBvsOBB(fDeltaTime, object0, object1, kRecord0, kRecord1))
+        if (Test_OBBvsOBB(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1))
             bCollision = true;
         return 1;
     case NiCollisionData::OBB_VS_TRI:
-        if (Test_OBBvsTRI(fDeltaTime, object0, object1, kRecord0, kRecord1))
+        if (Test_OBBvsTRI(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1))
             bCollision = true;
         return 1;
     case NiCollisionData::OBB_VS_ABV:
-        return Test_OBBvsABV(fDeltaTime, object0, object1, kRecord0, kRecord1, bCollision);
+        return Test_OBBvsABV(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1, bCollision);
     case NiCollisionData::TRI_VS_TRI:
-        return Test_TRIvsTRI(fDeltaTime, object0, object1, bCollision);
+        return Test_TRIvsTRI(fDeltaTime, pkObj1, pkObj2, bCollision);
     case NiCollisionData::TRI_VS_ABV:
     case NiCollisionData::TRI_VS_NIBOUND:
-        return NiCollisionUtils::TriToBndVolTestIntersect(fDeltaTime, object0, object1, bCollision);
+        return NiCollisionUtils::TriToBndVolTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision);
     case NiCollisionData::ABV_VS_ABV:
-        return Test_ABVvsABV(fDeltaTime, object0, object1, bCollision);
+        return Test_ABVvsABV(fDeltaTime, pkObj1, pkObj2, bCollision);
     default:
         return 0;
     }
@@ -2918,33 +2918,33 @@ int NiCollisionTraversals::HandleCollisions(float fDeltaTime, NiCollisionGroup::
 {
     bCollision = false;
 
-    NiAVObject* pkObj0 = kRecord0.m_pkObject;
-    NiAVObject* pkObj1 = kRecord1.m_pkObject;
+    NiAVObject* pkObj1 = kRecord0.m_pkObject;
+    NiAVObject* pkObj2 = kRecord1.m_pkObject;
 
     kIntr.pkRoot0 = kRecord0.m_pkRoot;
     kIntr.pkObj0 = kRecord0.m_pkObject;
     kIntr.pkRoot1 = kRecord1.m_pkRoot;
     kIntr.pkObj1 = kRecord1.m_pkObject;
 
-    switch (NiCollisionData::GetCollisionTestType(pkObj0, pkObj1))
+    switch (NiCollisionData::GetCollisionTestType(pkObj1, pkObj2))
     {
     case NiCollisionData::OBB_NIBOUND:
     case NiCollisionData::ABV_NIBOUND:
     case NiCollisionData::NIBOUND_NIBOUND:
-        return Find_NIBOUNDvsNIBOUND(fDeltaTime, pkObj0, pkObj1, true, kIntr, bCollision);
+        return Find_NIBOUNDvsNIBOUND(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     case NiCollisionData::OBB_OBB:
-        return Find_OBBvsOBB(fDeltaTime, pkObj0, pkObj1, kRecord0, kRecord1, bCollision);
+        return Find_OBBvsOBB(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1, bCollision);
     case NiCollisionData::OBB_TRI:
-        return Find_OBBvsTRI(fDeltaTime, pkObj0, pkObj1, kRecord0, kRecord1, bCollision);
+        return Find_OBBvsTRI(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1, bCollision);
     case NiCollisionData::OBB_ABV:
-        return Find_OBBvsABV(fDeltaTime, pkObj0, pkObj1, kRecord0, kRecord1, true, kIntr, bCollision);
+        return Find_OBBvsABV(fDeltaTime, pkObj1, pkObj2, kRecord0, kRecord1, true, kIntr, bCollision);
     case NiCollisionData::TRI_TRI:
-        return Find_TRIvsTRI(fDeltaTime, pkObj0, pkObj1, true, kIntr, bCollision);
+        return Find_TRIvsTRI(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     case NiCollisionData::TRI_ABV:
     case NiCollisionData::TRI_NIBOUND:
-        return NiCollisionUtils::TriToBndVolFindIntersect(fDeltaTime, pkObj0, pkObj1, true, kIntr, bCollision);
+        return NiCollisionUtils::TriToBndVolFindIntersect(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     case NiCollisionData::ABV_ABV:
-        return Find_ABVvsABV(fDeltaTime, pkObj0, pkObj1, true, kIntr, bCollision);
+        return Find_ABVvsABV(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     }
 
     return 0;

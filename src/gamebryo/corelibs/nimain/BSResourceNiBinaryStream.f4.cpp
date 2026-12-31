@@ -121,12 +121,12 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
                 uiSize = 0x10000;
             }
             if (uiSize) {
-                unsigned __int64 uiAllocSize = uiSize + sizeof(BufferType);
+                unsigned __int64 size = uiSize + sizeof(BufferType);
                 void* pMemory = 0;
                 if (abFullReadHint)
-                    pMemory = BSResource::ReadBuffer::Allocate(static_cast<unsigned int>(uiAllocSize));
+                    pMemory = BSResource::ReadBuffer::Allocate(static_cast<unsigned int>(size));
                 if (!pMemory)
-                    pMemory = ourMalloc(uiAllocSize);
+                    pMemory = ourMalloc(size);
                 if (pMemory) {
                     pBuffer = static_cast<BufferType*>(pMemory);
                     if (pBuffer)

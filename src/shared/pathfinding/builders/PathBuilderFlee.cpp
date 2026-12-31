@@ -24,23 +24,23 @@ uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = rcx;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)rcx + 0x78, &functor, *(uint32_t*)rcx & 0x7FFFFFFFu, 0x38);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)rcx + 0x78, &functor, *(uint32_t*)rcx & 0x7FFFFFFFu, 0x38);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (idx != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         float tmp[3];
         tmp[0] = aP0[0];
         tmp[1] = aP0[1];
         tmp[2] = aP0[2];
 
         char* base = (*(uint32_t*)rcx & 0x80000000u) ? ((char*)rcx + 8) : *(char**)((char*)rcx + 8);
-        char* elem = base + (uint64_t)idx * 0x38;
+        char* elem = base + (uint64_t)iindex * 0x38;
         if (elem) {
             BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(elem, tmp, aP1);
         }
     }
 
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 

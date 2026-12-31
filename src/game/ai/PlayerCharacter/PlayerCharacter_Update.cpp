@@ -678,8 +678,8 @@ void PlayerCharacter::Update(float afDelta) {
         if (bGreetingPlayer)
             fGreetTimer += appTimer.fDelta;
         CheckPlayerGreetFlag();
-        const NiPoint3& kPosition = data.Location;
-        NiPoint3 kOldPosition = kPosition;
+        const NiPoint3& currentPos = data.Location;
+        NiPoint3 kOldPosition = currentPos;
         HavokActivateDroppedReference();
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoom && !IsInvulnerable(this)) {
             float fActionPoints = GetAV(this, *ActorValue::QInstance().pACTION_POINTS);
@@ -704,12 +704,12 @@ void PlayerCharacter::Update(float afDelta) {
             if (!TESObjectREFR_GetNoCollision(this)) {
                 bhkCharacterController* pCharController = Actor_GetCharController(this);
                 if (pCharController) {
-                    bhkCharacterController_SetPosition_NiPoint3(pCharController, kPosition);
+                    bhkCharacterController_SetPosition_NiPoint3(pCharController, currentPos);
                     pCharController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
                 }
                 TESObjectREFR_SetNoCollision(this, true);
             }
-            NiPoint3 kNewPosition(kOldPosition.x, kOldPosition.y, (kPosition.z - kOldPosition.z) * afDelta + kOldPosition.z);
+            NiPoint3 kNewPosition(kOldPosition.x, kOldPosition.y, (currentPos.z - kOldPosition.z) * afDelta + kOldPosition.z);
             SetPosition(kNewPosition, true);
         } else {
             TESObjectREFR_SetNoCollision(this, false);

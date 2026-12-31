@@ -147,16 +147,16 @@ private:
 
 // src: PC_PDB_2019 0x1404b59f0
 unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const {
-    unsigned int unconverted = 0;
+    unsigned int uiNumFailedConversions = 0;
     BSString messageText;
     GetDescription(messageText, nullptr);
     if (pOwnerQuest)
         BGSQuestInstanceText::ParseString(messageText, pOwnerQuest, pOwnerQuest->currentInstanceID);
 
-    unsigned int required = (messageText.GetLength() + 1) * 2;
+    unsigned int doubleText = (messageText.GetLength() + 1) * 2;
     unsigned int bufferSize = 4096;
-    if (required > bufferSize)
-        bufferSize = required;
+    if (doubleText > bufferSize)
+        bufferSize = doubleText;
     MemoryManager::AutoScrapBuffer buf(bufferSize, 8);
     memset(buf.buffer, 0, bufferSize);
 
@@ -200,7 +200,7 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
                     BSFixedStringCS event(strcodeF);
                     BSString strbutton;
                     if (!UIUtils::GetButtonHTMLFromUserEvent(event, strbutton, 0))
-                        ++unconverted;
+                        ++uiNumFailedConversions;
                     strcpy_s(output, static_cast<size_t>(strbutton.GetLength()) + 1, strbutton.c_str());
                     output += strbutton.GetLength();
                 }
@@ -208,7 +208,7 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
         }
     }
     arTextOUT << buffer;
-    return unconverted;
+    return uiNumFailedConversions;
 }
 }   // namespace ns_BGSMessage_GetConvertedDescription
 

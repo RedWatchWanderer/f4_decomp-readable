@@ -390,12 +390,12 @@ float WeightBlend::Sky_GetVisibilityMult() const
         float weight = from ? from->GetWeight() : 1.0f;
         if (!from || !to)
             return weight;
-        float t;
+        float fpercent;
         if (from->GetWeight() > to->GetWeight())
-            t = GetProgress() * 2.0f - GetProgress() * GetProgress();
+            fpercent = GetProgress() * 2.0f - GetProgress() * GetProgress();
         else
-            t = GetProgress() * GetProgress();
-        result = LerpWeight(to->GetWeight(), from->GetWeight(), t);
+            fpercent = GetProgress() * GetProgress();
+        result = LerpWeight(to->GetWeight(), from->GetWeight(), fpercent);
     }
     return result;
 }
@@ -798,10 +798,10 @@ void Sky::ResetWeather()
 	{
 	Precipitation_FlushAll(ua02);
 	}
-	LocalType* v4 = BSShaderManager_St;
-	if (v4)
+	LocalType* pssn = BSShaderManager_St;
+	if (pssn)
 	{
-	v4->u2f8 = 0;
+	pssn->u2f8 = 0;
 	}
 	Sky_UpdateHDRValues(this);
 	Sky_ClearReferenceEffects(this);
@@ -1635,13 +1635,13 @@ void Sky::GetFogValuesFromTemplate(BGSLightingTemplate* apTemplate, float& afFog
     }
     else
     {
-        float* pFogDistances = GetInstance()->fFogDistances;
-        afFogNear = pFogDistances[0];
-        afFogFar = pFogDistances[1];
-        afFogHeightMid = pFogDistances[4];
-        afFogHeightRange = pFogDistances[5];
-        afFogFarHeightMid = pFogDistances[6];
-        afFogFarHeightRange = pFogDistances[7];
+        float* ffogDistancesA = GetInstance()->fFogDistances;
+        afFogNear = ffogDistancesA[0];
+        afFogFar = ffogDistancesA[1];
+        afFogHeightMid = ffogDistancesA[4];
+        afFogHeightRange = ffogDistancesA[5];
+        afFogFarHeightMid = ffogDistancesA[6];
+        afFogFarHeightRange = ffogDistancesA[7];
         afFogPower = GetInstance()->fFogPower;
         afFogClamp = GetInstance()->fFogClamp;
         afFogHighDensityScale = GetInstance()->fFogHighDensityScale;
@@ -1878,8 +1878,8 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1013;
     __int64 v1014;
     unsigned int v1015;
-    unsigned int v1016;
-    unsigned char v1004; __int64 v1004s;
+    unsigned int uisoundFormID;
+    unsigned char baddSound; __int64 v1004s;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
@@ -1923,17 +1923,17 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                 v1014 = (__int64)(*(__int64*)((char*)(v1013)));
                 if (v1014 != (__int64)0) {
                     v1015 = (unsigned int)(*(int*)((char*)(v1013) + 8));
-                    v1016 = (unsigned int)(*(int*)((char*)(v1014) + 20));
+                    uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
                     if (v1015 == (unsigned int)1) {
                         if ((unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) == (unsigned char)(v1012)) {
-                            std::atomic_signal_fence(std::memory_order_seq_cst); v1004 = (unsigned char)((unsigned char)0);
+                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
                             goto LCopy;
                         }
                     }
-                    v1004 = (unsigned char)((unsigned char)1);
+                    baddSound = (unsigned char)((unsigned char)1);
                     LCopy:;
-                    if ((__int64)(v1004) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
-                    if ((unsigned char)(v1004) != (unsigned char)0) {
+                    if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
+                    if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
                         if (v1017 != (__int64)0) {
                             v1018 = (__int64)(*(__int64*)((char*)(v1017)));
@@ -1944,22 +1944,22 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 } else {
                                     v1020 = (unsigned int)((unsigned int)(v1012));
                                 }
-                                if (v1020 == v1016) {
+                                if (v1020 == uisoundFormID) {
                                     if ((__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
                                         if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
-                                            std::atomic_signal_fence(std::memory_order_seq_cst); v1004 = (unsigned char)((unsigned char)0);
+                                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
                                             goto L1406548bb;
                                         }
                                     }
                                 }
-                                v1004 = (unsigned char)((unsigned char)1);
+                                baddSound = (unsigned char)((unsigned char)1);
                                 L1406548bb:;
                                 v1017 = (__int64)(*(__int64*)((char*)(v1017) + 8));
-                                if ((unsigned char)(v1004) != (unsigned char)0) goto LType;
+                                if ((unsigned char)(baddSound) != (unsigned char)0) goto LType;
                                 goto L1406549d2;
                             }
                         }
-                        if ((unsigned char)(v1004) != (unsigned char)0) {
+                        if ((unsigned char)(baddSound) != (unsigned char)0) {
                             soundHand.f0 = (int)((int)(-1));
                             soundHand.f4 = (unsigned short)((unsigned short)(v1012));
                             instance = (__int64)BSAudioManager_QInstance();
@@ -3922,11 +3922,11 @@ public:
 // src: PC_PDB_2019 0x140655ec0
 void Sky::UpdateSkyStaticReferences()
 {
-    for (uint32_t i = 0; i < SkyStaticRefDataA.GetSize(); ++i) {
-        SkyStaticRefData& refData = SkyStaticRefDataA[i];
+    for (uint32_t uiindex = 0; uiindex < SkyStaticRefDataA.GetSize(); ++uiindex) {
+        SkyStaticRefData& refData = SkyStaticRefDataA[uiindex];
         if (!UpdateSkyStaticReference(refData)) {
-            SkyStaticRefDataA.RemoveFast(i);
-            --i;
+            SkyStaticRefDataA.RemoveFast(uiindex);
+            --uiindex;
         }
     }
 }
@@ -4126,11 +4126,11 @@ unsigned int BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Add<BSPoint
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(Sky::SkyStaticRefData));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<BSPointerHandle<TESObjectREFR> >(uiIndex, 1, aP0);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(Sky::SkyStaticRefData));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<BSPointerHandle<TESObjectREFR> >(iindex, 1, aP0);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_Sky
 
@@ -5648,10 +5648,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_ReferenceEffect_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -5662,8 +5662,8 @@ void BSSimpleList_ReferenceEffect_RemoveAll(void** self, void (*apDeallocateFn)(
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

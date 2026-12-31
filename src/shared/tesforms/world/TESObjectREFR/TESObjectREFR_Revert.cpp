@@ -657,32 +657,32 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         pLoadedData->fCachedRadius = -1.0f;
         pLoadedData->iFlags &= ~0x10;
     }
-    bool bActor = IsActor();   // src: reasoned (local name)
-    if (!bActor && apLoadGameBuffer->GetOldChange(21)) {
+    bool bactor = IsActor();   // src: reasoned (local name)
+    if (!bactor && apLoadGameBuffer->GetOldChange(21)) {
         TESForm_SetEmpty(this, false);
         if (Get3D() && !apLoadGameBuffer->GetChange(21))
             TESProduceForm::UpdateProduce3D(*this, Get3D(), true);
     }
-    TESFurniture* pFurniture = IsFurniture() ? static_cast<TESFurniture*>(GetObjectReference()) : 0;   // src: reasoned (local name)
-    if (pFurniture) {
-        if (pFurniture->GetFurnFlag(24) && AllMarkerUsersInteracting())
-            pFurniture->HandleMultiActorFurnitureFullRevert(*this);
+    TESFurniture* pcurFurnObj = IsFurniture() ? static_cast<TESFurniture*>(GetObjectReference()) : 0;   // src: reasoned (local name)
+    if (pcurFurnObj) {
+        if (pcurFurnObj->GetFurnFlag(24) && AllMarkerUsersInteracting())
+            pcurFurnObj->HandleMultiActorFurnitureFullRevert(*this);
     }
     bool bHealthChanged = spExtraList.pPtr->GetObjectHealth() != -1.0f;   // src: reasoned (local name)
     bool bWorkshopA = data.pObjectReference && data.pObjectReference->cFormType == 0x35 && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
     // Q14: this test goes through the helper while the one above is written out; the two differ that way in the game.
-    bool bWorkshopB = IsBaseFormType(0x22) && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
-    if (apLoadGameBuffer->iOldChangeFlags.iFlags & (bActor ? 0xa6061b40 : 0xa6021f40))
+    bool workshopLight = IsBaseFormType(0x22) && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
+    if (apLoadGameBuffer->iOldChangeFlags.iFlags & (bactor ? 0xa6061b40 : 0xa6021f40))
         spExtraList.pPtr->Revert(apLoadGameBuffer);
     if (bHealthChanged && GetFormFlag(24) && (pLoadedData ? pLoadedData->m_spData3D.m_pObject : 0) != 0) {
-        BGSDestructibleObjectForm* pDestructible = BGSDestructibleObjectForm::GetDestructionForm(data.pObjectReference);   // src: reasoned (local name)
-        if (pDestructible && pDestructible->UpdateCurrentDamageStage(this, true))
+        BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm::GetDestructionForm(data.pObjectReference);   // src: reasoned (local name)
+        if (pdestruct && pdestruct->UpdateCurrentDamageStage(this, true))
             UpdateAddonNodeSounds(false);
     }
     if (apLoadGameBuffer->GetOldChange(28) && !IsActor())
         ResetAnimation();
     spExtraList.pPtr->RevertUnsavedExtra(apLoadGameBuffer);
-    NiAVObject* p3D = Get3D();   // src: reasoned (local name)
+    NiAVObject* prefr3d = Get3D();   // src: reasoned (local name)
     if (apLoadGameBuffer->iOldChangeFlags.iFlags & 0x8000020) {
         if (!apLoadGameBuffer->GetFlag(2)) {
             if (apLoadGameBuffer->GetOldChange(5))
@@ -692,7 +692,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         } else {
             ResetInventory(false);
         }
-        if (p3D && this->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
+        if (prefr3d && this->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             PowerArmor::SyncFurnitureVisualsToInventory(*this, false, 0, false);
     }
     if (!IsActor()) {
@@ -700,7 +700,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             spExtraList.pPtr->ToggleAction(OBJECT_ACTION_8);
         BGSOpenCloseForm::SetOpenState(this, spExtraList.pPtr->GetAction(OBJECT_ACTION_8), true);
     }
-    if (p3D && TESHavokUtilities::Should3DRagDoll(this, p3D) && !IsActor() && !ExtraObjectBreakable::ContainsBreakableData(*p3D))
+    if (prefr3d && TESHavokUtilities::Should3DRagDoll(this, prefr3d) && !IsActor() && !ExtraObjectBreakable::ContainsBreakableData(*prefr3d))
         RestoreRagDollData(0);
     if (pParentCell && apLoadGameBuffer->GetOldChange(26))
         pParentCell->RemoveActivatingRef(GetHandle());
@@ -709,10 +709,10 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         if (ShouldPerformRevert())
             RevertAnimationGraphManager(true);
     }
-    bool bMoved = apLoadGameBuffer->GetChange(13) || apLoadGameBuffer->GetOldChange(13);   // src: reasoned (local name)
-    if (p3D && (bMoved || bWorkshopA || bWorkshopB || bCreatedTemp)) {
+    bool forceMovedRef = apLoadGameBuffer->GetChange(13) || apLoadGameBuffer->GetOldChange(13);   // src: reasoned (local name)
+    if (prefr3d && (forceMovedRef || bWorkshopA || workshopLight || bCreatedTemp)) {
         Set3D(0, true);
-        if (bMoved)
+        if (forceMovedRef)
             MoveToEditorLocation(0, false);
     }
 }

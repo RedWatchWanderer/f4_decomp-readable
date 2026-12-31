@@ -90,8 +90,8 @@ TESQuest* PipboyQuestData_GetQuestFromInfo(unsigned int questId);        // Pipb
 // src: PC_PDB_2019 0x140c4b840
 void QuestMenuUtils::ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned int auiInstanceId, QUEST_TYPE aeQuestType)
 {
-    TESQuest* quest = PipboyQuestData_GetQuestFromInfo(auiQuestId);
-    if (quest && quest->instanceId == auiInstanceId && quest->IsEnabled() && !quest->IsCompleted()) {
-        TESQuest_SetActive(quest, !TESQuest_GetActive(quest));
+    TESQuest* pquest = PipboyQuestData_GetQuestFromInfo(auiQuestId);
+    if (pquest && pquest->instanceId == auiInstanceId && pquest->IsEnabled() && !pquest->IsCompleted()) {
+        TESQuest_SetActive(pquest, !TESQuest_GetActive(pquest));
     }
 }

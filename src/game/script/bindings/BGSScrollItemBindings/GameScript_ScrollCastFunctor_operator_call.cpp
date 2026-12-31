@@ -254,14 +254,14 @@ BSScript::Variable GameScript::ScrollCastFunctor::operator()()
             MagicCaster* pcaster = hpcaster->GetMagicCaster(MagicSystem::kInstant);
             if (pcaster)
             {
-                TESObjectCELL* pcell = hpcaster->pParentCell;
-                if (pcell && tes_2->IsCellLoaded(pcell, true) && tes_2->IsCellLoaded(pcell, false))
+                TESObjectCELL* pparentCell = hpcaster->pParentCell;
+                if (pparentCell && tes_2->IsCellLoaded(pparentCell, true) && tes_2->IsCellLoaded(pparentCell, false))
                 {
                     pcaster->InterruptCast(false);
                     pcaster->CastSpellImmediate(reinterpret_cast<MagicItem*>(pScroll), false, hptarget, 1.0f, false, 0.0f, 0);
-                    Actor* pactor = pcaster->GetCasterAsActor();
-                    if (pactor)
-                        pactor->RemoveCastScroll(reinterpret_cast<TESBoundObject*>(pScroll), MagicSystem::kInstant);
+                    Actor* pcasterActor = pcaster->GetCasterAsActor();
+                    if (pcasterActor)
+                        pcasterActor->RemoveCastScroll(reinterpret_cast<TESBoundObject*>(pScroll), MagicSystem::kInstant);
                 }
                 else
                 {

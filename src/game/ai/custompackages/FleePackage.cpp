@@ -509,28 +509,28 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR *apRef, __int6
     if (!pFleeingActor)
         return false;
 
-    Actor *pActor = apRef->formType == 0x41 ? (Actor *)apRef : 0;
-    bool bHostile = false;
-    if (!pActor)
+    Actor *ptarget = apRef->formType == 0x41 ? (Actor *)apRef : 0;
+    bool bfighting = false;
+    if (!ptarget)
         return false;
-    if (pActor->IsInCombat())
-        bHostile = true;
+    if (ptarget->IsInCombat())
+        bfighting = true;
     else if (pFleeingActor->IsInCombat()) {
-        if (CombatController_IsActoraCombatTarget(pFleeingActor->pCombatController, pActor))
-            bHostile = true;
+        if (CombatController_IsActoraCombatTarget(pFleeingActor->pCombatController, ptarget))
+            bfighting = true;
     }
 
-    if (pActor == pFleeingActor || pFleeingActor == TESObjectREFR_pPlayerRefr || bHostile || pActor->IsDisabled()
-        || pActor->IsDead(false) || pActor->IsDeleted() || !pActor->IsFlag30Set())
+    if (ptarget == pFleeingActor || pFleeingActor == TESObjectREFR_pPlayerRefr || bfighting || ptarget->IsDisabled()
+        || ptarget->IsDead(false) || ptarget->IsDeleted() || !ptarget->IsFlag30Set())
         return false;
 
-    float fZ = pActor->location[2];
+    float ftargetheight = ptarget->location[2];
     if (Actor_DoesSwim(pFleeingActor) && Actor_IsAllowedToSwim(pFleeingActor)) {
-        if (Actor_SwimsOnly(pFleeingActor) && pActor->parentCell && !(TESObjectREFR_GetRelevantWaterHeight(pActor) >= fZ))
+        if (Actor_SwimsOnly(pFleeingActor) && ptarget->parentCell && !(TESObjectREFR_GetRelevantWaterHeight(ptarget) >= ftargetheight))
             return false;
-    } else if (pActor->parentCell && TESObjectREFR_GetRelevantWaterHeight(pActor) > fZ)
+    } else if (ptarget->parentCell && TESObjectREFR_GetRelevantWaterHeight(ptarget) > ftargetheight)
         return false;
-    pstaticActor = pActor;
+    pstaticActor = ptarget;
     return true;
 
 }
@@ -713,7 +713,7 @@ namespace ns_FleePackage_LoadGame {
 // src: checked FO4 Buffer field serialization reference; target offsets, array resize and element loop independently recovered.
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
 struct FleePackage{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point fieldE0;unsigned fieldEC,fieldF0,fieldF4;unsigned char fieldF8,fieldF9,fieldFA,fieldFB,fieldFC;void TESPackage_LoadGame(BGSLoadFormBuffer*);void FleePackage_LoadGame(BGSLoadFormBuffer*);};
-void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
+void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(saveGameArrayCount);for(unsigned i=0;i<saveGameArrayCount;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
 }   // namespace ns_FleePackage_LoadGame
 
 // @f4 0x140f55980  game/ai/AIProcess.h:1380
@@ -1001,9 +1001,9 @@ int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& h
     if (!stale && owner->IsEnabled()) {
         TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
         if (actor) {
-            DetectionState* data = Actor_RequestDetectionState(tracker, actor, DETECTION_PRIORITY_NORMAL);
-            if (data) {
-                Timestamp lastSeen = data->GetLastSeen();
+            DetectionState* pstate = Actor_RequestDetectionState(tracker, actor, DETECTION_PRIORITY_NORMAL);
+            if (pstate) {
+                Timestamp lastSeen = pstate->GetLastSeen();
                 stale = AITimer_fTimer - lastSeen.seconds > *maxAge;
             }
         } else {

@@ -39,11 +39,11 @@ public:
 
 void HUDMeter::HUDMeter_SetPercent(bool abForce)
 {
-    float percent = CalculatePercent();
-    if (percent != fOldPercent || abForce)
+    float ftempPercent = CalculatePercent();
+    if (ftempPercent != fOldPercent || abForce)
     {
-        fOldPercent = percent;
-        clip.BSGFxObject_SetMemberFloat("Percent", percent / 100.0f);
+        fOldPercent = ftempPercent;
+        clip.BSGFxObject_SetMemberFloat("Percent", ftempPercent / 100.0f);
         HUDComponentBase_EnableWidgetDisplayMS(uiDisplayTime);
     }
 }

@@ -960,11 +960,11 @@ void CreateDropProxy(const DropBodyArena& arDropBodyA, bool abCastUpward, float 
                 dropTransf.setIdentity();
 
                 float fMinZ = FLT_MAX;
-                for (unsigned int i = 0; i < uiNumX; ++i)
+                for (unsigned int uigridX = 0; uigridX < uiNumX; ++uigridX)
                 {
                     for (unsigned int j = 0; j < uiNumY; ++j)
                     {
-                        const float fX = i * fCellX + aabb.m_min(0) + fRadius;
+                        const float fX = uigridX * fCellX + aabb.m_min(0) + fRadius;
                         const float fY = j * fCellY + aabb.m_min(1) + fRadius;
                         hkVector4f castStart;
                         castStart.set(fX, fY, aabb.m_min(2) - fRadius * 4.0f, 0.0f);

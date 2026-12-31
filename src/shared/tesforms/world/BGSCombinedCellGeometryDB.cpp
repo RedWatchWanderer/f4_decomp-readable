@@ -838,9 +838,9 @@ void BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished()
         const unsigned int uiThreadID = GetCurrentThreadId();
         if (uiThreadID == pIOManager_2->GetThreadID())
         {
-            unsigned int uiRemaining = uiPending;
+            unsigned int busy = uiPending;
             const unsigned int uiCount = Handles.GetSize();
-            for (unsigned int i = 0; uiRemaining && i < uiCount; ++i)
+            for (unsigned int i = 0; busy && i < uiCount; ++i)
             {
                 const ModelEntryDB::EntryType* pEntry = Handles[i].Handle.pEntry;
                 if (pEntry)
@@ -849,7 +849,7 @@ void BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished()
                     if (uiState == 0x10000000 || uiState == 0x20000000)
                     {
                         BSTSingletonSDMBase_pinstanceS_ModelDB->Force(Handles[i].Handle);
-                        --uiRemaining;
+                        --busy;
                     }
                 }
             }
@@ -1590,8 +1590,8 @@ int BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call(const Captures* self
         {
             if (self->pVisited->Insert(ref->data_pObjectReference))
             {
-                if (const TESModel* model = ref->GetTESModel())
-                    model->QueueChildData(*self->ppFile, self->uiFlags);
+                if (const TESModel* pmodel = ref->GetTESModel())
+                    pmodel->QueueChildData(*self->ppFile, self->uiFlags);
             }
         }
     }
@@ -2795,25 +2795,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_TESBoundObject(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_TESBoundObject(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_TESBoundObject(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_TESBoundObject(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_TESBoundObject(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -3366,15 +3366,15 @@ void HashMap_140360d70::BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*aF
 {
 	if (m_entries)
 	{
-		HashMapEntry_140360d70* entry = m_entries;
-		for (uint32_t count = m_capacity; count; ++entry)
+		HashMapEntry_140360d70* pentry = m_entries;
+		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
-			--count;
-			if (entry->m_next)
+			--uisize;
+			if (pentry->m_next)
 			{
-				aFunctor(entry, &entry->m_value);
-				NiNode* object = entry->m_value.m_object;
-				entry->m_next = 0;
+				aFunctor(pentry, &pentry->m_value);
+				NiNode* object = pentry->m_value.m_object;
+				pentry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
@@ -3449,15 +3449,15 @@ void HashMap_140360e40::BSTScatterTableBase_KillTable_BSFadeNode(void (*aFunctor
 {
 	if (m_entries)
 	{
-		HashMapEntry_140360e40* entry = m_entries;
-		for (uint32_t count = m_capacity; count; ++entry)
+		HashMapEntry_140360e40* pentry = m_entries;
+		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
-			--count;
-			if (entry->m_next)
+			--uisize;
+			if (pentry->m_next)
 			{
-				aFunctor(entry, &entry->m_value);
-				BSFadeNode* object = entry->m_value.m_object;
-				entry->m_next = 0;
+				aFunctor(pentry, &pentry->m_value);
+				BSFadeNode* object = pentry->m_value.m_object;
+				pentry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
@@ -3780,30 +3780,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -3839,30 +3839,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4453,26 +4453,26 @@ enum BSVisitControl { kContinue = 0, kStop = 1 };
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {
-    BSVisitControl eResult = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
         BSGeometry* pGeometry = apAVObject->IsGeometry();
         if (pGeometry)
         {
-            eResult = visitor(pGeometry);
+            econtrol = visitor(pGeometry);
         }
         else
         {
             NiNode* pNode = apAVObject->IsNode();
             if (pNode)
             {
-                unsigned int uiCount = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
-                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+                unsigned int icount = pNode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                    econtrol = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }
 
@@ -9669,26 +9669,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7ff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7ff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7ff]) {
+    items[i & 0x7ff] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7ff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7ff]);
+            j = writeTail;
+        } while (items[j & 0x7ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask
@@ -9717,25 +9717,25 @@ struct WorkQueue
 
 void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(WorkQueue* queue, QueueEntry* apElement)
 {
-    long write = queue->reservedWrite.position;
+    long i = queue->reservedWrite.position;
     for (;;)
     {
-        const long nextWrite = static_cast<long>(static_cast<uint32_t>(write) + 1);
+        const long nextWrite = static_cast<long>(static_cast<uint32_t>(i) + 1);
         if (((queue->committedRead.position ^ nextWrite) & WorkQueue::indexMask) == 0)
             Sleep(0);
-        else if (_InterlockedCompareExchange(&queue->reservedWrite.position, nextWrite, write) == write)
+        else if (_InterlockedCompareExchange(&queue->reservedWrite.position, nextWrite, i) == i)
             break;
-        write = queue->reservedWrite.position;
+        i = queue->reservedWrite.position;
     }
 
-    queue->entries[write & WorkQueue::indexMask] = apElement;
-    long committed = queue->committedWrite.position;
-    while (queue->entries[committed & WorkQueue::indexMask] &&
+    queue->entries[i & WorkQueue::indexMask] = apElement;
+    long j = queue->committedWrite.position;
+    while (queue->entries[j & WorkQueue::indexMask] &&
            queue->committedWrite.position != queue->reservedWrite.position &&
            _InterlockedCompareExchange(&queue->committedWrite.position,
-               static_cast<long>(static_cast<uint32_t>(committed) + 1), committed) == committed)
+               static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
     {
-        committed = queue->committedWrite.position;
+        j = queue->committedWrite.position;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384
@@ -9815,26 +9815,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_Data(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x3) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x3) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x3] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x3]) {
+    items[i & 0x3] = apElement;
+    long j = writeTail;
+    if (items[j & 0x3]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x3]);
+            j = writeTail;
+        } while (items[j & 0x3]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Data
@@ -11133,11 +11133,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_Data(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -11198,8 +11198,8 @@ void LockedSlotTable::BSResource_REntryCache_Clear_ModelDB()
         } while (AtomicCompareExchange(&lock, 0, kWriteLocked) != 0);
     }
     _mm_mfence();
-    for (uint32_t i = 0; i < slotCount; ++i) {
-        slots[i] = 0;
+    for (uint32_t ui = 0; ui < slotCount; ++ui) {
+        slots[ui] = 0;
     }
     unk14 = 0;
     unk18 = 0;
@@ -11654,24 +11654,24 @@ bool CDXTree::CursorInsertAt(Cursor& arCursor, const BGSCombinedCellGeometryDB::
 {
     bool bResult = false;
     if (arCursor.uiDepth == uiDepth) {
-        uint32_t uiLevel = arCursor.uiDepth - 1;
-        PagePtr pPage = arCursor.PageA[uiLevel].pPage;
-        uint32_t uiPos = arCursor.uiPosA[uiLevel];
+        uint32_t uicurr = arCursor.uiDepth - 1;
+        PagePtr pleaf = arCursor.PageA[uicurr].pPage;
+        uint32_t uipos = arCursor.uiPosA[uicurr];
         if (abKeyFound) {
-            arPrevious = pPage.pLN->EntryA[uiPos];
-            pPage.pLN->EntryA[uiPos] = arEntry;
+            arPrevious = pleaf.pLN->EntryA[uipos];
+            pleaf.pLN->EntryA[uipos] = arEntry;
             bResult = true;
         } else {
-            bResult = TryInsertAt(pPage.pLN, arEntry, uiPos);
+            bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
             if (!bResult) {
-                if (uiLevel) {
-                    bResult = CursorBalancedInsert(arCursor, pPage.pLN, arEntry, uiPos, uiLevel - 1, BSIntToType<1>());
+                if (uicurr) {
+                    bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                 } else {
                     BGSCombinedCellGeometryDB::CDXInfoKey keysplit;
                     uint64_t uinewPage = 0;
                     void* pNewPage = 0;
                     if (pFPol->AllocatePage(pNewPage, uinewPage)) {
-                        InsertSplit(static_cast<LeafNode*>(pNewPage), pPage.pLN, arEntry, uiPos, keysplit);
+                        InsertSplit(static_cast<LeafNode*>(pNewPage), pleaf.pLN, arEntry, uipos, keysplit);
                         NewRoot(keysplit, uinewPage);
                         bResult = true;
                     }
@@ -11833,15 +11833,15 @@ bool BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGF
       else {
         if (auiParentIndex) {
           unsigned parentLevel = auiParentIndex - 1;
-          TreePage *parent = arCursor.nodes[parentLevel].page;
-          unsigned branch = arCursor.slots[parentLevel];
-          if (branch + 1 <= parent->count &&
-              BSBTreeFile_PageBasics_TryOverflowRight(parent->children[branch + 1], page, (const TreeKey&)keysplit, child,
-                            index, parent, branch))
+          TreePage *pparent = arCursor.nodes[parentLevel].page;
+          unsigned uiparentPos = arCursor.slots[parentLevel];
+          if (uiparentPos + 1 <= pparent->count &&
+              BSBTreeFile_PageBasics_TryOverflowRight(pparent->children[uiparentPos + 1], page, (const TreeKey&)keysplit, child,
+                            index, pparent, uiparentPos))
             pending = false;
-          if (pending && branch &&
-              BSBTreeFile_PageBasics_TryOverflowLeft(parent->children[branch - 1], page, (const TreeKey&)keysplit, child,
-                            index, parent, branch))
+          if (pending && uiparentPos &&
+              BSBTreeFile_PageBasics_TryOverflowLeft(pparent->children[uiparentPos - 1], page, (const TreeKey&)keysplit, child,
+                            index, pparent, uiparentPos))
             pending = false;
         }
         if (pending) {
@@ -12110,13 +12110,13 @@ bool BSBTreeFile::BPTree<
     InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
     PagePtr kLeft;
     PagePtr kRight;
-    unsigned int uiParentPos = arCursor.uiPosA[auiParentIndex];
+    unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex];
 
-    unsigned int uiSiblings = (uiParentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiParentPos - 1], true)
+    unsigned int uiSiblings = (uiparentPos != 0)
+        ? (kLeft.pPage = pParent->ChildA[uiparentPos - 1], true)
         : false;
-    uiSiblings += (uiParentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiParentPos + 1], true)
+    uiSiblings += (uiparentPos + 1 <= pParent->uiKeyCount)
+        ? (kRight.pPage = pParent->ChildA[uiparentPos + 1], true)
         : false;
     if (uiSiblings != 0)
     {
@@ -12128,7 +12128,7 @@ bool BSBTreeFile::BPTree<
             arEntry,
             auiLeafPos,
             pParent,
-            uiParentPos,
+            uiparentPos,
             uidirtyMask);
     }
 
@@ -14161,23 +14161,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_Data(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_Data);
+        pentry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_Data);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_Data(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_Data(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_c19c35a0(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_c19c35a0(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_Data
 
@@ -14203,23 +14203,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_ModelDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_ModelDB_StorageType(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_ModelDB);
+        pentry = BSResource_REntryCache_Acquire_ModelDB_StorageType(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_ModelDB);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_ModelDB(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_ModelDB(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_34deed59(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_34deed59(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_ModelDB
 
@@ -14594,7 +14594,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -14604,11 +14604,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -15536,11 +15536,11 @@ bool BSResource_EntryQueue_Pop_Data(LockedQueue* queue, QueueNode** arpEntry)
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -15583,11 +15583,11 @@ bool BSResource_EntryQueue_Pop_ModelDB(LockedQueue* queue, QueueNode** arpEntry)
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -16806,11 +16806,11 @@ template <>
 // src: PC_PDB_2019 0x14036d3e0
 BSTextureDB::TextureIDs& BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance()
 {
-    long state = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
-    if (state != 2) {
+    long witness = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
+    if (witness != 2) {
         const long initializing = 1;
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier, initializing, 0);
-        if (state == initializing) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier, initializing, 0);
+        if (witness == initializing) {
             unsigned spins = 0;
             do {
                 unsigned long delay;
@@ -16821,8 +16821,8 @@ BSTextureDB::TextureIDs& BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstanc
                     delay = initializing;
                 }
                 Sleep(delay);
-                state = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
-            } while (state == initializing);
+                witness = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier;
+            } while (witness == initializing);
         }
     }
 
@@ -16837,7 +16837,7 @@ BSTextureDB::TextureIDs& BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstanc
         atexit(atexit_BSTSingletonImplicit_instance_BSTextureDB);
     }
 
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_initBarrier = 2;
     }
@@ -17272,7 +17272,7 @@ void BSTScatterTableBase_Rehash_NiPointer_NiNode(unsigned char* table)
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -17289,8 +17289,8 @@ void BSTScatterTableBase_Rehash_NiPointer_NiNode(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -17301,7 +17301,7 @@ void BSTScatterTableBase_Rehash_NiPointer_NiNode(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPointer_NiNode
@@ -17333,7 +17333,7 @@ void BSTScatterTableBase_Rehash_BSFadeNode(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -17350,8 +17350,8 @@ void BSTScatterTableBase_Rehash_BSFadeNode(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -17362,7 +17362,7 @@ void BSTScatterTableBase_Rehash_BSFadeNode(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFadeNode

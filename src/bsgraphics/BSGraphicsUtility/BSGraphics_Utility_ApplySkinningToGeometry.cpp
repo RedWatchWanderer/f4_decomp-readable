@@ -335,17 +335,17 @@ namespace Utility {
 void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
                              XMVECTOR *apNormalsOut,
                              TriShapeDataAccess *apTriShapeDataAccess) {
-  Instance *skin = apTriShape->skin;
-  if (!skin || !apVerticesOut)
+  Instance *pskin = apTriShape->skin;
+  if (!pskin || !apVerticesOut)
     return;
   const unsigned __int64 &desc = apTriShape->vertexDesc;
   unsigned weightOffset = (unsigned)(desc >> 26) & 60;
   unsigned normalOffset = (unsigned)(desc >> 14) & 60;
-  BSDynamicTriShape *dynamicShape =
+  BSDynamicTriShape *pdtrishape =
       apTriShape->IsDynamicTriShape();
   unsigned vertexStride = (unsigned)(apTriShape->GetVertexDesc() << 2) & 60;
   unsigned positionStride = vertexStride;
-  if (dynamicShape)
+  if (pdtrishape)
     positionStride =
         static_cast<unsigned>((apTriShape->vertexDesc & 0xf0) >> 2);
   TriShapeDataAccess *acquired =
@@ -354,28 +354,28 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
           ? BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&gRenderer, apTriShape->rendererData, true)
           : BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(&gRenderer, apTriShape->rendererData, true);
   TriShapeDataAccess *access = acquired;
-  const unsigned char *positions =
-      dynamicShape
-          ? static_cast<const unsigned char *>(BSDynamicTriShape_LockDynamicDataForRead(dynamicShape))
+  const unsigned char *ppositions =
+      pdtrishape
+          ? static_cast<const unsigned char *>(BSDynamicTriShape_LockDynamicDataForRead(pdtrishape))
           : static_cast<const unsigned char *>(acquired->pData);
-  const unsigned char *weights = static_cast<const unsigned char *>(access->pData) + weightOffset;
-  const unsigned char *normals = positions + normalOffset;
+  const unsigned char *pbones = static_cast<const unsigned char *>(access->pData) + weightOffset;
+  const unsigned char *pnormals = ppositions + normalOffset;
   CalculateBoneMatrices(*apTriShape);
-  const float *matrices = skin->pvBoneMatrices;
-  unsigned numBones = skin->BoneTransA_iSize;
-  ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
+  const float *pfBoneMatrices = pskin->pvBoneMatrices;
+  unsigned numBones = pskin->BoneTransA_iSize;
+  ScrapHeap *pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
   XMMATRIX *boneTransforms = static_cast<XMMATRIX *>(
-      heap->Allocate(sizeof(XMMATRIX) * numBones, 8));
+      pscrapheap->Allocate(sizeof(XMMATRIX) * numBones, 8));
   for (unsigned i = 0; i < numBones; ++i) {
     XMMATRIX kbonetransf;
-    kbonetransf.r[0] = _mm_load_ps(matrices + i * 12);
-    kbonetransf.r[1] = _mm_load_ps(matrices + i * 12 + 4);
-    kbonetransf.r[2] = _mm_load_ps(matrices + i * 12 + 8);
+    kbonetransf.r[0] = _mm_load_ps(pfBoneMatrices + i * 12);
+    kbonetransf.r[1] = _mm_load_ps(pfBoneMatrices + i * 12 + 4);
+    kbonetransf.r[2] = _mm_load_ps(pfBoneMatrices + i * 12 + 8);
     kbonetransf.r[3] = x0y0z0w1C_BSGraphicsUtility;
     kbonetransf = XMMatrixTranspose(kbonetransf);
-    XMVECTOR position = XMLoadFloat3(&apTriShape->worldTranslate);
+    XMVECTOR xmposadj = XMLoadFloat3(&apTriShape->worldTranslate);
     XMMATRIX offset =
-        XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), position));
+        XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), xmposadj));
     boneTransforms[i] = XMMatrixMultiplyTranspose(kbonetransf, offset);
   }
   unsigned numVertices = apTriShape->numVertices;
@@ -387,43 +387,43 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
     skinMatrix.r[0] = _mm_setzero_ps();
     skinMatrix.r[1] = _mm_setzero_ps();
     skinMatrix.r[2] = _mm_setzero_ps();
-    XMVECTOR vPosition =
+    XMVECTOR xmpos =
         XMVectorSetW(XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-                         positions + positionOffset)),
+                         ppositions + positionOffset)),
                      1.0f);
     XMVECTOR vboneWeights =
-        XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(weights + vertexOffset));
-    const unsigned char *boneIndices = weights + (v * vertexStride) + 8;
-    float weightSum = 0.0f;
+        XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(pbones + vertexOffset));
+    const unsigned char *pboneindices = pbones + (v * vertexStride) + 8;
+    float ftotalweight = 0.0f;
     for (unsigned j = 0; j < 4; ++j) {
-      int bone = boneIndices[j];
-      float weight;
+      int bone = pboneindices[j];
+      float fweight;
       if (j != 3) {
-        weight = vboneWeights.m128_f32[j];
-        weightSum += weight;
+        fweight = vboneWeights.m128_f32[j];
+        ftotalweight += fweight;
       } else {
-        weight = 1.0f - weightSum;
+        fweight = 1.0f - ftotalweight;
       }
-      XMVECTOR vWeight = _mm_set_ps1(weight);
-      if (weight > 0.0f) {
+      XMVECTOR vweight = _mm_set_ps1(fweight);
+      if (fweight > 0.0f) {
         skinMatrix.r[0] = _mm_add_ps(
-            skinMatrix.r[0], _mm_mul_ps(vWeight, boneTransforms[bone].r[0]));
+            skinMatrix.r[0], _mm_mul_ps(vweight, boneTransforms[bone].r[0]));
         skinMatrix.r[1] = _mm_add_ps(
-            skinMatrix.r[1], _mm_mul_ps(vWeight, boneTransforms[bone].r[1]));
+            skinMatrix.r[1], _mm_mul_ps(vweight, boneTransforms[bone].r[1]));
         skinMatrix.r[2] = _mm_add_ps(
-            skinMatrix.r[2], _mm_mul_ps(vWeight, boneTransforms[bone].r[2]));
+            skinMatrix.r[2], _mm_mul_ps(vweight, boneTransforms[bone].r[2]));
       }
     }
-    XMVECTOR vResult = XMVector4Dot(vPosition, skinMatrix.r[0]);
+    XMVECTOR vResult = XMVector4Dot(xmpos, skinMatrix.r[0]);
     vResult = XMVectorPermuteMask(
-        vResult, XMVector4Dot(vPosition, skinMatrix.r[1]), DirectX_Internal_PermuteHelper_228_0_1_1_0_Permute_selectMask);
+        vResult, XMVector4Dot(xmpos, skinMatrix.r[1]), DirectX_Internal_PermuteHelper_228_0_1_1_0_Permute_selectMask);
     vResult = XMVectorPermuteMask(
-        vResult, XMVector4Dot(vPosition, skinMatrix.r[2]), DirectX_Internal_PermuteHelper_228_0_0_1_0_Permute_selectMask);
+        vResult, XMVector4Dot(xmpos, skinMatrix.r[2]), DirectX_Internal_PermuteHelper_228_0_0_1_0_Permute_selectMask);
     vResult = XMVectorPermuteMask(vResult, _mm_setzero_ps(), DirectX_Internal_PermuteHelper_228_0_0_0_1_Permute_selectMask);
     apVerticesOut[v] = vResult;
     if (apNormalsOut) {
       unsigned packed =
-          *reinterpret_cast<const unsigned *>(normals + vertexOffset);
+          *reinterpret_cast<const unsigned *>(pnormals + vertexOffset);
       const unsigned char *pb =
           reinterpret_cast<const unsigned char *>(&packed);
       XMVECTOR vNormal = _mm_mul_ps(
@@ -434,9 +434,9 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
           XMVector3Normalize(XMVector3TransformNormal(vNormal, skinMatrix));
     }
   }
-  if (dynamicShape)
-    dynamicShape->UnlockDynamicData();
-  heap->Deallocate(boneTransforms);
+  if (pdtrishape)
+    pdtrishape->UnlockDynamicData();
+  pscrapheap->Deallocate(boneTransforms);
   if (!apTriShapeDataAccess)
     gRenderer.ReleaseTriShapeDataAccess(access);
 }

@@ -392,16 +392,16 @@ void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the s
 // runs the in-flight update in controller state 6, or (on the ground, state 0, with time left) ends the boost.
 void JetpackEffect_Update(JetpackEffect* effect, float afSecondsElapsed)
 {
-    bhkCharacterController* controller = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
+    bhkCharacterController* pcon = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
     BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, effect ? effect->sinkA8 : 0);
-    if (!controller) {
+    if (!pcon) {
         return;
     }
-    if (hknpCharacterContext_getState(controller->state) == 6) {
+    if (hknpCharacterContext_getState(pcon->state) == 6) {
         JetpackEffect_UpdateJetpack(effect, &afSecondsElapsed);
         return;
     }
-    if (hknpCharacterContext_getState(controller->state) == 0 && 0.0f < effect->fJetpackActiveTime) {
+    if (hknpCharacterContext_getState(pcon->state) == 0 && 0.0f < effect->fJetpackActiveTime) {
         if (effect->bJetpackThrustActive) {
             JetpackEffect_JetpackStop(effect);
         }
@@ -442,55 +442,55 @@ extern SettingT<GameSettingCollection> fJetpackDrainIntial, fJetpackDrainSustain
 
 // src: PC_PDB_2019 0x140c61110
 void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
-    Actor* actor = GetTarget();
+    Actor* ptarget = GetTarget();
     const ActorValueInfo& value = *pWhichActorValue;
-    float current = actor->actorValues.GetActorValue(value);
-    float percent = (current / actor->actorValues.GetPermanentActorValue(value)) * 100.0f;
-    if (actor->actorValues.GetActorValue(*pWhichActorValue) < 0.0f)
-        percent = 0.0f;
+    float current = ptarget->actorValues.GetActorValue(value);
+    float fpreviousFuel = (current / ptarget->actorValues.GetPermanentActorValue(value)) * 100.0f;
+    if (ptarget->actorValues.GetActorValue(*pWhichActorValue) < 0.0f)
+        fpreviousFuel = 0.0f;
 
-    float thrust = 0.0f, factor = 1.0f;
+    float fthrust = 0.0f, fthrustTimeDelta = 1.0f;
     if (bJetpackThrustActive) {
         if (fJetpackActiveTime < fJetpackTimeToSustained.uValue.f) {
-            factor = (fJetpackTimeToSustained.uValue.f - fJetpackActiveTime) / fJetpackTimeToSustained.uValue.f;
-            thrust = fJetpackThrustInital.uValue.f * factor + (1.0f - factor) * fJetpackThrustSustained.uValue.f;
+            fthrustTimeDelta = (fJetpackTimeToSustained.uValue.f - fJetpackActiveTime) / fJetpackTimeToSustained.uValue.f;
+            fthrust = fJetpackThrustInital.uValue.f * fthrustTimeDelta + (1.0f - fthrustTimeDelta) * fJetpackThrustSustained.uValue.f;
         } else
-            thrust = fJetpackThrustSustained.uValue.f;
+            fthrust = fJetpackThrustSustained.uValue.f;
         fJetpackActiveTime += afTimeDelta;
     }
     float drain = fJetpackActiveTime < fJetpackTimeToSustained.uValue.f
-        ? fJetpackDrainIntial.uValue.f * factor + (1.0f-factor)*fJetpackDrainSustained.uValue.f
+        ? fJetpackDrainIntial.uValue.f * fthrustTimeDelta + (1.0f-fthrustTimeDelta)*fJetpackDrainSustained.uValue.f
         : fJetpackDrainSustained.uValue.f;
     float baseDrain = drain;
-    drain *= (actor->actorValues.GetPermanentActorValue(*pWhichActorValue) * 0.01f);
-    if (PowerArmor::QActorInPowerArmor(*actor) && pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) {
+    drain *= (ptarget->actorValues.GetPermanentActorValue(*pWhichActorValue) * 0.01f);
+    if (PowerArmor::QActorInPowerArmor(*ptarget) && pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) {
         float damage = (drain-baseDrain)*fPowerArmorPowerDrainPerActionPoint.uValue.f*afTimeDelta;
-        if (ActorValueInfo* rate = PowerArmor::GetBatteryDamageRateValue())
-            damage *= pPlayer_2->actorValues.GetActorValue(*rate);
+        if (ActorValueInfo* pbatteryDrainRate = PowerArmor::GetBatteryDamageRateValue())
+            damage *= pPlayer_2->actorValues.GetActorValue(*pbatteryDrainRate);
         Actor* player = pPlayer_2;
         const ActorValueInfo& battery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
         player->actorValues.ModActorValue(2, battery, damage);
     }
     fMagnitude = -drain;
     ValueModifierEffect::Update(afTimeDelta);
-    if (percent > 0.0f && actor->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
-        thrust *= fabsf(percent / (GetMagnitude() * afTimeDelta));
+    if (fpreviousFuel > 0.0f && ptarget->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
+        fthrust *= fabsf(fpreviousFuel / (GetMagnitude() * afTimeDelta));
 
-    bhkCharacterController* controller = actor->GetCharController();
-    if (controller) {
+    bhkCharacterController* pcon = ptarget->GetCharController();
+    if (pcon) {
         NiPoint3A vconPos;
         vconPos.x = NiPoint3_ZERO.x;
         vconPos.y = NiPoint3_ZERO.y;
-        fVelocityModAccumulated += (thrust - 100.0f) * 6.8693333f * afTimeDelta;
+        fVelocityModAccumulated += (fthrust - 100.0f) * 6.8693333f * afTimeDelta;
         vconPos.z = fVelocityModAccumulated;
-        controller->SetVelocityModifier(vconPos, afTimeDelta);
-        if (fVelocityModAccumulated < 0.0f && controller->GetFallDistance() <= 0.0f) {
+        pcon->SetVelocityModifier(vconPos, afTimeDelta);
+        if (fVelocityModAccumulated < 0.0f && pcon->GetFallDistance() <= 0.0f) {
             vconPos.z = NiPoint3_ZERO.z;
-            controller->GetPosition(vconPos);
-            controller->fFallStartHeight = vconPos.z;
+            pcon->GetPosition(vconPos);
+            pcon->fFallStartHeight = vconPos.z;
         }
     }
-    if (actor->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
+    if (ptarget->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
         JetpackStop();
 }
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

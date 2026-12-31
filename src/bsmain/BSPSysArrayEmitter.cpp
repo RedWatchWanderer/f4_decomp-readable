@@ -185,9 +185,9 @@ public:
 // src: PC_PDB_2019 0x141cc16f0
 NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSPSysArrayEmitter* pClone = new BSPSysArrayEmitter;
-    CopyMembers(pClone, arCloneData);
-    return pClone;
+    BSPSysArrayEmitter* pclone = new BSPSysArrayEmitter;
+    CopyMembers(pclone, arCloneData);
+    return pclone;
 }
 }   // namespace ns_BSPSysArrayEmitter_CreateClone
 
@@ -422,10 +422,10 @@ void BSPSysArrayEmitter::SetupArray()
     UpdateData.FadeNodeDepth = 0;
     NiAVObject_Update(node, &UpdateData);
 
-    unsigned int outer = node->count;
-    while (outer != 0) {
-        --outer;
-        NiAVObject* item = node->items[outer];
+    unsigned int I = node->count;
+    while (I != 0) {
+        --I;
+        NiAVObject* item = node->items[I];
         Node* child = BSPSysArrayEmitter_Add(this, item);
         if (child != 0) {
             unsigned int inner = child->count;

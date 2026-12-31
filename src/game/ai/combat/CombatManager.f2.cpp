@@ -66,14 +66,14 @@ bool CombatManager::CheckExplosionAttack(Actor* apAttacker, BGSExplosion* apExpl
 {
     if (apExplosion->Data.fDamage < 5.0f)
         return true;
-    float fRadius = CombatFormulas::CalcExplosionDamageDistance(apExplosion->Data.fInnerRadius,
+    float fradius = CombatFormulas::CalcExplosionDamageDistance(apExplosion->Data.fInnerRadius,
         apExplosion->Data.fOuterRadius, apExplosion->Data.fDamage, 5.0f);
-    if (fRadius < fDangerousProjectileExplosionRadius_uValue_str)
+    if (fradius < fDangerousProjectileExplosionRadius_uValue_str)
         return true;
     unsigned int inumNonTargetsInRadius;
     unsigned int inumGroupMembersInRadius;
     unsigned int inumSelfInRadius;
-    FindLocalActorsInRadius(arTargetedPoint, fRadius, afTime, apAttacker, &inumSelfInRadius,
+    FindLocalActorsInRadius(arTargetedPoint, fradius, afTime, apAttacker, &inumSelfInRadius,
         &inumGroupMembersInRadius, 0, &inumNonTargetsInRadius);
     return true;
 }
@@ -134,9 +134,9 @@ void CombatManager::UpdateCombatMusic() {
     bool bPlaying = fCombatMusicStartedTimeStamp != -FLT_MAX;
     if (CombatMusicUpdateTimer.Elapsed() && !pSaveLoadGame->IsFlagSet()) {
         CombatMusicUpdateTimer.Start(fCombatMusicUpdateTime_uValue_str);
-        bool bShouldPlay = ShouldPlayCombatMusic();
-        if (bPlaying != bShouldPlay) {
-            if (bShouldPlay) {
+        bool bplayCombatMusic = ShouldPlayCombatMusic();
+        if (bPlaying != bplayCombatMusic) {
+            if (bplayCombatMusic) {
                 CombatMusicStopTimer.fStartTime = -FLT_MAX;
                 CombatMusicStopTimer.fTargetTime = -FLT_MAX;
                 fCombatMusicStartedTimeStamp = AITimer_fTimer;

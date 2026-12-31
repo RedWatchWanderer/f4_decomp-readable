@@ -589,26 +589,26 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
     }
     if (!bUseBoundForScale && !bModelPositionInScreenCoords) {
       NiPoint3 previous = arModel.spModel->translate;
-      NiPoint3 offsetPosition(0, fInventory3DItemPosYOffset_uValue_str, -fInventory3DItemPosZOffset_uValue_str);
-      NiPoint3 position = offsetPosition + ModelPosition;
+      NiPoint3 startPos(0, fInventory3DItemPosYOffset_uValue_str, -fInventory3DItemPosZOffset_uValue_str);
+      NiPoint3 position = startPos + ModelPosition;
       arModel.spModel->translate = position;
       arModel.pLightOffsetNode->translate = position;
       arModel.spModel->Update(updateData);
       finish.position = start.position = previous + ModelPosition;
     } else {
-      Interface3D::Renderer *renderer =
+      Interface3D::Renderer *p3DRenderer =
           Interface3D::Renderer::GetByName(str3DRendererName);
-      if (renderer) {
-        NiPoint2 screenPoint(ModelPosition.x * Interface3D_Renderer_Offscreen_GetRenderTargetWidth(renderer),
-                             ModelPosition.y * Interface3D_Renderer_Offscreen_GetRenderTargetHeight(renderer));
+      if (p3DRenderer) {
+        NiPoint2 screenPoint(ModelPosition.x * Interface3D_Renderer_Offscreen_GetRenderTargetWidth(p3DRenderer),
+                             ModelPosition.y * Interface3D_Renderer_Offscreen_GetRenderTargetHeight(p3DRenderer));
         NiPoint3 worldLoc;
         if (bUseBoundForScale) {
-          renderer->GetWorldPointFromScreenPoint(
+          p3DRenderer->GetWorldPointFromScreenPoint(
               worldLoc, screenPoint,
               bound.m_fRadius * ModelPosition.z * fInventory3DBoundRadiusMult_uValue_str, false);
           finish.position = start.position = worldLoc + offset;
         } else {
-          renderer->GetWorldPointFromScreenPoint(
+          p3DRenderer->GetWorldPointFromScreenPoint(
               worldLoc, screenPoint, distance * ModelPosition.z, false);
           nsInventory3DManager::CalcWorldBound(arModel.spModel, bound);
           worldLoc.x += arModel.spModel->translate.x;
@@ -828,33 +828,33 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
     ktrans.rotate = apGeom->kWorld.rotate;
     ktrans.scale = 1.0f;
     ktrans.setVector(apGeom->kWorld.vector());
-    unsigned int count = tri->usVertexCount;
+    unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *verts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
-    NiPoint3 *world = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
+    NiPoint3 *pworldVerts = static_cast<NiPoint3 *>(
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
     BSGraphics::TriShapeDataAccess *access =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
-    unsigned char *data = access->pVertexData;
+    unsigned char *pvertices = access->pVertexData;
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     unsigned int stride = (desc << 2) & 0x3c;
-    for (unsigned int i = 0; i < count; ++i) {
-      StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(data + i * stride)));
+    for (unsigned int i = 0; i < vertCount; ++i) {
+      StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, count, verts, world);
-    for (; j < count; ++j) {
+    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, vertCount, verts, pworldVerts);
+    for (; j < vertCount; ++j) {
       float x = verts[j].x, y = verts[j].y;
-      float radSq = x * x + y * y;
-      if (radSq > maxRadSq)
-        maxRadSq = radSq;
+      float dist = x * x + y * y;
+      if (dist > maxRadSq)
+        maxRadSq = dist;
       SetMin(minZ, verts[j].z);
       SetMax(maxZ, verts[j].z);
     }
     BSGraphics_gRenderer.ReleaseTriShapeDataAccess(access);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pworldVerts);
   }
   return BSVisit::Continue;
 }
@@ -880,11 +880,11 @@ template<class Eval> float BinarySearch(float, float, float, const Eval&);
 template<> float BinarySearch(float aMin, float aMax, float aGranularity, const InventoryScreenX& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        float midpoint = (aMin + aMax) * 0.5f;
-        int side = arEval(midpoint);
-        if (side < 0) aMin = midpoint;
-        else if (side > 0) aMax = midpoint;
-        else aMax = aMin = midpoint;
+        float mid = (aMin + aMax) * 0.5f;
+        int side = arEval(mid);
+        if (side < 0) aMin = mid;
+        else if (side > 0) aMax = mid;
+        else aMax = aMin = mid;
     }
     return (aMin + aMax) * 0.5f;
 }
@@ -972,11 +972,11 @@ template<class Eval> float BinarySearch(float, float, float, const Eval&);
 template<> float BinarySearch(float aMin, float aMax, float aGranularity, const InventoryScreenBottomEdge& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        float midpoint = (aMin + aMax) * 0.5f;
-        int side = arEval(midpoint);
-        if (side < 0) aMin = midpoint;
-        else if (side > 0) aMax = midpoint;
-        else aMax = aMin = midpoint;
+        float mid = (aMin + aMax) * 0.5f;
+        int side = arEval(mid);
+        if (side < 0) aMin = mid;
+        else if (side > 0) aMax = mid;
+        else aMax = aMin = mid;
     }
     return (aMin + aMax) * 0.5f;
 }

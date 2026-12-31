@@ -920,15 +920,15 @@ extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 // src: PC_PDB_2019 0x140e57110
 bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
+    TESPackage* ppack = GetPackageThatIsRunning();
     if (!(fAIIdleAnimationDistance_uValue_str * fAIIdleAnimationDistance_uValue_str >= pHigh->fDistanceSqFromPlayer))
         return true;
 
     TESForm* pTargetForm = 0;
     TESObjectREFR* pLocRef = 0;
-    PackageLocation* pPackLoc = pPackage->pPackLoc;
+    PackageLocation* pPackLoc = ppack->pPackLoc;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spgeneric(hGenericLocation);
-    PackageTarget* pPackTarg = pPackage->pPackTarg;
+    PackageTarget* pPackTarg = ppack->pPackTarg;
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > originalTarget = hTarget;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hTarget);
     SIT_SLEEP_STATE eSitSleepState = apActor->GetSitSleepState();
@@ -937,7 +937,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
     if (!pLocRef && !GetRunOncePackage())
         pLocRef = spgeneric;
 
-    if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
+    if (!ppack->IsActorAtLocation(apActor, false, -1.0f, false))
     {
         AddToProcedureIndexRunning(apActor, -1);
         return false;
@@ -1021,7 +1021,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
         return false;
     }
 
-    if (pPackage->UseFurniture() && eSitSleepState != SIT_SLEEP_IS_SITTING)
+    if (ppack->UseFurniture() && eSitSleepState != SIT_SLEEP_IS_SITTING)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcurrentFurniture(pMiddleHigh->hCurrentFurniture);
         if (!spcurrentFurniture || !static_cast<TESFurniture*>(spcurrentFurniture->data.pObjectReference)->CanSitOn() || !spcurrentFurniture->HasFreeMarker(false))
@@ -1052,11 +1052,11 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
                         if (pNode->m_item)
                             ++iCountItems;
                     }
-                    int iIndex = static_cast<int>(BSRandom::UnsignedInt(-1) % iCountItems);
-                    if (iIndex >= iCountItems)
-                        iIndex = iCountItems;
+                    int irandom = static_cast<int>(BSRandom::UnsignedInt(-1) % iCountItems);
+                    if (irandom >= iCountItems)
+                        irandom = iCountItems;
                     BSSimpleList<TESObjectREFR*>* pNode = &pMiddleHigh->RefListChairBed;
-                    for (int i = 0; i < iIndex; ++i)
+                    for (int i = 0; i < irandom; ++i)
                         pNode = pNode->m_pkNext;
                     pMiddleHigh->hCurrentFurniture = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pNode->m_item);
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
@@ -1090,7 +1090,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
             break;
         }
     case POTYPE_ACTI:
-        if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) || (pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() == PLT_EDITORLOC))
+        if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) || (ppack->pPackLoc && ppack->pPackLoc->GetLocType() == PLT_EDITORLOC))
         {
             if (!apActor->DidPathingFail() && eSitSleepState == SIT_SLEEP_NORMAL && (!pHigh || !pHigh->bForceRotate))
             {
@@ -1127,12 +1127,12 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
                 break;
             }
             apActor->StopMoving(1.0f);
-            if (pPackage->GetOncePerDay() && pPackage->packSched.PSData.iDuration == 0)
+            if (ppack->GetOncePerDay() && ppack->packSched.PSData.iDuration == 0)
             {
                 ClearActionHeadTrackTarget(apActor, true);
                 AddToProcedureIndexRunning(apActor, 2);
             }
-            if (pPackage->GetOncePerDay() && pPackage->packSched.PSData.iDuration == 0)
+            if (ppack->GetOncePerDay() && ppack->packSched.PSData.iDuration == 0)
             {
                 AddToProcedureIndexRunning(apActor, 2);
                 MiddleHighUtil::ClearShootingAction(*pMiddleHigh, *apActor);
@@ -1149,7 +1149,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
     default:
         if (pTargetForm)
             SetItemBeingUsed(static_cast<TESBoundObject*>(pTargetForm));
-        if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) || (pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() == PLT_EDITORLOC))
+        if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) || (ppack->pPackLoc && ppack->pPackLoc->GetLocType() == PLT_EDITORLOC))
         {
             float fTargetHeading;
             if (pLocRef)
@@ -1189,7 +1189,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
             BGSObjectInstance objectInstance(pItemBeingUsed, 0);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(apActor, objectInstance, 0, 1, 0, true, false, true, false, false);
         }
-        if (pPackage->GetOncePerDay() && pPackage->packSched.PSData.iDuration == 0)
+        if (ppack->GetOncePerDay() && ppack->packSched.PSData.iDuration == 0)
         {
             AddToProcedureIndexRunning(apActor, 2);
             MiddleHighUtil::ClearShootingAction(*pMiddleHigh, *apActor);

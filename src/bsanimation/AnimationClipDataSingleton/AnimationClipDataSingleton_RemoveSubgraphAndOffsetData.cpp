@@ -439,7 +439,7 @@ public:
 // src: PC_PDB_2019 0x14160eef0
 void AnimationClipDataSingleton::RemoveSubgraphAndOffsetData(const SubgraphIdentifier& arIdentifierC)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(ClipDataSingletonLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ClipDataSingletonLock);
     SubgraphClipData* pClipData = 0;
     if (mSubgraphData.GetAt(arIdentifierC, pClipData) && pClipData)
     {

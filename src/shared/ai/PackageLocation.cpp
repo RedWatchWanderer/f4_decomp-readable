@@ -1163,11 +1163,11 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
     {
         case kNearReference:
         {
-            TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempint));
-            if (reference)
+            TESObjectREFR* pRef = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempint));
+            if (pRef)
             {
                 ObjectRefHandle handle;
-                const ObjectRefHandle& referenceHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(handle, reference);
+                const ObjectRefHandle& referenceHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(handle, pRef);
                 type = kNearReference;
                 location.reference = referenceHandle;
             }
@@ -1182,11 +1182,11 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
         }
         case kInCell:
         {
-            TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(tempint));
-            if (cell)
+            TESObjectCELL* pCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(tempint));
+            if (pCell)
             {
                 type = kInCell;
-                location.form = cell;
+                location.form = pCell;
             }
             else
             {
@@ -1198,11 +1198,11 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
         }
         case kObjectID:
         {
-            TESForm* form = TESForm_GetFormByNumericID(tempint);
-            if (form)
+            TESForm* pobj = TESForm_GetFormByNumericID(tempint);
+            if (pobj)
             {
                 type = kObjectID;
-                location.form = form;
+                location.form = pobj;
             }
             else
             {
@@ -1414,15 +1414,15 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
             }
             break;
         case 4: {
-            TESForm* object = GetLocObject();
-            if (object) {
-                if (object == apForm)
+            TESForm* pLocObj = GetLocObject();
+            if (pLocObj) {
+                if (pLocObj == apForm)
                     result = true;
-                else if (object->cFormType == 0x5e)     // list form: it may hold the form itself
-                    result = static_cast<BGSListForm*>(object)->GetItemIndex(apForm) >= 0;
-                else if (object->cFormType == 0xe      // faction: the actor may be a member
+                else if (pLocObj->cFormType == 0x5e)     // list form: it may hold the form itself
+                    result = static_cast<BGSListForm*>(pLocObj)->GetItemIndex(apForm) >= 0;
+                else if (pLocObj->cFormType == 0xe      // faction: the actor may be a member
                          && apForm->cFormType == 0x2d)
-                    result = static_cast<TESNPC*>(apForm)->actorData.GetFactionRank(static_cast<TESFaction*>(object), false) > -1;
+                    result = static_cast<TESNPC*>(apForm)->actorData.GetFactionRank(static_cast<TESFaction*>(pLocObj), false) > -1;
             }
             break;
         }
@@ -1481,17 +1481,17 @@ private:
 
 // src: PC_PDB_2019 0x1407270d0
 TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
-    TESObjectCELL* result = 0;
+    TESObjectCELL* presultCell = 0;
     switch (locationType) {
     case kInCell:
         if (cell) {
-            result = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
+            presultCell = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
         }
         break;
     case kEditorLocation:
         return arActor.GetEditorLocationInteriorCell();
     }
-    return result;
+    return presultCell;
 }
 }   // namespace ns_PackageLocation_GetAsInteriorCell
 

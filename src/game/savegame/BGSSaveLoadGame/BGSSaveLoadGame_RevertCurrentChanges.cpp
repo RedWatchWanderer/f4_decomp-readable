@@ -366,13 +366,13 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* apNewChangesMa
                     pChangesMap->RemoveChanges(iformID);
                     continue;
                 }
-                TESObjectREFR* pRef = pform->IsReference();
-                if (pRef && !pRef->GetPermanentlyPersistent() && changes.iChangeFlags.CheckFlags(0x2000000))
+                TESObjectREFR* pref = pform->IsReference();
+                if (pref && !pref->GetPermanentlyPersistent() && changes.iChangeFlags.CheckFlags(0x2000000))
                 {
-                    TESObjectCELL* pParentCell = pRef->pParentCell;
+                    TESObjectCELL* pParentCell = pref->pParentCell;
                     if (!pParentCell || !tes_2->IsCellLoaded(pParentCell, false))
                     {
-                        DeleteForm(pRef);
+                        DeleteForm(pref);
                         pChangesMap->RemoveChanges(iformID);
                         continue;
                     }

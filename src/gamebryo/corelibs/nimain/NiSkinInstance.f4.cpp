@@ -92,11 +92,11 @@ int BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPoint
 // src: PC_PDB_2019 0x141bce090
 bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef& arOutBoneRef) const
 {
-    bool bFound = false;
+    bool bfound = false;
     NiAVObject* pkBone = m_ppkBones[auiBone];
     if (pkBone) {
         NiPointer<NiAVObject> spBone = pkBone;
-        bFound = true;
+        bfound = true;
         arOutBoneRef.spBaseObj = spBone;
         arOutBoneRef.iBone = -1;
     } else {
@@ -104,20 +104,20 @@ bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattened
         if (pkWorldTrans) {
             NiAVObject* pkPrev = 0;
             NiAVObject* pkCur = m_pkRootParent;
-            while (pkCur && !bFound) {
+            while (pkCur && !bfound) {
                 FindFlattenedBoneReferenceFromWorldPointer visitor = { pkWorldTrans, pkPrev, &arOutBoneRef };
                 if (BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pkCur, visitor) == 1) {
-                    bFound = true;
+                    bfound = true;
                 } else {
                     pkPrev = pkCur;
                     pkCur = pkCur->m_pkParent;
                 }
             }
         }
-        if (!bFound) {
+        if (!bfound) {
             arOutBoneRef.spBaseObj = 0;
             arOutBoneRef.iBone = -1;
         }
     }
-    return bFound;
+    return bfound;
 }

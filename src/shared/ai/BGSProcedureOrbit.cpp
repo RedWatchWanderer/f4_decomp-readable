@@ -220,18 +220,18 @@ void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& arCon
     }
     BGSProcedureBase_AllocateLocation(&arContext, 0, &inner->mover);
     if (inner->mover && inner->mover->IsActive()) {
-        Actor* actor = arContext.rParams->rProcessingActor;
-        int32_t state = Actor_GetProcessLevel(actor);
+        Actor* ractor = arContext.rParams->rProcessingActor;
+        int32_t state = Actor_GetProcessLevel(ractor);
         if (state != 2 && state != 3) {
             return;
         }
-        ActorPackage* data = arContext.rParams->rActorPackage;
-        if (!data->IsQueued()) {
+        ActorPackage* actorPack = arContext.rParams->rActorPackage;
+        if (!actorPack->IsQueued()) {
             return;
         }
-        uint16_t index = actor->equipment.ActorState_GetMoveModeForMaxSpeed(data->GetSlot());
-        if (index != 0x40) {
-            actor->equipment.ActorState_DoSetMoveMode(index);
+        uint16_t movemode = ractor->equipment.ActorState_GetMoveModeForMaxSpeed(actorPack->GetSlot());
+        if (movemode != 0x40) {
+            ractor->equipment.ActorState_DoSetMoveMode(movemode);
         }
     } else {
         BGSProcessContext_SetNodeFailed(&arContext);
@@ -392,25 +392,25 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext &arContext, BGSVisit
         arVisitor.bResult = false;
         return;
     }
-    BGSProcedureOrbitExecState *pState = arContext.state;
-    if (!pState->pLocation || !pState->pLocation->IsValid())
+    BGSProcedureOrbitExecState *rexecState = arContext.state;
+    if (!rexecState->pLocation || !rexecState->pLocation->IsValid())
         InitExecState(arContext);
-    if (pState->pLocation && pState->pLocation->IsValid()) {
-        Actor *pActor = arContext.package->rProcessingActor;
-        const IAIWorldLocation *pLocation = pState->pLocation;
-        NiPoint3 elevatedPos = pLocation->GetLocation();
+    if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
+        Actor *ractor = arContext.package->rProcessingActor;
+        const IAIWorldLocation *loc = rexecState->pLocation;
+        NiPoint3 elevatedPos = loc->GetLocation();
         elevatedPos.z += GetFloat(arContext, 3, 1000.0f);
-        pActor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pCell = pLocation->GetCell();
-        TESWorldSpace *pWorld = pLocation->GetWorldSpace();
+        ractor->SetLocationOnReference(elevatedPos);
+        TESObjectCELL *pintcell = loc->GetCell();
+        TESWorldSpace *pWorld = loc->GetWorldSpace();
         TaskQueueInterface *pQueue = TaskQueueInterface_pInstance;
-        pQueue->QueueActorSetPosition(pActor, pCell, elevatedPos, pActor->vtbl->GetHeading(pActor), false, false);
-        if (pActor->vtbl->GetFlightController(pActor))
-            pActor->StartFlight(FLY_STATE_CRUISING);
+        pQueue->QueueActorSetPosition(ractor, pintcell, elevatedPos, ractor->vtbl->GetHeading(ractor), false, false);
+        if (ractor->vtbl->GetFlightController(ractor))
+            ractor->StartFlight(FLY_STATE_CRUISING);
         else
-            pState->bLanded = true;
-        TESObjectREFR::MoveRefToNewSpace(pActor, pCell, pWorld);
-        pState->spPath.reset();
+            rexecState->bLanded = true;
+        TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pWorld);
+        rexecState->spPath.reset();
     }
 }
 }   // namespace ns_BGSProcedureOrbit_InitActorLocation
@@ -504,16 +504,16 @@ public:
 
 void BGSProcedureOrbit::Process(BGSProcessContext& arContext)
 {
-    Actor* actor = arContext.rParams->rProcessingActor;
-    ActorProcess* process = actor->pCurrentProcess;
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    ActorProcess* pproc = ractor->pCurrentProcess;
     OrbitController* controller = arContext.rExecState->controller;
 
     if (!controller || !controller->IsActive())
         methods->initialize(this, arContext);
 
-    if (process)
+    if (pproc)
     {
-        switch (Actor_GetProcessLevel(actor))
+        switch (Actor_GetProcessLevel(ractor))
         {
         case 0:
         case 1:
@@ -815,14 +815,14 @@ void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
     if (location) {
       const NiPoint3 &center = location->GetLocation();
       NiPoint3 centerPos = {center.x, center.y, center.z};
-      float radius = BSRandom::Float(lo, hi);
+      float fgoalRadius = BSRandom::Float(lo, hi);
       IPackageData *height = Parameters.GetParam(3, arContext.Data());
       centerPos.z += height ? height->GetValue() : 1000.0f;
       RequestPtr<PathingRequestFly> sprequest(new (operator_new(
           sizeof(PathingRequestFly))) PathingRequestFly());
       sprequest.ptr->actor = actor->TESObjectREFR_GetHandle();
       actor->BuildRequest(sprequest, centerPos, location->GetCell(),
-                           location->GetWorldSpace(), radius, 0, false);
+                           location->GetWorldSpace(), fgoalRadius, 0, false);
       if (actor->SetPathfindingGoal(sprequest))
         BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(&state->request, sprequest.ptr);
     } else
@@ -1347,11 +1347,11 @@ public:
 // Virtual slot 1: ends the orbit for a ready actor: resets it (mode 2) and drops the target.
 void BGSProcedureOrbitExecState::CleanUp(Actor** arCleanUpContext)
 {
-    Actor* actor = *arCleanUpContext;
-    if (Actor_DoesFly(actor) && active && actor->GetPackageData())
+    Actor* ractor = *arCleanUpContext;
+    if (Actor_DoesFly(ractor) && active && ractor->GetPackageData())
     {
         active = false;
-        Actor_StartFlight(actor, FLY_STATE_CRUISING);
+        Actor_StartFlight(ractor, FLY_STATE_CRUISING);
         PathingRequest* old = target;
         if (old)
         {

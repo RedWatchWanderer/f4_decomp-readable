@@ -1188,9 +1188,9 @@ namespace
     {
         Actor_TakeRagdollFallDamage(&arActor);
         int iGetUpType = 1;
-        bhkWorld* pWorld = arActor.pParentCell ? arActor.pParentCell->GetbhkWorld() : 0;
+        bhkWorld* pw = arActor.pParentCell ? arActor.pParentCell->GetbhkWorld() : 0;
         {
-            bhkWorldLock worldLock(pWorld, bhkWorldLock::kWrite);
+            bhkWorldLock worldLock(pw, bhkWorldLock::kWrite);
             bhkUtilFunctions::DetachCollisionObjects(TESObjectREFR_Get3D(&arActor), bhkUtilFunctions::DetachCollisionObjectsMassMode::KEEP_CURRENT_MASS);
             RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor restoreOriginalMassInRagdollFunc;
             BSTSmartPointer<BSAnimationGraphManager> spManager;
@@ -1213,17 +1213,17 @@ namespace
         bhkCharacterController* pController = Actor_GetCharController(&arActor);
         if (pController && arActor.m_uFlags.GetBit(18))
         {
-            TESObjectCELL* pCell = arActor.pParentCell;
-            bhkWorld* pHavokWorld = pCell ? pCell->GetbhkWorld() : 0;
+            TESObjectCELL* pcell = arActor.pParentCell;
+            bhkWorld* pphysicsWorld = pcell ? pcell->GetbhkWorld() : 0;
             // Q14: the engine's NiPoint3A is a 16-byte aligned type; the shared header does not carry the alignment
             __declspec(align(16)) NiPoint3A actorPos;
             Actor_GetUnderWaterLocationOnReference(&arActor, &actorPos);
             NiPoint3 castTo = actorPos;
             NiPoint3 castFrom = actorPos;  // Q14: the raised cast origin as its own copy (the PDB names no such local)
             castFrom.z += Actor_GetHeight(&arActor) * 0.5f;
-            if (Actor_IsPointSubmergedMoreThan(&arActor, castTo, pCell, 0.875f))
+            if (Actor_IsPointSubmergedMoreThan(&arActor, castTo, pcell, 0.875f))
                 iGetUpType = 2;
-            else if (pHavokWorld && pHavokWorld->spWorldNP && pController->GetShape())
+            else if (pphysicsWorld && pphysicsWorld->spWorldNP && pController->GetShape())
             {
                 hknpAllHitsCollector collector;
                 hkVector4f start;
@@ -1234,11 +1234,11 @@ namespace
                 query.m_shape = pController->GetShape();
                 query.m_ray.setEndPoints(start, end, hkSimdFloat32(1.0f));
                 query.m_filterData.m_collisionFilterInfo = pController->GetCollisionFilterInfo().uiFilter;
-                query.m_filter = pHavokWorld->spWorldNP->getCollisionFilter();
+                query.m_filter = pphysicsWorld->spWorldNP->getCollisionFilter();
                 {
-                    bhkWorldLock worldLock(pHavokWorld, bhkWorldLock::kRead);
+                    bhkWorldLock worldLock(pphysicsWorld, bhkWorldLock::kRead);
                     hkRotationf rot = hkRotationf::getIdentity();
-                    pHavokWorld->spWorldNP->castShape(query, rot, &collector, 0);
+                    pphysicsWorld->spWorldNP->castShape(query, rot, &collector, 0);
                 }
                 NiPoint3 groundPos;
                 bool bFoundGoodPos = false;
@@ -1264,7 +1264,7 @@ namespace
                         }
                     }
                 }
-                if (!bFoundGoodPos || Actor_IsPointSubmergedMoreThan(&arActor, groundPos, pCell, 0.875f))
+                if (!bFoundGoodPos || Actor_IsPointSubmergedMoreThan(&arActor, groundPos, pcell, 0.875f))
                     iGetUpType = 2;
             }
         }

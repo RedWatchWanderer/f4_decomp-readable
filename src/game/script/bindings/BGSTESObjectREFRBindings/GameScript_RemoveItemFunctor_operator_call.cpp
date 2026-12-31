@@ -216,10 +216,10 @@ BSScript::Variable GameScript::RemoveItemFunctor::operator()()
     {
         NiPointer<TESObjectREFR> pdestContainer;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hDestContainer, pdestContainer);
-        TESForm* pitem = TESForm_GetFormByNumericID(uiItemFormID);
-        if (pitem)
+        TESForm* pform = TESForm_GetFormByNumericID(uiItemFormID);
+        if (pform)
         {
-            TESObjectREFR* pitemRef = pitem->IsReference();
+            TESObjectREFR* pitemRef = pform->IsReference();
             if (pitemRef)
             {
                 if (iCount != 1)
@@ -228,7 +228,7 @@ BSScript::Variable GameScript::RemoveItemFunctor::operator()()
             }
             else
             {
-                GameScript_RemoveNonRefItem(pcontainer, pitem, iCount, bSilent, pdestContainer, bFlag2B, uiStackID, pVM);
+                GameScript_RemoveNonRefItem(pcontainer, pform, iCount, bSilent, pdestContainer, bFlag2B, uiStackID, pVM);
             }
         }
         else if (usUniqueID)

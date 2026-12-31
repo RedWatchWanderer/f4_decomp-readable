@@ -165,8 +165,8 @@ void ForEachScrapRewardItem(const TESObjectREFR&, bool, const Callback&);
 template<>
 // src: PC_PDB_2019 0x1402280c0
 void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnoreMods, const ScrapReward& arFunc) {
-    TESBoundObject* base = BaseObject(arRef);
-    unsigned id = base ? base->GetFormID() : 0;
+    TESBoundObject* pbase = BaseObject(arRef);
+    unsigned id = pbase ? pbase->GetFormID() : 0;
     if (!id) return;
 
     Counts fullCountsA(32);
@@ -174,8 +174,8 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
     {
         // The lower bound and recipe hash occupy the same word on separate paths.
         unsigned minimumOrCRC = 0;
-        if (base && base->cFormType == 0x23) {
-            Components* items = static_cast<TESObjectMISC*>(base)->components;
+        if (pbase && pbase->cFormType == 0x23) {
+            Components* items = static_cast<TESObjectMISC*>(pbase)->components;
             if (items) {
                 Component* item = Begin(*items);
                 Component* end = End(*items);
@@ -193,7 +193,7 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
             BGSConstructibleObject* recipe = form && form->cFormType == 0x8f ?
                 static_cast<BGSConstructibleObject*>(form) : 0;
             if (!recipe && !aIgnoreMods && IsInventoryItem(arRef)) {
-                recipe = BGSConstructibleObject::FindRecipe(base);
+                recipe = BGSConstructibleObject::FindRecipe(pbase);
                 if (recipe && !recipe->keywords.HasKeyword(WorkbenchScrappableKeyword_pForm))
                     recipe = 0;
             }
@@ -214,7 +214,7 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
     Component* end = fullCountsA.size ? static_cast<Component*>(fullCountsA.data) + fullCountsA.size : 0;
     for (; item != end; ++item) {
         if (!item->first) continue;
-        unsigned count = AdjustScrapComponentCount(base, *item->first, item->second);
+        unsigned count = AdjustScrapComponentCount(pbase, *item->first, item->second);
         count *= arRef.spExtraList.pPtr->GetCount();
         TESBoundObject* reward = item->first->IsBoundObject() ? static_cast<TESBoundObject*>(item->first) : 0;
         if (item->first->cFormType == 8) {

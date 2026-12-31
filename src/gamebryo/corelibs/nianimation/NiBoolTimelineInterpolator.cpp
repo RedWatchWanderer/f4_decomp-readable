@@ -82,16 +82,16 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_CreateObject()
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiBoolTimelineInterpolator* obj = (NiBoolTimelineInterpolator*)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-    if (obj)
+    NiBoolTimelineInterpolator* pkObject = (NiBoolTimelineInterpolator*)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+    if (pkObject)
     {
-        NiBoolInterpolator_ctor_NiBoolData(obj, 0);
-        ((void**)obj)[0] = NiBoolTimelineInterpolator_vftable;
-        obj->m_uiPreviousIdx = 0;
-        obj->m_bPreviousValue = 0;
-        return obj;
+        NiBoolInterpolator_ctor_NiBoolData(pkObject, 0);
+        ((void**)pkObject)[0] = NiBoolTimelineInterpolator_vftable;
+        pkObject->m_uiPreviousIdx = 0;
+        pkObject->m_bPreviousValue = 0;
+        return pkObject;
     }
-    return obj;
+    return pkObject;
 }
 }   // namespace ns_NiBoolTimelineInterpolator_CreateObject
 

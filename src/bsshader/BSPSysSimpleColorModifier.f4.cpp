@@ -88,7 +88,7 @@ private:
 NiObject* BSPSysSimpleColorModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kSubTex);
-    BSPSysSimpleColorModifier* clone = new BSPSysSimpleColorModifier;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSPSysSimpleColorModifier* pkObject = new BSPSysSimpleColorModifier;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }

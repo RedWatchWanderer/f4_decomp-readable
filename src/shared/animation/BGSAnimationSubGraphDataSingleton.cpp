@@ -1179,22 +1179,22 @@ bool RaceSubGraphData::AddData(unsigned int aAddingRaceFormIDC, const Role& areR
     const KeywordScrapArray& arActorKeywordA, const KeywordScrapArray& arTargetKeywordA,
     bool abFirst, const BSFixedString& arGraphName, const AnimationPaths& arAnimationPathA)
 {
-    bool bAdd = true;
+    bool bshouldInsert = true;
     if (areRole == BGSAnimationSubGraphDataSingleton::ROLE_2 && arTargetKeywordA.empty()) {
-        bAdd = false;
+        bshouldInsert = false;
     }
     SubGraphDataArray& rArray = SubGraphDataArrayA[(areRole * 2) | static_cast<unsigned int>(abFirst)];
     unsigned int i = 0;
-    if (bAdd) {
+    if (bshouldInsert) {
         const unsigned int uiCount = rArray.size;
-        for (; bAdd && i < uiCount; ++i) {
+        for (; bshouldInsert && i < uiCount; ++i) {
             SubGraphData* data = rArray.buffer();
             if (CompareArraysIgnoreOrder(arActorKeywordA, data[i].ActorKeywordA) &&
                 CompareArraysIgnoreOrder(arTargetKeywordA, data[i].TargetKeywordA)) {
-                bAdd = false;
+                bshouldInsert = false;
             }
         }
-        if (bAdd) {
+        if (bshouldInsert) {
             unsigned int uiIndex = BSTArray_Add_SubGraphData(&rArray, areRole, arActorKeywordA, arTargetKeywordA, arGraphName, arAnimationPathA);
             rArray[uiIndex].uiOrder = uiIndex;
             rArray[uiIndex].OwnedRaceIndex = GetOrCreateAddingRaceIndex(aAddingRaceFormIDC);
@@ -1204,7 +1204,7 @@ bool RaceSubGraphData::AddData(unsigned int aAddingRaceFormIDC, const Role& areR
             }
         }
     }
-    return bAdd;
+    return bshouldInsert;
 }
 }   // namespace ns_RaceSubGraphData_AddData
 
@@ -2101,14 +2101,14 @@ unsigned int ArrayPartitionRecursive_SubGraphData(SortedRange* range, void* item
 void ArrayQuickSortRecursive_SubGraphData(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_SubGraphData(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_SubGraphData
@@ -2794,11 +2794,11 @@ struct RecordVisitor {
 void VisitRecordBuckets(RecordBucket* buckets, RecordVisitor** visitor)
 {
     uint32_t result = 1;
-    for (uint32_t bucket = 0; bucket < 10; ++bucket) {
+    for (uint32_t subgraphTypeIndex = 0; subgraphTypeIndex < 10; ++subgraphTypeIndex) {
         if (result != 1)
             break;
 
-        RecordBucket& current = buckets[bucket];
+        RecordBucket& current = buckets[subgraphTypeIndex];
         for (uint32_t index = 0; index < current.array.size; ++index) {
             if (result != 1)
                 break;
@@ -2828,7 +2828,7 @@ void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned ch
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
                 aFunctor(entry, entry + 4);
@@ -2920,32 +2920,32 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* ta
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -4872,7 +4872,7 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
     typedef ScatterGrowSlot<uint32_t, 8> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4889,8 +4889,8 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -4901,7 +4901,7 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton
@@ -5218,21 +5218,21 @@ void** SlotPool::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserv
 {
     if (!current || cursor == current->slots + 32)
     {
-        SlotBlock* block = freeBlocks;
-        if (block)
-            freeBlocks = block->next;
+        SlotBlock* pallocAddr = freeBlocks;
+        if (pallocAddr)
+            freeBlocks = pallocAddr->next;
         else
-            block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(SlotBlock)));
-        if (block)
+            pallocAddr = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(SlotBlock)));
+        if (pallocAddr)
         {
-            block->next = 0;
-            *tail = block;
-            tail = &block->next;
+            pallocAddr->next = 0;
+            *tail = pallocAddr;
+            tail = &pallocAddr->next;
         }
-        current = block;
-        cursor = block->slots;
+        current = pallocAddr;
+        cursor = pallocAddr->slots;
         if (!first)
-            first = block;
+            first = pallocAddr;
     }
     ++count;
     return cursor++;
@@ -5330,29 +5330,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

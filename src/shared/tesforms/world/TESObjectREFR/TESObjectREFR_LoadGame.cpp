@@ -137,8 +137,8 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
       Dispatch()->SetObjectReference(this, object);
     }
   }
-  bool actor = AsActor() != 0;
-  if (!actor && apLoadGameBuffer->HasChange(21)) {
+  bool bactor = AsActor() != 0;
+  if (!bactor && apLoadGameBuffer->HasChange(21)) {
     TESForm_SetEmpty(this, true);
     if (Dispatch()->Get3D(this))
       TESProduceForm::UpdateProduce3D(*this, Dispatch()->Get3D(this), true);
@@ -148,7 +148,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(&frefScale, sizeof(frefScale), sizeof(frefScale));
     SetScale(frefScale);
   }
-  unsigned mask = actor ? 0xa6061b40 : 0xa6021f40;
+  unsigned mask = bactor ? 0xa6061b40 : 0xa6021f40;
   if (apLoadGameBuffer->GetVersion() < 20)
     mask &= ~0x100u;
   if (apLoadGameBuffer->iChangeFlags & mask) {
@@ -173,9 +173,9 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     ExtraDataList_ToggleAction(spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
   if (HasFormFlag(24) && pLoadedData && pLoadedData->pData3D &&
       spExtraList->GetObjectHealth() != real_bf800000) {
-    BGSDestructibleObjectForm *destruction =
+    BGSDestructibleObjectForm *pdestruct =
         BGSDestructibleObjectForm::GetDestructionForm(data.objectReference);
-    if (destruction && destruction->UpdateCurrentDamageStage(this, false))
+    if (pdestruct && pdestruct->UpdateCurrentDamageStage(this, false))
       UpdateAddonNodeSounds(false);
   }
   UpdateDynamicNavmesh(!IsDisabledOrDeleted());

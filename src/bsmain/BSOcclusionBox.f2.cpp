@@ -482,10 +482,10 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
                     _mm_add_ps(_mm_mul_ps(_mm_load_ps1(&ft), kdir), kstart));
                 planeBit = 1;
                 intersectionVisible = true;
-                for (unsigned q = 0; q < 6 && intersectionVisible;
-                     q++, planeBit <<= 1) {
-                  if ((planeBit & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) && q != p) {
-                    if (BSOcclusionShape_kAdjustedViewPlanes.m_akCullingPlanes[q].Distance(kinters) <
+                for (unsigned uitplane = 0; uitplane < 6 && intersectionVisible;
+                     uitplane++, planeBit <<= 1) {
+                  if ((planeBit & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) && uitplane != p) {
+                    if (BSOcclusionShape_kAdjustedViewPlanes.m_akCullingPlanes[uitplane].Distance(kinters) <
                         0.0f)
                       intersectionVisible = false;
                   }

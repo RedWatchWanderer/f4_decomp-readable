@@ -645,24 +645,24 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             if (fArc < fUnit)
                 fArc = fUnit;
 
-            float fRadiusSqr = fRadius * fRadius;
+            float fsqrNodeRadius = fRadius * fRadius;
             bool bPrevInside = arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
-                               SqrDistance(arPrevPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fRadiusSqr;
-            bool bNextInside = arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
-                               SqrDistance(arNextPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fRadiusSqr;
+                               SqrDistance(arPrevPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fsqrNodeRadius;
+            bool bnextIsActorNodeAndInsideThisNode = arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
+                               SqrDistance(arNextPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fsqrNodeRadius;
             // Q14: measure the chord from the first segment point to the second.
             float fSegmentLength = Distance(segPoint2, segPoint1);
             float fPrevLength = bPrevInside ? 0.0f : Distance(segPoint1, arcPoint1);
-            float fNextLength = bNextInside ? 0.0f : Distance(segPoint2, arcPoint2);
+            float fNextLength = bnextIsActorNodeAndInsideThisNode ? 0.0f : Distance(segPoint2, arcPoint2);
 
-            if (bPrevInside != bNextInside)
+            if (bPrevInside != bnextIsActorNodeAndInsideThisNode)
                 fArc *= 0.5f;
-            else if (bPrevInside && bNextInside)
+            else if (bPrevInside && bnextIsActorNodeAndInsideThisNode)
                 fArc = 0.0f;
 
-            float fCost = (fPrevLength + fArc + fNextLength) * pAvoidNode->fCostFactor - fSegmentLength;
-            if (fCost > 0.0f)
-                arfRetCost += fCost;
+            float fnodeCost = (fPrevLength + fArc + fNextLength) * pAvoidNode->fCostFactor - fSegmentLength;
+            if (fnodeCost > 0.0f)
+                arfRetCost += fnodeCost;
         }
     }
     return bValid;

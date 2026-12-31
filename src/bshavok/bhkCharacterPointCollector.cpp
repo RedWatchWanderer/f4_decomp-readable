@@ -504,21 +504,21 @@ inline bool HasAddress(T* pointer)
 // src: PC_PDB_2019 0x141e1be40
 BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::operator()(CollisionData& arData)
 {
-    hknpBSWorld* physicsWorld = bhkNPCollisionObject_GetWorld(arData.spColObj.object);
+    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(arData.spColObj.object);
     bhkWorld* missingWorld;
     // Q14: Share the null representation between the world and listener lookups.
     memset(&missingWorld, 0, sizeof(missingWorld));
     bhkTrapListener* listener = reinterpret_cast<bhkTrapListener*>(missingWorld);
-    bhkWorld* world = physicsWorld ? physicsWorld->world : missingWorld;
+    bhkWorld* pbhkWorld = pworld ? pworld->world : missingWorld;
 
-    if (HasAddress(world)) {
+    if (HasAddress(pbhkWorld)) {
         const CFilter filter = arData.spColObj.object->GetCollisionFilterInfo();
         const unsigned int layer = filter.collisionLayerAndFlags & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;
         const unsigned int cloudTrapLayer = 16;
         if (layer == trapLayer || layer == cloudTrapLayer) {
-            listener = world->trapListener;
+            listener = pbhkWorld->trapListener;
         }
 
         if (HasAddress(listener)) {
@@ -528,7 +528,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
                 listener->contactPointRemovedCallback(arData.Point);
             }
         }
-    } else if (HasAddress(physicsWorld)) {
+    } else if (HasAddress(pworld)) {
         arData.eColState = kContactRemoved;
     }
     return BSContainer::kContinue;

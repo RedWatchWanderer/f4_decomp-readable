@@ -1095,7 +1095,7 @@ void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
     if (!pEntry->IsValid())
         return;
 
-    BSSafeSleep kSleeper;
+    BSSafeSleep sleeper;
     unsigned int uiState = pEntry->lUserFlags;
     for (;;)
     {
@@ -1115,7 +1115,7 @@ void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
             _mm_mfence();
             return;
         case 1:
-            kSleeper.DoSleep();
+            sleeper.DoSleep();
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
                 uiState = pEntry->lUserFlags;
@@ -1683,12 +1683,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_NiNode;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_NiNode && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->extra, current);
             result = BSModelDB_OutputModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -1722,8 +1722,8 @@ extern void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BG
 // src: reasoned name
 void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 {
-    for (uint32_t i = 0; i < slotCount; ++i) {
-        StreamedResource* resource = slots[i];
+    for (uint32_t ui = 0; ui < slotCount; ++ui) {
+        StreamedResource* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_NiNode) {
             StreamedResource* acquired = 0;
             uint32_t flags = resource->stateFlags;
@@ -1738,7 +1738,7 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
                     break;
             }
             if (acquired)
-                BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->slots, slots[i]);
+                BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->slots, slots[ui]);
         }
     }
 }
@@ -1775,11 +1775,11 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->nextQueue),
                                          (queueIndex + 1) & 511, queueIndex) != queueIndex);
 
-    WorkQueue& queue = ring->queues[queueIndex];
+    WorkQueue& bucket = ring->queues[queueIndex];
     QueueEntry* entry = nullptr;
     for (;;) {
         unsigned int attempts = 0;
-        while (_InterlockedCompareExchange(&queue.lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket.lock, 1, 0) != 0) {
             if (attempts < 10000) {
                 ++attempts;
                 imp_Sleep(0);
@@ -1790,20 +1790,20 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
 
         _mm_mfence();
         bool removed;
-        QueueEntry* head = queue.head;
+        QueueEntry* head = bucket.head;
         if (head) {
             entry = head;
-            queue.head = head->next;
+            bucket.head = head->next;
             head->next = nullptr;
             removed = true;
-            if (!queue.head) {
-                queue.tail = &queue.head;
+            if (!bucket.head) {
+                bucket.tail = &bucket.head;
             }
         } else {
             removed = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&queue.lock, 0);
+        _InterlockedExchange(&bucket.lock, 0);
 
         if (!removed) {
             return;
@@ -3031,11 +3031,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_NiNode(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -3285,21 +3285,21 @@ Object2* BSResource_REntryCache_AcquireFresh_NiNode(void*, void*, void*, void*);
 
 int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, Object3* arResult, void* apArg1)
 {
-    Object2* result = (Object2*)(BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1));
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, result);
-    if (result->m20 != (void*)arResult->m0)
+    Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1));
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, pentry);
+    if (pentry->m20 != (void*)arResult->m0)
     {
         void* value5 = arResult->m0;
-        Object5* value6 = result->m20;
+        Object5* value6 = pentry->m20;
         if (arResult->m0 != 0)
         {
-            void* value3 = result->m20;
+            void* value3 = pentry->m20;
             void* value4 = arResult->m0;
             _InterlockedIncrement((long*)&arResult->m0->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }
-        result->m20 = (Object5*)value5;
+        pentry->m20 = (Object5*)value5;
         if (value6 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value6->m8);
@@ -3309,7 +3309,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
             }
         }
     }
-    BSResource_EntryDBBaseUtil_PostDemandEntryAction(result);
+    BSResource_EntryDBBaseUtil_PostDemandEntryAction(pentry);
     return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSModelDB

@@ -380,18 +380,18 @@ Marker* BSInvMarker_CreateObject()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Marker* marker = (Marker*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
-    if (marker)
+    Marker* pf = (Marker*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    if (pf)
     {
-        NiExtraData_ctor(marker);
-        marker->vtable = BSInvMarker_vftable;
-        marker->unk20 = 0;
-        marker->unk18 = 0x3f800000;
-        NiExtraData_SetName(marker, &BSInvMarker_TagS);
+        NiExtraData_ctor(pf);
+        pf->vtable = BSInvMarker_vftable;
+        pf->unk20 = 0;
+        pf->unk18 = 0x3f800000;
+        NiExtraData_SetName(pf, &BSInvMarker_TagS);
     }
     else
     {
-        marker = 0;
+        pf = 0;
     }
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -401,8 +401,8 @@ Marker* BSInvMarker_CreateObject()
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    NiExtraData_SetName(marker, &BSFixedString_QEmptyString_empty);
-    return marker;
+    NiExtraData_SetName(pf, &BSFixedString_QEmptyString_empty);
+    return pf;
 }
 }   // namespace ns_BSInvMarker_CreateObject
 

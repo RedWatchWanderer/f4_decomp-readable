@@ -110,14 +110,14 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
         {
             arLowestPerkInChain = pPerk;
             aruiHighestEquippedRank = aruiRankCount;
-            const BGSPerk* pStart = pPerk;
+            const BGSPerk* pstartPerk = pPerk;
             do
             {
                 ++aruiRankCount;
                 if (pPlayer_2->Actor_GetPerkRank(pPerk))
                     aruiHighestEquippedRank = aruiRankCount;
                 pPerk = pPerk->pNextPerk;
-            } while (pPerk != pStart);
+            } while (pPerk != pstartPerk);
             return;
         }
         pPerk = pPerk->pNextPerk;
@@ -541,9 +541,9 @@ public:
 
 char* Outer::PipboyPerksData_GetPerkChainName()
 {
-    char* flag = inner.GetFlag();
-    if (flag && *flag)
-        return flag;
+    char* pfullName = inner.GetFlag();
+    if (pfullName && *pfullName)
+        return pfullName;
     return Fallback();
 }
 
@@ -691,25 +691,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_BGSPerk(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_BGSPerk(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_BGSPerk(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_BGSPerk(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_BGSPerk(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;

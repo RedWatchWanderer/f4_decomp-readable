@@ -431,23 +431,23 @@ struct EffectController
 
 void EffectController::DialogueMenu_SetClipColorByDifficulty(ColorEffect* effect, uint8_t palette, bool dimmed)
 {
-    const float strength = dimmed ? 0.4f : 1.0f;
+    const float fDimValue = dimmed ? 0.4f : 1.0f;
     switch (palette)
     {
         case 0:
-            return BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(effect, GAMEPLAY_HUD_COLOR, strength);
+            return BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(effect, GAMEPLAY_HUD_COLOR, fDimValue);
         case 1:
         case 4:
         case 5:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Easy_TintR_uValue_str, iDialogueSC_Easy_TintG_uValue_str, iDialogueSC_Easy_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Easy_TintR_uValue_str, iDialogueSC_Easy_TintG_uValue_str, iDialogueSC_Easy_TintB_uValue_str, fDimValue);
             break;
         case 2:
         case 6:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Med_TintR_uValue_str, iDialogueSC_Med_TintG_uValue_str, iDialogueSC_Med_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Med_TintR_uValue_str, iDialogueSC_Med_TintG_uValue_str, iDialogueSC_Med_TintB_uValue_str, fDimValue);
             break;
         case 3:
         case 7:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Hard_TintR_uValue_str, iDialogueSC_Hard_TintG_uValue_str, iDialogueSC_Hard_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Hard_TintR_uValue_str, iDialogueSC_Hard_TintG_uValue_str, iDialogueSC_Hard_TintB_uValue_str, fDimValue);
             break;
     }
 }

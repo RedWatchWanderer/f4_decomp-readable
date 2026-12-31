@@ -348,19 +348,19 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
     } else if (IsEmpty(self->ObjectList)) {
       if (package->GetPackageSearchLocation()) {
         unsigned int radius = package->GetSearchLocationRadius(apActor);
-        TESObjectCELL *cell = package->GetSearchLocationCell(apActor);
+        TESObjectCELL *pCell = package->GetSearchLocationCell(apActor);
         NiPoint3 pointB = package->GetSearchLocationCoord(apActor);
-        float searchRadius;
+        float facquireDist;
         if (radius)
-          searchRadius = static_cast<float>(radius);
-        else if (cell->sCellFlags & 1)
-          searchRadius = FLT_MAX;
+          facquireDist = static_cast<float>(radius);
+        else if (pCell->sCellFlags & 1)
+          facquireDist = FLT_MAX;
         else
-          searchRadius = fAIAcquireObjectDistance.uValue.f;
+          facquireDist = fAIAcquireObjectDistance.uValue.f;
         EvaluateForAcquire_Results results;
         results.pActor = apActor;
         results.eObjectType = PACKAGE_OBJECT_FOOD;
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(cell, pointB, searchRadius, pointB, searchRadius,
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist,
                                                   AIProcessPriv::EvaluateReferenceforAcquire,
                                                   reinterpret_cast<__int64>(&results));
         AIProcess_EvaluateOrderAcquireList_High(self, results);
@@ -424,11 +424,11 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
             }
             if (spcurrentFurniture && !TESObjectREFR_GetOwner(spcurrentFurniture)) {
               int count = ItemsInList(&self->pMiddleHigh->RefListChairBed);
-              int index = BSRandom::UnsignedInt(0xffffffff) % count;
-              if (index >= count)
-                index = count;
+              int irandom = BSRandom::UnsignedInt(0xffffffff) % count;
+              if (irandom >= count)
+                irandom = count;
               self->pMiddleHigh->hCurrentFurniture =
-                  GetHandle(GetNthItem(&self->pMiddleHigh->RefListChairBed, index));
+                  GetHandle(GetNthItem(&self->pMiddleHigh->RefListChairBed, irandom));
               BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
             }
           }

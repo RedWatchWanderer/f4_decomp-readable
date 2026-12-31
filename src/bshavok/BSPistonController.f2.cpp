@@ -94,12 +94,12 @@ BSPistonController::BSPistonController(NiAVObject *apPiston, PistonTarget *apTar
   NiAVObject *first = node->children[0];
   if (!first)
     return;
-  NiNode *firstNode = first->IsNode();
-  if (!firstNode)
+  NiNode *pshaftNode = first->IsNode();
+  if (!pshaftNode)
     return;
-  NiAVObject *second = firstNode->children[0];
-  if (second) {
-    secondLength = fabsf(second->local.translate.x);
+  NiAVObject *pupperMount = pshaftNode->children[0];
+  if (pupperMount) {
+    secondLength = fabsf(pupperMount->local.translate.x);
     firstLength = fabsf(first->local.translate.x);
     hasLengths = true;
   }
@@ -401,11 +401,11 @@ void BSPistonController::UpdateWorldData(NiUpdateData &arUpdateData) {
             length = maxTravel;
         else if (length < fShaftLength)
             length = fShaftLength;
-        NiNode *child = m_pkSceneObject->m_kChildren.data[0];
-        if (child) {
-            const NiPoint3& start = child->GetTranslate();
-            child->SetTranslate(NiPoint3(length, start.y, start.z));
-            NiNode *end = child->m_kChildren.data[0];
+        NiNode *pshaft = m_pkSceneObject->m_kChildren.data[0];
+        if (pshaft) {
+            const NiPoint3& start = pshaft->GetTranslate();
+            pshaft->SetTranslate(NiPoint3(length, start.y, start.z));
+            NiNode *end = pshaft->m_kChildren.data[0];
             if (end) {
                 const NiPoint3& tip = end->GetTranslate();
                 end->SetTranslate(NiPoint3(distance - (length + fPistonLength), tip.y, tip.z));

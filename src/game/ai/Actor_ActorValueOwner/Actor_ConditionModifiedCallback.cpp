@@ -154,7 +154,7 @@ static __forceinline void SendEvent(Actor *actor, const ActorValueInfo &info,
 void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
                                float afOriginalValue, float afDelta,
                                Actor *apActorSource) {
-  const bool changed =
+  const bool bcrippleStatusChanged =
       (afOriginalValue <= 0 && afOriginalValue + afDelta > 0) ||
       (afOriginalValue > 0 && afOriginalValue + afDelta <= 0);
   if (GetValue(apActor, *ActorValue::QInstance().pIGNORE_CRIPPLED_LIMBS) == 0) {
@@ -162,17 +162,17 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
         &arInfo == ActorValue::QInstance().pRIGHT_ATTACK_CONDITION ||
         &arInfo == ActorValue::QInstance().pATTACK_CONDITION_ALT1 ||
         &arInfo == ActorValue::QInstance().pATTACK_CONDITION_ALT2)
-      AttackConditionModified(apActor, arInfo, changed);
+      AttackConditionModified(apActor, arInfo, bcrippleStatusChanged);
     else if (&arInfo == ActorValue::QInstance().pLEFT_MOBILITY_CONDITION ||
              &arInfo == ActorValue::QInstance().pRIGHT_MOBILITY_CONDITION)
-      MobilityConditionModified(apActor, arInfo, changed);
+      MobilityConditionModified(apActor, arInfo, bcrippleStatusChanged);
     else if (&arInfo == ActorValue::QInstance().pPERCEPTION_CONDITION)
-      PerceptionConditionModified(apActor, changed, afOriginalValue + afDelta);
+      PerceptionConditionModified(apActor, bcrippleStatusChanged, afOriginalValue + afDelta);
     else if (&arInfo == ActorValue::QInstance().pBRAIN_CONDITION)
-      BrainConditionModified(*apActor, changed, afOriginalValue + afDelta);
+      BrainConditionModified(*apActor, bcrippleStatusChanged, afOriginalValue + afDelta);
     else
       ActorValue::QInstance();
-    if (changed) {
+    if (bcrippleStatusChanged) {
       bool crippled = afOriginalValue + afDelta <= 0;
       SendEvent(apActor, arInfo, crippled, false);
       if (crippled && !ActorMethods(apActor).IsDead(apActor, false) &&
@@ -188,39 +188,39 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
                    *ActorValue::QInstance().pRIGHT_MOBILITY_CONDITION) <= 0;
       MovementControllerNPC_SetCrippled(Actor_QMovementControllerNPC(apActor).pPtr, impaired);
       if (!crippled) {
-        BGSBodyPartData *parts = Actor_GetBodyPartData(apActor);
-        if (parts)
+        BGSBodyPartData *pbodyPartData = Actor_GetBodyPartData(apActor);
+        if (pbodyPartData)
           for (int i = 0; i < 26; ++i) {
-            BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, i);
-            if (part && part->actorValue == &arInfo) {
-              unsigned index = part->hideIndex;
+            BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, i);
+            if (pbodyPart && pbodyPart->actorValue == &arInfo) {
+              unsigned index = pbodyPart->hideIndex;
               BGSBodyPart_HideOnCrippleGeometry(index, ActorMethods(apActor).Get3D(apActor));
-              BGSBodyPart_RemoveOnCrippleArtObject(part, apActor);
+              BGSBodyPart_RemoveOnCrippleArtObject(pbodyPart, apActor);
             }
           }
       }
     }
-    TESRace *race = ActorMethods(apActor).GetVisualsRace(apActor);
-    if (race && race->subsegments()) {
+    TESRace *prace = ActorMethods(apActor).GetVisualsRace(apActor);
+    if (prace && prace->subsegments()) {
       bool wasDamaged = afOriginalValue <= iPartialCrippleAV_uValue_str;
       bool damaged = afOriginalValue + afDelta <= iPartialCrippleAV_uValue_str;
       if (wasDamaged != damaged)
         SendEvent(apActor, arInfo, damaged, true);
     }
   }
-  BGSObjectInstanceExtra *extra = reinterpret_cast<BGSObjectInstanceExtra *>(
+  BGSObjectInstanceExtra *pinstanceExtra = reinterpret_cast<BGSObjectInstanceExtra *>(
       apActor->spExtraList.pPtr->Get(0x35));
-  if (extra) {
+  if (pinstanceExtra) {
     bool update = false;
     if (ActorMethods(apActor).GetVisualsRace(apActor)->subsegments())
-      update = BGSObjectInstanceExtra_UpdateLimbSubsegmentDamage(extra, *apActor, arInfo, afOriginalValue,
+      update = BGSObjectInstanceExtra_UpdateLimbSubsegmentDamage(pinstanceExtra, *apActor, arInfo, afOriginalValue,
                              afOriginalValue + afDelta);
     else if (afOriginalValue > 0 && afOriginalValue + afDelta <= 0) {
       IFormFactory *factory =
           IFormFactory_GetFormFactory(apActor->data.pObjectReference->cFormType);
       if (factory && factory->vtable->GetModTemplate(factory)) {
         unsigned uimodsRemaining = 0x7fffffff;
-        update = BGSObjectInstanceExtra_RemoveModsOnLimb(extra, *apActor, arInfo, uimodsRemaining, 0);
+        update = BGSObjectInstanceExtra_RemoveModsOnLimb(pinstanceExtra, *apActor, arInfo, uimodsRemaining, 0);
       }
     }
     if (update) {

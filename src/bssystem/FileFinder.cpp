@@ -331,8 +331,8 @@ struct Object
 void Object::FileFinder_GetFileTime_uint(_FILETIME* arFileTime, int aiArchiveType)
 {
     *arFileTime = _FILETIME();
-    Entry* entry = ArchiveManager_GetArchiveForFile(this, aiArchiveType);
-    Target* target = entry ? (Target*)entry->target : (Target*)this->target;
+    Entry* parchive = ArchiveManager_GetArchiveForFile(this, aiArchiveType);
+    Target* target = parchive ? (Target*)parchive->target : (Target*)this->target;
     FileFinder_PlatformGetFileTime(target, arFileTime);
 }
 }   // namespace ns_FileFinder_GetFileTime_uint
@@ -425,17 +425,17 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
     if (SearchAlternateSubdirectories(aiFlags, aiArchiveType))
     {
         unsigned int count = PathA.size;
-        for (unsigned int i = 0; i < count; ++i)
+        for (unsigned int I = 0; I < count; ++I)
         {
-            const char* pname = static_cast<const char**>(PathA.data)[i];
-            if (pname && _strnicmp(apFilePath, pname, strlen(pname)))
+            const char* pp = static_cast<const char**>(PathA.data)[I];
+            if (pp && _strnicmp(apFilePath, pp, strlen(pp)))
             {
-                char fullPath[260];   // a real path buffer (MAX_PATH)
-                strcpy_s(fullPath, sizeof(fullPath), pname);
-                strcat_s(fullPath, sizeof(fullPath), apFilePath);
-                if (_access(fullPath, 0) != -1)
+                char pname[260];   // a real path buffer (MAX_PATH)
+                strcpy_s(pname, sizeof(pname), pp);
+                strcat_s(pname, sizeof(pname), apFilePath);
+                if (_access(pname, 0) != -1)
                 {
-                    strcpy_s(apFilePath, sizeof(fullPath), fullPath);
+                    strcpy_s(apFilePath, sizeof(pname), pname);
                     return kOnDisk;
                 }
             }

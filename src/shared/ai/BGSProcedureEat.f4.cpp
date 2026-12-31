@@ -253,16 +253,16 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
     if (!rExecState.pFoodObject && !rExecState.eObjectType) {
         void* pDataList = arContext.rParams.pDataList;
         BGSPackageDataBase* pTargetData = Parameters.GetParam(0, pDataList);
-        PackageTarget* pTarget = pTargetData ? pTargetData->GetTarget() : 0;
-        switch (pTarget ? pTarget->GetTargType() : -1) {
+        PackageTarget* ptargetFood = pTargetData ? pTargetData->GetTarget() : 0;
+        switch (ptargetFood ? ptargetFood->GetTargType() : -1) {
         case PACK_TARG_TYPE_FORM: {
-            TESForm* pForm = pTarget->GetTargObject();
+            TESForm* pForm = ptargetFood->GetTargObject();
             if (pForm && pForm->IsBoundObject())
                 rExecState.pFoodObject = static_cast<TESBoundObject*>(pForm);
             break;
         }
         case PACK_TARG_TYPE_OBJECT_TYPE:
-            rExecState.eObjectType = pTarget->GetTargObjectType();
+            rExecState.eObjectType = ptargetFood->GetTargObjectType();
             break;
         case PACK_TARG_TYPE_SELF_FOOD: {
             Actor* pActor = arContext.rParams.pActor;
@@ -270,9 +270,9 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
             break;
         }
         default:
-            if (pTarget) {
+            if (ptargetFood) {
                 AITargetContext targetContext(arContext.rParams.pActor, arContext.rParams.pTargetRef);
-                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfoodRef(pTarget->GetRef(targetContext));
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfoodRef(ptargetFood->GetRef(targetContext));
                 if (spfoodRef)
                     rExecState.pFoodObject = spfoodRef->pObjectReference;
             }
@@ -455,14 +455,14 @@ extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor &arActo
 // src: PC_PDB_2019 0x1406cc180
 void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
   Actor *actor = arContext.pData->pActor;
-  AIProcess *process = actor->pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = actor->pCurrentProcess;
+  if (!pproc)
     return;
-  if (AIProcess_GetEating(process)) {
+  if (AIProcess_GetEating(pproc)) {
     if ((Actor_IsPathing(actor) && actor->GetSitSleepState() != 3) ||
         PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-      AIProcess_StopCurrentIdle(process, *actor, false, true);
-      AIProcess_SetEating(process, false);
+      AIProcess_StopCurrentIdle(pproc, *actor, false, true);
+      AIProcess_SetEating(pproc, false);
     }
     return;
   }
@@ -470,7 +470,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
   unsigned sitState = actor->GetSitSleepState();
   if (actor->IsTalking() || AIProcess_GetGreetingFlag(actor->pCurrentProcess) ||
       (sitState != 3 && (sitState != 0 || Actor_IsPathing(actor))) ||
-      PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_2(process))
+      PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_2(pproc))
     return;
   if (!bCreateFakeFood && !bAteRealFood) {
     bool bfoundItem = false;
@@ -488,7 +488,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
         ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, foodInstance, 0, 1, 0, false, false,
                       true, false, false);
       }
-      AIProcess_SetCurrentActionComplete(process, true);
+      AIProcess_SetCurrentActionComplete(pproc, true);
       Actor_Eat(actor, pTargetFoodObject, 0);
       bAteRealFood = true;
     } else {
@@ -519,7 +519,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
         break;
       }
       if (pTargetFoodObject)
-        AIProcess_SetCurrentActionComplete(process, true);
+        AIProcess_SetCurrentActionComplete(pproc, true);
       else {
         BGSProcessContext_SetNodeFailed(&arContext);
         return;
@@ -530,11 +530,11 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
     }
   }
   if (pTargetFoodObject) {
-    TESBoundObject *previous = process->pItemBeingUsed;
-    AIProcess_SetItemBeingUsed(process, pTargetFoodObject);
-    if (AIProcess_FindSpecialIdletoPlay(process, *actor, DO_ACTION_IDLE, pTargetFoodObject, 0))
-      AIProcess_SetEating(process, true);
-    AIProcess_SetItemBeingUsed(process, previous);
+    TESBoundObject *previous = pproc->pItemBeingUsed;
+    AIProcess_SetItemBeingUsed(pproc, pTargetFoodObject);
+    if (AIProcess_FindSpecialIdletoPlay(pproc, *actor, DO_ACTION_IDLE, pTargetFoodObject, 0))
+      AIProcess_SetEating(pproc, true);
+    AIProcess_SetItemBeingUsed(pproc, previous);
   }
 }
 }   // namespace ns_BGSProcedureEatExecState_ProcessHigh

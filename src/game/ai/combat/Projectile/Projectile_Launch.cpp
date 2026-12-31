@@ -274,7 +274,7 @@ static __forceinline ProjectileHandle GetHandle(Projectile *apRef) {
 ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
     MemoryContext context(0x6a);
     NiPointer<Projectile> spProjectile;
-    bool created = true;
+    bool binitialize = true;
     FindMatchingProjectileFunctor functor;
     if (arData.pProjectileBase) {
         switch (arData.pProjectileBase->GetType()) {
@@ -298,7 +298,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                 if (spProjectile) {
                     spProjectile->fAge = 0.0f;
                     spProjectile->HandleExisting();
-                    created = false;
+                    binitialize = false;
                     break;
                 }
             }
@@ -318,7 +318,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             spProjectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(arData, functor);
             if (spProjectile) {
                 FlameProjectile_ResetExpirationTimer(spProjectile);
-                created = false;
+                binitialize = false;
             } else {
                 void *storage = TESObjectREFR_operator_new(0x280);
                 spProjectile = storage ? FlameProjectile_ctor_ProjectileLaunchData(storage, arData) : 0;
@@ -352,17 +352,17 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
         if (arData.pShooter && player)
             spProjectile->SetFlag(0x200000, arData.bAutoAim);
         Actor *shooterActor = arData.pShooter ? AsActor(arData.pShooter) : 0;
-        AIProcess *process = shooterActor ? shooterActor->pCurrentProcess : 0;
+        AIProcess *pshooterProcess = shooterActor ? shooterActor->pCurrentProcess : 0;
         if (arData.bForceTracer) {
             spProjectile->uiFlags |= 0x10;
-        } else if (process) {
+        } else if (pshooterProcess) {
             unsigned char frequency = arData.pProjectileBase->tracerFrequency;
-            unsigned char counter = AIProcess_GetTracerCounter(process) + 1;
+            unsigned char counter = AIProcess_GetTracerCounter(pshooterProcess) + 1;
             spProjectile->SetFlag(0x10, frequency && counter >= frequency);
             if (frequency)
-                AIProcess_SetTracerCounter(process, counter % frequency);
+                AIProcess_SetTracerCounter(pshooterProcess, counter % frequency);
             else
-                AIProcess_SetTracerCounter(process, 0);
+                AIProcess_SetTracerCounter(pshooterProcess, 0);
         } else if (arData.pProjectileBase) {
             unsigned char frequency = arData.pProjectileBase->tracerFrequency;
             if (frequency)
@@ -370,7 +370,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
         }
         if (arData.pDesiredTarget)
             spProjectile->hDesiredTarget = GetHandle(arData.pDesiredTarget);
-        if (created) {
+        if (binitialize) {
             Actor *actor = 0;
             if (arData.pShooter) {
                 actor = AsActor(arData.pShooter);
@@ -388,12 +388,12 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                 if (owner)
                     TESObjectREFR_SetOwner(spProjectile, owner);
             }
-            if (process) {
+            if (pshooterProcess) {
                 BGSObjectInstance weapon(arData.FromWeapon);
                 if (weapon.pObject && weapon.pObject->type >= 7 && weapon.pObject->type <= 9 &&
                     TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.instanceData)) {
                     EquippedWeapon equippedWeap;
-                    float power = AIProcess_GetEquippedWeapon(process, arData.EquipIndex, equippedWeap)
+                    float power = AIProcess_GetEquippedWeapon(pshooterProcess, arData.EquipIndex, equippedWeap)
                                       ? CombatFormulas_CalcWeaponPower(equippedWeap, *actor, true)
                                       : 1.0f;
                     float minPower = weapon.instanceData ? weapon.instanceData->minPowerPerShot

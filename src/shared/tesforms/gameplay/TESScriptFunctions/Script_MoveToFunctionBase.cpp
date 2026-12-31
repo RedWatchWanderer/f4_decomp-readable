@@ -194,7 +194,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
   if (!sptargetref.m_pObject)
     sptargetref = apTargetRef;
   TESObjectREFR *target = sptargetref.m_pObject;
-  TESObjectCELL *cell = target->pParentCell;
+  TESObjectCELL *pCell = target->pParentCell;
   TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
   NiPoint3 rotation = sptargetref.m_pObject->data.Angle;
   NiPoint3 position = sptargetref.m_pObject->data.Location;
@@ -211,8 +211,8 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
     loc.bIsValid = true;
     if (world)
       loc.pWorld = world;
-    else if (cell && cell->Interior())
-      loc.pInterior = cell;
+    else if (pCell && pCell->Interior())
+      loc.pInterior = pCell;
     ObjectRefHandle furniture;
     if (!(target->m_uiRefCount & 0x3ff)) {
       furniture.iBits = BSUntypedPointerHandle_21_5_hNull;
@@ -224,23 +224,23 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
       pPlayer_2->RequestPositionPlayer(loc);
     }
   } else if (Actor *actor = apMoveRef->cFormType == 65 ? static_cast<Actor *>(apMoveRef) : 0) {
-    Actor_WarpTo(actor, position, rotation.z, 0, cell, world, true, false, false);
+    Actor_WarpTo(actor, position, rotation.z, 0, pCell, world, true, false, false);
   } else {
     if (!Dispatch(apMoveRef)->Get3D(apMoveRef) && apMoveRef->spExtraList.pPtr->HasExtra(60))
       TESObjectREFR_MoveHavokSaveData(apMoveRef, position, rotation);
     TESObjectREFR_SetLocationOnReference(apMoveRef, position);
     TESObjectREFR_SetAngleOnReference(apMoveRef, rotation);
-    if (cell && tes_2->IsCellLoaded(cell, false)) {
-      if (NiAVObject *node = Dispatch(apMoveRef)->Get3D(apMoveRef)) {
-        node->local.m_Translate = apMoveRef->data.Location;
+    if (pCell && tes_2->IsCellLoaded(pCell, false)) {
+      if (NiAVObject *p3D = Dispatch(apMoveRef)->Get3D(apMoveRef)) {
+        p3D->local.m_Translate = apMoveRef->data.Location;
         NiMatrix3 rot;
-        CopyRotation(node->local.m_Rotate, TESObjectREFR_GetOrientation(apMoveRef, rot));
-        bhkNPCollisionObject::ResetSim(node, true);
+        CopyRotation(p3D->local.m_Rotate, TESObjectREFR_GetOrientation(apMoveRef, rot));
+        bhkNPCollisionObject::ResetSim(p3D, true);
         NiUpdateData UpdateData;
-        NiAVObject_Update(node, UpdateData);
+        NiAVObject_Update(p3D, UpdateData);
       }
     }
-    TESObjectREFR_MoveRefToNewSpace(apMoveRef, cell, world);
+    TESObjectREFR_MoveRefToNewSpace(apMoveRef, pCell, world);
     if (apMoveRef->pParentCell && tes_2->IsCellLoaded(apMoveRef->pParentCell, false))
       Dispatch(apMoveRef)->InitHavok(apMoveRef);
   }

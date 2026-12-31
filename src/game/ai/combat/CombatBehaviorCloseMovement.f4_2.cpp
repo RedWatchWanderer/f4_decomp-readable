@@ -181,22 +181,22 @@ bool CombatBehaviorContextCloseMovement::CheckOutOfRange() const {
   ActorRef spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
   c = CurrentController();
   ActorRef sptarget(ActorSource(c->spCachedTarget, c->hTarget));
-  CombatState *state = CurrentController()->pCombatState;
+  CombatState *pcombatState = CurrentController()->pCombatState;
   Actor *attacker = spattacker.actor, *target = sptarget.actor;
   CombatRange advanceRanges = {0, 0};
   CombatAIFormulas_CalcAdvanceRanges(attacker, target, advanceRanges);
-  float range = state->melee ? advanceRanges.min +
+  float range = pcombatState->melee ? advanceRanges.min +
                                    CurrentController()->pCombatInventory->reach
                              : fCombatAcquireTargetRange_uValue_str;
   if (spTargetLocation && !(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(attacker, target) >= range * range) &&
       CombatTargetLocation_CheckAngle(spTargetLocation, target->location, attacker->location,
                     1.0f))
     outside = false;
-  else if (state->melee)
+  else if (pcombatState->melee)
     outside = CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(attacker, target, fCombatAnticipateTime_uValue_str) > range * range;
   else {
     NiPoint3 lastKnownLocation;
-    if (CombatState_GetTargetLastKnownLocation(state, lastKnownLocation) &&
+    if (CombatState_GetTargetLastKnownLocation(pcombatState, lastKnownLocation) &&
         CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, lastKnownLocation) < range * range)
       outside = false;
   }

@@ -189,160 +189,160 @@ struct ShaderMacro {
 
 ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 {
-    unsigned count = 0;
+    unsigned uicurrentMacro = 0;
     if (flags & 0x1) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "VC";
         macro.definition = "";
     }
     if (flags & 0x2) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "SKINNED";
         macro.definition = "";
     }
     if (flags & 0x4) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "MODELSPACENORMALS";
         macro.definition = "";
     }
     if (flags & 0x8) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "PROJECTED_UV";
         macro.definition = "";
     }
     if (flags & 0x10) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "ANISO_LIGHTING";
         macro.definition = "";
     }
     if (flags & 0x20) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "PIPBOY_SCREEN";
         macro.definition = "";
     }
     if (flags & 0x80) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "MENU_SCREEN";
         macro.definition = "";
     }
     if (flags & 0x40) {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "GRADIENT_REMAP";
         macro.definition = "";
     }
     switch ((flags >> 8) & 0x3f) {
     case 1: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "ENVMAP";
         macro.definition = "";
         break;
     }
     case 2: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "GLOWMAP";
         macro.definition = "";
         break;
     }
     case 3: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "PARALLAX";
         macro.definition = "";
         break;
     }
     case 4: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "FACE";
         macro.definition = "";
         break;
     }
     case 5: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "SKIN_TINT";
         macro.definition = "";
         break;
     }
     case 6: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "HAIR";
         macro.definition = "";
         break;
     }
     case 7: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "PARALLAX_OCC";
         macro.definition = "";
         break;
     }
     case 14: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "MULTI_INDEX";
         macro.definition = "";
-        ShaderMacro& extraMacro = macros[count++];
+        ShaderMacro& extraMacro = macros[uicurrentMacro++];
         extraMacro.name = "SPARKLE";
         extraMacro.definition = "";
         break;
     }
     case 9: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "LODLANDSCAPE";
         macro.definition = "";
         break;
     }
     case 18: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "LODLANDSCAPE";
         macro.definition = "";
-        ShaderMacro& extraMacro = macros[count++];
+        ShaderMacro& extraMacro = macros[uicurrentMacro++];
         extraMacro.name = "LODLANDNOISE";
         extraMacro.definition = "";
         break;
     }
     case 13: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "LODOBJECTS";
         macro.definition = "";
         break;
     }
     case 15: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "LODOBJECTSHD";
         macro.definition = "";
         break;
     }
     case 11: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "MULTI_LAYER_PARALLAX";
         macro.definition = "";
-        ShaderMacro& extraMacro = macros[count++];
+        ShaderMacro& extraMacro = macros[uicurrentMacro++];
         extraMacro.name = "ENVMAP";
         extraMacro.definition = "";
         break;
     }
     case 12: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "TREE_ANIM";
         macro.definition = "";
         break;
     }
     case 16: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "EYE";
         macro.definition = "";
         break;
     }
     case 17: {
-        ShaderMacro& macro = macros[count++];
+        ShaderMacro& macro = macros[uicurrentMacro++];
         macro.name = "CLOUD";
         macro.definition = "";
-        ShaderMacro& extraMacro = macros[count++];
+        ShaderMacro& extraMacro = macros[uicurrentMacro++];
         extraMacro.name = "INSTANCED";
         extraMacro.definition = "";
         break;
     }
     }
-    macros[count].name = "DIRSPLITS";
-    macros[count++].definition = "2";
-    ShaderMacro& end = macros[count++];
+    macros[uicurrentMacro].name = "DIRSPLITS";
+    macros[uicurrentMacro++].definition = "2";
+    ShaderMacro& end = macros[uicurrentMacro++];
     end.name = 0;
     end.definition = 0;
     return macros;

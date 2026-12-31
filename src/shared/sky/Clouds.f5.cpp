@@ -473,19 +473,19 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
                 }
             }
 
-            NiPoint2 speed = pCurrentWeather->GetCloudLayerSpeed(i);
+            NiPoint2 cloudspeed = pCurrentWeather->GetCloudLayerSpeed(i);
             if (pLastWeather)
             {
-                speed *= apSky->fCurrentWeatherPct;
+                cloudspeed *= apSky->fCurrentWeatherPct;
 
                 NiPoint2 lastcloudspeed;
                 lastcloudspeed = pLastWeather->GetCloudLayerSpeed(i);
                 lastcloudspeed *= 1.0f - apSky->fCurrentWeatherPct;
-                speed += lastcloudspeed;
+                cloudspeed += lastcloudspeed;
             }
 
-            speed *= afSecondsPassed * 0.1f;
-            AddCloudTexCoordOffset((unsigned short)i, speed);
+            cloudspeed *= afSecondsPassed * 0.1f;
+            AddCloudTexCoordOffset((unsigned short)i, cloudspeed);
         }
     }
 

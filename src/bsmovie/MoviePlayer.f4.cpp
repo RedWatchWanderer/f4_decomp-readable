@@ -84,8 +84,8 @@ bool MoviePlayer::Open(const Movie::PlaybackSettings& arSettings) {
     void* storage = MemoryManager::Instance().Allocate(sizeof(Movie), 0, false);
     pCurrentMovie = storage ? new (storage) Movie : nullptr;
 
-    const bool opened = pCurrentMovie->OpenBink(arSettings);
-    if (!opened) {
+    const bool bresult = pCurrentMovie->OpenBink(arSettings);
+    if (!bresult) {
         if (pCurrentMovie) {
             delete pCurrentMovie;
             pCurrentMovie = nullptr;
@@ -97,7 +97,7 @@ bool MoviePlayer::Open(const Movie::PlaybackSettings& arSettings) {
         }
     }
 
-    return opened;
+    return bresult;
 }
 }   // namespace ns_MoviePlayer_Open
 

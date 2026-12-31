@@ -305,23 +305,23 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightFOV(float afFOV)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
-    if (pExtra)
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    if (pextra)
     {
-        pExtra->fFOV = afFOV;
-        if (pExtra->IsDefault())
+        pextra->fFOV = afFOV;
+        if (pextra->IsDefault())
         {
             BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pExtra->ucType);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
     }
     else if (afFOV != 0.0f)
     {
-        pExtra = new ExtraLightData;
-        pExtra->fFOV = afFOV;
-        ExtraDataList_AddExtra(this, pExtra);
+        pextra = new ExtraLightData;
+        pextra->fFOV = afFOV;
+        ExtraDataList_AddExtra(this, pextra);
     }
 }
 }   // namespace ns_ExtraDataList_SetLightFOV
@@ -482,9 +482,9 @@ void ExtraDataList::SetLightFade(float afFade)
     }
     else if (afFade != 0.0f)
     {
-        ExtraLightData* pCreated = new ExtraLightData();
-        pCreated->Data_fFade = afFade;
-        AddExtra(pCreated);
+        ExtraLightData* pextra = new ExtraLightData();
+        pextra->Data_fFade = afFade;
+        AddExtra(pextra);
     }
 
     kContext.Leave();
@@ -598,23 +598,23 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightShadowDepthBias(float afShadowDepthBias)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
-    if (pExtra)
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    if (pextra)
     {
-        pExtra->fShadowDepthBias = afShadowDepthBias;
-        if (pExtra->IsDefault())
+        pextra->fShadowDepthBias = afShadowDepthBias;
+        if (pextra->IsDefault())
         {
             BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pExtra->ucType);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
     }
     else if (afShadowDepthBias != 1.0f)
     {
-        pExtra = new ExtraLightData;
-        pExtra->fShadowDepthBias = afShadowDepthBias;
-        ExtraDataList_AddExtra(this, pExtra);
+        pextra = new ExtraLightData;
+        pextra->fShadowDepthBias = afShadowDepthBias;
+        ExtraDataList_AddExtra(this, pextra);
     }
 }
 }   // namespace ns_ExtraDataList_SetLightShadowDepthBias
@@ -955,19 +955,19 @@ public:
 
 void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& arVelocity)
 {
-    Node_ExtraWaterCurrentZoneData_ctor* node = ExtraDataList_GetExtraData(0xab);
-    if (!node)
+    Node_ExtraWaterCurrentZoneData_ctor* pextra = ExtraDataList_GetExtraData(0xab);
+    if (!pextra)
     {
         if (arVelocity.x == NiPoint3_ZERO && arVelocity.y == NiPoint3_ZERO_y && arVelocity.z == NiPoint3_ZERO_z)
             return;
-        node = new Node_ExtraWaterCurrentZoneData_ctor();
-        ExtraDataList_AddExtra(node);
-        if (!node)
+        pextra = new Node_ExtraWaterCurrentZoneData_ctor();
+        ExtraDataList_AddExtra(pextra);
+        if (!pextra)
             return;
     }
-    node->x = arVelocity.x;
-    node->y = arVelocity.y;
-    node->z = arVelocity.z;
+    pextra->x = arVelocity.x;
+    pextra->y = arVelocity.y;
+    pextra->z = arVelocity.z;
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity
 
@@ -1008,9 +1008,9 @@ struct VectorObject
 // src: reasoned name
 void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* arVelocity)
 {
-    VectorObject* obj = (VectorObject*)ExtraDataList_GetExtraData(self, 0xAB);
+    VectorObject* pextra = (VectorObject*)ExtraDataList_GetExtraData(self, 0xAB);
 
-    if (!obj)
+    if (!pextra)
     {
         if (NiPoint3_ZERO == arVelocity[0] &&
             NiPoint3_ZERO_y == arVelocity[1] &&
@@ -1021,15 +1021,15 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x70, 0, false);
-        obj = memory ? (VectorObject*)ExtraWaterCurrentZoneData_ctor(memory) : NULL;
-        ExtraDataList_AddExtra(self, obj);
-        if (!obj)
+        pextra = memory ? (VectorObject*)ExtraWaterCurrentZoneData_ctor(memory) : NULL;
+        ExtraDataList_AddExtra(self, pextra);
+        if (!pextra)
             return;
     }
 
-    obj->m_fField58 = arVelocity[0];
-    obj->m_fField5C = arVelocity[1];
-    obj->m_fField60 = arVelocity[2];
+    pextra->m_fField58 = arVelocity[0];
+    pextra->m_fField5C = arVelocity[1];
+    pextra->m_fField60 = arVelocity[2];
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity
 

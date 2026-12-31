@@ -295,8 +295,8 @@ void NiPSysData::LoadBinary(NiStream &kStream)
     if (kStream.m_uiNifFileVersion < 0x0a030005 && m_pkRotations) {
         m_pfRotationAngles = static_cast<float*>(NiMalloc_uint64(m_usVertices * sizeof(float)));
         m_pkRotationAxes = new NiPoint3[m_usVertices];
-        for (unsigned short i = 0; i < m_usVertices; ++i)
-            NiQuaternion_ToAngleAxis(&m_pkRotations[i], m_pfRotationAngles[i], m_pkRotationAxes[i]);
+        for (unsigned short us = 0; us < m_usVertices; ++us)
+            NiQuaternion_ToAngleAxis(&m_pkRotations[us], m_pfRotationAngles[us], m_pkRotationAxes[us]);
         NiParticlesData_ReplaceRotations(this, 0);
     }
     m_pkParticleInfo = new NiParticleInfo[m_usVertices];

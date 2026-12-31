@@ -69,10 +69,10 @@ public:
 NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141bb5460 context(0x3c);
-    NiIntegerExtraData* clone = new NiIntegerExtraData;
-    NiExtraData_CopyMembers(clone, kCloning);
-    clone->value = value;
-    return clone;
+    NiIntegerExtraData* pkObject = new NiIntegerExtraData;
+    NiExtraData_CopyMembers(pkObject, kCloning);
+    pkObject->value = value;
+    return pkObject;
 }
 }   // namespace ns_NiIntegerExtraData_CreateClone
 

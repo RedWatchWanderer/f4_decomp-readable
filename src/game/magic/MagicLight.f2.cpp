@@ -113,22 +113,22 @@ void MagicLight::Update(float afDelta)
             NiColor color(static_cast<float>(static_cast<unsigned char>(ucolor)),
                           static_cast<float>(static_cast<unsigned char>(static_cast<unsigned short>(ucolor) >> 8)),
                           static_cast<float>(static_cast<unsigned char>(ucolor >> 16)));
-            float fLightScale;
+            float flightScale;
             if (bFadeIn)
-                fLightScale = fFadeTimer / fFadeTargetTime;
+                flightScale = fFadeTimer / fFadeTargetTime;
             else
-                fLightScale = 1.0f - fFadeTimer / fFadeTargetTime;
-            if (fLightScale > 1.0f)
+                flightScale = 1.0f - fFadeTimer / fFadeTargetTime;
+            if (flightScale > 1.0f)
             {
                 fFadeTargetTime = 0.0f;
-                fLightScale = 1.0f;
+                flightScale = 1.0f;
             }
-            else if (fLightScale < 0.0f)
+            else if (flightScale < 0.0f)
             {
                 fFadeTargetTime = 0.0f;
-                fLightScale = 0.0f;
+                flightScale = 0.0f;
             }
-            color *= fLightScale / 255.0f;
+            color *= flightScale / 255.0f;
             LightData.spLight->m_kDiff = color;
         }
         pLightObject->Update(LightData, 0, afDelta);

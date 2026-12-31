@@ -60,22 +60,22 @@ void BGSIdleCollection::CopyComponent(BaseFormComponent* apCopyFC)
 {
     MemoryContext context(98);
 
-    BGSIdleCollection* pCopy = dynamic_cast<BGSIdleCollection*>(apCopyFC);
-    if (!pCopy)
+    BGSIdleCollection* pcopy = dynamic_cast<BGSIdleCollection*>(apCopyFC);
+    if (!pcopy)
         return;
 
-    cIdleFlags = pCopy->cIdleFlags;
+    cIdleFlags = pcopy->cIdleFlags;
 
     delete[] pIdleArray;
     pIdleArray = 0;
     cIdleCount = 0;
 
-    if (pCopy->cIdleCount)
+    if (pcopy->cIdleCount)
     {
-        pIdleArray = new TESIdleForm*[pCopy->cIdleCount];
-        memcpy(pIdleArray, pCopy->pIdleArray, pCopy->cIdleCount * sizeof(TESIdleForm*));
-        cIdleCount = pCopy->cIdleCount;
+        pIdleArray = new TESIdleForm*[pcopy->cIdleCount];
+        memcpy(pIdleArray, pcopy->pIdleArray, pcopy->cIdleCount * sizeof(TESIdleForm*));
+        cIdleCount = pcopy->cIdleCount;
     }
 
-    fTimerCheckForIdle = pCopy->fTimerCheckForIdle;
+    fTimerCheckForIdle = pcopy->fTimerCheckForIdle;
 }

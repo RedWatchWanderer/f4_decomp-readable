@@ -595,7 +595,7 @@ bool ModelReferenceEffect::Update(float afTimeDelta) throw()
         return false;
 
     finished = CheckAge() || !controller;
-    bool keepUpdating = true;
+    bool bresult = true;
 
     if (spArtObject3D.get()) {
         UpdatePosition();
@@ -638,9 +638,9 @@ bool ModelReferenceEffect::Update(float afTimeDelta) throw()
         }
 
         if (IsFlagSet(kArtFinished))
-            keepUpdating = false;
+            bresult = false;
     }
-    return keepUpdating;
+    return bresult;
 }
 }   // namespace ns_ModelReferenceEffect_Update
 #pragma pop_macro("RESERVED_VIRTUAL")
@@ -938,11 +938,11 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         AnimationStreamSaveGame* saveStream = new (saveStreamStorage) AnimationStreamSaveGame(apSaveGameBuffer);
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
-        const uint32_t uistart = apSaveGameBuffer->StartVariableSizedValue();
+        const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
         const uint32_t uiposition = apSaveGameBuffer->m_size;
         if (!SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs()))
             TESObjectREFR::SaveControllerManager(pmanager, apSaveGameBuffer, -1.0f);
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, uistart);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
     const uint32_t uisaveFlags = uiFlags & ~0x10;
@@ -1358,10 +1358,10 @@ extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* se
     RefAttachTechniqueInput* sub = &self->HitEffectArtData;
     void** vtbl = reinterpret_cast<void**>(sub->vtable);
     reinterpret_cast<void(*)(RefAttachTechniqueInput*)>(vtbl[1])(sub);
-    void* result = ReferenceEffect_GetTargetActor(self);
-    if (result != nullptr) {
-        void** rvtbl = *reinterpret_cast<void***>(result);
-        reinterpret_cast<void(*)(void*)>(rvtbl[0xA0])(result);
+    void* ptargetActor = ReferenceEffect_GetTargetActor(self);
+    if (ptargetActor != nullptr) {
+        void** rvtbl = *reinterpret_cast<void***>(ptargetActor);
+        reinterpret_cast<void(*)(void*)>(rvtbl[0xA0])(ptargetActor);
     }
 }
 }   // namespace ns_ModelReferenceEffect_DetachHitEffectArt
@@ -1637,15 +1637,15 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 {
     if ((flags & 1) && listener)
     {
-        Actor* actor = ReferenceEffect_GetTargetActor();
-        if (actor && actor == TESObjectREFR_pPlayerRefr)
+        Actor* ptargetActor = ReferenceEffect_GetTargetActor();
+        if (ptargetActor && ptargetActor == TESObjectREFR_pPlayerRefr)
         {
-            void* data = slot.data;
+            void* pfromNode = slot.data;
             ModelReferenceEffect_DetachHitEffectArt();
-            TargetItem* item = actor->GetCurrent3D()->GetItem();
+            TargetItem* item = ptargetActor->GetCurrent3D()->GetItem();
             slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(item);
             ModelReferenceEffect_AttachHitEffectArt();
-            listener->Notify(data, item);
+            listener->Notify(pfromNode, item);
         }
     }
 }
@@ -1699,8 +1699,8 @@ void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base,
 {
     ModelReferenceNodePointer node;
     node.object = 0;
-    ModelReferenceModel* model = ReferenceEffect_GetTargetActor(reinterpret_cast<ModelReferenceEffectBase*>(reinterpret_cast<char*>(base) - 0x48));
-    if (model && model->node.GetAnimationGraphManagerImpl(&node)) {
+    ModelReferenceModel* ptargetActor = ReferenceEffect_GetTargetActor(reinterpret_cast<ModelReferenceEffectBase*>(reinterpret_cast<char*>(base) - 0x48));
+    if (ptargetActor && ptargetActor->node.GetAnimationGraphManagerImpl(&node)) {
         if (*arspNewAnimGraphMgr) {
             BSAnimationGraphManager_AddDependentManager(node.object, arspNewAnimGraphMgr, true);
         }
@@ -1861,9 +1861,9 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
         loadStream.stream.vtbl = AnimationStreamLoadGame_vftable;
         loadStream.stream.buffer = &loadStream.buffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
-            void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
-            if (obj != 0)
-                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, real_bf800000);
+            void* pmanager = NiControllerManager_GetNiControllerManager(spArtObject3D);
+            if (pmanager != 0)
+                TESObjectREFR_LoadControllerManager(pmanager, &loadStream.buffer, real_bf800000);
         }
 
         AnimationStreamLoadGame_dtor(&loadStream.stream);

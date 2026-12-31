@@ -72,10 +72,10 @@ public:
 NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141bb78a0 context(0x3b);
-    NiBillboardNode* clone = new NiBillboardNode;
-    NiNode_CopyMembers(clone, kCloning);
-    clone->flags = flags;
-    return clone;
+    NiBillboardNode* pkObject = new NiBillboardNode;
+    NiNode_CopyMembers(pkObject, kCloning);
+    pkObject->flags = flags;
+    return pkObject;
 }
 }   // namespace ns_NiBillboardNode_CreateClone
 

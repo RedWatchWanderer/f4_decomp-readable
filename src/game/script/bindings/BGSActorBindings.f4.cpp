@@ -1319,11 +1319,11 @@ namespace GameScript
 // src: PC_PDB_2019 0x1413876a0
 bool mem_Actor_AddSpell(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, SpellItem* arg1, bool arg2)
 {
-    bool bResult = false;
+    bool bretVal = false;
     if (arg1)
     {
-        bResult = apSelf->AddSpell(arg1);
-        if (bResult && apSelf == TESObjectREFR_pPlayerRefr && arg2 && !pPlayer_2->IsHUDMessageSuppressed())
+        bretVal = apSelf->AddSpell(arg1);
+        if (bretVal && apSelf == TESObjectREFR_pPlayerRefr && arg2 && !pPlayer_2->IsHUDMessageSuppressed())
         {
             char buffer[1024];
             FormatTextBuffer(buffer, sizeof(buffer), "%s %s", arg1->GetFullNameComponent().GetFullName(), sAddItemtoSpellList_uValue_str);
@@ -1334,7 +1334,7 @@ bool mem_Actor_AddSpell(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
     {
         apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot add a None spell to the actor"), auiStackID, BSScript::Severity_Error);
     }
-    return bResult;
+    return bretVal;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Actor_AddSpell
@@ -2365,11 +2365,11 @@ SpellItem* GameScript_mem_Actor_GetEquippedSpell(BSScript::IVirtualMachine* apVM
     if (arg1 < Actor::kSlotTypeCount)
     {
         Actor::SlotTypes eSlot = (Actor::SlotTypes)arg1;
-        MagicItem* pItem = apSelf->pSelectedSpell[eSlot];
-        if (pItem)
+        MagicItem* pselectedSpell = apSelf->pSelectedSpell[eSlot];
+        if (pselectedSpell)
         {
-            if (pItem->cFormType == 0x19)
-                pSpell = reinterpret_cast<SpellItem*>(pItem);
+            if (pselectedSpell->cFormType == 0x19)
+                pSpell = reinterpret_cast<SpellItem*>(pselectedSpell);
         }
         else if (eSlot == Actor::kVoice)
         {
@@ -2665,8 +2665,8 @@ bool GameScript_mem_Actor_HasAssociation(BSScript::IVirtualMachine* apVM, unsign
         TESNPC* pSelfBase = static_cast<TESNPC*>(apSelf->GetActorBase());
         if (arg2)
         {
-            const BGSRelationship* pRelationship = BGSRelationship::GetRelationship(pSelfBase, static_cast<TESNPC*>(arg2->GetActorBase()));
-            bResult = pRelationship && arg1 == pRelationship->pAssociationType;
+            const BGSRelationship* prelationship = BGSRelationship::GetRelationship(pSelfBase, static_cast<TESNPC*>(arg2->GetActorBase()));
+            bResult = prelationship && arg1 == prelationship->pAssociationType;
         }
         else
         {
@@ -2827,9 +2827,9 @@ bool GameScript_mem_Actor_HasParentRelationship(BSScript::IVirtualMachine* apVM,
     bool bResult = false;
     if (arg1)
     {
-        TESNPC* pSelfBase = static_cast<TESNPC*>(apSelf->GetActorBase());
-        const BGSRelationship* pRelationship = BGSRelationship::GetRelationship(pSelfBase, static_cast<TESNPC*>(arg1->GetActorBase()));
-        bResult = pRelationship && pRelationship->pParentNPC == pSelfBase;
+        TESNPC* pselfNPC = static_cast<TESNPC*>(apSelf->GetActorBase());
+        const BGSRelationship* prelationship = BGSRelationship::GetRelationship(pselfNPC, static_cast<TESNPC*>(arg1->GetActorBase()));
+        bResult = prelationship && prelationship->pParentNPC == pselfNPC;
     }
     else
     {
@@ -3277,10 +3277,10 @@ void KillHelper(Actor* apSelf, Actor* apKiller, bool abSendEvent, BSScript::IVir
 
     apSelf->Kill(apKiller, 0.0f, abSendEvent, false);
 
-    BGSBodyPartData* pBodyPartData = apSelf->GetBodyPartData();
-    if (pBodyPartData)
+    BGSBodyPartData* pbodyPartData = apSelf->GetBodyPartData();
+    if (pbodyPartData)
     {
-        BGSBodyPart* pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
+        BGSBodyPart* pPart = pbodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
         if (pPart && (pPart->ucFlags & 8) && (pPart->ucFlags & 0x40) && !apSelf->IsDeferredKill())
         {
             ActorValueInfo* pActorValue = pPart->pActorValue;
@@ -3680,8 +3680,8 @@ BSScript::Variable GameScript::MoveToPackLocFunctor::operator()()
     }
     else
     {
-        AIProcess* pProcess = spactorToMove->pCurrentProcess;
-        if (!pProcess)
+        AIProcess* pproc = spactorToMove->pCurrentProcess;
+        if (!pproc)
         {
             // An actor without a process has no package to move it by.
             spVM->PostErrorToLogger(
@@ -3692,8 +3692,8 @@ BSScript::Variable GameScript::MoveToPackLocFunctor::operator()()
         {
             // Reset its package locations and, unless an instant interaction is running, its animation pose.
             spactorToMove->InitPackageLocations(false);
-            if (!pProcess->IsInstantInteractionInProgress())
-                pProcess->InitActorAnimPose(spactorToMove);
+            if (!pproc->IsInstantInteractionInProgress())
+                pproc->InitActorAnimPose(spactorToMove);
         }
     }
 
@@ -4969,12 +4969,12 @@ void GameScript_mem_Actor_SetEyeTexture(BSScript::IVirtualMachine* apVM, uint32_
 {
     if (arg1) {
         if (apSelf->Get3D()) {
-            BGSHeadPart* eyes = apSelf->GetNPC()->GetHeadPart(BGSHeadPart::kEyes);
-            if (eyes) {
-                NiAVObject* eyesObject = BSUtilities::GetObjectByName(apSelf->Get3D(), BSFixedString(eyes->GetFormEditorID()), true, true);
-                BSGeometry* eyesGeometry = eyesObject ? eyesObject->IsGeometry() : 0;
-                if (eyesGeometry) {
-                    TaskQueueInterface_pInstance->QueueSwapTextures(eyesGeometry, arg1);
+            BGSHeadPart* pactoreyes = apSelf->GetNPC()->GetHeadPart(BGSHeadPart::kEyes);
+            if (pactoreyes) {
+                NiAVObject* peye3D = BSUtilities::GetObjectByName(apSelf->Get3D(), BSFixedString(pactoreyes->GetFormEditorID()), true, true);
+                BSGeometry* peyegeom = peye3D ? peye3D->IsGeometry() : 0;
+                if (peyegeom) {
+                    TaskQueueInterface_pInstance->QueueSwapTextures(peyegeom, arg1);
                 } else {
                     GameScript::LogFormError(apSelf, str_Could_not_find_geometry_for_eye_headpart, apVM, auiStackID, BSScript::ErrorLogger::kError);
                 }
@@ -5179,31 +5179,31 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
     {
         TESActorBase* pSelfBase = apSelf->GetActorBase();
         TESActorBase* pOtherBase = arg1->GetActorBase();
-        TESNPC* pPlayerBase = pPlayer_2->GetNPC();
+        TESNPC* pplayer = pPlayer_2->GetNPC();
         Actor* pNonPlayer = 0;
-        if (pSelfBase == pPlayerBase)
+        if (pSelfBase == pplayer)
             pNonPlayer = arg1->cFormType == 0x41 ? arg1 : 0;
-        else if (pOtherBase == pPlayerBase)
+        else if (pOtherBase == pplayer)
             pNonPlayer = apSelf->cFormType == 0x41 ? apSelf : 0;
 
         if (pSelfBase && pOtherBase)
         {
             TESNPC* pSelfNPC = static_cast<TESNPC*>(pSelfBase);
             TESNPC* pOtherNPC = static_cast<TESNPC*>(pOtherBase);
-            BGSRelationship::RELATIONSHIP_LEVEL eOldLevel = BGSRelationship::GetRelationshipLevel(pSelfNPC, pOtherNPC);
-            BGSRelationship::RELATIONSHIP_LEVEL eNewLevel = BGSRelationship::NumericValueToRelationship(arg2);
+            BGSRelationship::RELATIONSHIP_LEVEL eoldlevel = BGSRelationship::GetRelationshipLevel(pSelfNPC, pOtherNPC);
+            BGSRelationship::RELATIONSHIP_LEVEL elevel = BGSRelationship::NumericValueToRelationship(arg2);
             if (pNonPlayer)
             {
-                if (eOldLevel < BGSRelationship::ACQUAINTANCE)
-                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(false, eOldLevel);
-                if (eNewLevel < BGSRelationship::ACQUAINTANCE)
-                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(true, eNewLevel);
+                if (eoldlevel < BGSRelationship::ACQUAINTANCE)
+                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(false, eoldlevel);
+                if (elevel < BGSRelationship::ACQUAINTANCE)
+                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(true, elevel);
             }
-            BGSRelationship::SetRelationshipLevel(pSelfNPC, pOtherNPC, eNewLevel);
+            BGSRelationship::SetRelationshipLevel(pSelfNPC, pOtherNPC, elevel);
             apSelf->ClearCachedFactionFightReaction(arg1);
-            if (eNewLevel != eOldLevel)
+            if (elevel != eoldlevel)
             {
-                BGSRelationshipChangeRankEvent changerelationshipEvent(apSelf, arg1, BGSRelationship_iNumericValueForRelationShip[eOldLevel], BGSRelationship_iNumericValueForRelationShip[eNewLevel]);
+                BGSRelationshipChangeRankEvent changerelationshipEvent(apSelf, arg1, BGSRelationship_iNumericValueForRelationShip[eoldlevel], BGSRelationship_iNumericValueForRelationShip[elevel]);
                 BGSStoryEventManager::QInstance().AddRelationshipChangeRankEvent(changerelationshipEvent);
             }
         }
@@ -6878,11 +6878,11 @@ void mem_Actor_UnequipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStac
         {
             if (arg1->IsBoundObject())
             {
-                const BGSInventoryItem* pItem = apSelf->GetInventoryItem(reinterpret_cast<TESBoundObject*>(arg1));
-                if (pItem)
+                const BGSInventoryItem* pinventoryItem = apSelf->GetInventoryItem(reinterpret_cast<TESBoundObject*>(arg1));
+                if (pinventoryItem)
                 {
                     BSScrapArray<const BGSEquipSlot*> equipSlotArray;
-                    pItem->GetEquippedSlots(equipSlotArray);
+                    pinventoryItem->GetEquippedSlots(equipSlotArray);
                     BSScrapArray<const BGSEquipSlot*>::iterator it = equipSlotArray.begin(), itEnd = equipSlotArray.end();
                     for (BSScrapArray<const BGSEquipSlot*>::iterator* pIt = &it; *pIt != itEnd; ++*pIt)
                     {
@@ -18215,12 +18215,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_0_BGSActorBindings_2(Va
 	Return_14139bc10* (*apStub)(IVirtualMachine_14139bc10*, unsigned int, Self_14139bc10*), VirtualMachine_14139bc10* apVM,
 	unsigned int auiStackID, Variable_14139bc10& arRetValue)
 {
-	Self_14139bc10* pSelf = reinterpret_cast<Self_14139bc10*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bc10* self = reinterpret_cast<Self_14139bc10*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bc10 kResult;
-		BSScript_Internal_CreateVarFromValue_Actor_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bc10*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_Actor_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bc10*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18287,12 +18287,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_SpellItem_0(Variable_14
 	Return_14139bcb0* (*apStub)(IVirtualMachine_14139bcb0*, unsigned int, Self_14139bcb0*, unsigned int), unsigned int p1,
 	VirtualMachine_14139bcb0* apVM, unsigned int auiStackID, Variable_14139bcb0& arRetValue)
 {
-	Self_14139bcb0* pSelf = reinterpret_cast<Self_14139bcb0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bcb0* self = reinterpret_cast<Self_14139bcb0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bcb0 kResult;
-		reinterpret_cast<CreateVariable_14139bcb0>(&BSScript_Internal_CreateVarFromValue_SpellItem)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bcb0*>(apVM), auiStackID, pSelf, p1), apVM);
+		reinterpret_cast<CreateVariable_14139bcb0>(&BSScript_Internal_CreateVarFromValue_SpellItem)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bcb0*>(apVM), auiStackID, self, p1), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18355,12 +18355,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESFaction(Variable_141
 	Return_14139bd50* (*apStub)(IVirtualMachine_14139bd50*, unsigned int, Self_14139bd50*), VirtualMachine_14139bd50* apVM,
 	unsigned int auiStackID, Variable_14139bd50& arRetValue)
 {
-	Self_14139bd50* pSelf = reinterpret_cast<Self_14139bd50*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bd50* self = reinterpret_cast<Self_14139bd50*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bd50 kResult;
-		BSScript_Internal_CreateVarFromValue_TESFaction_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bd50*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESFaction_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bd50*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18423,12 +18423,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESNPC(Variable_14139bd
 	Return_14139bdf0* (*apStub)(IVirtualMachine_14139bdf0*, unsigned int, Self_14139bdf0*), VirtualMachine_14139bdf0* apVM,
 	unsigned int auiStackID, Variable_14139bdf0& arRetValue)
 {
-	Self_14139bdf0* pSelf = reinterpret_cast<Self_14139bdf0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bdf0* self = reinterpret_cast<Self_14139bdf0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bdf0 kResult;
-		BSScript_Internal_CreateVarFromValue_TESNPC_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bdf0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESNPC_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bdf0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18491,12 +18491,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectARMO(Variable_14139b
 	Return_14139be90* (*apStub)(IVirtualMachine_14139be90*, unsigned int, Self_14139be90*), VirtualMachine_14139be90* apVM,
 	unsigned int auiStackID, Variable_14139be90& arRetValue)
 {
-	Self_14139be90* pSelf = reinterpret_cast<Self_14139be90*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139be90* self = reinterpret_cast<Self_14139be90*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139be90 kResult;
-		BSScript_Internal_CreateVarFromValue_TESObjectARMO(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139be90*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESObjectARMO(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139be90*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18559,12 +18559,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESObjectREFR(Variable_
 	Return_14139bf30* (*apStub)(IVirtualMachine_14139bf30*, unsigned int, Self_14139bf30*), VirtualMachine_14139bf30* apVM,
 	unsigned int auiStackID, Variable_14139bf30& arRetValue)
 {
-	Self_14139bf30* pSelf = reinterpret_cast<Self_14139bf30*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bf30* self = reinterpret_cast<Self_14139bf30*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bf30 kResult;
-		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bf30*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bf30*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18631,12 +18631,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectWEAP(Variable_14139b
 	Return_14139bfd0* (*apStub)(IVirtualMachine_14139bfd0*, unsigned int, Self_14139bfd0*, unsigned int), unsigned int p1,
 	VirtualMachine_14139bfd0* apVM, unsigned int auiStackID, Variable_14139bfd0& arRetValue)
 {
-	Self_14139bfd0* pSelf = reinterpret_cast<Self_14139bfd0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139bfd0* self = reinterpret_cast<Self_14139bfd0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139bfd0 kResult;
-		reinterpret_cast<CreateVariable_14139bfd0>(&BSScript_Internal_CreateVarFromValue_TESObjectWEAP)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bfd0*>(apVM), auiStackID, pSelf, p1), apVM);
+		reinterpret_cast<CreateVariable_14139bfd0>(&BSScript_Internal_CreateVarFromValue_TESObjectWEAP)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139bfd0*>(apVM), auiStackID, self, p1), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18699,12 +18699,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESPackage(Variable_141
 	Return_14139c070* (*apStub)(IVirtualMachine_14139c070*, unsigned int, Self_14139c070*), VirtualMachine_14139c070* apVM,
 	unsigned int auiStackID, Variable_14139c070& arRetValue)
 {
-	Self_14139c070* pSelf = reinterpret_cast<Self_14139c070*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139c070* self = reinterpret_cast<Self_14139c070*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139c070 kResult;
-		BSScript_Internal_CreateVarFromValue_TESPackage_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139c070*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESPackage_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139c070*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -18767,12 +18767,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESRace(Variable_14139c
 	Return_14139c110* (*apStub)(IVirtualMachine_14139c110*, unsigned int, Self_14139c110*), VirtualMachine_14139c110* apVM,
 	unsigned int auiStackID, Variable_14139c110& arRetValue)
 {
-	Self_14139c110* pSelf = reinterpret_cast<Self_14139c110*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139c110* self = reinterpret_cast<Self_14139c110*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14139c110 kResult;
-		BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139c110*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14139c110*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

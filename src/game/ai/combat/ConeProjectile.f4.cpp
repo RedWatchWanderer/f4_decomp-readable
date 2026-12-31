@@ -610,8 +610,8 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
     }
     bhkPickData pd(aFilter, Origin, aCollisionLocation);
     pd.CustomCollideLayers = 0x22606;
-    bool bResult = DoPick(apCollidee, apWorld, pd);
-    if (apActor && !bResult)
+    bool bresult = DoPick(apCollidee, apWorld, pd);
+    if (apActor && !bresult)
     {
         NiPoint3 kLocation = apCollidee->data.Location;
         float fHalfHeight = (apCollidee->GetBoundMax().z - apCollidee->GetBoundMin().z) * 0.5f;
@@ -621,8 +621,8 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
         hkVector4f kStart;
         ToHkScaled(Origin, kStart);
         pd.SetStartEnd(kStart, kEnd);
-        bResult = DoPick(apCollidee, apWorld, pd);
-        if (!bResult)
+        bresult = DoPick(apCollidee, apWorld, pd);
+        if (!bresult)
         {
             kLocation.z += fHalfHeight;
             // Q14: the second retry scales through NiPoint3's operator* before the load; the first scales inside the load
@@ -631,10 +631,10 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
             hkVector4f kStart2;
             ToHkVector(Origin * fBS2HkScaleSC_ConeProjectile, kStart2);
             pd.SetStartEnd(kStart2, kEnd2);
-            bResult = DoPick(apCollidee, apWorld, pd);
+            bresult = DoPick(apCollidee, apWorld, pd);
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_ConeProjectile_CheckLOS
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

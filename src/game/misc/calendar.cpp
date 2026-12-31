@@ -581,46 +581,46 @@ int Calendar::ComputeDaysbetween(int aiday, int aimonth, int aiyear) const
 	if (aiday == 0 && aimonth == 0 && aiyear == 0)
 		return 0;
 
-	float fValue = pGameDay->fValue;
-	float monthValue = pGameMonth->fValue;
-	float yearValue = pGameYear->fValue;
-	unsigned short daysInMonth = Date_GetDaysInMonth((char)aimonth);
+	float fDay = pGameDay->fValue;
+	float fMonth = pGameMonth->fValue;
+	float fYear = pGameYear->fValue;
+	unsigned short sDaysInMonth = Date_GetDaysInMonth((char)aimonth);
 
 	if (aiyear == 0)
-		aiyear = (int)yearValue;
+		aiyear = (int)fYear;
 	if (aimonth == 0)
-		aimonth = (int)monthValue;
+		aimonth = (int)fMonth;
 	if (aiday == 0)
-		aiday = (int)fValue;
+		aiday = (int)fDay;
 
-	int currentYear = (int)yearValue;
+	int currentYear = (int)fYear;
 
-	int result;
+	int idays;
 	if (aiyear == currentYear)
 	{
-		int targetMonth = (int)monthValue;
+		int targetMonth = (int)fMonth;
 		if (aimonth == targetMonth)
 		{
-			result = (int)fValue - aiday;
+			idays = (int)fDay - aiday;
 		}
 		else
 		{
 			int nextMonth = aimonth + 1;
-			result = (int)daysInMonth - aiday;
+			idays = (int)sDaysInMonth - aiday;
 			while (nextMonth != targetMonth)
 			{
 				if (nextMonth > 12)
 					nextMonth = 1;
-				result += Date_GetDaysInMonth((char)nextMonth++);
+				idays += Date_GetDaysInMonth((char)nextMonth++);
 			}
-			if ((__int64)(result) & 1) { result += (int)fValue; } else { result += (int)fValue; }
+			if ((__int64)(idays) & 1) { idays += (int)fDay; } else { idays += (int)fDay; }
 		}
 	}
 	else
 	{
-		int targetMonth = (int)monthValue;
-		int dayValue = (int)fValue;
-		result = (int)daysInMonth - aiday;
+		int targetMonth = (int)fMonth;
+		int dayValue = (int)fDay;
+		idays = (int)sDaysInMonth - aiday;
 		int nextMonth = aimonth + 1;
 		do
 		{
@@ -631,13 +631,13 @@ int Calendar::ComputeDaysbetween(int aiday, int aimonth, int aiyear) const
 					++aiyear;
 					nextMonth = 1;
 				}
-				result += Date_GetDaysInMonth((char)nextMonth++);
+				idays += Date_GetDaysInMonth((char)nextMonth++);
 			}
 			++aiyear;
-			result += dayValue;
+			idays += dayValue;
 		} while (aiyear != currentYear);
 	}
-	return result;
+	return idays;
 }
 }   // namespace ns_Calendar_ComputeDaysbetween
 

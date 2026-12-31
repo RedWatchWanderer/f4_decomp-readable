@@ -1832,10 +1832,10 @@ namespace BSResource {
 // src: PC_PDB_2019 0x1414ac3b0
 void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
   ThisTraits::CArgs cargs;
-  ThisEntry* pEntry;
-  while ((pEntry = EStreamer.PopBestRequest(cargs)) != 0) {
-    if (TryFailEntryAction((EntryBase*)pEntry) == TFA_REQUEUE)
-      ReleaseQueue.Push(pEntry);
+  ThisEntry* pentry;
+  while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
+    if (TryFailEntryAction((EntryBase*)pentry) == TFA_REQUEUE)
+      ReleaseQueue.Push(pentry);
   }
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BShkbHkxDB
@@ -2025,17 +2025,17 @@ struct QueryOwner
 bool QueryOwner::BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(uint32_t aPriority, bool abSkipIfBusy)
 {
     QueryCursor cargs;
-    QueryEntry* entry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
-    bool found = entry != 0;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(entry, &cargs, abSkipIfBusy)) {
-        entry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
-        while (entry) {
-            if (BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(entry, &cargs, abSkipIfBusy))
+    QueryEntry* pentry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
+    bool bresult = pentry != 0;
+    if (bresult && !BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(pentry, &cargs, abSkipIfBusy)) {
+        pentry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
+        while (pentry) {
+            if (BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(pentry, &cargs, abSkipIfBusy))
                 break;
-            entry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
+            pentry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB
 

@@ -78,10 +78,10 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hself, spself);
 
   if (pCell && spself3D && arg1 && Get3D(arg1)) {
-    ExtraRefrPath *pPath = static_cast<ExtraRefrPath *>(TESObjectREFR_GetExtraData(apSelf, 0xa1));
-    if (!pPath) {
-      pPath = new ExtraRefrPath;
-      ExtraDataList_AddExtra(apSelf->spExtraList.pPtr, pPath);
+    ExtraRefrPath *ppath = static_cast<ExtraRefrPath *>(TESObjectREFR_GetExtraData(apSelf, 0xa1));
+    if (!ppath) {
+      ppath = new ExtraRefrPath;
+      ExtraDataList_AddExtra(apSelf->spExtraList.pPtr, ppath);
       apSelf->AddChange(0x80000000);
     }
 
@@ -92,7 +92,7 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
       NiPoint3 eulerAngles;
       const NiTransform &world = spnode->m_world;
       world.m_Rotate.ToEulerAnglesXYZ(eulerAngles.x, eulerAngles.y, eulerAngles.z);
-      pPath->SetupSpline(apSelf->data.Location, apSelf->data.Angle, world.m_Translate, eulerAngles, arg3,
+      ppath->SetupSpline(apSelf->data.Location, apSelf->data.Angle, world.m_Translate, eulerAngles, arg3,
                          arg4, DEG_TO_RAD_BGSTESObjectREFRBindings * arg5);
       TESObjectCELL_QueueMovingRefOperation(apSelf, true);
     }

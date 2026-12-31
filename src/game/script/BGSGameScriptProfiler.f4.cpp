@@ -1247,13 +1247,13 @@ void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScr
 {
     BSAutoLock<BSSpinLock> kLock(kDataLock);
     const BSFixedString* const& rpName = &asScriptName;
-    BSLog* pLog;
-    if (kWatchedScripts.GetValue(*rpName, pLog))
+    BSLog* plog;
+    if (kWatchedScripts.GetValue(*rpName, plog))
     {
-        if (pLog)
+        if (plog)
         {
-            pLog->~BSLog();
-            MemoryManager::Instance().Deallocate(pLog, false);
+            plog->~BSLog();
+            MemoryManager::Instance().Deallocate(plog, false);
         }
         kWatchedScripts.Remove(*rpName);
     }
@@ -1809,12 +1809,12 @@ void Profiler::StackFramePopped(
     EvaluateStackMessage("POP", auiStackID, auiFrameNumber, &kquery);
 
     if (auiFrameNumber == 0) {
-        BSLog* pLog = 0;
-        if (kWatchedStacks.GetAt(auiStackID, pLog)) {
+        BSLog* plog = 0;
+        if (kWatchedStacks.GetAt(auiStackID, plog)) {
             kWatchedStacks.RemoveAt(auiStackID);
-            if (pLog) {
-                pLog->~BSLog();
-                MemoryManager::Instance().Deallocate(pLog, false);
+            if (plog) {
+                plog->~BSLog();
+                MemoryManager::Instance().Deallocate(plog, false);
             }
         }
     }

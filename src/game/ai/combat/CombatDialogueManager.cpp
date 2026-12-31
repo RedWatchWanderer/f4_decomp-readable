@@ -481,10 +481,10 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                     &BSTSingletonSDMBase_pinstanceS_CombatManager->GetBlackboard(), timerBuffer, *topicData->pTimerKey)))
             {
                 const float distanceMult = topicData && topicData->pDistanceMult ? topicData->pDistanceMult->uValue.f : 1.0f;
-                const BGSSoundOutput* soundOutput = static_cast<BGSSoundOutput*>(
+                const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
-                const float baseDistance = soundOutput && soundOutput->pAttenuation
-                    ? soundOutput->pAttenuation->GetMaxDistance()
+                const float baseDistance = poutputModel && poutputModel->pAttenuation
+                    ? poutputModel->pAttenuation->GetMaxDistance()
                     : FLT_MAX;
                 const float distanceSquared = CombatUtilities::CalculateDistanceSquared(speaker, BSAudioManager_GetListenerPosition(BSAudioManager_QInstance()));
                 BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -818,22 +818,22 @@ protected:
 bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatController, const CombatDialogueTopicData* apTopicData,
                                                 float afOverrideTimer) const
 {
-    bool expired = true;
+    bool bresult = true;
     if (apCombatController && apTopicData && apTopicData->timerKey && apTopicData->timerScope != CombatDialogueTopicData::kNoTimer) {
         if (apTopicData->timerScope == CombatDialogueTopicData::kControllerTimer ||
             apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers) {
             const CombatBlackboard* board = apCombatController->GetBlackboard();
-            expired = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
+            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
                                           : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
         }
-        if (expired && (apTopicData->timerScope == CombatDialogueTopicData::kGroupTimer ||
+        if (bresult && (apTopicData->timerScope == CombatDialogueTopicData::kGroupTimer ||
                         apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers)) {
             const CombatBlackboard* board = apCombatController->GetCombatGroup()->GetBlackboard();
-            expired = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
+            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
                                           : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
         }
     }
-    return expired;
+    return bresult;
 }
 }   // namespace ns_CombatDialogueManager_CheckDialogueTimer_CombatDialogueTopicData
 
@@ -955,20 +955,20 @@ void CombatDialogueManager::SetDialogueTimer(CombatController* apCombatControlle
 {
     if (apCombatController && apTopicData && apTopicData->pTimerKey)
     {
-        const TIMER eTimer = abResult ? apTopicData->eTimer : apTopicData->eFailureTimer;
-        if (eTimer != TIMER_NONE)
+        const TIMER etimer = abResult ? apTopicData->eTimer : apTopicData->eFailureTimer;
+        if (etimer != TIMER_NONE)
         {
             // a time that is not positive asks for a random one between the topic's limits
-            const float fTime = !(afTime >= 0.0f) ? BSRandom::Float(apTopicData->pTimeMinSetting->uValue.f, apTopicData->pTimeMaxSetting->uValue.f) : afTime;
+            const float ftime = !(afTime >= 0.0f) ? BSRandom::Float(apTopicData->pTimeMinSetting->uValue.f, apTopicData->pTimeMaxSetting->uValue.f) : afTime;
 
-            if (eTimer == TIMER_CONTROLLER || eTimer == TIMER_CONTROLLER_AND_GROUP)
+            if (etimer == TIMER_CONTROLLER || etimer == TIMER_CONTROLLER_AND_GROUP)
             {
-                StartBlackboardTimer(apCombatController->pCombatBlackboard, *apTopicData->pTimerKey, fTime);
+                StartBlackboardTimer(apCombatController->pCombatBlackboard, *apTopicData->pTimerKey, ftime);
             }
 
-            if (eTimer == TIMER_GROUP || eTimer == TIMER_CONTROLLER_AND_GROUP)
+            if (etimer == TIMER_GROUP || etimer == TIMER_CONTROLLER_AND_GROUP)
             {
-                StartBlackboardTimer(apCombatController->pCombatGroup->pCombatBlackboard, *apTopicData->pTimerKey, fTime);
+                StartBlackboardTimer(apCombatController->pCombatGroup->pCombatBlackboard, *apTopicData->pTimerKey, ftime);
             }
         }
     }

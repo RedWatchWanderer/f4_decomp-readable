@@ -133,18 +133,18 @@ bool HasUnitMagicItemModes(const MagicItem* item);
 // src: reasoned name unknown; kept as the placeholder.
 bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apOwner)
 {
-    TESObject* object = dynamic_cast<TESObject*>(apOwner);
+    TESObject* pobject = dynamic_cast<TESObject*>(apOwner);
     bool result = false;
-    if (object)
+    if (pobject)
     {
-        int type = object->formType;
+        int type = pobject->formType;
         switch (type)
         {
         case 0x1d:
             result = item->vtbl->vf348(item) == 0 && item->vtbl->vf358(item) == 0;
             break;
         case 0x2b:
-            if (object->unk2cf == 8)
+            if (pobject->unk2cf == 8)
                 result = item->vtbl->vf338(item) == 0xc;
             else
                 result = HasUnitMagicItemModes(item);
@@ -1073,11 +1073,11 @@ bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* aStruc
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.data = buffer.ptr;
     buffer.id = id;
-    bool ok = TESFile_GetChunkData_uint(buffer.ptr, buffer.count);
-    if (ok)
+    bool bres = TESFile_GetChunkData_uint(buffer.ptr, buffer.count);
+    if (bres)
         EnchantmentItem_Data_LoadFrom(aStruct, &buffer);
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return ok;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data
 

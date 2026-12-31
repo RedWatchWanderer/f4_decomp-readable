@@ -7419,11 +7419,11 @@ uint32_t BSTTupleBGSWorldLocationFloatArray::Add(const BSTTupleBGSWorldLocationF
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSWorldLocationFloat));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSWorldLocationFloat*>(data)[index]) BSTTupleBGSWorldLocationFloat(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSWorldLocationFloat));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleBGSWorldLocationFloat*>(data)[iindex]) BSTTupleBGSWorldLocationFloat(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_Add
 
@@ -8641,9 +8641,9 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, false);
-    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
-    self->ptr->Attach(obj);
-    return self->Assign(obj);
+    CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
+    self->ptr->Attach(pnewRequest);
+    return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_CloneRequest
 

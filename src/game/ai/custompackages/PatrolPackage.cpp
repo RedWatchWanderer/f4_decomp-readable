@@ -252,11 +252,11 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
     state->iLoopAroundIndex = 0;
 
     local = ahInitialRef->value;
-    uint8_t result = PatrolActorPackageData_BuildReferenceArray(state, &local, abRepeatable);
+    uint8_t bvalid = PatrolActorPackageData_BuildReferenceArray(state, &local, abRepeatable);
     PatrolActorPackageData_SetCurrentReference(state, 0, abWaitForOccupiedPoints);
-    if (result && abStartAtNearestPoint)
+    if (bvalid && abStartAtNearestPoint)
         PatrolActorPackageData_StartAtNearestPoint(state, &apActor->unkd0, abRepeatable, abWaitForOccupiedPoints);
-    return result;
+    return bvalid;
 }
 }   // namespace ns_PatrolActorPackageData_Init
 
@@ -587,25 +587,25 @@ struct PatrolActorPackageData {
 // Loads the fixed fields and the trailing array.  src: reasoned name
 void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCustomLoadGameBuffer)
 {
-    void* reader = *apCustomLoadGameBuffer;
+    void* apLoadGameBuffer = *apCustomLoadGameBuffer;
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->eState, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->eState, 4, 4);
     self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : 0;
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->fCurrentTimeAtReference, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->iCurrentReference, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->bPatrolDirection, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->bCircularArray, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->iLoopAroundIndex, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fCurrentTimeAtReference, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iCurrentReference, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->bPatrolDirection, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->bCircularArray, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iLoopAroundIndex, 4, 4);
 
-    uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(reader);
+    uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_BGSProcedureStayAway(&self->items, count);
 
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t remaining = count;
         do {
-            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, (uint8_t*)self->items + offset);
+            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (uint8_t*)self->items + offset);
             offset += 4;
         } while (--remaining != 0);
     }

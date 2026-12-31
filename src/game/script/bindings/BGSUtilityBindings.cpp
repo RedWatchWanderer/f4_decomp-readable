@@ -3708,8 +3708,8 @@ bool BSScript::NativeFunction1<BSScript::StaticFunctionTag, bool, unsigned int>:
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
     return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUtilityBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool_BGSUtilityBindings
@@ -3862,9 +3862,9 @@ protected:
 template <>
 bool NativeFunction2<StaticFunctionTag, int, int, int>::MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    unsigned int uiPage = arStackFrame.pParent->GetPageForFrame(&arStackFrame);
-    int p1 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 0, uiPage, arVM);
-    int p2 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 1, uiPage, arVM);
+    unsigned int uipageHint = arStackFrame.pParent->GetPageForFrame(&arStackFrame);
+    int p1 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
+    int p2 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
     return Handler::CallStub(arSelf, pStub, p1, p2, &arVM, auiStackID, arRetVal);
 }
 } // namespace BSScript
@@ -3916,12 +3916,12 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
                    unsigned int auiStackID, void* arRetVal, const StackFrame* arStackFrame)
 {
     const BSFixedString* firstName;
-    const BSFixedString* secondName;
-    unsigned int pool = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    const BSFixedString* p2;
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
 
     if (arStackFrame->uiSize > 0)
     {
-        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, pool));
+        firstName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint));
     }
     else
     {
@@ -3936,7 +3936,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
 
     if (arStackFrame->uiSize > 1)
     {
-        secondName = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, pool));
+        p2 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint));
     }
     else
     {
@@ -3946,10 +3946,10 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        secondName = &BSFixedString_QEmptyString_empty;
+        p2 = &BSFixedString_QEmptyString_empty;
     }
 
-    BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(arSelf, self->function, firstName, secondName, arVM, auiStackID,
+    BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(arSelf, self->function, firstName, p2, arVM, auiStackID,
                   arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings
@@ -3988,16 +3988,16 @@ void BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 
 void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
 
-    BSFixedString* name;
+    BSFixedString* p1;
     if (arStackFrame->uiSize > 0)
     {
-        name = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, index));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint));
     }
     else
     {
-        name = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -4009,7 +4009,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
     bool flag;
     if (arStackFrame->uiSize > 1)
     {
-        Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, index);
+        Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == 5)
             flag = item->unk08 != 0;
         else
@@ -4018,7 +4018,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
     else
         flag = false;
 
-    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1(arSelf, source->unk50, name, flag, arVM, auiStackID, arRetVal);
+    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1(arSelf, source->unk50, p1, flag, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool
 
@@ -4089,17 +4089,17 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    const BSFixedString* a0 = UnpackString(arStackFrame, 0, baseIdx);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
+    const BSFixedString* p2 = UnpackString(arStackFrame, 1, uipageHint);
     Variable p3;
-    BSScript_TypeTraits_GetFromStackFrame(&p3, &arStackFrame, 2, baseIdx, arVM);
+    BSScript_TypeTraits_GetFromStackFrame(&p3, &arStackFrame, 2, uipageHint, arVM);
     Variable copyArr2;
     copyArr2.type = 0;
     copyArr2.raw = 0;
     *reinterpret_cast<uint32_t*>(&copyArr2.type) = 0;
     BSScript_Variable_Assign(&copyArr2, &p3);
-    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, a1, &copyArr2, arVM, auiStackID, &arRetVal);
+    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
     BSScript_Variable_Cleanup(&p3);
     return ok;
 }
@@ -4172,17 +4172,17 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    const BSFixedString* a0 = UnpackString(arStackFrame, 0, baseIdx);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
+    const BSFixedString* p2 = UnpackString(arStackFrame, 1, uipageHint);
     Variable p3;
-    BSScript_TypeTraits_GetFromStackFrame(&p3, &arStackFrame, 2, baseIdx, arVM);
+    BSScript_TypeTraits_GetFromStackFrame(&p3, &arStackFrame, 2, uipageHint, arVM);
     Variable copyArr2;
     copyArr2.type = 0;
     copyArr2.raw = 0;
     *reinterpret_cast<uint32_t*>(&copyArr2.type) = 0;
     BSScript_Variable_Assign(&copyArr2, &p3);
-    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(&arSelf, this->callback, a0, a1, &copyArr2, arVM, auiStackID, &arRetVal);
+    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(&arSelf, this->callback, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
     BSScript_Variable_Cleanup(&p3);
     return ok;
 }
@@ -4253,13 +4253,13 @@ bool NativeFunction::MarshallAndDispatch(
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t baseIdx = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    const BSFixedString* a0 = UnpackString(arStackFrame, 0, baseIdx);
-    const BSFixedString* a1 = UnpackString(arStackFrame, 1, baseIdx);
-    const BSFixedString* a2 = UnpackString(arStackFrame, 2, baseIdx);
-    const BSFixedString* a3 = UnpackString(arStackFrame, 3, baseIdx);
-    const BSFixedString* a4 = UnpackString(arStackFrame, 4, baseIdx);
-    return BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, a1, a2, a3, a4, arVM, auiStackID, &arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
+    const BSFixedString* a1 = UnpackString(arStackFrame, 1, uipageHint);
+    const BSFixedString* a2 = UnpackString(arStackFrame, 2, uipageHint);
+    const BSFixedString* a3 = UnpackString(arStackFrame, 3, uipageHint);
+    const BSFixedString* p5 = UnpackString(arStackFrame, 4, uipageHint);
+    return BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, a1, a2, a3, p5, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString
 

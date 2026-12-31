@@ -55,9 +55,9 @@ static_assert(sizeof(NiPSysUpdateCtlr) == 72, "class layout");
 NiObject* NiPSysUpdateCtlr::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(62);
-    NiPSysUpdateCtlr* clone = new NiPSysUpdateCtlr;
-    CopyMembers(clone,kCloning);
-    return clone;
+    NiPSysUpdateCtlr* pkObject = new NiPSysUpdateCtlr;
+    CopyMembers(pkObject,kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPSysUpdateCtlr_CreateClone
 

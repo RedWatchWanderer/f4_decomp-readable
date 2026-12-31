@@ -832,9 +832,9 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
     pFile->SetSaveFileName("SaveData");
     pSaveLoadFile = pFile;
 
-    BSSaveDataSystemUtilityFile* pSysFile = pFile->pSysUtilFile;
+    BSSaveDataSystemUtilityFile* psysUtilFile = pFile->pSysUtilFile;
     bool bResult = true;
-    pSysFile->pCompleteCallback = &BGSSaveLoadManager::SysUtilLoadCompleteCallback;
+    psysUtilFile->pCompleteCallback = &BGSSaveLoadManager::SysUtilLoadCompleteCallback;
     bReturnedFromSysUtil = false;
 
     if (abAutoLoad == true)
@@ -852,8 +852,8 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
 
         if (strlen(entry.cFileName) != 0)
         {
-            strcpy_s(pSysFile->cFileName, sizeof(pSysFile->cFileName), entry.cFileName);
-            pSysFile->bAutoLoad = true;
+            strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), entry.cFileName);
+            psysUtilFile->bAutoLoad = true;
             BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadAutoSaveFile(pFile->pSysUtilFile);
         }
         else
@@ -863,7 +863,7 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
     }
     else
     {
-        strcpy_s(pSysFile->cFileName, sizeof(pSysFile->cFileName), "-SAVE-");
+        strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), "-SAVE-");
         BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadSaveFile(pFile->pSysUtilFile);
     }
 
@@ -1162,7 +1162,7 @@ public:
 // src: PC_PDB_2019 0x140cf0ba0
 void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
 {
-    bool bOldCopySetting = bCopySaveGameToHostOrMemStick.uValue.b;
+    bool bcopySaveGamesToHostOrMemStick = bCopySaveGameToHostOrMemStick.uValue.b;
     bCopySaveGameToHostOrMemStick.uValue.b = false;
     SettingHandlerMap::SettingUpdated(bCopySaveGameToHostOrMemStick);
 
@@ -1171,8 +1171,8 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
     strcat_s(cpath, 0x104, "/");
     BSSystemDir systemDir(cpath);
     bool bisComplete = false;
-    BSSystemFile::ErrorCode eError = systemDir.NextEntry(bisComplete);
-    while (!bisComplete && eError == BSSystemFile::EC_NONE)
+    BSSystemFile::ErrorCode eerror = systemDir.NextEntry(bisComplete);
+    while (!bisComplete && eerror == BSSystemFile::EC_NONE)
     {
         if (systemDir.kFindData.dwFileAttributes & 0x2a0)
         {
@@ -1186,8 +1186,8 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                 {
                     unsigned __int64 uifileSize = 0;
                     systemFile.GetSize(uifileSize);
-                    BGSSaveLoadFile* pSaveLoadFile = new BGSSaveLoadFile("SaveData", false, (unsigned int)uifileSize);
-                    BSSaveDataSystemUtilityFile* pFile = pSaveLoadFile->pFile;
+                    BGSSaveLoadFile* psaveFile = new BGSSaveLoadFile("SaveData", false, (unsigned int)uifileSize);
+                    BSSaveDataSystemUtilityFile* pFile = psaveFile->pFile;
                     unsigned __int64 uibytesRead = 0;
                     systemFile.Read(pFile->GetBuffer(), uifileSize, uibytesRead);
                     if (systemFile.IsValid())
@@ -1198,7 +1198,7 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         BSSystemUtility::QInstance().GetMsgDialog().ShowMessage(cmessage, 1000);
 
                         BGSSaveLoadFileEntry entry(cfileName, 0);
-                        BGSSaveLoadHeader::LoadHeaderData(pSaveLoadFile, entry);
+                        BGSSaveLoadHeader::LoadHeaderData(psaveFile, entry);
                         entry.bLoaded = true;
                         strcpy_s(pFile->cTitle, 0x100, "-SAVE-PLAYER-");
                         strcpy_s(pFile->cSubTitle, 0x80,
@@ -1214,7 +1214,7 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         pFile->kIconImage = SaveDataIconEncodedImage;
                         pFile->kBackgroundImage = SaveDataBackgroundImage;
                         pFile->pCompleteCallback = SysUtilSaveCompleteCallback;
-                        this->pSaveLoadFile = pSaveLoadFile;
+                        this->pSaveLoadFile = psaveFile;
                         BSSystemUtility::QInstance().GetSaveData().SaveData(pFile);
                         while (BSSystemUtility::QInstance().GetSaveData().eState == 1)
                             Sleep(10);
@@ -1231,10 +1231,10 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                 }
             }
         }
-        eError = systemDir.NextEntry(bisComplete);
+        eerror = systemDir.NextEntry(bisComplete);
     }
 
-    bCopySaveGameToHostOrMemStick.uValue.b = bOldCopySetting;
+    bCopySaveGameToHostOrMemStick.uValue.b = bcopySaveGamesToHostOrMemStick;
     SettingHandlerMap::SettingUpdated(bCopySaveGameToHostOrMemStick);
 }
 }   // namespace ns_BGSSaveLoadManager_CopySaveGames
@@ -1576,11 +1576,11 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
   const u64 key = fileID;
   if (*target && fileID != *target)
     return;
-  BGSSaveLoadFileEntry *entry = mgr->AddSaveGame(meta, -1);
-  if (*saveFileName && entry && fileID) {
+  BGSSaveLoadFileEntry *pfile = mgr->AddSaveGame(meta, -1);
+  if (*saveFileName && pfile && fileID) {
     if (mgr->names.Find(fileID))
       return;
-    BSFixedString playername(entry->GetPlayerName());
+    BSFixedString playername(pfile->GetPlayerName());
     bool differs = playername.QLength() && !(playername == BSFixedString(sDefaultPlayerName_uValue_str));
     if (differs) {
       BSFixedString suffix;
@@ -2393,13 +2393,13 @@ bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSString
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, index, 0x10);
-    if (ok) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, index, 0x10);
+    if (bres) {
         BSStringT* slot = &((BSStringT*)array->data)[index];
         if (slot)
             new (slot) BSStringT(*value);
     }
-    return ok;
+    return bres;
 }
 
 // @f4 0x140cfc870  Havok/physics/physics/dynamics/world/hknpWorld.inl:218

@@ -498,26 +498,26 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
     MemoryContextScope memContext(MC_VM_SYSTEM);
 
     unsigned __int64 uiNewHandle = rHandlePolicy.EmptyHandle();
-    unsigned __int64 uiReferenceHandle = rHandlePolicy.EmptyHandle();
+    unsigned __int64 hobjHandle = rHandlePolicy.EmptyHandle();
 
-    bool bHasUniqueID = arEvt.usUniqueID != 0;
-    if (bHasUniqueID)
+    bool bhasValidInvHandle = arEvt.usUniqueID != 0;
+    if (bhasValidInvHandle)
     {
         if (arEvt.uiNewContainerFormID != 0)
             uiNewHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiNewContainerFormID);
         else if (arEvt.uiOldContainerFormID != 0)
             uiNewHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiOldContainerFormID);
         else
-            bHasUniqueID = false;
+            bhasValidInvHandle = false;
     }
 
     TESObjectREFR* pitemReference = 0;
     if (arEvt.uiReferenceFormID != 0)
     {
-        TESForm* refForm = TESForm::GetFormByNumericID(arEvt.uiReferenceFormID);
-        pitemReference = refForm ? refForm->IsReference() : 0;
+        TESForm* pform = TESForm::GetFormByNumericID(arEvt.uiReferenceFormID);
+        pitemReference = pform ? pform->IsReference() : 0;
         if (pitemReference)
-            uiReferenceHandle = rHandlePolicy.GetHandleForObject(pitemReference->cFormType, pitemReference);
+            hobjHandle = rHandlePolicy.GetHandleForObject(pitemReference->cFormType, pitemReference);
     }
 
     TESForm* pOldForm = TESForm::GetFormByNumericID(arEvt.uiOldContainerFormID);
@@ -529,7 +529,7 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
 
     Closure1 kContainerArgs(pnewContainer, this, poldContainer);
 
-    if (bHasUniqueID)
+    if (bhasValidInvHandle)
     {
         // Q14: named locals keep kArgs destroyed before kFilter.
         BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
@@ -537,19 +537,19 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         pVM->SendEvent(uiNewHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
-    if (uiReferenceHandle != rHandlePolicy.EmptyHandle())
+    if (hobjHandle != rHandlePolicy.EmptyHandle())
     {
-        if (bHasUniqueID)
+        if (bhasValidInvHandle)
         {
             BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
             BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-            rGameVM.SendEventToRelated(uiReferenceHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+            rGameVM.SendEventToRelated(hobjHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
         }
         else
         {
             BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
             BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-            rGameVM.SendEventToObjectAndRelated(uiReferenceHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+            rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
         }
     }
 

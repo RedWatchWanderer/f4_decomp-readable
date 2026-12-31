@@ -466,10 +466,10 @@ public:
 void TESCustomPackageData::InitItem(TESForm* apOwner)
 {
     Data.InitItems(apOwner);
-    TESPackage* pParent = pTemplateParent;
-    if (pParent) {
+    TESPackage* pparentFormID = pTemplateParent;
+    if (pparentFormID) {
         pTemplateParent = 0;
-        uint32_t uid = (uint32_t)(uintptr_t)pParent;
+        uint32_t uid = (uint32_t)(uintptr_t)pparentFormID;
         TESForm::AddCompileIndex(uid, apOwner->GetFile(-1));
         TESForm* pForm = TESForm::GetFormByNumericID(uid);
         if (pForm && pForm->cFormType == 0x52 && ((TESPackage*)pForm)->PackData.cPackType == 0x13) {
@@ -1283,9 +1283,9 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     typedef BSTFactoryManager<BSFixedString, Creator, 256, BSTSingletonImplicit> Factory;
 
     BGSPackageDataRef* pursueTarget = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName_2));
-    PackageTarget* target = pursueTarget->pTarget;
-    target->SetTargType(PTT_REFERENCE);
-    target->SetTargReference(apActorToPursue->GetHandle());
+    PackageTarget* ppackTarg = pursueTarget->pTarget;
+    ppackTarg->SetTargType(PTT_REFERENCE);
+    ppackTarg->SetTargReference(apActorToPursue->GetHandle());
 
     const BSFixedString& locationType = apWhileWithinLoc->GetTypeName();
     IPackageData* location = 0;
@@ -2100,11 +2100,11 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
 
     BGSPackageDataLocationWrapper* pDestination = 0;
     if (apDestination) {
-        AIProcess* pProcess = arLeader.pCurrentProcess;
-        if (pProcess) {
-            TESPackage* pPackage = pProcess->GetPackageThatIsRunning();
+        AIProcess* pproc = arLeader.pCurrentProcess;
+        if (pproc) {
+            TESPackage* pPackage = pproc->GetPackageThatIsRunning();
             if (pPackage && pPackage->PackData.cPackType == 0x12) {
-                ActorPackageData* pInstance = pProcess->GetInstanceDataThatIsRunning();
+                ActorPackageData* pInstance = pproc->GetInstanceDataThatIsRunning();
                 AIWorldLocationContext locContext;
                 locContext.pActor = &arLeader;
                 locContext.pData = &pInstance->Data;
@@ -2450,10 +2450,10 @@ void TESCustomPackageData::InitFleePackageData(TESObjectREFR* apFleeFromRef, flo
   BGSPackageDataBool* quiet = CreatePackageData<BGSPackageDataBool>(kPackageDataBoolTypeName);
   BGSPackageDataBool* face = CreatePackageData<BGSPackageDataBool>(kPackageDataBoolTypeName);
 
-  PackageTarget* pTarget = target->Pointer;
-  pTarget->SetTargType(kReference);
+  PackageTarget* ppackTarg = target->Pointer;
+  ppackTarg->SetTargType(kReference);
   ReferenceHandle handle;
-  PackageTarget_SetTargReference_BSPointerHandle(pTarget, TESObjectREFR_GetHandle(apFleeFromRef, &handle));
+  PackageTarget_SetTargReference_BSPointerHandle(ppackTarg, TESObjectREFR_GetHandle(apFleeFromRef, &handle));
   distance->Data = afFleeDist;
   goal->Data = afGoalRadius;
   avoid->Data = afAvoidNodeRadius;

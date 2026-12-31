@@ -686,12 +686,12 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     ActorMover* pmover = apActor->pActorMover;
     CombatController* pcombat = apActor->pCombatController;
     const float fstraightDistSq = SqrLength(apActor->data.Location - AlignedPoint(targetloc));
-    float fdistSq = fstraightDistSq;
+    float fdistFromTargetSq = fstraightDistSq;
     if (pmover && ActorMover_IsPathing(pmover)) {
         // Q14: the distance is still its initial zero when it reaches the finite check, for the bytes.
         float fpathDist = 0.0f;
         if (_finite(fpathDist) && fstraightDistSq <= fpathDist) {
-            fdistSq = fpathDist;
+            fdistFromTargetSq = fpathDist;
         }
     }
 
@@ -820,7 +820,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             }
         }
 
-        if (!bcrumb && (Actor_GetMoving(apActor) || fdistSq > fstartRadius * fstartRadius)) {
+        if (!bcrumb && (Actor_GetMoving(apActor) || fdistFromTargetSq > fstartRadius * fstartRadius)) {
             if (!bwait && fmoved <= fnearRadius) {
                 if ((!sptarg || !Actor_GetMoving(sptarg)) && static_cast<FollowActor*>(apActor)->IsAtPoint(targetloc, fextraRadius + fslowRadius, false, false)) {
                     // Skip the path request and continue with the movement update.
@@ -833,7 +833,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                 }
             }
             if (abPursuit) {
-                if (fdistSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f) {
+                if (fdistFromTargetSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f) {
                     if (!Actor_RequestLOS(apActor, sptarg, DETECTION_PRIORITY_NORMAL)) {
                         self->pMiddleHigh->fPursueTimer += appTimer_fDelta;
                         if (self->pMiddleHigh->fPursueTimer >= 30.0f) {
@@ -881,7 +881,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                 if (IsWaitingOnOwnedCell(self, ppackage, apActor)) {
                     aemovemode = 65;
                 } else {
-                    aemovemode = AIProcess_CalculateMoveMode(self, apActor, fdistSq, fslowRadius * fslowRadius, fslowRadius * fslowRadius * 4.0f, balarm, false);
+                    aemovemode = AIProcess_CalculateMoveMode(self, apActor, fdistFromTargetSq, fslowRadius * fslowRadius, fslowRadius * fslowRadius * 4.0f, balarm, false);
                 }
                 AIProcess_SetActorsAnimation(self, apActor, aemovemode, balwaysRun);
             } else {
@@ -896,16 +896,16 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     if (sppackTarget) {
         pleader = AsActor(sppackTarget);
     }
-    unsigned short emode = ActorState_DoGetMoveMode(apActor);
+    unsigned short emoveMode = ActorState_DoGetMoveMode(apActor);
     if (pleader) {
-        emode = Actor_ModifyMoveModeForFollow(apActor, *pleader, emode, fbaseRadius, fdistSq);
-        ActorState_DoSetMoveMode(apActor, emode);
+        emoveMode = Actor_ModifyMoveModeForFollow(apActor, *pleader, emoveMode, fbaseRadius, fdistFromTargetSq);
+        ActorState_DoSetMoveMode(apActor, emoveMode);
     }
-    bool brun = (emode & 0x80) && (emode & 0xf);
-    bool bwalk = !brun;
-    float fdist = sqrtf(fdistSq);
+    bool brunning = (emoveMode & 0x80) && (emoveMode & 0xf);
+    bool bwalk = !brunning;
+    float fdist = sqrtf(fdistFromTargetSq);
     float fspeed = 0.0f;
-    if (brun) {
+    if (brunning) {
         float frunSpeed = Actor_GetRunSpeed(apActor);
         if (pleader) {
             Actor_AdjustSpeedForFollowing(apActor, *pleader, frunSpeed, AiFormulas_GetFollowRadiusStop(fbaseRadius), AiFormulas_GetFollowRadiusMatchSpeed(fbaseRadius), fdist);
@@ -917,7 +917,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         if (pleader) {
             Actor_AdjustSpeedForFollowing(apActor, *pleader, fwalkSpeed, AiFormulas_GetFollowRadiusStop(fbaseRadius), AiFormulas_GetFollowRadiusMatchSpeed(fbaseRadius), fdist);
         }
-        if (!brun) {
+        if (!brunning) {
             fspeed = fwalkSpeed;
         }
     }
@@ -937,7 +937,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         }
     }
 
-    if (!bcrumb && fdistSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
+    if (!bcrumb && fdistFromTargetSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
         && !Actor_IsPathingComplete(apActor) && !Actor_GetTurning(apActor)) {
         AIProcess* pprocess = nullptr;
         if (Actor_GetProcessLevel(apActor) == 0) {

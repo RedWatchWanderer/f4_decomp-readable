@@ -7842,26 +7842,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add
@@ -7929,26 +7929,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x3f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x3f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x3f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x3f]) {
+    items[i & 0x3f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x3f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x3f]);
+            j = writeTail;
+        } while (items[j & 0x3f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add
@@ -8024,26 +8024,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7]) {
+    items[i & 0x7] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7]);
+            j = writeTail;
+        } while (items[j & 0x7]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add
@@ -8111,26 +8111,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0xfff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0xfff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0xfff]) {
+    items[i & 0xfff] = apElement;
+    long j = writeTail;
+    if (items[j & 0xfff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0xfff]);
+            j = writeTail;
+        } while (items[j & 0xfff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096
@@ -8198,26 +8198,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128
@@ -8285,26 +8285,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager
@@ -8372,26 +8372,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim
@@ -8459,26 +8459,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add
@@ -8546,26 +8546,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0xfff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0xfff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0xfff]) {
+    items[i & 0xfff] = apElement;
+    long j = writeTail;
+    if (items[j & 0xfff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0xfff]);
+            j = writeTail;
+        } while (items[j & 0xfff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add
@@ -8633,26 +8633,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x1f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x1f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x1f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x1f]) {
+    items[i & 0x1f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x1f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x1f]);
+            j = writeTail;
+        } while (items[j & 0x1f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add
@@ -8720,26 +8720,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add
@@ -8807,26 +8807,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add
@@ -9299,24 +9299,24 @@ Object2* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(void*
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Object3* apObj)
 {
-    Object2* result = (Object2*)(BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(&apArg1->m800));
-    if (result == 0)
+    Object2* pallocedObj = (Object2*)(BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(&apArg1->m800));
+    if (pallocedObj == 0)
     {
         return 0;
     }
-    if ((void*)result->m0 != apObj->m0)
+    if ((void*)pallocedObj->m0 != apObj->m0)
     {
         void* value4 = apObj->m0;
-        IOTask* value5 = result->m0;
+        IOTask* value5 = pallocedObj->m0;
         if (apObj->m0 != 0)
         {
             void* value2 = apObj->m0;
-            void* value3 = result->m0;
+            void* value3 = pallocedObj->m0;
             _InterlockedIncrement((long*)&apObj->m0->iRefCount);
             value4 = value2;
             value5 = (IOTask*)value3;
         }
-        result->m0 = (IOTask*)value4;
+        pallocedObj->m0 = (IOTask*)value4;
         if (value5 != 0)
         {
             long result2 = _InterlockedDecrement((long*)&value5->iRefCount);
@@ -9326,7 +9326,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
             }
         }
     }
-    BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(&apArg1->m200, result);
+    BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(&apArg1->m200, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile
@@ -9372,8 +9372,8 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" bool CleanupQueue_CleanNextItem_BaseObjectQueuePolicy(void* self)
 {
     void* local;
-    bool result = QueueWithOverflow_TESBoundObject_64_Pop(reinterpret_cast<uint8_t*>(self) + 0x80, &local);
-    if (result) {
+    bool bretVal = QueueWithOverflow_TESBoundObject_64_Pop(reinterpret_cast<uint8_t*>(self) + 0x80, &local);
+    if (bretVal) {
         void* p = local;
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, p);
         if (p != nullptr) {
@@ -9383,7 +9383,7 @@ extern "C" bool CleanupQueue_CleanNextItem_BaseObjectQueuePolicy(void* self)
             fn(p, 1);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_BaseObjectQueuePolicy
 

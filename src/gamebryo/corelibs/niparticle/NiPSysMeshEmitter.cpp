@@ -88,19 +88,19 @@ NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProces
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshEmitter), 0x10, true);
-	NiPSysMeshEmitter* clone;
+	NiPSysMeshEmitter* pkObject;
 	if (memory)
-		clone = NiPSysMeshEmitter_ctor(memory);
+		pkObject = NiPSysMeshEmitter_ctor(memory);
 	else
-		clone = 0;
-	NiPSysEmitter_CopyMembers(self, clone, &kCloning);
-	NiTArray_SetSize_BSTriShape(&clone->meshes, self->meshes.freeIndex);
-	clone->initVelocityType = self->initVelocityType;
-	clone->emissionType = self->emissionType;
-	_mm_store_ps((float*)&clone->emissionAxis, _mm_load_ps((float*)&self->emissionAxis));
-	clone->dirty = true;
+		pkObject = 0;
+	NiPSysEmitter_CopyMembers(self, pkObject, &kCloning);
+	NiTArray_SetSize_BSTriShape(&pkObject->meshes, self->meshes.freeIndex);
+	pkObject->initVelocityType = self->initVelocityType;
+	pkObject->emissionType = self->emissionType;
+	_mm_store_ps((float*)&pkObject->emissionAxis, _mm_load_ps((float*)&self->emissionAxis));
+	pkObject->dirty = true;
 	save.Restore();
-	return (NiObject*)clone;
+	return (NiObject*)pkObject;
 }
 }   // namespace ns_NiPSysMeshEmitter_CreateClone
 
@@ -465,15 +465,15 @@ uint32_t WeightedRandom_BinarySearch(void* source, uint32_t count);
 
 void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void* kPosition, void* kVelocity)
 {
-    uint32_t count = meshCount;
-    if (count)
+    uint32_t uiGeometryEmitterCount = meshCount;
+    if (uiGeometryEmitterCount)
     {
         if (dirty)
         {
             NiPSysMeshEmitter_RecomputeCDFs();
             dirty = 0;
         }
-        uint32_t index = WeightedRandom_BinarySearch(source, count);
+        uint32_t index = WeightedRandom_BinarySearch(source, uiGeometryEmitterCount);
         if (index < meshCount)
         {
             Mesh* mesh = meshes[index];

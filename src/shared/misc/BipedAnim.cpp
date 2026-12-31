@@ -1682,7 +1682,7 @@ public:
 void BipedAnim::AddMissingBones(NiNode* apSkeleton, NiAVObject* apSkin, NiNode* apParentNode)
 {
     if (apSkin) {
-        NiNode* pNode = apSkin->IsNode();
+        NiNode* pnode = apSkin->IsNode();
         BSGeometry* pGeometry = apSkin->IsGeometry();
         if (pGeometry) {
             BSSkin::Instance* pSkin = pGeometry->spSkinInstance;
@@ -1691,8 +1691,8 @@ void BipedAnim::AddMissingBones(NiNode* apSkeleton, NiAVObject* apSkin, NiNode* 
                 ForEachBoneArray(pSkin->BoneArray, AddMissingBoneClosure(apSkeleton, apParentNode, m));
             }
         }
-        if (pNode) {
-            pNode->ForEachChild([&](NiAVObject* apChild) -> BSContainer::ForEachResult {
+        if (pnode) {
+            pnode->ForEachChild([&](NiAVObject* apChild) -> BSContainer::ForEachResult {
                 AddMissingBones(apSkeleton, apChild, apParentNode);
                 return BSContainer::kContinue;
             });
@@ -2083,16 +2083,16 @@ uint32_t BipedAnim_GetSkinModelFlags(NiAVObject* apObj)
 {
     if (!apObj)
         return 0;
-    uint32_t result = 0;
+    uint32_t iflags = 0;
     if (BipedAnim_GetSkinBipedObject(apObj))
-        result = 2;
-    NiNode* node = apObj->IsNode();
-    if (node)
+        iflags = 2;
+    NiNode* pnode = apObj->IsNode();
+    if (pnode)
     {
-        for (uint32_t i = 0; i < node->children.GetSize(); ++i)
-            result |= BipedAnim_GetSkinModelFlags(node->children.GetAt(i));
+        for (uint32_t i = 0; i < pnode->children.GetSize(); ++i)
+            iflags |= BipedAnim_GetSkinModelFlags(pnode->children.GetAt(i));
     }
-    return result;
+    return iflags;
 }
 }   // namespace ns_BipedAnim_GetSkinModelFlags
 
@@ -2329,12 +2329,12 @@ void BipedAnim_HideShowBufferedSkin(BipedAnim* ctx, NiAVObject* apObj, uint32_t 
     if (apObj == 0)
         return;
 
-    Node* node = apObj->unk20();
-    if (node != 0)
+    Node* pnode = apObj->unk20();
+    if (pnode != 0)
     {
-        for (uint32_t i = 0; i < node->childCount; ++i)
+        for (uint32_t i = 0; i < pnode->childCount; ++i)
         {
-            NiAVObject* child = node->children[i];
+            NiAVObject* child = pnode->children[i];
             BipedAnim_HideShowBufferedSkin(ctx, child, aeBipedObject, abFirstPerson);
         }
     }
@@ -2820,15 +2820,15 @@ struct HideHeadTriLambda
 // src: PC_PDB_2019 0x1401c5120
 BSVisit::BSVisitControl BipedAnim_lambda_79cae000_operator_call(HideHeadTriLambda* self, BSGeometry* apGeom)
 {
-    BSGeometrySegmentData* segmentData = apGeom->GetSegmentData();
-    if (segmentData)
+    BSGeometrySegmentData* pseg = apGeom->GetSegmentData();
+    if (pseg)
     {
-        int object = *self->aeBipedObject;
-        for (unsigned int i = 0; i < BSGeometrySegmentData_GetNumSegments(segmentData); ++i)
+        int itestUserIndex = *self->aeBipedObject;
+        for (unsigned int i = 0; i < BSGeometrySegmentData_GetNumSegments(pseg); ++i)
         {
-            unsigned int subSegmentIndex = segmentData->GetSubSegmentIndex(i, object + 30);
-            if (subSegmentIndex != 0xff)
-                segmentData->DisableSegment(i, subSegmentIndex, false);
+            unsigned int uisubSegmentIndex = pseg->GetSubSegmentIndex(i, itestUserIndex + 30);
+            if (uisubSegmentIndex != 0xff)
+                pseg->DisableSegment(i, uisubSegmentIndex, false);
         }
     }
     return BSVisit::Continue;
@@ -3427,19 +3427,19 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
 {
     BSFixedString projectName;
     bool found = false;
-    uint32_t i;
+    uint32_t ui;
     BSFixedString_ctor(&projectName);
-    i = 0;
+    ui = 0;
     do {
-        if (BipedAnim_RetrieveProjectForBipedSlot(self, i, &projectName)) {
+        if (BipedAnim_RetrieveProjectForBipedSlot(self, ui, &projectName)) {
             void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(arProjectA);
             if (p != nullptr) {
                 BSFixedString_ctor_2(p, &projectName);
             }
             found = true;
         }
-        ++i;
-    } while (i < 0x2c);
+        ++ui;
+    } while (ui < 0x2c);
     BSFixedString_dtor(&projectName);
     return found;
 }
@@ -4275,8 +4275,8 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** visi
         } else {
             void* inner = this->v4();
             if (inner) {
-                uint32_t count = *(uint16_t*)((uint8_t*)inner + 0x132);
-                if (count != 0) {
+                uint32_t icount = *(uint16_t*)((uint8_t*)inner + 0x132);
+                if (icount != 0) {
                     do {
                         if (result == 1) {
                             break;
@@ -4284,7 +4284,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** visi
                         NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                         result = child->BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(visitor);
                         ++i;
-                    } while (i < count);
+                    } while (i < icount);
                 }
             }
         }
@@ -4301,7 +4301,7 @@ int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, Traversal
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = BipedAnim_lambda_b5488091_operator_call(visitor, node);
@@ -4310,9 +4310,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
         } else {
             TraversalChildren* group = node->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
                 }
             }
@@ -4386,7 +4386,7 @@ int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, Traversal
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
@@ -4395,9 +4395,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObjec
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
                 }
             }
@@ -4471,11 +4471,11 @@ BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(NiAVObject* a
         if (result == kSkipChildren) {
             result = kContinue;
         } else {
-            Object3* node = apAVObject->unk20();
-            if (node) {
-                unsigned int count = node->count;
-                for (unsigned int i = 0; i < count && result != kStop; ++i)
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(node->GetAt(i), visitor);
+            Object3* pnode = apAVObject->unk20();
+            if (pnode) {
+                unsigned int icount = pnode->count;
+                for (unsigned int i = 0; i < icount && result != kStop; ++i)
+                    result = BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(pnode->GetAt(i), visitor);
             }
         }
     }
@@ -4525,14 +4525,14 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        BSGeom* geom = apAVObject->IsGeometry();
-        if (geom) {
-            res = visitor(geom);
+        BSGeom* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            res = visitor(pgeom);
         } else {
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                uint32_t count = node->childrenCount;
-                for (uint32_t i = 0; i < count && res != 1; ++i) {
+                uint32_t icount = node->childrenCount;
+                for (uint32_t i = 0; i < icount && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
                     res = Traverse(child, visitor);
                 }
@@ -4577,11 +4577,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BipedAnim_lambda_79cae000_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BipedAnim_lambda_79cae000_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -4693,11 +4693,11 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = DoAdjustSkinComplexion_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = DoAdjustSkinComplexion_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -6030,14 +6030,14 @@ void NiTArray<T, Alloc>::Compact()
 
     if (m_usESize)
     {
-        unsigned short dest = 0;   // src: reasoned (next slot to fill)
+        unsigned short j = 0;   // src: reasoned (next slot to fill)
         for (unsigned short i = 0; i < m_usSize; i++)
         {
             if (m_pBase[i] != T(0))   // T(0): the empty element of the generic array
             {
-                if (m_pBase[dest] != m_pBase[i])
-                    m_pBase[dest] = m_pBase[i];
-                dest++;
+                if (m_pBase[j] != m_pBase[i])
+                    m_pBase[j] = m_pBase[i];
+                j++;
             }
         }
     }

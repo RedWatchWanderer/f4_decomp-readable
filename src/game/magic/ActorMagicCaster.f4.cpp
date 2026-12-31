@@ -268,26 +268,26 @@ extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 // src: PC_PDB_2019 0x140c52c60
 void ActorMagicCaster::Update(float afDelta) {
     CheckAttachCastingArt();
-    MagicItem* spell = currentSpell;
-    if (spell && actor) {
+    MagicItem* pcurrentSpell = currentSpell;
+    if (pcurrentSpell && actor) {
         bool isPlayer = actor == TESObjectREFR_pPlayerRefr;
-        if (spell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
-            if (spell->GetDelivery() == MagicSystem::kAimed) {
+        if (pcurrentSpell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
+            if (pcurrentSpell->GetDelivery() == MagicSystem::kAimed) {
                 if (!(projectileTimer - afDelta > 0.0f) && isPlayer) {
                     BSTSingletonSDMBase_pinstanceS_VATS->ProcessSpell(*this);
                 }
             } else {
                 MagicItem::SkillUsageData use = { 0, 0, 0.0f, false };
-                if (spell->GetSkillUsageData(use) && !use.customSkillUse) {
+                if (pcurrentSpell->GetSkillUsageData(use) && !use.customSkillUse) {
                     use.magnitude *= afDelta;
                     actor->UseSkill(use.skill, use.magnitude, 0);
                 }
             }
         }
 
-        const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(spell, castingSource);
+        const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(pcurrentSpell, castingSource);
         if (resource && (!isPlayer || !PlayerCharacter::IsGodMode()) && !SkipsResourceUse()) {
-            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(spell, castingSource);
+            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(pcurrentSpell, castingSource);
             float drain = 0.0f;
             if (usesResourceWhileCasting && state == kCasting) {
                 drain = GetCurrentSpellCost() * afDelta;
@@ -295,11 +295,11 @@ void ActorMagicCaster::Update(float afDelta) {
                 if (drain >= available) {
                     drain = available;
                 }
-            } else if (MagicUtilities::UsesResourceWhileCharging(spell, castingSource) && state == kCharging) {
+            } else if (MagicUtilities::UsesResourceWhileCharging(pcurrentSpell, castingSource) && state == kCharging) {
                 const float cost = GetCurrentSpellCost();
                 drain = cost * afDelta;
                 if (!usesResourceWhileCasting) {
-                    drain /= spell->GetChargeTime();
+                    drain /= pcurrentSpell->GetChargeTime();
                 }
                 consumedCharge += drain;
                 if (!usesResourceWhileCasting && consumedCharge > cost) {
@@ -327,8 +327,8 @@ void ActorMagicCaster::Update(float afDelta) {
                 NiPoint3 targetLocation;
                 TESObjectCELL* ptargetCell;
                 FindPickTarget(targetLocation, &ptargetCell, pickData);
-                MagicItemDataCollector dc(*spell);
-                dc.GatherPlacementEffects(*spell);
+                MagicItemDataCollector dc(*pcurrentSpell);
+                dc.GatherPlacementEffects(*pcurrentSpell);
                 bool canPlace = !pickData.invalidPlacement && pickData.HasHit();
                 for (uint32_t i = 0; canPlace && i < dc.placementEffects.size; ++i) {
                     canPlace = TestProjectilePlacement(*dc.placementEffects[i], pickData);

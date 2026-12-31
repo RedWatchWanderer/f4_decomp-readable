@@ -864,18 +864,18 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
 {
     bool bResult = false;
 
-    bhkCharacterController* pController = Actor_GetCharController(apActor);
-    if (!pController)
+    bhkCharacterController* pcontroller = Actor_GetCharController(apActor);
+    if (!pcontroller)
     {
-        pController = Actor_GetCharController(pPlayer_2);
-        if (!pController)
+        pcontroller = Actor_GetCharController(pPlayer_2);
+        if (!pcontroller)
             return bResult;
     }
 
-    if ((bool)pController->bNoCollision && apActor->pCurrentProcess && AIProcess_GetHeadNode(apActor->pCurrentProcess))
+    if ((bool)pcontroller->bNoCollision && apActor->pCurrentProcess && AIProcess_GetHeadNode(apActor->pCurrentProcess))
     {
-        NiPoint3 kDiff = arPoint - AIProcess_GetHeadNode(apActor->pCurrentProcess)->m_kWorld.m_Translate;
-        if (kDiff.Dot(kDiff) < fCameraCasterFadeSittingRadius_uValue_str * fCameraCasterFadeSittingRadius_uValue_str)
+        NiPoint3 delta = arPoint - AIProcess_GetHeadNode(apActor->pCurrentProcess)->m_kWorld.m_Translate;
+        if (delta.Dot(delta) < fCameraCasterFadeSittingRadius_uValue_str * fCameraCasterFadeSittingRadius_uValue_str)
             bResult = true;
         return bResult;
     }
@@ -904,8 +904,8 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
     }
     cameraPos(3) = 0.0f;
 
-    pController->GetPositionImpl(controllerPos, false);
-    if (pController->GetCharacterProxy())
+    pcontroller->GetPositionImpl(controllerPos, false);
+    if (pcontroller->GetCharacterProxy())
     {
         __declspec(align(16)) hkUint8 shapeBuffer[0x100];
         hknpSphereShape* pShape = new (shapeBuffer) hknpSphereShape(hkVector4f::getConstant<HK_QUADREAL_0>(), afRadius);
@@ -922,10 +922,10 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
         hknpShapeQueryInfo queryShapeInfo;
         hknpClosestPointsQuery query(*pShape, 0.0f);
 
-        const hknpShape* pTargetShape = pController->GetShape();
+        const hknpShape* pTargetShape = pcontroller->GetShape();
         hknpQueryFilterData targetShapeFilterData;
         hkTransformf targetShapeTransf;
-        pController->GetTransformImpl(targetShapeTransf);
+        pcontroller->GetTransformImpl(targetShapeTransf);
 
         hknpShapeQueryInfo targetShapeInfo;
         hknpClosestHitCollector col;

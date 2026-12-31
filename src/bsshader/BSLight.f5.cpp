@@ -197,18 +197,18 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
 
     // A point of one frustum inside all planes of the other.
     NiFrustumPlanes pfrustplanes;
-    NiPoint3* pkPoints = 0;
+    NiPoint3* pfrustpoints = 0;
 
     for (int i = 0; i < 2; i++)
     {
         switch (i)
         {
         case 0:
-            pkPoints = kFrust1Points;
+            pfrustpoints = kFrust1Points;
             pfrustplanes = kcamera2Planes;
             break;
         case 1:
-            pkPoints = kFrust2Points;
+            pfrustpoints = kFrust2Points;
             pfrustplanes = kcamera1Planes;
             break;
         }
@@ -217,7 +217,7 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
             bool bInside = true;
             for (int q = 0; q < NiFrustumPlanes::MAX_PLANES; q++)
             {
-                if (pfrustplanes.m_akCullingPlanes[q].WhichSide(pkPoints[p]) != NiPlane::POSITIVE_SIDE)
+                if (pfrustplanes.m_akCullingPlanes[q].WhichSide(pfrustpoints[p]) != NiPlane::POSITIVE_SIDE)
                 {
                     bInside = false;
                     break;
@@ -234,18 +234,18 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
         switch (i)
         {
         case 0:
-            pkPoints = kFrust1Points;
+            pfrustpoints = kFrust1Points;
             pfrustplanes = kcamera2Planes;
             break;
         case 1:
-            pkPoints = kFrust2Points;
+            pfrustpoints = kFrust2Points;
             pfrustplanes = kcamera1Planes;
             break;
         }
         for (int e = 0; e < 8; e++)
         {
-            const NiPoint3& kPtA = pkPoints[kconnection[e][0]];
-            const NiPoint3& kPtB = pkPoints[kconnection[e][1]];
+            const NiPoint3& kPtA = pfrustpoints[kconnection[e][0]];
+            const NiPoint3& kPtB = pfrustpoints[kconnection[e][1]];
             for (int q = 0; q < NiFrustumPlanes::MAX_PLANES; q++)
             {
                 const NiPlane& kPlane = pfrustplanes.m_akCullingPlanes[q];

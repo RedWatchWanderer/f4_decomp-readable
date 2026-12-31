@@ -302,9 +302,9 @@ void CombatBehaviorSearch::Update() throw() {
         if (destination.ForceResolveNavMeshInfo(filter) &&
             destination.HasNavMeshData() && destination.GetNavMesh(spmesh) &&
             group->spPathingLOSGridMap->IsLocationSeen(destination)) {
-          char neighbors = spmesh.ptr->GetNeighborCount(destination.usTriangle);
-          if (neighbors <= 2 && !aiming)
-            radius = neighbors == 2 ? fCombatSearchCheckDestinationDistanceMid_uValue_str : fCombatSearchCheckDestinationDistanceMin_uValue_str;
+          char cneighborCount = spmesh.ptr->GetNeighborCount(destination.usTriangle);
+          if (cneighborCount <= 2 && !aiming)
+            radius = cneighborCount == 2 ? fCombatSearchCheckDestinationDistanceMid_uValue_str : fCombatSearchCheckDestinationDistanceMin_uValue_str;
           if (distanceSq < radius * radius)
             CombatBehaviorController_pCurrentThread->Ascend();
         }
@@ -6847,22 +6847,22 @@ public:
 // src: PC_PDB_2019 0x1411b3980
 CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyInvestigateLocation::IsGoal(const CombatNavmeshSearchNode& arNode) const
 {
-    RESULT eResult = NONE;
+    RESULT eresult = NONE;
     RESULT eLocation = GoalLocation.IsGoal(arNode);
     if (eLocation == GOAL && arNode.ucGoalIndex == 0)
     {
         pSearch->pLastSearchedNode->NodeData.usUserData = 0xffff;
-        eResult = POTENTIAL_GOAL;
+        eresult = POTENTIAL_GOAL;
     }
     else if (eLocation != NONE)
     {
-        eResult = eLocation;
+        eresult = eLocation;
     }
     else
     {
         if (arNode.usUserData != 0xffff)
         {
-            eResult = CombatPathingGoalPolicyFindCover::IsGoal(arNode);
+            eresult = CombatPathingGoalPolicyFindCover::IsGoal(arNode);
         }
         if (arNode.usUserData == 0xffff &&
             CombatPositionMap::QInstance()->CheckPosition(spCoverSearch->SearchData.QActor(), spCoverSearch->SearchData.QActorRadius(), arNode.Location))
@@ -6876,7 +6876,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyInvestigateLocation::IsGo
             ActorStance stance = { 0, 0, 0 };
             if (spCoverSearch->SearchData.CheckAim(stance, fHeading, arNode.Location))
             {
-                eResult = GOAL;
+                eresult = GOAL;
             }
         }
         else if (arNode.ucGoalIndex == 0)
@@ -6888,14 +6888,14 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyInvestigateLocation::IsGo
             if (fDistSq < kDelta.z * kDelta.z)
             {
                 pSearch->AddGoalNode(*pSearch->pLastSearchedNode, arNode.Location, 0xffff);
-                if (eResult == NONE)
+                if (eresult == NONE)
                 {
-                    eResult = SPLIT;
+                    eresult = SPLIT;
                 }
             }
         }
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_CombatPathingGoalPolicyInvestigateLocation_IsGoal
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -7134,14 +7134,14 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPath
     }
     else if (eResult == CombatPathingGoalPolicy::RESULT_UPDATE_HEURISTIC)
     {
-        AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNode = pCurrentNode;
-        CombatNavmeshSearchNode& rData = pNode->NodeData;
+        AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* goalNode = pCurrentNode;
+        CombatNavmeshSearchNode& rData = goalNode->NodeData;
         float fHeuristic = GetHeuristic(rData);
         if (fHeuristic < FLT_MAX)
         {
-            pNode->fHeuristic = fHeuristic;
+            goalNode->fHeuristic = fHeuristic;
             ++rData.cHeuristicUpdates;
-            OpenQueue.AddNode(pNode);
+            OpenQueue.AddNode(goalNode);
         }
     }
     return eResult == CombatPathingGoalPolicy::RESULT_GOAL;
@@ -7524,9 +7524,9 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPath
     } else if (res == CombatPathingGoalPolicy::RESULT_ALTERNATE) {
         pAlternateGoalNode = apNode;
     } else if (res == CombatPathingGoalPolicy::RESULT_RETRY) {
-        StarNode* pLast = pLastSearchedNode;
-        if (CombatPathingGoalPolicyInvestigateLocation::RetryGoal(pLast->NodeData, pLast->fHeuristic)) {
-            SearchQueue.AddNode(pLast);
+        StarNode* goalNode = pLastSearchedNode;
+        if (CombatPathingGoalPolicyInvestigateLocation::RetryGoal(goalNode->NodeData, goalNode->fHeuristic)) {
+            SearchQueue.AddNode(goalNode);
         }
     }
     return res == CombatPathingGoalPolicy::RESULT_GOAL;

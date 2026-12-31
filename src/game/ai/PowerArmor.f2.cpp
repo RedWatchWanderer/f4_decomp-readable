@@ -63,20 +63,20 @@ float CalculateLimbArmorDamage(Actor& arHitActor, const HitData& arHitData,
                     TESObjectARMO& arArmorObj, const ArmorInstanceData& arArmorInstance) {
     float fArmorResist = GetArmorDamageResistance(arHitData, arArmorObj, arArmorInstance);
     ActorValueInfo* pValueInfo = BSTSingletonImplicit_ActorValue_QInstance().pDamageResistance;
-    float fResist = arHitActor.kValueOwner.GetActorValue(*pValueInfo) + fArmorResist;
+    float ftotalResistance = arHitActor.kValueOwner.GetActorValue(*pValueInfo) + fArmorResist;
 
     float fDamage = arHitData.fTotalDamage;
-    float fDenom = fPowerArmorLimbArmorFactor.uValue.f * fResist + fPowerArmorLimbArmorBase.uValue.f;
-    if (fDenom == 0.0f)
-        fDenom = 1.0f;
-    float fReduction =
-        1.0f - powf((fPowerArmorLimbDamageFactor.uValue.f * fDamage + fPowerArmorLimbDamageBase.uValue.f) / fDenom, fPowerArmorLimbArmorDmgReductionExp.uValue.f);
-    if (fResist != 0.0f) {
-        if (fReduction > fPowerArmorLimbMaxDamageReduction.uValue.f)
-            fReduction = fPowerArmorLimbMaxDamageReduction.uValue.f;
-        else if (fReduction < fPowerArmorLimbMinDamageReduction.uValue.f)
-            fReduction = fPowerArmorLimbMinDamageReduction.uValue.f;
-        return (1.0f - fReduction) * arHitData.fTotalDamage;
+    float fdenominator = fPowerArmorLimbArmorFactor.uValue.f * ftotalResistance + fPowerArmorLimbArmorBase.uValue.f;
+    if (fdenominator == 0.0f)
+        fdenominator = 1.0f;
+    float fdamageAvoided =
+        1.0f - powf((fPowerArmorLimbDamageFactor.uValue.f * fDamage + fPowerArmorLimbDamageBase.uValue.f) / fdenominator, fPowerArmorLimbArmorDmgReductionExp.uValue.f);
+    if (ftotalResistance != 0.0f) {
+        if (fdamageAvoided > fPowerArmorLimbMaxDamageReduction.uValue.f)
+            fdamageAvoided = fPowerArmorLimbMaxDamageReduction.uValue.f;
+        else if (fdamageAvoided < fPowerArmorLimbMinDamageReduction.uValue.f)
+            fdamageAvoided = fPowerArmorLimbMinDamageReduction.uValue.f;
+        return (1.0f - fdamageAvoided) * arHitData.fTotalDamage;
     }
     return arHitData.fTotalDamage;
 }

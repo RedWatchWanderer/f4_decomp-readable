@@ -243,18 +243,18 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
 {
     SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, actor);
     DialogueItem *greeting = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
-    DialogueResponse *response = greeting ? DialogueItem_GetCurrentResponse(greeting) : 0;
+    DialogueResponse *presponse = greeting ? DialogueItem_GetCurrentResponse(greeting) : 0;
     bool bflavoreplaying = false;
     IAnimationGraphManagerHolder *graph = actor;
     typedef bool (*GetGraphBool)(IAnimationGraphManagerHolder *, unsigned, bool &);
     reinterpret_cast<GetGraphBool>(virtualTable(graph)[17])(graph, 28, bflavoreplaying);
     actor->uiMoreFlags &= ~0x80u;
-    if (!abPCapcall && response && AIProcess_IsPCapLineFired(actor->pCurrentProcess) &&
+    if (!abPCapcall && presponse && AIProcess_IsPCapLineFired(actor->pCurrentProcess) &&
         !AIProcess_IsPCapLineFailed(actor->pCurrentProcess))
     {
         if (DialogueItem_QSpeakingFirstResponse(greeting))
             AIProcess_SetTryTalkAmount(actor->pCurrentProcess, 0);
-        if (Actor_PlayTalkIdle(actor, response->pSpeakerIdle, response->strVoice.QString()))
+        if (Actor_PlayTalkIdle(actor, presponse->pSpeakerIdle, presponse->strVoice.QString()))
         {
             AIProcess_SetPCapLineFired(actor->pCurrentProcess, false);
             return 0.f;
@@ -278,12 +278,12 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     }
 
     bool failedInMenu = false;
-    bool skip = false;
+    bool bfailed = false;
     if (Actor_IsEating(actor))
         AIProcess_StopCurrentIdle(actor->pCurrentProcess, *actor, false, true);
     if (!apSoundFile || TESObjectREFR_GetDismembered(actor, BGSBodyPartDefs::LIMB_HEAD_1))
     {
-        skip = true;
+        bfailed = true;
         if (actor->pCurrentProcess)
             AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess);
     }
@@ -296,21 +296,21 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     BGSScene *scene = reinterpret_cast<BGSScene *(*)(TESObjectREFR *)>(virtualTable(actor)[92])(actor);
     if (!BSAudioManager_QInstance().hasFlag(5) && (!scene || scene->hasFlag(4)))
     {
-        if (skip || (!forceVoice && !soundInRange(actor, apOutputModel)))
+        if (bfailed || (!forceVoice && !soundInRange(actor, apOutputModel)))
         {
-            skip = true;
+            bfailed = true;
             actor->fVoiceTimer = 1.f;
             reinterpret_cast<void (*)(TESObjectREFR *, bool)>(virtualTable(actor)[97])(actor, false);
             time = -1.f;
         }
         else
-            skip = false;
+            bfailed = false;
     }
 
     if (!get3D(actor))
         return 0.f;
     const LipSynchAnim *anim = AIProcess_GetLipAnim(actor->pCurrentProcess);
-    if (!skip)
+    if (!bfailed)
     {
         if (!AIProcess_GetWaitingforLipFile(actor->pCurrentProcess) && !actorBase(actor)->hasFlag(20))
         {

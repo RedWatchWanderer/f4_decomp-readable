@@ -166,23 +166,23 @@ namespace Workshop
 // src: PC_PDB_2019 0x140213240
 bool Workshop::IsActiveExplosive(TESObjectREFR& arRef)
 {
-    bool bResult = false;
-    Projectile* pProjectile = arRef.GetAsProjectile();
-    if (pProjectile)
+    bool isExploding = false;
+    Projectile* pactivatedProjectile = arRef.GetAsProjectile();
+    if (pactivatedProjectile)
     {
-        const float fSpeed = pProjectile->GetExplosionSpeed();
-        if (fSpeed > 0.0f && !(fSpeed >= real_7f7fffff))
-            bResult = true;
+        const float timer = pactivatedProjectile->GetExplosionSpeed();
+        if (timer > 0.0f && !(timer >= real_7f7fffff))
+            isExploding = true;
     }
-    if (!bResult)
+    if (!isExploding)
     {
         BGSDestructibleObjectForm* pDestructible = BGSDestructibleObjectForm::GetDestructionForm(arRef.QBaseObject());
         if (pDestructible && pDestructible->pData)
         {
             const float fHealth = arRef.QExtraList()->GetObjectHealth();
             if (pDestructible->CalculateDangerousExplosionTerminalTime((unsigned char)(int)(fHealth / pDestructible->GetMaxHealth(&arRef) * real_42c80000), 0.0f, 0.0f, 0, 0) > 0.0f)
-                bResult = true;
+                isExploding = true;
         }
     }
-    return bResult;
+    return isExploding;
 }

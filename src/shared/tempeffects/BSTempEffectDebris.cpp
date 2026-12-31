@@ -302,18 +302,18 @@ public:
 // src: PC_PDB_2019 0x14072f6c0
 void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 {
-    NiAVObject* p3D = Get3D();
-    NiAVObject* pObject = p3D;
-    if (!p3D)
+    NiAVObject* proot = Get3D();
+    NiAVObject* pObject = proot;
+    if (!proot)
         return;
 
 
-    BSFadeNode* pFadeNode = p3D->GetSelectiveUpdate() ? p3D->IsFadeNode() : 0;
+    BSFadeNode* pFadeNode = proot->GetSelectiveUpdate() ? proot->IsFadeNode() : 0;
     if (pFadeNode) {
         pObject = pFadeNode->GetAt(0);
     } else {
-        NiNode* pNode = p3D->IsNode();
-        if (!bhkNPCollisionObject::GetbhkNPCollisionObject(p3D) && pNode && pNode->usChildSize != 0) {
+        NiNode* pNode = proot->IsNode();
+        if (!bhkNPCollisionObject::GetbhkNPCollisionObject(proot) && pNode && pNode->usChildSize != 0) {
             NiAVObject* pChild = pNode->pChildren[0];
             if (pChild) {
                 pObject = pChild;
@@ -329,12 +329,12 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
     if (!pObject || !pCell)
         return;
 
-    bhkWorld* pWorld = pCell->GetHavokWorld();
-    if (!pWorld)
+    bhkWorld* pw = pCell->GetHavokWorld();
+    if (!pw)
         return;
 
-    WorldLock lock(pWorld);
-    pWorld->AddObjectsAndMoveController(pObject, p3D);
+    WorldLock lock(pw);
+    pw->AddObjectsAndMoveController(pObject, proot);
     Actor* pActor = apSourceRef ? apSourceRef->AsActor() : 0;
     if (pActor)
         bhkWorld::SetCollisionGroup(pObject, pActor->GetCollisionFilter().GetSystemGroup(), true, true);

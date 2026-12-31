@@ -591,9 +591,9 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                         pCamera = Main_spWorldRoot->pCamera;
                     } else {
                         pRoot = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry).m_pObject;
-                        Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(customRendererName);
-                        if (pRenderer)
-                            pCamera = pRenderer->pCamera;
+                        Interface3D::Renderer* prenderer = Interface3D_Renderer_GetByName(customRendererName);
+                        if (prenderer)
+                            pCamera = prenderer->pCamera;
                         fScreenThickness = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
                     }

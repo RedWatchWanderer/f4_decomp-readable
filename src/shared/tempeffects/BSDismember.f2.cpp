@@ -83,29 +83,29 @@ public:
 // src: PC_PDB_2019 0x1402af2d0
 void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActor, NiAVObject& arLimb3d)
 {
-    NiAVObject* root = arActor.Get3D(false);
-    if (!root) {
+    NiAVObject* pactor3d = arActor.Get3D(false);
+    if (!pactor3d) {
         return;
     }
 
     BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_NONE;
-    NiAVObject* head = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
-    const NiPoint3& origin = head ? head->m_kWorldTranslate : root->m_kWorldBoundCenter;
+    NiAVObject* ptorso3d = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
+    const NiPoint3& ractorCenter = ptorso3d ? ptorso3d->m_kWorldTranslate : pactor3d->m_kWorldBoundCenter;
 
-    NiPoint3 velocity = arLimb3d.m_kWorldTranslate - origin;
-    float len = sqrtf(velocity.y * velocity.y + velocity.x * velocity.x + velocity.z * velocity.z);
+    NiPoint3 diff = arLimb3d.m_kWorldTranslate - ractorCenter;
+    float len = sqrtf(diff.y * diff.y + diff.x * diff.x + diff.z * diff.z);
     if (len > 1e-6f) {
         float inv = 1.0f / len;
-        velocity.x *= inv;
-        velocity.y *= inv;
-        velocity.z *= inv;
+        diff.x *= inv;
+        diff.y *= inv;
+        diff.z *= inv;
     } else {
-        velocity.x = 0.0f;
-        velocity.y = 0.0f;
-        velocity.z = 0.0f;
+        diff.x = 0.0f;
+        diff.y = 0.0f;
+        diff.z = 0.0f;
     }
 
-    bhkUtilFunctions::AddVelocity(&arLimb3d, velocity * fCombatDismemberedLimbVelocity_uValue_str, false);
+    bhkUtilFunctions::AddVelocity(&arLimb3d, diff * fCombatDismemberedLimbVelocity_uValue_str, false);
 }
 }   // namespace ns_BGSDismembermentManager_AddDismembermentVelocityToLimb
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -242,14 +242,14 @@ namespace BSDismember {
 // src: PC_PDB_2019 0x1402b20e0
 NiNode* CloneBone(NiNode* apBone, BSCloningProcess& arCProc, bool abCollisionNeeded)
 {
-    NiNode* pClone = new NiNode(0);
-    pClone->SetName(apBone->m_kName);
-    pClone->m_kLocal.m_Translate = apBone->m_kLocal.m_Translate;
-    pClone->m_kLocal.m_Rotate = apBone->m_kLocal.m_Rotate;
-    pClone->m_kLocal.m_fScale = fabsf(apBone->m_kLocal.m_fScale);
+    NiNode* pclonebone = new NiNode(0);
+    pclonebone->SetName(apBone->m_kName);
+    pclonebone->m_kLocal.m_Translate = apBone->m_kLocal.m_Translate;
+    pclonebone->m_kLocal.m_Rotate = apBone->m_kLocal.m_Rotate;
+    pclonebone->m_kLocal.m_fScale = fabsf(apBone->m_kLocal.m_fScale);
     if (abCollisionNeeded && apBone->m_spCollisionObject)
-        pClone->SetCollisionObject(static_cast<NiCollisionObject*>(apBone->m_spCollisionObject->Clone(arCProc)));
-    return pClone;
+        pclonebone->SetCollisionObject(static_cast<NiCollisionObject*>(apBone->m_spCollisionObject->Clone(arCProc)));
+    return pclonebone;
 }
 }
 }   // namespace ns_BSDismember_CloneBone
@@ -297,24 +297,24 @@ int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** ar
 {
     SourceObj* source = *arShape;
     VTable59* vtbl = source->vtbl;
-    void* blade = ((void* (*)(void*))vtbl->fn1d8)(source);
+    void* psegdata = ((void* (*)(void*))vtbl->fn1d8)(source);
 
     StringHolder* nameHolder = apArg1->nameHolder;
     void* name = nameHolder->str;
     CutData* data = apArg1->data;
 
-    float result = BSGeometrySegmentData_FindClosestValidCutOffset(blade, data->i94, (uint8_t*)name + 0x10, (&data->f80)[0]);
+    float fclosestValidOffset = BSGeometrySegmentData_FindClosestValidCutOffset(psegdata, data->i94, (uint8_t*)name + 0x10, (&data->f80)[0]);
 
-    if (result != real_7f7fffff)
+    if (fclosestValidOffset != real_7f7fffff)
     {
         float* best = apArg1->best;
         float* threshold = apArg1->threshold;
-        float diff = result - *best;
+        float diff = fclosestValidOffset - *best;
         diff = diff < 0.0f ? -diff : diff;
         if (diff < *threshold)
         {
             uint8_t* changed = apArg1->changed;
-            *best = result;
+            *best = fclosestValidOffset;
             *changed = 1;
         }
     }

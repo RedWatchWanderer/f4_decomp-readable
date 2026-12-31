@@ -763,12 +763,12 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
         NiTransform actorTransform;
         pMovementState->GetTransform(actorTransform);
 
-        float fParameter = fPointOnRadiusParameter;
+        float fidleEndParameter = fPointOnRadiusParameter;
         NiPoint3A endAnimRotationC;
         _mm_store_ps(&endAnimRotationC.x, _mm_add_ps(_mm_load_ps(&spStoredIdle->IdleData.Rotation.x), _mm_load_ps(&currentOrientation_WS.x)));
 
         if ((spRequest->ucFlags83 & 3) == 1 && uiNextNodeWithAction == 0xFFFFFFFF)
-            fParameter = (float)(spPath->uiNodeCount - 1);
+            fidleEndParameter = (float)(spPath->uiNodeCount - 1);
 
         float fangleDiff = 0.0f;
         if (spStoredIdle->bFaceGoalTarget) {
@@ -791,7 +791,7 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
             fangleDiff = spStoredIdle->fEndAngle;
         } else {
             NiPoint3A pathEndTangent;
-            spPath->FindTangentOnPath(fParameter, pathEndTangent);
+            spPath->FindTangentOnPath(fidleEndParameter, pathEndTangent);
             if (pathEndTangent.x != 0.0f || pathEndTangent.y != 0.0f)
                 fangleDiff = NiPoint3_GetZAngleFromVector(pathEndTangent);
         }
@@ -799,7 +799,7 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
         NiPoint3A endAnimLocation = actorTransform * (spStoredIdle->bUseAltLocation ? spStoredIdle->AltLocation : spStoredIdle->IdleData.Location);
         NiPoint3A goalLocation;
         _mm_store_ps(&goalLocation.x, _mm_load_ps(&endAnimLocation.x));
-        spPath->ComputeLocationFromParameter(fParameter, goalLocation);
+        spPath->ComputeLocationFromParameter(fidleEndParameter, goalLocation);
 
         NiPoint3A angleDelta(0.0f, 0.0f, fangleDiff - endAnimRotationC.z);
         MovementUtils::WrapEulerAngleVector(angleDelta);
@@ -1206,13 +1206,13 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
         const IMovementParameters *pAccelParams =
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().GetDefaultParameters();
-        float fDeceleration =
+        float fdecelerationC =
             MovementUtils::DenormalizeAcceleration(pAccelParams->GetAcceleration(), idleSelectionData.Speeds);
 
         float ftimeUnused = 0.0f;
         float fdistanceToStop = 0.0f;
-        if (fCurrentSpeed >= 5.0f && fDeceleration > 0.0f) {
-            MovementUtils::ComputeTimeAndDistanceToStop(fCurrentSpeed, fDeceleration, ftimeUnused, fdistanceToStop);
+        if (fCurrentSpeed >= 5.0f && fdecelerationC > 0.0f) {
+            MovementUtils::ComputeTimeAndDistanceToStop(fCurrentSpeed, fdecelerationC, ftimeUnused, fdistanceToStop);
         }
         fdistanceToStop *= fPathEndIdlePickLocationDistanceMultS_uValue_str;
 
@@ -1276,8 +1276,8 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
                                                     wantedIdleEndOrientation, false);
                     bUsingGoalAngle = true;
                 }
-                float fWrappedDiff = WrapAngleDiff(wantedIdleEndOrientation.z - fStoppingAngleZ);
-                bNeedRetry = fabsf(fWrappedDiff) >= fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard;
+                float fangleDiff = WrapAngleDiff(wantedIdleEndOrientation.z - fStoppingAngleZ);
+                bNeedRetry = fabsf(fangleDiff) >= fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard;
 
                 float fDeltaZ =
                     (potentialIdleStartTangent.x == 0.0f && potentialIdleStartTangent.y == 0.0f)
@@ -1301,11 +1301,11 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
                     : 0;
             IdleResultMovementData resultData;
             if (pQueryPath) {
-                float fDistToGoal = spPath->ComputeDistanceBetweenParameters(fLastParameter, fEndParameter);
-                bool bPicked = MovementSelectIdleUtils::PickLargeDeltaWithPathIdle(
-                    *pMovementState, *pSelectIdle, *pQueryPath, idleSelectionData, fDeceleration, fDistToGoal,
+                float fdistanceToGoalC = spPath->ComputeDistanceBetweenParameters(fLastParameter, fEndParameter);
+                bool bstoreIdle = MovementSelectIdleUtils::PickLargeDeltaWithPathIdle(
+                    *pMovementState, *pSelectIdle, *pQueryPath, idleSelectionData, fdecelerationC, fdistanceToGoalC,
                     fSpeedAtGoal, false, false, resultData);
-                if (!bPicked && bNeedRetry) {
+                if (!bstoreIdle && bNeedRetry) {
                     float fRetryZ =
                         (potentialIdleStartTangent.x == 0.0f && potentialIdleStartTangent.y == 0.0f)
                             ? 0.0f
@@ -1314,8 +1314,8 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
                     MovementUtils::WrapEulerAngleVector(idleSelectionData.DesiredMovement.Orientation);
                     ComputeVelocity(MovementVector(idleSelectionData.DesiredMovement.Orientation, fSpeedAtGoal),
                                     idleSelectionData.DesiredMovement.MovementSpeed);
-                    bPicked = MovementSelectIdleUtils::PickLargeDeltaWithPathIdle(
-                        *pMovementState, *pSelectIdle, *pQueryPath, idleSelectionData, fDeceleration, fDistToGoal,
+                    bstoreIdle = MovementSelectIdleUtils::PickLargeDeltaWithPathIdle(
+                        *pMovementState, *pSelectIdle, *pQueryPath, idleSelectionData, fdecelerationC, fdistanceToGoalC,
                         fSpeedAtGoal, false, false, resultData);
                     bUsingGoalAngle = false;
                 }
@@ -1323,7 +1323,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
                 const AlignedPoint translationToCheckC(resultData.MovementData.bUsesAllowRotation
                                                            ? resultData.MovementData.TranslationUntilAllowRotation
                                                            : resultData.MovementData.Translation);
-                if (bPicked && Dot3A(idleSelectionData.CurrentMovement.MovementSpeed, translationToCheckC) >= 0.0f) {
+                if (bstoreIdle && Dot3A(idleSelectionData.CurrentMovement.MovementSpeed, translationToCheckC) >= 0.0f) {
                     AlignedPoint unusedFutureIdleStartPoint;
                     if (spPath->FindPointOnPath(fEndParameter, Length3A(translationToCheckC), false,
                                                 fNextActionParameter, unusedFutureIdleStartPoint, 1.0f)) {
@@ -1505,13 +1505,13 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
                 *spPath, deltaToPath, radius, fLastParameter, LastPointOnPath, pathDirection);
         }
         if (pathDirection.x != 0.0f || pathDirection.y != 0.0f) {
-            float angle = movementRotation.z - pathDirection.GetZAngleFromVector();
+            float fdeltaAngle = movementRotation.z - pathDirection.GetZAngleFromVector();
             const float pi = 3.14159265f;
-            if (angle > pi)
-                angle = fmodf(angle - (-pi), 2 * pi) - pi;
-            else if (angle < -pi)
-                angle = fmodf(angle - (-pi), 2 * pi) + pi;
-            rotate = fabsf(angle) >= (moving ? MaxAngleToConsiderFacingPathWhileMovingSC : fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard) && (!canStrafe || !faceTarget);
+            if (fdeltaAngle > pi)
+                fdeltaAngle = fmodf(fdeltaAngle - (-pi), 2 * pi) - pi;
+            else if (fdeltaAngle < -pi)
+                fdeltaAngle = fmodf(fdeltaAngle - (-pi), 2 * pi) + pi;
+            rotate = fabsf(fdeltaAngle) >= (moving ? MaxAngleToConsiderFacingPathWhileMovingSC : fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard) && (!canStrafe || !faceTarget);
             if (rotate && spRequest && stateMethods(pMovementState)->useVelocityObstacles(pMovementState)) {
                 IMovementQueryActorAvoidance *queryObstacles = query<IMovementQueryActorAvoidance>(IMovementQueryActorAvoidance_TypeString);
                 if (queryObstacles) {

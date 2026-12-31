@@ -136,12 +136,12 @@ struct Cls {
 
 extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self, void* b, void* c, uint32_t start)
 {
-    float sum = 0.0f;
-    for (uint32_t i = start; i < self->count; ++i) {
+    float ftotaledLuminance = 0.0f;
+    for (uint32_t ui = start; ui < self->count; ++ui) {
         void** data = self->data;
-        sum += BSLight_GetLuminanceAtPoint(data[i], b, c);
+        ftotaledLuminance += BSLight_GetLuminanceAtPoint(data[ui], b, c);
     }
-    return sum;
+    return ftotaledLuminance;
 }
 
 // @f4 0x1428b9960  bsshader/BSShaderPropertyLightData.cpp:99
@@ -361,16 +361,16 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSF
 {
     if (uiLightListFence != 0xffffffff)
         uiLightListChanged = BSShaderManager_St_uiFrameCount;
-    uint32_t i = items.base.size - 1;
+    uint32_t ui = items.base.size - 1;
     if (items.base.size)
     {
         do
         {
-            if (i < uiLightListFence || i == 0xffffffff)
+            if (ui < uiLightListFence || ui == 0xffffffff)
                 break;
-            BSLight_RemoveFadeNode(((Item**)items.allocator.data)[i], apFadeNode);
-            items.RemoveAt(i);
-            --i;
+            BSLight_RemoveFadeNode(((Item**)items.allocator.data)[ui], apFadeNode);
+            items.RemoveAt(ui);
+            --ui;
         } while (items.base.size > 0);
     }
     uiLightListFence = 0xffffffff;

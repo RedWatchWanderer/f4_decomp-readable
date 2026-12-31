@@ -202,15 +202,15 @@ class TESModelAndAnimationHandles : public TESModelDB::TESQueuedHandles {
 void TESModelAndAnimationHandles::DoOnCollectionFinished() {
     BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles> handleQueue(this, static_cast<IO_TASK_PRIORITY>(iKey >> 56));
     LocalFixedString behaviorGraphProjectPath, projectName;
-    bool queued = false;
+    bool banimationsQueued = false;
     for (unsigned i = 0; i < count; ++i) {
         TESModelDB::Resource* resource = Entries()[i].model;
         if (resource && resource->IsLoaded() && Entries()[i].model->Data &&
             RetrieveBehaviorGraphDataFrom3D(*Entries()[i].model->Data, 0, behaviorGraphProjectPath)) {
-            queued = QueueAnimationsForProject(BSFixedString_QString(&behaviorGraphProjectPath), handleQueue, projectName) || queued;
+            banimationsQueued = QueueAnimationsForProject(BSFixedString_QString(&behaviorGraphProjectPath), handleQueue, projectName) || banimationsQueued;
         }
     }
-    if (queued) handleQueue->SetCallback(pArg, pCallback);
+    if (banimationsQueued) handleQueue->SetCallback(pArg, pCallback);
     else if (pCallback && pArg) pCallback(pArg);
 }
 }

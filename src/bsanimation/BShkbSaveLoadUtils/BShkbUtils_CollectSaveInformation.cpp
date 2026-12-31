@@ -1269,22 +1269,22 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                 const hkbStateMachine::ActiveTransitionInfo& activeTransition = pStateMachine->m_activeTransitions[i];
                 const hkbStateMachine::TransitionInfoReference& reference = activeTransition.m_transitionInfoReference;
 
-                const hkbStateMachine::TransitionInfo* pTransition;
+                const hkbStateMachine::TransitionInfo* ptransInfo;
                 if (reference.m_fromStateIndex == -1) {
                     const hkbStateMachine* pOwner =
                         reference.m_stateMachineId == -1
                             ? pStateMachine
                             : pRootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
                                   reference.m_stateMachineId, 0);
-                    pTransition = &pOwner->m_wildcardTransitions->m_transitions[reference.m_transitionIndex];
+                    ptransInfo = &pOwner->m_wildcardTransitions->m_transitions[reference.m_transitionIndex];
                 } else {
-                    pTransition = &pStateMachine->m_states[reference.m_fromStateIndex]
+                    ptransInfo = &pStateMachine->m_states[reference.m_fromStateIndex]
                                        ->m_transitions->m_transitions[reference.m_transitionIndex];
                 }
                 savedActiveTransitionInfo.iToStateID = activeTransition.m_toStateId;
 
                 const hkbStateMachine* pToStateMachine;
-                if (pTransition && (pTransition->m_flags & hkbStateMachine::TransitionInfo::FLAG_IS_GLOBAL_WILDCARD) &&
+                if (ptransInfo && (ptransInfo->m_flags & hkbStateMachine::TransitionInfo::FLAG_IS_GLOBAL_WILDCARD) &&
                     reference.m_stateMachineId != -1)
                     pToStateMachine =
                         pRootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
@@ -1358,19 +1358,19 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                     const hkbBehaviorGraph::StateMachineInfo& info =
                                         pGlobalTransitionData->m_stateMachineInfos[iInfoIndex];
                                     // Q14: the root graph's event id is its own local, not iEventId reassigned.
-                                    hkbBehaviorGraph* pBehaviorClone =
+                                    hkbBehaviorGraph* plocalBehaviorGraphClone =
                                         info.m_behaviorTemplate
                                             ? static_cast<hkbBehaviorGraph*>(
                                                   pRootBehavior->getNodeClone(info.m_behaviorTemplate))
                                             : 0;
-                                    const int iRootEventId = pBehaviorClone && pBehaviorClone->m_eventIdMap
-                                                                 ? pBehaviorClone->m_eventIdMap->getInternal(iEventId)
+                                    const int eventID = plocalBehaviorGraphClone && plocalBehaviorGraphClone->m_eventIdMap
+                                                                 ? plocalBehaviorGraphClone->m_eventIdMap->getInternal(iEventId)
                                                                  : iEventId;
-                                    hkbBehaviorGraphData* pData = pRootBehavior->m_data;
-                                    if (pData && pData->m_stringData && iRootEventId >= 0 &&
-                                        iRootEventId < pData->m_stringData->m_eventNames.getSize())
+                                    hkbBehaviorGraphData* pdata = pRootBehavior->m_data;
+                                    if (pdata && pdata->m_stringData && eventID >= 0 &&
+                                        eventID < pdata->m_stringData->m_eventNames.getSize())
                                         savedActiveTransitionInfo.EventName =
-                                            pData->m_stringData->m_eventNames[iRootEventId].cString();
+                                            pdata->m_stringData->m_eventNames[eventID].cString();
                                 }
                             }
                         }

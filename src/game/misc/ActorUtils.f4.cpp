@@ -970,13 +970,13 @@ namespace ActorUtils
 // src: PC_PDB_2019 0x140ca6e10
 bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
 {
-    bool bSnapped = false;
+    bool bresult = false;
     AIProcess* pProcess = arActor.pCurrentProcess;
     if (pProcess)
     {
         NiPointer<TESObjectREFR> spoccupiedFurn(GetSmartPointer(pProcess->GetOccupiedFurniture()));
         if (spoccupiedFurn && spoccupiedFurn == &arTarget)
-            bSnapped = true;
+            bresult = true;
         else if (arActor.Get3D() && arTarget.Get3D())
         {
             Actor* pTargetActor = arTarget.cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(&arTarget) : 0;
@@ -984,13 +984,13 @@ bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
             {
                 BSTSmartPointer<RefrInteraction> spinteraction;
                 arActor.CreateAndAssignInteraction(*pTargetActor, spinteraction);
-                bSnapped = arActor.SnapToInteraction();
+                bresult = arActor.SnapToInteraction();
             }
             else if (arTarget.IsFurniture() && arTarget.HasFreeMarker(true))
-                bSnapped = arActor.SnapToFurniture(arTarget, arTarget.GetFirstFreeMarkerIndex(&arActor, true));
+                bresult = arActor.SnapToFurniture(arTarget, arTarget.GetFirstFreeMarkerIndex(&arActor, true));
         }
     }
-    return bSnapped;
+    return bresult;
 }
 }   // namespace ns_ActorUtils_SnapIntoInteraction
 

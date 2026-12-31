@@ -331,8 +331,8 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
     SaveBinary(aStream);
     uint32_t uimarks = markerCount;
     WriteBytes(&aStream, &uimarks, 4);
-    for (uint32_t i = 0; i < uimarks; i++) {
-        Marker_141cc6b10* marker = &markers[i];
+    for (uint32_t ui = 0; ui < uimarks; ui++) {
+        Marker_141cc6b10* marker = &markers[ui];
         NiPoint3_SaveBinary(marker, &aStream);
         WriteBytes(&aStream, &marker->value18, 4);
         WriteValue(&aStream, 0);
@@ -554,11 +554,11 @@ uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSFurnitureMarker));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSFurnitureMarker*>(data)[index]) BSFurnitureMarker(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSFurnitureMarker));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSFurnitureMarker*>(data)[iindex]) BSFurnitureMarker(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Add
 

@@ -640,9 +640,9 @@ LocalNiNode* LocalNonActorMagicCaster::NonActorMagicCaster_GetMagicNode()
     if (pCasterObject && pCasterObject->Get3D())
     {
         bool bTest = true;
-        LocalNiAVObject* pObj = BSUtilities_GetObjectByName(pCasterObject->Get3D(), FixedStrings_strProjectileNode, bTest, bTest);
-        if (pObj)
-            return pObj->IsNode();
+        LocalNiAVObject* pmagicNode = BSUtilities_GetObjectByName(pCasterObject->Get3D(), FixedStrings_strProjectileNode, bTest, bTest);
+        if (pmagicNode)
+            return pmagicNode->IsNode();
     }
     return 0;
 }

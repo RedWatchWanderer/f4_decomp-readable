@@ -109,12 +109,12 @@ bool NiTCBPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiN
     if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBPosKey)))
     {
         NiTCBPosKey* newKeys = new NiTCBPosKey[uiNumKeys + 1];
-        unsigned int size = (uiNumKeys + 1) * sizeof(NiTCBPosKey);
-        memcpy_s(newKeys, size, oldKeys, uiInsertAt * sizeof(NiTCBPosKey));
+        unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiTCBPosKey);
+        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiTCBPosKey));
         if (uiNumKeys > uiInsertAt)
         {
-            size = (uiNumKeys - uiInsertAt) * sizeof(NiTCBPosKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], size, &oldKeys[uiInsertAt], size);
+            uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiTCBPosKey);
+            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
         }
 
         NiPoint3 kPt = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, sizeof(NiTCBPosKey));

@@ -279,34 +279,34 @@ bool IsLocationValid(const TESObjectREFR *);
 
 // src: PC_PDB_2019 0x140208cc0
 bool Workshop::IsLocationValid(const TESObjectREFR *apRefr) {
-  bool valid = false;
+  bool bvalid = false;
   if (apRefr) {
     const NiPoint3 &pos = apRefr->data.Location;
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
     if (spworkshop) {
-      valid = Workshop_IsReferenceWithinBuildableArea(*spworkshop, *apRefr);
-      Workshop_InternalPlacementStatus = valid ? Workshop_InternalPlacementStatus : 7;
-      TESObjectCELL *cell = TES_GetCellForPoint(tes_2, pos);
-      if (valid && cell) {
+      bvalid = Workshop_IsReferenceWithinBuildableArea(*spworkshop, *apRefr);
+      Workshop_InternalPlacementStatus = bvalid ? Workshop_InternalPlacementStatus : 7;
+      TESObjectCELL *pparentCell = TES_GetCellForPoint(tes_2, pos);
+      if (bvalid && pparentCell) {
         int restriction = Workshop_GetPlacementRestrictions(*apRefr);
         if (restriction != 3) {
           if (restriction != 2) {
             float fheight = TESObjectREFR_GetRelevantWaterHeight(apRefr);
-            valid = fheight > -FLT_MAX;
-            if (!valid)
-              valid = TESObjectCELL_GetWaterHeight(cell, pos, fheight, 0);
-            if (valid) {
+            bvalid = fheight > -FLT_MAX;
+            if (!bvalid)
+              bvalid = TESObjectCELL_GetWaterHeight(pparentCell, pos, fheight, 0);
+            if (bvalid) {
               if (fheight > -FLT_MAX) {
                 if (restriction == 1)
-                  valid = pos.z <= fheight;
+                  bvalid = pos.z <= fheight;
                 else
-                  valid = pos.z > fheight;
+                  bvalid = pos.z > fheight;
               }
             }
-            if (!valid) {
+            if (!bvalid) {
               if (pos.z > fheight) {
-                bhkWorld *world = TESObjectCELL_GetbhkWorld(cell);
+                bhkWorld *pworld = TESObjectCELL_GetbhkWorld(pparentCell);
                 hkAabb aabb;
                 NiPoint3 low(pos);
                 low -= NiPoint3_UNIT_ALL;
@@ -326,43 +326,43 @@ bool Workshop::IsLocationValid(const TESObjectREFR *apRefr) {
                 customFilter.IgnoreNoCollisionFlag = false;
                 customFilter.CustomFilter = 0x60000;
                 {
-                  WorldReadLock lock(world);
-                  hknpWorld_queryAabb(world->spWorldNP, query, hitsA);
+                  WorldReadLock lock(pworld);
+                  hknpWorld_queryAabb(pworld->spWorldNP, query, hitsA);
                 }
-                valid = restriction != 1;
+                bvalid = restriction != 1;
                 for (const hknpBodyId *hit = hitsA.begin(), *end = hitsA.end(); hit != end; ++hit) {
-                  NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(*world->spWorldNP, *hit)));
+                  NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(*pworld->spWorldNP, *hit)));
                   if (restriction == 1) {
-                    valid = ref && ref->IsWater() && pos.z <= ref->data.Location.z;
-                    if (valid)
+                    bvalid = ref && ref->IsWater() && pos.z <= ref->data.Location.z;
+                    if (bvalid)
                       break;
                   } else {
-                    valid = ref && ref->IsWater() && !(pos.z <= ref->data.Location.z);
-                    if (!valid)
+                    bvalid = ref && ref->IsWater() && !(pos.z <= ref->data.Location.z);
+                    if (!bvalid)
                       break;
                   }
                 }
               }
-              if (!valid && restriction != 1)
-                valid = Workshop_CurrentPlacementItemData_SinkDepth != 0.0f && Workshop_kLastGroundInfo_SinkValid;
-              if (!valid)
+              if (!bvalid && restriction != 1)
+                bvalid = Workshop_CurrentPlacementItemData_SinkDepth != 0.0f && Workshop_kLastGroundInfo_SinkValid;
+              if (!bvalid)
                 Workshop_InternalPlacementStatus = 5;
             }
           }
         } else {
-          valid = false;
+          bvalid = false;
           unsigned material = GetPlacementMaterial(pos);
           if (material) {
-            valid = Workshop_IsMatchingMaterial(material, Workshop_MaterialTypeTerrain);
-            Workshop_InternalPlacementStatus = valid ? Workshop_InternalPlacementStatus : 4;
+            bvalid = Workshop_IsMatchingMaterial(material, Workshop_MaterialTypeTerrain);
+            Workshop_InternalPlacementStatus = bvalid ? Workshop_InternalPlacementStatus : 4;
           }
         }
       }
     }
     NiPointer<TESObjectREFR> spworkshopRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hPlacementItem, spworkshopRef);
-    valid = valid && (TESObjectREFR_IsSpline(apRefr) || apRefr != spworkshopRef ||
+    bvalid = bvalid && (TESObjectREFR_IsSpline(apRefr) || apRefr != spworkshopRef ||
                       (!Workshop_bCurrentItemFloating && !Workshop_bCurrentItemIntersecting && Workshop_bAllAttachedSplinesValid));
   }
-  return valid;
+  return bvalid;
 }

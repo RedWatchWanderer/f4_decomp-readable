@@ -79,21 +79,21 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
 {
     const unsigned int saveLoadContext = 0x58;
     MemoryContext context(saveLoadContext);
-    char* source = buffer;
-    loadBuffer.SetFormVersion(static_cast<unsigned char>(source[1]));
-    const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(source[0]) >> 6);
-    source += 2;
+    char* ptempBuffer = buffer;
+    loadBuffer.SetFormVersion(static_cast<unsigned char>(ptempBuffer[1]));
+    const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(ptempBuffer[0]) >> 6);
+    ptempBuffer += 2;
 
     unsigned int storedSize = 0;
-    source += LoadGameSizeFromBuffer(source, storedSize, sizeType);
+    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, storedSize, sizeType);
     unsigned int uiuncompressedSize = 0;
-    source += LoadGameSizeFromBuffer(source, uiuncompressedSize, sizeType);
+    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, sizeType);
     if (storedSize) {
         if (!uiuncompressedSize) {
-            loadBuffer.CopyBuffer(source, storedSize);
+            loadBuffer.CopyBuffer(ptempBuffer, storedSize);
         } else {
             loadBuffer.SetBufferSize(uiuncompressedSize);
-            BGSSaveLoadUtilities::DecompressBuffer(source, storedSize, loadBuffer.GetBuffer(), uiuncompressedSize, false);
+            BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, storedSize, loadBuffer.GetBuffer(), uiuncompressedSize, false);
         }
     }
 
@@ -145,20 +145,20 @@ public:
 bool BGSUnloadedFormBuffer::CheckBuffer() const
 {
 	bool result = true;
-	char* buffer = pBuffer;
-	if (buffer)
+	char* ptempBuffer = pBuffer;
+	if (ptempBuffer)
 	{
 		// The first header byte holds the width of the size fields in its top two bits.
-		const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(*buffer) >> 6);
-		buffer += 2;
+		const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(*ptempBuffer) >> 6);
+		ptempBuffer += 2;
 		unsigned int uidataSize = 0;
 		unsigned int uiuncompressedSize = 0;
-		buffer += LoadGameSizeFromBuffer(buffer, uidataSize, sizeType);
-		buffer += LoadGameSizeFromBuffer(buffer, uiuncompressedSize, sizeType);
+		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uidataSize, sizeType);
+		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, sizeType);
 		if (uiuncompressedSize)
 		{
 			MemoryManager::AutoScrapBuffer scrapBuffer(uiuncompressedSize, 8);
-			result = BGSSaveLoadUtilities::DecompressBuffer(buffer, uidataSize, scrapBuffer.GetPtr(), uiuncompressedSize, false);
+			result = BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, uidataSize, scrapBuffer.GetPtr(), uiuncompressedSize, false);
 		}
 	}
 	return result;

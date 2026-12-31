@@ -98,40 +98,40 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
       fBlendInTimeAtStartOfLine_uValue_str,  fBlendOutTimeAtEndOfLine_uValue_str,       eSex};
   BSFaceGenAnimationUtils::UpdateFromLipResult eResult =
       BSFaceGenAnimationUtils::UpdateChannelsFromLip(data, afDeltaTime, EmotionalIdleHandle);
-  bool bChanged;
-  float *pSpeech = CurrentSpeechMorphData;
+  bool bchanged;
+  float *pcspRaw = CurrentSpeechMorphData;
   if (eResult == BSFaceGenAnimationUtils::Playing || BSAudioManager_QInstance().QSoundIgnoresLip()) {
     fCurrentSpeechTime = data.fCurrentTime;
-    bChanged = true;
+    bchanged = true;
   } else {
-    bChanged = false;
+    bchanged = false;
   }
   if (eResult == BSFaceGenAnimationUtils::Unavailable) {
     if (ucLipSynchState == LIP_SYNC_STATE_ENDING) {
       float fDecay = fAllowedBlendLipMorphOutSpeedPerSecond_uValue_str * afDeltaTime;
       bool bAny = false;
       for (unsigned i = 0; i < 54; ++i) {
-        float fValue = pSpeech[i];
+        float fValue = pcspRaw[i];
         bAny = bAny || fValue != 0.0f;
         if (fabsf(fValue) < fDecay)
-          pSpeech[i] = 0.0f;
+          pcspRaw[i] = 0.0f;
         else
-          pSpeech[i] = fValue > 0.0f ? fValue - fDecay : fValue + fDecay;
+          pcspRaw[i] = fValue > 0.0f ? fValue - fDecay : fValue + fDecay;
       }
       if (!bAny) {
         ucLipSynchState = LIP_SYNC_STATE_NO_LIP;
         FaceEmotionalIdles::TransitionToState(sExpression, EmotionalIdleHandle, fDefaultEmotionTransitionTime_uValue_str);
       }
-      bChanged = bAny;
+      bchanged = bAny;
     } else {
       for (unsigned i = 0; i < 54; ++i) {
-        bChanged = CurrentMorphData[i] != pSpeech[i];
-        if (bChanged)
+        bchanged = CurrentMorphData[i] != pcspRaw[i];
+        if (bchanged)
           i = 54;
       }
     }
   }
-  return bChanged;
+  return bchanged;
 }
 
 // @f4 0x140669840  shared/facegen/BSFaceGenAnimationData.cpp:443

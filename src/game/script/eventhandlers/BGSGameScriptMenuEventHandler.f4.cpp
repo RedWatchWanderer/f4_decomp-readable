@@ -453,26 +453,26 @@ bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource
 {
     Unknown_ContextScope context(18);
     Unknown_KeyReader reader = { storage };
-    bool success;
+    bool retVal;
     {
         Unknown_Locker lock(&firstLock);
-        success = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
+        retVal = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
     }
     Unknown_Locker lock(&listLock);
     BSTArray_Clear_BSScript_Object(&list, true);
     if (aLoadedVersion >= 6) {
-        success = success && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &list, arDataValid);
+        retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &list, arDataValid);
     }
     if (aLoadedVersion >= 8) {
         if (aLoadedVersion >= 10) {
             Unknown_Locker secondTableLock(&secondLock);
-            success = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
+            retVal = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
         } else {
             Unknown_RefArray throwAway;
-            success = success && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &throwAway, arDataValid);
+            retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &throwAway, arDataValid);
         }
     }
-    return success;
+    return retVal;
 }
 }   // namespace ns_GameScript_MenuEventHandler_LoadGame
 

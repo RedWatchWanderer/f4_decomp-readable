@@ -1927,9 +1927,9 @@ void IndexTable::BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0<FindName>(FindN
         }
     }
     Entry* stop = entries ? entries + capacity : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    while (entry != stop && eresult == BSContainer::kContinue) {
+        eresult = functor(entry->key, entry->value);
         do {
             ++entry;
         } while (entry < last && !entry->next);

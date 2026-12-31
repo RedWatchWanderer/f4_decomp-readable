@@ -674,11 +674,11 @@ struct MemoryManager {
 bool MemoryManager::GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats* apStats) const
 {
     void* session = pCompactingStore;
-    bool ok = session != 0;
-    if (ok) {
+    bool bresult = session != 0;
+    if (bresult) {
         CompactingStore_Store_GetHeapStats(session, apStats, abFullBlockInfo);
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_MemoryManager_GetCompactingStoreHeapStats
 
@@ -701,13 +701,13 @@ struct MemoryManager {
 bool MemoryManager::GetCompactingStoreMemoryStats(void** apStats) const
 {
     Store* session = this->session;
-    bool ok = session != 0;
-    if (ok) {
+    bool bresult = session != 0;
+    if (bresult) {
         session->Slot02(apStats);
     } else {
         *apStats = 0;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_MemoryManager_GetCompactingStoreMemoryStats
 
@@ -812,12 +812,12 @@ size_t MemoryManager::Size(const void* apPtr) const
         return pSmallBlockAllocator->Size(apPtr);
     if (pCompactingStore && apPtr >= pCompactingStore->pPinnedBegin && apPtr <= pCompactingStore->pPinnedEnd)
         return pCompactingStore->QSizePinned(apPtr);
-    IMemoryHeap* heap = GetHeapForPointer(apPtr);
-    if (heap)
-        return heap->Size(apPtr);
-    heap = MemoryManager_GetHeapForPhysicalPointer(apPtr);
-    if (heap)
-        return heap->Size(apPtr);
+    IMemoryHeap* pheap = GetHeapForPointer(apPtr);
+    if (pheap)
+        return pheap->Size(apPtr);
+    pheap = MemoryManager_GetHeapForPhysicalPointer(apPtr);
+    if (pheap)
+        return pheap->Size(apPtr);
     if (apPtr == NextZeroAddress() || apPtr == NextZeroAddress())
         return 0;
     return _msize((void*)apPtr);
@@ -925,9 +925,9 @@ IMemoryHeap* MemoryManager::GetHeapForPointer(const void* apMem) const
     IMemoryHeap* pHeap = 0;
     for (uint16_t i = 0; i < usNumHeaps && !pHeap; ++i)
     {
-        IMemoryHeap* pCandidate = ppHeaps[i];
-        if (pCandidate->PointerInHeap(apMem))
-            pHeap = pCandidate;
+        IMemoryHeap* pm = ppHeaps[i];
+        if (pm->PointerInHeap(apMem))
+            pHeap = pm;
     }
     return pHeap;
 }

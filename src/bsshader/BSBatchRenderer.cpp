@@ -543,30 +543,30 @@ void BSRenderPass::BSBatchRenderer_Draw()
     case 15: {
         int32_t kind = GetShader()->GetKind();
         uint32_t first = 0;
-        uint32_t second = 0;
+        uint32_t worldBufferSlot = 0;
         switch (kind) {
         case 1:
             first = 5;
-            second = 6;
+            worldBufferSlot = 6;
             break;
         case 4:
             first = 4;
-            second = 6;
+            worldBufferSlot = 6;
             break;
         case 6:
             first = 10;
-            second = 11;
+            worldBufferSlot = 11;
             break;
         }
         if (GetShader()->GetKind() == 4)
             BSCombinedTriShape_SetupCombinedData(geometry);
         BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, first, geometry->GetFirstTexture());
-        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, second, geometry->GetSecondTexture());
+        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, geometry->GetSecondTexture());
         BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, first, geometry->GetFirstTexture());
-        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, second, geometry->GetSecondTexture());
+        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, geometry->GetSecondTexture());
         BSGraphics_Renderer_DrawTriShapeLargeIndices(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
         BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, first, 0);
-        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, second, 0);
+        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, 0);
         BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, first, 0);
         break;
     }
@@ -718,10 +718,10 @@ void BSBatchRenderer::RenderBatches(int aiShader, bool abAlphaPass, unsigned int
     {
         PassGroup& kGroup = static_cast<PassGroup*>(kPasses.data)[uiPass];
         unsigned int uiTechnique = kGroup.uiPassEnum;
-        CommandBufferPassesData* pData = GetCommandBufferPasses(auiGroup, uiTechnique, &kGroup);
-        if (pData && pData->uiFrame == BSGraphics_gState_uiFrameCount)
+        CommandBufferPassesData* pdata = GetCommandBufferPasses(auiGroup, uiTechnique, &kGroup);
+        if (pdata && pdata->uiFrame == BSGraphics_gState_uiFrameCount)
         {
-            RenderCommandBufferPassesImpl(aiShader, pData, uiPass, abAlphaPass);
+            RenderCommandBufferPassesImpl(aiShader, pdata, uiPass, abAlphaPass);
             // Q14: per-branch auto-clear is tail-merged while preserving the prologue lea/add and register order.
             if (bAutoClear)
                 static_cast<PassGroup*>(kPasses.data)[uiPass].pPassHead = 0;
@@ -857,37 +857,37 @@ protected:
 // src: PC_PDB_2019 0x14287f770
 bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apRenderpass, unsigned int uicurrentPass, bool abAlphaPass)
 {
-    BSShader* pShader = apRenderpass->pShader;
-    BSGeometry* pGeometry = apRenderpass->pGeometry;
-    bool bStarted = true;
+    BSShader* pshader = apRenderpass->pShader;
+    BSGeometry* pgeom = apRenderpass->pGeometry;
+    bool bok = true;
 
-    if (BSBatchRenderer_uiLastPass != uicurrentPass || pShader != BSBatchRenderer_pLastShader) {
-        bStarted = BeginPass(uicurrentPass, pShader);
+    if (BSBatchRenderer_uiLastPass != uicurrentPass || pshader != BSBatchRenderer_pLastShader) {
+        bok = BeginPass(uicurrentPass, pshader);
     }
 
-    if (bStarted) {
-        BSShaderProperty* pProp = apRenderpass->pShaderProperty;
-        BSShaderMaterial* pMat = pProp ? pProp->pMaterial : 0;
-        if (pMat != BSBatchRenderer_pLastMaterial) {
-            if (pMat) {
-                pShader->SetupMaterial(pMat);
+    if (bok) {
+        BSShaderProperty* pprop = apRenderpass->pShaderProperty;
+        BSShaderMaterial* pmat = pprop ? pprop->pMaterial : 0;
+        if (pmat != BSBatchRenderer_pLastMaterial) {
+            if (pmat) {
+                pshader->SetupMaterial(pmat);
             }
-            BSBatchRenderer_pLastMaterial = pMat;
+            BSBatchRenderer_pLastMaterial = pmat;
         }
 
-        if (pProp) {
-            if (pProp->GetExtraDataSize()) {
-                NiExtraData* pData = pProp->GetExtraDataAt(0);
+        if (pprop) {
+            if (pprop->GetExtraDataSize()) {
+                NiExtraData* pData = pprop->GetExtraDataAt(0);
                 if (pData && pData->pData) {
-                    pShader->SetupExtraData(pData->pData);
+                    pshader->SetupExtraData(pData->pData);
                 }
             }
         }
 
-        if (pGeometry) {
-            if (pGeometry->pSkinInstance) {
+        if (pgeom) {
+            if (pgeom->pSkinInstance) {
                 RenderPassImmediately_Skinned(apRenderpass, abAlphaPass);
-            } else if ((static_cast<unsigned char>(pGeometry->uiVertexDesc >> 34) & 1) != 0) {
+            } else if ((static_cast<unsigned char>(pgeom->uiVertexDesc >> 34) & 1) != 0) {
                 RenderPassImmediately_Custom(apRenderpass);
             } else {
                 RenderPassImmediately_Standard(apRenderpass, abAlphaPass);
@@ -895,7 +895,7 @@ bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apRenderpass, unsigned
         }
     }
 
-    return bStarted;
+    return bok;
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately
 
@@ -991,19 +991,19 @@ typedef struct { void* p; } TechRef;
 // src: PC_PDB_2019 0x14287f8d0
 void BSBatchRenderer::RenderPassImmediatelySameTechnique(BSRenderPass* apRenderpass, bool abAlphaPass)
 {
-    Geometry* geometry = apRenderpass->m_pGeometry;
-    ShaderProperty* property = apRenderpass->m_pProperty;
-    BSShader* shader = apRenderpass->m_pShader;
+    Geometry* pgeom = apRenderpass->m_pGeometry;
+    ShaderProperty* pprop = apRenderpass->m_pProperty;
+    BSShader* pshader = apRenderpass->m_pShader;
     bool alphaPass = abAlphaPass;
 
-    TechRef technique = { property ? property->m_pTechnique : 0 };
+    TechRef technique = { pprop ? pprop->m_pTechnique : 0 };
     if (technique.p != BSBatchRenderer_pLastMaterial) {
-        if (technique.p) shader->SetTechnique(technique.p);
+        if (technique.p) pshader->SetTechnique(technique.p);
         BSBatchRenderer_pLastMaterial = technique.p;
     }
 
-    if (property) {
-        LockHolder* holder = property->m_pHolder;
+    if (pprop) {
+        LockHolder* holder = pprop->m_pHolder;
         if (holder) {
             unsigned int count;
             {
@@ -1011,20 +1011,20 @@ void BSBatchRenderer::RenderPassImmediatelySameTechnique(BSRenderPass* apRenderp
                 count = holder->m_count;
             }
             if ((unsigned short)count) {
-                NiExtraData* extra = ((NiObjectNET*)property)->GetExtraDataAt(0);
+                NiExtraData* extra = ((NiObjectNET*)pprop)->GetExtraDataAt(0);
                 if (extra) {
                     void* value = ((ExtraData*)extra)->m_pValue;
-                    if (value) shader->SetExtra(value);
+                    if (value) pshader->SetExtra(value);
                 }
             }
         }
     }
 
-    if (geometry->m_pSkinned) {
+    if (pgeom->m_pSkinned) {
         RenderPassImmediately_Skinned(apRenderpass, alphaPass);
         return;
     }
-    unsigned int bit = (unsigned int)(geometry->m_flags >> 34);
+    unsigned int bit = (unsigned int)(pgeom->m_flags >> 34);
     if ((bit & 1) != 0) {
         RenderPassImmediately_Custom(apRenderpass);
         return;
@@ -1096,34 +1096,34 @@ extern "C" void BSGraphics_Renderer_DrawInstancedTriShape(void* sink, void* data
 // src: reasoned name
 void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* apRenderpass, uint32_t auiInstanceCount)
 {
-    BSShader* impl = apRenderpass->pShader;
+    BSShader* pshader = apRenderpass->pShader;
 
-    if (BSBatchRenderer_uiLastPass != apRenderpass->uiPassEnum || impl != BSBatchRenderer_pLastShader)
+    if (BSBatchRenderer_uiLastPass != apRenderpass->uiPassEnum || pshader != BSBatchRenderer_pLastShader)
     {
-        if (!BSBatchRenderer_BeginPass(apRenderpass->uiPassEnum, impl))
+        if (!BSBatchRenderer_BeginPass(apRenderpass->uiPassEnum, pshader))
             return;
     }
 
-    BSShaderProperty* node = apRenderpass->pShaderProperty;
-    if (node != NULL)
-        node = node->pMaterial;
+    BSShaderProperty* pprop = apRenderpass->pShaderProperty;
+    if (pprop != NULL)
+        pprop = pprop->pMaterial;
 
-    if (node != BSBatchRenderer_pLastMaterial)
+    if (pprop != BSBatchRenderer_pLastMaterial)
     {
-        if (node != NULL)
-            impl->SetupMaterial(node);
-        BSBatchRenderer_pLastMaterial = node;
+        if (pprop != NULL)
+            pshader->SetupMaterial(pprop);
+        BSBatchRenderer_pLastMaterial = pprop;
     }
 
-    impl->SetupGeometry(apRenderpass);
+    pshader->SetupGeometry(apRenderpass);
 
-    Context* context = apRenderpass->pGeometry;
-    uint32_t count = context->field160;
-    void* data = context->field148;
-    void* extra = BSGeometry_GetVertexDesc(context);
+    Context* ptrishape = apRenderpass->pGeometry;
+    uint32_t count = ptrishape->field160;
+    void* data = ptrishape->field148;
+    void* extra = BSGeometry_GetVertexDesc(ptrishape);
     BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, auiInstanceCount, extra, 0);
 
-    impl->RestoreGeometry(apRenderpass);
+    pshader->RestoreGeometry(apRenderpass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassInstanceGroup
 
@@ -1298,17 +1298,17 @@ void BSBatchRenderer_Draw(void* owner);
 
 void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPass)
 {
-    void* state = this->pGeometry;
-    BSShader* object = this->pShader;
+    void* pgeometry = this->pGeometry;
+    BSShader* pshader = this->pShader;
 
     BSShader_InvalidateSkinInstance();
-    if (object != BSSkyShader_pInstance && abAlphaPass) {
-        BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->pShaderProperty);
+    if (pshader != BSSkyShader_pInstance && abAlphaPass) {
+        BSShader_SetupGeometryAlphaBlending(pshader, BSRenderPass_GetAlphaProperty(this), this->pShaderProperty);
     }
-    object->SetupGeometry(this);
-    BSShader_FlushBoneMatrices(object, state);
+    pshader->SetupGeometry(this);
+    BSShader_FlushBoneMatrices(pshader, pgeometry);
     BSBatchRenderer_Draw(this);
-    object->RestoreGeometry(this);
+    pshader->RestoreGeometry(this);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Skinned
 
@@ -1608,10 +1608,10 @@ void BSBatchRenderer::RenderCommandBufferPassesImpl(int aiShaderC, CommandBuffer
         BSBatchRenderer_uiLastPass = technique;
         *apCommandBufferPassesData->pCurrentBuffer = 0;
         BSGraphics_Renderer_ProcessCommandBuffer(&BSGraphics_gRenderer, reinterpret_cast<char**>(apCommandBufferPassesData));
-        for (BSRenderPass* pass = group.pPassHead; pass; pass = pass->pPassGroupNext)
+        for (BSRenderPass* ppass = group.pPassHead; ppass; ppass = ppass->pPassGroupNext)
         {
-            if (!pass->pDeferredOwner)
-                BSBatchRenderer_RenderPassImmediatelySameTechnique(pass, abAlphaPassC);
+            if (!ppass->pDeferredOwner)
+                BSBatchRenderer_RenderPassImmediatelySameTechnique(ppass, abAlphaPassC);
         }
     }
     else
@@ -1703,20 +1703,20 @@ inline void setCullMode(unsigned value) {
 
 void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& arPassList, bool abAlphaPass) {
   EndTechnique();
-  for (BSRenderPass *pass = arPassList.pHead; pass; pass = pass->pPassGroupNext) {
-    unsigned technique = pass->uiPassEnum;
-    if (pass->pGeometry) {
-      BSShaderProperty *material = pass->pShaderProperty;
-      bool decal = (material->ulFlags & (1ULL << 26)) > 0 ||
-                   (material->ulFlags & (1ULL << 27)) > 0;
+  for (BSRenderPass *prenderpass = arPassList.pHead; prenderpass; prenderpass = prenderpass->pPassGroupNext) {
+    unsigned technique = prenderpass->uiPassEnum;
+    if (prenderpass->pGeometry) {
+      BSShaderProperty *pprop = prenderpass->pShaderProperty;
+      bool decal = (pprop->ulFlags & (1ULL << 26)) > 0 ||
+                   (pprop->ulFlags & (1ULL << 27)) > 0;
       if (decal) {
         setDepthMode(1);
         setDepthBias(BSShaderManager_bUseDepthBias ? 1 : 0);
       }
-      if ((material->ulFlags & (1ULL << 36)) > 0)
+      if ((pprop->ulFlags & (1ULL << 36)) > 0)
         setCullMode(0);
-      BSBatchRenderer_RenderPassImmediately(pass, technique, abAlphaPass);
-      if ((material->ulFlags & (1ULL << 36)) > 0)
+      BSBatchRenderer_RenderPassImmediately(prenderpass, technique, abAlphaPass);
+      if ((pprop->ulFlags & (1ULL << 36)) > 0)
         setCullMode(1);
       if (decal) {
         setDepthMode(3);
@@ -2186,9 +2186,9 @@ float BSBatchRenderer::GetNextAlphaDepth(const NiPoint3& arViewDir, float afRadi
         const NiBound& kBound = pPass->pGeometry->kWorldBound;
         fDepth = fViewX * kBound.m_kCenter.x + fViewY * kBound.m_kCenter.y + fViewZ * kBound.m_kCenter.z - afRadiusMultiplier * kBound.m_fRadius;
         if (uiGroupingAlphasGroupCount) {
-            float fLastDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;
-            if (fLastDepth > fDepth)
-                fDepth = fLastDepth;
+            float fgroupDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;
+            if (fgroupDepth > fDepth)
+                fDepth = fgroupDepth;
         }
     } else if (uiGroupingAlphasGroupCount)
         fDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;
@@ -2873,7 +2873,7 @@ struct BSBatchRenderer {
 
 CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGroup, uint32_t auiPassEnum, PassGroup* apPassGroup)
 {
-    CommandBufferPassesData* found = nullptr;
+    CommandBufferPassesData* pdata = nullptr;
 
     if (auiGroup == 0xFFFFFFFFu) {
         uint16_t passIndex = apPassGroup->usCommandBufferPasses;
@@ -2886,19 +2886,19 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
             unsigned __int64 key = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
             PassesDataEntry* buffer = (PassesDataEntry*)this->CommandBufferPassesA.data;
             uint32_t bufferIndex = (uint32_t)entry >> 16;
-            if (buffer[bufferIndex].uiGroupAndPass != key || (found = buffer[bufferIndex].pData) == nullptr) {
+            if (buffer[bufferIndex].uiGroupAndPass != key || (pdata = buffer[bufferIndex].pData) == nullptr) {
                 do {
                     if ((entry & 0xFFFF) == 0xFFFF)
                         break;
                     entry = map.pTableA[(uint16_t)entry];
                     bufferIndex = (uint32_t)entry >> 16;
                     if (buffer[bufferIndex].uiGroupAndPass == key)
-                        found = buffer[bufferIndex].pData;
-                } while (found == nullptr);
+                        pdata = buffer[bufferIndex].pData;
+                } while (pdata == nullptr);
             }
         }
     }
-    return found;
+    return pdata;
 }
 }   // namespace ns_BSBatchRenderer_GetCommandBufferPasses
 
@@ -3089,8 +3089,8 @@ namespace
 // src: PC_PDB_2019 0x142881fc0
 void GetSegmentedShapeParams(BSTriShape* apShape, BSRenderPass* apPass, unsigned char& auiNumDraws, unsigned int* apuiStartIndex, unsigned int* apuiNumIndices)
 {
-    BSGeometrySegmentData* pSegmentData = apShape->GetSegmentData();
-    if (!pSegmentData || BSSubIndexTriShape_bDisableSegmentedTriShapes || apPass->eAccumulationHint == 0x15
+    BSGeometrySegmentData* psegData = apShape->GetSegmentData();
+    if (!psegData || BSSubIndexTriShape_bDisableSegmentedTriShapes || apPass->eAccumulationHint == 0x15
         || ((apShape->pShaderProperty->ulFlags & 0x10000000000000ull) > 0 && BSShaderManager_usRenderMode - 0x21 > 3))   // Q14: '> 0' spelling gives the game's jbe
     {
         auiNumDraws = 1;
@@ -3099,21 +3099,21 @@ void GetSegmentedShapeParams(BSTriShape* apShape, BSRenderPass* apPass, unsigned
     }
     else
     {
-        pSegmentData->UpdateDrawData();
-        auiNumDraws = (pSegmentData->bSingleDraw && pSegmentData->uiTotalIndices > 0) ? 1 : pSegmentData->uiNumSegments;
-        for (unsigned int i = 0; i < auiNumDraws; ++i)
+        psegData->UpdateDrawData();
+        auiNumDraws = (psegData->bSingleDraw && psegData->uiTotalIndices > 0) ? 1 : psegData->uiNumSegments;
+        for (unsigned int uidrawIndex = 0; uidrawIndex < auiNumDraws; ++uidrawIndex)
         {
             // Q14: both output slots taken by reference first (the game zero-extends the index once per draw)
-            unsigned int& ruiStart = apuiStartIndex[i];
-            unsigned int& ruiCount = apuiNumIndices[i];
-            if (pSegmentData->bSingleDraw)
+            unsigned int& ruiStart = apuiStartIndex[uidrawIndex];
+            unsigned int& ruiCount = apuiNumIndices[uidrawIndex];
+            if (psegData->bSingleDraw)
             {
                 ruiStart = 0;
-                ruiCount = pSegmentData->uiTotalIndices;
+                ruiCount = psegData->uiTotalIndices;
             }
             else
             {
-                const BSGeometrySegmentData::Segment& kSegment = pSegmentData->pSegments[i];
+                const BSGeometrySegmentData::Segment& kSegment = psegData->pSegments[uidrawIndex];
                 ruiStart = kSegment.uiStartIndex;
                 ruiCount = kSegment.uiNumIndices;
             }
@@ -3193,7 +3193,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 // src: PC_PDB_2019 0x1428820e0
 void DrawSegmentedShape(BSTriShape* apShape, BSRenderPass* apPass, BSGraphics::DynamicTriShapeDrawData* apDynamicDrawData)
 {
-    void* rendererData = apShape->pRendererData;
+    void* pdynrendererdata = apShape->pRendererData;
     BSGeometrySegmentData* segments = apShape->vtable->GetSegmentData(apShape);
     unsigned int uistartIndex[10], uinumPrims[10];
     unsigned char rangeCount;
@@ -3213,10 +3213,10 @@ void DrawSegmentedShape(BSTriShape* apShape, BSRenderPass* apPass, BSGraphics::D
     for (unsigned int i = 0; i < rangeCount; ++i) {
         BSGraphics::IndexBuffer* indices = apShape->vtable->GetCustomIndexBuffer(apShape);
         if (apDynamicDrawData)
-            BSGraphics_gRenderer.DrawDynamicTriShape(static_cast<BSGraphics::DynamicTriShape*>(rendererData),
+            BSGraphics_gRenderer.DrawDynamicTriShape(static_cast<BSGraphics::DynamicTriShape*>(pdynrendererdata),
                 *apDynamicDrawData, uistartIndex[i], uinumPrims[i] / 3, indices);
         else
-            BSGraphics_gRenderer.DrawTriShape(static_cast<BSGraphics::TriShape*>(rendererData),
+            BSGraphics_gRenderer.DrawTriShape(static_cast<BSGraphics::TriShape*>(pdynrendererdata),
                 uistartIndex[i], uinumPrims[i] / 3, indices);
     }
 }
@@ -3601,11 +3601,11 @@ uint32_t CommandBufferPassesDataEntryArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CommandBufferPassesDataEntry));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<CommandBufferPassesDataEntry*>(data)[index]) CommandBufferPassesDataEntry;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CommandBufferPassesDataEntry));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<CommandBufferPassesDataEntry*>(data)[iindex]) CommandBufferPassesDataEntry;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CommandBufferPassesDataEntry
 
@@ -3630,11 +3630,11 @@ uint32_t PassGroupArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PassGroup));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<PassGroup*>(data)[index]) PassGroup;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PassGroup));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<PassGroup*>(data)[iindex]) PassGroup;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Add
 
@@ -4104,7 +4104,7 @@ void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback apDeallocateFn, void
 {
     while (head)
     {
-        Node* next = head->head;
+        Node* pkSave = head->head;
         head->head = 0;
         if (apDeallocateFn)
             apDeallocateFn(head, apArg);
@@ -4116,7 +4116,7 @@ void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback apDeallocateFn, void
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
         }
-        head = next;
+        head = pkSave;
     }
     count = 0;
 }

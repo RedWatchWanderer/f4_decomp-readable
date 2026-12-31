@@ -1024,15 +1024,15 @@ uint32_t Unknown::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Add(const Subtitle
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(SubtitleInfo));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(SubtitleInfo));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        SubtitleInfo* slot = static_cast<SubtitleInfo*>(data) + index;
+    if (iindex != 0xffffffff) {
+        SubtitleInfo* slot = static_cast<SubtitleInfo*>(data) + iindex;
         if (slot) {
             new (slot) SubtitleInfo(aValue);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Add
 
@@ -1278,11 +1278,11 @@ template <>
 bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType& arValue)
 {
     BSAutoLock locker(dataLock);
-    bool changed = optionalValue.SetValueIfDifferent(arValue);
-    if (changed) {
+    bool valueSet = optionalValue.SetValueIfDifferent(arValue);
+    if (valueSet) {
         BroadcastEvent();
     }
-    return changed;
+    return valueSet;
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_SetValueIfDifferent
 

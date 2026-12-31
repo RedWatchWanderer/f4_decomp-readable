@@ -437,10 +437,10 @@ public:
 // src: PC_PDB_2019 0x1412eae70
 bool CombatEventHandler::ValidHitTarget(uint64_t ahTarget)
 {
-    IObjectHandlePolicy* policy = pVM->GetHandlePolicy();
-    bool bValid = ahTarget != policy->GetHandle();
+    IObjectHandlePolicy* rhandlePolicy = pVM->GetHandlePolicy();
+    bool bValid = ahTarget != rhandlePolicy->GetHandle();
     if (bValid)
-        bValid = policy->Check(0x40, ahTarget) || policy->Check(0xa1, ahTarget) || policy->Check(0xa5, ahTarget);
+        bValid = rhandlePolicy->Check(0x40, ahTarget) || rhandlePolicy->Check(0xa1, ahTarget) || rhandlePolicy->Check(0xa5, ahTarget);
     return bValid;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidHitTarget
@@ -625,17 +625,17 @@ namespace GameScript
 
 bool GameScript::CombatEventHandler::ValidHitCauseFilter(unsigned __int64 ahFilter)
 {
-    BSScript::IObjectHandlePolicy& handlePolicy = pVM->GetObjectHandlePolicy();
-    bool bValid = ahFilter == handlePolicy.EmptyHandle();
+    BSScript::IObjectHandlePolicy& rhandlePolicy = pVM->GetObjectHandlePolicy();
+    bool bValid = ahFilter == rhandlePolicy.EmptyHandle();
     if (!bValid) {
-        TESForm* pForm = (TESForm*)handlePolicy.GetObjectForHandle(0, ahFilter);
+        TESForm* pForm = (TESForm*)rhandlePolicy.GetObjectForHandle(0, ahFilter);
         if (pForm) {
             int type = pForm->formType;
             bValid = type == TESForm::kFLST || type == TESForm::kKYWD || type == TESForm::kFACT || pForm->IsBoundObject() ||
                 pForm->IsReference() != 0;
         } else {
             unsigned int ehandleType = 0;
-            if (handlePolicy.GetHandleType(ahFilter, ehandleType))
+            if (rhandlePolicy.GetHandleType(ahFilter, ehandleType))
                 bValid = ehandleType == 0xa1 || ehandleType == 0xa5;
         }
     }
@@ -661,13 +661,13 @@ public:
 // src: PC_PDB_2019 0x1412eb000
 bool CombatEventHandler::ValidHitSourceFilter(const TESForm* apFilter)
 {
-    bool valid = apFilter == 0;
-    if (!valid) {
+    bool bretVal = apFilter == 0;
+    if (!bretVal) {
         const unsigned int type = apFilter->cFormType;
-        valid = type == kFLST || type == kKYWD || type == kENCH || type == kSPEL ||
+        bretVal = type == kFLST || type == kKYWD || type == kENCH || type == kSPEL ||
                 type == kINGR || type == kWEAP || type == kALCH || type == kEXPL;
     }
-    return valid;
+    return bretVal;
 }
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidHitSourceFilter
@@ -686,13 +686,13 @@ struct CombatEventHandler
 
 bool CombatEventHandler::GameScript_CombatEventHandler_ValidHitProjectileFilter(const TESForm* apFilter) const
 {
-	bool result = !apFilter;
-	if (!result)
+	bool bretVal = !apFilter;
+	if (!bretVal)
 	{
 		int type = apFilter->cFormType;
-		result = type == 0x5E || type == 4 || type == 0x33;
+		bretVal = type == 0x5E || type == 4 || type == 0x33;
 	}
-	return result;
+	return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidHitProjectileFilter
 
@@ -855,11 +855,11 @@ public:
 
 // src: PC_PDB_2019 0x1412eb2f0
 bool CombatEventHandler::ValidMagicEffectApplyTarget(unsigned __int64 ahTarget) {
-    BSScript::IObjectHandlePolicy& kPolicy = pVM->GetObjectHandlePolicy();
-    bool bValid = ahTarget != kPolicy.EmptyHandle();
+    BSScript::IObjectHandlePolicy& rhandlePolicy = pVM->GetObjectHandlePolicy();
+    bool bValid = ahTarget != rhandlePolicy.EmptyHandle();
     if (bValid) {
-        bValid = kPolicy.HandleIsType(0x40, ahTarget) || kPolicy.HandleIsType(0xA1, ahTarget) ||
-                 kPolicy.HandleIsType(0xA5, ahTarget);
+        bValid = rhandlePolicy.HandleIsType(0x40, ahTarget) || rhandlePolicy.HandleIsType(0xA1, ahTarget) ||
+                 rhandlePolicy.HandleIsType(0xA5, ahTarget);
     }
     return bValid;
 }
@@ -1025,11 +1025,11 @@ struct CombatEventHandler
 // the form's own checks accept, or (with no loaded object) to handle type 0xa1 or 0xa5.
 bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyCasterFilter(uint64_t ahFilter)
 {
-    BSScript::IObjectHandlePolicy* policy = vm->GetObjectHandlePolicy();
-    bool result = ahFilter == policy->EmptyHandle();
+    BSScript::IObjectHandlePolicy* rhandlePolicy = vm->GetObjectHandlePolicy();
+    bool result = ahFilter == rhandlePolicy->EmptyHandle();
     if (!result)
     {
-        TESForm* form = policy->GetObjectForHandle(0, ahFilter);
+        TESForm* form = rhandlePolicy->GetObjectForHandle(0, ahFilter);
         if (form)
         {
             uint32_t type = form->formType;
@@ -1038,7 +1038,7 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyCast
         else
         {
             uint32_t ehandleType = 0;
-            if (policy->GetHandleType(ahFilter, ehandleType))
+            if (rhandlePolicy->GetHandleType(ahFilter, ehandleType))
                 result = ehandleType == 0xa1 || ehandleType == 0xa5;
         }
     }
@@ -1060,13 +1060,13 @@ struct CombatEventHandler
 
 bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyEffectFilter(const TESForm* apFilter) const
 {
-	bool result = !apFilter;
-	if (!result)
+	bool bretVal = !apFilter;
+	if (!bretVal)
 	{
 		int type = apFilter->cFormType;
-		result = type == 0x5E || type == 4 || type == 0x15;
+		bretVal = type == 0x5E || type == 4 || type == 0x15;
 	}
-	return result;
+	return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidMagicEffectApplyEffectFilter
 
@@ -1274,12 +1274,12 @@ private:
 bool CombatEventHandler::ValidRadiationDamageTarget(uint64_t ahTarget)
 {
     enum { kActor = 0x41, kReferenceAlias = 0xA1, kRefCollectionAlias = 0xA5 };
-    BSScript::IObjectHandlePolicy& policy = pVM->GetObjectHandlePolicy();
-    bool valid = ahTarget != policy.EmptyHandle();
+    BSScript::IObjectHandlePolicy& rhandlePolicy = pVM->GetObjectHandlePolicy();
+    bool valid = ahTarget != rhandlePolicy.EmptyHandle();
     if (valid) {
-        valid = policy.HandleIsType(kActor, ahTarget) ||
-                policy.HandleIsType(kReferenceAlias, ahTarget) ||
-                policy.HandleIsType(kRefCollectionAlias, ahTarget);
+        valid = rhandlePolicy.HandleIsType(kActor, ahTarget) ||
+                rhandlePolicy.HandleIsType(kReferenceAlias, ahTarget) ||
+                rhandlePolicy.HandleIsType(kRefCollectionAlias, ahTarget);
     }
     return valid;
 }
@@ -1497,46 +1497,46 @@ BGSKeywordForm* BGSKeywordForm_GetFormAsKeywordFormConst(TESForm* form);
 // Tells whether the form is the given one or, depending on the given form's type, holds or uses it.
 bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToCheckAgainst)
 {
-    bool result = apFormToCheckAgainst != 0;
-    if (result) {
-        uint32_t id = apFormToCheckAgainst->iFormID;
-        result = aFormToCheck->iFormID == id;
-        if (!result) {
+    bool bretVal = apFormToCheckAgainst != 0;
+    if (bretVal) {
+        uint32_t uiformIDToCheckAgainst = apFormToCheckAgainst->iFormID;
+        bretVal = aFormToCheck->iFormID == uiformIDToCheckAgainst;
+        if (!bretVal) {
             int type = apFormToCheckAgainst->cFormType;
             switch (type) {
             case 4: {
                 MatcherOwner* owner = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
                 if (owner) {
-                    result = owner->matcher.vtbl->Matches(&owner->matcher, apFormToCheckAgainst, 0);
-                    if (result)
+                    bretVal = owner->matcher.vtbl->Matches(&owner->matcher, apFormToCheckAgainst, 0);
+                    if (bretVal)
                         break;
                 }
-                BGSKeywordForm* list = BGSKeywordForm_GetFormAsKeywordFormConst(aFormToCheck);
-                if (list)
-                    result = list->matcher.vtbl->Matches(&list->matcher, apFormToCheckAgainst, 0);
+                BGSKeywordForm* pkeywordForm = BGSKeywordForm_GetFormAsKeywordFormConst(aFormToCheck);
+                if (pkeywordForm)
+                    bretVal = pkeywordForm->matcher.vtbl->Matches(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
                 break;
             }
             case 0xe: {
                 TESForm* typed = aFormToCheck->cFormType == 0x41 ? aFormToCheck : 0;
                 if (typed)
-                    result = typed->vtbl->Contains850(typed, apFormToCheckAgainst);
+                    bretVal = typed->vtbl->Contains850(typed, apFormToCheckAgainst);
                 break;
             }
             default: {
                 Process* process = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
                 if (process) {
-                    TESActorBase* found = ExtraDataList_GetLevCreaOriginalBase(process->lookup);
-                    if ((found && found->iFormID == id) || (process->current && process->current->iFormID == id))
-                        result = true;
+                    TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(process->lookup);
+                    if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (process->current && process->current->iFormID == uiformIDToCheckAgainst))
+                        bretVal = true;
                     else
-                        result = false;
+                        bretVal = false;
                 }
                 break;
             }
             }
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameScript_SimpleFormPassesFilter
 
@@ -1776,14 +1776,14 @@ static __forceinline bool TargetMatches(uint32_t formId, void* target)
 bool HitFilter::PassesFilter(void* apCause, void* apSource, void* apProjectile,
                    bool abPowerHit, bool abSneakHit, bool abBashHit, bool abBlockHit, void* aHandlePolicy)
 {
-    bool matched = ModeMatches(firstMode, abPowerHit)
+    bool bretVal = ModeMatches(firstMode, abPowerHit)
         && ModeMatches(secondMode, abSneakHit)
         && ModeMatches(thirdMode, abBashHit)
         && ModeMatches(fourthMode, abBlockHit)
         && GameScript_FormPassesFilter_uint64(apCause, source, aHandlePolicy)
         && TargetMatches(primaryId, apSource)
         && TargetMatches(secondaryId, apProjectile);
-    return invertResult ? matched : !matched;
+    return invertResult ? bretVal : !bretVal;
 }
 }   // namespace ns_GameScript_HitFilter_PassesFilter
 
@@ -7530,14 +7530,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -7553,10 +7553,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy
 
@@ -7588,14 +7588,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove keyed by a pooled handle: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterTableKey* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -7613,10 +7613,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet
 
@@ -7648,14 +7648,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove keyed by a pooled handle: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterTableKey* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -7673,10 +7673,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet
 
@@ -11870,11 +11870,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler
 
@@ -11986,10 +11986,10 @@ inline MapEntry* FindEntry(const MapHeader* map, MapEntry* entries, uint32_t has
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(const MapHeader* map, MapEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, MapValue** aValue)
 {
     MapEntry* entry = FindEntry(map, apTable, auiHashValue, aKey);
-    bool found = entry != 0;
-    if (found)
+    bool result = entry != 0;
+    if (result)
         BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(aValue, &entry->value);
-    return found;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2
 
@@ -12012,11 +12012,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3
 
@@ -12113,17 +12113,17 @@ public:
 void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries) {
-        Unknown_Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                aFunctor(entry, &entry->key);
-                Unknown_Object* held = entry->key;
-                entry->next = 0;
+        Unknown_Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry, &pentry->key);
+                Unknown_Object* held = pentry->key;
+                pentry->next = 0;
                 ReleaseObject(held);
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             FreeToEngineHeap(entries);
@@ -12247,9 +12247,9 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries) {
         Unknown_Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->value);
                 entry->next = 0;
@@ -12384,9 +12384,9 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries) {
         Unknown_Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->value);
                 entry->next = 0;
@@ -12454,16 +12454,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
+    Entry* pentry = table->entries;
+    if (pentry) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             do {
                 --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_HitFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
@@ -12471,7 +12471,7 @@ void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryC
                         }
                     }
                 }
-                ++entry;
+                ++pentry;
             } while (remaining != 0);
         }
         if (abFreeMemory) {
@@ -12529,16 +12529,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
+    Entry* pentry = table->entries;
+    if (pentry) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             do {
                 --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
@@ -12546,7 +12546,7 @@ void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* 
                         }
                     }
                 }
-                ++entry;
+                ++pentry;
             } while (remaining != 0);
         }
         if (abFreeMemory) {
@@ -12604,16 +12604,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
@@ -12621,8 +12621,8 @@ void BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(EntryTable* t
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -12947,10 +12947,10 @@ bool GameScript_LoadMap_RadiationDamageRegistrationList(BSTHashMap<unsigned __in
     const BSStorage& aStorage, bool& arDataValid)
 {
     unsigned __int64 key;
-    uint32_t uiCount = 0;
-    bool bResult = aStorage.Read(uiCount) == BSStorageDefs::kErrorNone;
-    aMapToLoad.Reserve(uiCount);
-    for (uint32_t i = 0; bResult && i < uiCount; ++i) {
+    uint32_t valueCount = 0;
+    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    aMapToLoad.Reserve(valueCount);
+    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
         bool entryValid = true;
         bResult = aLoadKeyFunctor(key);
         if (bResult) {
@@ -18596,10 +18596,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Add(PairEntryArray* array, const MagicEffectApplyFilter& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<MagicEffectApplyFilter*>(array->data) + index) MagicEffectApplyFilter(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<MagicEffectApplyFilter*>(array->data) + iindex) MagicEffectApplyFilter(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Add
 

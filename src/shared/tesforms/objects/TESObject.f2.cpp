@@ -287,8 +287,8 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
     return;
   NiNode *node = apObject->IsNode();
   if (node) {
-    for (unsigned i = node->freeIndex; i;) {
-      NiAVObject *child = node->children[--i];
+    for (unsigned I = node->freeIndex; I;) {
+      NiAVObject *child = node->children[--I];
       if (child) {
         NiMatrix3 rot = Multiply(arRot, child->m_kLocal.m_Rotate);
         __declspec(align(16)) NiPoint3A product;
@@ -319,13 +319,13 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
     if (shape->pRendererData) {
       TriShapeDataAccess *access = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, shape->pRendererData, true);
       unsigned stride = static_cast<unsigned>(shape->uiVertexDesc << 2) & 0x3c;
-      const unsigned char *v = access->vertices;
-      const unsigned char *end = v + shape->VertexCount * stride;
-      const Half4 *firstHalf = reinterpret_cast<const Half4 *>(v);
-      const PackedPoint &first = full ? PackedPoint::Full(v) : PackedPoint::Half(firstHalf);
+      const unsigned char *pbuf = access->vertices;
+      const unsigned char *pvertsend = pbuf + shape->VertexCount * stride;
+      const Half4 *firstHalf = reinterpret_cast<const Half4 *>(pbuf);
+      const PackedPoint &first = full ? PackedPoint::Full(pbuf) : PackedPoint::Half(firstHalf);
       __m128 low = first.packed, high = low;
-      const unsigned char *current = v + stride;
-      if (current != end) {
+      const unsigned char *current = pbuf + stride;
+      if (current != pvertsend) {
         const unsigned char *halfVertex = current;
         do {
           const PackedPoint &point =
@@ -335,7 +335,7 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
           high = _mm_max_ps(high, point.packed);
           halfVertex += stride;
           current += stride;
-        } while (halfVertex != end);
+        } while (halfVertex != pvertsend);
       }
       NiPoint3 ab[2];
       ab[0].x = _mm_cvtss_f32(low);

@@ -2166,14 +2166,14 @@ public:
 
 NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement(const char* apName, Context* arCondition, Owner* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(arCondition, true);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ConditionalNode - %s", apName);
     {
         BSFixedString_dtor_ tmp;
-        node->name = *BSFixedString_ctor_char(&tmp, pname);
+        pnode->name = *BSFixedString_ctor_char(&tmp, pname);
     }
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     return NodeEntry_CombatBehaviorTree_AddNode(apName, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement
@@ -5493,12 +5493,12 @@ struct ReflectedBlock
 
 ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement()
 {
-    TypeDescriptor* type = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
-    if (type->fieldCount != 0) {
-        memset(data, 0, type->dataSize);
-        for (unsigned int i = 0; i < type->fieldCount; ++i) {
-            FieldDescriptor* field = type->fields[i];
-            field->InitField(reinterpret_cast<char*>(this) + field->offset);
+    TypeDescriptor* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
+    if (memberArray->fieldCount != 0) {
+        memset(data, 0, memberArray->dataSize);
+        for (unsigned int i = 0; i < memberArray->fieldCount; ++i) {
+            FieldDescriptor* pmember = memberArray->fields[i];
+            pmember->InitField(reinterpret_cast<char*>(this) + pmember->offset);
         }
     }
     return this;
@@ -5803,8 +5803,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextCloseMovement(void* object
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -6949,9 +6949,9 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x198, 0, false);
-    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(mem) : 0;
-    self->ptr->Attach(obj);
-    return self->Assign(obj);
+    CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(mem) : 0;
+    self->ptr->Attach(pnewRequest);
+    return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyRetreat
 
@@ -7320,9 +7320,9 @@ void CombatBehaviorThread_Ascend(ThreadContext* context);
 void CombatBehaviorChildSelector_ConditionalChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorController_pCurrentThread->nameTable;
-    int index = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (index != -1) {
-        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, index);
+    int uichildIndex = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != -1) {
+        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
     CombatBehaviorThread_SetFailed(CombatBehaviorController_pCurrentThread, true);
@@ -11023,10 +11023,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement(Owner* o
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement
@@ -11211,7 +11211,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -11220,15 +11220,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -11246,12 +11246,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -11440,7 +11440,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -11449,15 +11449,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -11475,12 +11475,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -11636,8 +11636,8 @@ struct SetupReq {
 };
 
 bool SetupReq::SetupSearch(CombatNavmeshSearch* apSearch) {
-    bool ok = CombatPathingRequest_SetupSearch(this, apSearch);
-    if (ok) {
+    bool bresult = CombatPathingRequest_SetupSearch(this, apSearch);
+    if (bresult) {
         CombatPathingGoalPolicyRetreat* dstGoal = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyRetreat(apSearch);
         if (dstGoal) {
             *dstGoal = goal;
@@ -11647,7 +11647,7 @@ bool SetupReq::SetupSearch(CombatNavmeshSearch* apSearch) {
             *dstSearch = searchPol;
         }
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyRetreat
 
@@ -11714,11 +11714,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel
 
@@ -11737,11 +11737,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard
 

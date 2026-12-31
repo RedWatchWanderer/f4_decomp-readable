@@ -697,18 +697,18 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
     const NiPoint3 target = pSearch->spRequest->Goal.Location.Location;
     const unsigned directionIndex = direction >> 1;
     const int directionSign = (directionIndex & 1) ? -1 : 1;
-    const int directionOffset = (static_cast<int>(directionIndex + 1) / 2) * directionSign;
+    const int idirectionOffset = (static_cast<int>(directionIndex + 1) / 2) * directionSign;
     const bool atStart = apNode->pParentAStarNode == 0;
-    const float goalAngleInDegrees = directionOffset * SettingValue(fCombatFlankingDirectionGoalAngleOffset) + spSearchData->fGoalAngle;
+    const float goalAngleInDegrees = idirectionOffset * SettingValue(fCombatFlankingDirectionGoalAngleOffset) + spSearchData->fGoalAngle;
     const float goalAngle = goalAngleInDegrees * DEG_1_CombatBehaviorFlankingMovement;
     AlignedPoint3A currentVector;
     Difference(currentVector, location, target);
-    float angle;
+    float fangle;
     if (currentVector.x != 0.0f || currentVector.y != 0.0f)
-        angle = currentVector.GetZAngleFromVector();
+        fangle = currentVector.GetZAngleFromVector();
     else
-        angle = spSearchData->fStartAngle;
-    const float relativeAngle = clockwise ? angle - spSearchData->fStartAngle : spSearchData->fStartAngle - angle;
+        fangle = spSearchData->fStartAngle;
+    const float relativeAngle = clockwise ? fangle - spSearchData->fStartAngle : spSearchData->fStartAngle - fangle;
     const float currentAngle = spSearchData->fCurrentAngle;
     const float fullTurn = DEG_360_CombatBehaviorFlankingMovement;
     float angleTravelled = fmodf(relativeAngle, fullTurn);
@@ -745,7 +745,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
         const float range = length - spSearchData->fRange;
         // Q14: Share one across the scale, weight, turn and rotation expressions.
         const float one = 1.0f;
-        const float distanceScale = directionOffset * SettingValue(fCombatFlankingDirectionDistanceMult) + one;
+        const float distanceScale = idirectionOffset * SettingValue(fCombatFlankingDirectionDistanceMult) + one;
         float rangeFraction = range / (distanceScale * flankDistance);
         if (rangeFraction <= 0.0f)
             rangeFraction = 0.0f;
@@ -755,7 +755,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
         perpendicular.Store(DirectX::XMVector3Cross(
             currentVector.Load(), AlignedPoint3A(clockwise ? NiPoint3::UNIT_Z : -NiPoint3::UNIT_Z).Load()));
         perpendicular.Unitize(zero);
-        const float rotateAngle = directionOffset * SettingValue(fCombatFlankingDirectionRotateAngleOffset) + fCombatFlankingRotateAngle.uValue.f;
+        const float rotateAngle = idirectionOffset * SettingValue(fCombatFlankingDirectionRotateAngleOffset) + fCombatFlankingRotateAngle.uValue.f;
         AlignedPoint3A rotatedDirection;
         BSUtilities::RotateVector(spSearchData->StartDirection,
                                   (clockwise ? -DEG_1_CombatBehaviorFlankingMovement : DEG_1_CombatBehaviorFlankingMovement) * rotateAngle, rotatedDirection, 2);

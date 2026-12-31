@@ -2386,18 +2386,18 @@ public:
 bool Collection::SettingCollectionList_Setting_ReadSettings()
 {
     ScopedMemoryContext scope(0x63);
-    bool result = items != 0;
-    if (result)
+    bool bres = items != 0;
+    if (bres)
     {
         ListNode* node = &list;
         while (node)
         {
             if (node->item)
-                result &= Validate(node->item);
+                bres &= Validate(node->item);
             node = node->next;
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_SettingCollectionList_Setting_ReadSettings
 

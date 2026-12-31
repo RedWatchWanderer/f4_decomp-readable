@@ -116,18 +116,18 @@ public:
 bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
     bool sameWorld = false;
-    TESWorldSpace* world = OwnedWorkshop.ptr->GetWorldspace();
-    if (!world)
-        world = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.ptr && !sameWorld && world)
+    TESWorldSpace* ptestWorld2 = OwnedWorkshop.ptr->GetWorldspace();
+    if (!ptestWorld2)
+        ptestWorld2 = pPlayer_2->pCachedWorldspace;
+    while (CompareWorkshop.ptr && !sameWorld && ptestWorld2)
     {
         TESWorldSpace* other = CompareWorkshop.ptr->GetWorldspace();
         while (!sameWorld && other)
         {
-            sameWorld = other == world;
+            sameWorld = other == ptestWorld2;
             other = other->GetParentWorldSimple();
         }
-        world = world->GetParentWorldSimple();
+        ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
     return sameWorld && CompareWorkshop.ptr && CompareWorkshop.ptr != OwnedWorkshop.ptr &&
         (!requireOwned || (CompareWorkshop.ptr->HasKeyword(keyword, nullptr) &&
@@ -238,18 +238,18 @@ public:
 bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
     bool sameWorld = false;
-    TESWorldSpace* world = OwnedWorkshop.ptr->GetWorldspace();
-    if (!world)
-        world = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.ptr && !sameWorld && world)
+    TESWorldSpace* ptestWorld2 = OwnedWorkshop.ptr->GetWorldspace();
+    if (!ptestWorld2)
+        ptestWorld2 = pPlayer_2->pCachedWorldspace;
+    while (CompareWorkshop.ptr && !sameWorld && ptestWorld2)
     {
         TESWorldSpace* other = CompareWorkshop.ptr->GetWorldspace();
         while (!sameWorld && other)
         {
-            sameWorld = other == world;
+            sameWorld = other == ptestWorld2;
             other = other->GetParentWorldSimple();
         }
-        world = world->GetParentWorldSimple();
+        ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
     return sameWorld && CompareWorkshop.ptr && CompareWorkshop.ptr != OwnedWorkshop.ptr &&
         (!requireOwned || (CompareWorkshop.ptr->HasKeyword(keyword, nullptr) &&

@@ -559,19 +559,19 @@ namespace
         BSStaticStringT<260> generatorName;
         BShkbUtils::CreateBehaviorPrependedName(arContext.m_behavior, arGenerator.m_name, generatorName);
         BSFixedString appendedGeneratorName(generatorName.QString());
-        const hkbNodeType nodeType = arGenerator.getType();
-        if (nodeType == HKB_NODE_TYPE_BLENDER_GENERATOR)
+        const hkbNodeType enodeType = arGenerator.getType();
+        if (enodeType == HKB_NODE_TYPE_BLENDER_GENERATOR)
         {
             if (arGenerator.getClassType() == &hkbPoseMatchingGenerator::staticClass())
                 ApplyLoadedPoseMatchingGeneratorData(appendedGeneratorName, rDataToLoadC.rPoseMatchGeneratorData,
                                                      static_cast<hkbPoseMatchingGenerator&>(arGenerator));
         }
-        else if (nodeType == HKB_NODE_TYPE_BS_GAMEBRYO_SEQUENCE_GENERATOR)
+        else if (enodeType == HKB_NODE_TYPE_BS_GAMEBRYO_SEQUENCE_GENERATOR)
         {
             ApplyLoadedGamebryoSequenceGenertorData(arContext, appendedGeneratorName, rDataToLoadC.rSequenceData,
                                                     static_cast<BGSGamebryoSequenceGenerator&>(arGenerator));
         }
-        else if (nodeType == HKB_NODE_TYPE_LAYER_GENERATOR)
+        else if (enodeType == HKB_NODE_TYPE_LAYER_GENERATOR)
         {
             const BSTDefaultScrapScatterTable<BSFixedString, BShkbUtils::SavedLayerGeneratorData>::EntryType* pFound = nullptr;
             if (rDataToLoadC.rLayerGeneratorData.FindEntry(appendedGeneratorName, pFound))
@@ -581,7 +581,7 @@ namespace
                                               BShkbUtils::SavedLayerGeneratorData(pFound->QValue()), rLayerData);
             }
         }
-        else if (nodeType == HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR)
+        else if (enodeType == HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR)
         {
             BShkbUtils::SavedManualSelectorGeneratorData manualSelectorData;
             if (rDataToLoadC.rManualSelectorData.GetAt(appendedGeneratorName, manualSelectorData))

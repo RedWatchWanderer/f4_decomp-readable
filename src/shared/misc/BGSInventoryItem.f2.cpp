@@ -60,23 +60,23 @@ namespace BGSInventoryItemUtils {
 // src: PC_PDB_2019 0x1401a8830
 int GetInventoryValue(TESBoundObject* apBaseObj, const ExtraDataList& arExtra)
 {
-    EnchantmentItem* pEnchantment = TESEnchantableForm::GetFormEnchanting(apBaseObj, &arExtra);
-    float fHealth = arExtra.GetHealthPerc();
-    if (fHealth < 1.0f)
-        fHealth = 1.0f;
-    float fValue = GamePlayFormulas::CalculateItemValue(static_cast<float>(TESValueForm::GetFormValue(apBaseObj, arExtra.GetInstanceData())), fHealth);
-    if (fValue > 0.0f && fValue < 1.0f)
-        fValue = ceilf(fValue);
-    int iValue = static_cast<int>(RoundToFloat(fValue));
-    if (pEnchantment && iValue > 0) {
-        if (pEnchantment->GetCastingType() == 0) {
-            iValue += static_cast<int>(RoundToFloat(pEnchantment->GetCost(0)));
+    EnchantmentItem* pitemenc = TESEnchantableForm::GetFormEnchanting(apBaseObj, &arExtra);
+    float fitemHealth = arExtra.GetHealthPerc();
+    if (fitemHealth < 1.0f)
+        fitemHealth = 1.0f;
+    float fitemValue = GamePlayFormulas::CalculateItemValue(static_cast<float>(TESValueForm::GetFormValue(apBaseObj, arExtra.GetInstanceData())), fitemHealth);
+    if (fitemValue > 0.0f && fitemValue < 1.0f)
+        fitemValue = ceilf(fitemValue);
+    int iretValue = static_cast<int>(RoundToFloat(fitemValue));
+    if (pitemenc && iretValue > 0) {
+        if (pitemenc->GetCastingType() == 0) {
+            iretValue += static_cast<int>(RoundToFloat(pitemenc->GetCost(0)));
         } else {
             float fBaseCharge = static_cast<float>(TESEnchantableForm::GetFormBaseCharge(apBaseObj, &arExtra));
-            iValue = static_cast<int>(GamePlayFormulas::CalculateEnchantmentCost(static_cast<float>(iValue), fBaseCharge, pEnchantment->GetCost(0)));
+            iretValue = static_cast<int>(GamePlayFormulas::CalculateEnchantmentCost(static_cast<float>(iretValue), fBaseCharge, pitemenc->GetCost(0)));
         }
     }
-    return iValue;
+    return iretValue;
 }
 }
 

@@ -1093,20 +1093,20 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pRunningPackage, initActorLocationVisitor, appTimer_fDelta, true, false, true);
                     if (!initActorLocationVisitor.bAllowMovingToSafePos)
                         goto CleanupVisitor;
-                    IAIWorldLocation* pResult = initActorLocationVisitor.unknown008;
+                    IAIWorldLocation* plocation = initActorLocationVisitor.unknown008;
                     if (initActorLocationVisitor.bRandomizeLocationInInterior)
                     {
-                        if (pResult)
+                        if (plocation)
                         {
-                            if (pResult->unknown028(this))
+                            if (plocation->unknown028(this))
                             {
-                                dest = *pResult->unknown038();
-                                void* pA = pResult->unknown040();
-                                void* pB = pResult->unknown048();
+                                dest = *plocation->unknown038();
+                                void* pA = plocation->unknown040();
+                                void* pB = plocation->unknown048();
                                 bVisitFlag = initActorLocationVisitor.bPreferredTrisOnly;
                                 if (pA || pB)
                                 {
-                                    float fResultDistance = pResult->unknown058();
+                                    float fResultDistance = plocation->unknown058();
                                     fVisitDistance = fResultDistance > 5000.0f ? 5000.0f : fResultDistance;
                                 }
                             }
@@ -1118,17 +1118,17 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     }
                     else
                         bVisitFlag = false;
-                    if (pResult && pResult->unknown068())
-                        fHeading = pResult->unknown030();
+                    if (plocation && plocation->unknown068())
+                        fHeading = plocation->unknown030();
                     {
                         if (fVisitDistance > 0.0f || bVisitFlag)
                         {
                             bUsedVisit = true;
                             BSPathingLocation outLoc = Pathing::QInstance()->MakePathingLocation(dest, GetParentCell(), GetWorldspace());
                             FindTriangleForLocationTraversableFilter filter(GetTraversalFlags(), 0.0f, 64.0f);
-                            if (pResult)
+                            if (plocation)
                             {
-                                filter.unknown00c = pResult->unknown0a8();
+                                filter.unknown00c = plocation->unknown0a8();
                                 filter.unknown008 = FLT_MAX;
                             }
                             bool bResolved = outLoc.ResolveToClosestNavmeshAndTriangle(filter);

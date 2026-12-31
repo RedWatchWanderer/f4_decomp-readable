@@ -276,7 +276,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     if (paramsChanged)
         paramsChanged = UpdateParams(apParam);
 
-    ImageSpaceEffect* pass = effectList.data[0];
+    ImageSpaceEffect* peffect = effectList.data[0];
     ImageSpaceEffectParam* constants = effectParamList.data[0];
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 0, ImageSpaceEffectNoise_fTexScroll0.x, ImageSpaceEffectNoise_fTexScroll0.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 1, ImageSpaceEffectNoise_fTexScroll1.x, ImageSpaceEffectNoise_fTexScroll1.y, 0, 0);
@@ -284,23 +284,23 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 3, ImageSpaceEffectNoise_fNoiseScale, 0, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 4, ImageSpaceEffectNoise_fTexScale.x, ImageSpaceEffectNoise_fTexScale.y, ImageSpaceEffectNoise_fTexScale.z, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 5, ImageSpaceEffectNoise_fAmplitude.x, ImageSpaceEffectNoise_fAmplitude.y, ImageSpaceEffectNoise_fAmplitude.z, 0);
-    ImageSpaceEffect_SetTexture(pass, 0, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 1, textures.data[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceEffect_SetTexture(peffect, 0, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, textures.data[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceTexture_SetClampMode(textures.data[0], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
     ImageSpaceTexture_SetClampMode(textures.data[1], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
-    pass->Render(apGeometry, constants);
+    peffect->Render(apGeometry, constants);
 
-    pass = effectList.data[1];
+    peffect = effectList.data[1];
     constants = effectParamList.data[1];
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 0, ImageSpaceEffectNoise_fTexScroll0.x, ImageSpaceEffectNoise_fTexScroll0.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 1, ImageSpaceEffectNoise_fTexScroll1.x, ImageSpaceEffectNoise_fTexScroll1.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 2, ImageSpaceEffectNoise_fTexScroll2.x, ImageSpaceEffectNoise_fTexScroll2.y, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(constants, 3, ImageSpaceEffectNoise_fNoiseScale, 0, 0, 0);
-    ImageSpaceEffect_SetTexture(pass, 0, textures.data[0], BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture(pass, 1, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 0, textures.data[0], BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture(peffect, 1, &intermediate, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceTexture_SetClampMode(textures.data[0], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
     ImageSpaceTexture_SetClampMode(textures.data[1], BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
-    pass->Render(apGeometry, constants);
+    peffect->Render(apGeometry, constants);
 }
 }   // namespace ns_ImageSpaceEffectNoise_Render
 
@@ -419,17 +419,17 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
                     unsigned int frequencyX, unsigned int frequencyY,
                     bool tileX, bool tileY) const
 {
-    int ix = static_cast<int>(x - 0.5f);
-    int iy = static_cast<int>(y - 0.5f);
-    x -= ix;
-    y -= iy;
-    ix &= 255;
-    iy &= 255;
-    float u = fade(x), v = fade(y);
-    int nx = nextCell(ix, frequencyX, tileX);
-    int ny = nextCell(iy, frequencyY, tileY);
-    int xy00 = permutation[ix] + iy, xy10 = permutation[nx] + iy;
-    int xy01 = permutation[ix] + ny, xy11 = permutation[nx] + ny;
+    int X = static_cast<int>(x - 0.5f);
+    int Y = static_cast<int>(y - 0.5f);
+    x -= X;
+    y -= Y;
+    X &= 255;
+    Y &= 255;
+    float a = fade(x), v = fade(y);
+    int nx = nextCell(X, frequencyX, tileX);
+    int ny = nextCell(Y, frequencyY, tileY);
+    int xy00 = permutation[X] + Y, xy10 = permutation[nx] + Y;
+    int xy01 = permutation[X] + ny, xy11 = permutation[nx] + ny;
     const float farX = x - 1.0f, farY = y - 1.0f;
     float upperRight;
     switch (permutation[xy11] & 7) {
@@ -475,7 +475,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     case 6: lowerLeft = y; break;
     default: lowerLeft = -y; break;
     }
-    return interpolate(v, interpolate(u, lowerLeft, lowerRight), interpolate(u, upperLeft, upperRight));
+    return interpolate(v, interpolate(a, lowerLeft, lowerRight), interpolate(a, upperLeft, upperRight));
 }
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise2
 

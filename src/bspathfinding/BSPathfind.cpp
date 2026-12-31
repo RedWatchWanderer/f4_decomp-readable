@@ -1213,11 +1213,11 @@ static __forceinline NiPoint3 xyz(__m128 v) {
 void GatherTangentSmoothingData(BSPathingSolution& arPath, bool abLockStartTangent, bool abLockGoalTangent,
                    SegmentArray& arOutSegmentsA, TangentArray& arOutTangentsA)
 {
-    unsigned count = arPath.CurrentPathingNodes.size;
-    BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutSegmentsA,count);
-    BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutTangentsA,count);
+    unsigned inodeCount = arPath.CurrentPathingNodes.size;
+    BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutSegmentsA,inodeCount);
+    BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutTangentsA,inodeCount);
     unsigned i=0;
-    for (__int64 k=0; k<count; ++k, ++i) {
+    for (__int64 k=0; k<inodeCount; ++k, ++i) {
         bool locked = abLockGoalTangent;
         BSPathingNode& node = static_cast<BSPathingNode*>(arPath.CurrentPathingNodes.data)[k];
         SegmentData& segment = static_cast<SegmentData*>(arOutSegmentsA.pBuffer)[k];
@@ -1236,7 +1236,7 @@ void GatherTangentSmoothingData(BSPathingSolution& arPath, bool abLockStartTange
                 _mm_store_ps(&tangentDir.x,_mm_load_ps(&segment.NextNodeDir.x));
                 scale = !(segment.fNextNodeDist >= 1.0f) ? 1.0f : segment.fNextNodeDist;
             }
-        } else if (i==count-1) {
+        } else if (i==inodeCount-1) {
             __declspec(align(16)) NiPoint3A prevPosition(arPath.node(i-1).Location.Location);
             if (direction(_mm_sub_ps(segment.Position,prevPosition),segment.PrevNodeDir,segment.fPrevNodeDist)) {
                 _mm_store_ps(&tangentDir.x,_mm_load_ps(&segment.PrevNodeDir.x));
@@ -1503,12 +1503,12 @@ uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, voi
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(BSFastNavmeshEdgeLocation));
-    if (index != 0xffffffffu) {
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(BSFastNavmeshEdgeLocation));
+    if (iindex != 0xffffffffu) {
         float x = aP3.x;
         float y = aP3.y;
         float z = aP3.z;
-        BSFastNavmeshEdgeLocation* element = array->data + index;
+        BSFastNavmeshEdgeLocation* element = array->data + iindex;
         if (element) {
             element->pNavmesh = aP0;
             element->edgeIndex = aP1;
@@ -1519,7 +1519,7 @@ uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, voi
             position[2] = z;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh
 
@@ -1575,14 +1575,14 @@ template <class P1, class P2>
 uint32_t BSTArray<T, Allocator>::Add(P1 aP0, P2 aP1)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, this->capacity, sizeof(T));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, this->capacity, sizeof(T));
+    if (iindex != 0xffffffff)
     {
         NiPoint3 pos(aP1);
         T value(aP0, pos);
-        new (&this->data[index]) T(value);
+        new (&this->data[iindex]) T(value);
     }
-    return index;
+    return iindex;
 }
 
 template uint32_t BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, NiPoint3>(BSFastNavmeshEdgeHandle, NiPoint3);
@@ -1743,8 +1743,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -1754,21 +1754,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -1800,7 +1800,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -1809,7 +1809,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorKeepSmartPointers, bool(BSFastNavmeshEdgeLocation&, BSFastNavmeshEdgeHandle&, EDGE_EXTRA_INFO_TYPE)>(
@@ -1953,8 +1953,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template<class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = rStartLocation.navmesh != NULL;
-    if (success) {
+    bool bres = rStartLocation.navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = rStartLocation.location;
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
@@ -1964,21 +1964,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -2010,7 +2010,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             arOutLocation.navmesh->ComputeTriangleZForLocation(arOutLocation.triangle, rayEnd, z);
@@ -2019,7 +2019,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorKeepSmartPointers, CheckLineOfSightFilterAdapter>(FindMatchingEdgeFunctorKeepSmartPointers&, CheckLineOfSightFilterAdapter&, BSFastNavmeshEdgeLocation&);
@@ -2213,13 +2213,13 @@ bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(BSNavmeshRaycast& arRay,
             if (!bSuccess)
                 break;
 
-            EDGE_EXTRA_INFO_TYPE eType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            bSuccess = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
+            bSuccess = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
             if (!bSuccess)
                 break;
 
-            if (eType != EDGE_EXTRA_INFO_NONE)
+            if (edgeType != EDGE_EXTRA_INFO_NONE)
             {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
@@ -4356,13 +4356,13 @@ public:
 bool EdgeFilterFunctor_NoLedgesNoWater::operator()(const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest,
                                                      EDGE_EXTRA_INFO_TYPE aEdgeType)
 {
-    const BSNavmeshTriangle* pSourceTri = arSource.GetTriangle();
+    const BSNavmeshTriangle* psrcTri = arSource.GetTriangle();
     const BSNavmeshTriangle* pDestTri = arDest.GetTriangle();
-    if (!pSourceTri || !pDestTri)
+    if (!psrcTri || !pDestTri)
         return false;
 
     // Q14: the order of these flag reads is the one that reproduces the game's instruction order
-    const bool bSourceLedge = pSourceTri->bLedge;
+    const bool bSourceLedge = psrcTri->bLedge;
     const bool bDestFlag0 = pDestTri->ucFlag0;
     const bool bDestLedge = pDestTri->bLedge;
     const bool bIgnoreFlag0 = !bAvoidFlag0;
@@ -4448,15 +4448,15 @@ bool FindMatchingEdgeFunctorKeepSmartPointers::operator()(const BSFastNavmeshEdg
     unsigned short ustri = 0xFFFF;
     BSTSmartPointer<BSNavmesh> spmesh;
     int iedge = -1;
-    bool bResult = arSource.pNavmesh->GetMatchingEdge(arSource.usTriangle, arSource.iEdgeIndex, spmesh, ustri, iedge);
-    if (bResult) {
+    bool bret = arSource.pNavmesh->GetMatchingEdge(arSource.usTriangle, arSource.iEdgeIndex, spmesh, ustri, iedge);
+    if (bret) {
         if (rKeepMeshes.empty() || rKeepMeshes.back() != spmesh)
             rKeepMeshes.push_back(spmesh);
         arDest.pNavmesh = spmesh.get();
         arDest.usTriangle = ustri;
         arDest.iEdgeIndex = iedge;
     }
-    return bResult;
+    return bret;
 }
 }   // namespace ns_FindMatchingEdgeFunctorKeepSmartPointers_operator_call
 
@@ -4976,14 +4976,14 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t addUninitialized;
+    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
-    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
+    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
         *v2 = *(uint64_t *)aValue;
         *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
         *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);
@@ -4993,7 +4993,7 @@ uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t
         *(uint32_t *)(v2 + 5) = *(uint32_t *)(aValue + 0x28);
         *(uint32_t *)((int64_t)v2 + 0x2c) = *(uint32_t *)(aValue + 0x2c);
     }
-    return addUninitialized;
+    return iindex;
 }
 }   // namespace ns_BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add
 

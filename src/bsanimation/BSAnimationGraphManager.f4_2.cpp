@@ -333,9 +333,9 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator
         managers.Remove(index, 1);
         if (unregister) {
             BSAutoLock<BSSpinLock> channelGuard(manager->channelLock);
-            BSScrapArray<ChannelPtr> removedChannels(channels.GetSize());
-            manager->UnregisterChannels(channels, removedChannels);
-            ResetChannelArray(removedChannels);
+            BSScrapArray<ChannelPtr> restoredChannelA(channels.GetSize());
+            manager->UnregisterChannels(channels, restoredChannelA);
+            ResetChannelArray(restoredChannelA);
         }
         removed = true;
     }

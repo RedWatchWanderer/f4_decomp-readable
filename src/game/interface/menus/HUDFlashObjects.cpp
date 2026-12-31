@@ -340,19 +340,19 @@ void FlashExplosiveIndicators::SingleExplosiveIndicator::OnExplosiveIndicatorAct
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterGrenadeIcon(GrenadeIcon_mc);
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterMineIcon(MineIcon_mc);
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterCarIcon(CarIcon_mc);
-  BSGFxDisplayObjectScopedUpdate *pActiveUpdater = 0;
+  BSGFxDisplayObjectScopedUpdate *pactiveIcon = 0;
   if (aType == EIT_GRENADE)
-    pActiveUpdater = &DisplayInfoUpdaterGrenadeIcon;
+    pactiveIcon = &DisplayInfoUpdaterGrenadeIcon;
   else if (aType == EIT_CAR)
-    pActiveUpdater = &DisplayInfoUpdaterCarIcon;
+    pactiveIcon = &DisplayInfoUpdaterCarIcon;
   else if (aType == EIT_MINE)
-    pActiveUpdater = &DisplayInfoUpdaterMineIcon;
+    pactiveIcon = &DisplayInfoUpdaterMineIcon;
   DisplayInfoUpdaterGrenadeIcon.SetAlpha(aType == EIT_GRENADE ? 100.0f : 0.0f);
   DisplayInfoUpdaterCarIcon.SetAlpha(aType == EIT_CAR ? 100.0f : 0.0f);
   DisplayInfoUpdaterMineIcon.SetAlpha(aType == EIT_MINE ? 100.0f : 0.0f);
-  if (pActiveUpdater) {
-    BSGFxDisplayObjectScopedUpdate_SetX(pActiveUpdater, -(sinf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str));
-    BSGFxDisplayObjectScopedUpdate_SetY(pActiveUpdater, cosf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str);
+  if (pactiveIcon) {
+    BSGFxDisplayObjectScopedUpdate_SetX(pactiveIcon, -(sinf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str));
+    BSGFxDisplayObjectScopedUpdate_SetY(pactiveIcon, cosf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str);
   }
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterArrow(Arrow_mc);
   BSGFxDisplayObjectScopedUpdate_SetRotation(&DisplayInfoUpdaterArrow, afTheta + 90.0f);

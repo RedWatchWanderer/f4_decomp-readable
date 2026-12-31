@@ -122,8 +122,8 @@ void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* buffer, uint32_t
 // Reads a count and that many floats from the stream into the global float set.
 void RadioManager_LoadGame(LoadStream* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t isaveGameCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    for (uint32_t i = 0; i < isaveGameCount; ++i) {
         float ffreq;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ffreq, 4, 4);
         DiscoveredFreqs_at_8.Insert(ffreq);
@@ -150,13 +150,13 @@ void BSReadWriteLock_UnlockRead(void* lock);
 // Under the lock: true when the active tracker holds a non-zero value within 0.01 of the given one.
 bool RadioManager_IsPlayerListening(float afFreq)
 {
-    bool result = false;
+    bool bisListening = false;
     BSReadWriteLock_LockForRead(&RadioStateLock);
     Tracker* tracker = pPipboyReceiver;
     if (tracker && tracker->active && tracker->value != 0.0f)
-        result = fabsf(tracker->value - afFreq) <= 0.01f;
+        bisListening = fabsf(tracker->value - afFreq) <= 0.01f;
     BSReadWriteLock_UnlockRead(&RadioStateLock);
-    return result;
+    return bisListening;
 }
 }   // namespace ns_RadioManager_IsPlayerListening
 
@@ -576,11 +576,11 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
             const BGSSoundDescriptorForm* pDescriptor = BGSAudio::QRadioStaticSound();
             if (pDescriptor)
             {
-                BGSSoundCategory* pCategory = this == pPipboyReceiver ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
+                BGSSoundCategory* pradioCat = this == pPipboyReceiver ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
                 BSAudioManager::QInstance().GetSoundHandle(hStatic, (*pDescriptor), 0.0f, 0x10, 0);
                 if (this != pPipboyReceiver)
                     SetSoundPositionFromReceiver(hStatic, hRcvrRef);
-                hStatic.SetSoundCategory(pCategory ? pCategory : 0, 0);
+                hStatic.SetSoundCategory(pradioCat ? pradioCat : 0, 0);
                 hStatic.SetOutputModel(pOutputModel ? pOutputModel : 0);
             }
         }
@@ -1426,13 +1426,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            new (phead) ScatterEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     result = true;
@@ -1444,18 +1444,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const flo
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->keyBits, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, entry->next);
-                        entry->next = freeEntry;
+                    if (phead == home) {
+                        new (freeEntry) ScatterEntry(*aKey, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, sentinel);
+                        new (phead) ScatterEntry(*aKey, sentinel);
                     }
                     result = true;
                 }

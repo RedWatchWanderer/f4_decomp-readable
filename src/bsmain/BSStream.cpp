@@ -246,9 +246,9 @@ void BSStream::ObjectRefRec(NiObjectNET* apObject, unsigned int aiLevels)
         if (avObject) {
             NiNode* node = original->AsNode();
             if (node && (aiLevels & 1)) {
-                unsigned int i = node->childCount;
-                while (i) {
-                    NiAVObject* child = node->children[--i];
+                unsigned int I = node->childCount;
+                while (I) {
+                    NiAVObject* child = node->children[--I];
                     if (child && (!(aiLevels & 3) || child->AsNode()))
                         ObjectRefRec(child, aiLevels);
                 }
@@ -736,14 +736,14 @@ bool BSStream::LoadStream() throw()
             return false;
         NiStream_LoadObjectGroups(this);
 
-        unsigned int count = objectCount;
-        for (; loadIndex < count; ++loadIndex) {
+        unsigned int uiObjects = objectCount;
+        for (; loadIndex < uiObjects; ++loadIndex) {
             NiObject* object = objects[loadIndex];
             object->methods->LoadObjects(object, this);
         }
         methods->CompleteLoading(this);
 
-        for (; linkIndex < count; ++linkIndex) {
+        for (; linkIndex < uiObjects; ++linkIndex) {
             NiObject* object = objects[linkIndex];
             if (object != nullptr) {
                 NiObject* named = IsNamedObject(object) ? object : nullptr;
@@ -752,7 +752,7 @@ bool BSStream::LoadStream() throw()
             }
             object->methods->LinkObjects(object, this);
         }
-        for (; postLinkIndex < count; ++postLinkIndex) {
+        for (; postLinkIndex < uiObjects; ++postLinkIndex) {
             NiObject* object = objects[postLinkIndex];
             if (object != nullptr) {
                 NiObject* named = IsNamedObject(object) ? object : nullptr;
@@ -1182,15 +1182,15 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 
     const uint32_t total = count;
     void* unk = owner->unk20;
-    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, aKey, aValue, arPreviousValue);
 
     for (;;)
     {
-        if (ok)
+        if (bresult)
             return;
 
         BSTScatterTableBase_Rehash_NiObjectNET(owner);
-        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, aKey, aValue, arPreviousValue);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream
@@ -1967,9 +1967,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
 
 void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiObjectNET* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_NiObjectNET* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_NiObjectNET* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1988,23 +1988,23 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_NiObjectNET* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_NiObjectNET* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, e->key, 0, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, pentry->key, 0, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObjectNET
@@ -2122,28 +2122,28 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            bucket->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_NiObjectNET(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObjectNET(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&existingHash, bucket->key, 0, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&existingHash, phead->key, 0, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
         }
         result = true;

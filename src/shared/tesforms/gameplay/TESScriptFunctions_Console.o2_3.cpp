@@ -286,12 +286,12 @@ bool SettingCollection_Setting_WriteSettingsToFile(NamedObject* self, const char
     } else {
         self->name[0] = 0;
     }
-    bool ok = self->Begin(true);
-    if (ok) {
-        ok = self->Run();
+    bool bres = self->Begin(true);
+    if (bres) {
+        bres = self->Run();
         self->End();
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_SettingCollection_Setting_WriteSettingsToFile_char
 

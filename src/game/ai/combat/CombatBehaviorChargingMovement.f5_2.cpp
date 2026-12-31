@@ -1195,10 +1195,10 @@ void CombatBehaviorFlipDynamicObject::Update()
         {
             if (!sprefToFlip)
                 return;
-            NiAVObject* const p3D = sprefToFlip->Get3D();
-            bhkNPCollisionObject* const pObstacle = p3D ? bhkUtilFunctions::FindFirstCollisionObject(p3D) : 0;
-            const hknpBody* const pBody = (pObstacle && pObstacle->GetBodyId().IsValid()) ? pObstacle->GetBody() : 0;
-            if (pBody && (pBody->m_flags & 5) == 0)
+            NiAVObject* const pav = sprefToFlip->Get3D();
+            bhkNPCollisionObject* const pObstacle = pav ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;
+            const hknpBody* const pbody = (pObstacle && pObstacle->GetBodyId().IsValid()) ? pObstacle->GetBody() : 0;
+            if (pbody && (pbody->m_flags & 5) == 0)
             {
         const float fMass = pObstacle->GetMass();
         hkVector4f rbLoc;
@@ -1214,10 +1214,10 @@ void CombatBehaviorFlipDynamicObject::Update()
                 const float fThrowSpeed = fCombatChargingFlipThrowSpeed.Float();
                 const float fThrowImpulse =  fThrowSpeed * fMass ;
                 float fGravity = 0.0f;
-                if ( pBody->m_userData != 0 )
+                if ( pbody->m_userData != 0 )
                 {
                     hknpBSWorld* const pWorld =
-                        bhkNPCollisionObject_GetWorld(bhkNPCollisionObject::Getbhk(*pBody));
+                        bhkNPCollisionObject_GetWorld(bhkNPCollisionObject::Getbhk(*pbody));
                     pWorld->CheckReadAccess();
                     fGravity = pWorld->m_gravity.getComponent(2).getReal() *
                                fHk2BSScaleSC_CombatBehaviorChargingMovement;

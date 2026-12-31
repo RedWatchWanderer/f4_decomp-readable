@@ -43,27 +43,27 @@ float ValueModifierEffect::CheckAdjustNoNegativeMagnitude(float afMagnitude, Act
     bool bInactive = (uiFlags >> 7) & 1;
     if (!bInactive)
     {
-        Actor* pActor;
+        Actor* ptarget;
         if (apTarget)
         {
-            pActor = apTarget;
+            ptarget = apTarget;
         }
         else
         {
             if (!pTarget)
                 return afMagnitude;
-            pActor = GetTargetAsActor(pTarget);
+            ptarget = GetTargetAsActor(pTarget);
         }
-        if (pActor)
+        if (ptarget)
         {
             if (!(pWhichActorValue->uiType & ~2))
             {
                 const ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
                 if (pWhichActorValue != rActorValues.pHealth && !(afMagnitude > 0.0f))
                 {
-                    float fResult = pActor->GetActorValue(*pWhichActorValue) + afMagnitude;
-                    if (!(fResult >= 0.0f))
-                        afMagnitude -= fResult;
+                    float fnew = ptarget->GetActorValue(*pWhichActorValue) + afMagnitude;
+                    if (!(fnew >= 0.0f))
+                        afMagnitude -= fnew;
                 }
             }
         }

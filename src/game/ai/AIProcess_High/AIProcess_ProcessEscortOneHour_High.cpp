@@ -568,8 +568,8 @@ inline bool IsFlagBitSet(unsigned int auiFlags, unsigned int auiBit)
 // src: PC_PDB_2019 0x140e58840
 bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
-    if (!pPackage)
+    TESPackage* pPack = GetPackageThatIsRunning();
+    if (!pPack)
         return false;
 
     unsigned int id = 0;
@@ -605,8 +605,8 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
         pTargetActor = sptarget->IsActor();
         if (pTargetActor && pTargetActor != apActor)
         {
-            TESPackage* pTargetPackage = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
-            if (sptarget != pPlayer && (!pTargetPackage || (pTargetPackage->PackData.cPackType != PTYPE_FOLLOW && !pTargetPackage->GetIsCreated())))
+            TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
+            if (sptarget != pPlayer && (!prun || (prun->PackData.cPackType != PTYPE_FOLLOW && !prun->GetIsCreated())))
             {
                 SetProcedureIndexRunning(0);
                 return false;
@@ -626,23 +626,23 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
 
     if (pTargetActor)
     {
-        int iTargValue = pPackage->pPackTarg->GetTargValue();
-        if (iTargValue <= 0)
-            iTargValue = 200;
+        int ipackdist = pPack->pPackTarg->GetTargValue();
+        if (ipackdist <= 0)
+            ipackdist = 200;
         if (sptarget == pPlayer)
-            fWaitDistance = static_cast<float>(iTargValue);
+            fWaitDistance = static_cast<float>(ipackdist);
         else if (apActor->pParentCell && (apActor->pParentCell->sCellFlags & 1))
             fWaitDistance = fAIEscortWaitDistanceInterior_uValue_str;
         else
-            fWaitDistance = static_cast<float>(iTargValue) * fAIEscortWaitDistanceExterior_uValue_str;
+            fWaitDistance = static_cast<float>(ipackdist) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
-    if (pPackage->pPackLoc && pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
+    if (pPack->pPackLoc && pPack->IsActorAtLocation(apActor, false, -1.0f, false))
     {
         if (!pTargetActor)
         {
-            PackageLocation* pPackLoc = pPackage->pPackLoc;
-            PackageTarget* pPackTarg = pPackage->pPackTarg;
+            PackageLocation* pPackLoc = pPack->pPackLoc;
+            PackageTarget* pPackTarg = pPack->pPackTarg;
             if (pEscortedObject)
             {
                 TESObjectREFR* pLocRef = pPackLoc->GetLocReference();
@@ -652,7 +652,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
                     pLocRef = spgeneric;
                 if (pLocRef && pLocRef->HasContainer())
                 {
-                    apActor->PutItemInReference(pEscortedObject, pLocRef, pPackage->GetInitialTargetCount(), id);
+                    apActor->PutItemInReference(pEscortedObject, pLocRef, pPack->GetInitialTargetCount(), id);
                     pHigh->bActivateAnim = false;
                 }
                 else
@@ -667,7 +667,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
                                          reinterpret_cast<TESForm*>(pDropRef->data.pObjectReference)->IsHeadingMarker()))
                             pDropLocation = &pDropRef->data.Location;
                     }
-                    int iCount = pPackage->GetInitialTargetCount();
+                    int iCount = pPack->GetInitialTargetCount();
                     {
                         BGSObjectInstance kInst1(reinterpret_cast<TESForm*>(pEscortedObject), 0);
                         apActor->DropObject(kInst1, 0, iCount, pDropLocation, 0);
@@ -689,7 +689,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
 
                         if (pLocRef && pLocRef->HasContainer())
                         {
-                            apActor->PutItemInReference(pItem, pLocRef, pPackage->GetInitialTargetCount(), id);
+                            apActor->PutItemInReference(pItem, pLocRef, pPack->GetInitialTargetCount(), id);
                         }
                         else
                         {
@@ -703,7 +703,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
                                                  reinterpret_cast<TESForm*>(pDropRef->data.pObjectReference)->IsHeadingMarker()))
                                     pDropLocation = &pDropRef->data.Location;
                             }
-                            int iCnt2 = pPackage->GetInitialTargetCount();
+                            int iCnt2 = pPack->GetInitialTargetCount();
                             BGSObjectInstance kInst2(reinterpret_cast<TESForm*>(pItem), 0);
                             apActor->DropObject(kInst2, 0, iCnt2, pDropLocation, 0);
                         }
@@ -746,15 +746,15 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
     }
     else
     {
-        float fRadius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
+        float fdistance = pPack->GetPackageRadiusActorToRefTarget(apActor, false);
         if (sptarget == pPlayer)
         {
             apActor->StopMoving(1.0f);
         }
-        else if (!sptarget || !pTargetActor || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > fRadius * fRadius)
+        else if (!sptarget || !pTargetActor || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > fdistance * fdistance)
         {
-            apActor->SetPathfindingGoal(pPackage->GetLocationCoord(apActor), pPackage->GetLocationCell(apActor),
-                                        pPackage->GetLocationWorld(apActor), fRadius, 0);
+            apActor->SetPathfindingGoal(pPack->GetLocationCoord(apActor), pPack->GetLocationCell(apActor),
+                                        pPack->GetLocationWorld(apActor), fdistance, 0);
         }
     }
     return false;

@@ -254,16 +254,16 @@ void ActorTurnDeltaChannel<Actor, float>::operator()(const BSFixedString& __form
         if (fabsf(arfVal) < fSmallAngleSpeedS_ActorAnimationChannels)
             arfVal = 0.0f;
 
-        float fLastTurnDelta = fabsf(LastTurnDelta) * DEG_TO_RAD_ActorAnimationChannels;
-        float fTurnDelta = fabsf(arfVal) * DEG_TO_RAD_ActorAnimationChannels;
+        float fabsLastTurnDelta = fabsf(LastTurnDelta) * DEG_TO_RAD_ActorAnimationChannels;
+        float fabsGraphRotationSpeed = fabsf(arfVal) * DEG_TO_RAD_ActorAnimationChannels;
         if (abAllowEventQueuesC)
         {
-            if (fLastTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels && fTurnDelta < fSmallAngleSpeedS_ActorAnimationChannels)
+            if (fabsLastTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels && fabsGraphRotationSpeed < fSmallAngleSpeedS_ActorAnimationChannels)
             {
                 arActorC.QueueAnimationAction(DO_ACTION_TURN_STOP);
             }
-            else if ((fLastTurnDelta < fSmallAngleSpeedS_ActorAnimationChannels && fTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels)
-                     || (fLastTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels && fTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels && LastTurnDelta * arfVal < 0.0f))
+            else if ((fabsLastTurnDelta < fSmallAngleSpeedS_ActorAnimationChannels && fabsGraphRotationSpeed >= fSmallAngleSpeedS_ActorAnimationChannels)
+                     || (fabsLastTurnDelta >= fSmallAngleSpeedS_ActorAnimationChannels && fabsGraphRotationSpeed >= fSmallAngleSpeedS_ActorAnimationChannels && LastTurnDelta * arfVal < 0.0f))
             {
                 arActorC.QueueAnimationAction(arfVal > 0.0f ? DO_ACTION_TURN_LEFT : DO_ACTION_TURN_RIGHT);
             }
@@ -461,10 +461,10 @@ void PlayerControllerXSumChannel<Actor, float>::operator()(const BSFixedString&,
     bool bValue = false;
     arfVariableToSet.AnimGraphHolder.GetGraphVariableCacheBool(0xf, bValue);
     if (bValue) {
-        float fDelta = appTimer_fDelta * fControllerXSpeedSC_uValue_str;
+        float fmult = appTimer_fDelta * fControllerXSpeedSC_uValue_str;
         if (arfVariableToSet.GetSitSleepState() == 6 || arfVariableToSet.GetSitSleepState() == 8)
-            fDelta *= fControllerIronSightMultSC_uValue_str;
-        XSum += fDelta * BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookSpeed;
+            fmult *= fControllerIronSightMultSC_uValue_str;
+        XSum += fmult * BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookSpeed;
         float fMax = fControllerXMaxSC_uValue_str;
         float fMin = -fMax;
         if (XSum > fMax)

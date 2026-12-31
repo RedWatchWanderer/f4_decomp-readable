@@ -452,44 +452,44 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
         {
             AlignedPoint3A unusedClosestPathPoint(NiPoint3::ZERO);
             AlignedPoint3A tangentWhenGameCanModifyRotation(NiPoint3::ZERO);
-            const float fDistanceToAllowRotation = rMovementData.bUsesAllowRotation ? LengthXM(rMovementData.TranslationUntilAllowRotation) : fDistance;
-            if (fDistanceToAllowRotation <= fMinPathDistance)
+            const float animLengthToAllowRotationOrEndC = rMovementData.bUsesAllowRotation ? LengthXM(rMovementData.TranslationUntilAllowRotation) : fDistance;
+            if (animLengthToAllowRotationOrEndC <= fMinPathDistance)
                 bValid = pPathFollowingInterfaceC->QCurrentPathDirection(tangentWhenGameCanModifyRotation);
             else
-                bValid = pPathFollowingInterfaceC->QPointAndTangentAtDistance(fDistanceToAllowRotation, unusedClosestPathPoint, tangentWhenGameCanModifyRotation);
+                bValid = pPathFollowingInterfaceC->QPointAndTangentAtDistance(animLengthToAllowRotationOrEndC, unusedClosestPathPoint, tangentWhenGameCanModifyRotation);
 
             if (bValid && (tangentWhenGameCanModifyRotation.x != 0.0f || tangentWhenGameCanModifyRotation.y != 0.0f))
             {
                 AlignedPoint3A stateRot;
                 rStateC.DoGetEulerAngles(stateRot);
-                const float fPathAngle = BSAngleWrap(tangentWhenGameCanModifyRotation.GetZAngleFromVector() - stateRot.z);
+                const float rotationFromCurrentUntilTangentAngle_BSC = BSAngleWrap(tangentWhenGameCanModifyRotation.GetZAngleFromVector() - stateRot.z);
 
                 if (bCheckFinalHeadingC)
                 {
                     Movement::MaxSpeeds maxSpeeds;
                     if (fDistance > fMinPathDistance && rStateC.DoGetCurrentMaxSpeeds(maxSpeeds))
                     {
-                        const float fAcceleration = rStateC.DenormalizeAcceleration(2.0f);
-                        const float fAngleAcceleration = rStateC.DenormalizeAngleAcceleration(DefaultRotationSpeedMultS_MovementSelectIdleUtils.Float());
+                        const float accelerationC = rStateC.DenormalizeAcceleration(2.0f);
+                        const float angleAccelerationC = rStateC.DenormalizeAngleAcceleration(DefaultRotationSpeedMultS_MovementSelectIdleUtils.Float());
                         const float fEndSpeed = LengthXM(rMovementData.EndVelocity);
-                        float fEndAngle = BSAngleWrap(stateRot.z + rIdleSelectionMovementDataC.DesiredMovement.Orientation.z);
+                        float headingAtAnimationEnd_WS = BSAngleWrap(stateRot.z + rIdleSelectionMovementDataC.DesiredMovement.Orientation.z);
                         float stopTime = FLT_MAX;
                         float stopDistance = FLT_MAX;
-                        bValid = MovementUtils::ComputeTimeAndDistanceToStop(fEndSpeed, fAcceleration, stopTime, stopDistance);
+                        bValid = MovementUtils::ComputeTimeAndDistanceToStop(fEndSpeed, accelerationC, stopTime, stopDistance);
                         if (bValid && rMovementData.bUsesAllowRotation)
                         {
                             AlignedPoint3A tangentAtAnimationEnd(NiPoint3::ZERO);
                             bValid = pPathFollowingInterfaceC->QPointAndTangentAtDistance(fDistance, unusedClosestPathPoint, tangentAtAnimationEnd)
                                 && (tangentAtAnimationEnd.x != 0.0f || tangentAtAnimationEnd.y != 0.0f);
-                            const float fDistanceAfterAllowRotation = fDistance - fDistanceToAllowRotation;
-                            if (bValid && fDistanceAfterAllowRotation >= stopDistance)
+                            const float translationAfterAllowRotation = fDistance - animLengthToAllowRotationOrEndC;
+                            if (bValid && translationAfterAllowRotation >= stopDistance)
                             {
-                                fEndAngle = tangentAtAnimationEnd.GetZAngleFromVector();
+                                headingAtAnimationEnd_WS = tangentAtAnimationEnd.GetZAngleFromVector();
                                 const float fAllowRotationSpeed = LengthXM(rMovementData.VelocityAtAllowRotation);
-                                const float fAngle = BSAngleWrap(fEndAngle - tangentWhenGameCanModifyRotation.GetZAngleFromVector());
+                                const float fAngle = BSAngleWrap(headingAtAnimationEnd_WS - tangentWhenGameCanModifyRotation.GetZAngleFromVector());
                                 AlignedPoint3A maxRotationSpeedsAtAllowRotation(NiPoint3::ZERO);
                                 MovementUtils::GetMaxRotationSpeedFromNormalizedSpeed(MovementUtils::NormalizeSpeed(fAllowRotationSpeed, maxSpeeds), maxSpeeds, maxRotationSpeedsAtAllowRotation);
-                                bValid = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(rMovementData.RotSpeedAtAllowRotation.z, fAngleAcceleration, maxRotationSpeedsAtAllowRotation.z, fDistanceAfterAllowRotation, fAngle) >= fAllowRotationSpeed;
+                                bValid = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(rMovementData.RotSpeedAtAllowRotation.z, angleAccelerationC, maxRotationSpeedsAtAllowRotation.z, translationAfterAllowRotation, fAngle) >= fAllowRotationSpeed;
                             }
                         }
                         AlignedPoint3A tangentAtStopDistance(NiPoint3::ZERO);
@@ -497,15 +497,15 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
                             && pPathFollowingInterfaceC->QPointAndTangentAtDistance(stopDistance + fDistance, unusedClosestPathPoint, tangentAtStopDistance)
                             && (tangentAtStopDistance.x != 0.0f || tangentAtStopDistance.y != 0.0f))
                         {
-                            const float fAngle = BSAngleWrap(tangentAtStopDistance.GetZAngleFromVector() - fEndAngle);
+                            const float fAngle = BSAngleWrap(tangentAtStopDistance.GetZAngleFromVector() - headingAtAnimationEnd_WS);
                             AlignedPoint3A maxRotationSpeedsAtAnimationEnd(NiPoint3::ZERO);
                             MovementUtils::GetMaxRotationSpeedFromNormalizedSpeed(MovementUtils::NormalizeSpeed(fEndSpeed, maxSpeeds), maxSpeeds, maxRotationSpeedsAtAnimationEnd);
-                            bValid = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(rMovementData.EndRotSpeed.z, fAngleAcceleration, maxRotationSpeedsAtAnimationEnd.z, stopDistance, fAngle) >= fEndSpeed;
+                            bValid = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(rMovementData.EndRotSpeed.z, angleAccelerationC, maxRotationSpeedsAtAnimationEnd.z, stopDistance, fAngle) >= fEndSpeed;
                         }
                     }
                     else if (fDistance <= fMinPathDistance)
                     {
-                        bValid = BSAngleWrapAndAbs(rIdleSelectionMovementDataC.DesiredMovement.Orientation.z - fPathAngle) <= fIdleSelectMaxAngleDifferenceInPathSC;
+                        bValid = BSAngleWrapAndAbs(rIdleSelectionMovementDataC.DesiredMovement.Orientation.z - rotationFromCurrentUntilTangentAngle_BSC) <= fIdleSelectMaxAngleDifferenceInPathSC;
                     }
                     else
                     {
@@ -516,7 +516,7 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
                 if (bValid && bCheckFinalMovementRotationC)
                 {
                     const NiPoint3A& rDesiredSpeed = rIdleSelectionMovementDataC.DesiredMovement.MovementSpeed;
-                    const float fAngle = (rDesiredSpeed.x == 0.0f && rDesiredSpeed.y == 0.0f) ? 0.0f : BSAngleWrapAndAbs(rDesiredSpeed.GetZAngleFromVector() - fPathAngle);
+                    const float fAngle = (rDesiredSpeed.x == 0.0f && rDesiredSpeed.y == 0.0f) ? 0.0f : BSAngleWrapAndAbs(rDesiredSpeed.GetZAngleFromVector() - rotationFromCurrentUntilTangentAngle_BSC);
                     bValid = fAngle <= fIdleSelectMaxAngleDifferenceInPathSC;
                 }
             }
@@ -755,20 +755,20 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
     actorToPathVector.set(
         _mm_sub_ps(closestPointOnPath.vector(), position.vector()));
     bool hasHeading = true;
-    float angle = 0;
+    float fgoalAngle = 0;
     if ((actorToPathVector.x || actorToPathVector.y) &&
         actorToPathVector.x * actorToPathVector.x +
                 actorToPathVector.y * actorToPathVector.y >
             fMaxOffsetFromPathToIgnoreSqrSC.uValue.f)
-      angle = NiPoint3_GetZAngleFromVector(&actorToPathVector) - actorEuler.z;
+      fgoalAngle = NiPoint3_GetZAngleFromVector(&actorToPathVector) - actorEuler.z;
     else if (tangentAtPoint.x || tangentAtPoint.y)
-      angle = NiPoint3_GetZAngleFromVector(&tangentAtPoint) - actorEuler.z;
+      fgoalAngle = NiPoint3_GetZAngleFromVector(&tangentAtPoint) - actorEuler.z;
     else
       hasHeading = false;
     if (hasHeading)
-      angle = WrapAngle(angle);
-    if (movement.AverageRotSpeed.z * angle < 0.0f &&
-        fabsf(movement.AverageRotSpeed.z * movement.fDuration - angle) >=
+      fgoalAngle = WrapAngle(fgoalAngle);
+    if (movement.AverageRotSpeed.z * fgoalAngle < 0.0f &&
+        fabsf(movement.AverageRotSpeed.z * movement.fDuration - fgoalAngle) >=
             fPathSelectRotationAngleEpsilonSC)
       continue;
     __m128 magnitude = Length3(movement.Translation.vector());
@@ -791,7 +791,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
     NiPoint3A error;
     error.set(_mm_sub_ps(closestPointOnPath.vector(), idleEndLoc.vector()));
     float distance = error.y * error.y + error.x * error.x;
-    float headingError = fabsf(angle - movement.Rotation.z);
+    float headingError = fabsf(fgoalAngle - movement.Rotation.z);
     if (distance < bestDistance ||
         (distance == bestDistance && headingError < bestAngle)) {
       bestDistance = distance;

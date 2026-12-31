@@ -810,7 +810,7 @@ void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor apDealloc
     {
         do
         {
-            ChainNode* following = chain->next->next;
+            ChainNode* pkSave = chain->next->next;
             chain->next->next = 0;
             if (apDeallocateFn)
             {
@@ -825,7 +825,7 @@ void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor apDealloc
                     FreeNode(node);
                 }
             }
-            chain->next = following;
+            chain->next = pkSave;
         } while (chain->next);
     }
     chain->head = 0;

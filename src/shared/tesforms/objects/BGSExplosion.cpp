@@ -424,9 +424,9 @@ bool BGSExplosion::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
@@ -992,13 +992,13 @@ bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestinatio
 
     buffer.view.data = buffer.data;
     buffer.view.type = m_currentform_sFormVersion;
-    const bool loaded = ReadChunk(this, buffer.view, buffer.length);
-    if (loaded)
+    const bool bres = ReadChunk(this, buffer.view, buffer.length);
+    if (bres)
     {
         BGSExplosionData_LoadFrom(aStruct, &buffer);
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return loaded;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSExplosionData
 

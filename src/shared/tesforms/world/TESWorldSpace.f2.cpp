@@ -237,26 +237,26 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 
 	float fScale = WorldMapOffsetData.fMapScale;
 	if (fScale != real_3f800000 && fScale != 0.0f) {
-		NiPoint3 kCenter;
-		kCenter.x = MinimumCoords.x + MaximumCoords.x;
-		kCenter.y = MinimumCoords.y + MaximumCoords.y;
-		kCenter.z = 0.0f;
-		kCenter.x *= real_3f000000;
-		kCenter.y *= real_3f000000;
+		NiPoint3 center;
+		center.x = MinimumCoords.x + MaximumCoords.x;
+		center.y = MinimumCoords.y + MaximumCoords.y;
+		center.z = 0.0f;
+		center.x *= real_3f000000;
+		center.y *= real_3f000000;
 
-		NiPoint3 kDelta;
-		kDelta.x = aMapCoord.x - kCenter.x;
-		kDelta.y = aMapCoord.y - kCenter.y;
-		kDelta.z = aMapCoord.z - kCenter.z;
+		NiPoint3 diff;
+		diff.x = aMapCoord.x - center.x;
+		diff.y = aMapCoord.y - center.y;
+		diff.z = aMapCoord.z - center.z;
 
 		float fFactor = abInverse ? (real_3f800000 / fScale) : fScale;
-		kDelta.x *= fFactor;
-		kDelta.y *= fFactor;
-		kDelta.z *= fFactor;
+		diff.x *= fFactor;
+		diff.y *= fFactor;
+		diff.z *= fFactor;
 
-		aMapCoord.x = kCenter.x + kDelta.x;
-		aMapCoord.y = kCenter.y + kDelta.y;
-		aMapCoord.z = kCenter.z + kDelta.z;
+		aMapCoord.x = center.x + diff.x;
+		aMapCoord.y = center.y + diff.y;
+		aMapCoord.z = center.z + diff.z;
 	}
 
 	if (!abInverse) {
@@ -295,11 +295,11 @@ bool TESWorldSpace::GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxH
     if (pcell && pcell->GetMaxHeightAtPoint(aPoint, afOutMaxHeight))
         return true;
     const short* pheader = reinterpret_cast<const short*>(pMaxHeightData);
-    const unsigned int* pdata = pMaxHeightData ? reinterpret_cast<const unsigned int*>(pMaxHeightData + 8) : 0;
-    if (!pheader || !pdata)
+    const unsigned int* pmaxheightdata = pMaxHeightData ? reinterpret_cast<const unsigned int*>(pMaxHeightData + 8) : 0;
+    if (!pheader || !pmaxheightdata)
         return false;
     if (x >= pheader[0] && x <= pheader[2] && y >= pheader[1] && y <= pheader[3]) {
-        unsigned int uilowresdata = pdata[(x - pheader[0]) * (pheader[3] - pheader[1] + 1) + y - pheader[1]];
+        unsigned int uilowresdata = pmaxheightdata[(x - pheader[0]) * (pheader[3] - pheader[1] + 1) + y - pheader[1]];
         float fscale = 1.0f / HALF_CELL_WIDTH_FLOAT;
         int iy = int(fmodf(fabsf(aPoint.y), 4096.0f) * fscale);
         int ix = int(fmodf(fabsf(aPoint.x), 4096.0f) * fscale);
@@ -338,60 +338,60 @@ void TESWorldSpace::EnumReferencesCloseToPoint(const NiPoint3& aPoint1, float af
     if (!apfnEnumFunc)
         return;
 
-    int iSize = 0;
-    int iX = GetCellCoordinate(aPoint1.x);
-    int iY = GetCellCoordinate(aPoint1.y);
-    TESObjectCELL* pCell = GetCellFromKey(GetCellKey(iX, iY));
-    if (pCell && !pCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
+    int icellsPerLoop = 0;
+    int icurrentCellX = GetCellCoordinate(aPoint1.x);
+    int icurrentCellY = GetCellCoordinate(aPoint1.y);
+    TESObjectCELL* pcell = GetCellFromKey(GetCellKey(icurrentCellX, icurrentCellY));
+    if (pcell && !pcell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
         return;
 
-    int iFound;
+    int icellsLastLoop;
     do {
-        iSize += 2;
-        --iX;
-        --iY;
-        iFound = 0;
-        for (int i = 0; i < iSize; ++i, ++iX) {
-            pCell = GetCellFromKey(GetCellKey(iX, iY));
-            if (pCell
-                && (afRadius1 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint1) < afRadius1)
-                && (afRadius2 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
-                ++iFound;
-                if (!pCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
+        icellsPerLoop += 2;
+        --icurrentCellX;
+        --icurrentCellY;
+        icellsLastLoop = 0;
+        for (int i = 0; i < icellsPerLoop; ++i, ++icurrentCellX) {
+            pcell = GetCellFromKey(GetCellKey(icurrentCellX, icurrentCellY));
+            if (pcell
+                && (afRadius1 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint1) < afRadius1)
+                && (afRadius2 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
+                ++icellsLastLoop;
+                if (!pcell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
                     return;
             }
         }
-        for (int i = 0; i < iSize; ++i, ++iY) {
-            pCell = GetCellFromKey(GetCellKey(iX, iY));
-            if (pCell
-                && (afRadius1 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint1) < afRadius1)
-                && (afRadius2 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
-                ++iFound;
-                if (!pCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
+        for (int i = 0; i < icellsPerLoop; ++i, ++icurrentCellY) {
+            pcell = GetCellFromKey(GetCellKey(icurrentCellX, icurrentCellY));
+            if (pcell
+                && (afRadius1 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint1) < afRadius1)
+                && (afRadius2 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
+                ++icellsLastLoop;
+                if (!pcell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
                     return;
             }
         }
-        for (int i = 0; i < iSize; ++i, --iX) {
-            pCell = GetCellFromKey(GetCellKey(iX, iY));
-            if (pCell
-                && (afRadius1 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint1) < afRadius1)
-                && (afRadius2 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
-                ++iFound;
-                if (!pCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
+        for (int i = 0; i < icellsPerLoop; ++i, --icurrentCellX) {
+            pcell = GetCellFromKey(GetCellKey(icurrentCellX, icurrentCellY));
+            if (pcell
+                && (afRadius1 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint1) < afRadius1)
+                && (afRadius2 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
+                ++icellsLastLoop;
+                if (!pcell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
                     return;
             }
         }
-        for (int i = 0; i < iSize; ++i, --iY) {
-            pCell = GetCellFromKey(GetCellKey(iX, iY));
-            if (pCell
-                && (afRadius1 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint1) < afRadius1)
-                && (afRadius2 == FLT_MAX || pCell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
-                ++iFound;
-                if (!pCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
+        for (int i = 0; i < icellsPerLoop; ++i, --icurrentCellY) {
+            pcell = GetCellFromKey(GetCellKey(icurrentCellX, icurrentCellY));
+            if (pcell
+                && (afRadius1 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint1) < afRadius1)
+                && (afRadius2 == FLT_MAX || pcell->GetDistanceFromPoint(aPoint2) < afRadius2)) {
+                ++icellsLastLoop;
+                if (!pcell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
                     return;
             }
         }
-    } while (iFound);
+    } while (icellsLastLoop);
 
     if (pPersistentCell)
         pPersistentCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
@@ -421,12 +421,12 @@ bool FindClosestPerchFunctor_operator_call(Object* object, Other* other)
     objectPosition.m128_f32[1] = object->y;
     objectPosition.m128_f32[2] = object->z;
     __m128 difference = _mm_sub_ps(other->position, objectPosition);
-    float distanceSquared = difference.m128_f32[0] * difference.m128_f32[0] +
+    float fdistanceSquared = difference.m128_f32[0] * difference.m128_f32[0] +
                             difference.m128_f32[1] * difference.m128_f32[1] +
                             difference.m128_f32[2] * difference.m128_f32[2];
-    if (distanceSquared < object->radius)
+    if (fdistanceSquared < object->radius)
     {
-        object->radius = distanceSquared;
+        object->radius = fdistanceSquared;
         object->target = other;
     }
     return true;

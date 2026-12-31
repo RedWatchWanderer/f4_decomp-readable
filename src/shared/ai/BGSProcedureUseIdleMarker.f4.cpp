@@ -305,21 +305,21 @@ void BGSProcedureUseIdleMarkerExecState::UpdateMovingToTarget(BGSProcessContext&
     // plain forms (the actor first; one holder filled at the top, either handed straight to GetSmartPointer or made
     // from the lookup; the holder made inside the branch where the marker was found) keep the context, the process
     // or the run flag in other registers.
-    AIProcess* pProcess = arContext.rParams.rProcessingActor->pCurrentProcess;
-    Actor* pActor = arContext.rParams.rProcessingActor;
+    AIProcess* pproc = arContext.rParams.rProcessingActor->pCurrentProcess;
+    Actor* ractor = arContext.rParams.rProcessingActor;
     BSScopedHandleRef<TESObjectREFR> sptarget(spfound);
     if (sptarget) {
         float fRadius = fAIMarkerDestinationRadius.uValue.f;
         // How far the actor is from the marker, squared.
-        float fDistSq = pActor->GetDistanceSqFromReference(sptarget, false, false, true);
+        float fDistSq = ractor->GetDistanceSqFromReference(sptarget, false, false, true);
         // Near: walk (move mode 0x41). Far: run, in the move mode the process picks for the distance.
         int iMoveMode = 0x41;
         bool bRun = fDistSq > 16384.0f;
         if (bRun) {
             float fRadiusSq = fRadius * fRadius;
-            iMoveMode = pProcess->CalculateMoveMode(pActor, fDistSq, fRadiusSq, fRadiusSq * 4.0f, false, false);
+            iMoveMode = pproc->CalculateMoveMode(ractor, fDistSq, fRadiusSq, fRadiusSq * 4.0f, false, false);
         }
-        pProcess->SetActorsAnimation(pActor, iMoveMode, bRun);
+        pproc->SetActorsAnimation(ractor, iMoveMode, bRun);
     }
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateMovingToTarget
@@ -587,31 +587,31 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
       } else {
         if (AllowIdleTimer.fTime <= real_ff7fffff)
           AllowIdleTimer.fTime = AITimer_fTimer;
-        BGSIdleMarker *marker =
+        BGSIdleMarker *pidleMark =
             static_cast<BGSIdleMarker *>(target->pObjectReference);
-        bool next = true;
+        bool bstartNewIdle = true;
         if (pCurrentIdle) {
           arContext.SetNodeSucceeded();
-          if (marker && (marker->idles.cIdleFlags & 4))
-            next = false;
+          if (pidleMark && (pidleMark->idles.cIdleFlags & 4))
+            bstartNewIdle = false;
         }
         if (AIProcess_GetCurrentProcessIdle(process)) {
           AIProcess_StopCurrentIdle(process, *actor, false, true);
-        } else if (next) {
-          if (marker->idles.cIdleCount > 0) {
+        } else if (bstartNewIdle) {
+          if (pidleMark->idles.cIdleCount > 0) {
             BSScrapArray<TESIdleForm *> idlearray(10);
-            int count =
-                BGSIdleCollection_GetIdlesForActor(&marker->idles, actor, target, &idlearray);
-            if (count) {
-              switch (marker->idles.GetPickType()) {
+            int icount =
+                BGSIdleCollection_GetIdlesForActor(&pidleMark->idles, actor, target, &idlearray);
+            if (icount) {
+              switch (pidleMark->idles.GetPickType()) {
               case BGSIdleCollection::Random: {
-                unsigned chosen = BSRandom_UnsignedInt_uint(count);
+                unsigned chosen = BSRandom_UnsignedInt_uint(icount);
                 pCurrentIdle = idlearray[chosen];
                 iPackageIdleNumber = chosen;
                 break;
               }
               case BGSIdleCollection::Sequential:
-                if (iPackageIdleNumber != -1 && iPackageIdleNumber + 1 < count)
+                if (iPackageIdleNumber != -1 && iPackageIdleNumber + 1 < icount)
                   ++iPackageIdleNumber;
                 else
                   iPackageIdleNumber = 0;
@@ -624,11 +624,11 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
             }
           } else {
             AIProcess_SetIdleTarget(actor->pCurrentProcess, hTarget);
-            if (marker->pAnimArchetype) {
-              ActorUtils_ChangeAnimArchetype(*actor, marker->pAnimArchetype);
+            if (pidleMark->pAnimArchetype) {
+              ActorUtils_ChangeAnimArchetype(*actor, pidleMark->pAnimArchetype);
               arContext.SetNodeSucceeded();
-            } else if (marker->pAnimFlavor) {
-              ActorUtils_ChangeAnimFlavor(*actor, marker->pAnimFlavor);
+            } else if (pidleMark->pAnimFlavor) {
+              ActorUtils_ChangeAnimFlavor(*actor, pidleMark->pAnimFlavor);
               arContext.SetNodeSucceeded();
             } else if (!AIProcess_SetupSpecialIdle(actor->pCurrentProcess, *actor, 53, 0,
                                       false, 0))

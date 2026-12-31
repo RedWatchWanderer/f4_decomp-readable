@@ -32,9 +32,9 @@ BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& 
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    BSSkyShaderProperty* clone = memory ? BSSkyShaderProperty_ctor(memory) : 0;
-    BSSkyShaderProperty_CopyMembers(object, clone, arCloneData);
-    return clone;
+    BSSkyShaderProperty* pprop = memory ? BSSkyShaderProperty_ctor(memory) : 0;
+    BSSkyShaderProperty_CopyMembers(object, pprop, arCloneData);
+    return pprop;
 }
 }   // namespace ns_BSSkyShaderProperty_CreateClone
 

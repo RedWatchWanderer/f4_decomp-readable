@@ -1611,9 +1611,9 @@ public:
 JobThread::JobThread()
     : pSemaphore(0), pRingBuffer(0), NextRingFetch(0), NextAvailStateIndex(0), ActiveStateList(~0u), ThreadNum(0), bShutDown(false)
 {
-    for (unsigned int index = 0; index < 63; ++index) {
-        LinkA[index][0] = index + 1;
-        LinkA[index][1] = ~0u;
+    for (unsigned int i = 0; i < 63; ++i) {
+        LinkA[i][0] = i + 1;
+        LinkA[i][1] = ~0u;
     }
     LinkA[63][0] = LinkA[63][1] = ~0u;
 }
@@ -2757,28 +2757,28 @@ extern unsigned int BSJobs_JobThread_uiNumJobThreads;                           
 // src: PC_PDB_2019 0x141b53470
 void BSJobs::JobThread::OnSubmit(BSJobs::JobListLocal* apJobList)
 {
-    unsigned int threads = apJobList->UsedThreads;
+    unsigned int total = apJobList->UsedThreads;
     SubmitJobDesc d = { apJobList, 0, 0, (unsigned int)apJobList->lVersion.value };
 
     bool bFlagBit6 = ((apJobList->Flags >> 6) & 1) != 0;
     if (bFlagBit6) {   // meaning of flag bit 6 unknown
-        unsigned int count = threads < 26 ? threads : 26;
-        _InterlockedExchangeAdd64(&apJobList->lNumThreadsSignedUp.value, count);
-        while (!BSJobs_JobThread_SecondaryRingBuffer.TrySubmit(d, count)) {
-            ReleaseSemaphore(BSJobs_JobThread_SecondaryNewWorkSema.hSemaphore, count, NULL);
+        unsigned int secondary = total < 26 ? total : 26;
+        _InterlockedExchangeAdd64(&apJobList->lNumThreadsSignedUp.value, secondary);
+        while (!BSJobs_JobThread_SecondaryRingBuffer.TrySubmit(d, secondary)) {
+            ReleaseSemaphore(BSJobs_JobThread_SecondaryNewWorkSema.hSemaphore, secondary, NULL);
             SwitchToThread();
         }
-        ReleaseSemaphore(BSJobs_JobThread_SecondaryNewWorkSema.hSemaphore, count, NULL);
-        threads -= count;
+        ReleaseSemaphore(BSJobs_JobThread_SecondaryNewWorkSema.hSemaphore, secondary, NULL);
+        total -= secondary;
     }
 
-    if (threads) {
-        _InterlockedExchangeAdd64(&apJobList->lNumThreadsSignedUp.value, threads);
-        while (!BSJobs_JobThread_PrimaryRingBuffer.TrySubmit(d, threads)) {
+    if (total) {
+        _InterlockedExchangeAdd64(&apJobList->lNumThreadsSignedUp.value, total);
+        while (!BSJobs_JobThread_PrimaryRingBuffer.TrySubmit(d, total)) {
             ReleaseSemaphore(BSJobs_JobThread_PrimaryNewWorkSema.hSemaphore, BSJobs_JobThread_uiNumJobThreads, NULL);
             SwitchToThread();
         }
-        ReleaseSemaphore(BSJobs_JobThread_PrimaryNewWorkSema.hSemaphore, threads, NULL);
+        ReleaseSemaphore(BSJobs_JobThread_PrimaryNewWorkSema.hSemaphore, total, NULL);
     }
 }
 }   // namespace ns_BSJobs_JobThread_OnSubmit

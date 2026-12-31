@@ -672,22 +672,22 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
                         }
                         else if (!abUseDefault)
                         {
-                            bool bPassesFilter = false;
+                            bool bvalid = false;
                             if (apInstanceFilter)
                             {
-                                bPassesFilter = pItem->PassesFilter(*apInstanceFilter);
+                                bvalid = pItem->PassesFilter(*apInstanceFilter);
                             }
                             else
                             {
                                 INSTANCE_FILTER tempfilter;
-                                bPassesFilter = pItem->PassesFilter(tempfilter);
+                                bvalid = pItem->PassesFilter(tempfilter);
                             }
 
-                            if (bPassesFilter)
+                            if (bvalid)
                             {
                                 if (apInstanceFilter)
-                                    bPassesFilter = pItem->CheckLevel(static_cast<unsigned char>(apInstanceFilter->uiLevelOverride));
-                                if (bPassesFilter)
+                                    bvalid = pItem->CheckLevel(static_cast<unsigned char>(apInstanceFilter->uiLevelOverride));
+                                if (bvalid)
                                     validItemsA.Add(i);
                             }
                         }

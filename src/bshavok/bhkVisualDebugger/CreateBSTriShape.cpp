@@ -54,40 +54,40 @@ static const float fHk2BSScaleSC_bhkVisualDebugger = 69.9912491f;
 // src: PC_PDB_2019 0x141dc9420
 BSTriShape* CreateBSTriShape(const hkGeometry& arhkGeom, const hknpBody* apBody, GeometryType aeGeomType)
 {
-    BSTriShape* shape = nullptr;
+    BSTriShape* ptri = nullptr;
     if (arhkGeom.m_vertices.getSize() > 0 && arhkGeom.m_triangles.getSize() > 0) {
         if (pColorQuery)
             pColorQuery->Begin(arhkGeom, apBody);
 
-        int numVertices = arhkGeom.m_vertices.getSize();
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
-        NiPoint3* vertices = static_cast<NiPoint3*>(heap->Allocate(numVertices * sizeof(NiPoint3), 8));
-        NiColorA* colors = static_cast<NiColorA*>(heap->Allocate(numVertices * sizeof(NiColorA), 8));
-        for (int i = 0; i < numVertices; ++i) {
+        int ivertCountC = arhkGeom.m_vertices.getSize();
+        ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
+        NiPoint3* pvertA = static_cast<NiPoint3*>(pscrapheap->Allocate(ivertCountC * sizeof(NiPoint3), 8));
+        NiColorA* pcolorA = static_cast<NiColorA*>(pscrapheap->Allocate(ivertCountC * sizeof(NiColorA), 8));
+        for (int i = 0; i < ivertCountC; ++i) {
             const hkVector4f& v = arhkGeom.m_vertices[i];
-            vertices[i].x = v.getComponent(0).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
-            vertices[i].y = v.getComponent(1).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
-            vertices[i].z = v.getComponent(2).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
-            colors[i] = pColorQuery ? pColorQuery->GetColor(arhkGeom.m_vertices[i]) : NiColor_WHITE;
+            pvertA[i].x = v.getComponent(0).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
+            pvertA[i].y = v.getComponent(1).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
+            pvertA[i].z = v.getComponent(2).getReal() * fHk2BSScaleSC_bhkVisualDebugger;
+            pcolorA[i] = pColorQuery ? pColorQuery->GetColor(arhkGeom.m_vertices[i]) : NiColor_WHITE;
         }
 
-        int numTriangles = arhkGeom.m_triangles.getSize();
-        unsigned short* indices = static_cast<unsigned short*>(heap->Allocate(3 * numTriangles * sizeof(unsigned short), 8));
-        for (int i = 0; i < numTriangles; ++i) {
-            indices[3 * i] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_a);
-            indices[3 * i + 1] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_b);
-            indices[3 * i + 2] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_c);
+        int itriCountC = arhkGeom.m_triangles.getSize();
+        unsigned short* pidxA = static_cast<unsigned short*>(pscrapheap->Allocate(3 * itriCountC * sizeof(unsigned short), 8));
+        for (int i = 0; i < itriCountC; ++i) {
+            pidxA[3 * i] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_a);
+            pidxA[3 * i + 1] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_b);
+            pidxA[3 * i + 2] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_c);
         }
 
         if (aeGeomType == kStaticGeometry)
-            shape = IRendererResourceManager_pInstance->methods->CreateTriShape(
-                IRendererResourceManager_pInstance, numTriangles, numVertices, vertices, nullptr, colors, indices);
+            ptri = IRendererResourceManager_pInstance->methods->CreateTriShape(
+                IRendererResourceManager_pInstance, itriCountC, ivertCountC, pvertA, nullptr, pcolorA, pidxA);
         else
-            shape = IRendererResourceManager_pInstance->methods->CreateDynamicTriShape(
-                IRendererResourceManager_pInstance, 1, numTriangles, numVertices, vertices, nullptr, colors, indices);
-        heap->Deallocate(vertices);
-        heap->Deallocate(colors);
-        heap->Deallocate(indices);
+            ptri = IRendererResourceManager_pInstance->methods->CreateDynamicTriShape(
+                IRendererResourceManager_pInstance, 1, itriCountC, ivertCountC, pvertA, nullptr, pcolorA, pidxA);
+        pscrapheap->Deallocate(pvertA);
+        pscrapheap->Deallocate(pcolorA);
+        pscrapheap->Deallocate(pidxA);
     }
-    return shape;
+    return ptri;
 }

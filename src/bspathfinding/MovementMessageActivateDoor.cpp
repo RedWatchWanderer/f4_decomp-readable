@@ -459,8 +459,8 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 	if (m_pMover)
 		fSpeed = m_pMover->GetSpeed();
 
-	bool bMoving = fSpeed > 0.0f;
-	if (bMoving)
+	bool bret = fSpeed > 0.0f;
+	if (bret)
 	{
 		NiPoint3A ignorePoint3;
 		ignorePoint3.x = NiPoint3_ZERO;
@@ -471,7 +471,7 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 		if (arUpdateData.fCurrentParameter > arfOutPrepareParameter)
 			arfOutPrepareParameter = arUpdateData.fCurrentParameter;
 	}
-	return bMoving;
+	return bret;
 }
 }   // namespace ns_MovementMessageActivateDoor_Init
 

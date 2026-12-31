@@ -931,14 +931,14 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
         if (ptarget)
         {
             MenuTopicManager* ptopicManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-            bool bdialogueTarget = ptopicManager->bFlag4c && ptopicManager->fTimer2c <= 0.0f &&
+            bool bdialogueMagnetism = ptopicManager->bFlag4c && ptopicManager->fTimer2c <= 0.0f &&
                 ptarget->GetActorHandle() == BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(ptopicManager->hSpeaker) &&
                 (pPlayer->ucFlagsE00 & 0x20);
             bool bsights = IsInSights() && !(ucFlagsE01 & 4);
-            if (bdialogueTarget || (!ptarget->IsDead(false) && ptarget->GetHostileToActor(pPlayer) && GetWeaponState() >= 3))
+            if (bdialogueMagnetism || (!ptarget->IsDead(false) && ptarget->GetHostileToActor(pPlayer) && GetWeaponState() >= 3))
             {
                 float ffalloffMult = 0.0f;
-                float fborderWidth = bdialogueTarget ? fDialogueMagnetismFalloffBorder.Float() :
+                float fborderWidth = bdialogueMagnetism ? fDialogueMagnetismFalloffBorder.Float() :
                     (bsights ? fMagnetismSightsFalloffBorderWidth.Float() : fMagnetismFalloffBorderWidth.Float());
                 targetFinder.CalculateMagnetism(ffalloffMult, arAngleDeltaRad, ptarget, fborderWidth);
                 float fzeroInputMult = PlayerMagnetismUtil_fZeroInputFalloffSec / fMagnetismZeroInputFalloffSec.Float();
@@ -948,7 +948,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                 float fpitchLimit;
                 float fyawLimit;
                 float fmovementLimit;
-                if (bdialogueTarget)
+                if (bdialogueMagnetism)
                 {
                     fpitchLimit = fDialogueMagnetismInputRotationLimit.Float();
                     fmovementLimit = fDialogueMagnetismInputMovementLimit.Float();
@@ -1230,20 +1230,20 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
                                   unsigned auiShotCount) {
   if (PlayerCharacter_IsGodMode())
     return 100;
-  unsigned remaining;
+  unsigned uiloadedAmmo;
   {
     ScopedInventoryChangeMessageContext scopedMessageContext;
     PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
-    remaining = Actor_UseAmmo(this, arWeapon, aEquipIndex, auiShotCount);
+    uiloadedAmmo = Actor_UseAmmo(this, arWeapon, aEquipIndex, auiShotCount);
     PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
   }
   if (arWeapon.object && (unsigned char)(arWeapon.object->WeaponData.eType - 10) <= 1) {
-    if (remaining == 0)
+    if (uiloadedAmmo == 0)
       pLastUsedThrownWeapon = arWeapon.object;
-    return remaining;
+    return uiloadedAmmo;
   }
   Actor_EquipAmmo(this, aEquipIndex);
-  PlayerCharacter_SetCurrentAmmoCount(this, remaining, aEquipIndex);
+  PlayerCharacter_SetCurrentAmmoCount(this, uiloadedAmmo, aEquipIndex);
   if (arWeapon.object) {
     TESAmmo *weaponAmmo = arWeapon.instanceData
         ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->pAmmo
@@ -1254,9 +1254,9 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
       BGSInventoryListEvent::Event event(5, TESObjectREFR_GetHandle(this, owner));
       BSTEventSource_BGSInventoryListEvent_Event_Notify(pInventoryList, event);
     }
-    TESAmmo *ammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
-    if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && remaining == 0 &&
-        !reloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
+    TESAmmo *pammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
+    if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && uiloadedAmmo == 0 &&
+        !reloadsWithAmmoRef && pammo && pammo->uiHealth == 0) {
       float ffillAmmoChance = 0;
       BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
       float chance = ffillAmmoChance;
@@ -1265,11 +1265,11 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
             ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->usAmmoCapacity
             : arWeapon.object->WeaponData.usAmmoCapacity;
         ExtraDataListPtr extra = { 0 };
-        TESObjectREFR_AddInventoryItem(this, ammo, extra, count, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(this, pammo, extra, count, 0, 0, 0);
       }
     }
     const unsigned char controls = controlFlags;
-    if ((controls & AutoReload) && remaining == 0 && !WeaponBit3(arWeapon)) {
+    if ((controls & AutoReload) && uiloadedAmmo == 0 && !WeaponBit3(arWeapon)) {
       if (controls & UsingScopeWithOverlay) {
         fAutoReloadTimer = 0;
       } else {
@@ -1280,7 +1280,7 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
       }
     }
   }
-  return remaining;
+  return uiloadedAmmo;
 }
 }   // namespace ns_PlayerCharacter_UseAmmo
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

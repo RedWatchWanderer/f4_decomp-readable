@@ -280,9 +280,9 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
         }
         float fDefault = real_bf800000;
         pMiddleHigh->fStanceBaseHeight = fBase;
-        for (unsigned int uiStance = 0; uiStance < ACTOR_STANCE_COUNT; ++uiStance) {
+        for (unsigned int uistance = 0; uistance < ACTOR_STANCE_COUNT; ++uistance) {
             for (unsigned int uiModifier = 0; uiModifier < ACTOR_STANCE_MODIFIER_COUNT; ++uiModifier) {
-                unsigned int uiKey = GetStanceKey((ACTOR_STANCE)uiStance, (ACTOR_STANCE_MODIFIER)uiModifier);
+                unsigned int uiKey = GetStanceKey((ACTOR_STANCE)uistance, (ACTOR_STANCE_MODIFIER)uiModifier);
                 float fValue;
                 MiddleHighProcessData* pMH = pMiddleHigh;
                 const NiPoint3* pLocation = 0;
@@ -299,7 +299,7 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
                 } else {
                     fValue = fDefault;
                 }
-                pMH->fStanceHeight[uiStance][uiModifier] = fValue;
+                pMH->fStanceHeight[uistance][uiModifier] = fValue;
             }
         }
     } else {
@@ -491,14 +491,14 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             {
                 SceneObject* child = parent->childCount <= 0 ? 0 : parent->children[0];
                 const uint32_t targetIndex = 1;
-                SceneObject* target = ActorUtils_GetBodyPart3D_Actor(&arActor, &targetIndex, false, 0);
-                if (target)
+                SceneObject* phead = ActorUtils_GetBodyPart3D_Actor(&arActor, &targetIndex, false, 0);
+                if (phead)
                 {
                     const MiddleHighProcessData* current = pMiddleHigh;
 
-                    NiPoint3 movedir = {target->position.x - child->position.x,
-                                   target->position.y - child->position.y,
-                                   target->position.z - child->position.z};
+                    NiPoint3 movedir = {phead->position.x - child->position.x,
+                                   phead->position.y - child->position.y,
+                                   phead->position.z - child->position.z};
                     bhkCharacterController* runtime = 0;
                     if (current)
                         runtime = current->runtime;
@@ -557,10 +557,10 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     case 4:
         if (!hasRagdollFunc)
         {
-            AnimationData* animation = Actor_GetBodyPartData(&arActor);
-            if (animation)
+            AnimationData* pbodyData = Actor_GetBodyPartData(&arActor);
+            if (pbodyData)
             {
-                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(animation, BGSBodyPartDefs::LIMB_TORSO);
+                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyData, BGSBodyPartDefs::LIMB_TORSO);
                 if (name && BSFixedString_QString(name))
                 {
                     void* root = arActor.operations->getAnimationRoot(&arActor);

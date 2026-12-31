@@ -386,9 +386,9 @@ bool BGSBodyPartData::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
@@ -398,39 +398,39 @@ bool BGSBodyPartData::Load(TESFile* apFile)
         case CHUNK_BPTN:
         case CHUNK_BPNN:
         case CHUNK_PNAM: {
-            BGSBodyPart* part;
+            BGSBodyPart* ppart;
             void* memory = GetMemoryManager().Allocate(sizeof(BGSBodyPart), 0, false);
             if (memory)
-                part = static_cast<BGSBodyPart*>(memory)->BGSBodyPart_ctor();
+                ppart = static_cast<BGSBodyPart*>(memory)->BGSBodyPart_ctor();
             else
-                part = 0;
-            if (!part->Load(apFile)) {
-                if (part) {
-                    part->BGSBodyPart_dtor();
-                    GetMemoryManager().Deallocate(part, false);
+                ppart = 0;
+            if (!ppart->Load(apFile)) {
+                if (ppart) {
+                    ppart->BGSBodyPart_dtor();
+                    GetMemoryManager().Deallocate(ppart, false);
                 }
                 return false;
             }
             const ChunkID next = apFile->GetTESChunk();
             if (next == CHUNK_RAGA || next == CHUNK_PNAM || next == CHUNK_BPNN || next == CHUNK_BPTN)
                 skipNext = true;
-            if (part) {
-                const uint32_t type = part->m_type;
+            if (ppart) {
+                const uint32_t type = ppart->m_type;
                 if (type <= 25) {
                     BGSBodyPart* old = m_parts[type];
                     if (old) {
                         old->BGSBodyPart_dtor();
                         GetMemoryManager().Deallocate(old, false);
                     }
-                    m_parts[type] = part;
+                    m_parts[type] = ppart;
                 }
             }
-            if ((part->m_flags & 2) && (part->m_flags & 4)) {
-                m_names[0].BSFixedString_operator_assign(part->m_names[0]);
-                m_names[1].BSFixedString_operator_assign(part->m_names[1]);
-                m_names[2].BSFixedString_operator_assign(part->m_names[2]);
-                m_names[3].BSFixedString_operator_assign(part->m_names[3]);
-                m_names[4].BSFixedString_operator_assign(part->m_names[4]);
+            if ((ppart->m_flags & 2) && (ppart->m_flags & 4)) {
+                m_names[0].BSFixedString_operator_assign(ppart->m_names[0]);
+                m_names[1].BSFixedString_operator_assign(ppart->m_names[1]);
+                m_names[2].BSFixedString_operator_assign(ppart->m_names[2]);
+                m_names[3].BSFixedString_operator_assign(ppart->m_names[3]);
+                m_names[4].BSFixedString_operator_assign(ppart->m_names[4]);
             }
             break;
         }

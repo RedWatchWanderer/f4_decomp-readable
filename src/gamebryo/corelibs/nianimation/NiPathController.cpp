@@ -184,9 +184,9 @@ static_assert(sizeof(NiPathController) == 136, "layout");
 NiObject* NiPathController::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiPathController* clone = new NiPathController;
-    NiPathController_CopyMembers(this, clone, kCloning);
-    return clone;
+    NiPathController* pkObject = new NiPathController;
+    NiPathController_CopyMembers(this, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPathController_CreateClone
 
@@ -438,13 +438,13 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
     if (data)
     {
         NiPosData_141c40680* posData = (NiPosData_141c40680*)data;
-        uint32_t count = posData->count;
+        uint32_t uiNumPathKeys = posData->count;
         void* context = posData->context;
-        if (count)
+        if (uiNumPathKeys)
         {
             int32_t index = posData->index;
-            GetterFunc_141c40680 getter = NiAnimationKey_ms_curves_6[index];
-            object->m_fMaxCurvature = getter(context, count);
+            GetterFunc_141c40680 pfnCF = NiAnimationKey_ms_curves_6[index];
+            object->m_fMaxCurvature = pfnCF(context, uiNumPathKeys);
         }
     }
 }

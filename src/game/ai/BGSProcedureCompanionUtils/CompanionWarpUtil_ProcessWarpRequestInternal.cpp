@@ -351,7 +351,7 @@ public:
 // src: PC_PDB_2019 0x140837c90
 bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, const Actor& aWarpToTarget, NiPoint3A& aOffsetVector, bool aCheckLOS)
 {
-    bool bSuccess = false;
+    bool haveResults = false;
     IMovementSetWarp* pWarpInterface = 0;
     if (aWarpSubject.QMovementControllerNPC().pPtr
         && (pWarpInterface = static_cast<IMovementSetWarp*>(aWarpSubject.QMovementControllerNPC().pPtr->GetInterface(IMovementMessageInterface_TypeString))) != 0
@@ -371,8 +371,8 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
             AlignedPoint3A goalPosition(targetLocation.Location);
             goalPosition += aOffsetVector;
 
-            bool bInWater = aWarpToTarget.GetRelevantWaterHeight() > aWarpToTarget.data.Location.z;
-            if (bInWater)
+            bool warpToWater = aWarpToTarget.GetRelevantWaterHeight() > aWarpToTarget.data.Location.z;
+            if (warpToWater)
             {
                 float fWaterHeight = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(targetLocation);
                 float fSurface = targetLocation.Location.z > fWaterHeight ? targetLocation.Location.z : fWaterHeight;
@@ -380,7 +380,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
             }
 
             BSPathingLocation goalLocation;
-            if (!bInWater)
+            if (!warpToWater)
             {
                 BSPathingAvoidNodeArray avoidNodeArray;
                 Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, aWarpSubject, real_43c80000);
@@ -404,22 +404,22 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
 
                 BSPathingLocation testLocation(goalPosition, targetLocation);
                 NavMeshSearchFitSphere fitSphere;
-                bSuccess = fitSphere.FindClosestLocationForSphere(testLocation, real_43480000, fSubjectWidth, goalLocation,
+                haveResults = fitSphere.FindClosestLocationForSphere(testLocation, real_43480000, fSubjectWidth, goalLocation,
                     &avoidNodeArray, aWarpToTarget.GetTraversalFlags(), true);
             }
 
-            if (!bSuccess)
+            if (!haveResults)
             {
                 // Q14: the closest-triangle outputs are declared ahead of the filter (store order)
                 unsigned short triIndex = 0xFFFF;
                 bool pointOnNavMesh = false;
                 FindTriangleForLocationFilterCheckDeltaZ filter(3.402823466e+38f, 3.402823466e+38f);
-                if (bInWater)
-                    bSuccess = navmeshPtr->FindClosestTriangleForLocation(goalPosition, filter, triIndex, pointOnNavMesh, 0);
+                if (warpToWater)
+                    haveResults = navmeshPtr->FindClosestTriangleForLocation(goalPosition, filter, triIndex, pointOnNavMesh, 0);
                 else
-                    bSuccess = navmeshPtr->FindClosestTriangleForLocation(goalPosition, triIndex, pointOnNavMesh, 0);
+                    haveResults = navmeshPtr->FindClosestTriangleForLocation(goalPosition, triIndex, pointOnNavMesh, 0);
 
-                if (bSuccess)
+                if (haveResults)
                 {
                     if (!pointOnNavMesh && triIndex != 0xFFFF)
                     {
@@ -433,7 +433,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                     }
 
                     goalLocation = BSPathingLocation(goalPosition, targetLocation);
-                    if (bInWater)
+                    if (warpToWater)
                     {
                         goalPosition.z = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(goalLocation) + aWarpSubject.GetFloatHeight() + real_41200000;
                         goalLocation = BSPathingLocation(goalPosition, targetLocation);
@@ -441,18 +441,18 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                     }
 
                     AlignedPoint3A endLoc(goalLocation.Location);
-                    bSuccess = CheckSphereOutOfLos(endLoc, aWarpSubject.GetRadius());
+                    haveResults = CheckSphereOutOfLos(endLoc, aWarpSubject.GetRadius());
                 }
             }
 
-            if (bSuccess)
+            if (haveResults)
             {
                 if (goalLocation.usTriangle != 0xFFFF)
                 {
                     NiPoint3 startPoint(targetLocation.Location);
-                    bSuccess = CombatUtilities::CheckStraightPathNavmeshFast(const_cast<Actor*>(&aWarpToTarget), goalLocation.Location, startPoint, real_bf800000);
+                    haveResults = CombatUtilities::CheckStraightPathNavmeshFast(const_cast<Actor*>(&aWarpToTarget), goalLocation.Location, startPoint, real_bf800000);
                 }
-                if (bSuccess && goalLocation.usTriangle != 0xFFFF)
+                if (haveResults && goalLocation.usTriangle != 0xFFFF)
                 {
                     NiPoint3 actorEuler;
                     aWarpSubject.MovementState.DoGetAngle(actorEuler);
@@ -464,7 +464,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
         }
     }
 
-    if (!bSuccess)
+    if (!haveResults)
         ++FramesToSkip;
-    return bSuccess;
+    return haveResults;
 }

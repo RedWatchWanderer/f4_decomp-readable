@@ -525,20 +525,20 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
     bool bResult = true;
 
     BSFixedString selementTypeName(asType);
-    bool bIsArrayType = StringIsArrayType(asType.QString(), selementTypeName);
+    bool bisArray = StringIsArrayType(asType.QString(), selementTypeName);
 
     if (selementTypeName == sNoneTypeC_BSScriptLinkerProcessor)
         arType = TypeInfo(TypeInfo::NONE);
     else if (selementTypeName == sStringTypeC_BSScriptLinkerProcessor)
-        arType = TypeInfo(bIsArrayType ? TypeInfo::ARRAY_STRING : TypeInfo::STRING);
+        arType = TypeInfo(bisArray ? TypeInfo::ARRAY_STRING : TypeInfo::STRING);
     else if (selementTypeName == sIntTypeC_BSScriptLinkerProcessor)
-        arType = TypeInfo(bIsArrayType ? TypeInfo::ARRAY_INT : TypeInfo::INT);
+        arType = TypeInfo(bisArray ? TypeInfo::ARRAY_INT : TypeInfo::INT);
     else if (selementTypeName == sFloatTypeC_BSScriptLinkerProcessor)
-        arType = TypeInfo(bIsArrayType ? TypeInfo::ARRAY_FLOAT : TypeInfo::FLOAT);
+        arType = TypeInfo(bisArray ? TypeInfo::ARRAY_FLOAT : TypeInfo::FLOAT);
     else if (selementTypeName == sBoolTypeC_BSScriptLinkerProcessor)
-        arType = TypeInfo(bIsArrayType ? TypeInfo::ARRAY_BOOL : TypeInfo::BOOL);
+        arType = TypeInfo(bisArray ? TypeInfo::ARRAY_BOOL : TypeInfo::BOOL);
     else if (selementTypeName == sVarTypeC_BSScriptLinkerProcessor)
-        arType = TypeInfo(bIsArrayType ? TypeInfo::ARRAY_VAR : TypeInfo::VAR);
+        arType = TypeInfo(bisArray ? TypeInfo::ARRAY_VAR : TypeInfo::VAR);
     else
     {
         BSFixedString sobjTypeName(selementTypeName);
@@ -582,9 +582,9 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
         if (bResult)
         {
             if (bIsStructType)
-                arType = TypeInfo(pstructType, bIsArrayType);
+                arType = TypeInfo(pstructType, bisArray);
             else
-                arType = TypeInfo(pobjType, bIsArrayType);
+                arType = TypeInfo(pobjType, bisArray);
         }
         else
             arType = TypeInfo(TypeInfo::NONE);
@@ -1003,11 +1003,11 @@ bool BSScript::LinkerProcessor::ConvertObjectVariables(BSScript::UnlinkedTypes::
     varFunctor.variableOrder = &variableOrderA;
     aUnlinkedClass.Variables.ForEach(varFunctor);
 
-    ObjectTypeInfo* pParentTypeInfo = arLinkerOutput.pParentTypeInfo;
-    uint32_t uiParentVarCount = pParentTypeInfo ? pParentTypeInfo->GetVariableCount() : 0;
+    ObjectTypeInfo* pparent = arLinkerOutput.pParentTypeInfo;
+    uint32_t uiParentVarCount = pparent ? pparent->GetVariableCount() : 0;
     arLinkerOutput.VariableOrder.Reserve(uiParentVarCount + aUnlinkedClass.Variables.size());
-    if (pParentTypeInfo) {
-        pParentTypeInfo->GetVariableHash(arLinkerOutput.VariableOrder, true);
+    if (pparent) {
+        pparent->GetVariableHash(arLinkerOutput.VariableOrder, true);
     }
 
     ArrayQuickSort(variableOrderA, [](const BSFixedString&, const BSFixedString&) -> bool { return false; });
@@ -1295,11 +1295,11 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
     Ident* identSecond = second->unk20(&slotFirst);
     Ident* identFirst = first->unk20(&slotSecond);
 
-    bool same = (identSecond->value == identFirst->value)
+    bool bsigsMatch = (identSecond->value == identFirst->value)
              && (first->unk48() == second->unk48())
              && (first->unk28() == second->unk28());
 
-    for (uint32_t index = 0; same && index < first->unk28(); ++index)
+    for (uint32_t uicurParam = 0; bsigsMatch && uicurParam < first->unk28(); ++uicurParam)
     {
         BSFixedString sname;
         BSFixedString_ctor(reinterpret_cast<String*>(&sname));
@@ -1309,13 +1309,13 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
         slotFirst.low = 0;
         slotSecond.low = 0;
 
-        first->unk30(index, &sname, &slotFirst.low);
-        second->unk30(index, &sname, &slotSecond.low);
+        first->unk30(uicurParam, &sname, &slotFirst.low);
+        second->unk30(uicurParam, &sname, &slotSecond.low);
 
-        same = (slotSecond.all == slotFirst.all);
+        bsigsMatch = (slotSecond.all == slotFirst.all);
     }
 
-    return same;
+    return bsigsMatch;
 }
 }   // namespace ns_BSScript_LinkerProcessor_FunctionSignaturesMatch
 
@@ -2340,8 +2340,8 @@ template <>
 void FunctionTable::BSTScatterTableBase_KillTable_lambda_0ab67797<BSScript::LinkStateFunctionsClosure>(BSScript::LinkStateFunctionsClosure& aFunctor, bool abFreeMemory) {
     if (pEntries) {
         FunctionTableEntry* pEntry = pEntries;
-        for (unsigned int uiCount = uiCapacity; uiCount != 0; ++pEntry) {
-            --uiCount;
+        for (unsigned int uisize = uiCapacity; uisize != 0; ++pEntry) {
+            --uisize;
             if (pEntry->pNext) {
                 aFunctor(pEntry->kKey, pEntry->pValue);
                 pEntry->pNext = 0;

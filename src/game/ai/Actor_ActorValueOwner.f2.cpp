@@ -128,30 +128,30 @@ void BGSEntryPoint_HandleEntryPoint(int, Actor*, float*);
 
 float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
 {
-    float amount = 0.0f;
+    float frestoreRate = 0.0f;
     ActorValueInfo* rate = 0;
     ActorValueInfo* multiplier = 0;
-    ActorValueInfo* base = requested;
-    float combatScale = 1.0f;
+    ActorValueInfo* pfullActorValue = requested;
+    float fcombatMultiplier = 1.0f;
     float bonus = 0.0f;
     int entryPoint = 0x9e;
     if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[27]) {
         ActorValueInfo* combatAttribute = BSTSingletonImplicit_ActorValue_QInstance()->entries[18];
-        combatScale = actor->Statistics().Current(combatAttribute);
+        fcombatMultiplier = actor->Statistics().Current(combatAttribute);
         if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) && !(static_cast<unsigned char>(actor->Field<unsigned>(0x440) >> 8) & 1))
             bonus = fEssentialNonCombatHealRateBonus_uValue_str;
         unsigned state = (actor->Field<unsigned>(0x130) >> 17) & 15;
         if (state - 7 > 1) rate = BSTSingletonImplicit_ActorValue_QInstance()->entries[84]; else {
-            if (combatScale == 0.0f) combatScale = fEssentialDownCombatHealthRegenMult_uValue_str;
+            if (fcombatMultiplier == 0.0f) fcombatMultiplier = fEssentialDownCombatHealthRegenMult_uValue_str;
             if ((static_cast<unsigned char>(actor->Field<unsigned>(0x43c) >> 5) & 1) ||
                 ((static_cast<unsigned char>(actor->Field<unsigned>(0x2d0) >> 26) & 1) && actor->InCombat() && !Actor_IsInCombatWithActor(actor, pPlayer_2))) {
                 bonus = 0.0f;
             } else {
-                amount = Actor_GetBleedoutRate(actor);
-                if (amount == 0.0f) {
+                frestoreRate = Actor_GetBleedoutRate(actor);
+                if (frestoreRate == 0.0f) {
                     float divisor = fBleedoutRate_uValue_str;
-                    amount = AiFormulas_CalcBleedoutHealth(&actor->Statistics(), Actor_GetActorBase(actor), Actor_GetClass(actor)) / divisor;
-                    Actor_SetBleedoutRate(actor, amount);
+                    frestoreRate = AiFormulas_CalcBleedoutHealth(&actor->Statistics(), Actor_GetActorBase(actor), Actor_GetClass(actor)) / divisor;
+                    Actor_SetBleedoutRate(actor, frestoreRate);
                 }
             }
         }
@@ -160,38 +160,38 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[1]) {
         rate = BSTSingletonImplicit_ActorValue_QInstance()->entries[85];
         multiplier = BSTSingletonImplicit_ActorValue_QInstance()->entries[86];
-        combatScale = fCombatActionPointsRegenRateMult_uValue_str;
+        fcombatMultiplier = fCombatActionPointsRegenRateMult_uValue_str;
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[60]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) amount = fEssentialNonCombatFatigueRate_uValue_str;
+        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatFatigueRate_uValue_str;
         else {
             rate = BSTSingletonImplicit_ActorValue_QInstance()->entries[89];
             multiplier = BSTSingletonImplicit_ActorValue_QInstance()->entries[90];
-            base = BSTSingletonImplicit_ActorValue_QInstance()->entries[59];
+            pfullActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[59];
         }
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[58]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) amount = fEssentialNonCombatRadsRate_uValue_str;
+        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatRadsRate_uValue_str;
         else {
             rate = BSTSingletonImplicit_ActorValue_QInstance()->entries[87];
             multiplier = BSTSingletonImplicit_ActorValue_QInstance()->entries[88];
-            base = BSTSingletonImplicit_ActorValue_QInstance()->entries[57];
+            pfullActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[57];
         }
     } else if (requested->Kind() == 5) {
-        amount = AiFormulas_AVDeriveRegenRate(actor ? &actor->Statistics() : 0, BSTSingletonImplicit_ActorValue_QInstance()->entries[62]);
+        frestoreRate = AiFormulas_AVDeriveRegenRate(actor ? &actor->Statistics() : 0, BSTSingletonImplicit_ActorValue_QInstance()->entries[62]);
         rate = BSTSingletonImplicit_ActorValue_QInstance()->entries[62];
         multiplier = BSTSingletonImplicit_ActorValue_QInstance()->entries[91];
-        combatScale = fCombatConditionRegenRateMult_uValue_str;
+        fcombatMultiplier = fCombatConditionRegenRateMult_uValue_str;
     }
     if (rate) {
         float percent = actor->Statistics().Current(rate) * 0.01f;
-        if (percent > 0.0f && base) amount = actor->Statistics().Maximum(base) * percent;
+        if (percent > 0.0f && pfullActorValue) frestoreRate = actor->Statistics().Maximum(pfullActorValue) * percent;
     }
-    if (amount > 0.0f) {
+    if (frestoreRate > 0.0f) {
         if (actor->InCombat() && (requested != BSTSingletonImplicit_ActorValue_QInstance()->entries[27] || !(static_cast<unsigned char>(actor->Field<Actor::Process*>(0x418)->Flags() >> 19) & 1)))
-            amount *= combatScale;
-        if (entryPoint != 0x9e) BGSEntryPoint_HandleEntryPoint(entryPoint, actor, &amount);
-        if (multiplier) amount *= actor->Statistics().Current(multiplier) * 0.01f;
+            frestoreRate *= fcombatMultiplier;
+        if (entryPoint != 0x9e) BGSEntryPoint_HandleEntryPoint(entryPoint, actor, &frestoreRate);
+        if (multiplier) frestoreRate *= actor->Statistics().Current(multiplier) * 0.01f;
     }
-    return bonus + amount;
+    return bonus + frestoreRate;
 }
 }   // namespace ns_Actor_GetRestoreActorValueRate
 
@@ -373,21 +373,21 @@ struct Actor
 // src: PC_PDB_2019 0x140df7350
 void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOriginalValue, float afDelta, Actor* apSource)
 {
-    float delay = Actor_GetDamagedActorValueRegenDelay(this, arInfo);
+    float fdelay = Actor_GetDamagedActorValueRegenDelay(this, arInfo);
     LocalActorValueInfo* info = (LocalActorValueInfo*)&arInfo;
     bool positive = ((info->flags >> 26) & 1) != 0;
-    bool shouldUpdate;
+    bool bdamaged;
     if (positive)
-        shouldUpdate = afDelta > 0.0f;
+        bdamaged = afDelta > 0.0f;
     else
-        shouldUpdate = afDelta < 0.0f;
+        bdamaged = afDelta < 0.0f;
 
     LocalActor* actor = (LocalActor*)this;
-    if (actor->process && shouldUpdate)
+    if (actor->process && bdamaged)
     {
         float current = AIProcess_GetRegenDelay(actor->process, arInfo);
-        if (current < delay)
-            AIProcess_SetRegenDelay(actor->process, arInfo, delay);
+        if (current < fdelay)
+            AIProcess_SetRegenDelay(actor->process, arInfo, fdelay);
     }
 
     ActorValueInfo_CallModifiedCallback(arInfo, this, afOriginalValue, afDelta, apSource);
@@ -706,13 +706,13 @@ void Actor::FatigueModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
     }
 
     const ActorValueInfo& fatigueAPMax = *ActorValue::QInstance().pFATIGUE_AP_MAX;
-    float maxAP = apActor->GetActorValue(fatigueAPMax);
+    float fAPMax = apActor->GetActorValue(fatigueAPMax);
     const ActorValueInfo& actionPoints = *ActorValue::QInstance().pACTION_POINTS;
-    float currentAP = apActor->GetActorValue(actionPoints);
-    if (currentAP > maxAP)
+    float fAP = apActor->GetActorValue(actionPoints);
+    if (fAP > fAPMax)
     {
         const ActorValueInfo& value = *ActorValue::QInstance().pACTION_POINTS;
-        apActor->ModActorValue(kDamage, value, maxAP - currentAP, apActorSource);
+        apActor->ModActorValue(kDamage, value, fAPMax - fAP, apActorSource);
     }
 }
 }   // namespace ns_Actor_FatigueModifiedCallback
@@ -787,21 +787,21 @@ void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, f
     }
 
     if (delta > 0.0f) {
-        float multiplier = 0.0f;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kSetRadsToHealthMult, apActor, &multiplier);
-        if (multiplier != 0.0f) {
-            apActor->ModActorValue(kDamage, ActorValue::GetHealth(), multiplier * delta, apActor);
+        float fradsToHealthMult = 0.0f;
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kSetRadsToHealthMult, apActor, &fradsToHealthMult);
+        if (fradsToHealthMult != 0.0f) {
+            apActor->ModActorValue(kDamage, ActorValue::GetHealth(), fradsToHealthMult * delta, apActor);
         }
     }
 
     const float maximum = apActor->actorValueOwner.GetActorValue(ActorValue::GetRadHealthMax());
-    const float health = apActor->actorValueOwner.GetActorValue(ActorValue::GetHealth());
-    if (health > maximum) {
+    const float fhealth = apActor->actorValueOwner.GetActorValue(ActorValue::GetHealth());
+    if (fhealth > maximum) {
         const ActorValueInfo& healthValue = ActorValue::GetHealth();
-        const float adjustment = maximum - health;
+        const float adjustment = maximum - fhealth;
         apActor->ModActorValue(kDamage, healthValue, adjustment, apActorSource);
-    } else if (health < 0.0f) {
-        apActor->virtualFunctions->killIfHealthDepleted(apActor, apActorSource, -health);
+    } else if (fhealth < 0.0f) {
+        apActor->virtualFunctions->killIfHealthDepleted(apActor, apActorSource, -fhealth);
     }
 }
 }   // namespace ns_Actor_RadsModifiedCallback
@@ -1018,13 +1018,13 @@ float Actor::CheckClampDamageModifier(const ActorValueInfo &arInfo,
   if (origDelta < 0 && arInfo.flag(25)) {
     float current = values.GetModifier(1, arInfo);
     current += values.GetPermanentValue(arInfo);
-    float available = values.GetModifier(2, arInfo) + current;
-    if (available < -clamped) {
-      clamped = -available;
+    float fold = values.GetModifier(2, arInfo) + current;
+    if (fold < -clamped) {
+      clamped = -fold;
       if (arInfo.flag(20))
         clamped += 1;
-    } else if (arInfo.flag(20) && available + origDelta < 1)
-      clamped += available + origDelta;
+    } else if (arInfo.flag(20) && fold + origDelta < 1)
+      clamped += fold + origDelta;
   }
   afDelta = clamped;
   if (Actor_GetEssential(this, true) && &arInfo == BSTSingletonImplicit_ActorValue_QInstance().pHEALTH &&
@@ -1125,19 +1125,19 @@ void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo,
 {
     if (apActor) {
         if (apActor->pCurrentProcess) {
-            const float newValue = afOriginalValue + afDelta;
+            const float fnewValue = afOriginalValue + afDelta;
             float undamagedValue = apActor->GetActorValueModifier(kTemporaryModifier, arInfo);
             undamagedValue += apActor->GetUncachedPermanentActorValue(arInfo);
-            bool damaged = !(afDelta >= 0.0f) && !(newValue >= undamagedValue);
-            bool restored = afDelta > 0.0f && !(newValue < undamagedValue);
+            bool damaged = !(afDelta >= 0.0f) && !(fnewValue >= undamagedValue);
+            bool restored = afDelta > 0.0f && !(fnewValue < undamagedValue);
             if (arInfo.IsDamageInverted()) {
-                damaged = afDelta > 0.0f && newValue > undamagedValue;
-                restored = !(afDelta >= 0.0f) && newValue == undamagedValue;
+                damaged = afDelta > 0.0f && fnewValue > undamagedValue;
+                restored = !(afDelta >= 0.0f) && fnewValue == undamagedValue;
             }
             if (damaged) {
                 SetCachedValueFlag(apActor, arInfo, true);
                 if (apActor == TESObjectREFR_pPlayerRefr && undamagedValue > 0.0f) {
-                    pPlayer_2->HandleAttributeDamaged(arInfo, newValue / undamagedValue);
+                    pPlayer_2->HandleAttributeDamaged(arInfo, fnewValue / undamagedValue);
                 }
             } else if (restored) {
                 SetCachedValueFlag(apActor, arInfo, false);
@@ -1282,17 +1282,17 @@ template <>
 void Actor::AlterActorValue<ModActorValueFunctor>(const ActorValueInfo& info, ModActorValueFunctor& modify, Actor* source)
 {
     if (ActorUtils::CanAlterActorValue(*this, info)) {
-        const float previousValue = GetActorValue(info);
-        const float delta = modify();
+        const float foldValue = GetActorValue(info);
+        const float fdelta = modify();
         InvalidateCachedActorValue(info);
-        for (unsigned index = 0; index < info.GetDependentCount(); ++index) {
-            if (const ActorValueInfo* dependent = info.GetDependent(index)) {
-                InvalidateCachedActorValue(*dependent);
-                actorValueStorage.RemoveBaseActorValue(*dependent);
+        for (unsigned i = 0; i < info.GetDependentCount(); ++i) {
+            if (const ActorValueInfo* pdependentAV = info.GetDependent(i)) {
+                InvalidateCachedActorValue(*pdependentAV);
+                actorValueStorage.RemoveBaseActorValue(*pdependentAV);
             }
         }
-        if (delta != 0.0f)
-            HandleActorValueModified(info, previousValue, delta, source);
+        if (fdelta != 0.0f)
+            HandleActorValueModified(info, foldValue, fdelta, source);
     }
 }
 }   // namespace ns_Actor_AlterActorValue_ModActorValueFunctor
@@ -1461,8 +1461,8 @@ void Actor::AlterActorValue(const ActorValueInfo& arInfo, FUNCTOR& functor, Acto
     if (!ActorUtils::CanAlterActorValue(*this, arInfo))
         return;
 
-    float fOldValue = GetActorValue(arInfo);
-    float fDelta = functor();
+    float foldValue = GetActorValue(arInfo);
+    float fdelta = functor();
 
     if (pCurrentProcess && pCurrentProcess->pCachedValues)
     {
@@ -1474,22 +1474,22 @@ void Actor::AlterActorValue(const ActorValueInfo& arInfo, FUNCTOR& functor, Acto
 
     for (unsigned int i = 0; i < arInfo.uiNumDependentActorValues; ++i)
     {
-        const ActorValueInfo* pDependent = i < arInfo.uiNumDependentActorValues ? arInfo.pDependentActorValues[i] : 0;
-        if (pDependent)
+        const ActorValueInfo* pdependentAV = i < arInfo.uiNumDependentActorValues ? arInfo.pDependentActorValues[i] : 0;
+        if (pdependentAV)
         {
             if (pCurrentProcess && pCurrentProcess->pCachedValues)
             {
-                if (pDependent->IsFullCached())
-                    CachedValues_SetActorValueDirty(pCurrentProcess->pCachedValues, *pDependent);
-                if (pDependent->IsPermanentCached())
-                    CachedValues_SetPermanentActorValueDirty(pCurrentProcess->pCachedValues, *pDependent);
+                if (pdependentAV->IsFullCached())
+                    CachedValues_SetActorValueDirty(pCurrentProcess->pCachedValues, *pdependentAV);
+                if (pdependentAV->IsPermanentCached())
+                    CachedValues_SetPermanentActorValueDirty(pCurrentProcess->pCachedValues, *pdependentAV);
             }
-            AVStorage.RemoveBaseActorValue(*pDependent);
+            AVStorage.RemoveBaseActorValue(*pdependentAV);
         }
     }
 
-    if (fDelta != 0.0f)
-        HandleActorValueModified(arInfo, fOldValue, fDelta, apSource);
+    if (fdelta != 0.0f)
+        HandleActorValueModified(arInfo, foldValue, fdelta, apSource);
 }
 
 template void Actor::AlterActorValue<ModBaseActorValueFunctor>(const ActorValueInfo& arInfo,
@@ -1580,17 +1580,17 @@ void Actor::AlterActorValue(const ActorValueInfo &arInfo, T &functor,
   if (!ActorUtils::CanAlterActorValue(*this, arInfo))
     return;
   float fOriginalValue = GetActorValue(arInfo);
-  float fDelta = functor();
+  float fdelta = functor();
   SetPermanentActorValueDirty(arInfo);
   for (unsigned i = 0; i < arInfo.uiNumDependentActorValues; ++i) {
-    ActorValueInfo *pDependent = arInfo.GetDependentActorValue(i);
-    if (pDependent) {
-      SetPermanentActorValueDirty(*pDependent);
-      AVStorage.RemoveBaseActorValue(*pDependent);
+    ActorValueInfo *pdependentAV = arInfo.GetDependentActorValue(i);
+    if (pdependentAV) {
+      SetPermanentActorValueDirty(*pdependentAV);
+      AVStorage.RemoveBaseActorValue(*pdependentAV);
     }
   }
-  if (fDelta != 0.0f)
-    HandleActorValueModified(arInfo, fOriginalValue, fDelta, apSource);
+  if (fdelta != 0.0f)
+    HandleActorValueModified(arInfo, fOriginalValue, fdelta, apSource);
 }
 template void Actor::AlterActorValue<SetBaseActorValueFunctor>(
     const ActorValueInfo &, SetBaseActorValueFunctor &, Actor *);

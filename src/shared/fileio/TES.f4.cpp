@@ -735,10 +735,10 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         if (bAllowUnusedPurge)
             BSTextureDB::PurgeUnusedTextures(false);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(false);
-        NiNode* p3d = apNewInterior->Load3D();
-        if (!p3d->usChildCount) {
+        NiNode* pRoot = apNewInterior->Load3D();
+        if (!pRoot->usChildCount) {
             NiUpdateData UpdateData;
-            p3d->Update(UpdateData);
+            pRoot->Update(UpdateData);
         }
         apNewInterior->AttachLights(true);
         AddToInteriorBuffer(apNewInterior);
@@ -1067,18 +1067,18 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     QueuedCellAttachDetachGuard QueuedGuard(pGridCellA);
     BSShaderManager::SetInterior(false);
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bEnabled = true;
-    TESObjectCELL* pcell = pInteriorCell;
-    if (pcell) {
+    TESObjectCELL* pint = pInteriorCell;
+    if (pint) {
         BSPortalGraph* pgraph = BSShaderManager_St->pPortalGraph;
-        if (pgraph == pcell->GetPortalGraph())
+        if (pgraph == pint->GetPortalGraph())
             BSShaderManager_St->SetPortalGraph(0);
         if (pPlayer_2->IsPipboyLightOn())
             pPlayer_2->TogglePipboyLight();
-        pcell->Detach(true, false);
-        if (!IsInteriorBuffered(pcell))
-            BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pcell);
+        pint->Detach(true, false);
+        if (!IsInteriorBuffered(pint))
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pint);
         else
-            pcell->ChangeProcessLevel(true, false);
+            pint->ChangeProcessLevel(true, false);
         pInteriorCell = 0;
         if (!pSaveLoadGame->GetLoading()) {
             if (iSaveGridX != 0x7fffffff) {
@@ -1121,7 +1121,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     }
 
     bool bLoading = pSaveLoadGame->GetLoading();
-    if (bPreemptivelyUnloadCells.uValue.b && pcell && pcell->iRefCount > iLargeIntRefCount.uValue.i) {
+    if (bPreemptivelyUnloadCells.uValue.b && pint && pint->iRefCount > iLargeIntRefCount.uValue.i) {
         TESWorldSpace* pworld = pWorldSpace;
         PurgeBufferedCells();
         SetWorldSpace(pworld, true);
@@ -1133,9 +1133,9 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     }
     pPlayer_2->ReAddLights();
     BGSTerrainManager::Show();
-    TESObjectCELL* pcurrentcell = GetGridCellCell(iCurrentGridX, iCurrentGridY);
-    if (BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcurrentcell, true))
-        ShowLoadingMenu(pcurrentcell->GetLocation(), false, false);
+    TESObjectCELL* pcurrentCell = GetGridCellCell(iCurrentGridX, iCurrentGridY);
+    if (BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcurrentCell, true))
+        ShowLoadingMenu(pcurrentCell->GetLocation(), false, false);
     if (pWorldSpace) {
         TESObjectCELL* pskycell = pWorldSpace->GetSkyCell();
         if (pskycell && pskycell->cCellState != TESObjectCELL::CS_DETACHING) {
@@ -1611,8 +1611,8 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
         {
             if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QMainMenu()) && !UIMessageQueue::GetSingleton()->HasMessage(InterfaceStrings::QMainMenu(), UI_MESSAGE_SHOW))
             {
-                bool bFullReset = MainMenu_bNewGameSelected;
-                if (!bFullReset)
+                bool bnewGame = MainMenu_bNewGameSelected;
+                if (!bnewGame)
                 {
                     if (MainMenu_bLoadFromMainMenu)
                     {
@@ -1640,7 +1640,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
                 else
                 {
                     MainMenu_bNewGameSelected = false;
-                    nsPipboyMenu::ResetPipboyState(bFullReset);
+                    nsPipboyMenu::ResetPipboyState(bnewGame);
                 }
                 bFirstLoad = false;
             }
@@ -1658,9 +1658,9 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
 
     UI::GetSingleton()->ProcessMessages();
     BSSystemUtility::QInstance().Update();
-    BSSystemUtility& rSystemUtility = BSSystemUtility::QInstance();
-    bool bLostFocus = rSystemUtility.bLostFocus;
-    bool bNoUser = rSystemUtility.UserEngaged && !rSystemUtility.GetUserSignedIn();
+    BSSystemUtility& rSystemUtilityC = BSSystemUtility::QInstance();
+    bool bLostFocus = rSystemUtilityC.bLostFocus;
+    bool bNoUser = rSystemUtilityC.UserEngaged && !rSystemUtilityC.GetUserSignedIn();
     if ((bPauseOnAltTab.uValue.b && bLostFocus) || (bNoUser && !bLostFocus))
     {
         if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QPauseMenu()))
@@ -3036,10 +3036,10 @@ void TES::GridArrayLoad()
                     if (cell->cellState == 7) {
                         TESObjectCELL_AttachModels(cell, !combined);
                         TESObjectCELL_AttachCombinedObjectArt(cell);
-                        NiNode* root = TESObjectCELL_Load3D(cell);
-                        if (!root->childCount) {
+                        NiNode* pRoot = TESObjectCELL_Load3D(cell);
+                        if (!pRoot->childCount) {
                             NiUpdateData UpdateData;
-                            NiAVObject_Update(root, UpdateData);
+                            NiAVObject_Update(pRoot, UpdateData);
                         }
                     }
                     if (cell->cellFlags & 1) TES_AddToInteriorBuffer(this, cell);
@@ -4080,14 +4080,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BSShaderData(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3fff);
+                BSResource_Streamer_ScheduleRequest_BSShaderData(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3fff);
                 uint32_t slot = 0x4000;
                 uint32_t probes = 0x4000;
                 do {
@@ -4103,14 +4103,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x4000);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -4387,10 +4387,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();

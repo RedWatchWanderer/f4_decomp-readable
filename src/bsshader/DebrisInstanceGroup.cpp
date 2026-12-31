@@ -585,17 +585,17 @@ void BSBatchRenderer_RenderPassInstanceGroup(void* sink, uint32_t count);
 // Sends the elements in batches of up to 455 through the shared buffer, reporting each batch.
 void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, ElementArray* instances)
 {
-    uint32_t done = 0;
+    uint32_t startInstance = 0;
     uint32_t left = instances->size;
     while (left) {
         uint32_t count = 0x1c7;
         if (left < count)
             count = left;
-        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->entries[done], count * sizeof(Element));
+        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->entries[startInstance], count * sizeof(Element));
         (*uploader->callback)(count);
         BSBatchRenderer_RenderPassInstanceGroup(uploader->target->sink, count);
-        done += count;
-        left = instances->size - done;
+        startInstance += count;
+        left = instances->size - startInstance;
     }
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call

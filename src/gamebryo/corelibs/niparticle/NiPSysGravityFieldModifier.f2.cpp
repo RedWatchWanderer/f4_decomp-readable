@@ -204,29 +204,29 @@ bool NiPSysGravityFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint
             continue;
 
         float fStrength;
-        NiPoint3 kPush;
+        NiPoint3 kDeltaV;
         if (m_fAttenuation != 0.0f && fDistanceSqr != 0.0f)
         {
             float fFalloff = powf(fDistanceSqr, fHalfAttenuation);
             if (fFalloff < 1.0f)
                 fFalloff = 1.0f;
             fStrength = fDelta * m_fMagnitude / fFalloff;
-            kPush.y = kDirection.y * fStrength;
-            kPush.z = kDirection.z * fStrength;
-            kPush.x = kDirection.x * fStrength;
+            kDeltaV.y = kDirection.y * fStrength;
+            kDeltaV.z = kDirection.z * fStrength;
+            kDeltaV.x = kDirection.x * fStrength;
         }
         else
         {
             fStrength = fDelta * m_fMagnitude;
-            kPush.y = kDirection.y * fStrength;
-            kPush.z = kDirection.z * fStrength;
-            kPush.x = kDirection.x * fStrength;
+            kDeltaV.y = kDirection.y * fStrength;
+            kDeltaV.z = kDirection.z * fStrength;
+            kDeltaV.x = kDirection.x * fStrength;
         }
 
         NiPoint3 kSum;
-        kVel.x += kPush.x;
-        kSum.y = kVel.y + kPush.y;
-        kSum.z = kVel.z + kPush.z;
+        kVel.x += kDeltaV.x;
+        kSum.y = kVel.y + kDeltaV.y;
+        kSum.z = kVel.z + kDeltaV.z;
         kVel.y = kSum.y;
         kVel.z = kSum.z;
     }
@@ -455,10 +455,10 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
         if (delta < 0.0f)
             delta = 0.0f;
         if (delta != 0.0f) {
-            const NiPoint3 impulse = force * delta;
+            const NiPoint3 scratch = force * delta;
             particle.m_kVelocity =
-                NiPoint3(particle.m_kVelocity.x + impulse.x, particle.m_kVelocity.y + impulse.y,
-                         particle.m_kVelocity.z + impulse.z);
+                NiPoint3(particle.m_kVelocity.x + scratch.x, particle.m_kVelocity.y + scratch.y,
+                         particle.m_kVelocity.z + scratch.z);
         }
     }
 }

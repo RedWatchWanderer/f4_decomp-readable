@@ -78,14 +78,14 @@ private:
 NiObject* BSPSysSubTexModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kSubTex);
-    BSPSysSubTexModifier* clone = new BSPSysSubTexModifier;
-    NiPSysModifier::CopyMembers(clone, kCloning);
-    clone->fStartFrame = fStartFrame;
-    clone->fStartFrameFudge = fStartFrameFudge;
-    clone->fEndFrame = fEndFrame;
-    clone->fLoopStartFrame = fLoopStartFrame;
-    clone->fLoopStartFrameFudge = fLoopStartFrameFudge;
-    clone->fFrameCount = fFrameCount;
-    clone->fFrameCountFudge = fFrameCountFudge;
-    return clone;
+    BSPSysSubTexModifier* pkObject = new BSPSysSubTexModifier;
+    NiPSysModifier::CopyMembers(pkObject, kCloning);
+    pkObject->fStartFrame = fStartFrame;
+    pkObject->fStartFrameFudge = fStartFrameFudge;
+    pkObject->fEndFrame = fEndFrame;
+    pkObject->fLoopStartFrame = fLoopStartFrame;
+    pkObject->fLoopStartFrameFudge = fLoopStartFrameFudge;
+    pkObject->fFrameCount = fFrameCount;
+    pkObject->fFrameCountFudge = fFrameCountFudge;
+    return pkObject;
 }

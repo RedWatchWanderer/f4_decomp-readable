@@ -95,14 +95,14 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) co
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
 
-    const Stack* pStack = spStackData.get();
+    const Stack* pstack = spStackData.get();
     do
     {
-        if (pStack == NULL)
+        if (pstack == NULL)
             break;
 
-        eResult = arFunctor(*pStack);
-        pStack = pStack->pNext;
+        eResult = arFunctor(*pstack);
+        pstack = pstack->pNext;
     } while (eResult == BSContainer::kContinue);
     return eResult;
 }

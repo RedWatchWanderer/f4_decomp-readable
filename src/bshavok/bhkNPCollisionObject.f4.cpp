@@ -92,9 +92,9 @@ public:
 NiObject* bhkNPCollisionObject::CreateClone(NiCloningProcess& arCloneData)
 {
     AutoMemContext context(kCollision);
-    bhkNPCollisionObject* clone = new bhkNPCollisionObject;
-    CopyMembers(clone, arCloneData);
-    return clone;
+    bhkNPCollisionObject* pobj = new bhkNPCollisionObject;
+    CopyMembers(pobj, arCloneData);
+    return pobj;
 }
 }   // namespace ns_bhkNPCollisionObject_CreateClone
 
@@ -309,12 +309,12 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
         if (!(body.m_flags & (hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED))) {
             return;
         }
-        const hknpMotionId originalMotionId = bhkPhysicsSystem_GetBodyCinfo(m_physicsSystem, m_bodyIndex).m_motionId;
-        if (!originalMotionId.isValid()) {
+        const hknpMotionId cinfoMotionId = bhkPhysicsSystem_GetBodyCinfo(m_physicsSystem, m_bodyIndex).m_motionId;
+        if (!cinfoMotionId.isValid()) {
             return;
         }
-        const float inverseMass = m_physicsSystem->GetMotionCinfo(originalMotionId.value()).m_inverseMass;
-        if (!(inverseMass > 0.0f)) {
+        const float finvMass = m_physicsSystem->GetMotionCinfo(cinfoMotionId.value()).m_inverseMass;
+        if (!(finvMass > 0.0f)) {
             return;
         }
         if (body.m_flags & hknpBody::IS_KEYFRAMED) {
@@ -324,19 +324,19 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
             if (motion.m_firstAttachedBodyId != bodyId) {
                 return;
             }
-            float mass;
+            float attachedMass;
             if (body.m_nextAttachedBodyId != bodyId && body.m_nextAttachedBodyId.isValid()) {
-                mass = bhkUtilFunctions::ComputeAttachedBodySystemMass(*m_physicsSystem->getWorld(), bodyId);
-                m_physicsSystem->accessWorld()->setBodyMass(bodyId, mass);
+                attachedMass = bhkUtilFunctions::ComputeAttachedBodySystemMass(*m_physicsSystem->getWorld(), bodyId);
+                m_physicsSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
                 m_physicsSystem->accessWorld()->rebuildMotionMassProperties(
                     body.m_motionId, hknpWorld::REBUILD_MASS_PROPERTIES_NOW);
             } else {
-                mass = 1.0f / inverseMass;
+                attachedMass = 1.0f / finvMass;
             }
-            m_physicsSystem->accessWorld()->setBodyMass(bodyId, mass);
+            m_physicsSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
         } else {
             bhkPhysicsSystem* const system = m_physicsSystem;
-            const hknpMotionCinfo& originalMotion = system->GetMotionCinfo(originalMotionId.value());
+            const hknpMotionCinfo& originalMotion = system->GetMotionCinfo(cinfoMotionId.value());
             hknpBSWorld* const writableWorld = system->accessWorld();
             const hknpMotionId motionId = writableWorld->createMotion(originalMotion);
             m_physicsSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);

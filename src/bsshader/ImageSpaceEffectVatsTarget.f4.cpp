@@ -169,14 +169,14 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   ImageSpaceTexture_SetTexture(ptex, spVScanTexture.ptr);
   ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
-  ImageSpaceShaderParam *param = new ImageSpaceShaderParam;
-  ImageSpaceShader *shader =
+  ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
+  ImageSpaceShader *pshader =
       static_cast<ImageSpaceShader *>(apManager->pEffectList.data[162]);
-  shader->bIsActive = true;
-  ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  pEffectParamList.SetAt(0, param);
+  pshader->bIsActive = true;
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  pEffectParamList.SetAt(0, pparam);
   ImageSpaceEffect_SetEffectInputs_4(this, 0, 1, 2, 3, 4, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
+  ImageSpaceEffect_SetEffect(this, 0, pshader, pparam, 0);
 }
 
 // @f4 0x142c09430

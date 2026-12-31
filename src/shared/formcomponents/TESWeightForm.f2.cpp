@@ -38,16 +38,16 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
 {
     typedef float (*GetWeightProc)(const TBO_InstanceData*);
 
-    float weight = real_bf800000;
+    float fweight = real_bf800000;
     if (apData != nullptr)
     {
-        weight = ((GetWeightProc)((const void**)apData->vtable)[13])(apData);
-        if (weight != real_bf800000)
+        fweight = ((GetWeightProc)((const void**)apData->vtable)[13])(apData);
+        if (fweight != real_bf800000)
             goto done;
     }
     else
     {
-        weight = real_bf800000;
+        fweight = real_bf800000;
     }
 
     if (apForm == nullptr)
@@ -58,7 +58,7 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
     switch (apForm->cFormType)
     {
     case 0x32:
-        weight = ((const FloatField*)((const char*)apForm + 0x70))->value;
+        fweight = ((const FloatField*)((const char*)apForm + 0x70))->value;
         break;
     case 0x21:
         sub = (const TESForm*)((const char*)apForm + 0x120);
@@ -67,16 +67,16 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
         if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6 &&
             (MenuGameSettings_IsStimpak((__int64)apForm) || MenuGameSettings_IsRepairKit((__int64)apForm)))
         {
-            weight = 0.0f;
+            fweight = 0.0f;
             break;
         }
         sub = (const TESForm*)((const char*)apForm + 0x138);
         break;
     case 0x2B:
-        weight = ((const FloatField*)((const char*)apForm + 0x284))->value;
+        fweight = ((const FloatField*)((const char*)apForm + 0x284))->value;
         break;
     case 0x1D:
-        weight = ((const FloatField*)((const char*)apForm + 0x290))->value;
+        fweight = ((const FloatField*)((const char*)apForm + 0x290))->value;
         break;
     case 0x1A:
         sub = (const TESForm*)((const char*)apForm + 0x198);
@@ -94,14 +94,14 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
     case 0x2C:
         if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6)
         {
-            weight = 0.0f;
+            fweight = 0.0f;
             break;
         }
         sub = (const TESForm*)((const char*)apForm + 0x150);
         break;
     }
     if (sub != nullptr)
-        weight = sub->sourceWeight;
+        fweight = sub->sourceWeight;
 done:
-    return weight;
+    return fweight;
 }

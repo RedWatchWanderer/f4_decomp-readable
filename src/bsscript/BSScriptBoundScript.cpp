@@ -705,11 +705,11 @@ bool BoundScript::operator==(const BoundScript& arOther) const
     }
 
     if (!skipValues) {
-        const unsigned count = uiPropertyCount;
-        for (unsigned i = 0; equal && i < count; ++i) {
+        const unsigned uicount = uiPropertyCount;
+        for (unsigned i = 0; equal && i < uicount; ++i) {
             bool found = false;
             const PropertySetting& property = properties()[i];
-            for (unsigned j = 0; !found && j < count; ++j) {
+            for (unsigned j = 0; !found && j < uicount; ++j) {
                 const PropertySetting& other = arOther.properties()[j];
                 if (property.name.pData == other.name.pData) {
                     found = true;
@@ -1525,33 +1525,33 @@ struct NodeTree
 // itself is either freed or pushed onto the tree's free list. The slot is cleared afterwards.
 void NodeTree::BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node)
+    TreeNode* pnode = *appNode;
+    if (pnode)
     {
-        uint32_t count = node->count;
-        if (count)
+        uint32_t uientry = pnode->count;
+        if (uientry)
         {
-            BSFixedString* key = node->keys;
-            TreeNode** child = node->children;
+            BSFixedString* key = pnode->keys;
+            TreeNode** ppcurr = pnode->children;
             do
             {
-                BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
                 BSFixedString_dtor(key);
-                ++child;
+                ++ppcurr;
                 ++key;
-            } while (--count);
-            BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(child, arFunctor, abFreeMemory);
+            } while (--uientry);
+            BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(node);
+            BSTObjectArenaScrapAlloc_Deallocate(pnode);
             freeCount -= 6;
         }
         else
         {
-            node->children[0] = freeList;
-            node->count = 0;
-            freeList = node;
+            pnode->children[0] = freeList;
+            pnode->count = 0;
+            freeList = pnode;
         }
     }
     *appNode = 0;

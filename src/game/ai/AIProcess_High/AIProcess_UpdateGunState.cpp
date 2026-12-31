@@ -1139,10 +1139,10 @@ void AIProcess::UpdateGunState(Actor& arActor)
         if (pHigh->hGunDownQuery.ullData != 0xffffffffffffffffui64)
         {
             bhkCollisionQueryResult collisionResult;
-            bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(pHigh->hGunDownQuery, collisionResult, 0);
-            if (eState != bhkCollisionQuery::RESULTS_PENDING)
+            bhkCollisionQuery::ResultsState eresult = bhkCollisionQuery::GetResults(pHigh->hGunDownQuery, collisionResult, 0);
+            if (eresult != bhkCollisionQuery::RESULTS_PENDING)
             {
-                if (eState == bhkCollisionQuery::RESULTS_READY && collisionResult.HasHit() != bGunDown)
+                if (eresult == bhkCollisionQuery::RESULTS_READY && collisionResult.HasHit() != bGunDown)
                 {
                     if (arActor.ChangeGunState(bGunDown ? GUN_STATE_ALERT : GUN_STATE_DRAWN))
                         bGunDown = !bGunDown;

@@ -217,9 +217,9 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
       unsigned int uiIndex = SkipDefaultChoice == 0.0f ? aIndex - 1 : aIndex;
       if (aIndex == ::MultiActivateManager::BTN_A && SkipDefaultChoice == 0.0f) {
         sppickRef->GetActivateText(aData.strText);
-        unsigned __int64 uiPos = BSStrrchr(aData.strText, '\n');
-        if (uiPos != (unsigned __int64)-1)
-          aData.strText.Set(aData.strText.c_str() + 1 + uiPos, 0);
+        unsigned __int64 newlinePos = BSStrrchr(aData.strText, '\n');
+        if (newlinePos != (unsigned __int64)-1)
+          aData.strText.Set(aData.strText.c_str() + 1 + newlinePos, 0);
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ACTIVATE, pPlayer_2, &pickRefInstance, &aData.strText);
         aData.spUser = this;
       } else if (uiIndex < ActivateChoiceListA.size()) {

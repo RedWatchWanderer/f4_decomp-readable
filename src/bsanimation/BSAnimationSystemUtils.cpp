@@ -1000,22 +1000,22 @@ template <>
 void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
-    Page* next = page->next;
+    Page* pnext = page->next;
     if (page == last) {
         tail = &head;
         back = 0;
         front = 0;
         last = 0;
     } else {
-        front = next->items;
+        front = pnext->items;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(page);
-        head = next;
+        head = pnext;
     } else {
         page->next = freePages;
         freePages = head;
-        head = next;
+        head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc
@@ -1044,20 +1044,20 @@ Block* BSTObjectArenaHeapAlloc_Allocate(SlotPool* pool, uint32_t size);
 void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(SlotPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->slots + 32) {
-        Block* block = pool->freeBlocks;
-        if (block)
-            pool->freeBlocks = block->next;
+        Block* pallocAddr = pool->freeBlocks;
+        if (pallocAddr)
+            pool->freeBlocks = pallocAddr->next;
         else
-            block = BSTObjectArenaHeapAlloc_Allocate(pool, sizeof(Block));
-        if (block) {
-            block->next = nullptr;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
+            pallocAddr = BSTObjectArenaHeapAlloc_Allocate(pool, sizeof(Block));
+        if (pallocAddr) {
+            pallocAddr->next = nullptr;
+            *pool->tailLink = pallocAddr;
+            pool->tailLink = &pallocAddr->next;
         }
-        pool->current = block;
-        pool->cursor = block->slots;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->slots;
         if (!pool->first)
-            pool->first = block;
+            pool->first = pallocAddr;
     }
     void** slot = pool->cursor;
     ++pool->count;

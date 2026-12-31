@@ -962,19 +962,19 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         MovementUtils::WrapEulerAngleVector(lastFrameMovementAngle_WS);
 
         float fspeedAtGoal = NI_INFINITY;
-        float fdistanceToGoal = NI_INFINITY;
+        float actionOrGoalDistance = NI_INFINITY;
         bool bhasGoal = true;
         MovementVector desiredMovementVector_WS;
         desiredMovementVector_WS = arUpdateData.rUpdateData.Translation;
         if (arUpdateData.rUpdateData.bValidActionData)
         {
             fspeedAtGoal = arUpdateData.rUpdateData.fRequestedSpeedAtAction;
-            fdistanceToGoal = arUpdateData.rUpdateData.fDistanceUntilAction;
+            actionOrGoalDistance = arUpdateData.rUpdateData.fDistanceUntilAction;
         }
         else if (arUpdateData.rUpdateData.bValidGoalData)
         {
             fspeedAtGoal = arUpdateData.rUpdateData.fPredictedGoalSpeedAtGoal;
-            fdistanceToGoal = arUpdateData.rUpdateData.fPredictedGoalPathingDistance;
+            actionOrGoalDistance = arUpdateData.rUpdateData.fPredictedGoalPathingDistance;
         }
         else
         {
@@ -986,7 +986,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         if (State.eState == 4 && bshouldDecelerate)
         {
             const float facceleration = fspeedAtGoal > flastFrameMovementSpeed ? arUpdateData.rUpdateData.fMaxAcceleration : arUpdateData.rUpdateData.fMaxDeceleration;
-            if (ShouldReduceSpeedForRemainingDistanceToGoal(fspeedAtGoal, fdistanceToGoal, arUpdateData.rUpdateData.fTimeDelta, arUpdateData.rUpdateData.bValidActionData || arUpdateData.rUpdateData.bPredictedGoalSoftGoalRadius, desiredMovementVector_WS, facceleration))
+            if (ShouldReduceSpeedForRemainingDistanceToGoal(fspeedAtGoal, actionOrGoalDistance, arUpdateData.rUpdateData.fTimeDelta, arUpdateData.rUpdateData.bValidActionData || arUpdateData.rUpdateData.bPredictedGoalSoftGoalRadius, desiredMovementVector_WS, facceleration))
                 desiredMovementVector_WS.fSpeed = fspeedAtGoal;
         }
 
@@ -997,8 +997,8 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
 
         if (State.eState == 4 && !bshouldDecelerate && bhasGoal)
         {
-            fdistanceToGoal -= outMovementVector_WS.fSpeed * arUpdateData.rUpdateData.fTimeDelta * 0.5f;
-            if (fdistanceToGoal <= adjustSpeedDistance + 0.1f)
+            actionOrGoalDistance -= outMovementVector_WS.fSpeed * arUpdateData.rUpdateData.fTimeDelta * 0.5f;
+            if (actionOrGoalDistance <= adjustSpeedDistance + 0.1f)
             {
                 State.eState = 5;
                 outMovementVector_WS.fSpeed = 0.0f;

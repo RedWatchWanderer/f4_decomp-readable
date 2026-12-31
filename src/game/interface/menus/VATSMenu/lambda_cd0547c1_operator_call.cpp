@@ -370,8 +370,8 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  }
  }
 
- bool bBeyondRaycastDistance = !(fVATSPotentialTargetRaycastDist.uValue.f >= arTarget.fDistance); // Q14: the beyond-distance flag, kept for the bytes (the PDB lists no such local); 753 B with it (exact), 767 B without it with 653 bytes differing
- if (!arTarget.bVisible || bBeyondRaycastDistance)
+ bool btestDistantRaycast = !(fVATSPotentialTargetRaycastDist.uValue.f >= arTarget.fDistance); // Q14: the beyond-distance flag, kept for the bytes (the PDB lists no such local); 753 B with it (exact), 767 B without it with 653 bytes differing
+ if (!arTarget.bVisible || btestDistantRaycast)
  {
  if (arTarget.hRaycast.IsValid())
  {
@@ -381,24 +381,24 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  TESObjectREFR* pTargetRef = sptarget; // the resolved target, read again after the calls; a plain local: 753 B with it and 753 B without it, identical
  if (eState == bhkCollisionQuery::RS_READY)
  {
- bool bVisible = pTargetRef != 0 ; // Q14: the visibility, kept for the bytes (the PDB lists no such local); 753 B with it (exact), 749 B without it with 639 bytes differing
+ bool braycastHitTarget = pTargetRef != 0 ; // Q14: the visibility, kept for the bytes (the PDB lists no such local); 753 B with it (exact), 749 B without it with 639 bytes differing
  if (pTargetRef && result.HasHit())
  {
  hknpAllHitsCollector tempRayCollector;
  result.FillCollector(tempRayCollector);
  if (pTargetRef->pParentCell)
  {
- bhkWorld* pWorld = pTargetRef->pParentCell->GetbhkWorld();
- if (pWorld && pWorld->spWorldNP)
+ bhkWorld* pworld = pTargetRef->pParentCell->GetbhkWorld();
+ if (pworld && pworld->spWorldNP)
  {
- bVisible = pTargetRef == TESHavokUtilities::FindBodyIdRef(
- *pWorld->spWorldNP, tempRayCollector.m_hits[0].m_hitBodyInfo.m_bodyId);
- if (!bVisible && bBeyondRaycastDistance)
+ braycastHitTarget = pTargetRef == TESHavokUtilities::FindBodyIdRef(
+ *pworld->spWorldNP, tempRayCollector.m_hits[0].m_hitBodyInfo.m_bodyId);
+ if (!braycastHitTarget && btestDistantRaycast)
  bpendingVisibilityCheck = false;
  }
  }
  }
- arTarget.bVisible = bVisible;
+ arTarget.bVisible = braycastHitTarget;
  arTarget.hRaycast.Invalidate();
  }
  else if (eState == bhkCollisionQuery::RS_PENDING)

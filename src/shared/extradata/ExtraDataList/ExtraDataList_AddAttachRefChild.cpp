@@ -133,13 +133,13 @@ void ExtraDataList::AddAttachRefChild(ObjectRefHandle ahChild)
     AutoMemContext context(kAttachRefChildrenContext);
     if (ahChild.handle) {
 
-        ExtraAttachRefChildren* extra = static_cast<ExtraAttachRefChildren*>(GetExtraData(ExtraAttachRefChildren::kType));
-        if (!extra) {
-            extra = new ExtraAttachRefChildren;
-            AddExtra(extra);
+        ExtraAttachRefChildren* pextra = static_cast<ExtraAttachRefChildren*>(GetExtraData(ExtraAttachRefChildren::kType));
+        if (!pextra) {
+            pextra = new ExtraAttachRefChildren;
+            AddExtra(pextra);
         }
 
-        AttachChildList* head = &extra->attachment.children;
+        AttachChildList* head = &pextra->attachment.children;
         AttachChildList* child = head;
         if (child) {
             do {

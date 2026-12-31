@@ -335,15 +335,15 @@ bool IsResourceObject(TESObjectREFR& arRefr)
             break;
         default:
         {
-            TESFurniture* pFurniture = arRefr.IsFurniture() ? static_cast<TESFurniture*>(arRefr.GetObjectReference()) : 0;
-            if ((pFurniture && pFurniture->CanSleepOn()) ||
+            TESFurniture* pfurniture = arRefr.IsFurniture() ? static_cast<TESFurniture*>(arRefr.GetObjectReference()) : 0;
+            if ((pfurniture && pfurniture->CanSleepOn()) ||
                 (AsActor(arRefr) && AsActor(arRefr)->IsImmobile() && !IsMannequin(&arRefr)) ||
                 (AsActor(arRefr) && !arRefr.Slot600(true)))
             {
                 return true;
             }
-            ActorValueInfo* pResourceValue = Workshop_WorkshopResourceObjectAV_pForm;
-            if (!pResourceValue || arRefr.kActorValues.GetActorValue(*pResourceValue) != 0.0f)
+            ActorValueInfo* presourceObjectActorValue = Workshop_WorkshopResourceObjectAV_pForm;
+            if (!presourceObjectActorValue || arRefr.kActorValues.GetActorValue(*presourceObjectActorValue) != 0.0f)
                 return true;
             break;
         }
@@ -582,13 +582,13 @@ bool CanProduce(TESObjectREFR& arRefr)
         if (arRefr.actorValues.GetBaseActorValue(powerRequired) != 0.0f) {
             return false;
         }
-        TESObjectREFR* workshop = arRefr.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
-        if (!workshop) {
+        TESObjectREFR* pworkshop = arRefr.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
+        if (!pworkshop) {
             return false;
         }
         const uint8_t kWorkshopExtraData = 0xbf;
-        ExtraData* data = reinterpret_cast<ExtraData*>(workshop->GetExtraData(kWorkshopExtraData));
-        if (!data || !data->GetPowerGrid(arRefr) || ItemNeedsRepair(&arRefr)) {
+        ExtraData* pworkbenchExtra = reinterpret_cast<ExtraData*>(pworkshop->GetExtraData(kWorkshopExtraData));
+        if (!pworkbenchExtra || !pworkbenchExtra->GetPowerGrid(arRefr) || ItemNeedsRepair(&arRefr)) {
             return false;
         }
     }
@@ -596,8 +596,8 @@ bool CanProduce(TESObjectREFR& arRefr)
         return false;
     }
     if (arRefr.IsFurniture()) {
-        TESFurniture* furniture = reinterpret_cast<TESFurniture*>(arRefr.GetBaseObject());
-        if (furniture && furniture->CanSleepOn()) {
+        TESFurniture* pfurniture = reinterpret_cast<TESFurniture*>(arRefr.GetBaseObject());
+        if (pfurniture && pfurniture->CanSleepOn()) {
             const ActorValueInfo& currentBed = *ActorValue::QInstance().bed;
             const ActorValueInfo& baseBed = *ActorValue::QInstance().bed;
             const float current = arRefr.actorValues.GetActorValue(currentBed);
@@ -944,8 +944,8 @@ BSContainer::ForEachResult lambda_5a6045c16f6fe1a592ed05ef81bcbebb::operator()(
     if (IsValidSnapPoint(arspItemSnapPoint))
     {
         NiPoint3 kConnectPointWS = detectRefTransf * arspItemSnapPoint.pPtr->Pos;  // Q14: the transformed snap point, kept for the bytes (the PDB lists no such local); 345 B with it, 379 B without
-        NiPoint3 kDiffWS = kConnectPointWS - arConnectPointWS;  // Q14: the difference to the connect point, kept for the bytes (the PDB lists no such local); 345 B with it, 372 B without
-        if (kDiffWS.Dot(kDiffWS) < 4.0f)
+        NiPoint3 delta = kConnectPointWS - arConnectPointWS;  // Q14: the difference to the connect point, kept for the bytes (the PDB lists no such local); 345 B with it, 372 B without
+        if (delta.Dot(delta) < 4.0f)
         {
             arStatus.Status = SRPS_SNAP_POINT_FOUND;
             arStatus.spFoundSnapPoint = arspItemSnapPoint;
@@ -1179,32 +1179,32 @@ struct lambda_0c7c8bb89cd00506b9e868a4b338ae87
 // src: PC_PDB_2019 0x1401ffdb0
 unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm, unsigned int auiCount) const
 {
-    unsigned int requiredCount;
+    unsigned int uiadjustedCount;
     if (useScaledCount) {
         float minimum = real_3f800000;
         float scaledCount = static_cast<float>(auiCount) * Workshop_fWorkshopRepairComponentMult_uValue_str;
         if (scaledCount >= minimum)
             minimum = scaledCount;
-        requiredCount = static_cast<unsigned int>(minimum);
+        uiadjustedCount = static_cast<unsigned int>(minimum);
     } else {
-        requiredCount = auiCount;
+        uiadjustedCount = auiCount;
     }
 
     const unsigned int unavailable = 0;
-    if (apForm && requiredCount) {
-        unsigned int availableCount = unavailable;
+    if (apForm && uiadjustedCount) {
+        unsigned int uihas = unavailable;
         if (apForm->IsBoundObject()) {
             TESObjectREFR* container = inventory;
-            availableCount = container->GetInventoryObjectCount(static_cast<TESBoundObject*>(apForm));
+            uihas = container->GetInventoryObjectCount(static_cast<TESBoundObject*>(apForm));
         }
         const unsigned char componentFormType = 8;
         if (apForm->cFormType == componentFormType)
-            availableCount += inventory->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
+            uihas += inventory->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
 
-        if (availableCount < requiredCount) {
+        if (uihas < uiadjustedCount) {
             hasMaterials = static_cast<unsigned char>(unavailable);
         } else {
-            const float ratio = static_cast<float>(availableCount) / static_cast<float>(requiredCount);
+            const float ratio = static_cast<float>(uihas) / static_cast<float>(uiadjustedCount);
             unsigned int affordable = static_cast<unsigned int>(floorf(ratio));
             if (buildLimit < affordable)
                 affordable = buildLimit;
@@ -1321,10 +1321,10 @@ extern void *FixedStrings_strWorkshopSnapPointString;
 void *BSFixedString_QString(void **);
 MarkerNode *BSConnectPoint_Parent_FindParent(Marker *, MarkerNode *, void *, MarkerNode *);
 unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *const &snapPoint) {
-  unsigned kind = snapPoint->type == FixedStrings_strWorkshopPowerInputString   ? 1
+  unsigned linkType = snapPoint->type == FixedStrings_strWorkshopPowerInputString   ? 1
                   : snapPoint->type == FixedStrings_strWorkshopPowerOutputString ? 2
                                                   : 0;
-  if (kind || snapPoint->type == FixedStrings_strWorkshopSnapPointString) {
+  if (linkType || snapPoint->type == FixedStrings_strWorkshopSnapPointString) {
     *search->present = true;
     MarkerNode *root = (*search->owner)->methods->getNode(*search->owner);
     MarkerForm *form = *search->reference;
@@ -1345,9 +1345,9 @@ unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *co
     float dz = point.z - snapLocationWS.z;
     float distance = dx * dx + dy * dy + dz * dz;
     if (distance < *search->closestSquared &&
-        (!kind || kind != *search->exclude)) {
+        (!linkType || linkType != *search->exclude)) {
       *search->found = true;
-      *search->closestType = kind;
+      *search->closestType = linkType;
       *search->closestSquared = distance;
     }
   }
@@ -2401,11 +2401,11 @@ struct ResetDamageVisitor {
 
 int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const
 {
-    float base = ref.GetActorValueOwner().GetBaseActorValue(arInfo);
-    if (base != 0.0f) {
+    float fbase = ref.GetActorValueOwner().GetBaseActorValue(arInfo);
+    if (fbase != 0.0f) {
         float damage = ref.GetActorValueOwner().GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo);
         if (clearDamage && damage == 0.0f) {
-            ref.GetActorValueOwner().ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo, -base);
+            ref.GetActorValueOwner().ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo, -fbase);
         } else if (restoreDamage && damage < 0.0f) {
             ref.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - damage);
         }
@@ -2490,16 +2490,16 @@ struct WorkshopValueVisitor {
 
 // src: PC_PDB_2019 0x140210840
 BSContainer::ForEachResult WorkshopValueVisitor::Workshop_lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const {
-    float fValue = rpSource->GetBaseActorValue(arInfo);
+    float fbase = rpSource->GetBaseActorValue(arInfo);
     if (rpSource->AsActor() && CanClampActor(rpSource)) {
-        if (&arInfo == WorkshopPopulation_DO_pForm && fValue > 1.0f) {
-            fValue = 1.0f;
+        if (&arInfo == WorkshopPopulation_DO_pForm && fbase > 1.0f) {
+            fbase = 1.0f;
         }
     }
-    if (fValue != 0.0f) {
-        rpTarget->ModBaseActorValue(arInfo, fValue);
+    if (fbase != 0.0f) {
+        rpTarget->ModBaseActorValue(arInfo, fbase);
         if (!Workshop::CanProduce(*rpSource)) {
-            rpTarget->ModActorValue(kAVMod_Damage, arInfo, -fValue);
+            rpTarget->ModActorValue(kAVMod_Damage, arInfo, -fbase);
         }
     }
     return BSContainer::kContinue;
@@ -2742,15 +2742,15 @@ PlacementRestrictions GetPlacementRestrictions(TESObjectREFR const& arRef)
 {
     PlacementRestrictions eResult = PR_NONE;
     if (!arRef.IsSpline()) {
-        ActorValueInfo* pFirst = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyTerrainAV_pForm);
-        if (pFirst && arRef.actorValueOwner.GetActorValue(*pFirst) != 0.0f) {
+        ActorValueInfo* pterrainOnlyAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyTerrainAV_pForm);
+        if (pterrainOnlyAV && arRef.actorValueOwner.GetActorValue(*pterrainOnlyAV) != 0.0f) {
             eResult = PR_THREE;
         } else {
-            ActorValueInfo* pSecond = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyAV_pForm);
-            ActorValueInfo* pThird = AsActorValueInfo(Workshop_WorkshopPlacementWaterAllowedAV_pForm);
-            if (pSecond && arRef.actorValueOwner.GetActorValue(*pSecond) != 0.0f)
+            ActorValueInfo* pwaterOnlyAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyAV_pForm);
+            ActorValueInfo* pwaterAllowedAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterAllowedAV_pForm);
+            if (pwaterOnlyAV && arRef.actorValueOwner.GetActorValue(*pwaterOnlyAV) != 0.0f)
                 eResult = PR_ONE;
-            else if (pThird && arRef.actorValueOwner.GetActorValue(*pThird) != 0.0f)
+            else if (pwaterAllowedAV && arRef.actorValueOwner.GetActorValue(*pwaterAllowedAV) != 0.0f)
                 eResult = PR_TWO;
         }
     }
@@ -3012,11 +3012,11 @@ template <>
 void BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, BSTSetKeyValuePolicy> >, 8> >::ForEachImpl<BSTSetBase<BSTSetTraits<PowerUtils::GridConnection, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<PowerUtils::PowerGrid::GatherPoweredLambda> >(
 	const BSTSetBase<BSTSetTraits<PowerUtils::GridConnection, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<PowerUtils::PowerGrid::GatherPoweredLambda>& aFunctor) const
 {
-	ConstIterator it = begin();
+	ConstIterator curr = begin();
 	ConstIterator last = end();
-	BSContainer::ForEachResult result = BSContainer::kContinue;
-	for (; it != last && result == BSContainer::kContinue; ++it) {
-		result = (*aFunctor.rFunctor)(*it);
+	BSContainer::ForEachResult eresult = BSContainer::kContinue;
+	for (; curr != last && eresult == BSContainer::kContinue; ++curr) {
+		eresult = (*aFunctor.rFunctor)(*curr);
 	}
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_188a7328

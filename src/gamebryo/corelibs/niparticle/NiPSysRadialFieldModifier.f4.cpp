@@ -53,9 +53,9 @@ static_assert(sizeof(NiPSysRadialFieldModifier) == 88, "class layout");
 NiObject* NiPSysRadialFieldModifier::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(62);
-    NiPSysRadialFieldModifier* clone = new NiPSysRadialFieldModifier;
-    CopyMembers(clone,kCloning);
-    return clone;
+    NiPSysRadialFieldModifier* pkObject = new NiPSysRadialFieldModifier;
+    CopyMembers(pkObject,kCloning);
+    return pkObject;
 }
 
 }   // namespace ns_NiPSysRadialFieldModifier_CreateClone

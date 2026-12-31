@@ -1167,12 +1167,12 @@ bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(con
     UpdateAccess access;
     access.Enter(lock);
 
-    const bool changed = BSTOptional_NiColorA_SetValueIfDifferent(&rectangle, arValue);
-    if (changed)
+    const bool valueSet = BSTOptional_NiColorA_SetValueIfDifferent(&rectangle, arValue);
+    if (valueSet)
         BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(this);
 
     access.Leave();
-    return changed;
+    return valueSet;
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent
 

@@ -122,7 +122,7 @@ void NiCullingProcess::DoCulling(NiAVObject* apObject) {
     const NiBound& bound = apObject->GetWorldBound();
     if (bound.radiusBits == 0)
         return;
-    uint32_t savedPlanes = frustumPlanes.GetActivePlanes();
+    uint32_t uiSaveActive = frustumPlanes.GetActivePlanes();
     uint32_t i;
     for (i = 0; i < 6; ++i) {
         if (frustumPlanes.IsPlaneActive(i)) {
@@ -141,7 +141,7 @@ void NiCullingProcess::DoCulling(NiAVObject* apObject) {
     } else if (TracksVisibility()) {
         apObject->GetFlags() &= ~0x40000000000ULL;
     }
-    frustumPlanes.SetActivePlanes(savedPlanes);
+    frustumPlanes.SetActivePlanes(uiSaveActive);
 }
 }   // namespace ns_NiCullingProcess_DoCulling
 

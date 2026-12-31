@@ -226,28 +226,28 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
             }
         }
 
-        BSTriShape *shape = BSGraphics_Utility_CreateTriShape(triangleCount, indices, vertexCount, positions, uvs, 0,
+        BSTriShape *poverlay = BSGraphics_Utility_CreateTriShape(triangleCount, indices, vertexCount, positions, uvs, 0,
                                          positions, 0, 0, colors, 0, 0, 0, 0, 0, false);
-        NiObjectNET_SetName_2(shape, BSFixedString("FogOfWarOverlay"));
+        NiObjectNET_SetName_2(poverlay, BSFixedString("FogOfWarOverlay"));
         ScrapHeap_Deallocate(heap, positions);
         ScrapHeap_Deallocate(heap, colors);
         ScrapHeap_Deallocate(heap, uvs);
 
-        BSEffectShaderProperty *effect = new BSEffectShaderProperty;
-        BSShaderProperty_SetMaterial(effect, effect->pMaterial, true);
-        effect->pMaterial->baseColor.x = NiColor_BLACK;
-        effect->pMaterial->baseColor.y = NiColor_BLACK_g;
-        effect->pMaterial->baseColor.z = NiColor_BLACK_b;
-        effect->SetupGeometry(shape);
-        shape->SetShaderProperty(effect);
+        BSEffectShaderProperty *pprop = new BSEffectShaderProperty;
+        BSShaderProperty_SetMaterial(pprop, pprop->pMaterial, true);
+        pprop->pMaterial->baseColor.x = NiColor_BLACK;
+        pprop->pMaterial->baseColor.y = NiColor_BLACK_g;
+        pprop->pMaterial->baseColor.z = NiColor_BLACK_b;
+        pprop->SetupGeometry(poverlay);
+        poverlay->SetShaderProperty(pprop);
 
         NiAlphaProperty *alpha = new NiAlphaProperty;
         alpha->EnableBlending();
-        shape->AttachProperty(alpha);
-        shape->m_uFlags |= 0x800;
-        shape->m_kWorldBound.m_fRadius = 1.0f;
-        shape->m_kLocal.m_Translate = NiPoint3(minExtent.x, minExtent.y, 0);
-        pparent->AttachChild(shape, true);
+        poverlay->AttachProperty(alpha);
+        poverlay->m_uFlags |= 0x800;
+        poverlay->m_kWorldBound.m_fRadius = 1.0f;
+        poverlay->m_kLocal.m_Translate = NiPoint3(minExtent.x, minExtent.y, 0);
+        pparent->AttachChild(poverlay, true);
     }
     return BSContainer::kContinue;
 }

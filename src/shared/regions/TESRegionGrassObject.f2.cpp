@@ -59,62 +59,62 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
     TESGrass* grass = pObject;
     if (!grass)
         return 0.0f;
-    TESObjectCELL* cell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, arWorldLoc.x, arWorldLoc.y, apWorldSpace, false);
-    if (!cell || (cell->sCellFlags & 1))
+    TESObjectCELL* pcell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, arWorldLoc.x, arWorldLoc.y, apWorldSpace, false);
+    if (!pcell || (pcell->sCellFlags & 1))
         return 0.0f;
-    float chance = grass->vtable->GetDensity(grass) * 0.01f;
+    float fchance = grass->vtable->GetDensity(grass) * 0.01f;
     locAsPt.Point.x = arWorldLoc.x;
     locAsPt.Point.y = arWorldLoc.y;
     if (GetParentTexture()) {
-        TESLandTexture* texture = TESObjectLAND_GetMainTexture_NiPoint3(TESObjectCELL_GetLand(cell), arWorldLoc);
-        if (!texture)
+        TESLandTexture* ptexTest = TESObjectLAND_GetMainTexture_NiPoint3(TESObjectCELL_GetLand(pcell), arWorldLoc);
+        if (!ptexTest)
             return 0.0f;
-        unsigned textureID = texture->iFormID;
+        unsigned textureID = ptexTest->iFormID;
         if (textureID != GetParentTexture()->iFormID)
             return 0.0f;
     }
     float distance = static_cast<float>(pObject->vtable->GetDistanceFromWaterLevel(pObject));
-    float water = TESObjectCELL_GetExteriorWaterHeight(cell);
+    float fwaterheight = TESObjectCELL_GetExteriorWaterHeight(pcell);
     float flandheight;
-    TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), arWorldLoc, flandheight);
+    TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(pcell), arWorldLoc, flandheight);
     switch (pObject->vtable->GetUnderwaterState(pObject)) {
     case 0:
-        if (flandheight < water + distance) return 0.0f;
+        if (flandheight < fwaterheight + distance) return 0.0f;
         break;
     case 1:
-        if (flandheight < water || flandheight > water + distance) return 0.0f;
+        if (flandheight < fwaterheight || flandheight > fwaterheight + distance) return 0.0f;
         break;
     case 2:
-        if (flandheight > water - distance) return 0.0f;
+        if (flandheight > fwaterheight - distance) return 0.0f;
         break;
     case 3:
-        if (flandheight > water || flandheight < water - distance) return 0.0f;
+        if (flandheight > fwaterheight || flandheight < fwaterheight - distance) return 0.0f;
         break;
     case 4:
-        if (fabsf(water - flandheight) < distance) return 0.0f;
+        if (fabsf(fwaterheight - flandheight) < distance) return 0.0f;
         break;
     case 5:
-        if (fabsf(water - flandheight) > distance) return 0.0f;
+        if (fabsf(fwaterheight - flandheight) > distance) return 0.0f;
         break;
     case 6:
-        if (flandheight > water + distance) return 0.0f;
+        if (flandheight > fwaterheight + distance) return 0.0f;
         break;
     case 7:
-        if (flandheight < water - distance) return 0.0f;
+        if (flandheight < fwaterheight - distance) return 0.0f;
         break;
     default: return 0.0f;
     }
     NiPoint3 normal, facenormal;
-    if (TESObjectLAND_GetLandNormal_TESLand(TESObjectCELL_GetLand(cell), arWorldLoc, normal, facenormal)) {
+    if (TESObjectLAND_GetLandNormal_TESLand(TESObjectCELL_GetLand(pcell), arWorldLoc, normal, facenormal)) {
         NiPoint3 slope;
         slope.x = normal.x;
         slope.y = normal.y;
         slope.z = normal.z;
-        float angle = TESRegionObject_ConvertNormalToAngle(slope);
-        if (angle > pObject->vtable->GetMaxSlope(pObject) || angle < pObject->vtable->GetMinSlope(pObject))
+        float fangle = TESRegionObject_ConvertNormalToAngle(slope);
+        if (fangle > pObject->vtable->GetMaxSlope(pObject) || fangle < pObject->vtable->GetMinSlope(pObject))
             return 0.0f;
     }
     if (abRegionTest)
-        chance *= TESObjectCELL_GetScaleBasedOnLocation(cell, &locAsPt, REGION_DATA_GRASS_ID, this);
-    return chance;
+        fchance *= TESObjectCELL_GetScaleBasedOnLocation(pcell, &locAsPt, REGION_DATA_GRASS_ID, this);
+    return fchance;
 }

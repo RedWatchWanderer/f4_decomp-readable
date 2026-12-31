@@ -538,16 +538,16 @@ extern BSFixedStringCS PipboyInventoryMenu_ScaleformHPGainKeySC;      // the nam
 // src: PC_PDB_2019 0x140b8e200
 void PipboyInventoryMenu::UpdateSelectionData(int aSelectedIndex, Scaleform::GFx::Value& arItemInfoObj, Scaleform::GFx::Value& arPaperDollInfoObj, Scaleform::GFx::Value& arInventoryPage)
 {
-    const PipboyObject* pSelected = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.QItemDataEntryByIndex(aSelectedIndex);
+    const PipboyObject* pitemDataEntry = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.QItemDataEntryByIndex(aSelectedIndex);
 
     StoredSelections[CurrFilterIndex] = aSelectedIndex;
 
-    PopulateItemcard(pSelected, arItemInfoObj);
-    PopulatePaperdollInfo(pSelected, arPaperDollInfoObj);
+    PopulateItemcard(pitemDataEntry, arItemInfoObj);
+    PopulatePaperdollInfo(pitemDataEntry, arPaperDollInfoObj);
 
-    if (pSelected)
+    if (pitemDataEntry)
     {
-        const PipboyPrimitiveValue<float>* pValue = pSelected->GetPrimitiveMember<float>(PipboyInventoryData_HPGainKeySC);
+        const PipboyPrimitiveValue<float>* pValue = pitemDataEntry->GetPrimitiveMember<float>(PipboyInventoryData_HPGainKeySC);
         if (pValue)
             rDataObj.SetMember(PipboyInventoryMenu_ScaleformHPGainKeySC.QString(), pValue->Value);
         else
@@ -705,11 +705,11 @@ bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
         itemIndex = StoredSelections[CurrFilterIndex];
     if (itemIndex >= 0) {
         const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventoryData.GetItemAt(itemIndex);
-        const unsigned handle = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->value;
+        const unsigned handleID = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->value;
         const PipboyArray* stacks = item->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         const unsigned stackIndex = static_cast<const PipboyPrimitiveValue<unsigned>*>((*stacks)[0])->value;
-        if (BGSInventoryInterface::IsValidHandle(handle)) {
-            InventoryInterface::Handle inventoryHandle(handle);
+        if (BGSInventoryInterface::IsValidHandle(handleID)) {
+            InventoryInterface::Handle inventoryHandle(handleID);
             ExamineMenu::ShowInspectMenu(pPlayer_2->GetHandle(), inventoryHandle, stackIndex, false, false, true);
             return true;
         }
@@ -1190,11 +1190,11 @@ void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
             break;
         }
     }
-    unsigned int uiSelectedID;
+    unsigned int selectedEntryID;
     if (pSelected)
-        uiSelectedID = pSelected->GetId();
+        selectedEntryID = pSelected->GetId();
     else
-        uiSelectedID = 0xFFFFFFFF;
+        selectedEntryID = 0xFFFFFFFF;
 
     SortItems(CurrFilterIndex);
 
@@ -1205,7 +1205,7 @@ void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
         pMenuObj->SetMember(PipboyInventoryMenu_ScaleformSortModeSC.QString(), kSort);
     }
 
-    unsigned int uiNewIndex = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.GetIndexFromObjectID(uiSelectedID);
+    unsigned int uiNewIndex = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.GetIndexFromObjectID(selectedEntryID);
     Scaleform::GFx::Value newSelectionVal(uiNewIndex != 0xFFFFFFFF ? static_cast<int>(uiNewIndex) : -1);
     aInvPage.Invoke("onSortComplete", &newSelectionVal, 1);
 }
@@ -1510,17 +1510,17 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int uistackID,
         bsuccess = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, uistackID, nullptr, true, false);
     }
     if (bsuccess) {
-        TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
-        if (object) {
-            const TESForm::FormType formType = object->formType;
+        TESBoundObject* pobj = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
+        if (pobj) {
+            const TESForm::FormType formType = pobj->formType;
             if (formType == TESForm::kNote) {
-                PlayHolotape(object);
-                if (FutureRetroHolotapes_DO_pForm && FutureRetroHolotapes_DO_pForm->GetItemIndex(object) >= 0) {
+                PlayHolotape(pobj);
+                if (FutureRetroHolotapes_DO_pForm && FutureRetroHolotapes_DO_pForm->GetItemIndex(pobj) >= 0) {
                     MiscStatManager_SetStat(::MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
                     MiscStatManager::SendStatUpdateEvent(TESTrackedEvents_strPlayedFutureRetroHolotape);
                 }
             } else if (formType == TESForm::kBook) {
-                bsuccess = ReadItem(object, handleID, uistackID, bupdate);
+                bsuccess = ReadItem(pobj, handleID, uistackID, bupdate);
             }
         }
     }
@@ -1605,13 +1605,13 @@ void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owne
 {
     arPaperDollInfoObj->objectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(arPaperDollInfoObj->data.pointer, 0, -1);
     if (pitemDataEntry) {
-        ObjectWithValue28* entries = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(pitemDataEntry, &PipboyInventoryData_PaperdollKeySC);
+        ObjectWithValue28* ppaperdollSection = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(pitemDataEntry, &PipboyInventoryData_PaperdollKeySC);
         Unknown_State* state = PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(pitemDataEntry, &PipboyInventoryData_IsPowerArmorItemKeySC);
         bool inverted = state->unk18;
         bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer_2)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer_2));
-        if (entries) {
-            for (uint32_t i = 0; i < ReadValue28(entries); ++i) {
-                Value value(entries->unk18[i]->unk18 && !blocked);
+        if (ppaperdollSection) {
+            for (uint32_t i = 0; i < ReadValue28(ppaperdollSection); ++i) {
+                Value value(ppaperdollSection->unk18[i]->unk18 && !blocked);
                 arPaperDollInfoObj->objectInterface->Scaleform_GFx_Value_ObjectInterface_PushBack(arPaperDollInfoObj->data.pointer, value);
             }
         }
@@ -1862,12 +1862,12 @@ bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID
 {
     TESObjectBOOK* pBook = static_cast<TESObjectBOOK*>(apObj);
     if (!(pBook->ucFlags & 4)) {
-        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aHandleID);
-        const ExtraDataList* pExtra = pItem ? BGSInventoryItem_GetExtraDataAt(pItem, auiStackID) : 0;
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aHandleID);
+        const ExtraDataList* pextra = pitem ? BGSInventoryItem_GetExtraDataAt(pitem, auiStackID) : 0;
         BSString booktext;
         pBook->description.GetDescription(booktext, 0);
         Inventory3DManager* pManager = &BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;
-        BookMenu::OpenBookMenu(booktext, pExtra, 0, pBook, pManager->GetModelTranslate(), pManager->GetModelRotation(),
+        BookMenu::OpenBookMenu(booktext, pextra, 0, pBook, pManager->GetModelTranslate(), pManager->GetModelRotation(),
                                pManager->GetModelScale(), false);
         arItemWasConsumed = false;
         return true;
@@ -2345,9 +2345,9 @@ template <>
 void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
                                                  Scaleform::GFx::Value& out)
 {
-    PipboyPrimitiveValue<uint32_t>* member = object->GetPrimitiveMember(memberName);
-    if (member) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+    PipboyPrimitiveValue<uint32_t>* pValue = object->GetPrimitiveMember(memberName);
+    if (pValue) {
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(pValue->value)));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_unsigned_long_unsigned_int
@@ -2535,9 +2535,9 @@ template <>
 void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
                                                  Scaleform::GFx::Value& out)
 {
-    PipboyPrimitiveValue<bool>* member = object->GetPrimitiveMember(memberName);
-    if (member) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
+    PipboyPrimitiveValue<bool>* pValue = object->GetPrimitiveMember(memberName);
+    if (pValue) {
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(pValue->value)));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool

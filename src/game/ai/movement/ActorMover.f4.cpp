@@ -605,11 +605,11 @@ bool ActorMover::GetCurrentGoal(NiPoint3& arRetLocation) const
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pPathFollowing = spController->QueryInterface(IMovementQueryPathingState_TypeString);
-        if (pPathFollowing)
+        IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingRequest> sprequest;
-            if (pPathFollowing->GetCurrentRequest(sprequest) && !sprequest->IsFlag1Set())
+            if (pqueryPathingState->GetCurrentRequest(sprequest) && !sprequest->IsFlag1Set())
             {
                 arRetLocation = sprequest->kGoalLocation;
                 bResult = true;
@@ -743,11 +743,11 @@ bool ActorMover::GetCurrentGoal(BSPathingLocation& arRetLocation) const
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pPathFollowing = spController->QueryInterface(IMovementQueryPathingState_TypeString);
-        if (pPathFollowing)
+        IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingRequest> sprequest;
-            if (pPathFollowing->GetCurrentRequest(sprequest) && !sprequest->kGoalLocation.IsFlag1Set())
+            if (pqueryPathingState->GetCurrentRequest(sprequest) && !sprequest->kGoalLocation.IsFlag1Set())
             {
                 arRetLocation = sprequest->kGoalLocation;
                 bResult = true;
@@ -855,11 +855,11 @@ bool ActorMover::GetCurrentRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPoi
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pQuery = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
-        if (pQuery)
+        IMovementQueryPathingState* pqueryPathingStateC = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
+        if (pqueryPathingStateC)
         {
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
-            if (pQuery->GetCurrentRequest(sprequest))
+            if (pqueryPathingStateC->GetCurrentRequest(sprequest))
             {
                 aspRetPathingRequest = sprequest;
                 bResult = true;
@@ -974,19 +974,19 @@ public:
 // src: PC_PDB_2019 0x140f213a0
 bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocation, DistanceFromPointToPathInfo& arRetDistanceInfo) const
 {
-    bool bResult = false;
+    bool bres = false;
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pPathFollowing = spController->unresolved_vfunc_3(IMovementQueryPathingState_TypeString);
-        if (pPathFollowing)
+        IMovementQueryPathingState* pqueryPathingState = spController->unresolved_vfunc_3(IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingSolution> sppath;
-            if (pPathFollowing->unresolved_vfunc_2(sppath))
-                bResult = sppath->ComputeDistanceFromPathAndGoal(arLocation, arRetDistanceInfo);
+            if (pqueryPathingState->unresolved_vfunc_2(sppath))
+                bres = sppath->ComputeDistanceFromPathAndGoal(arLocation, arRetDistanceInfo);
         }
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_ActorMover_ComputeDistanceFromPathAndGoal
 

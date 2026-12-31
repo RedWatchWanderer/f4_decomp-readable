@@ -23,15 +23,15 @@ extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arCloneData)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* node = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, 1);
-    if (node != nullptr) {
-        BSRangeNode_ctor(node);
-        *reinterpret_cast<void**>(node) = &BSBlastNode_vftable;
+    void* pobj = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, 1);
+    if (pobj != nullptr) {
+        BSRangeNode_ctor(pobj);
+        *reinterpret_cast<void**>(pobj) = &BSBlastNode_vftable;
     } else {
-        node = nullptr;
+        pobj = nullptr;
     }
-    BSRangeNode_CopyMembers(self, node, arCloneData);
-    return node;
+    BSRangeNode_CopyMembers(self, pobj, arCloneData);
+    return pobj;
 }
 }   // namespace ns_BSBlastNode_CreateClone
 

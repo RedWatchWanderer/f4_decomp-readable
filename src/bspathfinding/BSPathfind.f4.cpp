@@ -1599,7 +1599,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
     BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition)
 {
     BSPrecomputedNavmeshInfoSearch searchToStartOfPrecomputed;
-    bool bFoundPath = searchToStartOfPrecomputed.Pathfind(
+    bool bret = searchToStartOfPrecomputed.Pathfind(
         apActorLockData,
         arStartLocation,
         apStartMesh,
@@ -1609,7 +1609,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
         aeDoorLockDisposition,
         false);
 
-    if (bFoundPath) {
+    if (bret) {
         const BSNavmeshInfo* pStartPrecomputed = arOutNavmeshInfoPath.NavmeshInfoA[arOutNavmeshInfoPath.NavmeshInfoA.size - 1];
         if (pStartPrecomputed != apGoalMesh) {
             BSScrapNavmeshInfoPath pathToStart;
@@ -1620,7 +1620,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
 
             BSScrapNavmeshInfoPath pathToGoal;
             BSPrecomputedNavmeshInfoSearch searchToGoalOfPrecomputed;
-            bFoundPath = searchToGoalOfPrecomputed.Pathfind(
+            bret = searchToGoalOfPrecomputed.Pathfind(
                 apActorLockData,
                 arGoalLocation,
                 apGoalMesh,
@@ -1630,28 +1630,28 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
                 aeDoorLockDisposition,
                 true);
 
-            if (bFoundPath) {
+            if (bret) {
                 const BSNavmeshInfo* pGoalPrecomputed = pathToGoal.NavmeshInfoA[pathToGoal.NavmeshInfoA.size - 1];
                 if (pGoalPrecomputed != apStartMesh) {
                     if (pStartPrecomputed == pGoalPrecomputed) {
-                        bFoundPath = BSPrecomputedNavmeshInfoPathUtils::MergePaths(pathToStart, pathToGoal, arOutNavmeshInfoPath);
+                        bret = BSPrecomputedNavmeshInfoPathUtils::MergePaths(pathToStart, pathToGoal, arOutNavmeshInfoPath);
                     } else {
                         const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pPrecomputedPath =
                             BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap->GetPrecomputedPath(pStartPrecomputed, pGoalPrecomputed);
-                        bFoundPath = (pPrecomputedPath != 0);
-                        if (bFoundPath) {
-                            bFoundPath = BSPrecomputedNavmeshInfoPathUtils::MergePaths(
+                        bret = (pPrecomputedPath != 0);
+                        if (bret) {
+                            bret = BSPrecomputedNavmeshInfoPathUtils::MergePaths(
                                 pathToStart, *pPrecomputedPath, pathToGoal, arOutNavmeshInfoPath);
                         }
                     }
                 } else {
-                    bFoundPath = BSPrecomputedNavmeshInfoPathUtils::ReversePath(pathToGoal, arOutNavmeshInfoPath);
+                    bret = BSPrecomputedNavmeshInfoPathUtils::ReversePath(pathToGoal, arOutNavmeshInfoPath);
                 }
             }
         }
     }
 
-    return bFoundPath;
+    return bret;
 }
 }   // namespace ns_BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1801,19 +1801,19 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
     kProbe.usTriangle = arSourceNode.usTriangle;
     kProbe.iEdgeIndex = arLink.iEdgeIndex;
     EDGE_EXTRA_INFO_TYPE iType = BSNavmesh::GetEdgeType(kProbe);
-    bool bOk;
+    bool bret;
     if (pSrcTri && pDstTri && (iType == EIT_LEDGE_DOWN || ((pDstTri->ucTraversalFlags ^ pSrcTri->ucTraversalFlags) & 4))) {
-        bOk = arLink.pNavMesh->GetEdgeVertices(arLink.usTriangle, arLink.iEdgeIndex, &vert1, &vert2);
-        if (bOk) {
+        bret = arLink.pNavMesh->GetEdgeVertices(arLink.usTriangle, arLink.iEdgeIndex, &vert1, &vert2);
+        if (bret) {
             arSourceNode.pNavMesh->getCenter(arSourceNode.usTriangle,prevTriCenter);
             arDestNode.pNavMesh->getCenter(arDestNode.usTriangle,nextTriCenter);
             fpreferredParamFromEdge = FLT_MAX;
             if (!BSNavmeshMath::LineSegmentToLine2DIntersection(vert1, vert2, prevTriCenter, nextTriCenter, fpreferredParamFromEdge))
                 fpreferredParamFromEdge = 0.5f;
-            bOk = BSNavmesh::GetMatchingEdge(arLink, matchingEdge);
-            if (bOk) {
-                bOk = matchingEdge.pNavMesh->GetEdgeVertices(matchingEdge.usTriangle, matchingEdge.iEdgeIndex, &matchingVert1, &matchingVert2);
-                if (bOk) {
+            bret = BSNavmesh::GetMatchingEdge(arLink, matchingEdge);
+            if (bret) {
+                bret = matchingEdge.pNavMesh->GetEdgeVertices(matchingEdge.usTriangle, matchingEdge.iEdgeIndex, &matchingVert1, &matchingVert2);
+                if (bret) {
                     fpreferredParamToMatchingEdge = FLT_MAX;
                     if (!BSNavmeshMath::LineSegmentToLine2DIntersection(matchingVert1, matchingVert2, prevTriCenter, nextTriCenter, fpreferredParamToMatchingEdge))
                         fpreferredParamToMatchingEdge = 0.5f;
@@ -1823,10 +1823,10 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
                         arOutSplitData.Start.Location.pNavMesh = startLocation.pNavMesh;
                         arOutSplitData.Start.Location.usTriangle = startLocation.usTriangle;
                         arOutSplitData.Start.Location.Location = startLocation.Location;
-                        bOk = true;
+                        bret = true;
                         if (bJump) {
                             void* pMem = AllocateDefaultAlignedBytes(sizeof(MovementMessageJump));
-                            MovementMessage* pMsg = pMem ? new (pMem) MovementMessageJump(16.0f, bOk) : 0;
+                            MovementMessage* pMsg = pMem ? new (pMem) MovementMessageJump(16.0f, bret) : 0;
                             arOutSplitData.Start.spAction.BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2(pMsg);
                         } else {
                             arOutSplitData.Start.spAction.reset(nullptr);
@@ -1836,15 +1836,15 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
                         arOutSplitData.End.Location.Location = endLocation.Location;
                         arOutSplitData.End.spAction.reset(nullptr);
                     } else {
-                        bOk = false;
+                        bret = false;
                     }
                 }
             }
         }
     } else {
-        bOk = false;
+        bret = false;
     }
-    return bOk;
+    return bret;
 }
 }   // namespace ns_TrianglePathWaterAndLedgeSplitter_ShouldSplit
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2028,20 +2028,20 @@ void ForEachEdgeWithinRadius(F &arSelectionFunctor,
                              BSPathing::EdgeFoundVisitor &arVisitor) {
   MemoryContext context;
   FindTriangleForLocationTraversableFilter filter(aucActorTraversalFlags);
-  bool more = BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&arLocation, filter);
-  if (more) {
+  bool bcontinue = BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&arLocation, filter);
+  if (bcontinue) {
     MeshQueue meshesA;
     BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->methods->nearby(BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS, arLocation, afRadius,
                                    meshesA);
     for (const MeshRef &source : meshesA) {
       MeshRef cur(source);
       BSNavmesh *owned = cur.ptr;
-      if (!more) {
+      if (!bcontinue) {
         if (owned && !_InterlockedDecrement(&owned->references))
           cur.ptr->methods->destroy(cur.ptr, 1);
         break;
       }
-      more = ForEachEdgeWithinRadius_BSTSmartPointer(arSelectionFunctor, cur, arLocation.Location,
+      bcontinue = ForEachEdgeWithinRadius_BSTSmartPointer(arSelectionFunctor, cur, arLocation.Location,
                            afRadius, aucActorTraversalFlags, arVisitor);
       if (owned && !_InterlockedDecrement(&owned->references))
         cur.ptr->methods->destroy(cur.ptr, 1);

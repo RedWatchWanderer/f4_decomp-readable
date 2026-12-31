@@ -443,16 +443,16 @@ bool BSPathingSearchRayCast::RayCastRecurse(const BSPathingLocation& arStart, co
     float distance=computeDirection(direction,arGoal,arStart);
     BSPathingLocation start;
     BSTArray_Add_BSPathingNode_576(&arPathNodeArray,BSPathingLocation_ctor_2(&start,arStart));
-    int steps = int(distance / fActorRadius);
+    int isteps = int(distance / fActorRadius);
     float lastX=arStart.Location.x,lastY=arStart.Location.y,lastZ=arStart.Location.z;
     NiPoint3 currentStart(lastX,lastY,lastZ);
-    PathPoints pathArray(steps);
+    PathPoints pathArray(isteps);
     pathArray.Add(NiPoint3(lastX,lastY,lastZ));
 
     NiPoint3 snappedGoal = NiPoint3::ZERO;
     bool success = true;
-    for (int i=0; i<=steps && success; ++i) {
-        NiPoint3 currentPos = i < steps ? NiPoint3(lastX,lastY,lastZ) + fActorRadius * direction : NiPoint3(arGoal);
+    for (int i=0; i<=isteps && success; ++i) {
+        NiPoint3 currentPos = i < isteps ? NiPoint3(lastX,lastY,lastZ) + fActorRadius * direction : NiPoint3(arGoal);
         currentPos.z = lastZ;
         success = RayCast(currentStart,currentPos,snappedGoal,fMaxStep);
         if (!success && fMaxJump > 0.0f && RayCast(currentStart,currentPos,snappedGoal,fMaxJump)) {

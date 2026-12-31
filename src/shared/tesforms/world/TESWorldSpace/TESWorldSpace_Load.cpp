@@ -306,9 +306,9 @@ bool TESWorldSpace::Load(TESFile *apFile)
         case 0x4554424f:
         case 0x4c4d424f:
         case 0x544c424f: {
-            BGSMod::Template::Items *pTemplate = GetObjectTemplate();
-            if (pTemplate)
-                BGSMod_Template_Items_Load(pTemplate, apFile);
+            BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case 0x5444484d: {

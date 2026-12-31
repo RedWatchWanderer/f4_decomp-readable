@@ -647,16 +647,16 @@ extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSi
 // src: PC_PDB_2019 0x140d0a220
 void BGSSaveGameBuffer::ShiftBuffer(unsigned int aiPosition, int aiAmount)
 {
-    int newBufferSize = static_cast<int>(iBufferPosition) + aiAmount;
-    if (newBufferSize > 0)
+    int ishiftedPosition = static_cast<int>(iBufferPosition) + aiAmount;
+    if (ishiftedPosition > 0)
     {
-        ExpandBuffer(static_cast<unsigned int>(newBufferSize));
+        ExpandBuffer(static_cast<unsigned int>(ishiftedPosition));
         if (pSaveLoadManager->flag3c == 0)
         {
             BGSSaveLoadBuffer block = Buffer;
             memmove_s(block.pBuffer + aiPosition + aiAmount, iBufferSize - aiPosition - aiAmount, block.pBuffer + aiPosition, iBufferPosition - aiPosition);
         }
-        iBufferPosition = static_cast<unsigned int>(newBufferSize);
+        iBufferPosition = static_cast<unsigned int>(ishiftedPosition);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_ShiftBuffer

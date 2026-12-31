@@ -1032,18 +1032,18 @@ extern MoviePlayer* pMoviePlayer;      // MoviePlayer singleton
 unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 {
     const Movie::PlaybackSettings* pSettings = (const Movie::PlaybackSettings*)apSettings;
-    Movie* pMovie = new Movie;
+    Movie* pmovie = new Movie;
     Movie::PlaybackSettings settings = {};
     settings.ucFlags = pSettings->ucFlags;
     settings.uiID = pSettings->uiID;
     settings.pFileName = pSettings->pFileName;
     settings.pUserData = pSettings->pUserData;
     settings.ucFlags |= 0x75;
-    pMovie->OpenBink(settings);
+    pmovie->OpenBink(settings);
     MoviePlayer* pPlayer = pMoviePlayer;
-    pPlayer->pThreadLoadedMovie = pMovie;
+    pPlayer->pThreadLoadedMovie = pmovie;
     pPlayer->hMovieLoadingThreadHandle = 0;
-    pPlayer->bUseThreadLoadedMovie = pMovie != 0;
+    pPlayer->bUseThreadLoadedMovie = pmovie != 0;
     pPlayer->fpThreadLoadCallback();
     pPlayer->fpThreadLoadCallback = 0;
     return 0;

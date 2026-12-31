@@ -337,9 +337,9 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
           (proc != 2 || eProcedure != 3 ||
            (spnewTarget.ptr != spoldTarget.ptr && spnewTarget.ptr))) {
         Actor *actor = arContext.package->rProcessingActor;
-        AIProcess *process = actor->pCurrentProcess;
+        AIProcess *pproc = actor->pCurrentProcess;
         Actor_ClearLookAtTarget(actor);
-        AIProcess_SetupNewPackage(process);
+        AIProcess_SetupNewPackage(pproc);
         sameProcedure = false;
         hPrevTargetObject = hCurrentTargetObject;
         unsigned char previousMarker = cCurrentTargetMarker;
@@ -352,36 +352,36 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
         }
         RefOwner spcurrentTargetObject;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hCurrentTargetObject, spcurrentTargetObject);
-        unsigned marker;
+        unsigned uitargetMarker;
         TESObjectREFR *currentTarget = spcurrentTargetObject.ptr;
         if (abUseFurnitureInfo) {
           SandboxFurnitureInfo &furniture =
               PotentialFurnitures[PotentialTargets[auiNextTargetIndex].iFurnitureIndex];
           EntryPoint entryData;
           entryData = furniture.entryData;
-          marker = furniture.marker;
-          cCurrentTargetMarker = static_cast<unsigned char>(marker);
-          process = actor->pCurrentProcess;
-          if (process) {
-            AIProcess_SetFurniture(process, *actor, ObjectRefHandle(hCurrentTargetObject));
-            AIProcess_SetFurnitureMarkerID(process, marker);
-            AIProcess_SetFurnitureIdle(process, entryData.pIdle);
-            AIProcess_SetFurnitureEntryPosition(process, entryData.position);
-            AIProcess_SetFurnitureEntryAngle(process, entryData.angle);
-            AIProcess_SetFurnitureSubgraphID(process, entryData.subgraph);
+          uitargetMarker = furniture.marker;
+          cCurrentTargetMarker = static_cast<unsigned char>(uitargetMarker);
+          pproc = actor->pCurrentProcess;
+          if (pproc) {
+            AIProcess_SetFurniture(pproc, *actor, ObjectRefHandle(hCurrentTargetObject));
+            AIProcess_SetFurnitureMarkerID(pproc, uitargetMarker);
+            AIProcess_SetFurnitureIdle(pproc, entryData.pIdle);
+            AIProcess_SetFurnitureEntryPosition(pproc, entryData.position);
+            AIProcess_SetFurnitureEntryAngle(pproc, entryData.angle);
+            AIProcess_SetFurnitureSubgraphID(pproc, entryData.subgraph);
             if (entryData.left == FLT_MAX && entryData.right == FLT_MAX)
-              AIProcess_SetFurnitureEntryFootstepDeltaTarget(process, -1.f);
+              AIProcess_SetFurnitureEntryFootstepDeltaTarget(pproc, -1.f);
             else
-              AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(process, entryData.left, entryData.right);
+              AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(pproc, entryData.left, entryData.right);
             if (currentTarget)
-              AIProcess_LoadFurnitureSubGraph(process, *actor, *currentTarget, true);
+              AIProcess_LoadFurnitureSubGraph(pproc, *actor, *currentTarget, true);
           }
         } else {
           if (currentTarget)
-            marker = TESObjectREFR_SetFirstFreeMarkerReserved(currentTarget, &arActor, false);
+            uitargetMarker = TESObjectREFR_SetFirstFreeMarkerReserved(currentTarget, &arActor, false);
           else
-            marker = ~0u;
-          cCurrentTargetMarker = marker == ~0u ? 0 : static_cast<unsigned char>(marker);
+            uitargetMarker = ~0u;
+          cCurrentTargetMarker = uitargetMarker == ~0u ? 0 : static_cast<unsigned char>(uitargetMarker);
         }
         ucProcedureWeight[eProcedure] = 1;
         if (eProcedure == 2) {
@@ -394,7 +394,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
             ActorOwner spcurrentUser;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(markerUser, spcurrentUser);
             if (!spcurrentUser.ptr || spcurrentUser.ptr == &arActor) {
-              TESObjectREFR_SetMarkerReserved(spprev.ptr, marker, &arActor, true, false);
+              TESObjectREFR_SetMarkerReserved(spprev.ptr, uitargetMarker, &arActor, true, false);
               eProcedure = 2;
               ObjectRefHandle& current = hCurrentTargetObject;
               current = hPrevTargetObject;

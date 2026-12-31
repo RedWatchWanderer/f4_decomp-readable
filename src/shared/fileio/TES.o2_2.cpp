@@ -244,26 +244,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x3fff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x3fff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x3fff] = item;
-    long tail = writeTail;
-    if (items[tail & 0x3fff]) {
+    items[i & 0x3fff] = item;
+    long j = writeTail;
+    if (items[j & 0x3fff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x3fff]);
+            j = writeTail;
+        } while (items[j & 0x3fff]);
     }
 }
 
@@ -797,17 +797,17 @@ struct Caps {
     int BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& clip);
 };
 int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& arHandle) {
-    Clip* c = arHandle;
+    Clip* pentry = arHandle;
     int result = 0;
-    unsigned int s = c->flags & 0x70000000;
-    if (s == 0x10000000 || s == 0x20000000) {
+    unsigned int state = pentry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
         Mgr* m = &mgr;
         {
             Info info;
-            if (m->graph.BSResource_Streamer_PopMatchingEntry_BSShaderData(c, &info)) m->BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(c, &info, 0);
+            if (m->graph.BSResource_Streamer_PopMatchingEntry_BSShaderData(pentry, &info)) m->BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(pentry, &info, 0);
         }
-        s = c->flags & 0x70000000;
-        if (s != 0x30000000 && s != 0x40000000) result = 1;
+        state = pentry->flags & 0x70000000;
+        if (state != 0x30000000 && state != 0x40000000) result = 1;
     }
     return result;
 }

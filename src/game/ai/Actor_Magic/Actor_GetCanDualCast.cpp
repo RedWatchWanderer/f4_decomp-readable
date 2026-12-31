@@ -282,8 +282,8 @@ extern NiPointer<PlayerCharacter> pPlayer;
 bool Actor::GetCanDualCast()
 {
     bool bResult = false;
-    MagicItem* pSpell = pSelectedSpell[MagicSystem::LEFT_HAND];
-    if (pSpell)
+    MagicItem* pspell = pSelectedSpell[MagicSystem::LEFT_HAND];
+    if (pspell)
     {
         unsigned char uiCasterMask = 0;
         bool bNoCaster = true;
@@ -298,12 +298,12 @@ bool Actor::GetCanDualCast()
             }
             bNoCaster = uiCasterMask == 0;
         }
-        if (uiCasterMask == 0 && pSpell == pSelectedSpell[MagicSystem::RIGHT_HAND] && pSpell->GetSpellType() == MagicSystem::SPELL)
+        if (uiCasterMask == 0 && pspell == pSelectedSpell[MagicSystem::RIGHT_HAND] && pspell->GetSpellType() == MagicSystem::SPELL)
         {
             if (this == TESObjectREFR_pPlayerRefr)
             {
                 float fok = 0.0f;
-                BGSObjectInstance instance(pSpell, 0);
+                BGSObjectInstance instance(pspell, 0);
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CAN_DUAL_CAST_SPELL, pPlayer, &instance, &fok);
                 bResult = (fok != 0.0f);
             }

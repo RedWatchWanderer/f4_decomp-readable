@@ -93,11 +93,11 @@ struct BSBethesdaPlatform
 Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t auiRequestId)
 {
     CriticalSectionGuard guard(lock);
-    Entry* result = 0;
+    Entry* prequest = 0;
     std::map<uint64_t, Entry*>::iterator it = entries.find(auiRequestId);
     if (it != entries.end())
-        result = it->second;
-    return result;
+        prequest = it->second;
+    return prequest;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetRequest
 

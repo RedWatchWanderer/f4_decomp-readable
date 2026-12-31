@@ -537,10 +537,10 @@ struct DistanceEventHandler
 
 bool DistanceEventHandler::GameScript_DistanceEventHandler_ValidDistanceObject(void* ahObj)
 {
-    IObjectHandlePolicy* inner = mid->GetInner();
-    bool different = ahObj != inner->GetTarget();
+    IObjectHandlePolicy* rhandlePolicy = mid->GetInner();
+    bool different = ahObj != rhandlePolicy->GetTarget();
     if (different)
-        different = inner->Query(0x40, ahObj) || inner->Query(0xa1, ahObj);
+        different = rhandlePolicy->Query(0x40, ahObj) || rhandlePolicy->Query(0xa1, ahObj);
     return different;
 }
 }   // namespace ns_GameScript_DistanceEventHandler_ValidDistanceObject

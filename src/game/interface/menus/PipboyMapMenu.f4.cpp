@@ -232,42 +232,42 @@ inline void SetCoordinate(MovieValue& corner, const char* axis, PipNumber* numbe
 }
 void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
     MovieValue currTab;
-    bool local = false;
+    bool showingLocalMap = false;
     menu->display->Get("CurrentTab", currTab);
-    if (currTab.GetType() == MovieValue::UInt) local = currTab.data.integer == 1;
+    if (currTab.GetType() == MovieValue::UInt) showingLocalMap = currTab.data.integer == 1;
     MovieValue MarkersArrayObj;
-    menu->display->Get(local ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
+    menu->display->Get(showingLocalMap ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
     if (MarkersArrayObj.GetType() == MovieValue::Array)
-        PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, local ? 1u : 0u);
-    MapData* map = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
-    PipObject* coordinates = local ? map->local : map->world;
+        PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, showingLocalMap ? 1u : 0u);
+    MapData* rmapData = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
+    PipObject* rmapExtents = showingLocalMap ? rmapData->local : rmapData->world;
     MovieValue mapNWCorner;
-    menu->display->Get(local ? "LocalMapNWCorner" : "WorldMapNWCorner", mapNWCorner);
+    menu->display->Get(showingLocalMap ? "LocalMapNWCorner" : "WorldMapNWCorner", mapNWCorner);
     if (mapNWCorner.IsObject()) {
-        SetCoordinate(mapNWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestXKeySC));
-        SetCoordinate(mapNWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthWestYKeySC));
+        SetCoordinate(mapNWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthWestXKeySC));
+        SetCoordinate(mapNWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthWestYKeySC));
     }
     MovieValue mapNECorner;
-    menu->display->Get(local ? "LocalMapNECorner" : "WorldMapNECorner", mapNECorner);
+    menu->display->Get(showingLocalMap ? "LocalMapNECorner" : "WorldMapNECorner", mapNECorner);
     if (mapNECorner.IsObject()) {
-        SetCoordinate(mapNECorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastXKeySC));
-        SetCoordinate(mapNECorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsNorthEastYKeySC));
+        SetCoordinate(mapNECorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthEastXKeySC));
+        SetCoordinate(mapNECorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthEastYKeySC));
     }
     MovieValue mapSWCorner;
-    menu->display->Get(local ? "LocalMapSWCorner" : "WorldMapSWCorner", mapSWCorner);
+    menu->display->Get(showingLocalMap ? "LocalMapSWCorner" : "WorldMapSWCorner", mapSWCorner);
     if (mapSWCorner.IsObject()) {
-        SetCoordinate(mapSWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestXKeySC));
-        SetCoordinate(mapSWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(coordinates, &PipboyMapData_MapExtentsSouthWestYKeySC));
+        SetCoordinate(mapSWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsSouthWestXKeySC));
+        SetCoordinate(mapSWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsSouthWestYKeySC));
     }
-    if (local) {
-        MovieValue location(PipboyMapData_GetCurrCellName(map));
+    if (showingLocalMap) {
+        MovieValue location(PipboyMapData_GetCurrCellName(rmapData));
         menu->display->Set("CurrLocationName", location);
     } else {
-        MovieValue location(PipboyMapData_GetCurrWorldspaceName(map));
+        MovieValue location(PipboyMapData_GetCurrWorldspaceName(rmapData));
         menu->display->Set("CurrLocationName", location);
     }
     {
-        MovieValue texture(PipboyMapData_GetWorldMapTextureName(map));
+        MovieValue texture(PipboyMapData_GetWorldMapTextureName(rmapData));
         menu->display->Set("WorldMapTextureName", texture);
     }
 }
@@ -877,7 +877,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                                                 &playerLockData, BSPathing::DLD_DEFAULT);
 
                 bool bFound = false;
-                bool bSameWorld = false;
+                bool matchingParents = false;
                 int door = 0x7fffffff;
                 for (int i = (int)retPath.PathA.GetSize() - 1; !bFound && i >= 0; --i)
                 {
@@ -887,12 +887,12 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                         TESObjectREFRPtr sptrackingRef;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(doorHandle, sptrackingRef);
                         TESWorldSpace* pWorld = spLinkedMarker->GetWorldspace();
-                        while (sptrackingRef && !bSameWorld && pWorld)
+                        while (sptrackingRef && !matchingParents && pWorld)
                         {
-                            for (TESWorldSpace* pDoorWorld = sptrackingRef->GetWorldspace(); NotSame(pDoorWorld, pWorld, bSameWorld); pDoorWorld = pDoorWorld->GetParentWorldSimple()) { }
+                            for (TESWorldSpace* ptestWorld1 = sptrackingRef->GetWorldspace(); NotSame(ptestWorld1, pWorld, matchingParents); ptestWorld1 = ptestWorld1->GetParentWorldSimple()) { }
                             pWorld = pWorld->GetParentWorldSimple();
                         }
-                        if (bSameWorld)
+                        if (matchingParents)
                         {
                             door = i;
                             bFound = true;
@@ -900,7 +900,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                     }
                 }
 
-                if (bSameWorld)
+                if (matchingParents)
                 {
                     unsigned int markerArrayIndex = 0;
                     // Q14: restrict lets the table read move ahead of the functor stores
@@ -1693,11 +1693,11 @@ public:
 // src: PC_PDB_2019 0x140b87410
 void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& arMarkerArray, Scaleform::GFx::Movie* apMovie,
                                          MapMarker::MARKER_SCOPE aeScope) {
-    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPowerArmorMarker(aeScope);
-    if (marker.GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
+    const PipboyObject& rpowerArmorMarker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPowerArmorMarker(aeScope);
+    if (rpowerArmorMarker.GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
         Scaleform::GFx::Value sfPowerArmorMarker;
         apMovie->CreateObject(&sfPowerArmorMarker);
-        UpdateMarker(sfPowerArmorMarker, marker, "$PowerArmorMarkerName", kPowerArmor);
+        UpdateMarker(sfPowerArmorMarker, rpowerArmorMarker, "$PowerArmorMarkerName", kPowerArmor);
         arMarkerArray.PushBack(sfPowerArmorMarker);
     }
 }
@@ -1997,28 +1997,28 @@ extern PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140b88120
 void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
-    bool localMap = false;
+    bool showingLocalMap = false;
     Scaleform::GFx::Value currTab;
     root->GetMember("CurrentTab", &currTab);
     if (currTab.IsInt()) {
-        localMap = currTab.GetInt() == 1;
+        showingLocalMap = currTab.GetInt() == 1;
     }
-    TESForm* area;
-    if (localMap) {
+    TESForm* pmarkerSpace;
+    if (showingLocalMap) {
         if (pPlayer_2->GetWorldspace()) {
-            area = pPlayer_2->GetWorldspace();
+            pmarkerSpace = pPlayer_2->GetWorldspace();
         } else {
-            area = pPlayer_2->parentCell;
+            pmarkerSpace = pPlayer_2->parentCell;
         }
     } else {
-        area = WorldCameraMode::DetermineMapWorld();
+        pmarkerSpace = WorldCameraMode::DetermineMapWorld();
     }
-    if (area) {
+    if (pmarkerSpace) {
         NiPoint3 markerMapCoord(afMapX, afMapY, 0.0f);
-        if (!localMap && (static_cast<TESWorldSpace*>(area)->worldFlags & 0x40) == 0) {
-            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(markerMapCoord, true);
+        if (!showingLocalMap && (static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & 0x40) == 0) {
+            static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
         }
-        pPlayer_2->SetPlayerMapMarker(markerMapCoord, area);
+        pPlayer_2->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
 }
 }   // namespace ns_PipboyMapMenu_SetPlayerMarker
@@ -2434,15 +2434,15 @@ int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, P
             PipboyMapMenu_UpdateMarker(ctx->entry, object, TextRef_BSFixedStringCS_ctor_3(name).c_str(), type);
         }
         ctx->entry->SetMember("undiscovered", !PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_LocationDiscoveredFlagKeySC)->GetValue());
-        PrimitiveValue<bool>* cleared = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_DungeonClearedStatusSC);
-        if (cleared)
-            ctx->entry->SetMember("dungeonCleared", cleared->value);
-        PrimitiveValue<bool>* owned = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopOwnedSC);
-        if (owned)
-            ctx->entry->SetMember("workshopOwned", owned->value);
-        PrimitiveValue<uint32_t>* population = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_WorkshopPopulationSC);
-        if (population)
-            ctx->entry->SetMember("workshopPopulation", population->value);
+        PrimitiveValue<bool>* pclearedStatus = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_DungeonClearedStatusSC);
+        if (pclearedStatus)
+            ctx->entry->SetMember("dungeonCleared", pclearedStatus->value);
+        PrimitiveValue<bool>* pworkshopOwned = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopOwnedSC);
+        if (pworkshopOwned)
+            ctx->entry->SetMember("workshopOwned", pworkshopOwned->value);
+        PrimitiveValue<uint32_t>* pwsPopulation = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_WorkshopPopulationSC);
+        if (pwsPopulation)
+            ctx->entry->SetMember("workshopPopulation", pwsPopulation->value);
         PrimitiveValue<float>* happy = PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopHappinessPctSC);
         if (happy)
             ctx->entry->SetMember("workshopHappyPct", (double)happy->value);

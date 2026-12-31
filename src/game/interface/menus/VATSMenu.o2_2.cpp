@@ -38,11 +38,11 @@ static __forceinline void HavokToWorld(NiPoint3 &arPos, const hkVector4f &center
 // src: PC_PDB_2019 0x140bd4620
 void GetTargetPosition(const TESObjectREFR &arTarget, NiPoint3 &arPos) {
   const TESObjectREFR *pActor = arTarget.cFormType == 0x41 ? &arTarget : 0;
-  AIProcess *pProcess = pActor ? GetProcess(static_cast<const Actor &>(arTarget)) : 0;
-  if (pProcess) {
-    bhkNPCollisionObject *pBound = AIProcess_GetPoseBound(pProcess);
+  AIProcess *paiProcess = pActor ? GetProcess(static_cast<const Actor &>(arTarget)) : 0;
+  if (paiProcess) {
+    bhkNPCollisionObject *pposeBound = AIProcess_GetPoseBound(paiProcess);
     hkAabb aabb;
-    if (pBound && pBound->GetAabb(aabb)) {
+    if (pposeBound && pposeBound->GetAabb(aabb)) {
       hkVector4f center;
       center.setAdd(aabb.m_max, aabb.m_min);
       center.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

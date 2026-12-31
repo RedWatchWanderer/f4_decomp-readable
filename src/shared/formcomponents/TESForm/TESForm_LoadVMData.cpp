@@ -346,11 +346,11 @@ void TESForm::LoadVMData(TESFile* apFile) const
             else
             {
                 void* pbuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, 8);
-                uint64_t uiHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(cFormType, this);
+                uint64_t kobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(cFormType, this);
                 apFile->GetChunkData(pbuffer, uiSize);
                 if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_TESDataHandler->bBackgroundLoadVMData)
                 {
-                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, uiHandle, apFile, Unk50() != 0);
+                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, kobjHandle, apFile, Unk50() != 0);
                     pIOManager_2->AddTask(ptask);
                 }
                 else
@@ -358,7 +358,7 @@ void TESForm::LoadVMData(TESFile* apFile) const
                     {
                         BSMemStorage kstorage(pbuffer, uiSize);
                         GameScript::DataFileHandleReaderWriter khandleReaderWriter(*apFile, pvm->GetObjectHandlePolicy());
-                        rbindPolicy.LoadFromBoundInfoBuffer(uiHandle, khandleReaderWriter, kstorage);
+                        rbindPolicy.LoadFromBoundInfoBuffer(kobjHandle, khandleReaderWriter, kstorage);
                     }
                     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
                 }

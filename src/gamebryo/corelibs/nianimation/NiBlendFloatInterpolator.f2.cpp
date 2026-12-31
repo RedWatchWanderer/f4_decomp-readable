@@ -261,7 +261,7 @@ public:
 bool NiBlendFloatInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     float fTotalNormalizedWeight = 1.0f;
-    bool bModified = false;
+    bool bModifiedValue = false;
     m_fFloatValue = 0.0f;
 
     for (unsigned char uc = 0; uc < m_ucArraySize; uc++) {
@@ -274,7 +274,7 @@ bool NiBlendFloatInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTar
 
             float fvalue2;
             if (m_pkInterpArray[uc].m_spInterpolator->Update(fUpdateTime, pkInterpTarget, fvalue2)) {
-                bModified = true;
+                bModifiedValue = true;
                 m_fFloatValue += fvalue2 * m_pkInterpArray[uc].m_fNormalizedWeight;
             } else {
                 fTotalNormalizedWeight -= m_pkInterpArray[uc].m_fNormalizedWeight;
@@ -283,7 +283,7 @@ bool NiBlendFloatInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTar
     }
 
     m_fFloatValue /= fTotalNormalizedWeight;
-    if (!bModified) {
+    if (!bModifiedValue) {
         fValue = NiInterpolator_INVALID_FLOAT;
         m_fFloatValue = NiInterpolator_INVALID_FLOAT;
         return false;

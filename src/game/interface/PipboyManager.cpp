@@ -452,9 +452,9 @@ static_assert(sizeof(PipboyManager) == 496, "PipboyManager layout");
 // src: PC_PDB_2019 0x140c1eef0
 PipboyManager::~PipboyManager() throw() {
     const BSFixedString& menuName = InterfaceStrings::QPipboyMenu();
-    Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(menuName);
-    if (renderer) {
-        renderer->Release();
+    Interface3D::Renderer* prenderer = Interface3D::Renderer::GetByName(menuName);
+    if (prenderer) {
+        prenderer->Release();
     }
 
     bool wasActive;
@@ -727,10 +727,10 @@ void PipboyManager_OnPipboyOpenAnim(PipboyManager* object);
 
 void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAnimType, bool abNoAnim)
 {
-    bool enabled = abNoAnim || PowerArmor_QActorInPowerArmor(pPlayer_2) != 0;
+    bool bnoAnim = abNoAnim || PowerArmor_QActorInPowerArmor(pPlayer_2) != 0;
     if (bPipboyOpening == 0)
     {
-        bPipboyOpening = !enabled;
+        bPipboyOpening = !bnoAnim;
         BSFixedString_operator_assign(&unk190, astrMenuToOpen);
 
         uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
@@ -745,7 +745,7 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
         PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
         PipboyManager_StartAnimationGraphListening(this);
 
-        if (!enabled)
+        if (!bnoAnim)
             pPlayer_2->unk48.unk08(astrAnimType);
 
         PipboyManager_OnPipboyOpenAnim(this);
@@ -1252,8 +1252,8 @@ public:
 void PipboyMenuTargetHelper::Setup(IMenu* arMenu, const void* aStandardVP, const void* aPowerArmorVP)
 {
     BSFixedString_operator_assign(&arMenu->menuName, InterfaceStrings_QPipboyMenu());
-    const void* source = PowerArmor_QActorInPowerArmor(pPlayer_2) ? aPowerArmorVP : aStandardVP;
-    arMenu->SetSource(source);
+    const void* rviewportRect = PowerArmor_QActorInPowerArmor(pPlayer_2) ? aPowerArmorVP : aStandardVP;
+    arMenu->SetSource(rviewportRect);
 }
 }   // namespace ns_PipboyManager_AddMenuToPipboy
 
@@ -1389,9 +1389,9 @@ void PipboyManager::PipboyManager_RaisePipboy()
     if (eLoweringReason == 0)
         return;
     _PipboyRaising = true;
-    void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
-    if (obj)
-        Interface3D_Renderer_Enable(obj, 0);
+    void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
+    if (prenderer)
+        Interface3D_Renderer_Enable(prenderer, 0);
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (PowerArmor_QActorInPowerArmor(pPlayer_2))
             MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_MenuCursor, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
@@ -2501,17 +2501,17 @@ const BSFixedString* InterfaceStrings_QPipboyMenu(); // InterfaceStrings::QPipbo
 
 void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
 {
-    bool inPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
+    bool bpowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
     const BSFixedString* menuName = InterfaceStrings_QPipboyMenu();
-    Renderer* renderer = Interface3D_Renderer_GetByName(menuName);
-    if (renderer == nullptr) {
+    Renderer* prenderer = Interface3D_Renderer_GetByName(menuName);
+    if (prenderer == nullptr) {
         menuName = InterfaceStrings_QPipboyMenu();
-        renderer = Interface3D_Renderer_Create(menuName, UIDP_STANDARD, 0.0, false);
+        prenderer = Interface3D_Renderer_Create(menuName, UIDP_STANDARD, 0.0, false);
     }
     BSFixedString_operator_assign(&this->_3DModelManager.str3DRendererName, InterfaceStrings_QPipboyMenu());
-    Interface3D_Renderer_Enable(renderer, false);
-    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
-    if (inPowerArmor) {
+    Interface3D_Renderer_Enable(prenderer, false);
+    Interface3D_Renderer_MainScreen_SetBackgroundMode(prenderer, Interface3D::BG_LIVE);
+    if (bpowerArmor) {
         PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
             PowerArmorGeometry_ShowPipboyPAGeometry(geometry);
@@ -2526,35 +2526,35 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
             } else {
                 attached = nullptr;
             }
-            Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, attached);
+            Interface3D_Renderer_MainScreen_SetScreenAttached3D(prenderer, attached);
         }
-        renderer->bUseFullPremultAlpha = true;
-        Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, Interface3D::SM_SCREEN_ATTACHED, BSFixedString_QString(&standardScreenGeomName), nullptr);
+        prenderer->bUseFullPremultAlpha = true;
+        Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer, Interface3D::SM_SCREEN_ATTACHED, BSFixedString_QString(&standardScreenGeomName), nullptr);
     } else {
         PipboyManager_RefreshPipboyRenderSurface(this);
         PlayerCharacter* player = pPlayer_2;
         NiAVObject* player3D = ((NiAVObject* (__fastcall*)(PlayerCharacter*))((void**)player->vtable)[0x460 / 8])(player); // Get3D // src: PDB 1.10.155
-        Interface3D_Renderer_MainScreen_SetWorldAttached3D(renderer, player3D);
+        Interface3D_Renderer_MainScreen_SetWorldAttached3D(prenderer, player3D);
         PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
             PowerArmorGeometry_HidePipboyPAGeometry(geometry);
         }
     }
-    EffectControl* effect = Interface3D_Renderer_Offscreen_QPipboyEffectControl(renderer);
-    effect->bDoScanlines = !inPowerArmor;
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_PIPBOY);
-    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_PIPBOY);
-    renderer->bHideScreenWhenDisabled = inPowerArmor;
-    Interface3D_Renderer_Enable(renderer, false);
-    if (inPowerArmor) {
+    EffectControl* effect = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
+    effect->bDoScanlines = !bpowerArmor;
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer, Interface3D::OM_PIPBOY);
+    Interface3D_Renderer_Offscreen_SetPostEffect(prenderer, Interface3D::PE_PIPBOY);
+    prenderer->bHideScreenWhenDisabled = bpowerArmor;
+    Interface3D_Renderer_Enable(prenderer, false);
+    if (bpowerArmor) {
         float emitIntensity = fPipboyScreenEmitIntensityPA_uValue_str;
-        renderer->fMenuDiffuseIntensityPA = fPipboyScreenDiffuseIntensityPA_uValue_str;
-        renderer->fMenuEmitIntensityPA = emitIntensity;
+        prenderer->fMenuDiffuseIntensityPA = fPipboyScreenDiffuseIntensityPA_uValue_str;
+        prenderer->fMenuEmitIntensityPA = emitIntensity;
         BSShaderManager_St_fPipboyScreenEmitIntensity = fPipboyScreenEmitIntensityPA_uValue_str;
     } else {
         float emitIntensity = fPipboyScreenEmitIntensity_uValue_str;
-        renderer->fMenuDiffuseIntensityWA = fPipboyScreenDiffuseIntensity_uValue_str;
-        renderer->fMenuEmitIntensityWA = emitIntensity;
+        prenderer->fMenuDiffuseIntensityWA = fPipboyScreenDiffuseIntensity_uValue_str;
+        prenderer->fMenuEmitIntensityWA = emitIntensity;
     }
 }
 }   // namespace ns_PipboyManager_EnablePipboyShader
@@ -2622,9 +2622,9 @@ void PipboyManager::ProcessLoweringReason()
     if ((eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
     {
         void* created = InterfaceStrings_QPipboyMenu();
-        void* entry = Interface3D_Renderer_GetByName(created);
-        if (entry)
-            Interface3D_Renderer_Disable(entry);
+        void* prenderer = Interface3D_Renderer_GetByName(created);
+        if (prenderer)
+            Interface3D_Renderer_Disable(prenderer);
     }
 
     switch (eLoweringReason)
@@ -3555,11 +3555,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = PipboyManager_lambda_500049ae_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = PipboyManager_lambda_500049ae_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];

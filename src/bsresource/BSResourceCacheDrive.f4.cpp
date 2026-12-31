@@ -262,8 +262,8 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
         }
     }
 
-    const bool bHasOps = Ops.size != 0;
-    if (!bHasOps)
+    const bool bresult = Ops.size != 0;
+    if (!bresult)
     {
         if (bFoundCachedFile)
             arCtx.bFullyCached = true;
@@ -278,7 +278,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
         BSResource_CacheEventSource.Notify(event);
     }
     UnknownVirtual18(uiTotal);
-    return bHasOps;
+    return bresult;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_ValidateFiles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -618,15 +618,15 @@ extern void BSResource_CacheDrive_Task_OnValid(const OpPtr &, CacheDrive &);
 void CacheDrive::Task::Cache(CacheContext &arCtx) {
   BSTSmartPointer<AsyncStream> spdestAsync;
   BSTSmartPointer<Stream> spdest;
-  ErrorCode result = CopyFailed;
+  ErrorCode eerrorcode = CopyFailed;
   if (!bInitialCachingCompleted)
     BeginInitialCaching();
   for (OpPtr &op : Ops) {
     if (bCancel)
       break;
-    unsigned priority = op->uiPriority;
-    arCtx.ruiCurrentPriority = priority;
-    if (priority >= arCtx.uiInitialTargetPriority)
+    unsigned uipriority = op->uiPriority;
+    arCtx.ruiCurrentPriority = uipriority;
+    if (uipriority >= arCtx.uiInitialTargetPriority)
       CompleteInitialCaching();
     BSResource_CacheDrive_CacheContext_TestProgress(&arCtx);
     BSResource_MakeDirectoryTree(op->pDestLocation->prefix, op->Path);
@@ -635,15 +635,15 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
       if (op->spAsyncSource) {
         spdestAsync->Open();
         VMessage(str_Begin_AsyncCopy_s, op->Path.QString());
-        result =
+        eerrorcode =
             BSResource_CacheDrive_Task_CopyStreamASync(this, arCtx, spdestAsync, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
       } else if (op->spSource) {
         name = op->Path.QString();
         if (op->pDestLocation->CreateStream(name, spdest)) {
-          result = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
-          if (result == Success) {
+          eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
+          if (eerrorcode == Success) {
             VMessage(str_Begin_StandardCopy_s, op->Path.QString());
-            result =
+            eerrorcode =
                 BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
           }
         }
@@ -651,19 +651,19 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
     } else {
       name = op->Path.QString();
       if (op->pDestLocation->CreateStream(name, spdest)) {
-        result = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
-        if (op->spAsyncSource && result == Success) {
+        eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
+        if (op->spAsyncSource && eerrorcode == Success) {
           VMessage(str_Begin_StandardCopy_s, op->Path.QString());
-          result =
+          eerrorcode =
               BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor(this, arCtx, spdest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
         }
-        if (op->spSource && result == Success) {
+        if (op->spSource && eerrorcode == Success) {
           VMessage(str_Begin_StandardCopy_s, op->Path.QString());
-          result = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
+          eerrorcode = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
         }
       }
     }
-    if (result == Success) {
+    if (eerrorcode == Success) {
       Info sourceInfo;
       StreamBase *src = op->spAsyncSource;
       if (!src)

@@ -379,18 +379,18 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         BSSystemMonitorMessageTextureInfoSendPacket packetMsg;
         BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo info;
         EnterCriticalSection(NiTexture_ms_kTextureListCriticalSection);
-        for (NiTexture* t = NiTexture_ms_pkHead; t; t = t->next) {
-            if (!t->renderer) continue;
-            StrNCpy(info.name, t->name.QString(), 255);
+        for (NiTexture* ptexture = NiTexture_ms_pkHead; ptexture; ptexture = ptexture->next) {
+            if (!ptexture->renderer) continue;
+            StrNCpy(info.name, ptexture->name.QString(), 255);
             info.name[255] = 0;
-            info.memSize = NiTexture_GetMemorySize(t);
-            info.totalSize = NiTexture_GetTotalSize(t);
-            StrNCpy(info.format, t->GetFormatString(), 7);
+            info.memSize = NiTexture_GetMemorySize(ptexture);
+            info.totalSize = NiTexture_GetTotalSize(ptexture);
+            StrNCpy(info.format, ptexture->GetFormatString(), 7);
             info.format[7] = 0;
-            t->GetDimensions(info.dimB, info.dimA, info.dimD, info.dimC);
-            info.minLOD = t->GetMinLOD();
-            info.refCount = t->refCount;
-            BSTextureDB::NameContext nameCtx(t->name.QString());
+            ptexture->GetDimensions(info.dimB, info.dimA, info.dimD, info.dimC);
+            info.minLOD = ptexture->GetMinLOD();
+            info.refCount = ptexture->refCount;
+            BSTextureDB::NameContext nameCtx(ptexture->name.QString());
             info.id = BSResource::ID(nameCtx.pName);
             if (!BSTextureDB::ExistsIn(info.id)) { info.id.uiExt = 0; info.id.uiDir = 0; info.id.uiFile = 0; }
             packetMsg.InfoA[packetMsg.NumInfo] = info;

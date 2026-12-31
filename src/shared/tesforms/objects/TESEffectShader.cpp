@@ -616,9 +616,9 @@ bool TESEffectShader::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_MODL:
@@ -820,7 +820,7 @@ static inline bool ReadFlag(const bool* flag)
 uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
                        BSEffectShaderData* apEffectShaderData, bool abBloodGeometry)
 {
-    BSShaderProperty* target;
+    BSShaderProperty* pshaderprop;
     uint32_t result = 0;
     if (apObject == 0)
         goto done;
@@ -828,7 +828,7 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
     if (apObject->IsGeometry() != 0)
     {
         uint32_t flags = S19_TESEffectShader;
-        target = apObject->unk138;
+        pshaderprop = apObject->unk138;
         if ((flags & 1) == 0)
         {
             S19_TESEffectShader = flags | 1;
@@ -842,9 +842,9 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
             BSFixedString_ctor_char(&screenDustGeomName_TESEffectShader, "ScreenDust:0");
             atexit_atonexit(&atexit_TESEffectShader_StartEffectShader_screenDustGeomName);
         }
-        if (target == 0)
+        if (pshaderprop == 0)
             goto done;
-        if (!target->AcceptsEffectData())
+        if (!pshaderprop->AcceptsEffectData())
             goto done;
         if (apObject->name.pData == screenGeomName.pData)
             goto done;
@@ -854,7 +854,7 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
         unsigned char flagByte = static_cast<unsigned char>(this->flags >> 5);
         if ((flagByte & 1) != 0)
         {
-            uint64_t value = target->ulFlags;
+            uint64_t value = pshaderprop->ulFlags;
             if ((value & 0x400) > 0)
                 goto checkFlag;
             if ((value & 0x200000) <= 0)
@@ -864,11 +864,11 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
 checkFlag:
         if (ReadFlag(&abBloodGeometry))
         {
-            if ((target->ulFlags & 0x2000000000000ULL) <= 0)
+            if ((pshaderprop->ulFlags & 0x2000000000000ULL) <= 0)
                 goto done;
         }
         result = 1;
-        BSShaderProperty_SetEffectShaderData(target, apEffectShaderData);
+        BSShaderProperty_SetEffectShaderData(pshaderprop, apEffectShaderData);
         goto done;
     }
 
@@ -1114,11 +1114,11 @@ struct TESEffectShader
 
 float TESEffectShader::GetFullEffectTime() const
 {
-    float maxSum = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime + Data_fEdgeAlphaFadeOutTime;
-    float minSum = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime + Data_fFillAlphaFadeOutTime;
-    if (maxSum > minSum)
-        return maxSum;
-    return minSum;
+    float fedgeTime = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime + Data_fEdgeAlphaFadeOutTime;
+    float ffillTime = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime + Data_fFillAlphaFadeOutTime;
+    if (fedgeTime > ffillTime)
+        return fedgeTime;
+    return ffillTime;
 }
 }   // namespace ns_TESEffectShader_GetFullEffectTime
 
@@ -1137,9 +1137,9 @@ struct TESEffectShader {
 // The larger of the two sums.
 float TESEffectShader::GetFadeInTime()
 {
-    float second = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime;
-    float first = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime;
-    return second > first ? second : first;
+    float fedgeTime = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime;
+    float ffillTime = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime;
+    return fedgeTime > ffillTime ? fedgeTime : ffillTime;
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
 

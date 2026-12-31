@@ -663,7 +663,7 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                    BSTSmartPointer<BSPathingDoor>* aspDoor,
                    IMovementQueryPathFollowing* apPathFollowing)
 {
-    bool bResult = false;
+    bool retValue = false;
     if (aspDoor->pPtr != nullptr
         && ((bool(__fastcall*)(BSPathingDoor*))aspDoor->pPtr->__vftable[7])(aspDoor->pPtr)
         && aspDoor->pPtr != spLastDoor.pPtr
@@ -720,7 +720,7 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                         if (pSent != nullptr && _InterlockedDecrement(&pSent->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pSent->__vftable[0])(pSent, 1);
                         BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(&spLastDoor, aspDoor);
-                        bResult = true;
+                        retValue = true;
                         if (pMessage != nullptr && _InterlockedDecrement(&pMessage->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pMessage->__vftable[0])(pMessage, 1);
                     }
@@ -731,7 +731,7 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                 ((void(__fastcall*)(BSPathingDoor*, int))pHit->__vftable[0])(pHit, 1);
         }
     }
-    return bResult;
+    return retValue;
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_ProcessDoorOnPath
 

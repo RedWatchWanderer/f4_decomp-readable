@@ -256,37 +256,37 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                 abDualCast = UsesBonus();
             }
 
-            float required = 0.0f;
-            ActorValueInfo* actorValue = MagicUtilities_GetAssociatedResource(target, slot);
-            if (actorValue) {
-                required = MagicItem_GetCost(target, actor);
+            float fspellCost = 0.0f;
+            ActorValueInfo* presource = MagicUtilities_GetAssociatedResource(target, slot);
+            if (presource) {
+                fspellCost = MagicItem_GetCost(target, actor);
                 if (abDualCast)
-                    required = MagicFormulas_CalcDualCastCost(actor, required);
+                    fspellCost = MagicFormulas_CalcDualCastCost(actor, fspellCost);
             }
 
             bool meetsValue = true;
             if (!unrestricted && target) {
                 const int32_t type = requirementType;
                 if (type >= 0) {
-                    bool applies = false;
+                    bool bdoResourceCheck = false;
                     switch (type) {
                     case 0:
                     case 1:
-                        applies = actorValue != 0;
+                        bdoResourceCheck = presource != 0;
                         break;
                     case 4:
-                        applies = MagicUtilities_UsesResourceWhileCasting(target, slot);
+                        bdoResourceCheck = MagicUtilities_UsesResourceWhileCasting(target, slot);
                         break;
                     case 5:
-                        applies = MagicUtilities_UsesResourceOnRelease(target, slot);
+                        bdoResourceCheck = MagicUtilities_UsesResourceOnRelease(target, slot);
                         break;
                     }
-                    if (applies && actorValue && required != 0.0f) {
-                        const float current = abUseBaseMagicka ? actor->GetBaseValue(actorValue) : actor->GetValue(actorValue);
+                    if (bdoResourceCheck && presource && fspellCost != 0.0f) {
+                        const float favailableResource = abUseBaseMagicka ? actor->GetBaseValue(presource) : actor->GetValue(presource);
                         if (target->Mode() == 2)
-                            meetsValue = current > 0.0f;
+                            meetsValue = favailableResource > 0.0f;
                         else
-                            meetsValue = current >= required;
+                            meetsValue = favailableResource >= fspellCost;
                     }
                 }
             }
@@ -305,12 +305,12 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                         break;
                     }
                     if (entry) {
-                        const uint8_t mask = Actor_WhoIsCasting(actor);
+                        const uint8_t uccastersCasting = Actor_WhoIsCasting(actor);
                         EffectSetting* entryTarget = entry->pEffectSetting;
                         if (entryTarget->data_eDelivery == 0 && EffectArchetypes_IsFlagSet(entryTarget->data_eArchetype, 0x20))
                         {
                             const uint8_t bit = static_cast<uint8_t>(1 << slot);
-                            blocked = (mask & static_cast<uint8_t>(~bit)) != 0;
+                            blocked = (uccastersCasting & static_cast<uint8_t>(~bit)) != 0;
                         }
                     }
                 }

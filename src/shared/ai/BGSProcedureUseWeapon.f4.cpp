@@ -266,15 +266,15 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
                                spattackTarget.pObject, ActionInput::Data(weaponEquipIndex.uiIndex));
     actionData.DoIt();
   }
-  AIProcess *process = actor.pCurrentProcess;
-  if (process) {
-    process->ClearProcedureHeadTrackTarget(&actor, true);
-    process->SetAlwaysHit(false);
-    AIProcess_SetDetectAlert(process, false);
-    AIProcess_SetFistsDrawn(process, false);
-    process->SetPreventCombat(false);
+  AIProcess *pproc = actor.pCurrentProcess;
+  if (pproc) {
+    pproc->ClearProcedureHeadTrackTarget(&actor, true);
+    pproc->SetAlwaysHit(false);
+    AIProcess_SetDetectAlert(pproc, false);
+    AIProcess_SetFistsDrawn(pproc, false);
+    pproc->SetPreventCombat(false);
     if (!actor.GetAttackState(actor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>())))
-      process->SetDoNoDamage(false);
+      pproc->SetDoNoDamage(false);
     const unsigned gunState = actor.state.nGunState;
     // Both gun states 6 and 8 use the same cleanup action.
     if (((gunState - 6) & ~2u) == 0) {

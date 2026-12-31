@@ -531,9 +531,9 @@ void TESCustomPackageData::InitKeepAnEyeOnPackageData(Actor* apActorToPursue, co
 
     BGSPackageDataRef* pTargetRefData =
         static_cast<BGSPackageDataRef*>(PackageDataCreator::Create(kPackageDataRef2TypeName_2));
-    PackageTarget* pTarget = pTargetRefData->QData();
-    pTarget->SetTargType(PTT_REFERENCE);
-    pTarget->SetTargReference(apActorToPursue->GetHandle());
+    PackageTarget* ppackTarg = pTargetRefData->QData();
+    ppackTarg->SetTargType(PTT_REFERENCE);
+    ppackTarg->SetTargReference(apActorToPursue->GetHandle());
 
     const BSFixedString& arWhileType = apWhileWithinLoc->QType();
     IPackageData* pWhileWithinLocData = 0;

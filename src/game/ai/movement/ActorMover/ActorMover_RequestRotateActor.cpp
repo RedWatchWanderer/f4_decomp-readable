@@ -428,16 +428,16 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, float afAngleTolerance)
             afAngleTolerance = fDefaultAngleTolerance.Float();
     }
 
-    float fAngleDifference = pActor->GetHeading() - afTargetAngle;
+    float fdelta = pActor->GetHeading() - afTargetAngle;
     const float fMinimumAngle = -3.14159274f;
     const float fMaximumAngle = 3.14159274f;
-    if (fAngleDifference > fMaximumAngle)
-        fAngleDifference = fmodf(fAngleDifference - fMinimumAngle, fMaximumAngle - fMinimumAngle) + fMinimumAngle;
-    else if (fAngleDifference < fMinimumAngle)
-        fAngleDifference = fmodf(fAngleDifference - fMinimumAngle, fMaximumAngle - fMinimumAngle) + fMaximumAngle;
+    if (fdelta > fMaximumAngle)
+        fdelta = fmodf(fdelta - fMinimumAngle, fMaximumAngle - fMinimumAngle) + fMinimumAngle;
+    else if (fdelta < fMinimumAngle)
+        fdelta = fmodf(fdelta - fMinimumAngle, fMaximumAngle - fMinimumAngle) + fMaximumAngle;
 
     bool bResult = false;
-    if (fabsf(fAngleDifference) > afAngleTolerance)
+    if (fabsf(fdelta) > afAngleTolerance)
     {
         BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount> spRequest = new PathingRequestRotate;
         spRequest->SetTraversalFlags(pActor->GetTraversalFlags());
@@ -457,9 +457,9 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, float afAngleTolerance)
         BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController = rspController;
         if (pController)
         {
-            IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
-            if (pSetGoal)
-                pSetGoal->SetGoal(spRequest);
+            IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
+            if (psetGoal)
+                psetGoal->SetGoal(spRequest);
         }
 
         bResult = true;

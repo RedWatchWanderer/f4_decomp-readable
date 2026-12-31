@@ -276,12 +276,12 @@ bool NavmeshSearchEdgeLengthFilter::CanCrossEdge(const NavmeshSearchTraversalDat
     float dx = kA.x - b.x;
     float dy = kA.y - b.y;
     float fLength = sqrtf(dy * dy + dx * dx);
-    float t = 1.0f - fLength / fMaxEdgeLength;
-    if (t > 1.0f)
-        t = 1.0f;
-    else if (t < 0.0f)
-        t = 0.0f;
-    arfInOutCost = (t + 1.0f) * 0.5f * arfInOutCost;
+    float fratio = 1.0f - fLength / fMaxEdgeLength;
+    if (fratio > 1.0f)
+        fratio = 1.0f;
+    else if (fratio < 0.0f)
+        fratio = 0.0f;
+    arfInOutCost = (fratio + 1.0f) * 0.5f * arfInOutCost;
     return true;
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

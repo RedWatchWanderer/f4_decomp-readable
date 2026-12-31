@@ -983,17 +983,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x1416af630  bsanimation/AnimationStanceData.cpp:335
@@ -2652,9 +2652,9 @@ void AnimationStanceFireLocationData<AnimationBoneTransform>::GenerateData(
     arFireLocationData.GridExtents = GridExtents;
     arFireLocationData.GridStart = GridStart;
     arFireLocationData.GridSize = GridSize;
-    unsigned count = GridExtents.x * GridExtents.y;
-    arFireLocationData.pFireLocationGridArray = count ? new NiPoint3[count] : 0;
-    for (unsigned i = 0; i < count; ++i)
+    unsigned uigridCount = GridExtents.x * GridExtents.y;
+    arFireLocationData.pFireLocationGridArray = uigridCount ? new NiPoint3[uigridCount] : 0;
+    for (unsigned i = 0; i < uigridCount; ++i)
         AnimationStanceDataUtils_TransformData(pFireLocationGridArray[i], apSkeleton, arFireLocationOffset,
                       arFireLocationData.pFireLocationGridArray[i]);
 }
@@ -2732,9 +2732,9 @@ void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStance
   arFireLocationData.size = source.size;
   arFireLocationData.first = source.first;
   arFireLocationData.second = source.second;
-  unsigned count = source.size.x * source.size.y;
-  arFireLocationData.points = count ? new NiPoint3[count] : 0;
-  for (unsigned i = 0; i < count; ++i) {
+  unsigned uigridCount = source.size.x * source.size.y;
+  arFireLocationData.points = uigridCount ? new NiPoint3[uigridCount] : 0;
+  for (unsigned i = 0; i < uigridCount; ++i) {
     const NiPoint3 &point = source.points[i];
     NiPoint3 &target = arFireLocationData.points[i];
     target = transformPoint(point, apSkeleton, arFireLocationOffset);
@@ -3747,29 +3747,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

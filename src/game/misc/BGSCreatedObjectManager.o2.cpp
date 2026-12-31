@@ -24,15 +24,15 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != -1) {
-        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (iindex != -1) {
+        Entry* entry = &static_cast<Entry*>(array->allocator.data)[iindex];
         if (entry != 0) {
             entry->field_00 = aP0;
             entry->field_08 = aP1;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int
 
@@ -52,15 +52,15 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != -1) {
-        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (iindex != -1) {
+        Entry* entry = &static_cast<Entry*>(array->allocator.data)[iindex];
         if (entry != 0) {
             entry->field_00 = aP0;
             entry->field_08 = aP1;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint
 

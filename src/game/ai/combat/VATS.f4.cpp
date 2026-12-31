@@ -352,8 +352,8 @@ bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
             BSTSmartPointer<BSNavmesh> spnavmesh;
             BSPathingLocation targetLoc;
             actor->GetPathingLocation(targetLoc);
-            const BSNavmeshInfo* info = targetLoc.GetBestNavMeshInfo();
-            result = info && info->GetNavMesh(spnavmesh) &&
+            const BSNavmeshInfo* pinfo = targetLoc.GetBestNavMeshInfo();
+            result = pinfo && pinfo->GetNavMesh(spnavmesh) &&
                 spnavmesh.pPtr->ComputeNavMeshZForLocation(targetLoc.Location, fVATSTargetMaxNavmeshZOffsetAbove_uValue_str, fVATSTargetMaxNavmeshZOffsetBelow_uValue_str, arNavmeshZ);
         } else {
             result = true;
@@ -1184,10 +1184,10 @@ void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
                         spviewPickRef->DecRef();
                     }
                     if (!sppickRef) {
-                        TESAmmo* ammo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
-                        BGSProjectile* projectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, weapon.instanceData);
-                        float distance = projectile ? Clamp(projectile->range, 0.0f, 10000.0f) : 0.0f;
-                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, distance, true);
+                        TESAmmo* pcurrentAmmo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+                        BGSProjectile* pprojectileBase = TESObjectWEAP_GetProjectile(weapon.object, pcurrentAmmo, weapon.instanceData);
+                        float fprojectileRange = pprojectileBase ? Clamp(pprojectileBase->range, 0.0f, 10000.0f) : 0.0f;
+                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, fprojectileRange, true);
                         PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
                         PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, false);
                     }
@@ -2249,7 +2249,7 @@ extern float BSTimer_fGlobalTimeMultiplier, BSTimer_fGlobalTimeMultiplierTarget;
 float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
 {
     float updateMult = 1.0f;
-    bool synced = false;
+    bool busePlayerMult = false;
     if (eMode == 1) {
         BSAutoLock<BSSpinLock> guard(kSpinLock);
         if (apUpdatingRef) {
@@ -2258,18 +2258,18 @@ float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
                 TESObjectREFR *target = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&spcommand.ptr->hTarget, &target);
                 TargetPtr sptarget(target);
-                synced = sptarget.ptr == apUpdatingRef;
-                if (synced)
+                busePlayerMult = sptarget.ptr == apUpdatingRef;
+                if (busePlayerMult)
                     updateMult = VATS_GetPlayerUpdateMult(this);
             }
         }
-        if (!synced && rCameraContext.pCamera && BGSCameraShot_IsInitialized(rCameraContext.pCamera)) {
+        if (!busePlayerMult && rCameraContext.pCamera && BGSCameraShot_IsInitialized(rCameraContext.pCamera)) {
             float multiplier = rCameraContext.pCamera->targetUpdateMult;
             if (multiplier > 0.0f)
                 updateMult = multiplier;
         }
     }
-    if (!synced) {
+    if (!busePlayerMult) {
         if (BSTimer_fGlobalTimeMultiplier > 0.0f)
             updateMult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
         else
@@ -2844,8 +2844,8 @@ public:
 BSEventNotifyControl VATS::ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*)
 {
     if (spVATSAttacker) {
-        TESObjectREFR* pCause = arEvent.GetCause();
-        if (pCause && pCause == spVATSAttacker) {
+        TESObjectREFR* paggressor = arEvent.GetCause();
+        if (paggressor && paggressor == spVATSAttacker) {
             BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcommand;
             if (GetCurrentAction(spcommand) && arEvent.HitData.spVATSCommand.pPtr == spcommand.pPtr
                 && ActionPoints_IsMeleeAttackAction(spcommand->eAction)) {
@@ -3026,18 +3026,18 @@ void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
       IsMeleeAttackAction(aspCommand->eAction) || aspCommand->bStranger)
     return;
   BSAutoLock<BSSpinLock> lock(kSpinLock);
-  unsigned index = FindCommand(CommandsA, aspCommand);
-  if (index == ~0u)
+  unsigned uicommandIndex = FindCommand(CommandsA, aspCommand);
+  if (uicommandIndex == ~0u)
     return;
   unsigned loaded = GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT);
   if (!loaded) {
     SetupReloadCommand(spReloadCommand, aspCommand->hTarget,
                        aspCommand->spAimAtObj);
-    CommandsA.Insert(index, spReloadCommand);
+    CommandsA.Insert(uicommandIndex, spReloadCommand);
     if (aspCommand->eAction == 4) {
       SetupSightedCommand(spSightedCommand, aspCommand->hTarget,
                           aspCommand->spAimAtObj);
-      CommandsA.Insert(index + 1, spSightedCommand);
+      CommandsA.Insert(uicommandIndex + 1, spSightedCommand);
     }
     aspCommand = spReloadCommand;
   } else {
@@ -3060,7 +3060,7 @@ void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
           storage ? new (storage) VATSCommand(*aspCommand.ptr) : 0);
       spsplitAttack->ucFireShots = remaining;
       spsplitAttack->fActionPointCost = remaining * costPerShot;
-      CommandsA.Insert(index + 1, spsplitAttack);
+      CommandsA.Insert(uicommandIndex + 1, spsplitAttack);
     }
   }
 }
@@ -3521,18 +3521,18 @@ void VATS::SetupAttackerWarp(VATSCommand& arCommand)
                     // animation types -1 to 6, is how close the attacker paths to the VATS target.
                     BGSObjectInstanceT<TESObjectWEAP> weapon = spVATSAttacker->GetCurrentWeapon(
                         spVATSAttacker->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)));
-                    float fReach = CombatUtilities::GetWeaponReach(spVATSAttacker, weapon);
+                    float fwarpRadius = CombatUtilities::GetWeaponReach(spVATSAttacker, weapon);
                     if (!weapon.pObject) {
-                        fReach *= fVATSH2HWarpDistanceMult.uValue.f;
+                        fwarpRadius *= fVATSH2HWarpDistanceMult.uValue.f;
                     } else {
                         // Q14: the animation type is read into an int before the range test; tested on the byte
                         // member itself, as a range or as a switch over the same values, the test is done on the
                         // byte and the code is one byte shorter.
                         int iType = static_cast<TESObjectWEAP*>(weapon.pObject)->animationType;
                         if (iType >= -1 && iType <= 6)
-                            fReach *= fVATSMeleeWarpDistanceMult.uValue.f;
+                            fwarpRadius *= fVATSMeleeWarpDistanceMult.uValue.f;
                     }
-                    VATSUtils::SetupDeferredPath(spVATSAttacker, spVATSTarget, fReach);
+                    VATSUtils::SetupDeferredPath(spVATSAttacker, spVATSTarget, fwarpRadius);
                 }
             }
         }
@@ -5375,8 +5375,8 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
     if (weapon.object) {
         BGSProjectile* projectileBase = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(weapon.object, ammo, weapon.instanceData.pObject));
         if (projectileBase) {
-            BGSProjectile::BGSProjectileFlags type = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->flags & BGSProjectile::kTypeMask);
-            if (type == BGSProjectile::kTypeArrow || type == BGSProjectile::kTypeBeam) {
+            BGSProjectile::BGSProjectileFlags eprojectileMotionType = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->flags & BGSProjectile::kTypeMask);
+            if (eprojectileMotionType == BGSProjectile::kTypeArrow || eprojectileMotionType == BGSProjectile::kTypeBeam) {
                 ProjectileLaunchData data;
                 data.shooter = pPlayer_2;
                 data.projectileBase = projectileBase;
@@ -5384,7 +5384,7 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
                 data.fromWeapon = weapon;
                 data.fromAmmo = ammo;
                 Projectile::SetOriginAndDirection(data);
-                CreatePredictionProjectile(type, data, aspProjectile);
+                CreatePredictionProjectile(eprojectileMotionType, data, aspProjectile);
             }
         }
     }
@@ -5957,18 +5957,18 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
         const BipedPtr& biped = Slots(pActor)->GetBiped(pActor);
         pWeaponBone = AIProcess_GetWeaponBone(pProcess, *pActor, biped, *pIndex);
     }
-    BGSBodyPartData* pPartData = Actor_GetBodyPartData(aspVATSAttacker.m_pObject);
-    if (pPartData) {
-        BGSBodyPart* pPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pPartData, BGSBodyPartDefs::LIMB_TORSO);
+    BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData(aspVATSAttacker.m_pObject);
+    if (pbodyPartData) {
+        BGSBodyPart* pPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, BGSBodyPartDefs::LIMB_TORSO);
         if (pPart)
             pRoot = BSUtilities_GetObjectByName(pRoot, pPart->TargetName, true, true);
     }
     TESObjectREFR* pTarget = aspVATSTarget.m_pObject;
     if (pTarget) {
-        Actor* pTargetActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+        Actor* pactor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
         pTarget3D = Slots(pTarget)->Get3D(pTarget);
-        if (pTargetActor && pTargetActor->pCurrentProcess) {
-            AIProcess* pProc = pTargetActor->pCurrentProcess;
+        if (pactor && pactor->pCurrentProcess) {
+            AIProcess* pProc = pactor->pCurrentProcess;
             if (ActionPoints_IsMeleeAttackAction(arCommand.eAction) || !(pAim = arCommand.spAimAtObj.m_pObject))
                 pAim = AIProcess_GetTorsoNode(pProc);
         }
@@ -6294,11 +6294,11 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
   if (stranger) {
     NiPoint3 origin = arPotentialGoal.Location;
     NiPoint3 eyeLocation;
-    AIProcess *process = stranger->pCurrentProcess;
-    if (process && AIProcess_GetActorEyeLocation(process, stranger, eyeLocation))
+    AIProcess *pprocess = stranger->pCurrentProcess;
+    if (pprocess && AIProcess_GetActorEyeLocation(pprocess, stranger, eyeLocation))
       origin = eyeLocation;
     else {
-      NiAVObject *node = process ? AIProcess_GetHeadNode(process) : 0;
+      NiAVObject *node = pprocess ? AIProcess_GetHeadNode(pprocess) : 0;
       if (node)
         origin = node->m_world.m_Translate;
       else

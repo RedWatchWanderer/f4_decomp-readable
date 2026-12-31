@@ -189,10 +189,10 @@ VertibirdMenu::VertibirdMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
     SetMenuHUDMode(HUDMode::QVertibirdMode());
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
-    BSGFxShaderFXTarget& menu = *filterHolder;
-    menu.CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
+    rfilterHolder.CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(filterHolder.get());
-    SetUpButtonBar(menu, "ButtonHintBar_mc", kGameplayHUDColor);
+    SetUpButtonBar(rfilterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
 }
 }   // namespace ns_VertibirdMenu_ctor
 

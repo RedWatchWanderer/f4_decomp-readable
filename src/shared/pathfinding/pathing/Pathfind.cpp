@@ -1022,10 +1022,10 @@ void Pathing_FindClosePoint(CombatState* state, PositionRecord* const* aspReques
 {
     if (!Pathing_FindClosePointViaNavMesh(state, aspRequest, apRetPt))
     {
-        const float heading = BSRandom_FloatTwoPi();
+        const float fRandAzimuth = BSRandom_FloatTwoPi();
         const float distance = BSRandom_Float((*aspRequest)->minimumDistance, (*aspRequest)->maximumDistance);
-        const float xOffset = cosf_2(heading) * distance;
-        const float yOffset = sinf_2(heading) * distance;
+        const float xOffset = cosf_2(fRandAzimuth) * distance;
+        const float yOffset = sinf_2(fRandAzimuth) * distance;
         const Point3& origin = (*aspRequest)->position;
         const float x = xOffset + origin.x;
         const float y = yOffset + origin.y;
@@ -1034,9 +1034,9 @@ void Pathing_FindClosePoint(CombatState* state, PositionRecord* const* aspReques
         apRetPt->z = z;
         apRetPt->y = y;
 
-        HeightProvider* provider = PathingCell_GetCell(*BSPathingLocation_GetCell(&(*aspRequest)->position));
+        HeightProvider* cell = PathingCell_GetCell(*BSPathingLocation_GetCell(&(*aspRequest)->position));
         float height;
-        if (provider && TESObjectCELL_GetLandHeight(provider, apRetPt, &height))
+        if (cell && TESObjectCELL_GetLandHeight(cell, apRetPt, &height))
             apRetPt->z = height;
     }
 }
@@ -2434,8 +2434,8 @@ bool Pathing::GetPathingDoorFromCollision(NiAVObject* apAvObj, BSTSmartPointer<B
 {
     bool found = false;
     TESObjectREFR* reference = TESObjectREFR::FindReferenceFor3D(apAvObj);
-    TESBoundObject* base = reference ? reference->GetObjectReference() : 0;
-    if (FormCast<TESObjectDOOR>(base)) {
+    TESBoundObject* pbaseObject = reference ? reference->GetObjectReference() : 0;
+    if (FormCast<TESObjectDOOR>(pbaseObject)) {
         arRetDoor = MakePathingDoor(reference);
         found = true;
     }
@@ -4173,10 +4173,10 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(void* visitor, Id
 // Visits the owner, then every resolved entry of its two id lists, stopping at the first failure.
 bool ForEachConnectedNavmesh_BSScrapArray(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
-    bool ok = apNavmeshInfo != 0;
-    if (ok && FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(arFunctor, apNavmeshInfo) == 1)
+    bool bret = apNavmeshInfo != 0;
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(arFunctor, apNavmeshInfo) == 1)
     {
-        for (uint16_t i = 0; ok && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
+        for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
             BSNavmeshInfoMap* resolver = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t id = 0;
@@ -4193,10 +4193,10 @@ bool ForEachConnectedNavmesh_BSScrapArray(IdListOwner* apNavmeshInfo, void* arFu
             }
             IdListOwner* child = resolver->Resolve(id);
             if (child && child->payload)
-                ok = ok && ForEachConnectedNavmesh_BSScrapArray(child, arFunctor);
+                bret = bret && ForEachConnectedNavmesh_BSScrapArray(child, arFunctor);
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSScrapArray
 
@@ -4233,10 +4233,10 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(void* visitor, IdList
 // Visits the owner, then every resolved entry of its two id lists, stopping at the first failure.
 bool ForEachConnectedNavmesh_BSTArray(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
-    bool ok = apNavmeshInfo != 0;
-    if (ok && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(arFunctor, apNavmeshInfo) == 1)
+    bool bret = apNavmeshInfo != 0;
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(arFunctor, apNavmeshInfo) == 1)
     {
-        for (uint16_t i = 0; ok && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
+        for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
             BSNavmeshInfoMap* resolver = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t id = 0;
@@ -4253,10 +4253,10 @@ bool ForEachConnectedNavmesh_BSTArray(IdListOwner* apNavmeshInfo, void* arFuncto
             }
             IdListOwner* child = resolver->Resolve(id);
             if (child && child->payload)
-                ok = ok && ForEachConnectedNavmesh_BSTArray(child, arFunctor);
+                bret = bret && ForEachConnectedNavmesh_BSTArray(child, arFunctor);
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSTArray
 
@@ -4293,10 +4293,10 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(void* visitor, 
 // Visits the owner, then every resolved entry of its two id lists, stopping at the first failure.
 bool ForEachConnectedNavmesh_BSTObjectArena(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
-    bool ok = apNavmeshInfo != 0;
-    if (ok && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(arFunctor, apNavmeshInfo) == 1)
+    bool bret = apNavmeshInfo != 0;
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(arFunctor, apNavmeshInfo) == 1)
     {
-        for (uint16_t i = 0; ok && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
+        for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
             BSNavmeshInfoMap* resolver = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t id = 0;
@@ -4313,10 +4313,10 @@ bool ForEachConnectedNavmesh_BSTObjectArena(IdListOwner* apNavmeshInfo, void* ar
             }
             IdListOwner* child = resolver->Resolve(id);
             if (child && child->payload)
-                ok = ok && ForEachConnectedNavmesh_BSTObjectArena(child, arFunctor);
+                bret = bret && ForEachConnectedNavmesh_BSTObjectArena(child, arFunctor);
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSTObjectArena
 
@@ -4353,10 +4353,10 @@ int FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(void* v
 // Visits the owner, then every resolved entry of its two id lists, stopping at the first failure.
 bool ForEachConnectedNavmesh_BSScrapArrayAllocator(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
-    bool ok = apNavmeshInfo != 0;
-    if (ok && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
+    bool bret = apNavmeshInfo != 0;
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
     {
-        for (uint16_t i = 0; ok && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
+        for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
             BSNavmeshInfoMap* resolver = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t id = 0;
@@ -4373,10 +4373,10 @@ bool ForEachConnectedNavmesh_BSScrapArrayAllocator(IdListOwner* apNavmeshInfo, v
             }
             IdListOwner* child = resolver->Resolve(id);
             if (child && child->payload)
-                ok = ok && ForEachConnectedNavmesh_BSScrapArrayAllocator(child, arFunctor);
+                bret = bret && ForEachConnectedNavmesh_BSScrapArrayAllocator(child, arFunctor);
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSScrapArrayAllocator
 
@@ -4413,10 +4413,10 @@ int FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(void* v
 // Visits the owner, then every resolved entry of its two id lists, stopping at the first failure.
 bool ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
-    bool ok = apNavmeshInfo != 0;
-    if (ok && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
+    bool bret = apNavmeshInfo != 0;
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
     {
-        for (uint16_t i = 0; ok && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
+        for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
             BSNavmeshInfoMap* resolver = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t id = 0;
@@ -4433,10 +4433,10 @@ bool ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(IdListOwner* apNav
             }
             IdListOwner* child = resolver->Resolve(id);
             if (child && child->payload)
-                ok = ok && ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(child, arFunctor);
+                bret = bret && ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(child, arFunctor);
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor
 
@@ -5095,20 +5095,20 @@ struct HashTable
 // Destroys every used slot (after handing it to the visitor) and optionally releases the slot storage.
 void BSTScatterTableBase_KillTable_PathingCellInfo(HashTable* table, HashEntryVisitor aFunctor, bool abFreeMemory)
 {
-    HashEntry* entry = table->entries;
-    if (entry) {
-        uint32_t count = table->capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                aFunctor(entry, &entry->value);
-                RefCountedObject* object = entry->value.object;
-                entry->next = 0;
+    HashEntry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry, &pentry->value);
+                RefCountedObject* object = pentry->value.object;
+                pentry->next = 0;
                 if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     delete object;
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             HashEntry* storage = table->entries;
@@ -8359,9 +8359,9 @@ static inline Entry* AllocEntries(void* alloc, uint32_t n) {
 // src: reasoned name
 void ScatterTable::Rehash()
 {
-    uint32_t oldCap = capacity;
+    uint32_t uioldsize = capacity;
     Entry* oldEntries = entries;
-    uint32_t newCap = oldCap ? oldCap * 2 : 8;
+    uint32_t newCap = uioldsize ? uioldsize * 2 : 8;
     Entry* newEntries = AllocEntries(alloc, newCap);
     capacity = newCap;
     freeCount = newCap;
@@ -8378,8 +8378,8 @@ void ScatterTable::Rehash()
     }
     if (oldEntries != NULL) {
         Entry* cur = oldEntries;
-        while (oldCap != 0) {
-            --oldCap;
+        while (uioldsize != 0) {
+            --uioldsize;
             if (cur->next != NULL) {
                 uint32_t h;
                 BSCRC32_GenerateCRC_2(&h, cur->key, 0);
@@ -8434,7 +8434,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::Grow() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -8456,19 +8456,19 @@ void BSTScatterTable::Grow() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_Pathfind_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_Pathfind_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo
@@ -8687,29 +8687,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8727,27 +8727,27 @@ bool BSTScatterTableKernel_SetAt_Pathfind_2(HashTable* table, HashEntry* entries
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingCellInfo(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_PathingCellInfo(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

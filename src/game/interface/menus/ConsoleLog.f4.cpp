@@ -84,10 +84,10 @@ void ConsoleLog::AddString(const char *apString)
     }
     unsigned int uiLen = (unsigned int)strlen(apString);
     if (uiLen) {
-      unsigned int uiTotal = Buffer.Length() + uiLen;
-      if (uiTotal < 0xfffe) {
-        if (uiTotal >= Buffer.sMaxLen)
-          Buffer.Set(Buffer.c_str(), uiTotal * 2);
+      unsigned int uinewLen = Buffer.Length() + uiLen;
+      if (uinewLen < 0xfffe) {
+        if (uinewLen >= Buffer.sMaxLen)
+          Buffer.Set(Buffer.c_str(), uinewLen * 2);
         Buffer += apString;
       }
     }

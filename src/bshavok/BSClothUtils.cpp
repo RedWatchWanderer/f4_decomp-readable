@@ -731,8 +731,8 @@ void BSTransformSet::Teleport(const hkQsTransformf &arWorldDelta,
       if (sim && sim->m_simClothData &&
           sim->getSimulationInfo().m_transferMotionEnabled) {
         int idx = sim->m_simClothData->m_transferMotionData.m_transformIndex;
-        hkMatrix4f before = m_transforms[idx];
-        m_transforms[idx].setMul(worldDelta, before);
+        hkMatrix4f transferMotionMatrix = m_transforms[idx];
+        m_transforms[idx].setMul(worldDelta, transferMotionMatrix);
       }
     }
   }
@@ -1348,7 +1348,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
             PreviousRootTransform = newRootTransform;
         }
 
-        bool needsStiffnessUpdate = false;
+        bool buseDefaultStiffness = false;
         for (unsigned int i = 0; i < BoneMap.size; ++i)
         {
             if (TransformsNeededForScaling.get(i))
@@ -1369,14 +1369,14 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
                 FrameTransforms[i].m_scale = hkVector4f::getConstant<HK_QUADREAL_1>();
 
                 const float maxDistance = fHk2BSScaleSC_BSClothUtils * BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness.uValue.f;
-                if (!bFirstFrame && !needsStiffnessUpdate && TransformsNeededForScaling.get(i) && (bFirstStepInSimulate || FrameTransforms[i].m_translation.distanceToSquared(LastClothUpdateResultTransforms[i].m_translation).getReal() > maxDistance * maxDistance * (fPreviousFrameRemainder + fFrameDelta) * (fPreviousFrameRemainder + fFrameDelta)))
+                if (!bFirstFrame && !buseDefaultStiffness && TransformsNeededForScaling.get(i) && (bFirstStepInSimulate || FrameTransforms[i].m_translation.distanceToSquared(LastClothUpdateResultTransforms[i].m_translation).getReal() > maxDistance * maxDistance * (fPreviousFrameRemainder + fFrameDelta) * (fPreviousFrameRemainder + fFrameDelta)))
                 {
-                    needsStiffnessUpdate = true;
+                    buseDefaultStiffness = true;
                 }
             }
         }
 
-        if (needsStiffnessUpdate)
+        if (buseDefaultStiffness)
         {
             hclConstraintStiffnessModelUtil::setStiffnessModel(pCloth, hclConstraintStiffnessModelUtil::Type2, 1.0f, 1.0f);
         }
@@ -1672,9 +1672,9 @@ bool FindNamedObjectVisitor::BSClothUtils_lambda_ab125ee5_operator_call(SceneObj
     {
         FixedString geometryName;
         BSFixedString_ctor_2(&geometryName, &apGeom->name);
-        StringExtraData* extra = NiObjectNET_GetExtraData(apGeom, &CachedNameExtraDataNameSC);
-        if (extra)
-            BSFixedString_operator_assign(&geometryName, &extra->value);
+        StringExtraData* pcachedNameExtraData = NiObjectNET_GetExtraData(apGeom, &CachedNameExtraDataNameSC);
+        if (pcachedNameExtraData)
+            BSFixedString_operator_assign(&geometryName, &pcachedNameExtraData->value);
         size_t wantedLength = strlen(*wanted);
         if (strncmp(*wanted, BSFixedString_QString(&geometryName), wantedLength) == 0)
         {
@@ -1852,12 +1852,12 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     {
 
     uint32_t count = apTriShape->vertexCount;
-    uint64_t desc = BSGeometry_GetVertexDesc(apTriShape);
+    uint64_t ullvertexDesc = BSGeometry_GetVertexDesc(apTriShape);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     float* positions = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 12, 8);
     float* normals;
-    if (desc & 0x200800000000000)
+    if (ullvertexDesc & 0x200800000000000)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1866,7 +1866,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     else
         normals = 0;
     float* tangents;
-    if (desc & 0x401000000000000)
+    if (ullvertexDesc & 0x401000000000000)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1879,43 +1879,43 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 8, 8);
     TriShapeDataAccess* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->vertexBlock, true);
-    uint8_t* vertices = lock->pData;
+    uint8_t* pvertices = lock->pData;
     uint8_t* indices;
     if (lock->pQuery)
-        indices = vertices + lock->uiVBSize;
+        indices = pvertices + lock->uiVBSize;
     else
         indices = lock->pIndices;
 
     uint32_t stride = (uint32_t)(apTriShape->vertexDesc << 2) & 0x3c;
     uint32_t flags = 1;
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions, 12, vertices, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 1, 12, vertices + 2, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 2, 12, vertices + 4, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions, 12, pvertices, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 1, 12, pvertices + 2, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 2, 12, pvertices + 4, stride, count);
     if (bitangents)
-        DirectX_PackedVector_XMConvertHalfToFloatStream(bitangents, 12, vertices + 6, stride, count);
+        DirectX_PackedVector_XMConvertHalfToFloatStream(bitangents, 12, pvertices + 6, stride, count);
     uint32_t uvOffset = (uint32_t)(apTriShape->vertexDesc >> 6) & 0x3c;
-    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs, 8, vertices + uvOffset, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs + 1, 8, vertices + uvOffset + 2, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs, 8, pvertices + uvOffset, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs + 1, 8, pvertices + uvOffset + 2, stride, count);
 
     if (normals)
     {
         uint32_t normalOffset = (uint32_t)(apTriShape->vertexDesc >> 14) & 0x3c;
         flags |= 8;
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals, 3, vertices + normalOffset, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 1, 3, vertices + normalOffset + 1, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 2, 3, vertices + normalOffset + 2, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals, 3, pvertices + normalOffset, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 1, 3, pvertices + normalOffset + 1, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 2, 3, pvertices + normalOffset + 2, stride, count, -1.0f, 1.0f, 0);
         if (bitangents)
-            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 1, 3, vertices + normalOffset + 3, stride, count, -1.0f, 1.0f, 0);
+            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 1, 3, pvertices + normalOffset + 3, stride, count, -1.0f, 1.0f, 0);
     }
     if (tangents)
     {
         uint32_t tangentOffset = (uint32_t)(apTriShape->vertexDesc >> 18) & 0x3c;
         flags |= 0x10;
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents, 3, vertices + tangentOffset, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 1, 3, vertices + tangentOffset + 1, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 2, 3, vertices + tangentOffset + 2, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents, 3, pvertices + tangentOffset, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 1, 3, pvertices + tangentOffset + 1, stride, count, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 2, 3, pvertices + tangentOffset + 2, stride, count, -1.0f, 1.0f, 0);
         if (bitangents)
-            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 2, 3, vertices + tangentOffset + 3, stride, count, -1.0f, 1.0f, 0);
+            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 2, 3, pvertices + tangentOffset + 3, stride, count, -1.0f, 1.0f, 0);
     }
 
     BSGeometry* shape = BSGraphics_Utility_CreateDynamicTriShape(flags, apTriShape->triangleCount, indices, count, positions, uvs, 0,
@@ -1924,9 +1924,9 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     if (shape && apTriShape->parent)
     {
         _InterlockedIncrement(&apTriShape->refCount);
-        NiNode* parent = apTriShape->parent;
-        ((void (*)(NiNode*, BSGeometry*))VCall(parent, 0x1e8))(parent, apTriShape);
-        ((void (*)(NiNode*, BSGeometry*, bool))VCall(parent, 0x1d0))(parent, shape, true);
+        NiNode* pparentNode = apTriShape->parent;
+        ((void (*)(NiNode*, BSGeometry*))VCall(pparentNode, 0x1e8))(pparentNode, apTriShape);
+        ((void (*)(NiNode*, BSGeometry*, bool))VCall(pparentNode, 0x1d0))(pparentNode, shape, true);
         NiAVObject_CopyTransforms(shape, apTriShape);
         NiObjectNET_SetName(shape, srcName);
         NiProperty* prop = apTriShape->property;
@@ -2434,36 +2434,36 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, u
 
 BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
-    Page* page = pHead;
-    uint32_t count = Size;
-    Mesh* curr = (Mesh*)pCurrHeadPos;
-    char* end = (char*)page + 0x500;
-    while (count != 0)
+    BSContainer::ForEachResult eresult = BSContainer::ForEachResult_Continue;
+    Page* pcurr = pHead;
+    uint32_t uinumObj = Size;
+    Mesh* pobj = (Mesh*)pCurrHeadPos;
+    char* end = (char*)pcurr + 0x500;
+    while (uinumObj != 0)
     {
-        --count;
-        if (result != BSContainer::ForEachResult_Continue)
+        --uinumObj;
+        if (eresult != BSContainer::ForEachResult_Continue)
             break;
         hclBufferDefinition* holder = aFunctor.m_holder;
         const char* raw = holder->m_name;
         const char* str = (const char*)((uintptr_t)raw & ~(uintptr_t)1);
         int len = hkStringPtr_getLength((const void*)((char*)holder + 0x10));
-        if (strncmp(curr->m_name, str, len) == 0)
-            *aFunctor.m_ppResult = curr;
-        result = (*aFunctor.m_ppResult == 0) ? BSContainer::ForEachResult_Continue
+        if (strncmp(pobj->m_name, str, len) == 0)
+            *aFunctor.m_ppResult = pobj;
+        eresult = (*aFunctor.m_ppResult == 0) ? BSContainer::ForEachResult_Continue
                                             : BSContainer::ForEachResult_Stop;
-        curr = (Mesh*)((char*)curr + 0x28);
-        if ((char*)curr >= end)
+        pobj = (Mesh*)((char*)pobj + 0x28);
+        if ((char*)pobj >= end)
         {
-            page = page->m_next;
-            if (page != 0)
+            pcurr = pcurr->m_next;
+            if (pcurr != 0)
             {
-                curr = (Mesh*)page;
-                end = (char*)page + 0x500;
+                pobj = (Mesh*)pcurr;
+                end = (char*)pcurr + 0x500;
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSClothUtils
 
@@ -4408,7 +4408,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -4419,14 +4419,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4434,10 +4434,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<NiAVObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
@@ -5126,53 +5126,53 @@ inline XMVECTOR XMVector3Normalize(const XMVECTOR &V) {
 
 // src: PC_PDB_2019 0x141db3910
 void BSClothUtils::BSTriShapeBuffer::fillInitialBuffers() {
-  BSDynamicTriShape *shape = spTriShape->ucType == 4
+  BSDynamicTriShape *pbsdynamicTriShape = spTriShape->ucType == 4
                                  ? static_cast<BSDynamicTriShape *>(spTriShape)
                                  : 0;
-  unsigned vertexCount = spTriShape->VertexCount;
-  if (!shape)
+  unsigned uivertcount = spTriShape->VertexCount;
+  if (!pbsdynamicTriShape)
     return;
-  const unsigned char *data =
-      static_cast<const unsigned char *>(BSDynamicTriShape_LockDynamicDataForRead(shape));
+  const unsigned char *pvertices =
+      static_cast<const unsigned char *>(BSDynamicTriShape_LockDynamicDataForRead(pbsdynamicTriShape));
   unsigned stride = static_cast<unsigned>((spTriShape->uiVertexDesc >> 2) & 60);
   if (pPositionBuffer) {
     const unsigned short *positions =
-        reinterpret_cast<const unsigned short *>(data);
+        reinterpret_cast<const unsigned short *>(pvertices);
     DirectX_PackedVector_XMConvertHalfToFloatStream(&pPositionBuffer->m128_f32[0], 16, positions, stride,
-                  vertexCount);
+                  uivertcount);
     DirectX_PackedVector_XMConvertHalfToFloatStream(&pPositionBuffer->m128_f32[1], 16, positions + 1, stride,
-                  vertexCount);
+                  uivertcount);
     DirectX_PackedVector_XMConvertHalfToFloatStream(&pPositionBuffer->m128_f32[2], 16, positions + 2, stride,
-                  vertexCount);
+                  uivertcount);
     if (pTangentBuffer)
       DirectX_PackedVector_XMConvertHalfToFloatStream(&pTangentBuffer->m128_f32[0], 16, positions + 3, stride,
-                    vertexCount);
+                    uivertcount);
   }
   if (pNormalBuffer) {
     const unsigned char *source =
-        data + (static_cast<short>(spTriShape->uiVertexDesc >> 14) & 60u);
+        pvertices + (static_cast<short>(spTriShape->uiVertexDesc >> 14) & 60u);
     BSGraphics_Utility_ConvertUByteToFloatStream(&pNormalBuffer->m128_f32[0], 4, source, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
+                  uivertcount, -1.0f, 1.0f, 0);
     BSGraphics_Utility_ConvertUByteToFloatStream(&pNormalBuffer->m128_f32[1], 4, source + 1, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
+                  uivertcount, -1.0f, 1.0f, 0);
     BSGraphics_Utility_ConvertUByteToFloatStream(&pNormalBuffer->m128_f32[2], 4, source + 2, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
+                  uivertcount, -1.0f, 1.0f, 0);
     if (pTangentBuffer)
       BSGraphics_Utility_ConvertUByteToFloatStream(&pTangentBuffer->m128_f32[1], 4, source + 3, stride,
-                    vertexCount, -1.0f, 1.0f, 0);
+                    uivertcount, -1.0f, 1.0f, 0);
   }
   if (pBiNormalBuffer) {
     unsigned offset =
         (static_cast<short>(spTriShape->uiVertexDesc >> 18) & 60u);
-    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[0], 4, data + offset, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[1], 4, data + offset + 1, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[2], 4, data + offset + 2, stride,
-                  vertexCount, -1.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[0], 4, pvertices + offset, stride,
+                  uivertcount, -1.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[1], 4, pvertices + offset + 1, stride,
+                  uivertcount, -1.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertUByteToFloatStream(&pBiNormalBuffer->m128_f32[2], 4, pvertices + offset + 2, stride,
+                  uivertcount, -1.0f, 1.0f, 0);
     if (pTangentBuffer)
-      BSGraphics_Utility_ConvertUByteToFloatStream(&pTangentBuffer->m128_f32[2], 4, data + offset + 3,
-                    stride, vertexCount, -1.0f, 1.0f, 0);
+      BSGraphics_Utility_ConvertUByteToFloatStream(&pTangentBuffer->m128_f32[2], 4, pvertices + offset + 3,
+                    stride, uivertcount, -1.0f, 1.0f, 0);
   }
   if (pNormalBuffer) {
     for (unsigned i = 0; i < numNormals; ++i)
@@ -5186,7 +5186,7 @@ void BSClothUtils::BSTriShapeBuffer::fillInitialBuffers() {
     for (unsigned i = 0; i < numTangents; ++i)
       pTangentBuffer[i] = DirectX::XMVector3Normalize(pTangentBuffer[i]);
   }
-  BSDynamicTriShape_UnlockDynamicData(shape);
+  BSDynamicTriShape_UnlockDynamicData(pbsdynamicTriShape);
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_fillInitialBuffers
 
@@ -5543,12 +5543,12 @@ inline void NiBound::Calculate(unsigned count, const __m128 *vertices) {
 
 // src: PC_PDB_2019 0x141db3f30
 hkResult BSClothUtils::BSTriShapeBuffer::notifyEndAccess() {
-    BSDynamicTriShape *shape = static_cast<BSDynamicTriShape *>(spTriShape.m_pObject);
-    if (shape->ucType == 4) {
-        unsigned char *data = static_cast<unsigned char *>(const_cast<void*>(BSDynamicTriShape_LockDynamicData(shape)));
+    BSDynamicTriShape *pdynTriShape = static_cast<BSDynamicTriShape *>(spTriShape.m_pObject);
+    if (pdynTriShape->ucType == 4) {
+        unsigned char *pdata = static_cast<unsigned char *>(const_cast<void*>(BSDynamicTriShape_LockDynamicData(pdynTriShape)));
         unsigned stride = static_cast<unsigned>((spTriShape->uiVertexDesc >> 2) & 60);
         if (pPositionBuffer) {
-            unsigned short *dest = reinterpret_cast<unsigned short *>(data);
+            unsigned short *dest = reinterpret_cast<unsigned short *>(pdata);
             DirectX::PackedVector::XMConvertFloatToHalfStream(dest + 0, stride, &pPositionBuffer->m128_f32[0], 16, m_positions.m_numElements);
             DirectX::PackedVector::XMConvertFloatToHalfStream(dest + 1, stride, &pPositionBuffer->m128_f32[1], 16, m_positions.m_numElements);
             DirectX::PackedVector::XMConvertFloatToHalfStream(dest + 2, stride, &pPositionBuffer->m128_f32[2], 16, m_positions.m_numElements);
@@ -5556,37 +5556,37 @@ hkResult BSClothUtils::BSTriShapeBuffer::notifyEndAccess() {
         const __m128& inf=DirectX_g_XMInfinity;
         const __m128& qnan=DirectX_g_XMQNaN;
         if (pNormalBuffer) {
-            for(unsigned i=0; i<m_normals.m_numElements; ++i)
-                pNormalBuffer[i] = DirectX::XMVector3Normalize(pNormalBuffer[i], inf, qnan);
+            for(unsigned ui=0; ui<m_normals.m_numElements; ++ui)
+                pNormalBuffer[ui] = DirectX::XMVector3Normalize(pNormalBuffer[ui], inf, qnan);
             unsigned offset = static_cast<short>(spTriShape->uiVertexDesc >> 14) & 60u;
-            unsigned char *dest = data + offset;
+            unsigned char *dest = pdata + offset;
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 0, stride, &pNormalBuffer->m128_f32[0], 16, m_normals.m_numElements, -1.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 1, stride, &pNormalBuffer->m128_f32[1], 16, m_normals.m_numElements, -1.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 2, stride, &pNormalBuffer->m128_f32[2], 16, m_normals.m_numElements, -1.0f, 1.0f, 0);
         }
         if (pBiNormalBuffer) {
-            for(unsigned i=0; i<m_biTangents.m_numElements; ++i)
-                pBiNormalBuffer[i] = DirectX::XMVector3Normalize(pBiNormalBuffer[i], inf, qnan);
+            for(unsigned ui=0; ui<m_biTangents.m_numElements; ++ui)
+                pBiNormalBuffer[ui] = DirectX::XMVector3Normalize(pBiNormalBuffer[ui], inf, qnan);
             unsigned offset = static_cast<short>(spTriShape->uiVertexDesc >> 18) & 60u;
-            unsigned char *dest = data + offset;
+            unsigned char *dest = pdata + offset;
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 0, stride, &pBiNormalBuffer->m128_f32[0], 16, m_biTangents.m_numElements, -1.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 1, stride, &pBiNormalBuffer->m128_f32[1], 16, m_biTangents.m_numElements, -1.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(dest + 2, stride, &pBiNormalBuffer->m128_f32[2], 16, m_biTangents.m_numElements, -1.0f, 1.0f, 0);
         }
         if (pTangentBuffer) {
-            for(unsigned i=0; i<m_tangents.m_numElements; ++i)
-                pTangentBuffer[i] = DirectX::XMVector3Normalize(pTangentBuffer[i], inf, qnan);
+            for(unsigned ui=0; ui<m_tangents.m_numElements; ++ui)
+                pTangentBuffer[ui] = DirectX::XMVector3Normalize(pTangentBuffer[ui], inf, qnan);
             unsigned normalOffset = static_cast<short>(spTriShape->uiVertexDesc >> 14) & 60u;
             unsigned binormalOffset = static_cast<short>(spTriShape->uiVertexDesc >> 18) & 60u;
-            BSGraphics::Utility::ConvertFloatToHalfStream(reinterpret_cast<unsigned short *>(data) + 3, stride, &pTangentBuffer->m128_f32[0], 16, m_tangents.m_numElements, 0);
-            BSGraphics::Utility::ConvertFloatToUByteStream(data + normalOffset + 3, stride, &pTangentBuffer->m128_f32[1], 16, m_tangents.m_numElements, -1.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertFloatToUByteStream(data + binormalOffset + 3, stride, &pTangentBuffer->m128_f32[2], 16, m_tangents.m_numElements, -1.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToHalfStream(reinterpret_cast<unsigned short *>(pdata) + 3, stride, &pTangentBuffer->m128_f32[0], 16, m_tangents.m_numElements, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(pdata + normalOffset + 3, stride, &pTangentBuffer->m128_f32[1], 16, m_tangents.m_numElements, -1.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertFloatToUByteStream(pdata + binormalOffset + 3, stride, &pTangentBuffer->m128_f32[2], 16, m_tangents.m_numElements, -1.0f, 1.0f, 0);
         }
-        shape->UnlockDynamicData();
+        pdynTriShape->UnlockDynamicData();
         NiBound bound;
         if (m_positions.m_numElements && pPositionBuffer)
             bound.Calculate(m_positions.m_numElements, pPositionBuffer);
-        shape->kModelBound = bound;
+        pdynTriShape->kModelBound = bound;
     }
     m_positions.m_bufferStart = 0;
     m_normals.m_bufferStart = 0;

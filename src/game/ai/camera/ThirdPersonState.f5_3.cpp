@@ -250,10 +250,10 @@ void ThirdPersonState::UpdateAnimationDelta(NiPoint3& arTranslation, NiMatrix3& 
         NiMatrix3 rotMult;
         NiPointer<Actor> sptarget;
         if (pCamera->GetCameraTarget(sptarget)) {
-            float fPitch = sptarget->GetLooking();
+            float fcurrentPitch = sptarget->GetLooking();
             if (sptarget != TESObjectREFR_pPlayerRefr)
-                fPitch = FreeRotation.y;
-            rotMult.FromEulerAnglesXYZ(fPitch, 0.0f, 0.0f);
+                fcurrentPitch = FreeRotation.y;
+            rotMult.FromEulerAnglesXYZ(fcurrentPitch, 0.0f, 0.0f);
             kOffset = rotMult * kOffset;
         }
         rotMult.FromEulerAnglesXYZ(0.0f, 0.0f, fCurrentYaw);

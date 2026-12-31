@@ -360,9 +360,9 @@ void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
             alpha = 0;
           if (alpha != fAlpha) {
             fAlpha = alpha;
-            NiAVObject *object = Get3D();
-            if (object && object->TestFlag(14)) {
-              BSFadeNode *node = object->IsFadeNode();
+            NiAVObject *p3d = Get3D();
+            if (p3d && p3d->TestFlag(14)) {
+              BSFadeNode *node = p3d->IsFadeNode();
               if (node)
                 node->fCurrentFade = fAlpha;
             }
@@ -761,19 +761,19 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
     NiPoint3 direction;
     direction = arTargetLocation - data.location;
     if (direction.Unitize() > 0.0f) {
-        float fXAngle = data.angle.x;
-        float fGravity = data.objectReference->GetGravity();
-        if (fGravity == 0.0f)
-            fXAngle = -atanf(direction.z / (1.0f - direction.z * direction.z));
-        float fZAngle = fabsf(direction.z) == 1.0f ? 0.0f : direction.GetZAngleFromVector();
-        if (fGravity == 0.0f || fabsf(fZAngle - data.angle.z) <= 2.5f)
-            SetAngleOnReferenceZ(fZAngle);
+        float flooking = data.angle.x;
+        float fgravity = data.objectReference->GetGravity();
+        if (fgravity == 0.0f)
+            flooking = -atanf(direction.z / (1.0f - direction.z * direction.z));
+        float fheading = fabsf(direction.z) == 1.0f ? 0.0f : direction.GetZAngleFromVector();
+        if (fgravity == 0.0f || fabsf(fheading - data.angle.z) <= 2.5f)
+            SetAngleOnReferenceZ(fheading);
         float fMaxAngle = DEG_1_Projectile * 89.0f;
         float fAngle = fMaxAngle;
-        if (fXAngle < -fMaxAngle)
+        if (flooking < -fMaxAngle)
             fAngle = -fMaxAngle;
-        else if (fXAngle <= fMaxAngle)
-            fAngle = fXAngle;
+        else if (flooking <= fMaxAngle)
+            fAngle = flooking;
         SetAngleOnReferenceX(fAngle);
     }
 }
@@ -927,9 +927,9 @@ void __fastcall MagicCaster_FindTargets_NiPoint3(MagicCaster *, const NiPoint3 *
 void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLocation,
                                float afEffectiveness, float afAreaOverride)
 {
-    MagicCaster *caster = Projectile_DetermineMagicCaster(this);
+    MagicCaster *pcaster = Projectile_DetermineMagicCaster(this);
 
-    if (caster != nullptr)
+    if (pcaster != nullptr)
     {
     if (apTargetRef != nullptr)
     {
@@ -955,7 +955,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
                 float fwhen = real_7f7fffff;
                 float fdamage = 0.0f;
 
-                bool wouldKill = Actor_WouldSpellKill(target, shooter, this->pSpell,
+                bool bkill = Actor_WouldSpellKill(target, shooter, this->pSpell,
                                                (this->uiFlags >> 28) & 1, &fwhen, &fdamage, false);
 
                 if (fwhen == 0.0f)
@@ -965,7 +965,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
                         Actor_DoWeaponKillForce_float(target, shooter, fdamage, fDeathForceSpellImpactMult_uValue_str,
                                       &this->MovementDirection, arHitLocation, true, nullptr);
                     }
-                    else if (wouldKill)
+                    else if (bkill)
                     {
                         AIProcess *process = target->pCurrentProcess;
                         if (process != nullptr)
@@ -984,7 +984,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
         }
     }
 
-    MagicCaster_FindTargets_NiPoint3(caster, arHitLocation, this, apTargetRef, afEffectiveness, afAreaOverride,
+    MagicCaster_FindTargets_NiPoint3(pcaster, arHitLocation, this, apTargetRef, afEffectiveness, afAreaOverride,
                   false, false);
     }
 }
@@ -1456,9 +1456,9 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   }
 
   BGSImpactDataSet *pimpactSet = GetImpactDataSet();
-  BGSMaterialType *pmaterial = BGSMaterialType_GetMaterialFromID(aeMaterial);
+  BGSMaterialType *pmaterialType = BGSMaterialType_GetMaterialFromID(aeMaterial);
   BGSImpactData *pimpact =
-      (pimpactSet && pmaterial) ? BGSImpactDataSet_GetImpactData_BGSMaterialType(pimpactSet, pmaterial) : 0;
+      (pimpactSet && pmaterialType) ? BGSImpactDataSet_GetImpactData_BGSMaterialType(pimpactSet, pmaterialType) : 0;
 
   if (pimpact) {
     ActorCause *pcause = GetActorCause();
@@ -1477,7 +1477,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   if (AsActor(apCollidee) && !pSpell)
     return;
 
-  NiPoint3 kcameraDiff = arContactPoint - Main_WorldRootCamera()->kWorldTranslate;
+  NiPoint3 distance = arContactPoint - Main_WorldRootCamera()->kWorldTranslate;
   float fmaxDistance = fGunParticleCameraDistance_uValue_str;
   unsigned int uiskip;
   if (hShooter.uiHandle != hPlayer_2 && appTimer_fDelta >= fHitEffectThresholdSevere_uValue_str)
@@ -1485,7 +1485,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   else
     uiskip = appTimer_fDelta >= fHitEffectThresholdMod_uValue_str ? 4 : 0;
   if (Main_iSceneIsComplex ||
-      kcameraDiff.Length() > fmaxDistance / (float)((uiskip >> 2) + 1))
+      distance.Length() > fmaxDistance / (float)((uiskip >> 2) + 1))
     uiskip |= 3;
 
   if (apCollidee) {
@@ -1507,7 +1507,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
     BSPointerHandleSmartPointer<TESObjectREFR> htarget(apCollidee->GetHandle());
     TESObjectREFR_Events_SendHit(htarget, sprefrCause, uisourceID,
                   pObjectReference->formID,
-                  pmaterial ? pmaterial->GetName() : BSFixedString_QEmptyString());
+                  pmaterialType ? pmaterialType->GetName() : BSFixedString_QEmptyString());
   }
 
   if (!pimpact)
@@ -1519,31 +1519,31 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   float fdecalSize = 0.0f;
 
   if (!(uiskip & 8)) {
-    const char *pmodel = pimpact->GetModel();
-    if (pmodel && *pmodel) {
+    const char *pfilename = pimpact->GetModel();
+    if (pfilename && *pfilename) {
       bool bbackface = apImpactInstance ? apImpactInstance->bBackface : false;
       NiPoint3A impactEffectVector;
       BGSImpactData_CalculateOrientationVector(pimpact->eOrient, MovementDirection, arContactNormal,
                     bbackface, impactEffectVector);
-      NiAVObject *pfollow = apCollidee ? apCollidee->Get3D() : 0;
+      NiAVObject *pcollidee3D = apCollidee ? apCollidee->Get3D() : 0;
       if (abRotateToProjectileDirection) {
         NiMatrix3 particleRot;
         BSUtilities_GetRotationZToVectorTranspose(impactEffectVector, particleRot);
-        BSTempEffectParticle_Spawn_NiMatrix3(pParentCell, pimpact->fEffectDuration, pmodel,
-                      particleRot, arContactPoint, 1.0f, 7, pfollow);
+        BSTempEffectParticle_Spawn_NiMatrix3(pParentCell, pimpact->fEffectDuration, pfilename,
+                      particleRot, arContactPoint, 1.0f, 7, pcollidee3D);
       } else {
-        BSTempEffectParticle_Spawn(pParentCell, pimpact->fEffectDuration, pmodel,
-                      impactEffectVector, arContactPoint, 1.0f, 7, pfollow);
+        BSTempEffectParticle_Spawn(pParentCell, pimpact->fEffectDuration, pfilename,
+                      impactEffectVector, arContactPoint, 1.0f, 7, pcollidee3D);
       }
       const BSFixedString &matName =
-          pmaterial ? pmaterial->GetName() : BSFixedString_QEmptyString();
+          pmaterialType ? pmaterialType->GetName() : BSFixedString_QEmptyString();
       float fforce = static_cast<BGSProjectile *>(pObjectReference)->fForce;
       if (apImpactInstance)
         fdecalSize = apImpactInstance->fDecalSize;
       NiPoint3 spawnNorm = bbackface ? -impactEffectVector : impactEffectVector;
       NVFlex_SpawnDebrisFromImpact(pParentCell,
                     apCollidee ? apCollidee->GetBaseFullName() : str_empty,
-                    fforce, fdecalSize, pmodel, matName, arContactPoint,
+                    fforce, fdecalSize, pfilename, matName, arContactPoint,
                     spawnNorm);
     }
   }
@@ -1657,8 +1657,8 @@ void Projectile::ComputeCastInfo(bhkWorld const& arWorld, NiPoint3A& arOrigin,
     NiMatrix3 rot;
     rot.FromEulerAnglesZYX(Angle.z, 0.0f, Angle.x);
 
-    NiPoint3 dir(rot.m_pEntry[1].v.x, rot.m_pEntry[1].v.y, rot.m_pEntry[1].v.z);
-    dir.Unitize();
+    NiPoint3 direction(rot.m_pEntry[1].v.x, rot.m_pEntry[1].v.y, rot.m_pEntry[1].v.z);
+    direction.Unitize();
 
     arFilter.uiFilter = 0;
     const unsigned int layer = static_cast<unsigned int>(pProjectileBase->GetCollisionLayer());
@@ -1669,9 +1669,9 @@ void Projectile::ComputeCastInfo(bhkWorld const& arWorld, NiPoint3A& arOrigin,
     arFilter.uiFilter |= group << 16;
 
     const float dist = (uiFlags & 1) ? (fRange - fDistanceMoved) : fMovementDelta;
-    arLength.z = dir.z * dist;
-    arLength.y = dir.y * dist;
-    arLength.x = dir.x * dist;
+    arLength.z = direction.z * dist;
+    arLength.y = direction.y * dist;
+    arLength.x = direction.x * dist;
 
     __declspec(align(16)) NiPoint3A kbroadphaseCenter;
     arWorld.GetOrigin(kbroadphaseCenter);

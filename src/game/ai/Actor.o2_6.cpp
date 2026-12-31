@@ -414,13 +414,13 @@ void Actor::SetFactionRank(TESFaction *apFaction, char acRank) {
   } else {
     table->AddChange(this, 0x80000000u);
     FactionArray factionsA;
-    ExtraFactionChanges *changes = static_cast<ExtraFactionChanges *>(
+    ExtraFactionChanges *pmyExtraList = static_cast<ExtraFactionChanges *>(
         GetFactionChangesExtraData(spExtraList));
-    if (changes) {
-      FactionUtil_IntegrateFactionArrays(factionsA, base->FactionsA, changes->FactionChangesA);
+    if (pmyExtraList) {
+      FactionUtil_IntegrateFactionArrays(factionsA, base->FactionsA, pmyExtraList->FactionChangesA);
     } else {
       spExtraList->AddFactionChangesExtra();
-      changes = static_cast<ExtraFactionChanges *>(
+      pmyExtraList = static_cast<ExtraFactionChanges *>(
           GetFactionChangesExtraData(spExtraList));
     }
     bool found = false;
@@ -431,11 +431,11 @@ void Actor::SetFactionRank(TESFaction *apFaction, char acRank) {
     }
     if (found) {
       if (acRank == -1)
-        changes->ExpelFromFaction(apFaction);
+        pmyExtraList->ExpelFromFaction(apFaction);
       else
-        changes->SetFactionRank(apFaction, acRank);
+        pmyExtraList->SetFactionRank(apFaction, acRank);
     } else {
-      changes->AddToFaction(apFaction, acRank);
+      pmyExtraList->AddToFaction(apFaction, acRank);
     }
     if (this == TESObjectREFR_pPlayerRefr) {
       FactionRankChange::Event event = {this, apFaction, acRank};

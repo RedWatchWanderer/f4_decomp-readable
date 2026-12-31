@@ -1243,19 +1243,19 @@ bool SpellItem::GetSkillUsageData(MagicItem::SkillUsageData& arData) const
 
         if (arData.pEffect != nullptr)
         {
-            EffectSetting* pEffectSetting = arData.pEffect->pEffectSetting;
-            float fCost = arData.pEffect->GetCost(nullptr);
+            EffectSetting* peffectSetting = arData.pEffect->pEffectSetting;
+            float fcost = arData.pEffect->GetCost(nullptr);
 
             if (!this->IsAutoCalc())
             {
                 float fCostOverride = (float)this->GetData()->iCostOverride;
-                if (fCost >= fCostOverride)
-                    fCost = fCostOverride;
+                if (fcost >= fCostOverride)
+                    fcost = fCostOverride;
             }
 
-            arData.fMagnitude = fCost * pEffectSetting->data.fSkillUsageMult;
-            arData.pSkill = pEffectSetting->data.pAssociatedSkill;
-            arData.bCustom = EffectArchetypes::IsFlagSet(pEffectSetting->data.eArchetype, 0x80);
+            arData.fMagnitude = fcost * peffectSetting->data.fSkillUsageMult;
+            arData.pSkill = peffectSetting->data.pAssociatedSkill;
+            arData.bCustom = EffectArchetypes::IsFlagSet(peffectSetting->data.eArchetype, 0x80);
 
             const ActorValueInfo* pSkill = arData.pSkill;
             bHasSkillUsage = pSkill != nullptr && pSkill->eAVType == ActorValue::SKILL;
@@ -1475,8 +1475,8 @@ bool SpellItem_IsTwoHanded(char* self)
 {
     void* o = self + 0xd0;
     VT* vt = *(VT**)o;
-    void* r = vt->fn(o, 0);
-    return r && (*(uint8_t*)((char*)r + 0x38) & 1);
+    void* pslot = vt->fn(o, 0);
+    return pslot && (*(uint8_t*)((char*)pslot + 0x38) & 1);
 }
 
 // @f4 0x14007db30  shared/magic/SpellItem.cpp:335

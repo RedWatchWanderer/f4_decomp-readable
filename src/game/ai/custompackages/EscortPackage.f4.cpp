@@ -109,11 +109,11 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, TESBou
                 node = head;
         }
     }
-    int count = 0;
+    int iCount = 0;
     for (node = head; node; node = node->m_pkNext) {
         NiPointer<Actor> spactor(Resolve(static_cast<const ActorHandle&>(node->m_item)));
         if (spactor.ptr && TESObjectREFR_GetIsOfType(spactor.ptr, apType))
-            ++count;
+            ++iCount;
     }
-    return count;
+    return iCount;
 }

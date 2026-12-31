@@ -200,8 +200,8 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
                 message.uiMessageConversionFailures = message.pMessageForm->GetConvertedDescription(message.strMsg);
         }
     }
-    for (unsigned index = 0; index < ActiveArray.size; ++index) {
-        Data& message = ActiveArray[index];
+    for (unsigned i = 0; i < ActiveArray.size; ++i) {
+        Data& message = ActiveArray[i];
         if (!message.bActive) {
             if (message.bGenerateCompletionEvent) {
                 const BGSMessage* form = message.pMessageForm;
@@ -212,18 +212,18 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
                 }
                 BSFixedString_dtor(&name);
             }
-            ActiveArray.Remove(index, 1);
-            if (index < uiCurrentMessageIndex && uiCurrentMessageIndex <= ActiveArray.size)
+            ActiveArray.Remove(i, 1);
+            if (i < uiCurrentMessageIndex && uiCurrentMessageIndex <= ActiveArray.size)
                 --uiCurrentMessageIndex;
-            --index;
+            --i;
         } else if (message.IsInContext()) {
             message.fTimeElapsed += appTimer_fRealTimeDelta;
-            if (index == uiCurrentMessageIndex) {
+            if (i == uiCurrentMessageIndex) {
                 if (message.fTimeElapsed >= message.fDuration) EndCurrentShowing();
             } else if (message.fTimeElapsed >= message.fInterval) {
-                ShowHelpMessage(index);
+                ShowHelpMessage(i);
             }
-        } else if (index == uiCurrentMessageIndex) {
+        } else if (i == uiCurrentMessageIndex) {
             if (message.uiShowingsLeft != ~0u) ++message.uiShowingsLeft;
             EndCurrentShowing();
         }
@@ -317,9 +317,9 @@ void HelpMessageManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     SpinLockGuard141276e30 guard(&lock);
     EntryArray141276e30* entries = &this->entries;
-    uint32_t count = entries ? this->entries.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t saveGameArrayCount = entries ? this->entries.size : 0;
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], apSaveGameBuffer);
 
     apSaveGameBuffer->WriteUInt32(value38);

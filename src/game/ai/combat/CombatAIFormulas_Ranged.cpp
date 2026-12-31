@@ -133,17 +133,17 @@ struct CombatActor {
 
 // The actor's aggression, raised while recently hit.
 float CombatActor::CombatAIFormulas_CalcRangedBowAttackChance() {
-    float base = LerpByFactor(CombatAIFormulas_CalcRangedModifiedOffensiveMult(this), fCombatRangedBowAttackChanceMin_uValue_str, fCombatRangedBowAttackChanceMax_uValue_str);
+    float fbaseChance = LerpByFactor(CombatAIFormulas_CalcRangedModifiedOffensiveMult(this), fCombatRangedBowAttackChanceMin_uValue_str, fCombatRangedBowAttackChanceMax_uValue_str);
     if (process) {
         AITimeStamp hit = process->state->lastHit;
-        float elapsed = AITimer_fTimer - hit.fTimeStamp;
+        float flastAttackTime = AITimer_fTimer - hit.fTimeStamp;
         float limit = fCombatRangedBowAttackChanceLastAttackBonusTime_uValue_str;
-        if (elapsed >= limit) {
-            elapsed = limit;
+        if (flastAttackTime >= limit) {
+            flastAttackTime = limit;
         }
-        return CombatAIFormulas_Interpolate_2(elapsed, 0.0f, limit, 0.0f, fCombatRangedBowAttackChanceLastAttackBonus_uValue_str * base) + base;
+        return CombatAIFormulas_Interpolate_2(flastAttackTime, 0.0f, limit, 0.0f, fCombatRangedBowAttackChanceLastAttackBonus_uValue_str * fbaseChance) + fbaseChance;
     }
-    return base;
+    return fbaseChance;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedBowAttackChance
 
@@ -301,27 +301,27 @@ float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
                weapon->ChargeTime(data) / weapon->Speed(data);
   time = time > 0.0f ? time : 0.0f;
   float offensive = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
-  float maxWait =
+  float fwaitTime =
       CombatAIFormulas_Interpolate(offensive, fCombatRangedGunFireWaitTimeMax.uValue.f,
                     fCombatRangedGunFireWaitTimeMin.uValue.f);
-  time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, maxWait));
+  time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, fwaitTime));
   float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
   time += CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMax.uValue.f);
   time += CrippledTime(*apActor);
-  float speedMult = 0.0f;
-  float speed = apActor->movementState.GetCurrentSpeed();
-  if (speed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
+  float fmovementSpeedMult = 0.0f;
+  float fcurrentSpeed = apActor->movementState.GetCurrentSpeed();
+  if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
-    speedMult = BSRandom_Float(
+    fmovementSpeedMult = BSRandom_Float(
         multMin,
-        CombatAIFormulas_Interpolate_2(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        CombatAIFormulas_Interpolate_2(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
                       fCombatRangedGunMovementSpeedMax.uValue.f, multMin,
                       fCombatRangedGunFireWaitMovementSpeedMultMax.uValue.f));
   }
-  return (speedMult + 1.0f) * time;
+  return (fmovementSpeedMult + 1.0f) * time;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunFireWaitTime
 
@@ -465,27 +465,27 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
                weapon->ChargeTime(data) / weapon->Speed(data);
   time = time > 0.0f ? time : 0.0f;
   float offensive = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
-  float maxWait =
+  float fwaitTime =
       CombatAIFormulas_Interpolate(offensive, fCombatRangedGunSuppressionFireWaitTimeMax.uValue.f,
                     fCombatRangedGunSuppressionFireWaitTimeMin.uValue.f);
-  time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, maxWait));
+  time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, fwaitTime));
   float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
   time += CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunSuppressionFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunSuppressionFireWaitRecoilTimeMax.uValue.f);
   time += CrippledTime(*apActor);
-  float speedMult = 0.0f;
-  float speed = apActor->movementState.GetCurrentSpeed();
-  if (speed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
+  float fmovementSpeedMult = 0.0f;
+  float fcurrentSpeed = apActor->movementState.GetCurrentSpeed();
+  if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
-    speedMult = BSRandom_Float(
+    fmovementSpeedMult = BSRandom_Float(
         multMin,
-        CombatAIFormulas_Interpolate_2(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        CombatAIFormulas_Interpolate_2(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
                       fCombatRangedGunMovementSpeedMax.uValue.f, multMin,
                       fCombatRangedGunFireWaitMovementSpeedMultMax.uValue.f));
   }
-  return (speedMult + 1.0f) * time;
+  return (fmovementSpeedMult + 1.0f) * time;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunSuppressionFireWaitTime
 
@@ -861,16 +861,16 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
 {
     typedef TESObjectWEAP::InstanceData InstanceData;
 
-    float fRecoil = CalcRangedGunRecoil(apActor, arWeapon);
+    float frecoil = CalcRangedGunRecoil(apActor, arWeapon);
     InstanceData* pData = static_cast<InstanceData*>(arWeapon.spInstanceData.pPtr);
     TESAmmo* pAmmo = pData ? pData->pAmmo : static_cast<TESObjectWEAP*>(arWeapon.pObject)->weaponData.pAmmo;
     BGSProjectile* pProjectile = static_cast<TESObjectWEAP*>(arWeapon.pObject)->GetProjectile(pAmmo, pData);
 
     float fFireTime;
-    float fCrippledMult = 0.0f;
-    if (fRecoil > 0.0f && !(pProjectile && (bool)((pProjectile->Data.uiFlags >> 12) & 1)))
+    float fcrippledMult = 0.0f;
+    if (frecoil > 0.0f && !(pProjectile && (bool)((pProjectile->Data.uiFlags >> 12) & 1)))
     {
-        fFireTime = Interpolate(fRecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+        fFireTime = Interpolate(frecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
             fCombatRangedGunAutomaticRecoilMid.uValue.f, fCombatRangedGunAutomaticRecoilMax.uValue.f,
             fCombatRangedGunBurstFireTimeMax.uValue.f, fCombatRangedGunBurstFireTimeMid.uValue.f,
             fCombatRangedGunBurstFireTimeMin.uValue.f);
@@ -900,7 +900,7 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
     }
     fFireTime += fChargeTime;
 
-    float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
+    float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
     pData = static_cast<InstanceData*>(arWeapon.spInstanceData.pPtr);
     float fMinDistance = (pData ? pData->fMaxRange
         : static_cast<TESObjectWEAP*>(arWeapon.pObject)->weaponData.fMaxRange)
@@ -912,25 +912,25 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
         * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
     if (fMaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f)
         fMaxDistance = fCombatRangedGunBurstFireTimeMaxDistance.uValue.f;
-    float fDistanceMult = MapRangeClamped(fDistanceSquared, fMinDistance * fMinDistance,
+    float fmult = MapRangeClamped(fdistanceSquared, fMinDistance * fMinDistance,
         fMaxDistance * fMaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
 
     const bool bCanBeCrippled = ((apActor->pRace->Data.uiFlags >> 19) & 1) != 0;  // name is a guess
     if (bCanBeCrippled)
     {
-        unsigned int uiCrippled = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
-        if (uiCrippled > 1)
-            fCrippledMult = BSRandom::Float(fCombatRangedGunBurstFireCrippledMultipleMultMin.uValue.f,
+        unsigned int uicrippledAttackCount = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
+        if (uicrippledAttackCount > 1)
+            fcrippledMult = BSRandom::Float(fCombatRangedGunBurstFireCrippledMultipleMultMin.uValue.f,
                 fCombatRangedGunBurstFireCrippledMultipleMultMax.uValue.f);
-        else if (uiCrippled != 0)
-            fCrippledMult = BSRandom::Float(fCombatRangedGunBurstFireCrippledSingleMultMin.uValue.f,
+        else if (uicrippledAttackCount != 0)
+            fcrippledMult = BSRandom::Float(fCombatRangedGunBurstFireCrippledSingleMultMin.uValue.f,
                 fCombatRangedGunBurstFireCrippledSingleMultMax.uValue.f);
     }
 
-    float fVariance = BSRandom::Float(-fCombatRangedGunBurstFireTimeVarianceMult.uValue.f,
+    float fvarianceMult = BSRandom::Float(-fCombatRangedGunBurstFireTimeVarianceMult.uValue.f,
         fCombatRangedGunBurstFireTimeVarianceMult.uValue.f);
-    return (fDistanceMult + 1.0f + fVariance + fCrippledMult) * fFireTime;
+    return (fmult + 1.0f + fvarianceMult + fcrippledMult) * fFireTime;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunBurstFireTime
 
@@ -1057,14 +1057,14 @@ public:
 // src: PC_PDB_2019 0x14123fdf0
 float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
     Actor *apActor, Actor *apTarget, const Weapon &arWeapon) {
-  float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
+  float frecoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
   const TESAmmo *ammo =
       arWeapon.data ? arWeapon.data->pAmmo : arWeapon.object->WeaponData.pAmmo;
   BGSProjectile *projectile =
       TESObjectWEAP_GetProjectile(arWeapon.object, ammo, arWeapon.data);
   float time;
-  if (recoil > 0.0f && (!projectile || !projectile->IsContinuous()))
-    time = CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+  if (frecoil > 0.0f && (!projectile || !projectile->IsContinuous()))
+    time = CombatAIFormulas_Interpolate_4(frecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                          fCombatRangedGunAutomaticRecoilMid.uValue.f,
                          fCombatRangedGunAutomaticRecoilMax.uValue.f,
                          fCombatRangedGunSuppressionBurstFireTimeMax.uValue.f,
@@ -1080,7 +1080,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
           ? fCombatRangedGunChargeFireTimeMult.uValue.f * arWeapon.ChargeTime()
           : 0.0f;
   time += charge;
-  float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor, apTarget);
+  float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor, apTarget);
   float nearRange =
       arWeapon.Range() * fCombatRangedGunBurstFireTimeMinDistanceMult.uValue.f;
   nearRange = nearRange > fCombatRangedGunBurstFireTimeMinDistance.uValue.f
@@ -1091,26 +1091,26 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
   farRange = farRange >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
                  ? fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
                  : farRange;
-  float distanceMult = CombatAIFormulas_Interpolate_2(
-      distance, nearRange * nearRange, farRange * farRange,
+  float fmult = CombatAIFormulas_Interpolate_2(
+      fdistanceSquared, nearRange * nearRange, farRange * farRange,
       fCombatRangedGunSuppressionBurstFireTimeDistanceMult.uValue.f,
       -fCombatRangedGunSuppressionBurstFireTimeDistanceMult.uValue.f);
-  float injuryMult = 0.0f;
+  float fcrippledMult = 0.0f;
   if (apActor->pRace->HasFlag(19)) {
-    unsigned injuries = CombatFormulas_GetNumCrippledAttackConditions(*apActor);
-    if (injuries > 1)
-      injuryMult = BSRandom_Float(
+    unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(*apActor);
+    if (uicrippledAttackCount > 1)
+      fcrippledMult = BSRandom_Float(
           fCombatRangedGunBurstFireCrippledMultipleMultMin.uValue.f,
           fCombatRangedGunBurstFireCrippledMultipleMultMax.uValue.f);
-    else if (injuries)
-      injuryMult = BSRandom_Float(
+    else if (uicrippledAttackCount)
+      fcrippledMult = BSRandom_Float(
           fCombatRangedGunBurstFireCrippledSingleMultMin.uValue.f,
           fCombatRangedGunBurstFireCrippledSingleMultMax.uValue.f);
   }
-  float variance = BSRandom_Float(
+  float fvarianceMult = BSRandom_Float(
       -fCombatRangedGunSuppressionBurstFireTimeVarianceMult.uValue.f,
       fCombatRangedGunSuppressionBurstFireTimeVarianceMult.uValue.f);
-  return (1.0f + distanceMult + variance + injuryMult) * time;
+  return (1.0f + fmult + fvarianceMult + fcrippledMult) * time;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunSuppressionBurstFireTime
 
@@ -1380,25 +1380,25 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
     }
 
     const float recoil = CalcRangedGunRecoil(apActor, arWeapon);
-    const float recoilCooldown = Interpolate(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+    const float frecoilTime = Interpolate(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
         fCombatRangedGunAutomaticRecoilMid.uValue.f, fCombatRangedGunAutomaticRecoilMax.uValue.f,
         fCombatRangedGunCooldownRecoilTimeMax.uValue.f, fCombatRangedGunCooldownRecoilTimeMid.uValue.f,
         fCombatRangedGunCooldownRecoilTimeMin.uValue.f);
-    float totalCooldown = recoilCooldown + (chargeCooldown + cooldown);
+    float totalCooldown = frecoilTime + (chargeCooldown + cooldown);
 
     totalCooldown += CalcCrippledCooldown(*apActor);
 
-    const float movementSpeed = apActor->GetMovementSpeed();
-    float movementMultiplier = 0.0f;
-    if (movementSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
+    const float fcurrentSpeed = apActor->GetMovementSpeed();
+    float fmovementSpeedMult = 0.0f;
+    if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
         const float minMultiplier = fCombatRangedGunCooldownMovementSpeedMultMin.uValue.f;
-        const float maxMultiplier = MapRangeClamped(movementSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        const float maxMultiplier = MapRangeClamped(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
             fCombatRangedGunMovementSpeedMax.uValue.f, minMultiplier, fCombatRangedGunCooldownMovementSpeedMultMax.uValue.f);
-        movementMultiplier = BSRandom::Float(minMultiplier, maxMultiplier);
+        fmovementSpeedMult = BSRandom::Float(minMultiplier, maxMultiplier);
     }
 
     const float variance = fCombatRangedGunCooldownTimeVarianceMult.uValue.f;
-    return (BSRandom::Float(-variance, variance) + real_3f800000 + movementMultiplier) * totalCooldown;
+    return (BSRandom::Float(-variance, variance) + real_3f800000 + fmovementSpeedMult) * totalCooldown;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunCooldownTime
 
@@ -1473,31 +1473,31 @@ public:
 // src: the shared symbol map (name and signature)
 float CombatAIFormulas::CalcRangedGunRecoil(Actor* apActor, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 {
-    const BGSAimModel* pAimModel = arWeapon.GetAimModel();
-    if (!pAimModel || apActor->IsInSittingSleepingState(true))
+    const BGSAimModel* paimModel = arWeapon.GetAimModel();
+    if (!paimModel || apActor->IsInSittingSleepingState(true))
         return 0.0f;
 
     float crippledMult;
     if ((uint8_t)(apActor->pRace->uiFlags >> 19) & 1) {
-        const uint32_t crippled = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
-        if (crippled > 1)
+        const uint32_t uicrippledAttackCount = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
+        if (uicrippledAttackCount > 1)
             crippledMult = fAimModelRecoilMaxDegMultipleCrippledLimbMult.uValue.f;
-        else if (crippled != 0)
+        else if (uicrippledAttackCount != 0)
             crippledMult = fAimModelRecoilMaxDegSingleCrippledLimbMult.uValue.f;
         else
             crippledMult = 1.0f;
     } else {
         crippledMult = 1.0f;
     }
-    const float recoil = crippledMult * pAimModel->fRecoilMaxDegPerShot;
+    const float frecoilMaxDeg = crippledMult * paimModel->fRecoilMaxDegPerShot;
 
-    const float stanceMult = apActor->IsSighted() ? 1.0f : pAimModel->fRecoilHipMult;
+    const float stanceMult = apActor->IsSighted() ? 1.0f : paimModel->fRecoilHipMult;
 
     float rate = 1.0f;
     if (arWeapon.IsAutomatic())
         rate = arWeapon.pObject->GetShotsPerSecond(arWeapon.pInstanceData);
 
-    return stanceMult * recoil * rate;
+    return stanceMult * frecoilMaxDeg * rate;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunRecoil
 
@@ -1635,7 +1635,7 @@ public:
 float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
                                             const Weapon &arWeapon,
                                             BGSEquipIndex aEquipIndex) {
-  float time = FLT_MAX;
+  float ftime = FLT_MAX;
   if (arWeapon.Capacity()) {
     unsigned rounds;
     if (arWeapon.HasFlag(3)) {
@@ -1644,10 +1644,10 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
     } else {
       rounds = Actor_GetCurrentAmmoCount(apActor, aEquipIndex);
     }
-    float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
+    float frecoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
     if (arWeapon.HasFlag(15)) {
-      float burst =
-          CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+      float faverageBurstFireTime =
+          CombatAIFormulas_Interpolate_4(frecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                         fCombatRangedGunAutomaticRecoilMid.uValue.f,
                         fCombatRangedGunAutomaticRecoilMax.uValue.f,
                         fCombatRangedGunBurstFireTimeMax.uValue.f,
@@ -1659,17 +1659,17 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
                         fCombatRangedGunCooldownTimeMin.uValue.f) *
           0.25f;
       float recoilTime =
-          CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+          CombatAIFormulas_Interpolate_4(frecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                         fCombatRangedGunAutomaticRecoilMid.uValue.f,
                         fCombatRangedGunAutomaticRecoilMax.uValue.f,
                         fCombatRangedGunCooldownRecoilTimeMax.uValue.f,
                         fCombatRangedGunCooldownRecoilTimeMid.uValue.f,
                         fCombatRangedGunCooldownRecoilTimeMin.uValue.f);
       const TESObjectWEAP *object = arWeapon.pObject;
-      float shots = TESObjectWEAP_GetShotsPerSecond(object, arWeapon.spInstanceData);
-      float volleys = rounds / (shots * burst);
-      float cycle = recoilTime + cooldown + burst;
-      time = volleys * cycle;
+      float fshotsPerSecond = TESObjectWEAP_GetShotsPerSecond(object, arWeapon.spInstanceData);
+      float volleys = rounds / (fshotsPerSecond * faverageBurstFireTime);
+      float cycle = recoilTime + cooldown + faverageBurstFireTime;
+      ftime = volleys * cycle;
     } else {
       const TESObjectWEAP *weapon = arWeapon.pObject;
       float chargeTime = weapon->ChargeTime(arWeapon.spInstanceData);
@@ -1690,18 +1690,18 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
       shotTime = shotTime > fCombatRangedGunShotTime.uValue.f
                      ? shotTime
                      : fCombatRangedGunShotTime.uValue.f;
-      float wait = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor),
+      float fwaitTime = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor),
                                  fCombatRangedGunFireWaitTimeMax.uValue.f,
                                  fCombatRangedGunFireWaitTimeMin.uValue.f);
       float recoilWait =
-          CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
+          CombatAIFormulas_Interpolate_2(frecoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMax.uValue.f);
-      time = (recoilWait + (wait * 0.25f + shotTime)) * rounds;
+      ftime = (recoilWait + (fwaitTime * 0.25f + shotTime)) * rounds;
     }
   }
-  return time;
+  return ftime;
 }
 }   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT
 
@@ -1787,8 +1787,8 @@ Target* TESObjectWEAP_GetProjectile(Source* source, void* value, Provider* provi
 
 bool ShouldUseBurstFire(Holder* arWeapon, float afRecoil)
 {
-    Target* target = TESObjectWEAP_GetProjectile(arWeapon->source, arWeapon->GetValue(), arWeapon->provider);
-    if (afRecoil > 0.0f && (!target || !target->IsFlagSet()))
+    Target* pprojectile = TESObjectWEAP_GetProjectile(arWeapon->source, arWeapon->GetValue(), arWeapon->provider);
+    if (afRecoil > 0.0f && (!pprojectile || !pprojectile->IsFlagSet()))
         return true;
     return false;
 }

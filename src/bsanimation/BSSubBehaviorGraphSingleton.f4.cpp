@@ -321,9 +321,9 @@ void BSSubBehaviorGraphSingleton::RemoveSubGraph(const SubgraphHandle& arHandleC
 
                 if (pIOManager_2 != nullptr)
                 {
-                    NiPointer<BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask> spTask(
+                    NiPointer<BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask> spdeleter(
                         new BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask(spData));
-                    pIOManager_2->AddTask(spTask.m_pObject);
+                    pIOManager_2->AddTask(spdeleter.m_pObject);
                 }
                 else
                 {
@@ -1173,16 +1173,16 @@ struct ScatterTableBase {
 
 // src: PC_PDB_2019 0x141712170
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                aFunctor(cur->key, cur->value);
-                cur->~ScatterEntry();
+    ScatterEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->~ScatterEntry();
             }
-            ++cur;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSFree(entries);
@@ -2235,9 +2235,9 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
         }
         BShkbUtils_LinkSubBehavior(*SharedData.pRootGraph, SharedData.LoadedSubBehaviors, ucID);
 
-        const AnimationSpeedInformation* pSpeedInfo = AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(IdentifierC);
-        if (pSpeedInfo)
-            AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(*SharedData.pRootGraph, *pSpeedInfo);
+        const AnimationSpeedInformation* pspeedInfo = AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(IdentifierC);
+        if (pspeedInfo)
+            AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(*SharedData.pRootGraph, *pspeedInfo);
 
         hkbBehaviorGraphStringData* pStringData =
             SharedData.pRootGraph->m_data ? SharedData.pRootGraph->m_data->m_stringData.val() : 0;

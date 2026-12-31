@@ -219,10 +219,10 @@ inline RendererState& GetState() {
 // src: PC_PDB_2019 0x142832cb0
 bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
   unsigned int zero = 0;
-  unsigned int vs = BSBloodSplatterShaderMacros_GetVertexShaderID(auiCurrentPass);
-  unsigned int ps = BSBloodSplatterShaderMacros_GetPixelShaderID(auiCurrentPass);
-  bool ok = BeginTechnique(vs, 0, 0, ps);
-  if (ok) {
+  unsigned int uivsid = BSBloodSplatterShaderMacros_GetVertexShaderID(auiCurrentPass);
+  unsigned int uipsid = BSBloodSplatterShaderMacros_GetPixelShaderID(auiCurrentPass);
+  bool bok = BeginTechnique(uivsid, 0, 0, uipsid);
+  if (bok) {
     if (auiCurrentPass == 0) {
       RendererState& s = GetState();
       if (s.stateC8 != 3) {
@@ -264,7 +264,7 @@ bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
     }
     uiCurrentTechniqueID = auiCurrentPass;
   }
-  return ok;
+  return bok;
 }
 }   // namespace ns_BSBloodSplatterShader_SetupTechnique
 

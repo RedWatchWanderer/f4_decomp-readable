@@ -262,12 +262,12 @@ bool HasInvalidLocation(Actor* apActor)
         lastOnNavmesh = blackboard->FindTimeStamp(CombatOffNavmeshTimeStampKey, lastOnNavmesh);
     }
 
-    const float offNavmeshTime = AITimer_fTimer - lastOnNavmesh.fTimeStamp;
-    if (offNavmeshTime >= real_7f7fffff && !BSPathingLocation_HasNavMeshData(&actorPathingLocation))
+    const float foffNavmeshTime = AITimer_fTimer - lastOnNavmesh.fTimeStamp;
+    if (foffNavmeshTime >= real_7f7fffff && !BSPathingLocation_HasNavMeshData(&actorPathingLocation))
     {
         apActor->pCombatController->RecordOffNavmeshTime(CombatOffNavmeshTimeStampKey);
     }
-    else if (offNavmeshTime < real_7f7fffff && BSPathingLocation_HasNavMeshData(&actorPathingLocation))
+    else if (foffNavmeshTime < real_7f7fffff && BSPathingLocation_HasNavMeshData(&actorPathingLocation))
     {
         apActor->pCombatController->blackboard->Remove(CombatOffNavmeshTimeStampKey);
     }
@@ -297,8 +297,8 @@ bool HasInvalidLocation(Actor* apActor)
     {
         invalid = true;
     }
-    else if (!(offNavmeshTime >= real_7f7fffff)
-             && offNavmeshTime > fCombatQuestActorOffNavmeshTimeThreshold.Float()
+    else if (!(foffNavmeshTime >= real_7f7fffff)
+             && foffNavmeshTime > fCombatQuestActorOffNavmeshTimeThreshold.Float()
              && TESObjectREFR_GetQuestObject(apActor))
     {
         const AITimeStamp graceTime = apActor->pCombatController->state->locationGraceTime;

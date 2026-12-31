@@ -560,17 +560,17 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
         for (NiTimeController *controller = apNode->m_spControllers.get(); controller;)
         {
             NiTimeController *next = controller->m_spNext.get();
-            NiControllerManager *manager = controller->IsNiControllerManager();
-            if (manager)
+            NiControllerManager *pcontman = controller->IsNiControllerManager();
+            if (pcontman)
             {
                 lastManager = controller;
-                NiAVObjectPalette *palette = manager->GetObjectPalette();
+                NiAVObjectPalette *palette = pcontman->GetObjectPalette();
                 if (palette)
                 {
-                    NiDefaultAVObjectPalette *defaultPalette =
+                    NiDefaultAVObjectPalette *ppal =
                         palette->IsKindOf(&NiDefaultAVObjectPalette_ms_RTTI) ? static_cast<NiDefaultAVObjectPalette *>(palette) : nullptr;
-                    if (defaultPalette)
-                        defaultPalette->SetScene(this);
+                    if (ppal)
+                        ppal->SetScene(this);
                 }
             }
             else
@@ -857,18 +857,18 @@ public:
 void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
 
   MemoryContext context(24);
-  if (BSGeometry *geom = apAVObject->methods->asGeometry(apAVObject)) {
-    geom->flags &= ~(1ull << 29);
-    BSShaderProperty *prop = geom->spProperties[1];
+  if (BSGeometry *pgeom = apAVObject->methods->asGeometry(apAVObject)) {
+    pgeom->flags &= ~(1ull << 29);
+    BSShaderProperty *prop = pgeom->spProperties[1];
     if (prop && prop->fadeNode != pTopFadeNode) {
       prop->fadeNode = pTopFadeNode;
       BSShaderProperty_ClearRenderPasses(prop);
     }
-    if (BSMultiIndexTriShape *multi = geom->methods->asMultiIndex(geom))
+    if (BSMultiIndexTriShape *multi = pgeom->methods->asMultiIndex(pgeom))
       BSMultiIndexTriShape_SetFadeNode(multi, pTopFadeNode);
-    FlattenedGeometryData kgd(geom);
-    kgd.set(2, (geom->flags >> 11) & 1);
-    kgd.set(1, ((aStates >> 1) | geom->flags) & 1);
+    FlattenedGeometryData kgd(pgeom);
+    kgd.set(2, (pgeom->flags >> 11) & 1);
+    kgd.set(1, ((aStates >> 1) | pgeom->flags) & 1);
     kgd.set(4, bFirstGroupedAlpha);
     bFirstGroupedAlpha = false;
     kgd.set(8, bOpenGroupedAlpha && !(aStates & 1));
@@ -883,11 +883,11 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
       states |= 2;
     if (node != pTopFadeNode) {
       node->flags &= ~(1ull << 29);
-      if (BSFadeNode *fade = node->methods->asFade(node))
-        fade->flags &= ~(1ull << 14);
+      if (BSFadeNode *pfn = node->methods->asFade(node))
+        pfn->flags &= ~(1ull << 14);
     }
-    if (NiSwitchNode *sw = apAVObject->methods->asSwitch(apAVObject))
-      Recurse(NiSwitchNode_GetActiveChild(sw), states);
+    if (NiSwitchNode *pswitch = apAVObject->methods->asSwitch(apAVObject))
+      Recurse(NiSwitchNode_GetActiveChild(pswitch), states);
     else {
       if (apAVObject->methods->getRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
         states |= 1;

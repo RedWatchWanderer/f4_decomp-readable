@@ -216,14 +216,14 @@ void StopFlight(Actor *actor, bool abImmediate) {
                         ? current->Goal.Heading()
                         : self.data.Angle.z;
     Actor_SetupGraphTweener(actor, landing->TargetLocation, NiPoint3(0, 0, heading));
-    AIProcess *process = self.pCurrentProcess;
-    if (process) {
-      const ObjectHandle *ref = AIProcess_GetCurrentFurniture(process, &handle);
+    AIProcess *pprocess = self.pCurrentProcess;
+    if (pprocess) {
+      const ObjectHandle *ref = AIProcess_GetCurrentFurniture(pprocess, &handle);
       NiPointer<TESObjectREFR> spfurniture;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*ref, spfurniture);
       TESObjectREFR *furniture = spfurniture.m_pObject;
       if (furniture) {
-        AIProcess_SetupAnimationForSitSleep(process, self, furniture);
+        AIProcess_SetupAnimationForSitSleep(pprocess, self, furniture);
         if ((landing->Goal.Location.uiClientData & 12) == 4) {
           TESObjectREFR_SetAngleOnReference(actor, NiPoint3(0, 0, landing->Goal.Heading()));
           TESObjectREFR_SetLocationOnReference(actor, landing->Goal.Location.Location);

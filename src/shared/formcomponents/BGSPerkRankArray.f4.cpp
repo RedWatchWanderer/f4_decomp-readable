@@ -215,9 +215,9 @@ bool TESFile_GetChunkDataStructStream_PerkRankData(SaveSource* a_source, void* a
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         PerkRankData_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }

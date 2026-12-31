@@ -81,9 +81,9 @@ private:
 NiObject* BSStripPSysData::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kParticle);
-    BSStripPSysData* clone = new BSStripPSysData;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSStripPSysData* pkObject = new BSStripPSysData;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSStripPSysData_CreateClone
 

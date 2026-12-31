@@ -715,14 +715,14 @@ ButtonBarMenu::ButtonBarMenu()
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "ButtonBarMenu", "root1", 2, 0.0f);
     BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie(&codeObject, uiMovie);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&filterHolder, menuObj);
-    BSGFxShaderFXTarget* holder = filterHolder;
-    GameMenuBase_SetUpButtonBar(this, holder, "ButtonBarHolder_mc.ButtonHintBar_mc", GAMEPLAY_HUD_COLOR);
-    BSGFxObject_make_unique_ptr_char_36(&messageHolder, holder, "PromptMenuPanel_mc.MessageHolder_mc");
+    BSGFxShaderFXTarget* rfilterHolder = filterHolder;
+    GameMenuBase_SetUpButtonBar(this, rfilterHolder, "ButtonBarHolder_mc.ButtonHintBar_mc", GAMEPLAY_HUD_COLOR);
+    BSGFxObject_make_unique_ptr_char_36(&messageHolder, rfilterHolder, "PromptMenuPanel_mc.MessageHolder_mc");
 
-    BSGFxShaderFXTarget* msgHolder = messageHolder;
-    shaderFXObjects.PushBack(msgHolder);
+    BSGFxShaderFXTarget* rmessageHolder = messageHolder;
+    shaderFXObjects.PushBack(rmessageHolder);
 
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(msgHolder, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(rmessageHolder, GAMEPLAY_HUD_COLOR, 1.0f);
 
 #ifdef __clang__
     // ScopedUpdate constructs two DisplayInfo objects with aligned matrices.
@@ -730,10 +730,10 @@ ButtonBarMenu::ButtonBarMenu()
 #else
     BSDisplayInfo displayInfo;
 #endif
-    BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_ctor(&displayInfo, msgHolder), false);
+    BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_ctor(&displayInfo, rmessageHolder), false);
     BSGFxDisplayObjectScopedUpdate_dtor(&displayInfo);
 
-    BSGFxObject_make_unique_ptr_BSGFxDisplayObject(&messageTextField, msgHolder, "textField");
+    BSGFxObject_make_unique_ptr_BSGFxDisplayObject(&messageTextField, rmessageHolder, "textField");
     BSGFxDisplayObject_SetText(messageTextField, 0);
 
     void* eventSource = BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;

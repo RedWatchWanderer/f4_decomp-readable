@@ -156,7 +156,7 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& arAnimDataFile,A
     unsigned uinumAnimOffsets=0;
     arAnimDataFile.Read(uinumAnimOffsets);
     arBoundAnimationDataA.AllocateSufficient(uinumAnimOffsets);
-    for (unsigned i=0;i<uinumAnimOffsets;++i) {
+    for (unsigned ui=0;ui<uinumAnimOffsets;++ui) {
         BSFixedString animationName;
         SaveLoadBinaryHelpers_LoadFixedString(arAnimDataFile,animationName);
         float animLength=0.0f;
@@ -164,7 +164,7 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& arAnimDataFile,A
         int numTranslations=0;
         arAnimDataFile.Read(numTranslations);
         Translations translationArray(numTranslations);
-        for (int t=0;t<numTranslations;++t) {
+        for (int i=0;i<numTranslations;++i) {
             NiPoint3 vtrans(NiPoint3::ZERO.x,NiPoint3_ZERO_y,NiPoint3_ZERO_z);
             float time=0.0f;
             arAnimDataFile.Read(time);
@@ -189,7 +189,7 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& arAnimDataFile,A
         int numEvents=0;
         arAnimDataFile.Read(numEvents);
         Events eventA(numEvents);
-        for (int e=0;e<numEvents;++e) {
+        for (int ievent=0;ievent<numEvents;++ievent) {
             BSFixedString event;
             float time;
             arAnimDataFile.Read(time);

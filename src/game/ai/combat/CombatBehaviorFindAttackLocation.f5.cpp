@@ -627,7 +627,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     float maxRange = controller->pCombatInventory->fMaxRange;
     if (maxRange >= detectionRange)
       maxRange = detectionRange;
-    float radius = Actor_GetRadius(spattacker.actor);
+    float fattackerRadius = Actor_GetRadius(spattacker.actor);
     float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, 5);
     BGSWorldLocation attackerWorldLoc;
     TESObjectREFR_GetWorldLocation(spattacker.actor, &attackerWorldLoc);
@@ -654,11 +654,11 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
           continue;
         if (CombatThreatMap_CheckLocationForThreats(BSTSingletonSDMBase_pinstanceS_CombatThreatMap,
                           ActorHandle(GetController()->hAttacker),
-                          memberWorldLoc.Point, radius, sqrtf(dist) / speed))
+                          memberWorldLoc.Point, fattackerRadius, sqrtf(dist) / speed))
           continue;
         float extraRadius = fCombatFindAllyAttackLocationAllyRadius_uValue_str;
         BSTArray_Add_BSTTuple_BGSWorldLocation(&allyLocationArray, memberWorldLoc,
-                      radius + Actor_GetRadius(member) + extraRadius);
+                      fattackerRadius + Actor_GetRadius(member) + extraRadius);
       }
     }
   }

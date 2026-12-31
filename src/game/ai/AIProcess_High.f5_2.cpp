@@ -340,23 +340,23 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     if (!apActor) {
         return;
     }
-    bool bNoChatter = false;
-    bool bNoGreeting = false;
+    bool bnoIdleChatter = false;
+    bool bnoGreeting = false;
     bool bInCombat = false;
-    const bool bInChatterList = ProcessLists::GetSingleton()->IsInIdleChatterActorList(apActor->GetActorHandle());
+    const bool bwaitingtoidlechatter = ProcessLists::GetSingleton()->IsInIdleChatterActorList(apActor->GetActorHandle());
     if (apActor->pRace) {
-        bNoGreeting = !apActor->pRace->TestDataFlag(21);
+        bnoGreeting = !apActor->pRace->TestDataFlag(21);
         if (apActor->pRace->GetChatterMinValue() == 0.0f && apActor->pRace->GetChatterMaxValue() == 0.0f) {
-            bNoChatter = true;
+            bnoIdleChatter = true;
         }
-        if (bNoGreeting && bNoChatter) {
+        if (bnoGreeting && bnoIdleChatter) {
             return;
         }
     }
     if (!apActor->GetVirtual460()) {
         return;
     }
-    if (pHigh->fIdleChatterTimer == 3.402823466e+38f && !bInChatterList) {
+    if (pHigh->fIdleChatterTimer == 3.402823466e+38f && !bwaitingtoidlechatter) {
         if (!(pPlayer->ucFlagsE02 & 1) || (!apActor->GetVirtual270() && apActor->cSoundCallBackSet != 3)) {
             pHigh->fIdleChatterTimer = CalcRandomIdleChatterTime(apActor);
         }
@@ -394,7 +394,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     const int iDetectionLevel = apActor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_VERY_HIGH);
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-    if (!bNoGreeting && !GetGreetTopic()) {
+    if (!bnoGreeting && !GetGreetTopic()) {
         AIProcessUtils::UpdateCanDoGreetingIdleChatter(pHigh);
     }
     float fGreetDistance;
@@ -406,7 +406,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     const bool bInGreetRange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fGreetDistance * fGreetDistance;
     const float fChatterDistance = fAIIdleChatterDistance.Float();
     const bool bInChatterRange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fChatterDistance * fChatterDistance;
-    if (!bNoGreeting && bInGreetRange && !pPlayer->IsInvisible() && iDetectionLevel > 0
+    if (!bnoGreeting && bInGreetRange && !pPlayer->IsInvisible() && iDetectionLevel > 0
         && apActor->Request360LOS(pPlayer, DETECTION_PRIORITY_VERY_HIGH) && apActor->kState.GetSitSleepState() != 7
         && !pPlayer->TestActorFlag(12) && (sptarget != pPlayer || apActor->IsRunningRunOnce()) && CanSetActionHeadTrackTarget()) {
         if (!apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_GREETING) && sptarget != pPlayer && !(GetGreetTimer() > 0.0f)
@@ -417,7 +417,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
             }
         }
     } else {
-        if (!bNoChatter && !bInChatterList && !(pPlayer->ucFlagsE02 & 1) && bInChatterRange && !Main_iSceneIsComplex
+        if (!bnoIdleChatter && !bwaitingtoidlechatter && !(pPlayer->ucFlagsE02 & 1) && bInChatterRange && !Main_iSceneIsComplex
             && !apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_IDLE_CHATTER) && pHigh->fIdleChatterTimer <= 0.0f
             && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !apActor->IsAlarmed() && (!pPackage || pPackage->ePackageType == 0x12)) {
             ProcessLists::GetSingleton()->InsertIdleChatterActorList(apActor->GetActorHandle());
@@ -516,31 +516,31 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
       apActor->IsInCombatWithActor(pPlayer_2) ||
       !apActor->GetShouldAttackActor(pPlayer_2, 1))
     return;
-  float radius;
+  float faggroRadius;
   if (static_cast<float>(apActor->GetActorBase()->ai.GetAggroRadius(2)) >
       0.0f) {
     float scale = fAggroRadiusViolatedAttackRadiusMult.uValue.f;
-    radius = apActor->GetActorBase()->ai.GetAggroRadius(2) * scale;
+    faggroRadius = apActor->GetActorBase()->ai.GetAggroRadius(2) * scale;
   } else {
     float scale = fAggroRadiusViolatedWarnAttackRadiusMult.uValue.f;
-    radius = apActor->GetActorBase()->ai.GetAggroRadius(1) * scale;
+    faggroRadius = apActor->GetActorBase()->ai.GetAggroRadius(1) * scale;
   }
-  if (radius > 0.0f) {
+  if (faggroRadius > 0.0f) {
     bool bviolated = false;
     HighProcessData *high = pPlayer_2->pCurrentProcess->pHigh;
-    DetectionEvent *event = high ? high->detectionEvent : 0;
-    if (event && AITimer_fTimer - event->timeStamp < 0.1f) {
-      NiPoint3 offset = event->location - apActor->position;
+    DetectionEvent *pdetectionEvent = high ? high->detectionEvent : 0;
+    if (pdetectionEvent && AITimer_fTimer - pdetectionEvent->timeStamp < 0.1f) {
+      NiPoint3 offset = pdetectionEvent->location - apActor->position;
       if (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z <
-          radius * radius) {
-        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, event->location);
+          faggroRadius * faggroRadius) {
+        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, pdetectionEvent->location);
         bviolated = true;
       }
     }
     if (!bviolated) {
       float fdistance =
-          radius < fAggroRadiusViolatedCheckProjectileDistance.uValue.f
-              ? radius
+          faggroRadius < fAggroRadiusViolatedCheckProjectileDistance.uValue.f
+              ? faggroRadius
               : fAggroRadiusViolatedCheckProjectileDistance.uValue.f;
       AggroCheck check = {apActor, fdistance, bviolated};
       ProjectileManager *manager = BSTSingletonSDMBase_pinstanceS_Projectile;
@@ -1567,7 +1567,7 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 // src: PC_PDB_2019 0x140e5a200
 bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
+    TESPackage* pCurrent = GetPackageThatIsRunning();
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hTarget);
     if (!sptarget)
     {
@@ -1582,35 +1582,35 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
 
     if (sptarget->IsDead(false))
     {
-        if (TESPackage* pCurrentPackage = apActor->GetPackageSetAsPcurrent())
+        if (TESPackage* ppack = apActor->GetPackageSetAsPcurrent())
         {
             apActor->EndDialogue();
-            pCurrentPackage->SetNeverRun(sptarget, true);
+            ppack->SetNeverRun(sptarget, true);
             return false;
         }
     }
 
-    if (pPackage->GetPackType() != PTYPE_IN_GAME_DIALOGUE)
+    if (pCurrent->GetPackType() != PTYPE_IN_GAME_DIALOGUE)
     {
         apActor->InitiateDialogue(sptarget->IsActor(), 0, 0);
         return true;
     }
 
-    DialoguePackage* pDialoguePackage = static_cast<DialoguePackage*>(GetPackageThatIsRunning());
+    DialoguePackage* pdpack = static_cast<DialoguePackage*>(GetPackageThatIsRunning());
     if (apActor->GetCurrentScene())
     {
-        if (!pDialoguePackage->QSceneGenerated())
-            pDialoguePackage->SetSceneGenerated(true);
+        if (!pdpack->QSceneGenerated())
+            pdpack->SetSceneGenerated(true);
 
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptargettalker(pDialoguePackage->GetTargetOfConversation());
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spstartedconversation(pDialoguePackage->GetActorStartedConversation());
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptargettalker(pdpack->GetTargetOfConversation());
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spstartedconversation(pdpack->GetActorStartedConversation());
 
         if (apActor == spstartedconversation.getPtr())
         {
             float fDialogueDistance;
-            if (pPackage->GetPackageTarget())
+            if (pCurrent->GetPackageTarget())
             {
-                fDialogueDistance = static_cast<float>(pPackage->GetPackageTarget()->GetTargValue());
+                fDialogueDistance = static_cast<float>(pCurrent->GetPackageTarget()->GetTargValue());
                 if (!(fDialogueDistance > 0.0f))
                     fDialogueDistance = fAIDialogueDistance.uValue.f;
             }
@@ -1993,8 +1993,8 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
       apActor->m_uFlags &= ~0x8000u;
     }
   } else {
-    TESPackage *extra = ExtraDataList_GetPackageExtra(apActor->spExtraList);
-    if (extra && extra->type == 4) {
+    TESPackage *ppack = ExtraDataList_GetPackageExtra(apActor->spExtraList);
+    if (ppack && ppack->type == 4) {
       SetTarget(apActor, target->GetHandle());
       AIProcess_ProcessFollow(this, apActor, false, -1, false);
     } else

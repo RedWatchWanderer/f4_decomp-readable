@@ -69,10 +69,10 @@ void BSTreadTransfInterpolator::LoadBinary(NiStream& arStream)
     NiKeyBasedInterpolator_LoadBinary(this, arStream);
     arStream.Read(uiNumLinks);
     Links = new LinkInfo[uiNumLinks];
-    for (unsigned i = 0; i < uiNumLinks; ++i) {
-        NiStream_LoadFixedString(&arStream, Links[i].name);
-        NiQuatTransform_LoadBinary(&Links[i].first, arStream);
-        NiQuatTransform_LoadBinary(&Links[i].second, arStream);
+    for (unsigned ui = 0; ui < uiNumLinks; ++ui) {
+        NiStream_LoadFixedString(&arStream, Links[ui].name);
+        NiQuatTransform_LoadBinary(&Links[ui].first, arStream);
+        NiQuatTransform_LoadBinary(&Links[ui].second, arStream);
     }
     NiFloatData* data = static_cast<NiFloatData*>(NiStream_ResolveLinkID(&arStream));
     NiFloatData* old = spLerpData;
@@ -216,8 +216,8 @@ public:
 NiObject* BSTreadTransfInterpolator::CreateClone(NiCloningProcess& kCloning) // src: PC_PDB_2019 0x141c49e50
 {
     MemoryContextScope context(0x74);
-    BSTreadTransfInterpolator* pkClone = new BSTreadTransfInterpolator;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    BSTreadTransfInterpolator* pkObject = new BSTreadTransfInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSTreadTransfInterpolator_CreateClone

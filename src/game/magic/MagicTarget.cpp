@@ -196,15 +196,15 @@ extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* apSa
 // ActiveEffectList::Save  // src: PDB 1.10.155
 void ActiveEffectList::Save(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t count;
+    uint32_t saveGameArrayCount;
     if (this != nullptr)
-        count = DataA.size;
+        saveGameArrayCount = DataA.size;
     else
-        count = 0;
+        saveGameArrayCount = 0;
 
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
 
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         ActiveEffect_SaveActiveEffect(static_cast<ActiveEffect**>(DataA.data)[i], apSaveGameBuffer);
 }
 }   // namespace ns_ActiveEffectList_Save
@@ -505,12 +505,12 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
     union { unsigned int u; unsigned char b[4]; } saved; saved.u = etMemContextS;
     etMemContextS = 0x5c;
 
-    EffectSetting* setting = apEffectItem ? apEffectItem->pEffectSetting : 0;
+    EffectSetting* psetting = apEffectItem ? apEffectItem->pEffectSetting : 0;
     ActiveEffect* result = 0;
-    if (setting) {
-        InstantiateFn fn = (InstantiateFn)InstantiateFunctionsA[setting->index];
-        if (fn) {
-            result = fn(apCaster, apSpell, apEffectItem);
+    if (psetting) {
+        InstantiateFn pfunction = (InstantiateFn)InstantiateFunctionsA[psetting->index];
+        if (pfunction) {
+            result = pfunction(apCaster, apSpell, apEffectItem);
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2591,15 +2591,15 @@ struct Cls_c {
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* rsi = reinterpret_cast<void*(*)(MagicTarget*)>(vtbl[7])(self);
+    void* plistFrom = reinterpret_cast<void*(*)(MagicTarget*)>(vtbl[7])(self);
     void** vtbl2 = *reinterpret_cast<void***>(arNewTarget);
-    void* rax = reinterpret_cast<void*(*)(Cls_b*)>(vtbl2[7])(arNewTarget);
-    Cls_c* rbx = *reinterpret_cast<Cls_c**>(arspEffect);
-    if (rsi != nullptr && rax != nullptr && rbx != nullptr) {
-        rbx->unk84 &= 0xbfffffffU;
-        ActiveEffectList_Insert(rax, rbx);
-        ActiveEffectList_Remove(rsi, rbx);
-        rbx->unk58 = arNewTarget;
+    void* plistTo = reinterpret_cast<void*(*)(Cls_b*)>(vtbl2[7])(arNewTarget);
+    Cls_c* peffectToTransfer = *reinterpret_cast<Cls_c**>(arspEffect);
+    if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
+        peffectToTransfer->unk84 &= 0xbfffffffU;
+        ActiveEffectList_Insert(plistTo, peffectToTransfer);
+        ActiveEffectList_Remove(plistFrom, peffectToTransfer);
+        peffectToTransfer->unk58 = arNewTarget;
     }
 }
 }   // namespace ns_MagicTarget_HandleTransferEffect
@@ -2915,8 +2915,8 @@ public:
 
 bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& arArgs, float afResistance)
 {
-    TESObjectREFR* caster = arArgs.item->GetCaster();
-    bool magnitudePositive = afResistance > 0.0f;
+    TESObjectREFR* ptargetREFR = arArgs.item->GetCaster();
+    bool bresistanceCheck = afResistance > 0.0f;
 
     if (arArgs.target)
     {
@@ -2926,8 +2926,8 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
             arArgs.target->flags &= 0xBFFFFFFF;
     }
 
-    bool conditionsMet = !this->effect->effectSetting->Conditions_pHead
-        || this->effect->effectSetting->CheckConditions(caster, arArgs.target);
+    bool bconditionCheck = !this->effect->effectSetting->Conditions_pHead
+        || this->effect->effectSetting->CheckConditions(ptargetREFR, arArgs.target);
 
     if (arArgs.target)
         arArgs.target->flags &= 0xBFFFFFFF;
@@ -2936,11 +2936,11 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
     {
         if (GetAdjustedNonnegativeAmount(this->effect, arArgs.target) > 0.0f)
         {
-            if (!conditionsMet && caster != TESObjectREFR_pPlayerRefr)
+            if (!bconditionCheck && ptargetREFR != TESObjectREFR_pPlayerRefr)
             {
                 ++this->counter->unk_018;
             }
-            else if (!magnitudePositive)
+            else if (!bresistanceCheck)
             {
                 Effect* effect = this->effect;
                 EffectSetting* setting = effect->effectSetting;
@@ -2953,11 +2953,11 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
         }
     }
 
-    if (magnitudePositive)
+    if (bresistanceCheck)
     {
         if (!arArgs.item->IsHostile() || !(unsigned char)this->effect->GetHostileFlag())
         {
-            if (conditionsMet && ActiveEffectFactory::CheckTargetOverride(this->effect, arArgs))
+            if (bconditionCheck && ActiveEffectFactory::CheckTargetOverride(this->effect, arArgs))
                 return true;
         }
     }
@@ -3527,18 +3527,18 @@ bool MagicTarget::AddTarget(AddTargetData &arData) {
       !arData.pMagicItem->GetNoAbsorb() &&
       CheckAbsorb(arData.pCaster, arData.pMagicItem, arData.pEffect))
     return false;
-  TESObjectREFR *target = GetTargetStatsObject();
-  if (target) {
-    EffectSetting *effectSetting = arData.pEffect->pEffectSetting;
-    BSPointerHandleSmartPointer<TESObjectREFR> htarget(target->GetHandle());
+  TESObjectREFR *ptargetRefr = GetTargetStatsObject();
+  if (ptargetRefr) {
+    EffectSetting *peffect = arData.pEffect->pEffectSetting;
+    BSPointerHandleSmartPointer<TESObjectREFR> htarget(ptargetRefr->GetHandle());
     BSPointerHandleSmartPointer<TESObjectREFR> hcaster(
         arData.pCaster ? arData.pCaster->GetHandle()
                        : BSUntypedPointerHandle<21, 5>());
     TESObjectREFR_Events::SendMagicEffectApply(
-        htarget, hcaster, effectSetting ? effectSetting->formID : 0);
+        htarget, hcaster, peffect ? peffect->formID : 0);
   }
-  bool result = CheckAddEffect(arData);
-  if (result && arData.pCaster &&
+  bool badded = CheckAddEffect(arData);
+  if (badded && arData.pCaster &&
       arData.pMagicItem->GetCastingType() == MagicSystem::kFireAndForget) {
     MagicItem::SkillUsageData skillData;
     skillData.pEffect = arData.pEffect;
@@ -3549,7 +3549,7 @@ bool MagicTarget::AddTarget(AddTargetData &arData) {
       arData.pCaster->UseSkill(skillData.pSkill, skillData.fMagnitude,
                                arData.pMagicItem);
   }
-  return result;
+  return badded;
 }
 }   // namespace ns_MagicTarget_AddTarget
 
@@ -5339,37 +5339,37 @@ public:
 // modifier; puts every effect with flag 31 set and flag 30 clear into the visitor's list
 ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* arspActiveEffect)
 {
-    ActiveEffect* pEffect = arspActiveEffect->get();
-    if (pEffect)
+    ActiveEffect* peffect = arspActiveEffect->get();
+    if (peffect)
     {
-        const bool bFlag31 = (bool)((pEffect->uiFlags >> 0x1f) & 1);
-        if (pEffect->ShouldUpdate())
+        const bool bFlag31 = (bool)((peffect->uiFlags >> 0x1f) & 1);
+        if (peffect->ShouldUpdate())
         {
-            pEffect->UpdateEffect(*apVisitor->unk00);
+            peffect->UpdateEffect(*apVisitor->unk00);
         }
-        if (!bFlag31 && (bool)((pEffect->uiFlags >> 0x12) & 1))
+        if (!bFlag31 && (bool)((peffect->uiFlags >> 0x12) & 1))
         {
-            AlchemyItem* pDrug = (AlchemyItem*)pEffect->pSpell;
-            MagicTarget* pTarget = pEffect->pTarget;
-            pEffect->uiFlags |= 0x80000000;
-            if (pTarget == pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && pTarget->IsLastEffect(pDrug, pEffect))
+            AlchemyItem* pDrug = (AlchemyItem*)peffect->pSpell;
+            MagicTarget* ptarget = peffect->pTarget;
+            peffect->uiFlags |= 0x80000000;
+            if (ptarget == pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && ptarget->IsLastEffect(pDrug, peffect))
             {
-                if (!(pDrug->unresolved_vfunc_103() == 7 && pTarget->IsAddicted(pDrug)))
+                if (!(pDrug->unresolved_vfunc_103() == 7 && ptarget->IsAddicted(pDrug)))
                 {
                     if (pDrug->data_pAddictionItem)
                     {
-                        TESImageSpaceModifier* pModifier = dynamic_cast<TESImageSpaceModifier*>(BGSDefaultObjectManager::QInstance().unkC0);
-                        if (pModifier)
+                        TESImageSpaceModifier* pwearOffMod = dynamic_cast<TESImageSpaceModifier*>(BGSDefaultObjectManager::QInstance().unkC0);
+                        if (pwearOffMod)
                         {
-                            ImageSpaceModifierInstanceForm::TriggerIfNotActive(pModifier, 1.0f, 0);
+                            ImageSpaceModifierInstanceForm::TriggerIfNotActive(pwearOffMod, 1.0f, 0);
                         }
                     }
                 }
             }
         }
-        if ((bool)((pEffect->uiFlags >> 0x1f) & 1) && !(bool)((pEffect->uiFlags >> 0x1e) & 1))
+        if ((bool)((peffect->uiFlags >> 0x1f) & 1) && !(bool)((peffect->uiFlags >> 0x1e) & 1))
         {
-            apVisitor->visited->Add(pEffect);
+            apVisitor->visited->Add(peffect);
         }
     }
     return VisitContinue;
@@ -5706,16 +5706,16 @@ public:
 // archetype is the visitor's value, or is of archetype 7 with the effect's flag set when the value is 5
 ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* arspActiveEffect)
 {
-    ActiveEffect* pEffect = arspActiveEffect->get();
-    if (pEffect && !((bool)((pEffect->uiFlags >> 0x12) & 1)))
+    ActiveEffect* peffect = arspActiveEffect->get();
+    if (peffect && !((bool)((peffect->uiFlags >> 0x12) & 1)))
     {
-        MagicItem* pArchetype = pEffect->GetMagicEffect();
-        MagicItem* pMatch = (pArchetype->unresolved_vfunc_103() == 7) ? pEffect->GetMagicEffect() : 0;
-        const bool bFlag = pMatch ? pMatch->unresolved_vfunc_117() : false;
+        MagicItem* pArchetype = peffect->GetMagicEffect();
+        MagicItem* pMatch = (pArchetype->unresolved_vfunc_103() == 7) ? peffect->GetMagicEffect() : 0;
+        const bool bpoisonPotion = pMatch ? pMatch->unresolved_vfunc_117() : false;
         const int iValue = *apVisitor->unk00;
-        if (pEffect->GetMagicEffect()->unresolved_vfunc_103() == iValue || (bFlag && iValue == 5))
+        if (peffect->GetMagicEffect()->unresolved_vfunc_103() == iValue || (bpoisonPotion && iValue == 5))
         {
-            pEffect->Dispel(true);
+            peffect->Dispel(true);
         }
     }
     return VisitContinue;
@@ -5832,18 +5832,18 @@ struct DispelContext
 int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect** arspActiveEffect)
 {
     ActiveEffect* pCheckEffect = ctx->pEffectToCheck;
-    ActiveEffect* pEffect = *arspActiveEffect;
+    ActiveEffect* peffect = *arspActiveEffect;
     void* pVtable = *(void**)pCheckEffect;
 
-    bool bCaster = pVtable == nullptr || ActiveEffect_IsCaster(pEffect, (const Actor*)pVtable);
+    bool bcasterCheck = pVtable == nullptr || ActiveEffect_IsCaster(peffect, (const Actor*)pVtable);
 
-    if (pEffect != nullptr && ((unsigned char)((unsigned int)pEffect->uiFlags >> 0x12) & 1) == 0)
+    if (peffect != nullptr && ((unsigned char)((unsigned int)peffect->uiFlags >> 0x12) & 1) == 0)
     {
-        EffectSetting* pSetting = ActiveEffect_QEffectSetting(pEffect);
-        if (pSetting->eArchetype == *(const int*)ctx->pArchetypeCheck && bCaster)
+        EffectSetting* pSetting = ActiveEffect_QEffectSetting(peffect);
+        if (pSetting->eArchetype == *(const int*)ctx->pArchetypeCheck && bcasterCheck)
         {
-            ActiveEffect_Dispel(pEffect, true);
-            MagicTarget_QueueRemoveEffect(ctx->pTarget, *pEffect);
+            ActiveEffect_Dispel(peffect, true);
+            MagicTarget_QueueRemoveEffect(ctx->pTarget, *peffect);
         }
     }
     return BSContainer::Continue;
@@ -11673,8 +11673,8 @@ unsigned char GetEffectsDispel(void*, Object*);
 
 int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspEffect)
 {
-    void* value = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
-    if (value != 0 && (GetEffectsDispel(value, arspEffect)) != 0)
+    void* pspell = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
+    if (pspell != 0 && (GetEffectsDispel(pspell, arspEffect)) != 0)
     {
         ActiveEffect_Dispel(arspEffect->m0, apThis->bDispelImmediately);
     }

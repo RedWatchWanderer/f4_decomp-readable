@@ -188,11 +188,11 @@ void TESForm_InitItem(Form* form);
 
 void ActorValue::InitializeActorValues()
 {
-    uint32_t count = TESDataHandler_GetSizeOfFormList(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62);
-    for (uint32_t i = 0; i < count; ++i) {
-        Form* form = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, i);
-        if (form && !form->IsDisabled())
-            TESForm_InitItem(form);
+    uint32_t uisize = TESDataHandler_GetSizeOfFormList(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62);
+    for (uint32_t uiindex = 0; uiindex < uisize; ++uiindex) {
+        Form* pform = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, uiindex);
+        if (pform && !pform->IsDisabled())
+            TESForm_InitItem(pform);
     }
 }
 
@@ -1988,9 +1988,9 @@ bool ActorValueInfo::Load(TESFile* apFile)
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
-                    if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, apFile);
+                    void* ptemplate = GetObjectTemplate();
+                    if (ptemplate)
+                        BGSMod_Template_Items_Load(ptemplate, apFile);
                 }
                 break;
             case 'MANA':

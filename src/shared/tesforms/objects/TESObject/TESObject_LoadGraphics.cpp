@@ -294,7 +294,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
     else
     {
         int eLOD = TES_GetLODMult(this);
-        bool bSinglePass = false;
+        bool bsinglepass = false;
         float fThreshold = 0.0f;
         bool bHasMaterial = false;
         BSMaterialObject* pMaterial = 0;
@@ -308,7 +308,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             pMaterial = pHolder ? &pHolder->material : nullptr;
             fThreshold = pBaseMaterial->fThreshold;
             if (bHasMaterial && pMaterial && pMaterial->iSinglePassFlag != 0)
-                bSinglePass = true;
+                bsinglepass = true;
         }
         if (apRef)
         {
@@ -321,7 +321,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
                 if (bHasMaterial)
                 {
                     char pscaledDirMaterialFilename[260];
-                    GetScaledDirectionalMaterialFilename(apRef, pscaledDirMaterialFilename, bSinglePass);
+                    GetScaledDirectionalMaterialFilename(apRef, pscaledDirMaterialFilename, bsinglepass);
                     if (BSModelDB_GetCached(pscaledDirMaterialFilename, &modelHandle))
                     {
                         ++iNumScaledModelsCloned;
@@ -337,11 +337,11 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             else if (bHasMaterial)
             {
                 char pdirMaterialFilename[260];
-                GetDirectionalMaterialFilename(apRef, pdirMaterialFilename, bSinglePass);
+                GetDirectionalMaterialFilename(apRef, pdirMaterialFilename, bsinglepass);
                 if (BSModelDB_GetCached(pdirMaterialFilename, &modelHandle))
                     pCached = modelHandle.pEntry->pValue;
             }
-            if (bHasMaterial && !bSinglePass && pCached)
+            if (bHasMaterial && !bsinglepass && pCached)
             {
                 NiTransform objtrans;
                 objtrans.m_fScale = 1.0f;

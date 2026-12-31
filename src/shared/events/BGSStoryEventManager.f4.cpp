@@ -323,12 +323,12 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, const
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSStoryEvent*>(data) + index) BGSStoryEvent(first, second);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BGSStoryEvent*>(data) + iindex) BGSStoryEvent(first, second);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void
 

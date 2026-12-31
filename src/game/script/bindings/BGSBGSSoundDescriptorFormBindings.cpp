@@ -427,8 +427,8 @@ bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* apVM, unsigned int a
         if (object3D) {
             if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*apSelf, *source, 0)) {
                 BSSoundHandle handle;
-                float distance = BSAudioManager_QInstance()->GetListenerDistance(source->location);
-                BSAudioManager_QInstance()->GetSoundHandle(handle, *apSelf, distance, 0x11, 0);
+                float fdistance = BSAudioManager_QInstance()->GetListenerDistance(source->location);
+                BSAudioManager_QInstance()->GetSoundHandle(handle, *apSelf, fdistance, 0x11, 0);
                 handle.SetObjectToFollow(object3D);
                 if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->WaitForSoundFinished(handle, auiStackID, apVM)) {
                     handle.Play();
@@ -1191,11 +1191,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_T
 	bool (*apStub)(IVirtualMachine*, unsigned int, Self*, const Param&), const Param& p1,
 	VirtualMachine* apVM, unsigned int auiStackID, LocalVariable& arRetValue)
 {
-	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(&arSelf, apVM));
+	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		LocalVariable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1));
+		LocalVariable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1544,9 +1544,9 @@ bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, 
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : 0u;
-    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, page)) : 0.0f;
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
+    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0.0f;
     return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings

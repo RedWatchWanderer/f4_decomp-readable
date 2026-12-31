@@ -1051,8 +1051,8 @@ private:
 void CombatBehaviorCheckUnreachableTarget::Enter()
 {
     const CombatState* state = CombatBehaviorController_pCurrentThread->behaviorController->combatController->state;
-    for (unsigned int index = 0; index < state->unreachableTargets.GetSize(); ++index) {
-        const ActorHandle handle = state->unreachableTargets[index].GetHandle();
+    for (unsigned int i = 0; i < state->unreachableTargets.GetSize(); ++i) {
+        const ActorHandle handle = state->unreachableTargets[i].GetHandle();
         const AITimeStamp stamp(AITimer_fTimer);
         UnreachableTargetMap.SetAt(handle, stamp);
     }
@@ -1536,8 +1536,8 @@ public:
 // src: PC_PDB_2019 0x14116e4e0
 void CombatBehaviorCheckUnreachableTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uicount; ++i) {
+    const uint32_t saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < saveGameMapCount; ++i) {
         AITimeStamp fupdateTimeStamp;
         ActorHandle htarget;
         apLoadGameBuffer->LoadFormID(htarget);
@@ -4849,10 +4849,10 @@ void BSTScatterTableBase_KillTable_Actor_AITimeStamp(HashTable* table, ReleaseEn
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
-            --remaining;
+            --uisize;
             if (entry->next != 0)
             {
                 uint32_t key = entry->key;
@@ -4914,14 +4914,14 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
         ScatterKey k = aKey;
-        if (!slot->next) {
-            new (slot) ScatterEntry(k, aValue, sentinel);
+        if (!phead->next) {
+            new (phead) ScatterEntry(k, aValue, sentinel);
             --freeCount;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -4937,19 +4937,19 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
                 ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_Actor_AITimeStamp(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(aKey, aValue, slot->next);
-                        slot->next = spare;
+                    if (phead == home) {
+                        new (spare) ScatterEntry(aKey, aValue, phead->next);
+                        phead->next = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->next != slot) {
+                        while (prev->next != phead) {
                             prev = prev->next;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->next = spare;
-                        new (slot) ScatterEntry(aKey, aValue, sentinel);
+                        new (phead) ScatterEntry(aKey, aValue, sentinel);
                     }
                     inserted = true;
                 }
@@ -7043,11 +7043,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForEvent;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent
@@ -7134,11 +7134,11 @@ class CombatBehaviorCheckUnreachableTarget : public CombatBehavior, public Comba
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegate<Event> delegate;
-    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(thread, static_cast<Behavior*>(this));
+    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
-    thread->pCombatGroup->pEventSource->Register(CombatEventT_CombatAreaChangedEvent_uiEventID, delegate);
+    pthread->pCombatGroup->pEventSource->Register(CombatEventT_CombatAreaChangedEvent_uiEventID, delegate);
 }
 
 template CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatAreaChangedEvent>::CombatBehaviorEventSink();
@@ -7174,11 +7174,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent
@@ -16015,9 +16015,9 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x198, 0, false);
-    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(mem) : 0;
-    self->ptr->Attach(obj);
-    return self->Assign(obj);
+    CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(mem) : 0;
+    self->ptr->Attach(pnewRequest);
+    return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindValidLocation
 
@@ -16094,14 +16094,14 @@ struct Holder
 
 CombatPathingRequest_ctor_* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyReturnToCombatArea(Holder* holder)
 {
-    CombatPathingRequest_ctor_* created = new Request();
-    holder->request->CopyTo(created);
+    CombatPathingRequest_ctor_* pnewRequest = new Request();
+    holder->request->CopyTo(pnewRequest);
     CombatPathingRequest_ctor_* old = holder->request;
-    if (created != old)
+    if (pnewRequest != old)
     {
-        if (created)
-            _InterlockedIncrement((long*)&created->refCount);
-        holder->request = created;
+        if (pnewRequest)
+            _InterlockedIncrement((long*)&pnewRequest->refCount);
+        holder->request = pnewRequest;
         if (old && _InterlockedDecrement((long*)&old->refCount) == 0)
             delete old;
     }

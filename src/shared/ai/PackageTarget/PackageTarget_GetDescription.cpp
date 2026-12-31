@@ -400,15 +400,15 @@ void PackageTarget::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPo
 		aString.SPrintF("Linked Reference%s%s", GetTargLinkedRefKeyword() ? str_empty_29 : str_empty, GetTargLinkedRefKeyword() ? GetTargLinkedRefKeyword()->GetFormEditorID() : str_empty);
 		break;
 	case PTT_KEYWORD:
-		{ bool bHasKeyword = GetTargKeyword() != 0; aString.SPrintF("Keyword%s%s", bHasKeyword ? str_empty_29 : str_empty, bHasKeyword ? GetTargKeyword()->GetFormEditorID() : str_empty); }
+		{ bool bhasKeyword = GetTargKeyword() != 0; aString.SPrintF("Keyword%s%s", bhasKeyword ? str_empty_29 : str_empty, bhasKeyword ? GetTargKeyword()->GetFormEditorID() : str_empty); }
 		break;
 	case PTT_REF_ALIAS:
 		{
 			const char* pAliasName = "<error! non-quest pkg>";
 			if (apParentForm && apParentForm->cFormType == 0x52 && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
 			{
-				BGSBaseAlias* pAlias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
-				pAliasName = pAlias ? pAlias->AliasName.QString() : "<NONE>";
+				BGSBaseAlias* palias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
+				pAliasName = palias ? palias->AliasName.QString() : "<NONE>";
 			}
 			aString.SPrintF("Alias: %s", pAliasName);
 		}
@@ -418,8 +418,8 @@ void PackageTarget::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPo
 			const char* pAliasName = "<error! non-quest pkg>";
 			if (apParentForm && apParentForm->cFormType == 0x52 && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
 			{
-				BGSBaseAlias* pAlias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
-				pAliasName = pAlias ? pAlias->AliasName.QString() : "<NONE>";
+				BGSBaseAlias* palias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
+				pAliasName = palias ? palias->AliasName.QString() : "<NONE>";
 			}
 			aString.SPrintF("Alias: %s [item #%d]", pAliasName, GetTargValue());
 		}

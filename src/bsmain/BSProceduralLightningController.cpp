@@ -83,9 +83,9 @@ public:
 NiObject* BSProceduralLightningController::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext_141cf5110 context(0x74);
-    BSProceduralLightningController* clone = new BSProceduralLightningController;
-    CopyMembers(clone, kCloning);
-    return (NiObject*)clone;
+    BSProceduralLightningController* pkObject = new BSProceduralLightningController;
+    CopyMembers(pkObject, kCloning);
+    return (NiObject*)pkObject;
 }
 }   // namespace ns_BSProceduralLightningController_CreateClone
 
@@ -409,8 +409,8 @@ public:
 
 bool BSProceduralLightningController::BSProceduralLightningController_RegisterStreamables(NiStream& arStream)
 {
-    bool result = NiTimeController::NiTimeController_RegisterStreamables(arStream);
-    if (result)
+    bool breturn = NiTimeController::NiTimeController_RegisterStreamables(arStream);
+    if (breturn)
     {
         for (uint32_t i = 0; i < 9; ++i)
         {
@@ -420,7 +420,7 @@ bool BSProceduralLightningController::BSProceduralLightningController_RegisterSt
         if (object120)
             object120->RegisterStreamables(arStream);
     }
-    return result;
+    return breturn;
 }
 }   // namespace ns_BSProceduralLightningController_RegisterStreamables
 
@@ -581,19 +581,19 @@ bool BSProceduralLightningController::IsEqual(NiObject* apObject)
 {
     BSProceduralLightningController* other = static_cast<BSProceduralLightningController*>(apObject);
 
-    bool equal = NiTimeController::IsEqual(apObject);
-    equal &= unk128 == other->unk128;
-    equal &= unk130 == other->unk130;
-    equal &= unk138 == other->unk138;
-    equal &= unk140 == other->unk140;
-    equal &= unk148 == other->unk148;
-    equal &= unk150 == other->unk150;
-    equal &= unk158 == other->unk158;
-    equal &= unk160 == other->unk160;
-    equal &= unk168 == other->unk168;
-    equal &= generationParams == other->generationParams;
-    equal &= processParams == other->processParams;
-    return equal & ((spShaderProperty_m_pObject && spShaderProperty_m_pObject->IsEqual(other->spShaderProperty_m_pObject)) || (!spShaderProperty_m_pObject && !other->spShaderProperty_m_pObject));
+    bool bequal = NiTimeController::IsEqual(apObject);
+    bequal &= unk128 == other->unk128;
+    bequal &= unk130 == other->unk130;
+    bequal &= unk138 == other->unk138;
+    bequal &= unk140 == other->unk140;
+    bequal &= unk148 == other->unk148;
+    bequal &= unk150 == other->unk150;
+    bequal &= unk158 == other->unk158;
+    bequal &= unk160 == other->unk160;
+    bequal &= unk168 == other->unk168;
+    bequal &= generationParams == other->generationParams;
+    bequal &= processParams == other->processParams;
+    return bequal & ((spShaderProperty_m_pObject && spShaderProperty_m_pObject->IsEqual(other->spShaderProperty_m_pObject)) || (!spShaderProperty_m_pObject && !other->spShaderProperty_m_pObject));
 }
 }   // namespace ns_BSProceduralLightningController_IsEqual
 
@@ -1536,10 +1536,10 @@ void BSProceduralLightningController::AddTasklet()
 {
     if (!created)
     {
-        Created_BSProceduralLightningTasklet_ctor* object = new Created_BSProceduralLightningTasklet_ctor(first, second);
-        created = object;
-        object->IncRef();
-        BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_Jobber, object);
+        Created_BSProceduralLightningTasklet_ctor* ptaskletData = new Created_BSProceduralLightningTasklet_ctor(first, second);
+        created = ptaskletData;
+        ptaskletData->IncRef();
+        BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_Jobber, ptaskletData);
     }
 }
 }   // namespace ns_BSProceduralLightningController_AddTasklet

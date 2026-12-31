@@ -74,9 +74,9 @@ public:
 NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3e);
-    NiParticleSystem* clone = new NiParticleSystem;
-    NiParticleSystem_CopyMembers(clone, kCloning);
-    return clone;
+    NiParticleSystem* pkObject = new NiParticleSystem;
+    NiParticleSystem_CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiParticleSystem_CreateClone
 
@@ -410,10 +410,10 @@ bool IsEqual(ParticleSystemView* system, ParticleSystemView* pkObject)
     if (!NiParticles_IsEqual(system, pkObject) || system->unk19E != pkObject->unk19E || system->worldSpace != pkObject->worldSpace) {
         return false;
     }
-    PSysModifierNode* position = system->modifiers;
-    while (position) {
-        NiPSysModifier* modifier = GetNext(position);
-        if (!modifier->IsEqual(GetModifierByName(pkObject, modifier->name))) {
+    PSysModifierNode* kListIter = system->modifiers;
+    while (kListIter) {
+        NiPSysModifier* pkModifier = GetNext(kListIter);
+        if (!pkModifier->IsEqual(GetModifierByName(pkObject, pkModifier->name))) {
             return false;
         }
     }
@@ -1095,10 +1095,10 @@ void NiParticleSystem::ProcessClone(NiCloningProcess& kCloning)
     BSGeometry::ProcessClone(kCloning);
     NiObject* pkClone = 0;
     GetAt(&kCloning, this, pkClone);
-    NiTListIterator kIter = m_kModifierList.GetHeadPos();
-    while (kIter)
+    NiTListIterator kListIter = m_kModifierList.GetHeadPos();
+    while (kListIter)
     {
-        NiPSysModifier* pkModifier = m_kModifierList.GetNext(kIter);
+        NiPSysModifier* pkModifier = m_kModifierList.GetNext(kListIter);
         pkModifier->ProcessClone(kCloning);
     }
     pModelData->ProcessClone(kCloning);
@@ -1417,19 +1417,19 @@ void NiParticleSystem::PerformSystemReset()
     m_fLastTime = -3.402823466e+38f;
     kModelBound.SetCenterAndRadius(NiPoint3_ZERO, 0.0f);
 
-    NiTListItem<NiPointer<NiPSysModifier> >* kPos = m_kModifierList.GetHeadPos();
-    while (kPos)
+    NiTListItem<NiPointer<NiPSysModifier> >* kIter = m_kModifierList.GetHeadPos();
+    while (kIter)
     {
-        NiPSysModifier* pkMod = m_kModifierList.GetNext(kPos);
+        NiPSysModifier* pkMod = m_kModifierList.GetNext(kIter);
         pkMod->HandleReset();
     }
 
     for (NiTimeController* pkCtlr = m_spControllers; pkCtlr; pkCtlr = pkCtlr->m_spNext)
     {
-        NiPSysModifierCtlr* pkModCtlr = (NiPSysModifierCtlr*)NiObject::DynamicCast(&NiPSysModifierCtlr_ms_RTTI, pkCtlr);
-        if (pkModCtlr)
+        NiPSysModifierCtlr* pkModifierCtlr = (NiPSysModifierCtlr*)NiObject::DynamicCast(&NiPSysModifierCtlr_ms_RTTI, pkCtlr);
+        if (pkModifierCtlr)
         {
-            pkModCtlr->HandleReset();
+            pkModifierCtlr->HandleReset();
         }
     }
 }

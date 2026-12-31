@@ -286,8 +286,8 @@ namespace hkcdSimdTreeUtils
 		hkVector4fComparison overlaps = overlaps_aabb_1v4(aabbT, *node);
 		hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
 		hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
-		hkIntVector internalData; int numInternals = CompactAndCount_SSE42::compactAndCount(validInternals, dataValues, &internalData);
-		internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInternals;
+		hkIntVector internalData; int numInterals = CompactAndCount_SSE42::compactAndCount(validInternals, dataValues, &internalData);
+		internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInterals;
 		hkIntVector leavesData; int numLeaves = CompactAndCount_SSE42::compactAndCount(validLeaves, dataValues, &leavesData);
 		query.processSimdTreeLeaves(leavesData, numLeaves);
 	}

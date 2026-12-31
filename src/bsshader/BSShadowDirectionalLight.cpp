@@ -185,9 +185,9 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
     if (CullingJob_QBatchEnabled()) {
         CullingJob_WaitBatch();
     }
-    for (uint32_t i = 0; i < light->cascadeCount; ++i) {
-        if (mask & (1 << i)) {
-            BSShadowLight_RenderShadowMap(light, &light->cascades[i]);
+    for (uint32_t isplit = 0; isplit < light->cascadeCount; ++isplit) {
+        if (mask & (1 << isplit)) {
+            BSShadowLight_RenderShadowMap(light, &light->cascades[isplit]);
         }
     }
 }

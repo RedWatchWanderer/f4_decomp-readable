@@ -610,9 +610,9 @@ float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, u
     float result = 0.0f;
     if (arg1 != 0) {
         ActorValueOwner* owner = &apSelf->valueOwner;
-        float baseValue = owner->GetBaseValue(arg1);
-        if (baseValue != 0.0f) {
-            result = owner->GetCurrentValue(arg1) / baseValue;
+        float fbaseval = owner->GetBaseValue(arg1);
+        if (fbaseval != 0.0f) {
+            result = owner->GetCurrentValue(arg1) / fbaseval;
         } else {
             result = real_3f800000;
         }
@@ -1053,17 +1053,17 @@ bool GetWorkshopResourceObjectsLinkedRefChildVisitor::CheckItem<AddResourceObjec
 {
     bool bResult = false;
     ActorValueOwner& rOwner = arItem.kActorValueOwner;
-    float fBaseValue = rOwner.GetBaseActorValue(arInfo);
-    if (fBaseValue != 0.0f)
+    float fbase = rOwner.GetBaseActorValue(arInfo);
+    if (fbase != 0.0f)
     {
         bResult = true;
         if (eFilter != kAll)
         {
-            float fDamage = rOwner.GetActorValue(arInfo) - fBaseValue;
+            float fdamage = rOwner.GetActorValue(arInfo) - fbase;
             if (eFilter == kDamaged)
-                bResult = fDamage != 0.0f;
+                bResult = fdamage != 0.0f;
             else
-                bResult = fDamage == 0.0f;
+                bResult = fdamage == 0.0f;
         }
     }
     return bResult;
@@ -1115,13 +1115,13 @@ struct GetWorkshopResourceObjectsLinkedRefChildVisitor
 bool GetWorkshopResourceObjectsLinkedRefChildVisitor::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& arItem, const ActorValueInfo& arInfo,
                                      uint32_t* const& arFunctor) const
 {
-    const float base = arItem.values.GetBaseActorValue(arInfo);
-    bool matches = base != 0.0f;
+    const float fbase = arItem.values.GetBaseActorValue(arInfo);
+    bool matches = fbase != 0.0f;
     if (matches) {
         ++*arFunctor;
         if (uiOption) {
-            const float change = arItem.values.GetActorValue(arInfo) - base;
-            matches = uiOption == 1 ? change != 0.0f : change == 0.0f;
+            const float fdamage = arItem.values.GetActorValue(arInfo) - fbase;
+            matches = uiOption == 1 ? fdamage != 0.0f : fdamage == 0.0f;
         }
     }
     return matches;

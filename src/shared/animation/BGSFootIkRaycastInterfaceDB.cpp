@@ -520,8 +520,8 @@ static_assert(sizeof(BGSFootIkRaycastInterfaceDB) == 88, "Foot IK raycast databa
 // src: PC_PDB_2019 0x140807bf0
 bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& arbHit) const
 {
-    bool found = false;
-    for (uint32_t index = 0; index < CachedRaycastA.size && !found; ++index)
+    bool brefFound = false;
+    for (uint32_t index = 0; index < CachedRaycastA.size && !brefFound; ++index)
     {
         if (!CachedRaycastA[index].graphCastResults)
         {
@@ -529,11 +529,11 @@ bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& ar
             if (cachedRefr.handle.value == arRefr.GetHandle().handle.value)
             {
                 arbHit = CachedRaycastA[index].hit;
-                found = true;
+                brefFound = true;
             }
         }
     }
-    return found;
+    return brefFound;
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_GetCastResults
 
@@ -1294,9 +1294,9 @@ void BSTScatterTableBase_KillTable_hkbCharacter(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -2740,13 +2740,13 @@ namespace
 // src: PC_PDB_2019 0x140809dc0
 BSContainer::ForEachResult RegisterFootIKDataFunctor::operator()(BShkbAnimationGraph& arhkbGraph)
 {
-    const hkbCharacter* pCharacter = &arhkbGraph.Character;
-    BSTTuple<BSPointerHandle<TESObjectREFR>, int> kData;
-    if (!pFootIKData->GetValue(pCharacter, kData))
+    const hkbCharacter* pcharacter = &arhkbGraph.Character;
+    BSTTuple<BSPointerHandle<TESObjectREFR>, int> refrAndCastInterfIdx;
+    if (!pFootIKData->GetValue(pcharacter, refrAndCastInterfIdx))
     {
-        kData.first = pOwner->GetHandle();
-        kData.second = -1;
-        pFootIKData->SetAt(pCharacter, kData);
+        refrAndCastInterfIdx.first = pOwner->GetHandle();
+        refrAndCastInterfIdx.second = -1;
+        pFootIKData->SetAt(pcharacter, refrAndCastInterfIdx);
     }
     return BSContainer::kContinue;
 }
@@ -3782,7 +3782,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -3795,17 +3795,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -3898,29 +3898,29 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            entry->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (entry == home) {
-                memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = entry->next;
-                entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != entry) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                entry->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             result = true;
         }
@@ -4002,7 +4002,7 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool bOK = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -4022,17 +4022,17 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     }
     else if (aiNewSize == size)
     {
-        bOK = true;
+        bres = true;
     }
     else
     {
         if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                bOK = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
             else
-                bOK = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-            if (bOK)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -4044,9 +4044,9 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (bOK)
+    if (bres)
         size = aiNewSize;
-    return bOK;
+    return bres;
 }
 
 template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);

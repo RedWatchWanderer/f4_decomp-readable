@@ -401,10 +401,10 @@ BGSActionData* BGSAnimationSequencer::TriggerNextAnim(const BSAnimationGraphEven
     BSFixedString animName;
     if (AnimNameFromEndEvent(arEventC.TagC, animName))
     {
-        TESObjectREFR* pHolder = reinterpret_cast<TESObjectREFR*>(arEventC.uiHolderIDC);
-        if (pHolder)
+        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(arEventC.uiHolderIDC);
+        if (pref)
         {
-            BGSAnimationSequencer* pSequencer = pHolder->GetSequencer();
+            BGSAnimationSequencer* pSequencer = pref->GetSequencer();
             if (pSequencer && pSequencer->QNumSequences()) pResult = pSequencer->RemoveSequence(animName);
         }
     }

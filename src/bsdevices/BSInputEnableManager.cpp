@@ -144,13 +144,13 @@ BSInputEnableManager::BSInputEnableManager(bool abEnableDebugNames)
     : cached(~0u, ~0u), forced(0, 0), layers(100), wrappers(100),
       names(abEnableDebugNames), saving(false) {
   MemoryContext context(86);
-  for (unsigned i = 0; i < 100; ++i) {
+  for (unsigned uicurLayer = 0; uicurLayer < 100; ++uicurLayer) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *memory =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSInputEnableLayer), 0, false);
-    BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(i);
-    static_cast<LayerHandle *>(wrappers.storage.data)[i].set(layer);
+    BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(uicurLayer);
+    static_cast<LayerHandle *>(wrappers.storage.data)[uicurLayer].set(layer);
   }
   context.restore();
 }
@@ -442,11 +442,11 @@ bool BSInputEnableManager::UserEventEnabled(uint32_t auiUserEventFlags)
     BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
 
-    bool result = (((fields::BSInputEnableManager *)this)->uiForceEnableInputUserEventsFlags & auiUserEventFlags) != 0;
-    if (!result)
+    bool bretVal = (((fields::BSInputEnableManager *)this)->uiForceEnableInputUserEventsFlags & auiUserEventFlags) != 0;
+    if (!bretVal)
     {
         uint32_t mask = ((fields::BSInputEnableManager *)this)->uiCachedInputUserEventsFlags;
-        result = (mask & auiUserEventFlags) == auiUserEventFlags;
+        bretVal = (mask & auiUserEventFlags) == auiUserEventFlags;
     }
 
     if (lock != nullptr)
@@ -465,7 +465,7 @@ bool BSInputEnableManager::UserEventEnabled(uint32_t auiUserEventFlags)
         }
     }
 
-    return result;
+    return bretVal;
 }
 }   // namespace ns_BSInputEnableManager_UserEventEnabled
 
@@ -488,9 +488,9 @@ bool BSInputEnableManager::OtherEventEnabled(uint32_t auiOtherEventFlags)
 {
     BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
-    bool result = (uiForceOtherInputEventsFlags & auiOtherEventFlags) != 0;
-    if (!result) {
-        result = (uiCachedOtherInputEventsFlags & auiOtherEventFlags) == auiOtherEventFlags;
+    bool bretVal = (uiForceOtherInputEventsFlags & auiOtherEventFlags) != 0;
+    if (!bretVal) {
+        bretVal = (uiCachedOtherInputEventsFlags & auiOtherEventFlags) == auiOtherEventFlags;
     }
     if (lock) {
         uint32_t count = lock->lockCount;
@@ -502,7 +502,7 @@ bool BSInputEnableManager::OtherEventEnabled(uint32_t auiOtherEventFlags)
             _InterlockedDecrement((long*)&lock->lockCount);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_BSInputEnableManager_OtherEventEnabled
 
@@ -1558,19 +1558,19 @@ struct LocalBSFixedString {
 
 extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t abFlagsAreForceEnable, void* akConversionFunction, void* arsFlagsAsStrings)
 {
-    uint8_t bit = 0;
+    uint8_t uccurBit = 0;
     do {
-        uint32_t flag = 1U << bit;
+        uint32_t uicurFlag = 1U << uccurBit;
         bool match;
         if (abFlagsAreForceEnable != 0) {
-            match = (auiFlags & flag) != 0;
+            match = (auiFlags & uicurFlag) != 0;
         } else {
-            match = (auiFlags & flag) == 0;
+            match = (auiFlags & uicurFlag) == 0;
         }
         if (match) {
             LocalBSFixedString sflagName;
             BSFixedString_ctor(&sflagName);
-            if (UserEvents_FlagToString(flag, &sflagName)) {
+            if (UserEvents_FlagToString(uicurFlag, &sflagName)) {
                 void* obj = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(arsFlagsAsStrings);
                 if (obj != nullptr) {
                     BSFixedString_ctor_2(obj, &sflagName);
@@ -1578,8 +1578,8 @@ extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t
             }
             BSFixedString_dtor(&sflagName);
         }
-        ++bit;
-    } while (bit < 0x20);
+        ++uccurBit;
+    } while (uccurBit < 0x20);
 }
 }   // namespace ns_ConvertFlagsToStrings_lambda_20b52263
 
@@ -3673,18 +3673,18 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
 };
 
 bool SmartPtrArray::BSTArray_SetSize_BSInputEnableLayer(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SmartPtr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SmartPtr));
         }
-        if (ok) {
+        if (bres) {
             ConstructItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3692,10 +3692,10 @@ bool SmartPtrArray::BSTArray_SetSize_BSInputEnableLayer(uint32_t aiNewSize) {
     } else {
         ConstructItems(size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSInputEnableLayer
 

@@ -715,13 +715,13 @@ public:
 
 // src: PC_PDB_2019 0x140d57c80
 void SpawnHazardEffect::SpawnHazard() {
-    TESObjectREFR* pTargetRef = pTarget->GetTargetStatsObject();
-    BGSHazard* pHazard = QEffectSetting()->data.pHazard;
-    if (pHazard && pTargetRef && pTargetRef->pParentCell) {
+    TESObjectREFR* ptargetObject = pTarget->GetTargetStatsObject();
+    BGSHazard* phazard = QEffectSetting()->data.pHazard;
+    if (phazard && ptargetObject && ptargetObject->pParentCell) {
         SpawnData spawnData;
-        spawnData.pHazard = pHazard;
-        spawnData.pCell = pTargetRef->pParentCell;
-        spawnData.SetLocation(pTargetRef->data.Location);
+        spawnData.pHazard = phazard;
+        spawnData.pCell = ptargetObject->pParentCell;
+        spawnData.SetLocation(ptargetObject->data.Location);
         spawnData.pActorCause = spActorCause;
         spawnData.bIgnoreRadiusCheck = true;
         spawnData.fMagnitude = GetMagnitude();

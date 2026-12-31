@@ -145,7 +145,7 @@ bool BShkbUtils::GraphInspectionFromNode(const BShkbUtils::GraphInspectionConfig
     if (pRootBehavior == nullptr)
         pRootBehavior = arContext.m_character->m_behaviorGraph;
 
-    bool bResult = false;
+    bool breturnVal = false;
     if (pRootBehavior != nullptr)
     {
         bool bShouldInspect = arConfig.bInitiallyInactive;
@@ -163,8 +163,8 @@ bool BShkbUtils::GraphInspectionFromNode(const BShkbUtils::GraphInspectionConfig
             params.bUseNodeMap = true;
             params.InactiveAndDepth = arConfig.bInitiallyInactive != 0;
             BSTScrapSet nodeMap;
-            bResult = GraphInspectionHelper(arContext, arConfig, arInspect, arNode, &params, &nodeMap);
+            breturnVal = GraphInspectionHelper(arContext, arConfig, arInspect, arNode, &params, &nodeMap);
         }
     }
-    return bResult;
+    return breturnVal;
 }

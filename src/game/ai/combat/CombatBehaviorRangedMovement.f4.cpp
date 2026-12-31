@@ -1367,11 +1367,11 @@ void CombatBehaviorMaintainOptimalRange::Update()
             Actor* pattacker;
         CombatBehaviorAccessors::GetAttacker(spattacker, pResolvedAttacker, pattacker);
 
-            const float fAngle = AngleBetween2D(
+            const float fmovementAngle = AngleBetween2D(
                 *reinterpret_cast<const NiPoint2*>(&pattacker->Position),
                 *reinterpret_cast<const NiPoint2*>(&destination.Location),
                 *reinterpret_cast<const NiPoint2*>(&targetLocation));
-            const bool bForward = DEG_90_CombatBehaviorRangedMovement >= fAngle;
+            const bool bForward = DEG_90_CombatBehaviorRangedMovement >= fmovementAngle;
 
             CombatRange optimalRange;
             CombatAIFormulas::CalcOptimalRanges(pattacker, targetLocation, optimalRange);
@@ -1403,7 +1403,7 @@ void CombatBehaviorMaintainOptimalRange::Update()
             }
 
             fMaxAngle *= DEG_1_CombatBehaviorRangedMovement;
-            if (!CombatUtilities::CheckMovementAngle(fAngle, fMaxAngle))
+            if (!CombatUtilities::CheckMovementAngle(fmovementAngle, fMaxAngle))
             {
                 if (!bForward || !CreatePath())
                     spPath->Stop();
@@ -1773,11 +1773,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

@@ -628,8 +628,8 @@ void BSFixedString_operator_assign(void* target, const Object* name);
 
 bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context, uint32_t auiIndex, void* arsVariableName)
 {
-    bool result = auiIndex != 0;
-    if (result)
+    bool bretVal = auiIndex != 0;
+    if (bretVal)
     {
         BSFixedString_operator_assign(arsVariableName, &sDefaultAutoSetParamNameC);
     }
@@ -643,7 +643,7 @@ bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context
         }
         BSFixedString_operator_assign(arsVariableName, &BSFixedString_QEmptyString_empty);
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex
 

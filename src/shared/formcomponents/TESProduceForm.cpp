@@ -386,9 +386,9 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
         return;
     NiSwitchNode *pSwitch = 0;
     if (pNode->usSize > 0) {
-        NiAVObject *pChild = pNode->ppChildren[0];
-        if (pChild && pChild->GetRTTI() == &NiSwitchNode_ms_RTTI)
-            pSwitch = static_cast<NiSwitchNode *>(pChild);
+        NiAVObject *pobj = pNode->ppChildren[0];
+        if (pobj && pobj->GetRTTI() == &NiSwitchNode_ms_RTTI)
+            pSwitch = static_cast<NiSwitchNode *>(pobj);
     }
     if (pSwitch) {
         if (pSwitch->usESize == 2) {
@@ -398,17 +398,17 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
             } else {
                 VisitorA kVisitorA;
                 VisitorB kVisitorB;
-                void *pManager = BSShaderManager_St;
-                NiAVObject *pActive = pSwitch->GetActiveChild();
-                if (pManager && pActive) {
+                void *pssn = BSShaderManager_St;
+                NiAVObject *pchild = pSwitch->GetActiveChild();
+                if (pssn && pchild) {
                     kVisitorA = VisitorA();
-                    BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(pActive, kVisitorA);
+                    BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(pchild, kVisitorA);
                 }
                 pSwitch->SetIndex(uiIndex);
-                pActive = pSwitch->GetActiveChild();
-                if (pManager && pActive) {
+                pchild = pSwitch->GetActiveChild();
+                if (pssn && pchild) {
                     kVisitorB = VisitorB();
-                    BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(pActive, kVisitorB);
+                    BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(pchild, kVisitorB);
                 }
                 NiUpdateData upd;
                 pSwitch->Update(upd);
@@ -1278,8 +1278,8 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, 
         }
         NiNode* node = apAVObject->GetAsNiNode();
         if (node) {
-            uint32_t count = node->children.GetSize();
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->children.GetSize();
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1) {
                     break;
                 }
@@ -1370,8 +1370,8 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* apAVObject, 
         }
         Node* node = apAVObject->v4();
         if (node) {
-            uint32_t count = node->children.esize;
-            for (uint32_t i = 0; i < count && result != 1; ++i) {
+            uint32_t icount = node->children.esize;
+            for (uint32_t i = 0; i < icount && result != 1; ++i) {
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(node->children.data[i], visitor);
             }
         }
@@ -1439,26 +1439,26 @@ enum BSVisitControl { kContinue = 0, kStop = 1 };
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {
-    BSVisitControl eResult = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
-        BSGeometry* pGeometry = apAVObject->IsGeometry();
-        if (pGeometry)
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom)
         {
-            eResult = visitor(pGeometry);
+            econtrol = visitor(pgeom);
         }
         else
         {
             NiNode* pNode = apAVObject->IsNode();
             if (pNode)
             {
-                unsigned int uiCount = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
-                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+                unsigned int icount = pNode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                    econtrol = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }
 

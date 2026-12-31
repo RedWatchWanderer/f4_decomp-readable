@@ -227,10 +227,10 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
     for (unsigned i=0; i<loadingTaskA.size; ++i) {
         if (!loadingTaskA[i]) continue;
         ExtraDataList* extraList = loadingTaskA[i]->reference->spExtraList.pPtr;
-        BGSLoadGameSubBuffer* saved = extraList->GetSavedAnimation();
-        if (saved) {
+        BGSLoadGameSubBuffer* ploadBuffer = extraList->GetSavedAnimation();
+        if (ploadBuffer) {
             BGSLoadFormBuffer loadFormBuffer;
-            saved->CreateLoadFormData(loadFormBuffer, loadingTaskA[i]->reference);
+            ploadBuffer->CreateLoadFormData(loadFormBuffer, loadingTaskA[i]->reference);
             AnimationStreamLoadGame loadStream(loadFormBuffer);
             IAnimationGraphManagerHolder_LoadAnimationGraphManager(&reinterpret_cast<AnimationBases*>(loadingTaskA[i]->reference)->holder, loadStream);
             ExtraDataList_RemoveSavedAnimation(extraList);

@@ -2104,11 +2104,11 @@ uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(c
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215*>(data)[iindex]) BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_uint64_BSPointerHandle
 
@@ -3414,29 +3414,29 @@ struct HUDDirectionalHitIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase
 // destructor); false when the block could not grow.
 bool HUDDirectionalHitIndicatorDataArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(HUDDirectionalHitIndicatorData) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(HUDDirectionalHitIndicatorData) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(HUDDirectionalHitIndicatorData) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(HUDDirectionalHitIndicatorData) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_SetSize
 

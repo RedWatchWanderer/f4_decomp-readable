@@ -118,9 +118,9 @@ public:
 void BGSLoadFormBuffer::LoadDataFromFile(BGSSaveLoadFile* apFile)
 {
     AutoMemContext memContext(MC_GAME_SAVELOAD, false, __FILE__, __LINE__);
-    unsigned int uiUncomp = this->uiUncompressedSize;
+    unsigned int uiucSize = this->uiUncompressedSize;
     unsigned int uiData = this->uiDataSize;
-    unsigned int uiBufSize = uiUncomp ? uiUncomp : uiData;
+    unsigned int uiBufSize = uiucSize ? uiucSize : uiData;
     iBufferSize = uiBufSize;
     BGSSaveLoadScrapBuffer& buffer = Buffer;
     if (buffer.QSize() < uiBufSize)
@@ -141,7 +141,7 @@ void BGSLoadFormBuffer::LoadDataFromFile(BGSSaveLoadFile* apFile)
         }
     }
     char* pBuffer = Buffer.QBufferPtr();
-    if (uiUncomp)
+    if (uiucSize)
     {
         BGSSaveLoadUtilities::ScrapBuffer<4096> compressedBuffer(uiData);
         apFile->Read(compressedBuffer, uiData);

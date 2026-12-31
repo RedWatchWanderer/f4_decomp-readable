@@ -291,21 +291,21 @@ namespace GameScript
         {
             bool bResult = true;
             bool bReturnNone = true; // Q14: Keeps the error paths on a shared exit.
-            TESForm* pForm = arg1.GetForm();
+            TESForm* pform = arg1.GetForm();
             TESObjectREFR* pContainer = arg1.GetContainer();
-            if (!pForm && !pContainer)
+            if (!pform && !pContainer)
             {
                 apVM->PostErrorToLogger("Cannot add None to a container", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
-            else if (pForm && !pContainer && !TESContainer::ContainerCanHoldForm(pForm))
+            else if (pform && !pContainer && !TESContainer::ContainerCanHoldForm(pform))
             {
-                LogFormError(pForm, "cannot be put in a container", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+                LogFormError(pform, "cannot be put in a container", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
             else
             {
                 BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> spFunctor(
                     new AddItemFunctor(apSelf->GetHandle(),
-                        pForm ? pForm->GetFormID() : pContainer->GetFormID(),
+                        pform ? pform->GetFormID() : pContainer->GetFormID(),
                         arg1.GetUniqueID(), arg2, arg3, apVM, auiStackID));
                 bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                 bReturnNone = false;

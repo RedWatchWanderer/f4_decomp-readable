@@ -1187,8 +1187,8 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
 
     Actor* ptargetActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
     AIProcess* ptargetProcess = ptargetActor ? ptargetActor->GetCurrentProcess() : 0;
-    NiAVObject* ptorso = ptargetProcess ? ptargetProcess->GetHeadNode() : 0;
-    const __declspec(align(16)) NiPoint3A targetPos = ptorso ? ptorso->m_kWorld.m_Translate : apTarget->Get3D()->m_kWorldBound.m_kCenter;
+    NiAVObject* pheadNode = ptargetProcess ? ptargetProcess->GetHeadNode() : 0;
+    const __declspec(align(16)) NiPoint3A targetPos = pheadNode ? pheadNode->m_kWorld.m_Translate : apTarget->Get3D()->m_kWorldBound.m_kCenter;
 
     bool bblocked = false;
     float fvisible = 0.0f;
@@ -1219,15 +1219,15 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
 
             for (int k = 0; !bblocked && k < collector.m_hits.getSize(); ++k)
             {
-                const hknpRayCastQueryResult& rhit = static_cast<const hknpRayCastQueryResult&>(collector.m_hits[k]);
-                NiAVObject* phit3D = pd.GetNiAVObject(rhit);
+                const hknpRayCastQueryResult& point = static_cast<const hknpRayCastQueryResult&>(collector.m_hits[k]);
+                NiAVObject* phit3D = pd.GetNiAVObject(point);
                 NiPointer<TESObjectREFR> sphitRef(TESObjectREFR::FindReferenceFor3D(phit3D));
-                if (phit3D && !pd.IsHitTriggerVolume(rhit) && sphitRef != apTarget)
+                if (phit3D && !pd.IsHitTriggerVolume(point) && sphitRef != apTarget)
                 {
                     bblocked = true;
                     if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12))
                     {
-                        float fhitFraction = pd.GetHitFraction(rhit);
+                        float fhitFraction = pd.GetHitFraction(point);
                         if (fhitFraction > 0.85f)
                             bblocked = false;
                         Actor* phitActor = sphitRef ? (sphitRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sphitRef)) : 0) : 0;

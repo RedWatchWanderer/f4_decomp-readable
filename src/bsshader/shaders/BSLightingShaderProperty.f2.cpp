@@ -114,13 +114,13 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
   if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x401000000000000ull) &&
       !((flags & (1ull << 12)) > 0))
     apGeometry->methods->setCulled(apGeometry, true);
-  LightingMaterial *material = this->material;
+  LightingMaterial *pmat = this->material;
   if ((flags & (1ull << 20)) > 0) {
-    material->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-    material->normalMode = 3;
+    pmat->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+    pmat->normalMode = 3;
   }
   if ((flags & 1) > 0 && this->material->emissiveScale < 0.f)
-    material->emissiveScale = 1.f;
+    pmat->emissiveScale = 1.f;
   if ((flags & (1ull << 61)) > 0 &&
       !((flags & (1ull << 37)) > 0))
     BSShaderProperty_SetFlag(this, 61, false);

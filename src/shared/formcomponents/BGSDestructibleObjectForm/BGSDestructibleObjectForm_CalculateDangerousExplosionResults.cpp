@@ -68,45 +68,45 @@ bool BGSDestructibleObjectForm::CalculateDangerousExplosionResults(
     TESObjectREFR& arRef, float afDPS, float afTime,
     BSScrapArray<BSTTuple<BGSExplosion*, float> >& arExplosionArray)
 {
-    BGSDestructibleObjectForm* pDestruct = GetDestructionForm(reinterpret_cast<TESForm*>(arRef.data.pObjectReference));
-    if ((static_cast<uint8_t>(arRef.iFormFlags >> 24) & 1) != 0 && (static_cast<uint8_t>(arRef.iFormFlags >> 23) & 1) == 0 && pDestruct)
+    BGSDestructibleObjectForm* pdestructionForm = GetDestructionForm(reinterpret_cast<TESForm*>(arRef.data.pObjectReference));
+    if ((static_cast<uint8_t>(arRef.iFormFlags >> 24) & 1) != 0 && (static_cast<uint8_t>(arRef.iFormFlags >> 23) & 1) == 0 && pdestructionForm)
     {
-        DestructibleObjectData* pData = pDestruct->pData;
-        if (pData && (static_cast<uint8_t>(pData->cFlags & 0x80)) > 0)
+        DestructibleObjectData* pdata = pdestructionForm->pData;
+        if (pdata && (static_cast<uint8_t>(pdata->cFlags & 0x80)) > 0)
         {
-            float fHealth = arRef.spExtraList.pPtr->GetObjectHealth();
+            float fcurrentHealth = arRef.spExtraList.pPtr->GetObjectHealth();
             uint8_t ucHealthPercent;
-            if (fHealth == -1.0f)
+            if (fcurrentHealth == -1.0f)
             {
                 ucHealthPercent = 100;
             }
             else
             {
-                ucHealthPercent = static_cast<uint8_t>(FloatCeil((fHealth * 100.0f) / static_cast<float>(pData->uiHealth)));
+                ucHealthPercent = static_cast<uint8_t>(FloatCeil((fcurrentHealth * 100.0f) / static_cast<float>(pdata->uiHealth)));
             }
 
             if (ucHealthPercent != 0)
             {
-                float fTotalTime = 0.0f;
+                float ftotalTime = 0.0f;
                 DestructibleObjectStage* pPrevStage = nullptr;
-                for (uint32_t i = 0; i < pData->cNumStages && fTotalTime < afTime; ++i)
+                for (uint32_t i = 0; i < pdata->cNumStages && ftotalTime < afTime; ++i)
                 {
-                    DestructibleObjectStage* pStage = pData->pStages[i];
-                    uint8_t ucStagePct = pStage->cHealthPercentage;
+                    DestructibleObjectStage* pstage = pdata->pStages[i];
+                    uint8_t ucStagePct = pstage->cHealthPercentage;
                     if (ucStagePct < ucHealthPercent)
                     {
                         uint32_t uiPctDiff = pPrevStage ? (pPrevStage->cHealthPercentage - ucStagePct) : (ucHealthPercent - ucStagePct);
-                        float fDamage = static_cast<float>(pData->uiHealth * uiPctDiff) * 0.01f;
+                        float fdamage = static_cast<float>(pdata->uiHealth * uiPctDiff) * 0.01f;
                         uint32_t uiSelfDPS = pPrevStage ? pPrevStage->uiSelfDamagePerSecond : 0;
-                        fTotalTime += fDamage / (static_cast<float>(uiSelfDPS) + afDPS);
+                        ftotalTime += fdamage / (static_cast<float>(uiSelfDPS) + afDPS);
 
-                        BGSExplosion* pExplosion = pStage->pExplosion;
-                        if (pExplosion && pExplosion->fDamage > 0.0f && fTotalTime < afTime)
+                        BGSExplosion* pExplosion = pstage->pExplosion;
+                        if (pExplosion && pExplosion->fDamage > 0.0f && ftotalTime < afTime)
                         {
-                            arExplosionArray.Add(pExplosion, fTotalTime);
+                            arExplosionArray.Add(pExplosion, ftotalTime);
                         }
                     }
-                    pPrevStage = pStage;
+                    pPrevStage = pstage;
                 }
             }
         }

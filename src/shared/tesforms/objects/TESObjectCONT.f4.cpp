@@ -193,12 +193,12 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         }
 
         REFR_LOCK* lock = TESObjectREFR_GetLock(apItemActivated);
-        ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
+        ExtraLock* pextralock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
         if (lock && (lock->cFlags & 1) && !owner) {
             if (lock->pKey && Actor_HasObjects(actor, lock->pKey, kNoObjectType, 1, 0, eUseItem)) {
                 if (actor == TESObjectREFR_pPlayerRefr) {
-                    if (extraLock) {
-                        REFR_LOCK_SetLocked(extraLock->pLock, false);
+                    if (pextralock) {
+                        REFR_LOCK_SetLocked(pextralock->pLock, false);
                         TESObjectREFR_AddLockChange(apItemActivated);
                     }
                     const char* fmt = sOpenWithKey_uValue_str;
@@ -211,8 +211,8 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             } else if (actor == TESObjectREFR_pPlayerRefr) {
                 if (!PlayerCharacter_TryUnlockObject(pPlayer_2, apItemActivated, false))
                     return false;
-            } else if (extraLock) {
-                REFR_LOCK_SetLocked(extraLock->pLock, false);
+            } else if (pextralock) {
+                REFR_LOCK_SetLocked(pextralock->pLock, false);
                 TESObjectREFR_AddLockChange(apItemActivated);
             }
         }

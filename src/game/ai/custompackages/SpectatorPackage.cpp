@@ -1053,9 +1053,9 @@ void SpectatorPackage::Copy(TESForm* apCopy)
         fEventRadius = pOther->fEventRadius;
         EventCenter = pOther->EventCenter;
         bFlagCompleted = pOther->bFlagCompleted;
-        int count = pOther->ThreatInfoList.uiSize;
-        ThreatInfoList.SetSize(count);
-        for (int i = 0; i < count; ++i) {
+        int isize = pOther->ThreatInfoList.uiSize;
+        ThreatInfoList.SetSize(isize);
+        for (int i = 0; i < isize; ++i) {
             ThreatInfoList[i] = (*pOther).ThreatInfoList[i];
         }
     }
@@ -1107,9 +1107,9 @@ bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjec
     point.y = object->y;
     point.z = object->z;
 
-    float radius = fAISpectatorShutdownDistance_uValue_str;
+    float fendDist = fAISpectatorShutdownDistance_uValue_str;
     float distanceSq = TESObjectREFR_GetDistanceSqFromPoint(refr, point);
-    return radius * radius * real_40800000 > distanceSq;
+    return fendDist * fendDist * real_40800000 > distanceSq;
 }
 
 // @f4 0x140f59fe0  game/ai/custompackages/SpectatorPackage.cpp:756
@@ -1161,21 +1161,21 @@ extern "C" __declspec(dllimport) void* __stdcall GetTickCount64();
 
 void SpectatorPackage::AddThreatFromObject(TESObjectREFR& obj)
 {
-    int value = ThreatInfoList_iSize;
+    int index = ThreatInfoList_iSize;
     BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&ThreatInfoList_pBuffer, ThreatInfoList_iSize + 1);
-    Object2* sub = (Object2*)((uint8_t*)ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)value) << 6));
-    sub->m0 = BSUntypedPointerHandle_21_5_hNull;
-    (&sub->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
-    sub->m34 = 0x0; sub->m34_hi = 0x1;
-    (&sub->m10)[0] = GetTickCount64();
-    sub->m28 = obj.data_Location_x;
-    sub->m2c = obj.data_Location_y;
-    sub->m30 = obj.data_Location_z;
-    sub->m1c = obj.data_Location_x;
-    sub->m20 = obj.data_Location_y;
-    sub->m24 = obj.data_Location_z;
-    (&sub->m8)[0] = 3;
-    sub->m18 = fAISpectatorThreatDistExplosion_uValue_str;
+    Object2* info = (Object2*)((uint8_t*)ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)index) << 6));
+    info->m0 = BSUntypedPointerHandle_21_5_hNull;
+    (&info->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
+    info->m34 = 0x0; info->m34_hi = 0x1;
+    (&info->m10)[0] = GetTickCount64();
+    info->m28 = obj.data_Location_x;
+    info->m2c = obj.data_Location_y;
+    info->m30 = obj.data_Location_z;
+    info->m1c = obj.data_Location_x;
+    info->m20 = obj.data_Location_y;
+    info->m24 = obj.data_Location_z;
+    (&info->m8)[0] = 3;
+    info->m18 = fAISpectatorThreatDistExplosion_uValue_str;
     SpectatorPackage_ComputeCenterPoint(this);
 }
 }   // namespace ns_SpectatorPackage_AddThreatFromObject

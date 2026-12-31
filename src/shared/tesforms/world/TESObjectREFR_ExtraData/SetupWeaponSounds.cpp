@@ -101,13 +101,13 @@ namespace {
 
 // src: PC_PDB_2019 0x140483370
 ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
-    TESBoundObject* obj = arRef.objectReference;
+    TESBoundObject* pobj = arRef.objectReference;
     ExtraRefWeaponSounds* result = 0;
     const BGSSoundKeywordMapping* pmapping = 0;
-    if (obj != 0 && obj->formType == 0x2b) {
+    if (pobj != 0 && pobj->formType == 0x2b) {
         TBO_InstanceData* instanceData = arRef.spExtraList.ptr->GetInstanceData();
         BSScrapArray<const BGSKeyword*> soundKeywords;
-        static_cast<TESObjectWEAP*>(obj)->CollectSoundKeywords(soundKeywords, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
+        static_cast<TESObjectWEAP*>(pobj)->CollectSoundKeywords(soundKeywords, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
         if (BGSAudio::KeywordListToSoundData(soundKeywords, pmapping)) {
             BSExtraData* extra = arRef.spExtraList.ptr->GetExtraData(0xd2);
             if (extra == 0) {

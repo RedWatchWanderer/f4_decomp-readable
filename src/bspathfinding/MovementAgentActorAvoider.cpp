@@ -486,11 +486,11 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
     if (spRequest && (BSPathingRequest_QActorAvoidanceParameters(spRequest).Flags & 3) == 1)
       return;
     UpdateAvoidActors(arUpdateData.fTimeDelta);
-    IMovementQueryPathFollowing *pPathManager =
+    IMovementQueryPathFollowing *ppathFollowing =
         pRegisterInterface ? static_cast<IMovementQueryPathFollowing *>(pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString)) : 0;
     float fdistanceToStopingPoint = 0.0f;
-    if (pPathManager)
-      pPathManager->GetDistanceToStoppingPoint(fdistanceToStopingPoint);
+    if (ppathFollowing)
+      ppathFollowing->GetDistanceToStoppingPoint(fdistanceToStopingPoint);
     if (fdistanceToStopingPoint > pMovementState->GetLength() * 0.5f) {
       for (unsigned i = 0; i < AvoidActorsA.size && arReturnData.eResult == MovementPathManagerAgentReturnData::CONTINUE_PATHING; ++i) {
         AvoidActorInfo &rinfo = AvoidActorsA.data[i];
@@ -498,11 +498,11 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
           if (rinfo.bTriggerRepath) {
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           } else if (pMovementState->IsMoving() && pRegisterInterface) {
-            IMovementPlannerSetArbitration *pSpeed =
+            IMovementPlannerSetArbitration *psetArbitration =
                 static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
-            if (pSpeed) {
+            if (psetArbitration) {
               float fMinSpeed = fMaxTimeBlockedByActorsSC_uValue_str;
-              if (pSpeed->GetSpeed() > fMinSpeed)
+              if (psetArbitration->GetSpeed() > fMinSpeed)
                 arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_FAIL;
             }
           }
@@ -855,13 +855,13 @@ typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartIndex,uintptr_t arFunctor)
 
 {
-  uint32_t value1;
+  uint32_t isize;
   char value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)(arArray + 0x18);
+  isize = *(uint32_t *)(arArray + 0x18);
   value3 = 0xffffffff;
-  while ((aiStartIndex < value1 && (value3 == 0xffffffff))) {
+  while ((aiStartIndex < isize && (value3 == 0xffffffff))) {
     value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8)), (uint64_t)(*arValue)));
     if (value2 != '\0') {
       value3 = aiStartIndex;
@@ -2074,22 +2074,22 @@ private:
 template <>
 bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(AvoidActorInfo));
+            bres = Allocate(aiNewSize, sizeof(AvoidActorInfo));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(AvoidActorInfo));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(AvoidActorInfo));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -2100,9 +2100,9 @@ bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::SetSize(unsigned int aiNew
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetSize
 
@@ -2181,22 +2181,22 @@ private:
 template <>
 bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(AvoidActorInfo));
+            bres = Allocate(aiNewSize, sizeof(AvoidActorInfo));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(AvoidActorInfo));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(AvoidActorInfo));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -2207,9 +2207,9 @@ bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::SetSize(unsigned int aiNew
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2266,9 +2266,9 @@ struct SavedRecordArray
 
 bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecordArray* a_records)
 {
-	uint32_t count = a_records->size;
-	a_stream->WriteCount(count);
-	for (uint32_t i = 0; i < count; ++i)
+	uint32_t isize = a_records->size;
+	a_stream->WriteCount(isize);
+	for (uint32_t i = 0; i < isize; ++i)
 		a_records->data[i].AvoidActorInfo_Write(a_stream);
 	return true;
 }

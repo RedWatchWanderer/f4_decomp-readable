@@ -225,10 +225,10 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
             }
 
             toPos = aim->GetWorldTranslate();
-            bhkNPCollisionObject *collision = bhkNPCollisionObject_GetbhkNPCollisionObject(spvatsCommand->GetAimAtObject());
-            if (collision) {
+            bhkNPCollisionObject *pcollisionObj = bhkNPCollisionObject_GetbhkNPCollisionObject(spvatsCommand->GetAimAtObject());
+            if (pcollisionObj) {
                 hkAabb hkbound;
-                bhkNPCollisionObject_GetAabb(collision, hkbound);
+                bhkNPCollisionObject_GetAabb(pcollisionObj, hkbound);
                 __m128 center = _mm_mul_ps(_mm_add_ps(hkbound.m_max.m_quad, hkbound.m_min.m_quad),
                                            g_vectorfConstants[HK_QUADREAL_INV_2]);
                 toPos = _mm_mul_ps(center, vHk2BSScaleSC_Actor);
@@ -240,11 +240,11 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
             hknpAllHitsCollector collector;
             pd.SetCollector(&collector);
             GetParentCell(pPlayer_2)->GetbhkWorld()->PickObject(pd);
-            NiAVObject *hit =
+            NiAVObject *phit3D =
                 collector.m_hits.getSize()
                     ? bhkPickData_GetNiAVObject_hknpRayCastQueryResult(&pd, static_cast<const hknpRayCastQueryResult &>(collector.m_hits[0]))
                     : 0;
-            visible = !hit || apTarget == TESObjectREFR_FindReferenceFor3D(hit);
+            visible = !phit3D || apTarget == TESObjectREFR_FindReferenceFor3D(phit3D);
         }
     }
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spvatsCommand);

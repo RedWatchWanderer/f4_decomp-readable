@@ -532,9 +532,9 @@ void BipedAnim::RunBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObj
     BSScopedHandleRef<TESObjectREFR> spactorRef(splookup);
 
     // With an owner, its cloth leaves the world too.
-    bool doRemoveDecals = false;
+    bool clothRemoved = false;
     if (spactorRef)
-        doRemoveDecals = BSClothUtils::RemoveClothFromWorld(*ap3D);
+        clothRemoved = BSClothUtils::RemoveClothFromWorld(*ap3D);
 
     // Detach the geometry from its parent node.
     if (ap3D->m_pkParent)
@@ -545,7 +545,7 @@ void BipedAnim::RunBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObj
         if (abShouldRetarget3D)
             IAnimationGraphManagerHolder_Retarget3D(&spactorRef->animationGraphManagerHolder, true);
         // An actor whose cloth was removed refreshes its cloth data.
-        if (doRemoveDecals) {
+        if (clothRemoved) {
             // Q14: the actor cast is a conditional expression; an if that sets the pointer compiles to different code.
             Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(spactorRef.m_pObject) : 0;
             if (pActor && pActor->pCurrentProcess)
@@ -2611,7 +2611,7 @@ void BipedAnim::LoadBipedParts()
     if (!pRoot)
         return;
 
-    TESNPC* pNPC = spactorRef->pObjectReference;
+    TESNPC* pnpc = spactorRef->pObjectReference;
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spthis(this);
 
     Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
@@ -2710,7 +2710,7 @@ void BipedAnim::LoadBipedParts()
                 continue;
             }
 
-            if (!bFirstPerson || !pNPC || pNPC->pFormRace->kBipedObjects.IsBipedObjectVisible(i))
+            if (!bFirstPerson || !pnpc || pnpc->pFormRace->kBipedObjects.IsBipedObjectVisible(i))
             {
                 TESModel* pModel = object[i].pPartModel;
                 if (pModel && object[i].parent.pObject && (object[i].parent.pObject->cFormType == 0x1d || object[i].parent.pObject->cFormType == 0x22) && pModel != (TESModel*)-1)
@@ -2747,11 +2747,11 @@ void BipedAnim::LoadBipedParts()
                             NiCloningProcess cloneData;
                             spNode = demandHandle.pEntry->data;
                             BSModelDB_HandleListHead_Add(&object[i].kHandleList, demandHandle);
-                            pNPC = TESNPC_GetRootFaceNPC(pNPC);
+                            pnpc = TESNPC_GetRootFaceNPC(pnpc);
                             char cfinalName[260];
                             uint32_t uiObjID = object[i].parent.pObject->iFormID;
                             uint32_t uiAddonID = object[i].pAddon->iFormID;
-                            FormatTextBuffer(cfinalName, 260, "%s (%08X)[%d]/%s (%08X)", object[i].pAddon->GetFormEditorID(), uiAddonID, pNPC->GetSex(), object[i].parent.pObject->GetFormEditorID(), uiObjID);
+                            FormatTextBuffer(cfinalName, 260, "%s (%08X)[%d]/%s (%08X)", object[i].pAddon->GetFormEditorID(), uiAddonID, pnpc->GetSex(), object[i].parent.pObject->GetFormEditorID(), uiObjID);
                             if (!BSUtilities_HasMorpherController(spNode))
                             {
                                 NiPointer<NiObject> spClone = spNode->Clone(cloneData);
@@ -3097,26 +3097,26 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
     Actor *actor =
         reference->formType == 65 ? static_cast<Actor *>(reference) : 0;
     if (face && actor->race->HasFlag(18) && slot.armorAddon) {
-      TESModel *model = TESObjectARMA_GetFacebonesTESModel(slot.armorAddon, Actor_GetSex(actor));
-      if (model)
-        queued->AddRequest(model, args);
+      TESModel *pfacebonesModel = TESObjectARMA_GetFacebonesTESModel(slot.armorAddon, Actor_GetSex(actor));
+      if (pfacebonesModel)
+        queued->AddRequest(pfacebonesModel, args);
     }
     TESObjectARMA::BGSArtObject *art =
         slot.armorAddon ? slot.armorAddon->artObject : 0;
     if (art)
       queued->AddRequest(art, args);
-    TESBipedModelForm *biped = TESBipedModelForm_GetFormAsBipedModel(slot.parent.object);
-    if (biped) {
-      const char *path = biped->GetConstraint();
+    TESBipedModelForm *pbipedModel = TESBipedModelForm_GetFormAsBipedModel(slot.parent.object);
+    if (pbipedModel) {
+      const char *path = pbipedModel->GetConstraint();
       if (*path)
         BSModelDB_QueuedHandles_AddRequest(queued.operator->().ptr, path, &args);
     }
     InventoryHandle hitem(reference->GetHandle(),
                           reference->GetEquippedObject(i, NO_FORM).object);
-    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
-    if (item) {
+    const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
+    if (pitem) {
       FindEquippedExtraDataFunctor findExtra = {0, 0, 0x35};
-      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(item, findExtra);
+      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(pitem, findExtra);
       if (findExtra.found) {
         QueueData qd = {reference, apParent, &args, 0};
         BGSObjectInstanceExtra_Queue_QueueData(findExtra.found, qd);
@@ -3287,15 +3287,15 @@ void BipedAnim::LoadBipedAnimationGraphs()
 {
     NiPointer<TESObjectREFR> sprefr;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, sprefr);
-    for (uint32_t i = 0; i < kBipedObjectCount; ++i)
+    for (uint32_t ui = 0; ui < kBipedObjectCount; ++ui)
     {
         if (!sprefr)
         {
             break;
         }
-        if (!object[i].pAnimGraphHolder)
+        if (!object[ui].pAnimGraphHolder)
         {
-            CreateAnimationGraphManagerHolder(static_cast<BIPED_OBJECT>(i), *sprefr);
+            CreateAnimationGraphManagerHolder(static_cast<BIPED_OBJECT>(ui), *sprefr);
         }
     }
     sprefr = 0;
@@ -3633,17 +3633,17 @@ void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon
         BSScopedHandleRef<TESObjectREFR> spactorRef(splookup);
         if (spactorRef) {
             // The biped slot the weapon goes to for this equip index.
-            BIPED_OBJECT eSlot = GetBipedObject(spactorRef, arWeapon.pObject, aEquipIndex);
-            if (eSlot != BIPED_OBJECT_NONE) {
+            BIPED_OBJECT eboWeapon = GetBipedObject(spactorRef, arWeapon.pObject, aEquipIndex);
+            if (eboWeapon != BIPED_OBJECT_NONE) {
                 // Nothing to do when the slot already shows this weapon instance with its 3D attached.
                 // Q14: the slot's instance is named by a reference for the two compares; indexing the slot there, or
                 // naming the whole slot by a reference, gives other register roles.
-                BGSObjectInstance& rParent = object[eSlot].parent;
+                BGSObjectInstance& rParent = object[eboWeapon].parent;
                 if (rParent.pObject != arWeapon.pObject ||
-                    rParent.spInstanceData != arWeapon.spInstanceData || !object[eSlot].partClone) {
+                    rParent.spInstanceData != arWeapon.spInstanceData || !object[eboWeapon].partClone) {
                     // Take the old part off unless the biped keeps its parts.
                     if (!bSkipRemovePart)
-                        RemovePart(&object[eSlot], true);
+                        RemovePart(&object[eboWeapon], true);
                     // The weapon's own model, or its first-person model on the player's bipeds.
                     TESModel* pModel = static_cast<TESObjectWEAP*>(arWeapon.pObject);
                     if (pPlayer_2->GetBiped(true).pObject == this ||
@@ -3653,8 +3653,8 @@ void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon
                             pModel = pFirstPerson;
                     }
                     // Put the weapon into the slot.
-                    object[eSlot].parent = arWeapon;
-                    object[eSlot].part = pModel;
+                    object[eboWeapon].parent = arWeapon;
+                    object[eboWeapon].part = pModel;
                 }
             }
         }
@@ -5812,8 +5812,8 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apBiped->GetActorRef(), spactorRef);
             if (spactorRef)
             {
-                BIPED_OBJECT ePipboyObject = spactorRef->GetShieldObject();
-                if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == ePipboyObject)
+                BIPED_OBJECT eshieldObj = spactorRef->GetShieldObject();
+                if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == eshieldObj)
                     bPipboy = true;
             }
         }
@@ -6688,19 +6688,19 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
         LoadFaceBonesModel(aeBipedObject, spfaceBones);
         if (spfaceBones)
         {
-            TESNPC* pNPC = pActor->GetNPC();
+            TESNPC* pnpc = pActor->GetNPC();
             BSVisit_TraverseScenegraphGeometries_lambda_46f8217d(spfaceBones, FaceBoneFlagVisitor());
-            pNPC->ScaleFaceBones(spfaceBones, true);
-            pNPC->BakeChargenMorphs(apNode, spfaceBones, 0);
-            AIProcess* pProcess = pActor->pCurrentProcess;
-            if (pProcess)
+            pnpc->ScaleFaceBones(spfaceBones, true);
+            pnpc->BakeChargenMorphs(apNode, spfaceBones, 0);
+            AIProcess* pprocess = pActor->pCurrentProcess;
+            if (pprocess)
             {
-                BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable>* pBoneScaleMap = pProcess->GetBoneScaleMap(*pActor, false, 0);
+                BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable>* pBoneScaleMap = pprocess->GetBoneScaleMap(*pActor, false, 0);
                 if (!pBoneScaleMap)
-                    pBoneScaleMap = pProcess->GetBoneScaleMap(*pActor, true, 0);
+                    pBoneScaleMap = pprocess->GetBoneScaleMap(*pActor, true, 0);
                 if (pBoneScaleMap)
                 {
-                    BoneScaleVisitor kScaleVisitor = { pNPC, pBoneScaleMap };
+                    BoneScaleVisitor kScaleVisitor = { pnpc, pBoneScaleMap };
                     BSVisit_TraverseScenegraphGeometries_lambda_08be9c43(apNode, kScaleVisitor);
                 }
             }
@@ -6713,8 +6713,8 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     actorTransf.m_fScale = real_3f800000;
     spactorRef->GetTransform(actorTransf);
     bool bClothCreated = false;
-    BSClothExtraData* pCloth = BSClothUtils::CreateClothFor3d(*apNode, pName, actorTransf, pSkeleton);
-    if (pCloth)
+    BSClothExtraData* pclothExtra = BSClothUtils::CreateClothFor3d(*apNode, pName, actorTransf, pSkeleton);
+    if (pclothExtra)
     {
         bClothCreated = true;
         TESObjectCELL* pCell = spactorRef->pParentCell;
@@ -6722,24 +6722,24 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
         {
             bhkWorld* pWorld = pCell->GetHavokWorld();
             if (pWorld)
-                pCloth->SetWorld(pWorld->pClothWorld);
+                pclothExtra->SetWorld(pWorld->pClothWorld);
         }
     }
 
     apNode->m_kLocal.m_Translate = NiPoint3::ZERO;
-    unsigned short usSkinned = 0;
-    for (unsigned int i = 0; usSkinned < 2 && i < apNode->m_kChildren.GetSize(); ++i)
+    unsigned short usskinCount = 0;
+    for (unsigned int i = 0; usskinCount < 2 && i < apNode->m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = apNode->m_kChildren.GetAt(i);
         if (pChild)
         {
             BSGeometry* pGeometry = pChild->IsGeometry();
             if (pGeometry && pGeometry->spSkinInstance)
-                ++usSkinned;
+                ++usskinCount;
         }
     }
 
-    if (apParentNode && usSkinned >= 2)
+    if (apParentNode && usskinCount >= 2)
     {
         pAttachNode = new NiNode(0);
         apParentNode->AttachChild(pAttachNode, true);
@@ -6993,19 +6993,19 @@ const BGSObjectInstanceExtra *AttachModsForBipedObject(BIPED_OBJECT aePart, Acto
                                  ? arObjectInstance.object
                                  : arActor.GetEquippedObject(aePart, kNONE).object;
     InventoryHandle hitem(arActor.GetHandle(), object);
-    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
-    if (item) {
+    const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
+    if (pitem) {
       FindEquippedExtraDataFunctor findExtra = {0, 0, 0x35};
-      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(item, findExtra);
+      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(pitem, findExtra);
       const BGSObjectInstanceExtra *extra = findExtra.found;
       if (extra) {
         result = extra;
-        TBO_InstanceData *instance = arObjectInstance.instanceData;
-        if (!instance)
-          instance = BGSInventoryItem_GetInstanceData(item, findExtra.index);
-        BGSObjectInstanceExtra_LoadAndAttach3D(extra, apAttachNode, arArgs, &arActor, apHandleList, abFirstPerson, instance, false);
-        if (instance)
-          instance->PostAttach(apAttachNode, &arActor);
+        TBO_InstanceData *pinstance = arObjectInstance.instanceData;
+        if (!pinstance)
+          pinstance = BGSInventoryItem_GetInstanceData(pitem, findExtra.index);
+        BGSObjectInstanceExtra_LoadAndAttach3D(extra, apAttachNode, arArgs, &arActor, apHandleList, abFirstPerson, pinstance, false);
+        if (pinstance)
+          pinstance->PostAttach(apAttachNode, &arActor);
         if (&arActor != TESObjectREFR_pBackgroundLoadingRef) {
           bhkWorld *world = 0;
           if (arActor.parentCell)
@@ -7696,10 +7696,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -7784,8 +7784,8 @@ public:
 template <class TArt, class TEffect>
 TEffect* ReferenceEffect::InstantiateBipedAnimHitEffect(TESObjectREFR* apRefObject, TArt* apArt)
 {
-    OwnedController* pController = new OwnedController(apRefObject, apArt);
-    TEffect* pEffect = new TEffect(*pController);
+    OwnedController* pcontroller = new OwnedController(apRefObject, apArt);
+    TEffect* pEffect = new TEffect(*pcontroller);
     TEffect* pResult = pEffect;
     if (!ReferenceEffect::InitializeBipedAnimHitEffect(pEffect))
     {
@@ -7936,10 +7936,10 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
     BSGeometry* pGeometry = apAVObject->IsGeometry();
     if (pGeometry)
     {
-        NiProperty* pProp = pGeometry->spProperties[1];
+        NiProperty* pprop = pGeometry->spProperties[1];
         BSLightingShaderProperty* pLightingProperty =
-            (pProp && pProp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
-                ? reinterpret_cast<BSLightingShaderProperty*>(pProp)
+            (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+                ? reinterpret_cast<BSLightingShaderProperty*>(pprop)
                 : 0;
         if (!pLightingProperty)
             return BSVisit::BS_CONTINUE;
@@ -7957,13 +7957,13 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
             pRootFaceNPC->CalculateBodyTintColor(pMaterial->kBodyTintColor, 0, false, false);
             if (eBipObj != BO_NONE)
             {
-                BGSTextureSet* pSkinTexture = pBipObj[eBipObj].pSkinTexture;
-                if (pSkinTexture)
+                BGSTextureSet* pskinBaseTextureSet = pBipObj[eBipObj].pSkinTexture;
+                if (pskinBaseTextureSet)
                 {
                     pMaterial->spDiffuseTexture = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
-                    pMaterial->LoadTextureSet(0, pSkinTexture->GetAsShaderTextureSet(), true);
-                    if (pSkinTexture->cMaterialName.QLength())
-                        pSkinTexture->MaterialData.ApplyWetnessMaterialData(pLightingProperty);
+                    pMaterial->LoadTextureSet(0, pskinBaseTextureSet->GetAsShaderTextureSet(), true);
+                    if (pskinBaseTextureSet->cMaterialName.QLength())
+                        pskinBaseTextureSet->MaterialData.ApplyWetnessMaterialData(pLightingProperty);
                     pLightingProperty->MakeValidForRendering(pGeometry);
                 }
             }
@@ -8069,12 +8069,12 @@ uint32_t BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(const BGSObject
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSObjectInstance));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSObjectInstance));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSObjectInstance*>(data) + index) BGSObjectInstance(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BGSObjectInstance*>(data) + iindex) BGSObjectInstance(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Add
 

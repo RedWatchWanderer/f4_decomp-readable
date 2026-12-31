@@ -279,8 +279,8 @@ void NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_LinkObject(NiStream& kSt
     NiPSysModifier::LinkObject(kStream);
     unsigned int uiSize = kStream.GetNumberOfLinkIDs();
     m_kMeshes.SetSize(uiSize);
-    for (unsigned int i = 0; i < uiSize; i++)
-        m_kMeshes.SetAt(i, static_cast<NiAVObject*>(kStream.GetObjectFromLinkID()));
+    for (unsigned int ui = 0; ui < uiSize; ui++)
+        m_kMeshes.SetAt(ui, static_cast<NiAVObject*>(kStream.GetObjectFromLinkID()));
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LinkObject
 

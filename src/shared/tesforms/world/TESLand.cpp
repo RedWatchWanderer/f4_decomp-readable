@@ -578,21 +578,21 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGr
         return;
 
     // Q14: The separate cell and ID reads and the group field store order affect code generation.
-    TESObjectCELL* cell = pParentCell;
-    const unsigned cellID = pParentCell->iFormID;
+    TESObjectCELL* pparentcell = pParentCell;
+    const unsigned iparentID = pParentCell->iFormID;
     switch (apParentGroup->GroupData.iFormID) {
     case InteriorSubBlock:
     case ExteriorSubBlock:
-        if (apParentGroup->GroupData.flags == cell->GetGroupSubBlockKey()) {
+        if (apParentGroup->GroupData.flags == pparentcell->GetGroupSubBlockKey()) {
             apOutGroupFORM->form = formEnumString_2_iFormString;
             apOutGroupFORM->iFormID = CellChildren;
             apOutGroupFORM->iVersionControl = 0;
-            apOutGroupFORM->flags = cellID;
+            apOutGroupFORM->flags = iparentID;
             apOutGroupFORM->length = 0;
         }
         break;
     case CellChildren:
-        if (apParentGroup->GroupData.flags == cellID) {
+        if (apParentGroup->GroupData.flags == iparentID) {
             apOutGroupFORM->form = formEnumString_2_iFormString;
             apOutGroupFORM->iFormID = TemporaryChildren;
             apOutGroupFORM->flags = pParentCell->iFormID;
@@ -889,28 +889,28 @@ public:
 // Picks the heaviest of the 12 choices for an entry; when it does not outweigh the rest, the group's fallback.
 void* TESObjectLAND::TESObjectLAND_GetMainTexture_uchar(uint8_t acBlock, uint16_t asVertIndex)
 {
-    void* result = 0;
+    void* prettex = 0;
     if (acBlock < 4 && asVertIndex < 0x121)
     {
-        float best = -FLT_MAX;
-        uint16_t bestChoice = 0;
-        float total = 0.0f;
-        for (uint16_t i = 0; i < 12; ++i)
+        float fmax = -FLT_MAX;
+        uint16_t imaxtex = 0;
+        float ftotperc = 0.0f;
+        for (uint16_t itex = 0; itex < 12; ++itex)
         {
-            float weight = Weight(acBlock, asVertIndex, i);
-            if (weight > best)
+            float weight = Weight(acBlock, asVertIndex, itex);
+            if (weight > fmax)
             {
-                best = weight;
-                bestChoice = i;
+                fmax = weight;
+                imaxtex = itex;
             }
-            total += weight;
+            ftotperc += weight;
         }
-        if (best > 1.0f - total)
-            result = Choice(acBlock, bestChoice);
+        if (fmax > 1.0f - ftotperc)
+            prettex = Choice(acBlock, imaxtex);
         else
-            result = Fallback(acBlock);
+            prettex = Fallback(acBlock);
     }
-    return result;
+    return prettex;
 }
 }   // namespace ns_TESObjectLAND_GetMainTexture_uchar
 
@@ -1198,7 +1198,7 @@ struct Terrain
 
 float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const
 {
-    float total = 0.0f;
+    float fretval = 0.0f;
     if (quadrant < 4 && vertex < 289 && layerWeights)
     {
         const uint8_t* rows = layerWeights->weights + 2;
@@ -1207,16 +1207,16 @@ float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t 
         const uint8_t* group = rows + index * 12;
         for (size_t remaining = 2; remaining; --remaining, group += 6)
         {
-            total += group[-2] * (1.0f / 255.0f);
-            total += group[-1] * (1.0f / 255.0f);
-            total += group[0] * (1.0f / 255.0f);
-            total += group[1] * (1.0f / 255.0f);
-            total += group[2] * (1.0f / 255.0f);
-            total += group[3] * (1.0f / 255.0f);
+            fretval += group[-2] * (1.0f / 255.0f);
+            fretval += group[-1] * (1.0f / 255.0f);
+            fretval += group[0] * (1.0f / 255.0f);
+            fretval += group[1] * (1.0f / 255.0f);
+            fretval += group[2] * (1.0f / 255.0f);
+            fretval += group[3] * (1.0f / 255.0f);
         }
-        return 1.0f - total;
+        return 1.0f - fretval;
     }
-    return total;
+    return fretval;
 }
 
 // @f4 0x14039dcd0  shared/tesforms/world/TESLand.cpp:3703
@@ -1321,36 +1321,36 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
         if (1.0f < afPercent) {
             afPercent = 1.0f;
         }
-        int layer = -1;
-        float current;
+        int itexindex = -1;
+        float fcurrtex;
         if (apTexture != loadedData->defQuadTextures[acBlock]) {
-            layer = GetTextureIndex(acBlock, apTexture);
-            if (layer == -1) {
-                layer = GetFirstFreeIndex(acBlock, *apTexture);
-                if (layer == -1) {
+            itexindex = GetTextureIndex(acBlock, apTexture);
+            if (itexindex == -1) {
+                itexindex = GetFirstFreeIndex(acBlock, *apTexture);
+                if (itexindex == -1) {
                     if (!FreeLowUseTextures(acBlock, 1.0f)) {
                         return;
                     }
-                    layer = GetFirstFreeIndex(acBlock, *apTexture);
-                    if (layer == -1) {
+                    itexindex = GetFirstFreeIndex(acBlock, *apTexture);
+                    if (itexindex == -1) {
                         return;
                     }
                 }
-                loadedData->quadTextures[acBlock][layer] = apTexture;
+                loadedData->quadTextures[acBlock][itexindex] = apTexture;
             }
-            current = GetTexturePercent(acBlock, asVertIndex, (uint16_t)layer);
+            fcurrtex = GetTexturePercent(acBlock, asVertIndex, (uint16_t)itexindex);
         }
         else {
-            current = GetDefaultTexturePercent(acBlock, asVertIndex);
+            fcurrtex = GetDefaultTexturePercent(acBlock, asVertIndex);
         }
-        float scale = ((1.0f - current) - afPercent) / (1.0f - current);
+        float scale = ((1.0f - fcurrtex) - afPercent) / (1.0f - fcurrtex);
         if (!(0.0f <= scale)) {
             scale = 0.0f;
         }
         uint16_t i = 0;
         do {
             float value = GetTexturePercent(acBlock, asVertIndex, i);
-            if (i == layer) {
+            if (i == itexindex) {
                 value = value + afPercent;
             }
             else {
@@ -1406,86 +1406,86 @@ public:
 void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short asVertIndex, TESLandTexture *apTexture, float afPercent)
 {
     AddTexturePercent(acBlock, asVertIndex, apTexture, afPercent);
-    unsigned short vi = asVertIndex;
+    unsigned short iotherindex = asVertIndex;
 
-    bool bLeft = false;
-    bool bRight = false, bTop = false, bBottom = false;
-    bool bWest = false, bEast = false, bNorthBlock = false, bSouthBlock = false;
-    TESObjectCELL *pN = 0, *pS = 0;
-    TESObjectCELL *pW = 0, *pE = 0, *pNW = 0, *pNE = 0, *pSW = 0, *pSE = 0;
+    bool bblockleft = false;
+    bool bblockright = false, bblockup = false, bblockdown = false;
+    bool bcellleft = false, bcellright = false, bcellup = false, bcelldown = false;
+    TESObjectCELL *pUcell = 0, *pS = 0;
+    TESObjectCELL *pLcell = 0, *pE = 0, *pNW = 0, *pNE = 0, *pSW = 0, *pSE = 0;
 
-    int cellX, cellY;
+    int ix, iy;
     if (pLoadedData) {
-        cellX = pLoadedData->cellX;
+        ix = pLoadedData->cellX;
     } else if (pParentCell) {
-        cellX = pParentCell->GetDataX();
+        ix = pParentCell->GetDataX();
     } else {
-        cellX = 0;
+        ix = 0;
     }
     if (pLoadedData) {
-        cellY = pLoadedData->cellY;
+        iy = pLoadedData->cellY;
     } else if (pParentCell) {
-        cellY = pParentCell->GetDataY();
+        iy = pParentCell->GetDataY();
     } else {
-        cellY = 0;
+        iy = 0;
     }
 
-    TESWorldSpace *pWorld = (pParentCell->cellFlags & 1) ? 0 : pParentCell->pWorld;
+    TESWorldSpace *pworld = (pParentCell->cellFlags & 1) ? 0 : pParentCell->pWorld;
 
-    int y = vi / 17;
-    int x = vi % 17;
+    int y = iotherindex / 17;
+    int x = iotherindex % 17;
 
     if (x == 0) {
-        bLeft = true;
+        bblockleft = true;
         if (acBlock % 2 == 0) {
-            bWest = true;
-            pW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | (unsigned short)cellY);
+            bcellleft = true;
+            pLcell = pworld->GetCellFromKey(((short)(ix - 1) << 16) | (unsigned short)iy);
         }
-    } else if ((vi + 1) % 17 == 0) {
-        bRight = true;
+    } else if ((iotherindex + 1) % 17 == 0) {
+        bblockright = true;
         if ((acBlock + 1) % 2 == 0) {
-            bEast = true;
-            pE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | (unsigned short)cellY);
+            bcellright = true;
+            pE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | (unsigned short)iy);
         }
     }
 
     if (y == 0) {
-        bBottom = true;
+        bblockdown = true;
         if ((acBlock & 0xfe) == 0) {
-            bSouthBlock = true;
-            unsigned short sy = cellY - 1;
-            pS = pWorld->GetCellFromKey(((short)cellX << 16) | sy);
-            if (bWest) {
-                pSW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | sy);
-            } else if (bEast) {
-                pSE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | sy);
+            bcelldown = true;
+            unsigned short sy = iy - 1;
+            pS = pworld->GetCellFromKey(((short)ix << 16) | sy);
+            if (bcellleft) {
+                pSW = pworld->GetCellFromKey(((short)(ix - 1) << 16) | sy);
+            } else if (bcellright) {
+                pSE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | sy);
             }
         }
     } else if (y == 16) {
-        bTop = true;
+        bblockup = true;
         if ((acBlock & 0xfe) == 2) {
-            bNorthBlock = true;
-            unsigned short ny = cellY + 1;
-            pN = pWorld->GetCellFromKey(((short)cellX << 16) | ny);
-            if (bWest) {
-                pNW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | ny);
-            } else if (bEast) {
-                pNE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | ny);
+            bcellup = true;
+            unsigned short ny = iy + 1;
+            pUcell = pworld->GetCellFromKey(((short)ix << 16) | ny);
+            if (bcellleft) {
+                pNW = pworld->GetCellFromKey(((short)(ix - 1) << 16) | ny);
+            } else if (bcellright) {
+                pNE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | ny);
             }
         }
     }
 
-    if (bLeft) {
-        unsigned short i = vi + 16;
-        if (bWest) {
-            if (pW)
-                pW->GetLand()->AddTexturePercent(acBlock + 1, i, apTexture, afPercent);
+    if (bblockleft) {
+        unsigned short i = iotherindex + 16;
+        if (bcellleft) {
+            if (pLcell)
+                pLcell->GetLand()->AddTexturePercent(acBlock + 1, i, apTexture, afPercent);
         } else {
             AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
         }
-    } else if (bRight) {
-        unsigned short i = vi - 16;
-        if (bEast) {
+    } else if (bblockright) {
+        unsigned short i = iotherindex - 16;
+        if (bcellright) {
             if (pE)
                 pE->GetLand()->AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
         } else {
@@ -1493,67 +1493,67 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
         }
     }
 
-    if (bTop) {
-        if (bNorthBlock) {
-            if (pN)
-                pN->GetLand()->AddTexturePercent(acBlock % 2, x, apTexture, afPercent);
-            if (bLeft) {
-                if (bWest) {
+    if (bblockup) {
+        if (bcellup) {
+            if (pUcell)
+                pUcell->GetLand()->AddTexturePercent(acBlock % 2, x, apTexture, afPercent);
+            if (bblockleft) {
+                if (bcellleft) {
                     if (pNW) pNW->GetLand()->AddTexturePercent(1, 16, apTexture, afPercent);
                 } else {
-                    if (pN) pN->GetLand()->AddTexturePercent(acBlock % 2 - 1, 16, apTexture, afPercent);
+                    if (pUcell) pUcell->GetLand()->AddTexturePercent(acBlock % 2 - 1, 16, apTexture, afPercent);
                 }
-            } else if (bRight) {
-                if (bEast) {
+            } else if (bblockright) {
+                if (bcellright) {
                     if (pNE) pNE->GetLand()->AddTexturePercent(0, 0, apTexture, afPercent);
                 } else {
-                    if (pN) pN->GetLand()->AddTexturePercent(acBlock % 2 + 1, 0, apTexture, afPercent);
+                    if (pUcell) pUcell->GetLand()->AddTexturePercent(acBlock % 2 + 1, 0, apTexture, afPercent);
                 }
             }
         } else {
             AddTexturePercent(acBlock + 2, x, apTexture, afPercent);
-            if (bLeft) {
-                if (bWest) {
-                    if (pW) pW->GetLand()->AddTexturePercent(acBlock + 3, 16, apTexture, afPercent);
+            if (bblockleft) {
+                if (bcellleft) {
+                    if (pLcell) pLcell->GetLand()->AddTexturePercent(acBlock + 3, 16, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock + 1, 16, apTexture, afPercent);
                 }
-            } else if (bRight) {
-                if (bEast) {
+            } else if (bblockright) {
+                if (bcellright) {
                     if (pE) pE->GetLand()->AddTexturePercent(acBlock + 1, 0, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock + 3, 0, apTexture, afPercent);
                 }
             }
         }
-    } else if (bBottom) {
-        vi += 272;
-        if (bSouthBlock) {
+    } else if (bblockdown) {
+        iotherindex += 272;
+        if (bcelldown) {
             if (pS)
-                pS->GetLand()->AddTexturePercent(acBlock + 2, vi, apTexture, afPercent);
-            if (bLeft) {
-                if (bWest) {
+                pS->GetLand()->AddTexturePercent(acBlock + 2, iotherindex, apTexture, afPercent);
+            if (bblockleft) {
+                if (bcellleft) {
                     if (pSW) pSW->GetLand()->AddTexturePercent(3, 288, apTexture, afPercent);
                 } else {
                     if (pS) pS->GetLand()->AddTexturePercent(acBlock + 1, 288, apTexture, afPercent);
                 }
-            } else if (bRight) {
-                if (bEast) {
+            } else if (bblockright) {
+                if (bcellright) {
                     if (pSE) pSE->GetLand()->AddTexturePercent(2, 272, apTexture, afPercent);
                 } else {
                     if (pS) pS->GetLand()->AddTexturePercent(acBlock + 3, 272, apTexture, afPercent);
                 }
             }
         } else {
-            AddTexturePercent(acBlock - 2, vi, apTexture, afPercent);
-            if (bLeft) {
-                if (bWest) {
-                    if (pW) pW->GetLand()->AddTexturePercent(acBlock - 1, 288, apTexture, afPercent);
+            AddTexturePercent(acBlock - 2, iotherindex, apTexture, afPercent);
+            if (bblockleft) {
+                if (bcellleft) {
+                    if (pLcell) pLcell->GetLand()->AddTexturePercent(acBlock - 1, 288, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock - 3, 288, apTexture, afPercent);
                 }
-            } else if (bRight) {
-                if (bEast) {
+            } else if (bblockright) {
+                if (bcellright) {
                     if (pE) pE->GetLand()->AddTexturePercent(acBlock - 3, 272, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock - 1, 272, apTexture, afPercent);
@@ -1588,27 +1588,27 @@ private:
 
 bool TESObjectLAND::FreeLowUseTextures(unsigned char acBlock, float afMinUsage)
 {
-    bool removed = false;
+    bool bfreed = false;
     if (acBlock < 4) {
         const float inv255 = real_3b808081;
         uint16_t sampleCount = 289;
-        for (uint16_t texture = 0; texture < 12; ++texture) {
+        for (uint16_t itex = 0; itex < 12; ++itex) {
             float totalUsage = 0.0f;
-            if (texture < 12 && pLoadedData && pLoadedData->textures[acBlock * 12 + texture]) {
+            if (itex < 12 && pLoadedData && pLoadedData->textures[acBlock * 12 + itex]) {
                 for (uint16_t sample = 0; sample < sampleCount; ++sample) {
                     float sampleUsage = 0.0f;
                     if (sample < sampleCount)
-                        sampleUsage = float(pLoadedData->usage[(acBlock * 289 + 388 + sample) * 12 + texture]) * inv255;
+                        sampleUsage = float(pLoadedData->usage[(acBlock * 289 + 388 + sample) * 12 + itex]) * inv255;
                     totalUsage += sampleUsage;
                 }
             }
             if (!(totalUsage >= afMinUsage)) {
-                RemoveTextureFromArrays(acBlock, texture, pLoadedData, true);
-                removed = true;
+                RemoveTextureFromArrays(acBlock, itex, pLoadedData, true);
+                bfreed = true;
             }
         }
     }
-    return removed;
+    return bfreed;
 }
 }   // namespace ns_TESObjectLAND_FreeLowUseTextures
 
@@ -1814,20 +1814,20 @@ public:
 
 bool TESObjectLAND::ShouldQuadBeCulled(uint32_t auiQuad, bool abAllowAttaching) const   // src: PC_PDB_2019 0x1403a2230
 {
-    bool bCulled = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
+    bool bretval = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
 
     if (pParentCell)
     {
         uint8_t ucState = pParentCell->ucCellState;
 
-        bCulled |= !(ucState == 8 || (abAllowAttaching && ucState == 7)) ||
+        bretval |= !(ucState == 8 || (abAllowAttaching && ucState == 7)) ||
                    pParentCell->GetHideLand(auiQuad) >= TESObjectCELL::QUAD_HIDE_HIDDEN;
 
         bool bBlocked = Data.bBlocked;
-        bCulled |= bBlocked && pParentCell->uiCellFlags == 0;
+        bretval |= bBlocked && pParentCell->uiCellFlags == 0;
     }
 
-    return bCulled;
+    return bretval;
 }
 }   // namespace ns_TESObjectLAND_ShouldQuadBeCulled
 
@@ -1917,16 +1917,16 @@ public:
 void TESObjectLAND::UpdateCullState()
 {
     if (pLoadedData) {
-        for (unsigned int i = 0; i < 4; ++i) {
-            NiAVObject* node = pLoadedData->pNodes[i];
-            if (node) {
+        for (unsigned int iblock = 0; iblock < 4; ++iblock) {
+            NiAVObject* pblock = pLoadedData->pNodes[iblock];
+            if (pblock) {
                 bool bCull = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
                 TESObjectCELL* cell = pParentCell;
                 if (cell) {
-                    bCull |= (cell->cCellState != 8 || cell->GetHideLand(i) >= 1);
+                    bCull |= (cell->cCellState != 8 || cell->GetHideLand(iblock) >= 1);
                     bCull |= (IsNoHide() && pParentCell->iHideLandCount == 0);
                 }
-                node->SetCulled(bCull);
+                pblock->SetCulled(bCull);
             }
         }
     }
@@ -1997,19 +1997,19 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int quadrant, int vertex, in
     NiPoint3 vertLocation;
     GetVertexLocation(quadrant, vertex, apCellX, apCellY, vertLocation);
 
-    int x, y;
-    GetCellCoordinates(x, y);
+    int ix, iy;
+    GetCellCoordinates(ix, iy);
 
-    const float originX = static_cast<float>(apCellX ? *apCellX : x) * cellSize;
-    const float originY = static_cast<float>(apCellY ? *apCellY : y) * cellSize;
+    const float xorig = static_cast<float>(apCellX ? *apCellX : ix) * cellSize;
+    const float yorig = static_cast<float>(apCellY ? *apCellY : iy) * cellSize;
 
     cdata->quadrant = quadrant;
     cdata->vertexIndex = vertex;
     cdata->vertexQuadrant = quadrant;
     cdata->vertexLocation = vertLocation;
 
-    const float landX = vertLocation.x - originX;
-    const float landY = vertLocation.y - originY;
+    const float landX = vertLocation.x - xorig;
+    const float landY = vertLocation.y - yorig;
     cdata->cellX = landX;
     cdata->cellY = landY;
 
@@ -2027,11 +2027,11 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int quadrant, int vertex, in
 
     const int row = cdata->quadrantRow;
     const int column = cdata->quadrantColumn;
-    const float quadrantOriginX = static_cast<float>(column * quadrantSize) + originX;
-    const float quadrantOriginY = static_cast<float>(row * quadrantSize) + originY;
+    const float blockxorig = static_cast<float>(column * quadrantSize) + xorig;
+    const float blockyorig = static_cast<float>(row * quadrantSize) + yorig;
     cdata->quadrant = column + 2 * row;
-    cdata->quadrantX = vertLocation.x - quadrantOriginX;
-    cdata->quadrantY = vertLocation.y - quadrantOriginY;
+    cdata->quadrantX = vertLocation.x - blockxorig;
+    cdata->quadrantY = vertLocation.y - blockyorig;
     return true;
 }
 }   // namespace ns_TESObjectLAND_GetCoordData_int
@@ -2222,21 +2222,21 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
     } else if (threshold > 1.0f) {
         threshold = 0.9f;
     }
-    const int maxGrassTypes = iMaxGrassTypesPerTexture.uValue.i;
-    unsigned int count = 0;
+    const int aiPerTexureLimit = iMaxGrassTypesPerTexture.uValue.i;
+    unsigned int igrassCount = 0;
 
     // A quadrant's base texture gets the coverage left over by the blend textures.
     if (loadedLand->defaultTexture[aiBlock]) {
         BSSimpleList<TESGrass*>* node = loadedLand->defaultTexture[aiBlock]->GetGrassList();
         int grassTypes = 0;
         for (; node; node = node->m_pkNext) {
-            if (count >= auiSize || grassTypes > maxGrassTypes) {
+            if (igrassCount >= auiSize || grassTypes > aiPerTexureLimit) {
                 break;
             }
             TESGrass* grass = node->m_item;
             if (grass) {
                 ++grassTypes;
-                TESGrassAreaParam& area = apParam[count];
+                TESGrassAreaParam& area = apParam[igrassCount];
                 memset(&area, 0, sizeof(area));
                 area.modelPath = grass->model.GetModel();
                 area.formID = grass->formID;
@@ -2258,38 +2258,38 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
                 area.density[6] = GetDefaultTexturePercent(aiBlock, aiVertIndex + VerticesPerSide - 1) > threshold ? density : 0.0f;
                 area.density[7] = GetDefaultTexturePercent(aiBlock, aiVertIndex + VerticesPerSide) > threshold ? density : 0.0f;
                 area.density[8] = GetDefaultTexturePercent(aiBlock, aiVertIndex + VerticesPerSide + 1) > threshold ? density : 0.0f;
-                if (!(TESGrassAreaParam::AverageDensity(apParam, count) >= threshold)) {
+                if (!(TESGrassAreaParam::AverageDensity(apParam, igrassCount) >= threshold)) {
                     area.ClearDensity();
                 }
-                ++count;
+                ++igrassCount;
             }
         }
     }
 
     // A blend texture must cover at least one vertex of the 3-by-3 neighborhood.
     ptrdiff_t textureSlot = 0;
-    for (unsigned short layer = 0; layer < TextureLayerCount; ++layer, ++textureSlot) {
-        const unsigned int layerIndex = layer;
+    for (unsigned short iTex = 0; iTex < TextureLayerCount; ++iTex, ++textureSlot) {
+        const unsigned int ipercentarrayTex = iTex;
         if (loadedLand->textures[aiBlock][textureSlot] &&
-            (BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide - 1, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide + 1, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - 1, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, aiVertIndex, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + 1, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide - 1, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide, layerIndex) > 25 ||
-             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide + 1, layerIndex) > 25)) {
+            (BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide - 1, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide + 1, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - 1, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, aiVertIndex, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + 1, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide - 1, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide, ipercentarrayTex) > 25 ||
+             BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide + 1, ipercentarrayTex) > 25)) {
             int grassTypes = 0;
             BSSimpleList<TESGrass*>* node = loadedLand->textures[aiBlock][textureSlot]->GetGrassList();
             for (; node; node = node->m_pkNext) {
-                if (count >= auiSize || grassTypes > maxGrassTypes) {
+                if (igrassCount >= auiSize || grassTypes > aiPerTexureLimit) {
                     break;
                 }
                 TESGrass* grass = node->m_item;
                 if (grass) {
                     ++grassTypes;
-                    TESGrassAreaParam& area = apParam[count];
+                    TESGrassAreaParam& area = apParam[igrassCount];
                     memset(&area, 0, sizeof(area));
                     area.modelPath = grass->model.GetModel();
                     area.formID = grass->formID;
@@ -2304,40 +2304,40 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
                     const float density = grass->GetDensity() * 0.01f;
                     const unsigned int alphaThreshold = static_cast<unsigned int>(threshold * 255.0f);
                     area.density[2] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide + 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide + 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[1] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[0] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide - 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - VerticesPerSide - 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[5] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[4] =
-                        BlendAlpha(loadedLand, aiBlock, aiVertIndex, layerIndex) > alphaThreshold ? density : 0.0f;
+                        BlendAlpha(loadedLand, aiBlock, aiVertIndex, ipercentarrayTex) > alphaThreshold ? density : 0.0f;
                     area.density[3] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) - 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[8] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide + 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide + 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[7] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
                     area.density[6] =
-                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide - 1, layerIndex)
+                        BlendAlpha(loadedLand, aiBlock, static_cast<int64_t>(aiVertIndex) + VerticesPerSide - 1, ipercentarrayTex)
                             > alphaThreshold ? density : 0.0f;
-                    if (!(TESGrassAreaParam::AverageDensity(apParam, count) >= threshold)) {
+                    if (!(TESGrassAreaParam::AverageDensity(apParam, igrassCount) >= threshold)) {
                         area.ClearDensity();
                     }
-                    ++count;
+                    ++igrassCount;
                 }
             }
         }
     }
-    return count;
+    return igrassCount;
 }
 }   // namespace ns_TESObjectLAND_GetGrassParameters
 #pragma pop_macro("FORM_SLOTS")
@@ -2538,7 +2538,7 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
     __int64 block = iblock;
     if ((int)block > 15)
         return real_7f7fffff;
-    float minimum = real_7f7fffff;
+    float minheight = real_7f7fffff;
     for (int i = 0; i < 0x121; ++i)
     {
         float height;
@@ -2554,10 +2554,10 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
         {
             height = data->heights[block * 0x121 + i] + data->offset;
         }
-        if (!(height >= minimum))
-            minimum = height;
+        if (!(height >= minheight))
+            minheight = height;
     }
-    return minimum;
+    return minheight;
 }
 }   // namespace ns_TESObjectLAND_GetMinBlockHeight
 
@@ -2991,11 +2991,11 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
 {
     if ((*(uint8_t*)(this + 0x28) & 8) != 0)
     {
-        int blockIndex = 0;
+        int i = 0;
         do
         {
             LoadedLandData* pLoadedData = *(LoadedLandData**)(this + 0x40);
-            void* geometry = pLoadedData->blockGeometry[blockIndex];
+            void* geometry = pLoadedData->blockGeometry[i];
             GeometryBound* geometryBound = (GeometryBound*)((uint8_t*)geometry + 0xb0);
 
             NiBound blockbound;
@@ -3008,11 +3008,11 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
             const NiPoint3& offset = *(const NiPoint3*)&NiPoint3_ZERO;
             if (NiBound_TestIntersect(0.0f, affectbound, offset, blockbound, offset))
             {
-                TESObjectLAND_RunGeometryEnumBlock(this, blockIndex, affectbound, EnumFunc, param);
+                TESObjectLAND_RunGeometryEnumBlock(this, i, affectbound, EnumFunc, param);
             }
 
-            ++blockIndex;
-        } while (blockIndex < 4);
+            ++i;
+        } while (i < 4);
     }
 }
 }   // namespace ns_TESObjectLAND_RunGeometryEnum_NiBound
@@ -3115,27 +3115,27 @@ typedef unsigned char LandWeights[verticesPerLayer];
 
 // src: reasoned from merging terrain textures by set and assigning the base weight
 void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA, LandWeights *apTexWeightA) {
-  TextureSet *baseSet = apDefText ? apDefText->getSet() : 0;
+  TextureSet *pdtex = apDefText ? apDefText->getSet() : 0;
   for (short layer = 0; layer < layerCount; ++layer) {
-    TextureSet *set = apTextA[layer] ? apTextA[layer]->getSet() : 0;
-    if (!set)
+    TextureSet *ptex1 = apTextA[layer] ? apTextA[layer]->getSet() : 0;
+    if (!ptex1)
       continue;
-    for (short other = layer + 1; other < layerCount; ++other) {
-      TextureSet *otherSet = apTextA[other] ? apTextA[other]->getSet() : 0;
-      if (otherSet && set == otherSet) {
+    for (short itex2 = layer + 1; itex2 < layerCount; ++itex2) {
+      TextureSet *ptex2 = apTextA[itex2] ? apTextA[itex2]->getSet() : 0;
+      if (ptex2 && ptex1 == ptex2) {
         for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
-          apTexWeightA[layer][vertex] += apTexWeightA[other][vertex];
-          for (unsigned src = other + 1; src < layerCount; ++src)
+          apTexWeightA[layer][vertex] += apTexWeightA[itex2][vertex];
+          for (unsigned src = itex2 + 1; src < layerCount; ++src)
             apTexWeightA[src - 1][vertex] = apTexWeightA[src][vertex];
           apTexWeightA[layerCount - 1][vertex] = 0;
         }
-        for (unsigned src = other + 1; src < layerCount; ++src)
+        for (unsigned src = itex2 + 1; src < layerCount; ++src)
           apTextA[src - 1] = apTextA[src];
         apTextA[layerCount - 1] = 0;
-        --other;
+        --itex2;
       }
     }
-    if (baseSet && set == baseSet) {
+    if (pdtex && ptex1 == pdtex) {
       for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
         for (unsigned src = layer + 1; src < layerCount; ++src)
           apTexWeightA[src - 1][vertex] = apTexWeightA[src][vertex];
@@ -3149,12 +3149,12 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
   }
 
   for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
-    int sum = 0;
+    int iinvbaseweight = 0;
     for (unsigned layer = layerCount; layer > 0; --layer) {
-      sum += apTexWeightA[layer - 1][vertex];
+      iinvbaseweight += apTexWeightA[layer - 1][vertex];
       apTexWeightA[layer][vertex] = apTexWeightA[layer - 1][vertex];
     }
-    int remainder = 255 - sum;
+    int remainder = 255 - iinvbaseweight;
     remainder = remainder < 0 ? 0 : remainder;
     apTexWeightA[0][vertex] = static_cast<unsigned char>(remainder > 255 ? 255 : remainder);
   }
@@ -3225,16 +3225,16 @@ public:
 void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apShapeTags, hknpBSMaterialProperties* apMaterialProperties, unsigned auiSize, bool abForce)
 {
     if (!pParentCell) return;
-    CellHfCollision* collision = pParentCell->spExtraList->GetCellHfCollision();
-    if (!collision || !pLoadedData) return;
+    CellHfCollision* pcellHfCol = pParentCell->spExtraList->GetCellHfCollision();
+    if (!pcellHfCol || !pLoadedData) return;
     if (!apHeights) apHeights = pLoadedData->pfHeights;
-    collision->Kill();
+    pcellHfCol->Kill();
     BSGeometry* pquadstrips[4];
-    for (unsigned char quad = 0; quad < 4; ++quad) {
-        pquadstrips[quad] = 0;
-        NiNode* node = pLoadedData->ppMesh[quad];
-        if (node && (TESObjectCELL_GetHideLand_uint(pParentCell, quad) != 2 || abForce)) {
-            pquadstrips[quad] = node->m_usSize > 0 && node->m_ppkData[0] ? node->m_ppkData[0]->IsGeometry() : 0;
+    for (unsigned char ucblock = 0; ucblock < 4; ++ucblock) {
+        pquadstrips[ucblock] = 0;
+        NiNode* pquadNode = pLoadedData->ppMesh[ucblock];
+        if (pquadNode && (TESObjectCELL_GetHideLand_uint(pParentCell, ucblock) != 2 || abForce)) {
+            pquadstrips[ucblock] = pquadNode->m_usSize > 0 && pquadNode->m_ppkData[0] ? pquadNode->m_ppkData[0]->IsGeometry() : 0;
         }
     }
     CellHfCollision::CreateData cdata;
@@ -3245,12 +3245,12 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
     cdata.fFriction = fLandFriction_uValue_str;
     cdata.CollisionFilter.uiFilter = 0x10011;
     cdata.fOffset = pLoadedData->fBaseHeight;
-    unsigned edge = (Data.iFlags & 0x20) ? HeightField::QHighResEdgeSize() : 17;
-    float scale = real_45000000 / float(edge - 1);
+    unsigned uiblockSize = (Data.iFlags & 0x20) ? HeightField::QHighResEdgeSize() : 17;
+    float scale = real_45000000 / float(uiblockSize - 1);
     cdata.Scale.x = scale;
     cdata.Scale.y = real_3f800000;
     cdata.Scale.z = scale;
-    cdata.iBlockSize = edge;
+    cdata.iBlockSize = uiblockSize;
     int ix, iy;
     pParentCell->GetDataXandY(ix, iy);
     if (!(S19_TESLand & 1)) {
@@ -3265,9 +3265,9 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
     cdata.Translation.z = 0.0f;
     cdata.Width = halfCell;
     if (!pLoadedData->SaveLoadHfDataA.size)
-        collision->Create(cdata, apMaterialProperties);
+        pcellHfCol->Create(cdata, apMaterialProperties);
     else
-        CellHfCollision_AddCollisionObjForShape(collision, pLoadedData->SaveLoadHfDataA, cdata);
+        CellHfCollision_AddCollisionObjForShape(pcellHfCol, pLoadedData->SaveLoadHfDataA, cdata);
     BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(&pLoadedData->SaveLoadHfDataA, true);
 }
 }   // namespace ns_TESObjectLAND_CreateCellHfCollision
@@ -3495,12 +3495,12 @@ extern const NiPoint3 NiPoint3_ZERO;
 void TESObjectLAND::RunGeometryEnumBlock(int iblock, const NiBound& affectbound,
                                         void (*EnumFunc)(BSGeometry*, void*), void* param) {
     if (m_landFlags & kGeometryLoaded) {
-        BSGeometry* geometry = m_landBlocks[iblock]->GetLandGeometry();
-        const NiBound& worldBound = geometry->GetWorldBound();
+        BSGeometry* ptri = m_landBlocks[iblock]->GetLandGeometry();
+        const NiBound& worldBound = ptri->GetWorldBound();
         NiBound tribound(worldBound);
         tribound.CopyRadius(worldBound);
         if (NiBound::TestIntersect(0.0f, affectbound, NiPoint3_ZERO, tribound, NiPoint3_ZERO))
-            EnumFunc(geometry, param);
+            EnumFunc(ptri, param);
     }
 }
 }   // namespace ns_TESObjectLAND_RunGeometryEnumBlock

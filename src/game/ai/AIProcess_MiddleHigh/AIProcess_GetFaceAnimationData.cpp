@@ -82,19 +82,19 @@ BSFaceGenAnimationData*AIProcess::GetFaceAnimationData(Actor& arActor)
             animationData = cachedData;
         else
         {
-            BSFaceGenNiNode* faceNode = GetFaceNodeSkinned(arActor);
+            BSFaceGenNiNode* pfacenode = GetFaceNodeSkinned(arActor);
             // Q14: Keep attachment within the lifetime of each branch temporary.
-            BSFaceGenAnimationData* nodeData = faceNode
-                ? NiPointer<BSFaceGenAnimationData>().AttachToEmpty(faceNode->GetAnimationData())
+            BSFaceGenAnimationData* nodeData = pfacenode
+                ? NiPointer<BSFaceGenAnimationData>().AttachToEmpty(pfacenode->GetAnimationData())
                 : NiPointer<BSFaceGenAnimationData>().AttachToEmpty(nullptr);
             animationData = pMiddleHigh->pFaceAnimationData = nodeData;
         }
     }
     else
     {
-        BSFaceGenNiNode* faceNode = GetFaceNodeSkinned(arActor);
-        animationData = faceNode
-            ? NiPointer<BSFaceGenAnimationData>().AttachToEmpty(faceNode->GetAnimationData())
+        BSFaceGenNiNode* pfacenode = GetFaceNodeSkinned(arActor);
+        animationData = pfacenode
+            ? NiPointer<BSFaceGenAnimationData>().AttachToEmpty(pfacenode->GetAnimationData())
             : NiPointer<BSFaceGenAnimationData>().AttachToEmpty(nullptr);
     }
     return animationData;

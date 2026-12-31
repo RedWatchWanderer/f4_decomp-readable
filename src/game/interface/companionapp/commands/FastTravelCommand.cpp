@@ -131,7 +131,7 @@ bool PlayerCharacter_CanFastTravel(uint8_t *, uint32_t, uint8_t *);
 PipboyCommandResult const * FastTravelCommand::DoValidate() const
 {
     uint8_t *self = (uint8_t *)this;
-    bool v1;
+    bool bcanFastTravel;
     uint8_t *this_00;
     uint8_t *v2;
     char *v3;
@@ -140,13 +140,13 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
     v2 = (uint8_t *)0x0;
     fastTravelFailureMessage.f0 = (char *)0x0;
     fastTravelFailureMessage.f1 = 0;
-    v1 = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
-    if (!v1) {
+    bcanFastTravel = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
+    if (!bcanFastTravel) {
         ((BSString *)((uint8_t *)&fastTravelFailureMessage.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
     }
     else {
-        v1 = PlayerCharacter_CanFastTravel(pPlayer_2,*(uint32_t *)(self + 0x28), (uint8_t *)&fastTravelFailureMessage.f0);
-        if (v1) goto LAB;
+        bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer_2,*(uint32_t *)(self + 0x28), (uint8_t *)&fastTravelFailureMessage.f0);
+        if (bcanFastTravel) goto LAB;
     }
     v3 = "";
     if (fastTravelFailureMessage.f0 != (char *)0x0) {
@@ -159,7 +159,7 @@ LAB:
     }
     this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
     if (this_00 != (uint8_t *)0x0) {
-        v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),v1,v1, (uint8_t *)&fastTravelFailureMessage.f0);
+        v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),bcanFastTravel,bcanFastTravel, (uint8_t *)&fastTravelFailureMessage.f0);
     }
     v3 = fastTravelFailureMessage.f0;
     if (fastTravelFailureMessage.f0 != (char *)0x0) {

@@ -207,10 +207,10 @@ bool LoadBehaviorProject(const char *apProjectPath,
     arhkbCharacter.m_projectData = project;
     project->removeReference();
     LoadCharacterData(apProjectPath, *project, arhkbCharacter, bsraloader);
-    hkbCharacterSetup *setup = arhkbCharacter.m_setup;
-    if (setup && setup->m_data && setup->m_data->m_stringData &&
+    hkbCharacterSetup *psetup = arhkbCharacter.m_setup;
+    if (psetup && psetup->m_data && psetup->m_data->m_stringData &&
         LoadBehaviorHelper(apProjectPath,
-                      setup->m_data->m_stringData->m_behaviorFilename.cString(),
+                      psetup->m_data->m_stringData->m_behaviorFilename.cString(),
                       bsraloader, arUniqueGraphA)) {
       BSStaticStringT<260> strprojectName, strprojectExtension;
       FilePathUtilities::SplitExt(apProjectFilename, strprojectName,
@@ -647,16 +647,16 @@ void BShkbUtils::ClearLoadedBehaviorInfo(hkbBehaviorGraph& arBehavior)
 
     BShkbUtils_GraphTraverser_ctor(&traverser, zero.value + 12, (hkbNode*)&arBehavior);
 
-    hkbNode* node = BShkbUtils_GraphTraverser_Next(&traverser);
-    while (node != nullptr)
+    hkbNode* pcurr = BShkbUtils_GraphTraverser_Next(&traverser);
+    while (pcurr != nullptr)
     {
         hkbStateMachine* templateMachine = &BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
-        int id = node != (hkbNode*)templateMachine ? 0 : node->m_id;
-        bool clearBehavior = node->m_typeStorage == 2;
-        node->m_id = (uint16_t)id;
+        int id = pcurr != (hkbNode*)templateMachine ? 0 : pcurr->m_id;
+        bool clearBehavior = pcurr->m_typeStorage == 2;
+        pcurr->m_id = (uint16_t)id;
         if (clearBehavior)
-            hkbBehaviorReferenceGenerator_setBehavior((hkbBehaviorReferenceGenerator*)node, nullptr);
-        node = BShkbUtils_GraphTraverser_Next(&traverser);
+            hkbBehaviorReferenceGenerator_setBehavior((hkbBehaviorReferenceGenerator*)pcurr, nullptr);
+        pcurr = BShkbUtils_GraphTraverser_Next(&traverser);
     }
 
     BSTBTreePolicy_dtor_hkbNode(&traverser.seenNodes);
@@ -855,27 +855,27 @@ void SetResourceIDs(const char* apPath, const hkbCharacter& arCharacter, BSTArra
 // src: PC_PDB_2019 0x1417040d0
 void BShkbUtils::SetResourceIDs(const char* apRootDir, const hkbCharacter& arCharacter, BSTArray<BShkbHkxDB::AnimFileInfo>& arFileInfoA)
 {
-    const hkbCharacterStringData* pStringData = (arCharacter.m_setup && arCharacter.m_setup->m_data) ? arCharacter.m_setup->m_data->m_stringData.val() : nullptr;
-    const hkbProjectStringData* pProjectData = arCharacter.m_projectData ? arCharacter.m_projectData->m_stringData.val() : nullptr;
-    if (pStringData && pProjectData)
+    const hkbCharacterStringData* pcharStringData = (arCharacter.m_setup && arCharacter.m_setup->m_data) ? arCharacter.m_setup->m_data->m_stringData.val() : nullptr;
+    const hkbProjectStringData* pprojectStringData = arCharacter.m_projectData ? arCharacter.m_projectData->m_stringData.val() : nullptr;
+    if (pcharStringData && pprojectStringData)
     {
         BSStaticStringT<260> stranimationPath;
-        FilePathUtilities::Join(apRootDir, pProjectData->m_animationPath.cString(), stranimationPath);
-        const int animationCount = pStringData->m_animationNames.getSize();
-        if (animationCount >= 0 && (pStringData->m_animationBundleFilenameData.getSize() == 0 || arFileInfoA.size == static_cast<uint32_t>(pStringData->m_animationBundleFilenameData.getSize())) && arFileInfoA.size == static_cast<uint32_t>(animationCount))
+        FilePathUtilities::Join(apRootDir, pprojectStringData->m_animationPath.cString(), stranimationPath);
+        const int animationCount = pcharStringData->m_animationNames.getSize();
+        if (animationCount >= 0 && (pcharStringData->m_animationBundleFilenameData.getSize() == 0 || arFileInfoA.size == static_cast<uint32_t>(pcharStringData->m_animationBundleFilenameData.getSize())) && arFileInfoA.size == static_cast<uint32_t>(animationCount))
         {
-            for (uint32_t i = 0; i < arFileInfoA.size; ++i)
+            for (uint32_t uibundleNameData = 0; uibundleNameData < arFileInfoA.size; ++uibundleNameData)
             {
-                for (int j = 0; j < pStringData->m_animationNames[i].m_assetNames.getSize(); ++j)
+                for (int j = 0; j < pcharStringData->m_animationNames[uibundleNameData].m_assetNames.getSize(); ++j)
                 {
                     BSStaticStringT<260> stranimationFilename;
-                    if (pStringData->m_animationNames[i].m_assetNames[j].cString())
+                    if (pcharStringData->m_animationNames[uibundleNameData].m_assetNames[j].cString())
                     {
-                        FilePathUtilities::Join(stranimationPath.c_str(), pStringData->m_animationNames[i].m_assetNames[j].cString(), stranimationFilename);
+                        FilePathUtilities::Join(stranimationPath.c_str(), pcharStringData->m_animationNames[uibundleNameData].m_assetNames[j].cString(), stranimationFilename);
                     }
-                    else if (static_cast<int>(i) < pStringData->m_animationBundleFilenameData.getSize() && j < pStringData->m_animationBundleFilenameData[i].m_assetNames.getSize())
+                    else if (static_cast<int>(uibundleNameData) < pcharStringData->m_animationBundleFilenameData.getSize() && j < pcharStringData->m_animationBundleFilenameData[uibundleNameData].m_assetNames.getSize())
                     {
-                        FilePathUtilities::Join(stranimationPath.c_str(), pStringData->m_animationBundleFilenameData[i].m_assetNames[j].cString(), stranimationFilename);
+                        FilePathUtilities::Join(stranimationPath.c_str(), pcharStringData->m_animationBundleFilenameData[uibundleNameData].m_assetNames[j].cString(), stranimationFilename);
                     }
                     FilePathUtilities::NormPath(stranimationFilename.c_str(), stranimationFilename, true);
                     if (stranimationFilename.GetLength() != 0)
@@ -883,7 +883,7 @@ void BShkbUtils::SetResourceIDs(const char* apRootDir, const hkbCharacter& arCha
                         stranimationFilename.SetAt(static_cast<size_t>(stranimationFilename.GetLength()) - 1, 'x');
                     }
                     BShkbHkxDB::NameContext tempContext(stranimationFilename.c_str());
-                    arFileInfoA[i].id = BSResource::ID(tempContext.pName);
+                    arFileInfoA[uibundleNameData].id = BSResource::ID(tempContext.pName);
                 }
             }
         }
@@ -1774,16 +1774,16 @@ void IDAllStateMachines(Owner* arRootGraph)
 {
     Iter traverser;
     BShkbUtils_GraphTraverser_ctor(&traverser, 4, arRootGraph);
-    uint16_t n = 0;
-    for (Node* node = BShkbUtils_GraphTraverser_Next(&traverser); node; node = BShkbUtils_GraphTraverser_Next(&traverser))
+    uint16_t uscount = 0;
+    for (Node* pcurr = BShkbUtils_GraphTraverser_Next(&traverser); pcurr; pcurr = BShkbUtils_GraphTraverser_Next(&traverser))
     {
-        if (node->kind == 8 && node != BSBehaviorGraphSwapUtils_GetTemplateStateMachine())
+        if (pcurr->kind == 8 && pcurr != BSBehaviorGraphSwapUtils_GetTemplateStateMachine())
         {
-            node->index = n;
-            ++n;
+            pcurr->index = uscount;
+            ++uscount;
         }
     }
-    arRootGraph->total = n;
+    arRootGraph->total = uscount;
     arRootGraph->count = 0;
     BSTBTreePolicy_dtor_hkbNode((char*)&traverser + 0x40);
     BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor(&traverser);
@@ -1807,14 +1807,14 @@ Object* LoadBehaviorHelper(void* a, void* b);
 // src: reasoned; clears the +0x58 counter of the state of what LoadBehaviorHelper finds. Name unknown.
 Object* LoadSingleBehavior(void* apFilePath, void* apBehaviorFilename)
 {
-    Object* object = LoadBehaviorHelper(apFilePath, apBehaviorFilename);
-    if (object) {
-        State* state = object->state;
-        if (state) {
-            state->count = 0;
+    Object* pbehaviorReturn = LoadBehaviorHelper(apFilePath, apBehaviorFilename);
+    if (pbehaviorReturn) {
+        State* pgraphData = pbehaviorReturn->state;
+        if (pgraphData) {
+            pgraphData->count = 0;
         }
     }
-    return object;
+    return pbehaviorReturn;
 }
 }   // namespace ns_LoadSingleBehavior
 
@@ -1910,17 +1910,17 @@ namespace {
 void SetupIDToStateMachineTemplateMap(hkbBehaviorGraph& arRootGraph)
 {
     BShkbUtils::GraphTraverser traverser(0, arRootGraph.m_rootGenerator);
-    GlobalTransitionData* pData = arRootGraph.m_globalTransitionData;
-    if (pData)
+    GlobalTransitionData* pglobalTransitionData = arRootGraph.m_globalTransitionData;
+    if (pglobalTransitionData)
     {
         bool done = false;
         while (!done)
         {
-            hkbNode* pNode = traverser.Next();
-            if (!pNode)
+            hkbNode* pnodeToLink = traverser.Next();
+            if (!pnodeToLink)
                 done = true;
-            else if (pNode->m_type == 8)
-                pData->m_map.insert(hkContainerHeapAllocator::get(), pNode->m_id, (unsigned __int64)pNode);
+            else if (pnodeToLink->m_type == 8)
+                pglobalTransitionData->m_map.insert(hkContainerHeapAllocator::get(), pnodeToLink->m_id, (unsigned __int64)pnodeToLink);
         }
     }
 }
@@ -2277,13 +2277,13 @@ bool LoadRig(const char* apRootPath, hkbProjectData& arhkbProjectData, hkbCharac
 	hkbCharacterData* pCharacterData = arhkbCharacter.getData();
 	if (pCharacterData)
 	{
-		hkbCharacterStringData* pStringData = pCharacterData->m_stringData.val();
-		if (pStringData)
+		hkbCharacterStringData* pcharacterStringData = pCharacterData->m_stringData.val();
+		if (pcharacterStringData)
 		{
 			const char* pCharacterPath = pProjectStringData->m_characterPath.cString();
 			BSStaticStringT<260> scharacterPath;
 			FilePathUtilities::Join(apRootPath, pCharacterPath, scharacterPath);
-			arhkbCharacter.m_setup->m_animationSkeleton = LoadRigHelper(scharacterPath.QString(), pStringData->m_rigName.cString(), arhkbAssetLoader, arhkbCharacter);
+			arhkbCharacter.m_setup->m_animationSkeleton = LoadRigHelper(scharacterPath.QString(), pcharacterStringData->m_rigName.cString(), arhkbAssetLoader, arhkbCharacter);
 			const hkaSkeleton* pSkeleton = arhkbCharacter.m_setup->m_animationSkeleton;
 			bSuccess = pSkeleton && pSkeleton->m_floatSlots.getSize() == pSkeleton->m_referenceFloats.getSize();
 		}
@@ -2468,14 +2468,14 @@ uint64_t hkMapBase_getWithDefault_uint64(const Map* map, const void* key, uint64
 bool GetInformationFromTransitionInfoHelper(StateMachine* arStateMachine, BehaviorGraph* arRootGraph,
                    void* apLocalBehavior, const Info* arTransitionInfo, Output* arGeneratorData)
 {
-    int stateId = arTransitionInfo->stateId;
+    int itoStateID = arTransitionInfo->stateId;
     int stateId2 = -1;
     StateMachine* node = arStateMachine;
     void* extraValue = apLocalBehavior;
 
     if (arTransitionInfo->useTransition)
     {
-        int stateIndex = hkbStateMachine_getStateIndex(arStateMachine, stateId);
+        int stateIndex = hkbStateMachine_getStateIndex(arStateMachine, itoStateID);
         if (hkbBehaviorGraph_getGlobalTransitionData(arRootGraph))
         {
             const GlobalTransitionData* data = hkbBehaviorGraph_getGlobalTransitionData(arRootGraph);
@@ -2510,14 +2510,14 @@ bool GetInformationFromTransitionInfoHelper(StateMachine* arStateMachine, Behavi
 
     if (node)
     {
-        if (hkbStateMachine_getStateIndex(arStateMachine, stateId) < 0)
+        if (hkbStateMachine_getStateIndex(arStateMachine, itoStateID) < 0)
             return false;
         if (stateId2 != -1 && hkbStateMachine_getStateIndex(node, stateId2) < 0)
             return false;
 
         arGeneratorData->node = node;
         arGeneratorData->extra = extraValue;
-        arGeneratorData->stateId = stateId;
+        arGeneratorData->stateId = itoStateID;
 
         const Context* context = (const Context*)arTransitionInfo->context;
         if (context && context->kind == 0x31)
@@ -2527,8 +2527,8 @@ bool GetInformationFromTransitionInfoHelper(StateMachine* arStateMachine, Behavi
         }
 
         if (stateId2 >= 0)
-            stateId = stateId2;
-        int tableIndex = hkbStateMachine_getStateIndex(node, stateId);
+            itoStateID = stateId2;
+        int tableIndex = hkbStateMachine_getStateIndex(node, itoStateID);
         NodeEntry* entry = node->nodes[tableIndex];
         if (entry)
             arGeneratorData->additional = entry->value;
@@ -2695,11 +2695,11 @@ namespace
 
         if (arTransitionInfo.m_flags.get() & hkbStateMachine::TransitionInfo::FLAG_IS_GLOBAL)
         {
-            const int stateIndex = arStateMachine.getStateIndex(toStateId);
+            const int itoStateIndexC = arStateMachine.getStateIndex(toStateId);
 
             if (arRootGraph.getGlobalTransitionData())
             {
-                const hkbBehaviorGraph::GlobalTransitionData* pData = arRootGraph.getGlobalTransitionData();
+                const hkbBehaviorGraph::GlobalTransitionData* rglobalTransitionData = arRootGraph.getGlobalTransitionData();
 
                 // A clone is looked up through the template it came from; a
                 // template is its own key.
@@ -2708,22 +2708,22 @@ namespace
                     pNodeTemplate = arRootGraph.getNodeTemplate(pNodeTemplate);
 
                 const int machineIndex =
-                    (int)pData->m_nodeToMachineIndex.getWithDefault((unsigned __int64)pNodeTemplate, (unsigned __int64)-1);
+                    (int)rglobalTransitionData->m_nodeToMachineIndex.getWithDefault((unsigned __int64)pNodeTemplate, (unsigned __int64)-1);
 
-                if (machineIndex >= 0 && machineIndex < pData->m_stateMachineData.getSize())
+                if (machineIndex >= 0 && machineIndex < rglobalTransitionData->m_stateMachineData.getSize())
                 {
                     const hkbBehaviorGraph::GlobalTransitionData::StateMachineData* pEntry =
-                        &pData->m_stateMachineData[machineIndex];
+                        &rglobalTransitionData->m_stateMachineData[machineIndex];
 
                     if (pEntry && pEntry->m_stateToMachineIndex)
                     {
-                        const int nestedIndex = (*pEntry->m_stateToMachineIndex)[stateIndex];
+                        const int ichildStateMachineInfoIndexC = (*pEntry->m_stateToMachineIndex)[itoStateIndexC];
 
-                        if (nestedIndex != -1)
+                        if (ichildStateMachineInfoIndexC != -1)
                         {
-                            hkbStateMachine* pNestedMachine = pData->m_stateMachineData[nestedIndex].m_stateMachine;
+                            hkbStateMachine* pNestedMachine = rglobalTransitionData->m_stateMachineData[ichildStateMachineInfoIndexC].m_stateMachine;
 
-                            arMachine.second = pData->m_stateMachineData[nestedIndex].m_behaviorGraph;
+                            arMachine.second = rglobalTransitionData->m_stateMachineData[ichildStateMachineInfoIndexC].m_behaviorGraph;
 
                             if (pNestedMachine)
                             {
@@ -3131,9 +3131,9 @@ void StateTable::BSTScatterTableBase_ForEachImpl_BShkbUtils<BShkbUtils::CreateSt
         }
     }
     Entry* stop = entries ? entries + capacity : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    while (entry != stop && eresult == BSContainer::kContinue) {
+        eresult = functor(entry->key, entry->value);
         do {
             ++entry;
         } while (entry < last && !entry->next);
@@ -3202,11 +3202,11 @@ bool BSTScatterTableKernel_GetAt_BShkbUtils(ChainTable* table, ChainNode* apTabl
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSFixedString_operator_assign(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BShkbUtils
 
@@ -3537,20 +3537,20 @@ void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 void BSTScatterTableBase_KillTable_BShkbUtils(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
-    if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+    MapEntry* pentry = map->buckets;
+    if (pentry != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->next != 0) {
-                    aFunctor(entry, &entry->value);
-                    entry->next = 0;
-                    entry->value.~BSFixedString();
-                    entry->key.~BSFixedString();
+                --uisize;
+                if (pentry->next != 0) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->next = 0;
+                    pentry->value.~BSFixedString();
+                    pentry->key.~BSFixedString();
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->allocator, map->buckets);
@@ -8026,7 +8026,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_hkbStateMachine() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -8048,19 +8048,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_hkbStateMachine() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_ushort_hkbStateMachine_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_ushort_hkbStateMachine_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hkbStateMachine
@@ -8099,7 +8099,7 @@ void BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator(
 void BSTScatterTableBase_Rehash_BSFixedString_int(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8118,24 +8118,24 @@ void BSTScatterTableBase_Rehash_BSFixedString_int(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_int
 
@@ -8371,8 +8371,8 @@ namespace
 
     bool BSResourceAssetLoader::ReplicateLastLoadedHandle(AnimationDBHandle& arHandle) const
     {
-        bool bResult = pLastLoaded != 0;
-        if (bResult)
+        bool bresult = pLastLoaded != 0;
+        if (bresult)
         {
             BSResource_Replicate_BSAnimationDBData(arHandle, pLastLoaded->kHandle);
         }
@@ -8390,7 +8390,7 @@ namespace
                 }
             }
         }
-        return bResult;
+        return bresult;
     }
 }
 }   // namespace ns_BSResourceAssetLoader_ReplicateLastLoadedHandle
@@ -8402,21 +8402,21 @@ void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 void** BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
+        PoolBlock* pallocAddr = pool->freeList;
+        if (pallocAddr) {
+            pool->freeList = pallocAddr->next;
         } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
+            pallocAddr = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
         }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *pool->tailLink = pallocAddr;
+            pool->tailLink = &pallocAddr->next;
         }
-        pool->current = block;
-        pool->cursor = block->items;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->items;
         if (!pool->first) {
-            pool->first = block;
+            pool->first = pallocAddr;
         }
     }
     void** slot = pool->cursor;
@@ -8446,21 +8446,21 @@ struct Queue {
 void* BSTObjectArena_Reserve_int(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x200) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
+        Block* pallocAddr = q->freeList;
+        if (pallocAddr) {
+            q->freeList = pallocAddr->next;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
+            pallocAddr = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
         }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *q->tailLink = pallocAddr;
+            q->tailLink = &pallocAddr->next;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
+        q->tail = pallocAddr;
+        q->cur = (char*)pallocAddr;
         if (!q->first) {
-            q->first = (char*)blk;
+            q->first = (char*)pallocAddr;
         }
     }
     void* slot = q->cur;
@@ -8490,21 +8490,21 @@ struct Queue {
 void* BSTObjectArena_Reserve_BSFixedString_float(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x200) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
+        Block* pallocAddr = q->freeList;
+        if (pallocAddr) {
+            q->freeList = pallocAddr->next;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
+            pallocAddr = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
         }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *q->tailLink = pallocAddr;
+            q->tailLink = &pallocAddr->next;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
+        q->tail = pallocAddr;
+        q->cur = (char*)pallocAddr;
         if (!q->first) {
-            q->first = (char*)blk;
+            q->first = (char*)pallocAddr;
         }
     }
     void* slot = q->cur;
@@ -8534,21 +8534,21 @@ struct Queue {
 void* BSTObjectArena_Reserve_BSResourceAssetLoader(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x200) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
+        Block* pallocAddr = q->freeList;
+        if (pallocAddr) {
+            q->freeList = pallocAddr->next;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
+            pallocAddr = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
         }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *q->tailLink = pallocAddr;
+            q->tailLink = &pallocAddr->next;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
+        q->tail = pallocAddr;
+        q->cur = (char*)pallocAddr;
         if (!q->first) {
-            q->first = (char*)blk;
+            q->first = (char*)pallocAddr;
         }
     }
     void* slot = q->cur;
@@ -8565,21 +8565,21 @@ void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 void** BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
+        PoolBlock* pallocAddr = pool->freeList;
+        if (pallocAddr) {
+            pool->freeList = pallocAddr->next;
         } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
+            pallocAddr = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
         }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *pool->tailLink = pallocAddr;
+            pool->tailLink = &pallocAddr->next;
         }
-        pool->current = block;
-        pool->cursor = block->items;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->items;
         if (!pool->first) {
-            pool->first = block;
+            pool->first = pallocAddr;
         }
     }
     void** slot = pool->cursor;
@@ -8609,21 +8609,21 @@ struct Queue {
 void* BSTObjectArena_Reserve_StateMachineActivated(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x400) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
+        Block* pallocAddr = q->freeList;
+        if (pallocAddr) {
+            q->freeList = pallocAddr->next;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x408);
+            pallocAddr = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x408);
         }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *q->tailLink = pallocAddr;
+            q->tailLink = &pallocAddr->next;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
+        q->tail = pallocAddr;
+        q->cur = (char*)pallocAddr;
         if (!q->first) {
-            q->first = (char*)blk;
+            q->first = (char*)pallocAddr;
         }
     }
     void* slot = q->cur;
@@ -8677,22 +8677,22 @@ struct ItemPool {
 PoolItem* ItemPool::Allocate()
 {
     if (!currentBlock || nextItem == currentBlock->items + 32) {
-        PoolBlock* block;
+        PoolBlock* pallocAddr;
         if (freeBlocks) {
-            block = freeBlocks;
-            freeBlocks = block->next;
+            pallocAddr = freeBlocks;
+            freeBlocks = pallocAddr->next;
         } else {
-            block = static_cast<PoolBlock*>(BSTObjectArenaScrapAlloc_Allocate(&allocator, sizeof(PoolBlock)));
+            pallocAddr = static_cast<PoolBlock*>(BSTObjectArenaScrapAlloc_Allocate(&allocator, sizeof(PoolBlock)));
         }
-        if (block) {
-            block->next = 0;
-            *tail = block;
-            tail = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *tail = pallocAddr;
+            tail = &pallocAddr->next;
         }
-        currentBlock = block;
-        nextItem = block->items;
+        currentBlock = pallocAddr;
+        nextItem = pallocAddr->items;
         if (!firstBlock) {
-            firstBlock = block;
+            firstBlock = pallocAddr;
         }
     }
     ++count;
@@ -8767,29 +8767,29 @@ bool BSTScatterTableKernel_SetAt_ushort_hkbStateMachine_BSTScatterTableHeapAlloc
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbStateMachine(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_hkbStateMachine(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8817,29 +8817,29 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator(
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_int(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_int(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8867,29 +8867,29 @@ bool BSTScatterTableKernel_SetAt_BShkbUtils_2(ScatterTable* table, ScatterEntry*
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -9159,7 +9159,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (this->data) {
             T* pItem = static_cast<T*>(this->data);
@@ -9171,14 +9171,14 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        bResult = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (bResult) {
+        if (bres) {
             ConstructItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -9186,10 +9186,10 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
     } else {
         ConstructItems(size, aiNewSize - size);
     }
-    if (bResult) {
+    if (bres) {
         size = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 
 template bool BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator>::SetSize(unsigned int);

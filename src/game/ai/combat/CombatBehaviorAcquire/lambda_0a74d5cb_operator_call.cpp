@@ -280,8 +280,8 @@ BSContainer::ForEachResult lambda_0a74d5cb126e21c10c0e452131c2dd8d::operator()(T
     if (((unsigned char)(arRef.iFormFlags >> 23) & 1) != 0)
         return BSContainer::Continue;
 
-    float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(arSearchData.pAttacker, &arRef); // the squared distance to the attacker, used by the range test and by both evaluations (the PDB lists no such local)
-    if (fDistanceSquared > arSearchData.AcquireRange.fMaxRange * arSearchData.AcquireRange.fMaxRange)
+    float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(arSearchData.pAttacker, &arRef); // the squared distance to the attacker, used by the range test and by both evaluations (the PDB lists no such local)
+    if (fdistanceSquared > arSearchData.AcquireRange.fMaxRange * arSearchData.AcquireRange.fMaxRange)
         return BSContainer::Continue;
 
     if (bfindPowerArmor)
@@ -289,13 +289,13 @@ BSContainer::ForEachResult lambda_0a74d5cb126e21c10c0e452131c2dd8d::operator()(T
         BGSKeyword* pKeyword = PowerArmor::GetFurnitureKeyword(); // Q14: holds the furniture keyword for the test, kept for the bytes (the PDB lists no such local); without it the function no longer matches (the turret weapon helper is then not inlined)
         if (arRef.HasKeyword(pKeyword, 0))
         {
-            __this->EvaluateArmor(&arRef, fDistanceSquared, arSearchData);
+            __this->EvaluateArmor(&arRef, fdistanceSquared, arSearchData);
             return BSContainer::Continue;
         }
     }
 
     if (btargetSeenRecently && GetTurretWeapon(&arRef).pObject && TESFurniture::CanUseForCombat(arRef))
-        __this->EvaluateTurret(&arRef, fDistanceSquared, arSearchData);
+        __this->EvaluateTurret(&arRef, fdistanceSquared, arSearchData);
 
     return BSContainer::Continue;
 }

@@ -1027,7 +1027,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
     static_assert(offsetof(Actor, spMovementController) == 0x318, "movement");
     static_assert(offsetof(bhkCharacterController, uiFlags) == 0x300, "flags");
     MOVE_RESULTS eResult = MOVE_RESULT_NOT_MOVED;
-    bhkCharacterController* pController = arActor.pCurrentProcess ? arActor.pCurrentProcess->GetCharController() : 0;
+    bhkCharacterController* pcon = arActor.pCurrentProcess ? arActor.pCurrentProcess->GetCharController() : 0;
     NiAVObject* p3D = arActor.Get3D();
     BSFadeNode* pFadeNode = (p3D && p3D->GetFlagBit(14)) ? p3D->IsFadeNode() : 0;
 
@@ -1043,17 +1043,17 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
         fnotVisibleNavMeshMoveDistSqr = NavMeshMovement_fNotVisibleNavmeshMoveDist_uValue_str * NavMeshMovement_fNotVisibleNavmeshMoveDist_uValue_str;
     }
 
-    float fDistSqr = SqrLength3(DirectX::XMVectorSubtract(arActor.data.Location, ToVector(Main_WorldRootCamera()->kWorldTranslate)));
-    bool bVisible = (!pFadeNode || pFadeNode->ShouldUpdate(Main_WorldRootCamera(), 0.8f)) && pController && !pController->GetFlagBit(18);
+    float factorToCameraDistSqr = SqrLength3(DirectX::XMVectorSubtract(arActor.data.Location, ToVector(Main_WorldRootCamera()->kWorldTranslate)));
+    bool bVisible = (!pFadeNode || pFadeNode->ShouldUpdate(Main_WorldRootCamera(), 0.8f)) && pcon && !pcon->GetFlagBit(18);
 
-    bhkWorld* pWorld = pController ? pController->GetbhkWorld() : 0;
-    bool bKeepOnNavmesh = pController && pController->GetFlagBit(17);
+    bhkWorld* pWorld = pcon ? pcon->GetbhkWorld() : 0;
+    bool bKeepOnNavmesh = pcon && pcon->GetFlagBit(17);
 
-    if (NavMeshMovement_bUseNavMeshForMovement_uValue_str && pController && pWorld)
+    if (NavMeshMovement_bUseNavMeshForMovement_uValue_str && pcon && pWorld)
     {
-        if (pController->context.getState() == hknpCharacterState::HKNP_CHARACTER_ON_GROUND && !arActor.IsOnMovingObject(false))
+        if (pcon->context.getState() == hknpCharacterState::HKNP_CHARACTER_ON_GROUND && !arActor.IsOnMovingObject(false))
         {
-            if (bKeepOnNavmesh || (bVisible && fDistSqr > fvisibleNavMeshMoveDistSqr) || (!bVisible && fDistSqr > fnotVisibleNavMeshMoveDistSqr))
+            if (bKeepOnNavmesh || (bVisible && factorToCameraDistSqr > fvisibleNavMeshMoveDistSqr) || (!bVisible && factorToCameraDistSqr > fnotVisibleNavMeshMoveDistSqr))
             {
                 NiPoint3 tmpLoc = arPos;
                 NiPoint3 tmpMove = arDeltaMove;
@@ -1062,7 +1062,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                 float fheightNavMesh = -FLT_MAX;
                 BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
                 unsigned short ustriangle = 0xffff;
-                LOADED_REF_DATA* pLoadedData = arActor.pLoadedData;
+                LOADED_REF_DATA* ploadedData = arActor.pLoadedData;
                 BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arActor);
                 FindTriangleForLocationTraversableFilter triFilter(arActor.GetTraversalFlags(), 0.0f, 64.0f);
                 if (pathingLoc.ResolveNavMeshInfo(triFilter) && pathingLoc.HasNavMeshData())
@@ -1081,19 +1081,19 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
 
                 if (fheightNavMesh > -FLT_MAX)
                 {
-                    if (pController->context.getState() == hknpCharacterState::HKNP_CHARACTER_SWIMMING)
+                    if (pcon->context.getState() == hknpCharacterState::HKNP_CHARACTER_SWIMMING)
                     {
-                        if (pLoadedData->fRelevantWaterHeight == -FLT_MAX)
+                        if (ploadedData->fRelevantWaterHeight == -FLT_MAX)
                         {
                             if (arActor.pParentCell)
-                                arActor.pParentCell->GetWaterHeight(arActor.data.Location, pLoadedData->fRelevantWaterHeight, 0);
+                                arActor.pParentCell->GetWaterHeight(arActor.data.Location, ploadedData->fRelevantWaterHeight, 0);
                             else
-                                pLoadedData->fRelevantWaterHeight = tes->GetWaterHeight(arActor.data.Location);
+                                ploadedData->fRelevantWaterHeight = tes->GetWaterHeight(arActor.data.Location);
                         }
                         float fWaterHeight = arActor.GetRelevantWaterHeight();
                         if (fWaterHeight == -FLT_MAX)
                         {
-                            if (arActor.pRace->GetFlagBit(7)) pController->iWantState = 2; else pController->iWantState = 0;
+                            if (arActor.pRace->GetFlagBit(7)) pcon->iWantState = 2; else pcon->iWantState = 0;
                             tmpLoc.z = fheightNavMesh;
                         }
                         else if (tmpLoc.z > fWaterHeight)
@@ -1112,9 +1112,9 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
 
                     // Q14: declared at outer scope for local normal load ordering
                     hkVector4f rotDir;
-                    WorldWriteLocker kLocker(bhkNPCollisionObject_GetWorld(pController));
+                    WorldWriteLocker kLocker(bhkNPCollisionObject_GetWorld(pcon));
                     eResult = MOVE_RESULT_MOVED_DEFERRED;
-                    if ((pController->uiFlags & 0x46000001) && ustriangle != 0xffff && !bKeepOnNavmesh)
+                    if ((pcon->uiFlags & 0x46000001) && ustriangle != 0xffff && !bKeepOnNavmesh)
                     {
                         NiPoint3 navmeshNorm = spmesh->GetNormal(ustriangle);
                         hkVector4f navmeshNormHK;
@@ -1122,62 +1122,62 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         navmeshNormHK(1) = navmeshNorm.y;
                         navmeshNormHK(2) = navmeshNorm.z;
                         navmeshNormHK(3) = 0.0f;
-                        pController->kSupportNormal = navmeshNormHK;
-                        pController->fMaxSlope = bhkCharacterController_fCalculatePitchTimeOut;
+                        pcon->kSupportNormal = navmeshNormHK;
+                        pcon->fMaxSlope = bhkCharacterController_fCalculatePitchTimeOut;
                         hkTransformf transf;
-                        pController->GetTransformImpl(transf);
+                        pcon->GetTransformImpl(transf);
                         float fMaxAngle = DEG_TO_RAD_Actor * bhkCharacterController_fMaxSlopeDefaultS;
                         rotDir.setRotatedInverseDir(transf.getRotation(), navmeshNormHK);
-                        unsigned int uiFlags = pController->uiFlags;
+                        unsigned int uiFlags = pcon->uiFlags;
                         if (IsBitSet(uiFlags, 26))
                         {
                             float fAngle = NiClamp(rotDir.getComponent(0).getReal() * -1.0f, -fMaxAngle, fMaxAngle);
-                            pController->fPitch = pController->fPitch + (fAngle - pController->fPitch) * 0.3f;
+                            pcon->fPitch = pcon->fPitch + (fAngle - pcon->fPitch) * 0.3f;
                         }
                         if (IsBitSet(uiFlags, 25))
                         {
                             float fAngle = NiClamp(rotDir.getComponent(1).getReal(), -fMaxAngle, fMaxAngle);
-                            pController->fRoll = pController->fRoll + (fAngle - pController->fRoll) * 0.3f;
+                            pcon->fRoll = pcon->fRoll + (fAngle - pcon->fRoll) * 0.3f;
                         }
                         hkQuaternionf hkrot;
                         hkrot.setAxisAngle(bhkCharacterController_UpVecSC, -arActor.data.Angle.z);
-                        pController->ApplyRotation(hkrot, true);
+                        pcon->ApplyRotation(hkrot, true);
                     }
 
                     DirectX::XMVECTOR kMoveDelta = ToVector(tmpLoc - arPos);
                     NiPoint3 kVelocity = bhkWorld_uiNumPhysicsStepsS ? ToPoint(DirectX::XMVectorMultiply(DirectX::XMVectorReciprocal(DirectX::XMVectorReplicate((float)bhkWorld_uiNumPhysicsStepsS * bhkWorld_fStepTimeS)), kMoveDelta)) : NiPoint3::ZERO;
 
-                    if (pController->IsRBController())
+                    if (pcon->IsRBController())
                     {
                         hkVector4f hkloc;
                         SetScaledVector(hkloc, tmpLoc, fBS2HkScaleSC_Actor);
-                        pController->SetPosition(hkloc, true, false);
+                        pcon->SetPosition(hkloc, true, false);
                     }
                     else
                     {
-                        pController->SetPosition(tmpLoc);
+                        pcon->SetPosition(tmpLoc);
                         eResult = MOVE_RESULT_MOVED;
                     }
-                    if (pController->context.getState() == hknpCharacterState::HKNP_CHARACTER_IN_AIR)
-                        pController->SetTrueState(hknpCharacterState::HKNP_CHARACTER_ON_GROUND);
+                    if (pcon->context.getState() == hknpCharacterState::HKNP_CHARACTER_IN_AIR)
+                        pcon->SetTrueState(hknpCharacterState::HKNP_CHARACTER_ON_GROUND);
 
-                    SetScaledVelocity(pController->kVelocityHK, kVelocity, fBS2HkScaleSC_Actor);
-                    pController->kVelocity = kVelocity;
+                    SetScaledVelocity(pcon->kVelocityHK, kVelocity, fBS2HkScaleSC_Actor);
+                    pcon->kVelocity = kVelocity;
 
-                    CFilter colFilter = pController->GetCollisionFilterInfo();
+                    CFilter colFilter = pcon->GetCollisionFilterInfo();
                     bool bSkip = (colFilter.uiFilter & 0x7f) == 30 ? colFilter.GetFlagBit(15) : false;
                     if (!bSkip)
                     {
                         if ((colFilter.uiFilter & 0x7f) == 30)
                             colFilter.uiFilter |= 0x8000;
-                        pController->SetCollisionFilterInfo(colFilter);
+                        pcon->SetCollisionFilterInfo(colFilter);
                     }
 
                     if (eResult == MOVE_RESULT_MOVED_DEFERRED)
                     {
-                        pController->uiFlags |= 0x400000;
-                        UnsubscribeControllerFromWorld(*pController);
-                        pWorld->RegisterCharacterForNextUpdate(*pController);
+                        pcon->uiFlags |= 0x400000;
+                        UnsubscribeControllerFromWorld(*pcon);
+                        pWorld->RegisterCharacterForNextUpdate(*pcon);
                     }
                 }
             }

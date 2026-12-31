@@ -146,11 +146,11 @@ void DialogueCameraState::UpdateCamera() {
       if (pCamera) {
         NiAVObject *target = BGSCameraShot_GetLocationNode(pCamera);
         if (target) {
-          TESObjectREFR *ref = TESObjectREFR::FindReferenceFor3D(target);
-          if (ref) {
-            Actor *actor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+          TESObjectREFR *pcamREFR = TESObjectREFR::FindReferenceFor3D(target);
+          if (pcamREFR) {
+            Actor *actor = pcamREFR->cFormType == 65 ? static_cast<Actor *>(pcamREFR) : 0;
             if (actor) {
-              CopyPoint(casterOrigin, ref->location);
+              CopyPoint(casterOrigin, pcamREFR->location);
               casterOrigin.z += actor->GetEyeLevel();
             } else {
               CopyPoint(casterOrigin, target->m_kWorld.m_Translate);

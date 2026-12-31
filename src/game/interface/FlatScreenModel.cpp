@@ -44,9 +44,9 @@ FlatScreenModel::~FlatScreenModel()
         BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink((char*)source + 0x10, this);
 
     void* name = this + 0x10;
-    void* renderer = Interface3D_Renderer_GetByName(name);
-    if (renderer)
-        Interface3D_Renderer_Release(renderer);
+    void* prenderer = Interface3D_Renderer_GetByName(name);
+    if (prenderer)
+        Interface3D_Renderer_Release(prenderer);
 
     void* entry = *(void**)(this + 0x18);
     if (entry) {
@@ -96,16 +96,16 @@ public:
 // src: reasoned name (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
 int FlatScreenModel::ProcessEvent(const void* event, void* source)
 {
-    UIRenderTarget* target = Interface3D_Renderer_GetByName(menuName);
-    if (target)
+    UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(menuName);
+    if (prenderer)
     {
-        bool open = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, menuName);
-        if (open != target->enabled)
+        bool haveQuads = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, menuName);
+        if (haveQuads != prenderer->enabled)
         {
-            if (open)
-                Interface3D_Renderer_Enable(target, false);
+            if (haveQuads)
+                Interface3D_Renderer_Enable(prenderer, false);
             else
-                Interface3D_Renderer_Disable(target);
+                Interface3D_Renderer_Disable(prenderer);
         }
     }
     return 0;

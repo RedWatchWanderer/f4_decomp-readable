@@ -723,10 +723,10 @@ bool PlayerControls::CanPerformAction(DEFAULT_OBJECT aeAction) const {
     BGSAction* action = manager.objects[aeAction];
     ActionInput::Data data = {0.0f};
     TESActionData actionData(static_cast<ActionInput::ACTIONPRIORITY>(2), pPlayer_2, action, 0, data);
-    bool result = false;
+    bool bresult = false;
     if (actionData.DoIt())
-        result = AnimationSystemUtils::WillEventChangeState(*pPlayer_2, actionData.eventName);
-    return result;
+        bresult = AnimationSystemUtils::WillEventChangeState(*pPlayer_2, actionData.eventName);
+    return bresult;
 }
 }   // namespace ns_PlayerControls_CanPerformAction
 
@@ -1360,13 +1360,13 @@ void PlayerControls::LoadControlGraph(int aeGraphID) {
     points.x(0) = points.y(0) = 0.0f;
     points.x(topGraphPoint[aeGraphID]) = 1.0f;
     points.y(topGraphPoint[aeGraphID]) = 1.0f;
-    for (unsigned i = 1; i < topGraphPoint[aeGraphID]; ++i) {
-        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphX%u:Controls", LerpGraphConfigNameA[aeGraphID], i);
+    for (unsigned uipointCt = 1; uipointCt < topGraphPoint[aeGraphID]; ++uipointCt) {
+        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphX%u:Controls", LerpGraphConfigNameA[aeGraphID], uipointCt);
         Setting* x = INISettingCollection::GetSingleton()->settings.find(pcsettingNameA);
-        if (x) points.x(i) = x->value.f;
-        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphY%u:Controls", LerpGraphConfigNameA[aeGraphID], i);
+        if (x) points.x(uipointCt) = x->value.f;
+        FormatTextBuffer(pcsettingNameA, 512, "f%sGraphY%u:Controls", LerpGraphConfigNameA[aeGraphID], uipointCt);
         Setting* y = INISettingCollection::GetSingleton()->settings.find(pcsettingNameA);
-        if (y) points.y(i) = y->value.f;
+        if (y) points.y(uipointCt) = y->value.f;
     }
 }
 }   // namespace ns_PlayerControls_InitLerpGraph
@@ -4451,21 +4451,21 @@ extern "C" void BSTEventSource_SpellAttack_Event_Notify(BSTEventSource_SpellAtta
 void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 {
     PlayerCharacterData* playerData = pPlayer_2;
-    MagicItem* item = *((MagicItem**)((uint8_t*)playerData + 0x3e8 + (int64_t)apCaster->GetCastingIndex() * 8));
+    MagicItem* pspell = *((MagicItem**)((uint8_t*)playerData + 0x3e8 + (int64_t)apCaster->GetCastingIndex() * 8));
     bool dual = abDual;
     ActorMagicCaster* caster = apCaster;
     if (dual)
         Actor_DualCastSpell((Actor*)pPlayer_2, nullptr);
     else
-        MagicCaster_CastSpell(caster, item, nullptr, false);
+        MagicCaster_CastSpell(caster, pspell, nullptr, false);
     bCastAttemptMade = true;
-    bool selfTargeted = MagicItem_IsSelfTargetedOnly(item);
+    bool selfTargeted = MagicItem_IsSelfTargetedOnly(pspell);
     if (selfTargeted)
         PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_SELF_SPELL, nullptr);
     else
         PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_PROJECTILE_SPELL, nullptr);
     SpellAttackEvent event;
-    event.item = item;
+    event.item = pspell;
     BSTEventSource_SpellAttack_Event_Notify(SpellAttack_QEventSource(), event);
 }
 }   // namespace ns_AttackBlockHandler_CastSpell

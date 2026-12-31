@@ -74,9 +74,9 @@ public:
 
 BSValueNode* BSValueNode::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSValueNode* clone = new BSValueNode();
-    CopyMembers(clone, &arCloneData);
-    return clone;
+    BSValueNode* pobj = new BSValueNode();
+    CopyMembers(pobj, &arCloneData);
+    return pobj;
 }
 }   // namespace ns_BSValueNode_CreateClone
 
@@ -326,15 +326,15 @@ public:
 
 // src: PC_PDB_2019 0x141cae260
 bool BSValueNode::IsEqual(NiObject* apObject) {
-    bool bEqual = NiNode::IsEqual(apObject);
-    if (bEqual) {
+    bool bres = NiNode::IsEqual(apObject);
+    if (bres) {
         BSValueNode* pOther = (BSValueNode*)apObject;
         if (iValue == pOther->iValue && m_uFlags == pOther->m_uFlags) {
             return true;
         }
-        bEqual = false;
+        bres = false;
     }
-    return bEqual;
+    return bres;
 }
 
 // @f4 0x141cae2c0  bsmain/BSValueNode.cpp:184
@@ -900,13 +900,13 @@ static bool HasNext(NiNode const* self, uint32_t index)
 BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
                                          lambda_314b56da7c7a3f16916a0c129823dea9 const& aFunctor)
 {
-    uint32_t index = 0;
-    while (HasNext(self, index))
+    uint32_t uicurChild = 0;
+    while (HasNext(self, uicurChild))
     {
-        NiAVObject* child = self->m_kChildren.items[index];
-        if (child != nullptr && child->vtable->IsLight(child) != nullptr)
-            child->vtable->SetAppCulled(child, *aFunctor.bAppCulled);
-        ++index;
+        NiAVObject* pchild = self->m_kChildren.items[uicurChild];
+        if (pchild != nullptr && pchild->vtable->IsLight(pchild) != nullptr)
+            pchild->vtable->SetAppCulled(pchild, *aFunctor.bAppCulled);
+        ++uicurChild;
     }
     return BSContainer::CONTINUE;
 }

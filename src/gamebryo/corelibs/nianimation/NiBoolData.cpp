@@ -75,11 +75,11 @@ void NiBoolData::LoadBinary(NiStream& kStream)
     {
         LoadBinaryBytes(kStream, &eBoolType, 4);
         m_ucKeySize = NiAnimationKey_ms_keysizes_30[eBoolType];
-        NiBoolKeyCreateFunction pfnCreate = NiAnimationKey_ms_loaders_30[eBoolType];
-        NiBoolKey* pkKeys = pfnCreate(kStream, uiNumKeys);
+        NiBoolKeyCreateFunction pfnCreateFunc = NiAnimationKey_ms_loaders_30[eBoolType];
+        NiBoolKey* pkBoolKeys = pfnCreateFunc(kStream, uiNumKeys);
         NiBoolKeyFillDerivedFunction pfnFill = NiAnimationKey_ms_fillderived_30[eBoolType];
-        pfnFill(pkKeys, uiNumKeys, m_ucKeySize);
-        ReplaceAnim(pkKeys, uiNumKeys, eBoolType);
+        pfnFill(pkBoolKeys, uiNumKeys, m_ucKeySize);
+        ReplaceAnim(pkBoolKeys, uiNumKeys, eBoolType);
     }
 }
 }   // namespace ns_NiBoolData_LoadBinary
@@ -206,7 +206,7 @@ bool NiFloatData::Equals(NiFloatData* pkObject)
     {
         return false;
     }
-    KeyCompare cmp = NiAnimationKey_ms_equals_30[m_eRequestType];
+    KeyCompare pfnEqualFunc = NiAnimationKey_ms_equals_30[m_eRequestType];
     unsigned int iKeyIndex = 0;
     if (m_uiNumKeys > 0)
     {
@@ -214,7 +214,7 @@ bool NiFloatData::Equals(NiFloatData* pkObject)
         {
             void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
             void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
-            if (!cmp(n, a))
+            if (!pfnEqualFunc(n, a))
             {
                 return false;
             }

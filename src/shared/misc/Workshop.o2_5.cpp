@@ -790,9 +790,9 @@ namespace Workshop {
     // src: PC_PDB_2019 0x1401f4960
     bool IsReferenceWithinBuildableArea(const TESObjectREFR& arWorkshop, const TESObjectREFR& arRef)
     {
-        const TESObjectCELL* cell = arRef.ParentCell();
+        const TESObjectCELL* pcell = arRef.ParentCell();
         bool inArea = false;
-        if (!cell || cell->InSameSpace(arWorkshop.ParentCell()))
+        if (!pcell || pcell->InSameSpace(arWorkshop.ParentCell()))
             inArea = IsLocationWithinBuildableArea(arWorkshop, arRef.Position());
         return inArea;
     }
@@ -923,7 +923,7 @@ struct TESObjectREFR  // src: PDB 1.10.155
 bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
 {
     TESBoundObject* pObject = arRef->pObjectReference;
-    bool hasRecipe = false;
+    bool result = false;
     if (pObject == nullptr)
         goto done;
 
@@ -943,7 +943,7 @@ bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
 
     bool noProjectile = arRef->vtbl->IsProjectile(arRef) == nullptr;
     bool canHold = TESContainer_ContainerCanHoldForm(arRef->pObjectReference);
-    bool inventoryOk = canHold && noProjectile;
+    bool inventoryItem = canHold && noProjectile;
 
     if (WorkshopNoScrapKeyword_DO_pForm != 0)
     {
@@ -953,31 +953,31 @@ bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
 
     if (aIgnoreInventory)
     {
-        if (inventoryOk)
+        if (inventoryItem)
             goto done;
     }
-    else if (inventoryOk && !formAllowed)
+    else if (inventoryItem && !formAllowed)
     {
         goto done;
     }
 
-    hasRecipe = Workshop_HasRecipe(arRef);
-    if (!hasRecipe)
+    result = Workshop_HasRecipe(arRef);
+    if (!result)
     {
         TESBoundObject* bound = arRef->pObjectReference;
         if (bound != nullptr && bound->cFormType == 0x23 && bound->unk158 != 0)
         {
-            hasRecipe = true;
+            result = true;
             goto done;
         }
 
-        hasRecipe = false;
-        if (inventoryOk && !aIgnoreInventory)
-            hasRecipe = ExtraDataList_GetExtraData(arRef->pExtraList, 0x35) != nullptr;
+        result = false;
+        if (inventoryItem && !aIgnoreInventory)
+            result = ExtraDataList_GetExtraData(arRef->pExtraList, 0x35) != nullptr;
     }
 
 done:
-    return hasRecipe;
+    return result;
 }
 }   // namespace ns_Workshop_WorkshopCanScrapRef
 
@@ -1113,7 +1113,7 @@ unsigned int GetStoredItemCount(const TESForm& item);
 
 // src: PC_PDB_2019 0x1401f4c00
 bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& arRef) {
-    bool canCreate = false;
+    bool bvalid = false;
     const bool isNotActor = arRef.GetActorReference() == 0;
     if (!TESContainer::ContainerCanHoldForm(arRef.data.objectReference) || !isNotActor) {
         const TESForm* base = arRef.GetWorkshopBase();
@@ -1123,14 +1123,14 @@ bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& 
                 (!apWorkshop || apWorkshop->HasKeyword(recipe->pBenchKeyword, 0)) &&
                 (GetStoredItemCount(*base) || recipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
                 const TESForm* createdItem = recipe->pCreatedItem;
-                canCreate = base == createdItem;
-                if (!canCreate && createdItem && createdItem->formType == kFormList) {
-                    canCreate = static_cast<const BGSListForm*>(createdItem)->GetItemIndex(base) >= 0;
+                bvalid = base == createdItem;
+                if (!bvalid && createdItem && createdItem->formType == kFormList) {
+                    bvalid = static_cast<const BGSListForm*>(createdItem)->GetItemIndex(base) >= 0;
                 }
             }
         }
     }
-    return canCreate;
+    return bvalid;
 }
 }
 }   // namespace ns_Workshop_WorkshopCanCreateRef
@@ -1431,12 +1431,12 @@ bool Workshop_IsMannequin(Ref* object);
 
 Ref* Workshop_IsTurret_2(Ref* object)
 {
-    Ref* candidate = 0;
+    Ref* pactor = 0;
 
     if (object != 0) {
-        candidate = object->formType == 0x41 ? object : 0;
-        if (candidate != 0 && Actor_IsImmobile(candidate) && !Workshop_IsMannequin(object))
-            return candidate;
+        pactor = object->formType == 0x41 ? object : 0;
+        if (pactor != 0 && Actor_IsImmobile(pactor) && !Workshop_IsMannequin(object))
+            return pactor;
     }
     return 0;
 }
@@ -1468,11 +1468,11 @@ Data*   BSTSingletonImplicit_ActorValue_QInstance();
 // True when the current object's evaluated value is not positive.
 bool Workshop_IsDamagedTurret()
 {
-    Object* object = Workshop_IsTurret();
-    if (object)
+    Object* pturret = Workshop_IsTurret();
+    if (pturret)
     {
         Data* data = BSTSingletonImplicit_ActorValue_QInstance();
-        if (!(object->evaluator.Evaluate(data->key) > 0.0f))
+        if (!(pturret->evaluator.Evaluate(data->key) > 0.0f))
         {
             return true;
         }
@@ -2648,14 +2648,14 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
     BGSConstructibleObject* precipe = static_cast<BGSConstructibleObject*>(apForm);
     if (precipe && !static_cast<bool>((precipe->iFormFlags >> 5) & 1))
     {
-        TESForm* pCreatedItem = precipe->pCreatedItem;
-        if (pCreatedItem)
+        TESForm* pcreatedItem = precipe->pCreatedItem;
+        if (pcreatedItem)
         {
             bool scrappable = rpFilterKeyword ? precipe->FilterKeywordA.HasKeyword(rpFilterKeyword) : false;
-            if (pCreatedItem->cFormType == kFormType_BGSListForm)
+            if (pcreatedItem->cFormType == kFormType_BGSListForm)
             {
                 lambda_2d05d3c4a723e7b941bfcf93fc91bcfe kFunctor = { scrappable, precipe };
-                BGSListForm* pList = static_cast<BGSListForm*>(pCreatedItem);
+                BGSListForm* pList = static_cast<BGSListForm*>(pcreatedItem);
                 for (TESForm* pForm : pList->arrayOfForms)
                 {
                     if (kFunctor.Workshop_lambda_2d05d3c4_operator_call(pForm) == BSContainer::kStop)
@@ -2665,13 +2665,13 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
             else if (scrappable)
             {
                 unsigned int uiRecipeID = precipe->iFormID;
-                unsigned int uiFormID = pCreatedItem->iFormID;
+                unsigned int uiFormID = pcreatedItem->iFormID;
                 Workshop_ScrappableItemsMap_at_8.Insert(uiFormID, uiRecipeID);
             }
-            else if (!TESContainer::ContainerCanHoldForm(pCreatedItem))
+            else if (!TESContainer::ContainerCanHoldForm(pcreatedItem))
             {
                 unsigned int uiRecipeID = precipe->iFormID;
-                unsigned int uiFormID = pCreatedItem->iFormID;
+                unsigned int uiFormID = pcreatedItem->iFormID;
                 Workshop_BuildableItemsMap_at_8.Insert(uiFormID, uiRecipeID);
             }
         }

@@ -148,7 +148,7 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
                (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2) ||
                 !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x40))) {
       bool showRollover = false;
-      DoorTeleportData *teleport = TESObjectREFR_GetTeleport(door);
+      DoorTeleportData *ptele = TESObjectREFR_GetTeleport(door);
       if (!auiThreshold) {
         if (abThresholdEntered)
           showRollover = !(door->pObjectReference->cFlags & 0x40);
@@ -158,7 +158,7 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
         pPlayer_2->SetBusyActivatingTeleportDoor();
         pPlayer_2->DisableInputForPlayer("BusyActivatingTeleportAutoDoor",
                                              0x924);
-        if (teleport && ((teleport->cFlags & 4) || (teleport->cFlags & 2))) {
+        if (ptele && ((ptele->cFlags & 4) || (ptele->cFlags & 2))) {
           AutoDoorFadeCallback localcall(href);
           AutoDoorFadeCallback_OnFadeComplete(&localcall);
         } else {
@@ -172,10 +172,10 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
       }
       BGSLocalizedString teleName;
       if (showRollover) {
-        if (teleport) {
+        if (ptele) {
           teleName = ExtraDataList_GetTeleportName(door->spExtraList);
           if (!BGSLocalizedString_QLength(&teleName))
-            teleName = DoorTeleportData_GetTeleportCellMapName(teleport);
+            teleName = DoorTeleportData_GetTeleportCellMapName(ptele);
         }
         ObjectRefHandle handle;
         RolloverData rolloverData = {TESObjectREFR_GetHandle(door, &handle),

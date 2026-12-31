@@ -1361,7 +1361,7 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
     if (sptarget && AsActor(sptarget) && !IsFlagSet(kFlag_14))
     {
         NiPoint3 khitDirection;
-        BGSBodyPartData *pBodyPartData = sptarget->GetBodyPartData();
+        BGSBodyPartData *pbodyPartData = sptarget->GetBodyPartData();
         BGSBodyPart *pPart = 0;
         Projectile::ImpactData *pImpactData = apProjectile ? apProjectile->GetImpactData(sptarget) : 0;
         bool bPick = !spVATSCommand && !apProjectile;
@@ -1370,11 +1370,11 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
         if (spVATSCommand)
         {
             BGSBodyPartDefs::LIMB_ENUM eLimb = spVATSCommand->eLimb;
-            if (eLimb != BGSBodyPartDefs::kLimb_Invalid && pBodyPartData)
+            if (eLimb != BGSBodyPartDefs::kLimb_Invalid && pbodyPartData)
             {
                 if (IsFlagSet(kFlag_13) && ActionPoints_IsMeleeAttackAction(spVATSCommand->eAction))
                     eLimb = BGSBodyPartDefs::kLimb_Torso;
-                pPart = pBodyPartData->GetBodyPart(eLimb);
+                pPart = pbodyPartData->GetBodyPart(eLimb);
                 eDamageLimb = pPart ? pPart->GetPartType() : BGSBodyPartDefs::kLimb_Torso;
             }
             else if (ActionPoints_IsMeleeAttackAction(spVATSCommand->eAction) && !IsFlagSet(kFlag_12))
@@ -1392,8 +1392,8 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
             if (eLimb == BGSBodyPartDefs::kLimb_Invalid)
                 eLimb = pImpactData->eLimb;
             eDamageLimb = eLimb;
-            if (pBodyPartData)
-                pPart = pBodyPartData->GetBodyPart(eLimb);
+            if (pbodyPartData)
+                pPart = pbodyPartData->GetBodyPart(eLimb);
         }
         if (!bPick)
         {
@@ -1489,14 +1489,14 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
                 if (pPicked)
                 {
                     NiNode *pNode = pPicked->IsNode();
-                    BGSBodyPartDefs::LIMB_ENUM eHitLimb; // Q14: one call per branch for the node or its parent
+                    BGSBodyPartDefs::LIMB_ENUM elimb; // Q14: one call per branch for the node or its parent
                     if (pNode)
-                        eHitLimb = sptarget->GetDamageLocation(pNode);
+                        elimb = sptarget->GetDamageLocation(pNode);
                     else
-                        eHitLimb = sptarget->GetDamageLocation(pPicked->m_pkParent);
-                    if (eHitLimb != BGSBodyPartDefs::kLimb_Invalid && pBodyPartData)
+                        elimb = sptarget->GetDamageLocation(pPicked->m_pkParent);
+                    if (elimb != BGSBodyPartDefs::kLimb_Invalid && pbodyPartData)
                     {
-                        BGSBodyPart *pHitPart = pBodyPartData->GetBodyPart(eHitLimb);
+                        BGSBodyPart *pHitPart = pbodyPartData->GetBodyPart(elimb);
                         // Q14: bMelee is always false in this branch; the original still tests it
                         if (pHitPart && !(spVATSCommand ? bMelee : false))
                             bodyPartChooser.AddResult(pHitPart, pHitPart->Data.cToHitChance);

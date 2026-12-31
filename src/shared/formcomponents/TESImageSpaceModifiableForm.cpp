@@ -109,12 +109,12 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* apOwner)
 {
     if (obj->formRef != 0)
     {
-        uint32_t formId = (uint32_t)obj->formRef;
+        uint32_t uitemp = (uint32_t)obj->formRef;
         if (apOwner != 0)
         {
-            TESForm_AddCompileIndex(formId, TESForm_GetFile(apOwner, -1));
+            TESForm_AddCompileIndex(uitemp, TESForm_GetFile(apOwner, -1));
         }
-        void* cast = __RTDynamicCast(TESForm_GetFormByNumericID(formId), 0, &TESForm_RTTI_Type_Descriptor, &TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
+        void* cast = __RTDynamicCast(TESForm_GetFormByNumericID(uitemp), 0, &TESForm_RTTI_Type_Descriptor, &TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
         obj->formRef = (uint64_t)cast;
         if (cast == 0 && apOwner != 0)
             apOwner->GetFormEditorIDLength();

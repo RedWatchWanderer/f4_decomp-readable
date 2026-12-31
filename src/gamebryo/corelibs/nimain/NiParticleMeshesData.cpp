@@ -437,8 +437,8 @@ struct NiParticleMeshesData {
 
 void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t usActive)
 {
-    for (uint16_t index = usActive; index < data->m_usActive; ++index)
-        data->m_spParticleMeshes->RemoveMesh(index);
+    for (uint16_t i = usActive; i < data->m_usActive; ++i)
+        data->m_spParticleMeshes->RemoveMesh(i);
 
     const uint16_t capacity = data->m_usVertices;
     data->m_usActive = usActive <= capacity ? usActive : capacity;

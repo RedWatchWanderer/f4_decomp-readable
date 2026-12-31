@@ -62,15 +62,15 @@ struct Groups {
 // Creates an entry, copies it from source when one is given, and appends it.
 Group* Groups::BGSCharacterTint_Template_Groups_AddGroup(void* apName)
 {
-    Group* entry = new Group;
+    Group* pgroup = new Group;
     if (apName) {
-        BGSLocalizedString_SetString(entry, apName);
+        BGSLocalizedString_SetString(pgroup, apName);
     }
     uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), allocator.capacity, sizeof(Group*));
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<Group**>(allocator.data)[index]) Group*(entry);
+        new (&static_cast<Group**>(allocator.data)[index]) Group*(pgroup);
     }
-    return entry;
+    return pgroup;
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_AddGroup
 

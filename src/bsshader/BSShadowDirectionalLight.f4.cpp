@@ -206,8 +206,8 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
     ScopedLightMemory context;
     memset(fsplits,0,sizeof(fsplits));
     if (!(fCosSunUpdateThreshold>=0.0f)) {
-        const float degrees=clampAngle(fSunUpdateThreshold_uValue_str,0.0f,90.0f);
-        fCosSunUpdateThreshold=cosf(DEG_TO_RAD_BSShadowDirectionalLight*degrees);
+        const float fthreshdeg=clampAngle(fSunUpdateThreshold_uValue_str,0.0f,90.0f);
+        fCosSunUpdateThreshold=cosf(DEG_TO_RAD_BSShadowDirectionalLight*fthreshdeg);
     }
     // The partial vtable puts this at slot 4 (GetProjection), not slot 11.
     // Match the direct base call in the original constructor.

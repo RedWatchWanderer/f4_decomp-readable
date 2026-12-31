@@ -178,14 +178,14 @@ namespace BGSBtoDB {
 BGSBtoDB::DBTraits::ArgsType::ArgsType(BGSTerrainNode* apNode, short asCellX, short asCellY)
     : pNode(apNode), iCellX(asCellX), iCellY(asCellY)
 {
-    TESWorldSpace* pWorld = apNode->pManager->pWorldSpace;
+    TESWorldSpace* pworldSpace = apNode->pManager->pWorldSpace;
     char name[260];
 
-    BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(name, 260, pWorld->GetEditorID());
+    BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
     BSTextureDB::Request(name, Diffuse, true, false, 3, 0, false, true, false);
-    BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(name, 260, pWorld->GetEditorID());
+    BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
     BSTextureDB::Request(name, Normal, true, false, 3, 0, false, false, false);
-    BGSTerrainUtils::BuildObjectSpecTextureAtlasFileName(name, 260, pWorld->GetEditorID());
+    BGSTerrainUtils::BuildObjectSpecTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
     BSTextureDB::Request(name, Specular, true, false, 3, 0, false, false, false);
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor
@@ -971,11 +971,11 @@ void BGSDistantObjectBlock::UpdateInstanceVisibility(bool abShowAll)
 {
     if (!BSPreCulledObjects::QEnabled()) {
         RendererLock lock;
-        for (uint32_t i = 0; i < pInstanceGroups.QSize(); ++i) {
+        for (uint32_t uigroup = 0; uigroup < pInstanceGroups.QSize(); ++uigroup) {
             if (abShowAll)
-                BSDistantObjectInstanceRenderer::QInstance().ShowAllForBlock(pInstanceGroups.QBuffer()[i]);
+                BSDistantObjectInstanceRenderer::QInstance().ShowAllForBlock(pInstanceGroups.QBuffer()[uigroup]);
             else
-                BSDistantObjectInstanceRenderer::QInstance().UpdateBlockVisibility(pInstanceGroups.QBuffer()[i], BGSDistantObjectBlock_lambda_dcc94a80_helper_func_cdecl);
+                BSDistantObjectInstanceRenderer::QInstance().UpdateBlockVisibility(pInstanceGroups.QBuffer()[uigroup], BGSDistantObjectBlock_lambda_dcc94a80_helper_func_cdecl);
         }
     }
 }
@@ -1420,9 +1420,9 @@ bool BGSDistantObjectBlock_lambda_dcc94a80_operator_call(void* pClosure, unsigne
     if (!pRefr)
         return true;
 
-    TESObjectCELL* pCell = pRefr->pCell;
-    if (pCell && pCell->IsCombinedObjectRef(*pRefr))
-        return !pCell->HasAttachedCombinedObjects();
+    TESObjectCELL* pcell = pRefr->pCell;
+    if (pcell && pcell->IsCombinedObjectRef(*pRefr))
+        return !pcell->HasAttachedCombinedObjects();
 
     if (((PFN_Object)pRefr->vtbl[0x460 / 8])(pRefr)) {
         AttachData* pAttach = (AttachData*)((PFN_Object)pRefr->vtbl[0x460 / 8])(pRefr);
@@ -2737,12 +2737,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->extra, current);
             result = BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -2799,12 +2799,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->extra, current);
             result = BGSBtoDB_OutputModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -2861,12 +2861,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->extra, current);
             result = BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -2900,8 +2900,8 @@ extern void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDist
 // src: reasoned name
 void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 {
-    for (uint32_t i = 0; i < slotCount; ++i) {
-        StreamedResource* resource = slots[i];
+    for (uint32_t ui = 0; ui < slotCount; ++ui) {
+        StreamedResource* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock) {
             StreamedResource* acquired = 0;
             uint32_t flags = resource->stateFlags;
@@ -2916,7 +2916,7 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
                     break;
             }
             if (acquired)
-                BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->slots, slots[i]);
+                BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->slots, slots[ui]);
         }
     }
 }
@@ -2971,12 +2971,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arFunctor->extra, current);
             result = BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -3061,11 +3061,11 @@ void BSResource_EntryBucketQueue_Process_lambda_102c47dd(SlotRing* ring, Owner* 
         index = ring->cursor;
     } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* bucket = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3074,12 +3074,12 @@ void BSResource_EntryBucketQueue_Process_lambda_102c47dd(SlotRing* ring, Owner* 
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->head == 0) {
+            bucket->tail = &bucket->head;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&bucket->lock, 0);
         if (!found) {
             return;
         }
@@ -3116,30 +3116,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDistantObjectBlock_BGSBtoDB_512_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -3175,30 +3175,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDistantObjectBlock_BGSBtoDB_512_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSDistantObjectBlock_BGSBtoDB_512_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4520,9 +4520,9 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
     {
         Holder* holder = (*aHandle)->holder;
         BSSubIndexTriShape* w = i < holder->node->count ? holder->node->children[i]->GetNode()->children[0]->Next() : 0;
-        BSSubIndexTriShape* v = w->Next();
-        if (v)
-            v->Resolve()->flag = 0;
+        BSSubIndexTriShape* pmesh = w->Next();
+        if (pmesh)
+            pmesh->Resolve()->flag = 0;
     }
     return BSContainer::Continue;
 }
@@ -4712,10 +4712,10 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             {
                 value9 = 0;
             }
-            BSSubIndexTriShape* result3 = value9->IsSubIndexTriShape();
-            if (result3 != 0)
+            BSSubIndexTriShape* pmesh = value9->IsSubIndexTriShape();
+            if (pmesh != 0)
             {
-                Object11* result4 = result3->GetSegmentData();
+                Object11* result4 = pmesh->GetSegmentData();
                 result4->m3d = 1;
             }
             ++cur;
@@ -4833,15 +4833,15 @@ struct ModelVisitor {
 
 // Resets and submits every geometry child of the referenced model.
 uint32_t ModelVisitor::BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(void* unused, ModelRef** aHandle) {
-    ModelEntry* entry = (*aHandle)->entry;
-    if (entry) {
-        ChildNode* node = entry->node;
-        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(entry->model) && node) {
-            for (uint32_t i = 0; i < node->childCount; ++i) {
-                Geometry* geometry = node->children[i]->GetAsGeometry();
-                if (geometry) {
-                    reinterpret_cast<GeometryObject*>(geometry)->runtime->data->flags = 0;
-                    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, geometry, params, context);
+    ModelEntry* pblock = (*aHandle)->entry;
+    if (pblock) {
+        ChildNode* pnode = pblock->node;
+        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(pblock->model) && pnode) {
+            for (uint32_t i = 0; i < pnode->childCount; ++i) {
+                Geometry* pmbnode = pnode->children[i]->GetAsGeometry();
+                if (pmbnode) {
+                    reinterpret_cast<GeometryObject*>(pmbnode)->runtime->data->flags = 0;
+                    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, pmbnode, params, context);
                 }
             }
         }
@@ -5212,26 +5212,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantObjectBlock(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x3ff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x3ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x3ff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x3ff]) {
+    items[i & 0x3ff] = apElement;
+    long j = writeTail;
+    if (items[j & 0x3ff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x3ff]);
+            j = writeTail;
+        } while (items[j & 0x3ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantObjectBlock
@@ -5587,11 +5587,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_BGSDistantObjectBlock(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -5952,23 +5952,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BGSBtoDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BGSDistantObjectBlock_BGSBtoDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BGSDistantObjectBlock);
+        pentry = BSResource_REntryCache_Acquire_BGSDistantObjectBlock_BGSBtoDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BGSDistantObjectBlock);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSDistantObjectBlock(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_BGSDistantObjectBlock(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_0ae34b3f(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_0ae34b3f(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSBtoDB
 
@@ -6106,7 +6106,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -6116,11 +6116,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -6322,11 +6322,11 @@ bool BSResource_EntryQueue_Pop_BGSDistantObjectBlock(LockedQueue* queue, QueueNo
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;

@@ -265,13 +265,13 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
     } else if ((BSSoundHandle_IsReady(&info->SoundHandle) &&
                 info->fVoiceTimer == -1.0f) ||
                !BSSoundHandle_IsValid(&info->SoundHandle)) {
-      float duration =
+      float soundDurationSecs =
           static_cast<float>(BSSoundHandle_GetDuration(&info->SoundHandle)) * 0.001f;
-      if (duration <= 0)
+      if (soundDurationSecs <= 0)
         info->fVoiceTimer = 4.0f;
       else {
-        float total = fGameplayVoiceFilePadding.uValue.f + duration;
-        info->fVoiceTimer = total > 4.0f ? total : 4.0f;
+        float adjustedTime = fGameplayVoiceFilePadding.uValue.f + soundDurationSecs;
+        info->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
       }
       info->fVoiceTime = info->fVoiceTimer;
     }
@@ -479,31 +479,31 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const ch
         return false;
     }
 
-    unsigned int uiSize = apManager->m_kSequenceArray.GetSize();
-    for (unsigned int ui = 0; ui < uiSize; ui++) {
-        NiControllerSequence* pSequence = apManager->m_kSequenceArray.GetAt(ui);
-        if (pSequence && !strcmp(pSequence->GetName().QString(), apSequence)) {
+    unsigned int isequenceCount = apManager->m_kSequenceArray.GetSize();
+    for (unsigned int n = 0; n < isequenceCount; n++) {
+        NiControllerSequence* pseq = apManager->m_kSequenceArray.GetAt(n);
+        if (pseq && !strcmp(pseq->GetName().QString(), apSequence)) {
             apManager->DeactivateAll(0.0f);
             apManager->SetActive(true);
-            if (pSequence->GetState() == NiControllerSequence::INACTIVE) {
-                pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
+            if (pseq->GetState() == NiControllerSequence::INACTIVE) {
+                pseq->Activate(0, false, 1.0f, 0.0f, 0, false);
             }
 
             // Clamp the time to the sequence's key range; before the start the offset is left unknown.
-            float fOffset = afPosition;
-            if (afPosition < pSequence->m_fBeginKeyTime) {
-                fOffset = -FLT_MAX;
-                afPosition = pSequence->m_fBeginKeyTime;
-            } else if (afPosition > pSequence->m_fEndKeyTime) {
-                fOffset = pSequence->m_fEndKeyTime;
-                afPosition = pSequence->m_fEndKeyTime;
+            float foffset = afPosition;
+            if (afPosition < pseq->m_fBeginKeyTime) {
+                foffset = -FLT_MAX;
+                afPosition = pseq->m_fBeginKeyTime;
+            } else if (afPosition > pseq->m_fEndKeyTime) {
+                foffset = pseq->m_fEndKeyTime;
+                afPosition = pseq->m_fEndKeyTime;
             }
-            pSequence->m_fOffset = fOffset;
+            pseq->m_fOffset = foffset;
 
             bhkNPCollisionObject::ResetSim(p3D, true);
             NiUpdateData UpdateData = { afPosition, 0, 1, 0, 0 };
             p3D->Update(UpdateData);
-            pSequence->Deactivate(0.0f, false);
+            pseq->Deactivate(0.0f, false);
             apManager->SetActive(false);
             return true;
         }
@@ -867,9 +867,9 @@ static __forceinline float SqrDistance(PackedPoint &d, NiPoint3 a,
 bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
                                      bool) throw() {
   MemoryContext context(114);
-  ExtraSayToTopicInfo *extra = ExtraDataList_GetSayToExtra(spExtraList);
+  ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spExtraList);
   bool played = false;
-  DialogueItem *item = ExtraDataList_GetExtraSayToTopicDialogueItem(spExtraList);
+  DialogueItem *pvoice = ExtraDataList_GetExtraSayToTopicDialogueItem(spExtraList);
   if (apResponse) {
     if (apResponse->pVoiceSound) {
       NiAVObject *object = 0;
@@ -877,11 +877,11 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
         object = TESObjectREFR_pBackgroundLoading3D;
       else if (pLoadedData)
         object = pLoadedData->m_spData3D;
-      float dist = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
+      float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
       BSSoundHandle soundHand;
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHand,
                     *apResponse->pVoiceSound,
-                    dist, 16, 0);
+                    fdistance, 16, 0);
       if (object)
         BSSoundHandle_SetObjectToFollow(&soundHand, object);
       else
@@ -892,28 +892,28 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     StopCurrentDialogue(false);
     BGSSoundOutput *output = 0;
     TESTopic *topic;
-    if (item) {
-      if (item->pInfo)
-        output = TESTopicInfo_GetSoundOutputModel(item->pInfo);
-      topic = item->pTopic;
+    if (pvoice) {
+      if (pvoice->pInfo)
+        output = TESTopicInfo_GetSoundOutputModel(pvoice->pInfo);
+      topic = pvoice->pTopic;
     } else
       topic = 0;
     TESObjectREFR_SpeakSoundHelper(this, BSFixedString_QString(&apResponse->strVoice), phan, output,
                   topic);
-    extra = ExtraDataList_GetSayToExtra(spExtraList);
+    psayextra = ExtraDataList_GetSayToExtra(spExtraList);
     played = true;
-    if (extra) {
-      DialogueItem_NextResponse(extra->pItem);
-      extra->bVoiceDone = false;
-      extra->fVoiceTimer = -1.0f;
-      extra->SoundHandle = phan;
+    if (psayextra) {
+      DialogueItem_NextResponse(psayextra->pItem);
+      psayextra->bVoiceDone = false;
+      psayextra->fVoiceTimer = -1.0f;
+      psayextra->SoundHandle = phan;
     }
   } else
     UpdateSoundCallBack(true);
   float fraction = 0.8f;
   bool defaultPercent = true;
-  if (item && DialogueItem_GetCurrentResponse(item)) {
-    unsigned short percent = DialogueItem_GetCurrentResponse(item)->uiPercent;
+  if (pvoice && DialogueItem_GetCurrentResponse(pvoice)) {
+    unsigned short percent = DialogueItem_GetCurrentResponse(pvoice)->uiPercent;
     if (percent) {
       fraction = percent * 0.01f;
       defaultPercent = false;
@@ -921,17 +921,17 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
   }
   if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip &&
       (BSAudioManager_QInstance().TestFlag(5) ||
-       ((!item || !item->pInfo->DisallowsSkipping()) &&
-        ((item && item->bCanSkip) || !extra ||
-         (extra->fVoiceTimer <= 0.0f &&
-          (!IsTalking() || (extra->fVoiceTimer > 0.0f &&
-                            extra->fVoiceTimer <
-                                extra->fVoiceLengthTotal -
-                                    extra->fVoiceLengthTotal * fraction)))))) &&
-      (!item || !defaultPercent || item->bCanSkip || DialogueItem_QOnLastResponse(item))) {
+       ((!pvoice || !pvoice->pInfo->DisallowsSkipping()) &&
+        ((pvoice && pvoice->bCanSkip) || !psayextra ||
+         (psayextra->fVoiceTimer <= 0.0f &&
+          (!IsTalking() || (psayextra->fVoiceTimer > 0.0f &&
+                            psayextra->fVoiceTimer <
+                                psayextra->fVoiceLengthTotal -
+                                    psayextra->fVoiceLengthTotal * fraction)))))) &&
+      (!pvoice || !defaultPercent || pvoice->bCanSkip || DialogueItem_QOnLastResponse(pvoice))) {
     MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, true);
-    if (item)
-      item->bCanSkip = true;
+    if (pvoice)
+      pvoice->bCanSkip = true;
     PlayerCharacter_StartDialogueRotation(pPlayer_2, 0, false);
     MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
   }
@@ -1013,13 +1013,13 @@ public:
 // Stops the topic the reference is saying, if any: halts its sound when it is playing or its timer is running.
 void TESObjectREFR::PauseCurrentDialogue()
 {
-    ExtraSayToTopicInfo* info = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(extraList);
-    if (info)
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(extraList);
+    if (psayextra)
     {
-        BSSoundHandle handle = info->sound;
-        if (BSSoundHandle_IsValid(&handle) || info->timer > 0.0f)
+        BSSoundHandle handle = psayextra->sound;
+        if (BSSoundHandle_IsValid(&handle) || psayextra->timer > 0.0f)
             BSSoundHandle_Pause(&handle);
-        info->stopped = true;
+        psayextra->stopped = true;
     }
 }
 }   // namespace ns_TESObjectREFR_PauseCurrentDialogue
@@ -1062,16 +1062,16 @@ struct TESObjectREFR
 // Stops the topic's sound when it is playing or has time left, and marks the topic inactive.
 void TESObjectREFR::TESObjectREFR_ResumeCurrentDialogue()
 {
-    ExtraSayToTopicInfo* info = static_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spExtraList));
-    if (info)
+    ExtraSayToTopicInfo* psayextra = static_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spExtraList));
+    if (psayextra)
     {
         SoundHandle handle;
-        handle.value = info->sound;
-        if (handle.BSSoundHandle_IsValid() || info->duration > 0.0f)
+        handle.value = psayextra->sound;
+        if (handle.BSSoundHandle_IsValid() || psayextra->duration > 0.0f)
         {
             handle.BSSoundHandle_Play();
         }
-        info->active = false;
+        psayextra->active = false;
     }
 }
 }   // namespace ns_TESObjectREFR_ResumeCurrentDialogue
@@ -1159,8 +1159,8 @@ void TESObjectREFR::SetScale(float afNewscale)
             usScale = 1000;
         else if (usScale < 1)
             usScale = 1;
-        bool bChanged = usScale != usRefScale;
-        if (bChanged)
+        bool changeScale = usScale != usRefScale;
+        if (changeScale)
             methods->AddChange(this, 0x10);
         usRefScale = usScale;
         float fNewScale = TESObjectREFR_GetScale(this);
@@ -1181,7 +1181,7 @@ void TESObjectREFR::SetScale(float afNewscale)
         if (p3D)
         {
             p3D->fLocalScale = fabsf(fNewScale);
-            if (bChanged)
+            if (changeScale)
             {
                 TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;
                 if (pActor)
@@ -1568,26 +1568,26 @@ float TESObjectREFR::GetWeightInContainer()
         functor.pRef = this;
         functor.vptr = &CalcContainerWeight_vftable;
         functor.pExtra = nullptr;
-        float calcContainerWeight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&functor);
-        Actor* actor = formType == 0x41 ? (Actor*)this : nullptr;
-        if (actor)
+        float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&functor);
+        Actor* pactor = formType == 0x41 ? (Actor*)this : nullptr;
+        if (pactor)
         {
-            if (actor == TESObjectREFR_pPlayerRefr)
+            if (pactor == TESObjectREFR_pPlayerRefr)
             {
                 TESObjectREFR* extra = (TESObjectREFR*)pPlayer_2->contained;
                 if (extra)
-                    calcContainerWeight += extra->GetWeightInContainer();
+                    fweight += extra->GetWeightInContainer();
             }
             if (needsUpdate)
-                Actor::InventoryWeightModified(actor, BGSInventoryList_fPreviousPlayerInventoryWeight, calcContainerWeight);
-            if (actor != TESObjectREFR_pPlayerRefr)
+                Actor::InventoryWeightModified(pactor, BGSInventoryList_fPreviousPlayerInventoryWeight, fweight);
+            if (pactor != TESObjectREFR_pPlayerRefr)
             {
-                float carry = actor->GetCarryWeight();
-                if (calcContainerWeight > carry)
-                    return carry;
+                float fmax = pactor->GetCarryWeight();
+                if (fweight > fmax)
+                    return fmax;
             }
         }
-        return calcContainerWeight;
+        return fweight;
     }
     else
     {
@@ -1647,9 +1647,9 @@ void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueI
     if (afDelta != 0.0f)
     {
         TESObjectREFR* reference = Reference();
-        ActorValueStorage* storage = CreateActorValueStorage(reference);
-        const float amount = ActorValueStorage_GetBaseActorValue(storage, &arInfo);
-        ActorValueStorage_SetBaseActorValue(storage, &arInfo, amount + afDelta);
+        ActorValueStorage* pstorage = CreateActorValueStorage(reference);
+        const float amount = ActorValueStorage_GetBaseActorValue(pstorage, &arInfo);
+        ActorValueStorage_SetBaseActorValue(pstorage, &arInfo, amount + afDelta);
         TESObjectREFR_CheckActorValueStorage(reference, &arInfo);
         reference->AddChange(0x80000000u);
 
@@ -1989,9 +1989,9 @@ NiPoint3 TESObjectREFR::GetLookingAtLocation() const
 {
     if (Get3D())
     {
-        NiAVObject* pLookingAt = BSUtilities::GetObjectByName(Get3D(), FixedStrings_strLookAtNode, true, true);
-        if (pLookingAt)
-            return pLookingAt->kWorldTranslate;
+        NiAVObject* plookAtNode = BSUtilities::GetObjectByName(Get3D(), FixedStrings_strLookAtNode, true, true);
+        if (plookAtNode)
+            return plookAtNode->kWorldTranslate;
     }
     if (Get3D() && Get3D()->kPreviousWorldTranslate != NiPoint3_ZERO)
         return Get3D()->kPreviousWorldTranslate;
@@ -2063,26 +2063,26 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
     TESBoundObject* pBase = pObjectReference;
 
     NiPoint3 halfExtents;
-    float fLength = 0.0f;
+    float fsplineLength = 0.0f;
     pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &halfExtents, &arParams.bEndDetached);
 
     if ((pBase->ucFlags & 1) > 0) {
-        float fHalfLen = halfExtents.Length() * 2.0f;
-        if (fHalfLen > 0.0f) {
-            float fA = (fBendableSplineSagPct_uValue_str * fHalfLen * arParams.fSlack) / (fHalfLen * fHalfLen);
-            for (float fX = 0.0f; fX <= fHalfLen; fX += 0.1f) {
+        float fflatLength = halfExtents.Length() * 2.0f;
+        if (fflatLength > 0.0f) {
+            float fA = (fBendableSplineSagPct_uValue_str * fflatLength * arParams.fSlack) / (fflatLength * fflatLength);
+            for (float fX = 0.0f; fX <= fflatLength; fX += 0.1f) {
                 float fY0 = fA * fX * fX;
                 float fNextX = fX + 0.1f;
                 float fY1 = fA * fNextX * fNextX;
-                float fDY = fY1 - fY0;
-                fLength += sqrtf(fDY * fDY + 0.1f * 0.1f);
+                float dy = fY1 - fY0;
+                fsplineLength += sqrtf(dy * dy + 0.1f * 0.1f);
             }
         }
-        fLength *= 2.0f;
+        fsplineLength *= 2.0f;
     }
 
     arParams.kColor = pBase->kDefaultColor;
-    arParams.fNumTiles = ((pBase->ucFlags & 1) != 0) ? (fLength * pBase->fTilesPerLength) : pBase->fTilesPerLength;
+    arParams.fNumTiles = ((pBase->ucFlags & 1) != 0) ? (fsplineLength * pBase->fTilesPerLength) : pBase->fTilesPerLength;
     arParams.usNumSlices = pBase->usNumTiles;
     arParams.fFlexibility = pBase->fWindSensibility;
     arParams.fWindFlexibility = pBase->fWindFlexibility;
@@ -2722,7 +2722,7 @@ bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR* source, const TESO
 
 float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const
 {
-    float distance = FLT_MAX;
+    float fretval = FLT_MAX;
     if (apRef)
     {
         const uint32_t flags = apRef->FormFlags();
@@ -2738,10 +2738,10 @@ float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR*
             const float ySquared = displacement.y * displacement.y;
             const float zSquared = displacement.z * displacement.z;
             const float xSquared = displacement.x * displacement.x;
-            distance = sqrtf(xSquared + ySquared + zSquared);
+            fretval = sqrtf(xSquared + ySquared + zSquared);
         }
     }
-    return distance;
+    return fretval;
 }
 }   // namespace ns_TESObjectREFR_GetDistanceFromReference
 
@@ -3029,18 +3029,18 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
     pRef->handleRef.IncRefCount();
 
     if (aiChanged & 1) {
-        TESObjectCELL* pCell = pRef->pParentCell;
-        if (pCell) {
+        TESObjectCELL* prefcell = pRef->pParentCell;
+        if (prefcell) {
             const NiPoint3 newPos(pObject->world.translate);
             bool bReset = true;
             if (_finite(newPos.x) && _finite(newPos.y) && _finite(newPos.z) && !_isnan(newPos.x) &&
                 !_isnan(newPos.y) && !_isnan(newPos.z)) {
                 bReset = false;
                 bool bFell = false;
-                if (pCell->IsInterior()) {
-                    NiNode* pNode = pCell->GetChildNode(::TESObjectCELL::CN_STATIC);
-                    if (pNode) {
-                        NiBound bound = pNode->worldBound;
+                if (prefcell->IsInterior()) {
+                    NiNode* pstatic3D = prefcell->GetChildNode(::TESObjectCELL::CN_STATIC);
+                    if (pstatic3D) {
+                        NiBound bound = pstatic3D->worldBound;
                         if (bound.center != NiPoint3_ZERO &&
                             bound.center.z - pObject->world.translate.z > bound.radius) {
                             bReset = true;
@@ -3048,8 +3048,8 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                                 bFell = true;
                         }
                     }
-                } else if (pCell->GetLand() && pCell->GetHideLand(newPos) < 2) {
-                    float fMinZ = pCell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
+                } else if (prefcell->GetLand() && prefcell->GetHideLand(newPos) < 2) {
+                    float fMinZ = prefcell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
                     if (fMinZ > pObject->world.translate.z) {
                         bReset = true;
                         if (fMinZ > pRef->GetLookingAtLocation().z)
@@ -3059,18 +3059,18 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                 if (bFell) {
                     NiPoint3 safepos(NiPoint3_ZERO);
                     NiPoint3 ignore;
-                    pCell->GetCOCPlacementInfo(safepos, ignore, false);
+                    prefcell->GetCOCPlacementInfo(safepos, ignore, false);
                     pRef->SetPosition(safepos);
                 }
             }
             if (bReset) {
-                NiAVObject* p3D = pRef->Get3D();
-                if (p3D) {
-                    p3D->local.translate = pRef->GetLookingAtLocation();
-                    p3D->local.rotate = NiMatrix3_IDENTITY;
-                    bhkNPCollisionObject_ResetSim(p3D, true);
+                NiAVObject* p3d = pRef->Get3D();
+                if (p3d) {
+                    p3d->local.translate = pRef->GetLookingAtLocation();
+                    p3d->local.rotate = NiMatrix3_IDENTITY;
+                    bhkNPCollisionObject_ResetSim(p3d, true);
                     NiUpdateData UpdateData(0.0f, 1);
-                    p3D->Update(UpdateData);
+                    p3d->Update(UpdateData);
                 }
             }
         }
@@ -3106,11 +3106,11 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 
         if (!tes_2->pInteriorCell) {
             TESWorldSpace* pWorld = tes_2->GetWorldSpace();
-            Actor* pActor = AsActor(pRef);
-            if (pActor)
-                pActor->uiActorFlags &= ~0x2000u;
+            Actor* pac = AsActor(pRef);
+            if (pac)
+                pac->uiActorFlags &= ~0x2000u;
             TESObjectCELL* pNewCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromWorldCoord(pRef->location.x, pRef->location.y, pWorld, false);
-            if (pNewCell != pCell) {
+            if (pNewCell != prefcell) {
                 if (!pNewCell) {
                     bool bAllowChanges = SetThreadAllowChanges(false);
                     TESObjectREFR_SetLocationOnReference(pRef, oldloc);
@@ -3119,9 +3119,9 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                 } else {
                     TESObjectREFR_MoveRefToNewSpace(pRef, 0, pWorld);
                     if (!AsActor(pRef) && pRef->Get3D() && !pRef->TestLoadedFlag(5) && !pRef->TestLoadedFlag(13)) {
-                        NiNode* pDynamic = pNewCell->DynamicNode();
-                        if (pDynamic)
-                            TESObjectCELL_QueueAttachChild(pRef, pDynamic, true);
+                        NiNode* pdynamic = pNewCell->DynamicNode();
+                        if (pdynamic)
+                            TESObjectCELL_QueueAttachChild(pRef, pdynamic, true);
                     }
                 }
             }
@@ -3155,17 +3155,17 @@ class TESObjectREFR { public:
 };
 // src: PC_PDB_2019 0x140410b80
 float TESObjectREFR::GetRelevantWaterHeight() const {
- float result;
+ float fretVal;
  LoadedWaterData* data = pLoadedData;
  if(data) {
-  result = data->waterHeight;
-  if(result != real_ff7fffff) return result;
+  fretVal = data->waterHeight;
+  if(fretVal != real_ff7fffff) return fretVal;
  } else {
-  result = real_ff7fffff;
+  fretVal = real_ff7fffff;
  }
  TESObjectCELL* cell = pParentCell;
  if(cell) return TESObjectCELL_GetExteriorWaterHeight(cell);
- return result;
+ return fretVal;
 }
 }   // namespace ns_TESObjectREFR_GetRelevantWaterHeight
 
@@ -3670,19 +3670,19 @@ void TESObjectREFR::AttachEnchantmentVisuals(NiAVObject* ap3D, TESForm* apItemOv
         apExtra = spExtraList;
     if (!apItemOverride)
         apItemOverride = pObjectReference;
-    EnchantmentItem* pEnchantment = TESEnchantableForm::GetFormEnchanting(apItemOverride, apExtra);
-    if (!pEnchantment)
+    EnchantmentItem* penchantment = TESEnchantableForm::GetFormEnchanting(apItemOverride, apExtra);
+    if (!penchantment)
         return;
-    if (pEnchantment->GetCastingType() &&
+    if (penchantment->GetCastingType() &&
         spExtraList->GetCurrentCharge() == 0.0f)
         return;
-    EffectSetting* pEffect = pEnchantment->GetAVEffect();
-    if (!pEffect)
+    EffectSetting* pavEffect = penchantment->GetAVEffect();
+    if (!pavEffect)
         return;
-    TESEffectShader* pShader = pEffect->pHitEffectArt ? pEffect->pHitEffectArt->pEffectShader : pEffect->pEffectShader;
-    if (!pShader)
+    TESEffectShader* pshader = pavEffect->pHitEffectArt ? pavEffect->pHitEffectArt->pEffectShader : pavEffect->pEffectShader;
+    if (!pshader)
         return;
-    ReferenceEffect::InstantiateTransientHitEffect<TESEffectShader, ShaderReferenceEffect>(this, pShader, -1.0f, 0, false,
+    ReferenceEffect::InstantiateTransientHitEffect<TESEffectShader, ShaderReferenceEffect>(this, pshader, -1.0f, 0, false,
                                                                                           false, ap3D, ap3D != 0);
 }
 }   // namespace ns_TESObjectREFR_AttachEnchantmentVisuals
@@ -3744,19 +3744,19 @@ void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
     if (!pExtra)
         return;
 
-    ActorValueStorage* pStorage = &reinterpret_cast<ExtraActorValueStorage*>(pExtra)->storage;
-    if (!pStorage)
+    ActorValueStorage* pstorage = &reinterpret_cast<ExtraActorValueStorage*>(pExtra)->storage;
+    if (!pstorage)
         return;
 
     float fbaseValue = 0.0f;
-    if (!pStorage->GetBaseValueAt(arInfo, fbaseValue) || fbaseValue == arInfo.fDefaultValue)
-        pStorage->RemoveBaseActorValue(arInfo);
+    if (!pstorage->GetBaseValueAt(arInfo, fbaseValue) || fbaseValue == arInfo.fDefaultValue)
+        pstorage->RemoveBaseActorValue(arInfo);
 
-    Modifiers const* pMods = pStorage->GetModifiers(arInfo);
-    if (pMods && pMods->GetAllZero())
-        pStorage->DeleteModifiers(arInfo);
+    Modifiers const* pmodifiers = pstorage->GetModifiers(arInfo);
+    if (pmodifiers && pmodifiers->GetAllZero())
+        pstorage->DeleteModifiers(arInfo);
 
-    if (pStorage->IsEmpty()) {
+    if (pstorage->IsEmpty()) {
         ExtraDataList* pList2 = pExtraList;
         LockRef guard2 = { &pList2->lock };
         guard2.p->LockForWrite();
@@ -3911,34 +3911,34 @@ namespace
 	// src: PC_PDB_2019 0x140416a70 (Shared/TESForms/World/TESObjectREFR.cpp)
 	const BGSSoundDescriptorForm* GetSoundForBaseObj(const TESObjectREFR& arRef)
 	{
-		const BGSSoundDescriptorForm* pSound = 0;
+		const BGSSoundDescriptorForm* presult = 0;
 		TESForm* pBase = arRef.data.pObjectReference;
 		switch (pBase->formType)
 		{
 		case FORM_TERM:
-			pSound = static_cast<TESObjectACTI*>(pBase)->pSoundLoop;
-			if (!pSound)
-				pSound = BGSAudio_QDefaultTerminalLoop();
+			presult = static_cast<TESObjectACTI*>(pBase)->pSoundLoop;
+			if (!presult)
+				presult = BGSAudio_QDefaultTerminalLoop();
 			break;
 		case FORM_MSTT:
-			pSound = static_cast<BGSMovableStatic*>(pBase)->pSoundLoop;
+			presult = static_cast<BGSMovableStatic*>(pBase)->pSoundLoop;
 			break;
 		case FORM_ACTI:
 		case FORM_DOOR:
-			pSound = static_cast<TESObjectACTI*>(pBase)->pSoundLoop;
+			presult = static_cast<TESObjectACTI*>(pBase)->pSoundLoop;
 			break;
 		case FORM_LIGH:
-			pSound = static_cast<TESObjectLIGH*>(pBase)->pSound;
+			presult = static_cast<TESObjectLIGH*>(pBase)->pSound;
 			break;
 		case FORM_SOUN:
 		{
 			TESSound* pSoundForm = static_cast<TESSound*>(pBase);
 			if (pSoundForm->fRepeatMin == 0.0f && pSoundForm->fRepeatMax == 0.0f)
-				pSound = pSoundForm->pDescriptor;
+				presult = pSoundForm->pDescriptor;
 			break;
 		}
 		}
-		return pSound;
+		return presult;
 	}
 }
 
@@ -4035,12 +4035,12 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CalcContainerWeight>(
     CalcContainerWeight& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* stack = spStackData.ptr;
+    Stack* pstack = spStackData.ptr;
     while (result == BSContainer::Continue) {
-        if (!stack)
+        if (!pstack)
             break;
-        result = arFunctor(*stack);
-        stack = stack->spNextStack.ptr;
+        result = arFunctor(*pstack);
+        pstack = pstack->spNextStack.ptr;
     }
     return result;
 }

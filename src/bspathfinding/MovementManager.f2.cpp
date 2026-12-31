@@ -27,14 +27,14 @@ bool MovementArbitrationAverage_float_Arbitrate(void* self, WeightedModifierVisi
     bool result = false;
     if (arVisitor.vftable->GetFirst(&arVisitor, modifier))
     {
-        float fWeight = modifier.fWeight;
+        float ftotalWeight = modifier.fWeight;
         bool hasNext = true;
-        while (fWeight == 0.0f)
+        while (ftotalWeight == 0.0f)
         {
             hasNext = arVisitor.vftable->GetNext(&arVisitor, modifier);
             if (!hasNext)
                 break;
-            fWeight = modifier.fWeight;
+            ftotalWeight = modifier.fWeight;
         }
         if (hasNext)
         {
@@ -47,13 +47,13 @@ bool MovementArbitrationAverage_float_Arbitrate(void* self, WeightedModifierVisi
                     if (weight != 0.0f)
                     {
                         arRetValue = modifier.Value + arRetValue;
-                        fWeight = fWeight + weight;
+                        ftotalWeight = ftotalWeight + weight;
                     }
                 } while (arVisitor.vftable->GetNext(&arVisitor, modifier));
             }
-            if (fWeight != 0.0f)
+            if (ftotalWeight != 0.0f)
             {
-                arRetValue = arRetValue / fWeight;
+                arRetValue = arRetValue / ftotalWeight;
                 result = true;
             }
         }

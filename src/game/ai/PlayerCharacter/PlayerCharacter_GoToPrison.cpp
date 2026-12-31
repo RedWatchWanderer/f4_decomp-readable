@@ -191,10 +191,10 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
         ExtraDataList_RemoveTrespassPackage(spExtraList.pPtr);
     MagicTarget_DispelAllSpells(this, true);
 
-    TESObjectREFR *prison = pCurrentPrisonFaction->CrimeData.pFactionJailMarker;
-    BGSLocation *location = 0;
-    if (prison)
-        location = TESObjectREFR_GetCurrentLocation(prison);
+    TESObjectREFR *pprisonmarker = pCurrentPrisonFaction->CrimeData.pFactionJailMarker;
+    BGSLocation *plocation = 0;
+    if (pprisonmarker)
+        plocation = TESObjectREFR_GetCurrentLocation(pprisonmarker);
     JailStoryEvent jailevent;
     {
         NiPointer<TESObjectREFR> guard;
@@ -202,14 +202,14 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(speaker, guard);
         unsigned bounty = GetCrimeGoldValue(apFaction);
         TESObjectREFR *speakerRef = guard;
-        BGSJailEvent_ctor(&jailevent, speakerRef, bounty, pCurrentPrisonFaction, location);
+        BGSJailEvent_ctor(&jailevent, speakerRef, bounty, pCurrentPrisonFaction, plocation);
     }
     BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSJailEvent_uiIndex, &jailevent);
     Jailing::Event event;
     BSTEventSource_Jailing_Event_Notify(&Jailing_QEventSource(), event);
 
-    if (prison) {
-        RefHandle destination = TESObjectREFR_GetTeleport(prison)->hLinkedDoor;
+    if (pprisonmarker) {
+        RefHandle destination = TESObjectREFR_GetTeleport(pprisonmarker)->hLinkedDoor;
         NiPointer<TESObjectREFR> spinsideprison;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(destination, spinsideprison);
         TESObjectREFR *inside = spinsideprison;

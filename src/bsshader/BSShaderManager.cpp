@@ -837,9 +837,9 @@ void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abO
     }
 
     for (unsigned axis = 0; axis < 3; ++axis) {
-        for (unsigned end = 0; end < 2; ++end) {
+        for (unsigned uidir = 0; uidir < 2; ++uidir) {
             AxisPoint normal = NiPoint3_ZERO;
-            normal[axis] = end ? 1.0f : -1.0f;
+            normal[axis] = uidir ? 1.0f : -1.0f;
             const AxisTransform &t = BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
             AxisVector offset;
             offset.v[0] = t.translation.x;
@@ -853,9 +853,9 @@ void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abO
             step.reg = _mm_mul_ps(_mm_load_ps(rotated), _mm_set1_ps(t.scale));
             AxisVector result = offset + step;
             __m128 point = result.reg;
-            aOutColorsA[axis].ends[end].x = point.m128_f32[0];
-            aOutColorsA[axis].ends[end].y = point.m128_f32[1];
-            aOutColorsA[axis].ends[end].z = point.m128_f32[2];
+            aOutColorsA[axis].ends[uidir].x = point.m128_f32[0];
+            aOutColorsA[axis].ends[uidir].y = point.m128_f32[1];
+            aOutColorsA[axis].ends[uidir].z = point.m128_f32[2];
         }
     }
 }
@@ -1649,17 +1649,17 @@ void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -1691,9 +1691,9 @@ void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*aF
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -1755,16 +1755,16 @@ void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* aFu
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->key, entry->value);
                     entry->next = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             entry = map->buckets;
@@ -1942,8 +1942,8 @@ int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* apAVObj
         if (Leaf* leaf = apAVObject->AsLeaf()) {
             result = SetEmittanceFunctor_operator_call(visitor, leaf);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -2595,18 +2595,18 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
 
     Shape* shape = object->AsShape();
     if (shape && !shape->skin) {
-        ShaderProperty* shader = shape->shader;
-        if (shader && shader->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
-            if (!((shader->flags & 0x2000000000000000ULL) > 0)) {
-                AlphaProperty* alpha = shape->alpha;
-                if (!alpha || !(alpha->flags & 1) || (shader->flags & 0x4000000) > 0) {
-                    BSLightingShaderMaterial* material = shader->material;
-                    BSTextureSet* textureSet = material->spTextureSet;
+        ShaderProperty* pprop = shape->shader;
+        if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
+            if (!((pprop->flags & 0x2000000000000000ULL) > 0)) {
+                AlphaProperty* palph = shape->alpha;
+                if (!palph || !(palph->flags & 1) || (pprop->flags & 0x4000000) > 0) {
+                    BSLightingShaderMaterial* pmat = pprop->material;
+                    BSTextureSet* textureSet = pmat->spTextureSet;
                     if (textureSet)
                         _InterlockedIncrement(&textureSet->m_uiRefCount);
 
                     MaterialKey db;
-                    db.type = material->GetType();
+                    db.type = pmat->GetType();
                     if (textureSet) {
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), 2, 0);
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), 2, 0);
@@ -2622,18 +2622,18 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                         db.textures[4] = 0;
                         db.textures[5] = 0;
                     }
-                    if (alpha) {
-                        db.blend = alpha->flags & 1;
-                        db.srcBlend = (alpha->flags >> 1) & 0xf;
-                        db.dstBlend = (alpha->flags >> 5) & 0xf;
+                    if (palph) {
+                        db.blend = palph->flags & 1;
+                        db.srcBlend = (palph->flags >> 1) & 0xf;
+                        db.dstBlend = (palph->flags >> 5) & 0xf;
                     } else {
                         db.blend = false;
                         db.srcBlend = 6;
                         db.dstBlend = 7;
                     }
-                    db.flagA = (shader->flags & 0x4000000) > 0;
-                    db.flagB = (shader->flags & 0x1000) > 0;
-                    db.flagC = (shader->flags & 0x2000000000000000ULL) > 0;
+                    db.flagA = (pprop->flags & 0x4000000) > 0;
+                    db.flagB = (pprop->flags & 0x1000) > 0;
+                    db.flagC = (pprop->flags & 0x2000000000000000ULL) > 0;
 
                     uint32_t uipropCRC = 0;
                     BSCRC32_GenerateCRC(&uipropCRC, &db, sizeof(db), 0);
@@ -2720,15 +2720,15 @@ extern "C" char BSLightingShaderProperty_ms_RTTI;
 // Copies the triple into a matching target of the right type.  src: reasoned name
 int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
 {
-    Target* pTarget = apGeometry->m_pTarget;
-    if (pTarget != NULL)
+    Target* pshaderProperty = apGeometry->m_pTarget;
+    if (pshaderProperty != NULL)
     {
-        uint64_t uiFlags = pTarget->m_uiFlags;
+        uint64_t uiFlags = pshaderProperty->m_uiFlags;
         if ((uiFlags & 0x20000000) > 0)
         {
-            if (pTarget->GetType() == &BSLightingShaderProperty_ms_RTTI)
+            if (pshaderProperty->GetType() == &BSLightingShaderProperty_ms_RTTI)
             {
-                Triple* pDst = pTarget->m_pTriple;
+                Triple* pDst = pshaderProperty->m_pTriple;
                 Triple* pSrc = pSource->m_pTriple;
                 *pDst = *pSrc;
             }
@@ -3505,7 +3505,7 @@ void BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
 void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3524,24 +3524,24 @@ void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSGeometry
 
@@ -3564,29 +3564,29 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

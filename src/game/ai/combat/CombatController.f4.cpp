@@ -1780,12 +1780,12 @@ void CombatController::FirstUpdate() {
   Actor_StopMoving(spattacker.actor, 1.0f);
   ActorRef sptarget(ActorSource(spCachedTarget, ActorHandle(hTarget)));
   if (sptarget.actor) {
-    bool detected = CombatGroup_GetTargetDetectionLevel(pCombatGroup, sptarget.actor) > 0;
+    bool bdetected = CombatGroup_GetTargetDetectionLevel(pCombatGroup, sptarget.actor) > 0;
     if (Actor_IsInActiveCombat(spattacker.actor)) {
-      int topic = detected ? 0x42 : (CombatGroup_GetTargetObserved(pCombatGroup, sptarget.actor) ? 0x43 : 0x41);
+      int topic = bdetected ? 0x42 : (CombatGroup_GetTargetObserved(pCombatGroup, sptarget.actor) ? 0x43 : 0x41);
       CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, 5, topic, true, -1.0f);
     }
-    Actor_NotifyCombatStateChanged(spattacker.actor, detected ? 1 : 2);
+    Actor_NotifyCombatStateChanged(spattacker.actor, bdetected ? 1 : 2);
   }
 }
 }   // namespace ns_CombatController_FirstUpdate
@@ -2445,10 +2445,10 @@ public:
 // src: PC_PDB_2019 0x14089ea60
 void CombatController::UpdateCurrentCombatStyle()
 {
-    TESCombatStyle* pOldStyle = pCurrentCombatStyle;
+    TESCombatStyle* poldCombatStyle = pCurrentCombatStyle;
     CombatHandlePtr<Actor> spattacker(GetAttacker());
     pCurrentCombatStyle = spattacker->GetCombatStyle();
-    if (pOldStyle != pCurrentCombatStyle)
+    if (poldCombatStyle != pCurrentCombatStyle)
     {
         pCombatInventory->usFlags |= 1;
 
@@ -2471,15 +2471,15 @@ void CombatController::UpdateCurrentCombatStyle()
             atexit(atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement);
         }
 
-        if (pCurrentCombatStyle->IsFlanking() && (!pOldStyle || !pOldStyle->IsFlanking()))
+        if (pCurrentCombatStyle->IsFlanking() && (!poldCombatStyle || !poldCombatStyle->IsFlanking()))
         {
             SetBehaviorTree(closeMovement, BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance().FindTree(flankingMovement));
         }
-        else if (pCurrentCombatStyle->IsCharging() && (!pOldStyle || !pOldStyle->IsCharging()))
+        else if (pCurrentCombatStyle->IsCharging() && (!poldCombatStyle || !poldCombatStyle->IsCharging()))
         {
             SetBehaviorTree(closeMovement, BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance().FindTree(chargingMovement));
         }
-        else if (pCurrentCombatStyle->IsDueling() && pOldStyle && !pOldStyle->IsDueling())
+        else if (pCurrentCombatStyle->IsDueling() && poldCombatStyle && !poldCombatStyle->IsDueling())
         {
             ClearBehaviorTree(closeMovement);
         }

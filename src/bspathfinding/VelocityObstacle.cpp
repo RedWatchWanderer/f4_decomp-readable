@@ -1576,17 +1576,17 @@ unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* 
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = aValue->u0;
 	v1->u8 = (unsigned short)aValue->u8;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 
@@ -1607,17 +1607,17 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.m_o8 = pThis;
 
-    uint32_t uIdx = BSTArrayBase_AddUninitialized((char*)pThis + 0x80, &functor, uSize, 0xC);
-    if (uIdx != 0xFFFFFFFF) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)pThis + 0x80, &functor, uSize, 0xC);
+    if (iindex != 0xFFFFFFFF) {
         void* pData = (*(uint32_t*)pThis & 0x80000000) ? (void*)((char*)pThis + 8) : *(void**)((char*)pThis + 8);
-        NiPoint3* pElem = (NiPoint3*)((char*)pData + (uint64_t)uIdx * 0xC);
+        NiPoint3* pElem = (NiPoint3*)((char*)pData + (uint64_t)iindex * 0xC);
         if (pElem) {
             pElem->x = aValue->x;
             pElem->y = aValue->y;
             pElem->z = aValue->z;
         }
     }
-    return uIdx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add
 

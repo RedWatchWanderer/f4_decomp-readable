@@ -1695,9 +1695,9 @@ void TerminalMenu::SetMode(Mode nextMode)
         if (GetSelectedIndex() < itemCount) {
             const BGSTerminal::MenuItem* item = menuItems[GetSelectedIndex()].item;
             if ((item->flags & BGSTerminal::MenuItem::kDisplayText) && item->text) {
-                const char* localizedText = GetTextAfterLocalizationId(*item->text);
-                if (localizedText) {
-                    BSString strdisplayText(localizedText);
+                const char* pdisplayText = GetTextAfterLocalizationId(*item->text);
+                if (pdisplayText) {
+                    BSString strdisplayText(pdisplayText);
                     TerminalMenuUtils::PrepareTextForDisplay(strdisplayText);
                     SetDisplayText(strdisplayText.c_str());
                     ActivateList(false);

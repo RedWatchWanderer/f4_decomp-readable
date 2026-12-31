@@ -847,8 +847,8 @@ bool PreloadState::ReadMipsToTexture(Stream& arStream, char* apDest)
         apDest = output;
     }
 
-    const unsigned lastChunk = arStream.lastRequestedChunk;
-    while (arStream.currentChunk <= lastChunk && success) {
+    const unsigned uilastChunk = arStream.lastRequestedChunk;
+    while (arStream.currentChunk <= uilastChunk && success) {
         arStream.detail->SetInputSize(arStream.chunks[arStream.currentChunk].packedSize);
         arStream.detail->SetInput(currentInput);
         if (!arStream.detail->needsShadowBuffer) {
@@ -1008,10 +1008,10 @@ bool PreloadState::ReadNextMip(Stream& arStream, void* apDest, size_t auiDestSiz
                 if (!arStream.pStreamDetail->HasAvailIn()) {
                     pInputPos += arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
                     ++arStream.uiCurrentChunk;
-                    uint32_t sz = arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
-                    memcpy_s(pShadowBuffer, sz, pInputPos, sz);
+                    uint32_t uiInputSize = arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
+                    memcpy_s(pShadowBuffer, uiInputSize, pInputPos, uiInputSize);
                     arStream.pStreamDetail->SetNextIn(pShadowBuffer);
-                    arStream.pStreamDetail->SetAvailIn(sz);
+                    arStream.pStreamDetail->SetAvailIn(uiInputSize);
                 }
                 arStream.uiShadowAvail = arStream.pChunkA[arStream.uiCurrentChunk].uiUncompressedSize;
                 arStream.pStreamDetail->SetNextOut(arStream.pShadowBuffer);
@@ -1540,9 +1540,9 @@ struct BSTextureStreamer
 bool BSTextureStreamer::ReadState::ReadNextMip(Stream& arStream, void* apDest, unsigned __int64 auiDestSize) // src: PC_PDB_2019 0x141cafc10
 {
     bool succeeded = true;
-    char* pDest = (char*)apDest;
+    char* pdest = (char*)apDest;
 
-    for (unsigned __int64 remain = auiDestSize; remain != 0; )
+    for (unsigned __int64 uiremain = auiDestSize; uiremain != 0; )
     {
         if (!succeeded)
             break;
@@ -1558,12 +1558,12 @@ bool BSTextureStreamer::ReadState::ReadNextMip(Stream& arStream, void* apDest, u
                 uiTagVals[uiWhichWait] = 0;
                 uiTags[uiWhichWait] = 0;
 
-                unsigned int bufferSize = uiBufferSize;
+                unsigned int uitoread = uiBufferSize;
                 unsigned int remainIn = uiRemainIn;
-                if (remainIn < bufferSize)
-                    bufferSize = remainIn;
-                uiRemainIn = remainIn - bufferSize;
-                arStream.pStreamDetail->SetAvailableIn(bufferSize);
+                if (remainIn < uitoread)
+                    uitoread = remainIn;
+                uiRemainIn = remainIn - uitoread;
+                arStream.pStreamDetail->SetAvailableIn(uitoread);
                 arStream.pStreamDetail->SetInputBuffer(pBuffers[uiWhichWait]);
             }
 
@@ -1591,14 +1591,14 @@ bool BSTextureStreamer::ReadState::ReadNextMip(Stream& arStream, void* apDest, u
         unsigned int avail = arStream.uiShadowAvail;
         if (avail != 0)
         {
-            unsigned __int64 n = remain < avail ? remain : avail;
-            if (pDest)
+            unsigned __int64 n = uiremain < avail ? uiremain : avail;
+            if (pdest)
             {
-                memcpy_s(pDest, n, pCurrentOut, n);
-                pDest += n;
+                memcpy_s(pdest, n, pCurrentOut, n);
+                pdest += n;
             }
             pCurrentOut += n;
-            remain -= n;
+            uiremain -= n;
             arStream.uiShadowAvail -= (unsigned int)n;
         }
     }
@@ -1709,7 +1709,7 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
 {
     bool succeeded = true;
 
-    for (unsigned __int64 remain = aSkipCount; remain != 0; )
+    for (unsigned __int64 uiremain = aSkipCount; uiremain != 0; )
     {
         if (!succeeded)
             break;
@@ -1745,12 +1745,12 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
                 uiTagVals[uiWhichWait] = 0;
                 uiTags[uiWhichWait] = 0;
 
-                unsigned int bufferSize = uiBufferSize;
+                unsigned int uitoread = uiBufferSize;
                 unsigned int remainIn = uiRemainIn;
-                if (remainIn < bufferSize)
-                    bufferSize = remainIn;
-                uiRemainIn = remainIn - bufferSize;
-                arStream.pStreamDetail->SetAvailableIn(bufferSize);
+                if (remainIn < uitoread)
+                    uitoread = remainIn;
+                uiRemainIn = remainIn - uitoread;
+                arStream.pStreamDetail->SetAvailableIn(uitoread);
                 arStream.pStreamDetail->SetInputBuffer(pBuffers[uiWhichWait]);
             }
 
@@ -1778,10 +1778,10 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
         unsigned int avail = arStream.uiShadowAvail;
         if (avail != 0)
         {
-            unsigned __int64 n = remain < avail ? remain : avail;
-            pCurrentOut += n;
-            remain -= n;
-            arStream.uiShadowAvail -= (unsigned int)n;
+            unsigned __int64 toskip = uiremain < avail ? uiremain : avail;
+            pCurrentOut += toskip;
+            uiremain -= toskip;
+            arStream.uiShadowAvail -= (unsigned int)toskip;
         }
     }
 
@@ -2011,8 +2011,8 @@ bool DecompressThroughShadowBuffer(Stream& aStream, char*& arpRealOut)
     char* out = arpRealOut;
     aStream.pStreamDetail->v4(aStream.uiShadowBufferSize);
     aStream.pStreamDetail->v11(aStream.pShadowBuffer);
-    bool result = aStream.pStreamDetail->v12();
-    while (result) {
+    bool success = aStream.pStreamDetail->v12();
+    while (success) {
         char* current = aStream.pStreamDetail->v10();
         size_t count = static_cast<size_t>(current - previous);
         previous = aStream.pStreamDetail->v10();
@@ -2022,13 +2022,13 @@ bool DecompressThroughShadowBuffer(Stream& aStream, char*& arpRealOut)
         aStream.pStreamDetail->v11(aStream.pShadowBuffer);
         if (!aStream.pStreamDetail->v5())
             break;
-        result = aStream.pStreamDetail->v12();
-        if (result != true)
+        success = aStream.pStreamDetail->v12();
+        if (success != true)
             break;
     }
     arpRealOut = out;
     etMemContextS = ctx.old;
-    return result;
+    return success;
 }
 
 } // namespace BSTextureStreamer
@@ -2743,31 +2743,31 @@ static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
 
 // src: reasoned name (intrusive red-black tree delete fixup, left case)
 bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* w = arpParent->right;
-    if (w->IsRed()) {
-        w->parentAndColor |= 1;
+    TaggedRBNode* ptemp = arpParent->right;
+    if (ptemp->IsRed()) {
+        ptemp->parentAndColor |= 1;
         arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        w = arpParent->right;
+        ptemp = arpParent->right;
     }
-    TaggedRBNode* wl = w->left;
-    TaggedRBNode* wr = w->right;
+    TaggedRBNode* ptempChild0 = ptemp->left;
+    TaggedRBNode* wr = ptemp->right;
     bool done = false;
-    if ((wl == 0 || wl->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        w->parentAndColor &= ~static_cast<uintptr_t>(1);
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            wl->parentAndColor |= 1;
-            w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft(arpTreeRoot, w);
-            w = arpParent->right;
+            ptempChild0->parentAndColor |= 1;
+            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft(arpTreeRoot, ptemp);
+            ptemp = arpParent->right;
         }
-        w->SetBlackMasked(arpParent->IsBlack());
+        ptemp->SetBlackMasked(arpParent->IsBlack());
         arpParent->parentAndColor |= 1;
-        if (w->right != 0) {
-            w->right->parentAndColor |= 1;
+        if (ptemp->right != 0) {
+            ptemp->right->parentAndColor |= 1;
         }
         BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight(arpTreeRoot, arpParent);
         done = true;
@@ -2942,31 +2942,31 @@ static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
 
 // src: reasoned name (intrusive red-black tree delete fixup, right case)
 bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* w = arpParent->left;
-    if (w->IsRed()) {
-        w->parentAndColor |= 1;
+    TaggedRBNode* ptemp = arpParent->left;
+    if (ptemp->IsRed()) {
+        ptemp->parentAndColor |= 1;
         arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        w = arpParent->left;
+        ptemp = arpParent->left;
     }
-    TaggedRBNode* wl = w->right;
-    TaggedRBNode* wr = w->left;
+    TaggedRBNode* ptempChild0 = ptemp->right;
+    TaggedRBNode* wr = ptemp->left;
     bool done = false;
-    if ((wl == 0 || wl->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        w->parentAndColor &= ~static_cast<uintptr_t>(1);
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            wl->parentAndColor |= 1;
-            w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight(arpTreeRoot, w);
-            w = arpParent->left;
+            ptempChild0->parentAndColor |= 1;
+            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight(arpTreeRoot, ptemp);
+            ptemp = arpParent->left;
         }
-        w->SetBlackMasked(arpParent->IsBlack());
+        ptemp->SetBlackMasked(arpParent->IsBlack());
         arpParent->parentAndColor |= 1;
-        if (w->left != 0) {
-            w->left->parentAndColor |= 1;
+        if (ptemp->left != 0) {
+            ptemp->left->parentAndColor |= 1;
         }
         BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft(arpTreeRoot, arpParent);
         done = true;
@@ -3225,10 +3225,10 @@ typedef BSTextureStreamer::TextureRequest RBNode;
 typedef BSTIntrusiveRBTree<RBNode, uint64_t, BSTextureStreamer::TextureRequestAccess> TreeType;
 
 bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* apGrandparent) {
-    RBNode* uncle = apGrandparent->right;
-    if (uncle && uncle->isRed()) {
+    RBNode* puncle = apGrandparent->right;
+    if (puncle && puncle->isRed()) {
         (*apParent)->setBlack();
-        uncle->setBlack();
+        puncle->setBlack();
         RBNode* ggp = apGrandparent->parent();
         *apParent = ggp;
         if (!ggp) {
@@ -3423,10 +3423,10 @@ typedef BSTextureStreamer::TextureRequest RBNode;
 typedef BSTIntrusiveRBTree<RBNode, uint64_t, BSTextureStreamer::TextureRequestAccess> TreeType;
 
 bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* apGrandparent) {
-    RBNode* uncle = apGrandparent->left;
-    if (uncle && uncle->isRed()) {
+    RBNode* puncle = apGrandparent->left;
+    if (puncle && puncle->isRed()) {
         (*apParent)->setBlack();
-        uncle->setBlack();
+        puncle->setBlack();
         RBNode* ggp = apGrandparent->parent();
         *apParent = ggp;
         if (!ggp) {
@@ -3724,13 +3724,13 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolic
     uint32_t hash;
     BSCRC32_GenerateCRC(&hash, aKey, 12, 0);
     uint32_t h = hash;
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_BSResource(self, self->entries, h, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSResource(self, self->entries, h, aKey, aValue, arPreviousValue);
+    while (iresult == 0)
     {
         BSTScatterTableBase_Rehash_BSResource_ID(self);
-        result = BSTScatterTableKernel_SetAtIfNotPresent_BSResource(self, self->entries, h, aKey, aValue, arPreviousValue);
+        iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSResource(self, self->entries, h, aKey, aValue, arPreviousValue);
     }
-    return result == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
@@ -4248,10 +4248,10 @@ LocalHeap::LocalHeap()
     uiAllocatedBlocks = 0;
     if (VirtualAlloc(base, 0x2000000, MEM_COMMIT, PAGE_READWRITE) != 0)
     {
-        FreeBlock* block = (FreeBlock*)pMemoryBase;
-        block->Size = 0x1fffff0;
-        block->pNext = 0;
-        InsertFreeBlock(block);
+        FreeBlock* pfreeBlock = (FreeBlock*)pMemoryBase;
+        pfreeBlock->Size = 0x1fffff0;
+        pfreeBlock->pNext = 0;
+        InsertFreeBlock(pfreeBlock);
     }
 }
 }
@@ -5365,13 +5365,13 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(ConcurrentRing
 
     position &= 0x3f;
     queue->slots[position] = apElement;
-    long published = queue->published.index;
-    uint32_t slot = published & 0x3f;
+    long j = queue->published.index;
+    uint32_t slot = j & 0x3f;
     while (queue->slots[slot] && queue->published.index != queue->reserved.index &&
-           _InterlockedCompareExchange(&queue->published.index, published + 1, published) == published)
+           _InterlockedCompareExchange(&queue->published.index, j + 1, j) == j)
     {
-        published = queue->published.index;
-        slot = published & 0x3f;
+        j = queue->published.index;
+        slot = j & 0x3f;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest
@@ -5439,26 +5439,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0xfff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0xfff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0xfff]) {
+    items[i & 0xfff] = apElement;
+    long j = writeTail;
+    if (items[j & 0xfff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0xfff]);
+            j = writeTail;
+        } while (items[j & 0xfff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest
@@ -7351,7 +7351,7 @@ struct ResourceTree
 
 bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(ResourcePath& arCursor, const ResourceId& arKey)
 {
-    bool found = false;
+    bool bresult = false;
     uint32_t depth = 0;
     if (arCursor.levels[0].node != root.node)
     {
@@ -7378,13 +7378,13 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(ResourcePath&
         }
         else
         {
-            found = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(node, arKey, &arCursor.indices[level]);
+            bresult = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(node, arKey, &arCursor.indices[level]);
             ++depth;
         }
     } while (depth < height);
 
     arCursor.depth = depth;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer
 
@@ -7543,24 +7543,24 @@ bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextur
 {
     bool bResult = false;
     if (arCursor.uiDepth == uiDepth) {
-        uint32_t uiLevel = arCursor.uiDepth - 1;
-        PagePtr pPage = arCursor.PageA[uiLevel].pPage;
-        uint32_t uiPos = arCursor.uiPosA[uiLevel];
+        uint32_t uicurr = arCursor.uiDepth - 1;
+        PagePtr pleaf = arCursor.PageA[uicurr].pPage;
+        uint32_t uipos = arCursor.uiPosA[uicurr];
         if (abKeyFound) {
-            arPrevious = pPage.pLN->EntryA[uiPos];
-            pPage.pLN->EntryA[uiPos] = arEntry;
+            arPrevious = pleaf.pLN->EntryA[uipos];
+            pleaf.pLN->EntryA[uipos] = arEntry;
             bResult = true;
         } else {
-            bResult = TryInsertAt(pPage.pLN, arEntry, uiPos);
+            bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
             if (!bResult) {
-                if (uiLevel) {
-                    bResult = CursorBalancedInsert(arCursor, pPage.pLN, arEntry, uiPos, uiLevel - 1, BSIntToType<1>());
+                if (uicurr) {
+                    bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                 } else {
                     BSResource::ID keysplit;
                     uint64_t uinewPage = 0;
                     void* pNewPage = 0;
                     if (pFPol->AllocatePage(pNewPage, uinewPage)) {
-                        InsertSplit(static_cast<LeafNode*>(pNewPage), pPage.pLN, arEntry, uiPos, keysplit);
+                        InsertSplit(static_cast<LeafNode*>(pNewPage), pleaf.pLN, arEntry, uipos, keysplit);
                         NewRoot(keysplit, uinewPage);
                         bResult = true;
                     }
@@ -7779,18 +7779,18 @@ namespace BSBTreeFile {
                 } else {
                     if (nodeIndex != 0) {
                         const unsigned int parentIndex = nodeIndex - 1;
-                        InteriorNode* parent = arCursor.PageA[parentIndex].pPage.pInterior;
-                        const unsigned int parentPos = arCursor.uiPosA[parentIndex];
-                        if (parentPos + 1 <= parent->uiCount &&
+                        InteriorNode* pparent = arCursor.PageA[parentIndex].pPage.pInterior;
+                        const unsigned int uiparentPos = arCursor.uiPosA[parentIndex];
+                        if (uiparentPos + 1 <= pparent->uiCount &&
                             Basics::TryOverflowRight(
-                                reinterpret_cast<InteriorNode*>(parent->ChildA[parentPos + 1]),
-                                node, keysplit, splitPage, pos, parent, parentPos)) {
+                                reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos + 1]),
+                                node, keysplit, splitPage, pos, pparent, uiparentPos)) {
                             pending = 0;
                         }
-                        if (pending && parentPos != 0 &&
+                        if (pending && uiparentPos != 0 &&
                             Basics::TryOverflowLeft(
-                                reinterpret_cast<InteriorNode*>(parent->ChildA[parentPos - 1]),
-                                node, keysplit, splitPage, pos, parent, parentPos)) {
+                                reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos - 1]),
+                                node, keysplit, splitPage, pos, pparent, uiparentPos)) {
                             pending = 0;
                         }
                     }
@@ -8118,13 +8118,13 @@ bool BSBTreeFile::BPTree<
     InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
     PagePtr kLeft;
     PagePtr kRight;
-    unsigned int uiParentPos = arCursor.uiPosA[auiParentIndex];
+    unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex];
 
-    unsigned int uiSiblings = (uiParentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiParentPos - 1], true)
+    unsigned int uiSiblings = (uiparentPos != 0)
+        ? (kLeft.pPage = pParent->ChildA[uiparentPos - 1], true)
         : false;
-    uiSiblings += (uiParentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiParentPos + 1], true)
+    uiSiblings += (uiparentPos + 1 <= pParent->uiKeyCount)
+        ? (kRight.pPage = pParent->ChildA[uiparentPos + 1], true)
         : false;
     if (uiSiblings != 0)
     {
@@ -8136,7 +8136,7 @@ bool BSBTreeFile::BPTree<
             arEntry,
             auiLeafPos,
             pParent,
-            uiParentPos,
+            uiparentPos,
             uidirtyMask);
     }
 
@@ -8839,10 +8839,10 @@ struct RefCounted {
 
 extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Manager* self, void** arHandle)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest(&self->unk98980);
-    void* rsi = rax;
-    bool bl = rax != nullptr;
-    if (bl) {
+    void* pereq = BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest(&self->unk98980);
+    void* rsi = pereq;
+    bool bresult = pereq != nullptr;
+    if (bresult) {
         RefCounted* rc = *reinterpret_cast<RefCounted**>(arHandle);
         _InterlockedIncrement(&rc->refCount);
         // The original keeps the incremented entry in RDX for operator=.
@@ -8850,7 +8850,7 @@ extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Manager* self, void** a
         BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(&self->unk98580, rsi);
         SetEvent(self->unk98da0);
     }
-    return bl;
+    return bresult;
 }
 }   // namespace ns_BSTextureStreamer_Manager_EscalateHandle
 
@@ -9720,7 +9720,7 @@ void Manager::ReleaseRequest(TextureRequest *&request) {
 void Manager::HandleLoadRequest(TextureModifyBatch &arWaitQueue, LocalHeap &arHeap,
                                 TextureRequest *apReq) throw() {
   MemoryContext context;
-  unsigned size;
+  unsigned uitotalSize;
   NiTexture *&destination = apReq->spTexture;
   if (!destination) {
     ReadDescriptor readDesc;
@@ -9740,13 +9740,13 @@ void Manager::HandleLoadRequest(TextureModifyBatch &arWaitQueue, LocalHeap &arHe
     }
     apReq->usFirstDesiredChunk = readDesc.firstChunk;
     apReq->usLastDesiredChunk = readDesc.lastChunk;
-    size = readDesc.chunkCount ? CalculateTotalSrcSize(apReq) : 0;
+    uitotalSize = readDesc.chunkCount ? CalculateTotalSrcSize(apReq) : 0;
   } else {
-    size = apReq->uiTotalLoadSize;
+    uitotalSize = apReq->uiTotalLoadSize;
   }
-  if (size) {
-    if (size < 0x1ffffc0) {
-      apReq->pInputBuffer = arHeap.Allocate(size);
+  if (uitotalSize) {
+    if (uitotalSize < 0x1ffffc0) {
+      apReq->pInputBuffer = arHeap.Allocate(uitotalSize);
       if (apReq->pInputBuffer) {
         StartStreamingChunks(apReq);
         Unlink(apReq);
@@ -9853,7 +9853,7 @@ struct LoadTagScope
 void BSTextureStreamer::Manager::HandleLoadToArraySliceRequest(
         TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq)
 {
-    unsigned int uiTotalLoadSize = 0;
+    unsigned int uitotalSize = 0;
     char createdSlice = 0;
 
     if (apReq->uiTotalLoadSize == 0)
@@ -9869,21 +9869,21 @@ void BSTextureStreamer::Manager::HandleLoadToArraySliceRequest(
             apReq->usFirstDesiredChunk = readDesc.usFirstDesiredChunk;
             apReq->usLastDesiredChunk = readDesc.usLastDesiredChunk;
             if (readDesc.usChunkCount != 0)
-                uiTotalLoadSize = BSTextureStreamer_Manager_CalculateTotalSrcSize(apReq);
+                uitotalSize = BSTextureStreamer_Manager_CalculateTotalSrcSize(apReq);
         }
         etMemContextS = scope.saved;
     }
     else
     {
-        uiTotalLoadSize = apReq->uiTotalLoadSize;
+        uitotalSize = apReq->uiTotalLoadSize;
         createdSlice = 1;
     }
 
-    if (uiTotalLoadSize != 0)
+    if (uitotalSize != 0)
     {
-        if (uiTotalLoadSize < 0x1ffffc0)
+        if (uitotalSize < 0x1ffffc0)
         {
-            void* pBuffer = BSTextureStreamer_LocalHeap_Allocate(&arHeap, uiTotalLoadSize);
+            void* pBuffer = BSTextureStreamer_LocalHeap_Allocate(&arHeap, uitotalSize);
             apReq->pInputBuffer = pBuffer;
             if (pBuffer != nullptr)
             {
@@ -10022,19 +10022,19 @@ void Manager::HandleModifyRequest(TextureModifyBatch& arWaitQueue, TextureModify
   TextureRequest* request = apReq;
   unsigned uioldLevel = 0;
   Unlink(request);
-  NiTexture* texture = request->spTexture;
-  if (texture->spStream) {
-    BSGraphics::Texture* old = texture->pRendererTexture;
-    if (old) {
-      unsigned oldLevel = old->degradeLevel;
-      unsigned desired = texture->DesiredDegradeLevel;
+  NiTexture* ptexture = request->spTexture;
+  if (ptexture->spStream) {
+    BSGraphics::Texture* pbsgtex = ptexture->pRendererTexture;
+    if (pbsgtex) {
+      unsigned oldLevel = pbsgtex->degradeLevel;
+      unsigned desired = ptexture->DesiredDegradeLevel;
       if (desired < oldLevel) {
         BSGraphics::Texture* pnewbsgtex = 0;
-        bool upgraded = BSGraphics_gRenderer.TextureUpgrade(old, desired, (texture->uiFlags >> 7) & 1, pnewbsgtex);
-        texture->uiFlags &= ~0x80;
-        if (pnewbsgtex != old) {
-          texture->pRendererTexture = pnewbsgtex;
-          BSGraphics_gRenderer.DecRef(old);
+        bool upgraded = BSGraphics_gRenderer.TextureUpgrade(pbsgtex, desired, (ptexture->uiFlags >> 7) & 1, pnewbsgtex);
+        ptexture->uiFlags &= ~0x80;
+        if (pnewbsgtex != pbsgtex) {
+          ptexture->pRendererTexture = pnewbsgtex;
+          BSGraphics_gRenderer.DecRef(pbsgtex);
         }
         if (upgraded) {
           request->eType = 3;
@@ -10042,14 +10042,14 @@ void Manager::HandleModifyRequest(TextureModifyBatch& arWaitQueue, TextureModify
           return;
         }
       } else if (desired > oldLevel) {
-        BSGraphics::Texture* degraded = BSGraphics_gRenderer.TextureDegrade(old, desired, false);
-        if (degraded != old) {
-          texture->pRendererTexture = degraded;
-          BSGraphics_gRenderer.DecRef(old);
+        BSGraphics::Texture* degraded = BSGraphics_gRenderer.TextureDegrade(pbsgtex, desired, false);
+        if (degraded != pbsgtex) {
+          ptexture->pRendererTexture = degraded;
+          BSGraphics_gRenderer.DecRef(pbsgtex);
         }
       }
     }
-    texture->uiFlags &= ~0x10;
+    ptexture->uiFlags &= ~0x10;
     ReleaseRequest(apReq);
     return;
   }
@@ -11534,22 +11534,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_BSTextureStreamer(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTextureStreamer
@@ -13372,11 +13372,11 @@ TreePage* BSBTreeFile_PageBasics_BSResource_ID_4096_Underflow(TreePage* apLeft, 
         apNode->count = count + rightCount;
         retired = apRight;
     } else if (leftCount) {
-        unsigned dest = leftCount + 1;
+        unsigned uileftDest = leftCount + 1;
         apLeft->keys[leftCount].copyFrom((apParent->keys + auiParentPos)[-1]);
-        apLeft->children[dest] = apNode->children[0];
-        BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apLeft, dest, apNode, 0, index);
-        BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apLeft, dest + index, apNode, auiDelPos, count - auiDelPos);
+        apLeft->children[uileftDest] = apNode->children[0];
+        BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apLeft, uileftDest, apNode, 0, index);
+        BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apLeft, uileftDest + index, apNode, auiDelPos, count - auiDelPos);
         apLeft->count = leftCount + count;
         aruiDirtyMask = LeftSibling;
         retired = apNode;

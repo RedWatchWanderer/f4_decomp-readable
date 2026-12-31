@@ -466,19 +466,19 @@ NiAVObject* TESObject_FindGeometryByName(NiAVObject* pObject, const char* cpName
         Node* node = pObject->GetAsNode();
         if (node)
         {
-            uint32_t i = node->childCount;
-            while (i)
+            uint32_t I = node->childCount;
+            while (I)
             {
-                --i;
-                NiAVObject* found = TESObject_FindGeometryByName(node->GetAt(i), cpName);
+                --I;
+                NiAVObject* found = TESObject_FindGeometryByName(node->GetAt(I), cpName);
                 if (found)
                     return found;
             }
         }
         else if (pObject->GetNameOwner())
         {
-            const char* s = BSFixedString_QString(pObject->name);
-            if (s && !_stricmp(cpName, s))
+            const char* cptest = BSFixedString_QString(pObject->name);
+            if (cptest && !_stricmp(cpName, cptest))
                 return pObject;
         }
     }
@@ -984,20 +984,20 @@ void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum,
 bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
                   const Point3& translation, const RotationMatrix& rotation, const float& scale)
 {
-    const bool toggleGeometry = provider->operations->CanToggleGeometry(provider);
-    if (toggleGeometry)
+    const bool badditionalMarkersVisible = provider->operations->CanToggleGeometry(provider);
+    if (badditionalMarkersVisible)
         provider->operations->SetGeometryEnabled(provider, root, false);
 
-    bool foundGeometry = false;
-    bool skippedGeometry = false;
-    const bool includeNamedGeometry = provider->operations->IncludeNamedGeometry(provider);
-    TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, foundGeometry, skippedGeometry, translation, rotation, scale,
-                 includeNamedGeometry);
-    if (!foundGeometry && skippedGeometry)
+    bool btri = false;
+    bool bpart = false;
+    const bool bincludemarkers = provider->operations->IncludeNamedGeometry(provider);
+    TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale,
+                 bincludemarkers);
+    if (!btri && bpart)
     {
-        if (!includeNamedGeometry)
-            TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, foundGeometry, skippedGeometry, translation, rotation, scale, true);
-        if (!foundGeometry && skippedGeometry)
+        if (!bincludemarkers)
+            TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale, true);
+        if (!btri && bpart)
         {
             minimum.x = -32768.0f;
             minimum.y = -32768.0f;
@@ -1008,10 +1008,10 @@ bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root,
         }
     }
 
-    if (toggleGeometry)
+    if (badditionalMarkersVisible)
         provider->operations->SetGeometryEnabled(provider, root, true);
 
-    return foundGeometry || skippedGeometry;
+    return btri || bpart;
 }
 
 // @f4 0x1403250f0  shared/tesforms/objects/TESObject.cpp:1089
@@ -1739,9 +1739,9 @@ public:
 // Applies the item to the target when it is an actor, through the actor's equip slot; false otherwise.
 bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* unused, int aiCount)
 {
-    Actor* actor = dynamic_cast<Actor*>(apActionRef);
-    if (actor && apItemActivated) {
-        actor->EquipItem(apItemActivated, aiCount, true);
+    Actor* pActionActor = dynamic_cast<Actor*>(apActionRef);
+    if (pActionActor && apItemActivated) {
+        pActionActor->EquipItem(apItemActivated, aiCount, true);
         return true;
     }
     return false;
@@ -1823,19 +1823,19 @@ extern SettingT<GameSettingCollection> sSteal;
 // src: PC_PDB_2019 0x1403256d0
 bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& arstrResultString)
 {
-    bool canTake = TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(cFormType));
-    if (canTake && apItemActivated)
+    bool bretVal = TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(cFormType));
+    if (bretVal && apItemActivated)
     {
-        int count = apItemActivated->spExtraList.pPtr->GetCount();
+        int icount = apItemActivated->spExtraList.pPtr->GetCount();
         bool crime = apItemActivated->IsCrimeToActivate();
-        if (count > 1)
+        if (icount > 1)
             arstrResultString.SPrintF("%s\n%s (%i)", apItemActivated->GetDisplayFullName(),
-                                      crime ? sSteal.uValue.str : sTake.uValue.str, count);
+                                      crime ? sSteal.uValue.str : sTake.uValue.str, icount);
         else
             arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(),
                                       crime ? sSteal.uValue.str : sTake.uValue.str);
     }
-    return canTake;
+    return bretVal;
 }
 }   // namespace ns_TESBoundObject_GetActivateText
 

@@ -99,15 +99,15 @@ struct Cls_c {
 extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* b, uint8_t* outFlag, float* outVec)
 {
     *outFlag = 0;
-    void* rax = b->unk08;
-    if (rax == nullptr) {
-        rax = b->unk00;
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x80);
-        if (rax == nullptr) {
+    void* prootBehavior = b->unk08;
+    if (prootBehavior == nullptr) {
+        prootBehavior = b->unk00;
+        prootBehavior = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prootBehavior) + 0x80);
+        if (prootBehavior == nullptr) {
             return;
         }
     }
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x30);
+    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prootBehavior) + 0x30);
     if (rbx == nullptr) {
         return;
     }

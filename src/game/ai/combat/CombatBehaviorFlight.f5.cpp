@@ -761,13 +761,13 @@ void CombatBehaviorHover::Enter()
     CombatActorPtr sptarget;
     Actor* const target = CombatBehaviorAccessors::GetTarget(sptarget);
 
-    TESWorldSpace* const pWorldSpace = attacker->GetWorldspace();
+    TESWorldSpace* const pworld = attacker->GetWorldspace();
     BSScrapArray<BSPathingGoal> destinationArray;
 
-    if (pWorldSpace != 0 && CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1)
+    if (pworld != 0 && CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1)
     {
-        CombatController* const pCombatController = CombatBehaviorAccessors::GetCombatController();
-        const CombatInventory* const pInventory = pCombatController->pCombatInventory;
+        CombatController* const pcombatController = CombatBehaviorAccessors::GetCombatController();
+        const CombatInventory* const pInventory = pcombatController->pCombatInventory;
         const float fMinDistance = pInventory->fOptimalMinRange - fCombatHoverOptimalRangeBufferDistance_uValue_str;
         const float fMaxDistance = fCombatHoverOptimalRangeBufferDistance_uValue_str + pInventory->fOptimalMaxRange;
 
@@ -776,7 +776,7 @@ void CombatBehaviorHover::Enter()
 
         BSScrapArray<NiPoint3> hoverLocationArray;
         const float fMaxHeight = fCombatHoverHeightMax_uValue_str + targetLocation.z;
-        pWorldSpace->FindQualifyingFlightMaxHeightLocationsFromPoint(
+        pworld->FindQualifyingFlightMaxHeightLocationsFromPoint(
             targetLocation, attacker->GetFlightRadius(), fMinDistance, fMaxDistance, fMaxHeight,
             hoverLocationArray);
 
@@ -790,7 +790,7 @@ void CombatBehaviorHover::Enter()
             if (hoverLocation.z <= fRandomHeight)
                 hoverLocation.z = fRandomHeight;
 
-            if (pCombatController->CheckAim(hoverLocation))
+            if (pcombatController->CheckAim(hoverLocation))
             {
                 BSPathingGoal goal;
                 goal.SetLocation(
@@ -1085,8 +1085,8 @@ void CombatBehaviorHover::Update() {
     }
     if (Elapsed(StrafeTimer) < StrafeTimer.fTargetTime)
         return;
-    TESWorldSpace *world = TESObjectREFR_GetWorldSpace(attacker);
-    if (world && HoverTimer.fTargetTime + HoverTimer.fStartTime - AITimer_fTimer > fCombatHoverStrafeMinHoverTime_uValue_str) {
+    TESWorldSpace *pworld = TESObjectREFR_GetWorldSpace(attacker);
+    if (pworld && HoverTimer.fTargetTime + HoverTimer.fStartTime - AITimer_fTimer > fCombatHoverStrafeMinHoverTime_uValue_str) {
         controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         ActorRef sptarget(ActorSource(controller->spCachedTarget, ActorHandleCopy(controller->hTarget)));
         NiPoint3 targetLocation = NiPoint3_ZERO;
@@ -1095,7 +1095,7 @@ void CombatBehaviorHover::Update() {
         float minimum = controller->pCombatStyle->minHoverRange - fCombatHoverOptimalRangeBufferDistance_uValue_str;
         float maximum = controller->pCombatStyle->maxHoverRange + fCombatHoverOptimalRangeBufferDistance_uValue_str;
         BSScrapArray<NiPoint3> strafeLocationArray;
-        TESWorldSpace_FindQualifyingFlightMaxHeightLocationsFromPoint(world, targetLocation, Actor_GetFlightRadius(attacker), minimum, maximum,
+        TESWorldSpace_FindQualifyingFlightMaxHeightLocationsFromPoint(pworld, targetLocation, Actor_GetFlightRadius(attacker), minimum, maximum,
                       targetLocation.z + fCombatHoverHeightMax_uValue_str, strafeLocationArray);
         Shuffle_NiPoint3_BSScrapArrayAllocator(&strafeLocationArray);
         // Both local vectors back aligned SIMD loads and stores.

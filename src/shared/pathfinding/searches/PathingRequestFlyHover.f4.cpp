@@ -141,12 +141,12 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(const B
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingGoal));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingGoal));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSPathingGoal*>(data) + index) BSPathingGoal(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSPathingGoal*>(data) + iindex) BSPathingGoal(aValue);
     }
-    return index;
+    return iindex;
 }
 
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add

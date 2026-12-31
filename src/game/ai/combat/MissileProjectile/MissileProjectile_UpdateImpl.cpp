@@ -515,9 +515,9 @@ void MissileProjectile::UpdateImpl(float afDelta)
                 NiPoint3 toTarget = aimAtLocation - data.Location;
                 VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
                 if (pVATS->eMode == 1 && (this == pVATS->pCameraProjectile || this == pVATS->pCameraProjectileAlt)) {
-                    BGSCameraShot* pCamera = pVATS->GetCurrentCamera();
+                    BGSCameraShot* pcamera = pVATS->GetCurrentCamera();
                     if (!GetFlag(31)) {
-                        float fMinTime = pCamera ? GetMinTime(pCamera) : 0.0f;
+                        float fMinTime = pcamera ? GetMinTime(pcamera) : 0.0f;
                         if (fMinTime > 0.0f && toTarget.Length() < fMinTime)
                             uiFlags |= 0x80000000ull;
                     }

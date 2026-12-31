@@ -262,13 +262,13 @@ bool BSScript_Internal_VirtualMachine_SuspendStack(VirtualMachine *self, Stack *
 // src: PC_PDB_2019 0x14273f680
 bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool abInScriptTasklet) {
     BSMemoryContextScope memoryContext(0x12);
-    StackFrame *current = abPopFrame ? apStack->GetTopFrame() : 0;
-    Variable kself(current ? current->kSelf : EmptyVariable());
+    StackFrame *ptop = abPopFrame ? apStack->GetTopFrame() : 0;
+    Variable kself(ptop ? ptop->kSelf : EmptyVariable());
     const ObjectPtr &oldObject = kself.AsObjectReference();
     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> type;
     if (oldObject.pPtr)
         type.RetainInitialType(oldObject.pPtr->pType.pPtr);
-    StackFrame *parent = abPopFrame && current ? current->pPreviousFrame : apStack->pTop;
+    StackFrame *parent = abPopFrame && ptop ? ptop->pPreviousFrame : apStack->pTop;
     Variable kprevSelf;
     if (parent)
         kprevSelf.Assign(parent->kSelf);
@@ -330,9 +330,9 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
         if (abInScriptTasklet)
             return true;
         else {
-            CodeTasklet *tasklet = apStack->pOwningTasklet;
-            tasklet->eResumeReason = 3;
-            PushTask(tasklet);
+            CodeTasklet *ptasklet = apStack->pOwningTasklet;
+            ptasklet->eResumeReason = 3;
+            PushTask(ptasklet);
         }
     } else {
         char serrorString[1024];

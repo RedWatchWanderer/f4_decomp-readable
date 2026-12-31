@@ -187,31 +187,31 @@ public:
 void BGSProcedureDialogueActivate::Process(BGSProcessContext &arContext) const {
   if (!arContext.GetActor()->pCurrentProcess)
     return;
-  BGSProcedureDialogueActivateExecState *pExecState =
+  BGSProcedureDialogueActivateExecState *rexecState =
       static_cast<BGSProcedureDialogueActivateExecState *>(arContext.pExecState);
   NiPointer<TESObjectREFR> spactorToSpeakTo;
-  RefrHandles::GetSmartPointer(pExecState->GetActorToSpeakTo(), spactorToSpeakTo);
+  RefrHandles::GetSmartPointer(rexecState->GetActorToSpeakTo(), spactorToSpeakTo);
   if (!spactorToSpeakTo) {
     Setup(arContext);
-    RefrHandles::GetSmartPointer(pExecState->GetActorToSpeakTo(), spactorToSpeakTo);
+    RefrHandles::GetSmartPointer(rexecState->GetActorToSpeakTo(), spactorToSpeakTo);
     if (!spactorToSpeakTo) {
       arContext.SetNodeFailed();
       return;
     }
   }
-  if ((!pExecState->pLocation || !pExecState->pLocation->IsValid()) && spactorToSpeakTo) {
+  if ((!rexecState->pLocation || !rexecState->pLocation->IsValid()) && spactorToSpeakTo) {
     MemoryContext memContext(0x70);
     NiPointer<TESObjectREFR> refPtr(spactorToSpeakTo);
-    pExecState->pLocation = BGSAIWorldLocationRefRadius::Allocate(refPtr, 128.0f);
+    rexecState->pLocation = BGSAIWorldLocationRefRadius::Allocate(refPtr, 128.0f);
   }
   switch (Actor_GetProcessLevel(arContext.GetActor())) {
   case 0:
   case 1:
-    pExecState->ProcessHigh(arContext);
+    rexecState->ProcessHigh(arContext);
     break;
   case 2:
   case 3:
-    pExecState->ProcessLow(arContext);
+    rexecState->ProcessLow(arContext);
     break;
   }
 }
@@ -589,8 +589,8 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorToSpeakTo, spactorToSpeakTo);
     if (spactorToSpeakTo.pObject != 0)
     {
-        TESPackage* package = spactorToSpeakTo.pObject->GetCurrentPackage();
-        if (package != 0 && ((static_cast<uint8_t>(package->flags >> 5)) & 1) != 0)
+        TESPackage* ppack = spactorToSpeakTo.pObject->GetCurrentPackage();
+        if (ppack != 0 && ((static_cast<uint8_t>(ppack->flags >> 5)) & 1) != 0)
         {
             spactorToSpeakTo.pObject->EndInterruptPackage(false);
         }
@@ -1404,19 +1404,19 @@ protected:
 // src: PC_PDB_2019 0x1406cadd0
 void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arContext)
 {
-    Actor* pActor = arContext.rParams.pActor;
+    Actor* ractor = arContext.rParams.pActor;
     NiPointer<Actor> sptargetActor;
-    if (pActor->currentProcess) {
+    if (ractor->currentProcess) {
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorToSpeakTo, sptargetActor);
         if (sptargetActor) {
             if (!sptargetActor->IsDeleted() && !sptargetActor->IsDisabled()) {
-                if (pWaitLocation && pWaitLocation->IsRefAt(pActor)) {
+                if (pWaitLocation && pWaitLocation->IsRefAt(ractor)) {
                     if (sptargetActor != pPlayer_2) {
-                        BGSDialogueEvent actordialogueevent(pActor->GetCurrentLocation(), pActor, sptargetActor);
+                        BGSDialogueEvent actordialogueevent(ractor->GetCurrentLocation(), ractor, sptargetActor);
                         BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(actordialogueevent);
                     }
-                } else if (pActor->IsPathingComplete()) {
-                    pActor->SetPathfindingGoal(sptargetActor, -1.0f, nullptr);
+                } else if (ractor->IsPathingComplete()) {
+                    ractor->SetPathfindingGoal(sptargetActor, -1.0f, nullptr);
                 }
             }
             sptargetActor->EndDialogue();

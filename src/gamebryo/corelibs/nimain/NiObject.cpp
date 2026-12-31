@@ -260,10 +260,10 @@ struct NiObject_Clone_NiCloningProcess_Object {
 extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess_Object* self, void* arg)
 {
     NiObject_Clone_NiCloningProcess_Vtable* vtable = self->vtable;
-    void* result = vtable->method_d0(self, arg);
+    void* pClone = vtable->method_d0(self, arg);
     NiObject_Clone_NiCloningProcess_Vtable* vtable2 = self->vtable;
     vtable2->method_100(self, arg);
-    return result;
+    return pClone;
 }
 
 // @f4 0x141b94c30  gamebryo/corelibs/nimain/NiObject.cpp:156
@@ -806,32 +806,32 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(Hash
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1452,7 +1452,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -1465,17 +1465,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -1531,11 +1531,11 @@ void BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(
 
 void HashTable::Grow()
 {
-    uint32_t oldCount = capacity;
-    HashEntry* old = entries;
+    uint32_t uioldsize = capacity;
+    HashEntry* poldTable = entries;
     uint32_t newCount;
-    if (oldCount)
-        newCount = oldCount * 2;
+    if (uioldsize)
+        newCount = uioldsize * 2;
     else
         newCount = 0x100;
     HashEntry* fresh = (HashEntry*)HeapAlloc((uint64_t)newCount * sizeof(HashEntry));
@@ -1550,20 +1550,20 @@ void HashTable::Grow()
             ++e;
         }
     }
-    if (old) {
-        HashEntry* it = old;
-        if (oldCount) {
+    if (poldTable) {
+        HashEntry* pentry = poldTable;
+        if (uioldsize) {
             do {
-                --oldCount;
-                if (it->value) {
+                --uioldsize;
+                if (pentry->value) {
                     uint32_t hash;
-                    BSCRC32_GenerateCRC_uint64(&hash, it->key, 0);
-                    BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(this, entries, hash, it);
+                    BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                    BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(this, entries, hash, pentry);
                 }
-                ++it;
-            } while (oldCount);
+                ++pentry;
+            } while (uioldsize);
         }
-        HeapFree(old);
+        HeapFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256
@@ -1610,29 +1610,29 @@ bool BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256(Scatt
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -1660,29 +1660,29 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

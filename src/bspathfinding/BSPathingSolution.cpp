@@ -506,10 +506,10 @@ float BSPathingSolution::ComputeTotalPathLength() const
             int iLast = iLastLoadedVirtualNodeIndex;
             if (iLast >= 0 && iLast < (int)uiCount)
             {
-                float fStart = ComputeVirtualDistanceBetweenParameters(0.0f, (float)iFirst);
-                float fDetailed = ComputeDetailedPathLength();
+                float fvirtualLengthUpToFirstDetailedNode = ComputeVirtualDistanceBetweenParameters(0.0f, (float)iFirst);
+                float fdetailedLength = ComputeDetailedPathLength();
                 return ComputeVirtualDistanceBetweenParameters((float)iLastLoadedVirtualNodeIndex, (float)(VirtualPathingNodes.size() - 1))
-                    + (fDetailed + fStart);
+                    + (fdetailedLength + fvirtualLengthUpToFirstDetailedNode);
             }
         }
         return ComputeVirtualPathLength(0, uiCount - 1);
@@ -701,14 +701,14 @@ bool BSPathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, 
 {
     unsigned char startLocation[12];
     StackObj80 functor;
-    bool result = CurrentPathingNodes_iSize > 0;
-    if (result)
+    bool bret = CurrentPathingNodes_iSize > 0;
+    if (bret)
     {
         BSPathingSolution_ComputeLocationFromParameter(this, afCurrentParameter, startLocation);
         functor.m0 = startLocation;
-        result = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(this, &functor, afCurrentParameter, afDist, abForward, arfNewSplineT, arNewPoint, afTolerance);
+        bret = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(this, &functor, afCurrentParameter, afDist, abForward, arfNewSplineT, arNewPoint, afTolerance);
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_BSPathingSolution_FindPointOnPath
 
@@ -796,11 +796,11 @@ bool BSPathingSolution::FindTangentOnPath(float afCurrentParameter, NiPoint3 &ar
     return true;
   }
 
-  const BSPathingNode *tail = CurrentPathingNodes.size ? &Begin()[--count] : 0;
-  if (tail) {
-    arReturnTangent.x = tail->Tangent.x;
-    arReturnTangent.y = tail->Tangent.y;
-    arReturnTangent.z = tail->Tangent.z;
+  const BSPathingNode *plastNodeC = CurrentPathingNodes.size ? &Begin()[--count] : 0;
+  if (plastNodeC) {
+    arReturnTangent.x = plastNodeC->Tangent.x;
+    arReturnTangent.y = plastNodeC->Tangent.y;
+    arReturnTangent.z = plastNodeC->Tangent.z;
     if (index == last && !(afCurrentParameter - static_cast<float>(last) >= 0.0001f))
       return true;
   }
@@ -878,13 +878,13 @@ public:
 // src: PC_PDB_2019 0x14249e220
 bool BSPathingSolution::FindTangentAndAccelerationOnPath(float afCurrentParameter, NiPoint3A& arReturnTangent, NiPoint3A& arReturnAcceleration) const
 {
-    int iNode = (int)afCurrentParameter;
-    if (iNode < (int)CurrentPathingNodes.size - 1) {
+    int icurrentParameter = (int)afCurrentParameter;
+    if (icurrentParameter < (int)CurrentPathingNodes.size - 1) {
         BSPathingSpline spline;
-        const BSPathingNode& kNode = CurrentPathingNodes[iNode];
-        const BSPathingNode& kNext = CurrentPathingNodes[iNode + 1];
+        const BSPathingNode& kNode = CurrentPathingNodes[icurrentParameter];
+        const BSPathingNode& kNext = CurrentPathingNodes[icurrentParameter + 1];
         spline.SetKeys(kNode.Location, kNode.Tangent, kNext.Location, kNext.Tangent, false);
-        spline.FindTangentAndAccelerationOnSpline(afCurrentParameter - (float)iNode, arReturnTangent, arReturnAcceleration);
+        spline.FindTangentAndAccelerationOnSpline(afCurrentParameter - (float)icurrentParameter, arReturnTangent, arReturnAcceleration);
         return true;
     }
     return false;
@@ -1295,13 +1295,13 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
     float afTolerance) const
 {
     uint32_t numNodes = CurrentPathingNodes.size;
-    bool bValid = (numNodes != 0);
-    if (bValid) {
+    bool bret = (numNodes != 0);
+    if (bret) {
         if (abForward) {
-            int32_t lastIdx = static_cast<int32_t>(numNodes - 1);
-            float maxParam = static_cast<float>(lastIdx);
-            bValid = (maxParam > afCurrentParameter);
-            if (!bValid) {
+            int32_t isize = static_cast<int32_t>(numNodes - 1);
+            float maxParam = static_cast<float>(isize);
+            bret = (maxParam > afCurrentParameter);
+            if (!bret) {
                 arfNewParameter = maxParam;
                 const BSPathingNode* lastNode = GetLastNodeInline();
                 arNewPoint = lastNode->Location.Location;
@@ -1320,10 +1320,10 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
                     arNewPoint,
                     afTolerance);
 
-                while (!bFound && bValid) {
+                while (!bFound && bret) {
                     ++idx;
-                    bValid = (idx < lastIdx);
-                    if (!bValid) {
+                    bret = (idx < isize);
+                    if (!bret) {
                         arfNewParameter = maxParam;
                         const BSPathingNode* lastNode = GetLastNode();
                         arNewPoint = lastNode->Location.Location;
@@ -1342,13 +1342,13 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
                     }
                 }
 
-                if (bValid) {
+                if (bret) {
                     arfNewParameter += static_cast<float>(idx);
                 }
             }
         } else {
-            bValid = (afCurrentParameter > 0.0f);
-            if (!bValid) {
+            bret = (afCurrentParameter > 0.0f);
+            if (!bret) {
                 arfNewParameter = 0.0f;
                 const BSPathingNode* firstNode = GetFirstNodeInline();
                 arNewPoint = firstNode->Location.Location;
@@ -1373,10 +1373,10 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
                     arNewPoint,
                     afTolerance);
 
-                while (!bFound && bValid) {
+                while (!bFound && bret) {
                     --idx;
-                    bValid = (idx >= 0);
-                    if (!bValid) {
+                    bret = (idx >= 0);
+                    if (!bret) {
                         arfNewParameter = 0.0f;
                         const BSPathingNode* firstNode = GetFirstNode();
                         arNewPoint = firstNode->Location.Location;
@@ -1395,13 +1395,13 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
                     }
                 }
 
-                if (bValid) {
+                if (bret) {
                     arfNewParameter += static_cast<float>(idx);
                 }
             }
         }
     }
-    return bValid;
+    return bret;
 }
 }   // namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline
 
@@ -1505,13 +1505,13 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
     float afTolerance) const
 {
     uint32_t numNodes = CurrentPathingNodes.size;
-    bool bValid = (numNodes != 0);
-    if (bValid) {
+    bool bret = (numNodes != 0);
+    if (bret) {
         if (abForward) {
-            int32_t lastIdx = static_cast<int32_t>(numNodes - 1);
-            float maxParam = static_cast<float>(lastIdx);
-            bValid = (maxParam > afCurrentParameter);
-            if (!bValid) {
+            int32_t isize = static_cast<int32_t>(numNodes - 1);
+            float maxParam = static_cast<float>(isize);
+            bret = (maxParam > afCurrentParameter);
+            if (!bret) {
                 arfNewParameter = maxParam;
                 const BSPathingNode* lastNode = GetLastNodeInline();
                 arNewPoint = lastNode->Location.Location;
@@ -1530,10 +1530,10 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
                     arNewPoint,
                     afTolerance);
 
-                while (!bFound && bValid) {
+                while (!bFound && bret) {
                     ++idx;
-                    bValid = (idx < lastIdx);
-                    if (!bValid) {
+                    bret = (idx < isize);
+                    if (!bret) {
                         arfNewParameter = maxParam;
                         const BSPathingNode* lastNode = GetLastNode();
                         arNewPoint = lastNode->Location.Location;
@@ -1552,13 +1552,13 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
                     }
                 }
 
-                if (bValid) {
+                if (bret) {
                     arfNewParameter += static_cast<float>(idx);
                 }
             }
         } else {
-            bValid = (afCurrentParameter > 0.0f);
-            if (!bValid) {
+            bret = (afCurrentParameter > 0.0f);
+            if (!bret) {
                 arfNewParameter = 0.0f;
                 const BSPathingNode* firstNode = GetFirstNodeInline();
                 arNewPoint = firstNode->Location.Location;
@@ -1583,10 +1583,10 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
                     arNewPoint,
                     afTolerance);
 
-                while (!bFound && bValid) {
+                while (!bFound && bret) {
                     --idx;
-                    bValid = (idx >= 0);
-                    if (!bValid) {
+                    bret = (idx >= 0);
+                    if (!bret) {
                         arfNewParameter = 0.0f;
                         const BSPathingNode* firstNode = GetFirstNode();
                         arNewPoint = firstNode->Location.Location;
@@ -1605,13 +1605,13 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
                     }
                 }
 
-                if (bValid) {
+                if (bret) {
                     arfNewParameter += static_cast<float>(idx);
                 }
             }
         }
     }
-    return bValid;
+    return bret;
 }
 }   // namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor
 
@@ -1660,13 +1660,13 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* 
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -1674,18 +1674,18 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* 
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2866,10 +2866,10 @@ struct Container {
 
 extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, Container* arRetVal)
 {
-    uint32_t count;
-    self->vtable->slot4(self, &count);
-    BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize(arRetVal, count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t isize;
+    self->vtable->slot4(self, &isize);
+    BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
+    for (uint32_t i = 0; i < isize; ++i) {
         uint8_t* base = static_cast<uint8_t*>(arRetVal->data);
         BSPathingNode_Read(base + static_cast<uint64_t>(i) * 0x48, self);
     }
@@ -2901,10 +2901,10 @@ extern void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize
 extern void BSVirtualPathingNode_Read(Elem38* e, BSPathingStreamRead* self);
 
 bool copy_elems_38(BSPathingStreamRead* self, InlineArr38* arRetVal) {
-    uint32_t count;
-    self->v20(&count);
-    BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(arRetVal, count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t isize;
+    self->v20(&isize);
+    BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(arRetVal, isize);
+    for (uint32_t i = 0; i < isize; ++i) {
         Elem38* base = (arRetVal->flags00 & 0x80000000) ? arRetVal->inline08 : arRetVal->ptr08;
         BSVirtualPathingNode_Read(&base[i], self);
     }
@@ -3069,29 +3069,29 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, Scatte
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -3185,7 +3185,7 @@ struct ElementArray : BSScrapArrayAllocator, BSTArrayBase {
 // Resizes the array, constructing new elements or destroying the removed ones.
 bool ElementArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Element* items = static_cast<Element*>(data);
         if (items) {
@@ -3196,14 +3196,14 @@ bool ElementArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(uint32_t
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = Allocate(aiNewSize, sizeof(Element));
+            bres = Allocate(aiNewSize, sizeof(Element));
         } else {
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(Element));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Element));
         }
-        if (result) {
+        if (bres) {
             BSTArray_BSPathingNode_BSScrapArrayAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3211,10 +3211,10 @@ bool ElementArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(uint32_t
     } else {
         BSTArray_BSPathingNode_BSScrapArrayAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize
 
@@ -3372,9 +3372,9 @@ struct RecordArray
 // Writes the record count followed by every record.
 bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, RecordArray* arVal)
 {
-    uint32_t count = arVal->count;
-    arStream->WriteCount(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = arVal->count;
+    arStream->WriteCount(isize);
+    for (uint32_t i = 0; i < isize; ++i)
         BSPathingNode_Write(&arVal->items[i], arStream);
     return true;
 }
@@ -3430,9 +3430,9 @@ typedef BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > Virtual
 template <>
 bool BSPathingStream::Trait<VirtualNodes>::Write(BSPathingStreamWrite& arStream, const VirtualNodes& arVal)
 {
-    const uint32_t count = arVal.size;
-    arStream.DoWrite(count);
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t isize = arVal.size;
+    arStream.DoWrite(isize);
+    for (uint32_t i = 0; i < isize; ++i)
         arVal[i].Write(arStream);
     return true;
 }

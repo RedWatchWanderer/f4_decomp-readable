@@ -404,9 +404,9 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
     }
 
     bool bResult = false;
-    TESObjectREFR* pRef = apLoadGameBuffer->GetReference();
-    NiAVObject* p3D = pRef ? pRef->TESObjectREFR::Get3D() : 0;
-    bool bOpenClose = pRef ? BGSOpenCloseForm::IsOpenCloseForm(pRef->data.pObjectReference) : false;
+    TESObjectREFR* pref = apLoadGameBuffer->GetReference();
+    NiAVObject* p3D = pref ? pref->TESObjectREFR::Get3D() : 0;
+    bool bOpenClose = pref ? BGSOpenCloseForm::IsOpenCloseForm(pref->data.pObjectReference) : false;
 
     for (unsigned int uiLoop = 0; uiLoop < uiCount; ++uiLoop)
     {
@@ -434,28 +434,28 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
                 if (seqname.pData == BGSOpenCloseForm_OpenStringSC.pData)
                 {
                     bool bAction;
-                    if (pSaveLoadGame->GetChange(pRef, BGSChangeFlags(0x400000)))
-                        bAction = !pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+                    if (pSaveLoadGame->GetChange(pref, BGSChangeFlags(0x400000)))
+                        bAction = !pref->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     else
-                        bAction = pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+                        bAction = pref->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     if (bAction)
-                        pRef->RemoveChange(0x800000);
+                        pref->RemoveChange(0x800000);
                     else
-                        pRef->AddChange(0x800000);
-                    pRef->spExtraList.pPtr->SetAction(OBJECT_ACTION_OPEN);
+                        pref->AddChange(0x800000);
+                    pref->spExtraList.pPtr->SetAction(OBJECT_ACTION_OPEN);
                 }
                 else if (seqname.pData == BGSOpenCloseForm_CloseStringSC.pData)
                 {
                     bool bAction;
-                    if (pSaveLoadGame->GetChange(pRef, BGSChangeFlags(0x400000)))
-                        bAction = !pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+                    if (pSaveLoadGame->GetChange(pref, BGSChangeFlags(0x400000)))
+                        bAction = !pref->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     else
-                        bAction = pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+                        bAction = pref->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     if (bAction)
-                        pRef->AddChange(0x800000);
+                        pref->AddChange(0x800000);
                     else
-                        pRef->RemoveChange(0x800000);
-                    pRef->spExtraList.pPtr->ClearAction(OBJECT_ACTION_OPEN);
+                        pref->RemoveChange(0x800000);
+                    pref->spExtraList.pPtr->ClearAction(OBJECT_ACTION_OPEN);
                 }
             }
 
@@ -466,11 +466,11 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
 
             if (p3D && BSUtilities::HasParticleSystem(p3D))
             {
-                float fDuration = afTime + pSequence->m_fOffset;
-                float fTime = afTime - fDuration;
+                float fsequenceTime = afTime + pSequence->m_fOffset;
+                float fTime = afTime - fsequenceTime;
                 if (fTime < 0.0f)
                     fTime = 0.0f;
-                float fStep = fDuration * 0.05f;
+                float fStep = fsequenceTime * 0.05f;
                 if (fStep < 0.0166666f)
                     fStep = 0.0166666f;
 

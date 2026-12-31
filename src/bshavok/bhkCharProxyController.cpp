@@ -1056,13 +1056,13 @@ void bhkCharProxyController::triggerVolumeInteractionCallback(const hknpCharacte
 {
     if (hknpWorld* world = bhkNPCollisionObject_AccessWorld(&this->controller))
     {
-        hknpBodyId characterBodyId = this->Proxy.spProxyNP ? this->Proxy.spProxyNP->m_bodyId : hknpBodyId(0x7fffffff);
-        if (characterBodyId.isValid() && world->isBodyValid(characterBodyId) &&
+        hknpBodyId otherId = this->Proxy.spProxyNP ? this->Proxy.spProxyNP->m_bodyId : hknpBodyId(0x7fffffff);
+        if (otherId.isValid() && world->isBodyValid(otherId) &&
             triggerBodyId.isValid() && world->isBodyValid(triggerBodyId))
         {
             if (bhkCharProxyManager::ThreadLocalCharRBDeferredCmds* deferredCommands = this->pDeferredCommands)
             {
-                bhkCharProxyManager::TriggerVolumeEventCmd event = { triggerBodyId, characterBodyId, static_cast<unsigned int>(cmd), world };
+                bhkCharProxyManager::TriggerVolumeEventCmd event = { triggerBodyId, otherId, static_cast<unsigned int>(cmd), world };
                 BSTArray_Add_TriggerVolumeEventCmd(&deferredCommands->TriggerVolumeEventCmdA, &event);
             }
             else
@@ -1070,7 +1070,7 @@ void bhkCharProxyController::triggerVolumeInteractionCallback(const hknpCharacte
                 hknpEventSignal* eventSignal = hknpWorld_getEventSignal_hknpBodyId(world, hknpEventType::TRIGGER, triggerBodyId);
                 if (eventSignal->hasSlots())
                 {
-                    hknpTriggerEvent event(triggerBodyId, characterBodyId, hknpTriggerEvent::SOURCE_CHARACTER, cmd);
+                    hknpTriggerEvent event(triggerBodyId, otherId, hknpTriggerEvent::SOURCE_CHARACTER, cmd);
                     hknpEventHandlerInput input(world);
                     eventSignal->fire(input, event);
                 }
@@ -1761,15 +1761,15 @@ void hknpCharacterProxy_setShape(Type1_470*);
 
 unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis, unsigned __int64 apShape)
 {
-	Type1_470* p4702 = apThis->p470;
-	if (p4702)
+	Type1_470* pcp = apThis->p470;
+	if (pcp)
 	{
-	unsigned char u202 = apShape != p4702->u20;
-	if ((u202))
+	unsigned char bshapeChange = apShape != pcp->u20;
+	if ((bshapeChange))
 	{
-	hknpCharacterProxy_setShape(p4702);
+	hknpCharacterProxy_setShape(pcp);
 	}
-	return (unsigned char)u202;
+	return (unsigned char)bshapeChange;
 	}
 	return 0;
 }
@@ -2353,11 +2353,11 @@ void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const
     if (arMoveData.bDeferMove == 0)
         return;
 
-    void *inner = holder->GetWorldImpl();
-    if (inner == 0)
+    void *pbhkWorld = holder->GetWorldImpl();
+    if (pbhkWorld == 0)
         return;
 
-    bhkWorld_RegisterCharacterForNextUpdate(inner, (char *)holder - 0x10 != 0 ? holder : 0);
+    bhkWorld_RegisterCharacterForNextUpdate(pbhkWorld, (char *)holder - 0x10 != 0 ? holder : 0);
 }
 }   // namespace ns_bhkCharProxyController_FinishMoveImpl
 
@@ -3467,18 +3467,18 @@ uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(uint8_t* self, uint8_t* aV
 {
     uint64_t l18[2];
     uint32_t t0;
-    uint32_t addUninitialized;
+    uint32_t iindex;
     t0 = *(uint32_t*)(self + 0x8);
     *(uint64_t*)((uint8_t*)l18 + 0x8) = (uint64_t)self;
     *(uint64_t*)(l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
+    iindex = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
     *(uint64_t*)(l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
-    if ((addUninitialized != 0xffffffffu)) {
-        if (((*(uint64_t*)(self) + (((uint64_t)addUninitialized + ((uint64_t)addUninitialized * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
-            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(*(uint64_t*)(self) + (((uint64_t)addUninitialized + ((uint64_t)addUninitialized * (uint64_t)2)) * (uint64_t)8)), aValue);
+    if ((iindex != 0xffffffffu)) {
+        if (((*(uint64_t*)(self) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
+            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(*(uint64_t*)(self) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)), aValue);
         }
     }
-    return addUninitialized;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DeferredHkObjectInteractionsCmd
 
@@ -3527,10 +3527,10 @@ uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValu
     uint32_t value = aValue->m8;
     tmp.m8 = aValue;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);
-    if (result != 0xFFFFFFFF)
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);
+    if (iindex != 0xFFFFFFFF)
     {
-        uint64_t offset = ((uint64_t)result + (uint64_t)result * 2) * 16;
+        uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
         void* dst = (uint8_t*)aValue->m0 + offset;
         if (dst != 0)
         {
@@ -3541,7 +3541,7 @@ uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValu
             sub->m28 = apArg1->m28;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd
 
@@ -4564,9 +4564,9 @@ void hknpBSWorld_unmarkForRead(void*);
 
 void bhkCharacterProxy::SetPosition(const __m128* arPos)
 {
-    Node* n = node;
-    if (n) {
-        void* lock = n->lock;
+    Node* pp = node;
+    if (pp) {
+        void* lock = pp->lock;
         unsigned int mode = 1;
         if (bhkAutoWorldMark_UseEmptyMarks[0] == 0) {
             if (lock)
@@ -4575,11 +4575,11 @@ void bhkCharacterProxy::SetPosition(const __m128* arPos)
             lock = 0;
             mode = 2;
         }
-        n->position = *arPos;
-        if (n->lock)
-            hknpCharacterProxyInternals_updatePhantom(hknpCharacterProxy_getInternals(n));
+        pp->position = *arPos;
+        if (pp->lock)
+            hknpCharacterProxyInternals_updatePhantom(hknpCharacterProxy_getInternals(pp));
         node->velocity = _mm_setzero_ps();
-        n->state = 0;
+        pp->state = 0;
         if (lock) {
             if (mode == 0)
                 hknpBSWorld_unmarkForRead(lock);
@@ -4663,22 +4663,22 @@ private:
 template <>
 bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(NiPointer<bhkCharProxyController>));
+            bres = Allocate(aiNewSize, sizeof(NiPointer<bhkCharProxyController>));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(NiPointer<bhkCharProxyController>));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(NiPointer<bhkCharProxyController>));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -4689,9 +4689,9 @@ bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::SetSize
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_SetSize
 

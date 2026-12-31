@@ -75,13 +75,13 @@ void TESTopicInfo::SetAllSaidTrackingData()
         pPlayer_2->AddSayOnceTopicInfo(this);
     }
 
-    TESTopicInfo* pParent = GetParentInfoGroup();
-    if (pParent) {
-        if ((static_cast<uint8_t>(~(pParent->usFlags >> 11)) & 1) != 0) {
-            pParent->SetChildInfoSaid(*this);
+    TESTopicInfo* pparentgroup = GetParentInfoGroup();
+    if (pparentgroup) {
+        if ((static_cast<uint8_t>(~(pparentgroup->usFlags >> 11)) & 1) != 0) {
+            pparentgroup->SetChildInfoSaid(*this);
         }
-        if ((pParent->ucFlagsHigh & 1) != 0) {
-            pParent->SetAllSaidTrackingData();
+        if ((pparentgroup->ucFlagsHigh & 1) != 0) {
+            pparentgroup->SetAllSaidTrackingData();
         }
     }
 }

@@ -89,19 +89,19 @@ void NiSkinData::LoadBinary(NiStream& stream)
     NiTransform_LoadBinary(&rootTransform, stream);
     stream.input->Read(numBones);
     bones = new BoneData[numBones];
-    bool hasWeights;
-    stream.input->Read(hasWeights);
+    bool bBoneVertData;
+    stream.input->Read(bBoneVertData);
 
     if (stream.userVersion < 11 && !stream.error && numBones &&
         _stricmp(stream.sourceName, str_Meshes_Creatures_Rat_mange_NIF) != 0) {
         NiStream_SetLastError(&stream, 3);
-        char message[512];
+        char error[512];
         if (*stream.streamName)
-            FormatTextBuffer(message, sizeof(message), str_s_s_contains_old_skin_info_and_needs_to, stream.streamName, stream.sourceName);
+            FormatTextBuffer(error, sizeof(error), str_s_s_contains_old_skin_info_and_needs_to, stream.streamName, stream.sourceName);
         else
-            FormatTextBuffer(message, sizeof(message), str_s_contains_old_skin_info_and_needs_to_be, stream.sourceName);
+            FormatTextBuffer(error, sizeof(error), str_s_contains_old_skin_info_and_needs_to_be, stream.sourceName);
         if (NiMessageBox_ms_pfnMessageBox)
-            NiMessageBox_ms_pfnMessageBox(message, str_Old_Version, false);
+            NiMessageBox_ms_pfnMessageBox(error, str_Old_Version, false);
     }
 
     for (uint32_t i = 0; i < numBones; ++i) {
@@ -109,12 +109,12 @@ void NiSkinData::LoadBinary(NiStream& stream)
         NiTransform_LoadBinary(&bone.skinToBone, stream);
         NiBound_LoadBinary(&bone.bound, stream);
         stream.input->Read(bone.numVertices);
-        if (hasWeights) {
+        if (bBoneVertData) {
             bone.weights = new BoneVertexWeight[bone.numVertices];
-            for (uint32_t j = 0; j < bone.numVertices; ++j) {
-                BoneVertexWeight& vertex = bone.weights[j];
-                stream.input->Read(vertex.index);
-                stream.input->Read(vertex.weight);
+            for (uint32_t v = 0; v < bone.numVertices; ++v) {
+                BoneVertexWeight& pkBoneVertData = bone.weights[v];
+                stream.input->Read(pkBoneVertData.index);
+                stream.input->Read(pkBoneVertData.weight);
             }
         } else {
             bone.weights = 0;

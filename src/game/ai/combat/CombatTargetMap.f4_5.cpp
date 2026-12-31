@@ -88,9 +88,9 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* apTargetLocation,
     const CombatTargetArc reservation = {apTargetLocation->Angle, apTargetLocation};
     arc = reservation;
 
-    const float reservedStart = arc.Angle.fStart;
+    const float fnewStart = arc.Angle.fStart;
     const float reservedEnd = arc.Angle.fEnd;
-    float leadingWidth = std::fmod(reservedStart - oldStart, fullTurn);
+    float leadingWidth = std::fmod(fnewStart - oldStart, fullTurn);
     if (!(leadingWidth >= 0.0f))
         leadingWidth += fullTurn;
     float trailingWidth = std::fmod(oldEnd - reservedEnd, fullTurn);
@@ -127,7 +127,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* apTargetLocation,
     if (leadingWidth > minimumGap)
     {
         const float halfWidth = leadingWidth * 0.5f;
-        float center = std::fmod(reservedStart - halfWidth, fullTurn);
+        float center = std::fmod(fnewStart - halfWidth, fullTurn);
         if (!(center >= 0.0f))
             center += fullTurn;
         CombatTargetArc leadingArc;

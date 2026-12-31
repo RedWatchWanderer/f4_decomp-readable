@@ -319,8 +319,8 @@ bool TESObjectLAND::Load(TESFile *pFile) {
             MemoryManager::AutoScrapBuffer buffer(uisize, 8);
             VTXT_DATA *ptex = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);
             TESFile_GetChunkData_uint(pFile, ptex, uisize);
-            unsigned uicount = uisize >> 3;
-            for (unsigned i = 0; i < uicount; ++i) {
+            unsigned ivertcount = uisize >> 3;
+            for (unsigned i = 0; i < ivertcount; ++i) {
               if (ptex[i].fPercent > 1.0f)
                 ptex[i].fPercent *= 0.01f;
               SetTexturePercent((unsigned char)iquad, ptex[i].sVertex,

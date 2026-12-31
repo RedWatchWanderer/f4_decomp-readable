@@ -95,9 +95,9 @@ void Script::InitItem(TESForm* apOwner)
     MemoryContextScope memContext(0x14);
 
     if (pParentQuest) {
-        TESForm* pQuest = TESForm_GetFormByNumericID((unsigned int)(uintptr_t)pParentQuest);
-        if (pQuest && pQuest->cFormType == kFormTypeQuest)
-            pParentQuest = (TESQuest*)pQuest;
+        TESForm* pform = TESForm_GetFormByNumericID((unsigned int)(uintptr_t)pParentQuest);
+        if (pform && pform->cFormType == kFormTypeQuest)
+            pParentQuest = (TESQuest*)pform;
         else
             pParentQuest = 0;
     }

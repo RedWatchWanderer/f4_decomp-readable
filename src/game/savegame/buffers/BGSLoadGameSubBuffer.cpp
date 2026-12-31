@@ -109,9 +109,9 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
     BGSLoadFormData_ctor(reinterpret_cast<uint8_t*>(&lfb) + 0x28);
     lfb.vtable = BGSLoadFormBuffer_vftable;
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
-    void* r = apForm->IsReference();
-    if (r != nullptr) {
-        TESObjectREFR_LoadAnimation(r, &lfb);
+    void* pref = apForm->IsReference();
+    if (pref != nullptr) {
+        TESObjectREFR_LoadAnimation(pref, &lfb);
     } else {
         uint32_t id = apForm->iFormID;
         const char* name = apForm->GetFormEditorID();
@@ -205,13 +205,13 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 
     BGSLoadGameSubBuffer_CreateLoadFormData(this, &lfb, apForm);
 
-    TESObjectREFR* ref = apForm->vptr->unk198(apForm);
-    if (ref)
+    TESObjectREFR* pref = apForm->vptr->unk198(apForm);
+    if (pref)
     {
-        if (FlagsEnabled(ref->pLoadedData))
-            TESObjectREFR_LoadHavokData(ref, &lfb);
+        if (FlagsEnabled(pref->pLoadedData))
+            TESObjectREFR_LoadHavokData(pref, &lfb);
         else
-            ExtraDataList_SetSavedHavokData(ref->spExtraList, this);
+            ExtraDataList_SetSavedHavokData(pref->spExtraList, this);
     }
     else
     {
@@ -410,10 +410,10 @@ void BGSLoadGameSubBuffer_SaveGame(BGSSaveGameBuffer** source, BGSSaveGameBuffer
 {
     const char* data = (const char*)*source;
     uint32_t length = 0;
-    const char* payload = data + 1;
-    uint32_t consumed = LoadVariableSizedValueFromBuffer(payload, &length);
+    const char* padvancedBuffer = data + 1;
+    uint32_t consumed = LoadVariableSizedValueFromBuffer(padvancedBuffer, &length);
     uint8_t tag = (uint8_t)data[0];
-    payload += consumed;
+    padvancedBuffer += consumed;
 
     uint32_t newPosition = apSaveGameBuffer->iBufferPosition + 1;
     if (newPosition > apSaveGameBuffer->iBufferSize)
@@ -425,7 +425,7 @@ void BGSLoadGameSubBuffer_SaveGame(BGSSaveGameBuffer** source, BGSSaveGameBuffer
 
     uint32_t position = apSaveGameBuffer->iBufferPosition;
     uint32_t len = length;
-    BGSSaveGameBuffer_SaveDataToBuffer(apSaveGameBuffer, payload, len, position, 1);
+    BGSSaveGameBuffer_SaveDataToBuffer(apSaveGameBuffer, padvancedBuffer, len, position, 1);
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveGame
 
@@ -449,16 +449,16 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, BGSLoadGameBuffer* apL
 {
     uint8_t header;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &header, 1, 1);
-    uint32_t len = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    if (len != 0) {
-        uint32_t sz = static_cast<uint32_t>(GetVariableSizedValueSize(len));
-        BGSSaveLoadBuffer_AllocateBuffer(out, len + 1 + sz);
+    uint32_t isubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    if (isubBufferSize != 0) {
+        uint32_t ivariableValueSize = static_cast<uint32_t>(GetVariableSizedValueSize(isubBufferSize));
+        BGSSaveLoadBuffer_AllocateBuffer(out, isubBufferSize + 1 + ivariableValueSize);
         uint8_t* dst = static_cast<uint8_t*>(*out);
         *dst = header;
         ++dst;
-        SaveVariableSizedValueToBuffer(dst, len);
-        memcpy_2(dst + sz, apLoadGameBuffer->Buffer_pBuffer + apLoadGameBuffer->iBufferPosition, len);
-        apLoadGameBuffer->iBufferPosition += len;
+        SaveVariableSizedValueToBuffer(dst, isubBufferSize);
+        memcpy_2(dst + ivariableValueSize, apLoadGameBuffer->Buffer_pBuffer + apLoadGameBuffer->iBufferPosition, isubBufferSize);
+        apLoadGameBuffer->iBufferPosition += isubBufferSize;
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_LoadGame
@@ -493,15 +493,15 @@ void SaveVariableSizedValueToBuffer(uint8_t* dest, uint32_t value);
 
 void BGSLoadGameSubBuffer_CopyBuffer(BGSLoadGameSubBuffer* buffer, BGSSaveFormBuffer* apSaveGameBuffer) {
     ContextSave context(0x58);
-    uint32_t size = apSaveGameBuffer->iBufferPosition;
-    if (size) {
-        uint32_t packed = GetPackedUIntSize(size);
-        BGSSaveLoadBuffer_AllocateBuffer(buffer, size + 1 + packed);
+    uint32_t isubBufferSize = apSaveGameBuffer->iBufferPosition;
+    if (isubBufferSize) {
+        uint32_t packed = GetPackedUIntSize(isubBufferSize);
+        BGSSaveLoadBuffer_AllocateBuffer(buffer, isubBufferSize + 1 + packed);
         uint8_t* p = buffer->Buffer;
         *p = apSaveGameBuffer->Header_cVersion;
         ++p;
-        SaveVariableSizedValueToBuffer(p, size);
-        memcpy(p + packed, apSaveGameBuffer->Buffer, size);
+        SaveVariableSizedValueToBuffer(p, isubBufferSize);
+        memcpy(p + packed, apSaveGameBuffer->Buffer, isubBufferSize);
     }
     context.Restore();
 }
@@ -1032,9 +1032,9 @@ void BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer(PoolOwner* owner
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -1154,16 +1154,16 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     typedef typename Traits::entry_type Entry;
-    Entry* entry = pTable;
-    if (entry)
+    Entry* pentry = pTable;
+    if (pentry)
     {
-        for (unsigned remaining = this->uiSize; remaining--; ++entry)
+        for (unsigned uisize = this->uiSize; uisize--; ++pentry)
         {
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(entry->key, entry->value);
-                entry->pNext = 0;
-                entry->~Entry();
+                aFunctor(pentry->key, pentry->value);
+                pentry->pNext = 0;
+                pentry->~Entry();
             }
         }
         if (abFreeMemory)
@@ -1223,16 +1223,16 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(HashMap* map, Entr
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     QueuedSubBufferLoadFunctor_operator_call(aFunctor, entry->key, entry->value);
                     entry->next = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             entry = map->buckets;
@@ -1469,12 +1469,12 @@ struct QueuedSubBufferLoadFunctor
 
 void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffer aBuffer) const
 {
-    TESObjectREFR* reference = ((IsReferenceFn*)*(void**)apForm)[0x198 / 8](apForm);
-    if (reference == nullptr)
+    TESObjectREFR* pref = ((IsReferenceFn*)*(void**)apForm)[0x198 / 8](apForm);
+    if (pref == nullptr)
         goto loadBuffer;
 
-    bool has3D = TESObjectREFR_Get3D(reference) != nullptr;
-    void* form65 = (reference->cFormType == 65) ? reference : nullptr;
+    bool has3D = TESObjectREFR_Get3D(pref) != nullptr;
+    void* form65 = (pref->cFormType == 65) ? pref : nullptr;
     if (has3D)
         goto loadBuffer;
 
@@ -1484,7 +1484,7 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
         if (form65 != nullptr)
             BGSLoadGameSubBuffer_DeleteBuffer(&aBuffer);
         else
-            ExtraDataList_SetSavedAnimation(reference->spExtraList, &aBuffer);
+            ExtraDataList_SetSavedAnimation(pref->spExtraList, &aBuffer);
         return;
     case 1: // QUEUED_SUB_BUFFER_CHAR_CONTROLLER
     {
@@ -1495,7 +1495,7 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
         return;
     }
     case 2: // QUEUED_SUB_BUFFER_HAVOK_DATA
-        ExtraDataList_SetSavedHavokData(reference->spExtraList, &aBuffer);
+        ExtraDataList_SetSavedHavokData(pref->spExtraList, &aBuffer);
         return;
     default:
         return;
@@ -1728,7 +1728,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -1750,19 +1750,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer
@@ -1882,29 +1882,29 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHea
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

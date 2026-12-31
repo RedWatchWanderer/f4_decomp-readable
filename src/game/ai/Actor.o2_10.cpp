@@ -44,16 +44,16 @@ public:
 // src: PC_PDB_2019 0x140da9970
 void Actor::DialogueConversationCallBack(void* apContext, bool abSucceeded)
 {
-    TESForm* pForm = TESForm::GetFormByNumericID((unsigned int)(uintptr_t)apContext);
-    if (!pForm)
+    TESForm* pform = TESForm::GetFormByNumericID((unsigned int)(uintptr_t)apContext);
+    if (!pform)
         return;
-    Actor* pActor = pForm->IsActor();
-    if (pActor)
+    Actor* pactor = pform->IsActor();
+    if (pactor)
     {
         if (abSucceeded)
-            pActor->cSoundCallBackSet = 1;
+            pactor->cSoundCallBackSet = 1;
         else
-            pActor->fVoiceTimer = fSubtitleSpeechDelay_uValue_str;
-        pActor->m_uFlags.SetBit(0x10000000, abSucceeded);
+            pactor->fVoiceTimer = fSubtitleSpeechDelay_uValue_str;
+        pactor->m_uFlags.SetBit(0x10000000, abSucceeded);
     }
 }

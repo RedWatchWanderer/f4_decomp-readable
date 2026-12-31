@@ -35,9 +35,9 @@ bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* pObject)
     {
         return false;
     }
-    for (uint32_t i = 0; i < keyCount; ++i)
+    for (uint32_t uiI = 0; uiI < keyCount; ++uiI)
     {
-        if (keys[i].m_fTime != pObject->keys[i].m_fTime || keys[i].m_kText != pObject->keys[i].m_kText)
+        if (keys[uiI].m_fTime != pObject->keys[uiI].m_fTime || keys[uiI].m_kText != pObject->keys[uiI].m_kText)
         {
             return false;
         }

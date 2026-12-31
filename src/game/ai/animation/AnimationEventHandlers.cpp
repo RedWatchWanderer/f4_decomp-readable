@@ -1856,35 +1856,35 @@ protected:
 
 bool VoiceSpellFireHandler::executeHandler(Actor& arActor, BSFixedString const&)
 {
-    AIProcess* pProcess = arActor.pCurrentProcess;
-    if (!pProcess)
+    AIProcess* pprocess = arActor.pCurrentProcess;
+    if (!pprocess)
         return false;
-    if (pProcess->GetCurrentVoiceState() != VOICE_STATE_SPELL_READY)
+    if (pprocess->GetCurrentVoiceState() != VOICE_STATE_SPELL_READY)
         return false;
 
     MagicCaster* pCaster = arActor.GetMagicCaster(2);
     if (!pCaster || !pCaster->pCurrentSpell || !pCaster->ReleaseCast(nullptr, true)) {
-        pProcess->FinishCurrentShout(false, str_VoiceSpellFireHandler_executeHandler_Mag);
+        pprocess->FinishCurrentShout(false, str_VoiceSpellFireHandler_executeHandler_Mag);
         return false;
     }
 
-    pProcess->SetCurrentVoiceState(VOICE_STATE_SPELL_FIRE);
-    TESShout::VariationID variation = pProcess->GetCurrentShoutVariation();
-    TESShout* pShout = pProcess->GetCurrentShout();
+    pprocess->SetCurrentVoiceState(VOICE_STATE_SPELL_FIRE);
+    TESShout::VariationID evariation = pprocess->GetCurrentShoutVariation();
+    TESShout* pShout = pprocess->GetCurrentShout();
 
     float magnitude;
-    if (static_cast<unsigned int>(variation) <= 3)
-        magnitude = pShout->variations[static_cast<int>(variation) + 5].magnitude;
+    if (static_cast<unsigned int>(evariation) <= 3)
+        magnitude = pShout->variations[static_cast<int>(evariation) + 5].magnitude;
     else
         magnitude = 0.0f;
 
     ActorValue& value = BSTSingletonImplicit<ActorValue>::QInstance();
     ActorValueOwner& owner = arActor;
     float recovery = owner.GetActorValue(value.index) * magnitude;
-    pProcess->SetVoiceRecoveryTime(recovery);
+    pprocess->SetVoiceRecoveryTime(recovery);
 
     if (&arActor == TESObjectREFR_pPlayerRefr)
-        TESShout::Rumble(variation);
+        TESShout::Rumble(evariation);
     return true;
 }
 }   // namespace ns_VoiceSpellFireHandler_executeHandler
@@ -2226,7 +2226,7 @@ void AIProcess_SetCurrentVoiceState(void*, int);
 
 bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* arActor)
 {
-    bool value4 = 0;
+    bool breturnVal = 0;
     Object2* result = arActor->GetMagicCaster(2);
     if (result != 0)
     {
@@ -2236,15 +2236,15 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* arActor)
             MagicCaster_StartCharge(result);
             value3 = (result->m28 != 0);
         }
-        value4 = value3;
+        breturnVal = value3;
     }
     if (arActor->pCurrentProcess != 0)
     {
-        if (value4 != 0)
+        if (breturnVal != 0)
         {
             AIProcess_SetCurrentVoiceState(arActor->pCurrentProcess, 2);
         }
-        return value4;
+        return breturnVal;
     }
     return false;
 }
@@ -3238,8 +3238,8 @@ protected:
 // src: PC_PDB_2019 0x140f6c190
 bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
-    SIT_SLEEP_STATE eState = arActor.GetSitSleepState();
-    if (eState >= SIT_SLEEP_STATE_WANT_TO_SIT && eState <= SIT_SLEEP_STATE_WANT_TO_WAKE)
+    SIT_SLEEP_STATE estate = arActor.GetSitSleepState();
+    if (estate >= SIT_SLEEP_STATE_WANT_TO_SIT && estate <= SIT_SLEEP_STATE_WANT_TO_WAKE)
     {
         bool bResult = true;
         AIProcess* pProcess = arActor.pCurrentProcess;
@@ -3587,14 +3587,14 @@ struct KillActorHandler {
 
 // Resets the actor's current target.
 bool KillActorHandler::KillActorHandler_executeHandler(Actor* arActor) {
-    void* target = ActorUtils_GetSynchronizedAnimationPartner(arActor);
+    void* pkiller = ActorUtils_GetSynchronizedAnimationPartner(arActor);
     if (Actor_IsDeferredKill(arActor)) {
         Process* process = reinterpret_cast<ActorAccess*>(arActor)->process;
         if (process) {
             AIProcess_ResetDeferredKillStatus(process);
         }
     }
-    Actor_Kill(arActor, target, 0.0f, true, target != 0);
+    Actor_Kill(arActor, pkiller, 0.0f, true, pkiller != 0);
     return true;
 }
 }   // namespace ns_KillActorHandler_executeHandler
@@ -5196,20 +5196,20 @@ bool CameraShakeHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 {
     if (arPayload.QLength())
     {
-        const float fStrength = static_cast<float>(atof(arPayload.QString()));
-        float fDuration = 0.0f;
-        float fFrequency = real_3f800000;
+        const float fmult = static_cast<float>(atof(arPayload.QString()));
+        float fduration = 0.0f;
+        float fdisanceMult = real_3f800000;
         const char* pDuration = strchr(arPayload.QString(), ',');
         if (pDuration)
         {
             ++pDuration;
-            fDuration = static_cast<float>(atof(pDuration));
+            fduration = static_cast<float>(atof(pDuration));
             const char* pFrequency = strchr(pDuration, ',');
             if (pFrequency)
-                fFrequency = static_cast<float>(atof(pFrequency + 1));
+                fdisanceMult = static_cast<float>(atof(pFrequency + 1));
         }
-        if (fStrength > 0.0f)
-            ShakeCamera(fStrength, arActor.data.Location, fDuration, fFrequency);
+        if (fmult > 0.0f)
+            ShakeCamera(fmult, arActor.data.Location, fduration, fdisanceMult);
     }
     return true;
 }
@@ -5304,11 +5304,11 @@ public:
 
 bool RemoveRagdollHandler::executeHandler(Actor* arActor)
 {
-    TESObjectCELL* cell = arActor->pParentCell;
-    bhkWorld* world = cell ? cell->GetHavokWorld() : 0;
-    Ragdoll* ragdoll = Actor_GetRoot3D(arActor);
-    if (world && ragdoll)
-        TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, ragdoll);
+    TESObjectCELL* pcell = arActor->pParentCell;
+    bhkWorld* pw = pcell ? pcell->GetHavokWorld() : 0;
+    Ragdoll* p3d = Actor_GetRoot3D(arActor);
+    if (pw && p3d)
+        TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, p3d);
     return true;
 }
 }   // namespace ns_RemoveRagdollHandler_executeHandler
@@ -5785,10 +5785,10 @@ void BSFixedString_QLength(const BSFixedString& text);                // reports
 // (AnimationObjectDrawHandler). Draws the animation object named by the event's tag for the actor, or reports it.
 bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& arActor, const BSFixedString& arPayload)
 {
-    AnimObjectForm* object = TESForm_GetFormByEditorID_BSFixedString(arPayload);
-    if (object && object->formType == 0x56) {
+    AnimObjectForm* pform = TESForm_GetFormByEditorID_BSFixedString(arPayload);
+    if (pform && pform->formType == 0x56) {
         AnimObjectManager* manager = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
-        manager->AnimationObjects_DrawAnimationObject(reinterpret_cast<AnimObjectActorView&>(arActor).TESObjectREFR_GetHandle(), object);
+        manager->AnimationObjects_DrawAnimationObject(reinterpret_cast<AnimObjectActorView&>(arActor).TESObjectREFR_GetHandle(), pform);
     } else {
         BSFixedString_QLength(arPayload);
     }
@@ -5929,14 +5929,14 @@ void bhkCharacterController_Jump(bhkCharacterController* controller, float value
 // in state 5 without flag bit 1) and reports the event handled.
 bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    bhkCharacterController* controller = Actor_GetCharController(&arActor);
-    if (controller && controller->GetWorldImpl() && !Actor_IsOnMount(&arActor)) {
+    bhkCharacterController* pcon = Actor_GetCharController(&arActor);
+    if (pcon && pcon->GetWorldImpl() && !Actor_IsOnMount(&arActor)) {
         float scale = fJumpHeightMin_uValue_str;
-        float value = TESObjectREFR_GetScale(&arActor) * scale;
-        if (hknpCharacterContext_getState(controller->unk2A0) == 5 && !reinterpret_cast<JumpActorView*>(&arActor)->TestFlag(1)) {
-            value *= fJumpSwimmingMult_uValue_str;
+        float fjumpHeight = TESObjectREFR_GetScale(&arActor) * scale;
+        if (hknpCharacterContext_getState(pcon->unk2A0) == 5 && !reinterpret_cast<JumpActorView*>(&arActor)->TestFlag(1)) {
+            fjumpHeight *= fJumpSwimmingMult_uValue_str;
         }
-        bhkCharacterController_Jump(controller, value);
+        bhkCharacterController_Jump(pcon, fjumpHeight);
     }
     return true;
 }
@@ -6019,19 +6019,19 @@ void AIProcess_SetupSpecialIdle(ActorProcess* process, Actor* actor, uint32_t re
 
 bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags)
 {
-    ActorProcess* process = actor.Process();
-    if (process)
+    ActorProcess* pproc = actor.Process();
+    if (pproc)
     {
-        ActorPackage* package = AIProcess_GetCurrentProcessIdle(process);
+        ActorPackage* package = AIProcess_GetCurrentProcessIdle(pproc);
 
         ReferenceHandle returnedHandle;
-        const ReferenceHandle* handle = process->AIProcess_GetCurrentProcessIdleTarget(&returnedHandle);
+        const ReferenceHandle* handle = pproc->AIProcess_GetCurrentProcessIdleTarget(&returnedHandle);
 
         ReferenceLookup sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &sptarget.reference);
         const ReferenceLookup target = sptarget;
         if (package)
-            AIProcess_SetupSpecialIdle(process, &actor, DO_ACTION_IDLE, package, true, target.reference);
+            AIProcess_SetupSpecialIdle(pproc, &actor, DO_ACTION_IDLE, package, true, target.reference);
         target.Release();
     }
     return true;
@@ -7987,11 +7987,11 @@ public:
 // Splits the payload into a fade time in seconds and a duration, then fades the awake sound.
 bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& arPayload)
 {
-    bool bFaded = false;
+    bool bfoundParams = false;
     if (arPayload.QLength() != 0) {
         int iField;
         unsigned short uFadeTime = 0;
-        float fFade = 1.0f;
+        float fvolumePercent = 1.0f;
         const char* pCur = arPayload.QString();
         const char* pTok = arPayload.QString();
         iField = 0;
@@ -8009,18 +8009,18 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
                 strncpy_s(ptmpBuf, (size_t)uiLen + 1, pTok, uiLen);
                 ptmpBuf[uiLen] = 0;
                 if (iField == 0) {
-                    fFade = (float)atof(ptmpBuf);
+                    fvolumePercent = (float)atof(ptmpBuf);
                     iField = 1;
                 } else {
-                    bFaded = true;
+                    bfoundParams = true;
                     uFadeTime = (unsigned short)atoi(ptmpBuf);
                 }
                 pTok = pCur;
             }
-        } while (!bFaded);
+        } while (!bfoundParams);
 
-        if (bFaded) {
-            ActorSounds::FadeAwakeSound(arActor, fFade, uFadeTime);
+        if (bfoundParams) {
+            ActorSounds::FadeAwakeSound(arActor, fvolumePercent, uFadeTime);
             return true;
         }
         return true;
@@ -8404,14 +8404,14 @@ bool StartPCapVoiceHandler::executeHandler(Actor& arActor, const BSFixedString&)
             DialogueItem* pGreeting = arActor.QCurrentProcess()->GetGreetingInfo();
             if (pGreeting)
             {
-                DialogueResponse* pResponse = pGreeting->GetCurrentResponse();
-                if (pResponse)
+                DialogueResponse* presponse = pGreeting->GetCurrentResponse();
+                if (presponse)
                 {
-                    BGSSoundOutput* pOutputModel = 0;
+                    BGSSoundOutput* poutput = 0;
                     if (pGreeting->QInfo()->QFlag13() || (pGreeting->QInfo()->QInfo30() && pGreeting->QInfo()->QInfo30()->QFlag13()))
-                        pOutputModel = pGreeting->QInfo()->GetSoundOutputModel();
+                        poutput = pGreeting->QInfo()->GetSoundOutputModel();
                     arActor.QCurrentProcess()->StopSoundHandle(static_cast<ACTOR_SOUND_HANDLE>(0));
-                    arActor.QCurrentProcess()->PlayVoiceFile(pResponse, &arActor, pOutputModel, true);
+                    arActor.QCurrentProcess()->PlayVoiceFile(presponse, &arActor, poutput, true);
                 }
             }
         }
@@ -8558,9 +8558,9 @@ void AIProcess_CallVampireFeedAttack(void* value);   // the handling of the acto
 // AIProcess_CallVampireFeedAttack on the actor's +0x300 object when it has one and reports the event handled.
 bool ExecuteHandler(SandManKillHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    void* value = reinterpret_cast<SandManKillHandlerActorView*>(&arActor)->unk300;
-    if (value) {
-        AIProcess_CallVampireFeedAttack(value);
+    void* curProcess = reinterpret_cast<SandManKillHandlerActorView*>(&arActor)->unk300;
+    if (curProcess) {
+        AIProcess_CallVampireFeedAttack(curProcess);
     }
     return true;
 }
@@ -8774,10 +8774,10 @@ bool KnockdownTargetHandler::executeHandler(Actor& arActor, const BSFixedString&
     {
         if (target->CanKnockDown(false))
         {
-            AIProcess* process = target->pCurrentProcess;
-            if (process && Actor_GetProcessLevel(target) == 0)
+            AIProcess* pprocess = target->pCurrentProcess;
+            if (pprocess && Actor_GetProcessLevel(target) == 0)
             {
-                process->KnockExplosion(target, *(const NiPoint3*)((char*)&arActor + 0xd0), fKnockdownTargetMagnitude_uValue_str);
+                pprocess->KnockExplosion(target, *(const NiPoint3*)((char*)&arActor + 0xd0), fKnockdownTargetMagnitude_uValue_str);
                 BGSSynchronizedAnimationManager* pManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 pManager->DisableSynchronizationForReference(target->GetHandle());
             }
@@ -9117,10 +9117,10 @@ void Actor_PerformAction_uint(Actor* actor, int state, int unused);  // moves th
 bool ExecuteHandler(UpdateSightedHandler* handler, Actor& actor, const BSFixedString& tag)
 {
     ActorSightedView* view = reinterpret_cast<ActorSightedView*>(&actor);
-    bool sighted;
-    if (view->graphHolder.GetGraphVariableImplBool(FixedStrings_strSyncSightedState, sighted)) {
-        if (IsSighted(view) != sighted) {
-            if (sighted) {
+    bool isSighted;
+    if (view->graphHolder.GetGraphVariableImplBool(FixedStrings_strSyncSightedState, isSighted)) {
+        if (IsSighted(view) != isSighted) {
+            if (isSighted) {
                 Actor_PerformAction_uint(&actor, 0x6E, 0);
             } else {
                 Actor_PerformAction_uint(&actor, 0x6F, 0);
@@ -9423,8 +9423,8 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 
 unsigned char MagicEventHelper_ReleaseCastForActor(Actor& arActor, Arg1* areSource)
 {
-	Result0* r0 = arActor.GetMagicCaster(areSource->u0);
-	Result0* v0 = r0;
+	Result0* pcaster = arActor.GetMagicCaster(areSource->u0);
+	Result0* v0 = pcaster;
 	if (v0)
 	{
 	if (v0->u28)
@@ -9583,10 +9583,10 @@ public:
 
 bool Actor::MagicEventHelper_StartCastForActor(const uint32_t* areSource)
 {
-    Obj* obj = Lookup(*areSource);
-    if (obj && obj->type == 1) {
-        MagicCaster_StartCharge(obj);
-        return obj->field28 != 0 ? true : false;
+    Obj* pcaster = Lookup(*areSource);
+    if (pcaster && pcaster->type == 1) {
+        MagicCaster_StartCharge(pcaster);
+        return pcaster->field28 != 0 ? true : false;
     }
     return false;
 }
@@ -9998,10 +9998,10 @@ int Actor_GetProcessLevel();
 
 bool SitSleepIdleHandlerHelper_SetActorSitSleepState(Actor& arActor, const SIT_SLEEP_STATE& areSitSleepState)
 {
-    AIProcess* process = arActor.process;
-    if (process != NULL && Actor_GetProcessLevel() <= 1)
+    AIProcess* pprocess = arActor.process;
+    if (pprocess != NULL && Actor_GetProcessLevel() <= 1)
     {
-        process->SetSitSleepState(&arActor, areSitSleepState);
+        pprocess->SetSitSleepState(&arActor, areSitSleepState);
         return true;
     }
     return arActor.unknown128.DoSetSitSleepState(areSitSleepState);
@@ -11577,17 +11577,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IHandlerFunctor_256(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x140f72680  bssystem/bstcreatefactory.h:124

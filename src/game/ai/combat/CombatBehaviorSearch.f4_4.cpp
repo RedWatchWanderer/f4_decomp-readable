@@ -193,14 +193,14 @@ void CombatBehaviorSearchTakeCover::Update() {
         (path->eLastState == 1 || path->eLastState == 7) && !spPath->moving()) {
       CombatCoverSearchResult_GetResult(spCoverSearchResult.ptr, spCoverLocation);
       spCoverSearchResult = 0;
-      CombatEnterCoverPathController *cover =
+      CombatEnterCoverPathController *penterCoverController =
           new CombatEnterCoverPathController(spCoverLocation.ptr, real_ff7fffff,
                                              real_ff7fffff, real_ff7fffff,
                                              real_ff7fffff);
       CombatDisableAimController *aim = new CombatDisableAimController(
           CombatBehaviorController_pCurrentThread->GetCombatController(), 6, 0x80000000);
-      CombatEnterCoverPathController_SetDisableAimController(cover, aim);
-      CombatPath_AddPathController(spPath.ptr, cover);
+      CombatEnterCoverPathController_SetDisableAimController(penterCoverController, aim);
+      CombatPath_AddPathController(spPath.ptr, penterCoverController);
       spPath->Repath();
     } else if (path->eState == 5) {
       float wait = BSRandom_Float(fCombatSearchTakeCoverWaitTimeMin_uValue_str, fCombatSearchTakeCoverWaitTimeMax_uValue_str);

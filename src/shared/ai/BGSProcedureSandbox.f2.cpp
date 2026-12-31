@@ -128,29 +128,29 @@ static inline void SetFlag(uint32_t& f, uint32_t m, bool b) {
 
 void BGSProcedureSandbox::Process(BGSProcessContext& arContext) const
 {
-	BGSProcedureSandboxExecState& rState = arContext.rExecState;
+	BGSProcedureSandboxExecState& rexecState = arContext.rExecState;
 	if (GetBool(3, arContext))
 		arContext.rParams.pPackage->iModifiedInterruptFlag |= 2;
-	if (rState.pTarget && rState.pTarget->IsValid()) {
-		if (GetBool(1, arContext)) rState.uiFlags |= 1; else rState.uiFlags &= ~1;
-		if (GetBool(2, arContext)) rState.uiFlags |= 2; else rState.uiFlags &= ~2;
-		if (GetBool(4, arContext)) rState.uiFlags |= 8; else rState.uiFlags &= ~8;
-		if (GetBool(5, arContext)) rState.uiFlags |= 0x10; else rState.uiFlags &= ~0x10;
-		if (GetBool(9, arContext, (bool)((rState.uiFlags >> 4) & 1))) rState.uiFlags |= 0x40; else rState.uiFlags &= ~0x40;
-		if (GetBool(6, arContext)) rState.uiFlags |= 0x20; else rState.uiFlags &= ~0x20;
-		rState.bE7 = GetBool(7, arContext);
-		rState.fEnergy = GetFloat(8, arContext, (float)arContext.rParams.GetActor()->GetActorBaseEnergyLevel());
-		rState.fRadius = GetFloat(10, arContext, fAIWanderDefaultMinDist_uValue_str);
-		rState.bEB = GetBool(11, arContext);
-		rState.bEA = GetBool(12, arContext);
-		rState.pObject = GetPtr(13, arContext);
-		rState.fMinWander = std::abs(GetFloat(14, arContext, fSandboxCylinderTop_uValue_str));
-		rState.fMaxWander = -std::abs(GetFloat(15, arContext, fSandboxCylinderBottom_uValue_str));
-		rState.Process(arContext);
+	if (rexecState.pTarget && rexecState.pTarget->IsValid()) {
+		if (GetBool(1, arContext)) rexecState.uiFlags |= 1; else rexecState.uiFlags &= ~1;
+		if (GetBool(2, arContext)) rexecState.uiFlags |= 2; else rexecState.uiFlags &= ~2;
+		if (GetBool(4, arContext)) rexecState.uiFlags |= 8; else rexecState.uiFlags &= ~8;
+		if (GetBool(5, arContext)) rexecState.uiFlags |= 0x10; else rexecState.uiFlags &= ~0x10;
+		if (GetBool(9, arContext, (bool)((rexecState.uiFlags >> 4) & 1))) rexecState.uiFlags |= 0x40; else rexecState.uiFlags &= ~0x40;
+		if (GetBool(6, arContext)) rexecState.uiFlags |= 0x20; else rexecState.uiFlags &= ~0x20;
+		rexecState.bE7 = GetBool(7, arContext);
+		rexecState.fEnergy = GetFloat(8, arContext, (float)arContext.rParams.GetActor()->GetActorBaseEnergyLevel());
+		rexecState.fRadius = GetFloat(10, arContext, fAIWanderDefaultMinDist_uValue_str);
+		rexecState.bEB = GetBool(11, arContext);
+		rexecState.bEA = GetBool(12, arContext);
+		rexecState.pObject = GetPtr(13, arContext);
+		rexecState.fMinWander = std::abs(GetFloat(14, arContext, fSandboxCylinderTop_uValue_str));
+		rexecState.fMaxWander = -std::abs(GetFloat(15, arContext, fSandboxCylinderBottom_uValue_str));
+		rexecState.Process(arContext);
 	} else {
 		Base_Process(arContext);
-		if (rState.pTarget && rState.pTarget->IsValid())
-			rState.Process(arContext);
+		if (rexecState.pTarget && rexecState.pTarget->IsValid())
+			rexecState.Process(arContext);
 	}
 }
 }   // namespace ns_BGSProcedureSandbox_Process
@@ -824,10 +824,10 @@ void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
     {
         if (ref->extraList->ExtraDataList_GetLinkedRef(0, true))
         {
-            const PatrolRefData* patrol = ref->extraList->ExtraDataList_GetPatrolRefData();
-            if (patrol)
+            const PatrolRefData* prefData = ref->extraList->ExtraDataList_GetPatrolRefData();
+            if (prefData)
             {
-                PatrolIdleTime idle = { AITimer_fTimer + patrol->idleTime };
+                PatrolIdleTime idle = { AITimer_fTimer + prefData->idleTime };
                 state.hasPatrolIdle = true;
                 state.patrolIdle = idle;
             }

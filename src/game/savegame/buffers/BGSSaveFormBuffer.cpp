@@ -172,9 +172,9 @@ public:
 
 Actor* BGSSaveFormBuffer::GetActor()
 {
-    TESObjectREFR* reference = GetReference();
-    if (reference)
-        return reference->formType == 0x41 ? static_cast<Actor*>(reference) : NULL;
+    TESObjectREFR* pref = GetReference();
+    if (pref)
+        return pref->formType == 0x41 ? static_cast<Actor*>(pref) : NULL;
     return NULL;
 }
 }   // namespace ns_BGSSaveFormBuffer_GetActor

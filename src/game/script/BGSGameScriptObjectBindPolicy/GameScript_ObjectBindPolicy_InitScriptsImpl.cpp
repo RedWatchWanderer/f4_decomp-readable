@@ -718,7 +718,7 @@ inline bool IsInitialLoadRecorded(const ObjectBindPolicy& arPolicy, const unsign
 // src: PC_PDB_2019 0x14131daf0
 void ObjectBindPolicy::InitScriptsImpl(unsigned __int64 auiObject, const BSScrapArray<BSScript::MergedBoundScript>& aBoundInfoA, bool abCreateIfNecessary)
 {
-    BSScript::IObjectHandlePolicy& rHandlePolicy = pVM->GetObjectHandlePolicy();
+    BSScript::IObjectHandlePolicy& rhandlePolicy = pVM->GetObjectHandlePolicy();
     BSAutoLock<BSSpinLock> kLockGuard(kQueueLock);
 
     BSTSmallSharedArray<QueuedObject> objectListA;
@@ -754,14 +754,14 @@ void ObjectBindPolicy::InitScriptsImpl(unsigned __int64 auiObject, const BSScrap
                             objectListA.Add(pnewObj, kScript);
                         }
                     }
-                } else if (rHandlePolicy.HandleIsType(0xa0, auiObject) && !bResolveCalled) {
+                } else if (rhandlePolicy.HandleIsType(0xa0, auiObject) && !bResolveCalled) {
                     if (kQueuedAliases.Find(auiObject) == -1)
                         kQueuedAliases.Add(auiObject);
-                } else if (rHandlePolicy.HandleIsType(0x50, auiObject) || rHandlePolicy.HandleIsType(0x4f, auiObject) ||
-                           rHandlePolicy.HandleIsType(0x7e, auiObject) || rHandlePolicy.HandleIsType(0x52, auiObject) ||
-                           rHandlePolicy.HandleIsType(0xa0, auiObject) || rHandlePolicy.HandleIsType(0x40, auiObject) ||
-                           rHandlePolicy.HandleIsType(0xa3, auiObject) || rHandlePolicy.HandleIsType(0x5f, auiObject)) {
-                    PostError(*pVM, lambda_ed07b502b210e8c707dedb26a94ba3a4(rHandlePolicy, auiObject, sscriptType));
+                } else if (rhandlePolicy.HandleIsType(0x50, auiObject) || rhandlePolicy.HandleIsType(0x4f, auiObject) ||
+                           rhandlePolicy.HandleIsType(0x7e, auiObject) || rhandlePolicy.HandleIsType(0x52, auiObject) ||
+                           rhandlePolicy.HandleIsType(0xa0, auiObject) || rhandlePolicy.HandleIsType(0x40, auiObject) ||
+                           rhandlePolicy.HandleIsType(0xa3, auiObject) || rhandlePolicy.HandleIsType(0x5f, auiObject)) {
+                    PostError(*pVM, lambda_ed07b502b210e8c707dedb26a94ba3a4(rhandlePolicy, auiObject, sscriptType));
                 }
             }
         } else {
@@ -774,11 +774,11 @@ void ObjectBindPolicy::InitScriptsImpl(unsigned __int64 auiObject, const BSScrap
     }
 
     if (bfound) {
-        TESForm* pForm = static_cast<TESForm*>(rHandlePolicy.GetObjectForHandle(0, auiObject));
-        if (pForm) {
-            pForm->SetFormRetainsID(true);
-            if (bfirst && pForm->IsReference() && TESContainer::ContainerCanHoldForm(pForm))
-                pForm->SetInGameFormFlags(8, true);
+        TESForm* pform = static_cast<TESForm*>(rhandlePolicy.GetObjectForHandle(0, auiObject));
+        if (pform) {
+            pform->SetFormRetainsID(true);
+            if (bfirst && pform->IsReference() && TESContainer::ContainerCanHoldForm(pform))
+                pform->SetInGameFormFlags(8, true);
         }
         if (!IsInitialLoadRecorded(*this, auiObject)) {
             AutoMemContext kContext(0x16);

@@ -1888,9 +1888,9 @@ public:
 // src: PC_PDB_2019 0x14119b900
 void CombatPathingGoalPolicySearch::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
     apLoadGameBuffer->LoadFormID(hActor);
-    const unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-    IgnoreLocationArray.SetSize(uiCount);
-    for (unsigned int i = 0; i < uiCount; ++i) {
+    const unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    IgnoreLocationArray.SetSize(saveGameArrayCount);
+    for (unsigned int i = 0; i < saveGameArrayCount; ++i) {
         apLoadGameBuffer->LoadDataEndian(&IgnoreLocationArray[i], sizeof(NiPoint3), sizeof(float));
     }
     apLoadGameBuffer->LoadDataEndian(&SearchLocation, sizeof(NiPoint3), sizeof(float));
@@ -12283,14 +12283,14 @@ const InitializationRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorConte
 
 InitializableObject* CombatStaticBlackboard_ctor_CombatBehaviorContextSearch(InitializableObject* object)
 {
-    const InitializationRegistry* registry = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch();
-    if (registry->count)
+    const InitializationRegistry* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch();
+    if (memberArray->count)
     {
-        memset(object + 1, 0, registry->payloadSize);
-        for (uint32_t index = 0; index < registry->count; ++index)
+        memset(object + 1, 0, memberArray->payloadSize);
+        for (uint32_t i = 0; i < memberArray->count; ++i)
         {
-            const FieldInitializer* initializer = registry->entries[index];
-            initializer->Initialize(reinterpret_cast<uint8_t*>(object) + initializer->offset);
+            const FieldInitializer* pmember = memberArray->entries[i];
+            pmember->Initialize(reinterpret_cast<uint8_t*>(object) + pmember->offset);
         }
     }
     return object;
@@ -14809,8 +14809,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextSearch(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Visit(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Visit(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -15139,19 +15139,19 @@ struct Cls {
 extern "C" Cls* BSTSmartPointer_operator_assign_CombatBehaviorSearch(Cls* self, Cls* aRhs)
 {
     RefCounted* rax = aRhs->ptr;
-    RefCounted* rdi = self->ptr;
-    if (rax != rdi) {
+    RefCounted* ptmp = self->ptr;
+    if (rax != ptmp) {
         if (rax != nullptr) {
             _InterlockedIncrement(&rax->refCount);
         }
         self->ptr = rax;
-        if (rdi != nullptr) {
-            if (_InterlockedDecrement(&rdi->refCount) == 0) {
-                BSPathingLOSMap_dtor(rdi);
+        if (ptmp != nullptr) {
+            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+                BSPathingLOSMap_dtor(ptmp);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
             }
         }
     }

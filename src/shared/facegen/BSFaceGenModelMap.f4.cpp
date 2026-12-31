@@ -218,10 +218,10 @@ public:
 void BSFaceGenModelMap::SetAt(const char* apName, BSFaceGenModel* apModel)
 {
     if (apName && *apName) {
-        BSFixedString kName(apName);
+        BSFixedString key(apName);
         if (!apModel) {
             BSAutoWriteLock kLockGuard(kLock);
-            kMap.RemoveAt(kName);
+            kMap.RemoveAt(key);
         } else {
             Entry* pEntry = new Entry(apModel, GetTickCount64());
             NiPointer<Entry> spEntry;
@@ -231,7 +231,7 @@ void BSFaceGenModelMap::SetAt(const char* apName, BSFaceGenModel* apModel)
             }
             {
                 BSAutoWriteLock kLockGuard(kLock);
-                kMap.SetAt(kName, spEntry);
+                kMap.SetAt(key, spEntry);
             }
             if (pEntry) {
                 pEntry->DecRefCount();
@@ -1040,9 +1040,9 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory
 {
     if (entries) {
         entry_type* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry->key, entry->value);
                 entry->next = 0;

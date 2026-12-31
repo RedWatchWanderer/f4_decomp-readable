@@ -220,17 +220,17 @@ public:
 NiObject* BSMeshLODTriShape::CreateObject()
 {
     ContextSave context(0x3b);
-    BSMeshLODTriShapeData* mesh = (BSMeshLODTriShapeData*)HeapAllocate(0x180, 0x10);
-    if (mesh != nullptr) {
-        BSTriShape_ctor(mesh);
-        void** vtableSlot = &mesh->vftable;
-        mesh->type158 = 5;
+    BSMeshLODTriShapeData* pkObject = (BSMeshLODTriShapeData*)HeapAllocate(0x180, 0x10);
+    if (pkObject != nullptr) {
+        BSTriShape_ctor(pkObject);
+        void** vtableSlot = &pkObject->vftable;
+        pkObject->type158 = 5;
         *vtableSlot = (void*)BSMeshLODTriShape_vftable;
-        mesh->flags108 |= 0x1000;
-        uint32_t* counts = mesh->uiNumPrimitivesA;
+        pkObject->flags108 |= 0x1000;
+        uint32_t* counts = pkObject->uiNumPrimitivesA;
         for (int i = 3; i != 0; --i)
             *counts++ = 0;
-        return (NiObject*)mesh;
+        return (NiObject*)pkObject;
     }
     return nullptr;
 }

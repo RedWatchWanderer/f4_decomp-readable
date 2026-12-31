@@ -530,9 +530,9 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
     case 'ETBO':
     case 'LMBO':
     case 'TLBO': {
-      BGSMod::Template::Items *pItems = GetObjectTemplate();
-      if (pItems)
-        pItems->Load(apFile);
+      BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+      if (ptemplate)
+        ptemplate->Load(apFile);
       break;
     }
     case 'TDRC':

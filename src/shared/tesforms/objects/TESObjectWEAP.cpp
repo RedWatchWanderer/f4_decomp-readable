@@ -221,7 +221,7 @@ struct VersionedRecord {
 };
 
 void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, RecordReader &reader) {
-  unsigned reference = 0;
+  unsigned uiid = 0;
   reader.read(record.values[0]);
   reader.read(record.values[1]);
   reader.read(record.values[2]);
@@ -233,8 +233,8 @@ void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, RecordReader &re
     reader.read(record.values[6]);
   reader.read(record.flags);
   if (reader.version >= 80)
-    reader.read(reference);
-  record.reference = reference;
+    reader.read(uiid);
+  record.reference = uiid;
   if (reader.version >= 126)
     reader.read(record.values[8]);
   if (reader.version >= 126)
@@ -1492,12 +1492,12 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     cursor.unk140 = 0;
     TESFile_GetChunkData_uint(file, cursor.data, 0x138);
 
-    bool oldFormat = file->formatVersion < 0x2E;
+    bool boldFlags = file->formatVersion < 0x2E;
 
-    unsigned int value;
-    ReadValue(cursor, value);
+    unsigned int uiid;
+    ReadValue(cursor, uiid);
     unsigned int linkIDA = 0;
-    unsigned int linkIDB = 0;
+    unsigned int uiresistance = 0;
     ReadValue(cursor, settings->unkC8);
     if (file->formatVersion >= 0x3D)
     {
@@ -1515,26 +1515,26 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     ReadValue(cursor, settings->unkE0);
     ReadValue(cursor, settings->unk118);
     ReadValue(cursor, linkIDA);
-    ReadValue(cursor, linkIDB);
+    ReadValue(cursor, uiresistance);
     if (file->formatVersion < 0x4E)
     {
         LinkedForm* formA = ActorValue_RemapActorValueIndex(linkIDA);
         settings->linkA = formA ? (unsigned __int64)formA->formID : 0;
-        LinkedForm* formB = ActorValue_RemapActorValueIndex(linkIDB);
+        LinkedForm* formB = ActorValue_RemapActorValueIndex(uiresistance);
         settings->linkB = formB ? (unsigned __int64)formB->formID : 0;
     }
     else
     {
         settings->linkA = linkIDA;
-        settings->linkB = linkIDB;
+        settings->linkB = uiresistance;
     }
     if (file->formatVersion < 0x48)
     {
         settings->unkD8 = 0;
     }
-    settings->value68 = value;
+    settings->value68 = uiid;
 
-    if (oldFormat)
+    if (boldFlags)
     {
         unsigned short oldFlags;
         ReadValue(cursor, oldFlags);
@@ -1555,7 +1555,7 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
         cursor.position += 1;
     }
     ReadValue(cursor, settings->unk137);
-    if (oldFormat)
+    if (boldFlags)
     {
         unsigned char extraFlags;
         ReadValue(cursor, extraFlags);
@@ -1575,24 +1575,24 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     if (file->formatVersion >= 0x37)
     {
         ReadValue(cursor, settings->unk114);
-        ReadValue(cursor, value);
-        settings->value10 = value;
-        ReadValue(cursor, value);
-        settings->value18 = value;
-        ReadValue(cursor, value);
-        settings->value20 = value;
-        ReadValue(cursor, value);
-        settings->value28 = value;
-        ReadValue(cursor, value);
-        settings->value30 = value;
-        ReadValue(cursor, value);
-        settings->value38 = value;
-        ReadValue(cursor, value);
-        settings->value40 = value;
+        ReadValue(cursor, uiid);
+        settings->value10 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value18 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value20 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value28 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value30 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value38 = uiid;
+        ReadValue(cursor, uiid);
+        settings->value40 = uiid;
         if (file->formatVersion >= 0x7B)
         {
-            ReadValue(cursor, value);
-            settings->value48 = value;
+            ReadValue(cursor, uiid);
+            settings->value48 = uiid;
         }
     }
     unsigned short version = file->formatVersion;
@@ -1687,17 +1687,17 @@ void Data::LoadCriticalData(TESFile* apFile) {
     buffer.ptr = buffer.buf;
     apFile->GetChunkData(buffer.buf, 0x20);
     uint16_t ver = apFile->formVersion;
-    bool oldVer = ver < 0x2e;
+    bool boldData = ver < 0x2e;
     if (ver < 0x75) {
         buffer.Skip(2);
     } else {
         buffer.Read4(reinterpret_cast<uint8_t*>(&val104));
     }
-    if (oldVer) {
+    if (boldData) {
         buffer.Skip(2);
     }
     buffer.Read4(reinterpret_cast<uint8_t*>(&valE8));
-    if (oldVer) {
+    if (boldData) {
         bool b = buffer.ReadByte() != 0;
         if (b) {
             flags110 |= 0x100;
@@ -2483,21 +2483,21 @@ extern "C" {
 // src: PC_PDB_2019 0x14034c570
 TBO_InstanceData* TESObjectWEAP::CreateInstanceData(TBO_InstanceData const* apCopyFrom) const
 {
-    TESObjectWEAP_InstanceData* instance;
+    TESObjectWEAP_InstanceData* pretdata;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x138, 0, false);
     if (memory)
-        instance = TESObjectWEAP_InstanceData_ctor((TESObjectWEAP_InstanceData*)memory);
+        pretdata = TESObjectWEAP_InstanceData_ctor((TESObjectWEAP_InstanceData*)memory);
     else
-        instance = 0;
+        pretdata = 0;
 
     if (apCopyFrom)
-        TESObjectWEAP_InstanceData_operator_assign(instance, (const TESObjectWEAP_InstanceData*)apCopyFrom);
+        TESObjectWEAP_InstanceData_operator_assign(pretdata, (const TESObjectWEAP_InstanceData*)apCopyFrom);
     else
-        TESObjectWEAP_InstanceData_operator_assign(instance, (const TESObjectWEAP_InstanceData*)((uint8_t*)this + 0x198));
-    return (TBO_InstanceData*)instance;
+        TESObjectWEAP_InstanceData_operator_assign(pretdata, (const TESObjectWEAP_InstanceData*)((uint8_t*)this + 0x198));
+    return (TBO_InstanceData*)pretdata;
 }
 }   // namespace ns_TESObjectWEAP_CreateInstanceData
 
@@ -2995,10 +2995,10 @@ extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void 
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
 void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
-  void *entry = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
-  if (entry) {
+  void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
+  if (pkeyworddata) {
     FoundPointerArgument argument = {value};
-    BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(entry, &argument);
+    BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(pkeyworddata, &argument);
   }
 }
 
@@ -3061,16 +3061,16 @@ extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* self);
 
 extern "C" void* TESObjectWEAP_GetDecalTextureSet(void* self, void* aehkMatType, void* apData)
 {
-    void* obj;
+    void* pset;
     if (apData != nullptr) {
-        obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apData) + 0x58);
+        pset = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apData) + 0x58);
     } else {
-        obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1F0);
+        pset = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1F0);
     }
-    if (obj != nullptr) {
-        void* result = BGSImpactDataSet_GetImpactData_uint(obj);
-        if (result != nullptr) {
-            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x68);
+    if (pset != nullptr) {
+        void* pdata = BGSImpactDataSet_GetImpactData_uint(pset);
+        if (pdata != nullptr) {
+            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdata) + 0x68);
         }
     }
     return nullptr;
@@ -3085,12 +3085,12 @@ extern void *BGSImpactDataSet_GetImpactData_uint(void *state);
 void *ResolveOverrideOrOwnerState(void *owner, void *aehkMatType,
                                   const void *apData) {
   (void)aehkMatType;
-  void *state =
+  void *pset =
       apData
           ? *reinterpret_cast<void *const *>(
                 static_cast<const uint8_t *>(apData) + 0x58)
           : *reinterpret_cast<void **>(static_cast<uint8_t *>(owner) + 0x1F0);
-  return state ? BGSImpactDataSet_GetImpactData_uint(state) : 0;
+  return pset ? BGSImpactDataSet_GetImpactData_uint(pset) : 0;
 }
 }   // namespace ns_TESObjectWEAP_GetImpactData
 
@@ -3435,10 +3435,10 @@ COMBAT_WEAPON_TYPE TESObjectWEAP::GetCombatWeaponType(const InstanceData* apData
         case WEAPON_GRENADE:
         {
             TESAmmo* pAmmo = apData ? apData->pAmmo : WeaponData.pAmmo;
-            BGSProjectile* pProjectile = GetProjectile(pAmmo, apData);
+            BGSProjectile* pprojectile = GetProjectile(pAmmo, apData);
             // Q14: the timer test is spelled with <= (thrown unless the timer is positive): the compiler then compares
             // a zeroed register with the member, as the original does; `> 0.0f` loads the member into a register first
-            if (!pProjectile || !pProjectile->GetHasExplosion() || pProjectile->Data.fExplosionTimer <= 0.0f)
+            if (!pprojectile || !pprojectile->GetHasExplosion() || pprojectile->Data.fExplosionTimer <= 0.0f)
                 result = COMBAT_WEAPON_THROWN;
             else
                 result = COMBAT_WEAPON_GRENADE;
@@ -3555,20 +3555,20 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
             NiAVObject* pParent = BSFlattenedBoneTree_Find_2(pObject, 1);
             if (pParent != NULL)
             {
-                int32_t iIndex = BSFlattenedBoneTree_GetBoneIndex(pParent, &pChosen->m_kName);
-                int32_t iFound = -1;
-                if (iIndex >= 0)
+                int32_t ifireNodeRootIndex = BSFlattenedBoneTree_GetBoneIndex(pParent, &pChosen->m_kName);
+                int32_t ifireNodeIndex = -1;
+                if (ifireNodeRootIndex >= 0)
                 {
                     int32_t iChild = -1;
                     NodeSearch kSearch = { &iChild, pParent, WEAPON_PROJECTILE_NODE };
-                    BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(pParent, iIndex, &kSearch);
-                    iFound = iChild;
+                    BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(pParent, ifireNodeRootIndex, &kSearch);
+                    ifireNodeIndex = iChild;
                 }
 
                 bool bdefer = true;
-                if (iFound >= 0)
+                if (ifireNodeIndex >= 0)
                 {
-                    pFound = BSFlattenedBoneTree_GetOrCreateBoneNode_int(pParent, iFound, &bdefer);
+                    pFound = BSFlattenedBoneTree_GetOrCreateBoneNode_int(pParent, ifireNodeIndex, &bdefer);
                     if (pFound != NULL)
                         return pFound;
                 }
@@ -4680,19 +4680,19 @@ void TESObjectWEAP::QueueModelsImpl(
 {
     const InstanceData* pInstanceData = static_cast<const InstanceData*>(apData);
 
-    BGSImpactDataSet* pImpactDataSet = GetImpactDataSet(pInstanceData);
-    if (pImpactDataSet)
+    BGSImpactDataSet* pipds = GetImpactDataSet(pInstanceData);
+    if (pipds)
     {
-        pImpactDataSet->QueueModels(arQueued, aePriority, apParent);
+        pipds->QueueModels(arQueued, aePriority, apParent);
     }
 
-    TESAmmo* pAmmo = GetAmmo(pInstanceData);
-    if (pAmmo)
+    TESAmmo* pammo = GetAmmo(pInstanceData);
+    if (pammo)
     {
-        arQueued->AddRequest(&pAmmo->ShellCasing, BSModelDB::DBTraits::ArgsType(LOD_MULT_ITEMS));
+        arQueued->AddRequest(&pammo->ShellCasing, BSModelDB::DBTraits::ArgsType(LOD_MULT_ITEMS));
     }
 
-    BGSProjectile* pProjectile = ResolveProjectile(pAmmo, pInstanceData);
+    BGSProjectile* pProjectile = ResolveProjectile(pammo, pInstanceData);
     if (pProjectile)
     {
         pProjectile->QueueModels(arQueued, aePriority, apParent, apData);
@@ -5498,13 +5498,13 @@ struct BGSModPropertyMod
 // property table): only an aim model form is taken; a temporary aim model the instance owned is deleted first.
 void SetWeaponAimModelProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* baseWeapon, unsigned char acRank)
 {
-    TESForm* form = arMod->value.form;
-    if (form && form->formType == BGSAimModel::kTypeID)
+    TESForm* pform = arMod->value.form;
+    if (pform && pform->formType == BGSAimModel::kTypeID)
     {
         BGSAimModel* oldAimModel = arData->aimModel;
         if (oldAimModel && oldAimModel->IsTemporary())
             delete oldAimModel;
-        arData->aimModel = static_cast<BGSAimModel*>(form);
+        arData->aimModel = static_cast<BGSAimModel*>(pform);
     }
 }
 }   // namespace ns_WeaponProperties_ModAimModel
@@ -5555,13 +5555,13 @@ struct BGSModPropertyMod
 // property table): only a zoom data form is taken; a temporary zoom data the instance owned is deleted first.
 void SetWeaponZoomDataProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* baseWeapon, unsigned char acRank)
 {
-    TESForm* form = arMod->value.form;
-    if (form && form->formType == BGSZoomData::kTypeID)
+    TESForm* pform = arMod->value.form;
+    if (pform && pform->formType == BGSZoomData::kTypeID)
     {
         BGSZoomData* oldZoomData = arData->zoomData;
         if (oldZoomData && oldZoomData->IsTemporary())
             delete oldZoomData;
-        arData->zoomData = static_cast<BGSZoomData*>(form);
+        arData->zoomData = static_cast<BGSZoomData*>(pform);
     }
 }
 }   // namespace ns_WeaponProperties_ModZoomData
@@ -5597,14 +5597,14 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
         return;
     }
     Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
-    Cls* src = res->ptr98;
-    if (src != nullptr) {
-        arData->unk00 = src->unk00;
-        arData->unk08 = src->unk08;
-        arData->unk10 = src->unk10;
-        arData->unk18 = src->unk18;
-        arData->unk20 = src->unk20;
-        arData->unk28 = src->unk28;
+    Cls* porigranged = res->ptr98;
+    if (porigranged != nullptr) {
+        arData->unk00 = porigranged->unk00;
+        arData->unk08 = porigranged->unk08;
+        arData->unk10 = porigranged->unk10;
+        arData->unk18 = porigranged->unk18;
+        arData->unk20 = porigranged->unk20;
+        arData->unk28 = porigranged->unk28;
     }
 }
 }   // namespace ns_WeaponProperties_GetOriginalRangedData
@@ -6290,8 +6290,8 @@ void SetWeaponZoomDataImageSpaceProperty(TBO_InstanceData* arData, const BGSModP
     BGSZoomData* zoomData = WeaponProperties_GetOrCreateZoomData(arData);
     if (zoomData && !(arMod->operationFlags & 0x1800))
     {
-        TESForm* form = arMod->value.form;
-        zoomData->imageSpaceModifier = (form && form->formType == TESImageSpaceModifier::kTypeID) ? static_cast<TESImageSpaceModifier*>(form) : 0;
+        TESForm* pform = arMod->value.form;
+        zoomData->imageSpaceModifier = (pform && pform->formType == TESImageSpaceModifier::kTypeID) ? static_cast<TESImageSpaceModifier*>(pform) : 0;
     }
 }
 }   // namespace ns_WeaponProperties_ModZoomIS
@@ -6524,8 +6524,8 @@ void SetWeaponOverrideProjectileProperty(TBO_InstanceData* arData, const BGSModP
     WeaponFiringData* firingData = WeaponProperties_GetOrCreateRangedData(arData);
     if (firingData && !(arMod->operationFlags & 0x1800))
     {
-        TESForm* form = arMod->value.form;
-        firingData->overrideProjectile = (form && form->formType == BGSProjectile::kTypeID) ? static_cast<BGSProjectile*>(form) : 0;
+        TESForm* pform = arMod->value.form;
+        firingData->overrideProjectile = (pform && pform->formType == BGSProjectile::kTypeID) ? static_cast<BGSProjectile*>(pform) : 0;
     }
 }
 }   // namespace ns_WeaponProperties_ModRangedOverrideProj
@@ -9198,8 +9198,8 @@ extern "C" void WeaponProperties_ModuiValue(InstanceData* arData, void* arMod, v
         r8d = 0;
     }
     uint32_t edx = arData->uiValue;
-    uint32_t eax = BGSMod_Property_Mod_StepValue_int(arMod, edx, r8d, acRank);
-    arData->uiValue = eax;
+    uint32_t ival = BGSMod_Property_Mod_StepValue_int(arMod, edx, r8d, acRank);
+    arData->uiValue = ival;
 }
 }   // namespace ns_WeaponProperties_ModuiValue
 
@@ -9426,12 +9426,12 @@ void SetWeaponAimModelMinConeDegreesProperty(TBO_InstanceData* arData, const BGS
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.minConeDegrees = BGSMod_Property_Mod_StepValue_float(arMod, amdata.minConeDegrees, amorigdata.minConeDegrees, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelMinConeDegrees
 
@@ -9504,12 +9504,12 @@ void SetWeaponAimModelMaxConeDegreesProperty(TBO_InstanceData* arData, const BGS
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.maxConeDegrees = BGSMod_Property_Mod_StepValue_float(arMod, amdata.maxConeDegrees, amorigdata.maxConeDegrees, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelMaxConeDegrees
 
@@ -9582,12 +9582,12 @@ void SetWeaponAimModelConeIncreasePerShotProperty(TBO_InstanceData* arData, cons
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.coneIncreasePerShot = BGSMod_Property_Mod_StepValue_float(arMod, amdata.coneIncreasePerShot, amorigdata.coneIncreasePerShot, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeIncreasePerShot
 
@@ -9660,12 +9660,12 @@ void SetWeaponAimModelConeDecreasePerSecProperty(TBO_InstanceData* arData, const
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.coneDecreasePerSec = BGSMod_Property_Mod_StepValue_float(arMod, amdata.coneDecreasePerSec, amorigdata.coneDecreasePerSec, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeDecreasePerSec
 
@@ -9738,12 +9738,12 @@ void SetWeaponAimModelConeDecreaseDelayMsProperty(TBO_InstanceData* arData, cons
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.coneDecreaseDelayMs = BGSMod_Property_Mod_StepValue_int(arMod, amdata.coneDecreaseDelayMs, amorigdata.coneDecreaseDelayMs, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMuAimModelConeDecreaseDelayMs
 
@@ -9799,12 +9799,12 @@ void SetWeaponAimModelConeSneakMultiplierProperty(TBO_InstanceData* arData, cons
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.coneSneakMultiplier = BGSMod_Property_Mod_StepValue_float(arMod, amdata.coneSneakMultiplier, amorigdata.coneSneakMultiplier, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeSneakMultiplier
 
@@ -9877,12 +9877,12 @@ void SetWeaponAimModelRecoilDiminishSpringForceProperty(TBO_InstanceData* arData
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilDiminishSpringForce = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilDiminishSpringForce, amorigdata.recoilDiminishSpringForce, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSpringForce
 
@@ -9958,12 +9958,12 @@ void SetWeaponAimModelRecoilDiminishSightsMultProperty(TBO_InstanceData* arData,
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilDiminishSightsMult = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilDiminishSightsMult, amorigdata.recoilDiminishSightsMult, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSightsMult
 
@@ -10033,12 +10033,12 @@ void SetWeaponAimModelRecoilMaxDegPerShotProperty(TBO_InstanceData* arData, cons
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilMaxDegPerShot = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilMaxDegPerShot, amorigdata.recoilMaxDegPerShot, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilMaxDegPerShot
 
@@ -10222,12 +10222,12 @@ void SetWeaponAimModelRecoilHipMultProperty(TBO_InstanceData* arData, const BGSM
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilHipMult = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilHipMult, amorigdata.recoilHipMult, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilHipMult
 
@@ -10300,12 +10300,12 @@ void SetWeaponAimModelRecoilShotsForRunawayProperty(TBO_InstanceData* arData, co
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilShotsForRunaway = BGSMod_Property_Mod_StepValue_int(arMod, amdata.recoilShotsForRunaway, amorigdata.recoilShotsForRunaway, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMuAimModelRecoilShotsForRunaway
 
@@ -10361,12 +10361,12 @@ void SetWeaponAimModelRecoilArcDegProperty(TBO_InstanceData* arData, const BGSMo
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilArcDeg = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilArcDeg, amorigdata.recoilArcDeg, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilArcDeg
 
@@ -10439,12 +10439,12 @@ void SetWeaponAimModelRecoilArcRotateDegProperty(TBO_InstanceData* arData, const
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.recoilArcRotateDeg = BGSMod_Property_Mod_StepValue_float(arMod, amdata.recoilArcRotateDeg, amorigdata.recoilArcRotateDeg, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilArcRotateDeg
 
@@ -10517,12 +10517,12 @@ void SetWeaponAimModelConeIronSightsMultiplierProperty(TBO_InstanceData* arData,
     BGSAimModel_Data_ctor(&amorigdata);
     if (apObj && apObj->aimModel)
         BGSAimModel_Data_operator_assign(&amorigdata, &apObj->aimModel->data);
-    BGSAimModel* aimModel = WeaponProperties_GetOrCreateAimModel(arData);
+    BGSAimModel* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModelData amdata;
     BGSAimModel_Data_ctor(&amdata);
-    BGSAimModel_Data_operator_assign(&amdata, &aimModel->data);
+    BGSAimModel_Data_operator_assign(&amdata, &pam->data);
     amdata.coneIronSightsMultiplier = BGSMod_Property_Mod_StepValue_float(arMod, amdata.coneIronSightsMultiplier, amorigdata.coneIronSightsMultiplier, acRank);
-    BGSAimModel_Data_operator_assign(&aimModel->data, &amdata);
+    BGSAimModel_Data_operator_assign(&pam->data, &amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeIronSightsMultiplier
 
@@ -10639,14 +10639,14 @@ extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* arData, void* 
             BGSAimModel_Data_operator_assign(amorigdata, reinterpret_cast<uint8_t*>(p) + 0x20);
         }
     }
-    void* rbx = WeaponProperties_GetOrCreateAimModel(arData);
+    void* pam = WeaponProperties_GetOrCreateAimModel(arData);
     BGSAimModel_Data_ctor(amdata);
-    BGSAimModel_Data_operator_assign(amdata, reinterpret_cast<uint8_t*>(rbx) + 0x20);
+    BGSAimModel_Data_operator_assign(amdata, reinterpret_cast<uint8_t*>(pam) + 0x20);
     float f1 = *reinterpret_cast<float*>(amorigdata + 0x3c);
     float f2 = *reinterpret_cast<float*>(amdata + 0x3c);
     float r = BGSMod_Property_Mod_StepValue_float(arMod, f2, f1, acRank);
     *reinterpret_cast<float*>(amdata + 0x3c) = r;
-    BGSAimModel_Data_operator_assign(reinterpret_cast<uint8_t*>(rbx) + 0x20, amdata);
+    BGSAimModel_Data_operator_assign(reinterpret_cast<uint8_t*>(pam) + 0x20, amdata);
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelBaseStability
 
@@ -13359,8 +13359,8 @@ public:
 // src: PDB 1.10.155 0x140352ae0 (the lambda's call operator)
 BSContainer::ForEachResult lambda_fb832080b2847d2d5842650945f27d49::operator()(const BGSMod::Property::Mod& arMod) const
 {
-    TESForm* pForm = arMod.QType() == BGSMod::Property::T_FORM ? arMod.QForm() : 0;
-    bresult = pForm && (pForm->iFormID == aiFormID || (pForm->cFormType == LVLI_ID && static_cast<TESLevItem*>(pForm)->HasObject(aiFormID)));
+    TESForm* pform = arMod.QType() == BGSMod::Property::T_FORM ? arMod.QForm() : 0;
+    bresult = pform && (pform->iFormID == aiFormID || (pform->cFormType == LVLI_ID && static_cast<TESLevItem*>(pform)->HasObject(aiFormID)));
     return bresult ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_fb832080_operator_call
@@ -13722,10 +13722,10 @@ int TESObjectWEAP_lambda_17f8f1b3_operator_call(PredicateCaptures* self, TestedF
     void* expectedDestructor = *self->matchedFormDestructor;
     if (apForm->matchedDestructor == expectedDestructor)
     {
-        void* equipSlot = apForm->equipSlot.getEquipSlot(0);
+        void* pweaponslot = apForm->equipSlot.getEquipSlot(0);
         void* sourceElements = *self->sourceFilesElements;
         if (sourceElements == nullptr ||
-            (equipSlot != nullptr && BGSEquipSlot_UsesSlot(equipSlot, sourceElements, true)))
+            (pweaponslot != nullptr && BGSEquipSlot_UsesSlot(pweaponslot, sourceElements, true)))
         {
             *self->foundForm = apForm;
             FormArray* array = *self->targetArray;
@@ -16021,10 +16021,10 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* t
         TESForm* item = tree->pLeveledListA[i].pForm;
         if (item)
         {
-            TESLeveledList* sub = TESLeveledList_GetFormAsLeveledList(item);
-            if (sub)
+            TESLeveledList* plist = TESLeveledList_GetFormAsLeveledList(item);
+            if (plist)
             {
-                result = TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(sub, arFunc);
+                result = TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(plist, arFunc);
             }
             else
             {
@@ -16267,11 +16267,11 @@ template <>
 BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod<WeaponModHasFormFunctor>(
     const WeaponModHasFormFunctor& arFunctor) {
     BGSMod::Property::Mod* pMods;
-    unsigned int uiModCount = GetBuffer<BGSMod::Property::Mod>(1, pMods);
+    unsigned int uicount = GetBuffer<BGSMod::Property::Mod>(1, pMods);
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
     unsigned int i = 0;
     while (eResult == BSContainer::FER_CONTINUE) {
-        if (i >= uiModCount) {
+        if (i >= uicount) {
             break;
         }
         eResult = arFunctor(pMods[i]);
@@ -16620,10 +16620,10 @@ bool SubgraphTree::InsertEntry(Node *&arpNode, const SubgraphIdentifier &arKey, 
                           NoOpFunctor &arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<NoOpFunctor> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node *root = pAvailNodes;
@@ -16634,13 +16634,13 @@ bool SubgraphTree::InsertEntry(Node *&arpNode, const SubgraphIdentifier &arKey, 
             uiAllocatedSize += 6;
         }
         root->size = 1;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->keys[0] = accum.entry;
         root->children[1] = accum.right;
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_BSTScrapSet
 
@@ -16749,7 +16749,7 @@ void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(unsigned char* table, void
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 16) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
             void*& next = *reinterpret_cast<void**>(entry + 8);
             if (next) {
                 aFunctor(entry, entry + 4);
@@ -16819,13 +16819,13 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(Has
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -16833,18 +16833,18 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(Has
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -17285,22 +17285,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_addf6805(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = TESObjectWEAP_lambda_addf6805_operator_call(visitor, node);
+            result = TESObjectWEAP_lambda_addf6805_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_addf6805(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_addf6805(pthing, visitor);
                 }
             }
         }
@@ -17356,22 +17356,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = TESObjectWEAP_lambda_d3dcc050_operator_call(visitor, node);
+            result = TESObjectWEAP_lambda_d3dcc050_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(pthing, visitor);
                 }
             }
         }

@@ -28,8 +28,8 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
     char pmainKey[64];
     bool bResult = false;
     if (arSetting.pKey) {
-        bool bNeedsOpen = (pHandle == 0);
-        if (bNeedsOpen) {
+        bool bopen = (pHandle == 0);
+        if (bopen) {
             Open(true);
         }
         if (pHandle) {
@@ -82,7 +82,7 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
                     break;
             }
         }
-        if (bNeedsOpen) {
+        if (bopen) {
             Close();
         }
     }

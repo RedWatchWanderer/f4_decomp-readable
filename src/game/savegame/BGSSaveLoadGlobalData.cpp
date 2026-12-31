@@ -92,7 +92,7 @@ void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
 
 uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(SaveFile* apFile, uint32_t first, uint32_t last)
 {
-    uint32_t written = 0;
+    uint32_t uicount = 0;
     SaveBuffer saveGameBuffer;
     BGSSaveGameBuffer_ctor(&saveGameBuffer);
     for (uint32_t type = first; type < last; ++type) {
@@ -113,10 +113,10 @@ uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(SaveFile* apFile, uint32_t fi
         } else {
             continue;
         }
-        ++written;
+        ++uicount;
     }
     BGSSaveGameBuffer_dtor(&saveGameBuffer);
-    return written;
+    return uicount;
 }
 }   // namespace ns_BGSSaveLoadGlobalData_SaveGlobalDataRange
 
@@ -1288,7 +1288,7 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
 {
     unsigned uinextID;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinextID, 4, 4);
-    TESWorldSpace* savedWorld = dynamic_cast<TESWorldSpace*>(ReadForm(apLoadGameBuffer));
+    TESWorldSpace* ptesWorldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(apLoadGameBuffer));
     int icurrentGridX, icurrentGridY;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &icurrentGridX, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &icurrentGridY, 4, 4);
@@ -1296,7 +1296,7 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
     Position playerLocation;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &playerLocation, sizeof(playerLocation), 4);
     if (location && location->formType == 0x3f) {
-        if (savedWorld) TES_SetWorldSpace(tes_2, savedWorld, true);
+        if (ptesWorldSpace) TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
         TESObjectCELL* cell = static_cast<TESObjectCELL*>(location);
         if (pPlayer_2->parentCell != cell)
             PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &pPlayer_2->rotation, cell, false);
@@ -1305,10 +1305,10 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
     } else {
         if (location && location->formType == 0x4a) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(location);
-            if (savedWorld) {
-                TES_SetWorldSpace(tes_2, savedWorld, true);
+            if (ptesWorldSpace) {
+                TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
                 tes_2->bufferedCell = 0;
-                if (savedWorld->worldFlags & 0x40) {
+                if (ptesWorldSpace->worldFlags & 0x40) {
                     tes_2->gridX = 0x7fffffff;
                     tes_2->gridY = 0x7fffffff;
                 }
@@ -1352,12 +1352,12 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
         pSaveLoadGame->flags |= 0x40;
         if (pPlayer_2->parentCell) TESObjectCELL_RemoveReference(pPlayer_2->parentCell, pPlayer_2);
         TES_ClearAllCells(tes_2, false, false);
-        TESObjectREFR* marker = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(strtol(sSaveGameSafeMarkerID_uValue_str, 0, 16)));
-        if (marker) {
-            Position start = { marker->position.x, marker->position.y, marker->position.z };
-            Position rotation = { marker->rotation.x, marker->rotation.y, marker->rotation.z };
-            TESObjectCELL* cell = marker->parentCell;
-            TESWorldSpace* world = TESObjectREFR_GetWorldSpace(marker);
+        TESObjectREFR* pref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(strtol(sSaveGameSafeMarkerID_uValue_str, 0, 16)));
+        if (pref) {
+            Position start = { pref->position.x, pref->position.y, pref->position.z };
+            Position rotation = { pref->rotation.x, pref->rotation.y, pref->rotation.z };
+            TESObjectCELL* cell = pref->parentCell;
+            TESWorldSpace* world = TESObjectREFR_GetWorldSpace(pref);
             if (world) {
                 PlayerCharacter_PositionPlayerExterior(pPlayer_2, &start, &rotation, world, true);
                 goto finished;
@@ -1409,7 +1409,7 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(Object* object, uint32_t result,
 
 void BGSSaveLoadGlobalData_SaveGlobals(Object* apSaveGameBuffer)
 {
-    uint32_t value = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    uint32_t uisaveGameBufferPos = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     uint32_t result;
     {
         Request func;
@@ -1418,7 +1418,7 @@ void BGSSaveLoadGlobalData_SaveGlobals(Object* apSaveGameBuffer)
         TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, GLOB_ID, &func);
         result = func.result;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, result, value);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, result, uisaveGameBufferPos);
 }
 }   // namespace ns_BGSSaveLoadGlobalData_SaveGlobals
 
@@ -1583,25 +1583,25 @@ protected:
 // src: PC_PDB_2019 0x140ce68d0
 void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
 {
-  unsigned count = 0;
-  unsigned start = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-  for (BSSimpleList<ImageSpaceModifierInstance *> *node = &tes_2->kActiveEffects; node; node = node->m_pkNext) {
-    ImageSpaceModifierInstance *instance = node->m_item;
-    if (instance && !(instance->uiFlags & 1)) {
-      ImageSpaceModifierInstanceForm *form = instance->IsForm();
-      if (form) {
-        float fstrength = form->fStrength;
+  unsigned uicount = 0;
+  unsigned uicountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+  for (BSSimpleList<ImageSpaceModifierInstance *> *plist = &tes_2->kActiveEffects; plist; plist = plist->m_pkNext) {
+    ImageSpaceModifierInstance *pmod = plist->m_item;
+    if (pmod && !(pmod->uiFlags & 1)) {
+      ImageSpaceModifierInstanceForm *pinstanceForm = pmod->IsForm();
+      if (pinstanceForm) {
+        float fstrength = pinstanceForm->fStrength;
         apSaveGameBuffer->Save(&fstrength, sizeof(fstrength));
-        float fimodAge = form->fAge;
+        float fimodAge = pinstanceForm->fAge;
         apSaveGameBuffer->Save(&fimodAge, sizeof(fimodAge));
-        unsigned uiflags = form->uiFlags;
+        unsigned uiflags = pinstanceForm->uiFlags;
         apSaveGameBuffer->Save(&uiflags, sizeof(uiflags));
-        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, form->pImod, 0);
-        ++count;
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pinstanceForm->pImod, 0);
+        ++uicount;
       }
     }
   }
-  BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, count, start);
+  BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, uicount, uicountPosition);
   apSaveGameBuffer->Save(&ImageSpaceModifierInstanceForm_fCrossFadeAge, 4);
   apSaveGameBuffer->Save(&ImageSpaceModifierInstanceForm_fCrossFadeDuration, 4);
 }
@@ -2217,16 +2217,16 @@ struct Map {
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* e = m->entries;
-    if (e) {
-        uint32_t n = m->cap;
-        while (n) {
-            --n;
-            if (e->next) {
-                aFunctor(&e->key, &e->val);
-                e->next = 0;
+    Entry* pentry = m->entries;
+    if (pentry) {
+        uint32_t uisize = m->cap;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(&pentry->key, &pentry->val);
+                pentry->next = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(m->alloc, m->entries);
@@ -2306,32 +2306,32 @@ bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_No
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3047,29 +3047,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(ScatterTable* t
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

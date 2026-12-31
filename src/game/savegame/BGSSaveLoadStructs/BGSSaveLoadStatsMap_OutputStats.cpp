@@ -942,11 +942,11 @@ void BGSSaveLoadStatsMap::OutputStats()
                     SaveForm(pSavedFormData->pForm, BGSChangeFlags(0), &saveFormBuffer);
                     uiBaseSize = saveFormBuffer.GetBufferPosition();
 
-                    TESObjectREFR* pReference = pSavedFormData->pForm->IsReference();
+                    TESObjectREFR* pref = pSavedFormData->pForm->IsReference();
                     if (uiBaseSize)
                     {
                         BSstrcpy(pname, sizeof(pname), "Base");
-                        Actor* pActor = pReference ? FormIsActor(pReference) : 0;
+                        Actor* pActor = pref ? FormIsActor(pref) : 0;
                         if (pActor)
                         {
                             switch (pActor->Actor_GetProcessLevel_())
@@ -976,9 +976,9 @@ void BGSSaveLoadStatsMap::OutputStats()
                         BSstrcat(pchangeString, sizeof(pchangeString), ptempString2);
                     }
 
-                    if (pReference)
+                    if (pref)
                     {
-                        BGSSaveLoadBaseObjectStats baseObjectStats(pReference->GetOriginalObjectReference());
+                        BGSSaveLoadBaseObjectStats baseObjectStats(pref->GetOriginalObjectReference());
                         baseObjectStatsMap.GetAt(baseObjectStats.pBaseObject, baseObjectStats);
                         baseObjectStats.uiCount++;
                         baseObjectStats.uiSize += pSavedFormData->iSize;
@@ -1126,7 +1126,7 @@ void BGSSaveLoadStatsMap::OutputStats()
     WriteFile(pstring);
 
     BGSSaveLoadHistory* pHistory = pSaveLoadGame_->GetHistory();
-    int iIndent = 0;
+    int iindentLevel = 0;
     unsigned int uiHistoryCount = pHistory->GetCount();
     if (uiHistoryCount)
         WriteFile("\r\n\r\nSave Game History:\r\n\r\n");
@@ -1141,15 +1141,15 @@ void BGSSaveLoadStatsMap::OutputStats()
         else if (BSstrnicmp(pNote, "---", 3) == 0)
         {
             iIndentChange = -1;
-            --iIndent;
+            --iindentLevel;
         }
-        for (int j = 0; j < iIndent; ++j)
+        for (int j = 0; j < iindentLevel; ++j)
             WriteFile("  ");
         if (iIndentChange)
             pNote += 3;
         WriteFile(pNote);
         WriteFile("\r\n");
         if (iIndentChange == 1)
-            ++iIndent;
+            ++iindentLevel;
     }
 }

@@ -211,19 +211,19 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     textures.SetSize(3);
     SetTexture(2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_0);
 
-    ImageSpaceTexture* texture = textures.m_pBase[2];
-    ImageSpaceTexture_SetTextureRenderTarget(texture, 0x20);
-    ImageSpaceTexture_SetClampMode(texture, 0);
+    ImageSpaceTexture* pMotionVectors = textures.m_pBase[2];
+    ImageSpaceTexture_SetTextureRenderTarget(pMotionVectors, 0x20);
+    ImageSpaceTexture_SetClampMode(pMotionVectors, 0);
 
-    ImageSpaceShaderParam* shaderParam = new ImageSpaceShaderParam;
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam;
     ImageSpaceEffect* effect = manager->effects.m_pBase[189];
-    BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(effect);
-    shader->unk08 = true;
-    shaderParam->ResizeConstantGroup(shader->unk0D8 - 1, shader->unk0F0);
+    BSImagespaceShader* pshader = static_cast<BSImagespaceShader*>(effect);
+    pshader->unk08 = true;
+    pparam->ResizeConstantGroup(pshader->unk0D8 - 1, pshader->unk0F0);
 
-    effectParams.SetAt(0, shaderParam);
+    effectParams.SetAt(0, pparam);
     SetEffectInputs(0, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_0, BSGraphics::TEXTURE_FILTER_MODE_0);
-    SetEffect(0, shader, shaderParam, 0);
+    SetEffect(0, pshader, pparam, 0);
 }
 
 // @f4 0x142b4d3e0  bsshader/ImageSpaceEffectMotionBlur.cpp:11

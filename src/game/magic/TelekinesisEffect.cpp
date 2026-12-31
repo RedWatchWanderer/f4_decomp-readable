@@ -437,15 +437,15 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
 {
     if (arSpringAction->iBodyId != 0x7fffffff) {
         hknpWorld* pWorld = pPlayer_2->GetParentCell()->GetbhkWorld()->pWorld;
-        bhkNPCollisionObject* pObject = bhkNPCollisionObject::Getbhk(pWorld->getBody(arSpringAction->iBodyId));
-        if (pObject) {
+        bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pWorld->getBody(arSpringAction->iBodyId));
+        if (pcolObj) {
             float fValue = static_cast<bool>((rEffect.uiFlags >> 12) & 1) ? fMagicTelekinesisDualCastDamageMult_uValue_str : fMagicTelekinesisDamageMult_uValue_str;
             BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x18, pPlayer_2, &fValue);
-            TESHavokUtilities::SetTelekinesisObject(pObject, fValue);
+            TESHavokUtilities::SetTelekinesisObject(pcolObj, fValue);
             if (rEffect.bThrow) {
                 const float fMinMass = bhkCharacterController_fMinHurtfulMass;
-                if (!(pObject->GetMass() >= fMinMass))
-                    TESHavokUtilities::PushTemporaryMass(pObject, bhkCharacterController_fMinHurtfulMass);
+                if (!(pcolObj->GetMass() >= fMinMass))
+                    TESHavokUtilities::PushTemporaryMass(pcolObj, bhkCharacterController_fMinHurtfulMass);
                 NiMatrix3 kRotation;
                 kRotation.FromEulerAnglesZXY(pPlayer_2->kAngle.z, pPlayer_2->kAngle.x, pPlayer_2->kAngle.y);
                 const float fScale = fMagicTelekinesisThrow_uValue_str + rEffect.fForce;
@@ -456,20 +456,20 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
                     for (int i = 0; i < 3; ++i)
                         afDir[i] *= fMagicTelekinesisDualCastThrowMult_uValue_str;
                 }
-                hkVector4f kImpulse;
+                hkVector4f impulseHK;
                 for (int i = 0; i < 3; ++i)
-                    kImpulse(i) = afDir[i] * fBS2HkScaleSC_TelekinesisEffect;
-                kImpulse(3) = 0.0f;
-                kImpulse.mul(hkSimdFloat32(pObject->GetMass()));
-                pObject->SetLinearVelocity(hkVector4f::getZero());
-                pObject->SetAngularVelocity(hkVector4f::getZero());
-                pObject->ApplyLinearImpulse(kImpulse);
+                    impulseHK(i) = afDir[i] * fBS2HkScaleSC_TelekinesisEffect;
+                impulseHK(3) = 0.0f;
+                impulseHK.mul(hkSimdFloat32(pcolObj->GetMass()));
+                pcolObj->SetLinearVelocity(hkVector4f::getZero());
+                pcolObj->SetAngularVelocity(hkVector4f::getZero());
+                pcolObj->ApplyLinearImpulse(impulseHK);
                 BGSSoundDescriptorForm* pSound = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pTelekinesisReleaseSound;
                 if (pSound)
                     pPlayer_2->PlayASound(*pSound, true);
             }
             else
-                pObject->SetLinearVelocity(hkVector4f::getZero());
+                pcolObj->SetLinearVelocity(hkVector4f::getZero());
         }
     }
     return BSContainer::kContinue;

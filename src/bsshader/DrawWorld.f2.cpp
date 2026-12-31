@@ -107,14 +107,14 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
     result = DrawWorld_pShadowSceneNode->sun->light->direction;
   } else {
     BSLight *pplights[8];
-    unsigned count = 0;
+    unsigned numLights = 0;
     NiPoint3 position = apDecal->position;
     if (apDecal->parent) {
       LightNode *node;
-      BSGeometry *geometry =
+      BSGeometry *geom =
           apDecal->parent->methods->asGeometry(apDecal->parent);
-      if (geometry) {
-        node = geometry->property->node;
+      if (geom) {
+        node = geom->property->node;
         if (node == BSFadeNode_spNullFadeNode)
           node = 0;
       } else {
@@ -122,28 +122,28 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
             apDecal->parent->methods->asNode(apDecal->parent));
       }
       if (node)
-        count = BSShaderPropertyLightData_CreateActiveLightList(node->lights, pplights, 8, DrawWorld_pShadowSceneNode, false);
+        numLights = BSShaderPropertyLightData_CreateActiveLightList(node->lights, pplights, 8, DrawWorld_pShadowSceneNode, false);
       position = apDecal->parent->position;
     } else {
-      for (unsigned i = 0; i < DrawWorld_pShadowSceneNode->count && count < 8; ++i) {
+      for (unsigned i = 0; i < DrawWorld_pShadowSceneNode->count && numLights < 8; ++i) {
         BSLight *light = ShadowSceneNode_GetShadowLight(DrawWorld_pShadowSceneNode, i);
         if (!(light->light->flags & 1))
-          pplights[count++] = light;
+          pplights[numLights++] = light;
       }
     }
-    float closest = FLT_MAX;
-    for (unsigned i = 0; i < count; ++i) {
+    float nearestDistanceSq = FLT_MAX;
+    for (unsigned i = 0; i < numLights; ++i) {
       BSLight *light = pplights[i];
       if (light->methods->isPointLight(light)) {
         NiLight *source = light->light;
-        NiPoint3 delta;
-        delta = position;
-        delta -= source->position;
-        const float distance = delta.squaredLength();
+        NiPoint3 diffVect;
+        diffVect = position;
+        diffVect -= source->position;
+        const float distSq = diffVect.squaredLength();
         float radius = source->radius * source->scale;
-        if (distance < closest && distance < radius * radius) {
-          closest = distance;
-          result = delta;
+        if (distSq < nearestDistanceSq && distSq < radius * radius) {
+          nearestDistanceSq = distSq;
+          result = diffVect;
           result.normalize();
         }
       }

@@ -198,9 +198,9 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
         if (abMelee)
         {
             AIProcess* pCurrentProcess = arActor.pCurrentProcess;   // src: PDB 1.10.155
-            NiAVObject* pTorso = pCurrentProcess != nullptr ? AIProcess_GetHeadNode(pCurrentProcess) : nullptr;
-            if (pTorso != nullptr)
-                z = pTorso->m_kWorld.m_Translate.z;
+            NiAVObject* phead = pCurrentProcess != nullptr ? AIProcess_GetHeadNode(pCurrentProcess) : nullptr;
+            if (phead != nullptr)
+                z = phead->m_kWorld.m_Translate.z;
             else
                 z = aspObject.m_pObject->m_kWorld.m_Translate.z;   // src: PDB 1.10.155
         }
@@ -230,16 +230,16 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
             {
                 const TESObjectWEAP::InstanceData* pWeaponData = static_cast<const TESObjectWEAP::InstanceData*>(weap.spInstanceData.pPtr);
                 TESAmmo* ammo = pWeaponData != nullptr ? pWeaponData->pAmmo : weap.pObject->WeaponData.pAmmo;
-                BGSProjectile* projectile = weap.pObject->GetProjectile(ammo, pWeaponData);
-                if (projectile != nullptr)
+                BGSProjectile* pproj = weap.pObject->GetProjectile(ammo, pWeaponData);
+                if (pproj != nullptr)
                 {
                     // Q14: the game tests the flag once into a register (and cl,1), re-tests it for the gravity choice
                     // and compares the chosen gravity (comiss reg, 0); the two inline accessors give that form, a
                     // field test plus a raw gravity compare does not.
-                    if (projectile->IsGrenadeArc() || projectile->GetArcGravity() > 0.0f)
+                    if (pproj->IsGrenadeArc() || pproj->GetArcGravity() > 0.0f)
                     {
-                        float gravity = projectile->GetArcGravity();
-                        float speed = projectile->Data.fSpeed;
+                        float gravity = pproj->GetArcGravity();
+                        float speed = pproj->Data.fSpeed;
                         pitch = -CombatUtilities::FindAngleOfProjectile(aimVec, speed, gravity, false);
                     }
                 }
@@ -1092,10 +1092,10 @@ void VATS::Update() {
                 VATSUtils_MoveToPathPosition(&attacker, &target);
                 if (vats->wantsStranger && vats->stranger && Actor_GetAlphaMult(vats->stranger) != normalTime) {
                     Actor_SetAlphaMult(vats->stranger, real_40400000);
-                    SceneFlags* scene = vats->stranger->methods->get3D(vats->stranger);
-                    if (scene) {
-                        scene->flags |= 0x8000;
-                        scene->alpha = 1.0f;
+                    SceneFlags* p3d = vats->stranger->methods->get3D(vats->stranger);
+                    if (p3d) {
+                        p3d->flags |= 0x8000;
+                        p3d->alpha = 1.0f;
                     }
                     vats->stranger->ActorMethods().updateVisibility(vats->stranger);
                 }
@@ -2100,18 +2100,18 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
 
         // Lead moving bodies and aim at the center of stationary bounds.
         AlignedPoint aimAtPos(spCommand->spAimAtObj->m_kWorld.m_Translate);
-        bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::GetbhkNPCollisionObject(spCommand->spAimAtObj);
+        bhkNPCollisionObject* pcollisionObj = bhkNPCollisionObject::GetbhkNPCollisionObject(spCommand->spAimAtObj);
         const hknpBody* pBody = 0;
-        if (pCollisionObject && pCollisionObject->GetBodyId().iBodyId != 0x7fffffff &&
-            (pBody = pCollisionObject->GetBody()) != 0)
+        if (pcollisionObj && pcollisionObj->GetBodyId().iBodyId != 0x7fffffff &&
+            (pBody = pcollisionObj->GetBody()) != 0)
         {
             if (pBody->ucFlags & 2)
             {
                 hkVector4f hkcenterOfMass;
-                pCollisionObject->GetCenterOfMassInWorld(hkcenterOfMass);
+                pcollisionObj->GetCenterOfMassInWorld(hkcenterOfMass);
                 AlignedPoint kCenterOfMass(_mm_mul_ps(hkcenterOfMass.getQuad(), vHk2BSScaleSC_VATS));
                 hkVector4f hkvelocity;
-                pCollisionObject->GetLinearVelocity(hkvelocity);
+                pcollisionObj->GetLinearVelocity(hkvelocity);
                 AlignedPoint velocity;
                 _mm_store_ps(&velocity.x,
                     _mm_mul_ps(hkvelocity.getQuad(), vHk2BSScaleSC_VATS));
@@ -2123,7 +2123,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
             else
             {
                 hkAabb hkbound;
-                pCollisionObject->GetAabb(hkbound);
+                pcollisionObj->GetAabb(hkbound);
                 _mm_store_ps(&aimAtPos.x,
                     _mm_mul_ps(_mm_mul_ps(_mm_add_ps(hkbound.m_max.getQuad(), hkbound.m_min.getQuad()), g_vectorfConstants_18_m128_f32_0), vHk2BSScaleSC_VATS));
             }
@@ -2181,14 +2181,14 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
         else
         {
             arLaunchData.bIntentionalMiss = true;
-            Actor* pTargetActor = 0;
+            Actor* ptargetActor = 0;
             if (sptarget)
-                pTargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
-            bhkNPCollisionObject* pPoseBound;
+                ptargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+            bhkNPCollisionObject* pposeBound;
             hkAabb aabbHK;
-            if (pTargetActor && pTargetActor->pCurrentProcess &&
-                (pPoseBound = pTargetActor->pCurrentProcess->GetPoseBound()) != 0 &&
-                pPoseBound->GetAabb(aabbHK))
+            if (ptargetActor && ptargetActor->pCurrentProcess &&
+                (pposeBound = ptargetActor->pCurrentProcess->GetPoseBound()) != 0 &&
+                pposeBound->GetAabb(aabbHK))
             {
                 AlignedPoint aabbExtents;
                 _mm_store_ps(&aabbExtents.x,
@@ -2255,11 +2255,11 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
                 aimVecMiss.z = kOffset.z;
 
                 // Limit the angular deviation while preserving the miss direction.
-                const float fMissLength = aimVecMiss.Length();
-                const float fMaxMissAngle = fVATSProjectileMissLimitDeg_uValue_str * DEG_TO_RAD_VATS;
-                if (fAimLength > 0.0f && fMissLength > 0.0f && atanf(fMissLength / fAimLength) > fMaxMissAngle)
+                const float faimAdjustMag = aimVecMiss.Length();
+                const float faimAdjustMaxRad = fVATSProjectileMissLimitDeg_uValue_str * DEG_TO_RAD_VATS;
+                if (fAimLength > 0.0f && faimAdjustMag > 0.0f && atanf(faimAdjustMag / fAimLength) > faimAdjustMaxRad)
                 {
-                    const float fScale = tanf(fMaxMissAngle) * fAimLength / fMissLength;
+                    const float fScale = tanf(faimAdjustMaxRad) * fAimLength / faimAdjustMag;
                     aimVecMiss *= fScale;
                 }
                 __declspec(align(16)) NiPoint3A kMiss(aimVecMiss);
@@ -3369,7 +3369,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
                            fCameraTimer <= 0.0f;
   }
 
-  bool bScope = weapon.pObject && weapon.TestFlag(21);
+  bool bweaponHasScope = weapon.pObject && weapon.TestFlag(21);
 
   while (bAdvanceCameraShot) {
     BGSCameraShot *pOld = pCamera;
@@ -3402,13 +3402,13 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       VATSCameraContext_SetCameraTimes(this, aspVATSAttacker, aspVATSTarget, aspFirstProjectile, aspCurrentCommand);
       if (pCamera && (pCamera->IsFirstPerson() || bForce1stPerson)) {
         PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-        if (bScope) {
+        if (bweaponHasScope) {
           BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
           TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
         }
       } else {
         PlayerCamera_ForceVATSMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-        if (bScope)
+        if (bweaponHasScope)
           BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_HIDE, 3);
       }
       if (pCamera && !BGSCameraShot_IsInitialized(pCamera)) {
@@ -3441,7 +3441,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
             NiAVObject *p3D = (*reinterpret_cast<RefSlots **>(pTarget))->Get3D(pTarget, false);
             pImagespaceMod->SetTarget(p3D);
           }
-          if (bScope) {
+          if (bweaponHasScope) {
             unsigned int uiGunState = pPlayer_2->nGunState;
             // Only states 6 and 8 display the scope.
             if (((uiGunState - 6u) & ~2u) == 0) {

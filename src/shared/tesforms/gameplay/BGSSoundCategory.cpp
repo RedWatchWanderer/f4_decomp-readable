@@ -272,9 +272,9 @@ bool BGSSoundCategory::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
@@ -499,8 +499,8 @@ struct SoundCategory
 float SoundCategory::BGSSoundCategory_GetCategoryVolume() const
 {
     float volume = (float)usCategoryValue * real_37800080 * fVolumeScale;
-    for (SoundCategoryLink* link = pParents; link != nullptr; link = link->pNext)
-        volume *= (float)link->usValue * real_37800080 * link->fVolume;
+    for (SoundCategoryLink* pparentCat = pParents; pparentCat != nullptr; pparentCat = pparentCat->pNext)
+        volume *= (float)pparentCat->usValue * real_37800080 * pparentCat->fVolume;
 
     float base = pSnapshotData != nullptr ? pSnapshotData->fVolume : fDefaultVolume;
     return base * fFinalMultiplier * volume;
@@ -553,10 +553,10 @@ struct BGSSoundCategory_GetCategoryFrequency_Object
 
 float BGSSoundCategory_GetCategoryFrequency_Object::BGSSoundCategory_GetCategoryFrequency() const
 {
-    float result = scale;
-    for (const BGSSoundCategory_GetCategoryFrequency_Node* n = node; n; n = n->parent)
-        result *= n->scale;
-    return result;
+    float ffreq = scale;
+    for (const BGSSoundCategory_GetCategoryFrequency_Node* pparentCat = node; pparentCat; pparentCat = pparentCat->parent)
+        ffreq *= pparentCat->scale;
+    return ffreq;
 }
 
 // @f4 0x1404bd660  shared/tesforms/gameplay/BGSSoundCategory.cpp:270

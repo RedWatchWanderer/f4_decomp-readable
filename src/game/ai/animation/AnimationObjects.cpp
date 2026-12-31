@@ -746,13 +746,13 @@ void Owner_AnimationObjects_LoadGame::Load(BGSLoadGameBuffer* buffer)
         formID.id = 0;
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
         TESForm* form = TESForm_GetFormByNumericID(formID.id);
-        TESObjectANIO* object = dynamic_cast<TESObjectANIO*>(form);
+        TESObjectANIO* paniObj = dynamic_cast<TESObjectANIO*>(form);
         BGSLoadGameBuffer_LoadDataEndian(buffer, &bvisible, 1, 1);
-        if (object) {
-            AnimationObjects_QueueAnimationObject(this, Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(key), object);
+        if (paniObj) {
+            AnimationObjects_QueueAnimationObject(this, Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(key), paniObj);
             if (bvisible) {
                 formID.id = key;
-                AnimationObjects_DrawAnimationObject(this, formID, object);
+                AnimationObjects_DrawAnimationObject(this, formID, paniObj);
             }
         }
     }
@@ -1596,7 +1596,7 @@ int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, Tr
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
@@ -1605,9 +1605,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, Tra
         } else {
             TraversalChildren* group = node->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
                 }
             }
@@ -1685,9 +1685,9 @@ BSVisitControl TraverseScenegraphAVObjects( NiAVObject* apAVObject, const TVisit
         NiNode* node = apAVObject->m_pVtbl->IsNode_2( apAVObject );
         if ( node != nullptr )
         {
-            unsigned int count = node->m_kChildren.m_usEmptyRunStart;
-            unsigned int index = 0;
-            if ( count != 0 )
+            unsigned int icount = node->m_kChildren.m_usEmptyRunStart;
+            unsigned int i = 0;
+            if ( icount != 0 )
             {
                 size_t offset = 0;
                 do
@@ -1696,9 +1696,9 @@ BSVisitControl TraverseScenegraphAVObjects( NiAVObject* apAVObject, const TVisit
                         break;
                     NiAVObject* child = *(NiAVObject**)( (char*)node->m_kChildren.m_ppObjects + offset );
                     result = TraverseScenegraphAVObjects( child, visitor );
-                    ++index;
+                    ++i;
                     offset += sizeof( NiAVObject* );
-                } while ( index < count );
+                } while ( i < icount );
             }
         }
     }

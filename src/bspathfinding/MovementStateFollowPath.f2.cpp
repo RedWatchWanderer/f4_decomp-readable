@@ -41,8 +41,8 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
     void* p = m8;
     if (p != 0)
     {
-        void* q = (*(void* (**)(void*, void*))(*(uint64_t*)p + 0x18))(p, &IMovementQueryTweener_TypeString);
-        if (q != 0)
+        void* pqueryTweener = (*(void* (**)(void*, void*))(*(uint64_t*)p + 0x18))(p, &IMovementQueryTweener_TypeString);
+        if (pqueryTweener != 0)
         {
             NiPoint3A dirVec;
             void* p0 = *(void**)((uint8_t*)this - 8);
@@ -54,7 +54,7 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
             tweenedSpeedVec.y = NiPoint3_ZERO_y;
             tweenedSpeedVec.z = NiPoint3_ZERO_z;
             float fdummy = 0.0f;
-            (*(void (**)(void*, NiPoint3*, float*))(*(uint64_t*)q + 0x18))(q, &tweenedSpeedVec, &fdummy);
+            (*(void (**)(void*, NiPoint3*, float*))(*(uint64_t*)pqueryTweener + 0x18))(pqueryTweener, &tweenedSpeedVec, &fdummy);
             NiPoint3A velA;
             velA.x = tweenedSpeedVec.x;
             velA.y = tweenedSpeedVec.y;

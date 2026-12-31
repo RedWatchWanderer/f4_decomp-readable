@@ -215,10 +215,10 @@ extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
     void* obj = self->obj10;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint32_t(__fastcall* Fn)(void*);
-    uint32_t id = reinterpret_cast<Fn>(vtable[1])(obj);
-    void* result = TESForm_GetFormByNumericID(id);
-    if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x41) {
-        self->result20 = result;
+    uint32_t myID = reinterpret_cast<Fn>(vtable[1])(obj);
+    void* pform = TESForm_GetFormByNumericID(myID);
+    if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x41) {
+        self->result20 = pform;
     } else {
         self->result20 = nullptr;
     }
@@ -302,26 +302,26 @@ public:
 
 void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
 {
-    bool active = IsActive();
+    bool bonStairs = IsActive();
     if (owner)
     {
         IMovementSetStaticAvoider* a = (IMovementSetStaticAvoider*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
         if (a)
-            a->SetFlag(!active);
+            a->SetFlag(!bonStairs);
     }
-    if (active)
+    if (bonStairs)
     {
-        float limit = fMinStairSpeedSC_uValue_str;
+        float fminStairSpeed = fMinStairSpeedSC_uValue_str;
         float v = (*arUpdateData)->f90;
-        if (v >= real_40a00000 && !(v >= limit))
-            (*arUpdateData)->f90 = limit;
+        if (v >= real_40a00000 && !(v >= fminStairSpeed))
+            (*arUpdateData)->f90 = fminStairSpeed;
         if (owner)
         {
             IMovementQueryStaticAvoider* b = (IMovementQueryStaticAvoider*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
             if (b && b->Query())
             {
-                if (limit > (*arUpdateData)->fb4)
-                    (*arUpdateData)->fb4 = limit;
+                if (fminStairSpeed > (*arUpdateData)->fb4)
+                    (*arUpdateData)->fb4 = fminStairSpeed;
             }
         }
     }

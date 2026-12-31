@@ -888,14 +888,14 @@ bool TESWaterReflections::Update()
                 NiFrustum kfrustum = spCubeMapCamera->m_kViewFrustum;
                 kfrustum.m_fFar = fFar;
                 spCubeMapCamera->SetViewFrustum(kfrustum);
-                TESWorldSpace* pWorld = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCustomWorldSpace;
-                if (!pWorld)
-                    pWorld = tes->GetWorldSpace();
+                TESWorldSpace* pworldSpace = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCustomWorldSpace;
+                if (!pworldSpace)
+                    pworldSpace = tes->GetWorldSpace();
                 if (QFlag(12))
                     spCubeMapCamera->AddCubeMapScene(tes->pSky->spRoot);
-                else if (pWorld)
+                else if (pworldSpace)
                 {
-                    if (pWorld->GetTerrainManager(false))
+                    if (pworldSpace->GetTerrainManager(false))
                     {
                         if (TESWaterSystem_bReflectLODLand_uValue_str)
                             spCubeMapCamera->AddCubeMapScene(BGSTerrainManager_spLODLandRoot);
@@ -922,19 +922,19 @@ bool TESWaterReflections::Update()
                 for (unsigned int i = 0; i < 2; ++i)
                 {
                     bool bSecondPass = false;
-                    CubeMapSide* pSide;
+                    CubeMapSide* pside;
                     if (!i)
-                        pSide = &SortedCubeMapSideA[uiCurrentCubeMapFace];
+                        pside = &SortedCubeMapSideA[uiCurrentCubeMapFace];
                     else
                     {
                         bSecondPass = true;
-                        pSide = &SortedCubeMapSideA[5 - uiCurrentCubeMapFace];
+                        pside = &SortedCubeMapSideA[5 - uiCurrentCubeMapFace];
                     }
-                    unsigned int uiMask = 1u << pSide->uiFace;
+                    unsigned int uiMask = 1u << pside->uiFace;
                     __int64 iStart = BSPrecisionTimer::GetTimer();
                     bool bSkyOnly = !(QFlag(12) || TESWaterSystem_bReflectSky_uValue_str);
                     spCubeMapCamera->RenderFaces(uiMask, QFlag(4), bSecondPass, bSkyOnly);
-                    pSide->fRenderTime = static_cast<float>(BSPrecisionTimer::GetTimer() - iStart) * BSPrecisionTimer_fFrequencyMSRecip;
+                    pside->fRenderTime = static_cast<float>(BSPrecisionTimer::GetTimer() - iStart) * BSPrecisionTimer_fFrequencyMSRecip;
                 }
                 ++uiCurrentCubeMapFace;
                 BSGraphics::gRenderer.RestorePreviousClearColor();

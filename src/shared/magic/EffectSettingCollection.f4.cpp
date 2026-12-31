@@ -61,20 +61,20 @@ EffectSetting *EffectSettingCollection::CreateDefaultEffect(unsigned aiFormID, c
     MagicSystem::CastingType aeCastingType, MagicSystem::Delivery aeDelivery) {
     if (TESForm_GetFormByNumericID(aiFormID))
         return 0;
-    EffectSetting *effect = new EffectSetting;
-    effect->table->SetFormID(effect, aiFormID, true);
-    effect->table->SetEditorID(effect, acEditorID);
-    effect->flags = aiFlags;
-    EffectSetting_SetEffectName(effect, apEffectName);
-    effect->baseCost = afBaseCost;
-    effect->primaryAV = apPrimaryAV;
-    effect->secondaryAV = apSecondaryAV;
-    effect->secondaryAVWeight = apSecondaryAV ? afSecondaryAVWeight : 0.0f;
-    effect->associatedSkill = apAssociatedSkill;
-    effect->resistVariable = apResistVariable;
-    EffectSetting_SetEffectArchetype(effect, aiEffectArchetype);
-    effect->castingType = aeCastingType;
-    effect->delivery = aeDelivery;
-    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, effect);
-    return effect;
+    EffectSetting *psettings = new EffectSetting;
+    psettings->table->SetFormID(psettings, aiFormID, true);
+    psettings->table->SetEditorID(psettings, acEditorID);
+    psettings->flags = aiFlags;
+    EffectSetting_SetEffectName(psettings, apEffectName);
+    psettings->baseCost = afBaseCost;
+    psettings->primaryAV = apPrimaryAV;
+    psettings->secondaryAV = apSecondaryAV;
+    psettings->secondaryAVWeight = apSecondaryAV ? afSecondaryAVWeight : 0.0f;
+    psettings->associatedSkill = apAssociatedSkill;
+    psettings->resistVariable = apResistVariable;
+    EffectSetting_SetEffectArchetype(psettings, aiEffectArchetype);
+    psettings->castingType = aeCastingType;
+    psettings->delivery = aeDelivery;
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, psettings);
+    return psettings;
 }

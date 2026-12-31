@@ -189,10 +189,10 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
         {
             spResult = hres.pEntry->spData;
 
-            float fScale = 1.0f;
+            float fscale = 1.0f;
             if (arData.source.pReference != nullptr)
             {
-                fScale = TESObjectREFR_GetScale(arData.source.pReference);
+                fscale = TESObjectREFR_GetScale(arData.source.pReference);
 
                 HandleListHead* pHandleList = arData.source.pHandleList;
                 if (pHandleList == nullptr && source->pReference != nullptr)
@@ -222,9 +222,9 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
 
             NiCloningProcess cloneData;
             cloneData.CloneMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-            cloneData.kScale.z = fScale;
-            cloneData.kScale.y = fScale;
-            cloneData.kScale.x = fScale;
+            cloneData.kScale.z = fscale;
+            cloneData.kScale.y = fscale;
+            cloneData.kScale.x = fscale;
             cloneData.ProcessMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
             cloneData.CloneMap.uiSize = 0;
             cloneData.CloneMap.uiFree = 0;

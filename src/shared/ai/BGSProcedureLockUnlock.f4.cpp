@@ -189,27 +189,27 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
 {
     if (!bDone)
     {
-        TESObjectCELL* pCell = pLocation->GetCell();
-        if (!pCell || !pCell->IsInterior())
+        TESObjectCELL* pcell = pLocation->GetCell();
+        if (!pcell || !pcell->IsInterior())
         {
             bDone = true;
         }
-        else if ((uint8_t)(pCell->cCellState - 1) > 2)
+        else if ((uint8_t)(pcell->cCellState - 1) > 2)
         {
             bool bDoLock = bLock;
             bDone = true;
-            Actor* pActor = arContext.rParams.pActor;
+            Actor* ractor = arContext.rParams.pActor;
             int iCount = arContext.rParams.iCount;
-            AIProcess* pProcess = pActor->currentProcess;
+            AIProcess* pProcess = ractor->currentProcess;
             const NiPoint3& rLocation = pLocation->GetLocation();
             Actor* pActorToWarn = 0;
             if (bLock)
             {
-                if (pCell->GetFlag9())
+                if (pcell->GetFlag9())
                     goto done;
-                if (!pCell->GetFlag5() && bWarnBeforeLocking && !iCount)
+                if (!pcell->GetFlag5() && bWarnBeforeLocking && !iCount)
                 {
-                    LockUtils::FindActorToWarn functor(pActor);
+                    LockUtils::FindActorToWarn functor(ractor);
                     pProcess->ForEachActorKnowledge(functor);
                     if (functor.pActorToWarn)
                     {
@@ -224,13 +224,13 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
                     }
                 }
             }
-            pCell->EnumReferencesCloseToPoint(rLocation, FLT_MAX, rLocation, FLT_MAX, bDoLock ? AIProcessUtils::LockDoorsatLocation : AIProcessUtils::UnLockDoorsatLocation, (__int64)pActor);
+            pcell->EnumReferencesCloseToPoint(rLocation, FLT_MAX, rLocation, FLT_MAX, bDoLock ? AIProcessUtils::LockDoorsatLocation : AIProcessUtils::UnLockDoorsatLocation, (__int64)ractor);
             if (pActorToWarn)
             {
                 BGSPackageDataLocation whileWithinCell;
-                whileWithinCell.pPointer->SetLocCell((TESForm*)pCell);
-                pCell->SetWarnToLeave(true);
-                pActor->InitiateWarnToLeavePackage(pActorToWarn, &whileWithinCell);
+                whileWithinCell.pPointer->SetLocCell((TESForm*)pcell);
+                pcell->SetWarnToLeave(true);
+                ractor->InitiateWarnToLeavePackage(pActorToWarn, &whileWithinCell);
             }
         }
     }
@@ -364,11 +364,11 @@ BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, sptargActor);
     Actor* target = sptargActor.m_pObject;
     if (target && target != pActor) {
-        TESObjectCELL* cell = pActor->pParentCell;
-        if (cell && !IsDead(target) && target->nLifeState != 1 &&
+        TESObjectCELL* pmyParentCell = pActor->pParentCell;
+        if (pmyParentCell && !IsDead(target) && target->nLifeState != 1 &&
             !Actor_IsKnockedOut(target) && !HasHighActorFlag(target) &&
-            target->nLifeState != 3 && target->pParentCell == cell &&
-            !TESObjectCELL_IsActorCellOwner(cell, target)) {
+            target->nLifeState != 3 && target->pParentCell == pmyParentCell &&
+            !TESObjectCELL_IsActorCellOwner(pmyParentCell, target)) {
             DetectionState* state = ActorKnowledge_RequestDetectionState(arspKnowledge.m_pObject, DETECTION_PRIORITY_NORMAL);
             if (state) {
                 if ((state->GetHighest() > 0 || state->Get360LOS() ||

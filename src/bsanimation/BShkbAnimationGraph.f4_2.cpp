@@ -190,9 +190,9 @@ void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunc
 {
     Entry* pEntry = pEntries;
     if (pEntry) {
-        uint32_t uiCount = uiSize;
-        while (uiCount) {
-            --uiCount;
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pEntry->pNext) {
                 aFunctor(pEntry->key, pEntry->value);
                 pEntry->pNext = 0;

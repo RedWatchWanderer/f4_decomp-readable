@@ -73,8 +73,8 @@ void BGSStoryTeller::AddStoryEvent(const BGSStoryEvent& aStoryEvent)
 {
     MemoryContextScope kContext(108);
     const unsigned int uiIndex = aStoryEvent.uiIndex;
-    const BGSRegisteredStoryEvent* pEventData = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(uiIndex);
-    if (pEventData && pEventData->bImmediate)
+    const BGSRegisteredStoryEvent* pevent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(uiIndex);
+    if (pevent && pevent->bImmediate)
         ImmediateEventsA.Add(aStoryEvent);
     else
         StoryEventQueueA.Add(aStoryEvent);
@@ -1079,12 +1079,12 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BGSStoryEvent));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BGSStoryEvent*>(data) + index) BGSStoryEvent(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BGSStoryEvent*>(data) + iindex) BGSStoryEvent(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add
 
@@ -1218,24 +1218,24 @@ void GetRunningQuestTopicInfoFunctor::PickRandomTopic()
         return;
 
     const unsigned int index = BSRandom::UnsignedInt(0, candidates.size);
-    TESTopicInfo* group = candidates[index];
-    selectedInfo = group;
-    if (!group || !group->IsInfoGroup())
+    TESTopicInfo* pgroup = candidates[index];
+    selectedInfo = pgroup;
+    if (!pgroup || !pgroup->IsInfoGroup())
         return;
 
-    TESTopic* topic = group->parentTopic;
+    TESTopic* topic = pgroup->parentTopic;
     typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> HandleInterface;
     NiPointer<TESObjectREFR> spactor;
     HandleInterface::GetSmartPointer(query.actor, spactor);
     NiPointer<TESObjectREFR> sptarget;
     HandleInterface::GetSmartPointer(query.target, sptarget);
     selectedInfo = topic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
-        0, 0, group);
+        0, 0, pgroup);
     if (!selectedInfo) {
-        if (group->CanResetGroup()) {
-            group->ClearChildInfoSaidData();
+        if (pgroup->CanResetGroup()) {
+            pgroup->ClearChildInfoSaidData();
             selectedInfo = topic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
-                0, 0, group);
+                0, 0, pgroup);
         }
         if (!selectedInfo) {
             candidates.Remove(index, 1);

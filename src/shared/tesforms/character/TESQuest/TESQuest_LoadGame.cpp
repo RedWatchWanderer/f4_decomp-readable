@@ -619,9 +619,9 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 			int estate = QOS_DORMANT;
 			apLoadGameBuffer->LoadData(iindex);
 			apLoadGameBuffer->LoadData(estate);
-			BGSQuestObjective* pObjective = GetObjective(iindex);
-			if (pObjective)
-				pObjective->eState = static_cast<unsigned char>(estate);
+			BGSQuestObjective* pobjective = GetObjective(iindex);
+			if (pobjective)
+				pobjective->eState = static_cast<unsigned char>(estate);
 		}
 	}
 
@@ -711,9 +711,9 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 		apLoadGameBuffer->LoadData(bhasevent);
 		if (bhasevent)
 		{
-			BGSStoryEvent* pEvent = new BGSStoryEvent;
-			pEvent->LoadGame(apLoadGameBuffer);
-			pStartEventData = pEvent;
+			BGSStoryEvent* pevent = new BGSStoryEvent;
+			pevent->LoadGame(apLoadGameBuffer);
+			pStartEventData = pevent;
 		}
 		if (bhastask)
 			StartUp();

@@ -44,13 +44,13 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCent
     if(MemoryManager_Instance_uiinitFence!=2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
     void* memory=MemoryManager_Instance_cbuffer.Allocate(24,0,false);
-    Record* record;
+    Record* pkSphereBV;
     if(memory)
-        record=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
-    else record=0;
-    record->value=fRadius;
-    record->x=kCenter[0];record->y=kCenter[1];record->z=kCenter[2];
-    return record;
+        pkSphereBV=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
+    else pkSphereBV=0;
+    pkSphereBV->value=fRadius;
+    pkSphereBV->x=kCenter[0];pkSphereBV->y=kCenter[1];pkSphereBV->z=kCenter[2];
+    return pkSphereBV;
 }
 }   // namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe
 

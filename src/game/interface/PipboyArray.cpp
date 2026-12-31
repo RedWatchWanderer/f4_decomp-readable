@@ -42,7 +42,7 @@ struct PipboyArray {
 
 extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t aiIndex)
 {
-    void* item = self->Elements_pBuffer[aiIndex];
+    void* pelement = self->Elements_pBuffer[aiIndex];
     if (self->Elements_iSize == 1) {
         if (self->Elements_pBuffer != nullptr) {
             self->Elements_iSize = 0;
@@ -53,11 +53,11 @@ extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t aiIndex)
         base->MoveItems(self->Elements_pBuffer, aiIndex, aiIndex + 1, count, 8);
         --self->Elements_iSize;
     }
-    uint32_t r = PipboyValue_GetId(item);
+    uint32_t r = PipboyValue_GetId(pelement);
     PipboyArray_RecordRemovedElement(self, r);
-    if (item != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(item);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(item, 1);
+    if (pelement != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(pelement);
+        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(pelement, 1);
     }
 }
 }   // namespace ns_PipboyArray_RemoveElement

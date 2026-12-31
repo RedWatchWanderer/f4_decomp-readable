@@ -207,9 +207,9 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer.ptr, "Scope Menu Input Layer");
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer->layerID, 0x120, false, 2);
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer->layerID, 0x20, false, 2);
-  Interface3D::Renderer *renderer = static_cast<Interface3D::Renderer *>(
+  Interface3D::Renderer *prenderer = static_cast<Interface3D::Renderer *>(
       Interface3D_Renderer_Create(CustomRendererName, UIDP_SCOPE, 0.0f, false));
-  if (renderer) {
+  if (prenderer) {
     NiTexture::SetAllowDegrade(false);
     ModelEntry *hModel = 0;
     ModelArgs argstype;
@@ -229,12 +229,12 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
     model->translation.z = z;
     NiUpdateData data;
     model->Update(data);
-    renderer->MainScreen_SetScreenAttached3D(model);
-    renderer->bEnabledOnMainScreen = true;
-    renderer->MainScreen_SetBackgroundMode(Interface3D::kDefaultBackground);
-    renderer->Offscreen_SetDisplayMode(Interface3D::kScopeScreen, 0,
+    prenderer->MainScreen_SetScreenAttached3D(model);
+    prenderer->bEnabledOnMainScreen = true;
+    prenderer->MainScreen_SetBackgroundMode(Interface3D::kDefaultBackground);
+    prenderer->Offscreen_SetDisplayMode(Interface3D::kScopeScreen, 0,
                                        sFlatModelMaterial.uValue.str);
-    renderer->Enable(false);
+    prenderer->Enable(false);
     NiTexture::SetAllowDegrade(true);
     model->DecRefCount();
     ModelEntry *entry = hModel;

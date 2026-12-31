@@ -94,14 +94,14 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
     }
     else
     {
-        void* newBuffer = flexAlloc(newSize * aElemSize);
-        success = (newBuffer != 0);
+        void* pnewBuffer = flexAlloc(newSize * aElemSize);
+        success = (pnewBuffer != 0);
         if (success)
         {
             if (aFrontCopyCount != 0)
             {
                 unsigned int frontBytes = aFrontCopyCount * aElemSize;
-                memmove_s(newBuffer, frontBytes, pBuffer, frontBytes);
+                memmove_s(pnewBuffer, frontBytes, pBuffer, frontBytes);
             }
             if (aBackCopyCount != 0)
             {
@@ -109,13 +109,13 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
                 unsigned int dstOffset = (aFrontCopyCount + aShiftCount) * aElemSize;
                 unsigned int srcOffset = aFrontCopyCount * aElemSize;
                 memmove_s(
-                    static_cast<uint8_t*>(newBuffer) + dstOffset,
+                    static_cast<uint8_t*>(pnewBuffer) + dstOffset,
                     backBytes,
                     static_cast<uint8_t*>(pBuffer) + srcOffset,
                     backBytes);
             }
             flexFree(pBuffer);
-            pBuffer = newBuffer;
+            pBuffer = pnewBuffer;
             uiAllocSize = newSize;
         }
     }

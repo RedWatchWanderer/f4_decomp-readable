@@ -344,7 +344,7 @@ protected:
 void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor& rActor = arContext.QActor();
-    AIProcess* pProcess = rActor.pCurrentProcess;
+    AIProcess* pproc = rActor.pCurrentProcess;
     IProcedureTreeExecState& rExecState = arContext.QExecState();
     if (rExecState.unknown020 > 0)
     {
@@ -356,21 +356,21 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
     }
 
     bool bCanPlayIdle = true; // Q14: whether the head-track check allows playing an idle, kept for the bytes (the PDB lists no such local)
-    if (pProcess->GetCurrentHeadTrackType() == 4 && rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
+    if (pproc->GetCurrentHeadTrackType() == 4 && rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
     {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spheadtrackTarget(pProcess->GetCurrentHeadTrackTarget());
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spheadtrackTarget(pproc->GetCurrentHeadTrackTarget());
         if (spheadtrackTarget)
         {
-            NiAVObject* pHeadNode = AIProcess_GetHeadNode(pProcess);
-            if (pHeadNode)
+            NiAVObject* pheadNode = AIProcess_GetHeadNode(pproc);
+            if (pheadNode)
             {
-                __declspec(align(16)) NiPoint3A kHeadPos(pHeadNode->m_localTransform.m_Translate); // Q14: aligned temporaries as the engine's aligned point type gives
+                __declspec(align(16)) NiPoint3A kHeadPos(pheadNode->m_localTransform.m_Translate); // Q14: aligned temporaries as the engine's aligned point type gives
                 __declspec(align(16)) NiPoint3A kDelta = SubtractPoints(spheadtrackTarget->data.Location, kHeadPos);
                 NiPoint3 vec = kDelta;
                 float fangleX = 0.0f;
                 float fangleY = 0.0f;
                 float fangleZ = 0.0f;
-                pHeadNode->m_localTransform.m_Rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
+                pheadNode->m_localTransform.m_Rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
                 float fAngleDelta = vec.GetUnclampedZAngleFromVector() - fangleZ;
                 if (fAngleDelta != 0.0f)
                 {
@@ -406,24 +406,24 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
     {
         return;
     }
-    if (pProcess->GetCurrentProcessIdle())
+    if (pproc->GetCurrentProcessIdle())
     {
-        pProcess->StopCurrentIdle(rActor, false, true);
+        pproc->StopCurrentIdle(rActor, false, true);
         return;
     }
 
     IPackageData* pPackageData = BGSProcedureBase_ParameterArray_GetParam_2(&params, 0, &arContext.QPackageData());
-    PackageTarget* pPackageTarget = pPackageData ? pPackageData->unknown010 : 0;
+    PackageTarget* ptargetActionList = pPackageData ? pPackageData->unknown010 : 0;
     PACK_TARG_TYPE eTargType = static_cast<PACK_TARG_TYPE>(-1);
-    if (pPackageTarget)
+    if (ptargetActionList)
     {
-        eTargType = pPackageTarget->GetTargType();
+        eTargType = ptargetActionList->GetTargType();
     }
     switch (eTargType) // Q14: a switch keeps the target type in a register (decrement-and-test) instead of a threaded compare
     {
     case 1:
         {
-            TESForm* pListForm = PackageTarget_GetTargObject(pPackageTarget);
+            TESForm* pListForm = PackageTarget_GetTargObject(ptargetActionList);
             if (pListForm && pListForm->cFormType == 0x5e)
             {
                 BGSListForm* pIdleList = static_cast<BGSListForm*>(pListForm);
@@ -449,18 +449,18 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
                 }
                 for (i = 0; i < uiCount; ++i)
                 {
-                    TESForm* pForm = pIdleList->GetItemAtFormListIndex(permutation[i]);
-                    if (!pForm || pForm->cFormType != 6)
+                    TESForm* pitemForm = pIdleList->GetItemAtFormListIndex(permutation[i]);
+                    if (!pitemForm || pitemForm->cFormType != 6)
                     {
                         continue;
                     }
-                    TESActionData actionData(&rActor, static_cast<BGSAction*>(pForm));
+                    TESActionData actionData(&rActor, static_cast<BGSAction*>(pitemForm));
                     if (BGSAnimationSystemUtils::RunActionOnActor(rActor, actionData, false))
                     {
                         rExecState.unknown018 = actionData.pAnimObjIdle;
                         break;
                     }
-                    pProcess->StopCurrentIdle(rActor, false, true);
+                    pproc->StopCurrentIdle(rActor, false, true);
                 }
             }
         }

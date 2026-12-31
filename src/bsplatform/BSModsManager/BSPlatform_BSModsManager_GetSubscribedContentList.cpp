@@ -95,8 +95,8 @@ BNetResult BSModsManager::GetSubscribedContentList(BSTArray<BSUserContent, BSTAr
     BNetResult eresult = static_cast<BNetResult>(4);
     arContentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetSubscribedContentListAsync(std::bind(&BSModsManager::GetSubscribedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetSubscribedContentListAsync(std::bind(&BSModsManager::GetSubscribedContentListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentList));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

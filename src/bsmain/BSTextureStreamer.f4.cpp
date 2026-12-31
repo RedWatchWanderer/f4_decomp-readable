@@ -1344,12 +1344,12 @@ inline void Manager::Unlink(TextureRequest* request) {
 // src: PC_PDB_2019 0x141cb7410
 void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq) {
     TextureRequest* request = apReq;
-    Texture* texture = request->texture;
-    if (texture->resourceStream.ptr) {
+    Texture* ptexture = request->texture;
+    if (ptexture->resourceStream.ptr) {
         BSResourceNiBinaryStream stream(apReq->texture->resourceStream, true, false);
-        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, texture->rendererTexture, &stream);
+        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, ptexture->rendererTexture, &stream);
         Unlink(request);
-        texture->flags &= ~16u;
+        ptexture->flags &= ~16u;
         ReleaseRequest(apReq);
     } else {
         request->inputBuffer = arHeap.Allocate(request->totalLoadSize);
@@ -1974,21 +1974,21 @@ BSEventNotifyControl Manager::ProcessEvent(const RegisteredEvent &arEvt, BSTEven
         Writer wrtr(index);
         TextureDesc e;
         WriteLock streams(StreamArrayLock);
-        BSResource::ErrorCode error = BSResource::kNone;
+        BSResource::ErrorCode ec = BSResource::kNone;
         unsigned file = BSTextureIndex_Index_GetDataFileIndex(&index, arEvt.nameID);
         for (unsigned i = 0; i < arEvt.fileCount; ++i) {
-            if (error)
+            if (ec)
                 break;
-            error = arEvt.reader.GetData(&e, e.chunkOffset);
-            if (error)
+            ec = arEvt.reader.GetData(&e, e.chunkOffset);
+            if (ec)
                 continue;
-            error = arEvt.reader.GetData(e.chunks, e.chunkCount * sizeof(Chunk));
-            if (error)
+            ec = arEvt.reader.GetData(e.chunks, e.chunkCount * sizeof(Chunk));
+            if (ec)
                 continue;
             e.dataFileIndex = static_cast<unsigned char>(file);
-            if (const char *name = arEvt.reader.QCurrentString()) {
-                e.name << name;
-                error = arEvt.reader.NextString();
+            if (const char *pstring = arEvt.reader.QCurrentString()) {
+                e.name << pstring;
+                ec = arEvt.reader.NextString();
             }
 
             Tree &tr = index.tree;
@@ -2018,7 +2018,7 @@ BSEventNotifyControl Manager::ProcessEvent(const RegisteredEvent &arEvt, BSTEven
 
             BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(&tr, wrtr.cursor, e, wrtr.previous, found);
         }
-        if (!error)
+        if (!ec)
             BSTextureIndex_Index_AddDataFile(&index, arEvt.reader.stream, arEvt.nameID, static_cast<unsigned char>(file));
         arEvt.reader.Reset();
     }
@@ -2399,14 +2399,14 @@ bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::Te
     unsigned __int64 uiOffset = 0;
     unsigned int uiSize = 0;
     unsigned int uiChunk = 0;
-    const unsigned int uiChunkCount = arDesc.ucChunkCount;
-    while (arDesc.ChunkA[uiChunk].usMipLast < auiMinLOD && uiChunk < uiChunkCount)
+    const unsigned int uichunkCount = arDesc.ucChunkCount;
+    while (arDesc.ChunkA[uiChunk].usMipLast < auiMinLOD && uiChunk < uichunkCount)
         ++uiChunk;
-    if (uiChunk < uiChunkCount)
+    if (uiChunk < uichunkCount)
     {
         uiOffset = arDesc.ChunkA[uiChunk].uiDataFileOffset;
         uiSize = arDesc.ChunkA[uiChunk].uiSize;
-        for (++uiChunk; uiChunk < uiChunkCount; ++uiChunk)
+        for (++uiChunk; uiChunk < uichunkCount; ++uiChunk)
             uiSize += arDesc.ChunkA[uiChunk].uiSize;
     }
 
@@ -2498,10 +2498,10 @@ namespace BSTextureStreamer
     bool Manager::RequestPrefetch(const BSResource::ID& arID, unsigned int auiMinLOD, unsigned int auiPriority)
     {
         NativeDesc<BSGraphics::TextureHeader> desc;
-        bool bResult = GetDesc(arID, desc);
-        if (bResult)
-            bResult = RequestPrefetch(desc, auiMinLOD, auiPriority);
-        return bResult;
+        bool bresult = GetDesc(arID, desc);
+        if (bresult)
+            bresult = RequestPrefetch(desc, auiMinLOD, auiPriority);
+        return bresult;
     }
 }
 }   // namespace ns_BSTextureStreamer_Manager_RequestPrefetch_BSResource

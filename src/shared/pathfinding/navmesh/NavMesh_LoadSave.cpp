@@ -65,16 +65,16 @@ extern "C" void NavMesh_SetDelete(NavMesh* self, bool abDeleted)
 {
     uint32_t bit = (self->iFormFlags >> 5) & 1;
     if (abDeleted != (uint8_t)bit) {
-        uint8_t sil = 1;
-        void* file = TESForm_GetFile(self, 0);
+        uint8_t baltered = 1;
+        void* pfile = TESForm_GetFile(self, 0);
         if (abDeleted != 0) {
-            if (file == nullptr || TESFile_GetMaster(static_cast<const uint8_t*>(file)) == 0) {
-                sil = 0;
+            if (pfile == nullptr || TESFile_GetMaster(static_cast<const uint8_t*>(pfile)) == 0) {
+                baltered = 0;
             }
         }
         TESForm_SetDelete(self, abDeleted);
         void** vtbl = *reinterpret_cast<void***>(self);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x29])(self, sil);
+        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x29])(self, baltered);
     }
     if (abDeleted != 0) {
         void* p = BSNavmesh_QNavmeshInfo(&self->unk18[0x10]);
@@ -266,9 +266,9 @@ struct NavMesh {
 extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* apDest, uint32_t auiSize)
 {
     char cellString[0x200];
-    void* obj = NavMesh_GetParentCell(self);
-    if (obj != nullptr) {
-        reinterpret_cast<TESObjectCELL*>(obj)->GetFormDetailedString(cellString, 0x200);
+    void* pcell = NavMesh_GetParentCell(self);
+    if (pcell != nullptr) {
+        reinterpret_cast<TESObjectCELL*>(pcell)->GetFormDetailedString(cellString, 0x200);
     } else {
         cellString[0] = 0;
     }
@@ -589,12 +589,12 @@ void ArrayQuickSortRecursive_ushort(Sorter* arArray, void* arFunctor, uint32_t a
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_ushort(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_ushort(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_ushort(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_ushort(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -771,9 +771,9 @@ void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFun
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;

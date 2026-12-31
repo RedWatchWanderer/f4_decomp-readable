@@ -408,7 +408,7 @@ void BGSChargenUtils::SetFacialBoneRegionSliderValue(unsigned int auiRegionID, B
         return;
 
     bool bInverted = false;
-    int iAxis = 0;
+    int iaxisMap = 0;
     unsigned int uiSliderID = 0xFFFFFFFF;
     const unsigned int* pIDs = pRegion->AssociatedMorphSlidersA.QBuffer();
     const unsigned int* pEnd = pIDs + uiCount;
@@ -416,14 +416,14 @@ void BGSChargenUtils::SetFacialBoneRegionSliderValue(unsigned int auiRegionID, B
     for (BSTArray<unsigned int, BSTArrayHeapAllocator>::const_iterator it(pIDs); it.p != pEnd; ++it)
     {
         unsigned int uiID = *it;
-        if (SliderAxisMapping.GetAt(uiID, iAxis))
+        if (SliderAxisMapping.GetAt(uiID, iaxisMap))
         {
-            if (iAxis == aeAxis + 1)
+            if (iaxisMap == aeAxis + 1)
             {
                 uiSliderID = uiID;
                 break;
             }
-            if (iAxis == -1 - aeAxis)
+            if (iaxisMap == -1 - aeAxis)
             {
                 bInverted = true;
                 uiSliderID = uiID;
@@ -431,7 +431,7 @@ void BGSChargenUtils::SetFacialBoneRegionSliderValue(unsigned int auiRegionID, B
             }
         }
     }
-    if (!iAxis)
+    if (!iaxisMap)
         return;
 
     float fOldValue = pTargetNPC->GetMorphSliderValue(uiSliderID);
@@ -770,15 +770,15 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
     if (!MorphPresets.kernel.GetAt(group, presets) || auiPresetIndex > presets->size)
         return;
     unsigned activePresetIndex = 0;
-    float oldValue = BGSChargenUtils_GetFacialMorphPresetValue(this, auiRegionID, activePresetIndex);
+    float activePresetValue = BGSChargenUtils_GetFacialMorphPresetValue(this, auiRegionID, activePresetIndex);
     Preset *active = static_cast<Preset *>(presets->data) + activePresetIndex;
     float fvalue;
     if (auiPresetIndex == activePresetIndex) {
-        if (!auiPresetIndex || afValue == oldValue)
+        if (!auiPresetIndex || afValue == activePresetValue)
             return;
         fvalue = 0;
         MorphSliderDeltas.kernel.Lookup(active->morph, fvalue);
-        fvalue += (afValue - oldValue);
+        fvalue += (afValue - activePresetValue);
         MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
         pTargetNPC->SetMorphSliderValue(active->id, afValue);
         pTargetNPC->methods->addChange(pTargetNPC, 0x800);
@@ -789,7 +789,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
         if (active) {
             fvalue = 0;
             MorphSliderDeltas.kernel.Lookup(active->morph, fvalue);
-            fvalue -= oldValue;
+            fvalue -= activePresetValue;
             MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
             pTargetNPC->SetMorphSliderValue(active->id, 0.0f);
             pTargetNPC->methods->addChange(pTargetNPC, 0x800);
@@ -905,8 +905,8 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
     BSTArray<Palette*>* entries = FaceExtraEntriesA[aGroupIndex];
     if (entries != nullptr && aEntryIndex < entries->size)
     {
-        Palette* entry = (*entries)[aEntryIndex];
-        if (entry != nullptr)
+        Palette* ptemplate = (*entries)[aEntryIndex];
+        if (ptemplate != nullptr)
         {
             float zero = 0.0f;
             uint32_t defaultColor = 0xFFFFFFFF;
@@ -933,32 +933,32 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
             if (afIntensity <= zero)
                 goto applyTint;
 
-            if (BGSCharacterTint_GetEntryType(entry->eSlot) == 1)
+            if (BGSCharacterTint_GetEntryType(ptemplate->eSlot) == 1)
             {
                 uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(this, aGroupIndex, aEntryIndex);
-                float paletteIntensity;
+                float defaultIntensity;
                 if (colorIndex == 0xFFFFFFFF)
                 {
-                    defaultColor = BGSCharacterTint_Template_Palette_GetDefaultColor(entry);
-                    paletteIntensity = entry->release();
+                    defaultColor = BGSCharacterTint_Template_Palette_GetDefaultColor(ptemplate);
+                    defaultIntensity = ptemplate->release();
                 }
                 else
                 {
-                    PaletteColor* colors = (PaletteColor*)entry->ColorValuesA_pBuffer;
+                    PaletteColor* colors = (PaletteColor*)ptemplate->ColorValuesA_pBuffer;
                     defaultColor = 0;
                     PaletteColor& palette = colors[colorIndex];
                     if ((palette.record->flags & 2) == 0)
                         defaultColor = palette.record->color;
-                    paletteIntensity = palette.intensity;
+                    defaultIntensity = palette.intensity;
                 }
-                if (paletteIntensity > zero)
-                    afIntensity = paletteIntensity;
+                if (defaultIntensity > zero)
+                    afIntensity = defaultIntensity;
             }
 
         applyTint:
-            TESNPC_SetTintingData(pTargetNPC, entry->usUniqueID, afIntensity, defaultColor);
+            TESNPC_SetTintingData(pTargetNPC, ptemplate->usUniqueID, afIntensity, defaultColor);
             if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
-                PlayerCharacter_SetTintingData(pPlayer_2, entry->usUniqueID, afIntensity, defaultColor);
+                PlayerCharacter_SetTintingData(pPlayer_2, ptemplate->usUniqueID, afIntensity, defaultColor);
 
             if (abTemporary)
                 uiTempFaceExtra = aEntryIndex;

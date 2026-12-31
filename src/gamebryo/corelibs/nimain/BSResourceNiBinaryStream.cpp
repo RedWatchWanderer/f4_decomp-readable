@@ -1203,22 +1203,22 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
     void*& buffer = pBuffer;
     // Q14: use one current-position reference across the lock and writes.
     uint64_t& position = uiPosInStream;
-    uint64_t uiwritten = 0;
+    uint64_t uitotalwrite = 0;
     uint64_t uiwrite = 0;
     void* pdest;
     const char* src = static_cast<const char*>(apBuffer);
     uint64_t remaining = auiBytes;
     uint64_t available;
-    ErrorCode result;
+    ErrorCode eresult;
     // Q14: the lock output ends before the separate flush output exists.
     {
         uint64_t uiavail = 0;
         pdest = 0;
-        result = LockAtWrite(pdest, uiavail, auiPosition);
-        if (result == kNone)
+        eresult = LockAtWrite(pdest, uiavail, auiPosition);
+        if (eresult == kNone)
             available = uiavail;
     }
-    if (result == kNone) {
+    if (eresult == kNone) {
         void* dest = pdest;
         do {
             if (!remaining)
@@ -1228,23 +1228,23 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
                 memcpy_s(dest, static_cast<uint32_t>(available), src, uiwrite);
                 position += uiwrite;
                 src += uiwrite;
-                uiwritten += uiwrite;
+                uitotalwrite += uiwrite;
                 remaining -= uiwrite;
                 available -= static_cast<uint32_t>(uiwrite);
             } else {
                 uint64_t flushed = 0;
-                result = (rStream.flags & 1) ? rStream.DoWrite(buffer, uiBufferSize, flushed) : kUnsupported;
+                eresult = (rStream.flags & 1) ? rStream.DoWrite(buffer, uiBufferSize, flushed) : kUnsupported;
                 uiStartPosInStream = position;
                 available = uiBufferSize;
                 uiEndPosInStream = uiStartPosInStream + available;
-                if (result == kNone && remaining >= available) {
+                if (eresult == kNone && remaining >= available) {
                     uint64_t aligned = remaining - remaining % available;
                     if (aligned) {
-                        result = (rStream.flags & 1) ? rStream.DoWrite(src, aligned, uiwrite) : kUnsupported;
-                        if (result == kNone) {
+                        eresult = (rStream.flags & 1) ? rStream.DoWrite(src, aligned, uiwrite) : kUnsupported;
+                        if (eresult == kNone) {
                             position += uiwrite;
                             src += uiwrite;
-                            uiwritten += uiwrite;
+                            uitotalwrite += uiwrite;
                             remaining -= uiwrite;
                             if (uiwrite == aligned) {
                                 uiStartPosInStream = position;
@@ -1261,11 +1261,11 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
                 const uint64_t offset = position - uiStartPosInStream;
                 dest = offset + static_cast<char*>(buffer);
             }
-        } while (result == kNone);
+        } while (eresult == kNone);
     }
     uiFlags &= ~1u;
-    auiWrite = uiwritten;
-    return result;
+    auiWrite = uitotalwrite;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_WriteAt

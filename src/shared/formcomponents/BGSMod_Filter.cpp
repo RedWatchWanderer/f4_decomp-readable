@@ -75,9 +75,9 @@ void TESFile_GetChunkData_char(TESFile* source, void* data);
 
 // Allocates a size-prefixed copy buffer for the source and fills it.
 Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
-    uint32_t size = apFile->m_actualChunkSize;
-    void* memory = GetMemoryManager().Allocate(static_cast<size_t>(size) + 4, 0, false);
-    Data* buffer = memory ? new (memory) Data(size) : 0;
+    uint32_t uisize = apFile->m_actualChunkSize;
+    void* memory = GetMemoryManager().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
+    Data* buffer = memory ? new (memory) Data(uisize) : 0;
     TESFile_GetChunkData_char(apFile, buffer->data);
     return buffer;
 }
@@ -642,11 +642,11 @@ bool Tester::Run() {
       if (property.eOP == PropertyIndex)
         index = property.uValue.i;
       else {
-        const unsigned found = rInput.pBridge->FindProperty(property.uValue.c);
-        if (!(found < ~0u))
+        const unsigned uiindex = rInput.pBridge->FindProperty(property.uValue.c);
+        if (!(uiindex < ~0u))
           // A failed property lookup joins the invalid-opcode exit.
           goto invalid;
-        index = found;
+        index = uiindex;
       }
       resultStack.StackA[resultStack.uiCount] =
           rInput.pBridge->Compare(index, rInput.pInstanceMin, items);

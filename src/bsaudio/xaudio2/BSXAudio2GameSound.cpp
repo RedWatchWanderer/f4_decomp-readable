@@ -472,9 +472,9 @@ private:
 // src: PC_PDB_2019 0x141afbb60
 bool BSXAudio2GameSound::Update()
 {
-    const uint64_t now = GetTickCount64();
-    if (now - lastVoiceUpdate >= 66) {
-        lastVoiceUpdate = now;
+    const uint64_t uicurrentTime = GetTickCount64();
+    if (uicurrentTime - lastVoiceUpdate >= 66) {
+        lastVoiceUpdate = uicurrentTime;
         UpdateEmitterPosition();
         XAUDIO2_VOICE_STATE state;
         voice->GetState(&state);
@@ -850,16 +850,16 @@ public:
 
 unsigned int BSXAudio2GameSound::GetCurrentPlaybackSamples() const
 {
-    uint64_t uiSamples = 0;
+    uint64_t ultotalSamples = 0;
     if (iSeekSampleOffset != -1)
     {
-        uiSamples = iSeekSampleOffset;
+        ultotalSamples = iSeekSampleOffset;
     }
     else if (pSourceVoice)
     {
         XAUDIO2_VOICE_STATE state;
         pSourceVoice->GetState(&state);
-        uiSamples = state.GetSamplesPlayed() - iNetSamplesAtStart;
+        ultotalSamples = state.GetSamplesPlayed() - iNetSamplesAtStart;
         if (kFlags.bRegionLoop || kFlags.bEnvelopeLoop)
         {
             if ((static_cast<uint8_t>(uiStateFlags >> 12) & 1) == 0)
@@ -867,18 +867,18 @@ unsigned int BSXAudio2GameSound::GetCurrentPlaybackSamples() const
                 unsigned int uiloopStart;
                 unsigned int uiloopEnd;
                 BSXAudio2DataSrc_GetLoopPoints(pDataSrc, uiloopStart, uiloopEnd);
-                if (uiSamples > uiloopEnd)
+                if (ultotalSamples > uiloopEnd)
                 {
-                    uiSamples = uiloopStart + (uiSamples - uiloopStart) % (uiloopEnd - uiloopStart);
+                    ultotalSamples = uiloopStart + (ultotalSamples - uiloopStart) % (uiloopEnd - uiloopStart);
                 }
             }
         }
         else if (kFlags.bLooping)
         {
-            uiSamples %= pDataSrc->GetTotalSamples();
+            ultotalSamples %= pDataSrc->GetTotalSamples();
         }
     }
-    return static_cast<unsigned int>(uiSamples);
+    return static_cast<unsigned int>(ultotalSamples);
 }
 }   // namespace ns_BSXAudio2GameSound_GetCurrentPlaybackSamples
 
@@ -1104,7 +1104,7 @@ void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
 {
     unsigned int flags;
     unsigned int flags2;
-    unsigned int sample;
+    unsigned int uicurrentSamples;
     BSXAudio2StreamState* stream;
 
     if (apArg1->pSourceVoice == 0)
@@ -1130,11 +1130,11 @@ void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
         BSXAudio2GameSound_InitialSubmit(apArg1);
 
     if (((uint8_t)(apArg1->uiStateFlags >> 9) & 1) != 0)
-        sample = BSXAudio2GameSound_GetCurrentPlaybackSamples(apArg1);
+        uicurrentSamples = BSXAudio2GameSound_GetCurrentPlaybackSamples(apArg1);
     else
-        sample = 0;
+        uicurrentSamples = 0;
 
-    if (BSXAudio2GameSound_StartXAudio2Voice(apArg1, sample) < 0)
+    if (BSXAudio2GameSound_StartXAudio2Voice(apArg1, uicurrentSamples) < 0)
         return;
 
     flags2 = apArg1->uiStateFlags;
@@ -1763,10 +1763,10 @@ void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
 
     float multiplier = obj->pOutputModel ? obj->pOutputModel->DoGetReverbSendLevel() : 0.0f;
     float base = BSGameSound_Is3DSound(obj) ? obj->DSPSettings_ReverbLevel : real_3f800000;
-    float amount = base * multiplier;
+    float freverbLevel = base * multiplier;
 
     BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2GameSound_pAudioImplementation, obj->pSourceVoice, obj->spSource->value,
-                  &obj->MonitorsA, obj->ucReverbIndex, amount, (obj->uiSoundTypeFlags >> 15) & 1);
+                  &obj->MonitorsA, obj->ucReverbIndex, freverbLevel, (obj->uiSoundTypeFlags >> 15) & 1);
 }
 }   // namespace ns_BSXAudio2GameSound_DoApplyReverbIndex
 
@@ -2057,15 +2057,15 @@ void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 void BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntryFunc aFunctor, bool abFreeMemory)
 {
-    ScatterEntry* entry = table->entries;
-    if (entry) {
-        uint32_t count = table->capacity;
-        while (count--) {
-            if (entry->next) {
-                aFunctor(entry, &entry->value);
-                entry->next = 0;
+    ScatterEntry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->capacity;
+        while (uisize--) {
+            if (pentry->next) {
+                aFunctor(pentry, &pentry->value);
+                pentry->next = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -2125,32 +2125,32 @@ bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviou
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3615,9 +3615,9 @@ uint32_t* BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t id, int flag) throw();
 // Doubles the entry array (8 entries when empty) and reinserts the existing entries.
 void Table::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator()
 {
-    uint32_t oldCapacity = capacity;
+    uint32_t uioldsize = capacity;
     Entry* oldEntries = entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
     Entry* newEntries = (Entry*)ScrapHeap_Allocate(allocator, (size_t)newCapacity << 4, 0x10);
     capacity = newCapacity;
     freeCount = newCapacity;
@@ -3635,9 +3635,9 @@ void Table::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(
     if (oldEntries)
     {
         Entry* e = oldEntries;
-        while (oldCapacity != 0)
+        while (uioldsize != 0)
         {
-            --oldCapacity;
+            --uioldsize;
             if (e->next)
             {
                 uint32_t hash;
@@ -3772,29 +3772,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

@@ -485,8 +485,8 @@ public:
 // src: PC_PDB_2019 0x141243c40
 void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 {
-    NiAVObject* pFOVControl = BSUtilities::GetObjectByName(&ar3DRoot, FixedStrings_strCameraControlNode, true, true);
-    p1stPersonFOVControl = pFOVControl ? pFOVControl->IsNode() : 0;
+    NiAVObject* pcameraControlObj = BSUtilities::GetObjectByName(&ar3DRoot, FixedStrings_strCameraControlNode, true, true);
+    p1stPersonFOVControl = pcameraControlObj ? pcameraControlObj->IsNode() : 0;
 
     NiNode* pNode;
     if (apCameraParent)

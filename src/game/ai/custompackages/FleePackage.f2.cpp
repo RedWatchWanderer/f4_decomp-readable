@@ -240,10 +240,10 @@ NiPoint3 FleePackage::CalculateFleePointInterior(Actor *apActor,
         }
         fleepoint = origin + distance * direction;
         NiPoint3 probe = fleepoint;
-        TESObjectCELL *cell = apActor->parentCell;
+        TESObjectCELL *pCell = apActor->parentCell;
         Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         TESWorldSpace *world = apActor->GetWorldSpace();
-        pathing->FindPointOnNavMesh(world, cell, probe, 200.f, &fleepoint);
+        pathing->FindPointOnNavMesh(world, pCell, probe, 200.f, &fleepoint);
       } else {
         fleepoint = TESObjectREFR_GetLinkedDoorTeleportPosition(spteldoor);
       }
@@ -364,26 +364,26 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
         ref->handle.release();
       }
     } else if (aptarget) {
-      NiPoint3 originPosition = apActor->position;
-      NiPoint3 otherPosition = aptarget->position;
+      NiPoint3 actloc = apActor->position;
+      NiPoint3 loc = aptarget->position;
       float weight = fFleeDistanceExterior_uValue_str;
-      NiPoint3 direction = originPosition - otherPosition;
+      NiPoint3 direction = actloc - loc;
       direction.unitize();
-      result = direction * weight + originPosition;
+      result = direction * weight + actloc;
       NiPoint3 fleepoint = result;
-      void *cell = apActor->cell;
+      void *pCell = apActor->cell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
       void *world = apActor->TESObjectREFR_GetWorldSpace();
-      Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
+      Pathing_FindPointOnNavMesh(manager, world, pCell, fleepoint, 200.0f, result);
       if (fleepoint == result) {
         float weight = fFleeDistanceExterior_uValue_str;
-        NiPoint3 reverse = otherPosition - originPosition;
+        NiPoint3 reverse = loc - actloc;
         reverse.unitize();
-        result = reverse * weight + originPosition;
+        result = reverse * weight + actloc;
         void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
         fleepoint = result;
         void *world = apActor->TESObjectREFR_GetWorldSpace();
-        Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
+        Pathing_FindPointOnNavMesh(manager, world, pCell, fleepoint, 200.0f, result);
       }
     }
   } else {

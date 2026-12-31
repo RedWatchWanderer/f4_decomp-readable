@@ -416,9 +416,9 @@ void TESDataHandler::ReleaseForm(TESForm* pKill)
     }
     case 0x4f:
     {
-        TESTopicInfo* pInfo = dynamic_cast<TESTopicInfo*>(pForm);
-        if (pInfo && pInfo->pParentTopic) {
-            pInfo->RemoveInfoFromTopic(pInfo->pParentTopic);
+        TESTopicInfo* pinfo = dynamic_cast<TESTopicInfo*>(pForm);
+        if (pinfo && pinfo->pParentTopic) {
+            pinfo->RemoveInfoFromTopic(pinfo->pParentTopic);
         }
         bRemoveFromArray = false;
         break;
@@ -1110,10 +1110,10 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                 {
                                     unsigned int iformID = pForm->uiFormID;
                                     unsigned int uiFileIndexByte = iformID >> 24;
-                                    TESFile* pIndexFile = pFile->GetIndexFile(uiFileIndexByte + 1);
-                                    if (!pIndexFile)
-                                        pIndexFile = pFile;
-                                    pIndexFile->AdjustFormIDFileIndex(iformID);
+                                    TESFile* pformfile = pFile->GetIndexFile(uiFileIndexByte + 1);
+                                    if (!pformfile)
+                                        pformfile = pFile;
+                                    pformfile->AdjustFormIDFileIndex(iformID);
                                     pcellworld = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(iformID));
                                     bNext = pFile->NextForm(true);
                                 }
@@ -1373,10 +1373,10 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
             if (type == formEnumString_74_iFormString)
             {
                 uint32_t iformID = header->iFormID;
-                TESFile* owner = TESFile_GetIndexFile(file, (iformID >> 24) + 1);
-                if (!owner)
-                    owner = file;
-                TESFile_AdjustFormIDFileIndex(owner, &iformID);
+                TESFile* pformfile = TESFile_GetIndexFile(file, (iformID >> 24) + 1);
+                if (!pformfile)
+                    pformfile = file;
+                TESFile_AdjustFormIDFileIndex(pformfile, &iformID);
                 ok = TESFile_NextForm(file, true);
             }
             else if (type == formEnumString_63_iFormString)
@@ -2131,7 +2131,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             cell = worldSpace->GetCellFromKey(CellKey(static_cast<int16_t>(x), static_cast<int16_t>(y)));
         }
 
-        bool persistent;
+        bool bpersistent;
         if (TESObjectREFR* existingReference = arData.existingReference) {
             if (!BGSSaveLoadGame_iThreadSpecificFlags.IsRestoringReferences()) {
                 TESForm* oldSpace = existingReference->GetSpace();
@@ -2145,7 +2145,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                     arData.existingReference->AddChange(8);
             }
 
-            persistent = TESObjectREFR_GetRefPersists(arData.existingReference);
+            bpersistent = TESObjectREFR_GetRefPersists(arData.existingReference);
             arData.existingReference->SetRefPersists(false);
             if (TESObjectCELL* previousCell = arData.existingReference->GetParentCell())
                 previousCell->RemoveReference(arData.existingReference);
@@ -2153,7 +2153,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             if (!reference->GetObjectReference())
                 reference->SetObjectReference(arData.baseObject);
             if (arData.forcePersistent || reference->MustRefPersist(true))
-                persistent = true;
+                bpersistent = true;
         } else {
             switch (arData.baseObject->GetFormType()) {
             case kNPC: {
@@ -2193,7 +2193,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 reference->GetExtraDataList()->AddExtra(new ExtraPrimitive(arData.primitive));
             if (reference->MustBeVisibleDistant())
                 reference->SetVisibleDistant(true);
-            persistent = arData.forcePersistent || reference->MustRefPersist(true);
+            bpersistent = arData.forcePersistent || reference->MustRefPersist(true);
             if (arData.baseObject->GetFormType() == kLight) {
                 reference->SetFireOff(static_cast<TESObjectLIGH*>(arData.baseObject)->IsInitiallyOff());
                 reference->SetFormFlags(0x100);
@@ -2261,18 +2261,18 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 if (!arData.existingReference)
                     reference->SetInGameFormFlags(0x40, true);
             } else {
-                reference->SetRefPersists(persistent);
-                if (persistent && !arData.existingReference)
+                reference->SetRefPersists(bpersistent);
+                if (bpersistent && !arData.existingReference)
                     reference->SetInGameFormFlags(0x40, true);
             }
 
-            if (NiAVObject* object = reference->Get3D()) {
-                object->LocalTranslate() = reference->GetLocation();
+            if (NiAVObject* pmodel = reference->Get3D()) {
+                pmodel->LocalTranslate() = reference->GetLocation();
                 NiMatrix3 rot;
-                object->LocalRotate() = reference->GetOrientation(rot);
-                bhkNPCollisionObject::ResetSim(object, true);
+                pmodel->LocalRotate() = reference->GetOrientation(rot);
+                bhkNPCollisionObject::ResetSim(pmodel, true);
                 NiUpdateData UpdateData;
-                object->Update(UpdateData);
+                pmodel->Update(UpdateData);
                 if (Actor* actor = AsActor(reference)) {
                     BGSChangeFlags changes = {0x08000020};
                     if (actor->GetCurrentProcess() && !pSaveLoadGame->GetChange(reference, changes))
@@ -4260,35 +4260,35 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
         TESFaction* pFaction = pActor->pVendorFaction;
         if (pFaction)
         {
-            TESObjectREFR* pContainer = pFaction->pVendorContainer;
+            TESObjectREFR* pmerchant = pFaction->pVendorContainer;
             BGSListForm* pList = VendorKeywordLinkedRefFormList_pForm;
             uint32_t uiCount = 0;
             uint32_t uiIndex = 0;
             if (pList)
             {
                 uiCount = pList->QSizeOfArray();
-                if (!pContainer && uiCount)
+                if (!pmerchant && uiCount)
                 {
                     BGSKeyword* pKeyword = (BGSKeyword*)pList->GetItemAtFormListIndex(0);
                     if (pKeyword)
-                        pContainer = pActor->GetLinkedRef(pKeyword);
+                        pmerchant = pActor->GetLinkedRef(pKeyword);
                     uiIndex = 1;
                 }
             }
             bool bReset = pFaction->TryResetVendorContainer();
             for (;;)
             {
-                if (pContainer)
+                if (pmerchant)
                 {
-                    if (bReset && pContainer != pFaction->pVendorContainer)
-                        pContainer->SetNoRespawn(!pContainer->GetRefRespawns());
-                    pContainer->CopyInventoryList(TESDataHandler_spBarterContainer, false, true);
-                    TESDataHandler_spBarterContainer->SetItemOriginalReference(pContainer->GetHandle(), false, 0);
+                    if (bReset && pmerchant != pFaction->pVendorContainer)
+                        pmerchant->SetNoRespawn(!pmerchant->GetRefRespawns());
+                    pmerchant->CopyInventoryList(TESDataHandler_spBarterContainer, false, true);
+                    TESDataHandler_spBarterContainer->SetItemOriginalReference(pmerchant->GetHandle(), false, 0);
                 }
                 if (!pList || uiIndex >= uiCount)
                     break;
                 BGSKeyword* pKeyword = (BGSKeyword*)pList->GetItemAtFormListIndex(uiIndex);
-                pContainer = pKeyword ? pActor->GetLinkedRef(pKeyword) : 0;
+                pmerchant = pKeyword ? pActor->GetLinkedRef(pKeyword) : 0;
                 ++uiIndex;
             }
             if (pFaction->pVendorLocation)
@@ -4600,10 +4600,10 @@ bool TESDataHandler::FillBarterContainer(TESObjectREFR* apRef, __int64 aiFilterD
         if (!static_cast<bool>((apRef->iFormFlags >> 5) & 1u) &&
             !static_cast<bool>((apRef->iFormFlags >> 14) & 1u) &&
             !static_cast<bool>((apRef->iFormFlags >> 11) & 1u)) {
-            TESFaction* pVendorFaction = reinterpret_cast<Actor*>(aiFilterData)->pVendorFaction;
-            if (pVendorFaction != NULL &&
-                apRef->GetOwnerAsFaction() == pVendorFaction &&
-                apRef != pVendorFaction->pMerchantContainer) {
+            TESFaction* pvendorfaction = reinterpret_cast<Actor*>(aiFilterData)->pVendorFaction;
+            if (pvendorfaction != NULL &&
+                apRef->GetOwnerAsFaction() == pvendorfaction &&
+                apRef != pvendorfaction->pMerchantContainer) {
                 BarterFindFunctor findRef(apRef);
                 TESObjectREFR* pBarterCont = GetBarterContainer();
                 BGSInventoryList* pInv = pBarterCont->pInventoryList;
@@ -5635,20 +5635,20 @@ public:
 void TESDataHandler::CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, bool abDependentOnly)
 {
     arFileA.Clear();
-    BSSimpleList<TESFile*>* node = &listFiles;
-    while (node) {
-        if (!node->m_pkNext && !node->m_item) {
+    BSSimpleList<TESFile*>* plist = &listFiles;
+    while (plist) {
+        if (!plist->m_pkNext && !plist->m_item) {
             break;
         }
-        TESFile* file = node->m_item;
-        node = node->m_pkNext;
-        if (abMasterOnly && !static_cast<uint8_t>(MaskDwordAt334By1(reinterpret_cast<const uint32_t*>(file)))) {
+        TESFile* pfile = plist->m_item;
+        plist = plist->m_pkNext;
+        if (abMasterOnly && !static_cast<uint8_t>(MaskDwordAt334By1(reinterpret_cast<const uint32_t*>(pfile)))) {
             continue;
         }
-        if (abDependentOnly && file->iMasterCount == 0) {
+        if (abDependentOnly && pfile->iMasterCount == 0) {
             continue;
         }
-        arFileA.Add(BSFixedStringCS(file->m_Filename));
+        arFileA.Add(BSFixedStringCS(pfile->m_Filename));
     }
 }
 }   // namespace ns_TESDataHandler_CollectFiles
@@ -6044,10 +6044,10 @@ namespace
                             *t3++ = 0;
                             if (_stricmp(pline, apCellID) == 0)
                             {
-                                TESForm* form = TESForm_GetFormByEditorID_char(t1);
-                                if (form && form->formType == 0x4a)
+                                TESForm* pform = TESForm_GetFormByEditorID_char(t1);
+                                if (pform && pform->formType == 0x4a)
                                 {
-                                    apOutWorldSpace = static_cast<TESWorldSpace*>(form);
+                                    apOutWorldSpace = static_cast<TESWorldSpace*>(pform);
                                     aiOutX = atoi(t2);
                                     aiOutY = atoi(t3);
                                 }
@@ -6471,9 +6471,9 @@ struct ScatterTableBase {
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     ScatterEntry* cur = entries;
     if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (cur->next) {
                 aFunctor(cur->key, cur->value);
                 cur->~ScatterEntry();

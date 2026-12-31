@@ -140,13 +140,13 @@ public:
 // src: PC_PDB_2019 0x140c58140
 void CommandEffect::OnAdd(MagicTarget* apOriginalTarget)
 {
-    Actor* pActor = apOriginalTarget->GetTargetAsActor();
+    Actor* pcommandedActor = apOriginalTarget->GetTargetAsActor();
     uint32_t uiHandle;
-    if (pActor && (pActor->uiRefCount & 0x3FF) == 0)
+    if (pcommandedActor && (pcommandedActor->uiRefCount & 0x3FF) == 0)
         uiHandle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
-        BSPointerHandle<Actor> h = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(pActor);
+        BSPointerHandle<Actor> h = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(pcommandedActor);
         uiHandle = h.handle.uiHandle;
     }
     hCommandedActor.handle.uiHandle = uiHandle;

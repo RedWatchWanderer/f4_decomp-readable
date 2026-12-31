@@ -117,18 +117,18 @@ template <class Traits>
 template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
-    typename Traits::entry_type* entry = pTable;
-    if (entry)
+    typename Traits::entry_type* pentry = pTable;
+    if (pentry)
     {
-        unsigned int remaining = this->uiSize;
-        while (remaining--)
+        unsigned int uisize = this->uiSize;
+        while (uisize--)
         {
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(entry->key, entry->value);
-                entry->pNext = 0;
+                aFunctor(pentry->key, pentry->value);
+                pentry->pNext = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {

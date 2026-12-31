@@ -27,10 +27,10 @@ float ActorValueInfo::ClampActorValue(float afValue) const
 
     if (HasFlag(21))
     {
-        const float low = HasFlag(20) ? 1.0f : 0.0f;
+        const float fmin = HasFlag(20) ? 1.0f : 0.0f;
         const float value = Smaller(afValue, 10.0f);
-        if (low > value)
-            return low;
+        if (fmin > value)
+            return fmin;
         return value;
     }
 

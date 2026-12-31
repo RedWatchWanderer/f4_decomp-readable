@@ -999,14 +999,14 @@ void ProcessLists::UpdateFollowerTempList() {
             !AIProcess_GetPackageThatIsRunning_2(actor->currentProcess))
             continue;
         ResolvedRef sptarget(actor->GetCurrentPackageTarget());
-        TESPackage *package = AIProcess_GetPackageThatIsRunning_2(actor->currentProcess);
-        if (sptarget.ptr && package) {
-            if (package->packType == 2) {
+        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(actor->currentProcess);
+        if (sptarget.ptr && ppack) {
+            if (ppack->packType == 2) {
                 if (sptarget.ptr->AsActor())
-                    AIProcess_CreateFollowforEscort(actor->currentProcess, actor, package);
+                    AIProcess_CreateFollowforEscort(actor->currentProcess, actor, ppack);
             } else if (sptarget.ptr != pPlayer_2) {
                 if (Actor *follower = sptarget.ptr->AsActor())
-                    Actor_AddFollower(actor, follower, TESPackage_GetPackageRadiusActorToRefTarget(package, follower, false));
+                    Actor_AddFollower(actor, follower, TESPackage_GetPackageRadiusActorToRefTarget(ppack, follower, false));
             }
         }
     }
@@ -2580,18 +2580,18 @@ public:
 // src: PC_PDB_2019 0x140f069f0
 void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarget, BSScrapArray<BSPointerHandle<Actor> >& arOutArray)
 {
-    TESObjectREFR* pTarget = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(aId));
+    TESObjectREFR* pref = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(aId));
     for (ActorHandleArray* pList : allProcesses) {
         if (pList) {
             for (BSPointerHandle<Actor> hactor : *pList) {
                 NiPointer<Actor> spactor;
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
                 if (spactor) {
-                    AIProcess* pProcess = spactor->pCurrentProcess;
-                    if (pProcess) {
-                        pProcess->ClearObjectFromAcquireList(aId);
-                        if (pTarget) {
-                            pProcess->RemoveHeadTrackTarget(spactor, pTarget);
+                    AIProcess* pproc = spactor->pCurrentProcess;
+                    if (pproc) {
+                        pproc->ClearObjectFromAcquireList(aId);
+                        if (pref) {
+                            pproc->RemoveHeadTrackTarget(spactor, pref);
                         }
                     }
                     NiPointer<TESObjectREFR> sptarget = spactor->GetCurrentTarget().get();
@@ -4849,8 +4849,8 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
             for (auto hActor : *processArray)
             {
                 AIProcess* pProcess;
-                TESPackage* pRunningPackage;
-                TESPackage* pSetPackage;
+                TESPackage* pCurrentrunning;
+                TESPackage* pcurrentpack;
                 BSExtraData* pExtra;
                 bool bLoading;
                 BSPointerHandleSmartPointer<ActorHandleManager> spactor(hActor);
@@ -4871,21 +4871,21 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
                 }
                 if (pProcess)
                 {
-                    pRunningPackage = spactor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2_();
-                    pSetPackage = spactor->GetPackageSetAsPcurrent();
-                    if (pRunningPackage && pRunningPackage->GetIsCreated())
+                    pCurrentrunning = spactor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2_();
+                    pcurrentpack = spactor->GetPackageSetAsPcurrent();
+                    if (pCurrentrunning && pCurrentrunning->GetIsCreated())
                     {
-                        if (pRunningPackage->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pRunningPackage->GetPackageTarget()->GetTargReference()) == apActor))
-                            pRunningPackage->SetPackageTarget(nullptr);
-                        if (pRunningPackage->GetLocationReference(spactor) == apActor)
-                            pRunningPackage->SetPackageLocation(nullptr);
+                        if (pCurrentrunning->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pCurrentrunning->GetPackageTarget()->GetTargReference()) == apActor))
+                            pCurrentrunning->SetPackageTarget(nullptr);
+                        if (pCurrentrunning->GetLocationReference(spactor) == apActor)
+                            pCurrentrunning->SetPackageLocation(nullptr);
                     }
-                    if (pSetPackage && pSetPackage->GetIsCreated())
+                    if (pcurrentpack && pcurrentpack->GetIsCreated())
                     {
-                        if (pSetPackage->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pSetPackage->GetPackageTarget()->GetTargReference()) == apActor))
-                            pSetPackage->SetPackageTarget(nullptr);
-                        if (pSetPackage->GetLocationReference(spactor) == apActor)
-                            pSetPackage->SetPackageLocation(nullptr);
+                        if (pcurrentpack->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pcurrentpack->GetPackageTarget()->GetTargReference()) == apActor))
+                            pcurrentpack->SetPackageTarget(nullptr);
+                        if (pcurrentpack->GetLocationReference(spactor) == apActor)
+                            pcurrentpack->SetPackageLocation(nullptr);
                     }
                     if (bFirstProcessArray)
                     {
@@ -4927,8 +4927,8 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
     {
         Actor* pActor;
         AIProcess* pProcess;
-        TESPackage* pRunningPackage;
-        TESPackage* pSetPackage;
+        TESPackage* pCurrentrunning;
+        TESPackage* pcurrentpack;
         BSExtraData* pExtra;
         bool bLoading;
         BSPointerHandleSmartPointer<ReferenceHandleManager> spitem(hitem);
@@ -4952,21 +4952,21 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
         }
         if (pProcess)
         {
-            pRunningPackage = pActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2_();
-            pSetPackage = pActor->GetPackageSetAsPcurrent();
-            if (pRunningPackage && pRunningPackage->GetIsCreated())
+            pCurrentrunning = pActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2_();
+            pcurrentpack = pActor->GetPackageSetAsPcurrent();
+            if (pCurrentrunning && pCurrentrunning->GetIsCreated())
             {
-                if (pRunningPackage->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pRunningPackage->GetPackageTarget()->GetTargReference()) == apActor))
-                    pRunningPackage->SetPackageTarget(nullptr);
-                if (pRunningPackage->GetLocationReference(pActor) == apActor)
-                    pRunningPackage->SetPackageLocation(nullptr);
+                if (pCurrentrunning->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pCurrentrunning->GetPackageTarget()->GetTargReference()) == apActor))
+                    pCurrentrunning->SetPackageTarget(nullptr);
+                if (pCurrentrunning->GetLocationReference(pActor) == apActor)
+                    pCurrentrunning->SetPackageLocation(nullptr);
             }
-            if (pSetPackage && pSetPackage->GetIsCreated())
+            if (pcurrentpack && pcurrentpack->GetIsCreated())
             {
-                if (pSetPackage->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pSetPackage->GetPackageTarget()->GetTargReference()) == apActor))
-                    pSetPackage->SetPackageTarget(nullptr);
-                if (pSetPackage->GetLocationReference(pActor) == apActor)
-                    pSetPackage->SetPackageLocation(nullptr);
+                if (pcurrentpack->GetPackageTarget() && (BSPointerHandleSmartPointer<ReferenceHandleManager>(pcurrentpack->GetPackageTarget()->GetTargReference()) == apActor))
+                    pcurrentpack->SetPackageTarget(nullptr);
+                if (pcurrentpack->GetLocationReference(pActor) == apActor)
+                    pcurrentpack->SetPackageLocation(nullptr);
             }
             if (pActor->Actor_GetProcessLevel_() < 2)
             {
@@ -5915,8 +5915,8 @@ void ProcessLists::MoveActorsToJailMarker(TESObjectREFR *apDoor,
           --process;
         actorsmoved.Add(spactor);
       } else if (actor->IsWaiting()) {
-        TESPackage *package = AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess);
-        if (((package->PackData.iPackFlags >> 16) & 1) && apMarkercheck) {
+        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess);
+        if (((ppack->PackData.iPackFlags >> 16) & 1) && apMarkercheck) {
           const BSPointerHandle<TESObjectREFR> handle =
               apMarkercheck->GetTeleport()->hLinkedDoor;
           NiPointer<TESObjectREFR> spinsideprison;
@@ -5925,10 +5925,10 @@ void ProcessLists::MoveActorsToJailMarker(TESObjectREFR *apDoor,
                                                              spinsideprison);
           TESObjectREFR *inside = spinsideprison;
           if (inside) {
-            DoorTeleportData *teleport = inside->GetTeleport();
-            if (teleport && !(actor->GetDistanceSqFromPoint(
-                                  teleport->GetTeleportPosition()) >= 40000.0f))
-              package->SetWaiting(false);
+            DoorTeleportData *ptel = inside->GetTeleport();
+            if (ptel && !(actor->GetDistanceSqFromPoint(
+                                  ptel->GetTeleportPosition()) >= 40000.0f))
+              ppack->SetWaiting(false);
           }
         }
       }
@@ -6748,10 +6748,10 @@ int ProcessLists::GetNumberofCrimes(PackageNS::CRIME_TYPE aeType, Actor* apActor
             {
                 do
                 {
-                    Crime* pCrime = pNode->m_item;
-                    if (!pCrime)
+                    Crime* pcrime = pNode->m_item;
+                    if (!pcrime)
                         break;
-                    BSPointerHandle<Actor> hCriminal = pCrime->hCriminal;
+                    BSPointerHandle<Actor> hCriminal = pcrime->hCriminal;
                     NiPointer<Actor> spcriminal;
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCriminal, spcriminal);
                     if (spcriminal.m_pObject == apActor)
@@ -7018,7 +7018,7 @@ public:
 
 // src: PC_PDB_2019 0x140f0b2a0
 void ProcessLists::UpdateTheCrimeList() {
-  unsigned goldRemoved = 0;
+  unsigned itotalrolled = 0;
   TESFaction *lastFaction = 0;
   for (auto head : GlobalCrimeListArray) {
     CrimeList *node = head;
@@ -7046,7 +7046,7 @@ void ProcessLists::UpdateTheCrimeList() {
             }
             lastFaction = crime->pCrimeFaction;
             if (crime->pActorsknowofCrime.size > 0 || crime->ecrime == PackageNS::CRIME_TYPE_ATTACK)
-              goldRemoved += crime->iCrimeGoldAdded;
+              itotalrolled += crime->iCrimeGoldAdded;
             TESFaction_SetPCAnEnemy(lastFaction, false, false);
           }
           Crime_ClearActorKnowList(crime);
@@ -7090,10 +7090,10 @@ void ProcessLists::UpdateTheCrimeList() {
       }
     }
   }
-  if (goldRemoved) {
+  if (itotalrolled) {
     char strTemp[260];
     BSsprintf_char_uint64(strTemp, sizeof(strTemp), "%s %u %s %s", sWitnessKilled_uValue_str,
-                  goldRemoved, sRemoveCrimeGold_uValue_str,
+                  itotalrolled, sRemoveCrimeGold_uValue_str,
                   lastFaction ? lastFaction->fullName.vtable->GetFullName(
                                     &lastFaction->fullName)
                               : "None");
@@ -8565,9 +8565,9 @@ void ProcessLists::RunActorPrePhysicsUpdates(BSJobs::JobList &arJobList) {
     hclBSWorld *pclothWorld = 0;
     TESObjectCELL *pcell = pPlayer_2->pParentCell;
     if (pcell) {
-      bhkWorld *pworld = TESObjectCELL_GetbhkWorld(pcell);
-      if (pworld)
-        pclothWorld = pworld->pClothWorld;
+      bhkWorld *pphysicsWorld = TESObjectCELL_GetbhkWorld(pcell);
+      if (pphysicsWorld)
+        pclothWorld = pphysicsWorld->pClothWorld;
     }
     const BSTArray<BSClothExtraData *> *pclothCache = pplayerProcess->GetClothExtraDataCache(*pPlayer_2);
     if (pclothCache) {
@@ -12978,14 +12978,14 @@ class BSFaceGenNiNode : public NiNode {
 // src: PC_PDB_2019 0x140f11ff0 (CheckFaceVisible, anonymous namespace)
 bool CheckFaceVisible(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahHandle)
 {
-    bool bVisible = false;
+    bool bvisible = false;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahHandle, spactor);
     if (spactor && (spactor->nVisFlags & 7) == 7) {
-        BSFaceGenNiNode* pFaceNode = spactor->GetFaceNodeSkinned();
-        bVisible = pFaceNode ? !pFaceNode->GetAppCulled() : false;
+        BSFaceGenNiNode* pfacenode = spactor->GetFaceNodeSkinned();
+        bvisible = pfacenode ? !pfacenode->GetAppCulled() : false;
     }
-    return bVisible;
+    return bvisible;
 }
 }   // namespace ns_CheckFaceVisible
 
@@ -13305,10 +13305,10 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
         if (!funct.bFound || !ragdollPoseAABB.isValid())
             BSVisit::TraverseScenegraphNPCollision(kEntry.first->Get3D(false), lambda_bd804c1ca710f6a96648a58e539dfe2a(ragdollPoseAABB));
 
-        hknpBSWorld* pWorld = kEntry.second->AccessWorld();
-        if (ragdollPoseAABB.isValid() && pWorld)
+        hknpBSWorld* pphysicsWorld = kEntry.second->AccessWorld();
+        if (ragdollPoseAABB.isValid() && pphysicsWorld)
         {
-            kMark = bhkAutoWorldMark(pWorld, bhkAutoWorldMark::kRead);
+            kMark = bhkAutoWorldMark(pphysicsWorld, bhkAutoWorldMark::kRead);
             const hknpBody* pBody = kEntry.second->GetBody();
             // Q14: the scaled shape is read before the box math (the game loads it there), and the centre before the half extents
             hknpScaledConvexShape* pShape = const_cast<hknpScaledConvexShape*>(static_cast<const hknpScaledConvexShape*>(pBody->m_shape));
@@ -13316,8 +13316,8 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
             ragdollPoseAABB.getCenter(poseBoundCenter);
             hkVector4f poseBoundScale;
             ragdollPoseAABB.getHalfExtents(poseBoundScale);
-            pWorld->setScaledConvexShapeScale(pBody->m_id, pShape, poseBoundScale, hknpShape::SCALE_VERTICES);
-            pWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::ACTIVATE);
+            pphysicsWorld->setScaledConvexShapeScale(pBody->m_id, pShape, poseBoundScale, hknpShape::SCALE_VERTICES);
+            pphysicsWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::ACTIVATE);
         }
     }
     hknpBSWorld::DeferPhysicsCommands(false);
@@ -13562,24 +13562,24 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
         if (pActor->IsDead(false) && !pActor->GetEssential(true) && pActor->GetRefRespawns() &&
             !tes_2->IsCellLoaded(pActor->pParentCell, false) &&
             pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false)) {
-            BGSEncounterZone *pZone = pActor->GetEncounterZone();
-            if (!(pZone && (pZone->cFlags & 1))) {
+            BGSEncounterZone *pzone = pActor->GetEncounterZone();
+            if (!(pzone && (pzone->cFlags & 1))) {
                 if (!pActor->GetEditorDead())
                     pActor->Resurrect(true, false);
-                BSSimpleList<ObjectHandle> *pList = pActor->spExtraList->GetDroppedItemList();
-                while (pList) {
-                    if (BSSimpleList_IsEmpty(pList)) {
+                BSSimpleList<ObjectHandle> *pdroplist = pActor->spExtraList->GetDroppedItemList();
+                while (pdroplist) {
+                    if (BSSimpleList_IsEmpty(pdroplist)) {
                         pActor->spExtraList->RemoveDroppedItemList();
                         break;
                     }
                     NiPointer<TESObjectREFR> spdropref;
-                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pList->m_item, spdropref);
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pdroplist->m_item, spdropref);
                     if (spdropref) {
                         spdropref->spExtraList->SetItemDropper(ObjectHandle());
                         if (!spdropref->GetQuestObject())
                             spdropref->MarkAsDeleted();
                     }
-                    BSSimpleList_RemoveHead(pList, 0, 0);
+                    BSSimpleList_RemoveHead(pdroplist, 0, 0);
                 }
                 abRemove = true;
                 pActor->m_uFlags.SetBit(0x200, false);

@@ -671,25 +671,25 @@ bool Script::ToggleSkyFunction(const SCRIPT_PARAMETER* apParameters, const char*
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    Sky::SKY_MODE mode;
+    Sky::SKY_MODE emode;
     if (Sky::GetInstance()->eMode == Sky::None) {
-        TESObjectCELL* cell = tes_2->pInteriorCell;
-        mode = Sky::Full;
-        if (cell) {
-            if (!cell->ShowsSky())
-                mode = Sky::Interior;
-            else if (!cell->UsesExteriorLighting())
-                mode = Sky::InteriorSky;
+        TESObjectCELL* pinterior = tes_2->pInteriorCell;
+        emode = Sky::Full;
+        if (pinterior) {
+            if (!pinterior->ShowsSky())
+                emode = Sky::Interior;
+            else if (!pinterior->UsesExteriorLighting())
+                emode = Sky::InteriorSky;
         }
-        Sky::GetInstance()->SetMode(mode);
-        tes_2->SetAtmosphere(cell);
+        Sky::GetInstance()->SetMode(emode);
+        tes_2->SetAtmosphere(pinterior);
     } else {
-        mode = Sky::None;
-        Sky::GetInstance()->SetMode(mode);
+        emode = Sky::None;
+        Sky::GetInstance()->SetMode(emode);
     }
 
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Sky -> %s", mode == Sky::None ? "Off" : "On");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Sky -> %s", emode == Sky::None ? "Off" : "On");
     return true;
 }
 }   // namespace ns_Script_ToggleSkyFunction
@@ -1053,23 +1053,23 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
             pWorld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
         }
     }
-    BGSTerrainManager* pManager = 0;
+    BGSTerrainManager* pm = 0;
     if (pWorld)
     {
-        pManager = pWorld->GetTerrainManager(false);
+        pm = pWorld->GetTerrainManager(false);
     }
-    if (!pManager)
+    if (!pm)
     {
         return true;
     }
     {
-        bool bToggleWater = pManager->bHasActiveCullState;
+        bool bToggleWater = pm->bHasActiveCullState;
         if (bToggleWater)
         {
-            if (&pManager->kActiveCullState)
+            if (&pm->kActiveCullState)
             {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Re-enabling LOD.");
-                BGSTerrainManager_RestoreCullState(pManager);
+                BGSTerrainManager_RestoreCullState(pm);
                 return true;
             }
             bToggleWater = false;
@@ -1129,9 +1129,9 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
                 {
                     BGSTerrainManager_spWaterNode->SetAppCulled(!(BGSTerrainManager_spWaterNode->m_uFlags & 1));
                 }
-                pManager->SetCullState(cs);
+                pm->SetCullState(cs);
                 BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_TYPE_2;
-                pManager->Update(Main_spWorldRoot->spCamera->m_kWorld.translate, eType, false);
+                pm->Update(Main_spWorldRoot->spCamera->m_kWorld.translate, eType, false);
             }
         }
     }
@@ -1475,15 +1475,15 @@ bool Script_ToggleAO(const ScriptParameter* apParameters, const ScriptData* apCo
     if (apParameters && !Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, input, param0, param1, param2))
         return false;
 
-    ImageSpaceEffect* shader = ImageSpaceManager_pInstance->state->ambientOcclusion;
+    ImageSpaceEffect* peffect = ImageSpaceManager_pInstance->state->ambientOcclusion;
     if (strcmp(input, "") == 0) {
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ao_ambient_occlusion_settings_ao_on_off);
     } else {
         if (strcmp(input, "on") == 0) {
-            shader->bIsActive = true;
+            peffect->bIsActive = true;
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "SSAO is now ON.");
         } else if (strcmp(input, "off") == 0) {
-            shader->bIsActive = false;
+            peffect->bIsActive = false;
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "SSAO is now OFF.");
         } else if (strcmp(input, "default") == 0) {
             ImageSpaceEffectAmbientOcclusion_fLightingStrength = fAOLightingStrength_uValue_str;
@@ -1504,7 +1504,7 @@ bool Script_ToggleAO(const ScriptParameter* apParameters, const ScriptData* apCo
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Blur sigma of %f is too high; reverting to %f.", value, ImageSpaceEffectAmbientOcclusion_fBlurSigma);
         }
     }
-    if (shader->IsActive())
+    if (peffect->IsActive())
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Lighting Strength = %f, Radius = %f, Sigma = %f", ImageSpaceEffectAmbientOcclusion_fLightingStrength, ImageSpaceEffectAmbientOcclusion_fRadius, ImageSpaceEffectAmbientOcclusion_fBlurSigma);
     return true;
 }
@@ -1587,7 +1587,7 @@ bool Script::ToggleSAO(const SCRIPT_PARAMETER* apParameters, const char* apCompi
         return false;
 
     ImageSpaceManager* pManager = ImageSpaceManager_pInstance;
-    ImageSpaceEffect* pSAO = pManager->ppEffects[70];
+    ImageSpaceEffect* peffect = pManager->ppEffects[70];
     ImageSpaceEffectScalableAmbientObscuranceCS* pSAOCS =
         static_cast<ImageSpaceEffectScalableAmbientObscuranceCS*>(pManager->ppEffects[71]);
     if (!strcmp(input, "")) {
@@ -1597,7 +1597,7 @@ bool Script::ToggleSAO(const SCRIPT_PARAMETER* apParameters, const char* apCompi
             pSAOCS->ToggleSAO();
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SAO CS is now ON.");
         } else if (!strcmp(input, "off")) {
-            pSAO->bActive = false;
+            peffect->bActive = false;
             pSAOCS->ToggleSAO();
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SAO is now OFF.");
         } else if (!strcmp(input, "async")) {
@@ -1608,7 +1608,7 @@ bool Script::ToggleSAO(const SCRIPT_PARAMETER* apParameters, const char* apCompi
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SSAO is now direct");
         } else if (!strcmp(input, "cs")) {
             bool bActive = pSAOCS->IsActive();
-            pSAO->bActive = bActive;
+            peffect->bActive = bActive;
             pSAOCS->bActive = !bActive;
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SAO CS is now %s.", bActive ? "off" : "on");
         } else if (!strcmp(input, "z")) {
@@ -1648,7 +1648,7 @@ bool Script::ToggleSAO(const SCRIPT_PARAMETER* apParameters, const char* apCompi
         if (strcmp(param1, ""))
             ImageSpaceEffectScalableAmbientObscurance_fIntensity = (float)atof(param1);
     }
-    if (pSAO->IsActive())
+    if (peffect->IsActive())
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SAO activated.\n Radius = %f, Bias = %f, Intensity = %f", ImageSpaceEffectScalableAmbientObscurance_fRadius, ImageSpaceEffectScalableAmbientObscurance_fBias, ImageSpaceEffectScalableAmbientObscurance_fIntensity);
     return true;
 }
@@ -1727,18 +1727,18 @@ bool Cmd_ToggleMotionBlur_Execute(const SCRIPT_PARAMETER* apParameters, const ch
                                      input, param0, param1, param2)) {
         return false;
     }
-    FXAAEffect* motionBlur = reinterpret_cast<FXAAEffect*>(ImageSpaceManager_pInstance->effects->unk50);
+    FXAAEffect* peffect = reinterpret_cast<FXAAEffect*>(ImageSpaceManager_pInstance->effects->unk50);
     if (!_stricmp(input, "")) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("\nmb - Motion blur settings:\nmb [on | off]\n");
         return true;
     }
     if (!_stricmp(input, "on")) {
-        motionBlur->enabled = true;
+        peffect->enabled = true;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Motion blur is now ON.");
         return true;
     }
     if (!_stricmp(input, "off")) {
-        motionBlur->enabled = false;
+        peffect->enabled = false;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Motion blur is now OFF.");
         return true;
     }
@@ -1880,12 +1880,12 @@ bool Cmd_ToggleFXAA_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
                        param1, param2)) {
         return false;
     }
-    FXAAEffect* fxaa = ImageSpaceManager_pInstance->effects->fxaa;
+    FXAAEffect* peffect = ImageSpaceManager_pInstance->effects->fxaa;
     if (_strnicmp(input, "on", 2) == 0) {
-        fxaa->enabled = true;
+        peffect->enabled = true;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("FXAA is now ON.");
     } else if (_strnicmp(input, "off", 3) == 0) {
-        fxaa->enabled = false;
+        peffect->enabled = false;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("FXAA is now OFF.");
     }
     return true;
@@ -3000,11 +3000,11 @@ bool Script_SetLODObjectDistanceFunction(const SCRIPT_PARAMETER* apParameters, c
     if (apParameters && !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &f0, &f1, &f2, &f3))
         return false;
 
-    BGSTerrainManager* terrain = 0;
+    BGSTerrainManager* pm = 0;
     if (TES_GetWorldSpace(tes_2))
-        terrain = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false);
+        pm = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false);
 
-    if (!terrain)
+    if (!pm)
         return true;
 
     fBlockLevel0Distance_uValue_str = f0;
@@ -3015,7 +3015,7 @@ bool Script_SetLODObjectDistanceFunction(const SCRIPT_PARAMETER* apParameters, c
     SettingHandlerMap_SettingUpdated(fBlockMaximumDistance);
     PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3);
     int updateType = 2;
-    BGSTerrainManager_Update(terrain, *(NiPoint3*)(*(uint8_t**)(Main_spWorldRoot + 0x140) + 0xa0), updateType, false);
+    BGSTerrainManager_Update(pm, *(NiPoint3*)(*(uint8_t**)(Main_spWorldRoot + 0x140) + 0xa0), updateType, false);
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Changed LOD object distance.");
     return true;
 }
@@ -3333,9 +3333,9 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER* apParameters, const cha
         Console::SetTargetREFR(ppickref->GetHandle());
         unsigned refID = ppickref->iFormID;
         Script_PutNumericIDInFloat(refID, afReturnValue);
-        TESObjectCELL* cell = ppickref->pParentCell;
-        if (cell && cell->IsCombinedObjectRef(*ppickref)) {
-            ExtraCombinedRefs* extra = static_cast<ExtraCombinedRefs*>(cell->spExtraList->GetByType(197));
+        TESObjectCELL* pparentcell = ppickref->pParentCell;
+        if (pparentcell && pparentcell->IsCombinedObjectRef(*ppickref)) {
+            ExtraCombinedRefs* extra = static_cast<ExtraCombinedRefs*>(pparentcell->spExtraList->GetByType(197));
             const CombinedEntry* match = 0;
             if (extra) {
                 unsigned key = ppickref->iFormID;
@@ -3362,13 +3362,13 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER* apParameters, const cha
             if (combinedID) {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Picked_Ref_08X_is_a_combined_object_unde,
                                           ppickref->iFormID, combinedID);
-                if (cell->HasAttachedCombinedObjects()) {
+                if (pparentcell->HasAttachedCombinedObjects()) {
                     char pkeystring[13];
                     BSsprintf(pkeystring, sizeof(pkeystring), str_08X_OC, combinedID);
                     NiNode* pfound = 0;
                     FindCombinedNode find = {pkeystring, pfound};
-                    if (cell->pLoadedData)
-                        BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_4b0f2976(&cell->pLoadedData->PreCombinedA, find);
+                    if (pparentcell->pLoadedData)
+                        BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_4b0f2976(&pparentcell->pLoadedData->PreCombinedA, find);
                     if (pfound) {
                         pfound = pfound->m_pkParent ? pfound->m_pkParent : pfound;
                         Console::SetTargetNonRef3D(pfound);
@@ -4084,16 +4084,16 @@ bool Script_SetFogDepthFunction(const ScriptParameter* apParameters, const uint8
         return false;
     }
 
-    BSFogProperty* displayOffset = Atmosphere_GetFog(tes_2->context->controller);
-    if (displayOffset)
+    BSFogProperty* pbsfog = Atmosphere_GetFog(tes_2->context->controller);
+    if (pbsfog)
     {
-        const bool centered = iminDepth == 0 && imaxDepth == 0;
-        Atmosphere_bOverrideFogDistance = !centered;
-        tes_2->context->controller->bUpdateFogDistance = centered;
+        const bool bupdatedist = iminDepth == 0 && imaxDepth == 0;
+        Atmosphere_bOverrideFogDistance = !bupdatedist;
+        tes_2->context->controller->bUpdateFogDistance = bupdatedist;
         const float x = static_cast<float>(iminDepth);
         const float y = static_cast<float>(imaxDepth);
-        displayOffset->fStartDistance = x;
-        displayOffset->fEndDistance = y;
+        pbsfog->fStartDistance = x;
+        pbsfog->fEndDistance = y;
     }
     return true;
 }
@@ -5202,24 +5202,24 @@ bool Cmd_CenterOnExterior_Execute(const SCRIPT_PARAMETER* apParameters, const ch
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ix, &iy)) {
         return false;
     }
-    TESWorldSpace* world = TES_GetWorldSpace(tes_2);
-    if (!world) {
-        world = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x4A, 0);
-        if (!world) {
+    TESWorldSpace* pworld = TES_GetWorldSpace(tes_2);
+    if (!pworld) {
+        pworld = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x4A, 0);
+        if (!pworld) {
             return false;
         }
     }
     TES_CancelMasterFileLoads(tes_2);
-    TESObjectCELL* cell = TESWorldSpace_GetCellFromKey(world, (static_cast<int16_t>(ix) << 16) | static_cast<uint16_t>(iy));
-    if (!cell) {
-        cell = TESWorldSpace_LoadCell(world, ix, iy);
-        if (!cell) {
-            cell = TESDataHandler_NewCell(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NULL, ix, iy, world);
+    TESObjectCELL* pcell = TESWorldSpace_GetCellFromKey(pworld, (static_cast<int16_t>(ix) << 16) | static_cast<uint16_t>(iy));
+    if (!pcell) {
+        pcell = TESWorldSpace_LoadCell(pworld, ix, iy);
+        if (!pcell) {
+            pcell = TESDataHandler_NewCell(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NULL, ix, iy, pworld);
         }
     }
     TES_ResumeMasterFileLoads(tes_2);
-    if (cell) {
-        PlayerCharacter_CenterOnCell(pPlayer_2, NULL, cell);
+    if (pcell) {
+        PlayerCharacter_CenterOnCell(pPlayer_2, NULL, pcell);
     }
     return true;
 }
@@ -5276,16 +5276,16 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pworld, &ix, &iy) &&
         pworld && pworld->cFormType == 0x4A) {
         tes_2->TES_CancelMasterFileLoads();
-        TESObjectCELL* cell = pworld->TESWorldSpace_GetCellFromKey((static_cast<int16_t>(ix) << 16) | static_cast<uint16_t>(iy));
-        if (!cell) {
-            cell = pworld->TESWorldSpace_LoadCell(ix, iy);
-            if (!cell) {
-                cell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_NewCell(NULL, ix, iy, pworld);
+        TESObjectCELL* pcell = pworld->TESWorldSpace_GetCellFromKey((static_cast<int16_t>(ix) << 16) | static_cast<uint16_t>(iy));
+        if (!pcell) {
+            pcell = pworld->TESWorldSpace_LoadCell(ix, iy);
+            if (!pcell) {
+                pcell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_NewCell(NULL, ix, iy, pworld);
             }
         }
         tes_2->TES_ResumeMasterFileLoads();
-        if (cell) {
-            pPlayer_2->PlayerCharacter_CenterOnCell(NULL, cell);
+        if (pcell) {
+            pPlayer_2->PlayerCharacter_CenterOnCell(NULL, pcell);
         }
         return true;
     }
@@ -5939,13 +5939,13 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
     }
 
     famount[0] = amount;
-    bool bOn = amount > 0.0f;
+    bool benabled = amount > 0.0f;
 
     // The reference itself carries the refraction when it is an actor.
-    void* pActor = RTDynamicCast(pObject, 0, TESObjectREFR_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
-    if (pActor != nullptr)
+    void* pactor = RTDynamicCast(pObject, 0, TESObjectREFR_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
+    if (pactor != nullptr)
     {
-        ((SetRefractionFn)(*(void***)pActor)[0x740 / 8])(pActor, bOn, famount[0]);
+        ((SetRefractionFn)(*(void***)pactor)[0x740 / 8])(pactor, benabled, famount[0]);
     }
     else if (pObject != nullptr)
     {
@@ -5956,7 +5956,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
         {
             BSLightingShaderProperty_SetRefractionRecurse(pNode, false, 0.0f, false);
             BSLightingShaderProperty_SetRefractionRecurse(pNode, false, 0.0f, true);
-            BSLightingShaderProperty_SetRefractionRecurse(pNode, bOn, famount[0], false);
+            BSLightingShaderProperty_SetRefractionRecurse(pNode, benabled, famount[0], false);
         }
     }
 
@@ -8286,17 +8286,17 @@ bool Cmd_ToggleCellNode_Execute(const SCRIPT_PARAMETER* apParameters, const char
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Invalid node index. (0-6).");
         return true;
     }
-    bool displayed = (TESObjectCELL_iNodeCullFlags & (1u << iindex)) != 0;
-    tes_2->ShowCellNode(iindex, displayed, NULL);
+    bool bval = (TESObjectCELL_iNodeCullFlags & (1u << iindex)) != 0;
+    tes_2->ShowCellNode(iindex, bval, NULL);
     if (iindex != 0) {
         if (iindex == 6) {
-            BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisplayWater(displayed, false, false);
+            BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisplayWater(bval, false, false);
         }
     } else {
-        bool actorsDisplayed = displayed;
+        bool actorsDisplayed = bval;
         tes_2->ForEachLoadedReference(&actorsDisplayed, NULL);
     }
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Cell %s nodes now %s.", name, displayed ? "DISPLAYED" : "CULLED");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Cell %s nodes now %s.", name, bval ? "DISPLAYED" : "CULLED");
     return true;
 }
 }   // namespace ns_Script_ToggleCellNode
@@ -11029,23 +11029,23 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
         apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer_2);
     }
     if (apRefObject) {
-        Actor* actor = AsActor(apRefObject);
-        if (actor) {
-            void* baseObject = *reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0xE0);
-            TESRace* currentRace = baseObject ? *reinterpret_cast<TESRace**>(static_cast<char*>(baseObject) + 0x1B8) : NULL;
-            TESForm* form = TESForm_GetFormByEditorID_char(raceName);
-            if (!form || !IsRace(form)) {
+        Actor* pactorToRacify = AsActor(apRefObject);
+        if (pactorToRacify) {
+            void* pnpc = *reinterpret_cast<void**>(reinterpret_cast<char*>(pactorToRacify) + 0xE0);
+            TESRace* currentRace = pnpc ? *reinterpret_cast<TESRace**>(static_cast<char*>(pnpc) + 0x1B8) : NULL;
+            TESForm* praceFormToBecome = TESForm_GetFormByEditorID_char(raceName);
+            if (!praceFormToBecome || !IsRace(praceFormToBecome)) {
                 strcat_s(raceName, sizeof(raceName), "Race");
-                form = TESForm_GetFormByEditorID_char(raceName);
+                praceFormToBecome = TESForm_GetFormByEditorID_char(raceName);
             }
-            TESRace* race = form ? AsRace(form) : NULL;
+            TESRace* race = praceFormToBecome ? AsRace(praceFormToBecome) : NULL;
             if (currentRace != race) {
-                Actor_SwitchRace(actor, race, actor == TESObjectREFR_pPlayerRefr, true);
-                Actor_Reset3D(actor, NULL, false, true, 0);
+                Actor_SwitchRace(pactorToRacify, race, pactorToRacify == TESObjectREFR_pPlayerRefr, true);
+                Actor_Reset3D(pactorToRacify, NULL, false, true, 0);
                 return true;
             }
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            if (form) {
+            if (praceFormToBecome) {
                 console->ConsoleLog_PrintLine("SetRace not called with a race form name.");
                 return true;
             }
@@ -12858,9 +12858,9 @@ bool Cmd_SetFormKnown_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pformString, &uiknown)) {
         uint32_t uiformID = 0;
         sscanf_s(pformString, "%u", &uiformID);
-        TESForm* form = uiformID ? TESForm_GetFormByNumericID(uiformID) : TESForm_GetFormByEditorID_char(pformString);
-        if (form) {
-            TESForm_SetKnownFlag(form, uiknown != 0);
+        TESForm* pform = uiformID ? TESForm_GetFormByNumericID(uiformID) : TESForm_GetFormByEditorID_char(pformString);
+        if (pform) {
+            TESForm_SetKnownFlag(pform, uiknown != 0);
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Form %s set to %s", pformString, !uiknown ? "not known" : "known");
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Form %s not found", pformString);
@@ -15116,13 +15116,13 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         }
     }
     {
-        void* baseObject = *reinterpret_cast<void**>(reinterpret_cast<char*>(apRefObject) + 0xE0);
-        if (baseObject && pform) {
+        void* pobj = *reinterpret_cast<void**>(reinterpret_cast<char*>(apRefObject) + 0xE0);
+        if (pobj && pform) {
             BSExtraData* instanceData = ExtraDataList_GetExtraData(ExtraListOf(apRefObject), 0x35);
             if (instanceData && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x90) {
                 BGSObjectInstanceExtra_RemoveMod(instanceData, pform, 0xFF);
                 ExtraDataList_RemoveExtra_uchar(ExtraListOf(apRefObject), 0xBA);
-                ExtraDataList_CreateInstanceData(ExtraListOf(apRefObject), baseObject, true);
+                ExtraDataList_CreateInstanceData(ExtraListOf(apRefObject), pobj, true);
                 if (AsActor(apRefObject)) {
                     reinterpret_cast<TESObjectREFRVirtuals119*>(apRefObject)->HandleChange(0x37);
                     return true;
@@ -15669,23 +15669,23 @@ bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* a
 {
     if (apRefObject)
     {
-        TESWorldSpace* pWorld;
-        int iX;
+        TESWorldSpace* pworld;
+        int icellx;
         int iY;
-        DoorTeleportData* pTeleport = apRefObject->GetTeleport();
-        if (pTeleport && (pWorld = pTeleport->GetTeleportWorldSpace()) != 0)
+        DoorTeleportData* ptel = apRefObject->GetTeleport();
+        if (ptel && (pworld = ptel->GetTeleportWorldSpace()) != 0)
         {
-            iX = GetCellCoord(pTeleport->GetTeleportPosition().x);
-            iY = GetCellCoord(pTeleport->GetTeleportPosition().y);
+            icellx = GetCellCoord(ptel->GetTeleportPosition().x);
+            iY = GetCellCoord(ptel->GetTeleportPosition().y);
         }
         else
         {
-            pWorld = apRefObject->GetWorldspace();
-            iX = GetCellCoord(apRefObject->data.location.x);
+            pworld = apRefObject->GetWorldspace();
+            icellx = GetCellCoord(apRefObject->data.location.x);
             iY = GetCellCoord(apRefObject->data.location.y);
         }
-        if (pWorld)
-            tes_2->PreloadWorld(pWorld, iX, iY, false);
+        if (pworld)
+            tes_2->PreloadWorld(pworld, icellx, iY, false);
     }
     return true;
 }
@@ -16063,17 +16063,17 @@ bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* apParameters, const 
     if (!refObject || !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &actor)) {
         return false;
     }
-    TESTopicInfo* greeting;
+    TESTopicInfo* pinfo;
     if (refObject == TESObjectREFR_pPlayerRefr && actor) {
-        greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, actor, NULL, NULL, NULL);
+        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, actor, NULL, NULL, NULL);
     } else {
-        greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(refObject);
+        pinfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(refObject);
     }
     if (Script_m_bSystemOutput && actor) {
-        if (greeting) {
+        if (pinfo) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("%s (%08X) has hello/greeting (%08x) for this actor  %s (%08X)",
-                                         TESObjectREFR_GetDisplayFullName(refObject), FormIDOf(refObject), FormIDOf(greeting),
+                                         TESObjectREFR_GetDisplayFullName(refObject), FormIDOf(refObject), FormIDOf(pinfo),
                                          TESObjectREFR_GetDisplayFullName(actor), FormIDOf(actor));
         } else {
             const uint32_t speakerID = FormIDOf(refObject);
@@ -16290,22 +16290,22 @@ bool Cmd_UpdateAwakeSound_Execute(const SCRIPT_PARAMETER* apParameters, const ch
     char ccommandParam2A[512] = "";
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, ccommandNameA,
                       ccommandParam1A, ccommandParam2A) && apRefObject) {
-        Actor* actor = AsActor(apRefObject);
-        if (actor) {
+        Actor* pactor = AsActor(apRefObject);
+        if (pactor) {
             if (!ccommandNameA[0]) {
-                ActorSounds_UpdateAwakeSound(actor);
+                ActorSounds_UpdateAwakeSound(pactor);
             } else if (_stricmp(ccommandNameA, "fade") == 0) {
-                const float volume = static_cast<float>(atof(ccommandParam1A));
-                const float clamped = volume > 1.0f ? 1.0f : (volume >= 0.0f ? volume : 0.0f);
+                const float finput = static_cast<float>(atof(ccommandParam1A));
+                const float clamped = finput > 1.0f ? 1.0f : (finput >= 0.0f ? finput : 0.0f);
                 const uint16_t parsedTime = static_cast<uint16_t>(atoi(ccommandParam2A));
                 const uint16_t time = parsedTime > 0xFFFF ? 0xFFFF : parsedTime;
-                ActorSounds_FadeAwakeSound(actor, clamped, time);
+                ActorSounds_FadeAwakeSound(pactor, clamped, time);
             } else if (_stricmp(ccommandNameA, "pause") == 0) {
-                ActorSounds_PauseAwakeSound(actor);
+                ActorSounds_PauseAwakeSound(pactor);
             } else if (_stricmp(ccommandNameA, "stop") == 0) {
-                ActorSounds_StopAwakeSound(actor);
+                ActorSounds_StopAwakeSound(pactor);
             } else if (_stricmp(ccommandNameA, "resume") == 0) {
-                ActorSounds_ResumeAwakeSound(actor);
+                ActorSounds_ResumeAwakeSound(pactor);
             } else {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Valid UAS commands: %s <float> <int>, %s, %s, %s", "fade", "pause", "stop", "resume");
             }
@@ -16397,14 +16397,14 @@ public:
 bool Script::SetHarvestedFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     int32_t iargument = 0;
-    bool bResult = false;
+    bool bresult = false;
     if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iargument)) {
-        bResult = TESProduceForm::SetHarvested(apRefObject, iargument != 0);
-        if (!bResult) {
+        bresult = TESProduceForm::SetHarvested(apRefObject, iargument != 0);
+        if (!bresult) {
             ConsoleLog::GetSingleton()->PrintLine("SetHarvested: %s (%08X) is not a Produce form", apRefObject->GetFormEditorID(), apRefObject->GetFormID());
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_Script_SetHarvestedFunction
 
@@ -17234,9 +17234,9 @@ bool Script_ToggleDynamicObjectQueryManagerFunction(const SCRIPT_PARAMETER* apPa
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                    uint32_t& auiOffset)
 {
-    bool enable = !BSDynamicObjectQueryManager_QEnabled();
-    BSDynamicObjectQueryManager_SetEnabled(enable);
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The dynamic object query manager is %s", enable ? "ON" : "OFF");
+    bool val = !BSDynamicObjectQueryManager_QEnabled();
+    BSDynamicObjectQueryManager_SetEnabled(val);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The dynamic object query manager is %s", val ? "ON" : "OFF");
     return true;
 }
 }   // namespace ns_Script_ToggleDynamicObjectQueryManagerFunction
@@ -17340,9 +17340,9 @@ bool Script_ToggleMTAFunction(const SCRIPT_PARAMETER* apParameters, const char* 
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                    uint32_t& auiOffset)
 {
-    bool enable = !BSMTAManager_QEnabled();
-    BSMTAManager_SetEnabled(enable);
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Multi-threaded accumulation is %s", enable ? "ON" : "OFF");
+    bool val = !BSMTAManager_QEnabled();
+    BSMTAManager_SetEnabled(val);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Multi-threaded accumulation is %s", val ? "ON" : "OFF");
     return true;
 }
 }   // namespace ns_Script_ToggleMTAFunction
@@ -17390,22 +17390,22 @@ bool Cmd_SetVoiceType_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                               TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                               uint32_t& auiOffset)  // src: STRING "SetVoiceType"
 {
-    bool succeeded = true;
+    bool bresult = true;
     if (thisObj)
     {
         TESObjectREFR* actor = thisObj->formType == 0x41 ? thisObj : 0;
         if (actor)
         {
             TESForm* voiceType = 0;
-            succeeded = Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, thisObj, apContainer, apScript, apScriptLocals, &voiceType);
-            if (succeeded)
+            bresult = Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, thisObj, apContainer, apScript, apScriptLocals, &voiceType);
+            if (bresult)
             {
                 ExtraDataList_SetOverrideVoiceType(actor->extraList, voiceType);
                 actor->AddChange(0x80000000);
             }
         }
     }
-    return succeeded;
+    return bresult;
 }
 }   // namespace ns_Script_SetVoiceTypeFunction
 

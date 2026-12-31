@@ -127,12 +127,12 @@ bool NiBezPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiN
     if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiBezPosKey)))
     {
         NiBezPosKey* newKeys = new NiBezPosKey[uiNumKeys + 1];
-        unsigned int size = (uiNumKeys + 1) * sizeof(NiBezPosKey);
-        memcpy_s(newKeys, size, oldKeys, uiInsertAt * sizeof(NiBezPosKey));
+        unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiBezPosKey);
+        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiBezPosKey));
         if (uiNumKeys > uiInsertAt)
         {
-            size = (uiNumKeys - uiInsertAt) * sizeof(NiBezPosKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], size, &oldKeys[uiInsertAt], size);
+            uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiBezPosKey);
+            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
         }
 
         NiPoint3 kPt = GenInterpDefault(fTime, oldKeys, BEZKEY, uiNumKeys, sizeof(NiBezPosKey));

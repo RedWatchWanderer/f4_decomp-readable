@@ -107,23 +107,23 @@ void Simulation::step(float dt, bool smoothReset) {
   if (smoothReset)
     timeStepper.count = 0;
   timeStepper.Push(dt);
-  float elapsed = timeStepper.Pull();
-  bool interpolate = true;
-  if (elapsed >= 0.01f) {
+  float simDt = timeStepper.Pull();
+  bool bInterpolated = true;
+  if (simDt >= 0.01f) {
     tickCount = 0.0f;
-    interpolate = false;
+    bInterpolated = false;
   }
   updateHostSideSolverData();
   float minStep = real_3c23d70a;
-  if (interpolate && tickCount != 0.0f && tickCount + elapsed < minStep) {
+  if (bInterpolated && tickCount != 0.0f && tickCount + simDt < minStep) {
     flexSetFence();
     flexWaitFence();
   } else {
-    float stepTime = elapsed < minStep ? minStep : elapsed;
+    float stepTime = simDt < minStep ? minStep : simDt;
     updateForceFields(stepTime);
     updateCollisionGeometryCache(stepTime);
     unsigned count = rigidRotations.size;
-    if (interpolate && count) {
+    if (bInterpolated && count) {
       BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsPrev, count);
       BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsPrev, count);
       memcpy(rigidRotationsPrev.data, rigidRotations.data,
@@ -135,7 +135,7 @@ void Simulation::step(float dt, bool smoothReset) {
       rigidTranslationsPrev.clear();
     }
     tick(stepTime);
-    if (interpolate && count) {
+    if (bInterpolated && count) {
       BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsNext, count);
       BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsNext, count);
       memcpy(rigidRotationsNext.data, rigidRotations.data,
@@ -147,9 +147,9 @@ void Simulation::step(float dt, bool smoothReset) {
       rigidTranslationsNext.clear();
     }
   }
-  if (interpolate) {
+  if (bInterpolated) {
     const float interval = real_3c23d70a;
-    tickCount += elapsed;
+    tickCount += simDt;
     if (tickCount > interval)
       tickCount = tickCount - interval;
     float alpha = tickCount * 100.0f;

@@ -145,9 +145,9 @@ namespace NVFlex {
                 continue;
 
             const uint32_t baseVertex = positions.size;
-            BSGraphics::TriShapeDataAccess* access = BSGraphics::Utility::GetTriShapeDataAccess(mesh, true);
+            BSGraphics::TriShapeDataAccess* pda = BSGraphics::Utility::GetTriShapeDataAccess(mesh, true);
             const uint32_t stride = mesh->GetVertexStride();
-            const unsigned char* data = access->vertices;
+            const unsigned char* data = pda->vertices;
             const unsigned char* end = data + mesh->vertexCount * stride;
             // Q14: Parallel vertex pointers preserve the induction-variable +4 offset bias.
             const unsigned char* floatVertex = data;
@@ -159,11 +159,11 @@ namespace NVFlex {
                 positions.Add(NiPoint3A(position) * scale);
             }
 
-            const uint16_t* source = access->GetIndices();
+            const uint16_t* pidata = pda->GetIndices();
             const uint32_t count = 3 * mesh->triangleCount;
             for (uint32_t j = 0; j < count; ++j)
-                indices.Add(baseVertex + source[j]);
-            BSGraphics::gRenderer.ReleaseTriShapeDataAccess(access);
+                indices.Add(baseVertex + pidata[j]);
+            BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pda);
         }
 
         if (positions.size)

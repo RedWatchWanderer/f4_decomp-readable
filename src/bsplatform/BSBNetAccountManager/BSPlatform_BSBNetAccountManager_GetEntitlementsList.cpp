@@ -91,8 +91,8 @@ BNetResult BSBNetAccountManager::GetEntitlementsList(BSTArray<BSEntitlement, BST
     BNetResult eRes = static_cast<BNetResult>(4);
     arOut.Clear();
     if (IsLoggedIn(false)) {
-        uint64_t reqId = GetEntitlementsListAsync(std::bind(&BSBNetAccountManager::GetEntitlementsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetEntitlementsListAsync(std::bind(&BSBNetAccountManager::GetEntitlementsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
+        pPlatform->FlushRequest(uirequestId);
         return eRes;
     }
     return static_cast<BNetResult>(7);

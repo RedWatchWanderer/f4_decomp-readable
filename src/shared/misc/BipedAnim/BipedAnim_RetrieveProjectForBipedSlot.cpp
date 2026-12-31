@@ -776,7 +776,7 @@ public:
 // src: PC_PDB_2019 0x1401c4510
 bool BipedAnim::RetrieveProjectForBipedSlot(BIPED_OBJECT aeSlot, BSFixedString& arProjectPath)
 {
-    bool bRetVal = false;  // result for this slot
+    bool bprojectValid = false;  // result for this slot
     if (GetBipObject(aeSlot)->Parent.IsValid() && GetBipObject(aeSlot)->Parent->cFormType != 0x69)   // ARMA_ID
     {
         NiPointer<NiAVObject> spPartClone(object[aeSlot].spPartClone);  // the part clone for this slot
@@ -794,14 +794,14 @@ bool BipedAnim::RetrieveProjectForBipedSlot(BIPED_OBJECT aeSlot, BSFixedString& 
         }
         if (spPartClone)
         {
-            bRetVal = AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D(*spPartClone, 0, arProjectPath);
+            bprojectValid = AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D(*spPartClone, 0, arProjectPath);
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprefr(hActorRef);
             Actor* pactor = 0;  // the actor, when the handle resolves to one
             if (sprefr && sprefr->cFormType == 0x41)   // ACHR_ID
                 pactor = static_cast<Actor*>(sprefr.getPtr());
-            if (bRetVal && pactor)
-                bRetVal = arProjectPath != BGSAnimationSystemUtils::GetProjectForActor(*pactor);
+            if (bprojectValid && pactor)
+                bprojectValid = arProjectPath != BGSAnimationSystemUtils::GetProjectForActor(*pactor);
         }
     }
-    return bRetVal;
+    return bprojectValid;
 }

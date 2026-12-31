@@ -463,43 +463,43 @@ void BSNiLinesConstructor::Flush()
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
-        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
-        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
-        int indexCount = 0;
-        int srcIndex = 0;
+        void* pscrapheap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
+        void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
+        void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
+        int uinumindices = 0;
+        int i = 0;
         if (uiVertexCount > 0)
         {
             do
             {
-                if (((unsigned char*)pBoolArray)[(unsigned int)srcIndex] != 0)
+                if (((unsigned char*)pBoolArray)[(unsigned int)i] != 0)
                 {
-                    ((unsigned short*)indices)[(unsigned int)indexCount] = srcIndex;
-                    ((unsigned short*)indices)[(unsigned int)(indexCount + 1)] = srcIndex + 1;
-                    indexCount += 2;
+                    ((unsigned short*)indices)[(unsigned int)uinumindices] = i;
+                    ((unsigned short*)indices)[(unsigned int)(uinumindices + 1)] = i + 1;
+                    uinumindices += 2;
                 }
-                srcIndex++;
-            } while (((unsigned int)srcIndex) < uiVertexCount);
+                i++;
+            } while (((unsigned int)i) < uiVertexCount);
         }
         memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
         memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
-        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->CreateLineShape((unsigned int)indexCount >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
+        Object4* plines = (Object4*)IRendererResourceManager_pInstance->CreateLineShape((unsigned int)uinumindices >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
         NiShadeProperty* mesh = (NiShadeProperty*)(IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(1, 0));
         if (mesh != 0)
         {
-            mesh->SetupGeometry(meshData);
+            mesh->SetupGeometry(plines);
         }
-        if (meshData->m138 != (void*)mesh)
+        if (plines->m138 != (void*)mesh)
         {
-            NiRefObject* oldRef = meshData->m138;
+            NiRefObject* oldRef = plines->m138;
             if (mesh != 0)
             {
-                void* newRef = meshData->m138;
+                void* newRef = plines->m138;
                 _InterlockedIncrement((long*)&mesh->m_uiRefCount);
                 oldRef = (NiRefObject*)newRef;
             }
-            meshData->m138 = (NiRefObject*)mesh;
+            plines->m138 = (NiRefObject*)mesh;
             if (oldRef != 0)
             {
                 long fc_t1 = _InterlockedDecrement ( ( long * ) & oldRef -> m_uiRefCount ) ;
@@ -508,11 +508,11 @@ void BSNiLinesConstructor::Flush()
                 }
             }
         }
-        spParentNode->AttachChild(meshData, 1);
+        spParentNode->AttachChild(plines, 1);
         uiVertexCount = 0;
-        ScrapHeap_Deallocate(heap, normals);
-        ScrapHeap_Deallocate(heap, vertices);
-        ScrapHeap_Deallocate(heap, indices);
+        ScrapHeap_Deallocate(pscrapheap, normals);
+        ScrapHeap_Deallocate(pscrapheap, vertices);
+        ScrapHeap_Deallocate(pscrapheap, indices);
     }
 }
 }   // namespace ns_BSNiLinesConstructor_Flush

@@ -104,7 +104,7 @@ void NiLightColorController::NiLightColorController_Update(NiUpdateData& UpdateD
  else if(NiTimeController_DontDoUpdate(UpdateData.time)&&(!interp||!interp->AlwaysUpdate()))return;
  if(interp){Color kValue;if(interp->Update(time,target,kValue)){
  Color color; color.r=kValue.r;color.g=kValue.g;color.b=kValue.b;color.Clamp();
- if(target){Material* material=target->GetMaterial();if(channel&1){material->a=color;material->b=NiColor_BLACK;}else{material->a=NiColor_BLACK;material->b=color;}}
+ if(target){Material* pLight=target->GetMaterial();if(channel&1){pLight->a=color;pLight->b=NiColor_BLACK;}else{pLight->a=NiColor_BLACK;pLight->b=color;}}
  }}
 }
 

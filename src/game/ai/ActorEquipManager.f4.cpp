@@ -533,14 +533,14 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
     if (apActor && equippedItemData.item.object) {
         unsigned iamount = equippedItemData.item.object->formType == 44 ? equippedItemData.count : 1;
         BGSEquipSlot* pitemEquipSlot = BGSEquipType_GetEquipSlotForForm(equippedItemData.item.object,equippedItemData.item.instanceData);
-        unsigned slotCount = pitemEquipSlot ? pitemEquipSlot->GetSlotCount() : 1;
+        unsigned uiitemEquipSlotCount = pitemEquipSlot ? pitemEquipSlot->GetSlotCount() : 1;
         unsigned equippedCount = 0;
         for (unsigned bits=equippedItemData.slots[0]; bits; bits &= bits-1) ++equippedCount;
         bool shouldQueueEquip = apActor && apActor->ShouldQueueEquipObject(equippedItemData.item.object);
         int result = CanEquip(*apActor,arhItem,auiStackID);
         if (!result || (result == 5 && abForceEquip)) {
             success = true;
-            if (slotCount > 1 && slotCount == equippedCount) {
+            if (uiitemEquipSlotCount > 1 && uiitemEquipSlotCount == equippedCount) {
                 if (abAllowUnequip) {
                     if (!apSlot) {
                         UnequipSlots each = {this, apActor, equippedItemData, iamount, pitemEquipSlot, shouldQueueEquip};
@@ -551,12 +551,12 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
                 unsigned firstSlot = ~0u;
                 for (unsigned i=0; i<3 && firstSlot>3; ++i)
                     firstSlot = (equippedItemData.slots[0] & (1u << (i))) ? i : ~0u;
-                const BGSEquipSlot* oldSlot = pitemEquipSlot ? pitemEquipSlot->GetBaseSlot(firstSlot) : 0;
-                bool changeSlot = apSlot && apSlot != oldSlot && slotCount>1;
+                const BGSEquipSlot* punequipSlot = pitemEquipSlot ? pitemEquipSlot->GetBaseSlot(firstSlot) : 0;
+                bool changeSlot = apSlot && apSlot != punequipSlot && uiitemEquipSlotCount>1;
                 if (equippedItemData.count>equippedCount && changeSlot)
                     EquipObject(apActor,equippedItemData.item,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 else if (abAllowUnequip) {
-                    UnequipObject(apActor,equippedItemData.item,iamount,oldSlot,~0u,shouldQueueEquip,abForceEquip,true,false,0);
+                    UnequipObject(apActor,equippedItemData.item,iamount,punequipSlot,~0u,shouldQueueEquip,abForceEquip,true,false,0);
                     if (changeSlot)
                         EquipObject(apActor,equippedItemData.item,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 } else success = false;
@@ -1243,8 +1243,8 @@ protected:
 template <>
 void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper, SpellItem* apEquipItem, MagicEquipParams& arParams)
 {
-    BGSEquipType* pEquipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-    const BGSEquipSlot* pSlot = pEquipType ? pEquipType->UnknownVirtual38(0) : 0;
+    BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
+    const BGSEquipSlot* pSlot = pequipType ? pequipType->UnknownVirtual38(0) : 0;
     bool bRestoreOneHandItems = false;
     BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pSlot);
 

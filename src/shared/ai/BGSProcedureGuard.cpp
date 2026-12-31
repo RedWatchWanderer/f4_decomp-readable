@@ -603,13 +603,13 @@ struct Node
 void BGSProcedureGuard_ProcessHigh(void** object, Node** arContext)
 {
     Node* first = *arContext;
-    Node* second = arContext[1];
+    Node* rexecState = arContext[1];
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)
         result = ((Node*)result)->unknown010;
-    second->unknown028 = result;
-    BGSProcedureGuardExecState_ProcessHigh(second, arContext);
+    rexecState->unknown028 = result;
+    BGSProcedureGuardExecState_ProcessHigh(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureGuard_ProcessHigh
 
@@ -1037,13 +1037,13 @@ struct Node
 void BGSProcedureGuardArea_ProcessHigh(void** object, Node** arContext)
 {
     Node* first = *arContext;
-    Node* second = arContext[1];
+    Node* rexecState = arContext[1];
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)
         result = ((Node*)result)->unknown010;
-    second->unknown028 = result;
-    BGSProcedureGuardExecState_ProcessHigh(second, arContext);
+    rexecState->unknown028 = result;
+    BGSProcedureGuardExecState_ProcessHigh(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureGuardArea_ProcessHigh
 
@@ -1180,8 +1180,8 @@ struct BGSProcedureGuardExecState
 
 void BGSProcedureGuardExecState::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* arContext)
 {
-    if (BGSProcedureGuardExecState_CleanUp_Process* p = (*arContext)->process)
-        AIProcess_SetHostileGuard(p, NULL);
+    if (BGSProcedureGuardExecState_CleanUp_Process* pproc = (*arContext)->process)
+        AIProcess_SetHostileGuard(pproc, NULL);
 }
 }   // namespace ns_BGSProcedureGuardExecState_CleanUp
 

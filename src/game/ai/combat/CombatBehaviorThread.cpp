@@ -417,14 +417,14 @@ public:
 // src: PC_PDB_2019 0x1410c7930
 bool CombatBehaviorThread::StartUpdate()
 {
-    const bool update = (Flags.m_flags & 3) == 0;
+    const bool bresult = (Flags.m_flags & 3) == 0;
     Flags.ClearFlag(2);
     CombatBehaviorThread* context = ContextPtr.pThread;
-    if (update && context && !context->Flags.IsFlagSet(2) && context->eStatus != ::CombatBehaviorThread::ABORTED) {
+    if (bresult && context && !context->Flags.IsFlagSet(2) && context->eStatus != ::CombatBehaviorThread::ABORTED) {
         ContextPtr.GetNode()->UpdateContext(context, ContextPtr.GetObject());
         context->Flags.m_flags |= context->eStatus == ::CombatBehaviorThread::ABORTED ? 0xc : 4;
     }
-    return update;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorThread_StartUpdate
 
@@ -656,9 +656,9 @@ bool CombatBehaviorThread::Update() throw()
             pCurrentNode->Abort(this);
     }
 
-    bool bRestarting = eState == RESTARTING;
+    bool brestarting = eState == RESTARTING;
 
-    if (eState == ASCENDING || bRestarting)
+    if (eState == ASCENDING || brestarting)
     {
         eState = UPDATING;
         pPreviousNode->Exit(this);
@@ -666,7 +666,7 @@ bool CombatBehaviorThread::Update() throw()
         StackFrameArray.RemoveLast();
         uiStackPosition = !StackFrameArray.QEmpty() ? StackFrameArray.QLast().Second : 0;
 
-        if (bRestarting)
+        if (brestarting)
         {
             const CombatBehaviorTreeNode* pRestartNode = pPreviousNode;
             eState = DESCENDING;
@@ -684,14 +684,14 @@ bool CombatBehaviorThread::Update() throw()
         pPreviousNode = pCurrentNode;
     }
 
-    if (StackFrameArray.QSize() == 0 && !bRestarting)
+    if (StackFrameArray.QSize() == 0 && !brestarting)
     {
         pCurrentNode = 0;
         if (pParentThread)
             pParentThread->Resume();
     }
 
-    return pCurrentNode == pPreviousNode || pCurrentNode == 0 || bRestarting;
+    return pCurrentNode == pPreviousNode || pCurrentNode == 0 || brestarting;
 }
 }   // namespace ns_CombatBehaviorThread_Update
 
@@ -1736,10 +1736,10 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&eState, 4, 4);
     Flags.LoadGame(apLoadGameBuffer);
     const uint32_t state = eState;
-    const uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
+    const uint32_t uinodeCount = apLoadGameBuffer->LoadVariableSizedValue();
     CombatBehaviorThread* savedThread = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = this;
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < uinodeCount; ++i) {
         pPreviousNode = pCurrentNode;
         BSFixedString nodeID;
         nodeID.BSFixedString_ctor();
@@ -1768,7 +1768,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         BSFixedString nodeID;
         nodeID.BSFixedString_ctor();
         apLoadGameBuffer->LoadStringA(nodeID);
-        if (StackFrameArray.size == count) {
+        if (StackFrameArray.size == uinodeCount) {
             pPreviousNode = pCurrentNode;
             const CombatBehaviorTreeNode* node = 0;
             if (pPreviousNode)
@@ -1781,7 +1781,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     } else if (eState == 0 || eState == 3) {
         pCurrentNode = pCurrentNode->pParent;
     }
-    if (StackFrameArray.size != count) {
+    if (StackFrameArray.size != uinodeCount) {
         if (eStatus <= 1)
             eStatus = 1;
         if (Flags.IsFlagSet(0)) {

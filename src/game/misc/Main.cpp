@@ -1837,14 +1837,14 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_D
         : (BSFixedString*)heapBlock;
 
     uint64_t index = aiStartIndex;
-    BSFixedString* item = &base[index];
+    BSFixedString* ploc = &base[index];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            BSFixedString_dtor(item);
-            item++;
+            BSFixedString_dtor(ploc);
+            ploc++;
         } while (--remaining != 0);
     }
 }
@@ -1870,14 +1870,14 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_De
         : (BSFixedString*)heapBlock;
 
     uint64_t index = aiStartIndex;
-    BSFixedString* item = &base[index];
+    BSFixedString* ploc = &base[index];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            BSFixedString_dtor(item);
-            item++;
+            BSFixedString_dtor(ploc);
+            ploc++;
         } while (--remaining != 0);
     }
 }

@@ -439,22 +439,22 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     unsigned auiHandle, bool (*aCheckFunc)(unsigned)) {
   InstanceBlock *pBlock = GetBlock(auiHandle);
   if (pBlock && pBlock->eState != 2) {
-    unsigned uiCount = pBlock->uiInstanceCount;
+    unsigned uicount = pBlock->uiInstanceCount;
     pBlock->eState = 0;
     pBlock->uiVisibleCount = 0;
-    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate(
-        MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uiCount * sizeof(unsigned), 8));
-    for (unsigned i = 0; i < uiCount; ++i) {
+    unsigned *pvis = static_cast<unsigned *>(ScrapHeap_Allocate(
+        MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uicount * sizeof(unsigned), 8));
+    for (unsigned i = 0; i < uicount; ++i) {
       unsigned uiID = pBlock->pInstanceIDs[i];
       if (aCheckFunc(uiID)) {
-        pVisible[pBlock->uiVisibleCount] = i;
+        pvis[pBlock->uiVisibleCount] = i;
         ++pBlock->uiVisibleCount;
       }
     }
     if (pBlock->uiVisibleCount)
-      BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibleIndices, pVisible,
+      BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibleIndices, pvis,
                     sizeof(unsigned), pBlock->uiVisibleCount);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemoryManager()), pVisible);
+    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemoryManager()), pvis);
   }
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_UpdateBlockVisibility
@@ -527,18 +527,18 @@ public:
 
 // src: PC_PDB_2019 0x142830460
 void BSDistantObjectInstanceRenderer::ShowAllForBlock(unsigned auiHandle) {
-  InstanceBlock *pBlock = GetBlock(auiHandle);
-  if (pBlock) {
-    unsigned uiCount = pBlock->uiInstanceCount;
+  InstanceBlock *pblock = GetBlock(auiHandle);
+  if (pblock) {
+    unsigned uiCount = pblock->uiInstanceCount;
     unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate(
         MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uiCount; ++i)
       pVisible[i] = i;
-    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibleIndices, pVisible,
+    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pblock->pVisibleIndices, pVisible,
                   sizeof(unsigned), uiCount);
     ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pVisible);
-    pBlock->uiVisibleCount = pBlock->uiInstanceCount;
-    pBlock->eState = 1;
+    pblock->uiVisibleCount = pblock->uiInstanceCount;
+    pblock->eState = 1;
   }
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_ShowAllForBlock
@@ -795,17 +795,17 @@ public:
 void BSDistantObjectInstanceRenderer::Render() {
   if (!bEnabled)
     return;
-  BSShader *shader = BSShaderManager_GetShader(4);
-  if (!shader->SetupTechnique(pPass->uiPassEnum))
+  BSShader *pshader = BSShaderManager_GetShader(4);
+  if (!pshader->SetupTechnique(pPass->uiPassEnum))
     return;
-  shader->SetupMaterial(pMaterial);
+  pshader->SetupMaterial(pMaterial);
   for (InstancedGeom &object : ObjectTypes) {
     BSTriShape *geom = object.spGeom;
     geom->m_kWorld.translate = WorldOffset;
     geom->m_kWorld.rotate = WorldRotate;
     pPass->pGeometry = geom;
     pPass->pShaderProperty = object.spGeom->spProperties[1];
-    shader->SetupGeometry(pPass);
+    pshader->SetupGeometry(pPass);
     for (InstanceBlock &block : object.Blocks) {
       if (block.instanceCount > 0 && block.state != 2) {
         BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, 6, block.transforms);
@@ -1384,11 +1384,11 @@ uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const InstanceB
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceBlock));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<InstanceBlock*>(data)[index]) InstanceBlock(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceBlock));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<InstanceBlock*>(data)[iindex]) InstanceBlock(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_InstanceBlock
 

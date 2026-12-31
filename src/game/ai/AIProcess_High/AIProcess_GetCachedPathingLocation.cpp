@@ -107,21 +107,21 @@ bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation
         NiPoint2 triangleRange;
         float fzdiff;
         const NiPoint3& rLocation = arActor.data.Location;
-        const NiPoint3& rCachedLocation = pHigh->CachedPathingLocation.Location;
+        const NiPoint3& cachedLocation = pHigh->CachedPathingLocation.Location;
         // The cache is stale when the actor moved in x/y, moved more than 8 units in z, or the navmesh was replaced.
-        bool bStale = rCachedLocation.x != rLocation.x
-            || rCachedLocation.y != rLocation.y
-            || fabsf(rCachedLocation.z - rLocation.z) > 8.0f
+        bool needToResolveLocation = cachedLocation.x != rLocation.x
+            || cachedLocation.y != rLocation.y
+            || fabsf(cachedLocation.z - rLocation.z) > 8.0f
             || pHigh->CachedPathingLocation.pNavMesh == nullptr
             || pHigh->CachedPathingLocation.pNavMesh->pNavMesh != pHigh->pCachedPathingLocationNavmesh;
         bool bZRangeFailed = false;
-        if (!bStale)
+        if (!needToResolveLocation)
         {
             if (!BSPathingLocation_GetNavMeshZRange(&pHigh->CachedPathingLocation, &triangleRange)
                 || rLocation.z < triangleRange.x - 64.0f
                 || rLocation.z > triangleRange.y)
             {
-                bStale = true;
+                needToResolveLocation = true;
                 bZRangeFailed = true;
             }
             else
@@ -149,7 +149,7 @@ bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation
                     }
                 }
             }
-            if (bStale)
+            if (needToResolveLocation)
             {
                 // Rebuild the cached location from the actor's pathing cell and resolve its triangle.
                 spcell.pPtr = nullptr;

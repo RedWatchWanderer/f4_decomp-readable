@@ -78,8 +78,8 @@ public:
 void ScopedHUDInventoryChangeMessageHelper::HandleRemoveFromStack(const ExtraDataList& arExtra, unsigned int aNumRemoved)
 {
     if (aNumRemoved) {
-        const char* name = BGSInventoryItem::GetDisplayFullName(*pBoundObject, arExtra);
-        HUDInventoryChangeMessageEvent newData = {pBoundObject, name, aNumRemoved, 1};
+        const char* pfullDisplayName = BGSInventoryItem::GetDisplayFullName(*pBoundObject, arExtra);
+        HUDInventoryChangeMessageEvent newData = {pBoundObject, pfullDisplayName, aNumRemoved, 1};
         int iFound = RemoveItemDataA.GetIndex(newData, HUDInventoryChangeMessageEvent::MatchesDisplayName);
         if (iFound == -1) {
             RemoveItemDataA.Add(newData);
@@ -138,14 +138,14 @@ public:
 
 template <>
 uint32_t BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::Add(const HUDInventoryChangeMessageEvent& aValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(HUDInventoryChangeMessageEvent));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(HUDInventoryChangeMessageEvent));
     }
-    if (idx != 0xffffffffu) {
-        ::new (static_cast<HUDInventoryChangeMessageEvent*>(GetData()) + idx) HUDInventoryChangeMessageEvent(aValue);
+    if (iindex != 0xffffffffu) {
+        ::new (static_cast<HUDInventoryChangeMessageEvent*>(GetData()) + iindex) HUDInventoryChangeMessageEvent(aValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent_96

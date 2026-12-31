@@ -691,16 +691,16 @@ void Explosion::ProcessTargets()
             bool bIsPlayer = pActor && pActor == TESObjectREFR::pPlayerRefr;
             if (bIsPlayer)
             {
-                float fStrength;
+                float fimagespacepower;
                 if (fImageSpaceRadius > 0.0f)
-                    fStrength = CombatFormulas::CalcExplosionPower(0.0f, fImageSpaceRadius, fDistance);
+                    fimagespacepower = CombatFormulas::CalcExplosionPower(0.0f, fImageSpaceRadius, fDistance);
                 else
-                    fStrength = 1.0f;
-                if (fStrength > 0.0f)
+                    fimagespacepower = 1.0f;
+                if (fimagespacepower > 0.0f)
                 {
                     TESImageSpaceModifier* pImageSpace = data.pObjectReference->pImageSpaceModifier;
                     if (pImageSpace)
-                        ImageSpaceModifierInstanceForm::Trigger(pImageSpace, fStrength, Get3D());
+                        ImageSpaceModifierInstanceForm::Trigger(pImageSpace, fimagespacepower, Get3D());
                 }
             }
 
@@ -709,8 +709,8 @@ void Explosion::ProcessTargets()
                 if (pActor)
                     pActor->ClearLastHitData();
 
-                ActorCause* pActorCause = GetActorCause();
-                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactorCause(pActorCause ? pActorCause->GetActorHandle() : BSUntypedPointerHandle<21,5>::hNull);
+                ActorCause* pcause = GetActorCause();
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactorCause(pcause ? pcause->GetActorHandle() : BSUntypedPointerHandle<21,5>::hNull);
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprefrCause(spactorCause ? spactorCause->GetHandle() : BSUntypedPointerHandle<21,5>::hNull);
 
                 unsigned int uiSourceID;
@@ -728,25 +728,25 @@ void Explosion::ProcessTargets()
                     if (data.pObjectReference->IsSkipLOS() || Explosion::RunLOSPick(this, data.Location, pActor, pActor->data.Location, ClosestPointNormal, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >()))
                     {
                         HitData hitData;
-                        Actor* pOwnerActor = GetOwnerActor();
+                        Actor* pownerActor = GetOwnerActor();
                         if (!IsNoHit())
                         {
-                            hitData.InitializeExplosionData(pOwnerActor, pActor, *this, fPower);
+                            hitData.InitializeExplosionData(pownerActor, pActor, *this, fPower);
                             pActor->HitMe(hitData);
                         }
 
                         SpellItem* pSpell = data.pObjectReference->pSpell;
                         if (pSpell)
                         {
-                            MagicCaster* pMagicCaster;
+                            MagicCaster* penchantmentCaster;
                             if (pCaster)
-                                pMagicCaster = &pCaster->magicCaster;
-                            else if (pOwnerActor)
-                                pMagicCaster = pOwnerActor->GetMagicCaster(MagicSystem::CastingSource3);
+                                penchantmentCaster = &pCaster->magicCaster;
+                            else if (pownerActor)
+                                penchantmentCaster = pownerActor->GetMagicCaster(MagicSystem::CastingSource3);
                             else
-                                pMagicCaster = 0;
-                            if (pMagicCaster)
-                                pMagicCaster->CastSpellImmediate(pSpell, false, pActor, 1.0f, false, 0.0f, 0);
+                                penchantmentCaster = 0;
+                            if (penchantmentCaster)
+                                penchantmentCaster->CastSpellImmediate(pSpell, false, pActor, 1.0f, false, 0.0f, 0);
                         }
 
                         ActorValueInfo* pResistInfo = IgnoreExplosionKnockdownAV_DO_pForm && IgnoreExplosionKnockdownAV_DO_pForm->cFormType == 0x62 ? reinterpret_cast<ActorValueInfo*>(IgnoreExplosionKnockdownAV_DO_pForm) : 0;
@@ -786,10 +786,10 @@ void Explosion::ProcessTargets()
                     ExtraObjectBreakable* pBreakable = static_cast<ExtraObjectBreakable*>(sptargetRef->GetExtraData(0xc6));
                     if (pBreakable && pParentCell)
                     {
-                        bhkWorld* pbhkWorld = pParentCell->GetHavokWorld();
-                        if (pbhkWorld)
+                        bhkWorld* pbhkPhysicsWorld = pParentCell->GetHavokWorld();
+                        if (pbhkPhysicsWorld)
                         {
-                            hknpBSWorld* pWorld = pbhkWorld->pWorld;
+                            hknpBSWorld* pWorld = pbhkPhysicsWorld->pWorld;
                             if (pWorld)
                             {
                                 for (int i = 0; i < Collector.GetNumHits(); ++i)
@@ -798,8 +798,8 @@ void Explosion::ProcessTargets()
                                     if (!bodyDamageAppliedSet.Contains(pHit->GetBodyId()))
                                     {
                                         bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(pWorld, pHit->GetBodyId());
-                                        TESObjectREFR* pBodyRef = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->GetBodyId());
-                                        if (pCollisionObject && pCollisionObject->pObject && pBodyRef == sptargetRef)
+                                        TESObjectREFR* pcollectorRefr = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->GetBodyId());
+                                        if (pCollisionObject && pCollisionObject->pObject && pcollectorRefr == sptargetRef)
                                         {
                                             pBreakable->DamageBodyHealth(fDamage, *sptargetRef, *pCollisionObject->pObject);
                                             bodyDamageAppliedSet.Insert(pHit->GetBodyId());

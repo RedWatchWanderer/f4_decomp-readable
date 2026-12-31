@@ -73,9 +73,9 @@ private:
 NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 {
     AutoMemContext context(kLighting);
-    BSLightingShaderProperty* clone = new BSLightingShaderProperty;
-    CopyMembers(clone, arCloneData);
-    return clone;
+    BSLightingShaderProperty* pprop = new BSLightingShaderProperty;
+    CopyMembers(pprop, arCloneData);
+    return pprop;
 }
 }   // namespace ns_BSLightingShaderProperty_CreateClone
 
@@ -245,16 +245,16 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
         if (lastRenderState != state) {
             lastRenderState = state;
             BSShaderProperty_RenderPassArray_Clear(&passes);
-            uint32_t technique = reinterpret_cast<GetTechniqueCall>(vtable[0x1e8 / 8])(this);
+            uint32_t uiutilTechnique = reinterpret_cast<GetTechniqueCall>(vtable[0x1e8 / 8])(this);
             if (property && property->GetFlag(9)) {
-                technique |= 0x80;
+                uiutilTechnique |= 0x80;
             }
             if (auiRenderMode != 0x25 && (flags & 0x4000)) {
-                technique |= 0x80000;
+                uiutilTechnique |= 0x80000;
             } else {
-                technique |= 0x2000000;
+                uiutilTechnique |= 0x2000000;
             }
-            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, apGeom, technique, 0, 0, 0, 0, 0);
+            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, apGeom, uiutilTechnique, 0, 0, 0, 0, 0);
             pass->eAccumulationHint = 0;
             if (pass->pCommandBuffer) {
                 BSGraphics_Renderer_CleanupCommandBuffer(&BSGraphics_gRenderer, pass->pCommandBuffer);
@@ -311,46 +311,46 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
     uint8_t *this_00;
     uint8_t *v3;
     uint8_t *v4;
-    uint32_t v5;
+    uint32_t uitechniqueID;
 
     v3 = (uint8_t *)0x0;
     MemoryContextScope ctx0(0x1c);
     v2 = *(uint64_t *)(self + 0x30);
     if ((((v2 & 0x8000) <= 0) && ((v2 & 4) <= 0)) && ((v2 & 0x100000000) > 0)) {
-        v5 = 0x2002;
+        uitechniqueID = 0x2002;
         if ((v2 & 0x1000) <= 0) {
-            v5 = 0x201a;
+            uitechniqueID = 0x201a;
         }
         if ((v2 & 2) > 0) {
-            v5 = v5 | 4;
+            uitechniqueID = uitechniqueID | 4;
         }
         if ((v2 & 0x2000000000) > 0) {
-            v5 = v5 | 1;
+            uitechniqueID = uitechniqueID | 1;
         }
         if ((*(int64_t *)(a1 + 0x130) != 0) && (bit_9(*(uint16_t *)(*(int64_t *)(a1 + 0x130) + 0x28)))) {
-            v5 = v5 | 0x80;
+            uitechniqueID = uitechniqueID | 0x80;
         }
         if (((v2 & 0x4000) > 0) || ((v2 & 0x400000000000) > 0)) {
-            v5 = v5 | 0x20;
+            uitechniqueID = uitechniqueID | 0x20;
         }
         if ((v2 & 0x20000) > 0) {
-            v5 = v5 | 0x40;
+            uitechniqueID = uitechniqueID | 0x40;
         }
         if (((v2 & 0x2000000000000000) > 0) && ((v2 & 0x1000000000000000) <= 0)) {
-            v5 = v5 | 0x4000000;
+            uitechniqueID = uitechniqueID | 0x4000000;
         }
         if (((v2 & 0x2000000000000000) != 0) && ((v2 & 0x1000000000000000) > 0)) {
-            v5 = v5 | 0x40000000;
+            uitechniqueID = uitechniqueID | 0x40000000;
         }
         if ((v2 & 0x400000000) > 0) {
-            v5 = v5 | 0x8000000;
+            uitechniqueID = uitechniqueID | 0x8000000;
         }
         if (*(uint8_t **)(self + 0xa8) == (uint8_t *)0x0) {
             this_00 = BSRenderPass_operator_new(0x58);
-            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,self,a1,v5,'\0', (uint8_t **)0x0) : v3);
+            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,self,a1,uitechniqueID,'\0', (uint8_t **)0x0) : v3);
         }
         else {
-            ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), v5, '\0', (BSLight **)((uint8_t **)0x0));
+            ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), uitechniqueID, '\0', (BSLight **)((uint8_t **)0x0));
         }
         if ((char *)**(uint64_t **)(self + 0xa8) != (char *)0x0) {
             ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));

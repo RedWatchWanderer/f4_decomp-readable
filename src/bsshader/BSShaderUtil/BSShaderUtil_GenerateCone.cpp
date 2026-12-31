@@ -187,11 +187,11 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
     previous = current;
   }
 
-  BSTriShape *mesh = BSGraphics::Utility::CreateTriShape(
+  BSTriShape *ptrishape = BSGraphics::Utility::CreateTriShape(
       triangles, indices, vertices, points, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
   NiBound frustumbound;
   frustumbound.ComputeFromData(segments * 2, points);
-  mesh->bound.SetCenterAndRadius(frustumbound.center, frustumbound.fRadius);
+  ptrishape->bound.SetCenterAndRadius(frustumbound.center, frustumbound.fRadius);
   delete[] points;
   delete[] colors;
   delete[] indices;
@@ -209,7 +209,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   alpha->SetAlphaBlending(true);
   alpha->SetSourceBlendMode(6);
   alpha->SetDestBlendMode(7);
-  mesh->methods->attach(mesh, alpha);
+  ptrishape->methods->attach(ptrishape, alpha);
 
   void *storage = MemoryManager::Instance().Allocate(0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
@@ -218,6 +218,6 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   property->SetFlag(32, false);
   if (abWireframe)
     property->SetFlag(48, true);
-  mesh->SetEffect(property);
-  return mesh;
+  ptrishape->SetEffect(property);
+  return ptrishape;
 }

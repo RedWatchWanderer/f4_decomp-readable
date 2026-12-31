@@ -319,12 +319,12 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
         }
     }
     if (controller->interpolator) {
-        bool visible;
-        if (controller->interpolator->v45(controller->lastTime, controller->target, &visible)) {
+        bool bValue;
+        if (controller->interpolator->v45(controller->lastTime, controller->target, &bValue)) {
             NiVisTarget* target = controller->target;
-            bool wasCulled = target->flags & 1;
-            target->v45(!visible);
-            if (wasCulled && visible) {
+            bool bwasculled = target->flags & 1;
+            target->v45(!bValue);
+            if (bwasculled && bValue) {
                 data.flags |= 0x40000;
             }
         }

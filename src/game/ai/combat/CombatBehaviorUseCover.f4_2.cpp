@@ -270,24 +270,24 @@ static inline CachedActorSource GetCurrentAttacker()
 // src: PC_PDB_2019 0x1411bb010
 float CombatBehaviorContextCover::CalcCoverFlankChance() const
 {
-    float flankChance = 0.0f;
+    float fchance = 0.0f;
     if (spCoverLocation.Get())
     {
         CachedActorPointer spattacker(GetCurrentAttacker());
-        flankChance = CombatAIFormulas_CalcCoverFlankChance(spattacker.Get());
-        if (flankChance > 0.0f)
+        fchance = CombatAIFormulas_CalcCoverFlankChance(spattacker.Get());
+        if (fchance > 0.0f)
         {
             if (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0)
             {
-                flankChance = Lerp(flankChance, real_3f800000, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
+                fchance = Lerp(fchance, real_3f800000, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
             }
             else if (bAttackLocationThreatened)
             {
-                flankChance = Lerp(flankChance, real_3f800000, fCombatCoverFlankThreatenedBonus_uValue_str);
+                fchance = Lerp(fchance, real_3f800000, fCombatCoverFlankThreatenedBonus_uValue_str);
             }
         }
     }
-    return flankChance;
+    return fchance;
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance
 
@@ -570,7 +570,7 @@ public:
 // src: PC_PDB_2019 0x1411bb1b0
 float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
 {
-    float fChance = 0.0f;
+    float fchance = 0.0f;
     if (spCoverLocation)
     {
         CombatController* pCombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
@@ -578,17 +578,17 @@ float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
         {
             CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(
                 pCombatController->spCachedAttacker, pCombatController->hAttacker));
-            fChance = CombatAIFormulas::CalcCoverPairedRushChance(spattacker);
-            if (fChance > 0.0f)
+            fchance = CombatAIFormulas::CalcCoverPairedRushChance(spattacker);
+            if (fchance > 0.0f)
             {
-                fChance *= CombatAIFormulas::Interpolate(
+                fchance *= CombatAIFormulas::Interpolate(
                     CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fAttackerVisibility,
                     fCombatCoverPairedRushVisibilityMin.uValue.f, fCombatCoverPairedRushVisibilityMax.uValue.f,
                     fCombatCoverPairedRushVisibilityMultMax.uValue.f, fCombatCoverPairedRushVisibilityMultMin.uValue.f);
             }
         }
     }
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverPairedRushChance
 

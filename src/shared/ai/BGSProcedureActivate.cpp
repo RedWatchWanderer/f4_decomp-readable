@@ -1550,14 +1550,14 @@ extern "C" int TESObjectREFR_GetInventoryObjectCount(void* self, void* ptr);
 
 extern "C" int GetAmountToTake(void* self, void* ptr, int count)
 {
-    int result;
+    int iavailableAmount;
     if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xE0) == ptr) {
-        result = 1;
+        iavailableAmount = 1;
     } else {
-        result = TESObjectREFR_GetInventoryObjectCount(self, ptr);
+        iavailableAmount = TESObjectREFR_GetInventoryObjectCount(self, ptr);
     }
-    if (result < count) {
-        count = result;
+    if (iavailableAmount < count) {
+        count = iavailableAmount;
     }
     return count;
 }
@@ -1841,21 +1841,21 @@ bool IsDogmeatFetching(Actor& arActor, TESObjectREFR* apTarget, TESBoundObject* 
     bool bResult = false;
     if (apActivateObject)
     {
-        const ENUM_FORM_ID formType = apActivateObject->GetFormType();
-        if (formType == kMISC || (formType == kNPC && apTarget->IsDead(false)) || TESContainer::ContainerCanHoldType(formType))
+        const ENUM_FORM_ID eitemType = apActivateObject->GetFormType();
+        if (eitemType == kMISC || (eitemType == kNPC && apTarget->IsDead(false)) || TESContainer::ContainerCanHoldType(eitemType))
         {
             const int count = apTarget->data.objectReference == apActivateObject
                 ? 1 : static_cast<int>(apTarget->GetInventoryObjectCount(apActivateObject));
-            const BGSKeyword* fetchKeyword = DogmeatKeyword_pForm;
+            const BGSKeyword* pdogmeatKeyword = DogmeatKeyword_pForm;
             const BGSKeyword* noFetchKeyword = DogmeatCanNotRetrieveKeyword_pForm;
             const BGSKeywordForm* targetKeywords = BGSKeywordForm::GetFormAsKeywordForm(apTarget->data.objectReference);
             if (count < auiNumToActivate)
                 auiNumToActivate = count;
-            if (auiNumToActivate == 1 && fetchKeyword)
+            if (auiNumToActivate == 1 && pdogmeatKeyword)
             {
                 const TBO_InstanceData* actorData = arActor.spExtraList->GetInstanceData();
                 const IKeywordFormBase& actorKeywords = arActor.keywordForm;
-                if (actorKeywords.HasKeyword(fetchKeyword, actorData))
+                if (actorKeywords.HasKeyword(pdogmeatKeyword, actorData))
                 {
                     if (noFetchKeyword && targetKeywords)
                     {
@@ -2011,11 +2011,11 @@ bool NeedToExitPowerArmorToUseTarget(Actor* arActor, Handle* ahTarget)
 
             TESRace* actorRace = arActor->vtable->getRace(arActor);
             TESRace* powerRace = PowerArmor_GetPowerArmorRace();
-            TESRace* race;
+            TESRace* palternateRace;
             if (actorRace == powerRace)
-                race = arActor->pRace;
+                palternateRace = arActor->pRace;
             else
-                race = PowerArmor_GetPowerArmorRace();
+                palternateRace = PowerArmor_GetPowerArmorRace();
 
             Array entryData;
             entryData.allocator.pScrapHeap = (void*)zero;
@@ -2032,9 +2032,9 @@ bool NeedToExitPowerArmorToUseTarget(Actor* arActor, Handle* ahTarget)
 
             SmartHolder smartObject; smartObject.p = sptarget.object;
 
-            if (race)
+            if (palternateRace)
             {
-                InteractionUtils_CollectInteractionData(race, Actor_GetAnimationSex(arActor), false, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a, arActor, *smartObject.p, &filter, &entryData);
+                InteractionUtils_CollectInteractionData(palternateRace, Actor_GetAnimationSex(arActor), false, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a, arActor, *smartObject.p, &filter, &entryData);
             }
 
             unsigned int count = entryData.base.size;

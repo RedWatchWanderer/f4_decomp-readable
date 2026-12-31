@@ -338,10 +338,10 @@ struct Cls {
 
 extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* arArray, void* arValue, uint32_t aiStartIndex, bool (**arFunctor)(void*, void*))
 {
-    uint32_t count = arArray->count;
+    uint32_t isize = arArray->count;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
-    if (i < count) {
+    if (i < isize) {
         do {
             if (idx != 0xFFFFFFFF) {
                 break;
@@ -357,7 +357,7 @@ extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* arArray, void* a
                 idx = i;
             }
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return idx;
 }

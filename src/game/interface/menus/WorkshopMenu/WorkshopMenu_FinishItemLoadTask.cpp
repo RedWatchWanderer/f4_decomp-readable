@@ -210,19 +210,19 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
     NiAVObject *model = ReferenceTable(ref)->Load3D(ref, false);
     spnewModel = model ? static_cast<NiAVObject *>(model->Clone()) : 0;
     if (spnewModel.ptr) {
-        BSFadeNode *fade = spnewModel.ptr->IsFadeNode();
-        if (fade) {
-            fade->m_uFlags |= 0x8000;
-            fade->fCurrentFade = 1.0f;
+        BSFadeNode *fadeNode = spnewModel.ptr->IsFadeNode();
+        if (fadeNode) {
+            fadeNode->m_uFlags |= 0x8000;
+            fadeNode->fCurrentFade = 1.0f;
             BSFadeNode_bFadeEnabled = false;
             BSFadeNode_bDrawFadingEnabled = false;
             BSFadeNode_iFadeEnableCounter = 0;
             BSFadeNode_bMeshLODEnabled = false;
-            fade->DetermineMeshLODLevel(0.0f);
+            fadeNode->DetermineMeshLODLevel(0.0f);
         }
-        TESModel *base = ReferenceTable(ref)->GetTESModel(ref);
-        if (base) {
-            BGSModelMaterialSwap *swap = base->methods->asMaterialSwap(base);
+        TESModel *pmodel = ReferenceTable(ref)->GetTESModel(ref);
+        if (pmodel) {
+            BGSModelMaterialSwap *swap = pmodel->methods->asMaterialSwap(pmodel);
             if (swap)
                 swap->SwapMaterials(spnewModel.ptr);
         }

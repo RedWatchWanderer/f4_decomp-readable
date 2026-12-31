@@ -136,12 +136,12 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
     }
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    unsigned int vertexCount = this->m_usVertices;
+    unsigned int uiNumberOfNormals = this->m_usVertices;
     read = stream->Read((uint8_t*)this + 0x16, 2);
     stream->m_uiRead += read;
 
     if ((this->m_usDataFlags & 0xf000) != 0)
-        vertexCount *= 3;
+        uiNumberOfNormals *= 3;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
     read = stream->Read((uint8_t*)this + 0x58, 4);
@@ -153,14 +153,14 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
 
     if (bHasNormal != 0)
     {
-        unsigned int normalSize = vertexCount * 3;
+        unsigned int normalSize = uiNumberOfNormals * 3;
         normalSize <<= 2;
         this->NormalA = MemoryManager::Instance().Allocate(normalSize, 4, true);
 
         if (this->m_bSaveVertexData)
         {
             stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-            read = stream->Read(this->NormalA, ((uint64_t)(vertexCount * 3)) << 2);
+            read = stream->Read(this->NormalA, ((uint64_t)(uiNumberOfNormals * 3)) << 2);
             stream->m_uiRead += read;
         }
     }
@@ -326,7 +326,7 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     int64_t *v1;
     int64_t v2;
     int64_t v3;
-    uint32_t v4;
+    uint32_t uiNumberOfNormals;
     char bHasVertex;
     char bHasNormal;
     char bHasColor;
@@ -362,9 +362,9 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = (*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x30))(v1,self + 0x16,2);
     v1[1] = v1[1] + v2;
-    v4 = (uint32_t)*(uint16_t *)(self + 0x10);
+    uiNumberOfNormals = (uint32_t)*(uint16_t *)(self + 0x10);
     if ((*(uint16_t *)(self + 0x16) & 0xf000) != 0) {
-        v4 = v4 * 3;
+        uiNumberOfNormals = uiNumberOfNormals * 3;
     }
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = (*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x30))(v1,self + 0x58,4);
@@ -375,7 +375,7 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     v1[1] = v1[1] + v2;
     if ((bHasNormal != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
-        v1[1] += (*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(*v1 + 0x30))(v1, *(uint64_t *)(self + 0x38), (uint64_t)(uint32_t)(v4 * 12));
+        v1[1] += (*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(*v1 + 0x30))(v1, *(uint64_t *)(self + 0x38), (uint64_t)(uint32_t)(uiNumberOfNormals * 12));
     }
     ((NiBound *)((uint8_t *)(self + 0x20)))->SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
@@ -950,9 +950,9 @@ void NiGeometryData::Replace(unsigned short usVertices, TPtrAllocation<NiPoint3>
     dataFlags &= PreservedDataFlags;
     dataFlags |= static_cast<unsigned short>((usNumTextureSets & TextureSetMask) | eNBTMethod);
 
-    const unsigned short boundCount = GetVertexCount();
-    if (boundCount != 0 && vertexAllocation.data)
-        bound.ComputeFromData(boundCount, vertexAllocation.data);
+    const unsigned short usActiveVertices = GetVertexCount();
+    if (usActiveVertices != 0 && vertexAllocation.data)
+        bound.ComputeFromData(usActiveVertices, vertexAllocation.data);
 }
 }   // namespace ns_NiGeometryData_Replace
 
@@ -1082,7 +1082,7 @@ void NiGeometryData::SetData(
     unsigned short usNumTextureSets,
     NiGeometryData::DataFlags eNBTMethod)
 {
-    unsigned short v9;
+    unsigned short usActiveVertices;
     NiPoint3 *Ptr;
 
     m_usVertices = usVertices;
@@ -1092,11 +1092,11 @@ void NiGeometryData::SetData(
     NormalA = pkNormal;
     m_usDataFlags &= 0xFFEu;
     m_usDataFlags |= (unsigned short)eNBTMethod | (usNumTextureSets & 1);
-    v9 = ((unsigned short (__fastcall *)(NiGeometryData *))(*(void ***)this)[0x148 / 8])(this);
-    if (v9 != 0) {
+    usActiveVertices = ((unsigned short (__fastcall *)(NiGeometryData *))(*(void ***)this)[0x148 / 8])(this);
+    if (usActiveVertices != 0) {
         Ptr = VertexA.Ptr;
         if (Ptr != 0) {
-            NiBound_ComputeFromData(&m_kBound, v9, Ptr);
+            NiBound_ComputeFromData(&m_kBound, usActiveVertices, Ptr);
         }
     }
 }

@@ -228,12 +228,12 @@ class NavMeshSearchSLPoint : public BSNavmeshSearch {
 // src: PC_PDB_2019 0x14078d480
 bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStartNode, BSFastNavmeshTriLocation &arGoalNode) {
     NiPoint3 diff = arGoalNode.position - arStartNode.position;
-    float distSq = diff.y * diff.y + diff.x * diff.x + diff.z * diff.z;
+    float dist2 = diff.y * diff.y + diff.x * diff.x + diff.z * diff.z;
     float maxDist = rCurrentRequest.fMaxDistance;
     float minDist = rCurrentRequest.fMinDistance;
-    if (distSq > maxDist * maxDist) {
+    if (dist2 > maxDist * maxDist) {
         if (arStartNode.mesh == arGoalNode.mesh && arStartNode.triangle == arGoalNode.triangle) {
-            float inv = real_3f800000 / sqrtf(distSq);
+            float inv = real_3f800000 / sqrtf(dist2);
             StartNode = arStartNode;
             GoalNode = arGoalNode;
             diff.x *= inv; diff.y *= inv; diff.z *= inv;
@@ -241,7 +241,7 @@ bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStar
             GoalLocation = GoalNode.position - diff;
             return true;
         }
-    } else if (distSq > minDist * minDist) {
+    } else if (dist2 > minDist * minDist) {
         StartNode = arStartNode;
         GoalNode = arGoalNode;
         GoalLocation.Copy(arStartNode.position);

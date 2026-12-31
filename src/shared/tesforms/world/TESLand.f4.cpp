@@ -1152,14 +1152,14 @@ void TESObjectLAND::Detach3D()
     MemoryContextScope context(0x69);
     spQueuedTextures = 0;
     if (pLoadedData) {
-        uint32_t uiID = GetParentCellFlag() ? pParentCell->formID : formID;
-        BSPreCulledObjects::UpdateIDto3DMap(uiID, 0);
-        BSPreCulledObjects::RemoveVisibilityCallBackForID(uiID);
+        uint32_t cullingID = GetParentCellFlag() ? pParentCell->formID : formID;
+        BSPreCulledObjects::UpdateIDto3DMap(cullingID, 0);
+        BSPreCulledObjects::RemoveVisibilityCallBackForID(cullingID);
         if (pLoadedData->pMesh[0]) {
             NiNode* p3D = pParentCell->Get3D();
-            NiAVObject* pObject = p3D ? p3D->GetAt(2) : 0;
-            BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(pObject);
-            BSPreCulledObjects::RemoveVisibilityCallBackForObj(pObject);
+            NiAVObject* pobj = p3D ? p3D->GetAt(2) : 0;
+            BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(pobj);
+            BSPreCulledObjects::RemoveVisibilityCallBackForObj(pobj);
         }
         for (int i = 0; i < 4; ++i) {
             if (pLoadedData->pMesh[i])

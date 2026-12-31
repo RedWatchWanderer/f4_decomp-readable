@@ -294,8 +294,8 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
         void* value16 = apArg2;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
-            BSLightingShaderProperty* result2 = NiObject_Clone(apArg2);
-            BSShaderProperty_SetMaterial(result2, result2->m58, 1);
+            BSLightingShaderProperty* pcloneprop = NiObject_Clone(apArg2);
+            BSShaderProperty_SetMaterial(pcloneprop, pcloneprop->m58, 1);
             void* value12 = apArg2;
             if (m138 != 0)
             {
@@ -303,34 +303,34 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 void* value11 = apArg2;
                 if (result4 == BSLightingShaderProperty_ms_RTTI)
                 {
-                    Object4* value5 = m138;
-                    BSShaderProperty_SetFlag(result2, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
-                    if (value5->m58->m50 != 0 && result2->m58->m50 != (void*)value5->m58->m50)
+                    Object4* poriginalprop = m138;
+                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
+                    if (poriginalprop->m58->m50 != 0 && pcloneprop->m58->m50 != (void*)poriginalprop->m58->m50)
                     {
-                        Object6* value7 = result2->m58;
-                        void* value8 = value5->m58->m50;
-                        NiRefObject* value9 = result2->m58->m50;
-                        _InterlockedIncrement((long*)&value5->m58->m50->m8);
-                        value7->m50 = (NiRefObject*)value8;
+                        Object6* value7 = pcloneprop->m58;
+                        void* pnormaltex = poriginalprop->m58->m50;
+                        NiRefObject* value9 = pcloneprop->m58->m50;
+                        _InterlockedIncrement((long*)&poriginalprop->m58->m50->m8);
+                        value7->m50 = (NiRefObject*)pnormaltex;
                         if (value9 != 0)
                         {
                             long count0 = _InterlockedDecrement((long*)&value9->m_uiRefCount);
                             if (count0 == 0)
                             {
-                                value9->DeleteThis(value8);
+                                value9->DeleteThis(pnormaltex);
                             }
                         }
                     }
-                    value11 = value5;
+                    value11 = poriginalprop;
                 }
                 value12 = value11;
             }
-            result2->vf42(this);
-            if (spAdditionalShaderProperty != (void*)result2)
+            pcloneprop->vf42(this);
+            if (spAdditionalShaderProperty != (void*)pcloneprop)
             {
                 Object9* value14 = spAdditionalShaderProperty;
-                _InterlockedIncrement((long*)&result2->m8);
-                spAdditionalShaderProperty = (Object9*)result2;
+                _InterlockedIncrement((long*)&pcloneprop->m8);
+                spAdditionalShaderProperty = (Object9*)pcloneprop;
                 if (value14 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value14->m_uiRefCount) == 0)

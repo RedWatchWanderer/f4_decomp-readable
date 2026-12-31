@@ -85,17 +85,17 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x80>
 uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(XAudio2Monitor));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(XAudio2Monitor));
+    if (iindex != 0xFFFFFFFF)
     {
-        XAudio2Monitor* element = &((XAudio2Monitor*)GetData())[index];
+        XAudio2Monitor* element = &((XAudio2Monitor*)GetData())[iindex];
         if (element)
         {
             element->pDSP = aValue->pDSP;
             element->pSubmixVoice = aValue->pSubmixVoice;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add
 

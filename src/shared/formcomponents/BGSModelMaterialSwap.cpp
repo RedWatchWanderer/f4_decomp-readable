@@ -289,31 +289,31 @@ void BGSModelMaterialSwap::SwapMaterials(
         return;
 
     float fOverrideColorRemap = real_7f7fffff;
-    float fBaseColorRemap = apBaseSwap ? apBaseSwap->fColorRemappingIndex : fOverrideColorRemap;
+    float fbaseColorRemappingIndex = apBaseSwap ? apBaseSwap->fColorRemappingIndex : fOverrideColorRemap;
 
     if (apInstData)
         fOverrideColorRemap = apInstData->GetColorRemappingIndex();
 
-    const BGSMaterialSwap* pSwap = apOverrideSwap;
-    if (!pSwap && apBaseSwap)
-        pSwap = apBaseSwap->pSwapForm;
+    const BGSMaterialSwap* pbaseswap = apOverrideSwap;
+    if (!pbaseswap && apBaseSwap)
+        pbaseswap = apBaseSwap->pSwapForm;
 
-    if (!pSwap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
+    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
         IRendererResourceManager_pInstance->RestoreDefaultMaterials(ap3D);
 
-    BGSModelMaterialSwap::Apply(ap3D, pSwap, fBaseColorRemap, fOverrideColorRemap, apRequestOnlyTask);
+    BGSModelMaterialSwap::Apply(ap3D, pbaseswap, fbaseColorRemappingIndex, fOverrideColorRemap, apRequestOnlyTask);
 
     if (apInstData)
     {
-        const MaterialSwapArray* pSwaps = apInstData->GetMaterialSwaps();
-        if (pSwaps)
+        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwaps();
+        if (pswapA)
         {
             SwapMaterialsFunctor functor;
-            functor.fBaseColorRemap = fBaseColorRemap;
+            functor.fBaseColorRemap = fbaseColorRemappingIndex;
             functor.fOverrideColorRemap = fOverrideColorRemap;
             functor.ap3D = ap3D;
             functor.apRequestOnlyTask = apRequestOnlyTask;
-            BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(pSwaps, functor);
+            BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(pswapA, functor);
         }
     }
 }
@@ -639,11 +639,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];

@@ -335,9 +335,9 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
                 bIsOffsettingPitch = true;
                 fPrevPitchOffsetMult = fCurrPitchOffsetMult = GetInitialPitchOffsetMult();
             }
-            const float fTarget = f1stPitchOffsetTarget_G.uValue.f;
-            if (fCurrPitchOffsetMult < fTarget * 0.99f || fCurrPitchOffsetMult > fTarget * 1.01f)
-                CalculatePitchOffsetMult(fTarget);
+            const float ftargetOffset = f1stPitchOffsetTarget_G.uValue.f;
+            if (fCurrPitchOffsetMult < ftargetOffset * 0.99f || fCurrPitchOffsetMult > ftargetOffset * 1.01f)
+                CalculatePitchOffsetMult(ftargetOffset);
         } else {
             if (bIsOffsettingPitch) {
                 bIsOffsettingPitch = false;
@@ -359,7 +359,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     float fHorzSpring = 0.0f;
     const NiPoint3 kPlayerPos = pPlayer_2->kLocation;
     const NiPoint3 kDelta = LastPosition - kPlayerPos;
-    const bool bReset = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) > f1stDampeningResetValue;
+    const bool doReset = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) > f1stDampeningResetValue;
     const bool bControlsDriven = pPlayer_2->QMovementControllerNPC() && pPlayer_2->QMovementControllerNPC()->GetControlsDriven();
     const float fDelta = appTimer_fDelta;
 
@@ -376,7 +376,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     DampeningWeight = fWeight;
 
     NiPoint3 kOffset;
-    if (bReset) {
+    if (doReset) {
         kOffset = NiPoint3_ZERO;
     } else {
         fHorzSpring = powf(f1stHorzDampeningSpringConstant_G.uValue.f, fDelta);
@@ -386,7 +386,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     newPosition += kOffset;
     DampeningOffset = kOffset;
     LastPosition = NiPoint3(kPlayerPos.x + kOffset.x, kPlayerPos.y + kOffset.y, kPlayerPos.z + kOffset.z);
-    LastFrameSpringVelocity = (!bReset && fDelta != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fDelta, (kOffset.y - kDelta.y) / fDelta, (kOffset.z - kDelta.z) / fDelta) : NiPoint3_ZERO;
+    LastFrameSpringVelocity = (!doReset && fDelta != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fDelta, (kOffset.y - kDelta.y) / fDelta, (kOffset.z - kDelta.z) / fDelta) : NiPoint3_ZERO;
 
     pPlayer_2->Update1stPersonLights(DampeningOffset);
     newRotation = static_cast<PlayerCamera*>(camera)->ApplyCameraShake(newRotation);
@@ -394,30 +394,30 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
 
     BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     const float fFOVMult = weapon.pObject ? weapon.pObject->GetIronSightFOV(weapon.spInstanceData) : TESObjectWEAP::QDefaultFOVMult();
-    float fAnimSec = 0.0f;
+    float ftransitionSec = 0.0f;
     if (weapon.pObject)
-        fAnimSec = (weapon.spInstanceData && weapon.spInstanceData->pSightsData) ? weapon.spInstanceData->pSightsData->fSightedTransitionSec
+        ftransitionSec = (weapon.spInstanceData && weapon.spInstanceData->pSightsData) ? weapon.spInstanceData->pSightsData->fSightedTransitionSec
                  : (weapon.pObject->weaponData.pSightsData ? weapon.pObject->weaponData.pSightsData->fSightedTransitionSec : TESObjectWEAP_fDefaultSightedTransitionSeconds);
-    if (fAnimSec <= 0.0f)
-        fAnimSec = fIronSightsAnimSec.uValue.f;
+    if (ftransitionSec <= 0.0f)
+        ftransitionSec = fIronSightsAnimSec.uValue.f;
 
     const bool bDefaultFOV = fFOVMult == TESObjectWEAP::QDefaultFOVMult() || fFOVMult == 0.0f;
-    const bool bAdjusting = fIronSightsAnim > 0.0f && fabs(static_cast<PlayerCamera*>(camera)->fFOVAdjustCurrent) > 0.0f;
+    const bool bweaponAdjustedFOV = fIronSightsAnim > 0.0f && fabs(static_cast<PlayerCamera*>(camera)->fFOVAdjustCurrent) > 0.0f;
 
     if (!bDefaultFOV && pPlayer_2->IsInIronSights()) {
         const float fDefaultFOV = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetDefaultFOV();
-        static_cast<PlayerCamera*>(camera)->SetFOVAdjust(weapon.pObject->CalcSightsAdjustedFOV(fDefaultFOV, weapon.spInstanceData) - fDefaultFOV, fAnimSec);
-    } else if (!pPlayer_2->IsInIronSights() && bPrevInIronSights && bAdjusting) {
-        static_cast<PlayerCamera*>(camera)->SetFOVAdjust(0.0f, fAnimSec);
+        static_cast<PlayerCamera*>(camera)->SetFOVAdjust(weapon.pObject->CalcSightsAdjustedFOV(fDefaultFOV, weapon.spInstanceData) - fDefaultFOV, ftransitionSec);
+    } else if (!pPlayer_2->IsInIronSights() && bPrevInIronSights && bweaponAdjustedFOV) {
+        static_cast<PlayerCamera*>(camera)->SetFOVAdjust(0.0f, ftransitionSec);
     }
     bPrevInIronSights = pPlayer_2->IsInIronSights();
 
     const float fFrame = appTimer_fDelta;
-    const float fStep = fFrame * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
-    float fAnim = fIronSightsAnim + (bPrevInIronSights ? fStep / fAnimSec : -fStep / fAnimSec);
+    const float ftimeDelta = fFrame * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
+    float fAnim = fIronSightsAnim + (bPrevInIronSights ? ftimeDelta / ftransitionSec : -ftimeDelta / ftransitionSec);
     fIronSightsAnim = NiClamp(fAnim, 0.0f, 1.0f);
 
-    if (p1stPersonFOVControl && !bAdjusting) {
+    if (p1stPersonFOVControl && !bweaponAdjustedFOV) {
         const float fISMIndex = p1stPersonFOVControl->localTranslate.x;
         const float fISMStrength = p1stPersonFOVControl->localTranslate.y;
         static_cast<PlayerCamera*>(camera)->fFOVAnimatorAdjust = p1stPersonFOVControl->localTranslate.z;

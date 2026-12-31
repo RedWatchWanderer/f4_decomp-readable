@@ -136,16 +136,16 @@ public:
 // world locations through their world references).
 bool BGSAIWorldLocation::IsInSameSpaceAs(BGSAIWorldLocation* apThatRef)
 {
-    WorldRef* mine = GetWorldRef();
-    if (mine != nullptr && (mine->flags40 & 1) == 0)
-        mine = nullptr;
+    WorldRef* plocInteriorCell = GetWorldRef();
+    if (plocInteriorCell != nullptr && (plocInteriorCell->flags40 & 1) == 0)
+        plocInteriorCell = nullptr;
 
-    WorldRef* theirs = apThatRef->worldRefB8;
-    if (theirs != nullptr && (theirs->flags40 & 1) == 0)
-        theirs = nullptr;
+    WorldRef* pthatRefInteriorCell = apThatRef->worldRefB8;
+    if (pthatRefInteriorCell != nullptr && (pthatRefInteriorCell->flags40 & 1) == 0)
+        pthatRefInteriorCell = nullptr;
 
-    if (theirs != nullptr || mine != nullptr)
-        return theirs == mine ? true : false;
+    if (pthatRefInteriorCell != nullptr || plocInteriorCell != nullptr)
+        return pthatRefInteriorCell == plocInteriorCell ? true : false;
 
     return TESObjectREFR_GetWorldSpace(apThatRef) == GetWorldArea() ? true : false;
 }
@@ -839,30 +839,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -898,30 +898,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -957,30 +957,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -1016,30 +1016,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -2472,26 +2472,26 @@ struct RingItem;
 template <>
 void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add_BSStaticTriShapeDB(RingItem* apElement)
 {
-	long index = writeIndex;
+	long i = writeIndex;
 	for (;;) {
-		long next = index + 1;
+		long next = i + 1;
 		if (((readIndex ^ next) & 0x7FFF) == 0) {
 			Sleep(0);
-			index = writeIndex;
+			i = writeIndex;
 			continue;
 		}
-		if (_InterlockedCompareExchange(&writeIndex, next, index) == index)
+		if (_InterlockedCompareExchange(&writeIndex, next, i) == i)
 			break;
-		index = writeIndex;
+		i = writeIndex;
 	}
-	slots[index & 0x7FFF] = apElement;
-	long commit = commitIndex;
-	while (slots[commit & 0x7FFF]) {
+	slots[i & 0x7FFF] = apElement;
+	long j = commitIndex;
+	while (slots[j & 0x7FFF]) {
 		if (commitIndex == writeIndex)
 			break;
-		if (_InterlockedCompareExchange(&commitIndex, commit + 1, commit) != commit)
+		if (_InterlockedCompareExchange(&commitIndex, j + 1, j) != j)
 			break;
-		commit = commitIndex;
+		j = commitIndex;
 	}
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSStaticTriShapeDB
@@ -2515,29 +2515,29 @@ typedef struct
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationDBData(AddQueue* q, void* apElement)
 {
     AddQueue& self = *q;
-    long head = self.m_head;
+    long i = self.m_head;
     for (;;)
     {
-        long next = head + 1;
+        long next = i + 1;
         if (((self.m_tail ^ next) & 0x7ff) == 0)
         {
             Sleep(0);
-            head = self.m_head;
+            i = self.m_head;
             continue;
         }
-        if (_InterlockedCompareExchange((long*)&self.m_head, next, head) == head)
+        if (_InterlockedCompareExchange((long*)&self.m_head, next, i) == i)
             break;
-        head = self.m_head;
+        i = self.m_head;
     }
-    self.m_slots[head & 0x7ff] = apElement;
-    long outHead = self.m_outHead;
-    while (self.m_slots[outHead & 0x7ff] != 0)
+    self.m_slots[i & 0x7ff] = apElement;
+    long j = self.m_outHead;
+    while (self.m_slots[j & 0x7ff] != 0)
     {
         if (self.m_outHead == self.m_head)
             break;
-        if (_InterlockedCompareExchange((long*)&self.m_outHead, outHead + 1, outHead) != outHead)
+        if (_InterlockedCompareExchange((long*)&self.m_outHead, j + 1, j) != j)
             break;
-        outHead = self.m_outHead;
+        j = self.m_outHead;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationDBData
@@ -2769,10 +2769,10 @@ void BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(uint8_t* arena
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, PendingHandleWord** arHandle)
 {
-    PendingHandleWord* object = *arHandle;
+    PendingHandleWord* pentry = *arHandle;
     uint32_t result = 0;
 
-    uint32_t state = object->state0c & 0x70000000;
+    uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         uint8_t* handleArena = arena + 0x100;
@@ -2780,12 +2780,12 @@ uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, Pe
         LookupScratch scratch;
         BSFixedString_ctor((LookupText*)&scratch.text, (const char*)arHandle);
 
-        if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, object, &scratch.found) != nullptr)
-            BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, object, &scratch.found, false);
+        if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, pentry, &scratch.found) != nullptr)
+            BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, pentry, &scratch.found, false);
 
         BSFixedString_dtor((RefSlot*)&scratch.text);
 
-        state = object->state0c & 0x70000000;
+        state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
             result = 1;
     }
@@ -3102,7 +3102,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -3112,11 +3112,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -3249,7 +3249,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -3259,11 +3259,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -3840,11 +3840,11 @@ template <>
 WorldLocationFactory& BSTSingletonImplicit<WorldLocationFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IAIWorldLocation;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_IAIWorldLocation;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IAIWorldLocation, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IAIWorldLocation, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -3858,8 +3858,8 @@ WorldLocationFactory& BSTSingletonImplicit<WorldLocationFactory>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_IAIWorldLocation;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_IAIWorldLocation;
+            } while (witness == 1);
         }
     }
 
@@ -3870,7 +3870,7 @@ WorldLocationFactory& BSTSingletonImplicit<WorldLocationFactory>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_IAIWorldLocation);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_IAIWorldLocation = 2;

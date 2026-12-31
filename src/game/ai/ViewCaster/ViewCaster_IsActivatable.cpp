@@ -559,7 +559,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
 {
     // Every failed test leaves through the one exit at the end, which clears the result.
     bool bResult = false;
-    Actor* pActor;
+    Actor* pact;
     if (!apRef)
         goto Fail;
 
@@ -568,18 +568,18 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
 
     // An actor sitting on or sleeping in furniture that turns activation off cannot be activated.
     bool bCanActivate = true;
-    pActor = GetAsActor_TESForm_2(apRef);
-    if (pActor)
+    pact = GetAsActor_TESForm_2(apRef);
+    if (pact)
     {
-        AIProcess* pProcess = pActor->pCurrentProcess;
-        if (pProcess)
+        AIProcess* pproc = pact->pCurrentProcess;
+        if (pproc)
         {
-            if (reinterpret_cast<const ActorStateSlots*>(static_cast<const ActorState*>(pActor))->GetSitSleepState())
+            if (reinterpret_cast<const ActorStateSlots*>(static_cast<const ActorState*>(pact))->GetSitSleepState())
             {
                 BSUntypedPointerHandle<21, 5> furnitureHandle;
                 const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pFurnitureHandle =
                     reinterpret_cast<const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >*>(
-                        AIProcess_GetCurrentFurnitureHandle(pProcess, &furnitureHandle.iBits));
+                        AIProcess_GetCurrentFurnitureHandle(pproc, &furnitureHandle.iBits));
                 NiPointer<TESObjectREFR> spfurn;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(*pFurnitureHandle, spfurn);
                 if (spfurn)
@@ -595,12 +595,12 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         }
 
         // In command mode a teammate that cannot be told to heal is activatable only if the second test passes.
-        const bool bCommandTarget = (IsTeammateFlag(*pActor) || Actor_GetCanDoFavor(pActor, false)) &&
-                                    IsCommandState(*pActor);
+        const bool bCommandTarget = (IsTeammateFlag(*pact) || Actor_GetCanDoFavor(pact, false)) &&
+                                    IsCommandState(*pact);
         if (IsCommandState(*pPlayer_2) || bCommandTarget)
         {
-            if (IsTeammateFlag(*pActor) && !ActorUtils::PlayerCanCommandHealTarget(*pActor))
-                bCanActivate = ActorUtils::PlayerCanCommandHealTarget(*pActor);
+            if (IsTeammateFlag(*pact) && !ActorUtils::PlayerCanCommandHealTarget(*pact))
+                bCanActivate = ActorUtils::PlayerCanCommandHealTarget(*pact);
         }
     }
 

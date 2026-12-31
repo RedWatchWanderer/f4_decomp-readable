@@ -126,11 +126,11 @@ bool GetActiveSyncInfo(const hkbCharacter& arCharacter, const BSTArray<BSFixedSt
                        float& arfCurrentTime, float& arfTimeMultiplier, float& arfDuration,
                        BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>& arSyncPointA)
 {
-    const hkbBehaviorGraph* graph = arCharacter.m_behaviorGraph;
-    if (graph) {
-        const hkbGenerator* generator = static_cast<hkbGenerator*>(graph->getNodeClone(graph->m_rootGenerator));
-        if (generator) {
-            const hkbGeneratorSyncInfo& sync = *generator->m_syncInfo;
+    const hkbBehaviorGraph* prootBehavior = arCharacter.m_behaviorGraph;
+    if (prootBehavior) {
+        const hkbGenerator* prootNodeClone = static_cast<hkbGenerator*>(prootBehavior->getNodeClone(prootBehavior->m_rootGenerator));
+        if (prootNodeClone) {
+            const hkbGeneratorSyncInfo& sync = *prootNodeClone->m_syncInfo;
             if (sync.m_duration != 0.0f) {
                 arfCurrentTime = sync.m_localTime;
                 arfDuration = sync.m_duration;

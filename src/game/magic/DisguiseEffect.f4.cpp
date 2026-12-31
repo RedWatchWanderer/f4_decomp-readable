@@ -418,11 +418,11 @@ public:
 // src: PC_PDB_2019 0x140c5b5d0
 bool DisguiseEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
-    Actor* pTarget = arArgs.pTarget ? arArgs.pTarget->GetTargetAsActor() : nullptr;
+    Actor* ptargetActor = arArgs.pTarget ? arArgs.pTarget->GetTargetAsActor() : nullptr;
     const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hcaster = arArgs.pCaster ? arArgs.pCaster->GetActorHandle() : BSUntypedPointerHandle_21_5_hNull;
     NiPointer<Actor> spcaster;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hcaster, spcaster);
-    return spcaster && pTarget && spcaster == TESObjectREFR_pPlayerRefr && pTarget->IsNPC() && !pTarget->IsDead(false);
+    return spcaster && ptargetActor && spcaster == TESObjectREFR_pPlayerRefr && ptargetActor->IsNPC() && !ptargetActor->IsDead(false);
 }
 }   // namespace ns_DisguiseEffect_CheckTarget
 

@@ -85,8 +85,8 @@ BSSystemFile::ErrorCode LooseFileStreamBase::OpenFile(bool abWriteable, bool abA
         file = BSSystemFile(path, BSSystemFile::ACCESS_WRITE, BSSystemFile::CREATE_ALWAYS, abAsync, 0, false);
         streamerId = BSSystemFileStreamer::ID();
     } else {
-        bool streamerEnabled = BSSystemFileStreamer::QEnabled();
-        file = BSSystemFile(path, BSSystemFile::ACCESS_READ, BSSystemFile::OPEN_EXISTING, streamerEnabled | abAsync, 0, streamerEnabled);
+        bool bstreamerEnabled = BSSystemFileStreamer::QEnabled();
+        file = BSSystemFile(path, BSSystemFile::ACCESS_READ, BSSystemFile::OPEN_EXISTING, bstreamerEnabled | abAsync, 0, bstreamerEnabled);
         if (file.error == 0) {
             BSSystemFileStreamer::GetIDForPath(streamerId, path);
         }
@@ -196,17 +196,17 @@ inline ErrorCode ConvertError(BSSystemFile::ErrorCode aeError)
 ErrorCode LooseFileSBTraits::ReadAt(BSSystemFile& arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos,
                                     unsigned __int64& auiRead)
 {
-    BSSystemFile::ErrorCode eError =
+    BSSystemFile::ErrorCode ecsf =
         kStreamerID != BSSystemFileStreamer::ID()
             ? BSSystemFileStreamer::ReadAt(&arStream, kStreamerID, apBuffer, auiBytes, auiPos, auiRead, 0, true, 0)
             : BSSystemFile::BSSF_NOT_EXIST;
-    if (eError != BSSystemFile::BSSF_NONE)
+    if (ecsf != BSSystemFile::BSSF_NONE)
     {
-        eError = arStream.DoReadAt(apBuffer, auiBytes, auiPos, auiRead);
+        ecsf = arStream.DoReadAt(apBuffer, auiBytes, auiPos, auiRead);
         arStream.uiFlags &= 0x80000000;
-        arStream.uiFlags |= eError;
+        arStream.uiFlags |= ecsf;
     }
-    return ConvertError(eError);
+    return ConvertError(ecsf);
 }
 }
 }

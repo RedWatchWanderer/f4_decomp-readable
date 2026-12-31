@@ -199,13 +199,13 @@ template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    uint32_t i = 0;
-    while (eResult == BSContainer::FER_CONTINUE && i < usSize)
+    uint32_t uicurChild = 0;
+    while (eResult == BSContainer::FER_CONTINUE && uicurChild < usSize)
     {
-        NiAVObject* pChild = ppChildren[i];
+        NiAVObject* pChild = ppChildren[uicurChild];
         if (pChild)
             eResult = aFunctor(pChild);
-        ++i;
+        ++uicurChild;
     }
     return eResult;
 }

@@ -785,9 +785,9 @@ class MovementAgentPathFollowerFlight;
 bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgentPathFollowerFlight* object, float* arfRetDistance)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    bool active = *reinterpret_cast<const uint32_t*>(bytes + 0x10) == 1;
+    bool bret = *reinterpret_cast<const uint32_t*>(bytes + 0x10) == 1;
     *arfRetDistance = 0.0f;
-    if (active) {
+    if (bret) {
         const float* fields = reinterpret_cast<const float*>(bytes);
         float value = fields[0x28 / 4] - (fields[0x2C / 4] + fields[0x14 / 4]);
         *arfRetDistance = value;
@@ -795,7 +795,7 @@ bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgen
             *arfRetDistance = 0.0f;
         }
     }
-    return active;
+    return bret;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal
 

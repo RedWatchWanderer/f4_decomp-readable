@@ -68,13 +68,13 @@ extern SettingT<GameSettingCollection> fReEquipArmorTime;
 // src: PC_PDB_2019 0x140e3b430
 bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly)
 {
-    bool entered = false;
+    bool bincombat = false;
     if (self->pHigh)
     {
         TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
         ACTOR_ASSISTANCE assistance = Actor_GetActorAggression(apActor);
         FIGHT_REACTION reaction = Actor_GetFactionFightReaction(apActor, apTarget);
-        bool inCombat = (*reinterpret_cast<ActorVTable**>(apActor))->IsInCombat(apActor);
+        bool balreadyInCombat = (*reinterpret_cast<ActorVTable**>(apActor))->IsInCombat(apActor);
         if (!(apTarget && TestFlag(apTarget->uiFlags, 15)) && apTarget == pPlayer_2 &&
             TestFlag(*reinterpret_cast<const unsigned*>(apActor->m_uFlags), 30) && Actor_IsAlarmed(apActor) &&
             !(pPlayer_2 == apTarget && (Actor_IsPlayerResistingArrest(apActor) || pPlayer_2->bEscaping)) &&
@@ -85,7 +85,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
         }
         else
         {
-            entered = package && package->PackData.cPackType == 16
+            bincombat = package && package->PackData.cPackType == 16
                           ? false
                           : AIProcess_EnterCombat_MiddleHigh(self, apActor, apTarget, apAlly);
             if (self->pHigh->bUnequippedArmorToSwim)
@@ -94,7 +94,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
                 self->pHigh->bUnequippedArmorToSwim = false;
                 self->pHigh->fReEquipArmorTimer = fReEquipArmorTime.uValue.f;
             }
-            if (entered)
+            if (bincombat)
             {
                 bool againstPlayer = false;
                 if (apTarget)
@@ -103,7 +103,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
                     againstPlayer = Actor_IsInCombatWithActor(apAlly, pPlayer_2);
                 if (againstPlayer && Actor_GetActorBase(apActor)->ai.HasAnAggroRadius())
                     Actor_SetAngryAtPlayer(apActor, true);
-                if (!inCombat)
+                if (!balreadyInCombat)
                     AIProcess_StopCurrentIdle(self, *apActor, false, true);
                 BSFixedString sCombatAnger("CombatAnger");
                 bool changed = false;
@@ -119,8 +119,8 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
         }
     }
     else if (self->pMiddleHigh)
-        entered = AIProcess_EnterCombat_MiddleHigh(self, apActor, apTarget, apAlly);
+        bincombat = AIProcess_EnterCombat_MiddleHigh(self, apActor, apTarget, apAlly);
     else
-        entered = AIProcess_EnterCombat_Low(self, apActor, apTarget, apAlly);
-    return entered;
+        bincombat = AIProcess_EnterCombat_Low(self, apActor, apTarget, apAlly);
+    return bincombat;
 }

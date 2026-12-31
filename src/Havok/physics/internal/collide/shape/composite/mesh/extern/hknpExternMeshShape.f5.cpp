@@ -548,51 +548,51 @@ void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled
 	unsigned int root) const
 {
 	const hkVector4f maxFloat = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-	TransposedPoint ext(aabbHalfExtents);
-	TransposedPoint rayOrigin(ray.m_origin);
-	TransposedPoint rayInvDir(ray.m_invDirection);
+	TransposedPoint halfExtentsT(aabbHalfExtents);
+	TransposedPoint orgT(ray.m_origin);
+	TransposedPoint invDirT(ray.m_invDirection);
 	hkUint32 stack[UNARY_STACK_SIZE];
 	stack[UNARY_STACK_SIZE - 1] = 0xcf213844u;
 	hkUint32* top = stack;
 	*top++ = root << 1;
-	hkVector4f maxFraction;
-	maxFraction.setAll(query.getFraction());
+	hkVector4f maxFractions;
+	maxFractions.setAll(query.getFraction());
 
 	do
 	{
-		hkUint32 cur = *--top;
+		hkUint32 nodeData = *--top;
 		for (;;)
 		{
-			if (false == (cur & 1))
+			if (false == (nodeData & 1))
 			{
-				const Node& node = m_nodes[cur >> 1];
+				const Node& node = m_nodes[nodeData >> 1];
 				hkcdFourAabb inflated;
-				inflated.m_lx.setSub(node.m_lx, ext.m_x);
-				inflated.m_hx.setAdd(node.m_hx, ext.m_x);
-				inflated.m_ly.setSub(node.m_ly, ext.m_y);
-				inflated.m_hy.setAdd(node.m_hy, ext.m_y);
-				inflated.m_lz.setSub(node.m_lz, ext.m_z);
-				inflated.m_hz.setAdd(node.m_hz, ext.m_z);
-				hkVector4f fractions;
-				hkVector4fComparison hit = hkcdSimdTreeUtils::rayCastFourAabbs(rayOrigin, rayInvDir, maxFraction, &inflated, &fractions);
+				inflated.m_lx.setSub(node.m_lx, halfExtentsT.m_x);
+				inflated.m_hx.setAdd(node.m_hx, halfExtentsT.m_x);
+				inflated.m_ly.setSub(node.m_ly, halfExtentsT.m_y);
+				inflated.m_hy.setAdd(node.m_hy, halfExtentsT.m_y);
+				inflated.m_lz.setSub(node.m_lz, halfExtentsT.m_z);
+				inflated.m_hz.setAdd(node.m_hz, halfExtentsT.m_z);
+				hkVector4f hitFractions;
+				hkVector4fComparison hit = hkcdSimdTreeUtils::rayCastFourAabbs(orgT, invDirT, maxFractions, &inflated, &hitFractions);
 				if (hit.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>())
 				{
-					fractions.setSelect(hit, fractions, maxFloat);
-					cur = hkcdSimdTreeUtils::sortPush(fractions, hit.getMask(), top, &node);
+					hitFractions.setSelect(hit, hitFractions, maxFloat);
+					nodeData = hkcdSimdTreeUtils::sortPush(hitFractions, hit.getMask(), top, &node);
 					continue;
 				}
 				break;
 			}
 			else
 			{
-				query.processSimdTreeLeaf(cur >> 1);
-				hkVector4f newMaxFrac;
-				newMaxFrac.setAll(query.getFraction());
-				if (stopAtFirstHit && newMaxFrac.less(maxFraction).anyIsSet())
+				query.processSimdTreeLeaf(nodeData >> 1);
+				hkVector4f newFractions;
+				newFractions.setAll(query.getFraction());
+				if (stopAtFirstHit && newFractions.less(maxFractions).anyIsSet())
 				{
 					return;
 				}
-				maxFraction = newMaxFrac;
+				maxFractions = newFractions;
 				break;
 			}
 		}

@@ -418,8 +418,8 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
 
     if (CollisionA.Size() == 0) { if (arData.ppGeometry) {
 
-    hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
-    bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
+    hknpPhysicsSystemData* pcellData = new hknpPhysicsSystemData();
+    bhkPhysicsSystem* system = new bhkPhysicsSystem(*pcellData);
 
     hknpBodyCinfo bodyCInfo;
     bodyCInfo.m_collisionFilterInfo = arData.CollisionFilter.uiFilter;
@@ -427,7 +427,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
 
     hknpMaterial mat;
     mat.setStaticFriction(arData.fFriction);
-    data->m_materials.pushBack(mat);
+    pcellData->m_materials.pushBack(mat);
 
     int blockCount = arData.iBlockSize * arData.iBlockSize;
     for (unsigned int i = 0; i < arData.iGeometryCount; ++i) {
@@ -452,8 +452,8 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
             shape->setProperty(0xf601, apMaterialProperties);
 
             geomCInfo.m_shape = shape;
-            data->m_bodyCinfos.pushBack(geomCInfo);
-            data->m_referencedObjects.pushBack(shape);
+            pcellData->m_bodyCinfos.pushBack(geomCInfo);
+            pcellData->m_referencedObjects.pushBack(shape);
             shape->removeReference();
 
             bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(i, *system);
@@ -461,7 +461,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
             geometry->SetCollisionObject(collisionObject);
         } else {
             geomCInfo.m_shape = 0;
-            data->m_bodyCinfos.pushBack(geomCInfo);
+            pcellData->m_bodyCinfos.pushBack(geomCInfo);
         }
     }
 
@@ -473,7 +473,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
     for (Index row = 0; row < 2; ++row) {
         float x = -arData.Width.x;
         for (Index column = 0; column < 2; ++column) {
-            hknpBodyCinfo& body = data->m_bodyCinfos[index++];
+            hknpBodyCinfo& body = pcellData->m_bodyCinfos[index++];
             if (body.m_shape) {
                 PhysicsPoint pos(arData.Translation);
                 pos.x += x;
@@ -488,7 +488,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
         }
         y += arData.Width.y;
     }
-    data->removeReference();
+    pcellData->removeReference();
     } return true; } return false;
 }
 }   // namespace ns_CellHfCollision_Create
@@ -750,8 +750,8 @@ public:
 // src: PC_PDB_2019 0x14005c490
 void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape> >& arspShapeA, const CreateData& arData)
 {
-    hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
-    bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
+    hknpPhysicsSystemData* psystemData = new hknpPhysicsSystemData();
+    bhkPhysicsSystem* system = new bhkPhysicsSystem(*psystemData);
 
     hknpBodyCinfo bodyCInfo;
     bodyCInfo.m_collisionFilterInfo = arData.uiFilterInfo;
@@ -759,7 +759,7 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
 
     hknpMaterial mat;
     mat.setDynamicFriction(arData.fFriction);
-    data->m_materials.pushBack(mat);
+    psystemData->m_materials.pushBack(mat);
 
     for (unsigned i = 0; i < arspShapeA.Size(); ++i) {
         hknpBodyCinfo geomCInfo(bodyCInfo);
@@ -767,9 +767,9 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
             geomCInfo.m_collisionFilterInfo = 0x10011;
             geomCInfo.m_motionId = hknpMotionId::invalid();
             geomCInfo.m_shape = arspShapeA[i];
-            data->m_materials.expandOne();
-            data->m_referencedObjects.pushBack(arspShapeA[i].val());
-            data->m_bodyCinfos.pushBack(geomCInfo);
+            psystemData->m_materials.expandOne();
+            psystemData->m_referencedObjects.pushBack(arspShapeA[i].val());
+            psystemData->m_bodyCinfos.pushBack(geomCInfo);
             CollisionA.Add(new bhkNPCollisionObject(i, *system));
         }
     }
@@ -782,22 +782,22 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
     for (unsigned row = 0; row < 2; ++row) {
         float x = -arData.fSizeX;
         for (unsigned column = 0; column < 2; ++column) {
-            hknpBodyCinfo& body = data->m_bodyCinfos[index++];
-            if (body.m_shape) {
+            hknpBodyCinfo& rbodyCInfo = psystemData->m_bodyCinfos[index++];
+            if (rbodyCInfo.m_shape) {
                 NiPoint3A pos(arData.origin);
                 pos.x += x;
                 pos.y += y;
-                body.m_position = pos.ToHavok();
-                body.m_orientation(0) = s;
-                body.m_orientation(1) = 0.0f;
-                body.m_orientation(2) = 0.0f;
-                body.m_orientation(3) = c;
+                rbodyCInfo.m_position = pos.ToHavok();
+                rbodyCInfo.m_orientation(0) = s;
+                rbodyCInfo.m_orientation(1) = 0.0f;
+                rbodyCInfo.m_orientation(2) = 0.0f;
+                rbodyCInfo.m_orientation(3) = c;
             }
             x += arData.fSizeX;
         }
         y += arData.fSizeY;
     }
-    data->removeReference();
+    psystemData->removeReference();
 }
 }   // namespace ns_CellHfCollision_AddCollisionObjForShape
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

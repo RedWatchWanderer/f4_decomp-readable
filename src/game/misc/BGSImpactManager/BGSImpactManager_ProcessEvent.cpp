@@ -175,8 +175,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
       GatherFootsteps gather = {&footstepSetA};
       BipedAnim_ForEachBipedObject_lambda_63bfefe3(biped, gather);
       if (!footstepSetA.size) {
-        if (BGSFootstepSet *fallback = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().footstepSet)
-          footstepSetA.Append(fallback);
+        if (BGSFootstepSet *pfootstepSet = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().footstepSet)
+          footstepSetA.Append(pfootstepSet);
       }
       if (footstepSetA.size) {
         unsigned mode = DetermineMovementMode(*spstepper.m_pObject);

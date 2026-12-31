@@ -85,15 +85,15 @@ void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(
         BSIStream_ctor_BSTSmartPointer(&instream, arspStream, true);
         if (instream.bValid) {
             void* cellVisData = nullptr;
-            unsigned int uiTotalSize = instream.spStream != nullptr ? instream.spStream->uiTotalSize : 0;
+            unsigned int uisize = instream.spStream != nullptr ? instream.spStream->uiTotalSize : 0;
 
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
 
-            void* tome = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0x10, true);
+            void* tome = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uisize, 0x10, true);
 
-            if (BSIOStreamTraits_Read(&instream.spStream, tome, uiTotalSize) == uiTotalSize) {
+            if (BSIOStreamTraits_Read(&instream.spStream, tome, uisize) == uisize) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
@@ -1679,30 +1679,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*parent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*parent)->SetRed();
         RotateLeft(root, *parent);
-        sibling = (*parent)->right;
+        ptemp = (*parent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *node = *parent;
         *parent = (*parent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(root, sibling);
-            sibling = (*parent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(root, ptemp);
+            ptemp = (*parent)->right;
         }
-        sibling->SetColor((*parent)->IsBlack());
+        ptemp->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(root, *parent);
         done = true;
     }
@@ -1736,30 +1736,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
-    TreeNode* sibling = (*parent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*parent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*parent)->SetRed();
         RotateRight(root, *parent);
-        sibling = (*parent)->left;
+        ptemp = (*parent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *node = *parent;
         *parent = (*parent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(root, sibling);
-            sibling = (*parent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(root, ptemp);
+            ptemp = (*parent)->left;
         }
-        sibling->SetColor((*parent)->IsBlack());
+        ptemp->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(root, *parent);
         done = true;
     }
@@ -2994,26 +2994,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7f] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
+    items[i & 0x7f] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7f]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
+            j = writeTail;
+        } while (items[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility
@@ -3277,11 +3277,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_BSPrecomputedVisibility(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -3600,23 +3600,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BSPrecomputedVisibility_CellVisibilityData(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility);
+        pentry = BSResource_REntryCache_Acquire_BSPrecomputedVisibility_CellVisibilityData(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_fdd9da55(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_fdd9da55(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility
 
@@ -3751,7 +3751,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -3761,11 +3761,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -4004,18 +4004,18 @@ template <>
 bool EntryDBBase<LocalTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy) throw()
 {
     LocalTraits::CArgs cargs;
-    VisEntry* entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool result = entry != 0;
+    VisEntry* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool result = pentry != 0;
     if (result)
     {
-        if (!LoadEntryFromQueue(entry, cargs, abSkipIfBusy))
+        if (!LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
         {
-            entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-            while (entry != 0)
+            pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+            while (pentry != 0)
             {
-                if (LoadEntryFromQueue(entry, cargs, abSkipIfBusy))
+                if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
                     break;
-                entry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+                pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
             }
         }
     }

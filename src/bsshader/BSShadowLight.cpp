@@ -463,8 +463,8 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
   aData.spAccumulator->SetShadowLight(0);
   aData.pCullingProcess->SetAccumulator(0);
   BSGraphics_gRenderer.RestorePreviousClearColor();
-  NiCamera *camera = aData.spCamera;
-  NiFrustum kfrustum = camera->m_kViewFrustum;
+  NiCamera *psplitcam = aData.spCamera;
+  NiFrustum kfrustum = psplitcam->m_kViewFrustum;
   if (!GetIsParabolicLight()) {
     const BSGraphics::DepthStencilTargetProperties &props =
         targets.pDepthStencilTargetDataA[aData.iShadowMap];
@@ -481,7 +481,7 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
     kfrustum.m_fTop = bottom + height;
     kfrustum.m_fRight = kfrustum.m_fLeft + width;
   }
-  ComputeProjection(aData.kProjection, camera, kfrustum, GetIsParabolicLight());
+  ComputeProjection(aData.kProjection, psplitcam, kfrustum, GetIsParabolicLight());
 }
 }   // namespace ns_BSShadowLight_RenderShadowMap
 

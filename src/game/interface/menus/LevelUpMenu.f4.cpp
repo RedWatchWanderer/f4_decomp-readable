@@ -1066,7 +1066,7 @@ void LevelUpMenu::GetPerkDescByRank(unsigned int aPerkID, unsigned int aRankToSh
     unsigned int uimaxPerkRank = 0;
     const BGSPerk* plowestPerkInChain = 0;
     PipboyPerksData::GetPerkRankInfo(perk, plowestPerkInChain, uihighestPlayerPerkRank, uimaxPerkRank);
-    for (unsigned int i = 0; perk && i < aRankToShow && i < uimaxPerkRank - 1; ++i) {
+    for (unsigned int currRank = 0; perk && currRank < aRankToShow && currRank < uimaxPerkRank - 1; ++currRank) {
         perk = perk->nextPerk;
     }
     if (perk) {

@@ -276,7 +276,7 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
                                    const BSFurnitureMarker &arMarker)
 {
     // Q14: Initialize the unmarked choice before the furniture test and the event choice after composition.
-    const TESIdleForm *unmarkedIdle = 0;
+    const TESIdleForm *preturnIdle = 0;
     const TESBoundObject *furniture =
         TESObjectREFR_IsFurniture(&arInteractionRef) ? arInteractionRef.data.pObjectReference : 0;
     BSScrapArray<InteractionData> exitData;
@@ -373,13 +373,13 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
                 {
                     if (distSq < real_41c80000)
                     {
-                        unmarkedIdle = &exitData[index].rIdleToPlay;
+                        preturnIdle = &exitData[index].rIdleToPlay;
                         found = true;
                     }
-                    else if (distSq < bestUnmarkedDistSq || unmarkedIdle == 0)
+                    else if (distSq < bestUnmarkedDistSq || preturnIdle == 0)
                     {
                         bestUnmarkedDistSq = distSq;
-                        unmarkedIdle = &exitData[index].rIdleToPlay;
+                        preturnIdle = &exitData[index].rIdleToPlay;
                     }
                 }
                 else
@@ -395,11 +395,11 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
     }
     // Q14: Keep separate returns for a close exit and a shorter unmarked distance.
     if (found)
-        return unmarkedIdle;
+        return preturnIdle;
     if (bestUnmarkedDistSq < bestEventDistSq)
-        return unmarkedIdle;
+        return preturnIdle;
     if (bestUnmarkedDistSq != FLT_MAX || bestEventDistSq != FLT_MAX)
         return eventIdle;
-    return unmarkedIdle ? unmarkedIdle : eventIdle;
+    return preturnIdle ? preturnIdle : eventIdle;
 }
 }

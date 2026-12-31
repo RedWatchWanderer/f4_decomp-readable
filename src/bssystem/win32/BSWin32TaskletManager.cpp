@@ -14368,8 +14368,8 @@ private:
 
 // src: PC_PDB_2019 0x141b6bd80
 void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData, bool abBlocking) {
-    BSWin32TaskletData* pTask = NULL;
-    BSWin32TaskletGroupData* pTaskGroup = NULL;
+    BSWin32TaskletData* pTaskData = NULL;
+    BSWin32TaskletGroupData* pGroupData = NULL;
 
     bool bContinue = true;
     if (abBlocking) {
@@ -14388,33 +14388,33 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
     EnterCriticalSection(&QueueLock);
     for (unsigned int i = 0; i < 64; ++i) {
         BSWin32TaskletData*& rpHead = pQueueHead[i];
-        pTask = rpHead;
-        if (pTask) {
-            rpHead = pTask->pNext;
-            pTaskGroup = pTask->pGroupData;
+        pTaskData = rpHead;
+        if (pTaskData) {
+            rpHead = pTaskData->pNext;
+            pGroupData = pTaskData->pGroupData;
             break;
         }
     }
     LeaveCriticalSection(&QueueLock);
 
-    if (pTask && pTaskGroup) {
-        if (apGroupData && apGroupData != pTaskGroup) {
-            pTask->bRequeue = true;
-        } else if (!pTaskGroup->bCancelled) {
-            if (!pTask->bCheckReady || pTask->ReadyToRun()) {
-                pTask->bCheckReady = false;
-                pTask->Run();
+    if (pTaskData && pGroupData) {
+        if (apGroupData && apGroupData != pGroupData) {
+            pTaskData->bRequeue = true;
+        } else if (!pGroupData->bCancelled) {
+            if (!pTaskData->bCheckReady || pTaskData->ReadyToRun()) {
+                pTaskData->bCheckReady = false;
+                pTaskData->Run();
             }
         }
 
-        if (pTask->bRequeue && !pTaskGroup->bCancelled) {
-            QueueTaskData(*pTask);
+        if (pTaskData->bRequeue && !pGroupData->bCancelled) {
+            QueueTaskData(*pTaskData);
         } else {
-            pTask->Release();
-            pTask->pGroupData = NULL;
+            pTaskData->Release();
+            pTaskData->pGroupData = NULL;
             _mm_mfence();
-            _InterlockedExchange(&pTask->lState, 0);
-            pTaskGroup->SignalTaskCompletion();
+            _InterlockedExchange(&pTaskData->lState, 0);
+            pGroupData->SignalTaskCompletion();
         }
     }
 }
@@ -14628,7 +14628,7 @@ namespace ns_BSWin32TaskletManager_QueueTaskData {
 struct Inner{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned field20;unsigned field24;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned priority;};
 struct BSWin32TaskletData{void* field0;unsigned char state;Inner* inner;void* field18;BSWin32TaskletData* next;};
 struct BSWin32TaskletManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION lock;BSWin32TaskletData* heads[64];BSWin32TaskletData** tails[64];HANDLE semaphore;bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData*);};
-bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){Inner* initial=arData->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=arData->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=arData;tails[index]=&arData->next;arData->next=0;arData->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
+bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){Inner* initial=arData->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=arData->inner;unsigned uiPriority=inner->priority;if(uiPriority>=64)uiPriority=63;if(!heads[uiPriority])tails[uiPriority]=&heads[uiPriority];*tails[uiPriority]=arData;tails[uiPriority]=&arData->next;arData->next=0;arData->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
 }   // namespace ns_BSWin32TaskletManager_QueueTaskData
 
 // @f4 0x141b6c1d0  bssystem/win32/BSWin32TaskletManager.cpp:396

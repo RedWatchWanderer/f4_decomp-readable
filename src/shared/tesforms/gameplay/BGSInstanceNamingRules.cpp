@@ -722,17 +722,17 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(RuleS
 // the key in the new record. Returns the record index.
 uint32_t RuleSet::InsertNewData(uint16_t ausNewDataIndex)
 {
-    uint32_t index = 0;
+    uint32_t uinewArrayIndex = 0;
 
-    for (; index < base.size; ++index)
+    for (; uinewArrayIndex < base.size; ++uinewArrayIndex)
     {
-        if (((TableRecord*)allocator.data)[index].key > ausNewDataIndex)
+        if (((TableRecord*)allocator.data)[uinewArrayIndex].key > ausNewDataIndex)
             break;
     }
 
-    BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(this, index);
-    ((TableRecord*)allocator.data)[index].key = ausNewDataIndex;
-    return index;
+    BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(this, uinewArrayIndex);
+    ((TableRecord*)allocator.data)[uinewArrayIndex].key = ausNewDataIndex;
+    return uinewArrayIndex;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleSet_InsertNewData
 
@@ -1901,14 +1901,14 @@ uint32_t BSTArray_Add_BGSInstanceNamingRules(RuleSet* rules, TESFile& aP0)
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = rules;
 
-    uint32_t index = rules->AddUninitialized(
+    uint32_t iindex = rules->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), rules->capacity,
         sizeof(RuleData));
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xFFFFFFFFu)
+    if (iindex != 0xFFFFFFFFu)
     {
-        RuleData* pData = static_cast<RuleData*>(rules->data) + index;
+        RuleData* pData = static_cast<RuleData*>(rules->data) + iindex;
         if (pData != nullptr)
         {
             BGSLocalizedString_ctor(&pData->strText);
@@ -1921,7 +1921,7 @@ uint32_t BSTArray_Add_BGSInstanceNamingRules(RuleSet* rules, TESFile& aP0)
             BGSLocalizedString_LoadChunk(&pData->strText, aP0);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInstanceNamingRules
 
@@ -2552,12 +2552,12 @@ inline void ClearEntries(RuleSet& group)
 
 void BGSInstanceNamingRules::ForEachRuleSet()
 {
-    uint32_t index = 0;
+    uint32_t i = 0;
     RuleSet* group;
-    while (GetGroup(index, group))
+    while (GetGroup(i, group))
     {
         ClearEntries(*group);
-        ++index;
+        ++i;
     }
 }
 }   // namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52

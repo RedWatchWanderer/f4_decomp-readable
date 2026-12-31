@@ -842,11 +842,11 @@ struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBas
 uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(RefCountedPointerArray* array, hclClothData* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<RefCountedPointer*>(array->data) + index) RefCountedPointer(aP0);
+    uint32_t iindex = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<RefCountedPointer*>(array->data) + iindex) RefCountedPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData
 
@@ -890,11 +890,11 @@ struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBas
 uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, hclClothInstance* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<RefCountedPointer*>(array->data) + index) RefCountedPointer(aP0);
+    uint32_t iindex = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<RefCountedPointer*>(array->data) + iindex) RefCountedPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_hclClothInstance
 
@@ -1504,12 +1504,12 @@ void BSTScatterTableBase_KillTable_hkRefPtr(Object* apArg1, void* aFunctor, unsi
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->m4;
-        if (count != 0)
+        uint32_t uisize = (uint32_t)apArg1->m4;
+        if (uisize != 0)
         {
             do
             {
-                --count;
+                --uisize;
                 if (pTable->m8 != zero)
                 {
                     ((void (*)(void*, void*))aFunctor)(pTable, pTable);
@@ -1522,7 +1522,7 @@ void BSTScatterTableBase_KillTable_hkRefPtr(Object* apArg1, void* aFunctor, unsi
                     pTable->m0 = zero;
                 }
                 pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0)
         {
@@ -2486,16 +2486,16 @@ struct ArrayStorage
 uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add(ArrayStorage* array, const hkRefPtr<hkReferencedObject>& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(hkRefPtr<hkReferencedObject>));
-    if (index != static_cast<uint32_t>(-1))
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(hkRefPtr<hkReferencedObject>));
+    if (iindex != static_cast<uint32_t>(-1))
     {
-        hkRefPtr<hkReferencedObject>* slot = static_cast<hkRefPtr<hkReferencedObject>*>(array->allocator.data) + index;
+        hkRefPtr<hkReferencedObject>* slot = static_cast<hkRefPtr<hkReferencedObject>*>(array->allocator.data) + iindex;
         if (slot)
         {
             new (slot) hkRefPtr<hkReferencedObject>(aValue);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add
 
@@ -3145,9 +3145,9 @@ void BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTSc
 
 void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefPtr* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_hkRefPtr* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_hkRefPtr* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3166,23 +3166,23 @@ void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefP
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_hkRefPtr* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_hkRefPtr* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hkRefPtr
@@ -3306,29 +3306,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -3434,7 +3434,7 @@ public:
 
 // src: PC_PDB_2019 0x141daa8c0
 bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             Elem* p = static_cast<Elem*>(GetData());
@@ -3446,14 +3446,14 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(aiNewSize, sizeof(Elem));
+            bres = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
-        if (ok) {
+        if (bres) {
             ConstructDefaultItemsInline(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3461,10 +3461,10 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     } else {
         ConstructDefaultItemsInline(size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize
 

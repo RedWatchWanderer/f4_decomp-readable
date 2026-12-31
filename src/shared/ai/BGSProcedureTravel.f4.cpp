@@ -261,33 +261,33 @@ extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const RequestPtr<B
 
 // src: PC_PDB_2019 0x140703940
 void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arContext) {
-  Actor *actor = arContext.pData->rProcessingActor;
+  Actor *ractor = arContext.pData->rProcessingActor;
   RequestPtr<BSPathingRequest> spcurRequest;
-  Actor_GetCurrentPathingRequest(actor, spcurRequest);
+  Actor_GetCurrentPathingRequest(ractor, spcurRequest);
   if (spRequest.ptr && spRequest.ptr == spcurRequest.ptr) {
-    if (Actor_IsPathingComplete(actor)) {
+    if (Actor_IsPathingComplete(ractor)) {
       if (!bTriggeredLandingProcedure) {
         NiPointer<TESObjectREFR> spdestRef(pDestination->GetRef());
         if (!spdestRef.pObject || !TESObjectREFR_IsSkyMarker(spdestRef.pObject)) {
           bTriggeredLandingProcedure = true;
-          Actor_WarpActorAndFollowers_NiPoint3(actor, pDestination->GetPosition(), pDestination->GetAngle(), 0.0f,
+          Actor_WarpActorAndFollowers_NiPoint3(ractor, pDestination->GetPosition(), pDestination->GetAngle(), 0.0f,
                         pDestination->GetCell(), pDestination->GetWorldSpace(), false, false, true);
-          Actor_StopFlight(actor, true);
+          Actor_StopFlight(ractor, true);
         }
       }
       BGSProcessContext_SetNodeSucceeded(&arContext);
     }
   } else {
-    Actor_StartFlight(actor, FLY_STATE_CRUISING);
+    Actor_StartFlight(ractor, FLY_STATE_CRUISING);
     RequestPtr<PathingRequestFlyLand> landing(new PathingRequestFlyLand);
-    landing.ptr->hRef = actor->GetHandle().iBits;
+    landing.ptr->hRef = ractor->GetHandle().iBits;
     ObjectHandle hrefDestination = pDestination->GetRef();
     NiPointer<TESObjectREFR> sprefDestination;
     RefHandles::GetSmartPointer(hrefDestination, sprefDestination);
     {
       RequestPtr<BSPathingRequest> request(landing);
       const IAIWorldLocation *dest = pDestination;
-      Actor_BuildRequest_TESObjectCELL(actor, request, dest->GetPosition(), dest->GetCell(), dest->GetWorldSpace(), -1.0f, 0,
+      Actor_BuildRequest_TESObjectCELL(ractor, request, dest->GetPosition(), dest->GetCell(), dest->GetWorldSpace(), -1.0f, 0,
                     false);
     }
     if (pDestination->HasAngle()) {
@@ -304,7 +304,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
     landing.ptr->bPerch = true;
     landing.ptr->fLandRadius = 200.0f;
     landing.ptr->fLandHeight = 400.0f;
-    Actor_SetPathfindingGoal_BSTSmartPointer(actor, landing);
+    Actor_SetPathfindingGoal_BSTSmartPointer(ractor, landing);
     spRequest.Set(landing);
   }
 }

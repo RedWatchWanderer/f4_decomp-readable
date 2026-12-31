@@ -219,37 +219,37 @@ extern int TESPackage_GetObjectTypeFromForm(TESForm *);
 void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
     Actor *actor = arContext.pPackageContext->pActor;
     if (!actor->pCurrentProcess) return;
-    BGSProcedureUseWeaponExecState &state = *arContext.pExecState;
-    if (state.pWeaponObject || state.uiWeaponType) return;
+    BGSProcedureUseWeaponExecState &rexecState = *arContext.pExecState;
+    if (rexecState.pWeaponObject || rexecState.uiWeaponType) return;
     BGSPackageDataList &data = *arContext.pPackageContext->pData;
-    AllocateLocation(arContext, 0, state.pLocation);
+    AllocateLocation(arContext, 0, rexecState.pLocation);
     AITargetContext targContext(actor, arContext.pPackageContext->pPackage);
-    IAITarget *targets = static_cast<BGSPackageDataTarget *>(Parameters.GetParam(2, data));
-    state.actorHandle = actor->GetHandle();
-    state.attackTarget = targets->GetTargetHandle(targContext);
+    IAITarget *pattackItem = static_cast<BGSPackageDataTarget *>(Parameters.GetParam(2, data));
+    rexecState.actorHandle = actor->GetHandle();
+    rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
     NiPointer<TESObjectREFR> spattackTarget;
-    RefManager::GetSmartPointer(state.attackTarget, spattackTarget);
-    while (!spattackTarget && targets->HasNextTarget()) {
-        targets->AdvanceTarget();
-        state.attackTarget = targets->GetTargetHandle(targContext);
-        RefManager::GetSmartPointer(state.attackTarget, spattackTarget);
+    RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
+    while (!spattackTarget && pattackItem->HasNextTarget()) {
+        pattackItem->AdvanceTarget();
+        rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
+        RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
     }
-    if (!state.pWeaponObject && !state.uiWeaponType) {
+    if (!rexecState.pWeaponObject && !rexecState.uiWeaponType) {
         TESForm *weapon = 0;
-        PackageTarget *target = Parameters.GetParam(1, data)->target;
-        switch (target->GetTargType()) {
+        PackageTarget *ptargetWeapon = Parameters.GetParam(1, data)->target;
+        switch (ptargetWeapon->GetTargType()) {
         case 1:
         {
-            TESForm *form = target->GetTargObject();
+            TESForm *form = ptargetWeapon->GetTargObject();
             if (form && form->IsBoundObject()) weapon = form;
             break;
         }
         case 2:
-            state.pWeaponObject = 0;
-            state.uiWeaponType = target->GetTargObjectType();
+            rexecState.pWeaponObject = 0;
+            rexecState.uiWeaponType = ptargetWeapon->GetTargObjectType();
             break;
         case 6: {
-            BSPointerHandleSmartPointer<RefManager> spweaponRef(target->GetTargReference());
+            BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetTargReference());
             if (spweaponRef) {
                 BGSEquipIndex weaponEquipIndex = actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());
                 weapon = actor->GetCurrentWeapon(weaponEquipIndex).pObject;
@@ -258,14 +258,14 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
         }
         default: {
             AITargetContext targetContext(actor, arContext.pPackageContext->pPackage);
-            BSPointerHandleSmartPointer<RefManager> spweaponRef(target->GetRef(targetContext));
+            BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetRef(targetContext));
             if (spweaponRef) weapon = spweaponRef->pBaseObject;
         }
         }
         if (weapon) {
-            state.pWeaponObject = weapon;
-            state.uiWeaponType = TESPackage_GetObjectTypeFromForm(weapon);
+            rexecState.pWeaponObject = weapon;
+            rexecState.uiWeaponType = TESPackage_GetObjectTypeFromForm(weapon);
         }
-        if (!state.pWeaponObject && !state.uiWeaponType) state.uiWeaponType = 18;
+        if (!rexecState.pWeaponObject && !rexecState.uiWeaponType) rexecState.uiWeaponType = 18;
     }
 }

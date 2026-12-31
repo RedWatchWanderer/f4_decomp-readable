@@ -229,21 +229,21 @@ public:
 
 // src: PC_PDB_2019 0x140fa9170
 void ConeProjectile::CheckEnvironment(float afDelta) {
-    float fMaxDistance = fConeProjectileEnvironmentDistance.uValue.f;
+    float fmaxDistance = fConeProjectileEnvironmentDistance.uValue.f;
     fEnvironmentTimer += afDelta;
     if (fEnvironmentTimer >= fConeProjectileEnvironmentTimer.uValue.f) {
         fEnvironmentTimer = 0.0f;
-        float fWaterDistance = FLT_MAX;
+        float fdistanceToWater = FLT_MAX;
         float fRadius = spCollisionShape->m_convexRadius;
         NiPoint3 origin = data.Location;
         float fautoWaterHeight = 0.0f;
         bool bNearWater = false;
         if (pParentCell->GetWaterHeight(origin, fautoWaterHeight, 0)) {
-            fWaterDistance = fabsf(origin.z + fRadius - fautoWaterHeight);
-            bNearWater = fMaxDistance >= fWaterDistance;
+            fdistanceToWater = fabsf(origin.z + fRadius - fautoWaterHeight);
+            bNearWater = fmaxDistance >= fdistanceToWater;
         }
 
-        bhkWorld* pWorld = pParentCell->GetHavokWorld();
+        bhkWorld* pw = pParentCell->GetHavokWorld();
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hshooter = hShooter;
         NiPoint3 direction(0.0f, 0.0f, -1.0f);
         CFilter kFilter;
@@ -256,28 +256,28 @@ void ConeProjectile::CheckEnvironment(float afDelta) {
                 kFilter.uiFilter = pActor->GetCollisionFilter().GetSystemGroup() << 16;
         }
 
-        float fLength = fRadius + fMaxDistance;
+        float fLength = fRadius + fmaxDistance;
         NiPoint3 kRay = NiPoint3(0.0f, 0.0f, -1.0f) * fLength;
         bhkPickData pd(kFilter, origin, direction, fLength);
         pd.CustomCollideLayers = 0x22e06;
         bool bHit = false;
-        if (pWorld->PickObject(pd)) {
+        if (pw->PickObject(pd)) {
             float fFraction = pd.GetHitFraction();
             NiPoint3 hitLocation = origin + kRay * fFraction;
             NiPoint3 kDiff = origin - hitLocation;
-            if (!bNearWater || kDiff.Length() <= fWaterDistance) {
+            if (!bNearWater || kDiff.Length() <= fdistanceToWater) {
                 NiPoint3 hitNormal;
                 hitNormal.x = pd.npResult.m_normal.getComponent(0).getReal();
                 hitNormal.y = pd.npResult.m_normal.getComponent(1).getReal();
                 hitNormal.z = pd.npResult.m_normal.getComponent(2).getReal();
-                BGSMaterialType* pMaterial = GetMaterialAtImpact(0, hitLocation, pd.npResult, 0, BGSBodyPartDefs::LIMB_NONE);
-                SpawnCollisionEffects(0, hitLocation, hitNormal, pMaterial ? pMaterial->eMaterial : 0, true, 0);
+                BGSMaterialType* pmat = GetMaterialAtImpact(0, hitLocation, pd.npResult, 0, BGSBodyPartDefs::LIMB_NONE);
+                SpawnCollisionEffects(0, hitLocation, hitNormal, pmat ? pmat->eMaterial : 0, true, 0);
                 bHit = true;
             }
         }
         if (!bHit && bNearWater) {
             origin.z = fautoWaterHeight;
-            BGSWaterCollisionManager::PlaySplashEffects((1.0f - (fMaxDistance - fWaterDistance) / fMaxDistance) * fRadius * fConeProjectileWaterScaleMult.uValue.f, origin);
+            BGSWaterCollisionManager::PlaySplashEffects((1.0f - (fmaxDistance - fdistanceToWater) / fmaxDistance) * fRadius * fConeProjectileWaterScaleMult.uValue.f, origin);
         }
     }
 }

@@ -199,10 +199,10 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
             if (apStructToLoad && indexValid) {
                 if (success) {
                     if (it != kvarIndexArray.end()) {
-                        unsigned index = *it;
-                        if (index != BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC && !apStructToLoad->pType.pPtr->GetVariableIsConst(index, true)) {
-                            if (index < varCount) {
-                                Variable& dest = apStructToLoad->Variables()[index];
+                        unsigned uivarIndex = *it;
+                        if (uivarIndex != BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC && !apStructToLoad->pType.pPtr->GetVariableIsConst(uivarIndex, true)) {
+                            if (uivarIndex < varCount) {
+                                Variable& dest = apStructToLoad->Variables()[uivarIndex];
                                 if (BSScript_TypeInfo_GetRawType(&kvariableRead.VarType) == 1 &&
                                     BSScript_TypeInfo_GetObjectTypeInfo(&kvariableRead.VarType)->sName.pData == sBaseObjectNameC_BSScriptStruct.pData)
                                     dest.FromObject(kvariableRead.AsObjectReference());
@@ -210,7 +210,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
                                     dest = kvariableRead;
                             } else {
                                 char serrorText[1024];
-                                BSsprintf(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab_2, index, apStructToLoad->pType.pPtr->sName.QString());
+                                BSsprintf(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab_2, uivarIndex, apStructToLoad->pType.pPtr->sName.QString());
                                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
                             }
                         }

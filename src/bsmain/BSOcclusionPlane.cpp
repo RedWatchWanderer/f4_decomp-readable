@@ -51,17 +51,17 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arCloneData)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0x10, true);
-    BSOcclusionPlane* result;
+    BSOcclusionPlane* pobj;
     if (storage)
-        result = static_cast<BSOcclusionPlane*>(BSOcclusionPlane_ctor(storage));
+        pobj = static_cast<BSOcclusionPlane*>(BSOcclusionPlane_ctor(storage));
     else
-        result = 0;
+        pobj = 0;
 
-    BSOcclusionShape_CopyMembers(self, result, arCloneData);
+    BSOcclusionShape_CopyMembers(self, pobj, arCloneData);
     void* link = self->link;
-    result->link = link;
-    result->enabled = true;
-    return result;
+    pobj->link = link;
+    pobj->enabled = true;
+    return pobj;
 }
 }   // namespace ns_BSOcclusionPlane_CreateClone
 
@@ -146,10 +146,10 @@ void BSOcclusionPlane::UpdateVertices() {
         NiPoint3 width = rotateOffset(kRotation, localWidth);
         NiPoint3 height = rotateOffset(kRotation, localHeight);
         NiPoint3 sum = width + height;
-        NiPoint3 difference = width - height;
-        kCachedVertices[3] = subtractOffset(kCenter, difference);
+        NiPoint3 kXmZ = width - height;
+        kCachedVertices[3] = subtractOffset(kCenter, kXmZ);
         kCachedVertices[2] = subtractOffset(kCenter, sum);
-        kCachedVertices[1] = addOffset(kCenter, difference);
+        kCachedVertices[1] = addOffset(kCenter, kXmZ);
         kCachedVertices[0] = addOffset(kCenter, sum);
         bDirtyVertices = false;
     }

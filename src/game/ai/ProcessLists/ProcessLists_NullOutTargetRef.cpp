@@ -277,9 +277,9 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                             AIProcess_RemoveSpokenToActor(pProcess, static_cast<Actor *>(apRef));
                         TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pProcess);
                         if (pRunOnce) {
-                            ActorPackage *pRunning = AIProcess_GetActorPackageThatIsRunning(pProcess);
-                            if (pRunning) {
-                                RefTarget sppactarget(pRunning->hTarget);
+                            ActorPackage *pdata = AIProcess_GetActorPackageThatIsRunning(pProcess);
+                            if (pdata) {
+                                RefTarget sppactarget(pdata->hTarget);
                                 if (sppactarget == apRef)
                                     Actor_EndInterruptPackage(spactor, false);
                             } else if (pRunOnce->ucPackType == 0x1c) {

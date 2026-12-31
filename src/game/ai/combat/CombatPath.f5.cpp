@@ -544,22 +544,22 @@ void CombatPath::GetSpeedName(char* apSpeedName, unsigned int auiLength) const
     }
     if (!spactor.spObject.getPtr())
         return;
-    float fCurrentSpeed;
+    float fspeed;
     if (spRequest->spDefaultParameters.GetPtr())
     {
-        fCurrentSpeed = spactor.spObject.getPtr()->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
+        fspeed = spactor.spObject.getPtr()->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
     }
     else
-        fCurrentSpeed = 0.0f;
+        fspeed = 0.0f;
     for (int iSpeed = SPEED_RUN; iSpeed >= SPEED_NONE; --iSpeed)
     {
         float fSpeed = CalculateSpeed(static_cast<SPEED>(iSpeed));
-        if (fabsf(fCurrentSpeed - fSpeed) < 1.0f)
+        if (fabsf(fspeed - fSpeed) < 1.0f)
         {
             strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[iSpeed]);
             return;
         }
-        if (fCurrentSpeed > fSpeed)
+        if (fspeed > fSpeed)
         {
             strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[iSpeed]);
             strcat_s(apSpeedName, auiLength, "/");

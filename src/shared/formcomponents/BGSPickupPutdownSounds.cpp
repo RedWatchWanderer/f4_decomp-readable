@@ -140,9 +140,9 @@ extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* apForm, bool abR
 {
     void* rbx = nullptr;
     int flags = 0;
-    void* cast = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSPickupPutdownSounds_RTTI_Type_Descriptor, flags);
-    if (cast != nullptr) {
-        rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(cast) + 8);
+    void* pcomponent = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSPickupPutdownSounds_RTTI_Type_Descriptor, flags);
+    if (pcomponent != nullptr) {
+        rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pcomponent) + 8);
         if (rbx != nullptr) {
             return rbx;
         }
@@ -370,18 +370,18 @@ GameSettings* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* apForm, bool abReturnDefaultIfNone)
 {
-    void* result = 0;
-    Object2* sounds = (Object2*)__RTDynamicCast(
+    void* presult = 0;
+    Object2* pcomponent = (Object2*)__RTDynamicCast(
         apForm, 0, &TESForm_RTTI_Type_Descriptor, &BGSPickupPutdownSounds_RTTI_Type_Descriptor, 0);
-    if (sounds != 0)
+    if (pcomponent != 0)
     {
-        result = sounds->pickupSound;
-        if (result != 0)
-            return result;
+        presult = pcomponent->pickupSound;
+        if (presult != 0)
+            return presult;
     }
 
     if (!abReturnDefaultIfNone || apForm == 0)
-        return result;
+        return presult;
 
     GameSettings* settings;
     switch (apForm->cFormType)

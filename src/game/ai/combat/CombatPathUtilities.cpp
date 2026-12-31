@@ -1093,10 +1093,10 @@ CombatPath* CombatPathUtilities::CreateRotatePath(
     pLocation->kLocation.y = pWorldLocation->kLocation.y;
     pLocation->kLocation.z = pWorldLocation->kLocation.z;
     pLocation->pCellOrWorld = pWorldLocation->pCellOrWorld;
-    CombatPath* path =
+    CombatPath* ppath =
         CreateCombatPath<CombatPathRequestRotatePath>(apActor, location, aParameters.Flags | 0x400400);
-    path->GetRequest()->Goal.SetPointToFace(arRotatePoint, DEG_1_CombatPathUtilities * fDefaultAngleTolerance_uValue_str);
-    return path;
+    ppath->GetRequest()->Goal.SetPointToFace(arRotatePoint, DEG_1_CombatPathUtilities * fDefaultAngleTolerance_uValue_str);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateRotatePath
 
@@ -1604,8 +1604,8 @@ struct Cls {
 extern "C" uint32_t CombatPathUtilities_GetGoalIndex(Cls* self)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* rbx = reinterpret_cast<void*(*)(void*)>(vtbl[0x11])(self);
-    if (rbx != nullptr) {
+    void* prequest = reinterpret_cast<void*(*)(void*)>(vtbl[0x11])(self);
+    if (prequest != nullptr) {
         uint32_t eax = CombatPathingRequestMultiGoal_GetClassType_local_static_guard;
         uint32_t edi;
         if ((eax & 1) == 0) {
@@ -1618,10 +1618,10 @@ extern "C" uint32_t CombatPathUtilities_GetGoalIndex(Cls* self)
         } else {
             edi = CombatPathingRequestMultiGoal_GetClassType_uiclassType;
         }
-        void** vtbl2 = *reinterpret_cast<void***>(rbx);
-        uint32_t r = reinterpret_cast<uint32_t(*)(void*)>(vtbl2[1])(rbx);
+        void** vtbl2 = *reinterpret_cast<void***>(prequest);
+        uint32_t r = reinterpret_cast<uint32_t(*)(void*)>(vtbl2[1])(prequest);
         if (r == edi) {
-            return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rbx) + 0x198);
+            return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x198);
         }
     }
     return 0;
@@ -3679,13 +3679,13 @@ public:
     uint32_t Add(A aP0, B aP1, C aP2)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
-        uint32_t index = base.AddUninitialized(functor, this->capacity, sizeof(T));
-        if (index != 0xffffffff)
+        uint32_t iindex = base.AddUninitialized(functor, this->capacity, sizeof(T));
+        if (iindex != 0xffffffff)
         {
             T value(aP0, aP1, aP2);
-            new ((T*)this->data + index) T(value);
+            new ((T*)this->data + iindex) T(value);
         }
-        return index;
+        return iindex;
     }
 
     BSTArrayBase base;      // 0x10
@@ -7039,7 +7039,7 @@ public:
 // src: PDB 1.10.155 0x141200930 (function name, parameter name)
 BSContainer::ForEachResult CombatPathingSolution::ForEachPathSegment(const LocationNearPathFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     NiPoint3A currentPathLocation;
 
     if (spPath && spPath->CurrentPathingNodes.size >= 2 && spPath->ComputeLocationFromParameter(fPosition, currentPathLocation))
@@ -7048,19 +7048,19 @@ BSContainer::ForEachResult CombatPathingSolution::ForEachPathSegment(const Locat
         if (!(fPosition - flooredPosition >= 0.0f))
             flooredPosition -= real_3f800000;
         unsigned int startIndex = static_cast<unsigned int>(static_cast<int>(flooredPosition));
-        for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && result == BSContainer::Continue; ++i)
+        for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && eresult == BSContainer::Continue; ++i)
         {
             float startFraction = (i == startIndex) ? fPosition - static_cast<float>(startIndex) : 0.0f; // Q14: the first segment's fraction, kept for the bytes (420 B with it, 426 B without; the PDB lists no such local)
             const NiPoint3* startLocation = (i == startIndex) ? &currentPathLocation : &spPath->CurrentPathingNodes[i].Location; // Q14: the segment's start point, kept for the bytes (420 B with it, 419 B without; the PDB lists no such local)
             const NiPoint3* endLocation = &spPath->CurrentPathingNodes[i + 1].Location; // Q14: the segment's end point, kept for the bytes (420 B either way, but without it the instruction scheduling differs; the PDB lists no such local)
-            result = arFunctor.CombatPathUtilities_lambda_3d75c1ac_operator_call(Segment(
+            eresult = arFunctor.CombatPathUtilities_lambda_3d75c1ac_operator_call(Segment(
                 *startLocation,
                 *endLocation,
                 i,
                 startFraction));
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatPathingSolution_ForEachPathSegment_lambda_3d75c1ac
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

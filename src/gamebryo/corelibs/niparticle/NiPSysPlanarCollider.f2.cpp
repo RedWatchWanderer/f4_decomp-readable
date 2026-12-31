@@ -149,10 +149,10 @@ NiPSysCollider* NiPSysPlanarCollider::Resolve(float fInitialTime, float& fCollis
         float duration = fCollisionTime - fInitialTime;
         NiPoint3 travel = velocity * duration;
         float normalTravel = m_kPlane.m_kNormal.Dot(travel);
-        float endDistance = startDistance + normalTravel;
-        if (fabsf(endDistance) < 0.001f)
-            endDistance = 0.0f;
-        if (endDistance * startDistance < 0.0f) {
+        float fSum = startDistance + normalTravel;
+        if (fabsf(fSum) < 0.001f)
+            fSum = 0.0f;
+        if (fSum * startDistance < 0.0f) {
             float interval = -(duration * startDistance / normalTravel);
             NiPoint3 point = arPosition + velocity * interval;
             // Initialize the rounding tolerance on the first crossing.

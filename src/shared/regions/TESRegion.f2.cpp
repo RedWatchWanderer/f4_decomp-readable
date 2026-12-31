@@ -22,15 +22,15 @@ struct TESRegion
 
 float TESRegion::GetRegionMinX()
 {
-    float result = real_7f7fffff;
-    Node* node = pPointLists;
-    while (node && node->unknown000) {
-        float value = TESRegionPointList_GetMinX(node->unknown000);
-        if (value < result)
-            result = value;
-        node = node->unknown008;
+    float fxMin = real_7f7fffff;
+    Node* pcurrent = pPointLists;
+    while (pcurrent && pcurrent->unknown000) {
+        float ftemp = TESRegionPointList_GetMinX(pcurrent->unknown000);
+        if (ftemp < fxMin)
+            fxMin = ftemp;
+        pcurrent = pcurrent->unknown008;
     }
-    return result;
+    return fxMin;
 }
 }   // namespace ns_TESRegion_GetRegionMinX
 
@@ -55,14 +55,14 @@ struct TESRegion
 
 float TESRegion::GetRegionMinY()
 {
-    float result = real_7f7fffff;
-    Node* node = pPointLists;
-    while (node && node->unknown000) {
-        float value = TESRegionPointList_GetMinY(node->unknown000);
-        if (value < result)
-            result = value;
-        node = node->unknown008;
+    float fyMin = real_7f7fffff;
+    Node* pcurrent = pPointLists;
+    while (pcurrent && pcurrent->unknown000) {
+        float ftemp = TESRegionPointList_GetMinY(pcurrent->unknown000);
+        if (ftemp < fyMin)
+            fyMin = ftemp;
+        pcurrent = pcurrent->unknown008;
     }
-    return result;
+    return fyMin;
 }
 }   // namespace ns_TESRegion_GetRegionMinY

@@ -164,10 +164,10 @@ extern "C" const float real_3f800000;
 // src: PC_PDB_2019 0x140714000
 void BGSProcedureWait::Process(BGSProcessContext& arContext) const
 {
-    Actor& actor = arContext.params.actor;
-    AIProcess* process = actor.GetProcess();
-    if (process) {
-        const float deltaTime = actor.GetProcessLevel() == 0 ? arContext.params.deltaTime : process->GetTimeDelta();
+    Actor& ractor = arContext.params.actor;
+    AIProcess* pproc = ractor.GetProcess();
+    if (pproc) {
+        const float deltaTime = ractor.GetProcessLevel() == 0 ? arContext.params.deltaTime : pproc->GetTimeDelta();
         BGSProcedureWaitExecState& state = static_cast<BGSProcedureWaitExecState&>(*arContext.execState);
         if (state.remainingTime < 0.0f) {
             const BGSPackageDataFloat* duration =
@@ -176,8 +176,8 @@ void BGSProcedureWait::Process(BGSProcessContext& arContext) const
         }
 
         const BGSPackageDataBool* stop = GetParam<BGSPackageDataBool>(arContext.params.packageData, kStopMoving);
-        if (stop && stop->GetValue() && actor.GetMoving())
-            actor.StopMoving(real_3f800000);
+        if (stop && stop->GetValue() && ractor.GetMoving())
+            ractor.StopMoving(real_3f800000);
 
         if (state.remainingTime > 0.0f) {
             state.remainingTime -= deltaTime;

@@ -18,11 +18,11 @@ extern "C" void BSClothJobs_Clear();
 
 extern "C" void JobListManager_FinishClothStep()
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_2) + 0xB8);
-    if (p != nullptr) {
-        void* r = TESObjectCELL_GetbhkWorld(p);
-        if (r != nullptr) {
-            bhkWorld_FinishClothStep(r);
+    void* pcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_2) + 0xB8);
+    if (pcell != nullptr) {
+        void* pworld = TESObjectCELL_GetbhkWorld(pcell);
+        if (pworld != nullptr) {
+            bhkWorld_FinishClothStep(pworld);
         }
     }
     BSClothJobs_Clear();
@@ -121,26 +121,26 @@ public:
 
 void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 {
-	bool bSkip = false;
+	bool bFixedWorldspace = false;
 	if (!tes_2->m_pField58)
 	{
-		TESWorldSpace* pWorldSpace = tes_2->GetWorldSpace();
-		if (pWorldSpace && (pWorldSpace->uiFlags88 & 0x40) != 0)
-			bSkip = true;
+		TESWorldSpace* pTESWorldSpace = tes_2->GetWorldSpace();
+		if (pTESWorldSpace && (pTESWorldSpace->uiFlags88 & 0x40) != 0)
+			bFixedWorldspace = true;
 	}
 
 	TESObjectCELL* pCell = tes_2->GetCurrentCell();
-	TESWorldSpace* pWorld = static_cast<TESWorldSpace*>(ResolveEffectiveObjectReference(pCell));
-	if (pWorld)
+	TESWorldSpace* pworldSpace = static_cast<TESWorldSpace*>(ResolveEffectiveObjectReference(pCell));
+	if (pworldSpace)
 	{
-		if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3) || bSkip)
+		if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3) || bFixedWorldspace)
 			return;
 
-		BGSTerrainManager* pManager = pWorld->GetTerrainManager(false);
+		BGSTerrainManager* pterrainManager = pworldSpace->GetTerrainManager(false);
 		NiPoint3 cameraPos;
 		PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraPos, true);
 		BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_TYPE_PARTIAL;
-		pManager->Update(cameraPos, eType, false);
+		pterrainManager->Update(cameraPos, eType, false);
 	}
 	else
 	{
@@ -251,19 +251,19 @@ extern "C" void CELLJobs_BuildParticleUpdateJobList(void* jobList);
 extern "C" void JobListManager_BuildClothJobs(void* jobList);
 // JobListManager::FillDynamicJobList
 void JobListManager_FillDynamicJobList(void*) {
-    void* job = JobListManager_pJobListA[JobListManager_DynamicJobListIndex];
-    BSJobs_JobList_InsertSyncPoint(job, BSJobs::SYNC_SIGNAL);
+    void* plist = JobListManager_pJobListA[JobListManager_DynamicJobListIndex];
+    BSJobs_JobList_InsertSyncPoint(plist, BSJobs::SYNC_SIGNAL);
     {
         RunAnimationsParams params;
         params.pUnk = 0;
         params.fZero = 0.0f;
         params.fTime = Main_fFrameAnimTime;
-        params.pJobList = job;
+        params.pJobList = plist;
         QueueDeferredCells(params);
     }
-    BSJobs_JobList_InsertSyncPoint(job, BSJobs::SYNC_SYNCHRONIZE);
-    CELLJobs_BuildParticleUpdateJobList(job);
-    JobListManager_BuildClothJobs(job);
+    BSJobs_JobList_InsertSyncPoint(plist, BSJobs::SYNC_SYNCHRONIZE);
+    CELLJobs_BuildParticleUpdateJobList(plist);
+    JobListManager_BuildClothJobs(plist);
 }
 }   // namespace ns_JobListManager_FillDynamicJobList
 

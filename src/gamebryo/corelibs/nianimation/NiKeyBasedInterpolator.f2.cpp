@@ -116,25 +116,25 @@ void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float&
 {
     fBeginKeyTime = FLT_MAX;
     arEnd = -FLT_MAX;
-    const unsigned short usChannelCount = GetKeyChannelCount();
-    for (unsigned short us = 0; us < usChannelCount; us++) {
+    const unsigned short channelCount = GetKeyChannelCount();
+    for (unsigned short currentChannel = 0; currentChannel < channelCount; currentChannel++) {
         float channelBegin = FLT_MAX;
-        float fEnd = -FLT_MAX;
-        const unsigned int uiNumKeys = GetKeyCount(us);
+        float channelEnd = -FLT_MAX;
+        const unsigned int uiNumKeys = GetKeyCount(currentChannel);
         if (uiNumKeys > 0) {
-            NiAnimationKey* pkBeginKey = GetKeyAt(0, us);
-            NiAnimationKey* pkEndKey = GetKeyAt(uiNumKeys - 1, us);
+            NiAnimationKey* pkBeginKey = GetKeyAt(0, currentChannel);
+            NiAnimationKey* pkEndKey = GetKeyAt(uiNumKeys - 1, currentChannel);
             if (pkBeginKey && pkEndKey) {
-                if (GetKeyType(us) == NiAnimationKey::EULERKEY) {
-                    static_cast<NiEulerRotKey*>(pkBeginKey)->GetActiveTimeRange(channelBegin, fEnd);
+                if (GetKeyType(currentChannel) == NiAnimationKey::EULERKEY) {
+                    static_cast<NiEulerRotKey*>(pkBeginKey)->GetActiveTimeRange(channelBegin, channelEnd);
                 } else {
                     channelBegin = pkBeginKey->GetTime();
-                    fEnd = pkEndKey->GetTime();
+                    channelEnd = pkEndKey->GetTime();
                 }
             }
         }
         fBeginKeyTime = channelBegin < fBeginKeyTime ? channelBegin : fBeginKeyTime;
-        arEnd = fEnd > arEnd ? fEnd : arEnd;
+        arEnd = channelEnd > arEnd ? channelEnd : arEnd;
     }
 }
 

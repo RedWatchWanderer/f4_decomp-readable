@@ -1088,9 +1088,9 @@ struct Lambda
 
 void Lambda::operator()(BSFixedString& arOut) const
 {
-    TESForm* pForm = TESForm::GetFormByNumericID(pInfo->uiFormID);
+    TESForm* pscene = TESForm::GetFormByNumericID(pInfo->uiFormID);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
-    buffer.SPrintF(str_scene_s_08X_s, !pForm ? str_null : pForm->GetFormEditorID(), pInfo->uiFormID, pInfo->iState == 0 ? str_begin : str_end);
+    buffer.SPrintF(str_scene_s_08X_s, !pscene ? str_null : pscene->GetFormEditorID(), pInfo->uiFormID, pInfo->iState == 0 ? str_begin : str_end);
     arOut = buffer;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_5b7ab3e5_operator_call
@@ -1154,9 +1154,9 @@ struct SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 
 BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call::BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call(BSFixedString* aSourceName)
 {
-	SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* form = TESForm_GetFormByNumericID(state->formId);
+	SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* pscene = TESForm_GetFormByNumericID(state->formId);
 	TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call buffer;
-	const char* name = NameOf(form);
+	const char* name = NameOf(pscene);
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) phase %u", name, state->formId, state->phase + 1);
 	return *aSourceName = buffer.overflow ? buffer.overflow : str_empty;
 }

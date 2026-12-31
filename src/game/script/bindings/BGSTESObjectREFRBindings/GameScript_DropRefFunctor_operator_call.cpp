@@ -213,10 +213,10 @@ extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
 // src: PC_PDB_2019 0x1413fe430
 BSScript::Variable GameScript::DropRefFunctor::operator()()
 {
-    TESForm* pform = TESForm_GetFormByNumericID(uiFormID);
-    if (pform)
+    TESForm* prefOrContainerForm = TESForm_GetFormByNumericID(uiFormID);
+    if (prefOrContainerForm)
     {
-        TESObjectREFR* droppedRef = pform->IsReference();
+        TESObjectREFR* droppedRef = prefOrContainerForm->IsReference();
         if (droppedRef)
         {
             PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(bSilent, false);
@@ -224,7 +224,7 @@ BSScript::Variable GameScript::DropRefFunctor::operator()()
         }
         else
         {
-            LogFormError(pform, "is not a reference and so cannot be dropped as one", pVM, uiStackID, BSScript::ErrorLogger::kError);
+            LogFormError(prefOrContainerForm, "is not a reference and so cannot be dropped as one", pVM, uiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else

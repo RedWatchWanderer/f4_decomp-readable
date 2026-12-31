@@ -93,9 +93,9 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
     pProcedureExecState = NULL;
     if (apPackage)
     {
-        CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(apPackage);
-        if (source)
-            data.BGSPackageDataList_Copy(&source->data);
+        CustomActorPackageData_Source* pcustomData = TESPackage_GetCustomPackageData(apPackage);
+        if (pcustomData)
+            data.BGSPackageDataList_Copy(&pcustomData->data);
     }
     return this;
 }
@@ -293,31 +293,31 @@ typedef const char* (*GetFormNameFn)(void* object);
 
 void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    TESPackage* package = apCustomLoadGameBuffer->pPackage;
-    TESCustomPackageData* custom = package ? package->GetCustomPackageData() : 0;
+    TESPackage* ppack = apCustomLoadGameBuffer->pPackage;
+    TESCustomPackageData* pcustomData = ppack ? ppack->GetCustomPackageData() : 0;
 
-    if (package->type == 0x30)
-        custom->BuildKeepAnEyeOnProcedureTree();
-    else if (package->type == 0x31)
-        custom->BuildWarnToLeaveProcedureTree();
-    else if (package->type == 0x21)
-        custom->BuildWaitForDialogueProcedureTree();
+    if (ppack->type == 0x30)
+        pcustomData->BuildKeepAnEyeOnProcedureTree();
+    else if (ppack->type == 0x31)
+        pcustomData->BuildWarnToLeaveProcedureTree();
+    else if (ppack->type == 0x21)
+        pcustomData->BuildWaitForDialogueProcedureTree();
 
     if (self->execState)
     {
         ((SetFormFn)self->execState->vtable->fn[8])(self->execState, apCustomLoadGameBuffer->pBuffer);
 
-        if (!package->IsCreated() && custom && LinkedNode_GetFinalValue(custom))
+        if (!ppack->IsCreated() && pcustomData && LinkedNode_GetFinalValue(pcustomData))
         {
-            LinkedNodeValue* value = (LinkedNodeValue*)LinkedNode_GetFinalValue(custom);
+            LinkedNodeValue* value = (LinkedNodeValue*)LinkedNode_GetFinalValue(pcustomData);
             if (!((AcceptStateFn)value->vtable->fn[17])(value, self->execState))
             {
-                uint32_t formID = package->formID;
+                uint32_t formID = ppack->formID;
                 SaveGameWarning(str_Resetting_out_of_date_exec_state_data_fr,
-                                ((GetFormNameFn)package->vtable->fn[58])(package), formID);
+                                ((GetFormNameFn)ppack->vtable->fn[58])(ppack), formID);
                 BGSProcedureTreeExecStateFactory::DestroySafe(self->execState);
                 self->execState = 0;
-                ((SetFormFn)self->vtable->fn[8])(self, package);
+                ((SetFormFn)self->vtable->fn[8])(self, ppack);
             }
         }
     }

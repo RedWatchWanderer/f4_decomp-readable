@@ -271,12 +271,12 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         break;
     case 0:
         if (message->Data()) {
-            MessageData* data = message->Data();
-            if (data) {
-                if (data->name.data == InterfaceStrings_QOnPipboyOpening()->data) {
+            MessageData* pdata = message->Data();
+            if (pdata) {
+                if (pdata->name.data == InterfaceStrings_QOnPipboyOpening()->data) {
                     PipboyMenu_DoInitAnimation(menu);
-                } else if (data->name.data == InterfaceStrings_QTerminalRenderOverride()->data) {
-                    if (data->enabled) {
+                } else if (pdata->name.data == InterfaceStrings_QTerminalRenderOverride()->data) {
+                    if (pdata->enabled) {
                         BSFixedString_operator_assign(&menu->CustomRendererName, BSFixedString_QEmptyString());
                         PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
                         Inventory3DManager_DisableRendering(&manager->_3DModelManager, InterfaceStrings_QTerminalRenderOverride());
@@ -302,8 +302,8 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         }
         if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
             goto forwardMessage;
-        MouseEvent* event = message->Data()->event;
-        if (event->type - 1 > 3)
+        MouseEvent* pevent = message->Data()->event;
+        if (pevent->type - 1 > 3)
             goto forwardMessage;
         void* root;
         void* node = 0;
@@ -318,9 +318,9 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
             firstPerson = true;
         } else {
             root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
-            Renderer* model = Interface3D_Renderer_GetByName(&menu->CustomRendererName);
-            if (model)
-                node = model->node;
+            Renderer* prenderer = Interface3D_Renderer_GetByName(&menu->CustomRendererName);
+            if (prenderer)
+                node = prenderer->node;
             horizontal = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
             vertical = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
         }
@@ -336,12 +336,12 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
                 UIUtils_GetRefractionOffset(&left, &refractOffsetY);
                 Viewport viewport;
                 menu->pUIMovie->GetViewport(&viewport);
-                event->x = (left + newX) * viewport.bufferWidth;
-                event->y = (refractOffsetY + newY) * viewport.bufferHeight;
+                pevent->x = (left + newX) * viewport.bufferWidth;
+                pevent->y = (refractOffsetY + newY) * viewport.bufferHeight;
                 IMenu_ProcessMessage(menu, message);
-            } else if (event->type == 3) {
-                event->x = 1.17549435e-38f;
-                event->y = 1.17549435e-38f;
+            } else if (pevent->type == 3) {
+                pevent->x = 1.17549435e-38f;
+                pevent->y = 1.17549435e-38f;
                 IMenu_ProcessMessage(menu, message);
             }
         }

@@ -544,10 +544,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const CREATURE_SOUND& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<CREATURE_SOUND*>(array->data) + index) CREATURE_SOUND(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<CREATURE_SOUND*>(array->data) + iindex) CREATURE_SOUND(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add
 

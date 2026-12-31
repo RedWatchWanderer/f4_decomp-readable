@@ -208,19 +208,19 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
                                                 const CombatPathingRequest &arRequest,
                                                 const BSPathingLocation &arStart,
                                                 const BSPathingLocation &arDestination, float afSearchDistance) {
-    CombatPath *pPath = CombatPathUtilities::CreatePath(&arPartner, arDestination, -1.0f, CombatPathFlag(0x400415));
-    AssignLocation(pPath->GetRequest()->Start.Location, arStart);
+    CombatPath *ppath = CombatPathUtilities::CreatePath(&arPartner, arDestination, -1.0f, CombatPathFlag(0x400415));
+    AssignLocation(ppath->GetRequest()->Start.Location, arStart);
     float fRadius = arRequest.ActorAttributes.fRadius;
-    float fPathRadius = pPath->GetRequest()->ActorAttributes.fRadius;
-    pPath->GetRequest()->ActorAttributes.fRadius = fPathRadius > fRadius ? fPathRadius : fRadius;
+    float fPathRadius = ppath->GetRequest()->ActorAttributes.fRadius;
+    ppath->GetRequest()->ActorAttributes.fRadius = fPathRadius > fRadius ? fPathRadius : fRadius;
     unsigned int uiActorID = arActor.formID;
-    pPath->GetRequest()->SetActorAvoidanceParametersIgnoreOneActor(uiActorID);
-    pPath->GetRequest()->SetActorLockData(arRequest.ActorAttributes.spLockData);
-    pPath->GetRequest()->fSearchDistance = afSearchDistance;
+    ppath->GetRequest()->SetActorAvoidanceParametersIgnoreOneActor(uiActorID);
+    ppath->GetRequest()->SetActorLockData(arRequest.ActorAttributes.spLockData);
+    ppath->GetRequest()->fSearchDistance = afSearchDistance;
     const CombatPathingSearchArea *pSearchArea = arRequest.pSearchArea;
     unsigned short usShapeID = CombatArea::GetShapeID();
-    pPath->GetRequest()->AddSearchArea(pSearchArea, usShapeID);
-    return pPath;
+    ppath->GetRequest()->AddSearchArea(pSearchArea, usShapeID);
+    return ppath;
 }
 }   // namespace ns_CombatSharedPath_CreatePartnerPath
 

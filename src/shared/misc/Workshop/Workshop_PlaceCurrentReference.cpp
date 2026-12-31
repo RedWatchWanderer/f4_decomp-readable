@@ -429,20 +429,20 @@ bool PlaceCurrentReference(const ContextData &arContext) {
             UsedItemArray useditemsA;
             unsigned int uicolumn = 0;
             Workshop::WorkshopMenuNode *pnode = bisSpline ? 0 : Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
-            BGSConstructibleObject *precipe = (pnode && !Workshop_bEditMode) ? pnode->pRecipe : 0;
+            BGSConstructibleObject *pobj = (pnode && !Workshop_bEditMode) ? pnode->pRecipe : 0;
             // Evaluate the build checks even when placing a spline.
             const bool bfree = (PlayerCharacter_IsGodMode() || Workshop_FreeBuild()) | bisSpline;
             if (bvalid && (busedDeleted || Workshop_bEditMode || bfree ||
-                           (spworkshopsharedcont && precipe &&
-                            BGSConstructibleObject_RefHasRequiredItems(precipe, *spworkshopsharedcont, &useditemsA, false)))) {
+                           (spworkshopsharedcont && pobj &&
+                            BGSConstructibleObject_RefHasRequiredItems(pobj, *spworkshopsharedcont, &useditemsA, false)))) {
                 bplaced = true;
                 Workshop_StartBuildTimer(*spcurrentItem);
                 if (!Workshop_bEditMode)
                     Workshop_Budget_AddObject(*spcurrentItem);
                 Workshop_PerformBedChecksG = !bisSpline;
-                if (!Workshop_bEditMode && !Workshop_bInfiniteItems_uValue_str && !busedDeleted && !bfree && precipe) {
-                    RewardWorkshopExperience(*precipe);
-                    nsWorkbenchUtils_GiveSpareChangeToPlayer(precipe->pRequiredItems, useditemsA, *spworkshop, false);
+                if (!Workshop_bEditMode && !Workshop_bInfiniteItems_uValue_str && !busedDeleted && !bfree && pobj) {
+                    RewardWorkshopExperience(*pobj);
+                    nsWorkbenchUtils_GiveSpareChangeToPlayer(pobj->pRequiredItems, useditemsA, *spworkshop, false);
                     for (const auto &item : useditemsA) {
                         const char *pcmessage;
                         if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str && (pcmessage = Workshop_sWorkshopItemsUsed_uValue_str) != 0 && *pcmessage) {

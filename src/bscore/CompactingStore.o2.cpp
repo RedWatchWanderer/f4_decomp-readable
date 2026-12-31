@@ -134,9 +134,9 @@ FreeBlock* Store::AddPages(uint64_t auiAmount)
 {
     FreeBlock* result = 0;
     BlockHeader* last = pLastBlock;
-    bool lastIsFree = last && !(last->uiSizeAndFlags & 1);
+    bool blastBlockIsFree = last && !(last->uiSizeAndFlags & 1);
     char* allocEnd = (char*)pAllocEnd;
-    char* start = lastIsFree ? (char*)last : allocEnd;
+    char* start = blastBlockIsFree ? (char*)last : allocEnd;
     uint64_t limit = (uint64_t)pStoreBlockMin & 0xffff0000;
     char* newEnd = (char*)(((uint64_t)(start + auiAmount + 0x10017)) & 0xffff0000);
     uint64_t size = newEnd - allocEnd;
@@ -145,7 +145,7 @@ FreeBlock* Store::AddPages(uint64_t auiAmount)
         if (VirtualAlloc(allocEnd, size, 0x1000, 4))
         {
             BlockHeader* block = (BlockHeader*)start;
-            if (lastIsFree)
+            if (blastBlockIsFree)
                 RemoveFreeBlock(block, block->uiSizeAndFlags);
             else
                 pLastBlock = block;

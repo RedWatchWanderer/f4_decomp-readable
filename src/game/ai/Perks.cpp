@@ -1204,17 +1204,17 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = auiArg1;
 	v1->u8 = 1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x1409c9b70  game/ai/Perks.cpp:63
@@ -1371,16 +1371,16 @@ typedef bool (*EntryMatches)(const KeyedEntry* entry, const void* key);
 
 uint32_t Find_ReferenceCountedPerk(const KeyedArray* arArray, const void* const& arValue, uint32_t aiStartIndex, EntryMatches arFunctor)
 {
-    uint32_t found = UINT32_MAX;
-    const uint32_t count = arArray->count;
-    for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
+    uint32_t iretIndex = UINT32_MAX;
+    const uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == UINT32_MAX; ++i)
     {
-        if (arFunctor(&arArray->entries[index], arValue))
+        if (arFunctor(&arArray->entries[i], arValue))
         {
-            found = index;
+            iretIndex = i;
         }
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_ReferenceCountedPerk
 

@@ -311,11 +311,11 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         if (ref->cFormType == 0x41 ? ref : 0)
         {
             Actor* actor = ref && ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
-            const BGSObjectInstanceExtra* extra =
+            const BGSObjectInstanceExtra* pmodextra =
                 AttachModsForBipedObject(aeAttachmentType, *actor, clone, argstype,
                               PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, part ? &part->HandleList : 0);
             if (part)
-                BIPOBJECT_SetModExtra(part, extra);
+                BIPOBJECT_SetModExtra(part, pmodextra);
         }
         const BGSModelMaterialSwap* swap = apModel->GetMaterialSwap();
         BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(clone, swap, 0, part ? part->Parent.spInstanceData : 0, 0);

@@ -118,8 +118,8 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         BSBitReader flags = { static_cast<const uint64_t*>(QVariableUserFlags()), 0 };
         const VariableInfo* var = QVariables();
-        const VariableInfo* end = var + uiVariableCount;
-        for (; var != end && result == kContinue; ++var) {
+        const VariableInfo* pend = var + uiVariableCount;
+        for (; var != pend && result == kContinue; ++var) {
             unsigned userFlags = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32)

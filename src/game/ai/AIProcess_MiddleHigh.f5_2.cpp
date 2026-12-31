@@ -532,18 +532,18 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
         apActor->ForEachAnimationGraph(hasRagdollFunc);
         if (!hasRagdollFunc.bSuccess)
         {
-            bhkCharacterController* pCharController = apActor->GetCharController();
-            if (pCharController)
+            bhkCharacterController* pcontroller = apActor->GetCharController();
+            if (pcontroller)
             {
                 NiPoint3 targetLocation;
-                pCharController->GetPosition(targetLocation);
+                pcontroller->GetPosition(targetLocation);
                 NiPoint3 dir = targetLocation - aSourceLocation;
                 dir.z = 0.0f;
                 dir.Unitize();
                 float fScale = afMagnitude / fMagicExplosionPowerMax.Float();
                 dir *= fMagicExplosionIncorporealMult.Float() * fScale;
                 NiPoint3A vel(dir);
-                pCharController->SetVelocityModifier(vel, fMagicExplosionIncorporealTime.Float() * fScale);
+                pcontroller->SetVelocityModifier(vel, fMagicExplosionIncorporealTime.Float() * fScale);
             }
             return;
         }
@@ -555,15 +555,15 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
         }
 
         ComputeLastTimeProcessed();
-        NiAVObject* pRoot3D = apActor->GetRoot3D();
-        if (!pRoot3D)
+        NiAVObject* apObject = apActor->GetRoot3D();
+        if (!apObject)
         {
             return;
         }
 
         if (pMiddleHigh->spPenetrationDetectUtil)
         {
-            pMiddleHigh->spPenetrationDetectUtil->Initialize(pRoot3D, apActor->GetCollisionFilter().GetGroup());
+            pMiddleHigh->spPenetrationDetectUtil->Initialize(apObject, apActor->GetCollisionFilter().GetGroup());
         }
 
         bhkWorld* pWorld = apActor->pParentCell ? apActor->pParentCell->GetHavokWorld() : 0;
@@ -587,11 +587,11 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
         }
         else
         {
-            bhkWorld::SetMotion(pRoot3D, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
+            bhkWorld::SetMotion(apObject, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
         }
 
         NiUpdateData UpdateData;
-        ProcessForwardableRequest(pRoot3D, &UpdateData);
+        ProcessForwardableRequest(apObject, &UpdateData);
 
         hkVector4f loc;
         loc.m_quad.m128_f32[0] = fBS2HkScaleSC_AIProcess_MiddleHigh * aSourceLocation.x;
@@ -601,7 +601,7 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
 
         if (afMagnitude > 0.0f)
         {
-            TESHavokUtilities::AddExplosionImpulse(pRoot3D, loc, afMagnitude, 0);
+            TESHavokUtilities::AddExplosionImpulse(apObject, loc, afMagnitude, 0);
         }
     }
     else if (apActor->pRace && apActor->pRace->GetNoKnockdowns() && !apActor->IsDead(true) && !apActor->IsImmobile())

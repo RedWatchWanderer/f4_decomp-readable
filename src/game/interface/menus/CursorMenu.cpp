@@ -386,10 +386,10 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
 {
     if (!(apMessageData == 0)) {
-        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(apMessageData + 0x28);
-        if (!((value151 & (1u << 16)) == 0)) {
+        const uint32_t topMenuFlags = *reinterpret_cast<const uint32_t*>(apMessageData + 0x28);
+        if (!((topMenuFlags & (1u << 16)) == 0)) {
             BSFixedString_operator_assign((self + 0x48), (apMessageData + 0x20));
-            if (!((value151 & (1u << 15)) == 0)) {
+            if (!((topMenuFlags & (1u << 15)) == 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x8000);
             } else {
                 *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) & 0xffff7fffu);

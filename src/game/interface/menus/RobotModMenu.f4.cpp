@@ -577,22 +577,22 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
     SetCurrentModTreeNode();
     Scaleform::GFx::Value entryList;
     ModChoiceList.GetMember("entryList", &entryList);
-    unsigned int equipped = unsigned int(-1);
+    unsigned int selectedIndex = unsigned int(-1);
     if (entryList.IsArray()) {
-        for (unsigned int i = 0; equipped == unsigned int(-1) && i < entryList.GetArraySize(); ++i) {
+        for (unsigned int i = 0; selectedIndex == unsigned int(-1) && i < entryList.GetArraySize(); ++i) {
             Scaleform::GFx::Value element;
             Scaleform::GFx::Value equipState;
             entryList.GetElement(i, &element);
             element.GetMember("equipState", &equipState);
             if (equipState.IsInt() && equipState.GetInt() > 0) {
-                equipped = i;
+                selectedIndex = i;
             }
         }
     }
-    if (equipped == unsigned int(-1)) {
-        equipped = modChoiceIndex;
+    if (selectedIndex == unsigned int(-1)) {
+        selectedIndex = modChoiceIndex;
     }
-    lastModChoiceIndex = equipped;
+    lastModChoiceIndex = selectedIndex;
     if (aiIndex >= 0 && aiIndex < int(modChoiceArray.size)) {
         modChoiceIndex = aiIndex;
     } else {
@@ -600,7 +600,7 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
     }
     if (modChoiceIndex < modChoiceArray.size) {
         const BGSMod::Attachment::Mod* oldMod =
-            BuildABot_pCurrentModNode && !BuildABot_pCurrentModNode->GetCurrentNode() ? 0 : modChoiceArray.data[equipped].mod;
+            BuildABot_pCurrentModNode && !BuildABot_pCurrentModNode->GetCurrentNode() ? 0 : modChoiceArray.data[selectedIndex].mod;
         BuildABot::QueuePreviewMod(modChoiceArray.data[modChoiceIndex].mod, oldMod);
         _lambda_4b98dd3bcad6846856d46cea22ab982b_ lambda = { aEntryList, this };
         if (modChoiceArray.data[modChoiceIndex].recipe) {
@@ -1310,16 +1310,16 @@ extern const char str_RequestUpdate[];
 // src: PC_PDB_2019 0x140bac040
 void RobotModMenu::UpdateModSlotList()
 {
-    TESBoundObject* object = GetCurrentObj();
+    TESBoundObject* pobj = GetCurrentObj();
     SmartPtr sprobot;
     sprobot = GetSmartPointer(BuildABot::QBuildRobot());
-    if (object) {
+    if (pobj) {
         ComponentFunctor.components.clear();
         SlotObjects.reset();
-        if (object->formType == kMISC) {
-            FindMiscItemComponents(object);
+        if (pobj->formType == kMISC) {
+            FindMiscItemComponents(pobj);
         } else if (sprobot.object) {
-            FindWeaponMods(object, ModSlotList);
+            FindWeaponMods(pobj, ModSlotList);
             Scaleform::GFx::Value currentSlotObjectIndex;
             Scaleform::GFx::Value weapIndex(uiSlotObjectIndex);
             if (ModSlotList.GetMember(str_selectedIndex, &currentSlotObjectIndex) && currentSlotObjectIndex.IsInt() && currentSlotObjectIndex.GetInt() == -1) {
@@ -1554,13 +1554,13 @@ void RobotModMenu::FindWeaponMods(TESBoundObject* apObject, Scaleform::GFx::Valu
     SlotIndexMap.Free();
     BuildABot::ModTreeNode* pmodNode = 0;
     _lambda_fcd8abc5d4fcaf03d6ce9a082a4c11df_ addSlot = { this, pmodNode };
-    BGSListForm* categories = RobotWorkBench_SlotSubLists_pForm;
+    BGSListForm* pslotSubList = RobotWorkBench_SlotSubLists_pForm;
     Scaleform::GFx::Value selectedIndex;
     ItemList.GetMember("selectedIndex", &selectedIndex);
     unsigned int index = selectedIndex.IsInt() && selectedIndex.GetInt() >= 0 ? selectedIndex.GetInt() : 0;
-    if (categories && index < categories->QSizeOfArray() && categories->GetItemAtIndex(index)) {
+    if (pslotSubList && index < pslotSubList->QSizeOfArray() && pslotSubList->GetItemAtIndex(index)) {
         _lambda_6230ca1aedcd4913f47982be3879aa07_ lambda = { pmodNode, addSlot };
-        BGSListForm* forms = static_cast<BGSListForm*>(categories->GetItemAtIndex(index));
+        BGSListForm* forms = static_cast<BGSListForm*>(pslotSubList->GetItemAtIndex(index));
         TESForm** it = forms->begin();
         TESForm** end = forms->end();
         for (; it != end; ++it) {
@@ -3492,16 +3492,16 @@ void RobotModMenu::onUpdateItemCard()
                 newEntryParam.SetMember(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), Value(type));
             }
 
-            const float carryWeight = robot->GetCarryWeight();
-            const float comparisonCarryWeight = BuildABot_spOriginalInstanceData ? BuildABot_OriginalCarryWeight : carryWeight;
-            entryVal.SetNumber(carryWeight);
+            const float compareCarryWeight = robot->GetCarryWeight();
+            const float comparisonCarryWeight = BuildABot_spOriginalInstanceData ? BuildABot_OriginalCarryWeight : compareCarryWeight;
+            entryVal.SetNumber(compareCarryWeight);
             if (!(S3_RobotModMenu & 2)) {
                 S3_RobotModMenu |= 2;
                 new (&strCarryWeightCS) BSFixedStringCS(sItemCardCarryWt_uValue_str);
                 atexit_atonexit(atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS);
             }
             AddItemCardInfoEntry(infoObj, newEntryParam, strCarryWeightCS, entryVal,
-                                 carryWeight - comparisonCarryWeight, carryWeight, comparisonCarryWeight);
+                                 compareCarryWeight - comparisonCarryWeight, compareCarryWeight, comparisonCarryWeight);
 
             const ActorValueInfo* carryWeightValue = BSTSingletonImplicit<ActorValue>::QInstance().pCARRY_WEIGHT;
             const float maxCarryWeight = robot->actorValueOwner.GetActorValue(carryWeightValue);
@@ -5105,13 +5105,13 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
         }
         group = info ? info->group : 0;
     }
-    void* source = ctx->owner->vtbl->GetSource(ctx->owner);
-    if (source) {
+    void* pmodextra = ctx->owner->vtbl->GetSource(ctx->owner);
+    if (pmodextra) {
         SlotVisit visit = { item, &group, ctx, &obj, ctx->list, &handled };
         bool stop = false;
         SlotVisitRef ref = { &stop, &visit };
         SlotVisitRef* visitor = &ref;
-        BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(source, &visitor);
+        BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(pmodextra, &visitor);
     }
     if (!handled && BGSKeyword_GetDisplayName(item->object)) {
         EmptyText_BSFixedString_ctor text;

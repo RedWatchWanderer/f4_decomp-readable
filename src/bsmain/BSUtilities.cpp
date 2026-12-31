@@ -146,8 +146,8 @@ NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& 
     NiAVObject* pret = 0;
     if (root) {
         if (aName.QLength() != 0) {
-            BSBoneMap* bm = (BSBoneMap*)((NiObjectNET*)root)->GetExtraData(BSBoneMap_TagS);
-            if (!bm || !bm->GetBone(aName, pret)) {
+            BSBoneMap* pboneMap = (BSBoneMap*)((NiObjectNET*)root)->GetExtraData(BSBoneMap_TagS);
+            if (!pboneMap || !pboneMap->GetBone(aName, pret)) {
                 if (root->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                     bool created = abDefer;
                     pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
@@ -403,11 +403,11 @@ public:
 
 void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 {
-    const char* prefix = BSFixedString_QString(&m_kName);
+    const char* pname = BSFixedString_QString(&m_kName);
     Block_NiFilename_ctor fname(apName);
     char tempName[0x100];
-    if (prefix)
-        strcpy_s(tempName, sizeof(tempName), prefix);
+    if (pname)
+        strcpy_s(tempName, sizeof(tempName), pname);
     else
         tempName[0] = 0;
     strcat_s(tempName, sizeof(tempName), "_:");

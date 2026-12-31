@@ -508,22 +508,22 @@ public:
 // src: PC_PDB_2019 0x142887f70
 void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XMMATRIX& aWorld, DirectX::XMMATRIX& aInvworld, NiAlphaProperty* apAlpha, BSGraphics::ConstantGroup* apVertexGroup, BSGraphics::ConstantGroup* apPixelGroup)
 {
-    BSEffectShaderData* data = apProp->pEffectData;
+    BSEffectShaderData* pdata = apProp->pEffectData;
 
     NiColorA* __restrict color = &PixelConstant<NiColorA>(apPixelGroup, 0);
-    float* __restrict extra = &PixelConstant<float>(apPixelGroup, 3);
-    extra[0] = data->fEdgeExponent;
+    float* __restrict primexp = &PixelConstant<float>(apPixelGroup, 3);
+    primexp[0] = pdata->fEdgeExponent;
 
     if (uiCurrentTechniqueID & 0x2000) {
-        *color = LinearizeColor(data->FillColor);
-        extra[2] = data->fBaseFillScale;
+        *color = LinearizeColor(pdata->FillColor);
+        primexp[2] = pdata->fBaseFillScale;
     } else {
-        float scale = data->fBaseFillScale;
-        *color = LinearizeColor(data->FillColor) * scale;
+        float scale = pdata->fBaseFillScale;
+        *color = LinearizeColor(pdata->FillColor) * scale;
     }
 
     NiColorA* __restrict rimColor = &PixelConstant<NiColorA>(apPixelGroup, 2);
-    *rimColor = LinearizeColor(data->RimColor);
+    *rimColor = LinearizeColor(pdata->RimColor);
 
     uint8_t worldOffset = BSShader_pCurrentVertexShader->constantOffsets[1];
     if (worldOffset != 0xff) {
@@ -534,10 +534,10 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
     uint8_t texCoordOffset = BSShader_pCurrentVertexShader->constantOffsets[8];
     if (texCoordOffset != 0xff) {
         float* __restrict texCoord = apVertexGroup->pData + texCoordOffset;
-        texCoord[0] = data->fUOffset;
-        texCoord[1] = data->fVOffset;
-        texCoord[2] = data->fUScale;
-        texCoord[3] = data->fVScale;
+        texCoord[0] = pdata->fUOffset;
+        texCoord[1] = pdata->fVOffset;
+        texCoord[2] = pdata->fUScale;
+        texCoord[3] = pdata->fVScale;
     }
 
     uint8_t eyeOffset = BSShader_pCurrentVertexShader->constantOffsets[4];
@@ -550,18 +550,18 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
     if (fadeOffset != 0xff) {
         float* vertex = apVertexGroup->pData + fadeOffset;
         BSFadeNode* fade = apProp->pFadeNode;
-        float fadeEnd = fade->value0BC;
-        vertex[0] = fade->value0B8 - fadeEnd;
-        vertex[1] = fadeEnd * 2.0f;
+        float fradius = fade->value0BC;
+        vertex[0] = fade->value0B8 - fradius;
+        vertex[1] = fradius * 2.0f;
         RenderState* state = QRenderState();
         *reinterpret_cast<uint32_t*>(&vertex[2]) = state->value6B8;
     }
 
-    SetPSTexture(0, data->spBaseTexture ? data->spBaseTexture->pRendererTexture : 0);
+    SetPSTexture(0, pdata->spBaseTexture ? pdata->spBaseTexture->pRendererTexture : 0);
     SetPSTextureAddressMode(0, 3);
 
     if ((uiCurrentTechniqueID & 0x2000) || (uiCurrentTechniqueID & 0x4000)) {
-        SetPSTexture(4, data->spPaletteTexture ? data->spPaletteTexture->pRendererTexture : 0);
+        SetPSTexture(4, pdata->spPaletteTexture ? pdata->spPaletteTexture->pRendererTexture : 0);
         SetPSTextureAddressMode(4, 0);
         SetPSTextureFilterMode(4, 1);
     }
@@ -578,27 +578,27 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
         } else {
             alpha[0] = 1.0f;
         }
-        if (data->spBlockOutTexture) {
-            alpha[1] = static_cast<float>(data->ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
-            SetPSTexture(0, data->spBlockOutTexture ? data->spBlockOutTexture->pRendererTexture : 0);
+        if (pdata->spBlockOutTexture) {
+            alpha[1] = static_cast<float>(pdata->ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
+            SetPSTexture(0, pdata->spBlockOutTexture ? pdata->spBlockOutTexture->pRendererTexture : 0);
             SetPSTextureAddressMode(0, 3);
         } else {
             alpha[1] = 1.0f;
         }
     }
 
-    if (data->spBlockOutTexture) {
-        SetPSTexture(0, data->spBlockOutTexture->pRendererTexture);
+    if (pdata->spBlockOutTexture) {
+        SetPSTexture(0, pdata->spBlockOutTexture->pRendererTexture);
         SetPSTextureAddressMode(0, 3);
     }
 
-    if (data->eSrcBlendMode == 6 && data->eDestBlendMode == 7)
+    if (pdata->eSrcBlendMode == 6 && pdata->eDestBlendMode == 7)
         SetAlphaBlendMode(1);
-    else if (data->eSrcBlendMode == 6 && data->eDestBlendMode == 0)
+    else if (pdata->eSrcBlendMode == 6 && pdata->eDestBlendMode == 0)
         SetAlphaBlendMode(2);
-    else if (data->eSrcBlendMode == 4 && data->eDestBlendMode == 1)
+    else if (pdata->eSrcBlendMode == 4 && pdata->eDestBlendMode == 1)
         SetAlphaBlendMode(3);
-    else if (data->eSrcBlendMode == 0 && data->eDestBlendMode == 7)
+    else if (pdata->eSrcBlendMode == 0 && pdata->eDestBlendMode == 7)
         SetAlphaBlendMode(4);
 
     {
@@ -829,11 +829,11 @@ extern Context* BSGraphics_pDefaultContext;
 
 void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t auiStage, Texture* apTexture, uint32_t auiMinLOD)
 {
-    void* pointer = apTexture ? apTexture->pSRView : 0;
+    void* psrview = apTexture ? apTexture->pSRView : 0;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.pointers[auiStage] != pointer)
+    if (s.pointers[auiStage] != psrview)
     {
-        s.pointers[auiStage] = pointer;
+        s.pointers[auiStage] = psrview;
         s.dirtyA |= 1 << auiStage;
     }
     uint32_t slot = apTexture->uiMinLOD;

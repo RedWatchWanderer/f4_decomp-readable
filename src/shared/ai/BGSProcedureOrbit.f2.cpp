@@ -225,7 +225,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
         lo = t;
       }
       NiPoint3 centerPos(location->GetLocation());
-      float radius = BSRandom::Float(lo, hi);
+      float fgoalRadius = BSRandom::Float(lo, hi);
       IPackageData *height = Parameters.GetParam(3, arContext.Data());
       centerPos.z += height ? height->GetValue() : 1000.0f;
       PathingRequestFlyOrbit::DIRECTION dir = PathingRequestFlyOrbit::Either;
@@ -235,9 +235,9 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
         dir = value > 0.0f ? PathingRequestFlyOrbit::Positive
                            : PathingRequestFlyOrbit::Negative;
       RequestPtr<PathingRequestFlyOrbit> sprequest(new (operator_new(
-          sizeof(PathingRequestFlyOrbit))) PathingRequestFlyOrbit(radius, dir));
+          sizeof(PathingRequestFlyOrbit))) PathingRequestFlyOrbit(fgoalRadius, dir));
       actor->BuildRequest(sprequest, centerPos, location->GetCell(),
-                           location->GetWorldSpace(), radius, 0, false);
+                           location->GetWorldSpace(), fgoalRadius, 0, false);
       sprequest.ptr->actor = actor->TESObjectREFR_GetHandle();
       if (actor->SetPathfindingGoal(sprequest))
         state->request.set(sprequest.ptr);

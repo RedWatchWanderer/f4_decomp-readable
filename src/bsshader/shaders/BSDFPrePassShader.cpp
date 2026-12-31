@@ -401,23 +401,23 @@ inline void applyGroup(ConstantGroup *group, unsigned level, bool vertex) {
 
 // src: PC_PDB_2019 0x142862000
 bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
-  unsigned vs = BSDFPrePassShaderMacros::GetVertexShaderID(auiCurrentPass);
-  unsigned hs = BSDFPrePassShaderMacros_GetHullShaderID(auiCurrentPass);
-  unsigned ds = BSDFPrePassShaderMacros_GetDomainShaderID(auiCurrentPass);
+  unsigned uivsid = BSDFPrePassShaderMacros::GetVertexShaderID(auiCurrentPass);
+  unsigned uihsid = BSDFPrePassShaderMacros_GetHullShaderID(auiCurrentPass);
+  unsigned uidsid = BSDFPrePassShaderMacros_GetDomainShaderID(auiCurrentPass);
   unsigned ps = BSDFPrePassShaderMacros::GetPixelShaderID(auiCurrentPass);
-  bool success = BeginTechnique(vs, hs, ds, ps);
-  if (success) {
+  bool bok = BeginTechnique(uivsid, uihsid, uidsid, ps);
+  if (bok) {
     uiCurrentTechniqueID = auiCurrentPass;
     uiCurrentDecl = auiCurrentPass & 255;
-    bool procedural =
+    bool usesMergeInstancing =
         (auiCurrentPass & (1u << 28)) && (auiCurrentPass & (1u << 27));
-    setIndexBuffer(!procedural);
+    setIndexBuffer(!usesMergeInstancing);
     ConstantGroup *pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     if (auiCurrentPass & (1u << 15))
       setWriteMode(1);
     else
       setWriteMode(2);
-    unsigned mask = 0x234806a4 | (procedural ? 0u : (1u << 28));
+    unsigned mask = 0x234806a4 | (usesMergeInstancing ? 0u : (1u << 28));
     if (!(auiCurrentPass & mask) && !ForceZWrites) {
       RendererShadowState &s = currentState();
       if (s.eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST) {
@@ -431,11 +431,11 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
       else
         setDepthEx(12);
     }
-    ConstantGroup *vertex = 0;
+    ConstantGroup *pvertexGroup = 0;
     if ((auiCurrentPass & (1u << 9)) && !(auiCurrentPass & (1u << 29))) {
-      vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+      pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
       unsigned char slot = BSShader_pCurrentVertexShader->offset[22];
-      Vec4 &out = slot != 255 ? vertex->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
+      Vec4 &out = slot != 255 ? pvertexGroup->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
       const NiPoint3 &pos = currentState().PosAdjust;
       out.x = BSShaderManager_St_LoadedRange_r.x - pos.x;
       out.y = BSShaderManager_St_LoadedRange_r.y - pos.y;
@@ -443,11 +443,11 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
       out.w = BSShaderManager_St_LoadedRange_r.w - 15.0f;
     }
     if (auiCurrentPass & (1u << 29)) {
-      if (!vertex)
-        vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+      if (!pvertexGroup)
+        pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
       const NiPoint3 &pos = currentState().PosAdjust;
       unsigned char slot = BSShader_pCurrentVertexShader->offset[41];
-      Vec4 *out = slot != 255 ? &vertex->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+      Vec4 *out = slot != 255 ? &pvertexGroup->at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
       ClipVolume adjustedClipVolume;
       const float x = BSShaderManager_St_ClipVolume_0_x.center.x - pos.x;
       const float y = BSShaderManager_St_ClipVolume_0_x.center.y - pos.y;
@@ -459,8 +459,8 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
       memcpy_s(out + 1, sizeof(NiPoint3), &adjustedClipVolume.extent,
                sizeof(NiPoint3));
     }
-    if (vertex)
-      applyGroup(vertex, 0, true);
+    if (pvertexGroup)
+      applyGroup(pvertexGroup, 0, true);
     if (auiCurrentPass & (1u << 5)) {
       for (unsigned slot = 0; slot < 16; ++slot) {
         setResource(slot, BSGraphics_gState_pDefaultHeightMap_m_pObject);
@@ -511,7 +511,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     }
     applyGroup(pixel, 0, false);
   }
-  return success;
+  return bok;
 }
 }   // namespace ns_BSDFPrePassShader_SetupTechnique
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1222,14 +1222,14 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, un
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	if (domainShader->pBuffer)
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->DSSetConstantBuffers((unsigned int)aeLevel, 1, domainShader);
-	BSGraphics_pContext->Map(domainShader->pBuffer, 0, 4, 0, &mappedData);
-	domainShader->pData = mappedData.u0;
+	BSGraphics_pContext->DSSetConstantBuffers((unsigned int)aeLevel, 1, pgroup);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
+	pgroup->pData = mappedData.u0;
 	}
-	return domainShader;
+	return pgroup;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_DomainShader
 
@@ -1329,14 +1329,14 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsi
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	if (hullShader->pBuffer)
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->HSSetConstantBuffers((unsigned int)aeLevel, 1, hullShader);
-	BSGraphics_pContext->Map(hullShader->pBuffer, 0, 4, 0, &mappedData);
-	hullShader->pData = mappedData.u0;
+	BSGraphics_pContext->HSSetConstantBuffers((unsigned int)aeLevel, 1, pgroup);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
+	pgroup->pData = mappedData.u0;
 	}
-	return hullShader;
+	return pgroup;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_HullShader
 

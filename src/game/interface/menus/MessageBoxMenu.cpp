@@ -175,8 +175,8 @@ struct MessageMenuManager
 bool MessageMenuManager::MessageMenuManager_CanShowMessage(int aWarningContext)
 {
     BSAutoWriteLock guard(&MessageRWLock);
-    Global* g = tes_2;
-    if (g && !g->flagA && !g->flagB)
+    Global* tes = tes_2;
+    if (tes && !tes->flagA && !tes->flagB)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || aWarningContext == WARN_INGAME_MESSAGE) && aWarningContext != MAX_WARNING_TYPES && !flags[aWarningContext])
         return true;

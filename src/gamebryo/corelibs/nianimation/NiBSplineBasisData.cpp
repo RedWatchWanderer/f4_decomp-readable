@@ -217,8 +217,8 @@ private:
 NiObject* NiBSplineBasisData::CreateObject()
 {
     AutoMemContext context(kBSplineBasisData);
-    NiBSplineBasisData* object = new NiBSplineBasisData;
-    return object;
+    NiBSplineBasisData* pkObject = new NiBSplineBasisData;
+    return pkObject;
 }
 }   // namespace ns_NiBSplineBasisData_CreateObject
 

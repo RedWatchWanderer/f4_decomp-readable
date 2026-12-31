@@ -420,13 +420,13 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
     }
     if (nLifeState != aeLifeState)
         AddChange(0x400);
-    ACTOR_LIFE_STATE eOldState = static_cast<ACTOR_LIFE_STATE>(nLifeState);
+    ACTOR_LIFE_STATE eoldstate = static_cast<ACTOR_LIFE_STATE>(nLifeState);
     static_cast<ActorState*>(this)->nLifeState = aeLifeState;
-    ACTOR_LIFE_STATE eNewState = static_cast<ACTOR_LIFE_STATE>(this->nLifeState);
-    if (eOldState != eNewState && (eOldState != ACTOR_LIFE_DEAD || eNewState == ACTOR_LIFE_DYING) && eNewState != ACTOR_LIFE_DEAD) {
-        bool bWasBleedout = eOldState == ACTOR_LIFE_ESSENTIAL_DOWN || eOldState == ACTOR_LIFE_BLEEDOUT;
-        bool bBleedout = eNewState == ACTOR_LIFE_ESSENTIAL_DOWN || eNewState == ACTOR_LIFE_BLEEDOUT;
-        if (eNewState == ACTOR_LIFE_DYING && bWasBleedout && pCurrentProcess)
+    ACTOR_LIFE_STATE enewState = static_cast<ACTOR_LIFE_STATE>(this->nLifeState);
+    if (eoldstate != enewState && (eoldstate != ACTOR_LIFE_DEAD || enewState == ACTOR_LIFE_DYING) && enewState != ACTOR_LIFE_DEAD) {
+        bool bWasBleedout = eoldstate == ACTOR_LIFE_ESSENTIAL_DOWN || eoldstate == ACTOR_LIFE_BLEEDOUT;
+        bool bBleedout = enewState == ACTOR_LIFE_ESSENTIAL_DOWN || enewState == ACTOR_LIFE_BLEEDOUT;
+        if (enewState == ACTOR_LIFE_DYING && bWasBleedout && pCurrentProcess)
             AIProcess_SetDyingFromBleedout(pCurrentProcess, true);
         if (bWasBleedout != bBleedout) {
             if (bWasBleedout && pCurrentProcess)
@@ -439,7 +439,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
                 if (bBleedout) {
                     NiPointer<TESObjectREFR> spthis = GetSmartPointerFromHandle(TESObjectREFR_GetHandle());
                     TESObjectREFR_Events::SendEnterBleedout(spthis);
-                    if (eNewState == ACTOR_LIFE_ESSENTIAL_DOWN) {
+                    if (enewState == ACTOR_LIFE_ESSENTIAL_DOWN) {
                         TESActorBase* pBase = reinterpret_cast<TESActorBase*>(data.pObjectReference);
                         float fDivisor = fBleedoutRate_uValue_str;
                         Actor_SetBleedoutRate(this, AiFormulas::CalcBleedoutHealth(this, pBase, pBase->pClass) / fDivisor);

@@ -81,9 +81,9 @@ uint32_t RetrieveInternalHandle_FaceEmotionalIdles();         // takes a new id
 int32_t FaceEmotionalIdles_RequestInstanceHandle(uint32_t* id)
 {
     ReleaseInternalHandle_uint(*id);
-    uint32_t fresh = RetrieveInternalHandle_FaceEmotionalIdles();
-    *id = fresh;
-    return (fresh != 0xffffffff) - 1;
+    uint32_t uihandle = RetrieveInternalHandle_FaceEmotionalIdles();
+    *id = uihandle;
+    return (uihandle != 0xffffffff) - 1;
 }
 
 // @f4 0x1409c10e0  game/ai/FaceEmotionalIdles.cpp:682
@@ -119,13 +119,13 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
   GraphTransitions &table = state_2;
   int result = -1;
   if (stateIndex != ~0u) {
-    GraphState &state = pInternalDataA[stateIndex];
+    GraphState &realdata = pInternalDataA[stateIndex];
     result = -3;
     for (unsigned i = 0; i < table.count; ++i) {
       if (table.names[i] == arState.pData) {
         unsigned target = i;
         i = table.count;
-        unsigned active = state.active;
+        unsigned active = realdata.active;
         if (active != target) {
           char *begin;
           if (active == ~0u)
@@ -133,7 +133,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
           else
             begin = table.records + table.offsets[active] * table.stride;
           char *end;
-          if (state.active == ~0u)
+          if (realdata.active == ~0u)
             end = table.records + table.offsets[0] * table.stride;
           else
             end = table.records + table.offsets[active + 1] * table.stride;
@@ -142,7 +142,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
             if (transition->target == target &&
                 static_cast<unsigned>(transition->operation) <= 7) {
               pEnterStatesA[transition->operation](
-                  target, transition->arguments, &state);
+                  target, transition->arguments, &realdata);
               cursor = end;
               result = 0;
             }
@@ -152,7 +152,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
             MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, table.stride, 8);
             *static_cast<float *>(scratch.data) =
                 afTransitionTime > 0.0f ? 1.0f / afTransitionTime : 60.0f;
-            pEnterStatesA[0](target, scratch.data, &state);
+            pEnterStatesA[0](target, scratch.data, &realdata);
             result = 0;
             MemoryManager_AutoScrapBuffer_dtor(&scratch);
           }
@@ -333,16 +333,16 @@ void PickNewTransition_InternalInstanceData(FaceEmotionalIdles::Instance& arInst
 // src: PC_PDB_2019 0x1409c15c0
 void FaceEmotionalIdles::UpdateInstance(float* apCurrentValues, InstanceData const& arData, float afDeltaTimeInSeconds)
 {
-    unsigned int uiIndex = arData.uiInstanceHandle;
-    if (uiIndex != 0xFFFFFFFFu)
+    unsigned int uiinstanceIndex = arData.uiInstanceHandle;
+    if (uiinstanceIndex != 0xFFFFFFFFu)
     {
-        Instance& rInstance = pInternalDataA[uiIndex];
-        unsigned int uiState = rInstance.uiState;
+        Instance& realdata = pInternalDataA[uiinstanceIndex];
+        unsigned int uiState = realdata.uiState;
         if (uiState < 8)
         {
-            if (pExecuteStatesA[uiState](apCurrentValues, rInstance, afDeltaTimeInSeconds) == 1)
+            if (pExecuteStatesA[uiState](apCurrentValues, realdata, afDeltaTimeInSeconds) == 1)
             {
-                PickNewTransition_InternalInstanceData(rInstance);
+                PickNewTransition_InternalInstanceData(realdata);
             }
         }
     }
@@ -459,21 +459,21 @@ template <class T> static T Read(uint8_t*& cursor)
 // src: PC_PDB_2019 0x1409c1720
 void PickNewTransition(InternalInstanceData& arData)
 {
-    uint8_t* end = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state + 1] * state_2;
+    uint8_t* pstopAt = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state + 1] * state_2;
     float choice = BSRandom::Float0To1();
-    for (uint8_t* transition = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state] * state_2;
-         transition < end; transition += state_2)
+    for (uint8_t* pcurr = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state] * state_2;
+         pcurr < pstopAt; pcurr += state_2)
     {
-        uint8_t* cursor = transition;
+        uint8_t* cursor = pcurr;
         int state = Read<int>(cursor);
         int handler = Read<int>(cursor);
         float threshold = Read<float>(cursor);
-        if (threshold >= choice || transition + state_2 >= end)
+        if (threshold >= choice || pcurr + state_2 >= pstopAt)
         {
             if (static_cast<unsigned>(handler) <= 7)
             {
                 pEnterStatesA[handler](state, cursor, arData);
-                transition = end;
+                pcurr = pstopAt;
             }
         }
     }
@@ -937,7 +937,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     const float tangent = tension.scalar * t;
     const float t3 = t2 * t;
     float w0 = negative * t3 + twice * t2 - tangent;
-    float w1 = (2.0f - s) * t3 + (s - 3.0f) * t2 + 1.0f;
+    float i1 = (2.0f - s) * t3 + (s - 3.0f) * t2 + 1.0f;
     float i2 = (s - 2.0f) * t3 + (3.0f - twice) * t2 + tangent;
     float w3 = tension.scalar * t3 - tension.scalar * t2;
 
@@ -955,7 +955,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     const float *c = frames + 54 * end;
     const float *d = frames + 54 * next;
     for (unsigned i = 0; i < 54; ++i)
-        *apResult++ = w0 * *a++ + w1 * *b++ + i2 * *c++ + w3 * *d++;
+        *apResult++ = w0 * *a++ + i1 * *b++ + i2 * *c++ + w3 * *d++;
     clock.scalar = time + delta;
 }
 }   // namespace ns_CatmullRomInterpolate
@@ -1027,17 +1027,17 @@ StateTransitionResult CatmullRomSplineStartOrContinue(
     float afUpdateTime)
 {
     StateTransitionResult eResult = STATE_TRANSITION_CONTINUE;
-    float fRemainingTime = arData.Spline.fDuration - (afUpdateTime + arData.Spline.fCurrentTime);
-    if (fRemainingTime >= 0.0f) {
+    float ftimeLeft = arData.Spline.fDuration - (afUpdateTime + arData.Spline.fCurrentTime);
+    if (ftimeLeft >= 0.0f) {
         CatmullRomInterpolate(arData.Spline, arData.iNumValues, afUpdateTime, apCurrentValues);
     } else {
         PickNewTransition_InternalInstanceData(arData);
         switch (arData.eState) {
         case 6:
-            eResult = CatmullRomSplineStartOrContinue(apCurrentValues, arData, -fRemainingTime);
+            eResult = CatmullRomSplineStartOrContinue(apCurrentValues, arData, -ftimeLeft);
             break;
         case 7:
-            eResult = CatmullRomSplineEnd(apCurrentValues, arData, -fRemainingTime);
+            eResult = CatmullRomSplineEnd(apCurrentValues, arData, -ftimeLeft);
             break;
         default:
             eResult = STATE_TRANSITION_COMPLETE;
@@ -1218,19 +1218,19 @@ void FillPhonemesAndModifiersFromStates();
 
 // src: PC_PDB_2019 0x1409c2a40
 void FaceEmotionalIdles::FillPhonemesAndModifiersFromStates() {
-  for (unsigned int i = 0; i < state_uiNumStates; ++i) {
-    bool bFound = false;
-    for (int iSex = 0; !bFound && iSex < SEX_COUNT; ++iSex) {
-      for (unsigned int j = 0; !bFound && j < 43; ++j) {
-        if (!strcmp(LIP_SYNC_pFXPhonemeNames[iSex][j], state_pStateNamesA[i].QString())) {
-          LipSynchUtility_UpdateOldPhoneme(j, &state_pStateDataA[i * 54], (SEX)iSex);
-          bFound = true;
+  for (unsigned int uistate = 0; uistate < state_uiNumStates; ++uistate) {
+    bool bfound = false;
+    for (int iSex = 0; !bfound && iSex < SEX_COUNT; ++iSex) {
+      for (unsigned int i = 0; !bfound && i < 43; ++i) {
+        if (!strcmp(LIP_SYNC_pFXPhonemeNames[iSex][i], state_pStateNamesA[uistate].QString())) {
+          LipSynchUtility_UpdateOldPhoneme(i, &state_pStateDataA[uistate * 54], (SEX)iSex);
+          bfound = true;
         }
       }
-      for (unsigned int j = 0; !bFound && j < 17; ++j) {
-        if (!strcmp(LIP_SYNC_pFaceGenModifierText[iSex][j], state_pStateNamesA[i].QString())) {
-          LipSynchUtility_UpdateOldModifier(j, &state_pStateDataA[i * 54], (SEX)iSex);
-          bFound = true;
+      for (unsigned int i = 0; !bfound && i < 17; ++i) {
+        if (!strcmp(LIP_SYNC_pFaceGenModifierText[iSex][i], state_pStateNamesA[uistate].QString())) {
+          LipSynchUtility_UpdateOldModifier(i, &state_pStateDataA[uistate * 54], (SEX)iSex);
+          bfound = true;
         }
       }
     }

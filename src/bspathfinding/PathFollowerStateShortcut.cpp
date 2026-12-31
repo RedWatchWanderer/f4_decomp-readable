@@ -188,11 +188,11 @@ bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &stat
                                    raised.m128_f32[2]};
               float x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
               if (!(x * x + y * y + z * z > 4096.0f * 4096.0f)) {
-                float radius = 32.0f;
+                float factorRadius = 32.0f;
                 unsigned actor = state.actor->identifier();
                 if (state.parameters)
-                  radius = state.parameters->radius;
-                PathFollowerStateShortcut_SubmitTrace(from, to, radius, actor);
+                  factorRadius = state.parameters->radius;
+                PathFollowerStateShortcut_SubmitTrace(from, to, factorRadius, actor);
               } else {
                 --target;
                 nextCheck = now + 0.5f;

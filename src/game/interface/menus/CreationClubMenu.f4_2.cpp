@@ -658,14 +658,14 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b510f0
 bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
 {
-    bool result = true;
+    bool canInstallMod = true;
     BSFixedString strmanifestName;
     CreationClubPluginUtility::GetManifestFilepath(arModEntry, strmanifestName);
     BSSystemFileStorage manifestFile(strmanifestName.QString(), 0, 0);
     if (manifestFile.IsGood()) {
         BSScrapArray<BSFixedString> pluginFiles;
         CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
-        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); result && it != pluginFiles.end(); ++it) {
+        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); canInstallMod && it != pluginFiles.end(); ++it) {
             if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString())) {
                 FixedStringBuffer260 strPath;
                 FormatFixedString260(&strPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
@@ -677,21 +677,21 @@ bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
         }
         Scaleform::GFx::Value wasDisabledVal;
         if (arModEntry.GetMember("update_wasDisabled", &wasDisabledVal) && wasDisabledVal.IsBool() && wasDisabledVal.GetBool()) {
-            result = false;
+            canInstallMod = false;
         }
-        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); result && it != pluginFiles.end(); ++it) {
+        for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); canInstallMod && it != pluginFiles.end(); ++it) {
             TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString());
             if (file) {
                 file->SetChecked(true);
             }
         }
-        if (result) {
+        if (canInstallMod) {
             Scaleform::GFx::Value undefVal;
             arModEntry.SetMember("uninstallQueued", undefVal);
             arModEntry.SetMember("installQueued", Scaleform::GFx::Value(true));
         }
     }
-    return result;
+    return canInstallMod;
 }
 }   // namespace ns_CreationClub_InstallCreation_NoUpdate
 #pragma pop_macro("SF_INLINE")

@@ -162,7 +162,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
     uint64_t t4;
     int32_t interlockedDecrement2;
     uint8_t* objectFromLinkID3;
-    uint32_t numberOfLinkIDs;
+    uint32_t uiBoneCount;
     uint8_t* uint;
     uint8_t* objectFromLinkID4;
     uint64_t t10;
@@ -205,12 +205,12 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
     }
     objectFromLinkID3 = NiStream_GetObjectFromLinkID(kStream);
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_pkRootParent = (uint64_t)objectFromLinkID3;
-    numberOfLinkIDs = NiStream_GetNumberOfLinkIDs(kStream);
-    uint = NiMalloc_uint64(((uint64_t)numberOfLinkIDs * (uint64_t)8));
+    uiBoneCount = NiStream_GetNumberOfLinkIDs(kStream);
+    uint = NiMalloc_uint64(((uint64_t)uiBoneCount * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones = (uint64_t)uint;
-    if ((numberOfLinkIDs != 0)) {
+    if ((uiBoneCount != 0)) {
         v2 = 0;
-        v3 = (uint64_t)numberOfLinkIDs;
+        v3 = (uint64_t)uiBoneCount;
         do {
             objectFromLinkID4 = NiStream_GetObjectFromLinkID(kStream);
             *(uint64_t*)(((uint8_t*)(uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
@@ -333,8 +333,8 @@ bool NiSkinInstance::NiSkinInstance_RegisterStreamables(NiStream& kStream)
     if (skinPartition)
         skinPartition->RegisterStreamables(kStream);
     skeletonRoot->RegisterStreamables(kStream);
-    const uint32_t count = skinData->boneCount;
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t uiBoneCount = skinData->boneCount;
+    for (uint32_t i = 0; i < uiBoneCount; ++i)
         bones[i]->RegisterStreamables(kStream);
     return true;
 }
@@ -1442,9 +1442,9 @@ struct NiSkinInstance {
 
 void NiSkinInstance::BuildBoneWorldTranformArray()
 {
-    uint32_t count = m_spSkinData->m_uiBones;
-    m_ppkBoneWorldTransforms = (NiTransform**)NiMalloc_uint64((uint64_t)count * 8);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uiboneCount = m_spSkinData->m_uiBones;
+    m_ppkBoneWorldTransforms = (NiTransform**)NiMalloc_uint64((uint64_t)uiboneCount * 8);
+    for (uint32_t i = 0; i < uiboneCount; ++i) {
         m_ppkBoneWorldTransforms[i] = m_ppkBones[i];
     }
 }

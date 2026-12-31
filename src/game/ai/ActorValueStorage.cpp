@@ -1178,11 +1178,11 @@ uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintModifiers));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintModifiers*>(data)[index]) BSTTupleUintModifiers(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintModifiers));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleUintModifiers*>(data)[iindex]) BSTTupleUintModifiers(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Add
 

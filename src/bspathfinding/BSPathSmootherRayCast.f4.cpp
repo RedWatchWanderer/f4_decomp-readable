@@ -168,11 +168,11 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
     const AngleSinCosArc& arArc) const
 {
     BSFastNavmeshEdgeLocation startLoc(arEntryLocation.pNavmesh, arEntryLocation.usTriangle, -1, arEntryLocation.Location);
-    const float fActorRadius = fRadius;
+    const float frayCastRadius = fRadius;
 
     float fLeftRadius = (arArc.Dir == ANGLE_DIRECTION_CW)
-        ? (arSphere.fRadius - fActorRadius)
-        : (fActorRadius + arSphere.fRadius);
+        ? (arSphere.fRadius - frayCastRadius)
+        : (frayCastRadius + arSphere.fRadius);
     NiPoint2 leftOff = fLeftRadius * arArc.Start;
     Sphere leftSphere(arSphere.Center, fLeftRadius);
 
@@ -186,8 +186,8 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
         }
         if (bLeftOk) {
             float fRightRadius = (arArc.Dir == ANGLE_DIRECTION_CW)
-                ? (fActorRadius + arSphere.fRadius)
-                : (arSphere.fRadius - fActorRadius);
+                ? (frayCastRadius + arSphere.fRadius)
+                : (arSphere.fRadius - frayCastRadius);
             NiPoint2 rightOff = fRightRadius * arArc.Start;
             Sphere rightSphere(arSphere.Center, fRightRadius);
 

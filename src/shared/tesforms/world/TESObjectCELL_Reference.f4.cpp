@@ -2486,9 +2486,9 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
             if (actor && actor != TESObjectREFR_pPlayerRefr) {
                 REFR_LIGHT lightData;
                 if (apRef->GetLight(lightData)) {
-                    ShadowSceneNode* shadowSceneNode = BSShaderManager_St.pShadowSceneNode[0];
-                    shadowSceneNode->AddLight(lightData.spLight.get(), true);
-                    actor->ReAddCasterLights(*shadowSceneNode);
+                    ShadowSceneNode* pshadowSceneNode = BSShaderManager_St.pShadowSceneNode[0];
+                    pshadowSceneNode->AddLight(lightData.spLight.get(), true);
+                    actor->ReAddCasterLights(*pshadowSceneNode);
                 }
                 if (actor->GetEditorDead()) {
                     BSFaceGenNiNode* face = actor->GetFaceNode();

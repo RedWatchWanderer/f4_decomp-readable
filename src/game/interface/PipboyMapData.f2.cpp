@@ -83,30 +83,30 @@ void PipboyMapData::UpdatePlayerMarkerRotation()
     if (!cell)
         return;
 
-    float rotation = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
-    rotation += cell->GetNorthRotation();
-    rotation *= RAD_TO_DEG_PipboyMapData;
+    float fplayerAngle = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
+    fplayerAngle += cell->GetNorthRotation();
+    fplayerAngle *= RAD_TO_DEG_PipboyMapData;
 
     const float fullCircle = real_43b40000;
-    if (rotation > fullCircle)
-        rotation = fmodf(rotation, fullCircle);
-    else if (!(rotation >= 0.0f))
-        rotation = fmodf(rotation, fullCircle) + fullCircle;
+    if (fplayerAngle > fullCircle)
+        fplayerAngle = fmodf(fplayerAngle, fullCircle);
+    else if (!(fplayerAngle >= 0.0f))
+        fplayerAngle = fmodf(fplayerAngle, fullCircle) + fullCircle;
 
     void* lock = &criticalSection;
     EnterCriticalSection(lock);
 
     PipboyPrimitiveValue<float>* localMarker =
         pLocalPlayerMarker->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_MarkerRotationKeySC);
-    if (rotation != localMarker->value) {
-        localMarker->value = rotation;
+    if (fplayerAngle != localMarker->value) {
+        localMarker->value = fplayerAngle;
         localMarker->OnChanged();
     }
 
     PipboyPrimitiveValue<float>* worldMarker =
         pWorldPlayerMarker->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_MarkerRotationKeySC);
-    if (rotation != worldMarker->value) {
-        worldMarker->value = rotation;
+    if (fplayerAngle != worldMarker->value) {
+        worldMarker->value = fplayerAngle;
         worldMarker->OnChanged();
     }
 
@@ -471,13 +471,13 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& rMarker, const NiPoint3& 
 
     if (afHeightReference != real_7f7fffff) {
         enum Elevation { Level = 1, Above = 2, Below = 3 };
-        const float difference = rPosition.z - afHeightReference;
+        const float afHeightDifference = rPosition.z - afHeightReference;
         const float tolerance = fQuestMarkerZDiffThreshold_uValue_str;
         uint8_t elevation;
-        if (difference > tolerance) {
+        if (afHeightDifference > tolerance) {
             elevation = Above;
         } else {
-            elevation = difference < -tolerance ? Below : Level;
+            elevation = afHeightDifference < -tolerance ? Below : Level;
         }
         rMarker.GetPrimitiveMember<uint8_t>(PipboyMapData_MarkerHeightStateKeySC)->SetValue(elevation);
     }

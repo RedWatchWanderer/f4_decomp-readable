@@ -710,21 +710,21 @@ struct bhkMemorySystem {
 void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, Opts aFlags)
 {
     uint32_t flags;
-    void* a = arRouter.m_userData;
-    void* x = f10;
-    if (a) {
-        hkThreadMemory_setMemory(a, x, 8);
-        x = a;
+    void* puser = arRouter.m_userData;
+    void* pthreadAlloc = f10;
+    if (puser) {
+        hkThreadMemory_setMemory(puser, pthreadAlloc, 8);
+        pthreadAlloc = puser;
     }
     flags = aFlags.v;
     if (flags & 1) {
-        arRouter.m_heap = x;
-        arRouter.m_debug = x;
+        arRouter.m_heap = pthreadAlloc;
+        arRouter.m_debug = pthreadAlloc;
         arRouter.m_temp = 0;
         arRouter.m_solver = 0;
     }
     if (flags & 2) {
-        hkLifoAllocator_init(&arRouter, &tempAlloc, &tempAlloc, x);
+        hkLifoAllocator_init(&arRouter, &tempAlloc, &tempAlloc, pthreadAlloc);
         arRouter.m_temp = &tempAlloc;
         arRouter.m_solver = ff0;
     }

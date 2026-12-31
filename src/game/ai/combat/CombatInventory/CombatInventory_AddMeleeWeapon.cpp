@@ -366,17 +366,17 @@ public:
 // src: PC_PDB_2019 0x141041ca0
 bool CombatInventory::AddMeleeWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 {
-    bool bAdded = false;
+    bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(pCombatController->spCachedAttacker, pCombatController->hAttacker));
     if (spattacker.pPointer->CanUseWeapon(arWeapon, true))
     {
         BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(arWeapon.pObject, arWeapon.spInstanceData.pPtr);
         if (CheckSlot(pSlot))
         {
-            float fScore = CombatInventoryItemMelee::CalculateScore(pCombatController, arWeapon);
-            float fMaxRange = CombatUtilities::CalculateItemMaxRange(spattacker.pPointer, arWeapon, 0);
-            bAdded = AddItem(new CombatInventoryItemMelee(arWeapon, fScore, fMaxRange), pSlot);
+            float fscore = CombatInventoryItemMelee::CalculateScore(pCombatController, arWeapon);
+            float fmaxRange = CombatUtilities::CalculateItemMaxRange(spattacker.pPointer, arWeapon, 0);
+            bresult = AddItem(new CombatInventoryItemMelee(arWeapon, fscore, fmaxRange), pSlot);
         }
     }
-    return bAdded;
+    return bresult;
 }

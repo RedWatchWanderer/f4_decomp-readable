@@ -101,14 +101,14 @@ void ImageSpaceEffectUpsampleDynamicResolution::Setup(ImageSpaceManager* apManag
 {
     SetEffectCount(1);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 2);
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    ImageSpaceShader* shader = ImageSpaceShader::FromEffect(apManager->GetEffect(204));
-    shader->bEnabled = true;
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    kEffectParams.SetAt(0, param);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(204));
+    pshader->bEnabled = true;
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    kEffectParams.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(1));
-    SetEffect(0, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
-    shader->bUpdated = false;
+    SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
+    pshader->bUpdated = false;
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup
 

@@ -126,10 +126,10 @@ bool TESObjectREFR_Load(TESObjectREFR *self, TESFile *apFile) {
   if (self->m_uiRefCount & 0x3ff)
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(self);
   if (TestFormFlag(self, 5)) {
-    TESObjectCELL *pcell = self->spExtraList.pPtr->GetPersistentCell();
+    TESObjectCELL *ppercell = self->spExtraList.pPtr->GetPersistentCell();
     self->spExtraList.pPtr->RemoveAll(true);
-    if (pcell)
-      self->spExtraList.pPtr->SetPersistentCell(pcell);
+    if (ppercell)
+      self->spExtraList.pPtr->SetPersistentCell(ppercell);
     TESForm_SetInGameFormFlags(self, 0x80, true);
     if (!self->data.pObjectReference) {
       do {
@@ -227,9 +227,9 @@ bool TESObjectREFR_Load(TESObjectREFR *self, TESFile *apFile) {
     case OBTE_ID:
     case OBML_ID:
     case OBLT_ID: {
-      BGSMod::Template::Items *pitems = self->GetObjectTemplate();
-      if (pitems)
-        pitems->Load(apFile);
+      BGSMod::Template::Items *ptemplate = self->GetObjectTemplate();
+      if (ptemplate)
+        ptemplate->Load(apFile);
       break;
     }
     case RNAM_ID:

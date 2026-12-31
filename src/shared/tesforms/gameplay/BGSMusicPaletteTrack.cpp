@@ -152,7 +152,7 @@ private:
 // src: PC_PDB_2019 0x1404b6ca0
 void BGSMusicPaletteTrack::DoUpdate()
 {
-    const unsigned int duration = BSAudioUtil::SecondsToMilliseconds(m_duration);
+    const unsigned int uiDuration = BSAudioUtil::SecondsToMilliseconds(m_duration);
     if (GetPlaybackState() != Finishing && GetPlaybackState() != Finished) {
         for (int group = 0; group < 3; ++group) {
             int& currentIndex = m_trackIndices[group];
@@ -173,10 +173,10 @@ void BGSMusicPaletteTrack::DoUpdate()
         if (GetPlaybackState() == Playing) {
             const uint64_t now = GetTickCount64();
             const unsigned int fadeOut = BSAudioUtil::SecondsToMilliseconds(m_fadeOut);
-            if (now - m_startTime > duration - fadeOut)
+            if (now - m_startTime > uiDuration - fadeOut)
                 Finish(false, m_fadeOut);
         }
-    } else if (GetPlaybackState() == Finishing && GetTickCount64() - m_startTime > duration) {
+    } else if (GetPlaybackState() == Finishing && GetTickCount64() - m_startTime > uiDuration) {
         m_playbackState = Finished;
     }
 }
@@ -232,10 +232,10 @@ bool BGSMusicUtil_PickRandomTrack(int32_t* selected, SequenceTrack* track, bool 
 
 void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
 {
-    const uint64_t now = GetTickCount64();
+    const uint64_t uicurrentTime = GetTickCount64();
     if (sequence->methods->GetState(sequence) == 2)
     {
-        sequence->uiPlayTime += now - sequence->uiPauseTime;
+        sequence->uiPlayTime += uicurrentTime - sequence->uiPauseTime;
     }
     else
     {
@@ -247,7 +247,7 @@ void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
             activeIndex = BGSMusicUtil_PickRandomTrack(&selected, &sequence->tracks[index], multiple, activeIndex)
                 ? selected : -1;
         }
-        sequence->uiPlayTime = now;
+        sequence->uiPlayTime = uicurrentTime;
     }
 
     for (uint32_t index = 0; index < 3; ++index)
@@ -754,13 +754,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -768,18 +768,18 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1807,11 +1807,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSIMusicTrack;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_BSIMusicTrack;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSIMusicTrack, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSIMusicTrack, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -1825,8 +1825,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_BSIMusicTrack;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_BSIMusicTrack;
+            } while (witness == 1);
         }
     }
 
@@ -1837,7 +1837,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_BSIMusicTrack);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_BSIMusicTrack = 2;
@@ -2053,29 +2053,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

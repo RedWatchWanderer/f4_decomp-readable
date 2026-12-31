@@ -69,10 +69,10 @@ NiObject* NiControllerSequence::CreateClone(NiCloningProcess& kCloning)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x74;
-    NiControllerSequence* pkClone = new NiControllerSequence;
-    CopyMembers(pkClone, kCloning);
+    NiControllerSequence* pkObject = new NiControllerSequence;
+    CopyMembers(pkObject, kCloning);
     etMemContextS = saved.value;
-    return pkClone;
+    return pkObject;
 }
 }   // namespace ns_NiControllerSequence_CreateClone
 
@@ -889,10 +889,10 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
                 }
                 if (pkUserProps)
                 {
-                    const char* pcText = pkUserProps->GetValue().QString();
-                    if (pcText)
+                    const char* pstr = pkUserProps->GetValue().QString();
+                    if (pstr)
                     {
-                        const char* pcPriority = strstr(pcText, "BSPriority#");
+                        const char* pcPriority = strstr(pstr, "BSPriority#");
                         if (pcPriority)
                             priority = strtol(pcPriority + 11, NULL, 10);
                     }
@@ -1110,24 +1110,24 @@ private:
 // Sorts the items, with their ID tags, by the address of their blend interpolator, lowest first (an insertion sort).
 void NiControllerSequence::SortByBlendInterpolator()
 {
-    for (unsigned int index = 0; index < m_uiArraySize; index++)
+    for (unsigned int uiIndex = 0; uiIndex < m_uiArraySize; uiIndex++)
     {
         // the held item's sort key, kept apart from the held copy
-        NiBlendInterpolator* blendInterp = m_pkInterpArray[index].m_pkBlendInterp;
-        InterpArrayItem kTempItem = m_pkInterpArray[index];
-        IDTag kTempIDTag = m_pkIDTagArray[index];
-        for (unsigned int earlier = 0; earlier < index; earlier++)
+        NiBlendInterpolator* blendInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
+        InterpArrayItem kTempItem = m_pkInterpArray[uiIndex];
+        IDTag kTempIDTag = m_pkIDTagArray[uiIndex];
+        for (unsigned int earlier = 0; earlier < uiIndex; earlier++)
         {
             if (m_pkInterpArray[earlier].m_pkBlendInterp > blendInterp)
             {
                 // the earlier item moves up, the held one takes its place, and the moved one is held next
-                m_pkInterpArray[index] = m_pkInterpArray[earlier];
-                m_pkIDTagArray[index] = m_pkIDTagArray[earlier];
+                m_pkInterpArray[uiIndex] = m_pkInterpArray[earlier];
+                m_pkIDTagArray[uiIndex] = m_pkIDTagArray[earlier];
                 m_pkInterpArray[earlier] = kTempItem;
                 m_pkIDTagArray[earlier] = kTempIDTag;
-                blendInterp = m_pkInterpArray[index].m_pkBlendInterp;
-                kTempItem = m_pkInterpArray[index];
-                kTempIDTag = m_pkIDTagArray[index];
+                blendInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
+                kTempItem = m_pkInterpArray[uiIndex];
+                kTempIDTag = m_pkIDTagArray[uiIndex];
             }
         }
     }

@@ -679,15 +679,15 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
     NiAVObject* actor3D = actor->TESObjectREFR::Get3D();
     NiAVObject* dismemberObj = BSUtilities::GetObjectByName(actor3D, FixedStrings_strLimbNodeName, true, true);
-    NiNode* dismemberNode = dismemberObj ? dismemberObj->IsNode() : 0;
+    NiNode* pseveredNode = dismemberObj ? dismemberObj->IsNode() : 0;
     bhkWorld* world = actor->parentCell->GetHavokWorld();
 
     bool isHomerun = (arInput.dismemberType == 6);
 
-    if (dismemberNode == 0) {
-        dismemberNode = new NiNode(0);
-        NiObjectNET_SetName(dismemberNode, FixedStrings_strLimbNodeName);
-        static_cast<NiNode*>(actor3D)->AttachChild(dismemberNode, true);
+    if (pseveredNode == 0) {
+        pseveredNode = new NiNode(0);
+        NiObjectNET_SetName(pseveredNode, FixedStrings_strLimbNodeName);
+        static_cast<NiNode*>(actor3D)->AttachChild(pseveredNode, true);
     }
 
     SpawnGoreEffects(arInput, aspLimb, aspPrevLimb);
@@ -731,10 +731,10 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
             aspLimb->localTransform = rot;
         }
 
-        if (dismemberNode) {
-            dismemberNode->AttachChild(aspLimb, true);
+        if (pseveredNode) {
+            pseveredNode->AttachChild(aspLimb, true);
             NiUpdateData UpdateData;
-            dismemberNode->Update(UpdateData);
+            pseveredNode->Update(UpdateData);
         }
 
         if (!actor->HasAddon()) {

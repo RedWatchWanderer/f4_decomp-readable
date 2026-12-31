@@ -209,14 +209,14 @@ static inline bool IsExteriorForDetection(Actor* apTarget)
 // src: PC_PDB_2019 0x14065c160
 float AiFormulas::CalculateDetectionDistanceAttenuation(Actor* apActor, Actor* apTarget)
 {
-    CombatGroup* pCombatGroup;
-    float fDetectionDistance =
+    CombatGroup* pcombatGroup;
+    float fdetectionDistance =
         GetDetectionDistance(apTarget->pRace->Data.eRaceSize, IsExteriorForDetection(apTarget),
                              (apActor->actorState.nFlyState != 0 && apActor->actorState.nFlyState != 5) ||
          (apTarget->actorState.nFlyState != 0 && apTarget->actorState.nFlyState != 5),
-                             (pCombatGroup = apActor->GetCombatGroup()) && pCombatGroup->GetTargetObserved(apTarget));
+                             (pcombatGroup = apActor->GetCombatGroup()) && pcombatGroup->GetTargetObserved(apTarget));
     float fDistance = apActor->GetDistanceFromReference(apTarget, false, false);
-    float fAttenuation = (fDetectionDistance - fDistance) / fDetectionDistance;
+    float fAttenuation = (fdetectionDistance - fDistance) / fdetectionDistance;
     if (!(fAttenuation > 0.0f))
         fAttenuation = 0.0f;
     return powf(fAttenuation, fSneakDistanceAttenuationExponent.uValue.f);
@@ -260,8 +260,8 @@ bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
     }
     if (result)
     {
-        WorldSpace* world = (WorldSpace*)GetWorldspace();
-        result = !world || !world->unk190;
+        WorldSpace* pworld = (WorldSpace*)GetWorldspace();
+        result = !pworld || !pworld->unk190;
     }
     return result;
 }
@@ -684,9 +684,9 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
     float result = 0.0f;
     if (secondary)
     {
-        Primary* self = (Primary*)((char*)secondary - 0x58);
-        if (self && !AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(self))
-            result = BGSPropertySheet_GetPropertyValue(self->component + 0xa8, arg);
+        Primary* pactor = (Primary*)((char*)secondary - 0x58);
+        if (pactor && !AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(pactor))
+            result = BGSPropertySheet_GetPropertyValue(pactor->component + 0xa8, arg);
     }
     return result;
 }
@@ -1210,12 +1210,12 @@ void ArrayQuickSortRecursive_FollowerDist(Sorter* arArray, void* arFunctor, uint
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_FollowerDist(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }

@@ -506,12 +506,12 @@ extern unsigned int InventoryUserUIUtils_ItemChangeComparator_iRightHandValue;
 void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int auiNumber,
                                 unsigned int auiStackID, BGSEquipIndex aEquipIndex, bool abForceEquip)
 {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
-    if (!item || !item->object)
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
+    if (!pitem || !pitem->object)
         return;
 
-    const ExtraDataList* extraData = item->GetExtraDataAt(auiStackID);
-    const unsigned int formType = reinterpret_cast<TESForm*>(item->object)->cFormType;
+    const ExtraDataList* pextra = pitem->GetExtraDataAt(auiStackID);
+    const unsigned int formType = reinterpret_cast<TESForm*>(pitem->object)->cFormType;
     enum {
         kArmor = 0x1d,
         kLight = 0x22,
@@ -519,55 +519,55 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
         kAmmo = 0x2c
     };
     if (formType == kArmor || formType == kWeapon) {
-        TBO_InstanceData* instanceData = item->GetInstanceData(auiStackID);
-        const BGSInventoryItem::Stack* stack = item->GetStackAt(auiStackID);
+        TBO_InstanceData* instanceData = pitem->GetInstanceData(auiStackID);
+        const BGSInventoryItem::Stack* stack = pitem->GetStackAt(auiStackID);
         UnloadEnchantmentFunctor unload;
         TESEnchantableForm::ForEachEnchantingOnForm(
-            reinterpret_cast<TESForm*>(item->object), stack->extraData, instanceData, unload);
+            reinterpret_cast<TESForm*>(pitem->object), stack->extraData, instanceData, unload);
     }
 
     BGSInventoryList* inventory = inventoryList;
-    AIProcess* process = pCurrentProcess;
+    AIProcess* pprocess = pCurrentProcess;
     if (inventory) {
         unsigned short usuniqueID = 0;
         unsigned int originalFormID = 0;
-        if (extraData) {
+        if (pextra) {
             unsigned int uitemp = 0;
-            extraData->GetUniqueID(usuniqueID, uitemp);
+            pextra->GetUniqueID(usuniqueID, uitemp);
             BSPointerHandleSmartPointer<TESObjectREFR, HandleManager> poriginalRefr(
-                extraData->GetOriginalReferenceHandle());
+                pextra->GetOriginalReferenceHandle());
             if (poriginalRefr) {
                 originalFormID = poriginalRefr->iFormID;
                 poriginalRefr->DecRefCount();
             }
         }
         {
-            unsigned int formID = reinterpret_cast<TESForm*>(item->object)->iFormID;
+            unsigned int formID = reinterpret_cast<TESForm*>(pitem->object)->iFormID;
             BSPointerHandleSmartPointer<TESObjectREFR, HandleManager> reference(GetHandle());
             TESObjectREFR_Events::SendEquip(reference, formID, usuniqueID, originalFormID, false);
             reference.Release();
         }
 
-        const BGSInventoryItem::Stack* stack = item->GetStackAt(auiStackID);
+        const BGSInventoryItem::Stack* stack = pitem->GetStackAt(auiStackID);
         if (stack) {
             const unsigned char equipState = abForceEquip ? 0 : stack->GetEquipState();
             if (!abForceEquip && (equipState & 1) && !IsDead(false))
                 goto updateInventoryWeight;
 
-            if (process) {
-                TESForm* form = reinterpret_cast<TESForm*>(item->object);
+            if (pprocess) {
+                TESForm* form = reinterpret_cast<TESForm*>(pitem->object);
                 switch (form->cFormType) {
                 case kArmor:
-                    if (GetEditorDead() && process->processLevel == 3)
-                        AIProcess_SetUpdateEditorDeadActorModel(process, true);
+                    if (GetEditorDead() && pprocess->processLevel == 3)
+                        AIProcess_SetUpdateEditorDeadActorModel(pprocess, true);
                     {
-                        const ExtraDismemberedLimbs* dismemberment =
+                        const ExtraDismemberedLimbs* pdismemberedlimbsExtra =
                             static_cast<const ExtraDismemberedLimbs*>(GetDismemberedLimbsExtraData(extraList));
-                        if (dismemberment && dismemberment->limbs.size > 0)
-                            process->Set3DUpdateFlag(kResetDismemberment);
+                        if (pdismemberedlimbsExtra && pdismemberedlimbsExtra->limbs.size > 0)
+                            pprocess->Set3DUpdateFlag(kResetDismemberment);
                     }
-                    process->Set3DUpdateFlag(kResetModel);
-                    process->Set3DUpdateFlag(kResetEquipment);
+                    pprocess->Set3DUpdateFlag(kResetModel);
+                    pprocess->Set3DUpdateFlag(kResetEquipment);
                     break;
                 case kLight:
                     RemoveTorch(aEquipIndex);
@@ -583,7 +583,7 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
                     break;
                 case kAmmo:
                     RemoveAmmo(aEquipIndex);
-                    process->SetCurrentAmmo(aEquipIndex, 0);
+                    pprocess->SetCurrentAmmo(aEquipIndex, 0);
                     break;
                 }
             }
@@ -600,7 +600,7 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
 
             BGSInventoryInterface* inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
             const BGSEquipSlot* equipSlot = GetEquipSlot(aEquipIndex);
-            inventoryInterface->EquipItem(arhItem.uiID, static_cast<unsigned int>(auiNumber), extraData,
+            inventoryInterface->EquipItem(arhItem.uiID, static_cast<unsigned int>(auiNumber), pextra,
                                           false, equipSlot, abForceEquip);
         }
     updateInventoryWeight:

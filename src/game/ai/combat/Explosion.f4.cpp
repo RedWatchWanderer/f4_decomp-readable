@@ -841,10 +841,10 @@ Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
             NiPointer<TESObjectREFR> spshooter(pOwner);
             if (pOwner) {
                 typedef Projectile* (__fastcall* IsProjectileFn)(TESObjectREFR*);
-                Projectile* pProj = (*reinterpret_cast<IsProjectileFn* const*>(pOwner))[182](pOwner);
-                if (pProj) {
+                Projectile* pprojectileOwner = (*reinterpret_cast<IsProjectileFn* const*>(pOwner))[182](pOwner);
+                if (pprojectileOwner) {
                     NiPointer<TESObjectREFR> spTemp;
-                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pProj->GetShooter(), spTemp);
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pprojectileOwner->GetShooter(), spTemp);
                     if (spTemp)
                         spshooter = spTemp;
                 }
@@ -1127,11 +1127,11 @@ void Explosion::Initialize() {
     TESForm *pObject = pData->pPlacedObject;
     if (!pObject)
         return;
-    TESLeveledList *list = TESLeveledList_GetFormAsLeveledList(pObject);
+    TESLeveledList *pllist = TESLeveledList_GetFormAsLeveledList(pObject);
     INSTANCE_FILTER filter;
-    if (list) {
+    if (pllist) {
         BSScrapArray<CALCED_OBJECT> calcobjA(0x10, 0x58);
-        TESLeveledList_CalculateCurrentFormList(list, Actor_GetLevel(pPlayer_2), 1, &calcobjA, DEFAULT, true, &filter, 0);
+        TESLeveledList_CalculateCurrentFormList(pllist, Actor_GetLevel(pPlayer_2), 1, &calcobjA, DEFAULT, true, &filter, 0);
         TESForm *pCalced;
         if (calcobjA.size && (pCalced = calcobjA[0].pForm))
             INSTANCE_FILTER_operator_assign(&filter, calcobjA[0].filter);
@@ -1670,9 +1670,9 @@ float Explosion::GetDamage()
             Actor* pOwner = GetOwnerActor();
             if (pOwner) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(WeaponSource);
-                const ActorValueInfo* pSkill = weapon.GetSkill();
-                if (pSkill && pSkill->eType == 2) {
-                    fDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pSkill));
+                const ActorValueInfo* pinfo = weapon.GetSkill();
+                if (pinfo && pinfo->eType == 2) {
+                    fDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pinfo));
                 }
             }
         }
@@ -2208,11 +2208,11 @@ void Explosion::ApplyForces()
         {
             const hknpCollisionResult& kHit = Collector.getHits()[i];
             hknpBodyId kBodyId = kHit.m_hitBodyId;
-            bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(pWorld, kBodyId);
+            bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pWorld, kBodyId);
             unsigned int uiLayer = kHit.m_hitCollisionFilterInfo & 0x7f;
             if (bPushSourceRefOnly || uiLayer == 0x20)
             {
-                NiPointer<TESObjectREFR> spRef(TESObjectREFR::FindReferenceFor3D(pCollisionObject ? pCollisionObject->GetSceneObject() : 0));
+                NiPointer<TESObjectREFR> spRef(TESObjectREFR::FindReferenceFor3D(pcolObj ? pcolObj->GetSceneObject() : 0));
                 if (bPushSourceRefOnly && (!spRef || spRef->GetHandle() != hExplodedRef))
                     continue;
                 if (spRef)
@@ -2223,8 +2223,8 @@ void Explosion::ApplyForces()
                         continue;
                 }
             }
-            if (pCollisionObject && (!pCollisionObject->IsBodyStaticOrKeyframed() || uiLayer == 0x14) && uiLayer != 0x1e)
-                PushBody(pCollisionObject);
+            if (pcolObj && (!pcolObj->IsBodyStaticOrKeyframed() || uiLayer == 0x14) && uiLayer != 0x1e)
+                PushBody(pcolObj);
         }
     }
     uiFlags |= 8;
@@ -2580,8 +2580,8 @@ class Explosion : public TESObjectREFR {
 void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
     if (!apColObj)
         return;
-    float force = reinterpret_cast<BGSExplosion*>(data.pObjectReference)->Data.fForce;
-    if (force > 0.0f) {
+    float fforce = reinterpret_cast<BGSExplosion*>(data.pObjectReference)->Data.fForce;
+    if (fforce > 0.0f) {
         hkVector4f tmp;
         apColObj->GetCenterOfMassInWorld(tmp);
         AlignedPoint rbLoc(_mm_mul_ps(_mm_load_ps(&tmp(0)), vHk2BSScaleSC_Explosion));
@@ -2597,13 +2597,13 @@ void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spexpRef);
         NiPointer<TESObjectREFR> bodyRef(TESObjectREFR_FindReferenceFor3D(apColObj->m_pkSceneObject));
         if (spexpRef && bodyRef && bodyRef == spexpRef) {
-            force *= fExplosionSourceRefMult.uValue.f;
+            fforce *= fExplosionSourceRefMult.uValue.f;
             exploded = true;
         }
-        force = TESHavokUtilities::ScaleGameplayImpulseForce(force, bodyFilter, apColObj->GetMass(), true);
-        if (!exploded && force >= fExplosionMaxImpulse.uValue.f)
-            force = fExplosionMaxImpulse.uValue.f;
-        AlignedPoint linImplNi = direction * force * fExplosionForceMultLinear.uValue.f;
+        fforce = TESHavokUtilities::ScaleGameplayImpulseForce(fforce, bodyFilter, apColObj->GetMass(), true);
+        if (!exploded && fforce >= fExplosionMaxImpulse.uValue.f)
+            fforce = fExplosionMaxImpulse.uValue.f;
+        AlignedPoint linImplNi = direction * fforce * fExplosionForceMultLinear.uValue.f;
         hkVector4f linImpl = PhysicsVector(linImplNi);
         apColObj->ApplyLinearImpulse(linImpl);
         hkVector4f linVel;
@@ -2614,10 +2614,10 @@ void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
             linVel.m_quad = _mm_mul_ps(linVel.m_quad, _mm_set1_ps(maxSpeed));
             apColObj->SetLinearVelocity(linVel);
             if (bhkNPCollisionObject_GetWorld(apColObj)) {
-                TESObjectREFR* ref =
+                TESObjectREFR* prefr =
                     TESHavokUtilities::FindBodyIdRef(*bhkNPCollisionObject_GetWorld(apColObj), apColObj->GetBodyId());
-                if (ref) {
-                    Actor* actor = ref->cFormType == 65 ? static_cast<Actor*>(ref) : 0;
+                if (prefr) {
+                    Actor* actor = prefr->cFormType == 65 ? static_cast<Actor*>(prefr) : 0;
                     BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>
                         spragdollPenUtil;
                     if (actor && Actor_GetRagdollPenetrationUtil(actor, spragdollPenUtil))
@@ -2627,7 +2627,7 @@ void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
         }
         AlignedPoint kangularForce(
             NiPoint3(BSRandom::Float(-1, 1), BSRandom::Float(-1, 1), BSRandom::Float(-1, 1)));
-        AlignedPoint angImplNi = kangularForce * force * fExplosionForceMultAngular.uValue.f;
+        AlignedPoint angImplNi = kangularForce * fforce * fExplosionForceMultAngular.uValue.f;
         hkVector4f angImpl = PhysicsVector(angImplNi);
         hkSimdFloat32 maxAngular;
         maxAngular.m_real = xmm_40a0000040a0000040a0000040a00000;
@@ -2992,8 +2992,8 @@ bool Explosion::CheckInit3D() {
         return false;
     bool bInit = GetFlag(6);
     {
-        NiAVObject *p3D = Get3D();
-        if (!bInit && p3D) {
+        NiAVObject *pav = Get3D();
+        if (!bInit && pav) {
             uiFlags |= 0x40;
             bInit = true;
             float fDistance;
@@ -3015,24 +3015,24 @@ bool Explosion::CheckInit3D() {
             if (fAge < f3dLifetime)
                 AttachLight();
             InitHavok();
-            p3D = Get3D();
-            if (p3D && pParentCell) {
-                p3D->SetAppCulled(fPower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4));
+            pav = Get3D();
+            if (pav && pParentCell) {
+                pav->SetAppCulled(fPower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4));
                 pParentCell->AttachReference3D(this, false, true);
-                if (p3D->GetFlag(14)) {
-                    BSFadeNode *pFadeNode = p3D->IsFadeNode();
-                    if (pFadeNode) {
-                        pFadeNode->fPreviousMaxA = 1.0f;
-                        pFadeNode->fCurrentDecalFade = 1.0f;
-                        pFadeNode->fCurrentFade = 1.0f;
-                        pFadeNode->m_uFlags.SetBit(true, 0x2000000000);
+                if (pav->GetFlag(14)) {
+                    BSFadeNode *pfade = pav->IsFadeNode();
+                    if (pfade) {
+                        pfade->fPreviousMaxA = 1.0f;
+                        pfade->fCurrentDecalFade = 1.0f;
+                        pfade->fCurrentFade = 1.0f;
+                        pfade->m_uFlags.SetBit(true, 0x2000000000);
                     }
                 }
             }
-            fBuildTime = FindTimeForNoteKey(p3D, "SpecialIdle_AreaEffect", str_Hit);
+            fBuildTime = FindTimeForNoteKey(pav, "SpecialIdle_AreaEffect", str_Hit);
             if (!pSaveLoadGame->GetFlag(1)) {
-                ActorCause *pActorCause = GetActorCause();
-                ActorSmartPointer spactorCause(pActorCause ? pActorCause->GetActor() : ActorHandle());
+                ActorCause *pcause = GetActorCause();
+                ActorSmartPointer spactorCause(pcause ? pcause->GetActor() : ActorHandle());
                 if (spactorCause && spactorCause->pCurrentProcess) {
                     ObjectRefSmartPointer spexpRef(hExplodedRef);
                     AIProcess *pProcess = spactorCause->pCurrentProcess;

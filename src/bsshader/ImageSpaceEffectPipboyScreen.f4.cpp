@@ -163,15 +163,15 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
   ImageSpaceTexture_SetTexture(ptex, spVScanTexture.ptr);
   ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
-  ImageSpaceShaderParam *param = new ImageSpaceShaderParam;
-  ImageSpaceShader *shader =
+  ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
+  ImageSpaceShader *pshader =
       static_cast<ImageSpaceShader *>(apManager->pEffectList.data[155]);
-  shader->bIsActive = true;
-  shader->bEffectFlag = false;
-  ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  pEffectParamList.SetAt(0, param);
+  pshader->bIsActive = true;
+  pshader->bEffectFlag = false;
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  pEffectParamList.SetAt(0, pparam);
   ImageSpaceEffect_SetEffectInputs_3(this, 0, 1, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
-  ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
+  ImageSpaceEffect_SetEffect(this, 0, pshader, pparam, 0);
 }
 
 // @f4 0x142b4eb10  bsshader/ImageSpaceEffectPipboyScreen.cpp:23

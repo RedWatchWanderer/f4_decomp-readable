@@ -1165,12 +1165,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObje
 	Return_1413b42a0* (*apStub)(IVirtualMachine_1413b42a0*, unsigned int, Self_1413b42a0*, unsigned int), unsigned int p1,
 	VirtualMachine_1413b42a0* apVM, unsigned int auiStackID, Variable_1413b42a0& arRetValue)
 {
-	Self_1413b42a0* pSelf = reinterpret_cast<Self_1413b42a0*>(BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413b42a0* self = reinterpret_cast<Self_1413b42a0*>(BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413b42a0 kResult;
-		reinterpret_cast<CreateVariable_1413b42a0>(&BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings)(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b42a0*>(apVM), auiStackID, pSelf, p1), apVM);
+		reinterpret_cast<CreateVariable_1413b42a0>(&BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings)(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b42a0*>(apVM), auiStackID, self, p1), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

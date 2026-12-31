@@ -934,9 +934,9 @@ void LocalEntryBucketQueue::BSResource_EntryBucketQueue_Process_ScaleformFile(co
         uiBucket = uiCurrent;
     } while ((uint32_t)_InterlockedCompareExchange(&uiCurrent, (uiBucket - 1) & 1, uiBucket) != uiBucket);
 
-    LocalEntryQueue& kQueue = kQueues[uiBucket];
+    LocalEntryQueue& bucket = kQueues[uiBucket];
     LocalEntry* pEntry = 0;
-    while (kQueue.Pop(pEntry))
+    while (bucket.Pop(pEntry))
         aFunctor(pEntry, uiBucket);
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_ScaleformFile
@@ -1007,31 +1007,31 @@ static __forceinline void RotateInline(RBNodeLocal*& arpTreeRoot, RBNodeLocal* a
 
 // src: PC_PDB_2019 0x142115570
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight(RBNodeLocal*& arpTreeRoot, RBNodeLocal*& arpChild, RBNodeLocal*& arpParent) {
-    RBNodeLocal* pSibling = DirLR::Right(arpParent);
-    if (pSibling->IsRed()) {
-        pSibling->SetBlack();
+    RBNodeLocal* ptemp = DirLR::Right(arpParent);
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         arpParent->SetRed();
         RotateInline<DirLR>(arpTreeRoot, arpParent);
-        pSibling = DirLR::Right(arpParent);
+        ptemp = DirLR::Right(arpParent);
     }
-    RBNodeLocal* pNear = DirLR::Left(pSibling);
-    RBNodeLocal* pFar = DirLR::Right(pSibling);
+    RBNodeLocal* ptempChild0 = DirLR::Left(ptemp);
+    RBNodeLocal* pFar = DirLR::Right(ptemp);
     bool bDone = false;
-    if ((!pNear || pNear->IsBlack()) && (!pFar || pFar->IsBlack())) {
-        pSibling->SetRed();
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!pFar || pFar->IsBlack())) {
+        ptemp->SetRed();
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (!pFar || pFar->IsBlack()) {
-            pNear->SetBlack();
-            pSibling->SetBlack(false);
-            BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft(&arpTreeRoot, pSibling);
-            pSibling = DirLR::Right(arpParent);
+            ptempChild0->SetBlack();
+            ptemp->SetBlack(false);
+            BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft(&arpTreeRoot, ptemp);
+            ptemp = DirLR::Right(arpParent);
         }
-        pSibling->SetBlack(arpParent->IsBlack());
+        ptemp->SetBlack(arpParent->IsBlack());
         arpParent->SetBlack();
-        if (DirLR::Right(pSibling)) {
-            DirLR::Right(pSibling)->SetBlack();
+        if (DirLR::Right(ptemp)) {
+            DirLR::Right(ptemp)->SetBlack();
         }
         BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(&arpTreeRoot, arpParent);
         bDone = true;
@@ -1106,31 +1106,31 @@ static __forceinline void RotateInline(RBNodeLocal*& arpTreeRoot, RBNodeLocal* a
 
 // src: PC_PDB_2019 0x1421156b0
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft(RBNodeLocal*& arpTreeRoot, RBNodeLocal*& arpChild, RBNodeLocal*& arpParent) {
-    RBNodeLocal* pSibling = DirRL::Right(arpParent);
-    if (pSibling->IsRed()) {
-        pSibling->SetBlack();
+    RBNodeLocal* ptemp = DirRL::Right(arpParent);
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         arpParent->SetRed();
         RotateInline<DirRL>(arpTreeRoot, arpParent);
-        pSibling = DirRL::Right(arpParent);
+        ptemp = DirRL::Right(arpParent);
     }
-    RBNodeLocal* pNear = DirRL::Left(pSibling);
-    RBNodeLocal* pFar = DirRL::Right(pSibling);
+    RBNodeLocal* ptempChild0 = DirRL::Left(ptemp);
+    RBNodeLocal* pFar = DirRL::Right(ptemp);
     bool bDone = false;
-    if ((!pNear || pNear->IsBlack()) && (!pFar || pFar->IsBlack())) {
-        pSibling->SetRed();
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!pFar || pFar->IsBlack())) {
+        ptemp->SetRed();
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (!pFar || pFar->IsBlack()) {
-            pNear->SetBlack();
-            pSibling->SetBlack(false);
-            BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(&arpTreeRoot, pSibling);
-            pSibling = DirRL::Right(arpParent);
+            ptempChild0->SetBlack();
+            ptemp->SetBlack(false);
+            BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(&arpTreeRoot, ptemp);
+            ptemp = DirRL::Right(arpParent);
         }
-        pSibling->SetBlack(arpParent->IsBlack());
+        ptemp->SetBlack(arpParent->IsBlack());
         arpParent->SetBlack();
-        if (DirRL::Right(pSibling)) {
-            DirRL::Right(pSibling)->SetBlack();
+        if (DirRL::Right(ptemp)) {
+            DirRL::Right(ptemp)->SetBlack();
         }
         BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft(&arpTreeRoot, arpParent);
         bDone = true;
@@ -3119,31 +3119,31 @@ public:
 void StreamRequestQueue::BSTLocklessQueue_PtrMultiProdCons_Add_ScaleformFile(StreamRequest* apElement)
 {
     // Reserve a slot; wait while the ring is full.
-    unsigned int alloced = uiQueueAlloced;
+    unsigned int i = uiQueueAlloced;
     for (;;) {
-        unsigned int next = alloced + 1;
+        unsigned int next = i + 1;
         if (((uiQueueFetched ^ next) & kMask) == 0) {
             Sleep(0);
-            alloced = uiQueueAlloced;
+            i = uiQueueAlloced;
             continue;
         }
-        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueAlloced, next, alloced)) == alloced) {
+        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueAlloced, next, i)) == i) {
             break;
         }
-        alloced = uiQueueAlloced;
+        i = uiQueueAlloced;
     }
-    QueueA[alloced & kMask] = apElement;
+    QueueA[i & kMask] = apElement;
 
     // Publish every filled slot from the current end on.
-    unsigned int end = uiQueueEnd;
-    while (QueueA[end & kMask]) {
+    unsigned int j = uiQueueEnd;
+    while (QueueA[j & kMask]) {
         if (static_cast<unsigned int>(uiQueueEnd) == static_cast<unsigned int>(uiQueueAlloced)) {
             break;
         }
-        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueEnd, end + 1, end)) != end) {
+        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueEnd, j + 1, j)) != j) {
             break;
         }
-        end = uiQueueEnd;
+        j = uiQueueEnd;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_ScaleformFile
@@ -3515,11 +3515,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_ScaleformFile(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -4471,7 +4471,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -4481,11 +4481,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -4755,12 +4755,12 @@ bool LocalEntryQueue::BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& arpEn
     }
     _mm_mfence();
     bool bResult;
-    LocalEntry* pEntry = pHead;
-    if (pEntry)
+    LocalEntry* pentry = pHead;
+    if (pentry)
     {
-        arpEntry = pEntry;
-        pHead = pEntry->pNext;
-        pEntry->pNext = 0;
+        arpEntry = pentry;
+        pHead = pentry->pNext;
+        pentry->pNext = 0;
         bResult = true;
         if (!pHead)
             ppTail = &pHead;

@@ -1975,10 +1975,10 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
         }
         else
         {
-        bool loaded = loader->Load(&target);
+        bool bupdated = loader->Load(&target);
         listener.Notify(&target);
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&spPath, 0);
-        if (loaded && BSPathManager_BuildPath(BSPathManager_QInstance(), &target, &result, true))
+        if (bupdated && BSPathManager_BuildPath(BSPathManager_QInstance(), &target, &result, true))
             status = 1;
         else
             MovementPathManagerArbiter_ClearPath(true);

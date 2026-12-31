@@ -726,9 +726,9 @@ bool QueuedReference::BackgroundClone()
             // The game calls TESObjectREFR's own Get3D here, not through the vtable.
             if (tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
                 bool bQueueAnimations = CreateAnimationGraph(spref);
-                unsigned int uiLevel = GetDesiredDegradeLevel(spref->data.Location, 0.0f);
-                unsigned int uiOldLevel = BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiLevel);
-                NiTexture::SetLoadLevel(uiLevel);
+                unsigned int uiloadLevel = GetDesiredDegradeLevel(spref->data.Location, 0.0f);
+                unsigned int uiOldLevel = BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiloadLevel);
+                NiTexture::SetLoadLevel(uiloadLevel);
                 spCloned3D = spref->Load3D(true);
                 NiTexture::SetLoadLevel(uiOldLevel);
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiOldLevel);
@@ -3825,17 +3825,17 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
   if (!apNode)
     return;
   if (apNode->IsKindOf(&BSValueNode_ms_RTTI)) {
-    BGSAddonNode *pAddon = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
-    if (pAddon && !pAddon->IsDisabled()) {
+    BGSAddonNode *paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
+    if (paddonNode && !paddonNode->IsDisabled()) {
       ModelHandle handle;
       ModelArgs args;
-      BSModelDB_Demand_BSResource(pAddon->model.GetModel(), &handle, &args);
+      BSModelDB_Demand_BSResource(paddonNode->model.GetModel(), &handle, &args);
     }
   }
   for (unsigned int i = 0; i < apNode->m_children.GetSize(); ++i) {
-    NiAVObject *pChild = apNode->m_children.GetAt(i).m_pObject;
-    if (pChild) {
-      NiNode *pNode = pChild->IsNode();
+    NiAVObject *pobj = apNode->m_children.GetAt(i).m_pObject;
+    if (pobj) {
+      NiNode *pNode = pobj->IsNode();
       if (pNode)
         LoadAddons(pNode);
     }
@@ -5006,19 +5006,19 @@ void QueuedCharacter::QueueModels()
         if (!spbipedAnim)
             CreateBipedAnim(spbipedAnim, spref);
         if (spbipedAnim) {
-            bool bupdate = false;
+            bool bforceInitDefaultWorn = false;
             Actor* pactor = spref->cFormType == 0x41 ? (Actor*)spref.pObject : 0;
             ActorRuntimeData* pdata = *(ActorRuntimeData**)((char*)pactor + 0xb8);
             if (pdata && pdata->QSkinFlag()) {
                 if (!(*(void* (**)(Actor*))(*(int64_t*)pactor + 0x460))(pactor)) {
                     if (pactor->UpdateSkyCellSkin())
-                        bupdate = true;
+                        bforceInitDefaultWorn = true;
                 }
             }
             AIProcess* pprocess = *(AIProcess**)((char*)pactor + 0x300);
             if (pprocess && pprocess->Get3DUpdateFlag((RESET_3D_FLAGS)0x40))
-                bupdate = true;
-            pnpc->InitParts(spref, spbipedAnim, bupdate);
+                bforceInitDefaultWorn = true;
+            pnpc->InitParts(spref, spbipedAnim, bforceInitDefaultWorn);
             spbipedAnim->QueueBipedParts((IO_TASK_PRIORITY)cPriority, this);
             if (*(AIProcess**)((char*)pactor + 0x300) && !(*(AIProcess**)((char*)pactor + 0x300))->Get3DUpdateFlag((RESET_3D_FLAGS)0x20))
                 (*(AIProcess**)((char*)pactor + 0x300))->ClearAll3DUpdateFlags();
@@ -6075,14 +6075,14 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
     // straight to the lookup) the null reference skips straight to the end, and the code differs from the game's.
     NiPointer<TESObjectREFR> pref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, pref);
-    TESObjectCELL* pRefCell = pref ? pref->parentCell : 0;
+    TESObjectCELL* pcell = pref ? pref->parentCell : 0;
     BSScopedHandleRef<TESObjectREFR> spref(pref);
-    if (pRefCell) {
+    if (pcell) {
         IO_TASK_PRIORITY eOldPriority = (IO_TASK_PRIORITY)aspQueuedRef->priority;
         // A reference in the updater's cell whose 3D is critical keeps the top priority; any other one gets
         // the priority of its cell.
-        if (pRefCell != pCell || !spref->Is3DCritical())
-            ePriority = tes_2->GetCellPriority(pRefCell, 0);
+        if (pcell != pCell || !spref->Is3DCritical())
+            ePriority = tes_2->GetCellPriority(pcell, 0);
         // Requeue the entry only when its priority changes.
         if (eOldPriority != ePriority)
             aspQueuedRef->SetPriority(ePriority);
@@ -6354,13 +6354,13 @@ bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** appDeadHead)
 {
     SimpleLocker locker(&lock);
     bool inserted = false;
-    Task* task = (Task*)RingQueuePop(&queue);
-    while (task) {
+    Task* preq = (Task*)RingQueuePop(&queue);
+    while (preq) {
         _mm_mfence();
-        Resource* resource = task->resource;
+        Resource* resource = preq->resource;
         if (resource && resource->IsReady()) {
-            BSResource_Streamer_ScheduleRequest_ModelDB(task);
-            uint32_t index = (uint32_t)((uintptr_t)task->resource >> 4) & kTableMask;
+            BSResource_Streamer_ScheduleRequest_ModelDB(preq);
+            uint32_t index = (uint32_t)((uintptr_t)preq->resource >> 4) & kTableMask;
             uint32_t found = kTableSize;
             for (uint32_t probes = kTableSize; found == kTableSize && probes; --probes) {
                 Task* entry = table[index];
@@ -6372,14 +6372,14 @@ bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** appDeadHead)
 
             inserted = true;
             Task** slot = &table[found];
-            task->slot = slot;
-            *slot = task;
+            preq->slot = slot;
+            *slot = preq;
             ++count;
         } else {
-            task->next = *appDeadHead;
-            *appDeadHead = task;
+            preq->next = *appDeadHead;
+            *appDeadHead = preq;
         }
-        task = (Task*)RingQueuePop(&queue);
+        preq = (Task*)RingQueuePop(&queue);
     }
     return inserted;
 }
@@ -6463,14 +6463,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_TRI(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3ff);
+                BSResource_Streamer_ScheduleRequest_TRI(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3ff);
                 uint32_t slot = 0x400;
                 uint32_t probes = 0x400;
                 do {
@@ -6486,14 +6486,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x400);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -6580,14 +6580,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_NiTexture(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7ff);
+                BSResource_Streamer_ScheduleRequest_NiTexture(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x7ff);
                 uint32_t slot = 0x800;
                 uint32_t probes = 0x800;
                 do {
@@ -6603,14 +6603,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x800);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -6983,10 +6983,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -7198,10 +7198,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -7411,10 +7411,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();

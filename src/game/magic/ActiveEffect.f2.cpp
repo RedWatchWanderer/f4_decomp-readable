@@ -669,35 +669,35 @@ bool ActiveEffect::OnAdd()
 {
     Unk038(0.0f, true);
 
-    bool sameSource;
+    bool bcasterMaintained;
     if (unk48->Unk348() == 2)
     {
         if (unk48->Unk358() == 0 || unk48->Unk358() == 4)
-            sameSource = true;
+            bcasterMaintained = true;
         else
-            sameSource = false;
+            bcasterMaintained = false;
     }
     else
     {
-        sameSource = false;
+        bcasterMaintained = false;
     }
 
     unsigned int kind = unk48->Unk338();
-    bool applies = (kind == 1 || kind == 4 || kind == 10)
-        || (sameSource && (unk48->Unk358() != 0 || 0.0f == unk7C))
+    bool bpermanent = (kind == 1 || kind == 4 || kind == 10)
+        || (bcasterMaintained && (unk48->Unk358() != 0 || 0.0f == unk7C))
         || (((unsigned char)(unk50->unk10->unk70 >> 0x19) & 1) != 0);
 
-    if (sameSource)
+    if (bcasterMaintained)
         unk84 |= 0x2000;
     else
         unk84 &= ~0x2000;
 
-    if (applies)
+    if (bpermanent)
         unk84 |= 0x4000;
     else
         unk84 &= ~0x4000;
 
-    return applies;
+    return bpermanent;
 }
 }   // namespace ns_ActiveEffect_OnAdd
 

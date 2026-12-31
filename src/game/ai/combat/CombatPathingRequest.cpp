@@ -1767,27 +1767,27 @@ bool CombatPathingRequestBuilder_BuildPath(const CombatPathingRequestBuilder* un
 
     EnsureInitialized();
 
-    RefObject* result = BSPathManager_GetRequestPathBuilder(&BSPathManager_QInstance_instance, &object);
+    RefObject* ppathBuilder = BSPathManager_GetRequestPathBuilder(&BSPathManager_QInstance_instance, &object);
     ReleaseReference(object);
 
-    if (result == 0)
+    if (ppathBuilder == 0)
     {
-        result = (*slot)->unk78(arspSolution);
+        ppathBuilder = (*slot)->unk78(arspSolution);
 
         RefObject* stored = *slot;
         if (stored != 0)
             _InterlockedIncrement(&stored->refCount);
 
         EnsureInitialized();
-        BSPathManager_SetRequestPathBuilder(&BSPathManager_QInstance_instance, &stored, result);
+        BSPathManager_SetRequestPathBuilder(&BSPathManager_QInstance_instance, &stored, ppathBuilder);
         ReleaseReference(stored);
     }
 
-    const bool changed = result->unk08();
-    if (changed && arspSolution->target != result->linked)
-        BSPathingSolution_CopyTo(result->linked, arspSolution->target);
+    const bool bresult = ppathBuilder->unk08();
+    if (bresult && arspSolution->target != ppathBuilder->linked)
+        BSPathingSolution_CopyTo(ppathBuilder->linked, arspSolution->target);
 
-    return changed;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestBuilder_BuildPath
 
@@ -5976,12 +5976,12 @@ struct EntryArray
 uint32_t EntryArray::BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add(const CombatPathingLocationWeightedGoal& aValue)
 {
     AllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
-    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(CombatPathingLocationWeightedGoal));
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(CombatPathingLocationWeightedGoal));
     allocator.dispatch = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != UINT32_MAX)
-        new (entries + index) CombatPathingLocationWeightedGoal(aValue);
-    return index;
+    if (iindex != UINT32_MAX)
+        new (entries + iindex) CombatPathingLocationWeightedGoal(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add
 
@@ -7332,7 +7332,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -7341,15 +7341,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -7366,11 +7366,11 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;
                 } else {
-                    state = STATE_FAILED;
+                    eresult = STATE_FAILED;
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -7574,7 +7574,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -7583,15 +7583,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -7608,11 +7608,11 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;
                 } else {
-                    state = STATE_FAILED;
+                    eresult = STATE_FAILED;
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -7904,7 +7904,7 @@ struct ElementArray64 {
 
 bool ElementArray64::Resize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Element64* it = data;
         if (it) {
@@ -7920,15 +7920,15 @@ bool ElementArray64::Resize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x40);
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x40);
             } else {
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x40);
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x40);
             }
-            if (ok) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(this, size, aiNewSize - size);
             }
         } else if (aiNewSize < size) {
@@ -7937,10 +7937,10 @@ bool ElementArray64::Resize(uint32_t aiNewSize)
             BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(this, size, aiNewSize - size);
         }
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_SetSize
 
@@ -7959,11 +7959,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel
 
@@ -7982,11 +7982,11 @@ struct Obj {
     CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(Obj* self) {
-    bool ok = (self->unk118 != 0);
-    if (!ok && self->unk170->Check(self)) {
-        ok = true;
+    bool bresult = (self->unk118 != 0);
+    if (!bresult && self->unk170->Check(self)) {
+        bresult = true;
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard
 

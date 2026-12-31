@@ -2513,35 +2513,35 @@ public:
 // src: PC_PDB_2019 0x140332ea0
 bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) const
 {
-    bool bFound = false;
-    bool bOther = false;
-    TESRace* pRaceForm = pRace;
-    if (pRaceForm && arCondition.eAVType == 5)
+    bool bresult = false;
+    bool bfoundDifferent = false;
+    TESRace* prace = pRace;
+    if (prace && arCondition.eAVType == 5)
     {
         for (int i = 0; i < 32u; ++i)
         {
             if (!abOnly)
             {
-                if (bFound)
+                if (bresult)
                     break;
             }
-            else if (bOther)
+            else if (bfoundDifferent)
                 break;
-            if (bipedObjectData.HasPartOf(i) && i < 32 && pRaceForm->pSlotAVs[i])
+            if (bipedObjectData.HasPartOf(i) && i < 32 && prace->pSlotAVs[i])
             {
-                if (pRaceForm->pSlotAVs[i] == &arCondition)
+                if (prace->pSlotAVs[i] == &arCondition)
                 {
-                    bFound = true;
+                    bresult = true;
                 }
                 else
                 {
-                    bFound = false;
-                    bOther = true;
+                    bresult = false;
+                    bfoundDifferent = true;
                 }
             }
         }
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_TESObjectARMO_Protects
 
@@ -5062,10 +5062,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ArmorAddon& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<ArmorAddon*>(array->data) + index) ArmorAddon(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<ArmorAddon*>(array->data) + iindex) ArmorAddon(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
 

@@ -272,10 +272,10 @@ void CombatBehaviorStrafe::Enter() throw() {
   Actor *actor = spattacker.actor;
   Actor *target = sptarget.actor;
   const NiPoint3 &goal = target->data.Location;
-  CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
+  CombatController *pcombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   if (elapsed(timer(CombatBehaviorController_pCurrentThread)) && !Actor_IsMovementAnimationDriven(actor) &&
       Actor_IsPointInAimCone(actor, goal, DEG_60_CombatBehaviorRangedMovement)) {
-    CombatState *state = controller->pCombatState;
+    CombatState *state = pcombatController->pCombatState;
     if (!state->bTargetLost) {
       NiPoint3 targetVec;
       targetVec = actor->data.Location - goal;
@@ -292,30 +292,30 @@ void CombatBehaviorStrafe::Enter() throw() {
       float nearRange = distance;
       if (distance >= optimalRange.min)
         nearRange = optimalRange.clamp(distance - spread);
-      float farRange =
+      float fdistanceMax =
           distance <= optimalRange.max ? optimalRange.clamp(distance + spread) : distance;
       NiPoint3 movementVectorArray[2];
-      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, farRange), angle, movementVectorArray[0],
+      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), angle, movementVectorArray[0],
                     2);
-      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, farRange), -angle, movementVectorArray[1],
+      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), -angle, movementVectorArray[1],
                     2);
-      bool direction = CombatController_ChooseBestMovementDirection(controller, movementVectorArray[1] + displacement,
+      bool bleft = CombatController_ChooseBestMovementDirection(pcombatController, movementVectorArray[1] + displacement,
                                      movementVectorArray[0] + displacement, 0.5f);
 
-      for (unsigned n = 0; n < 2; direction = !direction, ++n) {
+      for (unsigned n = 0; n < 2; bleft = !bleft, ++n) {
         if (spPath)
           break;
-        NiPoint3 newLocation = goal + movementVectorArray[direction];
+        NiPoint3 newLocation = goal + movementVectorArray[bleft];
         float maxRadius = fCombatStrafeDistanceMin_uValue_str;
         float radius = smaller(Actor_GetRadius(actor) * 2.0f, maxRadius);
-        float speed = CombatPath_CalculateSpeed_DIRECTION(actor, 2, direction ? 2 : 3);
+        float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 2, bleft ? 2 : 3);
         int flags = lineOfSight ? 0x2b : 0x23;
-        if (!CombatController_CheckStraightPath(controller, newLocation, speed, radius, flags))
+        if (!CombatController_CheckStraightPath(pcombatController, newLocation, fspeed, radius, flags))
           continue;
-        if (controller->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
+        if (pcombatController->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
             square(actor->data.Location - newLocation) < fCombatStrafeCrouchDistanceMax_uValue_str * fCombatStrafeCrouchDistanceMax_uValue_str &&
-            (!lineOfSight || CombatController_CheckAim(controller, newLocation)))
-          CombatController_ChangeStance(controller, COMBAT_STANCE_CROUCH);
+            (!lineOfSight || CombatController_CheckAim(pcombatController, newLocation)))
+          CombatController_ChangeStance(pcombatController, COMBAT_STANCE_CROUCH);
         if (roll(fCombatStrafeShuffleChance_uValue_str) && !Actor_IsStartingAction(actor) && !Actor_GetMobilityCrippled(actor)) {
           CombatMovementAnimation shuffleAnim;
           CombatMovementAnimation_ctor(&shuffleAnim, actor, 29, newLocation - actor->data.Location);
@@ -327,7 +327,7 @@ void CombatBehaviorStrafe::Enter() throw() {
           if (!(minimum > 0))
             minimum = 0;
           if (CombatMovementAnimation_FindAnimation(&shuffleAnim, minimum, movementDistance, 0, DEG_180_CombatBehaviorRangedMovement) &&
-              CombatController_CheckLocation(controller, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
+              CombatController_CheckLocation(pcombatController, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
                             flags))
             NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatMovementAnimation_Execute(&shuffleAnim)
                                        ? CombatPathUtilities_CreateAnimatedPath(actor, shuffleAnim.EndLocation, 0)
@@ -561,17 +561,17 @@ public:
 // src: PC_PDB_2019 0x14118c450
 void CombatBehaviorCheckRangedTarget::Update() {
   if (AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime) {
-    CombatController *controller =
+    CombatController *pcombatController =
         CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    if (controller->pActiveAimController &&
-        controller->pActiveAimController->CheckFlag(5)) {
+    if (pcombatController->pActiveAimController &&
+        pcombatController->pActiveAimController->CheckFlag(5)) {
       CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-    } else if (AITimer_fTimer - controller->pCombatState->LastSeen().fTimeStamp >
+    } else if (AITimer_fTimer - pcombatController->pCombatState->LastSeen().fTimeStamp >
                fCombatCheckRangedTargetLastSeenTime_uValue_str) {
       CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
     } else if (CombatBehaviorContextRangedMovement_CheckOutOfRange(CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement(this))) {
       CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-    } else if (!controller->pCombatState->bTarget360LOS) {
+    } else if (!pcombatController->pCombatState->bTarget360LOS) {
       float range = fCombatCheckRangedTargetLostLOSDistance_uValue_str;
       CombatController *current = CombatBehaviorController_pCurrentThread->pController->pCombatController;
       if (TooClose(Attacker(current), TargetLookup(current), range))

@@ -143,17 +143,17 @@ private:
 void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &arVerts, unsigned int aiIndex,
                                             bool abMakeLeftPOV) {
   const BSFastNavmeshVertHandle &rVert = arVerts[aiIndex].Vert;
-  BSPathSmootherPOV *pPOV = new BSPathSmootherPOV;
-  pPOV->eType = abMakeLeftPOV ? 0 : 1;
-  pPOV->Edge = arVerts[aiIndex].Edge;
-  pPOV->Bound.Center = rVert.Location();
-  pPOV->Bound.fRadius = rRequest.fRadius;
+  BSPathSmootherPOV *ppov = new BSPathSmootherPOV;
+  ppov->eType = abMakeLeftPOV ? 0 : 1;
+  ppov->Edge = arVerts[aiIndex].Edge;
+  ppov->Bound.Center = rVert.Location();
+  ppov->Bound.fRadius = rRequest.fRadius;
   if (abMakeLeftPOV)
-    LeftPOVs.Add(pPOV);
+    LeftPOVs.Add(ppov);
   else
-    RightPOVs.Add(pPOV);
+    RightPOVs.Add(ppov);
   if (pTracker)
-    pTracker->AddPoint(pPOV->Bound.Center);
+    pTracker->AddPoint(ppov->Bound.Center);
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVForVert
 
@@ -199,10 +199,10 @@ public:
     unsigned int Add(P0 aP0, P1 aP1, P2 aP2)
     {
         BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            ConstructItem(uiIndex, aP0, aP1, aP2);
-        return uiIndex;
+        unsigned int iindex = AddUninitialized(kFunctor, capacity, sizeof(T));
+        if (iindex != 0xFFFFFFFF)
+            ConstructItem(iindex, aP0, aP1, aP2);
+        return iindex;
     }
 };
 
@@ -270,10 +270,10 @@ public:
     unsigned int Add(P0 aP0, P1 aP1)
     {
         BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            ConstructItem(uiIndex, aP0, aP1);
-        return uiIndex;
+        unsigned int iindex = AddUninitialized(kFunctor, capacity, sizeof(T));
+        if (iindex != 0xFFFFFFFF)
+            ConstructItem(iindex, aP0, aP1);
+        return iindex;
     }
 };
 
@@ -747,11 +747,11 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::Add(const BSPathSmootherPOVNode& aValu
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathSmootherPOVNode));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPathSmootherPOVNode*>(data)[index]) BSPathSmootherPOVNode(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathSmootherPOVNode));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSPathSmootherPOVNode*>(data)[iindex]) BSPathSmootherPOVNode(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add
 

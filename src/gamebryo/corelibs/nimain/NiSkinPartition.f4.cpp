@@ -320,12 +320,12 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
         kStream.Read(m_pusVertexMap, m_usVertices * sizeof(unsigned short));
     }
 
-    unsigned uiNumWeights = m_usVertices * m_usBonesPerVertex;
+    unsigned uiInteractions = m_usVertices * m_usBonesPerVertex;
     bool bHasWeights;
     kStream.Read(bHasWeights);
     if (bHasWeights) {
-        m_pfWeights = static_cast<float*>(NiMalloc_uint64(uiNumWeights * sizeof(float)));
-        kStream.Read(m_pfWeights, uiNumWeights * sizeof(float));
+        m_pfWeights = static_cast<float*>(NiMalloc_uint64(uiInteractions * sizeof(float)));
+        kStream.Read(m_pfWeights, uiInteractions * sizeof(float));
     }
 
     unsigned uiNumIndices;
@@ -347,8 +347,8 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     bool bHasPalette;
     kStream.Read(bHasPalette);
     if (bHasPalette) {
-        m_pucBonePalette = static_cast<unsigned char*>(NiMalloc_uint64(uiNumWeights));
-        kStream.Read(m_pucBonePalette, uiNumWeights);
+        m_pucBonePalette = static_cast<unsigned char*>(NiMalloc_uint64(uiInteractions));
+        kStream.Read(m_pucBonePalette, uiInteractions);
     }
 
     kStream.Read(m_ucLODLevel);

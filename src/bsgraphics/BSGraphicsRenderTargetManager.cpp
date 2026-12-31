@@ -2259,10 +2259,10 @@ void BSGraphics::RenderTargetManager::SetCurrentCubeMapRenderTarget(int aRenderT
         state = &BSGraphics_pDefaultContext->shadowState;
     }
     state->currentCubeMapRenderTarget = aRenderTarget;
-    int platformTarget = aRenderTarget == -1 ? -1 : cubeMapIndex[aRenderTarget];
-    if (state->cubeMapRenderTarget != platformTarget || state->cubeMapRenderTargetMode != aMode || state->cubeMapRenderTargetView != aView) {
+    int target = aRenderTarget == -1 ? -1 : cubeMapIndex[aRenderTarget];
+    if (state->cubeMapRenderTarget != target || state->cubeMapRenderTargetMode != aMode || state->cubeMapRenderTargetView != aView) {
         state->stateUpdateFlags |= 1;
-        state->cubeMapRenderTarget = platformTarget;
+        state->cubeMapRenderTarget = target;
         state->cubeMapRenderTargetView = aView;
         state->cubeMapRenderTargetMode = aMode;
     }
@@ -9224,9 +9224,9 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
         else if (!apReservationA || !apReservationA->TryReserve(aTarget, arId, apReservationA))
         {
             bool bFound = false;
-            for (TargetHandle* pHandle : apTargetHandle->HandleList)
+            for (TargetHandle* phandle : apTargetHandle->HandleList)
             {
-                if (pHandle->lOwner == -1 && pHandle->TryReserve(aTarget, arId, apReservationA))
+                if (phandle->lOwner == -1 && phandle->TryReserve(aTarget, arId, apReservationA))
                 {
                     bFound = true;
                     break;
@@ -9381,15 +9381,15 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
 
                 while (beginIter.pNode != endIter.pNode)
                 {
-                    TargetHandle* candidate = beginIter.pNode->pHandle;
-                    if (candidate->Reserved == -1)
+                    TargetHandle* phandle = beginIter.pNode->pHandle;
+                    if (phandle->Reserved == -1)
                     {
                         long oldReserved = -1;
-                        oldReserved = _InterlockedCompareExchange(&candidate->Reserved, aTarget, oldReserved);
+                        oldReserved = _InterlockedCompareExchange(&phandle->Reserved, aTarget, oldReserved);
                         if (oldReserved == aTarget || oldReserved == -1)
                         {
-                            arId = candidate->TargetId;
-                            apReservationA = candidate;
+                            arId = phandle->TargetId;
+                            apReservationA = phandle;
                             goto acquired;
                         }
                     }
@@ -9551,15 +9551,15 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
 
                 while (beginIter.pNode != endIter.pNode)
                 {
-                    TargetHandle* candidate = beginIter.pNode->pHandle;
-                    if (candidate->Reserved == -1)
+                    TargetHandle* phandle = beginIter.pNode->pHandle;
+                    if (phandle->Reserved == -1)
                     {
                         long oldReserved = -1;
-                        oldReserved = _InterlockedCompareExchange(&candidate->Reserved, aTarget, oldReserved);
+                        oldReserved = _InterlockedCompareExchange(&phandle->Reserved, aTarget, oldReserved);
                         if (oldReserved == aTarget || oldReserved == -1)
                         {
-                            arId = candidate->TargetId;
-                            apReservationA = candidate;
+                            arId = phandle->TargetId;
+                            apReservationA = phandle;
                             goto acquired;
                         }
                     }

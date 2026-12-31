@@ -361,8 +361,8 @@ void TESObjectCELL::UnLoadAllTempData() {
   MemoryContext context(0x67);
   if ((sCellFlags & 16) && !hasBit(iFormFlags, 13) && BSTSingletonSDMBase_pinstanceS_TESDataHandler &&
       !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData && hasBit(iFormFlags, 3)) {
-    if (BGSLocation *loc = TESObjectCELL_GetLocation(this))
-      BGSLocation_UnloadLocation(loc);
+    if (BGSLocation *plocation = TESObjectCELL_GetLocation(this))
+      BGSLocation_UnloadLocation(plocation);
   }
   {
     UnloadFlag flag;

@@ -433,34 +433,34 @@ public:
 
 bool UnitTestMemoryHeap::TestMergeFreeBlocks(void* apFirstBlock, void* apSecondBlock)
 {
-    unsigned int uiOldBlockCount = uiBlockCount;
-    bool bResult = false;
-    HeapBlock* pFirst;
-    HeapBlock* pSecond;
+    unsigned int uinumOfFreeBlocks = uiBlockCount;
+    bool bmerged = false;
+    HeapBlock* pfirstBlock;
+    HeapBlock* psecondBlock;
     if (apFirstBlock < apSecondBlock)
     {
-        pFirst = HeapBlock::FromMemory(apFirstBlock);
-        pSecond = HeapBlock::FromMemory(apSecondBlock);
+        pfirstBlock = HeapBlock::FromMemory(apFirstBlock);
+        psecondBlock = HeapBlock::FromMemory(apSecondBlock);
     }
     else
     {
-        pFirst = HeapBlock::FromMemory(apSecondBlock);
-        pSecond = HeapBlock::FromMemory(apFirstBlock);
+        pfirstBlock = HeapBlock::FromMemory(apSecondBlock);
+        psecondBlock = HeapBlock::FromMemory(apFirstBlock);
     }
 
-    if (pFirst->GetNext() == pSecond && pSecond->pPrev == pFirst)
+    if (pfirstBlock->GetNext() == psecondBlock && psecondBlock->pPrev == pfirstBlock)
     {
-        unsigned __int64 uiExpectedSize = pFirst->GetSize() + HeapBlock::HEADER_SIZE
-            + ((pSecond->GetSize() + HeapBlock::ALIGNMENT - 1) & ~static_cast<unsigned __int64>(HeapBlock::ALIGNMENT - 1));
-        if (pFirst->IsFree() && pSecond->IsFree())
-            MergeFreeBlocks(pFirst, pSecond);
-        if (pFirst->GetSize() == uiExpectedSize)
+        unsigned __int64 uimergedSize = pfirstBlock->GetSize() + HeapBlock::HEADER_SIZE
+            + ((psecondBlock->GetSize() + HeapBlock::ALIGNMENT - 1) & ~static_cast<unsigned __int64>(HeapBlock::ALIGNMENT - 1));
+        if (pfirstBlock->IsFree() && psecondBlock->IsFree())
+            MergeFreeBlocks(pfirstBlock, psecondBlock);
+        if (pfirstBlock->GetSize() == uimergedSize)
         {
-            if (uiOldBlockCount == uiBlockCount + 1)
-                bResult = true;
+            if (uinumOfFreeBlocks == uiBlockCount + 1)
+                bmerged = true;
         }
     }
-    return bResult;
+    return bmerged;
 }
 }   // namespace ns_UnitTestMemoryHeap_TestMergeFreeBlocks
 

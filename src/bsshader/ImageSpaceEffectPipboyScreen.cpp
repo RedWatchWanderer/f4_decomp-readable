@@ -117,26 +117,26 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     void* value7 = apArg1->pTextures_m_pBase->m10;
     if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        void* value3 = apArg1->pTextures_m_pBase->m10;
+        void* pscanlines = apArg1->pTextures_m_pBase->m10;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m10);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
-        value7 = value3;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pscanlines, 0);
+        value7 = pscanlines;
     }
     void* value12 = apArg1->pTextures_m_pBase->m18;
     if (apArg1->pTextures_m_pBase->m18 != 0)
     {
-        void* value8 = apArg1->pTextures_m_pBase->m18;
+        void* pvscan = apArg1->pTextures_m_pBase->m18;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m18);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value8, 0);
-        value12 = value8;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pvscan, 0);
+        value12 = pvscan;
     }
     if (apArg1->spVScanTexture != 0)
     {

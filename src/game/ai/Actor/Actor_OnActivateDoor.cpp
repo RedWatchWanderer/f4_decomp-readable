@@ -510,8 +510,8 @@ BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDo
     if (!pCurrentProcess)
         return eResult;
     pCurrentProcess->SetApproachingAutoTeleportDoor(false);
-    TESPackage* pRunOncePackage = pCurrentProcess->GetRunOncePackage();  // the run-once package, a call result used twice (the PDB lists no such local)
-    if (!pRunOncePackage || pRunOncePackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_WARN_TO_LEAVE)
+    TESPackage* prunOncePack = pCurrentProcess->GetRunOncePackage();  // the run-once package, a call result used twice (the PDB lists no such local)
+    if (!prunOncePack || prunOncePack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_WARN_TO_LEAVE)
     {
         BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spDoor = arActivateDoor.spDoor;  // the pathing door reference, owned for the rest of the body (the PDB lists no such local)
         if (spDoor.GetPtr() && spDoor->GetType() == PathingDoor::GetClassType())

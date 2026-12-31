@@ -153,7 +153,7 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
 
     m_currentContainer = apOwnerContainer;
 
-    ScriptLocals* pNewLocals = nullptr;
+    ScriptLocals* tempVars = nullptr;
 
     m_ifNested = 0;
     m_ifFlags[0] = 0;
@@ -171,8 +171,8 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
     }
     else
     {
-        pNewLocals = apScript->CloneLocals();
-        m_currentVars = pNewLocals;
+        tempVars = apScript->CloneLocals();
+        m_currentVars = tempVars;
     }
 
     if (apScript->m_header.bIsMagicEffectScript)
@@ -278,14 +278,14 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
     if (!abIsPartialScript && !bScriptStopped)
         ScriptLocals_ClearActionFlags(m_currentVars);
 
-    if (pNewLocals != nullptr)
+    if (tempVars != nullptr)
     {
-        ScriptLocals_dtor(pNewLocals);
+        ScriptLocals_dtor(tempVars);
 
         // Q14: Expand the singleton access before deallocating the cloned locals.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pNewLocals, false);
+        MemoryManager_Instance_cbuffer.Deallocate(tempVars, false);
     }
 
     bool bStopObjectScriptExecution = m_bStopObjectScriptExecution;

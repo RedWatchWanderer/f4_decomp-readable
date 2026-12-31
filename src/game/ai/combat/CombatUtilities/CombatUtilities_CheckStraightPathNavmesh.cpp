@@ -372,10 +372,10 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
     moveVector = arEndLocation - arStartLocation;
     moveVector.z = 0.0f;
     Unitize(moveVector);
-    float fRadius = NiMax(pActor ? Actor_GetForwardLength(pActor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
-    float fWidth = NiMax(pActor ? Actor_GetWidth(pActor) * 0.5f : fRadius, fCombatPathingStraightPathRadiusMin_uValue_str);
+    float fradius1 = NiMax(pActor ? Actor_GetForwardLength(pActor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
+    float fWidth = NiMax(pActor ? Actor_GetWidth(pActor) * 0.5f : fradius1, fCombatPathingStraightPathRadiusMin_uValue_str);
     bool bResult = false;
-    __declspec(align(16)) NiPoint3A extendedEndLocation = Add(Scale(moveVector, fRadius), arEndLocation);
+    __declspec(align(16)) NiPoint3A extendedEndLocation = Add(Scale(moveVector, fradius1), arEndLocation);
     FindTriangleForLocationTraversableFilter filter(pActor ? Actor_GetTraversalFlags(pActor) : 3,
                                                     (pActor && IsFlyer(pActor)) ? real_7f7fffff : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
@@ -383,37 +383,37 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
         IsWithinHeight(startPathingLocation.value, filter.fMaxHeight)) {
         if (!(startTriangleLocation.navmesh->triangles[startTriangleLocation.triangle].traversalFlags & 4) ||
             (pActor && (Actor_FightsInWater(pActor) || Actor_GoesOverWater(pActor)))) {
-            float fMinDistanceSq = afMinDistance < 0.0f ? real_7f7fffff
-                                   : afMinDistance > 0.0f ? (fRadius + afMinDistance) * (fRadius + afMinDistance)
+            float fminDistanceSquared = afMinDistance < 0.0f ? real_7f7fffff
+                                   : afMinDistance > 0.0f ? (fradius1 + afMinDistance) * (fradius1 + afMinDistance)
                                                           : 0.0f;
             PathingLocation intersection;
             PathingLocation intersectionLeft;
             PathingLocation intersectionRight;
             CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter losFilter(apRef);
             float fDistanceSq = GetLineOfSightDistanceSq(startPathingLocation.value, extendedEndLocation, intersection.value, losFilter);
-            if (fDistanceSq >= fMinDistanceSq) {
+            if (fDistanceSq >= fminDistanceSquared) {
                 __declspec(align(16)) NiPoint3A vec;
                 vec = arEndLocation - arStartLocation;
                 vec = Cross(vec, NiPoint3::UNIT_Z);
                 Unitize(vec);
                 vec = Scale(vec, fWidth);
-                __declspec(align(16)) NiPoint3A startOffset = Scale(Scale(moveVector, fRadius), fCombatPathingStraightPathSideStartOffsetMult_uValue_str);
-                __declspec(align(16)) NiPoint3A endOffset = Scale(Scale(moveVector, fRadius), fCombatPathingStraightPathSideEndOffsetMult_uValue_str);
+                __declspec(align(16)) NiPoint3A startOffset = Scale(Scale(moveVector, fradius1), fCombatPathingStraightPathSideStartOffsetMult_uValue_str);
+                __declspec(align(16)) NiPoint3A endOffset = Scale(Scale(moveVector, fradius1), fCombatPathingStraightPathSideEndOffsetMult_uValue_str);
                 PathingLocation startPathingLocationLeft =
                     MakeSidePathingLocation(
                         _mm_add_ps(LoadA(OffsetPoint(startPathingLocation.value.Location, vec)), Load(startOffset)),
                         startPathingLocation.value);
                 float fDistanceLeftSq = GetLineOfSightDistanceSq(startPathingLocationLeft.value, Load(Sub(Sub(extendedEndLocation, vec), endOffset)),
                                                                  intersectionLeft.value, losFilter);
-                if (fDistanceLeftSq >= fMinDistanceSq) {
+                if (fDistanceLeftSq >= fminDistanceSquared) {
                     PathingLocation startPathingLocationRight =
                         MakeSidePathingLocation(Load(Add(vec, startPathingLocation.value.Location, startOffset)), startPathingLocation.value);
                     float fDistanceRightSq = GetLineOfSightDistanceSq(startPathingLocationRight.value, Load(Sub(Add(extendedEndLocation, vec), endOffset)),
                                                                       intersectionRight.value, losFilter);
-                    if (fDistanceRightSq >= fMinDistanceSq) {
-                        float fDistanceSqMin = NiMin(NiMin(fDistanceSq, fDistanceLeftSq), fDistanceRightSq);
-                        if (fDistanceSqMin < real_7f7fffff)
-                            arEndLocation = Add(Scale(moveVector, NiMax(sqrtf(fDistanceSqMin) - fRadius, 0.0f)), arStartLocation);
+                    if (fDistanceRightSq >= fminDistanceSquared) {
+                        float fdistanceSquared = NiMin(NiMin(fDistanceSq, fDistanceLeftSq), fDistanceRightSq);
+                        if (fdistanceSquared < real_7f7fffff)
+                            arEndLocation = Add(Scale(moveVector, NiMax(sqrtf(fdistanceSquared) - fradius1, 0.0f)), arStartLocation);
                         PathingLocation intersection2;
                         bResult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(intersection.value, arEndLocation, intersection2.value);
                         if (!bResult)

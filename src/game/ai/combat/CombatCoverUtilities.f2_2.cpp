@@ -430,7 +430,7 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
 
     float sum = 0.0f;
     uint16_t bestIndex = 0xffff;
-    uint8_t minGrade = 0xff;
+    uint8_t ucminHeight = 0xff;
     uint8_t maxGrade = 0;
 
     for (; static_cast<uint32_t>(index) < source->count + 1; ++index)
@@ -446,7 +446,7 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
             if (grade != 0 && grade >= filter->minGrade && grade <= filter->maxGrade)
             {
                 bestIndex = (bestIndex < index) ? bestIndex : index;
-                minGrade = (minGrade < grade) ? minGrade : grade;
+                ucminHeight = (ucminHeight < grade) ? ucminHeight : grade;
                 maxGrade = (maxGrade > grade) ? maxGrade : grade;
 
                 CoverEntry* weights = reinterpret_cast<CoverEntry*>(&source->table);
@@ -463,10 +463,10 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
             {
                 BSTArray_Add_CoverSegment(output, offset + bestIndex,
                               offset + static_cast<uint16_t>(index - 1),
-                              coverType, minGrade, maxGrade);
+                              coverType, ucminHeight, maxGrade);
             }
             bestIndex = 0xffff;
-            minGrade = 0xff;
+            ucminHeight = 0xff;
             maxGrade = 0;
             sum = 0.0f;
         }

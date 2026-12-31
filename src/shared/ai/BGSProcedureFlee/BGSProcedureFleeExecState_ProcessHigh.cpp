@@ -673,8 +673,8 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
     rActor.GetCurrentPathingRequest(spactorCurrentRequest);
 
-    bool bCurrentRequest = spRequest && (spRequest == spactorCurrentRequest);   // Q14: the test is made three times below, so it is kept in a local (a register local, so the PDB does not list it)
-    bool bPathingComplete = bCurrentRequest && rActor.IsPathingComplete();   // Q14: kept in a local for the two tests below (a register local, so the PDB does not list it)
+    bool brequestIsCurrent = spRequest && (spRequest == spactorCurrentRequest);   // Q14: the test is made three times below, so it is kept in a local (a register local, so the PDB does not list it)
+    bool bPathingComplete = brequestIsCurrent && rActor.IsPathingComplete();   // Q14: kept in a local for the two tests below (a register local, so the PDB does not list it)
 
     TESPackage* pRunningPackage = pProcess->GetPackageThatIsRunning();
     bool bEssentialDown = pRunningPackage && (pRunningPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_CUSTOM_FLEE);
@@ -686,7 +686,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
             rActor.SetLookAtTarget(pLookAtRef->data.Location, real_00800000, real_3f800000, real_3f800000);
     }
 
-    if (spfleeToRef ? (bPathingComplete && !spteleportDoor) : (!pavoidRef || (bCurrentRequest && bPathingComplete)))
+    if (spfleeToRef ? (bPathingComplete && !spteleportDoor) : (!pavoidRef || (brequestIsCurrent && bPathingComplete)))
     {
         if (!bFleeSucceeded)
             pProcess->SetupSpecialIdle(rActor, static_cast<DEFAULT_OBJECT>(0x35), 0, true, 0);
@@ -711,32 +711,32 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     if (fDialogueTimer >= 0.0f)
         fDialogueTimer -= arContext.QSeconds();
 
-    float fFleeDistance = fFleeDist;
-    TESObjectCELL* pParentCell = rActor.pParentCell;
+    float ffleeStartDist = fFleeDist;
+    TESObjectCELL* pcell = rActor.pParentCell;
     bool bEssentialReset = false;   // Q14: set when the essential-down timer restarts, tested further down (a register local, so the PDB does not list it)
-    if (fFleeDistance <= fAIDistanceRadiusMinLocation_uValue_str)
+    if (ffleeStartDist <= fAIDistanceRadiusMinLocation_uValue_str)
     {
-        if (pParentCell && (pParentCell->unknown040 & 1) != 0)
-            fFleeDistance = fFleeDistanceInterior_uValue_str;
+        if (pcell && (pcell->unknown040 & 1) != 0)
+            ffleeStartDist = fFleeDistanceInterior_uValue_str;
         else
-            fFleeDistance = fFleeDistanceExterior_uValue_str;
+            ffleeStartDist = fFleeDistanceExterior_uValue_str;
     }
 
     float fdistanceRemaining = 0.0f;
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& rspMovementController = rActor.QMovementControllerNPC();
     IMovementInterface* pMovementInterface = rspMovementController->GetInterface(IMovementQueryPathFollowing_TypeString);
-    if (bCurrentRequest && pMovementInterface)
+    if (brequestIsCurrent && pMovementInterface)
         pMovementInterface->GetDistanceToStoppingPoint(&fdistanceRemaining);
 
     fMaxDistRemaining = NiMax(fMaxDistRemaining, fdistanceRemaining);
 
-    if (bCurrentRequest && rActor.DidPathingFail())
+    if (brequestIsCurrent && rActor.DidPathingFail())
     {
         BuildPath(arContext, abRideHorse);
         return;
     }
 
-    if (pParentCell)
+    if (pcell)
     {
         float fAvoidDistanceSq = real_7f7fffff;
         if (pavoidRef && !(bForgetDeadThreats && pavoidRef->IsDead(false)) && ((uint8_t)(pavoidRef->iFormFlags >> 11) & 1) == 0)
@@ -751,17 +751,17 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
                 hRefFleeTo = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(0);
         }
 
-        if (!pavoidRef || (fAvoidDistanceSq < fFleeDistance * fFleeDistance && !spteleportDoor))
+        if (!pavoidRef || (fAvoidDistanceSq < ffleeStartDist * ffleeStartDist && !spteleportDoor))
         {
-            float fEssentialTimer = pProcess->GetEssentialDownTimer();
-            if (fEssentialTimer <= 0.0f)
+            float fdowntime = pProcess->GetEssentialDownTimer();
+            if (fdowntime <= 0.0f)
             {
-                fEssentialTimer = real_41a00000;
+                fdowntime = real_41a00000;
                 bEssentialReset = true;
             }
             else
-                fEssentialTimer -= arContext.QSeconds();
-            pProcess->SetEssentialDownTimer(fEssentialTimer);
+                fdowntime -= arContext.QSeconds();
+            pProcess->SetEssentialDownTimer(fdowntime);
 
             if (bUseDynamicGoalLocation)
             {
@@ -777,7 +777,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
                 }
             }
 
-            if (!bCurrentRequest || rActor.IsPathingComplete() || fdistanceRemaining < fMaxDistRemaining * real_3fd0000000000000)
+            if (!brequestIsCurrent || rActor.IsPathingComplete() || fdistanceRemaining < fMaxDistRemaining * real_3fd0000000000000)
                 BuildPath(arContext, abRideHorse);
             bFleeSucceeded = false;
         }

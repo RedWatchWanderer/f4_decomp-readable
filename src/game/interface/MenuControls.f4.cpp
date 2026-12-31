@@ -825,7 +825,7 @@ public:
 
 bool PipboyHandler::GetPipboyBlocked() const
 {
-    char paState = pPlayer_2->spExtraList->GetPowerArmorState();
+    char powerArmorState = pPlayer_2->spExtraList->GetPowerArmorState();
     auto checkGraph = []() -> bool {
         bool bblockPipboy = false;
         // The lambda's function-local static BSFixedString "bBlockPipboy" (src: PDB 1.10.155 for the static and its
@@ -844,7 +844,7 @@ bool PipboyHandler::GetPipboyBlocked() const
             return true;
         return false;
     };
-    return pPlayer_2->IsDead(false) || (paState != 0 && paState != 2 && paState != 7) || checkGraph() || checkEvent();
+    return pPlayer_2->IsDead(false) || (powerArmorState != 0 && powerArmorState != 2 && powerArmorState != 7) || checkGraph() || checkEvent();
 }
 }   // namespace ns_PipboyHandler_GetPipboyBlocked
 

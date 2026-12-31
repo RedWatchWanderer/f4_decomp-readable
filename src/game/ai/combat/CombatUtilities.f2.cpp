@@ -122,19 +122,19 @@ float CombatUtilities::GetAngleToTarget(Actor* apAttacker, Actor* apTarget, floa
         movedir.z = 0.0f;
     }
 
-    float fAngleDelta = movedir.GetUnclampedZAngleFromVector() - apAttacker->vtbl->GetHeading(apAttacker);
-    if (fAngleDelta == 0.0f)
-        return fAngleDelta;
-    if (fAngleDelta < 0.0f)
+    float fangledelta = movedir.GetUnclampedZAngleFromVector() - apAttacker->vtbl->GetHeading(apAttacker);
+    if (fangledelta == 0.0f)
+        return fangledelta;
+    if (fangledelta < 0.0f)
     {
-        if (fAngleDelta <= real_c0490fdb)
-            fAngleDelta += TWOPI_CombatUtilities;
+        if (fangledelta <= real_c0490fdb)
+            fangledelta += TWOPI_CombatUtilities;
     }
-    else if (fAngleDelta > real_40490fdb)
+    else if (fangledelta > real_40490fdb)
     {
-        fAngleDelta = TWOPI_CombatUtilities - fAngleDelta;
+        fangledelta = TWOPI_CombatUtilities - fangledelta;
     }
-    return fAngleDelta;
+    return fangledelta;
 }
 }   // namespace ns_CombatUtilities_GetAngleToTarget
 
@@ -429,15 +429,15 @@ public:
 float CombatUtilities::ComputeProjectileTime(BGSProjectile* apProjectile, NiPoint3 aStartPoint,
                                              NiPoint3 aTargetedPoint, bool abHighArc, float afSpeed)
 {
-    NiPoint3 delta = aStartPoint - aTargetedPoint;
+    NiPoint3 targetVector = aStartPoint - aTargetedPoint;
     if (apProjectile->GetGravity() == 0.0f)
-        return delta.Length() / afSpeed;
+        return targetVector.Length() / afSpeed;
 
     if (abHighArc && afSpeed == 0.0f)
         afSpeed *= fGrenadeHighArcSpeedMult.uValue.f;
 
-    float fHeight = delta.z;
-    float fDistance = sqrtf(delta.x * delta.x + delta.y * delta.y);
+    float fHeight = targetVector.z;
+    float fDistance = sqrtf(targetVector.x * targetVector.x + targetVector.y * targetVector.y);
     float fAngle = FindAngleOfProjectile(fDistance, fHeight, afSpeed, apProjectile->GetGravity() * CombatUtilities_fWorldGravity, false);
     return fDistance / (cosf(fAngle) * afSpeed);
 }
@@ -478,24 +478,24 @@ public:
 // src: PC_PDB_2019 0x1410afde0
 float CombatUtilities::GetProjectileMaximumRange(BGSProjectile* apProjectile, float afProjectileSpeed)
 {
-    float fRange = apProjectile->Data.fRange;
+    float fprojectileRange = apProjectile->Data.fRange;
     if (!apProjectile->Data.IsHitscan() && apProjectile->Data.GetType() != 0x80000)
     {
-        float fGravity;
+        float fgravity;
         if (apProjectile->Data.IsLobber())
-            fGravity = real_3f800000;
+            fgravity = real_3f800000;
         else
         {
-            fGravity = apProjectile->Data.fGravity;
-            if (fGravity <= 0.0f)
-                return fRange;
+            fgravity = apProjectile->Data.fGravity;
+            if (fgravity <= 0.0f)
+                return fprojectileRange;
         }
-        fGravity *= CombatUtilities_fWorldGravity;
+        fgravity *= CombatUtilities_fWorldGravity;
         if (afProjectileSpeed == 0.0f)
             afProjectileSpeed = apProjectile->Data.fSpeed;
-        return afProjectileSpeed * afProjectileSpeed / fGravity;
+        return afProjectileSpeed * afProjectileSpeed / fgravity;
     }
-    return fRange;
+    return fprojectileRange;
 }
 }   // namespace ns_CombatUtilities_GetProjectileMaximumRange
 
@@ -952,9 +952,9 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
     {
         float heading = 0.0f;
         float pitch = 0.0f;
-        NiAVObject* fireNode = BSUtilities::GetObjectByName(pPlayer_2->Get3D(false),
+        NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer_2->Get3D(false),
                                                             FixedStrings_strProjectileNode, true, true);
-        pPlayer_2->ApplyAutoAimActor(nullptr, fireNode, heading, pitch, nullptr,
+        pPlayer_2->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
                                          real_00800000, real_00800000);
         NiPointer<Actor> spautoAimActor;
         pPlayer_2->GetAutoAimActor(spautoAimActor);
@@ -1153,16 +1153,16 @@ void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, fl
     NiPoint3A moveVector(NiPoint3_ZERO);
     NiPoint3A velocity;
     apRef->methods->GetLinearVelocity(apRef, velocity);
-    const Actor *actor =
+    const Actor *pactor =
         apRef->formType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
-    float turnRate =
-        actor && actor->process ? -actor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
+    float frotationSpeed =
+        pactor && pactor->process ? -pactor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
     float speedSquared = velocity.squaredLength();
-    if (fabsf(turnRate) >= fSmallAngleS_CombatUtilities && speedSquared >= fMinMoveSpeedSqrS_CombatUtilities) {
+    if (fabsf(frotationSpeed) >= fSmallAngleS_CombatUtilities && speedSquared >= fMinMoveSpeedSqrS_CombatUtilities) {
       NiPoint3A normal = NiPoint3A(NiPoint3_UNIT_Z).crossFrom(velocity);
       normal.normalize();
-      NiPoint3 vec = ((normal * sqrtf(speedSquared)) / turnRate).point();
-      BSUtilities_RotateVector_2(vec, turnRate * afTime, moveVector, 2);
+      NiPoint3 vec = ((normal * sqrtf(speedSquared)) / frotationSpeed).point();
+      BSUtilities_RotateVector_2(vec, frotationSpeed * afTime, moveVector, 2);
       moveVector = moveVector - NiPoint3A(vec);
     } else {
       moveVector = velocity * afTime;
@@ -1489,27 +1489,27 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
     if (apActor->GetLookAtTarget(lookAtTarget) && apActor->CanLookAtTarget()) {
         CalculateAnticipatedLocation(apActor, afTime, arLocation);
         NiPoint3A lookatVec = lookAtTarget - arLocation;
-        float heading = apActor->GetHeading();
-        float target;
+        float fcurrentHeading = apActor->GetHeading();
+        float fdesiredHeading;
         if (lookatVec.x == 0.0f && lookatVec.y == 0.0f) {
-            target = heading;
+            fdesiredHeading = fcurrentHeading;
         } else {
-            target = lookatVec.GetZAngleFromVector();
+            fdesiredHeading = lookatVec.GetZAngleFromVector();
         }
-        float diff = target - heading;
-        float sign = 0.0f;
+        float diff = fdesiredHeading - fcurrentHeading;
+        float fdir = 0.0f;
         if (diff != 0.0f) {
-            sign = real_3f800000;
+            fdir = real_3f800000;
             if (diff < 0.0f) {
                 if (diff > real_c0490fdb) {
                     diff = -diff;
-                    sign = real_bf800000;
+                    fdir = real_bf800000;
                 } else {
                     diff += TWOPI_CombatUtilities;
                 }
             } else if (diff > real_40490fdb) {
                 diff = TWOPI_CombatUtilities - diff;
-                sign = real_bf800000;
+                fdir = real_bf800000;
             }
         }
         float absDiff = diff < 0.0f ? -diff : diff;
@@ -1517,7 +1517,7 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
         if (absDiff >= maxTurn) {
             absDiff = maxTurn;
         }
-        return absDiff * sign + heading;
+        return absDiff * fdir + fcurrentHeading;
     }
 
     {
@@ -1586,9 +1586,9 @@ void CombatUtilities::CalculateAnticipatedLocationAndAim(Actor *apActor,float af
     return;
   }
   NiPoint3A lookAtTarget;
-  bool hasTarget=Actor_GetLookAtTarget(apActor,lookAtTarget);
-  bool canLook=hasTarget && Actor_CanLookAtTarget(apActor);
-  if(canLook) CombatUtilities_CalculateAnticipatedLocation(apActor,afTime,arLocation);
+  bool bhasLookAtTarget=Actor_GetLookAtTarget(apActor,lookAtTarget);
+  bool bcanRotate=bhasLookAtTarget && Actor_CanLookAtTarget(apActor);
+  if(bcanRotate) CombatUtilities_CalculateAnticipatedLocation(apActor,afTime,arLocation);
   else {
     NiPoint3 direction;
     if(CalculateAnticipatedPathLocationAndDirection(apActor,afTime,arLocation,direction)) {
@@ -1598,33 +1598,33 @@ void CombatUtilities::CalculateAnticipatedLocationAndAim(Actor *apActor,float af
       CombatUtilities_CalculateAnticipatedLocationSimple(apActor,afTime,arLocation);Actor_GetActorRotation(apActor,arRotation);
     }
   }
-  if(!hasTarget) return;
+  if(!bhasLookAtTarget) return;
   NiPoint3A lookAtVec;
   lookAtVec.Set(arLocation);
   _mm_store_ps(&lookAtVec.x,_mm_sub_ps(_mm_load_ps(&lookAtTarget.x),_mm_load_ps(&lookAtVec.x)));
   lookAtVec.z-=apActor->state.EyeHeight();
   NiPoint2 maxAimHeadingAngles,maxAimLookingAngles;
-  bool canAim=Actor_GetMaximumAimAngles(apActor,maxAimHeadingAngles.x,maxAimHeadingAngles.y,maxAimLookingAngles.x,maxAimLookingAngles.y);
-  if(canLook) {
-    float heading=apActor->Heading();
-    float target=(lookAtVec.x!=0 || lookAtVec.y!=0)?NiPoint3_GetZAngleFromVector(&lookAtVec):heading;
-    float delta=target-heading,sign=0;
+  bool bcanAim=Actor_GetMaximumAimAngles(apActor,maxAimHeadingAngles.x,maxAimHeadingAngles.y,maxAimLookingAngles.x,maxAimLookingAngles.y);
+  if(bcanRotate) {
+    float fcurrentHeading=apActor->Heading();
+    float fdesiredHeading=(lookAtVec.x!=0 || lookAtVec.y!=0)?NiPoint3_GetZAngleFromVector(&lookAtVec):fcurrentHeading;
+    float delta=fdesiredHeading-fcurrentHeading,fdir=0;
     if(delta!=0) {
-      sign=1;
+      fdir=1;
       if(delta<0) {
-        if(delta>real_c0490fdb) {delta=-delta;sign=-1;}
+        if(delta>real_c0490fdb) {delta=-delta;fdir=-1;}
         else delta+=TWOPI_CombatUtilities;
-      } else if(delta>real_40490fdb) {delta=TWOPI_CombatUtilities-delta;sign=-1;}
+      } else if(delta>real_40490fdb) {delta=TWOPI_CombatUtilities-delta;fdir=-1;}
     }
     delta=fabsf(delta);
-    if(!Actor_IsPathing(apActor) && delta <= (sign<0?maxAimHeadingAngles.x:maxAimHeadingAngles.y))
+    if(!Actor_IsPathing(apActor) && delta <= (fdir<0?maxAimHeadingAngles.x:maxAimHeadingAngles.y))
       Actor_GetActorRotation(apActor,arRotation);
     else {
       float maxTurn=Actor_GetTurningSpeed(apActor)*afTime;
-      arRotation.z=heading+sign*(delta<maxTurn?delta:maxTurn);
+      arRotation.z=fcurrentHeading+fdir*(delta<maxTurn?delta:maxTurn);
     }
   }
-  if(canAim) {
+  if(bcanAim) {
     NiPoint3 direction;
     direction.x=lookAtVec.x;direction.y=lookAtVec.y;direction.z=lookAtVec.z;
     ActorUtils_ApplyActorRotationInverse(arRotation,direction);
@@ -1902,7 +1902,7 @@ inline void CombatUtilities::CalculateAnticipatedLocation(TESObjectREFR* apRef, 
 // src: PC_PDB_2019 0x1410b67f0
 float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1, TESObjectREFR* apRef2, float afTime)
 {
-    float fResult = 0.0f;
+    float fdistanceSquared = 0.0f;
     if (apRef1 && apRef2)
     {
         NiPoint3 anticipatedLocation1;
@@ -1913,9 +1913,9 @@ float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1
         float fDeltaX = anticipatedLocation1.x - anticipatedLocation2.x;
         float fDeltaY = anticipatedLocation1.y - anticipatedLocation2.y;
         float fDeltaZ = anticipatedLocation1.z - anticipatedLocation2.z;
-        fResult = fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ;
+        fdistanceSquared = fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ;
     }
-    return fResult;
+    return fdistanceSquared;
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedDistanceSquared
 
@@ -2164,7 +2164,7 @@ public:
 // src: PC_PDB_2019 0x1410b7600
 float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 const& arLocation)
 {
-    float angle = -FLT_MAX;
+    float fangle = -FLT_MAX;
     if (apRef != 0) {
         NiPoint3 velocity;
         NiPoint3 locationVec;
@@ -2173,14 +2173,14 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
             locationVec.x = arLocation.x - apRef->position.x;
             locationVec.y = arLocation.y - apRef->position.y;
             locationVec.z = arLocation.z - apRef->position.z;
-            float velocityAngle = velocity.GetUnclampedZAngleFromVector();
+            float fvelocityAngle = velocity.GetUnclampedZAngleFromVector();
             float locationAngle = (locationVec.x == 0.0f && locationVec.y == 0.0f)
-                ? velocityAngle : locationVec.GetUnclampedZAngleFromVector();
-            float delta = GetAngleDelta(locationAngle, velocityAngle);
-            angle = delta < 0.0f ? -delta : delta;
+                ? fvelocityAngle : locationVec.GetUnclampedZAngleFromVector();
+            float delta = GetAngleDelta(locationAngle, fvelocityAngle);
+            fangle = delta < 0.0f ? -delta : delta;
         }
     }
-    return angle;
+    return fangle;
 }
 }   // namespace ns_CombatUtilities_CalculateVelocityAngle
 
@@ -2422,23 +2422,23 @@ extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, v
 {
     void* local = nullptr;
     CombatUtilities_CalculateItemRanges(arAttacker, b, &local);
-    float result;
+    float faccurateRange;
     void* rax = *b;
     if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
-            result = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
+            faccurateRange = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
             goto done;
         }
     }
-    result = real_7f7fffff;
+    faccurateRange = real_7f7fffff;
 done:
     float xmm1 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(&local) + 4);
-    if (xmm1 < result) {
-        result = xmm1;
+    if (xmm1 < faccurateRange) {
+        faccurateRange = xmm1;
     }
-    return result;
+    return faccurateRange;
 }
 }   // namespace ns_CombatUtilities_CalculateItemAccurateRange
 

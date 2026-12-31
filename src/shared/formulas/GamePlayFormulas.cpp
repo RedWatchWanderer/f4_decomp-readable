@@ -105,7 +105,7 @@ float CalculateItemValue(float value, float valueModifier) {
         minimum = 1.0f;
         spread = 0.0f;
     }
-    const float maximum = spread + minimum;
+    const float fhealthMax = spread + minimum;
 
     NiPointer<Actor> resolved;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(nsCalculateItemValue_hBarterRef, resolved);
@@ -116,8 +116,8 @@ float CalculateItemValue(float value, float valueModifier) {
         const float playerValue = player->GetActorValue(actorValue);
         value = AiFormulas::GetBarterValue(value, playerValue, nsCalculateItemValue_bSellingItem, merchant.ptr);
     }
-    if (maximum > 1.0f) {
-        value *= (valueModifier - 1.0f) / (maximum - 1.0f) + 1.0f;
+    if (fhealthMax > 1.0f) {
+        value *= (valueModifier - 1.0f) / (fhealthMax - 1.0f) + 1.0f;
     }
     return value;
 }

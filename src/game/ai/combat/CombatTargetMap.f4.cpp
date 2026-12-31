@@ -866,8 +866,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation(Source* s
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation
 
@@ -1098,9 +1098,9 @@ public:
 
 CombatPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindTargetLocation(BSTSmartPointer<CombatPathingRequest>& current)
 {
-    CombatPathingRequest* request = new CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>();
-    current->CopyTo(request);
-    current = request;
+    CombatPathingRequest* pnewRequest = new CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>();
+    current->CopyTo(pnewRequest);
+    current = pnewRequest;
     return current.get();
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindTargetLocation

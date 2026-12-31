@@ -1159,8 +1159,8 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
     // Flag 2 marks a location that still has to be worked out from the door reference.
     // Q14: written as a '<= 0' comparison; '!(uiFlags & 2)' or '== 0' compiles to a shift, not and mask instead of
     // the test and setbe.
-    bool bResult = (ThisSideDoorLoc.uiFlags & 2) <= 0;
-    if (!bResult)
+    bool bret = (ThisSideDoorLoc.uiFlags & 2) <= 0;
+    if (!bret)
     {
         // No handle yet: find the door reference by its pathing form id and make one.
         if (hDoor.m_handle.m_handle == BSUntypedPointerHandle_21_5_hNull.m_handle.m_handle)
@@ -1189,11 +1189,11 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
             TESObjectCELL* pCell = spdoor->parentCell;
             TESWorldSpace* pWorld = spdoor->GetWorldSpace();
             ThisSideDoorLoc = pPathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(spdoor), pCell, pWorld);
-            bResult = true;
+            bret = true;
         }
     }
     arRetLocation = ThisSideDoorLoc;
-    return bResult;
+    return bret;
 }
 }   // namespace ns_PathingDoor_GetThisSideDoorLoc
 
@@ -1366,8 +1366,8 @@ bool PathingDoor::GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchin
     }
     TESObjectREFRSmartPointer spdoor(hDoor);
     if (spdoor) {
-        DoorTeleportData* teleport = spdoor->GetTeleport();
-        TESObjectREFRSmartPointer spotherDoor(teleport ? BSPointerHandle<TESObjectREFR>(teleport->linkedDoor)
+        DoorTeleportData* pteleportData = spdoor->GetTeleport();
+        TESObjectREFRSmartPointer spotherDoor(pteleportData ? BSPointerHandle<TESObjectREFR>(pteleportData->linkedDoor)
                                                       : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull));
         if (spotherDoor) {
             BSTSmartPointer<BSPathingDoor> matchingDoor(new PathingDoor(spotherDoor->iFormID));

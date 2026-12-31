@@ -277,11 +277,11 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
   if (form && form->cFormType == 0x50) {
     TESQuest *quest = static_cast<TESQuest *>(form);
     if (!aEvt.bStarted) {
-      GameVM *game = BSTSingletonSDMBase_pinstanceS_GameVM;
+      GameVM *rgameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
       BSTSmartPointer<BSScript::IVirtualMachine,
                       BSTSmartPointerIntrusiveRefCount>
           spVM;
-      spVM = game->spVM;
+      spVM = rgameVM->spVM;
       BSScript::IVirtualMachine *vm = spVM.ptr;
       IObjectHandlePolicy *policy = vm->methods->GetObjectHandlePolicy(vm);
       unsigned __int64 handle =
@@ -289,15 +289,15 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
       {
         Filter filter;
         Arguments arguments(&BSScript::ZeroFunctionArguments);
-        game->SendEventToObjectAndRelated(handle, OnQuestShutdownEventC, arguments,
+        rgameVM->SendEventToObjectAndRelated(handle, OnQuestShutdownEventC, arguments,
                                           filter, Callback());
       }
-      AliasVisitor visitor = {*policy, *game};
+      AliasVisitor visitor = {*policy, *rgameVM};
       for (auto it = quest->pAliasesA.begin(), end = quest->pAliasesA.end();
            it != end; ++it)
         if (BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call(&visitor, *it) != 1)
           break;
-      game->UnregisterForAllEvents(handle);
+      rgameVM->UnregisterForAllEvents(handle);
       for (auto it = quest->pAliasesA.begin(), end = quest->pAliasesA.end();
            it != end; ++it)
         if (*it)

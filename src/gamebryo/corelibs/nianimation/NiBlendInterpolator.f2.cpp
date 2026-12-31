@@ -41,9 +41,9 @@ bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
         return false;
     if (count != pkObject->count)
         return false;
-    for (uint8_t i = 0; i < count; ++i)
+    for (uint8_t us = 0; us < count; ++us)
     {
-        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&items[i], &pkObject->items[i]))
+        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&items[us], &pkObject->items[us]))
             return false;
     }
     if (b18 == pkObject->b18 && f30 == pkObject->f30 && b1a == pkObject->b1a && b1b == pkObject->b1b

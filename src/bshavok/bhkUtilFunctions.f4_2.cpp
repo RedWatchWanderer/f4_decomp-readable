@@ -544,10 +544,10 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
     switch (apShape->getType()) {
     case COMPRESSED_MESH: {
         hknpShapeKey shapeKey = 0xffffffff;
-        for (int more =
+        for (int numKeys =
                  apShape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
-             more && shapeKey != 0xffffffff;
-             more = apShape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
+             numKeys && shapeKey != 0xffffffff;
+             numKeys = apShape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
             hknpShapeCollectorWithInplaceTriangle collector;
             collector.reset(arTransform, 10);
             apShape->getLeafShapes(&shapeKey, 1, &collector);

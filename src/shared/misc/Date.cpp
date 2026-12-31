@@ -494,7 +494,7 @@ extern const uint16_t Date_DaysBeforeMonth[];
 
 // Day of the year (0-based) for a day and month, clamping both.
 uint32_t Date_CalculateDate_ushort(uint16_t aDay, uint16_t aMonth) {
-    int32_t dayIndex = aDay - 1;
+    int32_t adjustedDay = aDay - 1;
     uint16_t clamped = aMonth;
     if (clamped > 12) {
         clamped = 12;
@@ -502,7 +502,7 @@ uint32_t Date_CalculateDate_ushort(uint16_t aDay, uint16_t aMonth) {
         clamped = 1;
     }
     int32_t lastDay = Date_DaysInMonth[clamped] - 1;
-    return (dayIndex < lastDay ? dayIndex : lastDay) + Date_DaysBeforeMonth[clamped];
+    return (adjustedDay < lastDay ? adjustedDay : lastDay) + Date_DaysBeforeMonth[clamped];
 }
 }   // namespace ns_Date_CalculateDate_ushort
 

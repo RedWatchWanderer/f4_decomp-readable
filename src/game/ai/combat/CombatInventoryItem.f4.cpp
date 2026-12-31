@@ -211,7 +211,7 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     : CombatInventoryItemComposite(arItem, apAmmo, afScore), Range(arRange)
 {
     BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject, arItem.spInstanceData.pPtr);
-    float fMinRange = weapon.GetMinRange();
+    float fweaponMinRange = weapon.GetMinRange();
     float fMaxRange = weapon.GetMaxRange();
     float fAccuracy = weapon.GetUnkE0();
     float fRange = fMaxRange;
@@ -219,7 +219,7 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     {
         float fT = (fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str - fAccuracy) / (1.0f - fAccuracy);
         fT = fT > 0.0f ? fT : 0.0f;
-        fRange = (fMaxRange - fMinRange) * (1.0f - fT) + fMinRange;
+        fRange = (fMaxRange - fweaponMinRange) * (1.0f - fT) + fweaponMinRange;
     }
     float fCap = weapon.GetFlag21() ? fCombatInventoryOptimalWeaponRangeScopeMax_uValue_str : fCombatInventoryOptimalWeaponRangeMax_uValue_str;
     if (fRange >= fCap)
@@ -1926,10 +1926,10 @@ bool CombatInventoryItemOneHandedBlock::CheckShouldEquip(CombatController* apCom
         CachedActorPtr spattacker(apCombatController->GetAttackerHandle());
         CombatInventoryItemSlot::Slots primarySlots =
             apCombatController->GetCombatInventory()->GetSlots(spattacker->GetEquipSlot(BGSEquipIndex_DEFAULT));
-        CombatInventoryItem* pItem = apCombatController->GetCombatInventory()->kEquipment.GetItem(primarySlots.usPrimary);
-        if (pItem && pItem->eItemType == 1)
+        CombatInventoryItem* pitem = apCombatController->GetCombatInventory()->kEquipment.GetItem(primarySlots.usPrimary);
+        if (pitem && pitem->eItemType == 1)
         {
-            TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(pItem->GetObjectInstance().pObject);
+            TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(pitem->GetObjectInstance().pObject);
             if (pWeapon->CanBlock())
                 bShouldEquip = true;
         }

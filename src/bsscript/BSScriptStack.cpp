@@ -777,12 +777,12 @@ bool Stack::PopFrame() {
           delete function;
       }
     }
-    StackFrame *frame = pTop;
-    pTop = frame->pPreviousFrame;
-    unsigned bytes = sizeof(StackFrame) + frame->uiSize * sizeof(Variable);
-    frame->Clear();
-    unsigned first = GetPageForFrame(frame);
-    if (reinterpret_cast<char *>(frame) != kPages[first].page->data)
+    StackFrame *poldTop = pTop;
+    pTop = poldTop->pPreviousFrame;
+    unsigned bytes = sizeof(StackFrame) + poldTop->uiSize * sizeof(Variable);
+    poldTop->Clear();
+    unsigned first = GetPageForFrame(poldTop);
+    if (reinterpret_cast<char *>(poldTop) != kPages[first].page->data)
       ++first;
     for (unsigned i = kPages.size - 1; i >= first && kPages.size > 0; --i) {
       unsigned pageSize = kPages[i].page->size;
@@ -792,7 +792,7 @@ bool Stack::PopFrame() {
       kPages.BSTArray_RemoveLast_Stack();
     }
     if (bytes && first) {
-      memset(frame, 0, bytes);
+      memset(poldTop, 0, bytes);
       kPages[first - 1].availableMemoryInBytes += bytes;
     }
     --uiFrames;
@@ -968,14 +968,14 @@ private:
 
 // src: PC_PDB_2019 0x142704000
 unsigned int Stack::GetPageForFrame(const StackFrame* apFrame) const {
-    uint32_t index = 0;
+    uint32_t uiretVal = 0;
     bool found = false;
-    while (index < pages.size && !found) {
-        found = pages[index].page->Contains(apFrame);
+    while (uiretVal < pages.size && !found) {
+        found = pages[uiretVal].page->Contains(apFrame);
         if (!found)
-            ++index;
+            ++uiretVal;
     }
-    return index;
+    return uiretVal;
 }
 }
 }   // namespace ns_BSScript_Stack_GetPageForFrame
@@ -1537,38 +1537,38 @@ void BSScript_Stack_MemoryPageData_dtor(void** holder)
 
 const char* BSScript_StackStateToString(int iState)
 {
-	const char* pcName = "<invalid stack state>";
+	const char* sretVal = "<invalid stack state>";
 	switch (iState)
 	{
 	case 0:
-		pcName = "Running";
+		sretVal = "Running";
 		break;
 	case 1:
-		pcName = "Finished";
+		sretVal = "Finished";
 		break;
 	case 2:
-		pcName = "Waiting on memory";
+		sretVal = "Waiting on memory";
 		break;
 	case 3:
-		pcName = "Waiting on latent function";
+		sretVal = "Waiting on latent function";
 		break;
 	case 4:
-		pcName = "Waiting on other stack for call";
+		sretVal = "Waiting on other stack for call";
 		break;
 	case 5:
-		pcName = "Waiting on other stack for return";
+		sretVal = "Waiting on other stack for return";
 		break;
 	case 6:
-		pcName = "Waiting on other stack for return - no pop";
+		sretVal = "Waiting on other stack for return - no pop";
 		break;
 	case 7:
-		pcName = "Retry return - no pop";
+		sretVal = "Retry return - no pop";
 		break;
 	case 8:
-		pcName = "Retry call";
+		sretVal = "Retry call";
 		break;
 	}
-	return pcName;
+	return sretVal;
 }
 
 
@@ -1676,19 +1676,19 @@ extern void BSFixedString_dtor(Entry* entry);
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
 void BSTScatterTableBase_KillTable_BSFixedString_uint_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->object) {
-                    aFunctor(entry, &entry->value);
-                    entry->object = 0;
-                    BSFixedString_dtor(entry);
+                --uisize;
+                if (pentry->object) {
+                    aFunctor(pentry, &pentry->value);
+                    pentry->object = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->allocator, table->entries);
@@ -2655,12 +2655,12 @@ struct PageArray : BSTSmallArrayHeapAllocator<48>, BSTArrayBase {
 
 uint32_t PageArray::BSTArray_BSScript_Stack_MemoryPageData_BSTSmallArrayHeapAllocator_48_Add(MemoryPageData&& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48> > functor(this);
-    uint32_t index = AddUninitialized(functor, capacityAndFlags & 0x7FFFFFFFu, sizeof(MemoryPageData));
+    uint32_t iindex = AddUninitialized(functor, capacityAndFlags & 0x7FFFFFFFu, sizeof(MemoryPageData));
 
     MemoryPageData* data = (capacityAndFlags & 0x80000000u)
         ? reinterpret_cast<MemoryPageData*>(inlineData)
         : static_cast<MemoryPageData*>(heapData);
-    MemoryPageData* slot = data + index;
+    MemoryPageData* slot = data + iindex;
     if (slot) {
         void*& rPage = amValue.pPage;
         uint32_t& rAvail = amValue.uiAvailableMemoryInBytes;
@@ -2669,7 +2669,7 @@ uint32_t PageArray::BSTArray_BSScript_Stack_MemoryPageData_BSTSmallArrayHeapAllo
         slot->uiAvailableMemoryInBytes = rAvail;
         rAvail = 0;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Stack_MemoryPageData_BSTSmallArrayHeapAllocator_48_Add
 
@@ -2819,18 +2819,18 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 // src: reasoned name; frees the pooled blocks of `count` elements starting at `index`.
 void SmallPooledBlockArray_FreeRange(SmallPooledBlockArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    PooledBlockEntry* entry = &array->GetData()[aiStartIndex];
+    PooledBlockEntry* ploc = &array->GetData()[aiStartIndex];
     if (aiCount) {
         uint64_t remaining = aiCount;
         do {
-            void* block = entry->block;
+            void* block = ploc->block;
             if (block) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
             }
-            ++entry;
+            ++ploc;
         } while (--remaining);
     }
 }

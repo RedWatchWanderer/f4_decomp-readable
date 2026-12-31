@@ -1360,13 +1360,13 @@ bool CombatPathBuilder::CheckStraightPath(BSPathingLocation& arStartLocation, BS
     if (pSearchArea && !pSearchArea->CheckLocation(arEndLocation.Location, spRequest->fActorRadius))
         return false;
 
-    const BSTArray<CombatPathingAvoidNode>* pAvoidNodes = spRequest->pAvoidNodes;
-    if (!abIgnoreAvoidNodes && pAvoidNodes)
+    const BSTArray<CombatPathingAvoidNode>* pavoidNodeArray = spRequest->pAvoidNodes;
+    if (!abIgnoreAvoidNodes && pavoidNodeArray)
     {
         CombatMathUtilities::LineSegment movementSegment(arStartLocation.Location, arEndLocation.Location);
-        for (uint32_t i = 0; i < pAvoidNodes->GetSize(); ++i)
+        for (uint32_t i = 0; i < pavoidNodeArray->GetSize(); ++i)
         {
-            const CombatPathingAvoidNode& node = (*pAvoidNodes)[i];
+            const CombatPathingAvoidNode& node = (*pavoidNodeArray)[i];
             CombatMathUtilities::Sphere avoidNodeSphere(node.Location, node.fRadius);
             if (CombatMathUtilities::CheckIntersection(movementSegment, avoidNodeSphere) &&
                 (avoidNodeSphere.Center - arStartLocation.Location).SqrLength() > avoidNodeSphere.fRadius * avoidNodeSphere.fRadius)
@@ -4127,17 +4127,17 @@ uint32_t BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSNavm
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.alloc = self;
-    uint32_t result = self->array.AddUninitialized(
+    uint32_t iindex = self->array.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), index, 0x38u);
     functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (result != 0xffffffffu) {
+    if (iindex != 0xffffffffu) {
         void* data = (self->flags & 0x80000000u) ? (char*)self + 8 : self->data;
-        void* element = (char*)data + (size_t)result * 0x38u;
+        void* element = (char*)data + (size_t)iindex * 0x38u;
         if (element)
             BSVirtualPathingNode_ctor_BSNavmeshInfo(element, aP0);
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSNavmeshInfo
 
@@ -4244,12 +4244,12 @@ template<class T,class Allocator>class BSTArray:public Allocator,public BSTArray
 // src: PC_PDB_2019 0x1411e83d0
 template<>template<>unsigned int BSTArray<BSFastNavmeshTriLocation,BSScrapArrayAllocator>::Add<CombatNavmeshSearchNode>(CombatNavmeshSearchNode aP0) {
  BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
- unsigned int index=AddUninitialized(allocator,uiAllocSize,sizeof(BSFastNavmeshTriLocation));
- if(index!=~0u) {
+ unsigned int iindex=AddUninitialized(allocator,uiAllocSize,sizeof(BSFastNavmeshTriLocation));
+ if(iindex!=~0u) {
   CombatNavmeshSearchNode node(aP0);
-  new(static_cast<BSFastNavmeshTriLocation*>(pBuffer)+index)BSFastNavmeshTriLocation(node);
+  new(static_cast<BSFastNavmeshTriLocation*>(pBuffer)+iindex)BSFastNavmeshTriLocation(node);
  }
- return index;
+ return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSFastNavmeshTriLocation_CombatNavmeshSearchNode
 
@@ -4341,12 +4341,12 @@ void ArrayQuickSortRecursive_BSNavmesh(Sorter* arArray, void* arFunctor, uint32_
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_BSNavmesh(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_BSNavmesh(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_BSNavmesh(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_BSNavmesh(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -4498,8 +4498,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
                                      EdgeFilterLambda& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -4509,21 +4509,21 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -4555,7 +4555,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -4564,7 +4564,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 }   // namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f0cb45f3
 
@@ -4623,34 +4623,34 @@ extern "C" void BSTObjectArenaHeapAlloc_Deallocate(TreeOwner* self, TreeNode* no
 // running the other teardown when the flag is set).  src: reasoned name
 void BSTBTreePolicy_ClearNode_BSNavmeshInfo(TreeOwner* self, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
+    TreeNode* pnode = *appNode;
 
-    if (node != NULL)
+    if (pnode != NULL)
     {
-        uint32_t count = node->childCount;
+        uint32_t count = pnode->childCount;
         if (count != 0)
         {
-            TreeNode** child = &node->firstChild;
-            uint32_t remaining = count;
+            TreeNode** ppcurr = &pnode->firstChild;
+            uint32_t uientry = count;
             do
             {
-                BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, child, arFunctor, abFreeMemory);
-                ++child;
-            } while (--remaining);
+                BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+            } while (--uientry);
 
-            BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, child, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, ppcurr, arFunctor, abFreeMemory);
         }
 
         if (abFreeMemory)
         {
-            BSTObjectArenaHeapAlloc_Deallocate(self, node);
+            BSTObjectArenaHeapAlloc_Deallocate(self, pnode);
             self->field04 -= 0x54;
         }
         else
         {
-            node->firstChild = self->root;
-            node->childCount = 0;
-            self->root = node;
+            pnode->firstChild = self->root;
+            pnode->childCount = 0;
+            self->root = pnode;
         }
     }
 
@@ -6291,10 +6291,10 @@ Object* BSTBTreePolicy_ctor_CombatNavmeshSearchNode(Object* object)
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
     object->unknown004 = 0x54;
-    Allocated* allocated = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
-    allocated->unknown7e8 = 0;
-    allocated->unknown540 = 0;
-    object->unknown008 = allocated;
+    Allocated* pnode = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
+    pnode->unknown7e8 = 0;
+    pnode->unknown540 = 0;
+    object->unknown008 = pnode;
     return object;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_CombatNavmeshSearchNode
@@ -8735,18 +8735,18 @@ struct DynArray : public ArrAlloc {
 };
 
 bool DynArray::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_BSPathingNode_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -8754,10 +8754,10 @@ bool DynArray::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_BSPathingNode_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize
 

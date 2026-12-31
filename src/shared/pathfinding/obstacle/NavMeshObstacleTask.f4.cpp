@@ -616,11 +616,11 @@ bool ObstacleTaskData::ReplaceNavMesh()
         BSNavmesh* pSrcMesh = spSrcMesh.get();
         if (bResult) {
             unsigned int uiFormID = pInfo->uiID;
-            TESObjectCELL* pCell = static_cast<PathingCell*>(pSrcMesh->QParentCell().pPtr)->GetCell();
-            if (pCell) {
+            TESObjectCELL* pparentCell = static_cast<PathingCell*>(pSrcMesh->QParentCell().pPtr)->GetCell();
+            if (pparentCell) {
                 NavMesh* replacement = static_cast<NavMesh*>(pNewMesh);
                 NavMesh* original = static_cast<NavMesh*>(pSrcMesh);
-                pCell->ReplaceNavmesh(original, replacement);
+                pparentCell->ReplaceNavmesh(original, replacement);
             }
             static_cast<NavMesh*>(pSrcMesh)->ForceSetFormID(0);
             static_cast<NavMesh*>(pNewMesh)->ForceSetFormID(uiFormID);

@@ -30,9 +30,9 @@ extern "C" void BSSystemFileStreamer_Signal();
 // Returns the previous marker.  src: reasoned name
 uint8_t BSResource_EnableSignalOnPrefetch(bool abEnable)
 {
-    uint8_t previous = BSResource_bEnableSignalOnPrefetch;
+    uint8_t bresult = BSResource_bEnableSignalOnPrefetch;
 
-    if (previous != abEnable)
+    if (bresult != abEnable)
     {
         if (abEnable && BSResource_PrefetchedWhileDisabled != 0)
             BSSystemFileStreamer_Signal();
@@ -42,7 +42,7 @@ uint8_t BSResource_EnableSignalOnPrefetch(bool abEnable)
 
     BSResource_bEnableSignalOnPrefetch = abEnable;
 
-    return previous;
+    return bresult;
 }
 }   // namespace ns_BSResource_EnableSignalOnPrefetch
 
@@ -1120,7 +1120,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
     unsigned int v1056;
     unsigned char v1057;
     unsigned char v1058;
-    size_t v1061;
+    size_t uiappend;
     __int64 v1062;
     __int64 v1064;
     __int64 v1065;
@@ -1177,17 +1177,17 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 if (v1057 == str_empty_31[0] && v1058 == op_part[0]) {
                     if (memcmp((const char*)&bcompleted + 334, op_part_2, 1) == 0) goto LCopy;
                 }
-                v1061 = strlen((const char*)((char*)&bcompleted + 332));
-                ++v1061;
+                uiappend = strlen((const char*)((char*)&bcompleted + 332));
+                ++uiappend;
                 v1062 = v1005;
                 v1064 = v1009;
                 v1065 = v1062 - v1009;
                 v1067 = v1065 + 260;
                 strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
-                strcat_s((char*)v1009, (size_t)(v1061 + 1), (const char*)cSep);
+                strcat_s((char*)v1009, (size_t)(uiappend + 1), (const char*)cSep);
                 v1097 = arLocation;
                 v1098 = apBarePath;
-                v1099 = (__int64)v1061 + v1009;
+                v1099 = (__int64)uiappend + v1009;
                 v1100 = v1008;
                 v1101 = v1005;
                 BSResource_TraversePath(v1101, v1098, v1099, v1100, v1097);
@@ -4074,7 +4074,7 @@ inline ErrorCode StreamBuffer<Traits>::Fill(void*& apBuffer, uint64_t& auiBytes)
 template<>
 ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPosition, uint64_t auiBytes, uint64_t& auiRead)
 {
-    ErrorCode result = static_cast<ErrorCode>(0);
+    ErrorCode eresult = static_cast<ErrorCode>(0);
     if (!uiBufferSize) {
         auiRead = 0;
     } else {
@@ -4085,11 +4085,11 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
         {
             uint64_t available = 0;
             source = 0;
-            result = LockAtRead(source, available, auiPosition);
+            eresult = LockAtRead(source, available, auiPosition);
             uiavail = available;
         }
         uiread = uiavail < auiBytes ? uiavail : auiBytes;
-        if (!result) {
+        if (!eresult) {
             void* psrc = source;
             do {
                 if (!uiread || !auiBytes)
@@ -4103,25 +4103,25 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
                     uiavail = 0;
                 } else if (auiBytes >= uiBufferSize) {
                     const uint64_t directBytes = auiBytes - auiBytes % uiBufferSize;
-                    result = LooseFileSBTraits::ReadAt(rStream, apBuffer, directBytes, uiPosInStream, uiread);
-                    if (result)
-                        result = LooseFileSBTraits::Read(rStream, apBuffer, directBytes, uiread);
+                    eresult = LooseFileSBTraits::ReadAt(rStream, apBuffer, directBytes, uiPosInStream, uiread);
+                    if (eresult)
+                        eresult = LooseFileSBTraits::Read(rStream, apBuffer, directBytes, uiread);
                     uiPosInStream += uiread;
                     apBuffer = static_cast<char*>(apBuffer) + uiread;
                     bytesRead += uiread;
                     auiBytes -= uiread;
                 } else {
-                    result = Fill(psrc, uiavail);
+                    eresult = Fill(psrc, uiavail);
                     uiread = uiavail < auiBytes ? uiavail : auiBytes;
                 }
-            } while (!result);
+            } while (!eresult);
         }
 
         uiFlags &= ~1u;
         auiRead = bytesRead;
     }
 
-    return result;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_ReadAt

@@ -131,8 +131,8 @@ void MenuTopicManager::SetCanSkip(bool abSkip)
         pPlayer_2->EnableDialogueSkipInput();
         return;
     }
-    if (BGSScene* scene = pPlayer_2->GetCurrentScene())
-        scene->ClearDialogueSkippable();
+    if (BGSScene* pscene = pPlayer_2->GetCurrentScene())
+        pscene->ClearDialogueSkippable();
     bCanSkip = false;
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = false;
     if (bDialogueButtonsVisible)
@@ -303,9 +303,9 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
     RefHandle speaker = hSpeaker;
     NiPointer<TESObjectREFR> spref(speaker);
     if (spref) {
-        BGSScene* scene = spref->GetCurrentScene();
-        if (scene) {
-            NiPointer<TESObjectREFR> spspeak(scene->GetLastSpeaker());
+        BGSScene* pscene = spref->GetCurrentScene();
+        if (pscene) {
+            NiPointer<TESObjectREFR> spspeak(pscene->GetLastSpeaker());
             if (spspeak)
                 spref = spspeak;
             if (pPlayer_2->IsTalking()) {
@@ -1222,10 +1222,10 @@ extern const float real_bf800000;
 // src: PC_PDB_2019 0x140ca3f50
 void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrentScene, bool abShutMenu)
 {
-    BGSScene* pPlayerScene = pPlayer_2->GetCurrentScene();
+    BGSScene* pscene = pPlayer_2->GetCurrentScene();
     if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         return;
-    if (pPlayerScene && apCurrentScene != pPlayerScene && apCurrentScene)
+    if (pscene && apCurrentScene != pscene && apCurrentScene)
         return;
 
     b3rdPersonCameraReady = false;
@@ -1257,18 +1257,18 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
         }
     }
 
-    if (pPlayerScene)
+    if (pscene)
     {
-        BGSScene* pTemplate = pPlayerScene->pTemplateScene;
-        bool bWalkAway = pTemplate ? pTemplate->QPlayerDialogueScene() : ((pPlayerScene->uiFlags >> 5) & 1) != 0;
+        BGSScene* pTemplate = pscene->pTemplateScene;
+        bool bWalkAway = pTemplate ? pTemplate->QPlayerDialogueScene() : ((pscene->uiFlags >> 5) & 1) != 0;
         if (bWalkAway)
         {
-            bool bNoWalkAwayDialogue = pTemplate ? static_cast<bool>((pTemplate->uiFlags >> 6) & 1) : static_cast<bool>((pPlayerScene->uiFlags >> 6) & 1);
+            bool bNoWalkAwayDialogue = pTemplate ? static_cast<bool>((pTemplate->uiFlags >> 6) & 1) : static_cast<bool>((pscene->uiFlags >> 6) & 1);
             if (!bNoWalkAwayDialogue)
             {
-                if (!static_cast<bool>((pPlayerScene->m_uFlags >> 9) & 1))
-                    pPlayerScene->SetPlayerWalkAway(true);
-                pPlayerScene->StartWalkAway();
+                if (!static_cast<bool>((pscene->m_uFlags >> 9) & 1))
+                    pscene->SetPlayerWalkAway(true);
+                pscene->StartWalkAway();
             }
         }
     }

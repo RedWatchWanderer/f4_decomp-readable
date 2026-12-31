@@ -474,22 +474,22 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         }
     }
 
-    const FUNCTION_DATA& funcData = Data.FunctionData;
-    void* pParam0 = funcData.pParam[0];
-    void* pParam1 = funcData.pParam[1];
+    const FUNCTION_DATA& rfuncdata = Data.FunctionData;
+    void* pParam0 = rfuncdata.pParam[0];
+    void* pParam1 = rfuncdata.pParam[1];
 
     if (Data.QAliases())
     {
         if (aParamData.pScopeQuest)
         {
-            if (TESParameters::GetParamIsReference(funcData, 0))
+            if (TESParameters::GetParamIsReference(rfuncdata, 0))
             {
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > haliasref = aParamData.pScopeQuest->GetAliasedRef((unsigned int)(uintptr_t)pParam0);
                 NiPointer<TESObjectREFR> spaliasref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(haliasref, spaliasref);
                 pParam0 = spaliasref;
             }
-            if (TESParameters::GetParamIsReference(funcData, 1))
+            if (TESParameters::GetParamIsReference(rfuncdata, 1))
             {
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > haliasref = aParamData.pScopeQuest->GetAliasedRef((unsigned int)(uintptr_t)pParam1);
                 NiPointer<TESObjectREFR> spaliasref;
@@ -507,7 +507,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         const BGSPackageDataList* pPackageDataList = aParamData.pRunningPackageData;
         if (pPackageDataList)
         {
-            if (TESParameters::GetParamIsReference(funcData, 0))
+            if (TESParameters::GetParamIsReference(rfuncdata, 0))
             {
                 IPackageData* pPackData = pPackageDataList->GetByUID(ucParam0);
                 if (pPackData)
@@ -523,7 +523,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                     }
                 }
             }
-            else if (!TESParameters::GetParamIsTESForm(funcData, 0))
+            else if (!TESParameters::GetParamIsTESForm(rfuncdata, 0))
             {
                 IPackageData* pPackData = pPackageDataList->GetByUID(ucParam0);
                 if (pPackData)
@@ -537,7 +537,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                         pParam0 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pPackData)->uiValue >> 1) & 1);
                 }
             }
-            if (TESParameters::GetParamIsReference(funcData, 1))
+            if (TESParameters::GetParamIsReference(rfuncdata, 1))
             {
                 IPackageData* pPackData = pPackageDataList->GetByUID(ucParam1);
                 if (pPackData)
@@ -553,7 +553,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                     }
                 }
             }
-            else if (!TESParameters::GetParamIsTESForm(funcData, 1))
+            else if (!TESParameters::GetParamIsTESForm(rfuncdata, 1))
             {
                 IPackageData* pPackData = pPackageDataList->GetByUID(ucParam1);
                 if (pPackData)
@@ -571,11 +571,11 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     }
     else
     {
-        if (pParam0 == nullptr && TESParameters::GetParamIsReference(funcData, 0))
+        if (pParam0 == nullptr && TESParameters::GetParamIsReference(rfuncdata, 0))
             pParam0 = pTargetRef;
     }
 
-    unsigned short usFunc = funcData.iFunction;
+    unsigned short usFunc = rfuncdata.iFunction;
     ConditionEvalFunction pEval = scriptFunctions_2[usFunc].evalFunction;
     if (pEval)
     {

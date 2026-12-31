@@ -549,12 +549,12 @@ struct TESFurniture {
 // True when bit 'index' (0..21) of the mask is set.
 bool TESFurniture::GetMarkerEnabled(uint32_t aiMarkerIndex)
 {
-    bool result = false;
+    bool bretval = false;
     if (aiMarkerIndex < 22) {
         if (iFurnFlags & (1 << aiMarkerIndex))
-            result = true;
+            bretval = true;
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESFurniture_GetMarkerEnabled
 
@@ -562,13 +562,13 @@ bool TESFurniture::GetMarkerEnabled(uint32_t aiMarkerIndex)
 // src: reasoned — updates one of the object's 22 category bits.
 void SetObjectCategoryBit(void *object, uint32_t category, bool enabled) {
   if (category < 22) {
-    uint32_t mask = 1u << category;
+    uint32_t iflag = 1u << category;
     uint32_t *flags =
         reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(object) + 0x17C);
     if (enabled)
-      *flags |= mask;
+      *flags |= iflag;
     else
-      *flags &= ~mask;
+      *flags &= ~iflag;
   }
 }
 
@@ -751,10 +751,10 @@ extern GlobalData* KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
 
 bool TESFurniture_IsThirdOnly(TESObjectREFR* arRefrC)
 {
-    GlobalData* value = KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
-    if (value == NULL || value->unknown01a != 4)
-        value = NULL;
-    return arRefrC->unknown050.GetFormComponentType(value, 0);
+    GlobalData* pforce3rdKW = KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
+    if (pforce3rdKW == NULL || pforce3rdKW->unknown01a != 4)
+        pforce3rdKW = NULL;
+    return arRefrC->unknown050.GetFormComponentType(pforce3rdKW, 0);
 }
 }   // namespace ns_TESFurniture_IsThirdOnly
 
@@ -782,10 +782,10 @@ extern GlobalData* KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
 
 bool TESFurniture_ShouldPlayerPathTo(TESObjectREFR* arRefrC)
 {
-    GlobalData* value = KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
-    if (value == NULL || value->unknown01a != 4)
-        value = NULL;
-    return arRefrC->unknown050.GetFormComponentType(value, 0);
+    GlobalData* pplayerShouldPathTo = KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
+    if (pplayerShouldPathTo == NULL || pplayerShouldPathTo->unknown01a != 4)
+        pplayerShouldPathTo = NULL;
+    return arRefrC->unknown050.GetFormComponentType(pplayerShouldPathTo, 0);
 }
 }   // namespace ns_TESFurniture_ShouldPlayerPathTo
 
@@ -813,10 +813,10 @@ extern GlobalData* KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
 
 bool TESFurniture_CanUseForCombat(TESObjectREFR* arRefrC)
 {
-    GlobalData* value = KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
-    if (value == NULL || value->unknown01a != 4)
-        value = NULL;
-    return arRefrC->unknown050.GetFormComponentType(value, 0);
+    GlobalData* pcanUseInCombat = KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
+    if (pcanUseInCombat == NULL || pcanUseInCombat->unknown01a != 4)
+        pcanUseInCombat = NULL;
+    return arRefrC->unknown050.GetFormComponentType(pcanUseInCombat, 0);
 }
 }   // namespace ns_TESFurniture_CanUseForCombat
 
@@ -1056,11 +1056,11 @@ public:
 // src: PC_PDB_2019 0x1403154a0
 void TESFurniture::SetEntryPointFlags(uint32_t auiEntryPoint, uint32_t auiFlags)
 {
-    bool found = false;
-    for (uint32_t i = 0; i < entryPoints.base.size && !found; ++i) {
+    bool bfound = false;
+    for (uint32_t i = 0; i < entryPoints.base.size && !bfound; ++i) {
         FurnitureEntryPointData& entry = static_cast<FurnitureEntryPointData*>(entryPoints.allocator.data)[i];
         if (entry.entryPoint == auiEntryPoint) {
-            found = true;
+            bfound = true;
             if (!auiFlags) {
                 entryPoints.RemoveAt(i);
             } else {
@@ -1068,7 +1068,7 @@ void TESFurniture::SetEntryPointFlags(uint32_t auiEntryPoint, uint32_t auiFlags)
             }
         }
     }
-    if (!found && auiFlags) {
+    if (!bfound && auiFlags) {
         FurnitureEntryPointData item = { auiEntryPoint, auiFlags };
         entryPoints.Add(item);
     }
@@ -1179,16 +1179,16 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
     {
         bool hasOtherCondition = false;
         bool hasMatchingCandidate = false;
-        for (uint32_t index = 0; index < candidates.count; ++index)
+        for (uint32_t i = 0; i < candidates.count; ++i)
         {
             if (matched)
             {
                 break;
             }
 
-            Condition* condition = candidates.entries[index].condition;
+            Condition* condition = candidates.entries[i].condition;
             ReferenceHandle handle;
-            Reference* candidateReference = ResolveCandidate(*TESObjectREFR_GetMarkerUser(source, &handle, index, false));
+            Reference* candidateReference = ResolveCandidate(*TESObjectREFR_GetMarkerUser(source, &handle, i, false));
             if (candidateReference && candidateReference != subject)
             {
                 if (condition)
@@ -1509,9 +1509,9 @@ extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName
 TESForm* LookupKeyword(const char* apKeywordName)
 {
     TESForm* result = NULL;
-    TESForm* r = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
-    if (r != NULL && r->cFormType == 4)
-        result = r;
+    TESForm* pkeyword = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
+    if (pkeyword != NULL && pkeyword->cFormType == 4)
+        result = pkeyword;
     return result;
 }
 }   // namespace ns_LookupKeyword
@@ -1604,16 +1604,16 @@ void* TESForm_GetFormComponentFromForm(RecordedForm* form, uint32_t componentKin
 // Returns the data for the given record type ('OBJT', 'APPA', 'CCNT'), falling back to the generic component lookup.
 void* RecordedForm::GetComponentsFURN(uint32_t auiType)
 {
-    void* data = 0;
+    void* pcomp = 0;
     if (auiType == 0x544a424f)  // 'OBJT'
-        data = GetObjectTemplateData();
+        pcomp = GetObjectTemplateData();
     else if (auiType == 0x41505041)  // 'APPA'
-        data = appearanceData;
+        pcomp = appearanceData;
     else if (auiType == 0x544e4343)  // 'CCNT'
-        data = TESFurniture_GetContainer(this);
-    if (!data)
-        data = TESForm_GetFormComponentFromForm(this, 0x1b, auiType);
-    return data;
+        pcomp = TESFurniture_GetContainer(this);
+    if (!pcomp)
+        pcomp = TESForm_GetFormComponentFromForm(this, 0x1b, auiType);
+    return pcomp;
 }
 }   // namespace ns_GetComponentsFURN
 
@@ -2669,7 +2669,7 @@ void BSTScatterTableBase_KillTable_TESFurniture(unsigned char* table, void (*aFu
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -5472,7 +5472,7 @@ void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5489,8 +5489,8 @@ void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -5501,7 +5501,7 @@ void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESFurniture
@@ -5598,27 +5598,27 @@ bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAl
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESFurniture(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESFurniture(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;
@@ -5710,22 +5710,22 @@ private:
 template <>
 bool BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear(false);
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > QAllocSize())
     {
         if (QAllocSize() == 0)
-            result = Allocate(aiNewSize, sizeof(BSFurnitureMarker));
+            bres = Allocate(aiNewSize, sizeof(BSFurnitureMarker));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(BSFurnitureMarker));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(BSFurnitureMarker));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -5736,9 +5736,9 @@ bool BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::SetSize(unsigned int ai
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

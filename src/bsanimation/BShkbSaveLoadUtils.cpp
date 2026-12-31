@@ -335,7 +335,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,int64_t arStateMachine,int64_t *
     bool v2;
     uint8_t *v3;
     int64_t v4;
-    int index;
+    int i;
     int v6;
     int v7;
     int64_t index2;
@@ -344,7 +344,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,int64_t arStateMachine,int64_t *
     uint8_t *home_20;
 
     v7 = -1;
-    index = 1;
+    i = 1;
     v6 = -1;
     if (1 < *(int *)(arStateMachine + 0xd8)) {
         index2 = 8;
@@ -367,9 +367,9 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,int64_t arStateMachine,int64_t *
                     v6 = *(int *)(v1 + 0x68);
                 }
             }
-            index = index + 1;
+            i = i + 1;
             index2 = index2 + 8;
-        } while (index < *(int *)(arStateMachine + 0xd8));
+        } while (i < *(int *)(arStateMachine + 0xd8));
     }
     return (v7 != -1 ? v7 : v6);
 }
@@ -438,24 +438,24 @@ namespace {
 // src: PC_PDB_2019 0x14172f840
 unsigned short GetSubgraphNodeIDPrefix(const hkbBehaviorGraph& arRootBehavior, const SubgraphIdentifier& arIdentifierC)
 {
-    short prefix = 0;
-    hkbStateMachine* machine = static_cast<hkbStateMachine*>(arRootBehavior.getNodeClone(&BSBehaviorGraphSwapUtils::GetTemplateStateMachine()));
+    short returnVal = 0;
+    hkbStateMachine* pstateMachine = static_cast<hkbStateMachine*>(arRootBehavior.getNodeClone(&BSBehaviorGraphSwapUtils::GetTemplateStateMachine()));
     int i = 1;
     do {
-        if (!machine || i >= machine->states.size)
+        if (!pstateMachine || i >= pstateMachine->states.size)
             break;
         BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
-        StateInfo* state = machine->states[i];
+        StateInfo* state = pstateMachine->states[i];
         SubgraphNode* node = (state->node && state->node->nodeKind == 1) ? state->node : 0;
         SubgraphIdentifier identifierToTest;
         SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);
         if (graph && node && BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->GetSubGraphID(*graph, node->subgraphKey, identifierToTest)
             && identifierToTest.ulIdentifier == arIdentifierC.ulIdentifier) {
-            prefix = node->extra ? (node->extra->flags & ~0x1ff) : 0;
+            returnVal = node->extra ? (node->extra->flags & ~0x1ff) : 0;
         }
         ++i;
-    } while (prefix == 0);
-    return prefix;
+    } while (returnVal == 0);
+    return returnVal;
 }
 }
 }   // namespace ns_GetSubgraphNodeIDPrefix
@@ -1001,22 +1001,22 @@ void ApplyLoadedLayerGeneratorData(const hkbContext* arContext, hkbLayerGenerato
                    const SavedLayerGeneratorData* arLayerGeneratorData,
                    const SavedLayerDataArray* arLayerData)
 {
-    unsigned int i = 0;
-    if (i < arLayerGeneratorData->m_numberOfLayers)
+    unsigned int ui = 0;
+    if (ui < arLayerGeneratorData->m_numberOfLayers)
     {
         const float one = real_3f800000;
         do
         {
-            const SavedLayerData* layerData =
-                &arLayerData->pBuffer[arLayerGeneratorData->m_layerStartIndex + i];
+            const SavedLayerData* rlayerData =
+                &arLayerData->pBuffer[arLayerGeneratorData->m_layerStartIndex + ui];
 
-            const int index = FindAppropriateLayerIndex(&arLayerGenerator->m_layers, i, layerData);
+            const int index = FindAppropriateLayerIndex(&arLayerGenerator->m_layers, ui, rlayerData);
 
-            hkbLayer* layer;
+            hkbLayer* player;
             if (index != -1)
-                layer = arLayerGenerator->m_layers.m_data[index];
+                player = arLayerGenerator->m_layers.m_data[index];
             else
-                layer = nullptr;
+                player = nullptr;
 
             std::atomic_signal_fence(std::memory_order_seq_cst);
 
@@ -1028,25 +1028,25 @@ void ApplyLoadedLayerGeneratorData(const hkbContext* arContext, hkbLayerGenerato
             else
                 state = &arLayerGenerator->m_layerInternalStates.m_data[index];
 
-            if (layer != nullptr && state != nullptr)
+            if (player != nullptr && state != nullptr)
             {
-                const signed char fadeState = layerData->m_fadingState;
+                const signed char fadeState = rlayerData->m_fadingState;
                 state->m_fadingState = fadeState;
-                const float onFraction = layerData->m_onFraction;
+                const float onFraction = rlayerData->m_onFraction;
                 state->m_onFraction = onFraction;
 
                 switch (fadeState)
                 {
                 case 1: // FADING_STATE_IN // src: PDB 1.10.155
-                    state->m_timeElapsed = onFraction * layer->m_fadeInDuration;
+                    state->m_timeElapsed = onFraction * player->m_fadeInDuration;
                     break;
                 case 2: // FADING_STATE_OUT // src: PDB 1.10.155
-                    state->m_timeElapsed = (one - onFraction) * layer->m_fadeOutDuration;
+                    state->m_timeElapsed = (one - onFraction) * player->m_fadeOutDuration;
                     break;
                 }
             }
-            ++i;
-        } while (i < arLayerGeneratorData->m_numberOfLayers);
+            ++ui;
+        } while (ui < arLayerGeneratorData->m_numberOfLayers);
     }
 
     if (arLayerGeneratorData->m_numberOfLayers > 0)
@@ -1177,15 +1177,15 @@ void restoreStateMachineTransitions(
     const TransitionStorage* arSavedTransitionA)
 {
     hkUint32 endIdx = (hkUint32)arManualSelectorData->m_startTransitionIndex + (hkUint32)arManualSelectorData->m_numTransitions;
-    hkUint32 maxEnd = arSavedTransitionA->m_size;
-    if (endIdx < maxEnd) {
-        maxEnd = endIdx;
+    hkUint32 uiloopToLessThan = arSavedTransitionA->m_size;
+    if (endIdx < uiloopToLessThan) {
+        uiloopToLessThan = endIdx;
     }
 
-    hkArray<hkbStateMachine::ActiveTransitionInfo>& activeTransitions = arManualSelector->m_activeTransitions;
+    hkArray<hkbStateMachine::ActiveTransitionInfo>& ractiveTransitions = arManualSelector->m_activeTransitions;
     bool changed = false;
-    if (activeTransitions.getSize() > 0) {
-        activeTransitions.clear();
+    if (ractiveTransitions.getSize() > 0) {
+        ractiveTransitions.clear();
         changed = true;
     }
 
@@ -1198,32 +1198,32 @@ void restoreStateMachineTransitions(
         }
     }
 
-    for (hkUint32 i = arManualSelectorData->m_startTransitionIndex; arManualSelector->m_wildcardTransition && arContext.getBehavior() && i < maxEnd; ++i) {
-        const TransitionEntry& entry = arSavedTransitionA->m_data[i];
-        int toIdx = GetManualSelectorIndexFromIndexAndName(arManualSelector, entry.m_toStateId, &entry.m_toStateInfo);
-        int fromIdx = (entry.m_fromStateId >= 0)
-            ? GetManualSelectorIndexFromIndexAndName(arManualSelector, entry.m_fromStateId, &entry.m_fromStateInfo)
-            : (int)entry.m_fromStateId;
+    for (hkUint32 ui = arManualSelectorData->m_startTransitionIndex; arManualSelector->m_wildcardTransition && arContext.getBehavior() && ui < uiloopToLessThan; ++ui) {
+        const TransitionEntry& rtransInfo = arSavedTransitionA->m_data[ui];
+        int toIdx = GetManualSelectorIndexFromIndexAndName(arManualSelector, rtransInfo.m_toStateId, &rtransInfo.m_toStateInfo);
+        int fromIdx = (rtransInfo.m_fromStateId >= 0)
+            ? GetManualSelectorIndexFromIndexAndName(arManualSelector, rtransInfo.m_fromStateId, &rtransInfo.m_fromStateInfo)
+            : (int)rtransInfo.m_fromStateId;
 
-        hkbGenerator* fromGen;
+        hkbGenerator* pfromGenerator;
         if (fromIdx >= 0) {
-            fromGen = arManualSelector->m_states[fromIdx];
-        } else if (activeTransitions.getSize() > 0) {
-            fromGen = (hkbGenerator*)activeTransitions.back().m_transitionEffect;
+            pfromGenerator = arManualSelector->m_states[fromIdx];
+        } else if (ractiveTransitions.getSize() > 0) {
+            pfromGenerator = (hkbGenerator*)ractiveTransitions.back().m_transitionEffect;
         } else {
-            fromGen = 0;
+            pfromGenerator = 0;
         }
 
         hkbGenerator* toGen = ((hkUint32)toIdx < (hkUint32)arManualSelector->m_states.getSize()) ? arManualSelector->m_states[toIdx] : 0;
-        if (fromGen && toGen) {
+        if (pfromGenerator && toGen) {
             hkbTransitionEffect* te = arManualSelector->m_wildcardTransition->clone(arContext.getBehavior());
-            te->m_fromGenerator = fromGen;
+            te->m_fromGenerator = pfromGenerator;
             te->m_toGenerator = toGen;
             te->m_id = arContext.getBehavior()->getUniqueIdForTransitionEffect();
-            hkbStateMachine::ActiveTransitionInfo& info = activeTransitions.expandOne();
-            info.m_fromStateIndex = fromIdx;
-            info.m_toStateIndex = toIdx;
-            info.m_transitionEffect = te;
+            hkbStateMachine::ActiveTransitionInfo& transitionInfo = ractiveTransitions.expandOne();
+            transitionInfo.m_fromStateIndex = fromIdx;
+            transitionInfo.m_toStateIndex = toIdx;
+            transitionInfo.m_transitionEffect = te;
         }
     }
 
@@ -1431,7 +1431,7 @@ unsigned int CreateIntervalSaveInformationHelper(
     bool abForWildcardC,
     BSTObjectArenaStub& arIntervalDataA)
 {
-    unsigned int savedCount = 0;
+    unsigned int uireturnVal = 0;
 
     for (int i = 0; i < arTransitionA.getSize(); ++i)
     {
@@ -1439,8 +1439,8 @@ unsigned int CreateIntervalSaveInformationHelper(
         unsigned short flags = transition.m_flagsStorage;
         if ((flags & 0x20) == 0 && ((flags & 1) != 0 || (flags & 2) != 0))
         {
-            int stateIndex = hkbStateMachine_getStateIndex(&arStateMachine, transition.m_toStateId);
-            if (stateIndex >= 0 && stateIndex < arStateMachine.m_states.getSize())
+            int iindex = hkbStateMachine_getStateIndex(&arStateMachine, transition.m_toStateId);
+            if (iindex >= 0 && iindex < arStateMachine.m_states.getSize())
             {
                 if (transition.m_eventId >= 0 &&
                     transition.m_eventId <= arStringData.m_eventNames.getSize())
@@ -1449,7 +1449,7 @@ unsigned int CreateIntervalSaveInformationHelper(
                     BSFixedString_ctor(&intervalTransitionInfo.ToStateName);
                     BSFixedString_ctor(&intervalTransitionInfo.EventName);
                     BSFixedString_operator_shl(&intervalTransitionInfo.ToStateName,
-                                  arStateMachine.m_states[stateIndex]->m_name.cString());
+                                  arStateMachine.m_states[iindex]->m_name.cString());
                     BSFixedString_operator_shl(&intervalTransitionInfo.EventName,
                                   arStringData.m_eventNames[transition.m_eventId].cString());
                     intervalTransitionInfo.bWildcardTransition = abForWildcardC;
@@ -1467,14 +1467,14 @@ unsigned int CreateIntervalSaveInformationHelper(
                         saved->bInsideInitiateInterval = intervalTransitionInfo.bInsideInitiateInterval;
                         saved->bInsideTriggerInterval = intervalTransitionInfo.bInsideTriggerInterval;
                     }
-                    ++savedCount;
+                    ++uireturnVal;
                     BSFixedString_dtor(&intervalTransitionInfo.EventName);
                     BSFixedString_dtor(&intervalTransitionInfo.ToStateName);
                 }
             }
         }
     }
-    return savedCount;
+    return uireturnVal;
 }
 }   // namespace ns_CreateIntervalSaveInformationHelper
 
@@ -3351,21 +3351,21 @@ void* BSTObjectArena<T, Allocator, N>::Reserve()
 {
     if (!pCurr || pCurrAddPos == (char*)pCurr + N * sizeof(T))
     {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
+        Page* pallocAddr = pAvail;
+        if (pallocAddr)
+            pAvail = pallocAddr->pNext;
         else
-            page = (Page*)this->Allocate(sizeof(Page));
-        if (page)
+            pallocAddr = (Page*)this->Allocate(sizeof(Page));
+        if (pallocAddr)
         {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
+            pallocAddr->pNext = 0;
+            *ppTail = pallocAddr;
+            ppTail = &pallocAddr->pNext;
         }
-        pCurr = page;
-        pCurrAddPos = (char*)page;
+        pCurr = pallocAddr;
+        pCurrAddPos = (char*)pallocAddr;
         if (!pCurrHeadPos)
-            pCurrHeadPos = (char*)page;
+            pCurrHeadPos = (char*)pallocAddr;
     }
     void* result = pCurrAddPos;
     ++Size;
@@ -3611,21 +3611,21 @@ void* BSTObjectArena<T, Allocator, N>::Reserve()
 {
     if (!pCurr || pCurrAddPos == (char*)pCurr + N * sizeof(T))
     {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
+        Page* pallocAddr = pAvail;
+        if (pallocAddr)
+            pAvail = pallocAddr->pNext;
         else
-            page = (Page*)this->Allocate(sizeof(Page));
-        if (page)
+            pallocAddr = (Page*)this->Allocate(sizeof(Page));
+        if (pallocAddr)
         {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
+            pallocAddr->pNext = 0;
+            *ppTail = pallocAddr;
+            ppTail = &pallocAddr->pNext;
         }
-        pCurr = page;
-        pCurrAddPos = (char*)page;
+        pCurr = pallocAddr;
+        pCurrAddPos = (char*)pallocAddr;
         if (!pCurrHeadPos)
-            pCurrHeadPos = (char*)page;
+            pCurrHeadPos = (char*)pallocAddr;
     }
     void* result = pCurrAddPos;
     ++Size;
@@ -3854,21 +3854,21 @@ struct ObjectArena : BSTObjectArenaScrapAlloc {
 void* ObjectArena::BSTObjectArena_Reserve_BSFixedString_bool()
 {
     if (!currentPage || nextItem == currentPage->items + 32) {
-        ArenaPage* page = freePages;
-        if (page) {
-            freePages = page->next;
+        ArenaPage* pallocAddr = freePages;
+        if (pallocAddr) {
+            freePages = pallocAddr->next;
         } else {
-            page = static_cast<ArenaPage*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(ArenaPage)));
+            pallocAddr = static_cast<ArenaPage*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(ArenaPage)));
         }
-        if (page) {
-            page->next = 0;
-            *tailNext = page;
-            tailNext = &page->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *tailNext = pallocAddr;
+            tailNext = &pallocAddr->next;
         }
-        currentPage = page;
-        nextItem = page->items;
+        currentPage = pallocAddr;
+        nextItem = pallocAddr->items;
         if (!headPage) {
-            headPage = page;
+            headPage = pallocAddr;
         }
     }
     ArenaItem* result = nextItem;
@@ -3916,21 +3916,21 @@ void* BSTObjectArena<T, Allocator, N>::Reserve()
 {
     if (!pCurr || pCurrAddPos == (char*)pCurr + N * sizeof(T))
     {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
+        Page* pallocAddr = pAvail;
+        if (pallocAddr)
+            pAvail = pallocAddr->pNext;
         else
-            page = (Page*)this->Allocate(sizeof(Page));
-        if (page)
+            pallocAddr = (Page*)this->Allocate(sizeof(Page));
+        if (pallocAddr)
         {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
+            pallocAddr->pNext = 0;
+            *ppTail = pallocAddr;
+            ppTail = &pallocAddr->pNext;
         }
-        pCurr = page;
-        pCurrAddPos = (char*)page;
+        pCurr = pallocAddr;
+        pCurrAddPos = (char*)pallocAddr;
         if (!pCurrHeadPos)
-            pCurrHeadPos = (char*)page;
+            pCurrHeadPos = (char*)pallocAddr;
     }
     void* result = pCurrAddPos;
     ++Size;
@@ -3985,21 +3985,21 @@ void* BSTObjectArena<T, Allocator, N>::Reserve()
 {
     if (!pCurr || pCurrAddPos == (char*)pCurr + N * sizeof(T))
     {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
+        Page* pallocAddr = pAvail;
+        if (pallocAddr)
+            pAvail = pallocAddr->pNext;
         else
-            page = (Page*)this->Allocate(sizeof(Page));
-        if (page)
+            pallocAddr = (Page*)this->Allocate(sizeof(Page));
+        if (pallocAddr)
         {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
+            pallocAddr->pNext = 0;
+            *ppTail = pallocAddr;
+            ppTail = &pallocAddr->pNext;
         }
-        pCurr = page;
-        pCurrAddPos = (char*)page;
+        pCurr = pallocAddr;
+        pCurrAddPos = (char*)pallocAddr;
         if (!pCurrHeadPos)
-            pCurrHeadPos = (char*)page;
+            pCurrHeadPos = (char*)pallocAddr;
     }
     void* result = pCurrAddPos;
     ++Size;
@@ -4048,21 +4048,21 @@ void* BSTObjectArena<T, Allocator, N>::Reserve()
 {
     if (!pCurr || pCurrAddPos == (char*)pCurr + N * sizeof(T))
     {
-        Page* page = pAvail;
-        if (page)
-            pAvail = page->pNext;
+        Page* pallocAddr = pAvail;
+        if (pallocAddr)
+            pAvail = pallocAddr->pNext;
         else
-            page = (Page*)this->Allocate(sizeof(Page));
-        if (page)
+            pallocAddr = (Page*)this->Allocate(sizeof(Page));
+        if (pallocAddr)
         {
-            page->pNext = 0;
-            *ppTail = page;
-            ppTail = &page->pNext;
+            pallocAddr->pNext = 0;
+            *ppTail = pallocAddr;
+            ppTail = &pallocAddr->pNext;
         }
-        pCurr = page;
-        pCurrAddPos = (char*)page;
+        pCurr = pallocAddr;
+        pCurrAddPos = (char*)pallocAddr;
         if (!pCurrHeadPos)
-            pCurrHeadPos = (char*)page;
+            pCurrHeadPos = (char*)pallocAddr;
     }
     void* result = pCurrAddPos;
     ++Size;

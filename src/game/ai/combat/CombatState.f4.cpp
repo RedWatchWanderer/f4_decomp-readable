@@ -1146,9 +1146,9 @@ void CombatState::TargetChanged() {
   ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, ActorHandle(pCombatController->hTarget)));
   if (sptarget.actor) {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
-    DetectionState *pDetectionState = Actor_RequestDetectionState(spattacker.actor, sptarget.actor, DETECTION_PRIORITY_NORMAL);
-    if (pDetectionState)
-      UpdateDetection(sptarget.actor, pDetectionState);
+    DetectionState *pdetectionState = Actor_RequestDetectionState(spattacker.actor, sptarget.actor, DETECTION_PRIORITY_NORMAL);
+    if (pdetectionState)
+      UpdateDetection(sptarget.actor, pdetectionState);
   }
 }
 }   // namespace ns_CombatState_TargetChanged
@@ -1940,9 +1940,9 @@ bool CombatState::GetTargetLastSuspectedLocation(NiPoint3& arLastSuspectedLocati
             arLastSuspectedLocation = sptarget->data_location;
             bFound = true;
         } else {
-            CombatTarget* pTarget = pCombatController->GetCombatGroup()->GetCombatTargetForActor(sptarget);
-            if (pTarget && pTarget->IsSuspected()) {
-                arLastSuspectedLocation = pTarget->GetLastSeenTimeStamp().fTimeStamp > pTarget->GetLastDetectedTimeStamp().fTimeStamp ? pTarget->LastSeenLocation : pTarget->LastDetectedLocation;
+            CombatTarget* pcombatTarget = pCombatController->GetCombatGroup()->GetCombatTargetForActor(sptarget);
+            if (pcombatTarget && pcombatTarget->IsSuspected()) {
+                arLastSuspectedLocation = pcombatTarget->GetLastSeenTimeStamp().fTimeStamp > pcombatTarget->GetLastDetectedTimeStamp().fTimeStamp ? pcombatTarget->LastSeenLocation : pcombatTarget->LastDetectedLocation;
                 bFound = true;
             }
         }
@@ -2123,14 +2123,14 @@ const NiPoint3& CombatState::GetTargetLocation() const
     {
         if (!bTargetKnown)
         {
-            CombatTarget* pTarget = pCombatController->GetCombatGroup()->GetCombatTargetForActor(sptarget.get());
-            if (pTarget)
+            CombatTarget* pcombatTarget = pCombatController->GetCombatGroup()->GetCombatTargetForActor(sptarget.get());
+            if (pcombatTarget)
             {
-                if (pTarget->GetLastDetectedTimeStamp().IsValid() || pTarget->GetLastKnownTimeStamp().IsValid())
+                if (pcombatTarget->GetLastDetectedTimeStamp().IsValid() || pcombatTarget->GetLastKnownTimeStamp().IsValid())
                 {
-                    if (pTarget->GetLastDetectedTimeStamp() > pTarget->GetLastKnownTimeStamp())
-                        return pTarget->lastDetectedLocation;
-                    return pTarget->lastKnownLocation;
+                    if (pcombatTarget->GetLastDetectedTimeStamp() > pcombatTarget->GetLastKnownTimeStamp())
+                        return pcombatTarget->lastDetectedLocation;
+                    return pcombatTarget->lastKnownLocation;
                 }
             }
         }

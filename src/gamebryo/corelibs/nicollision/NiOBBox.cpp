@@ -494,56 +494,56 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     const float* thisExtent = m_wExtent;
     const float* boxExtent = box.m_wExtent;
 
-    float thisRadius, boxRadius, reach, startDistance, endDistance;
+    float r0, r1, rsum, u0, endDistance;
 
     // Kept for the edge-pair axes: the dot product of every pair of axes, and the offset of the centres along
     // this box's axes at the start and at the end of the step.
     float C[3][3];
-    float startOffset[3], endOffset[3];
+    float d0[3], d1[3];
 
     NiPoint3 centerOffset = box.m_wCenter - m_wCenter;
     NiPoint3 relativeVelocity = box.m_pRoot->GetVelocity() - m_pRoot->GetVelocity();
 
-    float deltaTime = m_pRoot->GetDeltaTime();
+    float dt = m_pRoot->GetDeltaTime();
 
-    int axis = kAxisNone, direction = 0;
+    int type = kAxisNone, direction = 0;
     float crossingTime, latestTime = 0.0f;
 
     // This box's first axis.
     C[0][0] = thisAxis[0] * boxAxis[0];
     C[0][1] = thisAxis[0] * boxAxis[1];
     C[0][2] = thisAxis[0] * boxAxis[2];
-    startDistance = startOffset[0] = thisAxis[0] * centerOffset;
-    endDistance = endOffset[0] = startOffset[0] + deltaTime * (relativeVelocity * thisAxis[0]);
-    thisRadius = NiAbs(thisExtent[0]);
-    boxRadius = NiAbs(boxExtent[0] * C[0][0]) + NiAbs(boxExtent[1] * C[0][1]) +
+    u0 = d0[0] = thisAxis[0] * centerOffset;
+    endDistance = d1[0] = d0[0] + dt * (relativeVelocity * thisAxis[0]);
+    r0 = NiAbs(thisExtent[0]);
+    r1 = NiAbs(boxExtent[0] * C[0][0]) + NiAbs(boxExtent[1] * C[0][1]) +
         NiAbs(boxExtent[2] * C[0][2]);
-    reach = thisRadius + boxRadius;
-    if (startDistance > reach)
+    rsum = r0 + r1;
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis0;
+            type = kAxisThis0;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis0;
+            type = kAxisThis0;
             direction = -1;
         }
     }
@@ -553,37 +553,37 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     C[1][1] = thisAxis[1] * boxAxis[1];
     C[1][2] = thisAxis[1] * boxAxis[2];
     // As in the game, the tests of the second and third axes still use the first axis's two distances.
-    startOffset[1] = thisAxis[1] * centerOffset;
-    endOffset[1] = startOffset[1] + deltaTime * (thisAxis[1] * relativeVelocity);
-    thisRadius = NiAbs(thisExtent[1]);
-    boxRadius = NiAbs(boxExtent[0] * C[1][0]) + NiAbs(boxExtent[1] * C[1][1]) +
+    d0[1] = thisAxis[1] * centerOffset;
+    d1[1] = d0[1] + dt * (thisAxis[1] * relativeVelocity);
+    r0 = NiAbs(thisExtent[1]);
+    r1 = NiAbs(boxExtent[0] * C[1][0]) + NiAbs(boxExtent[1] * C[1][1]) +
         NiAbs(boxExtent[2] * C[1][2]);
-    reach = thisRadius + boxRadius;
-    if (startDistance > reach)
+    rsum = r0 + r1;
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis1;
+            type = kAxisThis1;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis1;
+            type = kAxisThis1;
             direction = -1;
         }
     }
@@ -592,460 +592,460 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     C[2][0] = thisAxis[2] * boxAxis[0];
     C[2][1] = thisAxis[2] * boxAxis[1];
     C[2][2] = thisAxis[2] * boxAxis[2];
-    startOffset[2] = thisAxis[2] * centerOffset;
-    endOffset[2] = startOffset[2] + deltaTime * (thisAxis[2] * relativeVelocity);
-    thisRadius = NiAbs(thisExtent[2]);
-    boxRadius = NiAbs(boxExtent[0] * C[2][0]) + NiAbs(boxExtent[1] * C[2][1]) +
+    d0[2] = thisAxis[2] * centerOffset;
+    d1[2] = d0[2] + dt * (thisAxis[2] * relativeVelocity);
+    r0 = NiAbs(thisExtent[2]);
+    r1 = NiAbs(boxExtent[0] * C[2][0]) + NiAbs(boxExtent[1] * C[2][1]) +
         NiAbs(boxExtent[2] * C[2][2]);
-    reach = thisRadius + boxRadius;
-    if (startDistance > reach)
+    rsum = r0 + r1;
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis2;
+            type = kAxisThis2;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisThis2;
+            type = kAxisThis2;
             direction = -1;
         }
     }
 
     // The other box's first axis.
-    thisRadius = NiAbs(thisExtent[0] * C[0][0]) + NiAbs(thisExtent[1] * C[1][0]) +
+    r0 = NiAbs(thisExtent[0] * C[0][0]) + NiAbs(thisExtent[1] * C[1][0]) +
         NiAbs(thisExtent[2] * C[2][0]);
-    boxRadius = NiAbs(boxExtent[0]);
-    reach = thisRadius + boxRadius;
-    startDistance = boxAxis[0] * centerOffset;
-    endDistance = startDistance + deltaTime * (boxAxis[0] * relativeVelocity);
-    if (startDistance > reach)
+    r1 = NiAbs(boxExtent[0]);
+    rsum = r0 + r1;
+    u0 = boxAxis[0] * centerOffset;
+    endDistance = u0 + dt * (boxAxis[0] * relativeVelocity);
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox0;
+            type = kAxisBox0;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox0;
+            type = kAxisBox0;
             direction = -1;
         }
     }
 
     // The other box's second axis.
-    thisRadius = NiAbs(thisExtent[0] * C[0][1]) + NiAbs(thisExtent[1] * C[1][1]) +
+    r0 = NiAbs(thisExtent[0] * C[0][1]) + NiAbs(thisExtent[1] * C[1][1]) +
         NiAbs(thisExtent[2] * C[2][1]);
-    boxRadius = NiAbs(boxExtent[1]);
-    reach = thisRadius + boxRadius;
-    startDistance = boxAxis[1] * centerOffset;
-    endDistance = startDistance + deltaTime * (boxAxis[1] * relativeVelocity);
-    if (startDistance > reach)
+    r1 = NiAbs(boxExtent[1]);
+    rsum = r0 + r1;
+    u0 = boxAxis[1] * centerOffset;
+    endDistance = u0 + dt * (boxAxis[1] * relativeVelocity);
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox1;
+            type = kAxisBox1;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox1;
+            type = kAxisBox1;
             direction = -1;
         }
     }
 
     // The other box's third axis.
-    thisRadius = NiAbs(thisExtent[0] * C[0][2]) + NiAbs(thisExtent[1] * C[1][2]) +
+    r0 = NiAbs(thisExtent[0] * C[0][2]) + NiAbs(thisExtent[1] * C[1][2]) +
         NiAbs(thisExtent[2] * C[2][2]);
-    boxRadius = NiAbs(boxExtent[2]);
-    reach = thisRadius + boxRadius;
-    startDistance = boxAxis[2] * centerOffset;
-    endDistance = startDistance + deltaTime * (boxAxis[2] * relativeVelocity);
-    if (startDistance > reach)
+    r1 = NiAbs(boxExtent[2]);
+    rsum = r0 + r1;
+    u0 = boxAxis[2] * centerOffset;
+    endDistance = u0 + dt * (boxAxis[2] * relativeVelocity);
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox2;
+            type = kAxisBox2;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisBox2;
+            type = kAxisBox2;
             direction = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's first.
-    thisRadius = NiAbs(thisExtent[1] * C[2][0]) + NiAbs(thisExtent[2] * C[1][0]);
-    boxRadius = NiAbs(boxExtent[1] * C[0][2]) + NiAbs(boxExtent[2] * C[0][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * C[1][0] - startOffset[1] * C[2][0];
-    endDistance = endOffset[2] * C[1][0] - endOffset[1] * C[2][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * C[2][0]) + NiAbs(thisExtent[2] * C[1][0]);
+    r1 = NiAbs(boxExtent[1] * C[0][2]) + NiAbs(boxExtent[2] * C[0][1]);
+    rsum = r0 + r1;
+    u0 = d0[2] * C[1][0] - d0[1] * C[2][0];
+    endDistance = d1[2] * C[1][0] - d1[1] * C[2][0];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge00;
+            type = kAxisEdge00;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge00;
+            type = kAxisEdge00;
             direction = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's second.
-    thisRadius = NiAbs(thisExtent[1] * C[2][1]) + NiAbs(thisExtent[2] * C[1][1]);
-    boxRadius = NiAbs(boxExtent[0] * C[0][2]) + NiAbs(boxExtent[2] * C[0][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * C[1][1] - startOffset[1] * C[2][1];
-    endDistance = endOffset[2] * C[1][1] - endOffset[1] * C[2][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * C[2][1]) + NiAbs(thisExtent[2] * C[1][1]);
+    r1 = NiAbs(boxExtent[0] * C[0][2]) + NiAbs(boxExtent[2] * C[0][0]);
+    rsum = r0 + r1;
+    u0 = d0[2] * C[1][1] - d0[1] * C[2][1];
+    endDistance = d1[2] * C[1][1] - d1[1] * C[2][1];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge01;
+            type = kAxisEdge01;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge01;
+            type = kAxisEdge01;
             direction = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's third.
-    thisRadius = NiAbs(thisExtent[1] * C[2][2]) + NiAbs(thisExtent[2] * C[1][2]);
-    boxRadius = NiAbs(boxExtent[0] * C[0][1]) + NiAbs(boxExtent[1] * C[0][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[2] * C[1][2] - startOffset[1] * C[2][2];
-    endDistance = endOffset[2] * C[1][2] - endOffset[1] * C[2][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[1] * C[2][2]) + NiAbs(thisExtent[2] * C[1][2]);
+    r1 = NiAbs(boxExtent[0] * C[0][1]) + NiAbs(boxExtent[1] * C[0][0]);
+    rsum = r0 + r1;
+    u0 = d0[2] * C[1][2] - d0[1] * C[2][2];
+    endDistance = d1[2] * C[1][2] - d1[1] * C[2][2];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge02;
+            type = kAxisEdge02;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge02;
+            type = kAxisEdge02;
             direction = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's first.
-    thisRadius = NiAbs(thisExtent[0] * C[2][0]) + NiAbs(thisExtent[2] * C[0][0]);
-    boxRadius = NiAbs(boxExtent[1] * C[1][2]) + NiAbs(boxExtent[2] * C[1][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * C[2][0] - startOffset[2] * C[0][0];
-    endDistance = endOffset[0] * C[2][0] - endOffset[2] * C[0][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[2][0]) + NiAbs(thisExtent[2] * C[0][0]);
+    r1 = NiAbs(boxExtent[1] * C[1][2]) + NiAbs(boxExtent[2] * C[1][1]);
+    rsum = r0 + r1;
+    u0 = d0[0] * C[2][0] - d0[2] * C[0][0];
+    endDistance = d1[0] * C[2][0] - d1[2] * C[0][0];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge10;
+            type = kAxisEdge10;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge10;
+            type = kAxisEdge10;
             direction = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's second.
-    thisRadius = NiAbs(thisExtent[0] * C[2][1]) + NiAbs(thisExtent[2] * C[0][1]);
-    boxRadius = NiAbs(boxExtent[0] * C[1][2]) + NiAbs(boxExtent[2] * C[1][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * C[2][1] - startOffset[2] * C[0][1];
-    endDistance = endOffset[0] * C[2][1] - endOffset[2] * C[0][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[2][1]) + NiAbs(thisExtent[2] * C[0][1]);
+    r1 = NiAbs(boxExtent[0] * C[1][2]) + NiAbs(boxExtent[2] * C[1][0]);
+    rsum = r0 + r1;
+    u0 = d0[0] * C[2][1] - d0[2] * C[0][1];
+    endDistance = d1[0] * C[2][1] - d1[2] * C[0][1];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge11;
+            type = kAxisEdge11;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge11;
+            type = kAxisEdge11;
             direction = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's third.
-    thisRadius = NiAbs(thisExtent[0] * C[2][2]) + NiAbs(thisExtent[2] * C[0][2]);
-    boxRadius = NiAbs(boxExtent[0] * C[1][1]) + NiAbs(boxExtent[1] * C[1][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[0] * C[2][2] - startOffset[2] * C[0][2];
-    endDistance = endOffset[0] * C[2][2] - endOffset[2] * C[0][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[2][2]) + NiAbs(thisExtent[2] * C[0][2]);
+    r1 = NiAbs(boxExtent[0] * C[1][1]) + NiAbs(boxExtent[1] * C[1][0]);
+    rsum = r0 + r1;
+    u0 = d0[0] * C[2][2] - d0[2] * C[0][2];
+    endDistance = d1[0] * C[2][2] - d1[2] * C[0][2];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge12;
+            type = kAxisEdge12;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge12;
+            type = kAxisEdge12;
             direction = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's first.
-    thisRadius = NiAbs(thisExtent[0] * C[1][0]) + NiAbs(thisExtent[1] * C[0][0]);
-    boxRadius = NiAbs(boxExtent[1] * C[2][2]) + NiAbs(boxExtent[2] * C[2][1]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * C[0][0] - startOffset[0] * C[1][0];
-    endDistance = endOffset[1] * C[0][0] - endOffset[0] * C[1][0];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[1][0]) + NiAbs(thisExtent[1] * C[0][0]);
+    r1 = NiAbs(boxExtent[1] * C[2][2]) + NiAbs(boxExtent[2] * C[2][1]);
+    rsum = r0 + r1;
+    u0 = d0[1] * C[0][0] - d0[0] * C[1][0];
+    endDistance = d1[1] * C[0][0] - d1[0] * C[1][0];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge20;
+            type = kAxisEdge20;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge20;
+            type = kAxisEdge20;
             direction = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's second.
-    thisRadius = NiAbs(thisExtent[0] * C[1][1]) + NiAbs(thisExtent[1] * C[0][1]);
-    boxRadius = NiAbs(boxExtent[0] * C[2][2]) + NiAbs(boxExtent[2] * C[2][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * C[0][1] - startOffset[0] * C[1][1];
-    endDistance = endOffset[1] * C[0][1] - endOffset[0] * C[1][1];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[1][1]) + NiAbs(thisExtent[1] * C[0][1]);
+    r1 = NiAbs(boxExtent[0] * C[2][2]) + NiAbs(boxExtent[2] * C[2][0]);
+    rsum = r0 + r1;
+    u0 = d0[1] * C[0][1] - d0[0] * C[1][1];
+    endDistance = d1[1] * C[0][1] - d1[0] * C[1][1];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge21;
+            type = kAxisEdge21;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge21;
+            type = kAxisEdge21;
             direction = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's third.
-    thisRadius = NiAbs(thisExtent[0] * C[1][2]) + NiAbs(thisExtent[1] * C[0][2]);
-    boxRadius = NiAbs(boxExtent[0] * C[2][1]) + NiAbs(boxExtent[1] * C[2][0]);
-    reach = thisRadius + boxRadius;
-    startDistance = startOffset[1] * C[0][2] - startOffset[0] * C[1][2];
-    endDistance = endOffset[1] * C[0][2] - endOffset[0] * C[1][2];
-    if (startDistance > reach)
+    r0 = NiAbs(thisExtent[0] * C[1][2]) + NiAbs(thisExtent[1] * C[0][2]);
+    r1 = NiAbs(boxExtent[0] * C[2][1]) + NiAbs(boxExtent[1] * C[2][0]);
+    rsum = r0 + r1;
+    u0 = d0[1] * C[0][2] - d0[0] * C[1][2];
+    endDistance = d1[1] * C[0][2] - d1[0] * C[1][2];
+    if (u0 > rsum)
     {
-        if (endDistance > reach)
+        if (endDistance > rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge22;
+            type = kAxisEdge22;
             direction = +1;
         }
     }
-    else if (startDistance < -reach)
+    else if (u0 < -rsum)
     {
-        if (endDistance < -reach)
+        if (endDistance < -rsum)
         {
             return 0;
         }
-        crossingTime = deltaTime * (-reach - startDistance) / (endDistance - startDistance);
+        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
         if (crossingTime > latestTime)
         {
             latestTime = crossingTime;
-            axis = kAxisEdge22;
+            type = kAxisEdge22;
             direction = -1;
         }
     }
@@ -1055,19 +1055,19 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     // The point of contact.
     const float tolerance = 1e-06f;
     int i, j;
-    float x[3], y[3], thisAlong, boxAlong, denominator, partial;
+    float x[3], y[3], ad, bd, denominator, tmp;
     NiPoint3 offsetAtContact;
     const NiPoint3& thisVelocity = m_pRoot->GetVelocity();
     const NiPoint3& boxVelocity = box.m_pRoot->GetVelocity();
 
-    switch (axis)
+    switch (type)
     {
     case kAxisThis0:
     case kAxisThis1:
     case kAxisThis2:
     {
         // A face of this box: the touching corner of the other box.
-        i = axis - 1;
+        i = type - 1;
         for (j = 0; j < 3; ++j)
         {
             if (C[i][j] > 0.0f)
@@ -1091,7 +1091,7 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     case kAxisBox2:
     {
         // A face of the other box: the touching corner of this box.
-        j = axis - 4;
+        j = type - 4;
         for (i = 0; i < 3; ++i)
         {
             if (C[i][j] > 0.0f)
@@ -1164,10 +1164,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[0] * offsetAtContact;
-            boxAlong = boxAxis[0] * offsetAtContact;
-            partial = C[1][0] * x[1] + C[2][0] * x[2] - boxAlong;
-            x[0] = (thisAlong + C[0][0] * partial + C[0][1] * y[1] + C[0][2] * y[2]) / denominator;
+            ad = thisAxis[0] * offsetAtContact;
+            bd = boxAxis[0] * offsetAtContact;
+            tmp = C[1][0] * x[1] + C[2][0] * x[2] - bd;
+            x[0] = (ad + C[0][0] * tmp + C[0][1] * y[1] + C[0][2] * y[2]) / denominator;
         }
         else
         {
@@ -1230,10 +1230,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[0] * offsetAtContact;
-            boxAlong = boxAxis[1] * offsetAtContact;
-            partial = C[1][1] * x[1] + C[2][1] * x[2] - boxAlong;
-            x[0] = (thisAlong + C[0][1] * partial + C[0][0] * y[0] + C[0][2] * y[2]) / denominator;
+            ad = thisAxis[0] * offsetAtContact;
+            bd = boxAxis[1] * offsetAtContact;
+            tmp = C[1][1] * x[1] + C[2][1] * x[2] - bd;
+            x[0] = (ad + C[0][1] * tmp + C[0][0] * y[0] + C[0][2] * y[2]) / denominator;
         }
         else
         {
@@ -1296,10 +1296,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[0] * offsetAtContact;
-            boxAlong = boxAxis[2] * offsetAtContact;
-            partial = C[1][2] * x[1] + C[2][2] * x[2] - boxAlong;
-            x[0] = (thisAlong + C[0][2] * partial + C[0][0] * y[0] + C[0][1] * y[1]) / denominator;
+            ad = thisAxis[0] * offsetAtContact;
+            bd = boxAxis[2] * offsetAtContact;
+            tmp = C[1][2] * x[1] + C[2][2] * x[2] - bd;
+            x[0] = (ad + C[0][2] * tmp + C[0][0] * y[0] + C[0][1] * y[1]) / denominator;
         }
         else
         {
@@ -1362,10 +1362,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[1] * offsetAtContact;
-            boxAlong = boxAxis[0] * offsetAtContact;
-            partial = C[0][0] * x[0] + C[2][0] * x[2] - boxAlong;
-            x[1] = (thisAlong + C[1][0] * partial + C[1][1] * y[1] + C[1][2] * y[2]) / denominator;
+            ad = thisAxis[1] * offsetAtContact;
+            bd = boxAxis[0] * offsetAtContact;
+            tmp = C[0][0] * x[0] + C[2][0] * x[2] - bd;
+            x[1] = (ad + C[1][0] * tmp + C[1][1] * y[1] + C[1][2] * y[2]) / denominator;
         }
         else
         {
@@ -1428,10 +1428,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[1] * offsetAtContact;
-            boxAlong = boxAxis[1] * offsetAtContact;
-            partial = C[0][1] * x[0] + C[2][1] * x[2] - boxAlong;
-            x[1] = (thisAlong + C[1][1] * partial + C[1][0] * y[0] + C[1][2] * y[2]) / denominator;
+            ad = thisAxis[1] * offsetAtContact;
+            bd = boxAxis[1] * offsetAtContact;
+            tmp = C[0][1] * x[0] + C[2][1] * x[2] - bd;
+            x[1] = (ad + C[1][1] * tmp + C[1][0] * y[0] + C[1][2] * y[2]) / denominator;
         }
         else
         {
@@ -1494,10 +1494,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[1] * offsetAtContact;
-            boxAlong = boxAxis[2] * offsetAtContact;
-            partial = C[0][2] * x[0] + C[2][2] * x[2] - boxAlong;
-            x[1] = (thisAlong + C[1][2] * partial + C[1][0] * y[0] + C[1][1] * y[1]) / denominator;
+            ad = thisAxis[1] * offsetAtContact;
+            bd = boxAxis[2] * offsetAtContact;
+            tmp = C[0][2] * x[0] + C[2][2] * x[2] - bd;
+            x[1] = (ad + C[1][2] * tmp + C[1][0] * y[0] + C[1][1] * y[1]) / denominator;
         }
         else
         {
@@ -1560,10 +1560,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[2] * offsetAtContact;
-            boxAlong = boxAxis[0] * offsetAtContact;
-            partial = C[0][0] * x[0] + C[1][0] * x[1] - boxAlong;
-            x[2] = (thisAlong + C[2][0] * partial + C[2][1] * y[1] + C[2][2] * y[2]) / denominator;
+            ad = thisAxis[2] * offsetAtContact;
+            bd = boxAxis[0] * offsetAtContact;
+            tmp = C[0][0] * x[0] + C[1][0] * x[1] - bd;
+            x[2] = (ad + C[2][0] * tmp + C[2][1] * y[1] + C[2][2] * y[2]) / denominator;
         }
         else
         {
@@ -1626,10 +1626,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[2] * offsetAtContact;
-            boxAlong = boxAxis[1] * offsetAtContact;
-            partial = C[0][1] * x[0] + C[1][1] * x[1] - boxAlong;
-            x[2] = (thisAlong + C[2][1] * partial + C[2][0] * y[0] + C[2][2] * y[2]) / denominator;
+            ad = thisAxis[2] * offsetAtContact;
+            bd = boxAxis[1] * offsetAtContact;
+            tmp = C[0][1] * x[0] + C[1][1] * x[1] - bd;
+            x[2] = (ad + C[2][1] * tmp + C[2][0] * y[0] + C[2][2] * y[2]) / denominator;
         }
         else
         {
@@ -1692,10 +1692,10 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         if (NiAbs(denominator) > tolerance)
         {
             offsetAtContact = centerOffset + t * relativeVelocity;
-            thisAlong = thisAxis[2] * offsetAtContact;
-            boxAlong = boxAxis[2] * offsetAtContact;
-            partial = C[0][2] * x[0] + C[1][2] * x[1] - boxAlong;
-            x[2] = (thisAlong + C[2][2] * partial + C[2][0] * y[0] + C[2][1] * y[1]) / denominator;
+            ad = thisAxis[2] * offsetAtContact;
+            bd = boxAxis[2] * offsetAtContact;
+            tmp = C[0][2] * x[0] + C[1][2] * x[1] - bd;
+            x[2] = (ad + C[2][2] * tmp + C[2][0] * y[0] + C[2][1] * y[1]) / denominator;
         }
         else
         {

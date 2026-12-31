@@ -877,18 +877,18 @@ void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node); 
 void Hazard_Release3DRelatedData(Hazard* hazard)
 {
     TESObjectREFR_Release3DRelatedData(hazard);
-    NiAVObject* node = hazard->v140();
-    if (node) {
-        void* controller = node->v04();
-        if (controller && TESObjectREFR_HasAddonFlags(controller)) {
-            TESObjectREFR_RemoveMasterParticleAddonNodes(controller);
+    NiAVObject* p3d = hazard->v140();
+    if (p3d) {
+        void* pNode = p3d->v04();
+        if (pNode && TESObjectREFR_HasAddonFlags(pNode)) {
+            TESObjectREFR_RemoveMasterParticleAddonNodes(pNode);
         }
         TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, hazard);
         BSSoundHandle_Stop(hazard->sound);
         if (hazard->pParentCell) {
-            HazardCell* cell = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
-            if (cell) {
-                BSPortalGraph_DetachAlwaysRenderChild(cell, node);
+            HazardCell* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
+            if (pgraph) {
+                BSPortalGraph_DetachAlwaysRenderChild(pgraph, p3d);
             }
         }
     }
@@ -1696,11 +1696,11 @@ public:
 
 void Hazard::AttachLight()
 {
-    NiAVObject* obj = GetLight();
-    if (obj == nullptr) return;
+    NiAVObject* p3d = GetLight();
+    if (p3d == nullptr) return;
     void* lightdata = *(void**)((uint8_t*)pHazard + 0xe0);
     if (lightdata == nullptr) return;
-    NiAVObject* result = TESObjectLIGH_GenDynamic(lightdata, this, obj, true, true, false, nullptr, 0.0f, false);
+    NiAVObject* result = TESObjectLIGH_GenDynamic(lightdata, this, p3d, true, true, false, nullptr, 0.0f, false);
     NiAVObject* old = spLight_m_pObject;
     if (old != result) {
         if (result) _InterlockedIncrement(&result->refCount);
@@ -1753,16 +1753,16 @@ void Hazard::Hazard_UpdateLight(float afDelta)
     TimedTarget* target = *slot;
     if (target) {
         if (Flags() & 1) {
-            float remaining = target->Remaining() - afDelta;
-            if (!(remaining > 0.0f))
+            float fnewAlpha = target->Remaining() - afDelta;
+            if (!(fnewAlpha > 0.0f))
                 TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, this);
             else
-                target->Remaining() = remaining;
+                target->Remaining() = fnewAlpha;
             return;
         }
-        void* handler = Owner()->Handler();
-        if (handler)
-            TESObjectLIGH_Update_NiPointer(handler, slot, this, afDelta);
+        void* plight = Owner()->Handler();
+        if (plight)
+            TESObjectLIGH_Update_NiPointer(plight, slot, this, afDelta);
     }
 }
 }   // namespace ns_Hazard_UpdateLight
@@ -2046,27 +2046,27 @@ void Hazard::StartSounds()
 {
     BSSoundHandle_Stop((void**)&hSound);
 
-    BGSHazard* source = pHazard;
-    if (!source)
+    BGSHazard* pbaseobj = pHazard;
+    if (!pbaseobj)
         return;
 
-    BGSSoundDescriptorForm* sub = source->Data_pSound;
-    if (!sub)
+    BGSSoundDescriptorForm* psound = pbaseobj->Data_pSound;
+    if (!psound)
         return;
 
-    NiAVObject* result = TESObjectREFR_Get3D(this);
+    NiAVObject* p3d = TESObjectREFR_Get3D(this);
 
-    float value;
-    if (result) {
-        value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &result->unkA0);
+    float fdistance;
+    if (p3d) {
+        fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &p3d->unkA0);
     } else {
-        value = 0.0f;
+        fdistance = 0.0f;
     }
 
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &hSound, &sub->unk20, value, 0x10, 0);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &hSound, &psound->unk20, fdistance, 0x10, 0);
 
-    if (result)
-        BSSoundHandle_SetObjectToFollow(&hSound, result);
+    if (p3d)
+        BSSoundHandle_SetObjectToFollow(&hSound, p3d);
 
     BSSoundHandle_Play(&hSound);
 }
@@ -2493,19 +2493,19 @@ public:
 
 bool Hazard::CheckInit3D()
 {
-    TESObjectCELL* pCell = parentCell;
+    TESObjectCELL* pparentCell = parentCell;
     if (hHazardDBHandle && !Get3D())
     {
         if (!hHazardDBHandle || !hHazardDBHandle->IsLoaded())
             return false;
         Load3D(false);
     }
-    if (!pCell || !tes_2->IsCellLoaded(pCell, false))
+    if (!pparentCell || !tes_2->IsCellLoaded(pparentCell, false))
         return false;
 
     bool bInited = IsFlagSet(2);
-    NiAVObject* p3D = Get3D();
-    if (!bInited && p3D && !IsFlagSet(4))
+    NiAVObject* pav = Get3D();
+    if (!bInited && pav && !IsFlagSet(4))
     {
         TaskQueueInterface_pInstance->QueueInitializeHazard3D(this);
         uiFlags |= 0x10;
@@ -2844,8 +2844,8 @@ unsigned Find<HazardHandle, HazardEqual, BSTArrayHeapAllocator, Hazard*>(
     unsigned aiStartIndex, const HazardEqual& arFunctor)
 {
     unsigned found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i)
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i)
         if (arFunctor(static_cast<const HazardHandle*>(arArray.data)[i], arValue))
             found = i;
     return found;

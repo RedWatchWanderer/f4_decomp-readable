@@ -1064,9 +1064,9 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
                 : (controller && controller->QSupportLayer() == 17
                        ? tes_2->GetLandMaterialType(spactor->Location)
                        : 0);
-        BGSMaterialType *type =
+        BGSMaterialType *pmaterial =
             material ? BGSMaterialType::GetMaterialFromID(material) : 0;
-        resetTimer = type && type->QCanTunnel();
+        resetTimer = pmaterial && pmaterial->QCanTunnel();
       }
       if (resetTimer)
         UpdateTimer.Clear();
@@ -1076,8 +1076,8 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
         UpdateTimer.Start(fCombatPathingTunnelControllerUpdateTime_uValue_str);
     }
   }
-  CombatPathingRequest *request = apPath->GetPathingRequest();
-  if (request->GetSearchType() == 2) {
+  CombatPathingRequest *prequest = apPath->GetPathingRequest();
+  if (prequest->GetSearchType() == 2) {
     CombatHandlePtr<Actor> spactor(hActor);
     unsigned mode;
     if (spactor && spactor->pCombatController &&
@@ -1086,7 +1086,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
       mode = 2;
     else
       mode = 1;
-    request->SetSearchType(mode);
+    prequest->SetSearchType(mode);
   }
 }
 }   // namespace ns_CombatTunnelPathController_Update

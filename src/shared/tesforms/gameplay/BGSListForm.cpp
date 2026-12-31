@@ -582,7 +582,7 @@ void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
         memcpy(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition, &value, sizeof(uint32_t));
         apSaveGameBuffer->iBufferPosition = newPosition;
-        uint32_t remaining = form->iScriptAddedFormCount;
+        uint32_t uiadded = form->iScriptAddedFormCount;
         if (form->pScriptAddedTempFormA)
         {
             LocalBSTArray<uint32_t>* temp = form->pScriptAddedTempFormA;
@@ -597,10 +597,10 @@ void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer
                 end = &((uint32_t*)temp->data)[n];
             for (; it != end; ++it)
                 BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, *it, 0);
-            remaining -= count;
+            uiadded -= count;
         }
-        for (uint32_t i = form->ArrayOfForms.size - remaining; i < form->ArrayOfForms.size; ++i)
-            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ((LocalTESForm**)form->ArrayOfForms.data)[i], 0);
+        for (uint32_t ui = form->ArrayOfForms.size - uiadded; ui < form->ArrayOfForms.size; ++ui)
+            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ((LocalTESForm**)form->ArrayOfForms.data)[ui], 0);
     }
 }
 }   // namespace ns_BGSListForm_SaveGame
@@ -784,9 +784,9 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         for (uint32_t i = 0; i < iscriptAddedFormCount; ++i) {
             uint32_t uiformID = 0;
             apLoadGameBuffer->LoadFormID(uiformID);
-            TESForm* form = TESForm::GetFormByNumericID(uiformID);
-            if (form && !form->Unk198() && !form->IsCreated()) {
-                AddScriptAddedForm(form);
+            TESForm* pform = TESForm::GetFormByNumericID(uiformID);
+            if (pform && !pform->Unk198() && !pform->IsCreated()) {
+                AddScriptAddedForm(pform);
             } else {
                 if (!pScriptAddedTempFormA) {
                     pScriptAddedTempFormA = new Unknown_IdArray;

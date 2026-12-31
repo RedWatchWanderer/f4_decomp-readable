@@ -377,8 +377,8 @@ bool ValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
     void* pointer = arArgs->pTarget;
     if (pointer != 0)
     {
-        Actor* target = (Actor*)MagicTarget_GetTargetAsActor(pointer);
-        if (target != 0 && !target->IsDead(true))
+        Actor* ptargetActor = (Actor*)MagicTarget_GetTargetAsActor(pointer);
+        if (ptargetActor != 0 && !ptargetActor->IsDead(true))
             return true;
     }
     return false;

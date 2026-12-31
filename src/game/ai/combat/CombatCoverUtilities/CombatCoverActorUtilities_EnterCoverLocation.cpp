@@ -75,9 +75,9 @@ extern bool IAnimationGraphManagerHolder_SetGraphVariable_bool(IAnimationGraphMa
 namespace CombatCoverActorUtilities {
 // src: PC_PDB_2019 0x141010d80
 bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
-  CombatController *controller = apActor->pCombatController;
+  CombatController *pcombatController = apActor->pCombatController;
   bool entered = true;
-  if (!controller || !StartEnteringCoverLocation(apActor, apCoverLocation))
+  if (!pcombatController || !StartEnteringCoverLocation(apActor, apCoverLocation))
     return false;
   if (apCoverLocation->IsAttackStance()) {
     if (apActor->nGunState == 6 || apActor->nGunState == 8) {
@@ -116,13 +116,13 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
   if (!entered)
     return entered;
   {
-    CombatBlackboard *board = controller->pCombatBlackboard;
+    CombatBlackboard *board = pcombatController->pCombatBlackboard;
     // Hold the location through Set and release the same reference afterward.
     NiPointer<CombatCoverLocation> location = {apCoverLocation};
     apCoverLocation->IncRefCount();
     board->Set(CombatCurrentCoverLocationKey, location);
     apCoverLocation->DecRefCount();
-    controller->ForceStance(kCoverStance);
+    pcombatController->ForceStance(kCoverStance);
   }
   return entered;
 }

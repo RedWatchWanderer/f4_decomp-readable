@@ -669,17 +669,17 @@ bool NiCamera::FitNearAndFarToBound(const NiBound& kBound)
 {
     NiPoint3 kDiff = kBound.GetCenter();
     kDiff -= GetWorldLocation();
-    float fDist = GetWorldDirection().Dot(kDiff);
-    float fNear = fDist - kBound.GetRadius();
-    float fFar = fDist + kBound.GetRadius();
-    if (!(fFar > 0.0f)) {
+    float fDistToCenter = GetWorldDirection().Dot(kDiff);
+    float fNear = fDistToCenter - kBound.GetRadius();
+    float fMaxDist = fDistToCenter + kBound.GetRadius();
+    if (!(fMaxDist > 0.0f)) {
         return false;
     }
 
-    fNear = NiMax(fNear, fFar / m_fMaxFarNearRatio);
+    fNear = NiMax(fNear, fMaxDist / m_fMaxFarNearRatio);
     fNear = NiMax(fNear, m_fMinNearPlaneDist);
     m_kViewFrustum.m_fNear = fNear;
-    m_kViewFrustum.m_fFar = fFar;
+    m_kViewFrustum.m_fFar = fMaxDist;
 
     NiUpdateData UpdateData;
     UpdateWorldData(&UpdateData);

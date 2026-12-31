@@ -369,26 +369,26 @@ private:
 // src: PC_PDB_2019 0x1408874f0
 bool CombatBehaviorContextGrenade::CheckShouldThrow() const
 {
-    bool shouldThrow = false;
+    bool bresult = false;
     const CombatController* controller = CombatBehaviorController_pCurrentThread->behaviorController->combatController;
     const CombatState* combatState = controller->state;
     const auto getUnreachableTargetDistance = &CombatState::GetUnreachableTargetDistance;
     float unreachableDistance = (combatState->*getUnreachableTargetDistance)(nullptr);
-    float throwDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
+    float fthrowDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
                                                   : fCombatRangedGrenadeThrowDelay.uValue.f;
 
     AITimeStamp lastThrowTime = fLastThrowTimeStamp;
-    if (lastThrowTime.GetElapsedTime() >= throwDelay)
+    if (lastThrowTime.GetElapsedTime() >= fthrowDelay)
     {
         float groupDelay = fCombatRangedGrenadeThrowGroupDelay.uValue.f;
-        if (throwDelay >= groupDelay)
-            throwDelay = groupDelay;
+        if (fthrowDelay >= groupDelay)
+            fthrowDelay = groupDelay;
 
         const CombatBlackboard* blackboard = CombatBehaviorController_pCurrentThread->behaviorController->combatController->group->blackboard;
-        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= throwDelay)
-            shouldThrow = true;
+        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= fthrowDelay)
+            bresult = true;
     }
-    return shouldThrow;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextGrenade_CheckShouldThrow
 
@@ -1626,17 +1626,17 @@ unsigned int BSTArray_Add_CombatController(Object* apThis, float aP0, unsigned _
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm28, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm28, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
 	v1->u8 = aP1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatController
 
@@ -1679,16 +1679,16 @@ template <class T, class Allocator>
 template <class A, class B>
 uint32_t BSTArray<T, Allocator>::Add(A aP0, B aP1)  // src: PC_PDB_2019 0x140889560
 {
-    uint32_t index;
+    uint32_t iindex;
     {
         uint32_t cap = capacity;
         BSTArrayAllocatorFunctor<Allocator> functor(this);
-        index = AddUninitialized(functor, cap, sizeof(T));
+        iindex = AddUninitialized(functor, cap, sizeof(T));
     }
-    if (index != 0xFFFFFFFF) {
-        ConstructItems<A, B>(index, 1, aP0, aP1);
+    if (iindex != 0xFFFFFFFF) {
+        ConstructItems<A, B>(iindex, 1, aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 
 template uint32_t ActorPointArray::Add<Actor*, NiPoint3>(Actor*, NiPoint3);
@@ -2890,9 +2890,9 @@ void BSTScatterTableBase_KillTable_CombatBlackboardFlag(PoolOwner* owner, void (
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -2945,17 +2945,17 @@ void BSTScatterTableBase_KillTable_BSFixedString_CombatBlackboardMemberBase(Cont
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -3313,32 +3313,32 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFun
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBlackboardMemberBase_uint(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatBlackboardMemberBase_uint(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -3451,11 +3451,11 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorContextGrenade(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegateBase delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorContextGrenade
@@ -3776,12 +3776,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade();  // t
 // its part; returns the object.
 LayoutData30* CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade(LayoutData30* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -4111,8 +4111,8 @@ void FieldOwner::CombatStaticBlackboard_dtor_CombatBehaviorContextGrenade()
     {
         for (uint32_t index = 0; index < fields->count; ++index)
         {
-            FieldDescriptor* descriptor = fields->entries[index];
-            descriptor->dispatch->visit(descriptor, this + descriptor->offset);
+            FieldDescriptor* pmember = fields->entries[index];
+            pmember->dispatch->visit(pmember, this + pmember->offset);
         }
     }
 }
@@ -4738,10 +4738,10 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextGrenade_Abort()
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (state->mode == 2 && state->IsPending() && (!state->parent || state->parent->mode != 2)) {
-        state->mode = 0;
-        state->flags &= ~8u;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->mode == 2 && pthread->IsPending() && (!pthread->parent || pthread->parent->mode != 2)) {
+        pthread->mode = 0;
+        pthread->flags &= ~8u;
     }
     CombatBehaviorContext_CombatBehaviorContextGrenade_Fail();
 }
@@ -7030,15 +7030,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextGrenade
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextGrenade & 1)) {
@@ -7046,7 +7046,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextGrenade.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGrenade);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade = 2;
     }
@@ -7220,7 +7220,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7242,19 +7242,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint
@@ -7341,10 +7341,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade(Owner* owner, 
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade
@@ -7409,28 +7409,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_CombatBlackboardMemberBase_uint(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_CombatBlackboardMemberBase_uint(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

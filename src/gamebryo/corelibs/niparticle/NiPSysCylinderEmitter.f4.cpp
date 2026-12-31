@@ -54,11 +54,11 @@ static_assert(sizeof(NiPSysCylinderEmitter)==128,"emitter layout");
 NiObject* NiPSysCylinderEmitter::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(0x3e);
-    NiPSysCylinderEmitter* clone = new NiPSysCylinderEmitter;
-    CopyMembers(clone,kCloning);
-    clone->m_fEmitterRadius = m_fEmitterRadius;
-    clone->m_fEmitterHeight = m_fEmitterHeight;
-    return clone;
+    NiPSysCylinderEmitter* pkObject = new NiPSysCylinderEmitter;
+    CopyMembers(pkObject,kCloning);
+    pkObject->m_fEmitterRadius = m_fEmitterRadius;
+    pkObject->m_fEmitterHeight = m_fEmitterHeight;
+    return pkObject;
 }
 }   // namespace ns_NiPSysCylinderEmitter_CreateClone
 

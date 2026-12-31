@@ -547,8 +547,8 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     Actor* pActor = spactorhandle->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorhandle)) : 0;
     // Q14: the reference's own 3D, called directly
     NiAVObject* p3D = pActor->TESObjectREFR::Get3D();
-    BGSBodyPartData* pBodyPartData = pActor->GetBodyPartData();
-    BGSBodyPart* pBodyPart = pBodyPartData ? pBodyPartData->GetBodyPart(arInput.eLimb) : 0;
+    BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();
+    BGSBodyPart* pBodyPart = pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0;
     TESRace* pRace = pActor->unknown488();
     NiAVObject* pGoreNode = 0;
     if (pBodyPart)
@@ -610,8 +610,8 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     if (!arInput.bAlreadyDismembered && arInput.bSpawnEffects && pBodyPart && pActor->HasBlood())
     {
         BGSMaterialType* pMaterial = pActor->GetBloodImpactMaterial(arInput.eLimb);
-        BGSImpactDataSet* pImpactDataSet = !arInput.bExplode && aspLimb ? pRace->GetDismemberImpactDataSet(pBodyPart) : pRace->GetExplosionImpactDataSet(pBodyPart);
-        BGSImpactData* pImpactData = pImpactDataSet ? pImpactDataSet->GetImpactData(pMaterial) : 0;
+        BGSImpactDataSet* pimpactDataSet = !arInput.bExplode && aspLimb ? pRace->GetDismemberImpactDataSet(pBodyPart) : pRace->GetExplosionImpactDataSet(pBodyPart);
+        BGSImpactData* pImpactData = pimpactDataSet ? pimpactDataSet->GetImpactData(pMaterial) : 0;
         TESModel* pModel = pImpactData;
         int iDecalCount = !arInput.bExplode && aspLimb ? pRace->GetDismemberDecalCount(pBodyPart) : pRace->GetExplosionDecalCount(pBodyPart);
         if (pModel && pModel->cModel.QLength() && pActor->eCriticalStage == ACS_NONE && pGoreNode)

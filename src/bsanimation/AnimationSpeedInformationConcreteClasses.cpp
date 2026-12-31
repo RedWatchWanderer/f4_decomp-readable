@@ -363,11 +363,11 @@ void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream,
         uint32_t uinumOptimalArray = 0;
         ReadBytes(stream, &uinumOptimalArray, 4);
         BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(&OptimalDirectionAndSpeedA, uinumOptimalArray);
-        for (uint32_t index = 0; index < uinumOptimalArray; index++)
+        for (uint32_t ui = 0; ui < uinumOptimalArray; ui++)
         {
-            ReadBytes(stream, &OptimalDirectionAndSpeedA.data[index].first, 4);
+            ReadBytes(stream, &OptimalDirectionAndSpeedA.data[ui].first, 4);
             NiBinaryStream* stream2 = stream;
-            uint64_t result = stream2->Read(&OptimalDirectionAndSpeedA.data[index].second, 4);
+            uint64_t result = stream2->Read(&OptimalDirectionAndSpeedA.data[ui].second, 4);
             stream2->m_uiAbsoluteCurrentPos += result;
         }
     }
@@ -505,19 +505,19 @@ public:
 // order (stopping after the first success when asked to) and reports whether any succeeded.
 bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, void* arOptimalSpeedA)
 {
-    bool result = false;
-    for (uint32_t i = 0; i < collection->contourCount; ++i) {
-        if (collection->stopAtFirstSuccess && result) {
+    bool breturnVal = false;
+    for (uint32_t ui = 0; ui < collection->contourCount; ++ui) {
+        if (collection->stopAtFirstSuccess && breturnVal) {
             break;
         }
-        AnimationSpeedContour* contour = collection->contours[i];
+        AnimationSpeedContour* contour = collection->contours[ui];
         if (contour) {
-            if (contour->Evaluate(afDirectionC, arOptimalSpeedA) || result) {
-                result = true;
+            if (contour->Evaluate(afDirectionC, arOptimalSpeedA) || breturnVal) {
+                breturnVal = true;
             }
         }
     }
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_CollectionAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl
 
@@ -890,9 +890,9 @@ typedef bool (*BSTArrayItemCompare)(void* const& item, const void* key);
 // src: reasoned name (linear search with a caller-supplied compare function)
 uint32_t BSTPointerArray_FindWith(BSTPointerArray* arArray, const void* arValue, uint32_t aiStartIndex, BSTArrayItemCompare arFunctor)
 {
-    uint32_t count = arArray->size;
+    uint32_t isize = arArray->size;
     uint32_t found = 0xFFFFFFFF;
-    for (uint32_t i = aiStartIndex; i < count && found == 0xFFFFFFFF; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && found == 0xFFFFFFFF; ++i) {
         if (arFunctor(((void**)arArray->data)[i], arValue)) {
             found = i;
         }
@@ -1319,17 +1319,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret
 
@@ -2902,17 +2902,17 @@ struct EntryOwner
 
 void BSTArray_DestructItems_BSSpeedSampleStateData(EntryOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry32* entry = &owner->entries[aiStartIndex];
+    Entry32* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry->allocator.data != nullptr)
+        if (ploc->allocator.data != nullptr)
         {
-            entry->allocator.Deallocate();
-            entry->unk10 = 0;
+            ploc->allocator.Deallocate();
+            ploc->unk10 = 0;
         }
-        BSTArrayBase_dtor(&entry->unk10);
-        BSTArrayHeapAllocator_dtor(&entry->allocator);
-        ++entry;
+        BSTArrayBase_dtor(&ploc->unk10);
+        BSTArrayHeapAllocator_dtor(&ploc->allocator);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSSpeedSampleStateData
@@ -3142,27 +3142,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;
@@ -3248,29 +3248,29 @@ struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray : BSTArra
 // destructor); false when the block could not grow.
 bool BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_AnimationSpeedInformationTypes
 

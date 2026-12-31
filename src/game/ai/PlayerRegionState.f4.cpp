@@ -643,5 +643,5 @@ TESForm* TESForm_GetFormByNumericID(unsigned);
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 template<class T>T* ReadForm(BGSLoadFormBuffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
 struct PlayerRegionState{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
-void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&lock);region=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* weather=ReadForm<TESWeather>(apLoadGameBuffer);if(region&&weather)region->SetCurrentWeather(weather);}
+void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&lock);region=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* poccupiedRegionWeather=ReadForm<TESWeather>(apLoadGameBuffer);if(region&&poccupiedRegionWeather)region->SetCurrentWeather(poccupiedRegionWeather);}
 }   // namespace ns_PlayerRegionState_LoadGame

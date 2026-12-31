@@ -219,7 +219,7 @@ unsigned int GetQuestFormIDToTrack(const BSScript::IVirtualMachine& arVM);
 // src: PC_PDB_2019 0x141449550
 bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESQuest* apSelf, int arg1)
 {
-    bool bWaiting = false;
+    bool success = false;
     bool willBeStartingQuest = false;
     if (apSelf->IsStopping())
     {
@@ -232,14 +232,14 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
             unsigned short usStage = (unsigned short)arg1;
             if (willBeStartingQuest)
             {
-                bWaiting = true;
+                success = true;
                 BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStart(apSelf->GetFormID(), usStage, auiStackID, apVM);
             }
             else
             {
                 BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStage(apSelf->GetFormID(), usStage, auiStackID, apVM);
-                bWaiting = apSelf->SetStage(usStage);
-                if (!bWaiting)
+                success = apSelf->SetStage(usStage);
+                if (!success)
                     BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->ClearStageWait(apSelf->GetFormID(), usStage, auiStackID);
             }
         }
@@ -258,7 +258,7 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
         LogFormError(apSelf, messageBuffer.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kInfo);
     }
 
-    if (!bWaiting)
+    if (!success)
     {
         BSScript::Variable kResult(BSScript::TypeInfo::kBool);
         kResult.SetBool(false);
@@ -1411,12 +1411,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf
 	Return_14144bf30* (*apStub)(IVirtualMachine_14144bf30*, unsigned int, Self_14144bf30*, unsigned int), unsigned int p1,
 	VirtualMachine_14144bf30* apVM, unsigned int auiStackID, Variable_14144bf30& arRetValue)
 {
-	Self_14144bf30* pSelf = reinterpret_cast<Self_14144bf30*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14144bf30* self = reinterpret_cast<Self_14144bf30*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14144bf30 kResult;
-		reinterpret_cast<CreateVariable_14144bf30>(&BSScript_Internal_CreateVarFromValue_BGSBaseAlias)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144bf30*>(apVM), auiStackID, pSelf, p1), apVM);
+		reinterpret_cast<CreateVariable_14144bf30>(&BSScript_Internal_CreateVarFromValue_BGSBaseAlias)(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144bf30*>(apVM), auiStackID, self, p1), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

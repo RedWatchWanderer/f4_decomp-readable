@@ -85,35 +85,35 @@ struct BSParentVelocityModifier {
 bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float afTime,
                    NiPSysData *apData) {
   if (apData->m_usActive) {
-    NiNode *parent = self->emitter->m_pkParent;
-    if (!parent) {
+    NiNode *pParent = self->emitter->m_pkParent;
+    if (!pParent) {
       self->methods->reset(self);
       return true;
     }
     if (self->lastPosition == NiPoint3_ZERO) {
       self->lastVelocity = NiPoint3_ZERO;
       self->lastTime = afTime;
-      self->lastPosition = parent->m_kWorld_m_Translate;
+      self->lastPosition = pParent->m_kWorld_m_Translate;
     }
-    unsigned count = apData->m_usActive;
-    NiPoint3 position = parent->m_kWorld_m_Translate;
-    float elapsed = afTime - self->lastTime;
-    if (elapsed != 0.0f) {
-      NiPoint3 offset = (position - self->lastPosition) * self->scale;
-      NiPoint3 velocity = offset / elapsed;
-      NiPoint3 change = velocity - self->lastVelocity;
-      if (!(change == NiPoint3_ZERO)) {
-        NiParticleInfo *particle = apData->m_pkParticleInfo;
-        while (count--) {
-          particle->m_kVelocity = particle->m_kVelocity + change;
-          ++particle;
+    unsigned I = apData->m_usActive;
+    NiPoint3 pntCurrent = pParent->m_kWorld_m_Translate;
+    float deltaTime = afTime - self->lastTime;
+    if (deltaTime != 0.0f) {
+      NiPoint3 offset = (pntCurrent - self->lastPosition) * self->scale;
+      NiPoint3 currentVel = offset / deltaTime;
+      NiPoint3 deltaVel = currentVel - self->lastVelocity;
+      if (!(deltaVel == NiPoint3_ZERO)) {
+        NiParticleInfo *pcurrentParticle = apData->m_pkParticleInfo;
+        while (I--) {
+          pcurrentParticle->m_kVelocity = pcurrentParticle->m_kVelocity + deltaVel;
+          ++pcurrentParticle;
         }
       }
-      self->lastVelocity = velocity;
+      self->lastVelocity = currentVel;
     }
-    self->deltaTime = elapsed;
+    self->deltaTime = deltaTime;
     self->lastTime = afTime;
-    self->lastPosition = position;
+    self->lastPosition = pntCurrent;
   }
   return true;
 }

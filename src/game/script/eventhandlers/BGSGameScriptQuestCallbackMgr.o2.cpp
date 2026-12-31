@@ -408,9 +408,9 @@ namespace GameScript
         // src: PC_PDB_2019 0x14134bff0
         void WaitingOnQuestStartScripts::ResumeAllScripts(TESQuest* apQuestResumed, bool abStarted, bool abFailed)
         {
-            for (unsigned int uiIndex = 0; uiIndex < kScripts.size; ++uiIndex)
+            for (unsigned int uicurScript = 0; uicurScript < kScripts.size; ++uicurScript)
             {
-                ScriptWithStage& rScript = kScripts[uiIndex];
+                ScriptWithStage& rScript = kScripts[uicurScript];
                 const unsigned int uiStageToSet = rScript.uiStageToSet;
                 bool bResumed = !abFailed;
                 if (apQuestResumed && abStarted && !abFailed)

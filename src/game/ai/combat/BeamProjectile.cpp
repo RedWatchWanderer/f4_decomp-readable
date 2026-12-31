@@ -366,10 +366,10 @@ extern "C" void Projectile_Set3D(void* self, void* arg, uint8_t flag);
 
 extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
 {
-    void* result = reinterpret_cast<void*(*)(void*)>((*reinterpret_cast<void***>(self))[0x460 / 8])(self);
-    if (result != nullptr && result != arg) {
+    void* pcurrent3D = reinterpret_cast<void*(*)(void*)>((*reinterpret_cast<void***>(self))[0x460 / 8])(self);
+    if (pcurrent3D != nullptr && pcurrent3D != arg) {
         void* local = self;
-        BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(result, &local);
+        BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(pcurrent3D, &local);
     }
     Projectile_Set3D(self, arg, flag);
 }
@@ -475,9 +475,9 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ar
         tmp.mc = value12;
         tmp.m10 = value13;
         BSTEventSource_BeamProjectileImpactEvent_Notify(&apArg1->m278, &tmp);
-        int rv = Projectile_AddImpact(apArg1, arCData);
-        unsigned int result5 = (unsigned int)rv;
-        if (rv != -1 && arCData->bBackface == 0)
+        int uiimpactIndex = Projectile_AddImpact(apArg1, arCData);
+        unsigned int result5 = (unsigned int)uiimpactIndex;
+        if (uiimpactIndex != -1 && arCData->bBackface == 0)
         {
             Projectile_CheckExplosion(apArg1, 0.0f);
         }
@@ -639,10 +639,10 @@ extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 
 extern "C" void BeamProjectile_ScaleBeam3D(BeamProjectile* self, NiAVObject* ap3D)
 {
-    float result = BeamProjectile_FindBeamLength(self);
-    if (result > 0.0f && ap3D != nullptr) {
+    float fbaseLength = BeamProjectile_FindBeamLength(self);
+    if (fbaseLength > 0.0f && ap3D != nullptr) {
         float value = self->fRange;
-        value /= result;
+        value /= fbaseLength;
         ScaleBeamUtil_ScaleYRotation(ap3D, value);
     }
 }
@@ -770,9 +770,9 @@ struct UnregisterLightningSinkFunctor {
 
 // src: reasoned
 BSVisitControl UnregisterLightningSinkFunctor::operator()(NiAVObject* obj) {
-    BSProceduralLightningController* controller = NiObjectNET_GetController(obj, &BSProceduralLightningController_ms_RTTI);
-    if (controller) {
-        BSTEventSource_BSProceduralGeomEvent_UnregisterSink(&controller->eventSource, beam);
+    BSProceduralLightningController* pcontroller = NiObjectNET_GetController(obj, &BSProceduralLightningController_ms_RTTI);
+    if (pcontroller) {
+        BSTEventSource_BSProceduralGeomEvent_UnregisterSink(&pcontroller->eventSource, beam);
     }
     return kContinue;
 }
@@ -1182,31 +1182,31 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor);
 template <>
 BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(NiAVObject* apAVObject, ScaleBeamUtil::UpdateGeometryBoundFunc& visitor)
 {
-    BSVisitControl control = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
-        BSGeometry* geom = apAVObject->GetAsBSGeometry();
-        if (geom)
+        BSGeometry* pgeom = apAVObject->GetAsBSGeometry();
+        if (pgeom)
         {
-            control = visitor(geom);
+            econtrol = visitor(pgeom);
         }
         else
         {
             NiNode* node = apAVObject->GetAsNiNode();
             if (node)
             {
-                unsigned int count = node->m_kChildren_count;
-                for (unsigned int i = 0; i < count; ++i)
+                unsigned int icount = node->m_kChildren_count;
+                for (unsigned int i = 0; i < icount; ++i)
                 {
-                    if (control == kSkip)
+                    if (econtrol == kSkip)
                         break;
                     NiAVObject* child = node->m_kChildren_data[i];
-                    control = TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(child, visitor);
+                    econtrol = TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(child, visitor);
                 }
             }
         }
     }
-    return control;
+    return econtrol;
 }
 
 }
@@ -1266,24 +1266,24 @@ struct UnregisterBeamSinkVisitor {
 
 // src: PC_PDB_2019 0x140fa61e0
 BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, UnregisterBeamSinkVisitor const& visitor) {
-    BSVisitControl eResult = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (ap3D) {
-        NiNode* pNode = ap3D->IsNode();
-        if (pNode) {
-            NiTimeController* pCtrl = NiObjectNET_GetController(pNode, &BSProceduralLightningController_ms_RTTI);
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode) {
+            NiTimeController* pCtrl = NiObjectNET_GetController(pnode, &BSProceduralLightningController_ms_RTTI);
             if (pCtrl) {
                 BSTEventSource_BSProceduralGeomEvent_UnregisterSink(reinterpret_cast<uint8_t*>(pCtrl) + 0x48, visitor.pBeam);
             }
-            uint16_t usCount = pNode->m_usFirstFree;
-            for (uint32_t i = 0; i < usCount && eResult != kStop; ++i) {
-                NiAVObject* pChild = pNode->m_pBase[i];
+            uint16_t usCount = pnode->m_usFirstFree;
+            for (uint32_t i = 0; i < usCount && econtrol != kStop; ++i) {
+                NiAVObject* pChild = pnode->m_pBase[i];
                 if (pChild) {
-                    eResult = TraverseScenegraphNodes(pChild, visitor);
+                    econtrol = TraverseScenegraphNodes(pChild, visitor);
                 }
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 
 } // namespace BSVisit
@@ -1327,19 +1327,19 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Co
 {
     int result = 0;
     if (ap3D) {
-        Node* root = ap3D->GetRoot();
-        if (root) {
-            NodeTarget* target = (NodeTarget*)NiObjectNET_GetController(root, BSProceduralLightningController_ms_RTTI);
+        Node* pnode = ap3D->GetRoot();
+        if (pnode) {
+            NodeTarget* target = (NodeTarget*)NiObjectNET_GetController(pnode, BSProceduralLightningController_ms_RTTI);
             if (target) {
                 Context* c = *visitor;
                 BSTEventSource_BSProceduralGeomEvent_RegisterSink(target->slot, c ? c->state : 0);
             }
-            uint16_t count = root->childCount;
+            uint16_t count = pnode->childCount;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                if (root->children[i])
-                    result = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)root->children[i], visitor);
+                if (pnode->children[i])
+                    result = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)pnode->children[i], visitor);
             }
         }
     }
@@ -1709,9 +1709,9 @@ struct RegisterProceduralGeomFunctor {
 
 // src: PC_PDB_2019 0x140fa6ac0
 BSVisit::BSVisitControl RegisterProceduralGeomFunctor::operator()(NiNode* apNode) {
-    BSProceduralLightningController* controller = NiObjectNET_GetController(apNode, &BSProceduralLightningController_ms_RTTI);
-    if (controller) {
-        BSTEventSource_BSProceduralGeomEvent_RegisterSink(&controller->eventSource, beam);
+    BSProceduralLightningController* pcontroller = NiObjectNET_GetController(apNode, &BSProceduralLightningController_ms_RTTI);
+    if (pcontroller) {
+        BSTEventSource_BSProceduralGeomEvent_RegisterSink(&pcontroller->eventSource, beam);
     }
     return BSVisit::kContinue;
 }

@@ -73,8 +73,8 @@ void MoviePlayer::PlaySequence(char* apString) throw()
         *dest++ = ch;
     } while (ch);
     char* ptokContext = 0;
-    char* token = strtok_s(sequence, ",", &ptokContext);
-    Movie::PlaybackSettings settings = Movie::PlaybackSettings::Create(token);
+    char* pfilename = strtok_s(sequence, ",", &ptokContext);
+    Movie::PlaybackSettings settings = Movie::PlaybackSettings::Create(pfilename);
     bBinkOpenSignaled = false;
     settings.Options |= 1;
     if (bPreloadIntroSequence_uValue_str)
@@ -85,13 +85,13 @@ void MoviePlayer::PlaySequence(char* apString) throw()
         settings.Options |= 8;
     else
         settings.Options &= ~8;
-    while (token) {
+    while (pfilename) {
         if (!bStopSequence) {
             const char* extension = settings.pFilename + strlen(settings.pFilename) - 3;
             if (!_stricmp(extension, "bik") || !_stricmp(extension, "bk2"))
                 Play(settings, false);
         }
-        settings.pFilename = token = strtok_s(0, ",", &ptokContext);
+        settings.pFilename = pfilename = strtok_s(0, ",", &ptokContext);
     }
     delete[] sequence;
     bStopSequence = false;

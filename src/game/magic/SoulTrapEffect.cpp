@@ -148,20 +148,20 @@ int Actor_GetSoulLevel(Actor* actor);                                      // Ac
 
 bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-    Actor* target = arArgs->target ? MagicTarget_GetTargetAsActor(arArgs->target) : 0;
+    Actor* ptarget = arArgs->target ? MagicTarget_GetTargetAsActor(arArgs->target) : 0;
     ActorHandle casterHandle = arArgs->caster ? ActorHandle(arArgs->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
 
     NiPointer spcaster;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(casterHandle, spcaster);
     NiPointer caster = spcaster;
 
-    bool result = target != 0
+    bool result = ptarget != 0
         && caster != 0
-        && target != TESObjectREFR_pPlayerRefr
-        && !((IsDead)target->vtable[0xc0])(target, false)
-        && (target->flags & 0x1e0000) != 0x20000
-        && !Actor_GetEssential(target, !caster.m_pObject->IsPlayerRef())
-        && Actor_GetSoulLevel(target) != 0;
+        && ptarget != TESObjectREFR_pPlayerRefr
+        && !((IsDead)ptarget->vtable[0xc0])(ptarget, false)
+        && (ptarget->flags & 0x1e0000) != 0x20000
+        && !Actor_GetEssential(ptarget, !caster.m_pObject->IsPlayerRef())
+        && Actor_GetSoulLevel(ptarget) != 0;
 
     if (caster != 0) {
         HandleRefObject* ref = &caster.m_pObject->handleRef;
@@ -606,7 +606,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     void* spcaster;
     int tmp2;
     Object4* value10;
-    Actor* result;
+    Actor* ptarget;
     int value3;
     void* result2;
     void* value8;
@@ -620,8 +620,8 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     Actor* value2;
     if (apArg1->pTarget != 0)
     {
-        result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
-        value2 = result;
+        ptarget = MagicTarget_GetTargetAsActor(apArg1->pTarget);
+        value2 = ptarget;
     }
     else
     {
@@ -702,8 +702,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
     void* value2;
     if (apArg1->pTarget != 0)
     {
-        void* result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
-        value2 = result;
+        void* ptarget = MagicTarget_GetTargetAsActor(apArg1->pTarget);
+        value2 = ptarget;
     }
     else
     {

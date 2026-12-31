@@ -111,16 +111,16 @@ protected:
 // src: PC_PDB_2019 0x1408c1a50
 bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
                                   CombatMathUtilities::Capsule &arLOF) const {
-  float range;
+  float fmaxRange;
   if (apActor == TESObjectREFR_pPlayerRefr)
-    range = CombatUtilities_CalculateAttackRange(apActor, 0);
+    fmaxRange = CombatUtilities_CalculateAttackRange(apActor, 0);
   else if (apActor->combatController &&
            CombatController_IsFighting(apActor->combatController)) {
     CombatInventory *ranges = apActor->combatController->ranges;
-    range = ranges->fMaxRange - ranges->fActorExtents;
+    fmaxRange = ranges->fMaxRange - ranges->fActorExtents;
   } else
-    range = 0;
-  if (range < fCombatPositionLOFMinimumRange_uValue_str)
+    fmaxRange = 0;
+  if (fmaxRange < fCombatPositionLOFMinimumRange_uValue_str)
     return false;
   NiPoint3 lofLocation;
   lofLocation = NiPoint3_ZERO;
@@ -130,10 +130,10 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
   else if (!apActor->combatController ||
            !CombatState_GetTargetLastVisibleLocation(apActor->combatController->state, lofLocation))
     return false;
-  NiPoint3 from;
-  from = arLocation;
-  from.z += apActor->actorState.methods->height(&apActor->actorState);
-  arLOF = CombatMathUtilities::Capsule(from, lofLocation,
+  NiPoint3 actorLocation;
+  actorLocation = arLocation;
+  actorLocation.z += apActor->actorState.methods->height(&apActor->actorState);
+  arLOF = CombatMathUtilities::Capsule(actorLocation, lofLocation,
                                        Actor_GetWidth(apActor) * 0.5f);
   return true;
 }

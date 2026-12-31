@@ -1776,9 +1776,9 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         float fdefaultRadius = 3.402823466e+38F;   // Q14: one radius variable for the searches below
         if (pparentCell)
         {
-            float favoidDistanceSq = fdefaultRadius;
+            float fDistanceSq = fdefaultRadius;
             if (pavoidRef && !pavoidRef->unknown600(false) && !GetFormFlag(pavoidRef, 11))
-                favoidDistanceSq = apActor->GetDistanceSqFromReference(pavoidRef, false, false, true);
+                fDistanceSq = apActor->GetDistanceSqFromReference(pavoidRef, false, false, true);
             if (spfleeToRef)
             {
                 Actor* pfleeToActor = AsActor(spfleeToRef);
@@ -1787,7 +1787,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     pfleePackage->SetRefFleeTo(0);
             }
 
-            if ((favoidDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && ffleeTimer == 0.0f && pfleePackage->bF8))
+            if ((fDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && ffleeTimer == 0.0f && pfleePackage->bF8))
             {
                 bool bsearchDoor;
                 if (fEssentialDownTimer <= 0.0f)
@@ -1908,9 +1908,9 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                 fdefaultRadius = fgoalRadius;
             sprequest->fGoalRadius = fdefaultRadius;
             sprequest->spAvoidNodes = NiPointer<BSPathingAvoidNodeArray>(pfleePackage->CreateAvoidNodeArray());
-            DoorTeleportData* pteleport = spteleportDoor->GetTeleport();
+            DoorTeleportData* pteleportData = spteleportDoor->GetTeleport();
             BGSWorldLocation teleportWorldLoc;
-            pteleport->GetTeleportWorldLocation(teleportWorldLoc);
+            pteleportData->GetTeleportWorldLocation(teleportWorldLoc);
             sprequest->SetDestination(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportWorldLoc));
             pfleePackage->SetTeleportDoor(0);
             sprequest->fStartRadius = apActor->unknown638();

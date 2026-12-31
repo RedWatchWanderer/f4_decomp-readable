@@ -1210,14 +1210,14 @@ bool CombatBehaviorContextCover::StartAttackFromCover()
         pAttacker->SetStance(ACTOR_STANCE_2);
     }
 start:
-    bool bStarted = CombatCoverActorUtilities::StartAttackFromCover(pAttacker);
-    if (bStarted && spSuppressiveFireBehavior) {
+    bool bresult = CombatCoverActorUtilities::StartAttackFromCover(pAttacker);
+    if (bresult && spSuppressiveFireBehavior) {
         spSuppressiveFireBehavior->StartedSuppression();
     }
     if (pOwned) {
         pOwned->kRefObject.DecRefCount();
     }
-    return bStarted;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextCover_StartAttackFromCover
 
@@ -4938,13 +4938,13 @@ void CombatBehaviorTree_AddNode(CombatBehaviorTreeBuilder* builder, const char* 
 CombatBehaviorTreeBuilder* CombatBehaviorTreeBuilder::AddConditionalNode(const char* apName, void* arCondition,
                                                                                          void* apNode)
 {
-    CombatBehaviorConditionalNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover(arCondition, true);
+    CombatBehaviorConditionalNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover(arCondition, true);
     char pname[260];
     BSsprintf_char_uint64(pname, sizeof(pname), "ConditionalNode - %s", apName);
     BSFixedString nodeName;
-    BSFixedString_operator_assign_2(&node->name, BSFixedString_ctor_char(&nodeName, pname));
+    BSFixedString_operator_assign_2(&pnode->name, BSFixedString_ctor_char(&nodeName, pname));
     BSFixedString_dtor(&nodeName);
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(this, apName, apNode);
     return this;
 }
@@ -10485,11 +10485,11 @@ class CombatBehaviorAttackFromCover : public CombatBehavior, public CombatBehavi
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegate<Event> delegate;
-    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(thread, static_cast<Behavior*>(this));
+    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
-    thread->pCombatGroup->pEventSource->Register(CombatEventT_CombatActorHitEvent_uiEventID, delegate);
+    pthread->pCombatGroup->pEventSource->Register(CombatEventT_CombatActorHitEvent_uiEventID, delegate);
 }
 
 template CombatBehaviorEventSink<CombatBehaviorAttackFromCover, const CombatActorHitEvent>::CombatBehaviorEventSink();
@@ -10525,11 +10525,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest
@@ -10564,11 +10564,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWaitBehindCover(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitBehindCover;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorWaitBehindCover
@@ -12271,12 +12271,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextCover();  // the
 // its part; returns the object.
 LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextCover(LayoutData40* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -13156,8 +13156,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextCover(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -16444,14 +16444,14 @@ struct ThreadState {
 // src: reasoned name
 void ClearPendingMode(void* self)
 {
-    ThreadState* state = static_cast<ThreadState*>(CombatBehaviorController_pCurrentThread);
-    if (state->mode == 2) {
-        uint32_t flags = state->flags;
+    ThreadState* pthread = static_cast<ThreadState*>(CombatBehaviorController_pCurrentThread);
+    if (pthread->mode == 2) {
+        uint32_t flags = pthread->flags;
         bool pending = ((flags >> 3) & 1) != 0;
-        if (pending && (state->sub == NULL || state->sub->mode != 2)) {
+        if (pending && (pthread->sub == NULL || pthread->sub->mode != 2)) {
             uint32_t cleared = flags & ~8u;
-            state->mode = 0;
-            state->flags = cleared;
+            pthread->mode = 0;
+            pthread->flags = cleared;
         }
     }
     CombatBehaviorContext_CombatBehaviorContextCover_Fail(self);

@@ -239,7 +239,7 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
         unsigned remaining = iBloodSplatterMaxCount_uValue_str - ScreenSplatter_uiCount;
         unsigned short count = static_cast<unsigned short>(auiCount < remaining ? auiCount : remaining);
         if (count) {
-            NiNode* node = ScreenSplatter_CreateGeometry(count);
+            NiNode* pnode = ScreenSplatter_CreateGeometry(count);
             ScreenSplatter_uiCount += count;
             BSSplatterData splatterData;
             splatterData.alpha = 1.0f;
@@ -247,10 +247,10 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
             splatterData.duration = afDuration > 0.0f ? afDuration : fBloodSplatterDuration_uValue_str;
             splatterData.uiCount = count;
             BSSplatterExtraData* extra = new BSSplatterExtraData(splatterData);
-            NiObjectNET_AddExtraData(node, extra);
-            NiObjectNET_SetName_2(node, BSFixedString("ScreenSplatterRoot"));
-            ScreenSplatter_spRoot->methods->Attach(ScreenSplatter_spRoot, node, true);
-            BSBloodSplatterShaderProperty_SetFadeSourceRecurse(node, &extra->data.alpha);
+            NiObjectNET_AddExtraData(pnode, extra);
+            NiObjectNET_SetName_2(pnode, BSFixedString("ScreenSplatterRoot"));
+            ScreenSplatter_spRoot->methods->Attach(ScreenSplatter_spRoot, pnode, true);
+            BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pnode, &extra->data.alpha);
             NiUpdateData UpdateData;
             NiAVObject_Update(ScreenSplatter_spRoot, UpdateData);
         }

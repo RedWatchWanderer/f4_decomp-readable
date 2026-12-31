@@ -536,16 +536,16 @@ void CombatBehaviorContextFindAttackLocation::Enter()
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
     CombatController* pController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    CombatState* pState = pController->pCombatState;
-    CombatAimController* pAimController = pController->pActiveAimController;
-    if (!((!pState->bTargetUnreachable || pState->bTargetReachable)
+    CombatState* pcombatState = pController->pCombatState;
+    CombatAimController* pactiveAimController = pController->pActiveAimController;
+    if (!((!pcombatState->bTargetUnreachable || pcombatState->bTargetReachable)
         && pController->pCombatBlackboard->GetValue<AITimeStamp>(FindAttackLocationFailedTimeStampKey).GetElapsedTime() >= fCombatFindAttackLocationFailedDelayTime_uValue_str
-        && pAimController && pAimController->QFlag(7))) {
+        && pactiveAimController && pactiveAimController->QFlag(7))) {
         Fail();
         return;
     }
-    if (pState->CheckTargetEngaged() && !pAimController->QFlag(5)) {
-        if (pState->bTargetInMelee) {
+    if (pcombatState->CheckTargetEngaged() && !pactiveAimController->QFlag(5)) {
+        if (pcombatState->bTargetInMelee) {
             Fail();
             return;
         }
@@ -555,7 +555,7 @@ void CombatBehaviorContextFindAttackLocation::Enter()
             return;
         }
     }
-    if (!pState->bAttackLocationFound && pAimController->CheckLocation(spattacker->GetPosition())) {
+    if (!pcombatState->bAttackLocationFound && pactiveAimController->CheckLocation(spattacker->GetPosition())) {
         pController->pCombatBlackboard->Set<AITimeStamp>(FindAttackLocationFailedTimeStampKey, AITimeStamp(AITimer_fTimer));
         Fail();
     }
@@ -805,17 +805,17 @@ public:
 };
 // src: PC_PDB_2019 0x141107a40
 void CombatBehaviorFindLateralAttackLocation::Enter() {
-  CombatController *pController = CurrentController();
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
-  pController = CurrentController();
-  ActorRef sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
-  pController = CurrentController();
-  if (pController->pActiveAimController) {
-    const NiPoint3 &aim = pController->pActiveAimController->AimLocation;
+  CombatController *pcombatController = CurrentController();
+  ActorRef spattacker(ActorSource(pcombatController->spCachedAttacker, ActorHandle(pcombatController->hAttacker)));
+  pcombatController = CurrentController();
+  ActorRef sptarget(ActorSource(pcombatController->spCachedTarget, ActorHandle(pcombatController->hTarget)));
+  pcombatController = CurrentController();
+  if (pcombatController->pActiveAimController) {
+    const NiPoint3 &aim = pcombatController->pActiveAimController->AimLocation;
     if (!spattacker.actor->IsMovementAnimationDriven() &&
         spattacker.actor->IsPointInAimCone(aim, DEG_60_CombatBehaviorFindAttackLocation)) {
-      float range = pController->pCombatInventory->GetMaxRange();
-      if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(spattacker.actor, aim) >= range * range)) {
+      float fmaxRange = pcombatController->pCombatInventory->GetMaxRange();
+      if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(spattacker.actor, aim) >= fmaxRange * fmaxRange)) {
         const NiPoint3 &start = spattacker.actor->Location;
         BSPathingLocation attackerPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker.actor);
         NiPoint3 targetVec;
@@ -825,14 +825,14 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
         NiPoint3 leftVector;
         NiPoint3_UnitCross(&targetVec, &leftVector, NiPoint3_UNIT_Z);
         static const float directionWeight = 0.5f;
-        bool left = pController->ChooseBestMovementDirection(leftVector, -leftVector, directionWeight);
+        bool bleft = pcombatController->ChooseBestMovementDirection(leftVector, -leftVector, directionWeight);
         const float distance = fCombatFindLateralAttackLocationDistanceMax.uValue.f;
         const CombatFlagsT<int> &flags = CombatFlagsT<int>(0x8000001b);
         for (int i = 0; i < 2; ++i) {
 
-          NiPoint3 newLocation = start + distance * (left ? leftVector : -leftVector);
-          float speed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, 2, left ? 2 : 3);
-          if (CombatController_CheckStraightPath(pController, newLocation, speed,
+          NiPoint3 newLocation = start + distance * (bleft ? leftVector : -leftVector);
+          float fspeed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, 2, bleft ? 2 : 3);
+          if (CombatController_CheckStraightPath(pcombatController, newLocation, fspeed,
                             fCombatFindLateralAttackLocationDistanceMin.uValue.f, flags)) {
             spPath = CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, CombatPath_SMALL_RADIUS, 2);
             spPath->Start();
@@ -844,7 +844,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
             CheckLOSTimer.fStartTime = AITimer_fTimer;
             CheckLOSTimer.fTargetTime = interval;
           }
-          left = !left;
+          bleft = !bleft;
         }
       }
     }
@@ -1117,11 +1117,11 @@ void CombatBehaviorFindAttackLocation::Update()
 	}
 	else if (Timer.IsExpired())
 	{
-		CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
+		CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pTree->pController;
 		NiPoint3 targetLocation;
-		if (pController->pState->GetTargetLastSuspectedLocation(targetLocation))
+		if (pcombatController->pState->GetTargetLastSuspectedLocation(targetLocation))
 		{
-			float fRange = Min(pController->pInventory->fMaxRange1b0, pController->pInventory->fRange1dc);
+			float fRange = Min(pcombatController->pInventory->fMaxRange1b0, pcombatController->pInventory->fRange1dc);
 			Actor* pAttacker = ActorSmartPtr<Actor>(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 			if (!(CombatUtilities::CalculateDistanceSquared(pAttacker, targetLocation) >= fRange * fRange) && CombatBehaviorContextFindAttackLocation::CheckTargetVisible())
 				spPath->Stop();
@@ -1373,14 +1373,14 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
     (void)functor;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
+        ScatterEntry* phead = &entries[(capacity - 1) & hash];
         ScatterKey k = key;
-        if (!slot->next) {
-            new (slot) ScatterEntry(k, val, sentinel);
+        if (!phead->next) {
+            new (phead) ScatterEntry(k, val, sentinel);
             --freeCount;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -1396,19 +1396,19 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
                 ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(spare, slot->next, key, val);
-                        slot->next = spare;
+                    if (phead == home) {
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(spare, phead->next, key, val);
+                        phead->next = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->next != slot) {
+                        while (prev->next != phead) {
                             prev = prev->next;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(slot, sentinel, key, val);
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(phead, sentinel, key, val);
                     }
                     inserted = true;
                 }
@@ -1714,8 +1714,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(Source* s
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation
 

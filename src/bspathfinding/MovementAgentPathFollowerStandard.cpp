@@ -2186,12 +2186,12 @@ public:
 bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A& arRetStoppingPoint, float& arfRetDistance) const
 {
     BSAutoReadLock lock(&Lock);
-    float fParameter = fPointOnRadiusParameter;
+    float fstoppingPointParameter = fPointOnRadiusParameter;
     if (spRequest && (spRequest->ucFlags & 3) == 1)
-        fParameter = (float)(spPath->uiNumNodes - 1);
+        fstoppingPointParameter = (float)(spPath->uiNumNodes - 1);
     if (spPath
-        && GetDistanceToParameterImpl(fParameter, arfRetDistance)
-        && spPath->ComputeLocationFromParameter(fParameter, arRetStoppingPoint))
+        && GetDistanceToParameterImpl(fstoppingPointParameter, arfRetDistance)
+        && spPath->ComputeLocationFromParameter(fstoppingPointParameter, arRetStoppingPoint))
         return true;
     return false;
 }
@@ -2446,13 +2446,13 @@ struct PathFollower
 // Returns how many points of the path are left after the current one, or -1 without a path.
 int32_t PathFollower::MovementAgentPathFollowerStandard_GetNumNodesRemaining() const
 {
-    int32_t result = -1;
+    int32_t iretVal = -1;
     if (path)
     {
         uint32_t current = static_cast<uint32_t>(progress);
-        result = path->count - current - 1;
+        iretVal = path->count - current - 1;
     }
-    return result;
+    return iretVal;
 }
 
 // @f4 0x142506e80  bspathfinding/MovementAgentPathFollowerStandard.cpp:3139
@@ -2527,8 +2527,8 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
     }
     else if (pRegisterInterface)
     {
-        IMovementQueryState* h = pRegisterInterface->GetData(&IMovementQueryState_TypeString);
-        if (h && h->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
+        IMovementQueryState* pqueryState = pRegisterInterface->GetData(&IMovementQueryState_TypeString);
+        if (pqueryState && pqueryState->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
             return kFour;
     }
     return kNone;
@@ -3381,12 +3381,12 @@ bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal()
 {
     if (pMovementState->DoCanRotate()) {
         IMovementControllerRegisterInterface* holder = pRegisterInterface;
-        IMovementQueryState* item = 0;
-        bool flag = holder != 0 && (item = holder->unk18(&IMovementQueryState_TypeString)) != 0 &&
-                    BSPathingFaceTarget_HasFaceTarget(item->QFaceTarget());
+        IMovementQueryState* pqueryState = 0;
+        bool bhasFaceTarget = holder != 0 && (pqueryState = holder->unk18(&IMovementQueryState_TypeString)) != 0 &&
+                    BSPathingFaceTarget_HasFaceTarget(pqueryState->QFaceTarget());
         float value = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(this);
-        bool positive = value > 0.0f;
-        if (unk28.UnregisterWithController() && !positive && !flag)
+        bool bhasSpeedAtGoal = value > 0.0f;
+        if (unk28.UnregisterWithController() && !bhasSpeedAtGoal && !bhasFaceTarget)
             return true;
         return false;
     }

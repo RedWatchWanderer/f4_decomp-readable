@@ -735,7 +735,7 @@ extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 // src: PC_PDB_2019 0x140d36d50
 void Main::Run()
 {
-    bool paused = false;
+    bool blostFocus = false;
     do
     {
         BSSystemMonitor::StartTimer(BSSystemMonitor::T0);
@@ -745,19 +745,19 @@ void Main::Run()
             && !(tes_2 && (tes_2->bFlagA || tes_2->bFlagB))
             && !spcameraPath && !bAlwaysActive_uValue_str)
         {
-            if (!paused)
+            if (!blostFocus)
             {
-                paused = true;
-                TESAudio::PauseUnpauseAllAudio(paused, 0);
+                blostFocus = true;
+                TESAudio::PauseUnpauseAllAudio(blostFocus, 0);
                 DrawWorld::QGeometryListCullingProcess()->ClearSunQueries();
             }
             Sleep(50);
         }
         else
         {
-            if (paused)
+            if (blostFocus)
             {
-                paused = false;
+                blostFocus = false;
                 TESAudio::PauseUnpauseAllAudio(false, 0);
                 BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher->ResetInputTime();
             }
@@ -1014,11 +1014,11 @@ void Main::PostSwapProcess()
 	{
 	if (!bFreezeTime)
 	{
-	float v0 = appTimer_fDelta;
-	EyeTrackingService_UpdateEyeTracking(v0);
-	unsigned __int64 update = PendingHeadTrackQueue_Update(v0);
+	float fupdateTime = appTimer_fDelta;
+	EyeTrackingService_UpdateEyeTracking(fupdateTime);
+	unsigned __int64 update = PendingHeadTrackQueue_Update(fupdateTime);
 	unsigned __int64 v1 = update;
-	NonMorphFaceManagement_Update(v0);
+	NonMorphFaceManagement_Update(fupdateTime);
 	}
 	}
 }
@@ -1307,7 +1307,7 @@ void Main::OnIdle()
     UI* ui;
 
     bInMenuMode = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuMode > 0;
-    bool running = !bInMenuMode && !bFreezeTime;
+    bool bnotMenu = !bInMenuMode && !bFreezeTime;
     if (bInMenuMode)
         Main_OnIdle_UpdateTimer(this);
 
@@ -1393,7 +1393,7 @@ void Main::OnIdle()
         }
     }
 
-    if (running)
+    if (bnotMenu)
         BSShaderManager_St_uiTextureTransformCurrentBuffer ^= 1;
 
     if (!bInMenuMode && !bFreezeTime)
@@ -1403,7 +1403,7 @@ void Main::OnIdle()
         BGSImpactManager_CleanCollisionSoundHistory(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, appTimer_uiLastTime);
     }
 
-    if (running)
+    if (bnotMenu)
     {
         AITimer_fLastTime = AITimer_fTimer;
         AITimer_fTimer = AITimer_fTimer + appTimer_fDelta;
@@ -1425,7 +1425,7 @@ void Main::OnIdle()
         ++BSFadeNode_iFadeCounter;
     BSShaderManager_UpdateTimers(bInMenuMode);
 
-    if (!running)
+    if (!bnotMenu)
     {
         if (Main_bGameSystemsShouldUpdate)
         {
@@ -1499,11 +1499,11 @@ void Main::OnIdle()
     Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
     Main_Swap(this);
 
-    bool busy = JobListManager_CheckState(JobListManager::RS_NONE);
+    bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
     JobListManager_WaitForThreads();
     ScrapHeap_SetKeepPages(GetMemoryManager()->GetThreadScrapHeap());
 
-    if (!busy)
+    if (!bAIThreadsWereRunning)
     {
         BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_MenuControls);
         BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_MenuCursor);
@@ -1532,7 +1532,7 @@ void Main::OnIdle()
     if ((!bInMenuMode || bInDialog) && !bFreezeTime)
         NVFlex_EndFrame();
 
-    if (!running)
+    if (!bnotMenu)
     {
         if (!bInMenuMode && !bFreezeTime)
         {
@@ -2715,18 +2715,18 @@ public:
 
 // src: PC_PDB_2019 0x140d3ca70
 bool Main::IsRoomVisible(NiNode* apRoom) {
-    bool visible = true;
+    bool bres = true;
     if (apRoom && (apRoom->GetRTTI() == &BSMultiBoundRoom_ms_RTTI || apRoom->GetRTTI() == &BSPortalSharedNode_ms_RTTI)) {
-        BSPortalGraphEntry* entry = DrawWorld_QGeometryListCullingProcess()->portalGraphEntry;
-        if (entry) {
-            visible = entry->GetVisibilityFromMap(apRoom) != 0;
-            if (!visible && apRoom->GetRTTI() == &BSPortalSharedNode_ms_RTTI) {
-                visible = entry->GetVisibilityFromMap(apRoom->portal->GetFrontRoom()) != 0 ||
-                          entry->GetVisibilityFromMap(apRoom->portal->GetBackRoom()) != 0;
+        BSPortalGraphEntry* ppge = DrawWorld_QGeometryListCullingProcess()->portalGraphEntry;
+        if (ppge) {
+            bres = ppge->GetVisibilityFromMap(apRoom) != 0;
+            if (!bres && apRoom->GetRTTI() == &BSPortalSharedNode_ms_RTTI) {
+                bres = ppge->GetVisibilityFromMap(apRoom->portal->GetFrontRoom()) != 0 ||
+                          ppge->GetVisibilityFromMap(apRoom->portal->GetBackRoom()) != 0;
             }
         }
     }
-    return visible;
+    return bres;
 }
 }   // namespace ns_Main_IsRoomVisible
 

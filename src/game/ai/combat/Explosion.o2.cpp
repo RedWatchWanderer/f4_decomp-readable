@@ -175,11 +175,11 @@ uint32_t BSTArray_Add_Manager(ElementArray* array, const PointerHandle& value, f
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
-    if (index != 0xFFFFFFFF) {
-        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + index, value, f);
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
+    if (iindex != 0xFFFFFFFF) {
+        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + iindex, value, f);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140fb58a0  bscore/BSTArray.inl:584

@@ -116,7 +116,7 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
     BSLight* pneedsfreeindex[16];
     NiColorA needsfreeindexcolor[16];
     bool usedIndex[16] = {};
-    unsigned needsFreeIndexCount = 0;
+    unsigned needsfreeindexcount = 0;
 
     NumLensFlareLights = 0;
     if (BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
@@ -137,9 +137,9 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
                     LightPosData[SunIndex] = col;
                 } else {
                     SunFrameCount = 1;
-                    pneedsfreeindex[needsFreeIndexCount] = 0;
-                    needsfreeindexcolor[needsFreeIndexCount] = col;
-                    ++needsFreeIndexCount;
+                    pneedsfreeindex[needsfreeindexcount] = 0;
+                    needsfreeindexcolor[needsfreeindexcount] = col;
+                    ++needsfreeindexcount;
                 }
                 SunLastFrame = BSGraphics_gState_uiFrameCount;
                 ++NumLensFlareLights;
@@ -148,25 +148,25 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
     }
 
     for (BSLight* light : BSImagespaceShaderLensFlare_SceneLights) {
-        if (needsFreeIndexCount < 15) {
-            NiLight* nl = light->spLight;
+        if (needsfreeindexcount < 15) {
+            NiLight* nilight = light->spLight;
             BSLensFlareRenderData* flare = light->pLensFlare;
-            NiPoint3 lensFlareOrigin = nl->world.translate;
+            NiPoint3 lensFlareOrigin = nilight->world.translate;
             NiColorA col = NiColorA_BLACK;
             if (arCamera.WorldPtToScreenPt3(lensFlareOrigin, col.r, col.g, col.b, 1.0e-5f)) {
                 NiPoint3 camDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
                 camDir.Unitize();
-                NiPoint3 toLight = lensFlareOrigin - arCamera.world.translate;
-                float distance = toLight.Length();
-                float t = (distance - nl->radius * flare->radius);
+                NiPoint3 lightVec = lensFlareOrigin - arCamera.world.translate;
+                float distance = lightVec.Length();
+                float t = (distance - nilight->radius * flare->radius);
                 if (!(t > 0.0f))
                     t = 0.0f;
                 t = t / fLensFlareFalloffRange_uValue_str;
                 if (!(t < 1.0f))
                     t = 1.0f;
                 float fade = 1.0f - t;
-                toLight.Unitize();
-                if (camDir.Dot(toLight) > 0.0f && fade > 0.0f) {
+                lightVec.Unitize();
+                if (camDir.Dot(lightVec) > 0.0f && fade > 0.0f) {
                     col.g = 1.0f - col.g;
                     if (BSGraphics_gState_uiFrameCount == light->LensFlareLastFrame + 1) {
                         ++light->LensFlareFrameCount;
@@ -174,9 +174,9 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
                         LightPosData[light->LensFlareIndex] = col;
                     } else {
                         light->LensFlareFrameCount = 1;
-                        needsfreeindexcolor[needsFreeIndexCount] = col;
-                        pneedsfreeindex[needsFreeIndexCount] = light;
-                        ++needsFreeIndexCount;
+                        needsfreeindexcolor[needsfreeindexcount] = col;
+                        pneedsfreeindex[needsfreeindexcount] = light;
+                        ++needsfreeindexcount;
                     }
                     light->LensFlareLastFrame = BSGraphics_gState_uiFrameCount;
                     if (++NumLensFlareLights > 16)
@@ -187,7 +187,7 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
     }
 
     unsigned freeIndex = 0;
-    for (unsigned i = 0; i < needsFreeIndexCount; ++i) {
+    for (unsigned i = 0; i < needsfreeindexcount; ++i) {
         unsigned slot;
         do {
             slot = freeIndex++;
@@ -339,21 +339,21 @@ static inline float Clamp01(float v) {
 
 // src: PC_PDB_2019 0x142819560
 bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const BSLight* apLight) {
-    BSLensFlareRenderData* lensFlare = apLight ? apLight->pLensFlare : BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
-    if (!lensFlare)
+    BSLensFlareRenderData* plensflare = apLight ? apLight->pLensFlare : BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
+    if (!plensflare)
         return false;
 
     bool bSun = !apLight;
     if (!apLight)
         apLight = BSShaderManager_St->sunLight;
-    NiLight* nl = apLight->spLight;
+    NiLight* nilight = apLight->spLight;
 
     NiPoint3 lensFlareOrigin;
     if (bSun) {
         lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.world.translate;
         fAlpha_2 = BSImagespaceShaderLensFlare_SunColor_a;
     } else {
-        lensFlareOrigin = nl->world.translate;
+        lensFlareOrigin = nilight->world.translate;
         fAlpha_2 = 1.0f;
     }
 
@@ -362,7 +362,7 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
     kDiff = Sub(kColor, NiColor_WHITE);
     NiColor kRes;
     kRes = NiColor(NiColor_WHITE.r, NiColor_WHITE.g, NiColor_WHITE.b);
-    kDiff *= lensFlare->colorLerp;
+    kDiff *= plensflare->colorLerp;
     kRes += kDiff;
     InfluencedColor = kRes;
 
@@ -371,13 +371,13 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
         if (bSun)
             fz = 1.0f;
 
-        NiPoint3 camDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
-        camDir.Unitize();
+        NiPoint3 worldDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
+        worldDir.Unitize();
 
         NiPoint3 dir = bSun ? BSImagespaceShaderLensFlare_SunPos : lensFlareOrigin - arCamera.world.translate;
         if (!bSun) {
             float distance = dir.Length();
-            float t = distance - nl->radius * lensFlare->radius;
+            float t = distance - nilight->radius * plensflare->radius;
             if (!(t > 0.0f))
                 t = 0.0f;
             t = t / fLensFlareFalloffRange_uValue_str;
@@ -386,19 +386,19 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
             float fade = 1.0f - t;
             fAlpha_2 = fade;
             if (apLight->lightType == 6) {
-                NiPoint3 lightDir(-nl->world.rotate[0].x, -nl->world.rotate[0].y, -nl->world.rotate[0].z);
+                NiPoint3 lightDir(-nilight->world.rotate[0].x, -nilight->world.rotate[0].y, -nilight->world.rotate[0].z);
                 dir.Unitize();
                 float d = Clamp01(dir.Dot(lightDir));
-                float a = Clamp01(apLight->spotFalloff);
-                float f = 0.0f;
-                if (a < 1.0f)
-                    f = Clamp01((1.0f - d) / (1.0f - a));
-                fAlpha_2 *= 1.0f - f;
+                float d2 = Clamp01(apLight->spotFalloff);
+                float fanglefade = 0.0f;
+                if (d2 < 1.0f)
+                    fanglefade = Clamp01((1.0f - d) / (1.0f - d2));
+                fAlpha_2 *= 1.0f - fanglefade;
             }
         }
 
         dir.Unitize();
-        float alignment = dir.Dot(camDir);
+        float alignment = dir.Dot(worldDir);
         fLensFlareAlignment = alignment;
         if (alignment > 0.0f && fAlpha_2 > 0.0f) {
             Param.SetVertexConstant(1, fx, fy, fz, 0.0f);

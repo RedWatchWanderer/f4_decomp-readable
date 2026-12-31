@@ -69,8 +69,8 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         KeyType eUOffsetType;
         kStream.Read(eUOffsetType);
         m_ucUOffsetSize = NiAnimationKey_ms_keysizes[eUOffsetType];
-        CreateKeys create = NiAnimationKey_ms_loaders[eUOffsetType];
-        NiFloatKey* keys = create(kStream, uiNumKeys);
+        CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eUOffsetType];
+        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
         NiAnimationKey_ms_fillderived[eUOffsetType](keys, uiNumKeys, m_ucUOffsetSize);
         NiUVData_ReplaceUOffsetAnim(this, keys, uiNumKeys, eUOffsetType);
     }
@@ -79,8 +79,8 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         KeyType eVOffsetType;
         kStream.Read(eVOffsetType);
         m_ucVOffsetSize = NiAnimationKey_ms_keysizes[eVOffsetType];
-        CreateKeys create = NiAnimationKey_ms_loaders[eVOffsetType];
-        NiFloatKey* keys = create(kStream, uiNumKeys);
+        CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eVOffsetType];
+        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
         NiAnimationKey_ms_fillderived[eVOffsetType](keys, uiNumKeys, m_ucVOffsetSize);
         NiUVData_ReplaceVOffsetAnim(this, keys, uiNumKeys, eVOffsetType);
     }
@@ -89,8 +89,8 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         KeyType eUTilingType;
         kStream.Read(eUTilingType);
         m_ucUTilingSize = NiAnimationKey_ms_keysizes[eUTilingType];
-        CreateKeys create = NiAnimationKey_ms_loaders[eUTilingType];
-        NiFloatKey* keys = create(kStream, uiNumKeys);
+        CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eUTilingType];
+        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
         NiAnimationKey_ms_fillderived[eUTilingType](keys, uiNumKeys, m_ucUTilingSize);
         NiUVData_ReplaceUTilingAnim(this, keys, uiNumKeys, eUTilingType);
     }
@@ -99,8 +99,8 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         KeyType eVTilingType;
         kStream.Read(eVTilingType);
         m_ucVTilingSize = NiAnimationKey_ms_keysizes[eVTilingType];
-        CreateKeys create = NiAnimationKey_ms_loaders[eVTilingType];
-        NiFloatKey* keys = create(kStream, uiNumKeys);
+        CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eVTilingType];
+        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
         NiAnimationKey_ms_fillderived[eVTilingType](keys, uiNumKeys, m_ucVTilingSize);
         NiUVData_ReplaceVTilingAnim(this, keys, uiNumKeys, eVTilingType);
     }
@@ -299,10 +299,10 @@ bool NiUVData::IsEqual(NiObject* pkObject)
         return false;
     }
 
-    NiKeyEqualFunc pfnUOffset = NiAnimationKey_ms_equals[m_eUOffsetType];
+    NiKeyEqualFunc pfnUOffsetEqual = NiAnimationKey_ms_equals[m_eUOffsetType];
     for (unsigned int i = 0; i < m_uiNumUOffsetKeys; i++)
     {
-        if (!pfnUOffset(
+        if (!pfnUOffsetEqual(
                 (const NiFloatKey*)((const char*)m_pkUOffsetKeys + i * m_ucUOffsetSize),
                 (const NiFloatKey*)((const char*)pkOther->m_pkUOffsetKeys + i * m_ucUOffsetSize)))
         {
@@ -310,10 +310,10 @@ bool NiUVData::IsEqual(NiObject* pkObject)
         }
     }
 
-    NiKeyEqualFunc pfnVOffset = NiAnimationKey_ms_equals[m_eVOffsetType];
+    NiKeyEqualFunc pfnVOffsetEqual = NiAnimationKey_ms_equals[m_eVOffsetType];
     for (unsigned int i = 0; i < m_uiNumVOffsetKeys; i++)
     {
-        if (!pfnVOffset(
+        if (!pfnVOffsetEqual(
                 (const NiFloatKey*)((const char*)m_pkVOffsetKeys + i * m_ucVOffsetSize),
                 (const NiFloatKey*)((const char*)pkOther->m_pkVOffsetKeys + i * m_ucVOffsetSize)))
         {
@@ -332,10 +332,10 @@ bool NiUVData::IsEqual(NiObject* pkObject)
         }
     }
 
-    NiKeyEqualFunc pfnVTiling = NiAnimationKey_ms_equals[m_eVTilingType];
+    NiKeyEqualFunc pfnVTilingEqual = NiAnimationKey_ms_equals[m_eVTilingType];
     for (unsigned int i = 0; i < m_uiNumVTilingKeys; i++)
     {
-        if (!pfnVTiling(
+        if (!pfnVTilingEqual(
                 (const NiFloatKey*)((const char*)m_pkVTilingKeys + i * m_ucVTilingSize),
                 (const NiFloatKey*)((const char*)pkOther->m_pkVTilingKeys + i * m_ucVTilingSize)))
         {

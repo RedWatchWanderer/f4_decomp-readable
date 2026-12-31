@@ -210,7 +210,7 @@ enum ExtraType {
 void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
     MemoryContext context(0x5e);
     TESObjectREFR *ref = apLoadGameBuffer->GetReference();
-    bool created;
+    bool bcreated;
     if (ref) {
         {
             ExtraModelSwap *model = static_cast<ExtraModelSwap *>(GetExtraData(kModelSwap));
@@ -319,29 +319,29 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 RemoveExtra(kIgnoredAttractKeywords);
 
             if (HasExtra(kWorkshop) && apLoadGameBuffer->iOldChangeFlags.Test(9)) {
-                Workshop::ExtraData *workshop =
+                Workshop::ExtraData *pextra =
                     static_cast<Workshop::ExtraData *>(GetExtraData(kWorkshop));
-                if (workshop)
-                    workshop->Revert();
+                if (pextra)
+                    pextra->Revert();
                 RemoveExtra(kWorkshop);
             }
         }
-        created = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID);
-        if (created && TestFlag(ref->sInGameFormFlags, 2)) {
+        bcreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID);
+        if (bcreated && TestFlag(ref->sInGameFormFlags, 2)) {
             TESObjectREFR_DetachFromParentRef3D(ref);
             TESObjectREFR_DetachAllChildRef3D(ref);
             RemoveExtra(kAttachRef);
             RemoveExtra(kAttachRefChildren);
         }
     } else {
-        created = false;
+        bcreated = false;
     }
     for (unsigned char type = 0; type < 0xd6; ++type) {
         unsigned mask = iExtraChangeFlags[type];
         bool changed = false;
         if (mask && (apLoadGameBuffer->iOldChangeFlags & mask))
             changed = true;
-        if ((created || (changed && !(mask & (1u << 30)))) && changed) {
+        if ((bcreated || (changed && !(mask & (1u << 30)))) && changed) {
             switch (type) {
             case kMapMarker:
             case kLeveledCreature:

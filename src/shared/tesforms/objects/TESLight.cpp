@@ -576,18 +576,18 @@ extern Color NiColor_BLACK;
 
 void TESObjectLIGH_StopParticlesRecursive(NiNode* pNode)
 {
-    for (uint32_t index = 0; index < pNode->childLimit; ++index)
+    for (uint32_t n = 0; n < pNode->childLimit; ++n)
     {
-        NiAVObject* child = pNode->children[index].Get();
-        if (child)
+        NiAVObject* pObj = pNode->children[n].Get();
+        if (pObj)
         {
-            if (child->AsNode())
+            if (pObj->AsNode())
             {
-                TESObjectLIGH_StopParticlesRecursive(static_cast<NiNode*>(child));
+                TESObjectLIGH_StopParticlesRecursive(static_cast<NiNode*>(pObj));
             }
-            else if (child->AsGeometry())
+            else if (pObj->AsGeometry())
             {
-                ShaderProperty* property = static_cast<Geometry*>(child)->shaderProperty;
+                ShaderProperty* property = static_cast<Geometry*>(pObj)->shaderProperty;
                 if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 {
                     *property->color = NiColor_BLACK;
@@ -1155,22 +1155,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
+            result = TESLight_lambda_94a5d1d5_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }
             }
         }
@@ -1734,9 +1734,9 @@ extern ImageLayout lambda_1472f570_operator_call_helper;
 
 void NiSinCosQ(float afRadians, uint32_t* arSin, uint32_t* arCos)
 {
-    int32_t index = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
-    *arSin = lambda_1472f570_operator_call_helper.unknown5c09030[index];
-    *arCos = lambda_1472f570_operator_call_helper.unknown5c09830[index];
+    int32_t iv = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
+    *arSin = lambda_1472f570_operator_call_helper.unknown5c09030[iv];
+    *arCos = lambda_1472f570_operator_call_helper.unknown5c09830[iv];
 }
 }   // namespace ns_NiSinCosQ
 

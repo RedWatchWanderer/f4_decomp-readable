@@ -254,7 +254,7 @@ namespace PathBuilderOptimalLocation {
 // src: PC_PDB_2019 0x1407a5bf0
 bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocation>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspSolution)
 {
-    bool result = false;
+    bool bret = false;
     FindTriangleForLocationTraversableFilter filter(aspRequest->traversal, 0.0f, 64.0f);
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&aspRequest->start, filter)) {
         uint16_t ustri = 0xffff;
@@ -306,7 +306,7 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
                     found = false;
                     if (distance > aspRequest->maxDistance) {
                         BSTSmartPointer<PathingRequestOptimalLocation> spRequest(aspRequest.ptr);
-                        result = BSPathing_Pathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, aspSolution);
+                        bret = BSPathing_Pathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, aspSolution);
                     }
                 }
                 if (found) {
@@ -321,12 +321,12 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
                         const BSNavmeshInfo* endInfo = endNode.navmesh->QNavmeshInfo();
                         BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(&solution->virtualNodes, endLocation, endInfo);
                         BSPathingSolution_SetLoadedVirtualNodeIndices(aspSolution.ptr, 0, 1);
-                        result = BSPathing_PiecewiseSmoothPath_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *aspRequest, *aspSolution, startLocation, endLocation, nodes, links);
+                        bret = BSPathing_PiecewiseSmoothPath_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *aspRequest, *aspSolution, startLocation, endLocation, nodes, links);
                     }
                 }
             }
         }
     }
-    return result;
+    return bret;
 }
 }

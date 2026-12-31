@@ -322,9 +322,9 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
         MovementVector pathVector = arRetUpdateData.Translation;
         if (pRegisterInterface) {
-          IMovementQueryPathFollowing *path = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+          IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
-          if (path && path->GetPathTangent(pathTangent))
+          if (pqueryPath && pqueryPath->GetPathTangent(pathTangent))
             ComputeEulerAngles(pathTangent, pathVector.Angle);
         }
         ModifyTranslationForObstacles(arRetUpdateData, pathVector);

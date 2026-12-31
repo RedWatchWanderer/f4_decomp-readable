@@ -211,13 +211,13 @@ struct Procedure
 void Procedure::BGSProcedureFlee_Process(BGSProcessContext& arContext)
 {
     BGSProcessParams* subject = arContext.rParams;
-    Actor* actor = subject->rProcessingActor;
-    AIProcess* process = actor->process;
-    if (process)
+    Actor* ractor = subject->rProcessingActor;
+    AIProcess* pproc = ractor->process;
+    if (pproc)
     {
         ProcedureFlag* setting = arguments.BGSProcedureBase_ParameterArray_GetParam_2(9, subject->package);
-        process->AIProcess_SetFleeing(setting ? setting->IsEnabled() : true);
-        switch (actor->GetProcessLevel())
+        pproc->AIProcess_SetFleeing(setting ? setting->IsEnabled() : true);
+        switch (ractor->GetProcessLevel())
         {
         case 0:
             BGSProcedureFlee_ProcessHigh(arContext);
@@ -990,30 +990,30 @@ protected:
 void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
   Actor *pactor = arContext.pData->rProcessingActor;
   if (pactor->currentProcess) {
-    BGSProcedureFleeExecState *pexecState = static_cast<BGSProcedureFleeExecState *>(arContext.pExecState);
+    BGSProcedureFleeExecState *rexecState = static_cast<BGSProcedureFleeExecState *>(arContext.pExecState);
     UpdateExecState(arContext);
     unsigned int eSitSleepState = pactor->DoGetSitSleepState();
     if (pactor->IsInSittingSleepingState(false)) {
       pactor->InitiateGetUpPackage();
-    } else if (pexecState->pFleeLocation && pexecState->pFleeLocation->IsValid() && !pexecState->pFleeLocation->IsAt(pactor)) {
-      if (!pexecState->pTravelExecState) {
+    } else if (rexecState->pFleeLocation && rexecState->pFleeLocation->IsValid() && !rexecState->pFleeLocation->IsAt(pactor)) {
+      if (!rexecState->pTravelExecState) {
         IProcedureTreeExecState *pstate = 0;
         FactoryEntry *pentry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
         if (pentry && pentry->value)
           pstate = pentry->value->Create();
         BGSProcedureTravelExecState *ptravel = static_cast<BGSProcedureTravelExecState *>(pstate);
-        pexecState->pTravelExecState = ptravel;
-        ptravel->Init(pexecState->pFleeLocation);
+        rexecState->pTravelExecState = ptravel;
+        ptravel->Init(rexecState->pFleeLocation);
       }
-      if (pexecState->pTravelExecState) {
+      if (rexecState->pTravelExecState) {
         BGSPackageDataBool *pparam = static_cast<BGSPackageDataBool *>(Params.BGSProcedureBase_ParameterArray_GetParam_2(6, arContext.GetDataList()));
         bool bRideHorse = pparam ? pparam->bData : false;
-        pexecState->pTravelExecState->Process(arContext, bRideHorse);
+        rexecState->pTravelExecState->Process(arContext, bRideHorse);
       }
     } else if (!eSitSleepState) {
       BGSPackageDataBool *pparam = static_cast<BGSPackageDataBool *>(Params.BGSProcedureBase_ParameterArray_GetParam_2(6, arContext.GetDataList()));
       bool bRideHorse = pparam ? pparam->bData : false;
-      pexecState->ProcessHigh(arContext, bRideHorse);
+      rexecState->ProcessHigh(arContext, bRideHorse);
     }
   }
 }
@@ -1164,28 +1164,28 @@ inline void* D43F0ActorPart(Actor* actor)
 // package's flag (data entry 6, bit 1) and updates the actor's timer.
 void BGSProcedureFlee_ProcessLow(void* procedure, BGSProcessContext* arContext)
 {
-    Actor* actor = arContext->rParams->rProcessingActor;
-    if (!D43F0ActorPart(actor)) {
+    Actor* ractor = arContext->rParams->rProcessingActor;
+    if (!D43F0ActorPart(ractor)) {
         return;
     }
-    D43F0State* state = arContext->rExecState;
+    D43F0State* rexecState = arContext->rExecState;
     BGSProcedureFlee_UpdateExecState(procedure, arContext);
-    if (!state->target || !state->target->IsUsable() || state->target->Excludes(actor)) {
+    if (!rexecState->target || !rexecState->target->IsUsable() || rexecState->target->Excludes(ractor)) {
         BGSProcessContext_SetNodeSucceeded(arContext);
         return;
     }
-    if (!state->object) {
-        state->object = D43F0Make(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
-        BGSProcedureTravelExecState_Init(state->object, state->target);
-        if (!state->object) {
+    if (!rexecState->object) {
+        rexecState->object = D43F0Make(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
+        BGSProcedureTravelExecState_Init(rexecState->object, rexecState->target);
+        if (!rexecState->object) {
             return;
         }
     }
     void* package = arContext->rParams->PackageData;
     D43F0PackageData* data = BGSProcedureBase_ParameterArray_GetParam_2(static_cast<char*>(procedure) + 8, 6, package);
     const bool flag = data ? (data->flags >> 1) & 1 : false;
-    BGSProcedureTravelExecState_Process(state->object, arContext, flag);
-    Actor_GetCurrentPathingRequest(actor, state->timer);
+    BGSProcedureTravelExecState_Process(rexecState->object, arContext, flag);
+    Actor_GetCurrentPathingRequest(ractor, rexecState->timer);
 }
 }   // namespace ns_BGSProcedureFlee_ProcessLow
 
@@ -1455,12 +1455,12 @@ void AIProcess_SetFleeing(void* item, int index);
 
 void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor* const& arContext)
 {
-    Actor* container = arContext;
-    void* item = container->pCurrentProcess;
-    if (item != NULL)
+    Actor* ractor = arContext;
+    void* pproc = ractor->pCurrentProcess;
+    if (pproc != NULL)
     {
-        AIProcess_StopCurrentIdle(item, container, 0, true);
-        AIProcess_SetFleeing(item, 0);
+        AIProcess_StopCurrentIdle(pproc, ractor, 0, true);
+        AIProcess_SetFleeing(pproc, 0);
     }
 }
 }   // namespace ns_BGSProcedureFleeExecState_CleanUp
@@ -2674,15 +2674,15 @@ void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* target, void* owner, int a, int 
 
 void BGSProcedureFleeExecState::StartFleeDialogue(Owner*** arContext)
 {
-    Owner* owner = **arContext;
-    void* target = owner->target;
-    if (target && fDialogueTimer <= 0.0f)
+    Owner* ractor = **arContext;
+    void* pproc = ractor->target;
+    if (pproc && fDialogueTimer <= 0.0f)
     {
         if (!PlayerCharacter_IsImportantConversationRunning(pPlayer_2) && !(pPlayer_2->flags & 0x10))
         {
             fDialogueTimer = CombatFormulas_GetRandomBetween(fCombatDialogueFleeMinElapsedTime_uValue_str, fCombatDialogueFleeMaxElapsedTime_uValue_str);
             if (!bQuiet)
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(target, owner, DT_COMBAT, DST_COMBAT_FLEE, pPlayer_2, 0, 0, 0, 0, 0);
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(pproc, ractor, DT_COMBAT, DST_COMBAT_FLEE, pPlayer_2, 0, 0, 0, 0, 0);
         }
     }
 }

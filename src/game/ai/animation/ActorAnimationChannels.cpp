@@ -368,23 +368,23 @@ void ActorDirectionChannel<Actor, float>::operator()(const BSFixedString& __form
             int isyncForward = 0;
             if (arActorC.GetGraphVariableImpl(13, isyncForward))
             {
-                bool bSyncForward = isyncForward == 0;  // Q14: whether the graph wants forward sync, kept for the bytes (549 B with it, 555 B without; the PDB lists no such local)
-                float fSpeedFactor = (!bSyncForward && arActorC.GetDesiredSpeed() > 5.0f) ? -1.0f : 1.0f;  // Q14: the signed speed factor before scaling, kept for the bytes (549 B with it, 598 B without; the PDB lists no such local)
+                bool bpreviousDirForward = isyncForward == 0;  // Q14: whether the graph wants forward sync, kept for the bytes (549 B with it, 555 B without; the PDB lists no such local)
+                float fSpeedFactor = (!bpreviousDirForward && arActorC.GetDesiredSpeed() > 5.0f) ? -1.0f : 1.0f;  // Q14: the signed speed factor before scaling, kept for the bytes (549 B with it, 598 B without; the PDB lists no such local)
                 fSpeedFactor *= 0.025f;
-                bool bOutsideZone = !(arfVal >= fSpeedFactor + 0.25f) || arfVal + 1.1920928955078125e-07f >= 0.75f - fSpeedFactor;  // Q14: whether the wrapped direction lies in the turn zone, kept for the bytes (549 B with it, 586 B without; the PDB lists no such local)
-                if (bSyncForward != bOutsideZone)
+                bool bnewDirForward = !(arfVal >= fSpeedFactor + 0.25f) || arfVal + 1.1920928955078125e-07f >= 0.75f - fSpeedFactor;  // Q14: whether the wrapped direction lies in the turn zone, kept for the bytes (549 B with it, 586 B without; the PDB lists no such local)
+                if (bpreviousDirForward != bnewDirForward)
                 {
-                    DEFAULT_OBJECT eAction = bOutsideZone ? DO_ACTION_MOVE_FORWARD : DO_ACTION_MOVE_BACKWARD;  // Q14: the action to queue, kept for the bytes (549 B with it, 549 B without but the bytes still differ; the PDB lists no such local)
+                    DEFAULT_OBJECT eAction = bnewDirForward ? DO_ACTION_MOVE_FORWARD : DO_ACTION_MOVE_BACKWARD;  // Q14: the action to queue, kept for the bytes (549 B with it, 549 B without but the bytes still differ; the PDB lists no such local)
                     if (arActorC.pCurrentProcess)
                         arActorC.pCurrentProcess->QueueAnimationAction(eAction);
                 }
             }
 
-            bool bLastInHalf = LastDirection > 0.0f && !(LastDirection > 0.5f);  // Q14: whether the stored direction lies in the first half, kept for the bytes (with the next flag: 549 B with both, 568 B without both; the PDB lists no such local)
-            bool bCurrInHalf = arfVal > 0.0f && !(arfVal > 0.5f);  // Q14: whether the new direction lies in the first half, kept for the bytes (with the previous flag: 549 B with both, 568 B without both; the PDB lists no such local)
-            if (bLastInHalf != bCurrInHalf)
+            bool bpreviousDirRight = LastDirection > 0.0f && !(LastDirection > 0.5f);  // Q14: whether the stored direction lies in the first half, kept for the bytes (with the next flag: 549 B with both, 568 B without both; the PDB lists no such local)
+            bool bnewDirRight = arfVal > 0.0f && !(arfVal > 0.5f);  // Q14: whether the new direction lies in the first half, kept for the bytes (with the previous flag: 549 B with both, 568 B without both; the PDB lists no such local)
+            if (bpreviousDirRight != bnewDirRight)
             {
-                DEFAULT_OBJECT eAction = bCurrInHalf ? DO_ACTION_MOVE_RIGHT : DO_ACTION_MOVE_LEFT;  // Q14: the action to queue, kept for the bytes (549 B with it, 549 B without but the bytes still differ; the PDB lists no such local)
+                DEFAULT_OBJECT eAction = bnewDirRight ? DO_ACTION_MOVE_RIGHT : DO_ACTION_MOVE_LEFT;  // Q14: the action to queue, kept for the bytes (549 B with it, 549 B without but the bytes still differ; the PDB lists no such local)
                 if (arActorC.pCurrentProcess)
                     arActorC.pCurrentProcess->QueueAnimationAction(eAction);
             }
@@ -532,10 +532,10 @@ void ActorDirectionDegreesChannel<ActorType, ValueType>::operator()(
 {
     // src: reasoned name for the graph variable read by this channel
     const unsigned int freezeDirectionIndex = 2;
-    bool frozen = false;
-    actor.GetGraphVariable(freezeDirectionIndex, frozen);
+    bool bfreezeDirection = false;
+    actor.GetGraphVariable(freezeDirectionIndex, bfreezeDirection);
 
-    if ((!frozen && actor.GetFreezeGraphLocomotionChannel()) || (frozen && frozen == bLastFrozen)) {
+    if ((!bfreezeDirection && actor.GetFreezeGraphLocomotionChannel()) || (bfreezeDirection && bfreezeDirection == bLastFrozen)) {
         direction = LastDirection;
     } else {
         const float minDirection = -180.0f;
@@ -551,7 +551,7 @@ void ActorDirectionDegreesChannel<ActorType, ValueType>::operator()(
 
         LastDirection = direction;
     }
-    bLastFrozen = frozen;
+    bLastFrozen = bfreezeDirection;
 }
 
 template void ActorDirectionDegreesChannel<Actor, float>::operator()(
@@ -747,12 +747,12 @@ struct Subject {
 
 void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, int flags, Subject* subject, float* result)
 {
-    float factor = Actor_GetMaxWardPower(subject);
+    float ffullHealth = Actor_GetMaxWardPower(subject);
     float output = 0.0f;
-    if (factor > 0.0f) {
+    if (ffullHealth > 0.0f) {
         GlobalsBlock* globals = static_cast<GlobalsBlock*>(BSTSingletonImplicit_ActorValue_QInstance());
         float value = subject->helper.scale(globals->context);
-        output = value / factor;
+        output = value / ffullHealth;
     }
     *result = output;
 }

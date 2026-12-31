@@ -130,7 +130,7 @@ bool HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture);
 // src: PC_PDB_2019 0x1412c0c10
 bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
 {
-    bool bResult = false;
+    bool bcanCraft = false;
     if (apFurniture && apFurniture->IsFurniture() &&
         static_cast<TESFurniture*>(apFurniture->data.pObjectReference)->IsWorkbench(apFurniture))
     {
@@ -141,7 +141,7 @@ bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
         case 4:
         case 5:
         case 9:
-            bResult = true;
+            bcanCraft = true;
             break;
         case WORKBENCH_TYPE_POWER_ARMOR:
         {
@@ -149,25 +149,25 @@ bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
                 apFurniture->IsFurniture() ? static_cast<TESFurniture*>(apFurniture->GetObjectReference()) : 0;
             if (pFurniture && pFurniture->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             {
-                bResult = true;
+                bcanCraft = true;
             }
             else
             {
                 NiPointer<TESObjectREFR> spclosestPowerArmor;
                 BSScrapArray<BGSKeyword*> keywordsA(1);
                 keywordsA.Add(PowerArmor_GetFurnitureKeyword());
-                bResult = tes_2->FindClosestReferenceWithKeywordsWithinRadius(keywordsA, apFurniture->data.Location,
+                bcanCraft = tes_2->FindClosestReferenceWithKeywordsWithinRadius(keywordsA, apFurniture->data.Location,
                                                                                     PowerArmor_fWorkbenchMaxPowerArmorDistance_uValue_str, spclosestPowerArmor);
             }
             break;
         }
         case WORKBENCH_TYPE_ARMOR:
-            bResult = ReferenceHasArmor(pPlayer_2, false, apFurniture);
+            bcanCraft = ReferenceHasArmor(pPlayer_2, false, apFurniture);
             break;
         case WORKBENCH_TYPE_WEAPONS:
-            bResult = PlayerHasWeapons(apFurniture);
+            bcanCraft = PlayerHasWeapons(apFurniture);
             break;
         }
     }
-    return bResult;
+    return bcanCraft;
 }

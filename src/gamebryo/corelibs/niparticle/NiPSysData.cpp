@@ -420,18 +420,18 @@ private:
 // src: PC_PDB_2019 0x141c644a0
 void NiPSysData::ResolveAddedParticles() {
     if (m_usActive < m_usAddedParticlesBase) {
-        unsigned short index = m_usActive;
+        unsigned short usIndex = m_usActive;
         m_usActive = m_usAddedParticlesBase + m_usNumAddedParticles;
-        for (; index < m_usAddedParticlesBase; ++index) {
+        for (; usIndex < m_usAddedParticlesBase; ++usIndex) {
             if (m_usActive <= m_usAddedParticlesBase)
                 break;
-            RemoveParticle(index);
+            RemoveParticle(usIndex);
         }
-        if (index < m_usAddedParticlesBase)
-            m_usActive = index;
+        if (usIndex < m_usAddedParticlesBase)
+            m_usActive = usIndex;
 
-        for (unsigned int position = m_usAddedParticlesBase; position < m_usActive; ++position)
-            m_pkVertex[position] = NiPoint3_ZERO;
+        for (unsigned int i = m_usAddedParticlesBase; i < m_usActive; ++i)
+            m_pkVertex[i] = NiPoint3_ZERO;
     } else {
         m_usActive += m_usNumAddedParticles;
     }

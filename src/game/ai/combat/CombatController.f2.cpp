@@ -425,8 +425,8 @@ bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, fl
         }
     }
     if ((static_cast<unsigned char>(unsigned(aFlags.flags[0]) >> 5) & 1) != 0) {
-        const CombatCluster* cluster = group->GetMemberCluster(*spattacker);
-        if (cluster && !cluster->CheckStraightLine(start, arLocation)) {
+        const CombatCluster* pcluster = group->GetMemberCluster(*spattacker);
+        if (pcluster && !pcluster->CheckStraightLine(start, arLocation)) {
             if (afMinDistance < 0 || SqrLength(start - arLocation) < afMinDistance * afMinDistance) {
                 success = false;
                 goto finished;
@@ -437,8 +437,8 @@ bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, fl
     if (success && aFlags.flags[0]) {
         NiPoint3 direction = arLocation - start;
         float length = UnitizeGetLengthCustom(direction);
-        const bool reverse = (aFlags.flags[0] & (int)0x80000000) != 0;
-        if (!reverse && CheckLocation(arLocation, length / afSpeed, aFlags)) {
+        const bool breverse = (aFlags.flags[0] & (int)0x80000000) != 0;
+        if (!breverse && CheckLocation(arLocation, length / afSpeed, aFlags)) {
             success = true;
             goto finished;
         }
@@ -447,11 +447,11 @@ bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, fl
         unsigned count = unsigned(range / fCombatPathingStraightPathIntervalDistance_uValue_str) + (afMinDistance > 0);
         count = count > iCombatPathingStraightPathIntervalMaxCount_uValue_str ? iCombatPathingStraightPathIntervalMaxCount_uValue_str : count < 1 ? 1 : count;
         float step = range / (count + (afMinDistance <= 0));
-        count += reverse != false;
+        count += breverse != false;
         BSPathingLocation actorPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker);
-        NiPoint3 currentLocation = reverse ? start : arLocation;
+        NiPoint3 currentLocation = breverse ? start : arLocation;
         for (unsigned i = 0; i < count && !success; ++i) {
-            unsigned index = reverse ? count - i - 1 : i + 1;
+            unsigned index = breverse ? count - i - 1 : i + 1;
             float distance = length - index * step;
             currentLocation.x = start.x + distance * direction.x;
             currentLocation.y = start.y + distance * direction.y;

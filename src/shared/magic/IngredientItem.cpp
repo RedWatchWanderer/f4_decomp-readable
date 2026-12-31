@@ -298,9 +298,9 @@ public:
 // Marks the owner's four steps one after another.
 void IngredientItem_LearnAllIngredientEffects(UnkFlagOwner* owner)
 {
-    for (uint32_t index = 0; index < 4; ++index)
+    for (uint32_t iindex = 0; iindex < 4; ++iindex)
     {
-        owner->unk180 |= (uint16_t)(1 << index);
+        owner->unk180 |= (uint16_t)(1 << iindex);
         owner->unk68(0x80000000);
     }
 }
@@ -349,14 +349,14 @@ public:
 // src: PC_PDB_2019 0x140075440
 unsigned int IngredientItem::LearnNextIngredientEffect() {
     unsigned int learned = ~0u;
-    unsigned int index = 0;
-    for (; index < 4; ++index) {
-        if (!IsEffectKnown(index))
+    unsigned int inext = 0;
+    for (; inext < 4; ++inext) {
+        if (!IsEffectKnown(inext))
             break;
     }
-    if (index < 4) {
-        SetIngredientEffectLearned(index);
-        learned = index;
+    if (inext < 4) {
+        SetIngredientEffectLearned(inext);
+        learned = inext;
     }
     return learned;
 }
@@ -400,16 +400,16 @@ extern int32_t IngredientItem_iIngredientUseEffectThreshold_uValue_str;
 
 int IngredientItem::AddIngredientUse(uint16_t asUses)
 {
-    int learnedEffect = -1;
+    int uilearnedEffect = -1;
     consumptionProgress += asUses;
-    const int32_t remaining = consumptionProgress - IngredientItem_iIngredientUseEffectThreshold_uValue_str;
-    if (remaining >= 0)
+    const int32_t ithresholdExcess = consumptionProgress - IngredientItem_iIngredientUseEffectThreshold_uValue_str;
+    if (ithresholdExcess >= 0)
     {
-        learnedEffect = LearnNextIngredientEffect();
-        consumptionProgress = static_cast<uint16_t>(remaining);
+        uilearnedEffect = LearnNextIngredientEffect();
+        consumptionProgress = static_cast<uint16_t>(ithresholdExcess);
     }
     MarkEffectsChanged();
-    return learnedEffect;
+    return uilearnedEffect;
 }
 }   // namespace ns_IngredientItem_AddIngredientUse
 
@@ -1522,19 +1522,19 @@ typedef void (*ClearSlot)(HashSlot* value, HashSlot* storage);
 
 void BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy(HashTable* table, ClearSlot aFunctor, bool abFreeMemory)
 {
-    HashSlot* slot = table->slots;
-    if (slot)
+    HashSlot* pentry = table->slots;
+    if (pentry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining != 0)
+        uint32_t uisize = table->capacity;
+        while (uisize != 0)
         {
-            --remaining;
-            if (slot->next)
+            --uisize;
+            if (pentry->next)
             {
-                aFunctor(slot, slot);
-                slot->next = 0;
+                aFunctor(pentry, pentry);
+                pentry->next = 0;
             }
-            ++slot;
+            ++pentry;
         }
 
         if (abFreeMemory)
@@ -2782,7 +2782,7 @@ void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table
     typedef ScatterGrowSlot<uint64_t, 8> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2799,8 +2799,8 @@ void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2811,7 +2811,7 @@ void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy
@@ -2857,29 +2857,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

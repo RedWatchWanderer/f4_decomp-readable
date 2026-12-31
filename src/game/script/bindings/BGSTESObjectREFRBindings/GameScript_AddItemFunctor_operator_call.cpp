@@ -325,18 +325,18 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hContainer, pcontainer);
     if (pcontainer)
     {
-        TESForm* pitem = TESForm_GetFormByNumericID(uiItemFormID);
-        if (pitem)
+        TESForm* pform = TESForm_GetFormByNumericID(uiItemFormID);
+        if (pform)
         {
-            TESObjectREFR* pitemRef = pitem->IsReference();
-            unsigned short usFlags = 0;
+            TESObjectREFR* pitemRef = pform->IsReference();
+            unsigned short uupdate3DModel = 0;
             Actor* pactor = pcontainer->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(pcontainer)) : 0;
             BGSObjectInstance pcurrentWeapon(0, 0);
             if (pitemRef)
-                pitem = pitemRef->data.pObjectReference;
-            if (pactor && static_cast<int>(pactor->GetWeaponState()) >= 3 && (pitem->cFormType == 0x2b || pitem->cFormType == 0x2c))
+                pform = pitemRef->data.pObjectReference;
+            if (pactor && static_cast<int>(pactor->GetWeaponState()) >= 3 && (pform->cFormType == 0x2b || pform->cFormType == 0x2c))
             {
-                usFlags = pactor->currentProcess->GetAll3DUpdateFlags();
+                uupdate3DModel = pactor->currentProcess->GetAll3DUpdateFlags();
                 pcurrentWeapon = pactor->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             }
             if (usUniqueID)
@@ -349,7 +349,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 }
                 else
                 {
-                    GameScript_AddNonRefItem(pcontainer, pitem, iCount, bSilent, uiStackID, pVM);
+                    GameScript_AddNonRefItem(pcontainer, pform, iCount, bSilent, uiStackID, pVM);
                 }
             }
             else if (pitemRef)
@@ -360,7 +360,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
             }
             else
             {
-                GameScript_AddNonRefItem(pcontainer, pitem, iCount, bSilent, uiStackID, pVM);
+                GameScript_AddNonRefItem(pcontainer, pform, iCount, bSilent, uiStackID, pVM);
             }
             if (pactor && pcurrentWeapon.pObject)
             {
@@ -368,7 +368,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 if (pbestWeap.pObject == pcurrentWeapon.pObject && pbestWeap.spInstanceData.pPtr == pcurrentWeapon.spInstanceData.pPtr)
                 {
                     pactor->currentProcess->ClearAll3DUpdateFlags();
-                    pactor->currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(usFlags));
+                    pactor->currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(uupdate3DModel));
                 }
             }
         }

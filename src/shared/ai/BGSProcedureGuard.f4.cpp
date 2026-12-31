@@ -307,18 +307,18 @@ extern Actor* pPlayer_2;
 void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* guard = &arContext.rParams.rActor;
-    AIProcess* process = guard->currentProcess;
-    if (!process || Actor_GetProcessLevel(guard) != 0 || !pWarnAndAttackArea->IsRefAt(guard))
+    AIProcess* pproc = guard->currentProcess;
+    if (!pproc || Actor_GetProcessLevel(guard) != 0 || !pWarnAndAttackArea->IsRefAt(guard))
         return;
 
-    PackageTarget* suspiciousOf = pSuspiciousOf;
-    if (suspiciousOf) {
-        const PACK_TARG_TYPE type = suspiciousOf->GetTargType();
-        if (type == kTargetNone ||
-            (type == kTargetObject && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
-            (type == kTargetObjectType && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
-            (type == kTargetLinkedReference && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
-            suspiciousOf = nullptr;
+    PackageTarget* pmodifiedSuspicion = pSuspiciousOf;
+    if (pmodifiedSuspicion) {
+        const PACK_TARG_TYPE etype = pmodifiedSuspicion->GetTargType();
+        if (etype == kTargetNone ||
+            (etype == kTargetObject && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
+            (etype == kTargetObjectType && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
+            (etype == kTargetLinkedReference && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
+            pmodifiedSuspicion = nullptr;
         }
     }
 
@@ -330,7 +330,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
             GetRefSmartPointer(spguardedRef->extraList->GetContainerReferenceHandle());
         if (spholder) {
             spguardedRef = spholder;
-            process->SetTarget(guard,
+            pproc->SetTarget(guard,
                 BSPointerHandleManagerInterface<TESObjectREFR>::GetHandle(spguardedRef));
         }
         spguardedRef->extraList->AddGuard(guard, appTimer_uiLastTime, false);
@@ -339,16 +339,16 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
 
     GuardUtils::FindActorToWarn functor;
     GuardUtils_FindActorToWarn_ctor(&functor, *guard, arContext.rParams.quest, spguardedRef,
-        suspiciousOf, nullptr, pWarnOnlyArea, pWarnAndAttackArea, pAttackImmediatelyArea);
-    process->ForEachActorKnowledge(functor);
-    if (!AIProcess_GetHostileGuard(process) && functor.CheckSuspicions(pPlayer_2))
-        process->SetHostileGuard(true);
+        pmodifiedSuspicion, nullptr, pWarnOnlyArea, pWarnAndAttackArea, pAttackImmediatelyArea);
+    pproc->ForEachActorKnowledge(functor);
+    if (!AIProcess_GetHostileGuard(pproc) && functor.CheckSuspicions(pPlayer_2))
+        pproc->SetHostileGuard(true);
 
     if (functor.actorToWarn) {
         BSPointerHandle<Actor> hwarnedActor =
             BSPointerHandleManagerInterface<Actor>::GetHandle(functor.actorToWarn);
         guard->InitiateImmediateWarningGuardPackage(hwarnedActor, pWarnAndAttackArea, hguardedRef,
-            suspiciousOf, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
+            pmodifiedSuspicion, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
     }
 }
 

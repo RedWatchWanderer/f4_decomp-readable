@@ -246,13 +246,13 @@ struct VTablePredicateObject
 
 bool MagicItem_CanCastUnderwater(VTablePredicateObject* object)
 {
-    bool outside = true;
+    bool bok = true;
     int result = object->vtable->entries[107](object);
     if (result >= 2 && result <= 4)
     {
-        outside = false;
+        bok = false;
     }
-    return outside;
+    return bok;
 }
 
 // @f4 0x1400779a0  shared/magic/MagicItem.cpp:1043
@@ -689,9 +689,9 @@ bool AlchemyItem::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_FULL:
@@ -1191,7 +1191,7 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
 {
     if (!pAVEffectSetting)
     {
-        Entry* best = 0;
+        Entry* pavEffect = 0;
         int bestAmount = 0x80000000;
         bool mode2 = Mode() == 2;
         for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
@@ -1200,11 +1200,11 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
             EffectSetting* p = entries[i]->part;
             if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->extra != 0))
             {
-                best = entries[i];
+                pavEffect = entries[i];
                 bestAmount = amount;
             }
         }
-        pAVEffectSetting = best ? best->part : 0;
+        pAVEffectSetting = pavEffect ? pavEffect->part : 0;
     }
     return pAVEffectSetting;
 }
@@ -1292,14 +1292,14 @@ void MagicItem::Preload()
         {
             AllocationTagScope scope(0x57);
 
-            void* aveEffect = MagicItem_GetAVEffect(this);
+            void* pavEffectSetting = MagicItem_GetAVEffect(this);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
             void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xf0, 0, false);
             QueuedFile* queuedFile;
             if (memory != nullptr)
-                queuedFile = (QueuedFile*)QueuedMagicItem_ctor(memory, this, aveEffect);
+                queuedFile = (QueuedFile*)QueuedMagicItem_ctor(memory, this, pavEffectSetting);
             else
                 queuedFile = nullptr;
 
@@ -1497,7 +1497,7 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
   EffectSetting *main = MagicItem_GetAVEffect(magic);
   unsigned type = magic->methods->getSpellType(magic);
   bool restricted = type == 1 || type == 4 || type == 10;
-  bool explosion = MagicItem_HasAreaEffect(magic);
+  bool bhasArea = MagicItem_HasAreaEffect(magic);
   bool aimed = magic->methods->getDelivery(magic) == 2;
   if (main) {
     if (main->visual() && BSFixedString_QLength(&main->visual()->path))
@@ -1507,12 +1507,12 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
         arVisitor->visit(main->castingArt);
       if (aimed && main->projectile)
         arVisitor->visit(main->projectile);
-      if (explosion && main->explosion)
+      if (bhasArea && main->explosion)
         arVisitor->visit(main->explosion);
       if (main->dualCast) {
         if (aimed && main->dualCast->Data_pProjectile)
           arVisitor->visit(main->dualCast->Data_pProjectile);
-        if (explosion && main->dualCast->explosion)
+        if (bhasArea && main->dualCast->explosion)
           arVisitor->visit(main->dualCast->explosion);
         if (main->dualCast->hitArt &&
             BSFixedString_QLength(&main->dualCast->hitArt->path))
@@ -1940,8 +1940,8 @@ bool HasEntryOfType2D(const void* owner)
     const BSTArrayBase* array =
         reinterpret_cast<const BSTArrayBase*>(bytes + 0xA8);
 
-    for (uint32_t index = 0; index < array->size; ++index) {
-        const uint8_t* entry = static_cast<const uint8_t* const*>(allocator->data)[index];
+    for (uint32_t i = 0; i < array->size; ++i) {
+        const uint8_t* entry = static_cast<const uint8_t* const*>(allocator->data)[i];
         if (entry) {
             const uint8_t* object = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
             if (object && EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(object + 0xD0)) == 0x2D)
@@ -2253,13 +2253,13 @@ void* FindEntryForCurrentIdentity(void* owner)
         *reinterpret_cast<BSTArrayHeapAllocator*>(bytes + 0x98);
     BSTArrayBase& entries = *reinterpret_cast<BSTArrayBase*>(bytes + 0xa8);
 
-    for (uint32_t index = 0; index < entries.size; ++index) {
+    for (uint32_t i = 0; i < entries.size; ++i) {
         unsigned char* entry = static_cast<unsigned char*>(
-            static_cast<void**>(allocator.data)[index]);
+            static_cast<void**>(allocator.data)[i]);
         if (entry) {
             void* identity = *reinterpret_cast<void**>(entry + 0x10);
             if (identity == EffectSettingCollection_GetUsageMonitorEffectSetting())
-                return static_cast<void**>(allocator.data)[index];
+                return static_cast<void**>(allocator.data)[i];
         }
     }
 
@@ -2430,10 +2430,10 @@ extern "C" int32_t EffectItem_GetArea(CombatCandidate* self);
 // src: reasoned name
 void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnly, CombatCandidate** arpCostliestItem, int32_t* ariMaxCost)
 {
-    int32_t value = (int32_t)EffectItem_GetCost(apItem, 0);
+    int32_t ithisCost = (int32_t)EffectItem_GetCost(apItem, 0);
     if ((apItem->m_pThing->m_ucFlags & 1) == 0)
     {
-        if (value > *ariMaxCost)
+        if (ithisCost > *ariMaxCost)
         {
             if (abAreaOnly)
             {
@@ -2447,7 +2447,7 @@ void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnl
                     return;
             }
             *arpCostliestItem = apItem;
-            *ariMaxCost = value;
+            *ariMaxCost = ithisCost;
         }
     }
 }

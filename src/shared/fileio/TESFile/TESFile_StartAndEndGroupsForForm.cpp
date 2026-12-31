@@ -72,17 +72,17 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
         return;
     }
 
-    FORM_GROUP* pStopGroup = 0;
+    FORM_GROUP* pstopgroup = 0;
     BSSimpleList<FORM_GROUP*>* pNode = &m_grouplist;
     while (pNode) {
         FORM_GROUP* pGroup = pNode->m_item;
         if (pGroup && !apForm->BelongsInGroup(&pGroup->GroupData, true, true)) {
-            pStopGroup = pGroup;
+            pstopgroup = pGroup;
         }
         pNode = pNode->m_pkNext;
     }
 
-    if (pStopGroup) {
+    if (pstopgroup) {
         FORM_GROUP* pGroup = m_grouplist.m_item;
         while (pGroup) {
             // Q14: inlined TESFile::EndGroup() (0x140130740)
@@ -97,7 +97,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
                 }
                 CloseGroup();
             }
-            if (pGroup == pStopGroup) {
+            if (pGroup == pstopgroup) {
                 break;
             }
             pGroup = m_grouplist.m_item;

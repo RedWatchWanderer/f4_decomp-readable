@@ -279,8 +279,8 @@ ShaderReferenceEffect::ShaderReferenceEffect(ReferenceEffectController &arContro
   pEffectData = arController.GetEffectShader();
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-  NiAVObject *p3D;
-  if (sptarget.pObject == pPlayer_2 && (p3D = pPlayer_2->Get3D(false)) != 0 && !p3D->GetAppCulled())
+  NiAVObject *p3d;
+  if (sptarget.pObject == pPlayer_2 && (p3d = pPlayer_2->Get3D(false)) != 0 && !p3d->GetAppCulled())
     uiFlags |= 1;
   else
     uiFlags &= ~1u;
@@ -639,8 +639,8 @@ void ShaderReferenceEffect::UpdatePosition()
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     NiAVObject* pRoot = GetAttachRoot();
-    const bool bRootChanged = spLastRootNode != pRoot;
-    if (!bRootChanged && !((uint8_t)(uiFlags >> 2) & 1)) {
+    const bool brootChanged = spLastRootNode != pRoot;
+    if (!brootChanged && !((uint8_t)(uiFlags >> 2) & 1)) {
         return;
     }
     if (!bFinished && spLastRootNode && pEffectData && pEffectShaderData && !uiPushCount) {
@@ -648,7 +648,7 @@ void ShaderReferenceEffect::UpdatePosition()
         pEffectData->StartEffectShader(pRoot, pEffectShaderData, false);
     }
     uiFlags &= ~4;
-    if (bRootChanged && spLastRootNode) {
+    if (brootChanged && spLastRootNode) {
         if (sptarget && sptarget == TESObjectREFR_pPlayerRefr && sptarget->Unk08E()) {
             uiFlags |= 1;
         } else {
@@ -1608,8 +1608,8 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
     const Actor* actor = sptarget.object
         ? (sptarget.object->GetFormType() == TESForm::kActorReference ? static_cast<Actor*>(sptarget.object) : 0)
         : 0;
-    const TESRace* race = actor ? actor->GetRace() : 0;
-    if (race && race->BlocksShaderStacking())
+    const TESRace* prace = actor ? actor->GetRace() : 0;
+    if (prace && prace->BlocksShaderStacking())
         match = false;
     return match;
 }

@@ -369,9 +369,9 @@ inline float Distance(const NiPoint3 &a, const NiPoint3 &b) {
 void MovementAgentPathFollowerFlight::UpdateSmallDelta(
     MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
   if (spRequest) {
-    bool stopAtGoal = ShouldStopAtGoal();
+    bool bstopAtGoalC = ShouldStopAtGoal();
     if ((State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE || State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE) &&
-        stopAtGoal) {
+        bstopAtGoalC) {
       NiPoint3 currentLocation, loc;
       pMovementState->DoGetLocation(currentLocation);
       const NiPoint3 &goal = spRequest->Goal.Location.Location;
@@ -398,7 +398,7 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(
       if (GetApproachingFaceGoal())
         target = minSpeed;
       float gain = fFlightSpeedGainC_uValue_str;
-      if (stopAtGoal) {
+      if (bstopAtGoalC) {
         float fdistToGoal = 0;
         if (GetDistanceToCurrentGoal(fdistToGoal) &&
             fdistToGoal < fFlightDistToStopGoalForEaseInC_uValue_str) {
@@ -546,8 +546,8 @@ bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controll
         elapsed = IMovementState_GetMaxSpeed(controller->clock);
     }
     float limit = fFlightPathFaceTargetDistScaleC_uValue_str * elapsed;
-    float value = 0.0f;
-    if (controller->state - 2 <= 1 || (controller->gauge.GetValue(&value) && value < limit)) {
+    float fdistToGoal = 0.0f;
+    if (controller->state - 2 <= 1 || (controller->gauge.GetValue(&fdistToGoal) && fdistToGoal < limit)) {
         return true;
     }
     return false;
@@ -687,7 +687,7 @@ static inline float Clamp(float value, float minimum, float maximum) {
 void MovementAgentPathFollowerFlight::ProcessUpdate(
     const MovementPlannerUpdateDataSmallDelta &arUpdateData,
     MovementPlannerAgentReturnDataSmallDelta &arRetData) {
-  const float speed = Queries(pMovementState)->GetSpeed(pMovementState);
+  const float fspeed = Queries(pMovementState)->GetSpeed(pMovementState);
   NiPoint3 movementDirection;
   IMovementState_GetDirectionVector(pMovementState, movementDirection, false);
   const bool lastCurve =
@@ -695,16 +695,16 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       (spRequest && Curve.EndsAt(spRequest->Goal.Location.Location));
   NiPoint3 targetAngles;
   Queries(pMovementState)->GetAngles(pMovementState, targetAngles);
-  float goalAngle;
-  bool faceGoal;
+  float goalAngleToFace;
+  bool hasGoalAngleToFace;
   if (!CurrentFaceTarget.HasFaceTarget() && spRequest &&
       (spRequest->Goal.Location.uiClientData & 12) == 4) {
-    faceGoal = true;
+    hasGoalAngleToFace = true;
     const BSPathingGoal &goal = spRequest->Goal;
-    goalAngle = goal.GetZAngle(goal.Location.Location, FLT_MAX);
+    goalAngleToFace = goal.GetZAngle(goal.Location.Location, FLT_MAX);
   } else {
-    faceGoal = false;
-    goalAngle = 0.0f;
+    hasGoalAngleToFace = false;
+    goalAngleToFace = 0.0f;
   }
   if (spPath) {
     NiPoint3 currentLocation;
@@ -720,22 +720,22 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       movementDirection = spRequest->Goal.Location.Location - currentLocation;
       movementDirection.Unitize();
       if (State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE &&
-          IsAtGoalAngle(targetAngles.z, goalAngle))
+          IsAtGoalAngle(targetAngles.z, goalAngleToFace))
         State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
-    } else if (speed != 0.0f) {
-      float delta = speed * arUpdateData.fTimeDelta;
-      float distance = State.fCurveDistanceTraveled + delta;
+    } else if (fspeed != 0.0f) {
+      float fspeedDelta = fspeed * arUpdateData.fTimeDelta;
+      float distance = State.fCurveDistanceTraveled + fspeedDelta;
       State.fCurveDistanceTraveled = distance;
       if (distance >= Curve.QApproximateLength() || !uiCurPathNodeIndex) {
         if (lastCurve && uiCurPathNodeIndex > 0) {
-          if (faceGoal && !IsAtGoalAngle(targetAngles.z, goalAngle))
+          if (hasGoalAngleToFace && !IsAtGoalAngle(targetAngles.z, goalAngleToFace))
             State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE;
           else
             State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
         }
-        State.fCurveDistanceTraveled = distance - delta;
+        State.fCurveDistanceTraveled = distance - fspeedDelta;
         NextCurve(currentLocation, movementDirection);
-        State.fCurveDistanceTraveled += delta;
+        State.fCurveDistanceTraveled += fspeedDelta;
       }
       Curve.GetTangentAtDistance(State.fCurveDistanceTraveled,
                                  movementDirection);
@@ -747,7 +747,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
     }
   }
   arRetData.Translation = WeightedModifier<MovementVector>(
-      MovementVector(movementDirection, IMovementState_NormalizeSpeed(pMovementState, speed)),
+      MovementVector(movementDirection, IMovementState_NormalizeSpeed(pMovementState, fspeed)),
       1.0f);
   bool useBank = true;
   if (IMovementState_CanStrafe(pMovementState) || GetApproachingFaceGoal()) {
@@ -755,8 +755,8 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       targetAngles.x = targetAngles.y = 0;
       CurrentFaceTarget.ComputeTargetAngle(*pMovementState, targetAngles);
       useBank = false;
-    } else if (faceGoal) {
-      targetAngles = NiPoint3(0, 0, goalAngle);
+    } else if (hasGoalAngleToFace) {
+      targetAngles = NiPoint3(0, 0, goalAngleToFace);
       useBank = false;
     }
   }

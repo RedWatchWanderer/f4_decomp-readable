@@ -335,9 +335,9 @@ private:
 NiObject* BSClothExtraData::CreateClone(NiCloningProcess& arCloning)
 {
     AutoMemContext context(kCloth);
-    BSClothExtraData* clone = new BSClothExtraData;
-    CopyMembers(clone, arCloning);
-    return clone;
+    BSClothExtraData* pclone = new BSClothExtraData;
+    CopyMembers(pclone, arCloning);
+    return pclone;
 }
 }   // namespace ns_BSClothExtraData_CreateClone
 

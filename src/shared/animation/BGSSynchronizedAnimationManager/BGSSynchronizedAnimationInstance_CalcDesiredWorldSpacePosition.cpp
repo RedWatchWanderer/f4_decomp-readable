@@ -376,7 +376,7 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
             pLeadCharacter->CurrentTransWS.m_Translate.z -= (character.CurrentOffsetMS.m_Translate.z - fHeightToLead) * fGain;
 
             // Both characters move by the mean of their last height changes, when that is downward.
-            float fZDelta = NiMin((pLeadCharacter->LastFrameZDelta + character.LastFrameZDelta) * 0.5f, 0.0f);
+            float minZOffset = NiMin((pLeadCharacter->LastFrameZDelta + character.LastFrameZDelta) * 0.5f, 0.0f);
 
             ObjectRefPtr spleadRef(pLeadCharacter->hRefr);
             ObjectRefPtr spRef(character.hRefr);
@@ -391,12 +391,12 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
                     if (pLeadController && pController && !pLeadController->GetSupportBody() && !pController->GetSupportBody())
                     {
                         const hkVector4f& gravity = spleadRef->pParentCell->GetbhkWorld()->GetGravity();
-                        fZDelta += gravity.getComponent(2).getReal() * fHk2BSScaleSC_BGSSynchronizedAnimationManager * 0.5f * appTimer.QDeltaSeconds() * appTimer.QDeltaSeconds();
+                        minZOffset += gravity.getComponent(2).getReal() * fHk2BSScaleSC_BGSSynchronizedAnimationManager * 0.5f * appTimer.QDeltaSeconds() * appTimer.QDeltaSeconds();
                     }
                 }
             }
-            character.CurrentTransWS.m_Translate.z += fZDelta;
-            pLeadCharacter->CurrentTransWS.m_Translate.z += fZDelta;
+            character.CurrentTransWS.m_Translate.z += minZOffset;
+            pLeadCharacter->CurrentTransWS.m_Translate.z += minZOffset;
 
             NiPoint3 desiredEuler;
             NiPoint3 offsetEuler;

@@ -72,9 +72,9 @@ bool NiSkinData::IsEqual(NiObject* pkObject) {
         return false;
     }
 
-    for (unsigned int ui = 0; ui < m_uiBones; ui++) {
-        BoneData* pkBoneData = &m_pkBoneData[ui];
-        BoneData* pkOtherBoneData = &pkData->m_pkBoneData[ui];
+    for (unsigned int i = 0; i < m_uiBones; i++) {
+        BoneData* pkBoneData = &m_pkBoneData[i];
+        BoneData* pkOtherBoneData = &pkData->m_pkBoneData[i];
 
         if (pkBoneData->m_kSkinToBone != pkOtherBoneData->m_kSkinToBone) {
             return false;
@@ -87,20 +87,20 @@ bool NiSkinData::IsEqual(NiObject* pkObject) {
         }
 
         unsigned int uiVerts = pkBoneData->m_usVerts;
-        unsigned int j = 0;
+        unsigned int v = 0;
         if (uiVerts != 0) {
             const unsigned int nVerts = uiVerts;
             do {
-                if (pkBoneData->m_pkBoneVertData[j].m_usVert !=
-                    pkOtherBoneData->m_pkBoneVertData[j].m_usVert) {
+                if (pkBoneData->m_pkBoneVertData[v].m_usVert !=
+                    pkOtherBoneData->m_pkBoneVertData[v].m_usVert) {
                     return false;
                 }
-                if (pkBoneData->m_pkBoneVertData[j].m_fWeight !=
-                    pkOtherBoneData->m_pkBoneVertData[j].m_fWeight) {
+                if (pkBoneData->m_pkBoneVertData[v].m_fWeight !=
+                    pkOtherBoneData->m_pkBoneVertData[v].m_fWeight) {
                     return false;
                 }
-                j++;
-            } while (j < nVerts);
+                v++;
+            } while (v < nVerts);
         }
     }
 

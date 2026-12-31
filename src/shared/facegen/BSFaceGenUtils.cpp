@@ -436,15 +436,15 @@ static __forceinline void Help_3(Object2* value4)
 void* BSFaceGenUtils_GetFaceGenMorphData(BSTriShape* apGeom)
 {
 
-    Object* value2;
+    Object* pextra;
     void* spmorph;
 
 
-    Help_1(apGeom, value2);
+    Help_1(apGeom, pextra);
     spmorph = 0;
-    if (value2 != 0)
+    if (pextra != 0)
     {
-        void* hoist0 = (&value2->m18)[0];
+        void* hoist0 = (&pextra->m18)[0];
         if (hoist0 != 0)
         {
             BSFaceGenModel_GetMorph(hoist0, &spmorph);
@@ -1348,9 +1348,9 @@ extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* apNPC, BSFaceGe
             BSFixedString_ctor_char(&cname, name);
             if (apFaceNode != nullptr) {
                 void** vtbl2 = *reinterpret_cast<void***>(apFaceNode);
-                void* found = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(apFaceNode, &cname);
-                if (found != nullptr) {
-                    BSFaceGenUtils_PrepareHeadGeometry(apNPC, found, apHeadPart);
+                void* pobj = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(apFaceNode, &cname);
+                if (pobj != nullptr) {
+                    BSFaceGenUtils_PrepareHeadGeometry(apNPC, pobj, apHeadPart);
                     result = true;
                 }
             }
@@ -2021,12 +2021,12 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
     {
         void* result = apThis->vf139(0);
         NiNode* result2 = apThis->GetFaceNodeSkinned();
-        void* result3 = Actor_GetNPC(apThis);
+        void* pnpc = Actor_GetNPC(apThis);
         BSFaceGenUtils* value16 = apThis;
-        if (result3 != 0)
+        if (pnpc != 0)
         {
-            BSFaceGenUtils_PrepareHeadPart(result2, apHeadPartToAdd, result3, (uint8_t)(((unsigned int)apThis->uiMoreFlags >> 5) & 1));
-            TESNPC_ApplyAllCustomizationMorphs(result3, apHeadPartToAdd, result2);
+            BSFaceGenUtils_PrepareHeadPart(result2, apHeadPartToAdd, pnpc, (uint8_t)(((unsigned int)apThis->uiMoreFlags >> 5) & 1));
+            TESNPC_ApplyAllCustomizationMorphs(pnpc, apHeadPartToAdd, result2);
             NiObject* result6 = result2->GetObjectByName(&apHeadPartToAdd->m170);
             BSFaceGenUtils* value13 = apThis;
             if (result6 != 0)
@@ -2034,13 +2034,13 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
                 void* result7 = result6->IsTriShape();
                 if (result7 != 0)
                 {
-                    TESNPC_ApplyWeightFaceMorph_BSTriShape(result3, result7);
+                    TESNPC_ApplyWeightFaceMorph_BSTriShape(pnpc, result7);
                     if (BSFaceGenManager_bUseRaceMorph_uValue_str != 0 || BSFaceGenManager_bUseCustomizationMorphs_uValue_str != 0)
                     {
                         tmp = 1;
                         BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(result2, &tmp);
                     }
-                    BSFaceGenUtils_PrepareHeadPartForShaders(result2, apHeadPartToAdd, result3, 0);
+                    BSFaceGenUtils_PrepareHeadPartForShaders(result2, apHeadPartToAdd, pnpc, 0);
                     BSFaceGenNiNode_FixSkinInstances(result2, result, result7, 0);
                     UpdateData.m8 = 0;
                     UpdateData.m10 = 0;
@@ -2050,10 +2050,10 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
                 }
                 value13 = (BSFaceGenUtils*)result7;
             }
-            unsigned char result13 = TESNPC_IsHeadPartInArray(result3, apHeadPartToAdd);
+            unsigned char result13 = TESNPC_IsHeadPartInArray(pnpc, apHeadPartToAdd);
             if (result13 == 0)
             {
-                TESNPC_AddHeadPart(result3, apHeadPartToAdd, 1, 0, result13);
+                TESNPC_AddHeadPart(pnpc, apHeadPartToAdd, 1, 0, result13);
             }
             value16 = value13;
         }
@@ -2078,15 +2078,15 @@ struct Args {
 
 extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* apActor, BGSHeadPart* apHeadPartToRemove)
 {
-    void* rdi = Actor_GetNPC(apActor);
+    void* pnpc = Actor_GetNPC(apActor);
     void** vtable2 = apActor->vtable;
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtable2[0x81])(apActor);
-    if (rdi != nullptr && rax != nullptr) {
+    void* pfacenode = reinterpret_cast<void*(*)(void*)>(vtable2[0x81])(apActor);
+    if (pnpc != nullptr && pfacenode != nullptr) {
         Args processReplaceHeadPart;
-        processReplaceHeadPart.unk00 = rdi;
-        processReplaceHeadPart.unk08 = rax;
+        processReplaceHeadPart.unk00 = pnpc;
+        processReplaceHeadPart.unk08 = pfacenode;
         processReplaceHeadPart.unk10 = apHeadPartToRemove;
-        BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(rax, &processReplaceHeadPart);
+        BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(pfacenode, &processReplaceHeadPart);
     }
 }
 }   // namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor
@@ -2411,9 +2411,9 @@ namespace BSFaceGenUtils {
         }
 
         if (DefaultRace_pForm && actor.race != DefaultRace_pForm) {
-            const BGSColorForm* hairColor = firstParent.GetHairColor();
-            if (hairColor)
-                actor.SetHairColor(const_cast<BGSColorForm*>(hairColor));
+            const BGSColorForm* phair = firstParent.GetHairColor();
+            if (phair)
+                actor.SetHairColor(const_cast<BGSColorForm*>(phair));
         }
 
         {
@@ -2927,13 +2927,13 @@ void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* target, CallArgs
 
 void BSFaceGenUtils_FindFace(TESObjectREFR* apRefObject, void* apFace, void* apHair, void* apHairline, void* apEyes)
 {
-    void* target = apRefObject->GetTarget();
+    void* pfacenode = apRefObject->GetTarget();
     CallArgs args;
     args.first = apFace;
     args.second = apHairline;
     args.third = apHair;
     args.fourth = apEyes;
-    BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(target, &args);
+    BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(pfacenode, &args);
 }
 }   // namespace ns_BSFaceGenUtils_FindFace
 
@@ -4073,10 +4073,10 @@ struct BSFaceGenUtilsBoneIndexFunctor {
 BSVisitControl BSFaceGenUtilsBoneIndexFunctor::operator()(BSGeometry* apGeometry) const
 {
     BSShaderMaterial* pRawMaterial = apGeometry->pShaderProperty ? apGeometry->pShaderProperty->pMaterial : 0;
-    BSShaderProperty* pShaderProperty = apGeometry->pShaderProperty;
+    BSShaderProperty* pprop = apGeometry->pShaderProperty;
     BSShaderMaterial* pMaterial = (pRawMaterial && pRawMaterial->GetType() == 2) ? pRawMaterial : 0;
 
-    if (pShaderProperty && pShaderProperty->HasFlag(2) && !pShaderProperty->HasFlag(0x40000) && pMaterial && pMaterial->GetFeature() != 6) {
+    if (pprop && pprop->HasFlag(2) && !pprop->HasFlag(0x40000) && pMaterial && pMaterial->GetFeature() != 6) {
         apGeometry->RemoveExtraData(bted);
 
         NiSkinInstance* pSkin = apGeometry->pSkinInstance;
@@ -4104,7 +4104,7 @@ BSVisitControl BSFaceGenUtilsBoneIndexFunctor::operator()(BSGeometry* apGeometry
                 pExtraData->IncRefCount();
 
             apGeometry->AddExtraData(bted, pExtraData);
-            pShaderProperty->iFadeNode = 0x7fffffff;
+            pprop->iFadeNode = 0x7fffffff;
 
             if (pExtraData)
                 pExtraData->DecRefCount();
@@ -4355,7 +4355,7 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);  
 // when the total beats the best so far, records it as the best (kind 2) with the form's id. Keeps visiting.
 uint32_t BSFaceGenUtils_lambda_47265ef1_operator_call(SkinWeightCapture* capture, void** arName)
 {
-    float total = 0.0f;
+    float fmyscore = 0.0f;
     for (uint32_t i = 0; i < 12; ++i) {
         SkinWeightSlot* slots = *capture->slots;
         char pfixedname[256];
@@ -4363,13 +4363,13 @@ uint32_t BSFaceGenUtils_lambda_47265ef1_operator_call(SkinWeightCapture* capture
         if (!(0.0f >= slots[i].weight)) {
             void** object = slots[i].object;
             if (object && (*arName == *object || !_stricmp(BSFixedString_QString(object), pfixedname))) {
-                total += slots[i].weight;
+                fmyscore += slots[i].weight;
             }
         }
     }
-    if (total >= *capture->best) {
+    if (fmyscore >= *capture->best) {
         *capture->kind = 2;
-        *capture->best = total;
+        *capture->best = fmyscore;
         *capture->bestID = *reinterpret_cast<uint32_t*>(*capture->form + 0x88);
     }
     return BSContainer::Continue;
@@ -4943,16 +4943,16 @@ BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_
         if (obj)
         {
             const char* name = apHeadPart->strName.BSFixedString_QString();
-            BSClothExtraData* cloth = BSClothUtils_CreateClothFor3d(*obj, name, rTransform, rpParent);
-            if (cloth && rpRef)
+            BSClothExtraData* pclothExtra = BSClothUtils_CreateClothFor3d(*obj, name, rTransform, rpParent);
+            if (pclothExtra && rpRef)
             {
-                cloth->BSClothExtraData_SetSettleOnTransitionToSim(rpRef == TESObjectREFR_pPlayerRefr);
+                pclothExtra->BSClothExtraData_SetSettleOnTransitionToSim(rpRef == TESObjectREFR_pPlayerRefr);
                 TESObjectCELL* cell = rpRef->parentCell;
                 if (cell)
                 {
-                    bhkWorld* world = cell->TESObjectCELL_GetbhkWorld();
-                    if (world)
-                        cloth->BSClothExtraData_SetWorld(world->pClothWorld);
+                    bhkWorld* pw = cell->TESObjectCELL_GetbhkWorld();
+                    if (pw)
+                        pclothExtra->BSClothExtraData_SetWorld(pw->pClothWorld);
                 }
             }
         }
@@ -5492,14 +5492,14 @@ unsigned int ArrayPartitionRecursive_BSFaceGenUtils(SortedRange* range, void* it
 void ArrayQuickSortRecursive_BSFaceGenUtils(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BSFaceGenUtils(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSFaceGenUtils(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSFaceGenUtils(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSFaceGenUtils(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSFaceGenUtils
@@ -7038,17 +7038,17 @@ namespace BSVisit
 template <class Visitor>
 BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* apAVObject, Visitor& visitor)
 {
-    BSVisitControl control = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject) {
         if (NiNode* node = apAVObject->AsNode()) {
             const unsigned int childCount = node->GetChildren().GetSize();
-            for (unsigned int index = 0; index < childCount && control != kStop; ++index)
-                control = TraverseScenegraphAVObjectsPostOrder(node->GetChildren()[index].get(), visitor);
+            for (unsigned int index = 0; index < childCount && econtrol != kStop; ++index)
+                econtrol = TraverseScenegraphAVObjectsPostOrder(node->GetChildren()[index].get(), visitor);
         }
-        if (control != kStop)
-            control = visitor(apAVObject);
+        if (econtrol != kStop)
+            econtrol = visitor(apAVObject);
     }
-    return control;
+    return econtrol;
 }
 
 template BSVisitControl TraverseScenegraphAVObjectsPostOrder(
@@ -7090,11 +7090,11 @@ int BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(NiAVObject* apAVO
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = CacheBoneNamesFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = CacheBoneNamesFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7197,25 +7197,25 @@ namespace BSVisit
 
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const ClearSkinnedGeometryFunctor& visitor)
     {
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
-            BSGeometry* pGeometry = apAVObject->IsGeometry();
-            if (pGeometry) {
-                result = visitor(pGeometry);
+            BSGeometry* pgeom = apAVObject->IsGeometry();
+            if (pgeom) {
+                econtrol = visitor(pgeom);
             } else {
                 NiNode* pNode = apAVObject->IsNode();
                 if (pNode) {
-                    uint32_t count = pNode->childrenSize;
-                    for (uint32_t i = 0; i < count; ++i) {
-                        if (result == kStop)
+                    uint32_t icount = pNode->childrenSize;
+                    for (uint32_t i = 0; i < icount; ++i) {
+                        if (econtrol == kStop)
                             break;
                         NiAVObject* pChild = pNode->children[i];
-                        result = TraverseScenegraphGeometries(pChild, visitor);
+                        econtrol = TraverseScenegraphGeometries(pChild, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_3c0bff4e
@@ -7254,11 +7254,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenUtils_lambda_85f794f5_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenUtils_lambda_85f794f5_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7304,11 +7304,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenUtils_lambda_8689f2c3_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenUtils_lambda_8689f2c3_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7406,8 +7406,8 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries(NiAVObject* apAVOb
         } else {
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                uint32_t count = node->m_kChildren.GetSize();
-                for (uint32_t i = 0; i < count && result != kStop; ++i)
+                uint32_t icount = node->m_kChildren.GetSize();
+                for (uint32_t i = 0; i < icount && result != kStop; ++i)
                     result = TraverseScenegraphGeometries(node->m_kChildren.GetAt(i), visitor);
             }
         }
@@ -7453,11 +7453,11 @@ int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(NiAVObj
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenUtils_DoUpdateBodyTint_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenUtils_DoUpdateBodyTint_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7503,11 +7503,11 @@ int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7553,11 +7553,11 @@ int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(NiAVObject* apAV
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenUtils_UpdateHairColorFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenUtils_UpdateHairColorFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7604,12 +7604,12 @@ int BSVisit_TraverseScenegraphNodes_lambda_0b47755c(NiAVObject* ap3D, NodeNameCo
 {
     int result = 0;
     if (ap3D) {
-        NiNode* node = ap3D->GetAsNiNode();
-        if (node) {
-            BSFixedString_operator_assign(&(*visitor->names)[(*visitor->count)++], &node->name);
-            uint32_t childCount = node->childCount;
-            for (uint32_t i = 0; i < childCount && result != 1; ++i) {
-                NiAVObject* child = node->children[i];
+        NiNode* pnode = ap3D->GetAsNiNode();
+        if (pnode) {
+            BSFixedString_operator_assign(&(*visitor->names)[(*visitor->count)++], &pnode->name);
+            uint32_t icount = pnode->childCount;
+            for (uint32_t i = 0; i < icount && result != 1; ++i) {
+                NiAVObject* child = pnode->children[i];
                 if (child) {
                     result = BSVisit_TraverseScenegraphNodes_lambda_0b47755c(child, visitor);
                 }
@@ -7667,22 +7667,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_801245ce(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = BSFaceGenUtils_lambda_801245ce_operator_call(visitor, node);
+            result = BSFaceGenUtils_lambda_801245ce_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_801245ce(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_801245ce(pthing, visitor);
                 }
             }
         }
@@ -8285,11 +8285,11 @@ struct Handler
 
 int Handler::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call(Message* apAVObject)
 {
-    Node* node = apAVObject->GetNode();
-    if (node && node->type && node->type->GetType() == &BSFaceGenNiNode_ms_RTTI
-        && (void*)node->type == context && node->owner == owner->ownerKey)
+    Node* pgeom = apAVObject->GetNode();
+    if (pgeom && pgeom->type && pgeom->type->GetType() == &BSFaceGenNiNode_ms_RTTI
+        && (void*)pgeom->type == context && pgeom->owner == owner->ownerKey)
     {
-        context->Handle(node);
+        context->Handle(pgeom);
         TESNPC_RemoveHeadPart(target, owner, 0);
         return BSVisit::Stop;
     }
@@ -8576,14 +8576,14 @@ struct TESNPC {
     bool TESNPC_IsHeadPartInArray(BGSHeadPart* item);
 };
 bool TESNPC::TESNPC_IsHeadPartInArray(BGSHeadPart* apPart) {
-    void** it = items;
-    unsigned int n = count;
+    void** pworkingHeadPartsA = items;
+    unsigned int uiworkingNumHeadParts = count;
     if (TESNPC_QUsingAlternateHeadPartList()) {
-        it = TESNPC_GetAlternateHeadPartList();
-        n = TESNPC_GetAlternateHeadPartListSize();
+        pworkingHeadPartsA = TESNPC_GetAlternateHeadPartList();
+        uiworkingNumHeadParts = TESNPC_GetAlternateHeadPartListSize();
     }
     bool found = false;
-    for (unsigned int i = 0; i < n && !found; ++i, ++it) found = *it == apPart;
+    for (unsigned int i = 0; i < uiworkingNumHeadParts && !found; ++i, ++pworkingHeadPartsA) found = *pworkingHeadPartsA == apPart;
     return found;
 }
 }   // namespace ns_TESNPC_IsHeadPartInArray

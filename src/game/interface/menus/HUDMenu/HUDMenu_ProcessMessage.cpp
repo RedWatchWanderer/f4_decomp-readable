@@ -218,21 +218,21 @@ UI_MESSAGE_RESULTS HUDMenu::ProcessMessage(UIMessage& arMessage)
 
     // Q14: Keep the menu test separate from the payload lookup.
     const bool& targetsHUD = arMessage.IsForMenu(InterfaceStrings::QHUDMenu());
-    const HUDDataBase* hudData = targetsHUD && arMessage.QData()
+    const HUDDataBase* pdata = targetsHUD && arMessage.QData()
                                  ? static_cast<const HUDDataBase*>(arMessage.QData())
                                  : nullptr;
 
     switch (arMessage.eType)
     {
     case UIMT_UPDATE:
-        if (hudData)
+        if (pdata)
         {
-            if (hudData->eClassType == HUD_DATA && OnHUDMessage(static_cast<const HUDData&>(*hudData)))
+            if (pdata->eClassType == HUD_DATA && OnHUDMessage(static_cast<const HUDData&>(*pdata)))
                 return result;
 
             for (const auto& component : HUDObjectsA)
             {
-                if (component->ProcessHUDMessage(*hudData))
+                if (component->ProcessHUDMessage(*pdata))
                     break;
             }
         }
@@ -263,8 +263,8 @@ UI_MESSAGE_RESULTS HUDMenu::ProcessMessage(UIMessage& arMessage)
         break;
 
     case UIMT_HIDE:
-        if (Actor* actor = pPlayer.m_pObject->GetActorDoingPlayerCommand())
-            Actor_SetCommandState(actor, false, false);
+        if (Actor* pactor = pPlayer.m_pObject->GetActorDoingPlayerCommand())
+            Actor_SetCommandState(pactor, false, false);
 
         switch (eHUDShowMenuState)
         {

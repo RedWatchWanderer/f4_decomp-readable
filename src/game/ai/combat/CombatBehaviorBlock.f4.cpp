@@ -2190,7 +2190,7 @@ void CombatBehaviorBlock::Update()
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
     Actor* pTarget = sptarget;
 
-    bool bCheck = false;
+    bool bstop = false;
     if (BashTimer.fTargetTime <= real_ff7fffff)
     {
         CombatBehaviorController_pCurrentThread->SetFailed(false);
@@ -2205,20 +2205,20 @@ void CombatBehaviorBlock::Update()
     }
     else if (AITimer_fTimer - BlockTimer.fStartTime >= BlockTimer.fTargetTime)
     {
-        bCheck = true;
+        bstop = true;
     }
     else if (AITimer_fTimer - CheckDistanceTimer.fStartTime >= CheckDistanceTimer.fTargetTime)
     {
         float fStopDistance = CombatAIFormulas::CalcBlockStopDistance(pAttacker, pTarget);
         if (CombatUtilities::CalculateDistanceSquared(pAttacker, pTarget) > fStopDistance * fStopDistance)
-            bCheck = true;
+            bstop = true;
         CheckDistanceTimer.fStartTime = AITimer_fTimer;
         CheckDistanceTimer.fTargetTime = 1.0f;
     }
 
     CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread->ContextPtr.pThread;
     const CombatBehaviorContextBlock* pContext = reinterpret_cast<const CombatBehaviorContextBlock*>(pThread->pBuffer + pThread->StackFrameArray[CombatBehaviorController_pCurrentThread->ContextPtr.uiStackIndex].uiOffset);
-    if (bCheck && pContext->CheckStopBlocking())
+    if (bstop && pContext->CheckStopBlocking())
         CombatBehaviorController_pCurrentThread->Ascend();
 }
 }   // namespace ns_CombatBehaviorBlock_Update

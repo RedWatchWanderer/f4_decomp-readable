@@ -232,7 +232,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
       return;
   }
   float distanceSq = TESObjectREFR_GetDistanceSqFromPoint(apActor, package->GetLocationCoord(apActor));
-  float radius = TESPackage_GetPackageRadiusActorToLocation(package, apActor, false);
+  float fdistance = TESPackage_GetPackageRadiusActorToLocation(package, apActor, false);
   TESObjectREFR *pref = 0;
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spref);
@@ -241,7 +241,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
   if (spref && (!self->pMiddleHigh || !self->pMiddleHigh->pPathing))
     pref = spref;
   if (package->packType == 5)
-    radius = 20.0f;
+    fdistance = 20.0f;
   NiPointer<TESObjectREFR> spcurrentFurniture;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hOccupiedFurniture, spcurrentFurniture);
   int state = SitSleepState(StateOf(*apActor));
@@ -292,7 +292,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
           __m128 sum = _mm_add_ss(squares, zy);
           __m128 length = _mm_sqrt_ps(_mm_shuffle_ps(sum, sum, 0));
           float lengthToTarget = _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(length, DirectX_g_XMInfinity), length));
-          if (lengthToTarget > fAIMoveDistanceToRecalcFollowPath_uValue_str || (distanceSq > radius * radius && Actor_IsPathingComplete(apActor))) {
+          if (lengthToTarget > fAIMoveDistanceToRecalcFollowPath_uValue_str || (distanceSq > fdistance * fdistance && Actor_IsPathingComplete(apActor))) {
             TESObjectCELL *cell = target->pParentCell;
             if (AIProcess_SetupPathFinding(self, apActor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target)))
               self->pMiddleHigh->lastTargetLocation = target->data.Location;

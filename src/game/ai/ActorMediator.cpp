@@ -142,18 +142,18 @@ bool ActorMediator_DoAction(Context* context, BGSActionData& arData)
     if (arData.spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&arData.spRef->unk48))
         return false;
 
-    bool success = ActorMediator_DoActionGetEvent(context, &arData);
-    if (success) {
+    bool bvalid = ActorMediator_DoActionGetEvent(context, &arData);
+    if (bvalid) {
         if ((arData.uiFlags & 1) != 0)
             arData.uiFlags = 2;
         else
-            success = ActorMediator_DoActionRunEvent(context, &arData);
+            bvalid = ActorMediator_DoActionRunEvent(context, &arData);
     } else if ((arData.uiFlags & 1) == 0) {
         ActorStateManager_SetStatesBeforeAction(&arData);
         ActorStateManager_SetStatesAfterAction(&arData, 0);
     }
 
-    return success;
+    return bvalid;
 }
 }   // namespace ns_ActorMediator_DoAction
 
@@ -216,17 +216,17 @@ class ActorMediator {
 // src: PC_PDB_2019 0x140e21110
 bool ActorMediator::DoActionGetEvent(BGSActionData& arData)
 {
-    bool success = true;
+    bool bretVal = true;
     if (!arData.HasEvent()) {
         if (!ActorStateManager::TestAction(arData))
-            success = false;
+            bretVal = false;
         if (!ActionInterpreter::InterpretAction(arData))
-            success = false;
-        else if (success && !ActorStateManager::TestInterpretedAction(arData))
-            success = false;
-        success &= BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->InspectAction(arData);
+            bretVal = false;
+        else if (bretVal && !ActorStateManager::TestInterpretedAction(arData))
+            bretVal = false;
+        bretVal &= BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->InspectAction(arData);
     }
-    return success;
+    return bretVal;
 }
 }   // namespace ns_ActorMediator_DoActionGetEvent
 

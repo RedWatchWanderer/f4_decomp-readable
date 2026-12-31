@@ -1093,7 +1093,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
     unsigned char result4;
     void* result5;
     void* result6;
-    Object6* result7;
+    Object6* pfn;
     if (arsp3d->m0 != 0)
     {
         value = arsp3d->m0;
@@ -1139,11 +1139,11 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
         L_e0: ;
         if ((((uint8_t)(((unsigned __int64)arsp3d->m0->m108) >> 14) & 1)) != 0)
         {
-            result7 = arsp3d->m0->IsFadeNode();
-            if (result7 != 0)
+            pfn = arsp3d->m0->IsFadeNode();
+            if (pfn != 0)
             {
-                result7->m108 |= 0x8000;
-                result7->m1a0 = 0x3f800000;
+                pfn->m108 |= 0x8000;
+                pfn->m1a0 = 0x3f800000;
             }
         }
     }
@@ -1461,10 +1461,10 @@ extern char str_s_s_2[];
 bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
 {
     int32_t iCount = apItemActivated ? apItemActivated->spExtraList->GetCount() : 0;
-    Projectile* pProj = apItemActivated->AsProjectile();
+    Projectile* pactivatedProjectile = apItemActivated->AsProjectile();
 
     bool bResult = true;
-    if (pProj && CanBeDisabled() && !pProj->IsDisabled())
+    if (pactivatedProjectile && CanBeDisabled() && !pactivatedProjectile->IsDisabled())
     {
         arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), sDisarm_uValue_str);
     }

@@ -208,7 +208,7 @@ public:
 
 // src: PC_PDB_2019 0x1406da600
 void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
-    BGSProcedureFollowExecState& rExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
+    BGSProcedureFollowExecState& rfollowExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
     Actor* pActor = arContext.rParams.pActor;
 
     IPackageData* pRawTarget = static_cast<IPackageData*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 0, arContext.GetPackage()));
@@ -234,16 +234,16 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
             return;
         }
 
-        rExecState.hTarget = htarget;
+        rfollowExecState.hTarget = htarget;
         if (pActor->pCurrentProcess) {
             AIProcess_SetFollowTarget(pActor->pCurrentProcess, htarget);
         }
 
         BGSProcedureDataBool* pBool3 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 3, arContext.GetPackage()));
-        rExecState.bFlag69 = pBool3 ? pBool3->bValue : false;
+        rfollowExecState.bFlag69 = pBool3 ? pBool3->bValue : false;
 
         BGSProcedureDataBool* pBool5 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 5, arContext.GetPackage()));
-        rExecState.bFlag68 = pBool5 ? pBool5->bValue : false;
+        rfollowExecState.bFlag68 = pBool5 ? pBool5->bValue : false;
     } else {
         arContext.SetNodeFailed();
     }
@@ -578,7 +578,7 @@ public:
 
 // src: PC_PDB_2019 0x1406dac60
 void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
-  BGSProcedureFollowToExecState *pState = arContext.state;
+  BGSProcedureFollowToExecState *rfollowExecState = arContext.state;
   Actor &actor = *arContext.package->actor;
   TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
   if (pTarget) {
@@ -591,13 +591,13 @@ void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
       RefrHandles::GetSmartPointer(pTarget->GetTarget(targContext), sptarget);
     }
     if (sptarget) {
-      pState->hTarget = htarget;
+      rfollowExecState->hTarget = htarget;
       if (actor.currentProcess)
         actor.currentProcess->AIProcess_SetFollowTarget(htarget);
-      AllocateLocation(arContext, 1, pState->pLocation);
-      pState->bFlag69 = GetBool(arContext, 4);
-      pState->bFlag68 = GetBool(arContext, 6);
-      pState->bProtectLeader = bProtectLeader;
+      AllocateLocation(arContext, 1, rfollowExecState->pLocation);
+      rfollowExecState->bFlag69 = GetBool(arContext, 4);
+      rfollowExecState->bFlag68 = GetBool(arContext, 6);
+      rfollowExecState->bProtectLeader = bProtectLeader;
     } else
       arContext.SetNodeFailed();
   } else

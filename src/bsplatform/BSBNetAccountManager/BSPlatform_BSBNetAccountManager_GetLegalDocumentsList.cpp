@@ -80,8 +80,8 @@ BNetResult BSBNetAccountManager::GetLegalDocumentsList(bool abDownloadContent, B
     BNetResult eresult = static_cast<BNetResult>(4);
     arDocumentList.Clear();
     if (IsReady()) {
-        uint64_t reqId = GetLegalDocumentsListAsync(abDownloadContent, std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arDocumentList));
-        pPlatform->FlushRequest(reqId);
+        uint64_t uirequestId = GetLegalDocumentsListAsync(abDownloadContent, std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arDocumentList));
+        pPlatform->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

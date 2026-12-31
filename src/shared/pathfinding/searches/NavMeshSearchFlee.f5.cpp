@@ -312,10 +312,10 @@ bool NavMeshSearchFlee::GetNodeConnections(const Node *apNode,
       delta.x *= avoidDir.x;
       delta.y *= avoidDir.y;
       delta.z *= avoidDir.z;
-      float dot = delta.y + delta.x + delta.z;
-      if (dot < 0.0f)
-        dot = 0.0f;
-      cost += dot * 1000000.0f;
+      float ftowardThreat = delta.y + delta.x + delta.z;
+      if (ftowardThreat < 0.0f)
+        ftowardThreat = 0.0f;
+      cost += ftowardThreat * 1000000.0f;
     }
     if (bFavorGoingTowardsGoal) {
       float dx = nodeCenter.x - GoalLocation.x;

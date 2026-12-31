@@ -140,9 +140,9 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 		success = true;
 	} else {
 		success = false;
-		TESQuest* quest = PipboyQuestData_GetQuestFromInfo(formID);
-		if (quest) {
-			if (quest->IsEnabled() && !quest->IsCompleted() && !quest->IsFailed())
+		TESQuest* pquest = PipboyQuestData_GetQuestFromInfo(formID);
+		if (pquest) {
+			if (pquest->IsEnabled() && !pquest->IsCompleted() && !pquest->IsFailed())
 				success = true;
 			else
 				success = false;

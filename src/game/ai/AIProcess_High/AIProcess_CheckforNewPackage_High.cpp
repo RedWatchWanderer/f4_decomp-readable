@@ -173,7 +173,7 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
   bool wasFlagged = false;
   if (oldPackage)
     wasFlagged = oldPackage->HasFlag(21);
-  bool changed = false;
+  bool bnewPackage = false;
   if ((!pHigh || !pHigh->eCommandType) && apActor) {
     switch (apActor->state.methods->DoGetSitSleepState(&apActor->state)) {
     case 0:
@@ -204,15 +204,15 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
         if (package && package != CurrentPackage.pPackage)
           AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(this, *apActor, *package, spref.m_pObject);
       }
-      changed = AIProcess_CheckforNewPackage_Priv(this, apActor, abFlag);
+      bnewPackage = AIProcess_CheckforNewPackage_Priv(this, apActor, abFlag);
       pMiddleLow->iHourPackageEvaluated = static_cast<int>(hour);
       pHigh->fPackageEvalTimer = fEvaluatePackageTimer_uValue_str;
     }
     pHigh->fPackageEvalTimer -= appTimer_fDelta;
     pHigh->fProcedureEvalTimer -= appTimer_fDelta;
-    if (changed) {
-      TESPackage *runOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
-      if (runOnce && runOnce->cPackType != 26 && runOnce->cPackType != 39)
+    if (bnewPackage) {
+      TESPackage *prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
+      if (prunonce && prunonce->cPackType != 26 && prunonce->cPackType != 39)
         AIProcess_ClearRunOncePackage(this, *apActor);
       MiddleHighUtil_ClearShootingAction(*pMiddleHigh, *apActor);
       Actor_RememberPackageStartLocation(apActor);
@@ -222,5 +222,5 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
         Actor_EquipBestWeapon(apActor);
     }
   }
-  return changed;
+  return bnewPackage;
 }

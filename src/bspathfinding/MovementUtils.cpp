@@ -31,13 +31,13 @@ namespace MovementUtils {
 float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
 {
     if (afTimeDelta > 0.0f) {
-        float fDelta = afTargetAngle - afCurrentAngle;
-        if (fDelta > 3.1415927f) {
-            fDelta = fmodf(fDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
-        } else if (fDelta < -3.1415927f) {
-            fDelta = fmodf(fDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
+        float fdelta = afTargetAngle - afCurrentAngle;
+        if (fdelta > 3.1415927f) {
+            fdelta = fmodf(fdelta - -3.1415927f, 6.2831855f) - 3.1415927f;
+        } else if (fdelta < -3.1415927f) {
+            fdelta = fmodf(fdelta - -3.1415927f, 6.2831855f) + 3.1415927f;
         }
-        return fDelta / afTimeDelta;
+        return fdelta / afTimeDelta;
     }
     return 0.0f;
 }
@@ -370,13 +370,13 @@ namespace MovementUtils
 bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float afAcceleration,
     float afDeceleration, float& arOutDistance, float& arOutTime)
 {
-    const float delta = afTargetSpeed - afCurrentSpeed;
-    const float rate = delta >= 0.0f ? afAcceleration : afDeceleration;
+    const float fspeedDelta = afTargetSpeed - afCurrentSpeed;
+    const float rate = fspeedDelta >= 0.0f ? afAcceleration : afDeceleration;
     bool valid = false;
     if (rate > 0.0f)
     {
-        const float time = fabsf(delta) / rate;
-        const float distance = (afCurrentSpeed + delta * 0.5f) * time;
+        const float time = fabsf(fspeedDelta) / rate;
+        const float distance = (afCurrentSpeed + fspeedDelta * 0.5f) * time;
         arOutTime = time;
         arOutDistance = distance;
         valid = true;
@@ -997,15 +997,15 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
   float currentSpeed = arCurrentVel.fSpeed;
   NiPoint3 targetVel = velocity(arTargetVel);
   float maximumSpeed = currentSpeed + afAcceleration * afTimeDelta;
-  float minimumSpeed = currentSpeed - afDeceleration * afTimeDelta;
-  if (minimumSpeed < 0)
-    minimumSpeed = 0;
+  float fminSpeed = currentSpeed - afDeceleration * afTimeDelta;
+  if (fminSpeed < 0)
+    fminSpeed = 0;
   float speedFraction = 1.0f;
   {
     // Intersect the velocity segment with both speed limits.
     float fintersectionAccelTemp1 = FLT_MAX, fintersectionAccelTemp2 = FLT_MAX;
-    if (minimumSpeed > 0) {
-      VelocityObstacle_Utilities_RaySphereIntersection(currentVel, targetVel, NiPoint3::ZERO, minimumSpeed, fintersectionAccelTemp1,
+    if (fminSpeed > 0) {
+      VelocityObstacle_Utilities_RaySphereIntersection(currentVel, targetVel, NiPoint3::ZERO, fminSpeed, fintersectionAccelTemp1,
                     fintersectionAccelTemp2);
       acceptHit(speedFraction, fintersectionAccelTemp1);
       acceptHit(speedFraction, fintersectionAccelTemp2);

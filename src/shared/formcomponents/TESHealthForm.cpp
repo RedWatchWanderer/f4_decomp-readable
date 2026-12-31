@@ -94,23 +94,23 @@ public:
 
 
 uint32_t TESHealthForm_GetFormHealth(TESForm* apForm, TBO_InstanceData* apData) {
-    uint32_t health = apData ? apData->GetHealth() : 0;
-    if (!health && apForm) {
+    uint32_t uiretval = apData ? apData->GetHealth() : 0;
+    if (!uiretval && apForm) {
         switch (apForm->GetFormType()) {
         case 0x1d:  // ARMO
-            health = static_cast<TESObjectARMO*>(apForm)->health;
+            uiretval = static_cast<TESObjectARMO*>(apForm)->health;
             break;
         case 0x2c:  // AMMO
-            health = static_cast<TESAmmo*>(apForm)->health;
+            uiretval = static_cast<TESAmmo*>(apForm)->health;
             break;
         default: {
-            TESHealthForm* healthForm = dynamic_cast<TESHealthForm*>(apForm);
-            if (healthForm)
-                health = healthForm->health;
+            TESHealthForm* pcomponent = dynamic_cast<TESHealthForm*>(apForm);
+            if (pcomponent)
+                uiretval = pcomponent->health;
         }
         }
     }
-    return health;
+    return uiretval;
 }
 }   // namespace ns_TESHealthForm_GetFormHealth
 

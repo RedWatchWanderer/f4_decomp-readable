@@ -270,21 +270,21 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
                 }
             }
         }
-        TESFile *file = TESForm_GetFile(apObjREFR, -1);
-        TESForm *owner = TESObjectREFR_GetOwner(apObjREFR);
-        if (!owner && apObjREFR->pParentCell)
-            owner = TESObjectCELL_GetOwner(apObjREFR->pParentCell);
-        if (owner && !TESObjectREFR_IsAnOwner(apObjREFR, this, true, false) && !ExtraDataList_GetOwnedNoCrime(apObjREFR->spExtraList.pPtr)) {
+        TESFile *pfile = TESForm_GetFile(apObjREFR, -1);
+        TESForm *pownership = TESObjectREFR_GetOwner(apObjREFR);
+        if (!pownership && apObjREFR->pParentCell)
+            pownership = TESObjectCELL_GetOwner(apObjREFR->pParentCell);
+        if (pownership && !TESObjectREFR_IsAnOwner(apObjREFR, this, true, false) && !ExtraDataList_GetOwnedNoCrime(apObjREFR->spExtraList.pPtr)) {
             {
                 ActorHandle seller;
                 spContainerOwner = NiPointer<Actor>(*ProcessLists_FindOwnerSellsObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, &seller, apObjREFR));
             }
-            if ((apObjREFR->iFormFlags & 1) || file || TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE))
-                Actor_StealAlarm(this, apObjREFR, &objInstance, aiCount, 0, owner, true);
+            if ((apObjREFR->iFormFlags & 1) || pfile || TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE))
+                Actor_StealAlarm(this, apObjREFR, &objInstance, aiCount, 0, pownership, true);
             else if (spContainerOwner.ptr)
-                Actor_StealAlarm(this, spContainerOwner.ptr, &objInstance, aiCount, 0, owner, true);
-            ExtraDataList_SetOwnership(apObjREFR->spExtraList.pPtr, owner, false);
-            PlayerCharacter_AddPlayerAddItemEvent(this, object, owner, 0, kSteal);
+                Actor_StealAlarm(this, spContainerOwner.ptr, &objInstance, aiCount, 0, pownership, true);
+            ExtraDataList_SetOwnership(apObjREFR->spExtraList.pPtr, pownership, false);
+            PlayerCharacter_AddPlayerAddItemEvent(this, object, pownership, 0, kSteal);
             ItemSteal::Event event = {aiCount};
             BSTEventSource_ItemSteal_Event_Notify(&ItemSteal_QEventSource(), event);
         } else {
@@ -293,17 +293,17 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
             BGSAddToPlayerInventoryEvent event(0, TESObjectREFR_GetCurrentLocation(this), 0, object, kPickup, value);
             BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSAddToPlayerInventoryEvent_uiIndex, &event);
         }
-        bool hasKeyword = HasKeyword(apObjREFR, FeaturedItem_DO_pForm);
+        bool bfeatureditem = HasKeyword(apObjREFR, FeaturedItem_DO_pForm);
         bool flagged =
-            hasKeyword && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
-        if (hasKeyword && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {
+            bfeatureditem && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
+        if (bfeatureditem && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {
             AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer_2, DT_MISCELLANEOUS,
                           DST_MISC_PLAYER_AQUIRE_FEATURED_ITEM, apObjREFR, 0, false, false, false, false);
             ExtraDataList *extra = apObjREFR->spExtraList.pPtr;
             ExtraDataList_SetOwnership(extra, Actor_GetNPC(pPlayer_2), false);
         }
         bool remove = false;
-        if (!(apObjREFR->iFormFlags & 1) && !file && !TESObjectREFR_GetRefPersists(apObjREFR) &&
+        if (!(apObjREFR->iFormFlags & 1) && !pfile && !TESObjectREFR_GetRefPersists(apObjREFR) &&
             !TESObjectREFR_GetAction(apObjREFR, OBJECT_ACTION_ACTIVATE) &&
             !Methods(apObjREFR)->IsProjectile(apObjREFR)) {
             TESObjectREFR_AddReferenceItem(this, apObjREFR, aiCount);

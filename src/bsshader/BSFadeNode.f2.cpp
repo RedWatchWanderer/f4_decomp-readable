@@ -153,10 +153,10 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
     NiNode::OnVisible(arCuller);
     return;
   }
-  float maxAlpha = fFadeAmount;
+  float fmaxA = fFadeAmount;
   bool updated = false;
   if (!arCuller.m_bCameraRelatedUpdates) {
-    if (m_uFlags.Has(37) && maxAlpha > 0 && maxAlpha != 1)
+    if (m_uFlags.Has(37) && fmaxA > 0 && fmaxA != 1)
       updated = true;
   } else if (eMultType == 6 && BSFadeNode_fFadeDistanceOverride == -1.0f) {
     const NiCamera &cam = *arCuller.m_pkCamera;
@@ -187,19 +187,19 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
   } else {
     const NiCamera &cam = *arCuller.m_pkCamera;
     updated = UpdateFadeAmount(
-        maxAlpha, FadeUpdateData(cam.GetWorldLocation(), cam.GetLODAdjust()));
+        fmaxA, FadeUpdateData(cam.GetWorldLocation(), cam.GetLODAdjust()));
     iFrameCounter = BSFadeNode_iFadeCounter;
   }
-  if (fCurrentFade <= 0 || maxAlpha == 0)
+  if (fCurrentFade <= 0 || fmaxA == 0)
     return;
   if (m_kWorldBound.m_iRadiusAsInt || m_uFlags.Has(11)) {
-    const NiFrustumPlanes &planes = arCuller.m_kPlanes;
+    const NiFrustumPlanes &kplanes = arCuller.m_kPlanes;
     unsigned count = kGeomArray.size;
     for (unsigned i = 0; i < count; ++i) {
       FlattenedGeometryData *geom = kGeomArray.Get(i);
       if (!geom || !geom->geometry || geom->flags.Has(0))
         continue;
-      if (!geom->flags.Has(1) && !BSPreCulledObjects_QEnabled() && planes.Cull(geom->bound)) {
+      if (!geom->flags.Has(1) && !BSPreCulledObjects_QEnabled() && kplanes.Cull(geom->bound)) {
         if (arCuller.bUpdateAccumulateFlag)
           geom->geometry->m_uFlags.Clear(42);
       } else {
@@ -473,21 +473,21 @@ extern void BSFadeNode_GetMeshLODFadeDistances(BSFadeNode*, float&, float&);
 
 void BSFadeNode::DetermineMeshLODLevel(float afDist)
 {
-    const bool animate = frameCounter >= BSFadeNode_iFadeCounter - 20 && BSFadeNode_bFadeEnabled && BSFadeNode_bMeshLODEnabled;
+    const bool ismeshlodfading = frameCounter >= BSFadeNode_iFadeCounter - 20 && BSFadeNode_bFadeEnabled && BSFadeNode_bMeshLODEnabled;
     previousMeshLODLevel = currentMeshLODLevel;
     flags.clear(0x80000000ULL);
 
     unsigned char desired = currentMeshLODLevel;
     if (!BSFadeNode_bMeshLODEnabled) {
         desired = 3;
-    } else if ((meshLODFadingLevel == 2 && (currentFade == 1.0f || !animate)) || !BSFadeNode_bFadeEnabled) {
+    } else if ((meshLODFadingLevel == 2 && (currentFade == 1.0f || !ismeshlodfading)) || !BSFadeNode_bFadeEnabled) {
         float flevel1dist = 0.0f;
         float flevel2dist = 0.0f;
         BSFadeNode_GetMeshLODFadeDistances(this, flevel1dist, flevel2dist);
         desired = afDist > flevel1dist ? 1 : afDist > flevel2dist ? 2 : 3;
     }
 
-    if (animate) {
+    if (ismeshlodfading) {
         if (meshLODFadingLevel > 2) {
             meshLODFadingLevel = 3;
             float meshLODFadeAmount = this->meshLODFadeAmount + BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
@@ -568,12 +568,12 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* arUp
     if (BSFadeNode_bFadeEnabled == 0)
     {
         actor->fTimeSinceUpdate = arUpdateData->fTime;
-        bool visible = 0.0f < arUpdateData->fTime;
-        if (visible)
+        bool btestFrustum = 0.0f < arUpdateData->fTime;
+        if (btestFrustum)
         {
             if (BSFadeNode_pApplicationDefinedFrustrumTest != 0)
-                visible = reinterpret_cast<int (*)(BSFadeNode*)>(BSFadeNode_pApplicationDefinedFrustrumTest)(actor) == 0;
-            if (visible)
+                btestFrustum = reinterpret_cast<int (*)(BSFadeNode*)>(BSFadeNode_pApplicationDefinedFrustrumTest)(actor) == 0;
+            if (btestFrustum)
             {
                 void* child = actor->m_usChildren <= 0 ? 0 : actor->m_pChildrenBase[0];
                 NiControllerManager_GetNiControllerManager(child);
@@ -819,12 +819,12 @@ bool BSFadeNode::CheckFadeRadius(NiCamera *apCamera) {
       if (fDist < 0.0f)
         fDist = 0.0f;
       fDist *= fScale;
-      float fNear = BSFadeNode_fDistanceMultiplier * fNearDistSqr;
-      float fFar = BSFadeNode_fDistanceMultiplier * fFarDistSqr;
-      if (fDist > fFar)
+      float ftestNearDist = BSFadeNode_fDistanceMultiplier * fNearDistSqr;
+      float ftestFarDist = BSFadeNode_fDistanceMultiplier * fFarDistSqr;
+      if (fDist > ftestFarDist)
         goto fail;
-      if (fDist > fNear) {
-        float fFade = 1.0f - (fDist - fNear) / (fFar - fNear);
+      if (fDist > ftestNearDist) {
+        float fFade = 1.0f - (fDist - ftestNearDist) / (ftestFarDist - ftestNearDist);
         if (fFade < BSFadeNode_fFadeOutAlphaThreshold)
           goto fail;
       }
@@ -960,17 +960,17 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
     const float fDX = kWorldBoundCenter.x - arData.Pos.x;
     const float fDY = kWorldBoundCenter.y - arData.Pos.y;
     const float fDZ = kWorldBoundCenter.z - arData.Pos.z;
-    float fDistance = sqrtf(fDY * fDY + fDX * fDX + fDZ * fDZ);
-    afDist = fDistance;
+    float fadjustedDist = sqrtf(fDY * fDY + fDX * fDX + fDZ * fDZ);
+    afDist = fadjustedDist;
 
-    fDistance *= fScale;
+    fadjustedDist *= fScale;
     float fFade = 1.0f;
     const float fNear = BSFadeNode_fDistanceMultiplier * fNearDistSqr;
-    if (fDistance > fNear && BSFadeNode_bFadeEnabled)
-        fFade = 1.0f - (fDistance - fNear) / (BSFadeNode_fDistanceMultiplier * fFarDistSqr - fNear);
+    if (fadjustedDist > fNear && BSFadeNode_bFadeEnabled)
+        fFade = 1.0f - (fadjustedDist - fNear) / (BSFadeNode_fDistanceMultiplier * fFarDistSqr - fNear);
 
     fPreviousShaderLODLevel = fCurrentShaderLODLevel;
-    fCurrentShaderLODLevel = fDistance * (1.0f / 7200.0f);
+    fCurrentShaderLODLevel = fadjustedDist * (1.0f / 7200.0f);
     if (BSFadeNode_fFadeDistanceOverride != -1.0f)
         fCurrentShaderLODLevel = BSFadeNode_fFadeDistanceOverride;
     return fFade;

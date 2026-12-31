@@ -1340,11 +1340,11 @@ ConstructedObject* BSTBTreePolicy_ctor_BSNavmeshInfo(ConstructedObject* self)  /
     self->extension = nullptr;
     self->kind = 0x54;
 
-    AllocatedBlock* block = static_cast<AllocatedBlock*>(BSTObjectArenaHeapAlloc_Allocate(self, 0x800));
-    block->count = 0;
-    block->link = nullptr;
+    AllocatedBlock* pnode = static_cast<AllocatedBlock*>(BSTObjectArenaHeapAlloc_Allocate(self, 0x800));
+    pnode->count = 0;
+    pnode->link = nullptr;
 
-    self->block = block;
+    self->block = pnode;
     return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSNavmeshInfo
@@ -2756,22 +2756,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmeshInfo

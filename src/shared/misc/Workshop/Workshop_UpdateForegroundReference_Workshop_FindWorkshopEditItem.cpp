@@ -707,37 +707,37 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
     }
 
     NiPoint3 hitLocation;
-    bool bFound = false;
+    bool found = false;
     bool bStop = false;
 
     if (collector.getNumHits() != 0)
     {
         collector.sortHits();
 
-        for (int i = 0; i < collector.getNumHits() && !bFound && !bStop; ++i)
+        for (int i = 0; i < collector.getNumHits() && !found && !bStop; ++i)
         {
             const hknpCollisionResult& arHit = collector.getHits()[i];
-            CFilter kFilter; // the hit body's collision filter word (a one-member struct, as in the PDB)
-            kFilter.uiFilter = arHit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
-            bStop = aLineOfSight && (kFilter.uiFilter & 0xFFFF0000) == 0x70000 && (kFilter.uiFilter & 0x7F) != 0xF;
-            if (!bStop && (kFilter.uiFilter & 0x7F) != 0xC)
+            CFilter filterA; // the hit body's collision filter word (a one-member struct, as in the PDB)
+            filterA.uiFilter = arHit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
+            bStop = aLineOfSight && (filterA.uiFilter & 0xFFFF0000) == 0x70000 && (filterA.uiFilter & 0x7F) != 0xF;
+            if (!bStop && (filterA.uiFilter & 0x7F) != 0xC)
             {
-                TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP.val(), arHit.m_hitBodyInfo.m_bodyId);
-                if (aLineOfSight && !pRef && ((kFilter.uiFilter & 0x7F) == 0xD || (kFilter.uiFilter & 0x7F) == 1))
+                TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP.val(), arHit.m_hitBodyInfo.m_bodyId);
+                if (aLineOfSight && !pref && ((filterA.uiFilter & 0x7F) == 0xD || (filterA.uiFilter & 0x7F) == 1))
                 {
                     bStop = true;
                 }
-                else if (pRef && pRef != TESObjectREFR_pPlayerRefr && !pRef->IsMarker() && !pRef->spExtraList.pPtr->GetPrimitive())
+                else if (pref && pref != TESObjectREFR_pPlayerRefr && !pref->IsMarker() && !pref->spExtraList.pPtr->GetPrimitive())
                 {
-                    if (pRef->data.pObjectReference->cFormType == 0x26)
+                    if (pref->data.pObjectReference->cFormType == 0x26)
                     {
-                        TESObjectREFR* pLinkedRef = pRef->GetLinkedRef(0);
-                        if (pLinkedRef && pLinkedRef->data.pObjectReference->cFormType == 0x29)
+                        TESObjectREFR* plinkedRef = pref->GetLinkedRef(0);
+                        if (plinkedRef && plinkedRef->data.pObjectReference->cFormType == 0x29)
                         {
-                            pRef = pLinkedRef;
+                            pref = plinkedRef;
                         }
                     }
-                    if (!IsInteractionBlocked(*pRef) && arFunctor.IsValid(*pRef))
+                    if (!IsInteractionBlocked(*pref) && arFunctor.IsValid(*pref))
                     {
                         hkVector4f hitPos = arHit.m_position;
                         float fX = hitPos.getComponent(0).getReal();
@@ -746,8 +746,8 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
                         hitLocation.y = fY * fHk2BSScaleSC_Workshop;
                         float fZ = hitPos.getComponent(2).getReal();
                         hitLocation.z = fZ * fHk2BSScaleSC_Workshop;
-                        bFound = true;
-                        arFunctor(pRef->GetHandle(), hitLocation);
+                        found = true;
+                        arFunctor(pref->GetHandle(), hitLocation);
                     }
                     else
                     {
@@ -758,7 +758,7 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
         }
     }
 
-    if (!bFound)
+    if (!found)
     {
         arFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull), NiPoint3_ZERO);
     }

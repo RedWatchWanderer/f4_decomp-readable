@@ -44,19 +44,19 @@ const char* BSResource_PrepareName(char* apBuffer, uint32_t auiBufferSize,
     }
     else
     {
-        int character = *cursor;
-        while (character)
+        int c = *cursor;
+        while (c)
         {
             ++cursor;
             if (relative)
                 return relative;
-            if ((character == '/' || character == '\\') && prefixLength
+            if ((c == '/' || c == '\\') && prefixLength
                 && _strnicmp(cursor, apPrefix, prefixLength - 1) == 0
                 && IsPathSeparator(cursor[prefixLength - 1]))
             {
                 relative = cursor;
             }
-            character = *cursor;
+            c = *cursor;
         }
     }
 
@@ -507,9 +507,9 @@ bool Exists(const char* apNameText, Location* apOptionalStart)
     BSResource_ID_ctor_char_BSResourceID(&id, apNameText);
 
     ReaderPointer reader;
-    bool bFound = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&reader)->pPtr, &id);
+    bool bresult = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&reader)->pPtr, &id);
     BSResource_SDirectory2_HandlePolicy_ReleaseReader(reader.pPtr);
-    if (!bFound)
+    if (!bresult)
     {
         Info scratch;
         // The two timestamps come back from the lookup; the size field is cleared on its own.
@@ -528,7 +528,7 @@ bool Exists(const char* apNameText, Location* apOptionalStart)
         // Q14: the conditional expression keeps the success test as the plain comparison it is.
         return iError == 0 ? true : false;
     }
-    return bFound;
+    return bresult;
 }
 
 }
@@ -2506,21 +2506,21 @@ namespace BSResource
 
     ErrorCode GlobalPaths::Traverse(const char* apPath, DeleteFunctor& arFunctor)
     {
-        ErrorCode result = kNotExist;
+        ErrorCode eresult = kNotExist;
         char cbuffer[260];
-        for (uint32_t i = 0; i < namesSize && result != kNone; ++i)
+        for (uint32_t i = 0; i < namesSize && eresult != kNone; ++i)
         {
             strcpy_s(cbuffer, (getNamesData() + i)->QString());
             strcat_s(cbuffer, apPath);
-            result = arFunctor(pRootLocation, cbuffer);
+            eresult = arFunctor(pRootLocation, cbuffer);
         }
 
-        if (result != kNone)
+        if (eresult != kNone)
         {
-            result = arFunctor(pRootLocation, apPath);
+            eresult = arFunctor(pRootLocation, apPath);
         }
 
-        return result;
+        return eresult;
     }
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_DeleteFunctor
@@ -2743,13 +2743,13 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfo
 {
     VisitorLockScope scope;
     scope.Enter(&Lock);
-    Entry* node = pHead;
+    Entry* pcurr = pHead;
     uint32_t result = 1;
-    for (; node; node = node->pNext)
+    for (; pcurr; pcurr = pcurr->pNext)
     {
         if (!result)
             break;
-        result = node->pLocation->Visit(apPath, arFunctor.rResult, arFunctor.rpLocation);
+        result = pcurr->pLocation->Visit(apPath, arFunctor.rResult, arFunctor.rpLocation);
     }
     scope.Leave();
     return result;
@@ -5052,16 +5052,16 @@ extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, BSTArrayB
 bool BSFixedStringArray_Insert(BSFixedStringArray* self, uint32_t aiIndex, const BSFixedString& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->alloc);
-    bool inserted = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->alloc.data, self->alloc.capacity,
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->alloc.data, self->alloc.capacity,
                                   aiIndex, sizeof(BSFixedString));
 
-    if (inserted) {
+    if (bres) {
         BSFixedString* pElement = &((BSFixedString*)self->alloc.data)[aiIndex];
         if (pElement)
             new (pElement) BSFixedString(aValue);
     }
 
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert
 
@@ -6271,26 +6271,26 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSRes
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* bucket = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(table);
-            HashEntry* home = &apTable[size_t(bucket->key) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IEntryDB(table);
+            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

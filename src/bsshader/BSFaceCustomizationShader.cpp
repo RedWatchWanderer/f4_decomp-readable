@@ -120,9 +120,9 @@ struct BSFaceCustomizationShader {
 };
 // src: RTTI and BSShader virtual slot 2
 bool BSFaceCustomizationShader::SetupTechnique(unsigned auiCurrentPass) {
-  unsigned vertex = BSFaceCustomizationShaderMacros_GetVertexShaderID(auiCurrentPass);
-  unsigned flags = BSFaceCustomizationShaderMacros_GetPixelShaderID(auiCurrentPass);
-  bool success = BSShader_BeginTechnique(vertex, 0, 0, flags);
+  unsigned uivsid = BSFaceCustomizationShaderMacros_GetVertexShaderID(auiCurrentPass);
+  unsigned uipsid = BSFaceCustomizationShaderMacros_GetPixelShaderID(auiCurrentPass);
+  bool success = BSShader_BeginTechnique(uivsid, 0, 0, uipsid);
   if (success) {
     currentTechnique = auiCurrentPass;
     currentDecl = 0;
@@ -372,16 +372,16 @@ void BSFaceCustomizationShader::SetupGeometry() {
   ConstantGroup &pixel = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapConstants(pixel);
   unsigned char slot = BSShader_pCurrentVertexShader->offsets[17];
-  FaceColor &uv = slot != 255 ? vertex.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
-  uv.r = 1;
-  uv.g = 1;
-  uv.b = 0;
-  uv.a = 0;
+  FaceColor &ftransf = slot != 255 ? vertex.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+  ftransf.r = 1;
+  ftransf.g = 1;
+  ftransf.b = 0;
+  ftransf.a = 0;
   slot = BSShader_pCurrentPixelShader->offsets[0];
-  FaceColor &color = slot != 255 ? pixel.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-  memcpy(&color.r, &BSFaceCustomizationShader_uiTextureCount, sizeof(float));
-  memcpy(&color.g, &BSGraphics_gRenderTargetManager_pRenderTargetDataA_16_uiWidth, sizeof(float));
-  memcpy(&color.b, &BSGraphics_gRenderTargetManager_pRenderTargetDataA_16_uiHeight, sizeof(float));
+  FaceColor &puidata = slot != 255 ? pixel.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+  memcpy(&puidata.r, &BSFaceCustomizationShader_uiTextureCount, sizeof(float));
+  memcpy(&puidata.g, &BSGraphics_gRenderTargetManager_pRenderTargetDataA_16_uiWidth, sizeof(float));
+  memcpy(&puidata.b, &BSGraphics_gRenderTargetManager_pRenderTargetDataA_16_uiHeight, sizeof(float));
   BSGraphics_CheckCurrentThread();
   unmapConstants(vertex);
   unmapConstants(pixel);
@@ -400,11 +400,11 @@ void BSFaceCustomizationShader::SetupGeometry() {
   BSGraphics_CheckCurrentThread();
   void *&buffer = BSGraphics_pCurContext->activeCustomization;
   buffer = BSGraphics_pCurContext->customizationBuffer;
-  char *data = mapBuffer(buffer);
-  memcpy_s(data, 512, BSFaceCustomizationShader_uiTextureFlags, 512);
-  memcpy_s(data + 512, 2048, BSFaceCustomizationShader_fTintColors, 2048);
-  memcpy_s(data + 2560, 512, BSFaceCustomizationShader_fBlendMult, 512);
-  memcpy_s(data + 3072, 2048, BSFaceCustomizationShader_uiMapIndices, 2048);
+  char *pcustomConstants = mapBuffer(buffer);
+  memcpy_s(pcustomConstants, 512, BSFaceCustomizationShader_uiTextureFlags, 512);
+  memcpy_s(pcustomConstants + 512, 2048, BSFaceCustomizationShader_fTintColors, 2048);
+  memcpy_s(pcustomConstants + 2560, 512, BSFaceCustomizationShader_fBlendMult, 512);
+  memcpy_s(pcustomConstants + 3072, 2048, BSFaceCustomizationShader_uiMapIndices, 2048);
   BSGraphics_CheckCurrentThread();
   if (buffer)
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, buffer, 0);

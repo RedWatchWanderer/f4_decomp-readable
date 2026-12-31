@@ -92,17 +92,17 @@ enum { EXTRA_MAGIC_TARGET = 0x32 };
 // src: PC_PDB_2019 0x1404020f0
 MagicTarget* TESObjectREFR::GetMagicTarget()
 {
-    NonActorMagicTarget* pTarget = 0;
+    NonActorMagicTarget* ptarget = 0;
     if (dynamic_cast<TESMagicTargetForm*>(data.pObjectReference)) {
         BSAutoWriteLock kLock(&spExtraList.pPtr->kExtraRWLock);
-        pTarget = dynamic_cast<NonActorMagicTarget*>(spExtraList.pPtr->GetByType(EXTRA_MAGIC_TARGET));
-        if (!pTarget) {
+        ptarget = dynamic_cast<NonActorMagicTarget*>(spExtraList.pPtr->GetByType(EXTRA_MAGIC_TARGET));
+        if (!ptarget) {
             // NonActorMagicTarget is 0x58 bytes; its fields are not in a shared header yet.
             void* pMemory = MemoryManager::Instance().Allocate(0x58, 0, false);
-            pTarget = new (pMemory) NonActorMagicTarget(this);
-            spExtraList.pPtr->AddExtra(pTarget);
+            ptarget = new (pMemory) NonActorMagicTarget(this);
+            spExtraList.pPtr->AddExtra(ptarget);
             AddChange(0x80000000);
         }
     }
-    return pTarget;
+    return ptarget;
 }

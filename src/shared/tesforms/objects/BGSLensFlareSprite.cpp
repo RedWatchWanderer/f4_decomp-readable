@@ -174,13 +174,13 @@ int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, voi
     int value2 = apArg1->m_currentform_sFormVersion;
     buffer.m10 = buffer.m0;
     buffer.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, buffer.m0, buffer.m8);
-    if (result2 != 0)
+    unsigned char bres = TESFile_GetChunkData_uint(apArg1, buffer.m0, buffer.m8);
+    if (bres != 0)
     {
         BGSLensFlareSpriteData_LoadFrom(aStruct, &buffer);
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return result2;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData
 

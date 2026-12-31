@@ -87,12 +87,12 @@ bool NiTCBFloatKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& u
     if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBFloatKey)))
     {
         NiTCBFloatKey* newKeys = new NiTCBFloatKey[uiNumKeys + 1];
-        unsigned int size = (uiNumKeys + 1) * sizeof(NiTCBFloatKey);
-        memcpy_s(newKeys, size, oldKeys, uiInsertAt * sizeof(NiTCBFloatKey));
+        unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiTCBFloatKey);
+        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiTCBFloatKey));
         if (uiNumKeys > uiInsertAt)
         {
-            size = (uiNumKeys - uiInsertAt) * sizeof(NiTCBFloatKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], size, &oldKeys[uiInsertAt], size);
+            uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiTCBFloatKey);
+            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
         }
 
         float value = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, sizeof(NiTCBFloatKey));

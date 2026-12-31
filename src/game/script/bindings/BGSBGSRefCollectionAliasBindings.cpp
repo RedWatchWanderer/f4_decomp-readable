@@ -129,8 +129,8 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
     ObjectRef* result = 0;
     void* collection = alias->pOwningQuest;
     if (collection != 0) {
-        uint32_t count = TESQuest_GetRefCollectionCount(collection, alias);
-        if ((uint32_t)arg1 < count) {
+        uint32_t uicount = TESQuest_GetRefCollectionCount(collection, alias);
+        if ((uint32_t)arg1 < uicount) {
             ObjectRef* object = 0;
             TESQuest_GetAtRefCollection(collection, alias, arg1, &object);
             ObjectRef* found = object;
@@ -145,7 +145,7 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
         }
         else {
             char ptemp[0x104];
-            FormatTextBuffer(ptemp, sizeof(ptemp), "Index %u for GetAt is outside max range (%u)", arg1, count);
+            FormatTextBuffer(ptemp, sizeof(ptemp), "Index %u for GetAt is outside max range (%u)", arg1, uicount);
             GameScript_LogAliasError(alias, ptemp, apVM, auiStackID, 2);
         }
     }

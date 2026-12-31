@@ -619,7 +619,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
 
     bool oldState = BSGraphics::EnableBypassHeap(true);
-    BSGraphics::StructuredBuffer* extraBuffer = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, vertexTotal, true, false, 0, false, false);
+    BSGraphics::StructuredBuffer* pshapeId = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, vertexTotal, true, false, 0, false, false);
     BSGraphics::IndexBuffer* indexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(((indexTotal + 1) & ~1u) + 2, 0);
     BSGraphics_gRenderer.CreateBufferUAV(indexBuffer);
     unsigned int dataSize = (uint32_t)stride * vertexTotal;
@@ -627,7 +627,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSGraphics_gRenderer.CreateBufferUAV(vertexBuffer);
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)vertexBuffer, false);
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)indexBuffer, false);
-    BSGraphics::WaitStructuredBufferUntilReady(extraBuffer, false);
+    BSGraphics::WaitStructuredBufferUntilReady(pshapeId, false);
     BSGraphics::EnableBypassHeap(oldState);
 
     uint32_t itemCount = Entry.shapes[0].size + Entry.shapes[1].size + Entry.shapes[2].size;
@@ -682,7 +682,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
                         constantBuffer.vertexCount = count;
                         constantBuffer.vertexBase = usindexOffset;
                         constantBuffer.item = item;
-                        BSMeshCombinerUtility::CopyVertexBuffer(srcVB, vertexBuffer, constantBuffer, extraBuffer);
+                        BSMeshCombinerUtility::CopyVertexBuffer(srcVB, vertexBuffer, constantBuffer, pshapeId);
                         uicurrentIndexOffset = usindexOffset;
                         usindexOffset += count;
                         destOffset += count * (uint32_t)stride;
@@ -710,7 +710,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
     BSMeshCombinerUtility::VertexBufferCSData vbData;
     vbData.items = items;
-    vbData.extraBuffer = extraBuffer;
+    vbData.extraBuffer = pshapeId;
     vbData.vertexBuffer = vertexBuffer;
     vbData.bound = &bnd;
     vbData.firstVertexDesc = BSGeometry_GetVertexDesc(firstShape); // BSGeometry::GetVertexDesc (src: PC_PDB_2019)
@@ -723,8 +723,8 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSMeshCombinerUtility::ProcessBuffers(vbData);
     BSGraphics_gRenderer.ClearBufferUAVSRV(vertexBuffer);
     BSGraphics_gRenderer.ClearBufferUAVSRV(indexBuffer);
-    if (extraBuffer)
-        BSGraphics_gRenderer.DecRef(extraBuffer);
+    if (pshapeId)
+        BSGraphics_gRenderer.DecRef(pshapeId);
     BSGraphics::TriShape* data = BSGraphics_gRenderer.CreateTriShape(vertexBuffer, newDesc, indexBuffer);
     BSGraphics_gRenderer.DecRef(vertexBuffer);
     BSGraphics_gRenderer.DecRef(indexBuffer);

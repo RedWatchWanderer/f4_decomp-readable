@@ -1070,9 +1070,9 @@ int Actor_GetAnimationSex(Actor* self);
 
 void* Actor::BGSAnimationSystemUtils_GetProjectForActor()
 {
-    Data* data = GetData();
-    if (data)
-        return data->slots[Actor_GetAnimationSex(this)].Apply();
+    Data* praceC = GetData();
+    if (praceC)
+        return praceC->slots[Actor_GetAnimationSex(this)].Apply();
     return 0;
 }
 }   // namespace ns_BGSAnimationSystemUtils_GetProjectForActor
@@ -2193,22 +2193,22 @@ extern float real_3f800000;
 // Builds the info for the source's reference and copies it to the output; false when no reference is available.
 bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(void* output)
 {
-    GetReferenceTransformFromContext_Holder* current = holder;
-    if (!current) {
-        current = owner->holder;
+    GetReferenceTransformFromContext_Holder* prootBehavior = holder;
+    if (!prootBehavior) {
+        prootBehavior = owner->holder;
     }
-    if (current && current->node) {
-        GetReferenceTransformFromContext_Reference* reference = current->node->reference;
-        if (reference) {
+    if (prootBehavior && prootBehavior->node) {
+        GetReferenceTransformFromContext_Reference* pref = prootBehavior->node->reference;
+        if (pref) {
             GetReferenceTransformFromContext_Info info;
             info.value = real_3f800000;
-            GetReferenceTransformFromContext_Reference* typed = reference->formType == 0x41 ? reference : 0;
-            if (typed) {
-                Actor_GetActorTransform(typed, &info);
+            GetReferenceTransformFromContext_Reference* pactor = pref->formType == 0x41 ? pref : 0;
+            if (pactor) {
+                Actor_GetActorTransform(pactor, &info);
                 NI2HKNS(output, &info);
                 return true;
             }
-            reference->Describe(&info);
+            pref->Describe(&info);
             NI2HKNS(output, &info);
             return true;
         }
@@ -2808,15 +2808,15 @@ uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunct
 {
   uint64_t value1;
   uint64_t value2;
-  int value3;
+  int uinumObj;
   uint64_t value4;
 
   value2 = *(uint64_t *)(self + 8);
-  value3 = *(int *)(self + 0x38);
+  uinumObj = *(int *)(self + 0x38);
   value4 = *(uint64_t *)(self + 0x30);
   value1 = value2 + 0x300;
-  while (value3 != 0) {
-    value3 = value3 + -1;
+  while (uinumObj != 0) {
+    uinumObj = uinumObj + -1;
     AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(*aFunctor), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
     value4 = value4 + 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
@@ -2857,19 +2857,19 @@ extern "C" void AIProcess_AddSubGraphIdleManagerRoot(void* a, Elem18* e, uint8_t
 
 // src: PC_PDB_2019 0x140f95810
 uint32_t target(ChunkIter* it, Ctx* aFunctor) {
-    Chunk300* chunk = it->curChunk;
-    uint32_t rem = it->rem;
-    Elem18* cur = it->cur;
-    Elem18* end = (Elem18*)((char*)chunk + 0x300);
-    while (rem) {
-        --rem;
-        AIProcess_AddSubGraphIdleManagerRoot(aFunctor->ptr0, cur, cur->flag08, &cur->val10);
-        ++cur;
-        if (cur >= end) {
-            chunk = chunk->next300;
-            if (chunk) {
-                cur = chunk->items;
-                end = (Elem18*)((char*)chunk + 0x300);
+    Chunk300* pcurr = it->curChunk;
+    uint32_t uinumObj = it->rem;
+    Elem18* pobj = it->cur;
+    Elem18* end = (Elem18*)((char*)pcurr + 0x300);
+    while (uinumObj) {
+        --uinumObj;
+        AIProcess_AddSubGraphIdleManagerRoot(aFunctor->ptr0, pobj, pobj->flag08, &pobj->val10);
+        ++pobj;
+        if (pobj >= end) {
+            pcurr = pcurr->next300;
+            if (pcurr) {
+                pobj = pcurr->items;
+                end = (Elem18*)((char*)pcurr + 0x300);
             }
         }
     }
@@ -3319,9 +3319,9 @@ void BSTScatterTableBase_KillTable_BSResponse(HashTable* table, HashEntryVisitor
 {
     HashEntry* entry = table->entries;
     if (entry) {
-        uint32_t count = table->capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = table->capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->value);
                 RefCountedObject* object = entry->value.object;
@@ -5675,10 +5675,10 @@ short BSRagdollDriverInterface::GetRagdollBoneIndexImpl(const hkbContext& arCont
 {
     short iindex = aBehaviorRagdollBoneIdx;
     hkbRagdollInterface* pinterface = arContext.m_character->m_ragdollInterface;
-    hkbnpRagdollInterface* pragdoll = BSRagdollUtils::GetNPRagdollInterface(pinterface);
-    if (pragdoll && pragdoll->m_ragdoll_m_pntr) {
+    hkbnpRagdollInterface* pragdollInterface = BSRagdollUtils::GetNPRagdollInterface(pinterface);
+    if (pragdollInterface && pragdollInterface->m_ragdoll_m_pntr) {
         hkbnpRagdollSkeletonRemapData* premap = 0;
-        const hkArray<hkReferencedObject*, hkContainerHeapAllocator>& objects = pragdoll->getRagdollData()->unk60;
+        const hkArray<hkReferencedObject*, hkContainerHeapAllocator>& objects = pragdollInterface->getRagdollData()->unk60;
         for (int i = 0; i < objects.getSize() && !premap; ++i) {
             hkReferencedObject* pobject = objects[i];
             if (pobject && pobject->getClassType() == &hkbnpRagdollSkeletonRemapDataClass_sInstance)

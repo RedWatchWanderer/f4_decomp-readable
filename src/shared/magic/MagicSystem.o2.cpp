@@ -44,9 +44,9 @@ TESForm* SelectDefaultMagicForm(uint32_t category)
 {
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESForm* const* choices = reinterpret_cast<TESForm* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x590);
-    TESForm* form = choices[category == 11];
-    if (form && form->cFormType == 0x84)
-        return form;
+    TESForm* psoundform = choices[category == 11];
+    if (psoundform && psoundform->cFormType == 0x84)
+        return psoundform;
     return 0;
 }
 

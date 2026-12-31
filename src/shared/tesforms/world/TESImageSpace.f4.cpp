@@ -27,7 +27,7 @@ case 0x4d414e54:TESFile_GetChunkData_uint(apFile,data.tint,sizeof(data.tint));me
 case 0x4d414e48:TESFile_GetChunkData_uint(apFile,data.hdr,sizeof(data.hdr));memcpy_s(Data.hdr,sizeof(Data.hdr),data.hdr,sizeof(data.hdr));break;
 case 0x4d414e45:{float olddata[14];TESFile_GetChunkData_uint(apFile,olddata,sizeof(olddata));Data.hdr[1]=olddata[1];Data.hdr[3]=olddata[3];Data.hdr[2]=olddata[2];Data.hdr[0]=olddata[0];Data.hdr[7]=olddata[6];Data.hdr[6]=olddata[5];Data.hdr[5]=olddata[4];Data.hdr[4]=olddata[4];memcpy_s(Data.cinematic,sizeof(Data.cinematic),olddata+7,sizeof(Data.cinematic));memcpy_s(Data.tint,sizeof(Data.tint),olddata+10,sizeof(Data.tint));break;}
 case 0x4e525450:ReadPattern(apFile);break;
-case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*objectTemplate=GetObjectTemplate();if(objectTemplate)BGSMod_Template_Items_Load(objectTemplate,apFile);break;}
+case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*ptemplate=GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
 case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
 }if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}ImageSpaceManager::GetOrCreateLUTDataTexture(spLutTexture,GetImagespaceLUTTexture());TESForm_SetInitialized(this,true);return true;}
 }   // namespace ns_TESImageSpace_Load

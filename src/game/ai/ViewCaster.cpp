@@ -594,10 +594,10 @@ bool ViewCaster_TargetPositionIsWithinCommandCone(ViewCaster*, const NiPoint3& a
 	} else {
 		rot.z += TWOPI_ViewCaster;
 	}
-	float fConeAngle = DEG_1_ViewCaster * fTeammateCommandMenuDegrees_uValue_str;
+	float fcommandDegrees = DEG_1_ViewCaster * fTeammateCommandMenuDegrees_uValue_str;
 	rot.x = ni::NiAbs(rot.x);
 	rot.z = ni::NiAbs(rot.z);
-	return !(rot.x > fConeAngle) && !(rot.z > fConeAngle);
+	return !(rot.x > fcommandDegrees) && !(rot.z > fcommandDegrees);
 }
 }   // namespace ns_ViewCaster_TargetPositionIsWithinCommandCone
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

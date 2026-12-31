@@ -144,20 +144,20 @@ CombatAreaHoldPosition::Area::Area(const IAIWorldLocation *apWorldLocation) : pS
   WorldLocation worldLoc;
 
   NiPointer<AreaReference> spref((apWorldLocation->*apWorldLocation->methods->reference)());
-  BGSPrimitive *primitive = spref ? spref->spExtraList.pPtr->GetPrimitive() : 0;
-  if (primitive) {
-    switch (primitive->eType) {
+  BGSPrimitive *pprimitive = spref ? spref->spExtraList.pPtr->GetPrimitive() : 0;
+  if (pprimitive) {
+    switch (pprimitive->eType) {
     case BGSPrimitive::kBox: {
       NiMatrix3 orientation;
       Shape.set(CombatMathUtilities::Box(TESObjectREFR_GetOrientation(spref, orientation), spref->data.Location,
-                                         minimumExtent(primitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str),
-                                         minimumExtent(primitive->Radii.y, fCombatAreaHoldPositionMinimumRadius_uValue_str),
-                                         minimumExtent(primitive->Radii.z, fCombatAreaHoldPositionMinimumHeight_uValue_str)));
+                                         minimumExtent(pprimitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str),
+                                         minimumExtent(pprimitive->Radii.y, fCombatAreaHoldPositionMinimumRadius_uValue_str),
+                                         minimumExtent(pprimitive->Radii.z, fCombatAreaHoldPositionMinimumHeight_uValue_str)));
       break;
     }
     case BGSPrimitive::kSphere:
       Shape.set(CombatMathUtilities::Sphere(spref->data.Location,
-                                            minimumExtent(primitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str)));
+                                            minimumExtent(pprimitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str)));
       break;
     }
     pSpace = TESObjectREFR_GetSpace(spref);

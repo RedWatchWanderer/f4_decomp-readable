@@ -781,7 +781,7 @@ void BSNavmeshObstacleCutter::BreakTriangleWithInteriorVert(BSNavmesh& arNavmesh
     arNavmesh.CloneTriangleSettings(aTriIndex, indexBC);
     arNavmesh.CloneTriangleSettings(aTriIndex, indexCA);
 
-    const BSNavmeshTriangle& original = arNavmesh.Triangle(aTriIndex);
+    const BSNavmeshTriangle& ptri = arNavmesh.Triangle(aTriIndex);
     BSNavmeshTriangle& splitAB = arNavmesh.Triangle(indexAB);
     BSNavmeshTriangle& splitBC = arNavmesh.Triangle(indexBC);
     BSNavmeshTriangle& splitCA = arNavmesh.Triangle(indexCA);
@@ -793,54 +793,54 @@ void BSNavmeshObstacleCutter::BreakTriangleWithInteriorVert(BSNavmesh& arNavmesh
     splitCA.SetInternalEdge(0, indexAB);
     splitCA.SetInternalEdge(1, indexBC);
 
-    if (!original.HasPortal(0)) {
+    if (!ptri.HasPortal(0)) {
         if (edge0.IsValid()) {
             splitAB.SetInternalEdge(0, edge0.triangle);
             SetEdge(arNavmesh, edge0.triangle, edge0.edge, indexAB);
         } else {
             splitAB.SetInternalEdge(0, kInvalidNavmeshIndex);
-            if (original.HasCover(0)) {
+            if (ptri.HasCover(0)) {
                 const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 0);
                 if (cover != kInvalidNavmeshIndex)
                     AddCoverToEdge(arNavmesh, indexAB, 0, cover);
             }
         }
     } else {
-        splitAB.SetPortalEdge(0, original.adjacentTriangles[0]);
+        splitAB.SetPortalEdge(0, ptri.adjacentTriangles[0]);
         arNavmesh.SetPortalSwap(aTriIndex, 0, indexAB, 0);
     }
 
-    if (!original.HasPortal(1)) {
+    if (!ptri.HasPortal(1)) {
         if (edge1.IsValid()) {
             splitBC.SetInternalEdge(1, edge1.triangle);
             SetEdge(arNavmesh, edge1.triangle, edge1.edge, indexBC);
         } else {
             splitBC.SetInternalEdge(1, kInvalidNavmeshIndex);
-            if (original.HasCover(1)) {
+            if (ptri.HasCover(1)) {
                 const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 1);
                 if (cover != kInvalidNavmeshIndex)
                     AddCoverToEdge(arNavmesh, indexBC, 1, cover);
             }
         }
     } else {
-        splitBC.SetPortalEdge(1, original.adjacentTriangles[1]);
+        splitBC.SetPortalEdge(1, ptri.adjacentTriangles[1]);
         arNavmesh.SetPortalSwap(aTriIndex, 1, indexBC, 1);
     }
 
-    if (!original.HasPortal(2)) {
+    if (!ptri.HasPortal(2)) {
         if (edge2.IsValid()) {
             splitCA.SetInternalEdge(2, edge2.triangle);
             SetEdge(arNavmesh, edge2.triangle, edge2.edge, indexCA);
         } else {
             splitCA.SetInternalEdge(2, kInvalidNavmeshIndex);
-            if (original.HasCover(2)) {
+            if (ptri.HasCover(2)) {
                 const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 2);
                 if (cover != kInvalidNavmeshIndex)
                     AddCoverToEdge(arNavmesh, indexCA, 2, cover);
             }
         }
     } else {
-        splitCA.SetPortalEdge(2, original.adjacentTriangles[2]);
+        splitCA.SetPortalEdge(2, ptri.adjacentTriangles[2]);
         arNavmesh.SetPortalSwap(aTriIndex, 2, indexCA, 2);
     }
 
@@ -1449,10 +1449,10 @@ bool GetAdjacentTriAndEdge(Mesh* arNavmesh, uint16_t ausTriIndex, uint32_t aiEdg
     if (!(tri->flags & (1 << aiEdgeIndex))) {
         uint16_t other = tri->neighbor[aiEdgeIndex];
         if (other != 0xffff && other < arNavmesh->count) {
-            Triangle* n = &tris[other];
-            if (n) {
+            Triangle* padjTri = &tris[other];
+            if (padjTri) {
                 for (int32_t i = 0; i < 3; ++i) {
-                    if (!(n->flags & (1 << i)) && n->neighbor[i] == ausTriIndex) {
+                    if (!(padjTri->flags & (1 << i)) && padjTri->neighbor[i] == ausTriIndex) {
                         *arusOutAdjTriIndex = other;
                         *ariOutAdjEdgeIndex = i;
                         break;
@@ -2322,9 +2322,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 32) != nullptr) {
                 aFunctor(table, table + 24);
                 *reinterpret_cast<void**>(table + 32) = nullptr;
@@ -2595,19 +2595,19 @@ struct BSNavmeshEdgeHandle {
 
 extern "C" bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel(Cls* self, BSNavmeshEdgeHandle* aKey, void* aValue, void* arPreviousValue)
 {
-    uint32_t esi;
+    uint32_t uihash;
     uint32_t* rax = aKey->pNavMeshInfo;
     if (rax != nullptr) {
-        esi = *rax;
+        uihash = *rax;
     } else {
-        esi = aKey->iEdgeIndex + aKey->usTriangle * 4;
+        uihash = aKey->iEdgeIndex + aKey->usTriangle * 4;
     }
-    uint32_t ecx = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->unk20, esi, aKey, aValue, arPreviousValue);
-    while (ecx == 0) {
+    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->unk20, uihash, aKey, aValue, arPreviousValue);
+    while (iresult == 0) {
         BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(self);
-        ecx = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->unk20, esi, aKey, aValue, arPreviousValue);
+        iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->unk20, uihash, aKey, aValue, arPreviousValue);
     }
-    return ecx == 1;
+    return iresult == 1;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel
 
@@ -2631,16 +2631,16 @@ struct BSNavmeshEdgeHandle {
 extern "C" void BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel(Cls* self, BSNavmeshEdgeHandle* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t* p = aKey->pNavMeshInfo;
-    uint32_t esi;
+    uint32_t uihash;
     if (p != nullptr) {
-        esi = *p;
+        uihash = *p;
     } else {
-        esi = aKey->iEdgeIndex + aKey->usTriangle * 4;
+        uihash = aKey->iEdgeIndex + aKey->usTriangle * 4;
     }
-    if (!BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor(self, self->unk20, esi, aKey, aValue, arPreviousValue)) {
+    if (!BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor(self, self->unk20, uihash, aKey, aValue, arPreviousValue)) {
         do {
             BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(self);
-        } while (!BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor(self, self->unk20, esi, aKey, aValue, arPreviousValue));
+        } while (!BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor(self, self->unk20, uihash, aKey, aValue, arPreviousValue));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel
@@ -3624,11 +3624,11 @@ void  BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeap
 // block back to the pool.
 void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(Map40* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    Cell40* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    Cell40* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -3655,27 +3655,27 @@ void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(Map40* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        Cell40* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
+    if (poldTable != NULL) {
+        Cell40* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
                     unsigned int hash;
-                    if (s->entry != NULL) {
-                        hash = s->entry->NavMeshID;
+                    if (pentry->entry != NULL) {
+                        hash = pentry->entry->NavMeshID;
                     } else {
-                        hash = s->keyB + s->keyA * 4;
+                        hash = pentry->keyB + pentry->keyA * 4;
                     }
-                    BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator(self, self->buckets, hash, s);
+                    BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator(self, self->buckets, hash, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle
@@ -3782,29 +3782,29 @@ struct Table {
 bool Table::Insert(Entry* apTable, uint32_t auiHashValue, const Item& apEntry) {
     bool inserted = false;
     if (apTable) {
-        Entry* slot = &apTable[(capacity - 1) & auiHashValue];
-        if (!slot->next) {
-            memcpy_s(slot, sizeof(Entry), &apEntry, sizeof(Entry));
-            slot->next = sentinel;
+        Entry* phead = &apTable[(capacity - 1) & auiHashValue];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), &apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
             inserted = true;
         } else {
-            Entry* spare = BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle(this, apTable);
-            uint32_t homeHash = slot->ptr ? *slot->ptr : (slot->f10 + ((uint32_t)slot->w08 << 2));
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle(this, apTable);
+            uint32_t homeHash = phead->ptr ? *phead->ptr : (phead->f10 + ((uint32_t)phead->w08 << 2));
             Entry* home = &apTable[homeHash & (capacity - 1)];
-            if (slot == home) {
-                memcpy_s(spare, sizeof(Entry), &apEntry, sizeof(Entry));
-                spare->next = slot->next;
-                slot->next = spare;
+            if (phead == home) {
+                memcpy_s(pentry, sizeof(Entry), &apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
                 Entry* prev = home;
-                while (prev->next != slot) {
+                while (prev->next != phead) {
                     prev = prev->next;
                 }
-                memcpy_s(spare, sizeof(Entry), slot, sizeof(Entry));
-                prev->next = spare;
-                memcpy_s(slot, sizeof(Entry), &apEntry, sizeof(Entry));
-                slot->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                prev->next = pentry;
+                memcpy_s(phead, sizeof(Entry), &apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
             inserted = true;
         }

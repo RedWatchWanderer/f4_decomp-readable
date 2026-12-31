@@ -10034,13 +10034,13 @@ bool BSScript::Internal::VirtualMachine::AttemptObjectReset(
     bool bResult = false;
     if (!apObjToReset->IsLockedForReset())
     {
-        uint64_t handle = apObjToReset->GetHandle();
+        uint64_t hattachedCObj = apObjToReset->GetHandle();
         BSTSmartPointer<ObjectTypeInfo> spTypeInfo(apObjToReset->spTypeInfo);
         BSTScrapHashMap<BSFixedString, Variable> kpropertyValues;
         uint32_t uifailedConversionCount = 0;
 
         pObjectBindPolicy->GetInitialPropertyValues(
-            handle, spTypeInfo->kName, kpropertyValues, uifailedConversionCount);
+            hattachedCObj, spTypeInfo->kName, kpropertyValues, uifailedConversionCount);
         apObjToReset->Reset(kpropertyValues.size());
         SetPropertyValues(apObjToReset, kpropertyValues, false, true);
         BSScript_Object_UnlockForReset(apObjToReset.pPtr);
@@ -11027,8 +11027,8 @@ bool BSScript::Internal::VirtualMachine::CreateDetachedObject(
     arNewObj.Reset();
 
     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
-    bool bResult = GetScriptObjectType(asObjectTypeName, pobjType);
-    if (bResult)
+    bool bsuccess = GetScriptObjectType(asObjectTypeName, pobjType);
+    if (bsuccess)
     {
         unsigned int uiVarCount = pobjType->GetVariableCount();
         arNewObj = new (uiVarCount) Object(pobjType, rkHandlePolicy, 0);
@@ -11039,11 +11039,11 @@ bool BSScript::Internal::VirtualMachine::CreateDetachedObject(
         }
         else
         {
-            bResult = false;
+            bsuccess = false;
         }
     }
 
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateDetachedObject
 
@@ -11555,7 +11555,7 @@ bool BSScript::Internal::VirtualMachine::DispatchPropCallImpl(bool aIsGetter, co
                                                               const BSTThreadScrapFunction<bool(BSScrapArray<Variable>&)>& aArguments,
                                                               const BSTSmartPointer<IStackCallbackFunctor>& aspCallback)
 {
-    bool bResult = false;
+    bool retVal = false;
     if (aspCallback)
         aspCallback->CallQueued();
 
@@ -11574,12 +11574,12 @@ bool BSScript::Internal::VirtualMachine::DispatchPropCallImpl(bool aIsGetter, co
             Stack* pStack = spstack.get();
             if (pStack && QueueFunctionCall(pStack, sprawFuncQuery))
             {
-                bResult = true;
+                retVal = true;
             }
             else
             {
                 DispatchPropFailedLambda kLambda(aIsGetter, aPropName, spobjType);
-                bResult = false;
+                retVal = false;
                 ErrorLogger* pLog = pErrorLogger;
                 pLog->PostError(DispatchPropFailedMessage(kLambda), ErrorLogger::kError);
                 CleanUpStack(pStack);
@@ -11587,10 +11587,10 @@ bool BSScript::Internal::VirtualMachine::DispatchPropCallImpl(bool aIsGetter, co
         }
     }
 
-    if (!bResult && aspCallback)
+    if (!retVal && aspCallback)
         aspCallback->CallCanceled();
 
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_DispatchPropCallImpl
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -14310,10 +14310,10 @@ struct VirtualMachine {
 };
 // src: PC_PDB_2019 0x142747290
 bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
-  bool bOK = akStorage.writeValue(uiNextStackID) == 0 &&
+  bool bsaveSucceeded = akStorage.writeValue(uiNextStackID) == 0 &&
              akStorage.writeValue(kAllRunningStacks.capacity -
                                   kAllRunningStacks.freeCount) == 0;
-  if (bOK) {
+  if (bsaveSucceeded) {
     WriteStackTableFunctor kwriteFunctor = {akStorage, *this, true};
     StackIterator it(kAllRunningStacks.capacity, kAllRunningStacks.data,
                      StackIterator::First);
@@ -14324,14 +14324,14 @@ bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
       action = kwriteFunctor.BSScript_Internal_WriteStackTableFunctor_operator_call(it.current->id, &it.current->stack);
       ++it;
     }
-    bOK = kwriteFunctor.bSuccess;
+    bsaveSucceeded = kwriteFunctor.bSuccess;
   }
-  if (!bOK) {
+  if (!bsaveSucceeded) {
     CachedErrorMessageImpl<const char *> msg(
         "Unable to write stack table to save game");
     methods->PostError(this, msg, 2);
   }
-  return bOK;
+  return bsaveSucceeded;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -15865,14 +15865,14 @@ extern const char str_Failed_to_read_function_call_return_mess[];
 bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akStorage, bool& arbDataValid)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
-    uint32_t uiNumMsgs = 0;
+    uint32_t uimsgCount = 0;
     __declspec(align(8)) uint32_t uiValue;
     int iError = akStorage.Read(sizeof(uiValue), &uiValue);
     if (iError == 0)
-        uiNumMsgs = uiValue;
+        uimsgCount = uiValue;
     bool bResult = iError == 0;
     FunctionMessage kcurMsg;
-    for (uint32_t i = 0; i < uiNumMsgs && bResult; ++i) {
+    for (uint32_t i = 0; i < uimsgCount && bResult; ++i) {
         bool bmsgValid = true;
         bResult = kcurMsg.ReadMessage(akStorage, *this, *this, bmsgValid);
         if (bResult && bmsgValid) {
@@ -16151,12 +16151,12 @@ bool VirtualMachine::LoadQueuedUnbindArray(const BSStorage& akStorage, bool& arb
     MemoryContextScope kContext(0x16);
     uint32_t uiCount = 0;
     bool bResult = akStorage.Read(uiCount) == BSStorageDefs::kSuccess;
-    uint64_t uiHandle = 0;
+    uint64_t uiobjHandle = 0;
     uint32_t uiData = 0;
     BSTSmartPointer<Object> pobj;
     for (uint32_t i = 0; i < uiCount && bResult; ++i) {
-        bResult = akStorage.Read(uiHandle) == BSStorageDefs::kSuccess && akStorage.Read(uiData) == BSStorageDefs::kSuccess;
-        arbDataValid = GetObjectBySaveHandle(uiHandle, pobj) && arbDataValid;
+        bResult = akStorage.Read(uiobjHandle) == BSStorageDefs::kSuccess && akStorage.Read(uiData) == BSStorageDefs::kSuccess;
+        arbDataValid = GetObjectBySaveHandle(uiobjHandle, pobj) && arbDataValid;
         if (bResult && pobj.get()) {
             kQueuedUnbinds.Add(QueuedUnbind(pobj, uiData));
         }
@@ -16752,9 +16752,9 @@ private:
 // src: PC_PDB_2019 0x14274a470
 bool BSScript::Internal::VirtualMachine::LoadEventRelays(BSStorage const& akStorage, BSScript::IHandleReaderWriter const& akHandleReaderWriter, bool& arbDataValid) {
     uint64_t hcobj = rkHandlePolicy.EmptyHandle();
-    uint32_t uiNumRelays = 0;
-    bool bSuccess = akStorage.Read(uiNumRelays);
-    for (uint32_t i = 0; i < uiNumRelays && bSuccess; ++i) {
+    uint32_t uirelayCount = 0;
+    bool bSuccess = akStorage.Read(uirelayCount);
+    for (uint32_t i = 0; i < uirelayCount && bSuccess; ++i) {
         bool brelayValid = true;
         BSTSmartPointer<EventRelay, BSTSmartPointerIntrusiveRefCount> prelay;
         if (akHandleReaderWriter.ReadHandle(akStorage, hcobj) && EventRelay::Load(akStorage, *this, *this, brelayValid, prelay)) {
@@ -17533,12 +17533,12 @@ struct lambda_930cba5d84e5ab0d55e2fed36d85771f {
 };
 // src: PC_PDB_2019 0x14274d110
 unsigned lambda_930cba5d84e5ab0d55e2fed36d85771f::operator()(const AttachedScript &aObjToCheck) const {
-    Object *object = aObjToCheck.get();
-    TypePtr type(object->pType.ptr);
+    Object *pobj = aObjToCheck.get();
+    TypePtr type(pobj->pType.ptr);
     bool isConst = type.ptr ? type.ptr->bConst : false;
     while (!arAttachedObj.ptr && type.ptr) {
         if (type.ptr->sName.pData == stypeName.pData)
-            arAttachedObj.assign(object);
+            arAttachedObj.assign(pobj);
         else
             type.assign(type.ptr->pParentTypeInfo);
         if (abMatchExactType && type.ptr)
@@ -19842,7 +19842,7 @@ private:
 // src: PC_PDB_2019 0x14275e6b0
 BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPointer<Array>& apArray)
 {
-    TypeInfo::RawType elementType = TypeInfo::kNone;
+    TypeInfo::RawType erawType = TypeInfo::kNone;
     BSFixedString selementArrayTypeName;
     BSFixedString_ctor(&selementArrayTypeName);
     uint64_t uiscriptHandle = 0;
@@ -19850,14 +19850,14 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
 
     if (apArray.get()) {
         uiscriptHandle = saveLoad->GetArrayHandle(apArray.get());
-        const TypeInfo& type = apArray->elementType;
-        elementType = type.GetRawType();
-        if (elementType == TypeInfo::kObject) {
-            const ObjectTypeInfo* objectType = type.GetObjectTypeInfo();
+        const TypeInfo& elementType = apArray->elementType;
+        erawType = elementType.GetRawType();
+        if (erawType == TypeInfo::kObject) {
+            const ObjectTypeInfo* objectType = elementType.GetObjectTypeInfo();
             if (objectType)
                 selementArrayTypeName = objectType->name;
-        } else if (elementType == TypeInfo::kStruct) {
-            const StructTypeInfo* structType = type.GetStructTypeInfo();
+        } else if (erawType == TypeInfo::kStruct) {
+            const StructTypeInfo* structType = elementType.GetStructTypeInfo();
             if (structType)
                 selementArrayTypeName = structType->name;
         }
@@ -19866,8 +19866,8 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
     }
 
     success = success && storage->Write(uiscriptHandle) == BSStorageDefs::kSuccess;
-    success = success && storage->Write(static_cast<uint8_t>(elementType)) == BSStorageDefs::kSuccess;
-    if (elementType == TypeInfo::kObject || elementType == TypeInfo::kStruct)
+    success = success && storage->Write(static_cast<uint8_t>(erawType)) == BSStorageDefs::kSuccess;
+    if (erawType == TypeInfo::kObject || erawType == TypeInfo::kStruct)
         success = success && saveLoad->GetWritableStringTable().WriteString(*storage, selementArrayTypeName);
 
     success = success && storage->Write(size) == BSStorageDefs::kSuccess;

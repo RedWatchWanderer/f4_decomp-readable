@@ -204,15 +204,15 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
     ExtraDataList* target = arReference.spExtraList;
     LockScope scope;
     scope.Enter(target->lock);
-    Record* record = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
+    Record* pextra = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
     scope.Leave();
-    if (record)
+    if (pextra)
     {
-        Handle* handle = ExtraInitActions_Find(record, 1);
-        if (handle)
+        Handle* pfan = ExtraInitActions_Find(pextra, 1);
+        if (pfan)
         {
-            int32_t result = BGSMotorAction_FanMotor_Remove(handle, &arReference);
-            ExtraInitActions_RemoveAction(&arReference, handle);
+            int32_t result = BGSMotorAction_FanMotor_Remove(pfan, &arReference);
+            ExtraInitActions_RemoveAction(&arReference, pfan);
             return result;
         }
     }
@@ -318,20 +318,20 @@ struct TESObjectREFR
 bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* arVelForce)
 {
     ExtraDataList* d = spExtraList;
-    void* object;
+    void* pextra;
     {
         ReadLocker locker(d->lock);
-        object = BaseExtraList_GetExtraData(d->table, 0x16);
+        pextra = BaseExtraList_GetExtraData(d->table, 0x16);
     }
-    if (object)
+    if (pextra)
     {
-        ValueNode* node = ExtraInitActions_Find(object, 1);
-        if (node)
+        ValueNode* pfan = ExtraInitActions_Find(pextra, 1);
+        if (pfan)
         {
             __m128 v = *arVelForce;
-            node->value = v;
-            if (node->linked)
-                node->linked->value = v;
+            pfan->value = v;
+            if (pfan->linked)
+                pfan->linked->value = v;
             return true;
         }
     }

@@ -2248,14 +2248,14 @@ uint32_t ArrayPartitionRecursive_NiPoint3_80(SortedArray70* array, SortCompareA*
 void ArrayQuickSortRecursive_NiPoint3_80(SortedArray70* arArray, SortCompareA* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_NiPoint3_80(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_NiPoint3_80(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_NiPoint3_80(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_NiPoint3_80(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_NiPoint3_80
@@ -4204,12 +4204,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement()
 // its part; returns the object.
 LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(LayoutData8* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -4520,8 +4520,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextRangedMovement(void* objec
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -5612,19 +5612,19 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add(Obj* self, NiPoint3
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable;
     functor.m_o8 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o68, &functor, self->m_o0 & 0x7FFFFFFF, 0xc);
-    if (idx != 0xFFFFFFFF) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o68, &functor, self->m_o0 & 0x7FFFFFFF, 0xc);
+    if (iindex != 0xFFFFFFFF) {
         NiPoint3* base = (self->m_o0 & 0x80000000)
             ? reinterpret_cast<NiPoint3*>(&self->m_o8)
             : self->m_o8;
-        NiPoint3* dst = &base[idx];
+        NiPoint3* dst = &base[iindex];
         if (dst) {
             dst->x = aValue->x;
             dst->y = aValue->y;
             dst->z = aValue->z;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add
 
@@ -7847,15 +7847,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextRangedM
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextRangedMovement & 1)) {
@@ -7863,7 +7863,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextRangedMovement.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextRangedMovement);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextRangedMovement = 2;
     }
@@ -8174,10 +8174,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(Owner* 
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement

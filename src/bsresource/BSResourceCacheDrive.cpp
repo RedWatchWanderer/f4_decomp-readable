@@ -2378,15 +2378,15 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
     const BSResource::AsyncFunctor& arFunctor,
     const BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount>& arspOp)
 {
-    BSResource::ErrorCode eResult = arFunctor.Open(); // holds the copy result across the loop (the PDB lists no such local)
-    if (eResult == BSResource::EC_NONE)
+    BSResource::ErrorCode errorcode = arFunctor.Open(); // holds the copy result across the loop (the PDB lists no such local)
+    if (errorcode == BSResource::EC_NONE)
     {
         unsigned __int64 uiRemaining = arFunctor.QSize(); // bytes still to copy, decremented per packet (the PDB lists no such local)
         unsigned int uiBufferSize = arCtx.uiBufferSize; // Q14: the buffer size read once before the loop, kept for the bytes (644 B with it, 644 B without but 32 instruction rows differ; the PDB lists no such local)
         unsigned __int64 uiread = 0;
         unsigned __int64 uiwrite = 0;
         arspOp->OnInit(arCtx.rCacheDrive);
-        while (uiRemaining != 0 && eResult == BSResource::EC_NONE && !bCancel)
+        while (uiRemaining != 0 && errorcode == BSResource::EC_NONE && !bCancel)
         {
             if (arFunctor.Read(arCtx.pBuffer, uiBufferSize, uiread) == BSResource::EC_NONE
                 && arspDest->Write(arCtx.pBuffer, uiread, uiwrite) == BSResource::EC_NONE && uiwrite == uiread)
@@ -2399,12 +2399,12 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
             {
                 BSResource::CacheDrive::VMessage(str_Copy_error_s, arspOp->Path.QString());
                 arspOp->OnError(arCtx.rCacheDrive);
-                eResult = BSResource::EC_FILE_ERROR;
+                errorcode = BSResource::EC_FILE_ERROR;
                 if (!bInitialCachingCompleted) OnUpdateTotalProcessed(uiRemaining);
             }
             arCtx.TestProgress();
         }
-        if (eResult == BSResource::EC_NONE && !bCancel)
+        if (errorcode == BSResource::EC_NONE && !bCancel)
         {
             BSResource::CacheDrive::VMessage(str_OnComplete_s, arspOp->Path.QString());
             arCtx.rCacheDrive.FlushCache();
@@ -2413,7 +2413,7 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
         arspDest->Close();
         arFunctor.Close();
     }
-    return eResult;
+    return errorcode;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor
 
@@ -2538,13 +2538,13 @@ public:
 // src: PC_PDB_2019 0x141b8ac30
 template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext &arCtx, const BSTSmartPointer<Stream> &arspDest,
     const StandardFunctor &arFunctor, const BSTSmartPointer<Op> &arspOp) {
-  ErrorCode result = arFunctor.spStream->Open();
-  if (result == Success) {
+  ErrorCode errorcode = arFunctor.spStream->Open();
+  if (errorcode == Success) {
     ByteCount remaining = arFunctor.uiFileSize;
     ByteCount bufferSize = arCtx.uiBufferSize;
     ByteCount uiread = 0, uiwrite = 0;
     arspOp->OnStart(arCtx.rCacheDrive);
-    while (remaining && result == Success && !bCancel) {
+    while (remaining && errorcode == Success && !bCancel) {
       if (!(arFunctor.spStream->flags & 1) &&
           arFunctor.spStream->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
           (arspDest->flags & 1) &&
@@ -2555,12 +2555,12 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
       } else {
         VMessage(str_Copy_error_s, BSFixedString_QString(&arspOp->Path));
         arspOp->OnError(arCtx.rCacheDrive);
-        result = CopyFailed;
+        errorcode = CopyFailed;
         if (!bInitialCachingCompleted) ReportProgress(remaining);
       }
       arCtx.TestProgress();
     }
-    if (result == Success && !bCancel) {
+    if (errorcode == Success && !bCancel) {
       VMessage(str_OnComplete_s, BSFixedString_QString(&arspOp->Path));
       arCtx.rCacheDrive.FlushCache();
       arspOp->OnComplete(arCtx.rCacheDrive);
@@ -2568,7 +2568,7 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
     arspDest->Close();
     arFunctor.spStream->Close();
   }
-  return result;
+  return errorcode;
 }
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor

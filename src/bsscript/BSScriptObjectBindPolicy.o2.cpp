@@ -10112,14 +10112,14 @@ template <>
 template <>
 void BSTSmallSharedArray<BoundScriptPtr>::CopyFrom<BSScrapArrayAllocator>(const BSTArray<BoundScriptPtr, BSScrapArrayAllocator>& arInArray)
 {
-    uint32_t newSize = arInArray.size;
-    if (newSize != uiSize) {
+    uint32_t uinewSize = arInArray.size;
+    if (uinewSize != uiSize) {
         Clear();
-        uiSize = newSize;
-        if (newSize == 1) {
+        uiSize = uinewSize;
+        if (uinewSize == 1) {
             new (&pExternalStorage) BoundScriptPtr(arInArray.Data()[0]);
-        } else if (newSize > 1) {
-            pExternalStorage = (BoundScriptPtr*)ourMalloc((unsigned __int64)newSize << 3);
+        } else if (uinewSize > 1) {
+            pExternalStorage = (BoundScriptPtr*)ourMalloc((unsigned __int64)uinewSize << 3);
             for (uint32_t i = 0; i < uiSize; ++i)
                 new (&pExternalStorage[i]) BoundScriptPtr(arInArray.Data()[i]);
         }
@@ -10166,12 +10166,12 @@ extern "C" void BSTSmallSharedArray_CopyTo(Cls* self, Dst* arOutArray)
     } else {
         src = &self->data;
     }
-    uint32_t i = 0;
+    uint32_t uiindex = 0;
     if (count != 0) {
         do {
-            void** slot = &arOutArray->data[i];
+            void** slot = &arOutArray->data[uiindex];
             void* old = *slot;
-            void* nw = src[i];
+            void* nw = src[uiindex];
             if (nw != old) {
                 if (nw != nullptr) {
                     _InterlockedIncrement(&static_cast<RefCounted*>(nw)->refCount);
@@ -10188,8 +10188,8 @@ extern "C" void BSTSmallSharedArray_CopyTo(Cls* self, Dst* arOutArray)
                     }
                 }
             }
-            ++i;
-        } while (i < self->size);
+            ++uiindex;
+        } while (uiindex < self->size);
     }
 }
 }   // namespace ns_BSTSmallSharedArray_CopyTo
@@ -10297,22 +10297,22 @@ struct Iter {
 // Visits every remaining item, walking chunk by chunk when a chunk is exhausted.
 extern "C" int BSTObjectArena_ForEach_uint64(Iter* self, void** aFunctor)
 {
-    Chunk* chunk = self->chunk;
-    uint32_t count = self->remaining;
-    ListNode* item = self->current;
-    ListNode* end = (ListNode*)&chunk->next;
+    Chunk* pcurr = self->chunk;
+    uint32_t uinumObj = self->remaining;
+    ListNode* pobj = self->current;
+    ListNode* end = (ListNode*)&pcurr->next;
 
-    while (count) {
-        void* value = item->value;
+    while (uinumObj) {
+        void* value = pobj->value;
         void* owner = *aFunctor;
-        --count;
+        --uinumObj;
         BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(owner, value);
-        ++item;
-        if (item >= end) {
-            chunk = chunk->next;
-            if (chunk) {
-                item = chunk->items;
-                end = (ListNode*)&chunk->next;
+        ++pobj;
+        if (pobj >= end) {
+            pcurr = pcurr->next;
+            if (pcurr) {
+                pobj = pcurr->items;
+                end = (ListNode*)&pcurr->next;
             }
         }
     }
@@ -10896,12 +10896,12 @@ template <class Functor>
 BSContainer::ForEachResult BSScript::BoundScript::ForEachProperty(Functor& arFunc) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    const uint32_t uiCount = uiPropertyCount;
-    for (uint32_t i = 0; i < uiCount; ++i)
+    const uint32_t uicount = uiPropertyCount;
+    for (uint32_t uiprop = 0; uiprop < uicount; ++uiprop)
     {
         if (eResult != BSContainer::kContinue)
             break;
-        eResult = arFunc(((const Property*)((const char*)this + 0x18))[i]);
+        eResult = arFunc(((const Property*)((const char*)this + 0x18))[uiprop]);
     }
     return eResult;
 }
@@ -10978,11 +10978,11 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, Cha
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy
 
@@ -11034,12 +11034,12 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTa
     TableEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        if (remaining)
+        uint32_t uisize = capacity;
+        if (uisize)
         {
             do
             {
-                --remaining;
+                --uisize;
                 if (entry->chainLink)
                 {
                     aFunctor(&entry->key, &entry->value);
@@ -11056,7 +11056,7 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTa
                     BSFixedString_dtor(&entry->key);
                 }
                 ++entry;
-            } while (remaining);
+            } while (uisize);
         }
         if (abFreeMemory)
         {
@@ -13320,9 +13320,9 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -13480,8 +13480,8 @@ void BSTSmallSharedArray_Clear(Variant* v)
         BSTSmartPointer_scalar_deleting_dtor_BoundScript(&v->items, 0);
         v->state = 0;
     } else if ((uint32_t)v->state > 1) {
-        for (uint32_t i = 0; i < (uint32_t)v->state; ++i) {
-            Elem* e = v->items[i];
+        for (uint32_t uiindex = 0; uiindex < (uint32_t)v->state; ++uiindex) {
+            Elem* e = v->items[uiindex];
             if (e && _InterlockedDecrement(&e->refCount) == 0) {
                 BSScript_BoundScript_ClearProperties(e);
                 e->name.~BSFixedString();

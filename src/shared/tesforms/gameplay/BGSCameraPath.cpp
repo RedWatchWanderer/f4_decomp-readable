@@ -268,26 +268,26 @@ public:
 // src: PC_PDB_2019 0x14049f5f0
 TESForm* BGSCameraPath::CreateDuplicateForm(bool abCreateEditorID, CopyMap* apCopyMap)
 {
-    BGSCameraPath* duplicate = dynamic_cast<BGSCameraPath*>(TESForm_CreateDuplicateForm(this, abCreateEditorID, apCopyMap));
+    BGSCameraPath* pduppath = dynamic_cast<BGSCameraPath*>(TESForm_CreateDuplicateForm(this, abCreateEditorID, apCopyMap));
     TESForm* mapped = 0;
     if (!apCopyMap->GetAt(pParentPath, mapped) || !mapped)
         mapped = pParentPath;
-    duplicate->pParentPath = static_cast<BGSCameraPath*>(mapped);
+    pduppath->pParentPath = static_cast<BGSCameraPath*>(mapped);
     mapped = 0;
     if (!apCopyMap->GetAt(pPrevPath, mapped) || !mapped)
         mapped = pPrevPath;
-    duplicate->pPrevPath = static_cast<BGSCameraPath*>(mapped);
+    pduppath->pPrevPath = static_cast<BGSCameraPath*>(mapped);
     if (pChildPaths) {
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pChildPaths);
-        unsigned count = pChildPaths->size;
-        NiFormArray* children = BGSCameraPath_CreateChildArray(duplicate);
-        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(children, count);
-        for (unsigned i = 0; i < count; ++i) {
+        unsigned icount = pChildPaths->size;
+        NiFormArray* pduparray = BGSCameraPath_CreateChildArray(pduppath);
+        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(pduparray, icount);
+        for (unsigned i = 0; i < icount; ++i) {
             TESForm* child = pChildPaths->data[i]->CreateDuplicateForm(abCreateEditorID, apCopyMap);
-            children->SetAt(i, child);
+            pduparray->SetAt(i, child);
         }
     }
-    return duplicate;
+    return pduppath;
 }
 }   // namespace ns_BGSCameraPath_CreateDuplicateForm
 
@@ -585,9 +585,9 @@ bool BGSCameraPath::Load(TESFile* apFile)
         return false;
     if (this == BGSCameraPathManager::GetDefaultPath()) {
         NiFormArray* roots = pCameraPathManager->GetRootPathArray();
-        const int32_t index = roots->GetIndexForForm(this);
-        if (index != -1) {
-            roots->RemoveAt(index);
+        const int32_t iindex = roots->GetIndexForForm(this);
+        if (iindex != -1) {
+            roots->RemoveAt(iindex);
             roots->Compact();
         }
     }
@@ -638,9 +638,9 @@ bool BGSCameraPath::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
@@ -860,32 +860,32 @@ extern void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void *self)
 bool BGSCameraPath::CheckParents(NiFormArray *apParentArray) {
   if (!apParentArray)
     return false;
-  bool bOK = true;
+  bool bretval = true;
   char tempstring[512];
   if (pParentPath && pParentPath->pChildPaths != apParentArray) {
     GetDebugName(tempstring, sizeof(tempstring));
-    bOK = false;
+    bretval = false;
   }
-  unsigned index = NiFormArray_GetIndexForForm(apParentArray, this);
-  if (index == ~0u) {
+  unsigned iindex = NiFormArray_GetIndexForForm(apParentArray, this);
+  if (iindex == ~0u) {
     GetDebugName(tempstring, sizeof(tempstring));
-    bOK = false;
+    bretval = false;
   }
-  if (pPrevPath && (index == 0 || apParentArray->GetAt(index - 1) != pPrevPath)) {
+  if (pPrevPath && (iindex == 0 || apParentArray->GetAt(iindex - 1) != pPrevPath)) {
     GetDebugName(tempstring, sizeof(tempstring));
-    pPrevPath = index == 0 ? 0 : static_cast<BGSCameraPath *>(apParentArray->GetAt(index - 1));
-    bOK = false;
+    pPrevPath = iindex == 0 ? 0 : static_cast<BGSCameraPath *>(apParentArray->GetAt(iindex - 1));
+    bretval = false;
   }
   if (pChildPaths) {
     NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pChildPaths);
-    const unsigned size = pChildPaths->size;
-    for (unsigned i = 0; i < size; ++i) {
-      BGSCameraPath *child = dynamic_cast<BGSCameraPath *>(pChildPaths->GetAt(i));
-      if (child && !child->CheckParents(pChildPaths))
-        bOK = false;
+    const unsigned isize = pChildPaths->size;
+    for (unsigned i = 0; i < isize; ++i) {
+      BGSCameraPath *ppath = dynamic_cast<BGSCameraPath *>(pChildPaths->GetAt(i));
+      if (ppath && !ppath->CheckParents(pChildPaths))
+        bretval = false;
     }
   }
-  return bOK;
+  return bretval;
 }
 }   // namespace ns_BGSCameraPath_CheckParents
 
@@ -1494,28 +1494,28 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(NiFormArray* array
 
 void BGSCameraPath_DetachFromParent(TESForm* form)
 {
-    NiFormArray* array;
+    NiFormArray* pparentarray;
     if (form->parent)
-        array = form->parent->array;
+        pparentarray = form->parent->array;
     else
-        array = BGSCameraPathManager_GetRootPathArray(pCameraPathManager);
-    if (array)
+        pparentarray = BGSCameraPathManager_GetRootPathArray(pCameraPathManager);
+    if (pparentarray)
     {
-        uint32_t index = array->GetIndexForForm(form);
-        if (index != (uint32_t)-1)
+        uint32_t iindex = pparentarray->GetIndexForForm(form);
+        if (iindex != (uint32_t)-1)
         {
-            if (index < array->size)
+            if (iindex < pparentarray->size)
             {
-                TESForm* old = array->data[index];
-                array->data[index] = 0;
+                TESForm* old = pparentarray->data[iindex];
+                pparentarray->data[iindex] = 0;
                 if (old)
-                    --array->used;
-                if (index == array->size - 1)
-                    --array->size;
+                    --pparentarray->used;
+                if (iindex == pparentarray->size - 1)
+                    --pparentarray->size;
             }
-            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(array);
+            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pparentarray);
             form->parent = 0;
-            TESForm* entry = array->data[index];
+            TESForm* entry = pparentarray->data[iindex];
             if (entry)
             {
                 entry->link = form->link;
@@ -1573,11 +1573,11 @@ void BGSCameraPath::InsertShotAfter(Entry *apShot, Entry *apAfterShot) {
     return;
   }
   EntryList *first = &entries;
-  bool found = false;
-  for (EntryList *node = first; node && !node->atEnd() && !found;
+  bool bfound = false;
+  for (EntryList *node = first; node && !node->atEnd() && !bfound;
        node = node->next) {
     if (node->item == apAfterShot) {
-      found = true;
+      bfound = true;
       if (EntryList *head = node->nextNode()) {
         if (head->item) {
           ensureMemoryManager();
@@ -1600,7 +1600,7 @@ void BGSCameraPath::InsertShotAfter(Entry *apShot, Entry *apAfterShot) {
       }
     }
   }
-  if (!found) {
+  if (!bfound) {
     EntryList *head = first;
     if (head->item) {
       ensureMemoryManager();
@@ -2502,10 +2502,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_BGSCameraShot_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -2516,8 +2516,8 @@ void BSSimpleList_BGSCameraShot_RemoveAll(void** self, void (*apDeallocateFn)(vo
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

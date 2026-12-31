@@ -235,10 +235,10 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
     }
     else
     {
-        bool preferSoft = fAIDistanceRadiusForceToMinLocation_uValue_str > afRadius;
+        bool bpadRadius = fAIDistanceRadiusForceToMinLocation_uValue_str > afRadius;
         fAngleTolerance = fDefaultAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
-        fRadius = preferSoft ? fAIDistanceRadiusMinLocation_uValue_str : afRadius;
-        bPreferSoftPathing = preferSoft;
+        fRadius = bpadRadius ? fAIDistanceRadiusMinLocation_uValue_str : afRadius;
+        bPreferSoftPathing = bpadRadius;
     }
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_ctor_NiPointer_TESObjectREFR_float
@@ -304,19 +304,19 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
     : hRef(aspRef->GetHandle()), fRadius(0.0f),
       fHeight(afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f)
 {
-    TESBoundObject* pBase = aspRef->pObjectReference;
-    if (!pBase->IsHeadingMarker() && pBase != pXMarker) {
+    TESBoundObject* pbound = aspRef->pObjectReference;
+    if (!pbound->IsHeadingMarker() && pbound != pXMarker) {
         if (aspRef->IsFurniture()) {
             fRadius = afRadius > fAIFurnitureDestinationRadius.uValue.f ? afRadius : fAIFurnitureDestinationRadius.uValue.f;
             fAngleTolerance = fFurnitureMarkerAngleTolerance.uValue.f * 0.017453292f;
             bPreferSoftPathing = fAIFurnitureDestinationRadius.uValue.f >= afRadius;
         } else {
-            bool bForce = fAIDistanceRadiusForceToMinLocation.uValue.f > afRadius;
+            bool bpadRadius = fAIDistanceRadiusForceToMinLocation.uValue.f > afRadius;
             fAngleTolerance = fDefaultAngleTolerance.uValue.f * 0.017453292f;
-            if (bForce)
+            if (bpadRadius)
                 afRadius = fAIDistanceRadiusMinLocation.uValue.f;
             fRadius = afRadius;
-            bPreferSoftPathing = bForce;
+            bPreferSoftPathing = bpadRadius;
         }
     } else {
         fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
@@ -1031,44 +1031,44 @@ unsigned char TESObjectREFR_IsFurniture(void*);
 BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPointer& aspRef, float afRadius)
 {
 
-    BGSAIWorldLocationRefRadius* result = BGSAIWorldLocationRefRadius_LocFactory->Allocate();
+    BGSAIWorldLocationRefRadius* presult = BGSAIWorldLocationRefRadius_LocFactory->Allocate();
     Handle handle;
-    result->hRef.value = TESObjectREFR_GetHandle(aspRef.object, &handle)->value;
+    presult->hRef.value = TESObjectREFR_GetHandle(aspRef.object, &handle)->value;
 
     float height = fAIMinLocationHeight_uValue_str;
     if (afRadius > fAIMinLocationHeight_uValue_str)
         height = afRadius;
-    (&result->fHeight)[0] = height;
+    (&presult->fHeight)[0] = height;
 
-    TESBoundObject* baseObject = aspRef.object->data_pObjectReference;
-    if (!(!baseObject->UseDefaultRadius() && baseObject != pXMarker)) {
+    TESBoundObject* pbound = aspRef.object->data_pObjectReference;
+    if (!(!pbound->UseDefaultRadius() && pbound != pXMarker)) {
         if (!(afRadius > fAIMarkerDestinationRadius_uValue_str))
             afRadius = fAIMarkerDestinationRadius_uValue_str;
-        result->fRadius = afRadius;
+        presult->fRadius = afRadius;
         float angleTolerance = DEG_TO_RAD_BGSAIWorldLocationRefRadius * fHeadingMarkerAngleTolerance_uValue_str;
-        auto* __restrict fieldPtr1 = &result->bPreferSoftPathing;
+        auto* __restrict fieldPtr1 = &presult->bPreferSoftPathing;
         (fieldPtr1)[0] = true;
-        result->fAngleTolerance = angleTolerance;
+        presult->fAngleTolerance = angleTolerance;
     } else {
         if (TESObjectREFR_IsFurniture(aspRef.object) != 0)
         {
             float radius = fAIFurnitureDestinationRadius_uValue_str;
             if (afRadius > fAIFurnitureDestinationRadius_uValue_str)
                 radius = afRadius;
-            result->fRadius = radius;
-            (&result->fAngleTolerance)[0] = fFurnitureMarkerAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
-            (&result->bPreferSoftPathing)[0] = fAIFurnitureDestinationRadius_uValue_str >= afRadius;
-            return result;
+            presult->fRadius = radius;
+            (&presult->fAngleTolerance)[0] = fFurnitureMarkerAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
+            (&presult->bPreferSoftPathing)[0] = fAIFurnitureDestinationRadius_uValue_str >= afRadius;
+            return presult;
         }
 
-        bool preferSoftPathing = fAIDistanceRadiusForceToMinLocation_uValue_str > afRadius;
-        result->fAngleTolerance = fDefaultAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
-        if (preferSoftPathing)
+        bool bpadRadius = fAIDistanceRadiusForceToMinLocation_uValue_str > afRadius;
+        presult->fAngleTolerance = fDefaultAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
+        if (bpadRadius)
             afRadius = fAIDistanceRadiusMinLocation_uValue_str;
-        result->fRadius = afRadius;
-        result->bPreferSoftPathing = preferSoftPathing;
+        presult->fRadius = afRadius;
+        presult->bPreferSoftPathing = bpadRadius;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_Allocate
 
@@ -1206,31 +1206,31 @@ const float DEG_TO_RAD = 3.14159265358979323846f / 180.0f;
 BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(
     const NiPointer<TESObjectREFR>& aspRef, float afRadius, float afHeight)
 {
-    BGSAIWorldLocationRefRadius* location = static_cast<BGSAIWorldLocationRefRadius*>(BGSAIWorldLocationRefRadius_LocFactory->Create());
-    location->hRef = aspRef.m_pObject->GetHandle();
-    location->fHeight = afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f;
+    BGSAIWorldLocationRefRadius* presult = static_cast<BGSAIWorldLocationRefRadius*>(BGSAIWorldLocationRefRadius_LocFactory->Create());
+    presult->hRef = aspRef.m_pObject->GetHandle();
+    presult->fHeight = afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f;
 
-    TESBoundObject* baseObject = aspRef.m_pObject->data.pBaseObject;
-    if (baseObject->IsLocationMarker() || baseObject == pXMarker)
+    TESBoundObject* pbound = aspRef.m_pObject->data.pBaseObject;
+    if (pbound->IsLocationMarker() || pbound == pXMarker)
     {
-        location->fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
-        location->fAngleTolerance = fHeadingMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
-        location->bPreferSoftPathing = true;
+        presult->fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
+        presult->fAngleTolerance = fHeadingMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
+        presult->bPreferSoftPathing = true;
     }
     else if (aspRef.m_pObject->IsFurniture())
     {
-        location->fRadius = afRadius > fAIFurnitureDestinationRadius.uValue.f ? afRadius : fAIFurnitureDestinationRadius.uValue.f;
-        location->fAngleTolerance = fFurnitureMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
-        location->bPreferSoftPathing = afRadius <= fAIFurnitureDestinationRadius.uValue.f;
+        presult->fRadius = afRadius > fAIFurnitureDestinationRadius.uValue.f ? afRadius : fAIFurnitureDestinationRadius.uValue.f;
+        presult->fAngleTolerance = fFurnitureMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
+        presult->bPreferSoftPathing = afRadius <= fAIFurnitureDestinationRadius.uValue.f;
     }
     else
     {
-        bool useMinimum = afRadius < fAIDistanceRadiusForceToMinLocation.uValue.f;
-        location->fAngleTolerance = fDefaultAngleTolerance.uValue.f * DEG_TO_RAD;
-        location->fRadius = useMinimum ? fAIDistanceRadiusMinLocation.uValue.f : afRadius;
-        location->bPreferSoftPathing = useMinimum;
+        bool bpadRadius = afRadius < fAIDistanceRadiusForceToMinLocation.uValue.f;
+        presult->fAngleTolerance = fDefaultAngleTolerance.uValue.f * DEG_TO_RAD;
+        presult->fRadius = bpadRadius ? fAIDistanceRadiusMinLocation.uValue.f : afRadius;
+        presult->bPreferSoftPathing = bpadRadius;
     }
-    return location;
+    return presult;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_Allocate_2
 

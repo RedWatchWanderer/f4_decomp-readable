@@ -201,17 +201,17 @@ FloatsExtraDataController* NiFloatsExtraDataPoint3Controller_CreateObject()
     context.Enter(0x74);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    FloatsExtraDataController* controller = static_cast<FloatsExtraDataController*>(
+    FloatsExtraDataController* pkObject = static_cast<FloatsExtraDataController*>(
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FloatsExtraDataController), 0, false));
 
-    if (controller)
+    if (pkObject)
     {
-        NiExtraDataController_ctor(controller);
-        controller->dispatch = NiFloatsExtraDataPoint3Controller_vftable;
-        controller->extraDataIndex = -1;
-        BSFixedString_ctor(&controller->extraDataName);
+        NiExtraDataController_ctor(pkObject);
+        pkObject->dispatch = NiFloatsExtraDataPoint3Controller_vftable;
+        pkObject->extraDataIndex = -1;
+        BSFixedString_ctor(&pkObject->extraDataName);
         context.Leave();
-        return controller;
+        return pkObject;
     }
     context.Leave();
     return 0;
@@ -337,11 +337,11 @@ void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller*
     if (!((GetPointFn)self->m_spInterpolator->vtable[0x150 / 8])(self->m_spInterpolator, self->m_fScaledTime, self->m_pkTarget, &kValue))
         return;
 
-    PointArray* points = self->m_spExtraData;
-    if (points) {
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex, kValue.x);
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 1, kValue.y);
-        NiFloatsExtraData_SetValue(points, self->m_iFloatsExtraDataIndex + 2, kValue.z);
+    PointArray* pkFloatsED = self->m_spExtraData;
+    if (pkFloatsED) {
+        NiFloatsExtraData_SetValue(pkFloatsED, self->m_iFloatsExtraDataIndex, kValue.x);
+        NiFloatsExtraData_SetValue(pkFloatsED, self->m_iFloatsExtraDataIndex + 1, kValue.y);
+        NiFloatsExtraData_SetValue(pkFloatsED, self->m_iFloatsExtraDataIndex + 2, kValue.z);
     }
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_Update
@@ -379,10 +379,10 @@ struct NiFloatsExtraDataPoint3Controller {
 // point interpolator on the engine heap holding the three controlled floats.
 NiPoint3Interpolator* CreatePoseInterpolator(NiFloatsExtraDataPoint3Controller* controller)
 {
-    NiFloatsExtraData* data = controller->m_spExtraData;
-    float z = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex + 2);
-    float y = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex + 1);
-    float x = NiFloatsExtraData_GetValue(data, controller->m_iFloatsExtraDataIndex);
+    NiFloatsExtraData* pkFloatsED = controller->m_spExtraData;
+    float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
+    float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
+    float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

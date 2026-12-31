@@ -427,10 +427,10 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
     bhkPickData pickData(CFilter((pPlayer_2->Actor_GetCollisionFilter().GetGroup() << 16) | 0x29), origin, dir,
                          5000.0f);
     TESObjectCELL *pParent = pPlayer_2->pParentCell;
-    NiAVObject *pHit = pParent->Pick(pickData);
-    if (pHit) {
+    NiAVObject *pobjHit = pParent->Pick(pickData);
+    if (pobjHit) {
       NiPoint3 targetLocation(NiPoint3_ZERO);
-      TESObjectREFR *pRef = TESObjectREFR_FindReferenceFor3D(pHit);
+      TESObjectREFR *pRef = TESObjectREFR_FindReferenceFor3D(pobjHit);
       NiPointer<TESObjectREFR> spRef(pRef);
 
       TESWorldSpace *pWorldSpace = 0;

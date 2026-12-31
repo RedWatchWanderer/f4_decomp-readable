@@ -2395,11 +2395,11 @@ bool UI::GetMenuOpen(IMenu* apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> >& ar
 {
     BSAutoReadLock kLock(&MenuStackRWLock);
     bool bFound = false;
-    for (BSTArrayIterator<Scaleform::Ptr<IMenu> > it = menuStack.begin(); !bFound && !menuStack.empty() && it != menuStack.end(); ++it)
+    for (BSTArrayIterator<Scaleform::Ptr<IMenu> > iter = menuStack.begin(); !bFound && !menuStack.empty() && iter != menuStack.end(); ++iter)
     {
-        if (*it == apMenu)
+        if (*iter == apMenu)
         {
-            arIter = it;
+            arIter = iter;
             bFound = true;
         }
     }

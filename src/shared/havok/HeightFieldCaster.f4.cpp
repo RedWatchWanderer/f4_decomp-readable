@@ -109,7 +109,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
                DisabledRefs &arDisableM) {
   bhkWorld *world = arCell.GetHavokWorld();
   TESObjectLAND *land = arCell.GetLand();
-  bool allStrayed = true;
+  bool generated = true;
   if (!world || !land)
     return false;
   float baseHeight = land->loadedData ? land->loadedData->minHeight : 0.0f;
@@ -146,7 +146,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
         } else {
           pos.z = flandHeight;
         }
-        allStrayed = allStrayed && castSucceded;
+        generated = generated && castSucceded;
         apShapeTagBuffer[index] = materialData;
         rcOffsets.x += fstepC;
         apBuffer[index] = pos.z - baseHeight;
@@ -155,7 +155,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
       rcOffsets.y += fstepC;
     }
   }
-  return allStrayed;
+  return generated;
 }
 }   // namespace ns_MakeNewHF
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

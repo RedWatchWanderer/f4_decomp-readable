@@ -121,12 +121,12 @@ PipboyCommandResult* CheckFastTravelCommand::DoExecute()
 {
     PipboyCommandResult* result = 0;
     ScopedBlock fastTravelFailureMessage;
-    bool flag = PlayerCharacter_CanFastTravel(pPlayer_2, -1, &fastTravelFailureMessage);
+    bool bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer_2, -1, &fastTravelFailureMessage);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(PipboyCommandResult), 0, false);
     if (mem)
-        result = FastTravelCommandResult_ctor((PipboyCommandResult*)mem, id, true, flag, &fastTravelFailureMessage);
+        result = FastTravelCommandResult_ctor((PipboyCommandResult*)mem, id, true, bcanFastTravel, &fastTravelFailureMessage);
     return result;
 }
 }   // namespace ns_CheckFastTravelCommand_DoExecute

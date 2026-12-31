@@ -1257,18 +1257,18 @@ void ExtraDataList::AddExtraCopy(BSExtraData* src)
     }
     case 0x77:
     {
-        LinkData* data = At<LinkData*>(src, 0x18);
-        for (HandleNode* n = &data->head; n && n->value; n = n->next)
+        LinkData* pcopyData = At<LinkData*>(src, 0x18);
+        for (HandleNode* n = &pcopyData->head; n && n->value; n = n->next)
         {
             uint32_t h = n->value;
             ExtraDataList_AddRoomLinkedRoomRef(this, &h);
         }
-        uint8_t flag = data->flag != 0;
+        uint8_t flag = pcopyData->flag != 0;
         BSExtraData* e = ExtraDataList_GetExtraData(this, 0x77);
         if (e)
             At<LinkData*>(e, 0x18)->flag = flag != 0;
-        ExtraDataList_SetRoomLightingTemplate(this, data->first);
-        ExtraDataList_SetRoomImageSpace(this, data->second);
+        ExtraDataList_SetRoomLightingTemplate(this, pcopyData->first);
+        ExtraDataList_SetRoomImageSpace(this, pcopyData->second);
         break;
     }
     case 0x6e:
@@ -1746,9 +1746,9 @@ void ExtraDataList::DuplicateExtraListForContainer(ExtraDataList* apCopy)
     BSAutoReadLock readLock(&apCopy->ExtraRWLock);
     BSAutoWriteLock writeLock(&ExtraRWLock);
     MemoryContextScope memoryContext(kMemoryContextExtraData);
-    for (BSExtraData* pExtra = apCopy->ExtraData.pHead; pExtra; pExtra = pExtra->pNext)
+    for (BSExtraData* work = apCopy->ExtraData.pHead; work; work = work->pNext)
     {
-        switch (pExtra->GetType())
+        switch (work->GetType())
         {
         case 0x0C:
         case 0x1C:
@@ -1773,7 +1773,7 @@ void ExtraDataList::DuplicateExtraListForContainer(ExtraDataList* apCopy)
         case 0x9B:
         case 0x9F:
         case 0xC9:
-            AddExtraCopy(pExtra);
+            AddExtraCopy(work);
             break;
         default:
             break;
@@ -2332,13 +2332,13 @@ void ExtraDataList::SetOwnership(TESForm* apOwner, bool abNoCrime)
 
     MemoryContextTracker tracker(0x5e);
     if (apOwner) {
-        ExtraOwnership* pExtra = static_cast<ExtraOwnership*>(ExtraDataList_GetExtraData(kOwnership));
-        if (!pExtra) {
-            pExtra = new ExtraOwnership();
-            AddExtra(pExtra);
+        ExtraOwnership* pownership = static_cast<ExtraOwnership*>(ExtraDataList_GetExtraData(kOwnership));
+        if (!pownership) {
+            pownership = new ExtraOwnership();
+            AddExtra(pownership);
         }
-        pExtra->SetOwner(apOwner);
-        pExtra->kData.bNoCrime = abNoCrime;
+        pownership->SetOwner(apOwner);
+        pownership->kData.bNoCrime = abNoCrime;
     } else {
         RemoveExtra(kOwnership);
     }
@@ -4357,12 +4357,12 @@ public:
 void ExtraDataList::SetAttachNodeInitialTransform(const NiTransform& arTrans)
 {
     MemoryContextTracker tracker(0x5e);
-    ExtraAttachRefChildren* pExtra = static_cast<ExtraAttachRefChildren*>(ExtraDataList_GetExtraData(kAttachRefChildren));
-    if (!pExtra) {
-        pExtra = new ExtraAttachRefChildren();
-        AddExtra(pExtra);
+    ExtraAttachRefChildren* pextra = static_cast<ExtraAttachRefChildren*>(ExtraDataList_GetExtraData(kAttachRefChildren));
+    if (!pextra) {
+        pextra = new ExtraAttachRefChildren();
+        AddExtra(pextra);
     }
-    pExtra->kData.kInitialTransform = arTrans;
+    pextra->kData.kInitialTransform = arTrans;
 }
 }   // namespace ns_ExtraDataList_SetAttachNodeInitialTransform
 
@@ -4947,13 +4947,13 @@ void ExtraDataList::SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpac
 {
     MemoryContextScope context(0x5e);
     if (!aParentSpace.IsNull()) {
-        ExtraAcousticParent* pExtra = static_cast<ExtraAcousticParent*>(GetByType(kAcousticParent));
-        if (!pExtra) {
+        ExtraAcousticParent* pextra = static_cast<ExtraAcousticParent*>(GetByType(kAcousticParent));
+        if (!pextra) {
             void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraAcousticParent), 0, false);
-            pExtra = pMemory ? new (pMemory) ExtraAcousticParent : 0;
-            AddExtra(pExtra);
+            pextra = pMemory ? new (pMemory) ExtraAcousticParent : 0;
+            AddExtra(pextra);
         }
-        pExtra->hParentSpace.uiHandle = aParentSpace.uiHandle;
+        pextra->hParentSpace.uiHandle = aParentSpace.uiHandle;
     } else {
         RemoveExtra(kAcousticParent);
     }
@@ -5209,8 +5209,8 @@ public:
 // src: PC_PDB_2019 0x140090920
 BSMultiBound* ExtraDataList::GetMultiBound()
 {
-    ExtraMultiBound* pExtra = static_cast<ExtraMultiBound*>(GetExtraData(0x5E));
-    return pExtra ? pExtra->spBound : NiPointer<BSMultiBound>();
+    ExtraMultiBound* pextra = static_cast<ExtraMultiBound*>(GetExtraData(0x5E));
+    return pextra ? pextra->spBound : NiPointer<BSMultiBound>();
 }
 }   // namespace ns_ExtraDataList_GetMultiBound
 
@@ -5250,8 +5250,8 @@ public:
 // src: PC_PDB_2019 0x140090c80
 BSPortal* ExtraDataList::GetPortal()
 {
-    ExtraPortal* pExtra = static_cast<ExtraPortal*>(GetExtraData(0x74));
-    return pExtra ? pExtra->spPortal : NiPointer<BSPortal>();
+    ExtraPortal* pextra = static_cast<ExtraPortal*>(GetExtraData(0x74));
+    return pextra ? pextra->spPortal : NiPointer<BSPortal>();
 }
 }   // namespace ns_ExtraDataList_GetPortal
 
@@ -5313,8 +5313,8 @@ ObjectExtra* ExtraDataList_GetExtraData(ExtraList* list, uint8_t type) throw();
 // The object of the list's extra of type 0x75, or null when the list has no such extra.
 BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraList* list)
 {
-    ObjectExtra* extra = ExtraDataList_GetExtraData(list, 0x75);
-    return extra ? CountedPointer(extra->object) : CountedPointer();
+    ObjectExtra* pextra = ExtraDataList_GetExtraData(list, 0x75);
+    return pextra ? CountedPointer(pextra->object) : CountedPointer();
 }
 }   // namespace ns_ExtraDataList_GetRoom
 
@@ -5419,7 +5419,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
     }
     if (pLinkedRefs)
         pLinkedRefs[aiWhich] = ahRef.kHandle.uiBits;
-    BSPortal* pPortal = GetPortal();
+    BSPortal* pportal = GetPortal();
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     BSPointerHandle<TESObjectREFR> hmasterRoom = spref ? BSPointerHandle<TESObjectREFR>(spref->pExtraList->ExtraDataList_GetMasterRoom()) : BSUntypedPointerHandle_21_5_hNull;
@@ -5428,12 +5428,12 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
     NiPointer<TESObjectREFR> spmasterRoomRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hmasterRoom, spmasterRoomRef);
     BSMultiBoundRoom* pRoom = spmasterRoomRef ? spmasterRoomRef->pExtraList->GetRoom() : 0;
-    if (pPortal)
+    if (pportal)
     {
         if (aiWhich == 0)
-            pPortal->pRooms[0] = pRoom;
+            pportal->pRooms[0] = pRoom;
         else if (aiWhich == 1)
-            pPortal->pRooms[1] = pRoom;
+            pportal->pRooms[1] = pRoom;
     }
 }
 }   // namespace ns_ExtraDataList_SetPortalLinkedRoomRef
@@ -6300,8 +6300,8 @@ public:
 // src: PC_PDB_2019 0x140094dc0
 NiNode* ExtraDataList::GetCell3D()
 {
-    ExtraCell3D* pExtra = static_cast<ExtraCell3D*>(GetExtraData(2));
-    return pExtra ? pExtra->spCellNode : NiPointer<NiNode>();
+    ExtraCell3D* pextra = static_cast<ExtraCell3D*>(GetExtraData(2));
+    return pextra ? pextra->spCellNode : NiPointer<NiNode>();
 }
 }   // namespace ns_ExtraDataList_GetCell3D
 
@@ -6423,8 +6423,8 @@ public:
 // src: PC_PDB_2019 0x140094f80
 bhkWorld* ExtraDataList::GetbhkWorld() const
 {
-    ExtraHavok* pExtra = static_cast<ExtraHavok*>(GetExtraData(1));
-    return pExtra ? pExtra->spWorld : NiPointer<bhkWorld>();
+    ExtraHavok* pextra = static_cast<ExtraHavok*>(GetExtraData(1));
+    return pextra ? pextra->spWorld : NiPointer<bhkWorld>();
 }
 }   // namespace ns_ExtraDataList_GetbhkWorld
 
@@ -6460,8 +6460,8 @@ public:
 // src: PC_PDB_2019 0x140095130
 CellHfCollision* ExtraDataList::GetCellHfCollision() const
 {
-    ExtraHavok* pExtra = static_cast<ExtraHavok*>(GetExtraData(1));
-    return pExtra ? pExtra->spCellHfCollision : NiPointer<CellHfCollision>();
+    ExtraHavok* pextra = static_cast<ExtraHavok*>(GetExtraData(1));
+    return pextra ? pextra->spCellHfCollision : NiPointer<CellHfCollision>();
 }
 }   // namespace ns_ExtraDataList_GetCellHfCollision
 
@@ -6583,21 +6583,21 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
         RemoveExtra(0x41);
         return;
     }
-    ExtraSavedAnimation* extra = (ExtraSavedAnimation*)GetExtraData(0x41);
-    if (extra)
+    ExtraSavedAnimation* pextra = (ExtraSavedAnimation*)GetExtraData(0x41);
+    if (pextra)
     {
         SaveGameWarning(str_SetSavedAnimation_is_being_called_when_t);
-        extra->DeleteBuffer();
+        pextra->DeleteBuffer();
     }
     else
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
-        extra = memory ? new (memory) ExtraSavedAnimation() : 0;
-        AddExtra(extra);
+        pextra = memory ? new (memory) ExtraSavedAnimation() : 0;
+        AddExtra(pextra);
     }
-    extra->buffer = arBuffer.Buffer;
+    pextra->buffer = arBuffer.Buffer;
 }
 }   // namespace ns_ExtraDataList_SetSavedAnimation
 
@@ -7083,15 +7083,15 @@ public:
 void ExtraDataList::AddCrimeFaction(TESFaction* apFaction)
 {
     AutoMemContext memContext(MEM_CONTEXT_EXTRA_DATA);
-    ExtraFactionChanges* pExtra = static_cast<ExtraFactionChanges*>(ExtraDataList_GetExtraData(this, EXTRA_FACTION_CHANGES));
-    if (!pExtra)
+    ExtraFactionChanges* pextra = static_cast<ExtraFactionChanges*>(ExtraDataList_GetExtraData(this, EXTRA_FACTION_CHANGES));
+    if (!pextra)
     {
-        pExtra = new ExtraFactionChanges;
-        AddExtra(pExtra);
+        pextra = new ExtraFactionChanges;
+        AddExtra(pextra);
     }
     if (!apFaction)
-        pExtra->bRemoveCrimeFaction = true;
-    pExtra->pCrimeFaction = apFaction;
+        pextra->bRemoveCrimeFaction = true;
+    pextra->pCrimeFaction = apFaction;
 }
 }   // namespace ns_ExtraDataList_AddCrimeFaction
 
@@ -8229,20 +8229,20 @@ public:
 
 GrassInfo* ExtraDataList::GetGrassHandleArray(bool abMustExist)
 {
-    ExtraCellGrassData* data = (ExtraCellGrassData*)GetByType(0xa7);
-    if (!data) {
+    ExtraCellGrassData* pdata = (ExtraCellGrassData*)GetByType(0xa7);
+    if (!pdata) {
         if (abMustExist) {
             void* block = HeapAllocate(0x38);
             if (block)
-                data = new (block) ExtraCellGrassData();
+                pdata = new (block) ExtraCellGrassData();
             else
-                data = 0;
-            AddExtra(data);
+                pdata = 0;
+            AddExtra(pdata);
         }
-        if (!data)
+        if (!pdata)
             return 0;
     }
-    return &data->info;
+    return &pdata->info;
 }
 }   // namespace ns_ExtraDataList_GetGrassHandleArray
 
@@ -8646,8 +8646,8 @@ struct ProbeData {
 
 void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float* apSlack, const float* apHalfExtents, const uint8_t* apDetachedEnd)
 {
-    ExtraBendableSplineParams* data = ExtraDataList_GetExtraData(this, 0xB4);
-    if (!data) {
+    ExtraBendableSplineParams* pextra = ExtraDataList_GetExtraData(this, 0xB4);
+    if (!pextra) {
         ProbeData temp;
         if (apThickness) temp.data.Data_fThickness = *apThickness;
         if (apSlack) temp.data.Data_fSlack = *apSlack;
@@ -8660,23 +8660,23 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         if (!ExtraBendableSplineParams_IsDefault(&temp.data)) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
-            data = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
-            ExtraDataList_AddExtra(this, data);
+            pextra = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
+            ExtraDataList_AddExtra(this, pextra);
         }
     }
-    if (data) {
-        if (apThickness) data->Data_fThickness = *apThickness;
-        if (apSlack) data->Data_fSlack = *apSlack;
+    if (pextra) {
+        if (apThickness) pextra->Data_fThickness = *apThickness;
+        if (apSlack) pextra->Data_fSlack = *apSlack;
         if (apHalfExtents) {
-            data->Data_HalfExtents_x = apHalfExtents[0];
-            data->Data_HalfExtents_y = apHalfExtents[1];
-            data->Data_HalfExtents_z = apHalfExtents[2];
+            pextra->Data_HalfExtents_x = apHalfExtents[0];
+            pextra->Data_HalfExtents_y = apHalfExtents[1];
+            pextra->Data_HalfExtents_z = apHalfExtents[2];
         }
-        if (apDetachedEnd) data->Data_bEndDetached = *apDetachedEnd;
-        if (ExtraBendableSplineParams_IsDefault(data)) {
+        if (apDetachedEnd) pextra->Data_bEndDetached = *apDetachedEnd;
+        if (ExtraBendableSplineParams_IsDefault(pextra)) {
             AutoLock guard(lock);
-            if (data) {
-                BSExtraData* notified = BaseExtraList_UnlinkExtra(table, data->cEtype);
+            if (pextra) {
+                BSExtraData* notified = BaseExtraList_UnlinkExtra(table, pextra->cEtype);
                 if (notified) notified->Notify(1);
             }
         }
@@ -8755,8 +8755,8 @@ public:
 // src: PC_PDB_2019 0x14009aca0
 void ExtraDataList::GetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>& arpLayer) const
 {
-    ExtraInputEnableLayer* pExtraData = static_cast<ExtraInputEnableLayer*>(const_cast<ExtraDataList*>(this)->GetByType(0xBD));
-    arpLayer = pExtraData ? pExtraData->pLayer : BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>();
+    ExtraInputEnableLayer* pextra = static_cast<ExtraInputEnableLayer*>(const_cast<ExtraDataList*>(this)->GetByType(0xBD));
+    arpLayer = pextra ? pextra->pLayer : BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>();
 }
 }   // namespace ns_ExtraDataList_GetInputEnableLayer
 
@@ -10226,11 +10226,11 @@ bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void*
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         WORLD_LOCATION_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_WORLD_LOCATION
 
@@ -10273,11 +10273,11 @@ bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_s
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         ExtraInteriorLODWorldspace_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace
 

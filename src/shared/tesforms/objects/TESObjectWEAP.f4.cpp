@@ -422,10 +422,10 @@ void TESObjectWEAP::EjectShellCasing(
     }
 
     NiNode* pWeaponBone = nullptr;
-    AIProcess* pProcess = pActor ? pActor->GetCurrentProcess() : nullptr;
-    if (pProcess)
+    AIProcess* pactorAIProcess = pActor ? pActor->GetCurrentProcess() : nullptr;
+    if (pactorAIProcess)
     {
-        pWeaponBone = pProcess->GetWeaponBone(*pActor, pActor->GetBiped(), aEquipIndex);
+        pWeaponBone = pactorAIProcess->GetWeaponBone(*pActor, pActor->GetBiped(), aEquipIndex);
     }
 
     bool bfoundCasingConnect = false;
@@ -1521,7 +1521,7 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
     // only actor references (form type 0x41, ACHR_ID) have a process, a combat controller and ammunition
     Actor* pactor = apSource->cFormType == 0x41 ? static_cast<Actor*>(apSource) : 0;
     bool bisPlayer = apSource->QIsPlayer();
-    AIProcess* pprocess = pactor ? pactor->pCurrentProcess : 0;
+    AIProcess* pactorAIProcess = pactor ? pactor->pCurrentProcess : 0;
     TESAmmo* pammo = apAmmo ? apAmmo : (pactor ? pactor->GetCurrentAmmo(aEquipIndex) : arWeapon->QAmmo(arWeapon.QInstanceData()));
     BGSProjectile* pprojectile = arWeapon.QObject() ? arWeapon->GetProjectile(pammo, arWeapon.QInstanceData()) : 0;
 
@@ -1545,12 +1545,12 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
             BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentAction(spvatsCommand);
 
         bool bdoNoDamage = false;
-        if (pprocess && !pactor->IsInActiveCombat())
+        if (pactorAIProcess && !pactor->IsInActiveCombat())
         {
-            launchData.bAlwaysHit = launchData.bAlwaysHit || pprocess->GetAlwaysHit();
-            bdoNoDamage = pprocess->GetDoNoDamage();
+            launchData.bAlwaysHit = launchData.bAlwaysHit || pactorAIProcess->GetAlwaysHit();
+            bdoNoDamage = pactorAIProcess->GetDoNoDamage();
             if (bdoNoDamage)
-                pprocess->SetDoNoDamage(false);
+                pactorAIProcess->SetDoNoDamage(false);
         }
 
         const bool bstranger = spvatsCommand.GetPtr() && pactor && pactor == BSTSingletonSDMBase_pinstanceS_VATS->spStranger;
@@ -1563,8 +1563,8 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
         if (launchData.bAlwaysHit && !bstranger && !launchData.pHomingTarget)
             launchData.pHomingTarget = ObjectRefHandlePtr(pactor->spExtraList->GetForcedTarget());
 
-        if (pprocess)
-            pprocess->PlayFireSounds(*pactor, aEquipIndex);
+        if (pactorAIProcess)
+            pactorAIProcess->PlayFireSounds(*pactor, aEquipIndex);
         else
             apSource->PlayWeaponFireSounds();
 
@@ -2537,8 +2537,8 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
     efilter = abInOpOrder ? Property::Set : Property::All;
     for (unsigned pass = 0; pass < 3;) {
       if (apObject && cpri == 0) {
-        for (const Template::Item *item = BGSObjectInstanceExtra_GetItem(this, *apObject); item; item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.ForEachPropertyMod(propvisitor);
+        for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
+          pitem->properties.ForEachPropertyMod(propvisitor);
         }
       }
       RankedModVisitor visit(abInOpOrder, cpri, pcurrentmod, ccurrentrank, propvisitor);
@@ -2600,11 +2600,11 @@ bool TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData(SaveSource* a_sou
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         TESObjectWEAP_RangedData_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x140358180  shared/formcomponents/TESForm.h:231

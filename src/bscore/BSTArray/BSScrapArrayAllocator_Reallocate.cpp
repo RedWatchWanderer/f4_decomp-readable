@@ -26,16 +26,16 @@ bool BSScrapArrayAllocator::Reallocate(uint32_t aMinNewSizeInItems, uint32_t aFr
     if (!data) {
         bSuccess = AllocateBuffer(this, uiNewSize, aElemSize);
     } else {
-        void* pNewBuffer = heap->Allocate(uiNewSize * aElemSize, 8);
-        bSuccess = pNewBuffer != 0;
+        void* pnewBuffer = heap->Allocate(uiNewSize * aElemSize, 8);
+        bSuccess = pnewBuffer != 0;
         if (bSuccess) {
             if (aFrontCopyCount)
-                memmove_s(pNewBuffer, aFrontCopyCount * aElemSize, data, aFrontCopyCount * aElemSize);
+                memmove_s(pnewBuffer, aFrontCopyCount * aElemSize, data, aFrontCopyCount * aElemSize);
             if (aBackCopyCount)
-                memmove_s(static_cast<char*>(pNewBuffer) + (aFrontCopyCount + aShiftCount) * aElemSize, aBackCopyCount * aElemSize,
+                memmove_s(static_cast<char*>(pnewBuffer) + (aFrontCopyCount + aShiftCount) * aElemSize, aBackCopyCount * aElemSize,
                           static_cast<char*>(data) + aFrontCopyCount * aElemSize, aBackCopyCount * aElemSize);
             heap->Deallocate(data);
-            data = pNewBuffer;
+            data = pnewBuffer;
             capacity = uiNewSize;
         }
     }

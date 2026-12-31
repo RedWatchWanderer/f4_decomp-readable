@@ -80,9 +80,9 @@ void NiMatrix3::FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle)
 {
     XMMATRIX kX = RotX(-fXAngle);
     XMMATRIX kY = RotY(-fYAngle);
-    XMMATRIX kZ = RotZ(-fZAngle);
+    XMMATRIX Z = RotZ(-fZAngle);
     XMMATRIX kM = XMMatrixMultiply(kY, kX);
-    kM = XMMatrixMultiply(kM, kZ);
+    kM = XMMatrixMultiply(kM, Z);
     row[0] = kM.r[0];
     row[1] = kM.r[1];
     row[2] = kM.r[2];

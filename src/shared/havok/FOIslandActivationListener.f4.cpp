@@ -91,8 +91,8 @@ void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInp
         return;
     }
 
-    bhkNPCollisionObject* pCol = bhkNPCollisionObject_Getbhk_hknpBody(body);
-    TESObjectREFR* pRef = pCol ? TESObjectREFR_FindReferenceFor3D(pCol->m_sceneObject) : 0;
+    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBody(body);
+    TESObjectREFR* pRef = pcolObj ? TESObjectREFR_FindReferenceFor3D(pcolObj->m_sceneObject) : 0;
     NiPointer<TESObjectREFR> spattach;
     if (pRef) {
         ExtraDataList_GetAttachRef(pRef->m_extraList, spattach);
@@ -378,8 +378,8 @@ void ReferenceActivated(TESObjectREFR& reference, bool active);
 void onBodyAddedSignal(hknpWorld* apWorld, hknpBodyId aBodyId)
 {
     const hknpBody& body = apWorld->getBody(aBodyId);
-    bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(body);
-    TESObjectREFR* reference = collisionObject ? TESObjectREFR::FindReferenceFor3D(collisionObject->GetTarget()) : nullptr;
+    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
+    TESObjectREFR* reference = pcolObj ? TESObjectREFR::FindReferenceFor3D(pcolObj->GetTarget()) : nullptr;
     if (body.getFlags() & hknpBody::IS_ACTIVE) {
         if (!(body.getFlags() & (hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED))) {
             if (reference) {
@@ -526,16 +526,16 @@ void onBodyRemovedSignal(hknpWorld* world, hknpBodyId aBodyId)
 {
     const hknpBody& body = world->getBody(aBodyId);
     if (body.isActive()) {
-        bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(body);
-        TESObjectREFR* reference = collisionObject ? TESObjectREFR::FindReferenceFor3D(collisionObject->GetTarget()) : nullptr;
+        bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
+        TESObjectREFR* prefr = pcolObj ? TESObjectREFR::FindReferenceFor3D(pcolObj->GetTarget()) : nullptr;
         NiPointer<TESObjectREFR> attachRef;
-        if (reference) {
-            reference->GetExtraDataList()->GetAttachRef(attachRef);
+        if (prefr) {
+            prefr->GetExtraDataList()->GetAttachRef(attachRef);
             if (attachRef.get()) {
-                reference = attachRef.get();
+                prefr = attachRef.get();
             }
         }
-        ReferenceDeactivated(reference, body);
+        ReferenceDeactivated(prefr, body);
     }
 }
 } // namespace FOIslandActivationListener

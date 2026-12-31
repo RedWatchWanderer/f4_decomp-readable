@@ -213,7 +213,7 @@ void BGSProcedureWanderExecState_ProcessHigh(Sub* sub, BGSProcessContext* holder
 void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* arContext)
 {
 	BGSProcessParams* inner = arContext->rParams;
-	Sub* sub = arContext->rExecState;
+	Sub* rexecState = arContext->rExecState;
 	void* extra = inner->PackageData;
 
 	Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->Parameters_ParametersA_pBuffer, 2, extra);
@@ -223,11 +223,11 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* a
 	else
 		bit = 0;
 
-	IAIWorldLocation* checker = sub->checker;
+	IAIWorldLocation* checker = rexecState->checker;
 	if (checker == 0 || !checker->IsValid())
 	{
 		source->InitExecState(arContext);
-		checker = sub->checker;
+		checker = rexecState->checker;
 		if (checker == 0 || !checker->IsValid())
 			return;
 	}
@@ -241,11 +241,11 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* a
 	{
 		--state;
 		if (state <= 2)
-			BGSProcedureWanderExecState_ProcessLow(sub, arContext, bit);
+			BGSProcedureWanderExecState_ProcessLow(rexecState, arContext, bit);
 	}
 	else
 	{
-		BGSProcedureWanderExecState_ProcessHigh(sub, arContext, bit);
+		BGSProcedureWanderExecState_ProcessHigh(rexecState, arContext, bit);
 	}
 }
 }   // namespace ns_BGSProcedureWander_Process
@@ -1291,10 +1291,10 @@ public:
 
 void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProcessContext& arContext, bool abRideHorse) throw()
 {
-    Actor* pActor = arContext.pData->pActor;
+    Actor* ractor = arContext.pData->pActor;
     if (pWanderLocation)
     {
-        if (!Actor_IsPathing(pActor) && !pWanderLocation->IsInLocation(pActor))
+        if (!Actor_IsPathing(ractor) && !pWanderLocation->IsInLocation(ractor))
         {
             if (!BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
             {
@@ -1302,13 +1302,13 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
                 PathingRequest* pNew = (PathingRequest*)operator_new(0x140);
                 pNew = pNew ? pNew->PathingRequest_ctor() : 0;
                 spRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
-                Actor_BuildRequest_TESObjectCELL(pActor, spRequest, pWanderLocation->GetCenter(), pWanderLocation->GetCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetCenter(), pWanderLocation->GetCell(),
                               pWanderLocation->GetWorldSpace(), pWanderLocation->GetRadius(), 0, false);
                 BSPathingGoal& goal = spRequest->Goal;
                 goal.flags &= ~1;
                 goal.flags |= 2;
-                if (Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spRequest))
-                    RepathTimer.SetFromNow(AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(pActor)));
+                if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spRequest))
+                    RepathTimer.SetFromNow(AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor)));
             }
         }
     }

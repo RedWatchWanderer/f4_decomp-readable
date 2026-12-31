@@ -53,14 +53,14 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
     ActorValueOwner* owner = &pPlayer_2->actorValues;
     float maximum = owner->vtable->getActorValue(owner, arInfo);
     float adjusted = owner->vtable->getAdjustedMaximum(owner, 2, arInfo);
-    float range = maximum - adjusted;
+    float fAdjustedMaximumValue = maximum - adjusted;
 
     float result;
-    if (range > 0.0f)
+    if (fAdjustedMaximumValue > 0.0f)
     {
-        float magnitude = fabsf(range);
+        float magnitude = fabsf(fAdjustedMaximumValue);
         if (magnitude > real_38d1b717)
-            result = current / range * real_42c80000;
+            result = current / fAdjustedMaximumValue * real_42c80000;
         else
             result = real_42c80000;
     }

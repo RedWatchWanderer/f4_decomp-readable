@@ -208,11 +208,11 @@ bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         WaterShaderData_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x14048b710  shared/formcomponents/TESForm.h:231

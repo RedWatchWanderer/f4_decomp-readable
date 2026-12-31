@@ -601,9 +601,9 @@ void BeamProjectile::UpdateImpl(float)
         bhkCollisionQueryRequest originalReq;
         bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(hCastResult, result, &originalReq);
         if (eState == bhkCollisionQuery::kResultsReady) {
-            bhkWorld* pWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
+            bhkWorld* pphysicsWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
             bool bHasHit = result.HasHit();
-            bhkPickData pd(originalReq, pWorld);
+            bhkPickData pd(originalReq, pphysicsWorld);
             if (bHasHit) {
                 hknpAllHitsCollector tempCollector;
                 result.FillCollector(tempCollector);

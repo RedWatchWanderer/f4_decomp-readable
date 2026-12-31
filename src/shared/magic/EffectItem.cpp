@@ -741,14 +741,14 @@ float GetAdjustedNonnegativeAmount(const void* context, void* target)
     const uint8_t* contextBytes = static_cast<const uint8_t*>(context);
     const uint8_t* owner = *reinterpret_cast<const uint8_t* const*>(contextBytes + 0x10);
     uint8_t* source = *reinterpret_cast<uint8_t* const*>(owner + 0x80);
-    float amount = *reinterpret_cast<const float*>(contextBytes + 0x18);
+    float fcost = *reinterpret_cast<const float*>(contextBytes + 0x18);
 
     if (target && source && *reinterpret_cast<const uint32_t*>(source + 0x170) == 2) {
         const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, source);
-        amount = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, amount, static_cast<int32_t>(index));
+        fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
     }
 
-    return amount > 0.0f ? amount : 0.0f;
+    return fcost > 0.0f ? fcost : 0.0f;
 }
 
 // @f4 0x14006d420  shared/magic/EffectItem.cpp:464
@@ -1218,17 +1218,17 @@ void ReplaceTagsWithText_EffectItemReplaceTagsFunc(BSString& aInOutText, EffectI
                 }
             }
 
-            const char* pReplacement = arReplaceFunc.EffectItemReplaceTagsFunc_operator_call(pTagStart + 1, pMember, pLabel);
-            if (pReplacement)
+            const char* pswaptext = arReplaceFunc.EffectItemReplaceTagsFunc_operator_call(pTagStart + 1, pMember, pLabel);
+            if (pswaptext)
             {
                 *pTagStart = 0;
                 aInOutText += pText;
                 unsigned int uiStart = 0;
                 if (bCapitalize)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
-                aInOutText += pReplacement;
-                if (bCapitalize && *pReplacement && !isupper(static_cast<unsigned char>(*pReplacement)))
-                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pReplacement))));
+                aInOutText += pswaptext;
+                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
                 pText = pTagEnd + 1;
                 bReplaced = true;
             }

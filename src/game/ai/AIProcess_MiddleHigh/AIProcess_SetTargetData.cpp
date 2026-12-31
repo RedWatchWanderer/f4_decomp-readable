@@ -252,7 +252,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
       bool bsearched = false;
       do {
         if (IsListEmpty(self->ObjectList)) {
-          TESObjectCELL *pcell = apActor->pParentCell;
+          TESObjectCELL *pCell = apActor->pParentCell;
           const NiPoint3 &pointA = apActor->data.Location;
           NiPoint3 pointB(pointA);
           bsearched = true;
@@ -295,9 +295,9 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
               bsearch = false;
               break;
             case 0: {
-              MagicItem *pspell = dynamic_cast<MagicItem *>(PackageTarget_GetTargObject(ptarg));
-              if (pspell)
-                self->pMiddleHigh->pCurrentSpell = pspell;
+              MagicItem *pSpell = dynamic_cast<MagicItem *>(PackageTarget_GetTargObject(ptarg));
+              if (pSpell)
+                self->pMiddleHigh->pCurrentSpell = pSpell;
               bsearch = false;
               break;
             }
@@ -321,22 +321,22 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
               unsigned int uiradius = TESPackage_GetSearchLocationRadius(apPackage, apActor);
               TESObjectCELL *psearchCell = TESPackage_GetSearchLocationCell(apPackage, apActor);
               if (psearchCell)
-                pcell = psearchCell;
+                pCell = psearchCell;
               pointB = apPackage->GetSearchLocationCoord(apActor);
               if (uiradius)
                 facquireDist = static_cast<float>(uiradius);
-              else if (pcell && pcell->IsInterior())
+              else if (pCell && pCell->IsInterior())
                 facquireDist = FLT_MAX;
               else
                 facquireDist = fAIAcquireObjectDistance_uValue_str;
-              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell, pointB, facquireDist, pointB, facquireDist,
+              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pCell, pointB, facquireDist, pointB, facquireDist,
                             AIProcessPriv::EvaluateReferenceforAcquire,
                             reinterpret_cast<__int64>(&results));
             } else {
               if (!self->CurrentPackage.pPackage ||
                   !TESPackage_GetAcquireRadius(self->CurrentPackage.pPackage, apActor, facquireDist))
                 facquireDist = fAIAcquireObjectDistance_uValue_str;
-              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell, pointB, facquireDist, pointA, facquireDist,
+              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pCell, pointB, facquireDist, pointA, facquireDist,
                             AIProcessPriv::EvaluateReferenceforAcquire,
                             reinterpret_cast<__int64>(&results));
             }

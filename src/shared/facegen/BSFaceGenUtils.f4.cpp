@@ -700,11 +700,11 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 {
     const uint64_t skinnedVertexFlag = UINT64_C(1) << 50;
     for (unsigned int index = 0; index < faceNode->children.size; ++index) {
-        NiAVObject* child = faceNode->children.data[index];
-        if (!child) {
+        NiAVObject* pchild = faceNode->children.data[index];
+        if (!pchild) {
             continue;
         }
-        BSGeometry* geometry = child->AsGeometry();
+        BSGeometry* geometry = pchild->AsGeometry();
         if (!geometry) {
             continue;
         }
@@ -1252,8 +1252,8 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
                 flags[layerCount] |= blendFlags(set->eDiffuseBlendOp);
                 if (set->eSlot == ::BGSCharacterTint::Slot_Brow) {
                     flags[layerCount] |= 0x20;
-                    const BGSColorForm* hair = TESNPC_GetHairColor(&arNPC);
-                    float lookup = hair && (hair->uiFlags & 2) ? hair->fRemappingIndex : FLT_MAX;
+                    const BGSColorForm* pcolorForm = TESNPC_GetHairColor(&arNPC);
+                    float lookup = pcolorForm && (pcolorForm->uiFlags & 2) ? pcolorForm->fRemappingIndex : FLT_MAX;
                     CustomizationBuffer::Color hairColor(lookup, 0.0f, 0.0f, 0.0f);
                     colors[layerCount] = hairColor;
                 }
@@ -1748,10 +1748,10 @@ bool BSFaceGenUtils::CreateHeadForNPC(TESNPC* apNPC, NiPointer<BSFaceGenNiNode>&
     bool bResult = false;
     if (apNPC->pFormRace->HasFaceGenHead())
     {
-        BSFaceGenAnimationData* pAnimData = new (MemoryManager::Instance().Allocate(sizeof(BSFaceGenAnimationData), 0, false)) BSFaceGenAnimationData;
+        BSFaceGenAnimationData* panimData = new (MemoryManager::Instance().Allocate(sizeof(BSFaceGenAnimationData), 0, false)) BSFaceGenAnimationData;
         arspOutNodeSkinned = new (MemoryManager::Instance().Allocate(0x190, 0x10, true)) BSFaceGenNiNode;
         arspOutNodeSkinned->SetName(HeadNodeNameC);
-        arspOutNodeSkinned->SetAnimationData(pAnimData);
+        arspOutNodeSkinned->SetAnimationData(panimData);
         arspOutNodeSkinned->SetFlag(false, 4);
         arspOutNodeSkinned->SetFlag(false, 0x10);
 
@@ -2488,8 +2488,8 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
                 }
                 if (set) {
                     if (tex && tex->TextureName.QLength()) {
-                        const char *name = tex->TextureName.QString();
-                        tes_2->CreateTextureImage(name, sptexBase, false, false, true);
+                        const char *pbaseTexName = tex->TextureName.QString();
+                        tes_2->CreateTextureImage(pbaseTexName, sptexBase, false, false, true);
                         if (sptexBase)
                             prop->SetDiffuseTexture(sptexBase);
                     }
@@ -2690,24 +2690,24 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
 {
     BSGeometry* pGeometry = apHeadGeometry->IsGeometry();
     if (pGeometry) {
-        BSFaceGenModel* pModel = new BSFaceGenModel();
+        BSFaceGenModel* pfgmodel = new BSFaceGenModel();
         BSFaceGenModelMeshData* pMeshData = new BSFaceGenModelMeshData();
         pMeshData->spGeometry = pGeometry;
         if (!apNPC->GetFlag20()) {
-            const TESModelTri* pMorph = &apHeadPart->MorphsA[1];
-            if (pMorph)
-                LoadFaceGenMorphData(pMeshData, pMorph->GetModel(), false);
+            const TESModelTri* ptri = &apHeadPart->MorphsA[1];
+            if (ptri)
+                LoadFaceGenMorphData(pMeshData, ptri->GetModel(), false);
             if (pMeshData->pMorphData && pMeshData->pMorphData->pTriData && pMeshData->pMorphData->pTriData->pMorphs) {
                 BSFaceGenBaseMorphExtraData* pExtra = new BSFaceGenBaseMorphExtraData(pMeshData->spGeometry, *(const FffTriFileDataS*)pMeshData->pMorphData->pTriData->kData);
                 if (pExtra)
                     apHeadGeometry->AddExtraData(*pExtra);
             }
         }
-        pModel->spMeshData = pMeshData;
-        apHeadGeometry->AddExtraData(*new BSFaceGenModelExtraData(pModel));
-        BSShaderProperty* pProperty = pGeometry->pShaderProperty;
-        if (pProperty && pProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
-            pProperty->SetMaterial(pProperty->pMaterial, true);
+        pfgmodel->spMeshData = pMeshData;
+        apHeadGeometry->AddExtraData(*new BSFaceGenModelExtraData(pfgmodel));
+        BSShaderProperty* pprop = pGeometry->pShaderProperty;
+        if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+            pprop->SetMaterial(pprop->pMaterial, true);
     }
 }
 }   // namespace ns_BSFaceGenUtils_PrepareHeadGeometry
@@ -3526,13 +3526,13 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
     if (!spmodelFG.m_pObject)
         return;
 
-    NiAVObject* object = apNode->GetObjectByName(apHeadPart->cFormEditorID);
-    if (!object)
+    NiAVObject* pobj = apNode->GetObjectByName(apHeadPart->cFormEditorID);
+    if (!pobj)
         return;
-    BSTriShape* geometry = object->IsTriShape();
-    if (!geometry)
+    BSTriShape* pgeom = pobj->IsTriShape();
+    if (!pgeom)
         return;
-    NiProperty* property = geometry->spProperties[1].m_pObject;
+    NiProperty* property = pgeom->spProperties[1].m_pObject;
     if (!property || property->GetRTTI() != &BSLightingShaderProperty_ms_RTTI)
         return;
     BSLightingShaderProperty* lighting = static_cast<BSLightingShaderProperty*>(property);
@@ -3556,12 +3556,12 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
         }
         if ((static_cast<unsigned int>(apNPC->actorData.iActorBaseFlags) >> 24) & 1u) {
             lighting->SetFlag(BSShaderProperty::BSSP_FLAG_ALPHA_TEST, true);
-            NiAlphaProperty* alpha = new NiAlphaProperty;
-            alpha->SetAlphaTesting(true);
-            alpha->SetSrcBlendMode(NiAlphaProperty::ALPHA_SRCALPHA);
-            alpha->SetDestBlendMode(NiAlphaProperty::ALPHA_INVSRCALPHA);
-            geometry->AttachProperty(alpha);
-            geometry->UpdateShaderProperty();
+            NiAlphaProperty* palphaprop = new NiAlphaProperty;
+            palphaprop->SetAlphaTesting(true);
+            palphaprop->SetSrcBlendMode(NiAlphaProperty::ALPHA_SRCALPHA);
+            palphaprop->SetDestBlendMode(NiAlphaProperty::ALPHA_INVSRCALPHA);
+            pgeom->AttachProperty(palphaprop);
+            pgeom->UpdateShaderProperty();
         }
     }
     if ((static_cast<uint8_t>(static_cast<uint32_t>(apHeadPart->cFlags) >> 5) & 1) && apNPC)
@@ -3579,7 +3579,7 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
     if (hairColor && (hairColor->uiFlags & BGSColorForm::UseRemappingIndex) > 0) {
         if (material)
             material->fLookupScale = hairColor->fRemappingIndex;
-        geometry->UpdateShaderProperty();
+        pgeom->UpdateShaderProperty();
     }
 
     enum { FaceMaterial = 4, SkinTintMaterial = 5 };
@@ -3588,7 +3588,7 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
         if (isFace) {
             if (!BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->bCustomFaceGenerationDisabled) {
                 BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->QueueCustomizationTexturesForNPC(
-                    apNPC, geometry, false, true, apPendingHeadData,
+                    apNPC, pgeom, false, true, apPendingHeadData,
                     BSTSmartPointer<FaceGenData, BSTSmartPointerIntrusiveRefCount>());
             } else {
                 const unsigned int allTextureSlots = 0xffffffffu;
@@ -3607,7 +3607,7 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
             BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->OverrideHeadPartTextures(texture, lighting, BSShaderProperty::TEXTYPE_NORMAL, false);
             BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->OverrideHeadPartTextures(texture, lighting, BSShaderProperty::TEXTYPE_SMOOTHSPEC, false);
         }
-        geometry->UpdateShaderProperty();
+        pgeom->UpdateShaderProperty();
         break;
     }
     lighting->PrecacheTextures();
@@ -3733,13 +3733,13 @@ void AddBoneTint(TESObjectREFR* reference, int regionID)
     {
         unsigned int count = 0;
         BSFixedString pBones[MaxTintBones];
-        const TESRace* race = reference->vtable->GetRace(reference);
-        if (race)
+        const TESRace* prace = reference->vtable->GetRace(reference);
+        if (prace)
         {
-            const BGSCharacterMorph::FacialBoneRegion* region = race->GetFacialBoneRegion(static_cast<unsigned int>(regionID));
-            if (region)
+            const BGSCharacterMorph::FacialBoneRegion* pregion = prace->GetFacialBoneRegion(static_cast<unsigned int>(regionID));
+            if (pregion)
             {
-                BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(region->boneTransforms, FindTintBones(pBones, count, root));
+                BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(pregion->boneTransforms, FindTintBones(pBones, count, root));
                 BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(root, ApplyBoneTint(count, pBones));
             }
         }
@@ -3880,20 +3880,20 @@ extern BSFixedString bted;
 void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
 {
     if (phair) {
-        BSShaderProperty* pProperty = phair->pShaderProperty;
-        if (pProperty && (pProperty->uiFlags & 2) > 0) {
+        BSShaderProperty* pprop = phair->pShaderProperty;
+        if (pprop && (pprop->uiFlags & 2) > 0) {
             phair->RemoveExtraData(bted);
-            pProperty->iLastRenderPassState = 0x7FFFFFFF;
+            pprop->iLastRenderPassState = 0x7FFFFFFF;
             int pindices[128];
             unsigned int uiCount = 0;
-            const unsigned int uiBones = phair->pSkinInstance->uiBoneCount;
-            for (unsigned int i = 0; i < uiBones; ++i) {
+            const unsigned int uiboneArraySize = phair->pSkinInstance->uiBoneCount;
+            for (unsigned int i = 0; i < uiboneArraySize; ++i) {
                 pindices[uiCount++] = i;
             }
             if (uiCount) {
                 NiPointer<NiIntegersExtraData> spData(new NiIntegersExtraData(uiCount, pindices));
                 phair->AddExtraData(bted, spData);
-                pProperty->iLastRenderPassState = 0x7FFFFFFF;
+                pprop->iLastRenderPassState = 0x7FFFFFFF;
             }
         }
     }
@@ -3916,8 +3916,8 @@ namespace
     // src: PC_PDB_2019 0x14068e600
     BSFaceGenModel* GetFaceGenModel(BSTriShape* apGeom)
     {
-        BSFaceGenModelExtraData* pModelData = apGeom ? static_cast<BSFaceGenModelExtraData*>(apGeom->GetExtraData(BSFaceGenModelExtraData_sTag)) : 0;
-        return pModelData ? pModelData->spModel : NiPointer<BSFaceGenModel>();
+        BSFaceGenModelExtraData* pextra = apGeom ? static_cast<BSFaceGenModelExtraData*>(apGeom->GetExtraData(BSFaceGenModelExtraData_sTag)) : 0;
+        return pextra ? pextra->spModel : NiPointer<BSFaceGenModel>();
     }
 }
 }   // namespace ns_GetFaceGenModel

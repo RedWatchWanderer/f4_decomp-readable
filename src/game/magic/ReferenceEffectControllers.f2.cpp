@@ -112,15 +112,15 @@ float WeaponEnchantmentController::GetParticleAttachExtent()
     Actor* pActor = pTarget;
     if (pActor->GetCurrentWeapon(pActor->GetEquipIndex(pActor->GetMagicEquipSlot(eSource))).pObject)
     {
-        NiAVObject* pRoot = GetAttachRoot();
-        if (pRoot)
+        NiAVObject* pnode = GetAttachRoot();
+        if (pnode)
         {
-            if (pRoot->m_kWorldBound.m_fRadius <= 0.0f)
+            if (pnode->m_kWorldBound.m_fRadius <= 0.0f)
             {
                 NiUpdateData data;
-                pRoot->Update(data);
+                pnode->Update(data);
             }
-            return GetDistance(pRoot->m_kWorldBound.m_kCenter, pRoot->m_kWorld.m_Translate) + pRoot->m_kWorldBound.m_fRadius;
+            return GetDistance(pnode->m_kWorldBound.m_kCenter, pnode->m_kWorld.m_Translate) + pnode->m_kWorldBound.m_fRadius;
         }
     }
     return real_7f7fffff;

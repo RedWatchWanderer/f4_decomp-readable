@@ -270,8 +270,8 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
     const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
     float current = apActor->avOwner.GetValue(battery);
     bool bUpdate = false;
-    float afNewValue = afOriginalValue + afDelta;
-    if (afOriginalValue >= 0.0f && afNewValue <= 0.01f && current > 0.0f) {
+    float fbatteryVal = afOriginalValue + afDelta;
+    if (afOriginalValue >= 0.0f && fbatteryVal <= 0.01f && current > 0.0f) {
         FusionCoreConsumed_NotifyOfFusionCoreConsumed();
         if (apActor == TESObjectREFR_pPlayerRefr) {
             if (PowerArmor_GetBatteryDepletedSound())
@@ -282,8 +282,8 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
         if (count) {
             const BGSInventoryItem *item = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(batteryList[0]));
             if (item) {
-                const ExtraDataList *extra = BGSInventoryItem_GetExtraDataAt(item, 0);
-                float healthPerc = extra ? ExtraDataList_GetHealthPerc(extra) : -1.0f;
+                const ExtraDataList *pfirstBatteryExtra = BGSInventoryItem_GetExtraDataAt(item, 0);
+                float healthPerc = pfirstBatteryExtra ? ExtraDataList_GetHealthPerc(pfirstBatteryExtra) : -1.0f;
                 Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
                 float base = PowerArmor_fNewBatteryCapacity_uValue_str;
                 const ActorValueInfo &setInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
@@ -308,14 +308,14 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
             PowerArmor_AddRemoveBatteryMod(*apActor, false);
             bUpdate = true;
         }
-    } else if (apActor == TESObjectREFR_pPlayerRefr && afDelta < 0.0f && afNewValue < fPowerArmorLowBatterySoundThreshold_uValue_str &&
+    } else if (apActor == TESObjectREFR_pPlayerRefr && afDelta < 0.0f && fbatteryVal < fPowerArmorLowBatterySoundThreshold_uValue_str &&
                afOriginalValue > fPowerArmorLowBatterySoundThreshold_uValue_str) {
         if (PowerArmor_GetBatteryCriticalSound())
             PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryCriticalSound());
     }
-    if (bUpdate || (!(afOriginalValue > -1.0f) && afNewValue != -1.0f))
+    if (bUpdate || (!(afOriginalValue > -1.0f) && fbatteryVal != -1.0f))
         Actor_ForceUpdateCachedMovementType(apActor);
-    if (afNewValue < -1.0f)
+    if (fbatteryVal < -1.0f)
         Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
 }
 } // namespace PowerArmor

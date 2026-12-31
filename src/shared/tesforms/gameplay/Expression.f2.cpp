@@ -251,8 +251,8 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
     postfix[postfixSize] = '\0';
     tokenInPostfix = postfix;
 
-    unsigned int uiTokenOffset = GetNextToken(&tokenInPostfix, tokenBuffer, eOperator, abEndian, &pscriptData);
-    while (uiTokenOffset)
+    unsigned int uiSize = GetNextToken(&tokenInPostfix, tokenBuffer, eOperator, abEndian, &pscriptData);
+    while (uiSize)
     {
         char* pCurrentData = pscriptData;
         if (eOperator >= EXP_AND && eOperator <= EXP_UNARYMINUS)
@@ -602,10 +602,10 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
             }
             m_operandStack.Push(eo);
         }
-        if (!uiTokenOffset)
+        if (!uiSize)
             break;
-        pscriptData = pCurrentData + uiTokenOffset;
-        uiTokenOffset = GetNextToken(&tokenInPostfix, tokenBuffer, eOperator, abEndian, &pscriptData);
+        pscriptData = pCurrentData + uiSize;
+        uiSize = GetNextToken(&tokenInPostfix, tokenBuffer, eOperator, abEndian, &pscriptData);
     }
 
     if (!m_operandStack.IsEmpty())

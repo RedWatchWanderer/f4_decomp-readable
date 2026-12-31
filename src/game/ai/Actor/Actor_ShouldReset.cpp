@@ -242,8 +242,8 @@ bool Actor::ShouldReset(unsigned int auiCurrentTime, bool abAllowHigh) const {
     bool bResult = false;
     if (abAllowHigh || GetProcessLevel() > 1) {
         if (!((unsigned char)(sInGameFormFlags >> 7) & 1) && !HasNonStartsEnabledAlias() && !((unsigned char)(uiMoreFlags >> 12) & 1)) {   // Q14: byte-truncated shifts, as the disassembly reads them
-            BGSEncounterZone* pZone = GetEncounterZone();
-            if (!pZone || !(pZone->Data.cFlags & 1))
+            BGSEncounterZone* pzone = GetEncounterZone();
+            if (!pzone || !(pzone->Data.cFlags & 1))
                 bResult = TESObjectCELL::CheckShouldReset(auiCurrentTime, iLastSeenTime, pEditorLocation ? pEditorLocation->bCleared : false);
         }
     }

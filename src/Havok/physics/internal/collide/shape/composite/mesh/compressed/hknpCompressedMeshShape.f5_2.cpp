@@ -237,8 +237,8 @@ void hkcdSimdTree::closestFromAabb<hknpCompressedMeshShapeInternals::GetClosestP
 	unsigned int root) const
 {
 	TransposedAabb aabbT(aabb);
-	hkVector4f maxDist2;
-	maxDist2.setAll(maxDistanceSquared);
+	hkVector4f distanceSquared;
+	distanceSquared.setAll(maxDistanceSquared);
 	hkUint32 stack[UNARY_STACK_SIZE];
 	stack[UNARY_STACK_SIZE - 1] = 0xcf213844u;
 	hkUint32* top = stack;
@@ -261,7 +261,7 @@ void hkcdSimdTree::closestFromAabb<hknpCompressedMeshShapeInternals::GetClosestP
 				hkVector4f dz1; dz1.setSub(aabbT.m_hz, node.m_lz); dz.setMin(dz, dz1);
 				hkVector4f dist2; dist2.setMul(dx, dx); dist2.addMul(dy, dy); dist2.addMul(dz, dz);
 				hkVector4fComparison valid = node.m_lx.lessEqual(node.m_hx);
-				hkVector4fComparison hit; hit.setAnd(valid, dist2.lessEqual(maxDist2));
+				hkVector4fComparison hit; hit.setAnd(valid, dist2.lessEqual(distanceSquared));
 				const int mask = hit.getMask();
 				if (mask)
 				{
@@ -272,9 +272,9 @@ void hkcdSimdTree::closestFromAabb<hknpCompressedMeshShapeInternals::GetClosestP
 			}
 			else
 			{
-				hkSimdFloat32 d = maxDist2.getComponent<0>();
+				hkSimdFloat32 d = distanceSquared.getComponent<0>();
 				query.processLeaf((int)(cur >> 1), d);
-				maxDist2.setAll(d);
+				distanceSquared.setAll(d);
 				break;
 			}
 		}

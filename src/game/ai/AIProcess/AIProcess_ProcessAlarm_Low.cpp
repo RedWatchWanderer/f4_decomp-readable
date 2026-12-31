@@ -136,23 +136,23 @@ void ProcessAlarm_Low(AIProcess *process, Actor *apActor) {
       NiPointer<Actor> spactor;
       if (!HasFlag(apActor, 30)) {
         bool attack = false;
-        BSSimpleList<Crime *> *entry = &alarm->Crimes;
-        while (entry && entry->m_item && !attack) {
-          Crime *pcrimeRef = entry->m_item;
-          const Handle targetHandle = pcrimeRef->hCrimetarget;
+        BSSimpleList<Crime *> *plist = &alarm->Crimes;
+        while (plist && plist->m_item && !attack) {
+          Crime *pcrime = plist->m_item;
+          const Handle targetHandle = pcrime->hCrimetarget;
           NiPointer<TESObjectREFR> victim;
           BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetHandle, victim);
-          const ActorHandle actorHandle = pcrimeRef->hCriminal;
+          const ActorHandle actorHandle = pcrime->hCriminal;
           NiPointer<Actor> criminal;
           BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(actorHandle, criminal);
           // The two crime paths each call GetShouldAttackActor.
-          if (pcrimeRef->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
+          if (pcrime->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
             if (criminal.m_pObject && Actor_GetShouldAttackActor(apActor, criminal.m_pObject, -1))
               attack = true;
           } else if (criminal.m_pObject && Actor_GetShouldAttackActor(apActor, criminal.m_pObject, -1))
             attack = true;
           spactor = criminal;
-          entry = entry->m_pkNext;
+          plist = plist->m_pkNext;
         }
         if (attack) {
           AIProcess_ProcessFollow_Low(process, apActor);

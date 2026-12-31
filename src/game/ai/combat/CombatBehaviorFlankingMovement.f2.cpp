@@ -1227,12 +1227,12 @@ CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPat
         fCost = 0.0f;
     fCost = fCost * afCostMult + apParentNode->fCost;
     unsigned uiKey = MakeKey(arNode, GetLayer());
-    CombatAStarNode *pNode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
-    if (pNode) {
-        pNode->pParent = apParentNode;
-        pNode->LinkData = arLink;
+    CombatAStarNode *pnode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->LinkData = arLink;
     }
-    return pNode;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel
 
@@ -1559,12 +1559,12 @@ CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathin
         fCost = 0.0f;
     fCost = fCost * afCostMult + apParentNode->fCost;
     unsigned uiKey = MakeKey(arNode, GetLayer());
-    CombatAStarNode *pNode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
-    if (pNode) {
-        pNode->pParent = apParentNode;
-        pNode->LinkData = arLink;
+    CombatAStarNode *pnode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->LinkData = arLink;
     }
-    return pNode;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel
 
@@ -7376,7 +7376,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -7385,15 +7385,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -7411,12 +7411,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING) {

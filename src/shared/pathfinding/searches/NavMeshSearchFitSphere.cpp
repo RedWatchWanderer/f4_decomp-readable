@@ -294,30 +294,30 @@ void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
 
 void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* node = *appNode;
-	if (node)
+	TreeNode* pnode = *appNode;
+	if (pnode)
 	{
-		uint32_t count = node->count;
-		if (count)
+		uint32_t uientry = pnode->count;
+		if (uientry)
 		{
-			TreeNode** child = node->children;
+			TreeNode** ppcurr = pnode->children;
 			do
 			{
-				BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, child, arFunctor, abFreeMemory);
-				++child;
-			} while (--count);
-			BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, child, arFunctor, abFreeMemory);
+				BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, ppcurr, arFunctor, abFreeMemory);
+				++ppcurr;
+			} while (--uientry);
+			BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, ppcurr, arFunctor, abFreeMemory);
 		}
 		if (abFreeMemory)
 		{
-			BSTObjectArenaHeapAlloc_Deallocate(pool, node);
+			BSTObjectArenaHeapAlloc_Deallocate(pool, pnode);
 			pool->unk04 -= 84;
 		}
 		else
 		{
-			node->children[0] = pool->freeList;
-			node->count = 0;
-			pool->freeList = node;
+			pnode->children[0] = pool->freeList;
+			pnode->count = 0;
+			pool->freeList = pnode;
 		}
 	}
 	*appNode = 0;
@@ -1234,10 +1234,10 @@ Object* BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3(Object* object)
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
     object->unknown004 = 0x54;
-    Allocated* allocated = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
-    allocated->unknown7e8 = 0;
-    allocated->unknown540 = 0;
-    object->unknown008 = allocated;
+    Allocated* pnode = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
+    pnode->unknown7e8 = 0;
+    pnode->unknown540 = 0;
+    object->unknown008 = pnode;
     return object;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3
@@ -1788,10 +1788,10 @@ uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* arra
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(BSFastNavmeshTriLocation));
-    if (index != 0xffffffff)
-        new ((BSFastNavmeshTriLocation*)array->data + index) BSFastNavmeshTriLocation(*aValue);
-    return index;
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(BSFastNavmeshTriLocation));
+    if (iindex != 0xffffffff)
+        new ((BSFastNavmeshTriLocation*)array->data + iindex) BSFastNavmeshTriLocation(*aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add
 
@@ -2954,22 +2954,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation

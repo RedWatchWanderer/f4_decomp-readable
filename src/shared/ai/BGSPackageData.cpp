@@ -563,11 +563,11 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void* (__fastcall *Fn)(void*);
-        void* result = reinterpret_cast<Fn>(vtable[0x198 / 8])(obj);
-        if (result != nullptr) {
-            if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x28) & 0x3FF) != 0) {
+        void* pref = reinterpret_cast<Fn>(vtable[0x198 / 8])(obj);
+        if (pref != nullptr) {
+            if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pref) + 0x28) & 0x3FF) != 0) {
                 uint32_t out;
-                BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out, result);
+                BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out, pref);
                 self->field10 = out;
                 return;
             }
@@ -5226,11 +5226,11 @@ struct Cls {
 
 extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName(Cls* self, void* apSource)
 {
-    void* casted = RTDynamicCast(apSource, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_IPackageData, 0);
-    if (casted == nullptr) {
+    void* pvalidSource = RTDynamicCast(apSource, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_IPackageData, 0);
+    if (pvalidSource == nullptr) {
         return;
     }
-    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(casted) + 0x10);
+    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x10);
     if (rsi == nullptr) {
         return;
     }
@@ -5290,12 +5290,12 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object2* apArg1, void* apSource)
 {
-    Object* result = (Object*)(RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0));
+    Object* pvalidSource = (Object*)(RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0));
     void* value12 = 0;
-    if (result != 0)
+    if (pvalidSource != 0)
     {
         void* value10 = 0;
-        void* value11 = result->m18;
+        void* value11 = pvalidSource->m18;
         if (value11 != 0)
         {
             void* value4 = value11;
@@ -6614,27 +6614,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IPackageData(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IPackageData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

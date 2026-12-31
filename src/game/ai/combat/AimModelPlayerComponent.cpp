@@ -670,8 +670,8 @@ bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destinatio
 void ProcessLists::ForHighProcessArray(void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
+    for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336

@@ -164,10 +164,10 @@ bool BGSSaveLoadManager::SaveGame(const char* apFileName, int aiDeviceID, unsign
             GenerateSaveFileName(pgeneratedFileName, false, DefaultCategory);
             apFileName = pgeneratedFileName;
         }
-        BGSSaveLoadFile* file = pSaveLoadFile ? pSaveLoadFile : OpenSaveFile(apFileName, true, DefaultBuffer, aiDeviceID);
-        if (SaveGameOnMemory(file, aiDeviceID, auiOutputStats, abCompress)) {
-            if (file != pSaveLoadFile)
-                CloseSaveFile(file, true);
+        BGSSaveLoadFile* pfile = pSaveLoadFile ? pSaveLoadFile : OpenSaveFile(apFileName, true, DefaultBuffer, aiDeviceID);
+        if (SaveGameOnMemory(pfile, aiDeviceID, auiOutputStats, abCompress)) {
+            if (pfile != pSaveLoadFile)
+                CloseSaveFile(pfile, true);
             saved = true;
             if (BSFixedString_QLength(&SavefileNameToDelete)) {
                 DeleteSaveFile(BSFixedString_QString(&SavefileNameToDelete), -1, false);

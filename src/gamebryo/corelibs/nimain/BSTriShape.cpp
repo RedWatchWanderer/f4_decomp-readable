@@ -188,17 +188,17 @@ void BSTriShape::SaveBinary(NiStream& kStream)
     kStream.m_pkOstr->BinaryWrite(&VertexCount, sizeof(VertexCount));
     if (!QFlag(9))
     {
-        const unsigned int uiVertexSize = GetVertexSize(GetVertexDesc()) * VertexCount;
+        const unsigned int uivertexdatasize = GetVertexSize(GetVertexDesc()) * VertexCount;
         const unsigned int uiIndexSize =
             (ucType == BSGEOM_TYPE_DYNAMIC_TRISHAPE ? 4 : 2) * TriangleCount * 3;
-        unsigned int uidatasize = pRendererData ? uiIndexSize + uiVertexSize : 0;
+        unsigned int uidatasize = pRendererData ? uiIndexSize + uivertexdatasize : 0;
         kStream.m_pkOstr->BinaryWrite(&uidatasize, sizeof(uidatasize));
         if (pRendererData)
         {
-            BSGraphics::TriShapeDataAccess* pAccess = BSGraphics::Utility::GetTriShapeDataAccess(this, true);
-            kStream.m_pkOstr->BinaryWrite(pAccess->pVertexData, uiVertexSize);
-            kStream.m_pkOstr->BinaryWrite(pAccess->GetIndexData(), uiIndexSize / 2 * 2);
-            BSGraphics_gRenderer.ReleaseTriShapeDataAccess(pAccess);
+            BSGraphics::TriShapeDataAccess* paccess = BSGraphics::Utility::GetTriShapeDataAccess(this, true);
+            kStream.m_pkOstr->BinaryWrite(paccess->pVertexData, uivertexdatasize);
+            kStream.m_pkOstr->BinaryWrite(paccess->GetIndexData(), uiIndexSize / 2 * 2);
+            BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
         }
     }
     else

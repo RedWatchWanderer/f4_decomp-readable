@@ -278,12 +278,12 @@ unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
         if (!apActor)
             break;
         for (int i = 0; i < cIdleCount; ++i) {
-            TESIdleForm* idle = pIdleArray[i];
-            if (!idle)
+            TESIdleForm* pidle = pIdleArray[i];
+            if (!pidle)
                 continue;
-            if (!Actor_CanUseIdle(apActor, idle))
+            if (!Actor_CanUseIdle(apActor, pidle))
                 continue;
-            if (!TESIdleForm_CheckConditions(idle, apActor, apTargetRef, true))
+            if (!TESIdleForm_CheckConditions(pidle, apActor, apTargetRef, true))
                 continue;
             if (apOutIdleArray) {
                 uint32_t capacity = apOutIdleArray->capacity;
@@ -295,7 +295,7 @@ unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
                 if (index != 0xffffffff) {
                     TESIdleForm** slot = &apOutIdleArray->data[index];
                     if (slot)
-                        *slot = idle;
+                        *slot = pidle;
                 }
             }
             ++count;

@@ -249,17 +249,17 @@ inline float GetFrameDelta() { return appTimer_fDelta; }
 void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext, BSDirectAtModifier::CONTEXT aContext, hkBool& arHasTarget, hkVector4f& arLocation, hkQsTransformf& arWorldTransform)
 {
     arHasTarget = false;
-    hkbBehaviorGraph* behavior;
-    behavior = arContext.m_rootBehavior;
-    if (!behavior) {
-        behavior = arContext.m_character->behaviorGraph;
-        if (!behavior)
+    hkbBehaviorGraph* prootBehavior;
+    prootBehavior = arContext.m_rootBehavior;
+    if (!prootBehavior) {
+        prootBehavior = arContext.m_character->behaviorGraph;
+        if (!prootBehavior)
             return;
     }
-    BShkbAnimationGraph* graph = behavior->userData;
-    if (!graph)
+    BShkbAnimationGraph* panimGraph = prootBehavior->userData;
+    if (!panimGraph)
         return;
-    TESObjectREFR* ptarget = graph->holder;
+    TESObjectREFR* ptarget = panimGraph->holder;
     if (!ptarget)
         return;
     Actor* actor = ptarget->formType == 0x41 ? static_cast<Actor*>(ptarget) : 0;
@@ -313,17 +313,17 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                 NiPointer<TESObjectREFR> sptarget = actor->currentProcess->GetCurrentHeadTrackTarget().get();
                 TESObjectREFR* held = sptarget.ptr;
                 if (held != 0) {
-                    Actor* otherActor;
-                    otherActor = held->formType == 0x41 ? static_cast<Actor*>(held) : 0;
-                    if (otherActor && otherActor != actor) {
-                        NiAVObject* root = ((NiAVObject* (*)(Actor*, int))otherActor->vtable[0x458 / 8])(otherActor, 0);
+                    Actor* pactorTarget;
+                    pactorTarget = held->formType == 0x41 ? static_cast<Actor*>(held) : 0;
+                    if (pactorTarget && pactorTarget != actor) {
+                        NiAVObject* root = ((NiAVObject* (*)(Actor*, int))pactorTarget->vtable[0x458 / 8])(pactorTarget, 0);
                         bool recurse = true;
-                        NiAVObject* object = BSUtilities::GetObjectByName(root, FixedStrings_strWeapon, recurse, recurse);
-                        if (object) {
+                        NiAVObject* pweaponBone = BSUtilities::GetObjectByName(root, FixedStrings_strWeapon, recurse, recurse);
+                        if (pweaponBone) {
                             arHasTarget = true;
-                            arLocation(0) = object->worldTranslate.x;
-                            arLocation(1) = object->worldTranslate.y;
-                            arLocation(2) = object->worldTranslate.z;
+                            arLocation(0) = pweaponBone->worldTranslate.x;
+                            arLocation(1) = pweaponBone->worldTranslate.y;
+                            arLocation(2) = pweaponBone->worldTranslate.z;
                             arLocation(3) = 0;
                         }
                     }

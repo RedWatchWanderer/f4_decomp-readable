@@ -196,30 +196,30 @@ typedef struct {
 typedef struct { unsigned int n; } RetryCount;
 
 bool BSTaskThread::Resume() {
-    unsigned __int64 oldValue = (unsigned __int64)m_request;
+    unsigned __int64 val = (unsigned __int64)m_request;
     RetryCount retries = { 0 };
-    unsigned int high = (unsigned int)(oldValue >> 32);
-    unsigned int low = (unsigned int)oldValue;
-    unsigned int newHigh = high + 1;
-    unsigned __int64 desired = ((unsigned __int64)newHigh << 32) | low;
-    unsigned __int64 actual = (unsigned __int64)_InterlockedCompareExchange64(&m_request, desired, oldValue);
-    if (actual != oldValue) {
+    unsigned int high = (unsigned int)(val >> 32);
+    unsigned int paused = (unsigned int)val;
+    unsigned int resumed = high + 1;
+    unsigned __int64 newval = ((unsigned __int64)resumed << 32) | paused;
+    unsigned __int64 witness = (unsigned __int64)_InterlockedCompareExchange64(&m_request, newval, val);
+    if (witness != val) {
         do {
-            oldValue = actual;
-            high = (unsigned int)(oldValue >> 32);
-            low = (unsigned int)oldValue;
-            newHigh = high + 1;
+            val = witness;
+            high = (unsigned int)(val >> 32);
+            paused = (unsigned int)val;
+            resumed = high + 1;
             if (retries.n < 10000) { ++retries.n; Sleep(0); } else { Sleep(1); }
-            desired = ((unsigned __int64)newHigh << 32) | low;
-            actual = (unsigned __int64)_InterlockedCompareExchange64(&m_request, desired, oldValue);
-        } while (actual != oldValue);
+            newval = ((unsigned __int64)resumed << 32) | paused;
+            witness = (unsigned __int64)_InterlockedCompareExchange64(&m_request, newval, val);
+        } while (witness != val);
     }
-    bool result = (newHigh == low);
-    if (result) {
+    bool bresult = (resumed == paused);
+    if (bresult) {
         if (GetCurrentThreadId() != m_ownerThread)
             SetEvent(m_taskEvent);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTaskThread_Resume
 
@@ -600,10 +600,10 @@ void IOManager::ProcessQueue::Pop(NiPointer<IOTask>& aspTask)
 {
     IOTask* pTask = 0;
     ConsumeAdds();
-    for (unsigned int uiQueue = 0; uiQueue < 6 && !pTask; ++uiQueue)
+    for (unsigned int uiprio = 0; uiprio < 6 && !pTask; ++uiprio)
     {
-        BSAutoLock<BSNonReentrantSpinLock> autoLock(Lock);
-        unsigned int uiIndex = PopIndexQueue(uiQueue);
+        BSAutoLock<BSNonReentrantSpinLock> lock(Lock);
+        unsigned int uiIndex = PopIndexQueue(uiprio);
         if (uiIndex != 0xffffffff)
         {
             PushIndexQueue(uiAvailQueueIndexC, uiIndex);
@@ -1165,15 +1165,15 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
     }
     unsigned icurrentCount = iloadCount;
     bool bqueueResult = false;
-    size_t waitTime = 0;
+    size_t loopSleepCount = 0;
     while ((icurrentCount || !bqueueResult) && !BSSystemUtility_QInstance().bQuitRequested) {
         BSTEventSource_BSTaskManagerWaitAction_Notify(waitEventSource, WAIT_UPDATE);
         if (pLoadQueuedPriorityCallback)
             pLoadQueuedPriorityCallback(static_cast<float>(iloadCount - icurrentCount) / static_cast<float>(iloadCount) * 100.0f);
-        size_t delay = uiQueuedCount > PostProcessQueue.count ? 50 : 1;
-        waitTime += delay;
-        Sleep(static_cast<unsigned long>(delay));
-        if (waitTime > 500) {
+        size_t sleepDelay = uiQueuedCount > PostProcessQueue.count ? 50 : 1;
+        loopSleepCount += sleepDelay;
+        Sleep(static_cast<unsigned long>(sleepDelay));
+        if (loopSleepCount > 500) {
             IOManagerThread *thread = pThread;
             if (GetCurrentThreadId() != thread->threadID) SetEvent(thread->workEvent);
         }
@@ -1281,12 +1281,12 @@ private:
 // src: PC_PDB_2019 0x141ca4160
 unsigned int IOManager::GetCumulativeBucketCount(unsigned int aiBucket) const
 {
-    unsigned int uiTotal = 0;
+    unsigned int iresult = 0;
     for (unsigned int i = 0; i <= aiBucket; ++i)
     {
-        uiTotal += pBucketCounts[i];
+        iresult += pBucketCounts[i];
     }
-    return uiTotal;
+    return iresult;
 }
 }   // namespace ns_IOManager_GetCumulativeBucketCount
 
@@ -2333,8 +2333,8 @@ bool IOManager::ScheduleTask(IOTask* apTask)
     }
 
     BSTIntrusiveRBTree<IOTask, unsigned __int64, IOManagerScheduleAccess>::Insert(pSchedRoot, apTask, pcurr);
-    bool bInserted = (apTask == pcurr);
-    if (bInserted)
+    bool bresult = (apTask == pcurr);
+    if (bresult)
     {
         apTask->IncRefCount();
         if (!pSchedLowest || apTask->iKey < pSchedLowest->iKey)
@@ -2351,7 +2351,7 @@ bool IOManager::ScheduleTask(IOTask* apTask)
         uiRelease = Ctrl.CAS(uiExpectedRelease, uiExpectedRelease - 0x80000000);
     }
     while (uiRelease != uiExpectedRelease);
-    return bInserted;
+    return bresult;
 }
 }   // namespace ns_IOManager_ScheduleTask
 
@@ -3362,10 +3362,10 @@ unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 aP0, unsign
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
@@ -3375,7 +3375,7 @@ unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 aP0, unsign
 	v1->u14 = 0;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_IOManager
 
@@ -3615,30 +3615,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -3674,30 +3674,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }

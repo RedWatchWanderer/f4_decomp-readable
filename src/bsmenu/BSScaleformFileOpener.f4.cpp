@@ -429,14 +429,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_ScaleformFile(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3);
+                BSResource_Streamer_ScheduleRequest_ScaleformFile(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3);
                 uint32_t slot = 0x4;
                 uint32_t probes = 0x4;
                 do {
@@ -452,14 +452,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x4);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -699,9 +699,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<ScaleformFile::DBTraits, EntryDB<ScaleformFile::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }
@@ -889,10 +889,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -1132,14 +1132,14 @@ template <>
 bool EntryDBBase<ScaleformDBTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy)
 {
     ScaleformDBTraits::CArgs cargs;
-    ScaleformEntry* pEntry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool bResult = pEntry != 0;
-    if (bResult && !LoadEntryFromQueue(pEntry, cargs, abSkipIfBusy))
+    ScaleformEntry* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool bResult = pentry != 0;
+    if (bResult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
     {
-        for (pEntry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs); pEntry;
-             pEntry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs))
+        for (pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs); pentry;
+             pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs))
         {
-            if (LoadEntryFromQueue(pEntry, cargs, abSkipIfBusy))
+            if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
                 break;
         }
     }

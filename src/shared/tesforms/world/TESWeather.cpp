@@ -525,9 +525,9 @@ void TESWeather::InitItemImpl() {
   unsigned tempint = storedID(this->precipitation);
   if (tempint) {
     TESForm::AddCompileIndex(tempint, this->GetFile(-1));
-    TESForm *base = TESForm_GetFormByNumericID(tempint);
+    TESForm *pform = TESForm_GetFormByNumericID(tempint);
     BGSShaderParticleGeometryData *data =
-        base && base->formType == 0x3b
+        pform && pform->formType == 0x3b
             ? static_cast<BGSShaderParticleGeometryData *>(TESForm_GetFormByNumericID(tempint))
             : 0;
     if (!data)
@@ -1975,7 +1975,7 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer apDea
 {
     while (next)
     {
-        ListNode* following = next->next;
+        ListNode* pkSave = next->next;
         next->next = 0;
         if (apDeallocateFn)
             apDeallocateFn(next, apArg);
@@ -1990,7 +1990,7 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer apDea
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, detached, false);
             }
         }
-        next = following;
+        next = pkSave;
     }
     value = 0;
 }

@@ -115,9 +115,9 @@ void ValueModifierEffect::ModifyActorValue(
     return;
   if (!apOverrideActorValue)
     apOverrideActorValue = pWhichActorValue;
-  bool track = pWhichActorValue == apOverrideActorValue;
+  bool bprimaryAV = pWhichActorValue == apOverrideActorValue;
   float before =
-      track ? apActor->GetActorValue(*apOverrideActorValue) : 0.0f;
+      bprimaryAV ? apActor->GetActorValue(*apOverrideActorValue) : 0.0f;
   bool player = apActor == TESObjectREFR_pPlayerRefr;
   bool radiation =
       ActorValue::QInstance().pRADS == apOverrideActorValue && afModifier > 0;
@@ -175,7 +175,7 @@ void ValueModifierEffect::ModifyActorValue(
                     spcasterActor);
     }
   }
-  if (track)
+  if (bprimaryAV)
     fLastAVDelta =
         apActor->GetActorValue(*apOverrideActorValue) - before;
 }

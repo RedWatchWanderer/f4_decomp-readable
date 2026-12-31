@@ -698,10 +698,10 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
     int value = apArg1->m10;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
     tmp.m0 = BSTArrayBase_IAllocatorFunctor_vftable;
     void* value8 = aP1;
-    if (result != -1)
+    if (iindex != -1)
     {
         float value3 = aP1->m4;
         tmp3.m0 = aP1->m0;
@@ -709,7 +709,7 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
         tmp3.m4 = value3;
         tmp3.m8 = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP0);
-        void* entry = (uint8_t*)apArg1->m8 + (uint64_t)result * 72;
+        void* entry = (uint8_t*)apArg1->m8 + (uint64_t)iindex * 72;
         if (entry != 0)
         {
             BSPathingNode_ctor_BSPathingLocation_NiPoint3(entry, result2, &tmp3);
@@ -718,7 +718,7 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
         value8 = result2;
     }
     BSPathingLocation_dtor(aP0);
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3
 
@@ -1190,14 +1190,14 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
     bool bResult = true;
     arFunctor(arArc.Start, arArc.Dir, arPOV, arEntryLocation);
 
-    float fArcLength = arArc.GetAngleLength();
-    if (fArcLength > afStepAngle) {
-        uint32_t uiSteps = (uint32_t)(fArcLength / afStepAngle);
+    float fangleDelta = arArc.GetAngleLength();
+    if (fangleDelta > afStepAngle) {
+        uint32_t uiSteps = (uint32_t)(fangleDelta / afStepAngle);
         float fStep;
         if (arArc.Dir == ANGLE_DIRECTION_LEFT)
-            fStep = fArcLength / (uiSteps + 1);
+            fStep = fangleDelta / (uiSteps + 1);
         else
-            fStep = -(fArcLength / (uiSteps + 1));
+            fStep = -(fangleDelta / (uiSteps + 1));
         // Q14: the step is filled member by member and the arc start copied into a local first (the PDB lists only the
         // stack locals); built with the (cos, sin) constructor, or with arArc.Start used directly, VS2012 defines the
         // rotation products in another order (8 and 26 rows)

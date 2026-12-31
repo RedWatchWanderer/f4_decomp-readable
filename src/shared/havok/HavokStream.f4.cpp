@@ -57,10 +57,10 @@ void Init();
 void HavokSystem::Init() {
   ScopedMemoryContext context(0x32);
   InitializeHavokSystem();
-  HavokError *error = new HavokError;
+  HavokError *pe = new HavokError;
   if (hkSingleton_hkError_s_instance)
     hkSingleton_hkError_s_instance->removeReference();
-  hkSingleton_hkError_s_instance = error;
+  hkSingleton_hkError_s_instance = pe;
   HavokStreambufFactory *factory = new HavokStreambufFactory;
   if (hkSingleton_hkFileSystem_s_instance)
     hkSingleton_hkFileSystem_s_instance->removeReference();

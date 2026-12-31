@@ -304,10 +304,10 @@ extern REFREventCallbacks::IEventCallbackFactory* pHead;   // pHead
 // src: PC_PDB_2019 0x140434400
 void REFREventCallbacks::IEventCallbackFactory::RegisterFactory(IEventCallbackFactory* apFactory)
 {
-    for (IEventCallbackFactory* it = pHead; it; it = it->GetNext())
+    for (IEventCallbackFactory* pcurrFactory = pHead; pcurrFactory; pcurrFactory = pcurrFactory->GetNext())
     {
         const char* newName = apFactory->GetName();
-        if (_strnicmp(it->GetName(), newName, 80) == 0)
+        if (_strnicmp(pcurrFactory->GetName(), newName, 80) == 0)
             return;
     }
     apFactory->SetNext(pHead);
@@ -473,10 +473,10 @@ void* TESHitEvent::GetMaterial()
         }
         if (Material == BSFixedString_QEmptyString_empty)
         {
-            BGSMaterialType* result3 = BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
-            if (result3 != 0)
+            BGSMaterialType* pmaterialType = BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
+            if (pmaterialType != 0)
             {
-                BSFixedString_operator_assign(&Material, &result3->m60);
+                BSFixedString_operator_assign(&Material, &pmaterialType->m60);
             }
         }
     }

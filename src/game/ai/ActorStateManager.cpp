@@ -270,28 +270,28 @@ namespace ActorStateManager {
 }
 
 bool ActorStateManager::TestAction(BGSActionData& arData) {
-    bool bAllowed = true;
+    bool bretVal = true;
     if (arData.source) {
         Actor* pactor = arData.source->formType == 0x41 ? arData.source : 0;
-        bool bSpecial = false;
+        bool bragdolledAndKnocking = false;
         if (pactor && (Actor_ShouldBeRagdolled(pactor) || ((pactor->flags1 >> 21 & 15) - 5 <= 1))) {
-            bSpecial = arData.IsDefaultAction(107) || arData.IsDefaultAction(110);
+            bragdolledAndKnocking = arData.IsDefaultAction(107) || arData.IsDefaultAction(110);
             if (!arData.IsDefaultAction(108) && !arData.IsDefaultAction(95) && !arData.IsDefaultAction(96) &&
-                !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState) && !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState) && !bSpecial) {
+                !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState) && !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState) && !bragdolledAndKnocking) {
                 ActorStateManager_SetStatesBeforeAction(arData);
                 ActorStateManager_SetStatesAfterAction(arData, false);
-                bAllowed = false;
+                bretVal = false;
             }
         }
         bool bisGraphAnimated = false;
-        if (pactor && (!Actor_ShouldBeRagdolled(pactor) || (bAllowed && !bSpecial)) &&
+        if (pactor && (!Actor_ShouldBeRagdolled(pactor) || (bretVal && !bragdolledAndKnocking)) &&
             !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState) && !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState)) {
             typedef bool (*GetGraphVarBoolFn)(void*, unsigned, bool*);
             if (reinterpret_cast<GetGraphVarBoolFn>(arData.source->graphMethods[17])(&arData.source->graphMethods, 7, &bisGraphAnimated) &&
                 bisGraphAnimated && static_cast<bool>((pactor->flags2 >> 21) & 1)) {
                 ActorStateManager_SetStatesBeforeAction(arData);
                 ActorStateManager_SetStatesAfterAction(arData, false);
-                bAllowed = false;
+                bretVal = false;
             }
         }
         if (pactor && pactor == TESObjectREFR_pPlayerRefr && (BSTSingletonSDMBase_pinstanceS_PipboyManager->isOpen || BSTSingletonSDMBase_pinstanceS_PipboyManager->isOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->pipboyMode) &&
@@ -302,19 +302,19 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
             !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState) && !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState)) {
             ActorStateManager_SetStatesBeforeAction(arData);
             ActorStateManager_SetStatesAfterAction(arData, false);
-            bAllowed = false;
+            bretVal = false;
         }
-        if (pactor && bAllowed) {
+        if (pactor && bretVal) {
             if (arData.IsDefaultAction(58)) {
                 if (!(pactor->GetActorValue(Actor_GetActionCostActorValue(pactor)) > 0.0f) ||
                     (pactor && pactor == TESObjectREFR_pPlayerRefr && (!BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x400) || !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1)))) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                 }
             } else if (arData.IsDefaultAction(60)) {
                 if (!Actor_CanDrawWeapon(pactor) && pactor->WeaponState() < 3) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                 }
             } else if (arData.IsDefaultAction(37)) {
                 BGSEquipIndex slot = arData.equipIndex;
@@ -325,7 +325,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 float value = pactor->GetActorValue(BSTSingletonImplicit_ActorValue_QInstance()[1]);
                 if (pactor == TESObjectREFR_pPlayerRefr && weapon && weapon->animType == 7 && attackState && !(value > 0.0f)) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                 }
             } else if (arData.IsDefaultAction(41)) {
                 BGSEquipIndex slot = arData.equipIndex;
@@ -334,7 +334,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 selection.Release();
                 if (weapon && weapon->animType == 7 && pactor->WeaponState() >= 3 && !Actor_GetCurrentAmmo(pactor, slot) && !static_cast<bool>((pactor->flags2 >> 4) & 1)) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                     if (pactor == TESObjectREFR_pPlayerRefr) {
                         SendHUDMessage_ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);
                     }
@@ -343,16 +343,16 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 BGSEquipIndex slot = arData.equipIndex;
                 BGSObjectInstanceWeap selection;
                 Actor_GetCurrentWeapon(pactor, &selection, slot);
-                TESAmmo* equipped = Actor_GetCurrentAmmo(pactor, slot);
-                bool bCorrectType = selection.weapon && selection.weapon->animType == 9;
-                bool bHasAmmo = selection.weapon && selection.GetAmmo();
-                bool bSameAmmo = selection.weapon && equipped && selection.GetAmmo() == equipped;
+                TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, slot);
+                bool bcorrectWeapon = selection.weapon && selection.weapon->animType == 9;
+                bool bshouldUseAmmo = selection.weapon && selection.GetAmmo();
+                bool bweaponCanUseAmmo = selection.weapon && pammo && selection.GetAmmo() == pammo;
                 bool bHasCount = Actor_GetCurrentAmmoCount(pactor, slot) != 0;
-                if (!bCorrectType || (bHasAmmo && (!bSameAmmo || !bHasCount))) {
+                if (!bcorrectWeapon || (bshouldUseAmmo && (!bweaponCanUseAmmo || !bHasCount))) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                 }
-                if (pactor == TESObjectREFR_pPlayerRefr && bCorrectType && bHasAmmo && !bSameAmmo &&
+                if (pactor == TESObjectREFR_pPlayerRefr && bcorrectWeapon && bshouldUseAmmo && !bweaponCanUseAmmo &&
                     (static_cast<unsigned char>(~static_cast<unsigned char>(selection.GetAmmo()->flags >> 1)) & 1)) {
                     SendHUDMessage_ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);
                 }
@@ -364,20 +364,20 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 AIProcess_ForEachEquippedItem_lambda_febc7d42(pactor->process, 43, &callback);
                 if (!bcanReload) {
                     arData.result = -1;
-                    bAllowed = false;
+                    bretVal = false;
                 }
             } else if (arData.IsDefaultAction(52) && (pactor->flags2 & 0x3800) != 0x800 && (Actor_IsOnMount(pactor) || Actor_IsInAir(pactor))) {
                 arData.result = -1;
-                bAllowed = false;
+                bretVal = false;
             } else if (arData.IsDefaultAction(122) && ActorState_DoGetMoveModeBits(&pactor->stateMethods, 0x400) && !Actor_FightsInWater(pactor)) {
                 arData.result = -1;
-                bAllowed = false;
+                bretVal = false;
             }
         }
     } else {
-        bAllowed = false;
+        bretVal = false;
     }
-    return bAllowed;
+    return bretVal;
 }
 }   // namespace ns_ActorStateManager_TestAction
 
@@ -677,29 +677,29 @@ inline uint16_t ItemLimit(CountArgs* args)
 
 uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
 {
-    CountTarget* target;
+    CountTarget* pammo;
     if (args->owner)
-        target = args->extra ? args->extra->target : args->owner->target;
+        pammo = args->extra ? args->extra->target : args->owner->target;
     else
-        target = 0;
-    if (TESAmmo_GetReloadsWithAmmoRef(target))
+        pammo = 0;
+    if (TESAmmo_GetReloadsWithAmmoRef(pammo))
     {
         *self->result = true;
     }
-    else if (target && target->count > 0)
+    else if (pammo && pammo->count > 0)
     {
-        void* entry = TESObjectREFR_GetInventoryItem(*self->actor, target);
-        if (entry)
+        void* pinvItem = TESObjectREFR_GetInventoryItem(*self->actor, pammo);
+        if (pinvItem)
         {
             float scale = 0.0f;
             FloatSink sink;
             sink.value = &scale;
-            BGSInventoryItem_ForEachStack_lambda_81e8e7cb(entry, &sink);
+            BGSInventoryItem_ForEachStack_lambda_81e8e7cb(pinvItem, &sink);
             float multiplier = real_3f800000;
             BGSObjectInstance ammoInstance;
-            BGSObjectInstance_ctor_TESForm(&ammoInstance, target, 0);
+            BGSObjectInstance_ctor_TESForm(&ammoInstance, pammo, 0);
             BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &ammoInstance, &multiplier);
-            uint32_t allowed = (uint32_t)(multiplier * scale * (float)target->count);
+            uint32_t allowed = (uint32_t)(multiplier * scale * (float)pammo->count);
             if (args->owner)
             {
                 uint32_t cap = ItemLimit(args);
@@ -715,12 +715,12 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
     else
     {
         uint32_t amount = args->limit->amount;
-        uint32_t current = TESObjectREFR_GetInventoryObjectCount(*self->actor, target);
+        uint32_t current = TESObjectREFR_GetInventoryObjectCount(*self->actor, pammo);
         uint32_t cap;
         if (args->owner && ItemLimit(args) != 0)
             cap = ItemLimit(args);
         else
-            cap = target ? 0xffffffff : 0;
+            cap = pammo ? 0xffffffff : 0;
         if (amount < cap)
             *self->result = current > amount;
     }
@@ -1288,10 +1288,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_81e8e7cb<BestHealth81e8e7cb>(BestHealth81e8e7cb& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -1325,11 +1325,11 @@ struct HandlePairList {
 // Appends a copy of pair; returns its index.
 uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* aValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(IDLE_REPLAY_DELAY));
-    if (index != 0xffffffff) {
-        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[index]) IDLE_REPLAY_DELAY(*aValue);
+    uint32_t iindex = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(IDLE_REPLAY_DELAY));
+    if (iindex != 0xffffffff) {
+        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[iindex]) IDLE_REPLAY_DELAY(*aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add
 

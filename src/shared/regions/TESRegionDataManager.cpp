@@ -443,9 +443,9 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         break;
     }
     case CHUNK_RDWT: {
-        TESRegionDataWeather* weather = GetWeatherData(pRegData);
-        if (weather)
-            weather->Load(file, apRegion);
+        TESRegionDataWeather* pRegDataWea = GetWeatherData(pRegData);
+        if (pRegDataWea)
+            pRegDataWea->Load(file, apRegion);
         break;
     }
     case CHUNK_RDMP: {

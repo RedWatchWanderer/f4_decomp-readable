@@ -360,9 +360,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
     }
     bool bFaceTargetSet = false;
     const float fMaxDistance = GetHeadTrackDistance(self);
-    bhkCharacterController* pController = self->pCurrentProcess ? AIProcess_GetCharController(self->pCurrentProcess) : 0;
-    if (self != TESObjectREFR_pPlayerRefr && pController &&
-        (pController->fLODDistance < 0.0f || pController->fLODDistance > fMaxDistance)) {
+    bhkCharacterController* pcon = self->pCurrentProcess ? AIProcess_GetCharController(self->pCurrentProcess) : 0;
+    if (self != TESObjectREFR_pPlayerRefr && pcon &&
+        (pcon->fLODDistance < 0.0f || pcon->fLODDistance > fMaxDistance)) {
         ClearLookAt(self);
         AIProcess_ClearHeadTrackFaceTarget(self->pCurrentProcess, *self);
         return;
@@ -495,9 +495,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                         NiPoint3 lookingAt;
                         htTargetLoc = *Virtuals(pTargetActor)->GetLookingAtLocation(pTargetActor, &lookingAt);
                     } else {
-                        NiAVObjectView* pLookAtNode = TESObjectREFR_GetLookAtNode(sphtTarget);
-                        if (pLookAtNode)
-                            htTargetLoc = pLookAtNode->m_kWorldTranslate;
+                        NiAVObjectView* plookAtNode = TESObjectREFR_GetLookAtNode(sphtTarget);
+                        if (plookAtNode)
+                            htTargetLoc = plookAtNode->m_kWorldTranslate;
                     }
                     bHasTarget = GetRace(self)->AllowsHeadTracking();
                 }
@@ -521,13 +521,13 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                         if (AIProcess_GetLookAt(self->pCurrentProcess)) {
                             if (AIProcess_IsHeadTrackPathingToFaceTarget(self->pCurrentProcess) && self->spMovementController.pPtr) {
                                 MovementControllerNPC* pMovementController = self->spMovementController.pPtr;
-                                void* pInterface = (*reinterpret_cast<const MovementControllerVirtuals* const*>(
+                                void* pqueryState = (*reinterpret_cast<const MovementControllerVirtuals* const*>(
                                                         pMovementController))
                                                        ->GetInterfaceByName(pMovementController, IMovementQueryState_TypeString);
-                                if (pInterface) {
+                                if (pqueryState) {
                                     BSPathingFaceTarget* pFaceTarget =
-                                        (*reinterpret_cast<const MovementInterfaceVirtuals* const*>(pInterface))
-                                            ->GetFaceTarget(pInterface);
+                                        (*reinterpret_cast<const MovementInterfaceVirtuals* const*>(pqueryState))
+                                            ->GetFaceTarget(pqueryState);
                                     boutOfRange = !BSPathingFaceTarget_IsWithinTolerance(pFaceTarget, *self);
                                 }
                             }

@@ -36,17 +36,17 @@ using namespace BGSCharacterTint;
 BGSCharacterTint::Template::Entry* BGSCharacterTint::Template::Group::AddEntry(
     EntrySlot aeSlot, unsigned short ausID, TESForm* apOwner, const char* apName)
 {
-    Entry* e = Entry::Create(aeSlot, ausID, apOwner);
-    if (e != nullptr) {
+    Entry* pnewEntry = Entry::Create(aeSlot, ausID, apOwner);
+    if (pnewEntry != nullptr) {
         EntriesArray* arr = &EntriesA;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)arr);
         uint32_t idx = arr->base.AddUninitialized(functor, arr->capacity, 8);
         if (idx != 0xFFFFFFFF) {
             Entry** dst = (Entry**)arr->data + idx;
-            if (dst != nullptr) *dst = e;
+            if (dst != nullptr) *dst = pnewEntry;
         }
-        if (apName != nullptr) e->Name.SetString(apName);
-        else e->Name.SetString(str_empty);
+        if (apName != nullptr) pnewEntry->Name.SetString(apName);
+        else pnewEntry->Name.SetString(str_empty);
     }
-    return e;
+    return pnewEntry;
 }

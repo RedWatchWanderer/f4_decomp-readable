@@ -571,9 +571,9 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const Node *apNode,
       apNode->pParentAStarNode ? static_cast<const BSFastNavmeshTriHandle &>(
                                      apNode->pParentAStarNode->NodeData)
                                : BSFastNavmeshTriHandle(0, 0xffff);
-  int permutation = BSRandom::UnsignedInt(~0u) % 6;
-  int step = (permutation & 1) + 1;
-  int edge = permutation / 2;
+  int irandom = BSRandom::UnsignedInt(~0u) % 6;
+  int step = (irandom & 1) + 1;
+  int edge = irandom / 2;
   for (int i = 0; i < 3; ++i, edge = (edge + step) % 3) {
     traversalData.hFromTriAndEdge.iEdgeIndex = edge;
     if (!BSNavmesh::GetMatchingTri(traversalData.hFromTriAndEdge,

@@ -147,33 +147,33 @@ public:
 
 // Advances the fade; true when it just started.
 bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
-    bool started = BSTempEffect_Update();
+    bool ret = BSTempEffect_Update();
     if (!spDecalParent) {
         return false;
     }
     if (bFading) {
         if (GetNode()) {
-            FadeGeometry* geometry = GetNode()->GetGeometry();
-            if (geometry && geometry->target) {
+            FadeGeometry* pgeom = GetNode()->GetGeometry();
+            if (pgeom && pgeom->target) {
                 float alpha = real_3f800000 - fAge / fLifetime;
                 float clamped = 0.0f;
                 if (alpha >= 0.0f) {
                     clamped = alpha;
                 }
-                geometry->target->SetAlpha(clamped);
+                pgeom->target->SetAlpha(clamped);
             }
         }
     } else if (!(fLifetime >= fAge)) {
         fAge = 0.0f;
         fLifetime = 1.0f;
         bFading = true;
-        started = true;
+        ret = true;
     }
-    if (bFading && !started) {
+    if (bFading && !ret) {
         if (FadeList* list = spDecalParent->list) {
             BGSDecalNode_RemoveFromDecalList(list, this);
         }
         BSTempEffectGeometryDecal_DetachFromWorld();
     }
-    return started;
+    return ret;
 }

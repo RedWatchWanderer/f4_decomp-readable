@@ -632,10 +632,10 @@ bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeInd
     {
         _InterlockedIncrement(&pArchive->refCount.m_uiRefCount);
         EnterCriticalSection(&pArchive->criticalSection);
-        const char* pName = pArchive->GetFileNameForFileEntry(apFileEntry);
-        if (pName)
+        const char* pfileName = pArchive->GetFileNameForFileEntry(apFileEntry);
+        if (pfileName)
         {
-            strcpy_s(apFileName, 260, pName);
+            strcpy_s(apFileName, 260, pfileName);
             result = true;
         }
         LeaveCriticalSection(&pArchive->criticalSection);
@@ -886,15 +886,15 @@ const char* Archive::DoesFileCollide(BSHash& arDirectoryHash, BSHash& arFileName
         {
             if (Archive_FindFileInDirectory(uidirectoryIndex, arFileNameHash, uifileIndex, 0, false))
             {
-                char* dirStr = Archive_GetDirectoryString(uidirectoryIndex);
-                char* fileStr = Archive_GetFileString(uidirectoryIndex, uifileIndex);
-                if (_stricmp(dirStr, pdirectoryName) != 0)
+                char* pdirectoryString = Archive_GetDirectoryString(uidirectoryIndex);
+                char* pfileString = Archive_GetFileString(uidirectoryIndex, uifileIndex);
+                if (_stricmp(pdirectoryString, pdirectoryName) != 0)
                 {
-                    return dirStr;
+                    return pdirectoryString;
                 }
-                if (_stricmp(fileStr, pfileName) != 0)
+                if (_stricmp(pfileString, pfileName) != 0)
                 {
-                    return fileStr;
+                    return pfileString;
                 }
             }
         }
@@ -1078,13 +1078,13 @@ unsigned flags238;
 };
 bool Archive::Archive_FindDirectory(BSHash* arDirectoryHash,size_t* aruiDirectoryIndex,const char* apFileName){
  if(flags238&1)return false;
- bool result=false;
- size_t index=cached;
- if(index<count){if(arDirectoryHash->Compare(GetHash(index))==0){*aruiDirectoryIndex=index;result=true;}}
- if(!result){status=-1;if(count){size_t lower=0;size_t upper=count;size_t middle=0;size_t step=1;int comparison=0;
- while(step){step=(upper-lower)>>1;middle=lower+step;comparison=arDirectoryHash->Compare(GetHash(middle));if(comparison>0)lower=middle;else if(comparison<0)upper=middle;else break;}
- if(comparison==0){*aruiDirectoryIndex=middle;cached=middle;result=true;if(apFileName&&ArchiveManager_bCheckRuntimeCollisions&&(flags1cc&1)){char pdirectoryName[260];_splitpath_s(apFileName,0,0,pdirectoryName,260,0,0,0,0);const char* name=Archive_GetDirectoryString(middle);if(_stricmp(name,pdirectoryName))result=false;}}
- }}return result;
+ bool bfound=false;
+ size_t uitempLastDirectoryIndex=cached;
+ if(uitempLastDirectoryIndex<count){if(arDirectoryHash->Compare(GetHash(uitempLastDirectoryIndex))==0){*aruiDirectoryIndex=uitempLastDirectoryIndex;bfound=true;}}
+ if(!bfound){status=-1;if(count){size_t lower=0;size_t uiupperBound=count;size_t uicurrent=0;size_t step=1;int icompare=0;
+ while(step){step=(uiupperBound-lower)>>1;uicurrent=lower+step;icompare=arDirectoryHash->Compare(GetHash(uicurrent));if(icompare>0)lower=uicurrent;else if(icompare<0)uiupperBound=uicurrent;else break;}
+ if(icompare==0){*aruiDirectoryIndex=uicurrent;cached=uicurrent;bfound=true;if(apFileName&&ArchiveManager_bCheckRuntimeCollisions&&(flags1cc&1)){char pdirectoryName[260];_splitpath_s(apFileName,0,0,pdirectoryName,260,0,0,0,0);const char* pdirectoryString=Archive_GetDirectoryString(uicurrent);if(_stricmp(pdirectoryString,pdirectoryName))bfound=false;}}
+ }}return bfound;
 }
 }   // namespace ns_Archive_FindDirectory
 
@@ -1136,56 +1136,56 @@ bool Archive::FindFileInDirectory(ArchiveIndex auiDirectoryIndex,
                    const char *apFileName, bool abSkipSecondaryArchiveCheck) {
   if (cArchiveFlags & 1)
     return false;
-  bool found = false;
-  BSDirectoryEntry &folder = pDirectories[auiDirectoryIndex];
+  bool bfound = false;
+  BSDirectoryEntry &pdirectory = pDirectories[auiDirectoryIndex];
   ArchiveIndex index = lastFile;
-  if (index < folder.uiFiles) {
-    const ArchiveFile &file = folder.pFiles[index];
+  if (index < pdirectory.uiFiles) {
+    const ArchiveFile &file = pdirectory.pFiles[index];
     if (file.available(cArchiveFlags, abSkipSecondaryArchiveCheck) &&
         arFileNameHash.compare(file.name) == 0) {
       if (!Archive_CheckInvalidateFile(&file, apFileName)) {
         aruiFileIndex = index;
-        found = true;
+        bfound = true;
         goto done;
       }
       return false;
     }
   }
   {
-    ArchiveIndex high = folder.uiFiles;
-    if (folder.uiFiles) {
+    ArchiveIndex uiupperBound = pdirectory.uiFiles;
+    if (pdirectory.uiFiles) {
       const ArchiveFile *entry;
-      ArchiveIndex low = 0, half;
-      int order;
+      ArchiveIndex low = 0, ioffset;
+      int icompare;
       do {
-        half = (high - low) / 2;
-        index = low + half;
-        entry = &folder.pFiles[index];
-        order = arFileNameHash.compare(entry->name);
-        if (order < 0)
-          high = index;
-        else if (order > 0)
+        ioffset = (uiupperBound - low) / 2;
+        index = low + ioffset;
+        entry = &pdirectory.pFiles[index];
+        icompare = arFileNameHash.compare(entry->name);
+        if (icompare < 0)
+          uiupperBound = index;
+        else if (icompare > 0)
           low = index;
         else
           break;
-      } while (half);
+      } while (ioffset);
       const ArchiveFile &file = *entry;
-      if (!order && file.available(cArchiveFlags, abSkipSecondaryArchiveCheck) &&
+      if (!icompare && file.available(cArchiveFlags, abSkipSecondaryArchiveCheck) &&
           !Archive_CheckInvalidateFile(&file, apFileName)) {
         aruiFileIndex = index;
-        found = true;
+        bfound = true;
         lastFile = index;
         if (apFileName && ArchiveManager_bCheckRuntimeCollisions && hasNames()) {
           char pfileName[_MAX_PATH];
           _splitpath_s(apFileName, 0, 0, 0, 0, pfileName, sizeof(pfileName), 0, 0);
           if (_stricmp(Archive_GetFileString(auiDirectoryIndex, index), pfileName))
-            found = false;
+            bfound = false;
         }
       }
     }
   }
 done:
-  return found;
+  return bfound;
 }
 }   // namespace ns_Archive_FindFileInDirectory
 
@@ -2058,10 +2058,10 @@ bool NiFile_Flush(ArchiveFile* file);  // refills the read buffer
 // same distance and refills the buffer when the cursor leaves it.
 void Seek(ArchiveFile* file, int64_t aiOffset, int aiSeekFlags)
 {
-    uint64_t oldPosition = file->position;
+    uint64_t uioldFilePos = file->position;
     switch (aiSeekFlags) {
     case 1:
-        file->position = oldPosition + aiOffset;
+        file->position = uioldFilePos + aiOffset;
         if (file->position > file->size) {
             file->position = file->size;
         }
@@ -2082,7 +2082,7 @@ void Seek(ArchiveFile* file, int64_t aiOffset, int aiSeekFlags)
         file->position = aiOffset;
         break;
     }
-    file->bufferOffset += file->position - oldPosition;
+    file->bufferOffset += file->position - uioldFilePos;
     if (file->bufferOffset > file->bufferEnd) {
         NiFile_Flush(file);
     }
@@ -2379,12 +2379,12 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
     if (ArchiveStreamPosition(file->source) != position) {
         file->source->v07(position, 0);
     }
-    size_t read = file->source->v13(arString, file->readSize);
-    file->position += read;
+    size_t uibytesRead = file->source->v13(arString, file->readSize);
+    file->position += uibytesRead;
     if (file->source) {
         LeaveCriticalSection(file->source->lock);
     }
-    return read;
+    return uibytesRead;
 }
 }   // namespace ns_ArchiveFile_ReadString_wchar_t
 
@@ -2476,16 +2476,16 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
     }
 
     Archive* pArchive3 = pThis->spArchive.m_pObject;
-    uint64_t result = pArchive3->vtable->ReadString(pArchive3, arString, pThis->uiFileSize);
+    uint64_t uibytesRead = pArchive3->vtable->ReadString(pArchive3, arString, pThis->uiFileSize);
 
-    pThis->uiTrueFilePos += result;
+    pThis->uiTrueFilePos += uibytesRead;
 
     Archive* pArchive4 = pThis->spArchive.m_pObject;
     if (pArchive4 != nullptr) {
         LeaveCriticalSection((RTL_CRITICAL_SECTION*)((char*)pArchive4 + 0x210));
     }
 
-    return result;
+    return uibytesRead;
 }
 }   // namespace ns_ArchiveFile_ReadString_char
 
@@ -2518,9 +2518,9 @@ size_t ArchiveFile::DoRead(void* apReadBuffer, size_t auiByteCount)
             auiByteCount = length - position;
         }
     }
-    size_t read = ArchiveFile_ReadFromBuffer(this, apReadBuffer, auiByteCount);
-    position += read;
-    return read;
+    size_t uibytesRead = ArchiveFile_ReadFromBuffer(this, apReadBuffer, auiByteCount);
+    position += uibytesRead;
+    return uibytesRead;
 }
 }   // namespace ns_ArchiveFile_DoRead
 
@@ -2805,7 +2805,7 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
     // src: reasoned names for the stream and buffered read progress.
     unsigned __int64 uiRemaining = auiByteCount;
     unsigned __int64 uiBuffered = uiUncompressedBufferReadSize;
-    z_stream_s* pStream = static_cast<z_stream_s*>(pZStream);
+    z_stream_s* pzstream = static_cast<z_stream_s*>(pZStream);
     auiByteCount = uiUncompressedBufferPos; // Q14: Reuse the byte-count storage for the buffer offset.
     unsigned __int64 uiBytesRead = 0;
     uiBuffered -= auiByteCount;
@@ -2825,34 +2825,34 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
         uiUncompressedBufferReadSize = 0;
         while (uiRemaining)
         {
-            pStream->avail_out = static_cast<unsigned int>(uiUncompressedBufferSize);
-            pStream->next_out = reinterpret_cast<unsigned char*>(pUncompressedBuffer);
-            while (pStream->avail_out)
+            pzstream->avail_out = static_cast<unsigned int>(uiUncompressedBufferSize);
+            pzstream->next_out = reinterpret_cast<unsigned char*>(pUncompressedBuffer);
+            while (pzstream->avail_out)
             {
                 unsigned __int64 uiAvailable = m_uiBufferReadSize - m_uiPos;
-                pStream->avail_in = static_cast<unsigned int>(uiAvailable);
-                pStream->next_in = reinterpret_cast<unsigned char*>(m_pBuffer + m_uiPos);
+                pzstream->avail_in = static_cast<unsigned int>(uiAvailable);
+                pzstream->next_in = reinterpret_cast<unsigned char*>(m_pBuffer + m_uiPos);
                 if (uiAvailable)
                 {
-                    int iStatus = inflate(pStream, Z_SYNC_FLUSH);
-                    if (iStatus == Z_DATA_ERROR || iStatus == Z_STREAM_ERROR || iStatus == Z_NEED_DICT || iStatus == Z_MEM_ERROR)
+                    int ret = inflate(pzstream, Z_SYNC_FLUSH);
+                    if (ret == Z_DATA_ERROR || ret == Z_STREAM_ERROR || ret == Z_NEED_DICT || ret == Z_MEM_ERROR)
                     {
-                        inflateEnd(pStream);
+                        inflateEnd(pzstream);
                         uiRemaining = 0;
                         break;
                     }
-                    if (iStatus == Z_STREAM_END)
+                    if (ret == Z_STREAM_END)
                         break;
                 }
-                m_uiPos += uiAvailable - pStream->avail_in;
-                uiTrueFilePos += uiAvailable - pStream->avail_in;
-                if (pStream->avail_in == 0)
+                m_uiPos += uiAvailable - pzstream->avail_in;
+                uiTrueFilePos += uiAvailable - pzstream->avail_in;
+                if (pzstream->avail_in == 0)
                 {
                     Flush();
                     m_uiBufferReadSize = ReadFromArchive(m_pBuffer, m_uiBufferAllocSize, 0);
                 }
             }
-            uiUncompressedBufferReadSize = uiUncompressedBufferSize - pStream->avail_out;
+            uiUncompressedBufferReadSize = uiUncompressedBufferSize - pzstream->avail_out;
             if (!uiUncompressedBufferReadSize)
                 break;
             if (uiRemaining > uiUncompressedBufferReadSize)
@@ -3273,18 +3273,18 @@ struct Pointer
 
 Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocator(const Pointer& arPtr)
 {
-    Object* old = ptr;
+    Object* ptmp = ptr;
     Object* p = arPtr.ptr;
-    if (old != p)
+    if (ptmp != p)
     {
         if (p)
         {
             _InterlockedIncrement(&p->ref.refCount);
         }
         ptr = p;
-        if (old)
+        if (ptmp)
         {
-            NiRefObject* r = &old->ref;
+            NiRefObject* r = &ptmp->ref;
             if (_InterlockedDecrement(&r->refCount) == 0)
             {
                 r->DeleteThis();
@@ -3322,13 +3322,13 @@ struct Handle
 
 Handle* Handle::NiPointer_Archive_operator_assign(Object* apObject)
 {
-    Object* old = object;
-    if (old != apObject) {
+    Object* ptmp = object;
+    if (ptmp != apObject) {
         if (apObject)
             _InterlockedIncrement(&apObject->block.refCount);
         object = apObject;
-        if (old)
-            old->block.Release();
+        if (ptmp)
+            ptmp->block.Release();
     }
     return this;
 }

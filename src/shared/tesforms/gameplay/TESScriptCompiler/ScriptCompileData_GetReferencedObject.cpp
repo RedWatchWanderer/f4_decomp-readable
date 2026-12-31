@@ -116,24 +116,24 @@ extern TESForm* pPlayer_2;
 // src: PC_PDB_2019 0x1404e7620
 bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abAddRefVariable, bool abAllowUnknownRef)
 {
-    unsigned int uiIndex = 1;
-    for (BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pNode = &listRefObjects; pNode && pNode->m_item; pNode = pNode->m_pkNext, ++uiIndex)
+    unsigned int n = 1;
+    for (BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pList = &listRefObjects; pList && pList->m_item; pList = pList->m_pkNext, ++n)
     {
-        const char* pName = pNode->m_item->cEditorID.pString ? pNode->m_item->cEditorID.pString : "";
+        const char* pName = pList->m_item->cEditorID.pString ? pList->m_item->cEditorID.pString : "";
         if (apCurrentWord)
         {
             if (_stricmp(pName, apCurrentWord->pText))
                 continue;
         }
-        else if (pNode->m_item->cEditorID.pString)
+        else if (pList->m_item->cEditorID.pString)
             continue;
 
-        apCurrentWord->uiRefObjectIndex = uiIndex;
-        apCurrentWord->pForm = pNode->m_item->pForm;
+        apCurrentWord->uiRefObjectIndex = n;
+        apCurrentWord->pForm = pList->m_item->pForm;
         if (abAddRefVariable)
-            pNode->m_item->uiVariableID = apCurrentWord->uiVariableID;
+            pList->m_item->uiVariableID = apCurrentWord->uiVariableID;
         else
-            apCurrentWord->uiVariableID = pNode->m_item->uiVariableID;
+            apCurrentWord->uiVariableID = pList->m_item->uiVariableID;
         return true;
     }
 

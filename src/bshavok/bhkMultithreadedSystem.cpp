@@ -508,7 +508,7 @@ void bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType) {
     if (pJobList->IsSubmitted())
         BSJobs_JobList_Wait(pJobList);
 
-    for (unsigned int i = 0; i < uiNumThreads; ++i)
+    for (unsigned int ui = 0; ui < uiNumThreads; ++ui)
         BSJobs_JobList_AddJob(pJobList, &bhkThreadPool_ProcessJobQueueFn_address, apJobQueue, 0);
     BSJobs_JobList_Submit(pJobList, 0, false);
 

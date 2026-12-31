@@ -62,14 +62,14 @@ BSFadeNode* CreateClone(BSFadeNode* object, NiCloningProcess& arCloneData)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1c0, 0x10, true);
-    BSFadeNode* clone = memory ? BSFadeNode_ctor(memory) : 0;
-    NiNode_CopyMembers(object, clone, arCloneData);
-    ClearFadeNodeFlags(clone->m_uFlags, 0x0002002000008000ull);
-    clone->unk198 = object->unk198;
-    clone->unk19C = object->unk19C;
-    clone->unk11C = object->unk11C;
-    SetFadeNodeFlags(clone->m_uFlags, 0x20004000);
-    return clone;
+    BSFadeNode* pNode = memory ? BSFadeNode_ctor(memory) : 0;
+    NiNode_CopyMembers(object, pNode, arCloneData);
+    ClearFadeNodeFlags(pNode->m_uFlags, 0x0002002000008000ull);
+    pNode->unk198 = object->unk198;
+    pNode->unk19C = object->unk19C;
+    pNode->unk11C = object->unk11C;
+    SetFadeNodeFlags(pNode->m_uFlags, 0x20004000);
+    return pNode;
 }
 }   // namespace ns_BSFadeNode_CreateClone
 
@@ -1521,9 +1521,9 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -1835,7 +1835,7 @@ public:
 
 bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data != nullptr)
@@ -1867,19 +1867,19 @@ bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_B
         uint32_t oldSize = size;
         if (aiNewSize == oldSize)
         {
-            result = true;
+            bres = true;
         }
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
             {
-                result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
             }
             else
             {
-                result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, 0x20);
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, 0x20);
             }
-            if (result)
+            if (bres)
             {
                 BSTArray_ConstructDefaultItems_BSFadeNode(this, size, aiNewSize - size);
             }
@@ -1893,11 +1893,11 @@ bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_B
             BSTArray_ConstructDefaultItems_BSFadeNode(this, oldSize, aiNewSize - oldSize);
         }
     }
-    if (result)
+    if (bres)
     {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_SetSize
 

@@ -219,9 +219,9 @@ bool NavMesh::Load(TESFile *apFile) {
       case 'LMBO':
       case 'TLBO':
       case 'ETBO': {
-        BGSMod::Template::Items *items = GetObjectTemplate();
-        if (items)
-          items->Load(apFile);
+        BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+        if (ptemplate)
+          ptemplate->Load(apFile);
         break;
       }
       case 'PCTS':

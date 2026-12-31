@@ -142,18 +142,18 @@ private:
 // in that range.
 NiInterpolator* NiTransformInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
-    NiTransformInterpolator* sequenceInterpolator =
+    NiTransformInterpolator* pseqInterp =
         static_cast<NiTransformInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (sequenceInterpolator && m_spData)
+    if (pseqInterp && m_spData)
     {
         NiPointer<NiTransformData> spnewData;
         m_spData->GetSequenceData(aStartTime, aEndTime, spnewData);
-        sequenceInterpolator->SetTransformData(spnewData);
-        sequenceInterpolator->m_usLastTransIdx = 0;
-        sequenceInterpolator->m_usLastRotIdx = 0;
-        sequenceInterpolator->m_usLastScaleIdx = 0;
+        pseqInterp->SetTransformData(spnewData);
+        pseqInterp->m_usLastTransIdx = 0;
+        pseqInterp->m_usLastRotIdx = 0;
+        pseqInterp->m_usLastScaleIdx = 0;
     }
 
-    return sequenceInterpolator;
+    return pseqInterp;
 }
 }   // namespace ns_NiTransformInterpolator_GetSequenceInterpolator

@@ -596,14 +596,14 @@ unsigned int ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocato
 void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
@@ -614,14 +614,14 @@ unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* it
 void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_NiAVObject_int(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_NiAVObject_int(range, items, low, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_NiAVObject_int(range, items, low, high);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_NiAVObject_int(range, items, low, pivotPosition - 1);
         }
-        if (split >= range->count - 1) {
+        if (pivotPosition >= range->count - 1) {
             break;
         }
-        low = split + 1;
+        low = pivotPosition + 1;
     }
 }
 
@@ -657,13 +657,13 @@ unsigned int Find<NiMatrix3, ArrayEqualFunctor<NiMatrix3, NiMatrix3>, BSTArrayHe
     const BSTArray<NiMatrix3, BSTArrayHeapAllocator>& arArray, const NiMatrix3& arValue,
     unsigned int aiStartIndex, const ArrayEqualFunctor<NiMatrix3, NiMatrix3>& arFunctor)
 {
-    unsigned int found = ~0u;
+    unsigned int iretIndex = ~0u;
     const unsigned int size = arArray.size;
-    for (unsigned int i = aiStartIndex; i < size && found == ~0u; ++i) {
+    for (unsigned int i = aiStartIndex; i < size && iretIndex == ~0u; ++i) {
         if (arFunctor(static_cast<const NiMatrix3*>(arArray.data)[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_NiMatrix3
 
@@ -713,10 +713,10 @@ struct UpdateTreeAnimationsFunctor
 
 void BSTreeNodeUtils_Iterate(ItemArray& arContainer, UpdateTreeAnimationsFunctor& arFunc)
 {
-	for (uint32_t i = 0; i < arContainer.size; ++i) {
-		if ((i & 3) == 0 && BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
+	for (uint32_t I = 0; I < arContainer.size; ++I) {
+		if ((I & 3) == 0 && BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
 			return;
-		Item* item = arContainer.data[i];
+		Item* item = arContainer.data[I];
 		if (item && item->data && item->data->unkE0 && item->IsActive()) {
 			item->elapsed += arFunc.fUpdateTime;
 			__m128 diff = _mm_sub_ps(_mm_loadu_ps(item->position), arFunc.origin);

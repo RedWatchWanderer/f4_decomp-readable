@@ -1313,17 +1313,17 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(void* self
 {
     BSGraphics_CheckCurrentThread(self);
 
-    ConstantGroup* result = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, apShader, aeLevel);
+    ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, apShader, aeLevel);
 
-    if (result->source != NULL)
+    if (pgroup->source != NULL)
     {
         Context* context = static_cast<Context*>(BSGraphics_pContext);
         ValueSlot mappedData;
-        context->vtable->build(context, result->source, 0, 4, 0, &mappedData.value);
-        result->value = mappedData.value;
+        context->vtable->build(context, pgroup->source, 0, 4, 0, &mappedData.value);
+        pgroup->value = mappedData.value;
     }
 
-    return result;
+    return pgroup;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_PixelShader
 
@@ -1375,14 +1375,14 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, un
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* vertexShader = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	unsigned __int64 v0 = vertexShader->u0;
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	unsigned __int64 v0 = pgroup->u0;
 	if (v0)
 	{
 	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
-	vertexShader->u8 = mappedData.u0;
+	pgroup->u8 = mappedData.u0;
 	}
-	return vertexShader;
+	return pgroup;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_VertexShader
 
@@ -4021,9 +4021,9 @@ void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
     }
 
     float* fallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2.x;
-    float* scale = slot->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0), fallback);
-    scale[0] = BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
-    scale[1] = BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
+    float* pconstantDst = slot->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0), fallback);
+    pconstantDst[0] = BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
+    pconstantDst[1] = BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 
     BSGraphics_CheckCurrentThread();
     if (slot->buffer)
@@ -4153,11 +4153,11 @@ void BSImagespaceShaderHUDGlassMarkers::SetupGeometry(BSRenderPass *pass) {
   uv.r = scale[0];
   uv.g = scale[1];
   slot = BSShader_pCurrentPixelShader->offsets[0];
-  NiColorA &color = slot != 255 ? pixel.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-  color.r = this->color.r;
-  color.g = this->color.g;
-  color.b = this->color.b;
-  color.a = this->color.a;
+  NiColorA &ppixelDst = slot != 255 ? pixel.at(slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+  ppixelDst.r = this->color.r;
+  ppixelDst.g = this->color.g;
+  ppixelDst.b = this->color.b;
+  ppixelDst.a = this->color.a;
   BSGraphics_CheckCurrentThread();
   unmapConstants(vertex);
   unmapConstants(pixel);
@@ -5074,8 +5074,8 @@ struct BSImagespaceShaderDownsampleDepth {
 
 bool BSImagespaceShaderDownsampleDepth::SetupTechnique()
 {
-    const bool active = BSShader_BeginTechnique(this, 0, 0, 0, 0);
-    if (active) {
+    const bool bok = BSShader_BeginTechnique(this, 0, 0, 0, 0);
+    if (bok) {
         ShaderState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
         const unsigned mode = BSImagespaceShader_kAlphaBlendWriteMode;
         if (state.samplerMode != mode) {
@@ -5083,7 +5083,7 @@ bool BSImagespaceShaderDownsampleDepth::SetupTechnique()
             state.samplerMode = mode;
         }
     }
-    return active;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShaderDownsampleDepth_SetupTechnique
 
@@ -5161,9 +5161,9 @@ public:
 // src: PC_PDB_2019 0x1428083f0
 bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
 {
-    bool success = BSShader_BeginTechnique(this, 0, 0, 0, 0);
+    bool bok = BSShader_BeginTechnique(this, 0, 0, 0, 0);
     if (!BSShader_pCurrentPixelShader)
-        return success;
+        return bok;
     {
         {
             RenderPassState& state = CurrentPassState();
@@ -5188,19 +5188,19 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
         }
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 5, false);
         if (BSShader_pCurrentVertexShader->constantIndex != 0xff) {
-            ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+            ConstantGroup* pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
             unsigned char index = BSShader_pCurrentVertexShader->constantIndex;
-            float* constants = index != 0xff ? group->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
-            constants[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
-            constants[1] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
+            float* pviewportSize = index != 0xff ? pvertexGroup->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+            pviewportSize[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
+            pviewportSize[1] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
             BSGraphics_CheckCurrentThread();
-            if (group->buffer)
-                BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->buffer, 0);
+            if (pvertexGroup->buffer)
+                BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->buffer, 0);
             BSGraphics_CheckCurrentThread();
             RenderPassState& state = CurrentPassState();
-            if (group->buffer != state.geometryConstantBuffer) {
-                BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &group->buffer);
-                state.geometryConstantBuffer = group->buffer;
+            if (pvertexGroup->buffer != state.geometryConstantBuffer) {
+                BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &pvertexGroup->buffer);
+                state.geometryConstantBuffer = pvertexGroup->buffer;
             }
         }
         BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 5, false);
@@ -5227,7 +5227,7 @@ bool BSImagespaceShaderSSLRBlurH::SetupTechnique(unsigned int)
             }
         }
     }
-    return success;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurH_SetupTechnique
 
@@ -5278,9 +5278,9 @@ public:
 // src: PC_PDB_2019 0x1428086a0
 bool BSImagespaceShaderSSLRBlurV::SetupTechnique(unsigned int)
 {
-    bool success = BSShader_BeginTechnique(this, 0, 0, 0, 0);
+    bool bok = BSShader_BeginTechnique(this, 0, 0, 0, 0);
     if (!BSShader_pCurrentPixelShader)
-        return success;
+        return bok;
     {
         {
             RenderPassState& state = CurrentPassState();
@@ -5328,7 +5328,7 @@ bool BSImagespaceShaderSSLRBlurV::SetupTechnique(unsigned int)
             }
         }
     }
-    return success;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_SetupTechnique
 
@@ -5479,13 +5479,13 @@ static inline RenderState& State()
 
 bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
 {
-    bool ready = BSShader_BeginTechnique(pass, 0, 0, 0, 0);
-    if (ready)
+    bool bok = BSShader_BeginTechnique(pass, 0, 0, 0, 0);
+    if (bok)
         State().SetRasterMode(BSImagespaceShader_kAlphaBlendWriteMode);
     if (BSShader_pCurrentPixelShader) {
-        ConstantGroup* group = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ConstantGroup* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         if (BSShader_pCurrentPixelShader->sizeSlot != 0xff) {
-            float* c = &group->data[BSShader_pCurrentPixelShader->sizeSlot];
+            float* c = &ppixelGroup->data[BSShader_pCurrentPixelShader->sizeSlot];
             c[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
             c[1] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
             float y = BSShaderManager_spCamera->value.y;
@@ -5493,27 +5493,27 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
             c[3] = y;
         }
         if (BSShader_pCurrentPixelShader->colorSlotA != 0xff) {
-            float* c = &group->data[BSShader_pCurrentPixelShader->colorSlotA];
+            float* c = &ppixelGroup->data[BSShader_pCurrentPixelShader->colorSlotA];
             c[0] = fSSLRIntensity_uValue_str;
             c[1] = fSSLRAngleThreshold_uValue_str;
             c[2] = fSSLREdgeFadeFactor_uValue_str;
             c[3] = fSSLRVerticalBlurPower_uValue_str;
         }
         if (BSShader_pCurrentPixelShader->colorSlotB != 0xff) {
-            float* c = &group->data[BSShader_pCurrentPixelShader->colorSlotB];
+            float* c = &ppixelGroup->data[BSShader_pCurrentPixelShader->colorSlotB];
             c[0] = fSSLRVerticalAlignmentPower_uValue_str;
             c[1] = fSSLRRayStepScale_uValue_str;
             c[2] = fSSLRBlendingPower_uValue_str;
             c[3] = fSSLRVerticalStretchingPower_uValue_str;
         }
         BSGraphics_CheckCurrentThread();
-        if (group->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, group->buffer, 0);
+        if (ppixelGroup->buffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, ppixelGroup->buffer, 0);
         BSGraphics_CheckCurrentThread();
         RenderState& state = State();
-        if (group->buffer != state.pixelBuffers[0]) {
-            BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, group);
-            state.pixelBuffers[0] = group->buffer;
+        if (ppixelGroup->buffer != state.pixelBuffers[0]) {
+            BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, ppixelGroup);
+            state.pixelBuffers[0] = ppixelGroup->buffer;
         }
         State().SetDepthMode(0);
         State().SetAlphaBlend(0);
@@ -5528,7 +5528,7 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
         State().SetDepthMode(0);
         State().SetStencil(0xc, 0);
     }
-    return ready;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShaderSSLRPrepass_SetupTechnique
 
@@ -5688,18 +5688,18 @@ static inline void SetSampler(uint32_t slot, uint32_t addressMode, uint32_t filt
 // (viewport size, camera planes, color scale and bias), and the samplers.
 bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
 {
-    const bool ready = BSShader_BeginTechnique(pass, NULL, NULL, NULL, 0);
-    if (ready)
+    const bool bok = BSShader_BeginTechnique(pass, NULL, NULL, NULL, 0);
+    if (bok)
         SetShadowStateD0(BSImagespaceShader_kAlphaBlendWriteMode);
 
     if (BSShader_pCurrentPixelShader == NULL)
-        return ready;
+        return bok;
 
-    ShaderProgram* program = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+    ShaderProgram* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     const uint8_t viewportSlot = BSShader_pCurrentPixelShader->viewportSlot;
     if (viewportSlot != 0xff)
     {
-        float* values = &program->constants[viewportSlot];
+        float* values = &ppixelGroup->constants[viewportSlot];
         values[0] = static_cast<float>(BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager));
         values[1] = static_cast<float>(BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager));
         const RenderCameraState* camera = BSShaderManager_spCamera;
@@ -5711,7 +5711,7 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
     const uint8_t colorScaleSlot = BSShader_pCurrentPixelShader->colorScaleSlot;
     if (colorScaleSlot != 0xff)
     {
-        float* values = &program->constants[colorScaleSlot];
+        float* values = &ppixelGroup->constants[colorScaleSlot];
         values[0] = fSSLRIntensity_uValue_str;
         values[1] = fSSLRAngleThreshold_uValue_str;
         values[2] = fSSLREdgeFadeFactor_uValue_str;
@@ -5720,7 +5720,7 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
     const uint8_t colorBiasSlot = BSShader_pCurrentPixelShader->colorBiasSlot;
     if (colorBiasSlot != 0xff)
     {
-        float* values = &program->constants[colorBiasSlot];
+        float* values = &ppixelGroup->constants[colorBiasSlot];
         values[0] = fSSLRVerticalAlignmentPower_uValue_str;
         values[1] = fSSLRRayStepScale_uValue_str;
         values[2] = fSSLRBlendingPower_uValue_str;
@@ -5728,15 +5728,15 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
     }
 
     BSGraphics_CheckCurrentThread();
-    if (program->shader != NULL)
-        BSGraphics_pContext->SetShader(program->shader, NULL);
+    if (ppixelGroup->shader != NULL)
+        BSGraphics_pContext->SetShader(ppixelGroup->shader, NULL);
     BSGraphics_CheckCurrentThread();
 
     ShadowState* state = GetShadowState();
-    if (program->shader != state->activeShader)
+    if (ppixelGroup->shader != state->activeShader)
     {
-        BSGraphics_pContext->SetConstants(0, 1, program);
-        state->activeShader = program->shader;
+        BSGraphics_pContext->SetConstants(0, 1, ppixelGroup);
+        state->activeShader = ppixelGroup->shader;
     }
 
     SetShadowStateA8(0);
@@ -5750,7 +5750,7 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
     SetSampler(1, 0, 2);
     SetSampler(2, 0, 0);
     SetSampler(3, 0, 2);
-    return ready;
+    return bok;
 }
 }   // namespace ns_BSImagespaceShaderSSLRRaytracing_SetupTechnique
 

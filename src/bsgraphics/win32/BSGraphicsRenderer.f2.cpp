@@ -213,10 +213,10 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     memcpy_s(pCur, sizeof(HairLightingShift), HairLightingShift, sizeof(HairLightingShift));
     pCur += sizeof(NiPoint4);
 
-    ShadowSceneNode *pScene = BSShaderManager_St;
+    ShadowSceneNode *pssn = BSShaderManager_St;
     float *weather = reinterpret_cast<float *>(pCur);
-    weather[0] = pScene ? pScene->fWorldWetnessLevel : 0.0f;
-    weather[1] = pScene ? pScene->fWorldRainLevel : 0.0f;
+    weather[0] = pssn ? pssn->fWorldWetnessLevel : 0.0f;
+    weather[1] = pssn ? pssn->fWorldRainLevel : 0.0f;
     pCur += sizeof(NiPoint4);
 
     mtranspose = XMMatrixTranspose(kState.CameraData.kPreviousViewProjUnjittered);
@@ -237,7 +237,7 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     float fHighNear = fog.HighLowRangeData.x - fog.HighLowRangeData.y;
     float fHighFar = fog.HighLowRangeData.x + fog.HighLowRangeData.y;
     float fHeightNear = fog.HighLowRangeData.z - fog.HighLowRangeData.w;
-    float fHeightFar = fog.HighLowRangeData.z + fog.HighLowRangeData.w;
+    float fhighfar = fog.HighLowRangeData.z + fog.HighLowRangeData.w;
 
     if (fNear == 0.0f && fFar == 0.0f) {
         fNear = 100000000.0f;
@@ -247,9 +247,9 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
         fHighNear = 100000000.0f;
         fHighFar = 1000000000.0f;
     }
-    if (fHeightFar == 0.0f && fHeightNear == 0.0f) {
+    if (fhighfar == 0.0f && fHeightNear == 0.0f) {
         fHeightNear = 100000000.0f;
-        fHeightFar = 1000000000.0f;
+        fhighfar = 1000000000.0f;
     }
 
     fst.RangeData.x = 1.0f / (fFar - fNear);
@@ -261,7 +261,7 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     fst.FarHighColor = GammaColor(fst.FarHighColor);
     fst.FarLowColor = GammaColor(fst.FarLowColor);
     fst.HighLowRangeData.x = 1.0f / (fHighFar - fHighNear);
-    fst.HighLowRangeData.y = 1.0f / (fHeightFar - fHeightNear);
+    fst.HighLowRangeData.y = 1.0f / (fhighfar - fHeightNear);
     fst.HighLowRangeData.z = fHighNear / (fHighFar - fHighNear);
     fst.HighLowRangeData.w = fst.HighLowRangeData.y * fHeightNear;
     memcpy_s(pCur, sizeof(fst), &fst, sizeof(fst));
@@ -506,16 +506,16 @@ void CreateD3DAndSwapChain() {
           bfound = true;
         } else {
           unsigned numerator = pmodes[i].RefreshRate.Numerator;
-          unsigned denominator = pmodes[i].RefreshRate.Denominator;
+          unsigned uicheckD = pmodes[i].RefreshRate.Denominator;
           float desired = static_cast<float>(BSGraphics_pData->DesiredRefreshRate.Numerator) /
                           static_cast<float>(BSGraphics_pData->DesiredRefreshRate.Denominator);
-          float newDelta = fabsf(desired - fmodf(static_cast<float>(numerator) / static_cast<float>(denominator), desired));
+          float newDelta = fabsf(desired - fmodf(static_cast<float>(numerator) / static_cast<float>(uicheckD), desired));
           float curDelta = fabsf(desired - fmodf(static_cast<float>(BSGraphics_pData->RefreshRate.Numerator) /
                                                      static_cast<float>(BSGraphics_pData->RefreshRate.Denominator),
                                                  desired));
           if (newDelta < curDelta) {
             BSGraphics_pData->RefreshRate.Numerator = numerator;
-            BSGraphics_pData->RefreshRate.Denominator = denominator;
+            BSGraphics_pData->RefreshRate.Denominator = uicheckD;
           }
         }
       }

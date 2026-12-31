@@ -219,12 +219,12 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
                        fCombatCoverFlankTargetAimAngle_uValue_str * DEG_1_CombatTacticalUtilities * 2.0f)) {
       eType = 2;
     } else {
-      float distance =
+      float frelativeDistance =
           CombatUtilities_CalculateRelativeDistance(ActorLocation, arDestination, targetLocation);
       int selected = 0;
-      if (distance > fCombatSuppressiveFireFallbackDistance_uValue_str)
+      if (frelativeDistance > fCombatSuppressiveFireFallbackDistance_uValue_str)
         selected = 3;
-      else if (distance < -fCombatSuppressiveFireAdvanceDistance_uValue_str)
+      else if (frelativeDistance < -fCombatSuppressiveFireAdvanceDistance_uValue_str)
         selected = 1;
       else if (!CombatCoverActorUtilities_IsActorUsingCover(arActor))
         selected = 4;
@@ -370,8 +370,8 @@ public:
 float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor, const NiPoint3& arTargetLocation) const
 {
     float fScore = 0.0f;    // the running score, accumulated through the nested tests (the PDB lists no such local)
-    float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apSuppressor, ActorLocation);    // the suppressor distance squared, a call result used twice (the PDB lists no such local)
-    if (fDistanceSquared < fCombatCoverSuppressiveFireSuppressorDistance_uValue_str * fCombatCoverSuppressiveFireSuppressorDistance_uValue_str)
+    float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(apSuppressor, ActorLocation);    // the suppressor distance squared, a call result used twice (the PDB lists no such local)
+    if (fsquaredDistance < fCombatCoverSuppressiveFireSuppressorDistance_uValue_str * fCombatCoverSuppressiveFireSuppressorDistance_uValue_str)
     {
         NiPoint3 threatVector = arTargetLocation - ThreatLocation;
         if (threatVector * threatVector < fCombatSuppressiveFireThreatDistance_uValue_str * fCombatSuppressiveFireThreatDistance_uValue_str)
@@ -381,10 +381,10 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
             float fAngleDelta = GetAngleDelta(fActorThreatAngle, threatVector.GetZAngleFromVector());    // the angle delta, a call result used twice (the PDB lists no such local)
             if (fabsf(fAngleDelta) < DEG_1_CombatTacticalUtilities * fCombatCoverSuppressiveFireSuppressorAngle_uValue_str)
             {
-                float fTimeUntilReload = apSuppressor->nGunState == 4 ? 0.0f : CombatAIFormulas::CalcTimeUntilReload(apSuppressor);    // the reload time, a call result used twice (the PDB lists no such local)
-                if (fTimeUntilReload > fCombatSuppressiveFireReloadCheckCoverTime_uValue_str || !apSuppressor->IsAttackingFromCover())
+                float ftimeUntilReload = apSuppressor->nGunState == 4 ? 0.0f : CombatAIFormulas::CalcTimeUntilReload(apSuppressor);    // the reload time, a call result used twice (the PDB lists no such local)
+                if (ftimeUntilReload > fCombatSuppressiveFireReloadCheckCoverTime_uValue_str || !apSuppressor->IsAttackingFromCover())
                 {
-                    fScore = fCombatSuppressiveFireScoreDistance_uValue_str * fCombatSuppressiveFireScoreDistance_uValue_str / fDistanceSquared;
+                    fScore = fCombatSuppressiveFireScoreDistance_uValue_str * fCombatSuppressiveFireScoreDistance_uValue_str / fsquaredDistance;
                     if (fScore >= fCombatSuppressiveFireScoreDistanceMax_uValue_str)
                         fScore = fCombatSuppressiveFireScoreDistanceMax_uValue_str;
                     float fAngleScore = fCombatSuppressiveFireScoreAngle_uValue_str * DEG_1_CombatTacticalUtilities / fabsf(fAngleDelta);    // the clamped angle factor, adjusted below (the PDB lists no such local)
@@ -392,7 +392,7 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
                         fAngleScore = fCombatSuppressiveFireScoreAngleMax_uValue_str;
                     fScore *= fAngleScore;
                     float fReloadFactor;    // the reload factor, assigned in the branches below (the PDB lists no such local)
-                    if (fTimeUntilReload < fCombatSuppressiveFireReloadCheckTime_uValue_str)
+                    if (ftimeUntilReload < fCombatSuppressiveFireReloadCheckTime_uValue_str)
                     {
                         if (Flags.QFlag(1))
                             fReloadFactor = fCombatSuppressiveFireReloadImmediateScoreMult_uValue_str;

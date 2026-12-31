@@ -814,10 +814,10 @@ void MountInteraction::BeginMountState() throw() {
     if (Actor_QMovementControllerNPC(spmount.ptr) &&
         spmount.ptr->QSupportsMountDirectControl()) {
       Actor_QMovementControllerNPC(spmount.ptr)->SetControlsDriven();
-      IMovementSetPlayerControls *control =
+      IMovementSetPlayerControls *psetPlayerControls =
           Actor_QMovementControllerNPC(spmount.ptr)->GetInterface(&IMovementSetPlayerControls_TypeString);
-      if (control)
-        control->SetSpeed(fHorseControlsDampenTimeMultiplierS_uValue_str);
+      if (psetPlayerControls)
+        psetPlayerControls->SetSpeed(fHorseControlsDampenTimeMultiplierS_uValue_str);
     }
   } else
     Actor_QMovementControllerNPC(spactor.ptr)->SetAIDriven();

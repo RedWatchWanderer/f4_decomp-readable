@@ -91,14 +91,14 @@ void TESTopic::Compact(bool abForceReallocate)
     if (abForceReallocate && count < uiTopicInfoAllocSize)
     {
         uiTopicInfoAllocSize = count;
-        TESTopicInfo** infos = 0;
+        TESTopicInfo** pnewInfoA = 0;
         if (count)
         {
-            infos = new TESTopicInfo*[count];
+            pnewInfoA = new TESTopicInfo*[count];
             for (unsigned i = 0; i < count; ++i)
-                infos[i] = pTopicInfosA[i];
+                pnewInfoA[i] = pTopicInfosA[i];
         }
         delete[] pTopicInfosA;
-        pTopicInfosA = infos;
+        pTopicInfosA = pnewInfoA;
     }
 }

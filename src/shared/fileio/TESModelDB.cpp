@@ -915,7 +915,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     StackObj30 UpdateData;
     void* value18;
     void* result;
-    Object2* result2;
+    Object2* pman;
     void* value6;
     NiAVObjectPalette* value3;
     void* result3;
@@ -936,11 +936,11 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     result = RemoveEditorMarkers(arNode->m0, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
-        result2 = NiControllerManager_GetNiControllerManager(arNode->m0);
-        value6 = result2->mc0;
-        if (result2 != 0 && result2->mc0 != 0)
+        pman = NiControllerManager_GetNiControllerManager(arNode->m0);
+        value6 = pman->mc0;
+        if (pman != 0 && pman->mc0 != 0)
         {
-            value3 = result2->mc0;
+            value3 = pman->mc0;
             result3 = BSFixedString_QString(&arNode->m0->m10);
             if (result3 != 0)
             {

@@ -81,16 +81,16 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
     // the young process's sit/sleep state decides whether the actor can take this furniture
     const ActorStateHolder* pStateHolder = reinterpret_cast<const ActorStateHolder*>(apActor);
     TESObjectREFR* pFurniture;
-    SIT_SLEEP_STATE eSitSleepState =
+    SIT_SLEEP_STATE esitSleepState =
         (*reinterpret_cast<const ActorStateVtbl* const*>(&pStateHolder->ActorState))->DoGetSitSleepState(&pStateHolder->ActorState);
 
     pFurniture = spcurrentFurniture.m_pObject;
     bool bResult;
     if (pFurniture != apFurniture)
     {
-        if (eSitSleepState != SIT_SLEEP_NORMAL)
+        if (esitSleepState != SIT_SLEEP_NORMAL)
         {
-            if (eSitSleepState == SIT_SLEEP_IS_SITTING || eSitSleepState == SIT_SLEEP_IS_SLEEPING)
+            if (esitSleepState == SIT_SLEEP_IS_SITTING || esitSleepState == SIT_SLEEP_IS_SLEEPING)
                 (*reinterpret_cast<const ActorVtbl* const*>(apActor))->InitiateGetUpPackage(apActor);
             bResult = true;
             goto release;
@@ -111,7 +111,7 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
         // furniture the actor may sleep on wants SIT_SLEEP_IS_SLEEPING, anything else SIT_SLEEP_IS_SITTING
         bool bCanSleepOn = TESFurniture_CanSitOn(reinterpret_cast<TESFurniture*>(pFurniture->data.pObjectReference));
         SIT_SLEEP_STATE eWantedState = bCanSleepOn ? SIT_SLEEP_IS_SITTING : SIT_SLEEP_IS_SLEEPING;
-        if (eSitSleepState != eWantedState)
+        if (esitSleepState != eWantedState)
         {
             if (this_->hTarget.iBits == 0)
             {
@@ -134,7 +134,7 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
         bResult = false;
         goto release;
     }
-    if (eSitSleepState == SIT_SLEEP_IS_SLEEPING)
+    if (esitSleepState == SIT_SLEEP_IS_SLEEPING)
     {
         BSFaceGenAnimationData* pFaceAnimationData = AIProcess_GetFaceAnimationData(this_, apActor);
         if (pFaceAnimationData != nullptr && !pFaceAnimationData->bDead)

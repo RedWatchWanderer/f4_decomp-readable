@@ -42,15 +42,15 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x60, 0, false);
-    if (obj) {
-        NiExtraDataController_ctor(obj);
-        obj->vtbl = NiFloatExtraDataController_vftable;
+    Obj* pkObject = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    if (pkObject) {
+        NiExtraDataController_ctor(pkObject);
+        pkObject->vtbl = NiFloatExtraDataController_vftable;
     } else {
-        obj = 0;
+        pkObject = 0;
     }
-    NiExtraDataController_CopyMembers(self, obj, kCloning);
-    return obj;
+    NiExtraDataController_CopyMembers(self, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiFloatExtraDataController_CreateClone
 
@@ -272,9 +272,9 @@ void Update(NiFloatExtraDataController* controller, const float& UpdateData)
         }
     }
     if (controller->m_spInterpolator) {
-        float value;
-        if (controller->m_spInterpolator->v44(controller->m_fScaledTime, controller->m_pkTarget, &value) && controller->m_spExtraData) {
-            controller->m_spExtraData->value = value;
+        float fValue;
+        if (controller->m_spInterpolator->v44(controller->m_fScaledTime, controller->m_pkTarget, &fValue) && controller->m_spExtraData) {
+            controller->m_spExtraData->value = fValue;
         }
     }
 }

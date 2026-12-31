@@ -911,12 +911,12 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
 
   bool bContinueIfBlocked = false;
   bool bUseMaxSpeed = false;
-  TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
-  ActorPackage* pactorPkg = AIProcess_GetActorPackageThatIsRunning(pprocess);
-  if (ppackage)
+  TESPackage* plocalPack = AIProcess_GetPackageThatIsRunning_2(pprocess);
+  ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pprocess);
+  if (plocalPack)
   {
-    bContinueIfBlocked = ((ppackage->iPackFlags >> 2) & 1) != 0;
-    bUseMaxSpeed = ((pactorPkg->iModifiedPackageFlag >> 13) & 1) != 0;
+    bContinueIfBlocked = ((plocalPack->iPackFlags >> 2) & 1) != 0;
+    bUseMaxSpeed = ((pactorPack->iModifiedPackageFlag >> 13) & 1) != 0;
   }
 
   if (iNumToActivate <= 0)
@@ -1255,7 +1255,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         if (pactor->IsFlyingOrLanding()) {
           ActorState_DoSetMoveMode(&pactor->actorState, 0x80);
         } else if (bUseMaxSpeed) {
-          uint16_t mode = ActorState_GetMoveModeForMaxSpeed(&pactor->actorState, pactorPkg->ucPreferredSpeed);
+          uint16_t mode = ActorState_GetMoveModeForMaxSpeed(&pactor->actorState, pactorPack->ucPreferredSpeed);
           ActorState_DoSetMoveMode(&pactor->actorState, mode);
         } else if (IsFlagBitSet(pactor->actorState.uiFlags, 29)) {
           ActorState_DoSetMoveMode(&pactor->actorState, 0x80);
@@ -1292,9 +1292,9 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
                   BSPathingLocation refPathingLocation = ppathing->MakePathingLocation(ptarget->position, pcell, pws);
                   BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&refPathingLocation);
-                  bool bNotDogmeat = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
+                  bool bsoftRadius = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
                   float fUseRad;
-                  if (bNotDogmeat) {
+                  if (bsoftRadius) {
                     fUseRad = pLocation->GetRadius();
                   } else {
                     float fMaxRad = fAIActivateReach_uValue_str - 10.0f;
@@ -1302,7 +1302,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                     fUseRad = (fLocRad < fMaxRad) ? fLocRad : fMaxRad;
                   }
                   Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fUseRad, 0, false);
-                  spRequest->goal.SetGoalTypeDynamic(bNotDogmeat);
+                  spRequest->goal.SetGoalTypeDynamic(bsoftRadius);
                   if (pLocation->HasAngle()) {
                     spRequest->goal.SetGoalAngle(pLocation->GetAngle());
                   }

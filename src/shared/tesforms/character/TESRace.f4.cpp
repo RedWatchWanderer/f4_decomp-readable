@@ -1768,14 +1768,14 @@ extern float real_bf800000;
 // src: PC_PDB_2019 0x140606ba0
 float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 {
-    float fTotal = 0.0f;
+    float ftotalAttackTime = 0.0f;
     BSScrapArray<const IKeywordFormBase*> equipmentArray;
     equipmentArray.Add(apWeapon);
 
     BSScrapArray<InteractionUtils::InteractionCombatData> attackArray;
     InteractionUtils::CollectCombatData(*this, SEX_MALE, this, equipmentArray, attackArray);
 
-    uint32_t uiCount = 0;
+    uint32_t uiattackCount = 0;
     for (uint32_t i = 0; i < attackArray.GetSize(); ++i) {
         InteractionUtils::InteractionCombatData& rData = attackArray[i];
         NiPointer<BGSAttackData> spattackData;
@@ -1785,13 +1785,13 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
             && !(static_cast<uint8_t>(spattackData->uiFlags >> 1) & 1)) {
             float fattackLength = rData.ClipData.pClipInfo->fDuration;
             rData.ClipData.GetEventTime(FixedStrings_strAttackWinStart, fattackLength);
-            fTotal += fattackLength;
-            ++uiCount;
+            ftotalAttackTime += fattackLength;
+            ++uiattackCount;
         }
     }
 
-    if (uiCount)
-        return fTotal / uiCount;
+    if (uiattackCount)
+        return ftotalAttackTime / uiattackCount;
     return real_bf800000;
 }
 }   // namespace ns_TESRace_CalculateMeleeAttackTime

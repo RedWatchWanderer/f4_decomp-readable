@@ -1336,11 +1336,11 @@ void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSin
     } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* bucket = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1349,20 +1349,20 @@ void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        QueueNode* first = bucket->head;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
+            bucket->head = first->next;
             first->next = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!bucket->head)
+                bucket->tail = &bucket->head;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&bucket->lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->target, node, index);
@@ -3542,11 +3542,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_BSShaderData(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -4056,23 +4056,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSShaderData_address);
+        pentry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BSShaderData_address);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BSShaderData(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_BSShaderData(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_c4e56dbc(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_c4e56dbc(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSMaterialDB
 

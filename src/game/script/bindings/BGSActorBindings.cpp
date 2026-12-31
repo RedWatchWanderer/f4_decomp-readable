@@ -428,9 +428,9 @@ extern "C" bool GameScript_AttachAshPileFunctor_LoadImpl(AttachAshPileFunctor* s
     {
         if (formID)
         {
-            TESForm* form = TESForm_GetFormByNumericID(formID);
-            if (form && form->formType == 0x41)
-                self->actorHandle = ((Actor*)form)->GetActorHandle();
+            TESForm* pform = TESForm_GetFormByNumericID(formID);
+            if (pform && pform->formType == 0x41)
+                self->actorHandle = ((Actor*)pform)->GetActorHandle();
         }
         if (GameScript_ReadFormIDFromSave(aStorage, formID))
         {
@@ -517,9 +517,9 @@ struct ResurrectFunctor {
 bool __fastcall ResurrectFunctor::LoadImpl(void* aStorage, unsigned int, bool* arDataValid)
 {
     unsigned int formID = 0;
-    bool readOK = GameScript_ReadFormIDFromSave(aStorage, &formID);
+    bool retVal = GameScript_ReadFormIDFromSave(aStorage, &formID);
 
-    if (readOK && formID != 0)
+    if (retVal && formID != 0)
     {
         TESForm* form = TESForm_GetFormByNumericID(formID);
         bool isActor;
@@ -546,7 +546,7 @@ bool __fastcall ResurrectFunctor::LoadImpl(void* aStorage, unsigned int, bool* a
         if (oldVM != nullptr && _InterlockedDecrement(&oldVM->refCount) == 0)
             delete oldVM;
     }
-    return readOK;
+    return retVal;
 }
 }   // namespace ns_GameScript_ResurrectFunctor_LoadImpl
 
@@ -1163,8 +1163,8 @@ void mem_Actor_Dismember(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
         {
             if (operator_eq_char_BSFixedString(pLimbEnumNames[iLimb], arg1))
             {
-                BGSBodyPartData* pBodyParts = Actor_GetBodyPartData(apSelf);
-                if (pBodyParts && BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pBodyParts, (BGSBodyPartDefs::LIMB_ENUM)iLimb))
+                BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData(apSelf);
+                if (pbodyPartData && BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, (BGSBodyPartDefs::LIMB_ENUM)iLimb))
                 {
                     HitData hitData;
                     HitData_ctor(&hitData);
@@ -1549,10 +1549,10 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_29(VirtualMachine* vm, cons
 int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, int32_t arg1)
 {
     if (apSelf->pCurrentProcess != 0) {
-        void* item = TESObjectREFR_GetEquipSlot(apSelf, arg1);
-        if (item != 0) {
+        void* pequipSlot = TESObjectREFR_GetEquipSlot(apSelf, arg1);
+        if (pequipSlot != 0) {
             ItemHandle handle;
-            Item* object = AIProcess_GetEquippedItem(apSelf->pCurrentProcess, &handle, item)->object;
+            Item* object = AIProcess_GetEquippedItem(apSelf->pCurrentProcess, &handle, pequipSlot)->object;
             TBO_InstanceData* block = handle.block;
             if (block != 0 && _InterlockedDecrement(&block->uiRefCount) == 0) {
                 block->DeleteThis(1);
@@ -2617,10 +2617,10 @@ int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int
 {
     int rank = 4;
     if (arg1 != 0) {
-        void* a = Actor_GetActorBase(apSelf);
-        void* b = Actor_GetActorBase(arg1);
-        if (a != 0 && b != 0) {
-            rank = BGSRelationship_GetRelationshipLevel_TESNPC(a, b);
+        void* pselfNPC = Actor_GetActorBase(apSelf);
+        void* potherNPC = Actor_GetActorBase(arg1);
+        if (pselfNPC != 0 && potherNPC != 0) {
+            rank = BGSRelationship_GetRelationshipLevel_TESNPC(pselfNPC, potherNPC);
         }
     } else {
         CachedErrorMessageImpl errorMessage;
@@ -2964,7 +2964,7 @@ struct MoveToPackLocFunctor
 bool MoveToPackLocFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& arDataValid)
 {
     uint32_t formID = 0;
-    bool bRead = GameScript::ReadFormIDFromSave(aStorage, formID);
+    bool retVal = GameScript::ReadFormIDFromSave(aStorage, formID);
     if (formID)
     {
         bool bFound;
@@ -2988,7 +2988,7 @@ bool MoveToPackLocFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& a
         if (oldVM && AtomicDecrement(&oldVM->refCount) == 0)
             delete oldVM;
     }
-    return bRead;
+    return retVal;
 }
 }   // namespace ns_GameScript_MoveToPackLocFunctor_LoadImpl
 
@@ -3262,9 +3262,9 @@ void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiS
     if (mode != 0 && mode != 5 && !hidden && !Actor_IsInActiveCombat(apSelf)) {
         void* worldSpace = TESObjectREFR_GetWorldSpace(apSelf);
         if (worldSpace != 0 && worldSpace == TESObjectREFR_GetWorldSpace(pPlayer_2)) {
-            void* found = Actor_FindClosestLandingZone(apSelf, &pPlayer_2->field_d0, true, arg2);
-            if (found != 0 || arg3) {
-                Actor_InitiateLandingPackage(apSelf, found, arg3, false, false, false);
+            void* pclosestLandingZone = Actor_FindClosestLandingZone(apSelf, &pPlayer_2->field_d0, true, arg2);
+            if (pclosestLandingZone != 0 || arg3) {
+                Actor_InitiateLandingPackage(apSelf, pclosestLandingZone, arg3, false, false, false);
             }
         }
     }
@@ -3824,26 +3824,26 @@ void LogFormError(const TESForm* form, const char* msg, BSScript::IVirtualMachin
 void mem_Actor_SetOutfit(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, BGSOutfit* arg1, bool arg2)
 {
     if (arg1) {
-    TESNPC* npc = apSelf->baseForm;
+    TESNPC* pnpc = apSelf->baseForm;
     if (arg2) {
-        if (arg1 == npc->sleepOutfit)
+        if (arg1 == pnpc->sleepOutfit)
             return;
-        apSelf->RemoveOutfitItems(npc->sleepOutfit);
-        TESNPC_SetSleepOutfit(npc, arg1);
+        apSelf->RemoveOutfitItems(pnpc->sleepOutfit);
+        TESNPC_SetSleepOutfit(pnpc, arg1);
     } else {
-        if (arg1 == npc->defaultOutfit)
+        if (arg1 == pnpc->defaultOutfit)
             return;
-        apSelf->RemoveOutfitItems(npc->defaultOutfit);
-        TESNPC_SetDefaultOutfit(npc, arg1);
+        apSelf->RemoveOutfitItems(pnpc->defaultOutfit);
+        TESNPC_SetDefaultOutfit(pnpc, arg1);
         apSelf->moreFlags &= ~0x1000u;
     }
     apSelf->InitInventoryIfRequired(false);
-    bool update = !((apSelf->flags >> 11) & 1);
+    bool bqueueActor = !((apSelf->flags >> 11) & 1);
     bool hasLoaded = !apSelf->loaded || apSelf->loaded->cCellState;
     if (!hasLoaded || !apSelf->currentProcess)
-        update = false;
-    apSelf->AddWornOutfit(arg1, update);
-    if (update)
+        bqueueActor = false;
+    apSelf->AddWornOutfit(arg1, bqueueActor);
+    if (bqueueActor)
         apSelf->currentProcess->Set3DUpdateFlag(RESET_3D_MODEL);
     } else {
         GameScript::LogFormError(apSelf, "Cannot set sleep or default outfit to None", apVM, auiStackID, BSScript::ErrorLogger::kError);
@@ -3947,14 +3947,14 @@ bool GameScript_mem_Actor_SetRestrained(void*, uint32_t, void* apSelf, bool arg1
 {
     typedef bool (*SlotFn)(void*, uint32_t);
     void* const* vtable = *reinterpret_cast<void* const* const*>(apSelf);
-    bool ok = !reinterpret_cast<SlotFn>(vtable[192])(apSelf, 0);
-    if (ok) {
+    bool retVal = !reinterpret_cast<SlotFn>(vtable[192])(apSelf, 0);
+    if (retVal) {
         Actor_SetRestrained(apSelf, arg1);
         if (arg1) {
             Actor_ClearPath(apSelf);
         }
     }
-    return ok;
+    return retVal;
 }
 }   // namespace ns_GameScript_mem_Actor_SetRestrained
 
@@ -4086,8 +4086,8 @@ void AIProcess_SetIdleTimer(void* handler, float value);
 // Papyrus native: sets the actor's unconscious state; returns whether the state changed.
 bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, bool arg1)
 {
-    bool changed = !reinterpret_cast<bool (*)(Actor*, int)>(apSelf->vtable[192])(apSelf, 0);
-    if (changed) {
+    bool retVal = !reinterpret_cast<bool (*)(Actor*, int)>(apSelf->vtable[192])(apSelf, 0);
+    if (retVal) {
         if (arg1) {
             reinterpret_cast<void (*)(Actor*)>(apSelf->vtable[256])(apSelf);
             if ((apSelf->flags_130 & 0x1e0000) != 0x60000 && apSelf->pCurrentProcess != 0) {
@@ -4105,7 +4105,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
             Actor_SetUnconscious(apSelf, false);
         }
     }
-    return changed;
+    return retVal;
 }
 }   // namespace ns_GameScript_mem_Actor_SetUnconscious
 
@@ -4660,10 +4660,10 @@ void GameScript_LogFormError_TESForm(ObjectReference* reference, const char* mes
 
 void GameScript_mem_Actor_UnlockOwnedDoorsInCell(ScriptVM* apVM, uint32_t auiStackID, ObjectReference* apSelf)
 {
-    Cell* cell = apSelf->GetParentCell();
-    if (cell && cell->IsInterior())
+    Cell* pcell = apSelf->GetParentCell();
+    if (pcell && pcell->IsInterior())
     {
-        TESObjectCELL_EnumReferencesCloseToPoint(cell, Actor_GetLocationOnActor(apSelf), FLT_MAX, Actor_GetLocationOnActor(apSelf),
+        TESObjectCELL_EnumReferencesCloseToPoint(pcell, Actor_GetLocationOnActor(apSelf), FLT_MAX, Actor_GetLocationOnActor(apSelf),
                       FLT_MAX, AIProcessUtils_UnLockDoorsatLocation, apSelf);
     }
     else
@@ -9647,16 +9647,16 @@ extern uint8_t ExtraDataList_GetQuickkeyIndex(void* item);
 
 int BGSInventoryItem_ForEachStack_lambda_7c024ea4(BGSInventoryItem* object, SearchKey* arFunctor)
 {
-    Stack* node = object->spStackData;
+    Stack* pstack = object->spStackData;
     int result = 1;
     do
     {
-        if (node == NULL)
+        if (pstack == NULL)
             break;
-        uint8_t value = ExtraDataList_GetQuickkeyIndex(node->spExtra);
+        uint8_t value = ExtraDataList_GetQuickkeyIndex(pstack->spExtra);
         if (value == *arFunctor->flag)
             *arFunctor->flag = 0xff;
-        node = node->spNextStack;
+        pstack = pstack->spNextStack;
         result = (*arFunctor->flag != 0xff);
     } while (result == 1);
     return result;
@@ -15314,11 +15314,11 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_bool(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*),
 	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_14139e020& arRetValue)
 {
-	Actor* pSelf = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
+	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e020 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, pSelf));
+		Variable_14139e020 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, self));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -15436,11 +15436,11 @@ namespace BSScript
 		bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, const Object_14139e0e0&), const Object_14139e0e0& p1,
 		Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_14139e0e0& arRetValue)
 	{
-		Actor* pSelf = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
+		Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 		bool bSuccess = false;
-		if (pSelf) {
+		if (self) {
 			bSuccess = true;
-			Variable_14139e0e0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, pSelf, p1));
+			Variable_14139e0e0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, self, p1));
 			arRetValue = std::move(kResult);
 		}
 		return bSuccess;
@@ -15528,11 +15528,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 	bool (*apStub)(IVirtualMachine_14139e1b0*, unsigned int, Self_14139e1b0*, const Param_14139e1b0&), const Param_14139e1b0& p1,
 	VirtualMachine_14139e1b0* apVM, unsigned int auiStackID, Variable_14139e1b0& arRetValue)
 {
-	Self_14139e1b0* pSelf = reinterpret_cast<Self_14139e1b0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e1b0* self = reinterpret_cast<Self_14139e1b0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e1b0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e1b0*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e1b0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e1b0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -15811,11 +15811,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSKeyword(Variabl
 	bool (*apStub)(IVirtualMachine_14139e420*, unsigned int, Self_14139e420*, const Param_14139e420&), const Param_14139e420& p1,
 	VirtualMachine_14139e420* apVM, unsigned int auiStackID, Variable_14139e420& arRetValue)
 {
-	Self_14139e420* pSelf = reinterpret_cast<Self_14139e420*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e420* self = reinterpret_cast<Self_14139e420*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e420 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e420*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e420 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e420*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -15902,11 +15902,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSPerk(Variable_1
 	bool (*apStub)(IVirtualMachine_14139e4f0*, unsigned int, Self_14139e4f0*, const Param_14139e4f0&), const Param_14139e4f0& p1,
 	VirtualMachine_14139e4f0* apVM, unsigned int auiStackID, Variable_14139e4f0& arRetValue)
 {
-	Self_14139e4f0* pSelf = reinterpret_cast<Self_14139e4f0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e4f0* self = reinterpret_cast<Self_14139e4f0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e4f0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e4f0*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e4f0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e4f0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -15993,11 +15993,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_EffectSetting(Variable_14139e
 	bool (*apStub)(IVirtualMachine_14139e5c0*, unsigned int, Self_14139e5c0*, const Param_14139e5c0&), const Param_14139e5c0& p1,
 	VirtualMachine_14139e5c0* apVM, unsigned int auiStackID, Variable_14139e5c0& arRetValue)
 {
-	Self_14139e5c0* pSelf = reinterpret_cast<Self_14139e5c0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e5c0* self = reinterpret_cast<Self_14139e5c0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e5c0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e5c0*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e5c0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e5c0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16084,11 +16084,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_SpellItem(Variable
 	bool (*apStub)(IVirtualMachine_14139e690*, unsigned int, Self_14139e690*, const Param_14139e690&), const Param_14139e690& p1,
 	VirtualMachine_14139e690* apVM, unsigned int auiStackID, Variable_14139e690& arRetValue)
 {
-	Self_14139e690* pSelf = reinterpret_cast<Self_14139e690*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e690* self = reinterpret_cast<Self_14139e690*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e690 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e690*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e690 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e690*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16175,11 +16175,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESFaction(Variabl
 	bool (*apStub)(IVirtualMachine_14139e840*, unsigned int, Self_14139e840*, const Param_14139e840&), const Param_14139e840& p1,
 	VirtualMachine_14139e840* apVM, unsigned int auiStackID, Variable_14139e840& arRetValue)
 {
-	Self_14139e840* pSelf = reinterpret_cast<Self_14139e840*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e840* self = reinterpret_cast<Self_14139e840*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e840 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e840*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e840 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e840*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16266,11 +16266,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESForm(Variable_1
 	bool (*apStub)(IVirtualMachine_14139e910*, unsigned int, Self_14139e910*, const Param_14139e910&), const Param_14139e910& p1,
 	VirtualMachine_14139e910* apVM, unsigned int auiStackID, Variable_14139e910& arRetValue)
 {
-	Self_14139e910* pSelf = reinterpret_cast<Self_14139e910*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e910* self = reinterpret_cast<Self_14139e910*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e910 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e910*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e910 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e910*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16357,11 +16357,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESIdleForm(Variable_14139e9e
 	bool (*apStub)(IVirtualMachine_14139e9e0*, unsigned int, Self_14139e9e0*, const Param_14139e9e0&), const Param_14139e9e0& p1,
 	VirtualMachine_14139e9e0* apVM, unsigned int auiStackID, Variable_14139e9e0& arRetValue)
 {
-	Self_14139e9e0* pSelf = reinterpret_cast<Self_14139e9e0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139e9e0* self = reinterpret_cast<Self_14139e9e0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139e9e0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e9e0*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139e9e0 kResult(apStub(reinterpret_cast<IVirtualMachine_14139e9e0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16544,11 +16544,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(Vari
 	bool (*apStub)(IVirtualMachine_14139eb80*, unsigned int, Self_14139eb80*, const Param_14139eb80&), const Param_14139eb80& p1,
 	VirtualMachine_14139eb80* apVM, unsigned int auiStackID, Variable_14139eb80& arRetValue)
 {
-	Self_14139eb80* pSelf = reinterpret_cast<Self_14139eb80*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14139eb80* self = reinterpret_cast<Self_14139eb80*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14139eb80 kResult(apStub(reinterpret_cast<IVirtualMachine_14139eb80*>(apVM), auiStackID, pSelf, p1));
+		Variable_14139eb80 kResult(apStub(reinterpret_cast<IVirtualMachine_14139eb80*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

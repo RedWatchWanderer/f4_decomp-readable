@@ -56,7 +56,7 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
         atexit_atonexit(&atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar);
     }
 
-    float current = RadioManager_QCurrentPlayerFreq();
+    float fprevFreq = RadioManager_QCurrentPlayerFreq();
     float maxFreq = BGSAudio_QPipboyRadioMaxFrequency();
     float minFreq = BGSAudio_QPipboyRadioMinFrequency();
 
@@ -66,9 +66,9 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
     else if (target < minFreq)
         target = minFreq;
 
-    if (current != target)
+    if (fprevFreq != target)
     {
-        float currentPos = (BGSAudio_QPipboyRadioMaxFrequency() - current) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
+        float currentPos = (BGSAudio_QPipboyRadioMaxFrequency() - fprevFreq) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
         float base = real_3f800000;
         currentPos = base - currentPos;
 

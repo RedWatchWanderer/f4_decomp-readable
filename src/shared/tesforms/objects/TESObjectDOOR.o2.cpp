@@ -153,18 +153,18 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
             return true;
 
         if ((uint8_t)(apActor->uiFlags >> 12) & 1) {
-            TESObjectCELL* pCell = pTeleport->GetTeleportCell();
-            if (pCell) {
-                if (!pCell->IsActorTrespassing(apActor))
+            TESObjectCELL* pcell = pTeleport->GetTeleportCell();
+            if (pcell) {
+                if (!pcell->IsActorTrespassing(apActor))
                     return true;
             } else {
-                TESWorldSpace* pWorld = pTeleport->GetTeleportWorldSpace();
-                if (!pWorld)
+                TESWorldSpace* pworld = pTeleport->GetTeleportWorldSpace();
+                if (!pworld)
                     return true;
-                WorldSpaceOwnerData* pData = (WorldSpaceOwnerData*)ResolveCachedOrCreatedData(pWorld);
-                if (!pData)
+                WorldSpaceOwnerData* pzone = (WorldSpaceOwnerData*)ResolveCachedOrCreatedData(pworld);
+                if (!pzone)
                     return true;
-                TESForm* pOwner = pData->pOwner;
+                TESForm* pOwner = pzone->pOwner;
                 if (!pOwner || TESObjectCELL::CheckOwnership(apActor->GetActorBase(), pOwner, -1))
                     return true;
             }

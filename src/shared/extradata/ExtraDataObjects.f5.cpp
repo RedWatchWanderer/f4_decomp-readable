@@ -107,12 +107,12 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
     if (distance < 0.05f)
         distance = 0.05f;
     float fnewParameter = fCurrentParameter;
-    bool atEnd = !spline.FindPointOnSpline(fCurrentParameter, distance, true, fnewParameter, arOutPosition,
+    bool bsplineEndReached = !spline.FindPointOnSpline(fCurrentParameter, distance, true, fnewParameter, arOutPosition,
                                            distance * 0.1f);
     arbOutSendAlmostDoneEvent = fCurrentParameter < 0.9f && fnewParameter >= 0.9f;
     fCurrentParameter = fnewParameter;
     NiPoint3 thisFrameEuler;
-    if (atEnd) {
+    if (bsplineEndReached) {
         arOutPosition = GoalPos;
         thisFrameEuler = GoalEuler;
     } else {
@@ -156,10 +156,10 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
     WrapAngle(delta.x);
     WrapAngle(delta.y);
     WrapAngle(delta.z);
-    bool aligned = fabsf(delta.x) < step && fabsf(delta.y) < step && fabsf(delta.z) < step;
+    bool bmatched = fabsf(delta.x) < step && fabsf(delta.y) < step && fabsf(delta.z) < step;
     if (fabsf(delta.x) >= DEG_180_ExtraDataObjects || fabsf(delta.z) >= DEG_180_ExtraDataObjects)
-        aligned = true;
-    if (aligned) {
+        bmatched = true;
+    if (bmatched) {
         arOutEuler = thisFrameEuler;
     } else {
         const float low = -step;
@@ -178,7 +178,7 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
         arOutEuler = arCurEuler;
         arOutEuler += delta;
     }
-    if (!atEnd || !aligned)
+    if (!bsplineEndReached || !bmatched)
         return false;
     return true;
 }

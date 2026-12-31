@@ -129,10 +129,10 @@ public:
 // src: PC_PDB_2019 0x140c7ba50
 ReferenceEffect::ReferenceEffect(ReferenceEffectController& arController)
     : BSTempEffect(0, 0.0f), pController(&arController), hTarget(), hAimAtTarget(BSUntypedPointerHandle_21_5_hNull), bFinished(false), bOwnController(false) {
-    TESObjectREFR* pTarget = arController.GetTargetReference();
-    hTarget = RefrHandleMgr::GetHandle(pTarget);
-    if (pTarget)
-        pCell = pTarget->parentCell;
+    TESObjectREFR* ptarget = arController.GetTargetReference();
+    hTarget = RefrHandleMgr::GetHandle(ptarget);
+    if (ptarget)
+        pCell = ptarget->parentCell;
     if (arController.GetUseAimAtTarget())
         hAimAtTarget = RefrHandleMgr::GetHandle(arController.GetAimAtTarget());
     fLifetime = 3.402823466e+38f;
@@ -213,11 +213,11 @@ void ReferenceEffect::InstantiateHitEffects(
   MemoryContext context(92);
   if (arController.methods->GetGoryVisuals(&arController) && bDisableAllGore_uValue_str)
     return;
-  TESObjectREFR *target =
+  TESObjectREFR *ptarget =
       arController.methods->GetTargetReference(&arController);
 
   if (arController.methods->GetHitEffectArt(&arController) &&
-      (!Main_iSceneIsComplex || (target && target == TESObjectREFR_pPlayerRefr))) {
+      (!Main_iSceneIsComplex || (ptarget && ptarget == TESObjectREFR_pPlayerRefr))) {
     ReferenceEffect *effect = new ModelReferenceEffect(arController);
     if (effect->methods->initialize(effect)) {
       ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, effect);

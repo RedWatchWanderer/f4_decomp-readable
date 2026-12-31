@@ -252,9 +252,9 @@ void BGSQuestInstanceText::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(uiID);
     {
         const BSTArray<StringData>* strings = &StringDataA;
-        const uint32_t count = strings ? StringDataA.size : 0;
-        apSaveGameBuffer->SaveVariableSizedValue(count);
-        for (uint32_t i = 0; i < count; ++i) {
+        const uint32_t saveGameArrayCount = strings ? StringDataA.size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+        for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
             const StringData& data = (*strings)[i];
             apSaveGameBuffer->Write(data.uiAliasID);
             apSaveGameBuffer->SaveFormID(data.uiFullNameFormID, 0);
@@ -262,9 +262,9 @@ void BGSQuestInstanceText::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     }
     {
         const BSTArray<GlobalValueData>* values = &ValueDataA;
-        const uint32_t count = values ? ValueDataA.size : 0;
-        apSaveGameBuffer->SaveVariableSizedValue(count);
-        for (uint32_t i = 0; i < count; ++i) {
+        const uint32_t saveGameArrayCount = values ? ValueDataA.size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+        for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
             const GlobalValueData& data = (*values)[i];
             apSaveGameBuffer->SaveFormID(data.pGlobal, 0);
             apSaveGameBuffer->Write(data.fValue);
@@ -1051,17 +1051,17 @@ void ReplaceTagsWithText<InstanceDataParserFunc>(BSString& aInOutText, InstanceD
                 }
             }
 
-            const char* pReplacement = arReplaceFunc(pTagStart + 1, pMember, pLabel);
-            if (pReplacement)
+            const char* pswaptext = arReplaceFunc(pTagStart + 1, pMember, pLabel);
+            if (pswaptext)
             {
                 *pTagStart = 0;
                 aInOutText += pText;
                 unsigned int uiStart = 0;
                 if (bCapitalize)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
-                aInOutText += pReplacement;
-                if (bCapitalize && *pReplacement && !isupper(static_cast<unsigned char>(*pReplacement)))
-                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pReplacement))));
+                aInOutText += pswaptext;
+                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
                 pText = pTagEnd + 1;
                 bReplaced = true;
             }
@@ -1246,18 +1246,18 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
         Identifier identifier;
         BSFixedString_ctor_char(&identifier, name);
         void* key = identifier.data;
-        void* handler;
+        void* prettext;
         bool found = true;
         if (key == AliasTag)
-            handler = InstanceDataParserFunc_GetAliasText(context, apSubTag, apLabel);
+            prettext = InstanceDataParserFunc_GetAliasText(context, apSubTag, apLabel);
         else if (key == GlobalTag)
-            handler = InstanceDataParserFunc_GetGlobalText(context, apSubTag, apLabel);
+            prettext = InstanceDataParserFunc_GetGlobalText(context, apSubTag, apLabel);
         else if (key == RelationshipTag && apSubTag != 0)
-            handler = InstanceDataParserFunc_GetRelationshipText(context, apSubTag, apLabel);
+            prettext = InstanceDataParserFunc_GetRelationshipText(context, apSubTag, apLabel);
         else
             found = false;
         if (found)
-            result = handler == 0 ? sInvalidTagString_uValue_str : handler;
+            result = prettext == 0 ? sInvalidTagString_uValue_str : prettext;
         BSFixedString_dtor(&identifier);
     }
     return result;
@@ -1300,10 +1300,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const GlobalValueData& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<GlobalValueData*>(array->data) + index) GlobalValueData(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<GlobalValueData*>(array->data) + iindex) GlobalValueData(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
 

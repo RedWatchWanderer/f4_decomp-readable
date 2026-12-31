@@ -330,11 +330,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

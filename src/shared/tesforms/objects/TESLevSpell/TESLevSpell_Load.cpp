@@ -347,8 +347,8 @@ bool TESLevSpell::Load(TESFile* apFile)
         case OBTE_ID:
         case OBML_ID:
         case OBLT_ID:
-            if (BGSMod::Template::Items* pTemplate = GetObjectTemplate())
-                pTemplate->Load(apFile);
+            if (BGSMod::Template::Items* ptemplate = GetObjectTemplate())
+                ptemplate->Load(apFile);
             break;
         case LVLD_ID:
             {

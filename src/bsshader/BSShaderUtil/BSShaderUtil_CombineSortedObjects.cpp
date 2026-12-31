@@ -692,7 +692,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
 
         ptrishapes[uiNumCombined] = pGeom->pRendererData;
         uiNumVertices += pGeom->VertexCount;
-        NiAlphaProperty* pAlpha = pGeom->spAlphaProperty;
+        NiAlphaProperty* palpha = pGeom->spAlphaProperty;
         uiNumTriangles += pGeom->TriangleCount;
 
         BSLightingShaderProperty* pLighting = static_cast<BSLightingShaderProperty*>(pProperty);
@@ -711,13 +711,13 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
 
         if (bEnvMap)
         {
-            BSLightingShaderMaterialEnvmap* pEnvmap = pMaterial->GetEnvmapMaterial();
-            pGeomData[uiNumCombined].fEnvmapScale = pEnvmap ? pEnvmap->fEnvmapScale : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam30 = pEnvmap ? pEnvmap->fParamA0 : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam34 = pEnvmap ? pEnvmap->fParamA4 : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam38 = pEnvmap ? pEnvmap->fParamA8 : 0.0f;
+            BSLightingShaderMaterialEnvmap* penvmat = pMaterial->GetEnvmapMaterial();
+            pGeomData[uiNumCombined].fEnvmapScale = penvmat ? penvmat->fEnvmapScale : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam30 = penvmat ? penvmat->fParamA0 : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam34 = penvmat ? penvmat->fParamA4 : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam38 = penvmat ? penvmat->fParamA8 : 0.0f;
             pGeomData[uiNumCombined].uiEnvParam3c = 0;
-            EnvMapTextures[i] = pEnvmap && pEnvmap->spEnvTexture ? pEnvmap->spEnvTexture->pRendererTexture : 0;
+            EnvMapTextures[i] = penvmat && penvmat->spEnvTexture ? penvmat->spEnvTexture->pRendererTexture : 0;
         }
         else
         {
@@ -729,12 +729,12 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
             EnvMapTextures[i] = 0;
         }
 
-        if (pAlpha && pAlpha->GetAlphaTesting())
+        if (palpha && palpha->GetAlphaTesting())
         {
             bAlphaTest = true;
-            float fRef = pAlpha->m_ucAlphaTestRef * (1.0f / 255.0f) + 0.00392152928f;
+            float fRef = palpha->m_ucAlphaTestRef * (1.0f / 255.0f) + 0.00392152928f;
             pGeomData[uiNumCombined].EmitColor.a = fRef;
-            if (pAlpha->m_ucAlphaTestRef == 4)
+            if (palpha->m_ucAlphaTestRef == 4)
                 pGeomData[uiNumCombined].EmitColor.a = fRef + 1.0f / 255.0f;
         }
 
@@ -783,12 +783,12 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
     }
     else if (uiNumCombined > 1)
     {
-        BSGraphics::TriShape* pTriShape = BSGraphics::gRenderer.CreateTriShape(ptrishapes);
-        BSCombinedTriShape* pCombined = new BSCombinedTriShape(pTriShape, pTriShape->VertexDesc, uiNumVertices, uiNumTriangles, uiNumCombined, sizeof(CombinedGeomData), pGeomData, EnvMapTextures);
+        BSGraphics::TriShape* ptrishape = BSGraphics::gRenderer.CreateTriShape(ptrishapes);
+        BSCombinedTriShape* pCombined = new BSCombinedTriShape(ptrishape, ptrishape->VertexDesc, uiNumVertices, uiNumTriangles, uiNumCombined, sizeof(CombinedGeomData), pGeomData, EnvMapTextures);
         delete[] pGeomData;
 
         BSLightingShaderProperty* pProperty = new BSLightingShaderProperty;
-        pProperty->SetFlag(0x25, (pTriShape->VertexDesc & 0x802000000000000) != 0);
+        pProperty->SetFlag(0x25, (ptrishape->VertexDesc & 0x802000000000000) != 0);
         pProperty->SetFlag(0x1a, bDecal);
         pProperty->SetFlag(0x24, bTwoSided);
         pProperty->SetFlag(0x26, bGlowMap);

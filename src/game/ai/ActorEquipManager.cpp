@@ -380,8 +380,8 @@ public:
 // src: PC_PDB_2019 0x140e1cc90
 bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESForm* apForm, TBO_InstanceData const* apData) const
 {
-    BGSEquipType* pEquipType = BGSEquipType::GetFormAsEquipType(apForm);
-    BGSEquipSlot const* pSlot = pEquipType ? pEquipType->GetEquipSlot(apData) : nullptr;
+    BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apForm);
+    BGSEquipSlot const* pSlot = pequipType ? pequipType->GetEquipSlot(apData) : nullptr;
 
     if (pSlotCurrentlyBeingReplaced && pSlotCurrentlyBeingReplaced->CheckForSlotConflict(pSlot))
         return true;
@@ -596,26 +596,26 @@ ActorEquipManager::CanEquip(Actor &arActor,
   CanEquipResult result = kOK;
   const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.id);
   if (item) {
-    const BGSInventoryItem::Stack *stack = item->GetStackAt(auiStackID);
-    if (stack && item->object && item->object->GetFormType() != 0x2c) {
-      BGSKeywordForm *keywords = BGSKeywordForm::GetFormAsKeywordForm(item->object);
+    const BGSInventoryItem::Stack *pstack = item->GetStackAt(auiStackID);
+    if (pstack && item->object && item->object->GetFormType() != 0x2c) {
+      BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(item->object);
       bool inPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
-      if (stack->IsEquipped())
+      if (pstack->IsEquipped())
         result = kEquipped;
-      else if (ExtraDataList_IsBroken(stack->extra))
+      else if (ExtraDataList_IsBroken(pstack->extra))
         result = kBroken;
       else if (&arActor == TESObjectREFR_pPlayerRefr &&
-               stack->HasKeyword(PlayerCannotEquipKeyword_pForm, keywords))
+               pstack->HasKeyword(PlayerCannotEquipKeyword_pForm, pbaseKeywords))
         result = kKeyword;
       TESBoundObject *object = item->object;
       switch (item->object->GetFormType()) {
       case 0x1d: {
         TESObjectARMO *armor = FormCast<TESObjectARMO>(object);
-        bool isFrame = stack->HasKeyword(PowerArmor_GetArmorKeyword(), keywords);
+        bool bitemIsPowerArmorArmor = pstack->HasKeyword(PowerArmor_GetArmorKeyword(), pbaseKeywords);
         if (!inPowerArmor) {
-          if (isFrame)
+          if (bitemIsPowerArmorArmor)
             result = kNeedPowerArmor;
-        } else if (!isFrame) {
+        } else if (!bitemIsPowerArmorArmor) {
           const ActorValueInfo *head = PowerArmor::GetInternalHeadCondition(arActor);
           if (head && armor->Protects(*head, true))
             result = kOK;
@@ -632,10 +632,10 @@ ActorEquipManager::CanEquip(Actor &arActor,
       }
       case 0x2b: {
         TESObjectWEAP *weapon = FormCast<TESObjectWEAP>(object);
-        const TESObjectWEAP::InstanceData *data =
+        const TESObjectWEAP::InstanceData *pweapdata =
             reinterpret_cast<const TESObjectWEAP::InstanceData *>(
                 weapon->GetBaseInstanceData());
-        if (inPowerArmor && data && (data->type == -1 || data->type == 0))
+        if (inPowerArmor && pweapdata && (pweapdata->type == -1 || pweapdata->type == 0))
           result = kPowerArmorBlocked;
         break;
       }
@@ -1047,8 +1047,8 @@ bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBo
     bool bUsed = false;
     if (apActor && !apActor->DoGetMoveModeBits(0x400))
     {
-        BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordForm(arObject.pObject);
-        if (pKeywordForm && PlayAnimOnActivateKeyword_pForm && pKeywordForm->HasKeyword(PlayAnimOnActivateKeyword_pForm, arObject.spInstanceData))
+        BGSKeywordForm* pkeywords = BGSKeywordForm::GetFormAsKeywordForm(arObject.pObject);
+        if (pkeywords && PlayAnimOnActivateKeyword_pForm && pkeywords->HasKeyword(PlayAnimOnActivateKeyword_pForm, arObject.spInstanceData))
         {
             if (apActor == TESObjectREFR_pPlayerRefr &&
                 (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0))
@@ -1100,14 +1100,14 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, __int64 apEquipper, 
     __int64 v1029;
     unsigned int v1043;
     __int64 v1044;
-    unsigned char wearingObject;
+    unsigned char bequipped;
     __int64 v1058;
     __int64 v1059;
     unsigned int v1060;
-    unsigned int inventoryObjectCount;
+    unsigned int iitemCount;
     __int64 v1074;
     __int64 v1075;
-    unsigned int inventoryItemStack;
+    unsigned int uistack;
     unsigned int v1089;
     __int64 v1090;
     unsigned int v1091;
@@ -1141,21 +1141,21 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, __int64 apEquipper, 
                 if ((__int64)*(__int64*)((char*)(v1006) + 248) != (__int64)0) {
                     v1043 = (unsigned int)((unsigned int)0);
                     v1044 = (__int64)(v1006);
-                    wearingObject = (unsigned char)TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)((int)(v1043)));
+                    bequipped = (unsigned char)TESObjectREFR_WearingObject((__int64)(v1044), (__int64)(v1007), (int)((int)(v1043)));
                     v1058 = (__int64)(*(__int64*)((char*)(v1009)));
                     v1059 = (__int64)(v1006);
-                    v1060 = (unsigned int)(wearingObject);
-                    inventoryObjectCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
-                    if ((int)(inventoryObjectCount) > (int)0) {
+                    v1060 = (unsigned int)(bequipped);
+                    iitemCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
+                    if ((int)(iitemCount) > (int)0) {
                         if ((unsigned char)(v1060) != (unsigned char)0) {
-                            if ((int)(inventoryObjectCount) <= (int)1) goto LocalL;
+                            if ((int)(iitemCount) <= (int)1) goto LocalL;
                         }
                         v1074 = (__int64)(v1009);
                         v1075 = (__int64)(v1006);
-                        inventoryItemStack = (int)TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
+                        uistack = (int)TESObjectREFR_GetInventoryItemStack((__int64)(v1075), (__int64)(v1074));
                         v1089 = (unsigned int)((unsigned int)0);
                         v1090 = (__int64)(v1009);
-                        v1091 = (unsigned int)((inventoryItemStack == (unsigned int)(-1)) ? v1089 : inventoryItemStack);
+                        v1091 = (unsigned int)((uistack == (unsigned int)(-1)) ? v1089 : uistack);
                         v1092 = (__int64)(v1006);
                         v1093 = (__int64)(v1010);
                         v1094 = (unsigned int)(v1091);
@@ -1311,10 +1311,10 @@ extern "C" bool BGSInventoryItem_Stack_operator_eq(void* arg2, void* p);
 int ActorEquipManager_lambda_33b29fcc_operator_call(Object* self, void* arStack)
 {
     void* p = *self->field0;
-    bool ok = BGSInventoryItem_Stack_operator_eq(arStack, p);
-    if (!ok)
+    bool foundStack = BGSInventoryItem_Stack_operator_eq(arStack, p);
+    if (!foundStack)
         ++*self->field8;
-    return !ok;
+    return !foundStack;
 }
 }   // namespace ns_ActorEquipManager_lambda_33b29fcc_operator_call
 
@@ -3444,17 +3444,17 @@ extern bool BGSInventoryItem_Stack_operator_eq(Stack* node, void* value);
 
 int BGSInventoryItem::ForEachStack(SearchData* arFunctor)
 {
-    Stack* node = spStackData;
+    Stack* pstack = spStackData;
     int missing = 1;
-    while (missing == 1 && node)
+    while (missing == 1 && pstack)
     {
         void* value = *arFunctor->value;
-        bool found = BGSInventoryItem_Stack_operator_eq(node, value);
+        bool found = BGSInventoryItem_Stack_operator_eq(pstack, value);
         if (!found)
         {
             ++*arFunctor->count;
         }
-        node = node->spNextStack;
+        pstack = pstack->spNextStack;
         missing = !found;
     }
     return missing;

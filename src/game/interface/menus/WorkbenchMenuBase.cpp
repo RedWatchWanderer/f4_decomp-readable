@@ -501,17 +501,17 @@ public:
 // src: PC_PDB_2019 0x140beafb0
 void WorkbenchMenuBase::PlayCraftingUseSound(TESForm* apComponent, bool abIsFinalSound)
 {
-    BGSSoundDescriptorForm* sound = BGSCraftingUseSound_GetCraftingUseSound(apComponent);
-    if (!sound)
-        sound = BGSPickupPutdownSounds_GetPutdownSound(apComponent, true);
-    if (!sound)
+    BGSSoundDescriptorForm* psound = BGSCraftingUseSound_GetCraftingUseSound(apComponent);
+    if (!psound)
+        psound = BGSPickupPutdownSounds_GetPutdownSound(apComponent, true);
+    if (!psound)
         return;
 
     BSSoundHandle soundHand;
     soundHand.index = -1;
     soundHand.subIndex = 0x0; soundHand.subIndex_hi = 0x0;
 
-    BSISoundDescriptor* descriptor = sound ? reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<uint8_t*>(sound) + 0x20) : nullptr;
+    BSISoundDescriptor* descriptor = psound ? reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<uint8_t*>(psound) + 0x20) : nullptr;
 
     BSAudioManager* manager = BSAudioManager_QInstance();
     BSAudioManager_GetSoundHandle(manager, soundHand, descriptor, 0.0f, 0x10, nullptr);
@@ -1092,8 +1092,8 @@ struct WorkbenchMenuBase {
 void WorkbenchMenuBase::WorkbenchMenuBase_SetHighlightMode(int32_t aeMode)
 {
     eHighlightMode = aeMode;
-    void* target = Interface3D_Renderer_GetByName(&strWorkbenchItem3D);
-    if (target) {
+    void* p3DRenderer = Interface3D_Renderer_GetByName(&strWorkbenchItem3D);
+    if (p3DRenderer) {
         uint32_t state = 0;
         if (spWorkbenchRef) {
             if (eHighlightMode == 0) {
@@ -1102,7 +1102,7 @@ void WorkbenchMenuBase::WorkbenchMenuBase_SetHighlightMode(int32_t aeMode)
                 state = 5;
             }
         }
-        Interface3D_Renderer_Offscreen_SetPostEffect(target, state);
+        Interface3D_Renderer_Offscreen_SetPostEffect(p3DRenderer, state);
     }
 }
 }   // namespace ns_WorkbenchMenuBase_SetHighlightMode
@@ -1874,14 +1874,14 @@ unsigned int ArrayPartitionRecursive_lambda_1285365f(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_1285365f(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_1285365f(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_1285365f(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_1285365f(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_1285365f(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_1285365f
@@ -1893,14 +1893,14 @@ unsigned int ArrayPartitionRecursive_lambda_566394d5(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_566394d5(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_566394d5(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_566394d5(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_566394d5(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_566394d5(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_566394d5
@@ -2234,11 +2234,11 @@ uint32_t BSTTupleBGSPerkUintArray::Add(const BSTTupleBGSPerkUint& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSPerkUint*>(data)[index]) BSTTupleBGSPerkUint(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleBGSPerkUint*>(data)[iindex]) BSTTupleBGSPerkUint(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase_2
 

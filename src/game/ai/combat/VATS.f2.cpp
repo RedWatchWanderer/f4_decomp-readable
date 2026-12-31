@@ -318,11 +318,11 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
     }
     color = color * weight;
     NiPoint3 offset = position - get3D(aspVictim)->m_kWorldBound.m_kCenter;
-    float diameter = sqrtf(offset.Dot(offset)) * 2.0f;
+    float fradius = sqrtf(offset.Dot(offset)) * 2.0f;
 
     NiPointLight* light = pointLight();
     light->position = position;
-    light->radius = NiPoint3(diameter, diameter, diameter);
+    light->radius = NiPoint3(fradius, fradius, fradius);
     pointLight()->diffuse = color;
     light = pointLight();
     light->dispatch->update(light, 0);
@@ -709,17 +709,17 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
         apTarget->pRace->eSize <= 3) &&
       !BGSLocation_IsBoss(*apTarget)) {
     int type = apWeapon ? apWeapon->eType : 0;
-    bool sneak = Actor_IsSneaking(apAttacker) && type == 7 &&
+    bool bpotentialSneakKill = Actor_IsSneaking(apAttacker) && type == 7 &&
                  Actor_RequestDetectionLevel(apTarget, apAttacker, DETECTION_PRIORITY_NORMAL) <= 0;
-    bool attacking = Actor_IsInCombatWithActor(apTarget, apAttacker) &&
+    bool bisTargetAttacking = Actor_IsInCombatWithActor(apTarget, apAttacker) &&
                      Actor_IsAttacking(apTarget, BGSEquipIndex_INVALID);
-    float bonus = sneak ? fVATSRangedPercentSneakKill_uValue_str : (!attacking ? fVATSRangedPercentTargetNoThreat_uValue_str : 0.f);
+    float fchanceReducer = bpotentialSneakKill ? fVATSRangedPercentSneakKill_uValue_str : (!bisTargetAttacking ? fVATSRangedPercentTargetNoThreat_uValue_str : 0.f);
     float multiplier = fVATSRangedTargetLowLevelMult_uValue_str;
     if (Actor_GetLevel(apTarget) < Actor_GetLevel(apAttacker) * multiplier)
-      bonus += fVATSRangedPercentTargetNoThreat_uValue_str;
+      fchanceReducer += fVATSRangedPercentTargetNoThreat_uValue_str;
     float roll = CombatFormulas_GetRandomBetween(0.f, 100.f);
     float percent = distance / (fVATSRangedLongDistance_uValue_str * .01f);
-    if (roll > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - bonus)
+    if (roll > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
       return false;
   }
   return true;
@@ -986,31 +986,31 @@ extern const float fVATSCriticalChargeLimit_uValue_str;     // 1.0f
 
 void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
 {
-    float fCharge = afCritAdjust + pPlayer_2->fVATSCriticalCharge;
-    if (fCharge >= fVATSCriticalChargeLimit_uValue_str)
+    float fnewCharge = afCritAdjust + pPlayer_2->fVATSCriticalCharge;
+    if (fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
     {
-        unsigned int uiCount = pPlayer_2->uiVATSCriticalCount;
-        unsigned int uiMax = pPlayer_2->uiMaxVATSCriticalCount;
-        if (uiMax && uiCount < uiMax)
+        unsigned int uicurrCritCount = pPlayer_2->uiVATSCriticalCount;
+        unsigned int uimaxCritCount = pPlayer_2->uiMaxVATSCriticalCount;
+        if (uimaxCritCount && uicurrCritCount < uimaxCritCount)
         {
-            while (fCharge > fVATSCriticalChargeLimit_uValue_str && uiCount < uiMax)
+            while (fnewCharge > fVATSCriticalChargeLimit_uValue_str && uicurrCritCount < uimaxCritCount)
             {
-                ++uiCount;
-                fCharge -= fVATSCriticalChargeLimit_uValue_str;
+                ++uicurrCritCount;
+                fnewCharge -= fVATSCriticalChargeLimit_uValue_str;
                 float fextraCritChance = 0.0f;
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModCriticalChargeOnSneakHit, pPlayer_2, &fextraCritChance);
                 const float fChance = fextraCritChance;
                 if (!(BSRandom::Float0To1() > fChance))
-                    fCharge += fVATSCriticalChargeLimit_uValue_str;
+                    fnewCharge += fVATSCriticalChargeLimit_uValue_str;
             }
-            if (abFillBar && fCharge >= fVATSCriticalChargeLimit_uValue_str)
-                ++uiCount;
-            pPlayer_2->SetVATSCriticalCount(uiMax < uiCount ? uiMax : uiCount);
+            if (abFillBar && fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
+                ++uicurrCritCount;
+            pPlayer_2->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
         }
     }
     if (abFillBar)
-        fCharge = fVATSCriticalChargeLimit_uValue_str;
-    pPlayer_2->SetVATSCriticalCharge(fVATSCriticalChargeLimit_uValue_str < fCharge ? fVATSCriticalChargeLimit_uValue_str : fCharge);
+        fnewCharge = fVATSCriticalChargeLimit_uValue_str;
+    pPlayer_2->SetVATSCriticalCharge(fVATSCriticalChargeLimit_uValue_str < fnewCharge ? fVATSCriticalChargeLimit_uValue_str : fnewCharge);
 }
 }   // namespace ns_IncreaseCriticalCharge_float
 

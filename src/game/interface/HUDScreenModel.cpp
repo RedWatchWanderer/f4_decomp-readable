@@ -32,9 +32,9 @@ void HUDScreenModel_dtor(void* self)
         BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink((char*)source + 0x10, self);
 
     void* name = (char*)self + 0x10;
-    void* renderer = Interface3D_Renderer_GetByName(name);
-    if (renderer)
-        Interface3D_Renderer_Release(renderer);
+    void* prenderer = Interface3D_Renderer_GetByName(name);
+    if (prenderer)
+        Interface3D_Renderer_Release(prenderer);
 
     void* entry = *(void* *)&((fields::HUDScreenModel *)self)->hModel_pEntry;
     if (entry) {
@@ -79,16 +79,16 @@ struct HUDScreenModel {
 int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
 {
     BSFixedString* data = &self->data;
-    Renderer* item = Interface3D_Renderer_GetByName(data);
-    if (item == nullptr)
+    Renderer* prenderer = Interface3D_Renderer_GetByName(data);
+    if (prenderer == nullptr)
         return Continue;
-    bool state = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, data);
-    if (state == item->bEnabled)
+    bool haveQuads = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, data);
+    if (haveQuads == prenderer->bEnabled)
         return Continue;
-    if (state)
-        Interface3D_Renderer_Enable(item, false);
+    if (haveQuads)
+        Interface3D_Renderer_Enable(prenderer, false);
     else
-        Interface3D_Renderer_Disable(item);
+        Interface3D_Renderer_Disable(prenderer);
     return Continue;
 }
 }   // namespace ns_HUDScreenModel_ProcessEvent

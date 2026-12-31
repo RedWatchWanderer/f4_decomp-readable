@@ -144,9 +144,9 @@ bool SaveAnimation(const TESObjectREFR &ref, BGSSaveFormBuffer *apSaveGameBuffer
     const ReferenceInterfaces &interfaces = reinterpret_cast<const ReferenceInterfaces &>(ref);
     if (!IAnimationGraphManagerHolder_SaveAnimationGraphManager(&interfaces.graphHolder, saveStream,
                        (pSaveLoadGame->flags & 4) != 0)) {
-      NiControllerManager *manager = NiControllerManager_GetNiControllerManager(TESObjectREFR_Get3D(&ref));
+      NiControllerManager *pmanager = NiControllerManager_GetNiControllerManager(TESObjectREFR_Get3D(&ref));
       apSaveGameBuffer->SaveString(ExtraDataList_GetLastFinishedSequence(ref.spExtraList.pPtr), 0);
-      TESObjectREFR_SaveControllerManager(manager, apSaveGameBuffer, real_bf800000);
+      TESObjectREFR_SaveControllerManager(pmanager, apSaveGameBuffer, real_bf800000);
     }
 
     const BipedPointer &owner = GetBiped(&ref, false);

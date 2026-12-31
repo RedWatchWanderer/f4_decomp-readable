@@ -50,16 +50,16 @@ bool NiKeyBasedInterpolator_RegisterStreamables(BSTreadTransfInterpolator* inter
 // Registers the base part, every tread's name, and the data.
 bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& arStream)
 {
-    bool result = NiKeyBasedInterpolator_RegisterStreamables(interpolator, arStream);
-    if (result) {
-        for (unsigned int i = 0; i < interpolator->uiNumLinks; ++i) {
-            arStream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[i].nameStorage));
+    bool bret = NiKeyBasedInterpolator_RegisterStreamables(interpolator, arStream);
+    if (bret) {
+        for (unsigned int ui = 0; ui < interpolator->uiNumLinks; ++ui) {
+            arStream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[ui].nameStorage));
         }
         if (interpolator->spLerpData) {
             interpolator->spLerpData->RegisterStreamables(arStream);
         }
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_BSTreadTransfInterpolator_RegisterStreamables
 
@@ -161,10 +161,10 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &arStream);
     WriteBytes(&arStream, &itemCount, 4);
-    for (uint32_t i = 0; i < itemCount; i++) {
-        NiStream_SaveFixedString(&arStream, &items[i].third);
-        NiQuatTransform_SaveBinary(&items[i].first, &arStream);
-        NiQuatTransform_SaveBinary(&items[i].second, &arStream);
+    for (uint32_t ui = 0; ui < itemCount; ui++) {
+        NiStream_SaveFixedString(&arStream, &items[ui].third);
+        NiQuatTransform_SaveBinary(&items[ui].first, &arStream);
+        NiQuatTransform_SaveBinary(&items[ui].second, &arStream);
     }
     arStream.SaveRef(target);
 }

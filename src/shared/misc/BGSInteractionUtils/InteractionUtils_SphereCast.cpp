@@ -440,9 +440,9 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
         hknpShapeCastQuery shapeCastQuery(*pShape, startHk, endHk);
 
         TESObjectCELL* pCell = arInteractionRefC.pParentCell;
-        bhkWorld* pWorld = pCell ? pCell->GetHavokWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pHavokWorld;
-        if (pWorld) {
-            hknpBSWorld* pHkWorld = pWorld->pWorld;
+        bhkWorld* pworld = pCell ? pCell->GetHavokWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pHavokWorld;
+        if (pworld) {
+            hknpBSWorld* pHkWorld = pworld->pWorld;
             if (pHkWorld) {
                 hknpBSCustomCollisionFilter customFilter(0xb5c02650eULL);
                 shapeCastQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
@@ -451,7 +451,7 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
                 hknpAllHitsCollector col;
                 {
                     ScopedMemoryContext context(0x33);
-                    WorldReadLocker locker(pWorld);
+                    WorldReadLocker locker(pworld);
                     hkRotationf rot;
                     rot.setIdentity();
                     pHkWorld->castShape(shapeCastQuery, rot, &col, 0);
@@ -464,9 +464,9 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
                     ptrdiff_t hitOff = 0;
                     for (; !bHit && i < col.getNumHits(); ++i, hitOff += sizeof(hknpCollisionResult)) {
                         const hknpCollisionResult* pHit = (const hknpCollisionResult*)((const char*)col.getHits() + hitOff);
-                        NiAVObject* p3D = bhkUtilFunctions::GetAVObjectFromBodyID(*pHkWorld, pHit->m_hitBodyInfo.m_bodyId);
-                        if (p3D) {
-                            spHitRef = TESObjectREFR::FindReferenceFor3D(p3D);
+                        NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*pHkWorld, pHit->m_hitBodyInfo.m_bodyId);
+                        if (pav) {
+                            spHitRef = TESObjectREFR::FindReferenceFor3D(pav);
                             if (spHitRef != &arInteractionRefC &&
                                 (!spHitRef || !spHitRef->AsActor() || (abCollideWithPlayer && IsPlayerRef(spHitRef)))) {
                                 bHit = true;

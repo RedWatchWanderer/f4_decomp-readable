@@ -139,10 +139,10 @@ void PathingRequestFlyLand::Read(BSPathingStreamRead& arStream)
     unsigned int iformID = 0;
     arStream.ReadUInt(iformID);
     TESObjectREFR* pRef = 0;
-    const TESForm* pForm = TESForm_GetFormByNumericID(iformID);
-    if (pForm)
+    const TESForm* pform = TESForm_GetFormByNumericID(iformID);
+    if (pform)
     {
-        pRef = const_cast<TESForm*>(pForm)->IsReference();
+        pRef = const_cast<TESForm*>(pform)->IsReference();
     }
     hLandingRef = CreateRefHandleSafe(pRef);
 }

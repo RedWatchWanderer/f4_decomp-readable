@@ -131,12 +131,12 @@ UnkTable* NiObjectNET_GetExtraData(void* object, void* key);
 void GetWeaponGripConnectParent(void* apWeaponBone, void* arWeapGripNameC, const char* apTargetBoneNameC, void** arpGripObject, UnkEntryPtr* arpConnectParentC)
 {
     NiObject* object = BSUtilities_GetObjectByName(apWeaponBone, arWeapGripNameC, true, true);
-    UnkHolder* holder;
-    *arpGripObject = object && (holder = object->Unk04()) != 0 && holder->entryCount != 0 ? holder->entries[0] : 0;
+    UnkHolder* pgripNode;
+    *arpGripObject = object && (pgripNode = object->Unk04()) != 0 && pgripNode->entryCount != 0 ? pgripNode->entries[0] : 0;
     if (*arpGripObject)
     {
-        UnkTable* table = NiObjectNET_GetExtraData(*arpGripObject, &BSConnectPoint_Parents_TagS);
-        if (table && table->count != 0)
-            *arpConnectParentC = table->BSConnectPoint_Parents_FindMatch_BSFixedString(BSFixedString(apTargetBoneNameC), 0);
+        UnkTable* pconnectParentsC = NiObjectNET_GetExtraData(*arpGripObject, &BSConnectPoint_Parents_TagS);
+        if (pconnectParentsC && pconnectParentsC->count != 0)
+            *arpConnectParentC = pconnectParentsC->BSConnectPoint_Parents_FindMatch_BSFixedString(BSFixedString(apTargetBoneNameC), 0);
     }
 }

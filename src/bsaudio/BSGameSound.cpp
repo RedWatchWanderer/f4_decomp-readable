@@ -138,17 +138,17 @@ private:
 
 // src: PC_PDB_2019 0x141aeeb70
 short BSGameSound::CalcEffectiveVolumeMillibels() const {
-    float amplitude = BSAudioManager_QInstance()->masterVolume * volume;
+    float feffectiveVolume = BSAudioManager_QInstance()->masterVolume * volume;
     uint16_t uscategoryAtten = 0;
     if (category) {
-        amplitude *= category->GetCategoryVolume();
+        feffectiveVolume *= category->GetCategoryVolume();
         if (!BSAudioManager_QInstance()->CategoryAttenOverride(*this, uscategoryAtten))
             uscategoryAtten = category->GetCategoryAttenuation(BSISoundCategoryUtils::kEffectiveAttenuation);
     }
 
-    int millibels = BSAudioUtil::AmplitudeToMillibels(amplitude);
-    const uint16_t outputAttenuation = !outputModel ? static_cast<uint16_t>(0) : outputModel->GetStaticAttenuation();
-    millibels -= fadeAttenuation + modulationAttenuation + staticAttenuation + outputAttenuation + uscategoryAtten;
+    int millibels = BSAudioUtil::AmplitudeToMillibels(feffectiveVolume);
+    const uint16_t uimodelAttenuation = !outputModel ? static_cast<uint16_t>(0) : outputModel->GetStaticAttenuation();
+    millibels -= fadeAttenuation + modulationAttenuation + staticAttenuation + uimodelAttenuation + uscategoryAtten;
     if (Is3DSound() || Is2DRadiusSound())
         millibels -= distanceAttenuation;
     if (millibels > 0)

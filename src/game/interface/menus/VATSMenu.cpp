@@ -415,19 +415,19 @@ int VATSMenu_ProcessEvent(VATSMenu* context, Target* arEvent)
     }
     else
     {
-        bool active = BSTSingletonSDMBase_pinstanceS_VATS->mode == 1;
+        bool inPlayback = BSTSingletonSDMBase_pinstanceS_VATS->mode == 1;
         SendHUDMessage_PushHudMode(HUDMode_QVATS());
         Movie* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
         element->SetVisible(true);
         BSGFxObject_Invoke(&context->panel->unk08, "ShowButtonHelp", 0);
         Panel* panel = context->panel;
         float intensity;
-        if (!active)
+        if (!inPlayback)
             intensity = real_42c80000;
         else
             intensity = 0.0f;
         BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&panel->unk280, intensity);
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 13 + (active != 0));
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 13 + (inPlayback != 0));
     }
     return Continue;
 }
@@ -2034,9 +2034,9 @@ void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& arMessage
                 default:
                     return;
                 }
-                int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
-                if (index != -1) {
-                    VATSMenuPrivate_VatsMenuObj_SelectPart(index);
+                int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
+                if (uinewIndex != -1) {
+                    VATSMenuPrivate_VatsMenuObj_SelectPart(uinewIndex);
                     VATSMenuPrivate_VatsMenuObj_SetMenuState(VATSMenuPrivate::STATE_TARGET_SELECT);
                     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
                     VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
@@ -2658,8 +2658,8 @@ public:
 BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent& arEvent, BSTEventSource<TESContainerChangedEvent>*)
 {
     if (arEvent.uiOldContainerFormID == pPlayer_2->iFormID && arEvent.uiNewContainerFormID == 0) {
-        BGSKeywordForm* pKeywords = BGSKeywordForm::GetFormAsKeywordForm(TESForm::GetFormByNumericID(arEvent.uiBaseObjFormID));
-        if (pKeywords && pKeywords->HasKeyword(KeywordStimpakObject_pForm, nullptr)) {
+        BGSKeywordForm* pkeywordForm = BGSKeywordForm::GetFormAsKeywordForm(TESForm::GetFormByNumericID(arEvent.uiBaseObjFormID));
+        if (pkeywordForm && pkeywordForm->HasKeyword(KeywordStimpakObject_pForm, nullptr)) {
             Actor* pPlayer = pPlayer_2;
             pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostStimpak.uValue.f);
         }
@@ -3160,15 +3160,15 @@ void VatsMenuObj::InitializeVATSPlaybackCommand(VATSCommand &arCommand, const Ac
     SetVATSCommandValues(arCommand, arAction);
     if (ActionPoints_IsMeleeAttackAction(arAction.eAction)) {
         Actor *target = arAction.spTarget->AsActor();
-        BGSBodyPartData *parts = target ? target->GetBodyPartData() : 0;
+        BGSBodyPartData *pbodyPartData = target ? target->GetBodyPartData() : 0;
         LIMB_ENUM limb = Torso;
-        if (parts) {
+        if (pbodyPartData) {
             WeightedChooser<LIMB_ENUM,LimbCount> limbChooser;
             for (unsigned i = 0; i < LimbCount; ++i) {
                 if (BodyPartTargetableA[i]) {
-                    BGSBodyPart *part = parts->GetBodyPart(static_cast<LIMB_ENUM>(i));
-                    if (part && part->pActorValue && part->pActorValue->eAVType == 5)
-                        limbChooser.Add(static_cast<LIMB_ENUM>(i), part->ucToHitChance);
+                    BGSBodyPart *ppart = pbodyPartData->GetBodyPart(static_cast<LIMB_ENUM>(i));
+                    if (ppart && ppart->pActorValue && ppart->pActorValue->eAVType == 5)
+                        limbChooser.Add(static_cast<LIMB_ENUM>(i), ppart->ucToHitChance);
                 }
             }
             limb = limbChooser.Choose(Torso);
@@ -5089,7 +5089,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
     unsigned int v1010;
     __int64 v1011;
     unsigned int v1012;
-    unsigned int addUninitialized;
+    unsigned int iindex;
     __int64 v1026;
     __int64 v1028;
     void* v1029;
@@ -5114,9 +5114,9 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
     v1011 = (__int64)((__int64)(self) + (__int64)904);
     v1012 = (unsigned int)((int)56);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
+    iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
     v1026 = (__int64)((__int64)(-1));
-    if (addUninitialized != (unsigned int)(-1)) {
+    if (iindex != (unsigned int)(-1)) {
         v1028 = (__int64)(*(__int64*)((char*)(aP1)));
         if (v1028 != (__int64)0) {
             t7 = (__int64)((__int64)&*(int*)((char*)(v1028) + 8));
@@ -5128,7 +5128,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
         } else {
             v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
         }
-        v1030 = (__int64)(addUninitialized);
+        v1030 = (__int64)(iindex);
         v1031 = (__int64)(v1030 * (__int64)56);
         v1032 = (unsigned char*)(v1031 + (__int64)v1029);
         if (v1032 != 0) {
@@ -5162,7 +5162,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
             ((NiRefObject*)(v1048))->s1();
         }
     }
-    return addUninitialized;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PartInfo_896
 
@@ -5346,10 +5346,10 @@ uint32_t BSTArray_Add_PotentialVATSTarget(BSTArrayHeapAllocator* array, const Ha
     StackObj20 functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = array;
-    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)array + 0x10, &functor, array->capacity, 0x20);
-    if (result != 0xFFFFFFFF)
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)array + 0x10, &functor, array->capacity, 0x20);
+    if (iindex != 0xFFFFFFFF)
     {
-        uint64_t index = result;
+        uint64_t index = iindex;
         uint64_t offset = index << 5;
         uint8_t* slot = (uint8_t*)array->data + offset;
         uint32_t handleValue = aP0.value;
@@ -5363,7 +5363,7 @@ uint32_t BSTArray_Add_PotentialVATSTarget(BSTArrayHeapAllocator* array, const Ha
             (&target->flag1c)[0] = 0;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PotentialVATSTarget
 
@@ -5804,12 +5804,12 @@ void ArrayQuickSortRecursive_lambda_3cc52c5b(Sorter* arArray, void* arFunctor, u
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_lambda_3cc52c5b(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_lambda_3cc52c5b(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_lambda_3cc52c5b(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_lambda_3cc52c5b(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -5822,14 +5822,14 @@ unsigned int ArrayPartitionRecursive_VATSMenuPrivate(SortedRange* range, void* i
 void ArrayQuickSortRecursive_VATSMenuPrivate(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_VATSMenuPrivate(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_VATSMenuPrivate(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_VATSMenuPrivate(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_VATSMenuPrivate(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_VATSMenuPrivate
@@ -7668,9 +7668,9 @@ bool VATSMenuPrivate_IsValidVATSTarget_Actor(const uint32_t* item, bool flag);
 void ProcessLists::ForHighProcessArray(uint8_t** aVisitor)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
+    for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
     {
-        uint32_t item = HighActorHandleArray_pBuffer[index];
+        uint32_t item = HighActorHandleArray_pBuffer[j];
         **aVisitor = VATSMenuPrivate_IsValidVATSTarget_Actor(&item, true);
         keepGoing = **aVisitor == 0;
     }
@@ -10314,11 +10314,11 @@ uint32_t BSTTupleTESObjectREFRBGSBodyPartArrayScrap::Add(const BSTTupleTESObject
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESObjectREFRBGSBodyPart));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleTESObjectREFRBGSBodyPart*>(data)[index]) BSTTupleTESObjectREFRBGSBodyPart(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESObjectREFRBGSBodyPart));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleTESObjectREFRBGSBodyPart*>(data)[iindex]) BSTTupleTESObjectREFRBGSBodyPart(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Add
 
@@ -11565,9 +11565,9 @@ void BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>::Dest
     unsigned aiStartIndex, unsigned aiCount)
 {
     using VATSMenuPrivate::PotentialVATSTarget;
-    PotentialVATSTarget* item = static_cast<PotentialVATSTarget*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~PotentialVATSTarget();
+    PotentialVATSTarget* ploc = static_cast<PotentialVATSTarget*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~PotentialVATSTarget();
 }
 }   // namespace ns_BSTArray_DestructItems_PotentialVATSTarget
 
@@ -12672,13 +12672,13 @@ bool PartInfo::ProcessOcclusionQueries() const
     if (second < 0xffffffffU)
         part->OcclusionResults[1] = second;
 
-    uint32_t count = part->OcclusionResults[0];
+    uint32_t uitotalPixels = part->OcclusionResults[0];
     uint32_t visible = part->OcclusionResults[1];
-    if (count < 0xffffffffU && visible < 0xffffffffU)
+    if (uitotalPixels < 0xffffffffU && visible < 0xffffffffU)
     {
-        if (count != 0)
+        if (uitotalPixels != 0)
         {
-            float ratio = (float)visible / (float)count;
+            float ratio = (float)visible / (float)uitotalPixels;
             float percent = real_3f800000;
             if (!(ratio > percent))
                 percent = ratio;

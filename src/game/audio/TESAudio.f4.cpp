@@ -740,15 +740,15 @@ void TESAudio::UpdateRegionSounds() {
         TESRegionSound *regionSound = *it.p;
         if (regionSound && regionSound->sound) {
           BGSSoundDescriptorForm *sound = regionSound->sound;
-          bool canPlay = sound->descriptor.CanPlay(fRegionSoundPlacementBase_uValue_str);
+          bool bcanPlay = sound->descriptor.CanPlay(fRegionSoundPlacementBase_uValue_str);
           bool looping = !(regionSound->chance < 1.0f);
-          if (canPlay && sky && sky->currentWeather) {
+          if (bcanPlay && sky && sky->currentWeather) {
             unsigned weather = sky->currentWeather->flags;
             if (!(weather & TESRegionSound_QWeatherFlags(regionSound)))
-              canPlay = weather ? false : canPlay;
+              bcanPlay = weather ? false : bcanPlay;
           }
           bool found = CurrentRegionSounds_at_8.GetAt(sound->GetFormID(), phndle);
-          if (looping && !found && canPlay) {
+          if (looping && !found && bcanPlay) {
             if (count) {
               BSSoundHandle *pnew = new BSSoundHandle;
               BSSoundHandle *created = pnew;
@@ -760,11 +760,11 @@ void TESAudio::UpdateRegionSounds() {
               BSSoundHandle_FadeInPlay(created, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeInTime_uValue_str));
               --count;
             }
-          } else if (looping && found && !canPlay && BSSoundHandle_IsPlaying(phndle)) {
+          } else if (looping && found && !bcanPlay && BSSoundHandle_IsPlaying(phndle)) {
             BSSoundHandle_FadeOutAndRelease(phndle, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeOutTime_uValue_str));
             CurrentRegionSounds_at_8.RemoveAt(sound->GetFormID());
             operator_delete_BGSAIWorldLocation(phndle);
-          } else if (count && !looping && canPlay) {
+          } else if (count && !looping && bcanPlay) {
             float chance = fRegionUpdateTimeSecC * regionSound->chance;
             if (!(BSRandom_Float0To1() > chance)) {
               loc = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
@@ -878,7 +878,7 @@ public:
 // src: PC_PDB_2019 0x140c8ed70
 void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
 {
-    uint16_t fade = BSAudioUtil::ClampFadeTimeMS(aFadeMS);
+    uint16_t fadeMS = BSAudioUtil::ClampFadeTimeMS(aFadeMS);
     BSAutoLock<BSSpinLock> guard(&AllAudioPauseLock);
     int oldCount = AllAudioPauseCount;
     AllAudioPauseCount += abPause ? 1 : -1;
@@ -895,7 +895,7 @@ void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
                     if (cat)
                     {
                         BSSoundCategoryHandle h(cat);
-                        h.Unpause(false, fade);
+                        h.Unpause(false, fadeMS);
                     }
                 }
             }
@@ -909,7 +909,7 @@ void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
                 if (cat)
                 {
                     BSSoundCategoryHandle h(cat);
-                    h.Pause(false, fade);
+                    h.Pause(false, fadeMS);
                 }
             }
         }

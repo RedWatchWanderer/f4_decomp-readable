@@ -873,15 +873,15 @@ protected:
 void DialogueCameraState::PlayEventCamera(BSSimpleList<BGSCameraShot*>* apCameraList, TESObjectREFR* apLocationRef, TESObjectREFR* apTargetRef)
 {
     DialogueManager* pManager = pPlayer_2;
-    BGSScene* pScene = pManager->GetCurrentScene() ? pManager->GetCurrentScene() : pManager->pDefaultScene;
-    if (pScene)
+    BGSScene* pscene = pManager->GetCurrentScene() ? pManager->GetCurrentScene() : pManager->pDefaultScene;
+    if (pscene)
     {
-        UpdateActorsAndAction(pScene);
-        for (BSSimpleList<BGSCameraShot*>* node = apCameraList; node; node = node->m_pkNext)
+        UpdateActorsAndAction(pscene);
+        for (BSSimpleList<BGSCameraShot*>* plist = apCameraList; plist; plist = plist->m_pkNext)
         {
-            if (node->m_item->eCameraAction == eDialogueNewCameraAction)
+            if (plist->m_item->eCameraAction == eDialogueNewCameraAction)
             {
-                PlayEventCamera(node->m_item, apLocationRef, apTargetRef);
+                PlayEventCamera(plist->m_item, apLocationRef, apTargetRef);
                 break;
             }
         }
@@ -1129,20 +1129,20 @@ struct Target
 void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID) throw()
 {
     Manager* manager = pPlayer_2;
-    ParentedRecord* record;
+    ParentedRecord* pscene;
     if (manager->GetCurrent())
-        record = manager->GetCurrent();
+        pscene = manager->GetCurrent();
     else
-        record = manager->fallback;
-    if (record) {
-        uint32_t id = (uint32_t)-1;
+        pscene = manager->fallback;
+    if (pscene) {
+        uint32_t uisceneID = (uint32_t)-1;
         if (aiFormID)
-            id = TESQuest_GetFormIDAliasID(record->table, aiFormID);
-        if (id == (uint32_t)-1)
-            BGSScene_SetLastSpeakerID(record, **(uint32_t**)ParentedRecord_GetRootBlock(record));
+            uisceneID = TESQuest_GetFormIDAliasID(pscene->table, aiFormID);
+        if (uisceneID == (uint32_t)-1)
+            BGSScene_SetLastSpeakerID(pscene, **(uint32_t**)ParentedRecord_GetRootBlock(pscene));
         else
-            BGSScene_SetLastSpeakerID(record, id);
-        BGSScene_SetLastTarget(record, pPlayer_2);
+            BGSScene_SetLastSpeakerID(pscene, uisceneID);
+        BGSScene_SetLastTarget(pscene, pPlayer_2);
     }
     self->value = 0;
     self->dirty = 1;
@@ -1266,23 +1266,23 @@ protected:
 void DialogueCameraState::SetCameraLocationAndTarget(
     BGSCameraShot *apCamera, TESObjectREFR *apLocationRef,
     TESObjectREFR *apTargetRef) {
-  NiAVObject *location =
+  NiAVObject *pprimary3d =
       apLocationRef ? apLocationRef->methods->get3D(apLocationRef, false) : 0;
-  NiAVObject *locationTorso = 0, *locationHead = 0;
-  if (location && apLocationRef) {
+  NiAVObject *pprimaryTorso = 0, *locationHead = 0;
+  if (pprimary3d && apLocationRef) {
     Actor *actor = apLocationRef->asActor();
     if (actor) {
-      locationTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
+      pprimaryTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
       locationHead = ActorUtils_GetBodyPart3D_Actor(*actor, Head1, false, true);
     }
   }
-  NiAVObject *target =
+  NiAVObject *ptarget3d =
       apTargetRef ? apTargetRef->methods->get3D(apTargetRef, false) : 0;
-  NiAVObject *targetTorso = 0, *targetHead = 0;
-  if (target) {
+  NiAVObject *ptargetTorso = 0, *targetHead = 0;
+  if (ptarget3d) {
     Actor *actor = apTargetRef ? apTargetRef->asActor() : 0;
     if (actor) {
-      targetTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
+      ptargetTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
       targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, Head1, false, true);
       if (!targetHead)
         targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, Eye, false, true);
@@ -1291,30 +1291,30 @@ void DialogueCameraState::SetCameraLocationAndTarget(
       if (!targetHead)
         targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, LookAt, false, true);
       if (!targetHead)
-        targetHead = targetTorso;
+        targetHead = ptargetTorso;
     } else {
-      targetHead = targetTorso =
-          BSUtilities_GetObjectByName(target, FixedStrings_strLookAtNode, true, true);
+      targetHead = ptargetTorso =
+          BSUtilities_GetObjectByName(ptarget3d, FixedStrings_strLookAtNode, true, true);
     }
   }
   switch (apCamera->locationMode) {
   case 0:
-    if (locationTorso)
-      BGSCameraShot_SetCameraLocation(apCamera, locationTorso);
-    else if (location)
-      BGSCameraShot_SetCameraLocation(apCamera, location);
+    if (pprimaryTorso)
+      BGSCameraShot_SetCameraLocation(apCamera, pprimaryTorso);
+    else if (pprimary3d)
+      BGSCameraShot_SetCameraLocation(apCamera, pprimary3d);
     else
       BGSCameraShot_SetCameraLocationRef(apCamera, apLocationRef);
     break;
   case 2:
-    if (targetTorso)
-      BGSCameraShot_SetCameraLocation(apCamera, targetTorso);
-    else if (target)
-      BGSCameraShot_SetCameraLocation(apCamera, target);
+    if (ptargetTorso)
+      BGSCameraShot_SetCameraLocation(apCamera, ptargetTorso);
+    else if (ptarget3d)
+      BGSCameraShot_SetCameraLocation(apCamera, ptarget3d);
     else if (locationHead)
       BGSCameraShot_SetCameraLocation(apCamera, locationHead);
-    else if (location)
-      BGSCameraShot_SetCameraLocation(apCamera, location);
+    else if (pprimary3d)
+      BGSCameraShot_SetCameraLocation(apCamera, pprimary3d);
     else
       BGSCameraShot_SetCameraLocationRef(apCamera, apLocationRef);
     break;
@@ -1323,16 +1323,16 @@ void DialogueCameraState::SetCameraLocationAndTarget(
   case 0:
     if (locationHead)
       BGSCameraShot_SetCameraTarget(apCamera, locationHead);
-    else if (location)
-      BGSCameraShot_SetCameraTarget(apCamera, location);
+    else if (pprimary3d)
+      BGSCameraShot_SetCameraTarget(apCamera, pprimary3d);
     else
       BGSCameraShot_SetCameraLocationRef(apCamera, apLocationRef);
     break;
   case 2:
     if (targetHead)
       BGSCameraShot_SetCameraTarget(apCamera, targetHead);
-    else if (target)
-      BGSCameraShot_SetCameraTarget(apCamera, target);
+    else if (ptarget3d)
+      BGSCameraShot_SetCameraTarget(apCamera, ptarget3d);
     else if (apTargetRef)
       BGSCameraShot_SetCameraTargetRef(apCamera, apTargetRef);
     else

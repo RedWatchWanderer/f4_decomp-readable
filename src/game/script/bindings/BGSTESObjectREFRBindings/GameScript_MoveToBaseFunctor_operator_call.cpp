@@ -94,8 +94,8 @@ public:
 // src: PC_PDB_2019 0x1413fec20
 BSScript::Variable MoveToBaseFunctor::operator()() {
   BSScript::Variable kResult;
-  TESForm *pform = TESForm_GetFormByNumericID(uiObjectID);
-  TESObjectREFR *pobj = pform ? pform->IsReference() : 0;
+  TESForm *pformOrContainer = TESForm_GetFormByNumericID(uiObjectID);
+  TESObjectREFR *pobj = pformOrContainer ? pformOrContainer->IsReference() : 0;
   if (pobj) {
     RefSmartPointer spinWorldRef;
     GameScript_DropRefIfNecessary(*pobj, usUniqueID, spinWorldRef);
@@ -113,7 +113,7 @@ BSScript::Variable MoveToBaseFunctor::operator()() {
         kResult = MakeResult(pWorld);
       }
     } else {
-      LogFormError(pform, usUniqueID,
+      LogFormError(pformOrContainer, usUniqueID,
                    "failed to drop the object, it will not be moved", pVM,
                    uiStackID, BSScript::ErrorLogger::ERR_ERROR);
       bDone = true;

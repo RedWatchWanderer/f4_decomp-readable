@@ -1187,11 +1187,11 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
     : ExamineMenu(arMessage), bHeadTracking(false), bBotInitialized(false), bBaseBotBuilt(false)
 {
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICID_31);
-    WorkbenchMenuInfo* pinfo = arMessage.QData()->pInfo;
-    RefHandleManager::GetSmartPointer(pinfo->hWorkbench, spWorkbenchRef);
-    BuildABot::SetBuildRobot(pinfo->pRef->GetHandle());
+    WorkbenchMenuInfo* pparams = arMessage.QData()->pInfo;
+    RefHandleManager::GetSmartPointer(pparams->hWorkbench, spWorkbenchRef);
+    BuildABot::SetBuildRobot(pparams->pRef->GetHandle());
     NiPointer<TESObjectREFR> sprobot = GetRefSmartPointer(BuildABot::QBuildRobot());
-    pinfo->pRef->ActorCPMEventSource.RegisterSink(this);
+    pparams->pRef->ActorCPMEventSource.RegisterSink(this);
     if (sprobot) {
         Actor* probot = sprobot->formType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sprobot)) : 0;
         probot->StopCombat();
@@ -1201,7 +1201,7 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
         BuildABot::Update();
         bHeadTracking = probot->bUnk130;
         probot->bUnk130 = 0;
-        bBaseBotBuilt = pinfo->bBaseBotBuilt;
+        bBaseBotBuilt = pparams->bBaseBotBuilt;
         if (!bBaseBotBuilt)
             menuObj.SetMember("alternateButtonText", Scaleform::GFx::Value("$BuildBaseBot"));
         menuObj.SetMember("showScrapButton", Scaleform::GFx::Value(false));
@@ -1220,14 +1220,14 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
         probot->SetGhost(true);
         CacheResistInfo();
     }
-    BGSListForm* plist = RobotWorkBench_ModIndexPrefixLists_pForm;
-    if (plist && KeywordAndIndexIntoDefaultObj.empty()) {
-        for (unsigned int ui = 0; ui < plist->QSizeOfArray(); ++ui) {
-            const TESForm* pform = plist->GetItemAtIndex(ui);
+    BGSListForm* pmodPrefixList = RobotWorkBench_ModIndexPrefixLists_pForm;
+    if (pmodPrefixList && KeywordAndIndexIntoDefaultObj.empty()) {
+        for (unsigned int ui = 0; ui < pmodPrefixList->QSizeOfArray(); ++ui) {
+            const TESForm* pform = pmodPrefixList->GetItemAtIndex(ui);
             if (pform && pform->formType == 0x5e && static_cast<const BGSListForm*>(pform)->QSizeOfArray()) {
-                const TESForm* pfirst = static_cast<const BGSListForm*>(pform)->GetItemAtIndex(0);
-                if (pfirst->formType == 4)
-                    KeywordAndIndexIntoDefaultObj.SetAt(reinterpret_cast<const BGSKeyword*>(pfirst), ui);
+                const TESForm* pattachKeyword = static_cast<const BGSListForm*>(pform)->GetItemAtIndex(0);
+                if (pattachKeyword->formType == 4)
+                    KeywordAndIndexIntoDefaultObj.SetAt(reinterpret_cast<const BGSKeyword*>(pattachKeyword), ui);
             }
         }
     }

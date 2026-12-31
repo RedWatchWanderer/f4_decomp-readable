@@ -49,15 +49,15 @@ namespace
     // src: PC_PDB_2019 0x1428a09f0
     void GenerateProjectionMatrix(const NiTransform& aObjectWorldTrans, XMMATRIX& arOutProjection, bool abModelSpace)
     {
-        XMMATRIX kProjection(DirectX_g_XMNegIdentityR1, DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR2, DirectX_g_XMIdentityR3);
+        XMMATRIX worldProjMat(DirectX_g_XMNegIdentityR1, DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR2, DirectX_g_XMIdentityR3);
         if (abModelSpace)
         {
-            arOutProjection = kProjection;
+            arOutProjection = worldProjMat;
         }
         else
         {
             arOutProjection = BSShaderUtil::GetXMFromNiNoAdjust(aObjectWorldTrans);
-            arOutProjection *= kProjection;
+            arOutProjection *= worldProjMat;
         }
     }
 }

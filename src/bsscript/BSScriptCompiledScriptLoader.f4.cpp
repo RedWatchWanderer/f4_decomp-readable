@@ -271,22 +271,22 @@ bool BSScript::CompiledScriptLoader::GetClass(const char* asName, UnlinkedTypes:
     const unsigned int uiErrorCount = rErrorHandler.GetThreadErrorCount();
     const unsigned int uiFatalCount = rErrorHandler.GetThreadFatalCount();
     arUnlinkedClass.ClearClassInfo();
-    bool bResult = true;
+    bool bclassIsValid = true;
     if (!pScriptStore) {
         rErrorHandler.PostError(NoStoreErrorClosure(asName), ErrorLogger::kFatal);
-        bResult = false;
+        bclassIsValid = false;
     } else if (!pScriptStore->Open(asName)) {
         rErrorHandler.PostError(OpenErrorClosure(asName), ErrorLogger::kFatal);
-        bResult = false;
+        bclassIsValid = false;
     }
     BSFixedString sobjName(asName);
-    bResult = bResult && ReadHeader(arUnlinkedClass) && ReadStringTable() && ReadDebuggingInfo(arUnlinkedClass, sobjName) &&
+    bclassIsValid = bclassIsValid && ReadHeader(arUnlinkedClass) && ReadStringTable() && ReadDebuggingInfo(arUnlinkedClass, sobjName) &&
               ReadUserFlagInfo(arUnlinkedClass) && FindObject(arUnlinkedClass, sobjName);
     StringTable.Clear();
     if (pScriptStore)
         pScriptStore->Close();
-    bResult = bResult && rErrorHandler.GetThreadErrorCount() == uiErrorCount && rErrorHandler.GetThreadFatalCount() == uiFatalCount;
-    return bResult;
+    bclassIsValid = bclassIsValid && rErrorHandler.GetThreadErrorCount() == uiErrorCount && rErrorHandler.GetThreadFatalCount() == uiFatalCount;
+    return bclassIsValid;
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_GetClass
 
@@ -681,8 +681,8 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
                   source, 3);
     ok = false;
   }
-  bool found = false;
-  for (int i = 0; ok && !found && i < count; ++i) {
+  bool bfoundObject = false;
+  for (int i = 0; ok && !bfoundObject && i < count; ++i) {
     BSScript_UnlinkedTypes_Object_ClearClassInfo(&arUnlinkedClass);
     if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arUnlinkedClass.name)) {
       const char *source = BSFixedString_QString(&pScriptStore->GetName());
@@ -707,11 +707,11 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
         pScriptStore->Seek(size, 1);
       } else {
         ok = ReadObject(arUnlinkedClass);
-        found = true;
+        bfoundObject = true;
       }
     }
   }
-  if (ok && !found) {
+  if (ok && !bfoundObject) {
     const char *source = BSFixedString_QString(&pScriptStore->GetName());
     NameCapture capture = {asObjectName};
     ErrorLogger &logger = rErrorHandler;
@@ -836,7 +836,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                                         ByteCode::Argument &arInitialValue,
                                         bool abHasDocString,
                                         BSFixedString &arsDocString) {
-  bool ok = true;
+  bool bvarValid = true;
   if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arsName)) {
     const char *source = BSFixedString_QString(&pScriptStore->GetName());
     ErrorLogger &logger = rErrorHandler;
@@ -844,7 +844,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                   Internal::CachedErrorMessageImpl<const char *>(
                       "Error reading variable name from store."),
                   source, 3);
-    ok = false;
+    bvarValid = false;
   } else if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arVar.type)) {
     const char *source = BSFixedString_QString(&pScriptStore->GetName());
     ErrorLogger &logger = rErrorHandler;
@@ -852,7 +852,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                   Internal::CachedErrorMessageImpl<const char *>(
                       "Error reading variable type from store."),
                   source, 3);
-    ok = false;
+    bvarValid = false;
   } else {
     unsigned flags;
     if (pScriptStore->ReadValue(flags)) {
@@ -864,7 +864,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                       Internal::CachedErrorMessageImpl<const char *>(
                           str_Error_reading_variable_s_initial_value_f),
                       source, 3);
-        ok = false;
+        bvarValid = false;
       }
     } else {
       const char *source = BSFixedString_QString(&pScriptStore->GetName());
@@ -873,29 +873,29 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                     Internal::CachedErrorMessageImpl<const char *>(
                         "Error reading variable user-flags from store."),
                     source, 3);
-      ok = false;
+      bvarValid = false;
     }
   }
   arVar.isConst = false;
-  if (ok) {
+  if (bvarValid) {
     if (ucFileMajorVersion >= 3 && (ucFileMajorVersion != 3 || ucFileMinorVersion >= 3)) {
       unsigned char isConst = 0;
       if (!pScriptStore->ReadValue(isConst)) {
         const char *source = BSFixedString_QString(&pScriptStore->GetName());
         BSScript_ErrorLogger_PostError_char_46(&rErrorHandler,
                       "Error reading variable const flag from store.", source, 3);
-        ok = false;
+        bvarValid = false;
       }
       arVar.isConst = isConst != 0;
     }
-    if (ok && abHasDocString && !BSScript_CompiledScriptLoader_ReadDocString(this, &arsDocString)) {
+    if (bvarValid && abHasDocString && !BSScript_CompiledScriptLoader_ReadDocString(this, &arsDocString)) {
       const char *source = BSFixedString_QString(&pScriptStore->GetName());
       BSScript_ErrorLogger_PostError_char_46(&rErrorHandler,
                     "Error reading variable doc string from store.", source, 3);
       return false;
     }
   }
-  return ok;
+  return bvarValid;
 }
 } // namespace BSScript
 }   // namespace ns_BSScript_CompiledScriptLoader_ReadVariable

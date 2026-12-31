@@ -150,17 +150,17 @@ public:
 // src: PC_PDB_2019 0x140e91340
 NiObject* BSPlayerDistanceCheckController::CreateClone(NiCloningProcess& kCloning)
 {
-    BSPlayerDistanceCheckController* pClone = new BSPlayerDistanceCheckController;
+    BSPlayerDistanceCheckController* pkClone = new BSPlayerDistanceCheckController;
     // Q14: the callback is read through a __restrict copy of this, so its load may pass the clone's stores.
     BSPlayerDistanceCheckController* __restrict pSrc = this;
     float fFirst = GetCheckDistance(0);
-    pClone->SetCheckDistance(0, fFirst);
+    pkClone->SetCheckDistance(0, fFirst);
     float fSecond = GetCheckDistance(1);
-    pClone->pfnCallback = pSrc->pfnCallback;
-    pClone->SetCheckDistance(1, fSecond);
+    pkClone->pfnCallback = pSrc->pfnCallback;
+    pkClone->SetCheckDistance(1, fSecond);
 
-    NiTimeController::CopyMembers(pClone, kCloning);
-    return pClone;
+    NiTimeController::CopyMembers(pkClone, kCloning);
+    return pkClone;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_CreateClone
 

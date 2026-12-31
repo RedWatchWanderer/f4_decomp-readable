@@ -308,11 +308,11 @@ int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const Inventor
     int32_t result = 0;
     if (apContainerRef)
     {
-        InventoryEntry* entry = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
-        if (entry)
+        InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+        if (pitem)
         {
-            InventoryItem* item = apContainerRef->AsItem() ? reinterpret_cast<InventoryItem*>(apContainerRef) : TESObjectREFR_GetOwner(apContainerRef);
-            result = BGSInventoryItem_GetStealValue(entry, item, auiStackID, aiAmountToTake, abDefaultStolen);
+            InventoryItem* powner = apContainerRef->AsItem() ? reinterpret_cast<InventoryItem*>(apContainerRef) : TESObjectREFR_GetOwner(apContainerRef);
+            result = BGSInventoryItem_GetStealValue(pitem, powner, auiStackID, aiAmountToTake, abDefaultStolen);
         }
     }
     return result;
@@ -572,15 +572,15 @@ void BGSInventoryInterface_GetEquippedItemData(BGSInventoryInterface* a, void* a
     Owner* owner = BGSInventoryInterface_RequestInventoryItem(a, arHandleID);
     if (owner)
     {
-        Entry* entry = BGSInventoryItem_GetStackAt(owner, auiStackID);
-        void* extra = entry ? ExtraDataList_GetInstanceData(entry->field18) : 0;
+        Entry* pstack = BGSInventoryItem_GetStackAt(owner, auiStackID);
+        void* extra = pstack ? ExtraDataList_GetInstanceData(pstack->field18) : 0;
         BGSObjectInstance_operator_assign(arData, BGSObjectInstance_ctor_TESForm(owner->source, extra));
-        if (entry)
+        if (pstack)
         {
-            arData->uiStackCount = entry->value;
-            arData->low = entry->word.low;
-            arData->flagA = entry->byte.flagA;
-            arData->flagB = entry->byte.flagB;
+            arData->uiStackCount = pstack->value;
+            arData->low = pstack->word.low;
+            arData->flagA = pstack->byte.flagA;
+            arData->flagB = pstack->byte.flagB;
         }
     }
 }
@@ -1432,12 +1432,12 @@ struct LocalFn { unsigned int* a; unsigned int* b; unsigned int* c; };
 int BGSInventoryItem_ForEachStack_lambda_4d59f1ce(BGSInventoryItem* self, LocalFn* arFunctor)
 {
  int r = 1;
- Stack* s = self->stacks;
- while (s != 0) {
-    if (!s->extra->GetExtraFlag((EXTRA_FLAGS_ENUM)0x20)) {
-        *arFunctor->a = *arFunctor->b; *arFunctor->c = s->count; r = 0;
+ Stack* pstack = self->stacks;
+ while (pstack != 0) {
+    if (!pstack->extra->GetExtraFlag((EXTRA_FLAGS_ENUM)0x20)) {
+        *arFunctor->a = *arFunctor->b; *arFunctor->c = pstack->count; r = 0;
     } else { ++*arFunctor->b; r = 1; }
-    s = s->next;
+    pstack = pstack->next;
  if (r == 1) continue;
  break;
  }

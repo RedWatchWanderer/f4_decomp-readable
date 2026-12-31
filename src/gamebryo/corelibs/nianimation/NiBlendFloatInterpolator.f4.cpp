@@ -77,10 +77,10 @@ static_assert(sizeof(NiBlendFloatInterpolator) == 80, "layout");
 NiObject* NiBlendFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kBlendInterpolator);
-    NiBlendFloatInterpolator* clone = new NiBlendFloatInterpolator;
-    NiBlendInterpolator::CopyMembers(clone, kCloning);
-    clone->m_fFloatValue = m_fFloatValue;
-    return clone;
+    NiBlendFloatInterpolator* pkObject = new NiBlendFloatInterpolator;
+    NiBlendInterpolator::CopyMembers(pkObject, kCloning);
+    pkObject->m_fFloatValue = m_fFloatValue;
+    return pkObject;
 }
 }   // namespace ns_NiBlendFloatInterpolator_CreateClone
 

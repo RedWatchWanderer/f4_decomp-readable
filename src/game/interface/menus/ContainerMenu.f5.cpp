@@ -212,7 +212,7 @@ protected:
 
 // src: PC_PDB_2019 0x1412668d0
 bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) const {
-  bool bResult = false;
+  bool bresult = false;
   if (eMode == 2 && !bPlantedExplosiveWeapon) {
     float fhasPerk = 0.0f;
     NiPointer<TESObjectREFR> spcontainer;
@@ -224,17 +224,17 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
         TESForm *pObject = arItem.object;
         TESObjectWEAP *pWeapon = pObject->formType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;
         if (pWeapon && (unsigned char)(pWeapon->type - 10) <= 1) {
-          BGSProjectile *pProjectile = pWeapon->GetProjectile(pWeapon->ammo, 0);
-          if (pProjectile && pProjectile->explosion) {
+          BGSProjectile *pprojectile = pWeapon->GetProjectile(pWeapon->ammo, 0);
+          if (pprojectile && pprojectile->explosion) {
             Actor *pActor = spcontainer.ptr->formType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
             if (pActor && !pActor->QInvulnerable() && !pActor->currentProcess->GetPlantedExplosive())
-              bResult = true;
+              bresult = true;
           }
         }
       }
     }
   }
-  return bResult;
+  return bresult;
 }
 }   // namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon
 
@@ -1434,11 +1434,11 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
 
         if (bValid)
         {
-            const ExtraDataList* pExtra = arItem.GetExtraDataAt(auiStackID);
-            if (pExtra)
+            const ExtraDataList* pextra = arItem.GetExtraDataAt(auiStackID);
+            if (pextra)
             {
                 nsContainerMenu::CanPickPocketAliasChecker checker;
-                pExtra->ForEachAliasInExtraInstanceArray(checker);
+                pextra->ForEachAliasInExtraInstanceArray(checker);
                 bValid = checker.QCanPickpocket();
             }
         }

@@ -449,8 +449,8 @@ hkBool CachedRaycastData::castRay(const hkVector4f& arFromWS, const hkVector4f& 
         pWorld->PickObject(pickData);
     }
 
-    bool bHit = pickData.HasHit();
-    if (bHit)
+    bool bcastResult = pickData.HasHit();
+    if (bcastResult)
     {
         if (pickData.npResult.m_normal.dot<3>(hkVector4f(0.0f, 0.0f, 1.0f, 0.0f)).getReal() > 0.0f)
         {
@@ -460,12 +460,12 @@ hkBool CachedRaycastData::castRay(const hkVector4f& arFromWS, const hkVector4f& 
         }
         else
         {
-            bHit = false;
+            bcastResult = false;
         }
     }
 
-    bGraphCastResults = bGraphCastResults || bHit;
-    return bHit;
+    bGraphCastResults = bGraphCastResults || bcastResult;
+    return bcastResult;
 }
 }   // namespace ns_CachedRaycastData_castRay_BGSFootIkRaycastInterfaceDB
 
@@ -838,10 +838,10 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
         else
         {
             bIgnoreRef = true;
-            NiAVObject* p3D = spref->Get3D(false);
-            if (p3D)
+            NiAVObject* p3d = spref->Get3D(false);
+            if (p3d)
             {
-                bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(p3D);
+                bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(p3d);
                 if (pCollisionObject)
                 {
                     void* pSystem = bhkNPCollisionObject_GetWorld(pCollisionObject);

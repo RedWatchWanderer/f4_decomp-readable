@@ -161,19 +161,19 @@ extern int BSVisit_TraverseScenegraphNPCollision_lambda_4361ad20(NiAVObject*, co
 
 // src: PC_PDB_2019 0x140483d80
 void CreateAttachRefController(TESObjectREFR& arParent, NiAVObject* apParent3D, TESObjectREFR& arChild) {
-    NiAVObject* child = ReferenceMethods::of(arChild).Get3D(&arChild);
-    if (!apParent3D || !child)
+    NiAVObject* pchild3D = ReferenceMethods::of(arChild).Get3D(&arChild);
+    if (!apParent3D || !pchild3D)
         return;
-    BSAttachRefController* controller = NiObjectNET_GetController(child, &BSAttachRefController_ms_RTTI);
-    if (controller) {
-        if (controller->pParent == apParent3D)
+    BSAttachRefController* pattachedRefController = NiObjectNET_GetController(pchild3D, &BSAttachRefController_ms_RTTI);
+    if (pattachedRefController) {
+        if (pattachedRefController->pParent == apParent3D)
             return;
     } else {
         void* storage = operator_new(sizeof(BSAttachRefController));
-        controller = storage ? BSAttachRefController_ctor(storage) : 0;
+        pattachedRefController = storage ? BSAttachRefController_ctor(storage) : 0;
     }
-    controller->methods->SetTarget(controller, child);
-    BSAttachRefController_SetParent(controller, arParent, apParent3D);
+    pattachedRefController->methods->SetTarget(pattachedRefController, pchild3D);
+    BSAttachRefController_SetParent(pattachedRefController, arParent, apParent3D);
     NiTransform transform;
     NiTransform initialtransform;
     initialtransform.m_fScale = 1.0f;
@@ -182,7 +182,7 @@ void CreateAttachRefController(TESObjectREFR& arParent, NiAVObject* apParent3D, 
         ExtraDataList_SetAttachNodeInitialTransform(arParent.spExtraList.pPtr, initialtransform);
     }
     transform.m_fScale = 1.0f;
-    CopyLocalTransform(transform, child->m_LocalTransform);
+    CopyLocalTransform(transform, pchild3D->m_LocalTransform);
     if (TESObjectREFR_IsMarker(&arChild)) {
         NiPoint3 childangle, childloc;
         ReferenceMethods::of(arChild).GetAngle(&arChild, childangle);
@@ -195,17 +195,17 @@ void CreateAttachRefController(TESObjectREFR& arParent, NiAVObject* apParent3D, 
     NiTransform invert;
     invert.m_fScale = 1.0f;
     InvertTransform(initialtransform, invert);
-    BSAttachRefController_SetOffset(controller, ComposeTransforms(invert, transform));
+    BSAttachRefController_SetOffset(pattachedRefController, ComposeTransforms(invert, transform));
     TESObjectCELL_QueueAnimatedRefOperation(&arChild, true);
-    NiPointer<BSXFlags> flags = static_cast<BSXFlags*>(NiObjectNET_GetExtraData(child, BSXFlags_TagS));
-    if (flags) {
-        NiPointer<BSXFlags> oldFlags(flags);
-        NiObjectNET_RemoveExtraData(child, BSXFlags_TagS);
-        flags = NiObjectNET_GetOrCreateExtraData_lambda_24564d09(child, BSXFlags_TagS, CreateFlags());
-        flags->m_iValue = oldFlags->m_iValue | 0x100;
+    NiPointer<BSXFlags> spflags = static_cast<BSXFlags*>(NiObjectNET_GetExtraData(pchild3D, BSXFlags_TagS));
+    if (spflags) {
+        NiPointer<BSXFlags> oldFlags(spflags);
+        NiObjectNET_RemoveExtraData(pchild3D, BSXFlags_TagS);
+        spflags = NiObjectNET_GetOrCreateExtraData_lambda_24564d09(pchild3D, BSXFlags_TagS, CreateFlags());
+        spflags->m_iValue = oldFlags->m_iValue | 0x100;
     } else {
-        flags = NiObjectNET_GetOrCreateExtraData_lambda_24564d09(child, BSXFlags_TagS, CreateFlags());
-        flags->m_iValue |= 0x100;
+        spflags = NiObjectNET_GetOrCreateExtraData_lambda_24564d09(pchild3D, BSXFlags_TagS, CreateFlags());
+        spflags->m_iValue |= 0x100;
     }
     if (arChild.pLoadedData)
         arChild.pLoadedData->flags |= 0x2000;

@@ -118,21 +118,21 @@ namespace BSResource
     {
         const char* source = static_cast<const char*>(apBuffer);
         uint64_t remaining = auiBytes;
-        uint64_t uiwritten = 0;
+        uint64_t uitotalwrite = 0;
         uint64_t uiwrite = 0;
         void* pdest;
 
-        ErrorCode result;
+        ErrorCode eresult;
         uint64_t available;
         // Scope the lock output so its lifetime ends before the flush path.
         {
             uint64_t uiavail = 0;
             pdest = 0;
-            result = LockAtWrite(pdest, uiavail, auiPosition);
-            if (result == EC_NONE)
+            eresult = LockAtWrite(pdest, uiavail, auiPosition);
+            if (eresult == EC_NONE)
                 available = uiavail;
         }
-        if (result == EC_NONE)
+        if (eresult == EC_NONE)
         {
             char* destination = static_cast<char*>(pdest);
             do
@@ -146,7 +146,7 @@ namespace BSResource
                     memcpy_s(destination, static_cast<unsigned int>(available), source, uiwrite);
                     uiPosInStream += uiwrite;
                     source += uiwrite;
-                    uiwritten += uiwrite;
+                    uitotalwrite += uiwrite;
                     remaining -= uiwrite;
                     available -= static_cast<unsigned int>(uiwrite);
                 }
@@ -154,22 +154,22 @@ namespace BSResource
                 {
                     void* const& buffer = pBuffer;
                     uint64_t flushed = 0;
-                    result = Traits::Write(rStream, buffer, uiBufferSize, flushed);
+                    eresult = Traits::Write(rStream, buffer, uiBufferSize, flushed);
                     uiStartPosInStream = uiPosInStream;
                     available = uiBufferSize;
                     uiEndPosInStream = uiStartPosInStream + available;
 
-                    if (result == EC_NONE && remaining >= available)
+                    if (eresult == EC_NONE && remaining >= available)
                     {
                         uint64_t directBytes = remaining - remaining % available;
                         if (directBytes != 0)
                         {
-                            result = Traits::Write(rStream, source, directBytes, uiwrite);
-                            if (result == EC_NONE)
+                            eresult = Traits::Write(rStream, source, directBytes, uiwrite);
+                            if (eresult == EC_NONE)
                             {
                                 uiPosInStream += uiwrite;
                                 source += uiwrite;
-                                uiwritten += uiwrite;
+                                uitotalwrite += uiwrite;
                                 remaining -= uiwrite;
                                 if (uiwrite == directBytes)
                                 {
@@ -190,12 +190,12 @@ namespace BSResource
                     const uint64_t offset = uiPosInStream - uiStartPosInStream;
                     destination = static_cast<char*>(buffer) + offset;
                 }
-            } while (result == EC_NONE);
+            } while (eresult == EC_NONE);
         }
 
         uiFlags &= ~SF_LOCKED;
-        auiWrite = uiwritten;
-        return result;
+        auiWrite = uitotalwrite;
+        return eresult;
     }
 
     template ErrorCode StreamBuffer<LooseFileSBTraits>::WriteAt(const void*, uint64_t, uint64_t, uint64_t&);

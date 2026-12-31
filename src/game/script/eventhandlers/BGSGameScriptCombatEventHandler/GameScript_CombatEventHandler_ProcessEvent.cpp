@@ -301,9 +301,9 @@ CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
   TESObjectREFR *target = arEvt.GetTarget();
   TESObjectREFR *pcause = arEvt.GetCause();
   TESForm *psource = 0;
-  unsigned sourceID = arEvt.GetSourceFormID();
-  if (sourceID) {
-    psource = TESForm_GetFormByNumericID(sourceID);
+  unsigned uisourceFormID = arEvt.GetSourceFormID();
+  if (uisourceFormID) {
+    psource = TESForm_GetFormByNumericID(uisourceFormID);
     if (psource) {
       unsigned type = psource->cFormType;
       if (!(type == 24 || type == 25 || type == 33 || type == 43 || type == 48 || type == 90))
@@ -311,9 +311,9 @@ CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
     }
   }
   TESForm *pprojectile = 0;
-  unsigned projectileID = arEvt.GetProjectileFormID();
-  if (projectileID) {
-    TESForm *form = TESForm_GetFormByNumericID(projectileID);
+  unsigned uiprojectileFormID = arEvt.GetProjectileFormID();
+  if (uiprojectileFormID) {
+    TESForm *form = TESForm_GetFormByNumericID(uiprojectileFormID);
     if (form && form->cFormType == 51)
       pprojectile = form;
   }

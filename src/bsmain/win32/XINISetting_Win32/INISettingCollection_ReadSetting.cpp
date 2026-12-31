@@ -50,17 +50,17 @@ bool INISettingCollection::ReadSetting(Setting& arSetting) {
     unsigned int g;
     unsigned int b;
     unsigned int a;
-    bool bResult = false;
+    bool bres = false;
     if (arSetting.pKey) {
-        bool bNeedsOpen = (pHandle == 0);
-        if (bNeedsOpen) {
+        bool bopen = (pHandle == 0);
+        if (bopen) {
             Open(true);
         }
         if (pHandle) {
-            Setting::SETTING_TYPE eType = Setting::DataType(arSetting.pKey);
+            Setting::SETTING_TYPE etype = Setting::DataType(arSetting.pKey);
             MainKey(arSetting, pmainKey);
             SubKey(arSetting, psubKey);
-            switch (static_cast<int>(eType)) {
+            switch (static_cast<int>(etype)) {
                 case kString:
                     if (strcmp(pmainKey, "LANGUAGE") == 0) {
                         GetPrivateProfileStringA("General", "sLanguage", sLanguage.uValue.str, plangBuffer, 1024, pSettingFile);
@@ -76,22 +76,22 @@ bool INISettingCollection::ReadSetting(Setting& arSetting) {
                 case kFloat:
                     BSsprintf(sDefault, sizeof(sDefault), "%f", arSetting.uValue.f);
                     if (GetPrivateProfileStringA(pmainKey, psubKey, sDefault, pbuffer, sizeof(pbuffer), pSettingFile)) {
-                        bResult = (sscanf(pbuffer, "%f", &arSetting.uValue.f) == 1);
-                        if (bResult) {
+                        bres = (sscanf(pbuffer, "%f", &arSetting.uValue.f) == 1);
+                        if (bres) {
                             SettingHandlerMap::SettingUpdated(arSetting);
                         }
                     }
                     break;
                 case kRGB:
                     if (GetPrivateProfileStringA(pmainKey, psubKey, "", pbuffer, sizeof(pbuffer), pSettingFile)) {
-                        bResult = (sscanf(pbuffer, "%u,%u,%u", &r, &g, &b) == 3);
+                        bres = (sscanf(pbuffer, "%u,%u,%u", &r, &g, &b) == 3);
                         arSetting.uValue.u = ((((r << 8) | (g & 0xFF)) << 8 | (b & 0xFF)) << 8) | 0xFF;
                         SettingHandlerMap::SettingUpdated(arSetting);
                     }
                     break;
                 case kRGBA:
                     if (GetPrivateProfileStringA(pmainKey, psubKey, "", pbuffer, sizeof(pbuffer), pSettingFile)) {
-                        bResult = (sscanf(pbuffer, "%u,%u,%u,%u", &r, &g, &b, &a) == 4);
+                        bres = (sscanf(pbuffer, "%u,%u,%u,%u", &r, &g, &b, &a) == 4);
                         arSetting.uValue.u = ((((r << 8) | (g & 0xFF)) << 8 | (b & 0xFF)) << 8) | (a & 0xFF);
                         SettingHandlerMap::SettingUpdated(arSetting);
                     }
@@ -109,9 +109,9 @@ bool INISettingCollection::ReadSetting(Setting& arSetting) {
                     break;
             }
         }
-        if (bNeedsOpen) {
+        if (bopen) {
             Close();
         }
     }
-    return bResult;
+    return bres;
 }

@@ -274,10 +274,10 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
           }
         } else if (speaker && IsTrespassing(speaker)) {
           Actor_EndInterruptPackage(apActor, false);
-          TrespassPackage *trespass = speaker->spExtraList.pPtr->GetTrespassPackage();
-          if (trespass)
-            trespass->ModWarning(0);
-          Actor_InitiateTresPassPackage(apActor, trespass);
+          TrespassPackage *ptrespack = speaker->spExtraList.pPtr->GetTrespassPackage();
+          if (ptrespack)
+            ptrespack->ModWarning(0);
+          Actor_InitiateTresPassPackage(apActor, ptrespack);
         } else {
           AIProcess_AddToProcedureIndexRunning(process, apActor, 2);
         }

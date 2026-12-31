@@ -148,19 +148,19 @@ public:
 // src: PC_PDB_2019 0x1406c1b60.
 void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
 {
-    BGSProcedureAcquireExecState& rExec = (BGSProcedureAcquireExecState&)*(BGSProcedureAcquireExecState*)arContext.pExecState;
+    BGSProcedureAcquireExecState& rexecState = (BGSProcedureAcquireExecState&)*(BGSProcedureAcquireExecState*)arContext.pExecState;
     Actor& rActor = arContext.rParams.rActor;
-    if (rExec.uiCount == 0x7fffffff) {
+    if (rexecState.uiCount == 0x7fffffff) {
         uint32_t uiCount = 1;
         const BGSPackageDataInt* pCount = static_cast<const BGSPackageDataInt*>(kParams.GetParam(1, arContext.rParams.pPackageParams));
         if (pCount)
             uiCount = pCount->iValue;
-        rExec.uiCount = uiCount;
+        rexecState.uiCount = uiCount;
     }
-    if (rExec.uiCount > 0) {
+    if (rexecState.uiCount > 0) {
         NiPointer<TESObjectREFR> spacquireRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExec.hAcquireRef, spacquireRef);
-        if (!rExec.pAcquired || !spacquireRef) {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hAcquireRef, spacquireRef);
+        if (!rexecState.pAcquired || !spacquireRef) {
             IAITarget* pTarget = static_cast<BGSPackageDataTarget*>(kParams.GetParam(0, arContext.rParams.pPackageParams));
             bool bValid = false;
             if (pTarget) {
@@ -174,12 +174,12 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
                 bool bB = pB ? pB->bValue : false;
                 bool bC = pC ? pC->bValue : false;
                 do {
-                    bValid = rExec.SetTargetIfValid(*pTarget, targContext, bA, bB, bC);
+                    bValid = rexecState.SetTargetIfValid(*pTarget, targContext, bA, bB, bC);
                     if (bValid)
                         break;
                 } while (pTarget->HasNextTarget() ? (pTarget->NextTarget(), true) : false);
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExec.hAcquireRef, spacquireRef);
-                if (!bValid || !rExec.pAcquired || !spacquireRef)
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hAcquireRef, spacquireRef);
+                if (!bValid || !rexecState.pAcquired || !spacquireRef)
                     arContext.SetNodeFailed();
             } else {
                 arContext.SetNodeFailed();
@@ -362,32 +362,32 @@ protected:
 // src: PC_PDB_2019 0x1406c1f20
 void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
 {
-    BGSProcedureAcquireExecState& rExecState = static_cast<BGSProcedureAcquireExecState&>(arContext.rExecState);
-    Actor* pActor = arContext.rParams.pActor;
+    BGSProcedureAcquireExecState& rexecState = static_cast<BGSProcedureAcquireExecState&>(arContext.rExecState);
+    Actor* ractor = arContext.rParams.pActor;
 
-    if (rExecState.eAcquireType == 0 && rExecState.pTargetObj == 0)
+    if (rexecState.eAcquireType == 0 && rexecState.pTargetObj == 0)
     {
         return;
     }
 
-    AIProcess* pProcess = pActor->pCurrentProcess;
-    if (!pProcess || !AIProcess_GetPackageThatIsRunning_2(pProcess))
+    AIProcess* pproc = ractor->pCurrentProcess;
+    if (!pproc || !AIProcess_GetPackageThatIsRunning_2(pproc))
     {
         return;
     }
 
     NiPointer<TESObjectREFR> spTemp;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExecState.hTarget, spTemp);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hTarget, spTemp);
     ScopedTargetRef sptarget(spTemp.m_pObject);
     if (!sptarget.m_pObject)
     {
         return;
     }
 
-    uint32_t uiSitSleep = pActor->actorState.GetSitSleepState();
+    uint32_t uiSitSleep = ractor->actorState.GetSitSleepState();
     if (uiSitSleep != 3 && uiSitSleep != 7)
     {
-        switch (rExecState.eAcquireType)
+        switch (rexecState.eAcquireType)
         {
         case 0:
             SubProcedureComplete(arContext, true);
@@ -417,7 +417,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
                 }
                 else if (pAllowKill && pAllowKill->GetBool())
                 {
-                    pProcess->EnterCombat(pActor, sptarget.m_pObject->AsActor(), 0);
+                    pproc->EnterCombat(ractor, sptarget.m_pObject->AsActor(), 0);
                 }
             }
             else
@@ -431,9 +431,9 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
             break;
         }
     }
-    else if (pActor->IsInSittingSleepingState(false))
+    else if (ractor->IsInSittingSleepingState(false))
     {
-        pActor->StandUp();
+        ractor->StandUp();
     }
 }
 }   // namespace ns_BGSProcedureAcquire_ProcessHigh

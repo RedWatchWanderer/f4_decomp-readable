@@ -308,14 +308,14 @@ namespace VANS {
 
 // src: PC_PDB_2019 0x140bd4430
 void SetShowEffect(bool abShow) {
-    MagicItem* pSpell = VANSpellObject_pForm;
+    MagicItem* pspell = VANSpellObject_pForm;
     MagicCaster* pCaster = pPlayer_2->GetMagicCaster(2);
-    if (pSpell && pCaster) {
+    if (pspell && pCaster) {
         Actor* pPlayer = pPlayer_2;
         const ActorValueInfo& rAV = *BSTSingletonImplicit<ActorValue>::QInstance().pVANS;
         if (pPlayer->GetActorValue(rAV) != 0.0f) {
-            if (!pPlayer_2->kMagicTarget.IsSpellTarget(pSpell) && abShow) {
-                pCaster->CastSpellImmediate(pSpell, false, pPlayer_2, 1.0f, false, 0.0f, 0);
+            if (!pPlayer_2->kMagicTarget.IsSpellTarget(pspell) && abShow) {
+                pCaster->CastSpellImmediate(pspell, false, pPlayer_2, 1.0f, false, 0.0f, 0);
             } else if (!abShow) {
                 pCaster->InterruptCast(false);
             }
@@ -446,39 +446,39 @@ void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
     return;
   if (!(apEvent->IsDown() || apEvent->IsUp()))
     return;
-  const BSFixedString &userEvent = apEvent->QUserEvent();
-  bool bDown = apEvent->IsDown();
-  if (userEvent == QCancel()) {
+  const BSFixedString &revent = apEvent->QUserEvent();
+  bool bbuttonJustPressed = apEvent->IsDown();
+  if (revent == QCancel()) {
     if (bCancelHeld) {
       if (eStateIndex == 5)
         BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(true, false, false);
       else if ((unsigned)(eStateIndex - 3) <= 1)
         CancelTargetSelect();
     }
-    bCancelHeld = bDown;
-  } else if (apEvent->IsUp() && userEvent == UserEvents::QClick() && (unsigned)(eStateIndex - 3) <= 1) {
+    bCancelHeld = bbuttonJustPressed;
+  } else if (apEvent->IsUp() && revent == UserEvents::QClick() && (unsigned)(eStateIndex - 3) <= 1) {
     if (!MousePickTarget()) {
       float fRatio = (float)BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY / (float)BSGraphics_gState_uiBackBufferHeight;
       if (fRatio < 0.9f)
         QueueAction();
     }
-  } else if (bDown) {
-    if (userEvent == UserEvents::QNextTarget() || userEvent == UserEvents::QPrevTarget()) {
+  } else if (bbuttonJustPressed) {
+    if (revent == UserEvents::QNextTarget() || revent == UserEvents::QPrevTarget()) {
       if (uiHeadingTargetIndex != (unsigned)-1)
-        CycleTarget(userEvent == UserEvents::QNextTarget());
-    } else if (userEvent == UserEvents::QZoomIn()) {
+        CycleTarget(revent == UserEvents::QNextTarget());
+    } else if (revent == UserEvents::QZoomIn()) {
       if (TargetsA.size != 0 && (unsigned)(eStateIndex - 3) <= 1)
         SetMenuState((MenuStateIndex)((eStateIndex == 3) + 3));
-    } else if (userEvent == UserEvents::QNextPart() || userEvent == UserEvents::QPrevPart()) {
-      CycleBodyPart(userEvent == UserEvents::QNextPart());
-    } else if (userEvent == UserEvents::QPick()) {
+    } else if (revent == UserEvents::QNextPart() || revent == UserEvents::QPrevPart()) {
+      CycleBodyPart(revent == UserEvents::QNextPart());
+    } else if (revent == UserEvents::QPick()) {
       if ((unsigned)(eStateIndex - 3) <= 1) {
         QueueAction();
         SetMenuState(STATE_3);
       }
-    } else if (userEvent == UserEvents::QAccept() || apEvent->strUserEvent == UserEvents::QActivate()) {
+    } else if (revent == UserEvents::QAccept() || apEvent->strUserEvent == UserEvents::QActivate()) {
       StartPlayback();
-    } else if (userEvent == UserEvents::QApplyCritical()) {
+    } else if (revent == UserEvents::QApplyCritical()) {
       ExecuteCritical();
     }
   }
@@ -803,19 +803,19 @@ extern unsigned int BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBac
 using namespace VATSMenuPrivate;
 // src: PC_PDB_2019 0x140bdb8b0
 bool VatsMenuObj::MousePickTarget() {
-  NiCamera *camera = Main_spWorldRoot->pCamera;
+  NiCamera *pCamera = Main_spWorldRoot->pCamera;
   NiPoint3 dir, origin;
-  camera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosX, BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY, origin, dir,
+  pCamera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosX, BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY, origin, dir,
                            (float)BSGraphics_gState_uiBackBufferWidth, (float)BSGraphics_gState_uiBackBufferHeight);
   dir.Unitize();
   float bestZ = 3.402823466e+38f;
   unsigned int bestIndex = (unsigned int)-1;
   for (unsigned int i = 0; i < TargetsA.size; ++i) {
-    NiAVObject *p3D = TargetsA[TargetsByHeadingA[i].uiTargetIndex]->GetCurrent3D();
+    NiAVObject *pRagDoll = TargetsA[TargetsByHeadingA[i].uiTargetIndex]->GetCurrent3D();
     float pickLength = 10000.0f;
-    if (Projectile::PickSceneGraph(p3D, origin, dir, pickLength, false)) {
+    if (Projectile::PickSceneGraph(pRagDoll, origin, dir, pickLength, false)) {
       float screenZ, screenX, screenY;
-      camera->WorldPtToScreenPt3(p3D->world.translate, screenX, screenY, screenZ, 1e-5f);
+      pCamera->WorldPtToScreenPt3(pRagDoll->world.translate, screenX, screenY, screenZ, 1e-5f);
       if (screenZ < bestZ) {
         bestZ = screenZ;
         bestIndex = i;
@@ -889,11 +889,11 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
     return;
   if (eStateIndex != 3 || TargetBodyPartsA.size <= 0)
     return;
-  int x = apEvent->iCursorPosX, y = apEvent->iCursorPosY;
-  int width = BSGraphics_gState_uiScreenWidth, height = BSGraphics_gState_uiScreenHeight;
-  NiCamera *camera = Main_spWorldRoot->camera;
+  int icursorX = apEvent->iCursorPosX, icursorY = apEvent->iCursorPosY;
+  int width = BSGraphics_gState_uiScreenWidth, screenHeightC = BSGraphics_gState_uiScreenHeight;
+  NiCamera *pCamera = Main_spWorldRoot->camera;
   NiPoint3 dir, origin;
-  camera->WindowPointToRay(x, y, origin, dir,
+  pCamera->WindowPointToRay(icursorX, icursorY, origin, dir,
                            static_cast<float>(BSGraphics_gState_uiBackBufferWidth),
                            static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
   float best = -FLT_MAX;
@@ -904,30 +904,30 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
     if (!node)
       continue;
     NiPoint3 worldTrans = node->m_kWorld.m_Translate;
-    if (y < topEdge) {
+    if (icursorY < topEdge) {
       float screenX, screenY, screenZ;
-      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY > 1.0f) {
         selected = i;
         break;
       }
-    } else if (y >= height - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+    } else if (icursorY >= screenHeightC - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY < 0.0f) {
         selected = i;
         break;
       }
-    } else if (x < static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+    } else if (icursorX < static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX < 0.0f) {
         selected = i;
         break;
       }
-    } else if (x >= width - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+    } else if (icursorX >= width - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX > 1.0f) {
         selected = i;
         break;
@@ -1020,8 +1020,8 @@ int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigne
     Actor* b = asActor(pThis->GetTarget(auiIndex2));
     int priorityA = a && !Actor_GetHostileToActor(a, pPlayer_2) ? 1 : 0;
     int priorityB = b && !Actor_GetHostileToActor(b, pPlayer_2) ? 1 : 0;
-    int difference = priorityA - priorityB;
-    if (!difference)
+    int isortVal = priorityA - priorityB;
+    if (!isortVal)
     {
         NiPoint3 deltaA = pThis->GetTarget(auiIndex1)->data.Location - NiPoint3A(cameraPosition(*pcamPos));
         const TESObjectREFR* targetB = pThis->GetTarget(auiIndex2);
@@ -1031,23 +1031,23 @@ int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigne
         const NiPoint4 posB = reinterpret_cast<const NiPoint4&>(targetB->data.Location);
         NiPoint3 deltaB = NiPoint3A(_mm_sub_ps(_mm_load_ps(posB.m_pt), origin));
         float forwardA = deltaA.Dot(directionA);
-        float forwardB = deltaB.Dot(*pcamVec);
-        if (forwardA < 0.0f && forwardB >= 0.0f)
+        float ftarget2Dot = deltaB.Dot(*pcamVec);
+        if (forwardA < 0.0f && ftarget2Dot >= 0.0f)
             return 1;
-        if (forwardB < 0.0f && forwardA >= 0.0f)
+        if (ftarget2Dot < 0.0f && forwardA >= 0.0f)
             return -1;
 
-        float lengthA = deltaA.Length();
+        float ftarget1Dist = deltaA.Length();
         float lengthB = deltaB.Length();
-        float angleA = lengthA > 0.0f ? viewAngle(forwardA / lengthA) : 3.14159265358979323846f;
-        float angleB = lengthB > 0.0f ? viewAngle(forwardB / lengthB) : 3.14159265358979323846f;
-        float cost = (fVATSInitialTargetAngleWeight.Float() * angleA + 1.0f) * lengthA -
+        float angleA = ftarget1Dist > 0.0f ? viewAngle(forwardA / ftarget1Dist) : 3.14159265358979323846f;
+        float angleB = lengthB > 0.0f ? viewAngle(ftarget2Dot / lengthB) : 3.14159265358979323846f;
+        float cost = (fVATSInitialTargetAngleWeight.Float() * angleA + 1.0f) * ftarget1Dist -
                      (fVATSInitialTargetAngleWeight.Float() * angleB + 1.0f) * lengthB;
         if (cost < 0.0f)
             return -1;
         return cost > 0.0f ? 1 : 0;
     }
-    return difference;
+    return isortVal;
 }
 }   // namespace ns_VATSMenu_lambda_3cc52c5b_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

@@ -212,8 +212,8 @@ void BGSSynchronizedAnimationInstance::MoveActors() {
       if (spref) {
         Actor *actor = spref.m_pObject->cFormType == 65 ? static_cast<Actor *>(spref.m_pObject) : 0;
         if (actor && actor->pParentCell) {
-          bhkCharacterController *controller = Actor_GetCharController(actor);
-          if (controller && appTimer_fDelta > 0) {
+          bhkCharacterController *pcon = Actor_GetCharController(actor);
+          if (pcon && appTimer_fDelta > 0) {
             WorldLock lock(actor->pParentCell->GetHavokWorld());
             NiTransform actorTransform, inverseTransform;
             actorTransform.m_fScale = 1.0f;
@@ -231,7 +231,7 @@ void BGSSynchronizedAnimationInstance::MoveActors() {
             moveData.bVisible = true;
             moveData.bDeferMove = false;
             moveData.ForceAllowZTranslation = true;
-            controller->Move(moveData);
+            pcon->Move(moveData);
           }
         }
       }

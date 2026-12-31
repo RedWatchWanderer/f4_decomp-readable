@@ -769,13 +769,13 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 }
             } else if (pref) {
                 TESObjectCELL* pcell = pref->pParentCell;
-                TESWorldSpace* pworldSpace = TESObjectREFR_GetWorldSpace(pref);
+                TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(pref);
                 if (pcell && pcell->IsInterior()) {
                     uiLocationID = pcell->GetFormID();
-                } else if (pworldSpace) {
+                } else if (pworld) {
                     float fx = pref->data.Location.x;
                     float fy = pref->data.Location.y;
-                    uiLocationID = pworldSpace->GetFormID();
+                    uiLocationID = pworld->GetFormID();
                     icellX = Floor(fx) >> 12;
                     icellY = Floor(fy) >> 12;
                 }

@@ -135,21 +135,21 @@ bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const cha
     float fdist = 0.0f;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fdist))
         return false;
-    bool bDefault = false;
+    bool bupdate = false;
     if (fdist <= 0.0f) {
         fdist = 163840.0f;
-        bDefault = true;
+        bupdate = true;
     } else if (fdist > 163840.0f) {
         fdist = 163840.0f;
     }
-    NiCamera* pCamera = Main_spWorldRoot->pCamera;
-    if (pCamera) {
-        NiFrustum kfrustum = pCamera->m_kViewFrustum;
+    NiCamera* pcam = Main_spWorldRoot->pCamera;
+    if (pcam) {
+        NiFrustum kfrustum = pcam->m_kViewFrustum;
         if (fdist != kfrustum.m_fFar) {
             kfrustum.m_fFar = fdist;
-            pCamera->m_fMaxFarNearRatio = fdist / kfrustum.m_fNear;
-            pCamera->SetViewFrustum(kfrustum);
-            tes_2->pParent->pHolder->bDefaultClip = bDefault;
+            pcam->m_fMaxFarNearRatio = fdist / kfrustum.m_fNear;
+            pcam->SetViewFrustum(kfrustum);
+            tes_2->pParent->pHolder->bDefaultClip = bupdate;
         }
     }
     return true;
@@ -220,13 +220,13 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     } else if (f1stFOV == 0.0f) {
         f1stFOV = 80.0f;
     }
-    const float world = fFOV > 0.0f ? fFOV : -1.0f / fFOV;
+    const float ffov = fFOV > 0.0f ? fFOV : -1.0f / fFOV;
     const float firstPerson = f1stFOV > 0.0f ? f1stFOV : -1.0f / f1stFOV;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, world, NULL, NULL, false);
-    BSShaderManager_SetFOV(world);
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = world;
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = world;
-    BSSceneGraph_fDefaultWorldFOV.value.f = world;
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, ffov, NULL, NULL, false);
+    BSShaderManager_SetFOV(ffov);
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = ffov;
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = ffov;
+    BSSceneGraph_fDefaultWorldFOV.value.f = ffov;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefaultWorldFOV);
     BSSceneGraph_fDefault1stPersonFOV.value.f = firstPerson;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefault1stPersonFOV);

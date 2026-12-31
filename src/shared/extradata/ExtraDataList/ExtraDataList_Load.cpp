@@ -1564,8 +1564,8 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         for (unsigned index = 0; index < regionCount; ++index) {
             TESForm_AddCompileIndex(regionIds[index], apFile);
             TESRegionList* allRegions = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
-            if (TESRegion* region = allRegions->Find(regionIds[index]))
-                regions->Add(region);
+            if (TESRegion* pregion = allRegions->Find(regionIds[index]))
+                regions->Add(pregion);
         }
         SetRegionList(regions);
         break;

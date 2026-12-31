@@ -127,11 +127,11 @@ bool DoesNearFrustumCenterIntersectWaterPlane(NiCamera const& arCamera, TESWater
     NiPoint3 kUpOffset = kUp * frustum.m_fTop * frustum.m_fNear;
     NiPoint3 bottomCenterFrustum = kNearCenter - kUpOffset;
 
-    TESObjectCELL* pCell = tes_2->interiorCell;
-    if (!pCell && tes_2->GetWorldSpace())
-        pCell = tes_2->GetWorldSpace()->GetCellFromWorldCoord(bottomCenterFrustum);
-    if (pCell)
-        pCell->GetWaterHeight(bottomCenterFrustum, bottomHeight, &hwater);
+    TESObjectCELL* pcell = tes_2->interiorCell;
+    if (!pcell && tes_2->GetWorldSpace())
+        pcell = tes_2->GetWorldSpace()->GetCellFromWorldCoord(bottomCenterFrustum);
+    if (pcell)
+        pcell->GetWaterHeight(bottomCenterFrustum, bottomHeight, &hwater);
 
     bool collidingWater = bottomHeight >= bottomCenterFrustum.z;
     if (collidingWater)
@@ -141,10 +141,10 @@ bool DoesNearFrustumCenterIntersectWaterPlane(NiCamera const& arCamera, TESWater
     else
     {
         NiPoint3 topCenterFrustum = kUpOffset + kNearCenter;
-        if (!pCell || !(pCell->cCellFlags & 1))
-            pCell = tes_2->GetWorldSpace()->GetCellFromWorldCoord(bottomCenterFrustum);
-        if (pCell)
-            pCell->GetWaterHeight(topCenterFrustum, topHeight, &hwater);
+        if (!pcell || !(pcell->cCellFlags & 1))
+            pcell = tes_2->GetWorldSpace()->GetCellFromWorldCoord(bottomCenterFrustum);
+        if (pcell)
+            pcell->GetWaterHeight(topCenterFrustum, topHeight, &hwater);
         collidingWater = topHeight >= topCenterFrustum.z;
         if (collidingWater)
             rWaterHeight = topHeight;

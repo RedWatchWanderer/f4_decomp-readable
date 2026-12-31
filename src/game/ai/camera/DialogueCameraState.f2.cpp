@@ -270,10 +270,10 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
         return;
     }
     if (apEvent->iID == 11) {
-        const float fThreshold = fDialogueCameraLeftThumbstickExit_uValue_str;
+        const float fthreshhold = fDialogueCameraLeftThumbstickExit_uValue_str;
         bPlayerInputThisFrame = true;
         BSTSingletonSDMBase_pinstanceS_PlayerControls->kLastInputTime = NiPoint2_ZERO;
-        if (fabsf(apEvent->fXValue) > fThreshold || fabsf(apEvent->fYValue) > fThreshold) {
+        if (fabsf(apEvent->fXValue) > fthreshhold || fabsf(apEvent->fYValue) > fthreshhold) {
             fPlayerControlsTimer += appTimer_fRealTimeDelta;
             if (fPlayerControlsTimer > fDialogueCameraPlayerControlsTimer_uValue_str) {
                 pPlayer_2->StopDialogueCamera(false, false);

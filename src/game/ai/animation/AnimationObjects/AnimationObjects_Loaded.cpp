@@ -432,7 +432,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             bRemoved = true;
         } else {
             Entry(uiIndex)->spQueuedAnimObj = 0;
-            const char* pModelName = Entry(uiIndex)->pTESAnimObject->GetModel();
+            const char* pmodelfilename = Entry(uiIndex)->pTESAnimObject->GetModel();
             NiPointer<NiNode> spparentNode;
             BSModelDB::DBTraits::ArgsType argstype;
             argstype.uiLODFadeMult = 3;
@@ -446,7 +446,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             NiExtraData* pParentExtra = 0;
             NiExtraData* pExtraData = 0;
             BipedAnimPtr spbipedAnim(spref->GetBiped());
-            if (BSModelDB::Demand(pModelName, spparentNode, argstype) == BSResource::RC_OK) {
+            if (BSModelDB::Demand(pmodelfilename, spparentNode, argstype) == BSResource::RC_OK) {
                 pParentExtra = BipedAnim::FindParentExtra(spparentNode);
                 pExtraData = spparentNode->GetExtraData(BSBehaviorGraphExtraData_TagS);
             }
@@ -489,7 +489,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             {
                 NiAVObject* pLoaded3D = Entry(uiIndex)->spLoaded3D;
                 if (pLoaded3D)
-                    pLoaded3D->SetName(BSFixedString(pModelName));
+                    pLoaded3D->SetName(BSFixedString(pmodelfilename));
             }
             AnimationObject* pObject = Entry(uiIndex);
             if (!pObject->bAttachVisible && pObject->spLoaded3D)

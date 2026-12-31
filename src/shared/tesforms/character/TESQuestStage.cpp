@@ -775,9 +775,9 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
     }
 
     if (m_pOwner && pOwningStage) {
-        unsigned int stage = m_pOwner->uiStage;
-        unsigned short text = *(unsigned short*)((char*)pOwningStage + 0x18);
-        unsigned char index = ucIndex;
+        unsigned int uiquestID = m_pOwner->uiStage;
+        unsigned short usstageID = *(unsigned short*)((char*)pOwningStage + 0x18);
+        unsigned char ucitemID = ucIndex;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -787,13 +787,13 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
             void* vt = StageItemFinishedCallback_vftable;
             long* prc = (long*)&raw->m_uiRefCount;
             *prc = 0;
-            raw->uiQuestStage = stage;
-            raw->usLogText = text;
-            raw->ucIndex = index;
+            raw->uiQuestStage = uiquestID;
+            raw->usLogText = usstageID;
+            raw->ucIndex = ucitemID;
             raw->m_vtable = vt;
         }
         BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pcallback((REFREventCallbacks::IEventCallback*)raw);
-        TESObjectREFR_Events::SendQuestStage(stage, text, index, pcallback);
+        TESObjectREFR_Events::SendQuestStage(uiquestID, usstageID, ucitemID, pcallback);
     } else {
 done:
         if (m_pOwner && pOwningStage)

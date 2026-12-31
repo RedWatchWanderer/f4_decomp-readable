@@ -352,14 +352,14 @@ struct Self
 // Asks the stored object to resolve the index and records whether it did.
 extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode)
 {
-    int64_t out = 0;
-    if (self->object != 0 && self->object->slot9(index, mode, &out))
+    int64_t uipos = 0;
+    if (self->object != 0 && self->object->slot9(index, mode, &uipos))
     {
         self->found = 1;
-        return (int32_t)out;
+        return (int32_t)uipos;
     }
     self->found = 0;
-    return (int32_t)out;
+    return (int32_t)uipos;
 }
 
 // @f4 0x141cc60c0  bsmain/BSIOStream.cpp:89

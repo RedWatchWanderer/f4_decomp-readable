@@ -242,9 +242,9 @@ void BGSInventoryItem::Stack::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         // Give the reference the stack's instance data, if the stack has any.
         // Q14: the locked search is an inline member of the list; written out here under a scoped lock, the
         // list pointer is fetched again for the search.
-        ExtraInstanceData* pInstance = static_cast<ExtraInstanceData*>(spExtra->GetExtraDataLocked(0xba));
-        if (pInstance)
-            spref->spExtraList->SetInstanceData(pInstance->spInstanceData, pInstance->pBaseObject);
+        ExtraInstanceData* pinstanceDataExtra = static_cast<ExtraInstanceData*>(spExtra->GetExtraDataLocked(0xba));
+        if (pinstanceDataExtra)
+            spref->spExtraList->SetInstanceData(pinstanceDataExtra->spInstanceData, pinstanceDataExtra->pBaseObject);
 
         // The stack now shares the reference's extra data.
         spExtra = spref->spExtraList;
@@ -953,22 +953,22 @@ extern void ExtraTextDisplayData_SetCustomName_char(Entry1a81b0* e, void* p10);
 
 // src: PC_PDB_2019 0x1401a81b0
 void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arStack) {
-    ExtraDataList* sub = arStack->p18;
-    Entry1a81b0* e = ExtraDataList_GetTextData(sub);
-    if (!e) {
+    ExtraDataList* rextralist = arStack->p18;
+    Entry1a81b0* ptextData = ExtraDataList_GetTextData(rextralist);
+    if (!ptextData) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
-        e = mem ? ExtraTextDisplayData_ctor_ExtraDataList(mem) : 0;
+        ptextData = mem ? ExtraTextDisplayData_ctor_ExtraDataList(mem) : 0;
         {
-            ScopedWriteLock guard(&sub->lock20);
-            BaseExtraList_AddExtra(sub->sub8, e);
+            ScopedWriteLock guard(&rextralist->lock20);
+            BaseExtraList_AddExtra(rextralist->sub8, ptextData);
         }
     }
-    if (!e->q20 && !e->q28) {
-        e->flags10 |= 1;
-        ExtraTextDisplayData_SetCustomName_char(e, self->p10);
+    if (!ptextData->q20 && !ptextData->q28) {
+        ptextData->flags10 |= 1;
+        ExtraTextDisplayData_SetCustomName_char(ptextData, self->p10);
     }
 }
 }   // namespace ns_BGSInventoryItem_WriteTextExtra_WriteDataImpl
@@ -1153,43 +1153,43 @@ public:
 
 void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBaseObj, Stack& arStack)
 {
-    ExtraDataList* pExtra = arStack.spExtra.get();
+    ExtraDataList* rextralist = arStack.spExtra.get();
     bool bLocked = arStack.IsEquipLocked();
     pFoundObj = &arBaseObj;
     bEquipLocked = bLocked;
-    BGSObjectInstanceExtra* pInstanceExtra = static_cast<BGSObjectInstanceExtra*>(pExtra->GetByType(EXTRA_INSTANCE_DATA));
-    if (!pInstanceExtra) {
+    BGSObjectInstanceExtra* pextra = static_cast<BGSObjectInstanceExtra*>(rextralist->GetByType(EXTRA_INSTANCE_DATA));
+    if (!pextra) {
         if (!bAttach)
             return;
-        pInstanceExtra = new (MemoryManager::GetSingleton().Allocate(sizeof(BGSObjectInstanceExtra), 0, false)) BGSObjectInstanceExtra();
-        pExtra->AddExtra(pInstanceExtra);
-        if (!pInstanceExtra)
+        pextra = new (MemoryManager::GetSingleton().Allocate(sizeof(BGSObjectInstanceExtra), 0, false)) BGSObjectInstanceExtra();
+        rextralist->AddExtra(pextra);
+        if (!pextra)
             return;
     }
     uint32_t uiNumMods = static_cast<uint32_t>(-1);
     if (pMod) {
         if (bAttach) {
-            pInstanceExtra->AddMod(*pMod, ucSlotIndex, 1, true);
+            pextra->AddMod(*pMod, ucSlotIndex, 1, true);
             if (pSuccess) {
-                pInstanceExtra->RemoveInvalidMods(reinterpret_cast<const BGSAttachParentArray*>(arBaseObj.GetFormComponent('APPA')));
-                *pSuccess &= pInstanceExtra->HasMod(*pMod);
+                pextra->RemoveInvalidMods(reinterpret_cast<const BGSAttachParentArray*>(arBaseObj.GetFormComponent('APPA')));
+                *pSuccess &= pextra->HasMod(*pMod);
             }
         } else {
-            uint32_t uiOldNumMods = pSuccess ? pInstanceExtra->GetNumMods(false) : static_cast<uint32_t>(-1);
-            uiNumMods = pInstanceExtra->RemoveMod(pMod, ucSlotIndex);
+            uint32_t uiOldNumMods = pSuccess ? pextra->GetNumMods(false) : static_cast<uint32_t>(-1);
+            uiNumMods = pextra->RemoveMod(pMod, ucSlotIndex);
             if (pSuccess)
                 *pSuccess &= uiOldNumMods > uiNumMods;
         }
     }
-    pExtra->RemoveByType(EXTRA_MOD_RANK_DATA);
+    rextralist->RemoveByType(EXTRA_MOD_RANK_DATA);
     if (!pMod && !bAttach) {
         if (pSuccess)
             *pSuccess = true;
     } else if (uiNumMods != 0) {
-        pExtra->CreateInstanceData(&arBaseObj, true);
+        rextralist->CreateInstanceData(&arBaseObj, true);
         return;
     }
-    pExtra->RemoveByType(EXTRA_INSTANCE_DATA);
+    rextralist->RemoveByType(EXTRA_INSTANCE_DATA);
 }
 }   // namespace ns_BGSInventoryItem_ModifyModDataFunctor_WriteDataImpl
 

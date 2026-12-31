@@ -32,11 +32,11 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* 
 // equal and the bound's geometry matches.
 bool IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(bound, apObject);
-    if (equal) {
-        equal = SamePoint(bound->pointA, apObject->pointA);
-        equal &= SamePoint(bound->pointB, apObject->pointB);
-        equal &= bound->radius == apObject->radius;
+    bool bres = BSMultiBoundShape_IsEqual(bound, apObject);
+    if (bres) {
+        bres = SamePoint(bound->pointA, apObject->pointA);
+        bres &= SamePoint(bound->pointB, apObject->pointB);
+        bres &= bound->radius == apObject->radius;
     }
-    return equal;
+    return bres;
 }

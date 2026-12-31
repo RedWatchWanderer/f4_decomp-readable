@@ -116,8 +116,8 @@ bool NiString::ToPoint3(NiPoint3 &point) {
   memcpy(acSeps, str_empty_79, sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *pcContext;
-  NiString x(strtok_s(buffer, acSeps, &pcContext));
-  if (!x.ToFloat(point.x)) {
+  NiString kString(strtok_s(buffer, acSeps, &pcContext));
+  if (!kString.ToFloat(point.x)) {
     freeBuffer(buffer);
     return false;
   }

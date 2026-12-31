@@ -550,10 +550,10 @@ void LoadedAreaBound::ClearBound(unsigned int aiIndex)
     bhkNPCollisionObject*& slot = LoadedAreaBound_pBoundCollisionsAS[aiIndex];
     if (slot)
     {
-        hknpEventSignal& contact = pWorld->getEventSignal(hknpEventType::TYPE_0, slot->GetBodyId());
-        contact.unsubscribe(0, &LoadedAreaBound::ContactEvent);
-        hknpEventSignal& other = pWorld->getEventSignal(hknpEventType::TYPE_12);
-        other.unsubscribe(0, &LoadedAreaBound_BroadphaseExit);
+        hknpEventSignal& rtriggerSignal = pWorld->getEventSignal(hknpEventType::TYPE_0, slot->GetBodyId());
+        rtriggerSignal.unsubscribe(0, &LoadedAreaBound::ContactEvent);
+        hknpEventSignal& rbroadPhaseExtSignal = pWorld->getEventSignal(hknpEventType::TYPE_12);
+        rbroadPhaseExtSignal.unsubscribe(0, &LoadedAreaBound_BroadphaseExit);
         slot->RemoveFromWorld();
         delete slot;
         slot = 0;
@@ -721,12 +721,12 @@ protected:
 void LoadedAreaBound::ContactEvent(hknpEventHandlerInput const& arInput, hknpEvent const& arEvent) throw()
 {
     const hknpBodyPairEvent& rEvent = static_cast<const hknpBodyPairEvent&>(arEvent);
-    hknpBodyId bodyId = rEvent.bodyIds[arInput.m_bodiesAreReversed];
+    hknpBodyId boundId = rEvent.bodyIds[arInput.m_bodiesAreReversed];
     hknpBodyId otherId = rEvent.bodyIds[1 - arInput.m_bodiesAreReversed];
     if (!rEvent.bIgnore
-        && bodyId.isValid() && arInput.m_world->isBodyValid(bodyId)
+        && boundId.isValid() && arInput.m_world->isBodyValid(boundId)
         && otherId.isValid() && arInput.m_world->isBodyValid(otherId)) {
-        LoadedAreaBound_HitListS.Add(BodyContact(otherId, bodyId));
+        LoadedAreaBound_HitListS.Add(BodyContact(otherId, boundId));
     }
 }
 }   // namespace ns_LoadedAreaBound_ContactEvent
@@ -797,13 +797,13 @@ hkVector4f LoadedAreaBound::ComputeSpeedReflector(const hknpBodyId& arBoundId) c
 	hkVector4f reflector;
 	reflector.m_quad = xmm_3f8000003f8000003f8000003f800000;
 	hknpBodyId id = arBoundId;
-	bhkNPCollisionObject** ppWall = LoadedAreaBound_pBoundCollisionsAS;
-	for (; ppWall != LoadedAreaBound_pBoundCollisionsAS + 6; ++ppWall)
+	bhkNPCollisionObject** iter = LoadedAreaBound_pBoundCollisionsAS;
+	for (; iter != LoadedAreaBound_pBoundCollisionsAS + 6; ++iter)
 	{
-		if (*ppWall && (*ppWall)->AccessBody()->m_id == id)
+		if (*iter && (*iter)->AccessBody()->m_id == id)
 			break;
 	}
-	switch (ppWall - LoadedAreaBound_pBoundCollisionsAS)
+	switch (iter - LoadedAreaBound_pBoundCollisionsAS)
 	{
 	case 0:
 	case 1:
@@ -1354,16 +1354,16 @@ void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* t
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2089,9 +2089,9 @@ void BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTable
 
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2110,23 +2110,23 @@ void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatter
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy
@@ -2155,29 +2155,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

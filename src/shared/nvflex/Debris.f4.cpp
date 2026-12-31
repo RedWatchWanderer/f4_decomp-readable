@@ -198,20 +198,20 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
   ModelHandle hmodel;
   int error = BSModelDB_Demand_BSResource(path, &hmodel, &argstype);
   if (!error) {
-    NiAVObject *root = hmodel.entry->model;
+    NiAVObject *mesh = hmodel.entry->model;
     FlexExtAsset *asset =
-        NVFlex_ConvertMeshToFlexAsset(root, scale, particleSpacingScale, path);
-    root->translation.x = 0;
-    root->translation.y = 0;
-    root->translation.z = 0;
-    root->rotation = NiMatrix3_IDENTITY;
-    DebrisTemplate *result = new (MemoryManager_Allocate(
+        NVFlex_ConvertMeshToFlexAsset(mesh, scale, particleSpacingScale, path);
+    mesh->translation.x = 0;
+    mesh->translation.y = 0;
+    mesh->translation.z = 0;
+    mesh->rotation = NiMatrix3_IDENTITY;
+    DebrisTemplate *debris = new (MemoryManager_Allocate(
         GetMemoryManager(), sizeof(DebrisTemplate), 0, false)) DebrisTemplate;
-    result->asset = asset;
-    result->scale = scale;
-    result->path = AllocatePath(strlen(path) + 1);
-    strcpy(result->path, path);
-    return result;
+    debris->asset = asset;
+    debris->scale = scale;
+    debris->path = AllocatePath(strlen(path) + 1);
+    strcpy(debris->path, path);
+    return debris;
   } else {
     printf("%s:", path);
     if (error == 1)

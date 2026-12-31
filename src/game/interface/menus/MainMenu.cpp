@@ -695,9 +695,9 @@ void MainMenu::StartNewGame()
 {
     Main_DoBeforeNewOrLoad(this);
     Main_bGameSystemsShouldUpdate = 1;
-    uint32_t formId = 0;
-    sscanf_s(sCharGenQuest_G_uValue_str, str_x_2, &formId);
-    Form* form = TESForm_GetFormByNumericID(formId);
+    uint32_t uimainQuestID = 0;
+    sscanf_s(sCharGenQuest_G_uValue_str, str_x_2, &uimainQuestID);
+    Form* form = TESForm_GetFormByNumericID(uimainQuestID);
     if (form && form->type == 0x50) {
         uint8_t flag = 0;
         if (TESQuest_EnsureQuestStarted(form, &flag, true)) {
@@ -844,11 +844,11 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
         if (BSSystemUtility_GetUserIcon(BSSystemUtility_QInstance(), &image, &width, &height)) {
             BSFixedString textureName;
             BSFixedString* name = BSFixedString_ctor_char(&textureName, sGamerIconTextureName_uValue_str);
-            NiTexture* texture = NiTexture_CreateEmpty(name, false, false);
+            NiTexture* piconNiTexture = NiTexture_CreateEmpty(name, false, false);
             BSFixedString_dtor(&textureName);
-            texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
+            piconNiTexture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
                 BSGraphics_gRenderer, width, height, image.pPtr, false, false, BSGraphics::USAGE_DEFAULT, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
-            BSScaleformExternalTexture_SetTexture(&this->GamerIconTexture, texture);
+            BSScaleformExternalTexture_SetTexture(&this->GamerIconTexture, piconNiTexture);
         }
         MemoryManager_AutoScrapBuffer_dtor(&image);
     }

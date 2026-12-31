@@ -112,8 +112,8 @@ void ExtraDataList::RemoveRunOnceDayPackage(TESPackage* apPackage)
 {
     ExtraRunOncePacks* pExtra = static_cast<ExtraRunOncePacks*>(ExtraDataList_GetExtraData(this, kExtraData_RunOncePacks));
     if (pExtra) {
-        for (BSSimpleList<RunOncePackage*>* pNode = pExtra->pPackages; pNode; pNode = pNode->m_pkNext) {
-            RunOncePackage* pRunOnce = pNode->m_item;
+        for (BSSimpleList<RunOncePackage*>* plist = pExtra->pPackages; plist; plist = plist->m_pkNext) {
+            RunOncePackage* pRunOnce = plist->m_item;
             if (!pRunOnce)
                 return;
             if (pRunOnce->pPackage == apPackage) {

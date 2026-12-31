@@ -164,10 +164,10 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
             MiscStatManager_SetStat(MiscStatManager::MST_NOT_SHOWN, TESTrackedEvents_strPlayedFutureRetroHolotape, TESTrackedEvents_strPlayedFutureRetroHolotape.QString(), 1, true);
             MiscStatManager_SendStatUpdateEvent(TESTrackedEvents_strPlayedFutureRetroHolotape);
           }
-          const BSFixedString &program = BGSNote_GetNoteProgram(note);
-          if (program.pData != BSFixedString::QEmptyString().pData &&
-              BSstristr_BGSModelMaterialSwap(program.QString(), ".swf")) {
-            HolotapeMenu_ShowHolotapeInTerminal(program);
+          const BSFixedString &rprogramFile = BGSNote_GetNoteProgram(note);
+          if (rprogramFile.pData != BSFixedString::QEmptyString().pData &&
+              BSstristr_BGSModelMaterialSwap(rprogramFile.QString(), ".swf")) {
+            HolotapeMenu_ShowHolotapeInTerminal(rprogramFile);
             TerminalMenuUtils_pTerminalObj = TerminalMenuUtils_GetTopLevel();
           }
           break;

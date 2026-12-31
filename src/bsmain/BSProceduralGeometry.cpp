@@ -556,22 +556,22 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
   }
   BSProceduralGeometry_Lightning_CreateBranches(&branches, -1, arParams.usNumBranches,
                 arParams.usNumBranchesVar, arParams.usSubdivisions, 0);
-  unsigned short numVertices = 0, numTriangles = 0;
+  unsigned short usnumVerts = 0, numTriangles = 0;
   for (const Instance::BranchInfo &branch : branches) {
-    numVertices += branch.vertices();
+    usnumVerts += branch.vertices();
     numTriangles += branch.triangles();
   }
-  TPtrAllocation<NiPoint3> vertAlloc = NiGeometryData_AllocateVertices_bool(numVertices, 4, false);
-  TPtrAllocation<NiPoint2> textAlloc = NiGeometryData_AllocateTextures_bool(numVertices, 4, false);
-  TPtrAllocation<NiColorA> colorAlloc = NiGeometryData_AllocateColors_bool(numVertices, 4, false);
+  TPtrAllocation<NiPoint3> vertAlloc = NiGeometryData_AllocateVertices_bool(usnumVerts, 4, false);
+  TPtrAllocation<NiPoint2> textAlloc = NiGeometryData_AllocateTextures_bool(usnumVerts, 4, false);
+  TPtrAllocation<NiColorA> colorAlloc = NiGeometryData_AllocateColors_bool(usnumVerts, 4, false);
   if (!vertAlloc.data || !textAlloc.data || !colorAlloc.data) {
     MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
     if (!vertAlloc.data)
-      vertAlloc = NiGeometryData_AllocateVertices_bool(numVertices, 4, false);
+      vertAlloc = NiGeometryData_AllocateVertices_bool(usnumVerts, 4, false);
     if (!textAlloc.data)
-      textAlloc = NiGeometryData_AllocateTextures_bool(numVertices, 4, false);
+      textAlloc = NiGeometryData_AllocateTextures_bool(usnumVerts, 4, false);
     if (!colorAlloc.data)
-      colorAlloc = NiGeometryData_AllocateColors_bool(numVertices, 4, false);
+      colorAlloc = NiGeometryData_AllocateColors_bool(usnumVerts, 4, false);
   }
   if (!vertAlloc.data || !textAlloc.data || !colorAlloc.data) {
     NiGeometryData_DeallocateVertices(vertAlloc);
@@ -582,7 +582,7 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
   unsigned short *indices =
       (unsigned short *)new TriangleIndex[3 * numTriangles];
   arInstance.Resources.usNumTris = numTriangles;
-  arInstance.Resources.usNumVerts = numVertices;
+  arInstance.Resources.usNumVerts = usnumVerts;
   arInstance.Resources.Verts = vertAlloc;
   arInstance.Resources.TexCoords = textAlloc;
   arInstance.Resources.pTriIndices = indices;
@@ -845,15 +845,15 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* arBranches, int aiPare
         }
     }
 
-    Entry* entry = arBranches->data + newIndex;
+    Entry* rbranch = arBranches->data + newIndex;
     uint32_t difference = ausBranchAvg > ausBranchVar ? (uint32_t)(ausBranchAvg - ausBranchVar) : 0;
     uint32_t high = (uint32_t)ausBranchVar + 1;
     uint32_t total = (uint32_t)ausBranchAvg + high;
     uint16_t n = (uint16_t)BSRandom_UnsignedInt_uint_2(difference, total);
-    entry->fourth = n;
-    entry->third = ausSubdivisions;
-    entry->fifth = ausDepth;
-    entry->first = aiParentIndex;
+    rbranch->fourth = n;
+    rbranch->third = ausSubdivisions;
+    rbranch->fifth = ausDepth;
+    rbranch->first = aiParentIndex;
     int count = n;
 
     if (count > 0) {
@@ -1047,11 +1047,11 @@ uint32_t BranchInfoArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BranchInfo*>(data)[iindex]) BranchInfo;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2
 
@@ -1343,29 +1343,29 @@ struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAll
 // destructor); false when the block could not grow.
 bool BSProceduralGeometry_Lightning_Instance_BranchInfoArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_BSProceduralGeometry(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSProceduralGeometry
 

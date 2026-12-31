@@ -429,9 +429,9 @@ bool BGSOutfit::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBTL:
         case CHUNK_OBML: {
-            BGSMod::Template::Items* pItems = GetObjectTemplate();
-            if (pItems) {
-                pItems->Load(apFile);
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
+            if (ptemplate) {
+                ptemplate->Load(apFile);
             }
             break;
         }

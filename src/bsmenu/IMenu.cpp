@@ -447,44 +447,44 @@ public:
 
 // src: PC_PDB_2019 0x14210f310
 bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const {
-    bool bResult = false;
+    bool bpassesTest = false;
     switch (aeReason) {
     case kMenuDelete:
     case kPreDisplay:
     case kPostDisplay:
-        bResult = true;
+        bpassesTest = true;
         break;
     case kRenderScreenspace:
         if (bHasDoneFirstAdvanceMovie && !((uiMenuFlags & 0x8000) > 0)) {
-            bResult = true;
+            bpassesTest = true;
             if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) {
                 UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 if (pUI->GetMenuOpen(InterfaceStrings::QPauseMenu()) && (uiMenuFlags & 0x2000000) > 0 && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFlag24a)
-                    bResult = false;
+                    bpassesTest = false;
             }
         } else {
-            bResult = false;
+            bpassesTest = false;
         }
         break;
     case kRenderCopyQuads:
         if (bPassesTopMenuTest && bMenuCanBeVisible && bHasDoneFirstAdvanceMovie && bHasQuadsForCumstomRenderer &&
             (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() && arCustomRendererName.pData == CustomRendererName.pData)
-            bResult = true;
+            bpassesTest = true;
         else
-            bResult = false;
+            bpassesTest = false;
         break;
     case kRenderImagespace:
         if (bHasDoneFirstAdvanceMovie && (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() &&
             arCustomRendererName.pData == CustomRendererName.pData)
-            bResult = true;
+            bpassesTest = true;
         else
-            bResult = false;
+            bpassesTest = false;
         break;
     case kEnsureDisplayMenuCalled:
-        bResult = AdvanceWithoutRenderCount > 0;
+        bpassesTest = AdvanceWithoutRenderCount > 0;
         break;
     }
-    return bResult;
+    return bpassesTest;
 }
 }   // namespace ns_IMenu_PassesRenderConditionText
 

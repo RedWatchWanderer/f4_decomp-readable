@@ -626,10 +626,10 @@ extern float fLockCenterOffset_uValue_str;
 NiPoint3 LockpickingMenu::GetLockCenterOffset()
 {
     NiPoint3 result;
-    float angle = (fLockMaxAngle_uValue_str - fLockAngle) * DEG_TO_RAD_LockpickingMenu;
-    result.x = cosf(angle) * fLockCenterOffset_uValue_str;
+    float fangle = (fLockMaxAngle_uValue_str - fLockAngle) * DEG_TO_RAD_LockpickingMenu;
+    result.x = cosf(fangle) * fLockCenterOffset_uValue_str;
     result.y = 0.0f * fLockCenterOffset_uValue_str;
-    result.z = sinf(angle) * fLockCenterOffset_uValue_str;
+    result.z = sinf(fangle) * fLockCenterOffset_uValue_str;
     return result;
 }
 }   // namespace ns_LockpickingMenu_GetLockCenterOffset
@@ -704,8 +704,8 @@ struct LockpickingMenu
 
 void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
 {
-    void* alternate = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->alternatePick;
-    if (TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pLockpick) || (alternate && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, alternate))) {
+    void* pskeletonKey = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->alternatePick;
+    if (TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pLockpick) || (pskeletonKey && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pskeletonKey))) {
         LockpickingMenu_PlayAnimation(lock, target);
         UIUtils_PlayMenuSound_char("UILockpickingEnter");
         return;
@@ -952,18 +952,18 @@ protected:
 
 // src: PC_PDB_2019 0x14129eb90
 bool LockpickingMenu::CheckForLockpickingCrime() {
-  TESForm *pOwner = LockpickingMenu_pLockTarget_S->GetOwner();
-  if (!pOwner && LockpickingMenu_pLockTarget_S->pObjectReference->formType == 0x20) {
-    DoorTeleportData *pTeleport = LockpickingMenu_pLockTarget_S->GetTeleport();
-    if (pTeleport) {
-      TESObjectCELL *pCell = pTeleport->GetTeleportCell();
-      if (pCell)
-        pOwner = pCell->GetOwner();
+  TESForm *pform = LockpickingMenu_pLockTarget_S->GetOwner();
+  if (!pform && LockpickingMenu_pLockTarget_S->pObjectReference->formType == 0x20) {
+    DoorTeleportData *pTel = LockpickingMenu_pLockTarget_S->GetTeleport();
+    if (pTel) {
+      TESObjectCELL *pcell = pTel->GetTeleportCell();
+      if (pcell)
+        pform = pcell->GetOwner();
     }
   }
-  if (pOwner) {
+  if (pform) {
     unsigned int uiLOSCount = 1;
-    if (pOwner && BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount) > 0) {
+    if (pform && BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount) > 0) {
       float fchance = 1.0f;
       BGSObjectInstance lockInstance(LockpickingMenu_pLockTarget_S, 0);
       BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kLockpickingCrimeChance, pPlayer_2, &lockInstance, &fchance);
@@ -972,7 +972,7 @@ bool LockpickingMenu::CheckForLockpickingCrime() {
         if (pPlayer->pPrison && pPlayer->pPrison->CrimeData_Crimevalues_iEscapeCrimeGold > 0) {
           pPlayer->SetEscaping(true, false);
         } else {
-          pPlayer->TrespassAlarm(LockpickingMenu_pLockTarget_S, pOwner, -1);
+          pPlayer->TrespassAlarm(LockpickingMenu_pLockTarget_S, pform, -1);
           char strTemp[260];
           FormatTextBuffer(strTemp, 260, "%s", sLockpickingCaught.uValue.str);
           SendHUDMessage::ShowHUDMessage(strTemp, 0, true, true);

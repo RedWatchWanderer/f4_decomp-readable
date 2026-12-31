@@ -197,30 +197,30 @@ extern void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffect *, int, int, int
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager *apManager,
                                          ImageSpaceEffectParam *__formal) {
   SetEffectCount(5);
-  ImageSpaceShaderParam *param = new ImageSpaceShaderParam;
-  ImageSpaceShaderParam_SetBlurClearMode(param);
-  ImageSpaceShader *shader =
+  ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
+  ImageSpaceShaderParam_SetBlurClearMode(pparam);
+  ImageSpaceShader *pshader =
       static_cast<ImageSpaceShader *>(apManager->pEffectList.data[102]);
-  ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  ImageSpaceShaderParam_SetPixelConstant_3(param, 2, fDownSample1024, 64);
-  ImageSpaceEffect_SetEffect(this, 0, shader, param, 2);
-  pEffectParamList.SetAt(0, param);
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  ImageSpaceShaderParam_SetPixelConstant_3(pparam, 2, fDownSample1024, 64);
+  ImageSpaceEffect_SetEffect(this, 0, pshader, pparam, 2);
+  pEffectParamList.SetAt(0, pparam);
   ImageSpaceEffect_SetEffectInputs(this, 0, 1, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
   pEffectParamList.SetAt(1, 0);
   ImageSpaceEffect_SetEffectInputs_2(this, 1, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ImageSpaceEffect_SetEffect(this, 1, apManager->pEffectList.data[25], 0, 2);
-  param = new ImageSpaceShaderParam;
-  shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[86]);
-  ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  pEffectParamList.SetAt(2, param);
+  pparam = new ImageSpaceShaderParam;
+  pshader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[86]);
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  pEffectParamList.SetAt(2, pparam);
   ImageSpaceEffect_SetEffectInputs_3(this, 2, 1, 2, 4, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceEffect_SetEffect(this, 2, shader, param, 0);
-  param = new ImageSpaceShaderParam;
-  shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[87]);
-  ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  pEffectParamList.SetAt(4, param);
+  ImageSpaceEffect_SetEffect(this, 2, pshader, pparam, 0);
+  pparam = new ImageSpaceShaderParam;
+  pshader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[87]);
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  pEffectParamList.SetAt(4, pparam);
   ImageSpaceEffect_SetEffectInputs_3(this, 4, 1, 2, 4, BSGraphics::TEXTURE_FILTER_MODE_ANISO, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceEffect_SetEffect(this, 4, shader, param, 0);
+  ImageSpaceEffect_SetEffect(this, 4, pshader, pparam, 0);
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_Setup
 

@@ -241,9 +241,9 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
       (pInventoryList && !pInventoryList->DataA.size))
     ClearInventoryList();
   InitInventoryIfRequired(!abLeveledOnly);
-  DroppedItems *list = spExtraList->GetDroppedItemList();
-  while (list && !BSSimpleList_IsEmpty(list)) {
-    BSPointerHandleSmartPointer<TESObjectREFR> spdropref(list->m_item);
+  DroppedItems *pdroplist = spExtraList->GetDroppedItemList();
+  while (pdroplist && !BSSimpleList_IsEmpty(pdroplist)) {
+    BSPointerHandleSmartPointer<TESObjectREFR> spdropref(pdroplist->m_item);
     TESObjectREFR *const &drop = spdropref.ptr;
     if (drop) {
       drop->spExtraList->SetItemDropper(DropHandle());
@@ -251,15 +251,15 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
         drop->MarkDroppedForDeletion();
       }
     }
-    list->RemoveFront();
+    pdroplist->RemoveFront();
   }
-  unsigned gold = spExtraList->GetExtraInvestedGold();
-  if (gold) {
+  unsigned investedGoldAmount = spExtraList->GetExtraInvestedGold();
+  if (investedGoldAmount) {
     TESForm *form = TESForm_GetFormByNumericID(15);
     if (form && IsBoundForm(form) && MakeInventoryChanges()) {
       void *memory = operator_new(sizeof(ExtraDataList));
-      ExtraDataList *extra = memory ? new (memory) ExtraDataList : 0;
-      pInventoryList->AddItem(static_cast<TESBoundObject *>(form), gold, extra,
+      ExtraDataList *pnewItemExtra = memory ? new (memory) ExtraDataList : 0;
+      pInventoryList->AddItem(static_cast<TESBoundObject *>(form), investedGoldAmount, pnewItemExtra,
                               0);
     }
   }

@@ -444,36 +444,36 @@ public:
 // src: PC_PDB_2019 0x140404b30
 void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 {
-    unsigned char eOldModelState = eModelState;
+    unsigned char eoldmodelstate = eModelState;
     if (!apObject)
         eModelState = 0;
     if (Loaded3D() == apObject) {
-        if (!apObject && BSTSingletonSDMBase_pinstanceS_ModelLoader && eOldModelState)
+        if (!apObject && BSTSingletonSDMBase_pinstanceS_ModelLoader && eoldmodelstate)
             BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
         return;
     }
-    if (Loaded3D() && (!Loaded3D()->m_pkParent || (!apObject && eOldModelState == 1)) && eOldModelState != 2)
+    if (Loaded3D() && (!Loaded3D()->m_pkParent || (!apObject && eoldmodelstate == 1)) && eoldmodelstate != 2)
         BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
 
     if (pLoadedData && pLoadedData->m_spData3D && !apObject) {
         // the listing tests the cast and then works on this itself
         if (AsActor() && static_cast<Actor*>(this)->pCurrentProcess && static_cast<Actor*>(this)->GetCurrentProcessType() <= 1) {
-            AIProcess* pProcess = static_cast<Actor*>(this)->pCurrentProcess;
-            pProcess->SetFaceSkinnedNode(0);
-            pProcess->ClearNodes();
+            AIProcess* pprocess = static_cast<Actor*>(this)->pCurrentProcess;
+            pprocess->SetFaceSkinnedNode(0);
+            pprocess->ClearNodes();
         }
     }
     if (data.pObjectReference->cFormType == 0x20) {
-        DoorTeleportData* pTeleport = GetTeleport();
-        if (pTeleport && pTeleport->pTransitionCell)
-            TESObjectDOOR::ReleaseTransitionCell(*pTeleport->pTransitionCell);
+        DoorTeleportData* ptel = GetTeleport();
+        if (ptel && ptel->pTransitionCell)
+            TESObjectDOOR::ReleaseTransitionCell(*ptel->pTransitionCell);
     }
     if (pLoadedData)
         pLoadedData->iUnderwaterCount = 0;
-    BGSPrimitive* pPrimitive = spExtraList->GetPrimitive();
+    BGSPrimitive* pprimitive = spExtraList->GetPrimitive();
     if (!apObject) {
-        if (pPrimitive)
-            pPrimitive->ClearGeometryData();
+        if (pprimitive)
+            pprimitive->ClearGeometryData();
         Release3DRelatedData();
     }
     Actor* pActor = AsActor();
@@ -492,7 +492,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 
     NiPoint3 translation;
     NiMatrix3 rotation;
-    float fScale = 1.0f;
+    float scale = 1.0f;
     NiPointer<NiAVObject> sp3D = Loaded3D();
     NiNode* pParent = sp3D ? sp3D->m_pkParent : 0;
     if (sp3D) {
@@ -507,7 +507,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             if (apObject) {
                 translation = sp3D->m_kLocal.m_Translate;
                 rotation = sp3D->m_kLocal.m_Rotate;
-                fScale = sp3D->m_kLocal.m_fScale;
+                scale = sp3D->m_kLocal.m_fScale;
             }
         }
         if (bQueueTasks)
@@ -574,18 +574,18 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             }
             SetBiped(BSTSmartPointer<BipedAnim>());
             BSXFlags* pXFlags = BSXFlags::Find(reinterpret_cast<NiObjectNET*>(sp3D->IsNode()));
-            bool bAddonNodes = pXFlags && pXFlags->QFlag(4);
+            bool bhasAddonFlags = pXFlags && pXFlags->QFlag(4);
             if (pLoadedData) {
-                if (bAddonNodes)
+                if (bhasAddonFlags)
                     pLoadedData->bAddonNodes = true;
                 else
                     pLoadedData->bAddonNodes = false;
             }
-            if (bAddonNodes)
+            if (bhasAddonFlags)
                 RemoveAddonNodes(static_cast<NiNode*>(sp3D.m_pObject));
             if (pActor) {
-                if (bhkCharacterController* pController = pActor->GetCharController())
-                    pController->SetNiObject(0);
+                if (bhkCharacterController* pcon = pActor->GetCharController())
+                    pcon->SetNiObject(0);
                 BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
                 if (pActor->GetRagdollPenetrationUtil(spragdollPenUtil))
                     spragdollPenUtil->Clear();
@@ -621,7 +621,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
     } else {
         translation = data.Location;
         GetOrientation(rotation);
-        fScale = GetScale();
+        scale = GetScale();
     }
 
     if (apObject)
@@ -631,7 +631,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
     if (apObject && pParent) {
         apObject->m_kLocal.m_Translate = translation;
         apObject->m_kLocal.m_Rotate = rotation;
-        apObject->m_kLocal.m_fScale = fabsf(fScale);
+        apObject->m_kLocal.m_fScale = fabsf(scale);
         pParent->AttachChild(apObject, true);
         bhkNPCollisionObject::ResetSim(apObject, true);
         NiUpdateData UpdateData;

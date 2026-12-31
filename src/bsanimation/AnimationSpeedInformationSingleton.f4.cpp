@@ -260,16 +260,16 @@ private:
 // src: PC_PDB_2019 0x14164c3c0
 bool AnimationSpeedInformationDBData::LoadImpl(const char* apAssetName, ResourceStreamPtr& arpStream)
 {
-    bool loaded = false;
+    bool breturnVal = false;
     BSResourceNiBinaryStream speedInformationDataFile(arpStream, true, false);
     if (speedInformation.LoadBinary(speedInformationDataFile)) {
         BSStaticStringT<260> unusedPath, identifier, unusedExt;
         FilePathUtilities::SplitPath(apAssetName, unusedPath, identifier);
         FilePathUtilities::SplitExt(identifier.c_str(), identifier, unusedExt);
         subgraph = SubgraphIdentifier(_strtoui64(identifier.c_str(), nullptr, 10));
-        loaded = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton->AddSpeedInformationForSubgraph(subgraph, &speedInformation);
+        breturnVal = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton->AddSpeedInformationForSubgraph(subgraph, &speedInformation);
     }
-    return loaded;
+    return breturnVal;
 }
 }   // namespace ns_AnimationSpeedInformationDBData_LoadImpl
 

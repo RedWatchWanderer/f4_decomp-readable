@@ -903,12 +903,12 @@ protected:
 // src: PC_PDB_2019 0x141259120
 void BookMenu::GetIMGTagFilename(char* astrBookText, unsigned int auiStrLength, unsigned int auiTagOffset, char* astrFilename)
 {
-    unsigned int uiNameStart = auiTagOffset + 9;
+    unsigned int uifirstQuoteIndex = auiTagOffset + 9;
     unsigned int uiNameEnd = 0;
 
-    if (uiNameStart < auiStrLength)
+    if (uifirstQuoteIndex < auiStrLength)
     {
-        for (unsigned int uiScan = uiNameStart + 1; uiNameEnd == 0 && uiScan < auiStrLength; ++uiScan)
+        for (unsigned int uiScan = uifirstQuoteIndex + 1; uiNameEnd == 0 && uiScan < auiStrLength; ++uiScan)
         {
             if (astrBookText[uiScan] == '\'' || astrBookText[uiScan] == '"')
                 uiNameEnd = uiScan;
@@ -916,14 +916,14 @@ void BookMenu::GetIMGTagFilename(char* astrBookText, unsigned int auiStrLength, 
 
         if (uiNameEnd != 0)
         {
-            for (unsigned int uiScan = uiNameStart + 7; uiScan <= uiNameEnd; ++uiScan)
+            for (unsigned int uiScan = uifirstQuoteIndex + 7; uiScan <= uiNameEnd; ++uiScan)
                 astrBookText[uiScan] = (char)BSTSingletonImplicit<BSResource::RemapTable>::QInstance().RemapChar(astrBookText[uiScan]);
 
-            if (BSstristr(astrBookText + uiNameStart, "img://"))
-                uiNameStart += 6;
+            if (BSstristr(astrBookText + uifirstQuoteIndex, "img://"))
+                uifirstQuoteIndex += 6;
 
-            if (uiNameEnd > uiNameStart + 1)
-                strncpy_s(astrFilename, uiNameEnd - uiNameStart - 1 + sizeof(char), astrBookText + uiNameStart + 1, uiNameEnd - uiNameStart - 1);
+            if (uiNameEnd > uifirstQuoteIndex + 1)
+                strncpy_s(astrFilename, uiNameEnd - uifirstQuoteIndex - 1 + sizeof(char), astrBookText + uifirstQuoteIndex + 1, uiNameEnd - uifirstQuoteIndex - 1);
         }
     }
 }

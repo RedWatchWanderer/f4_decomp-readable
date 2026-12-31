@@ -253,8 +253,8 @@ private:
 NiObject* NiBSplineFloatInterpolator::CreateObject()
 {
     AutoMemContext context(kBSplineFloatInterpolator);
-    NiBSplineFloatInterpolator* object = new NiBSplineFloatInterpolator;
-    return object;
+    NiBSplineFloatInterpolator* pkObject = new NiBSplineFloatInterpolator;
+    return pkObject;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CreateObject
 

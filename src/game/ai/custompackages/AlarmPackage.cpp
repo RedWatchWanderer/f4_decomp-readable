@@ -827,9 +827,9 @@ void Crime::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     pObjectStolen = dynamic_cast<TESBoundObject*>(ReadForm(apLoadGameBuffer));
     pOwnership = ReadForm(apLoadGameBuffer);
 
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_Actor(&pActorsknowofCrime, count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    BSTArray_SetSize_Actor(&pActorsknowofCrime, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &((uint32_t*)pActorsknowofCrime.heap.data)[i]);
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCrimeGoldAdded, 4, 4);
@@ -1256,19 +1256,19 @@ public:
 void AlarmPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESPackage::SaveGame(apSaveGameBuffer);
-    uint32_t uiCount = 0;
-    const uint32_t uiPosition = apSaveGameBuffer->StartVariableSizedValue();
-    for (const BSSimpleList<Crime*>* pNode = &Crimes; pNode; pNode = pNode->m_pkNext) {
-        Crime* pCrime = pNode->m_item;
+    uint32_t isaveGameCount = 0;
+    const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
+    for (const BSSimpleList<Crime*>* plist = &Crimes; plist; plist = plist->m_pkNext) {
+        Crime* pCrime = plist->m_item;
         if (pCrime) {
             const char ccrimeType = pCrime->cCrimeType;
             const uint16_t icrimeIndex = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeIndex((PackageNS::CRIME_TYPE)ccrimeType, pCrime);
             apSaveGameBuffer->Write(ccrimeType);
             apSaveGameBuffer->Write(icrimeIndex);
-            ++uiCount;
+            ++isaveGameCount;
         }
     }
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount, uiPosition);
+    apSaveGameBuffer->SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
     apSaveGameBuffer->Write(bForceGreet);
 }
 }   // namespace ns_AlarmPackage_SaveGame
@@ -1355,15 +1355,15 @@ public:
 void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESPackage::LoadGame(apLoadGameBuffer);
-    const uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    const uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < isaveGameCount; ++i) {
         char ccrimeType = 0;
         uint16_t icrimeIndex = 0;
         apLoadGameBuffer->LoadDataEndian(&ccrimeType, sizeof(ccrimeType), sizeof(ccrimeType));
         apLoadGameBuffer->LoadDataEndian(&icrimeIndex, sizeof(icrimeIndex), sizeof(icrimeIndex));
-        Crime* pCrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex((PackageNS::CRIME_TYPE)ccrimeType, icrimeIndex);
-        if (pCrime)
-            AddHead(Crimes, pCrime);
+        Crime* pcrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex((PackageNS::CRIME_TYPE)ccrimeType, icrimeIndex);
+        if (pcrime)
+            AddHead(Crimes, pcrime);
     }
     apLoadGameBuffer->LoadDataEndian(&bForceGreet, sizeof(bForceGreet), sizeof(bForceGreet));
 }
@@ -1697,14 +1697,14 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hActor, &spactor);
     void* ptr = spactor;
     if (ptr != nullptr) {
-        void* rax = Actor_GetCurrentPackage(ptr);
-        if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x24) == 0x15) {
+        void* pbasepack = Actor_GetCurrentPackage(ptr);
+        if (pbasepack != nullptr && *(reinterpret_cast<uint8_t*>(pbasepack) + 0x24) == 0x15) {
             void* rdx = self->unk00;
-            void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xc8);
+            void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pbasepack) + 0xc8);
             if (node != nullptr) {
                 do {
                     if (node[0] == rdx) {
-                        AlarmPackage_RemoveCrime(rax, rdx, ptr);
+                        AlarmPackage_RemoveCrime(pbasepack, rdx, ptr);
                         goto done;
                     }
                     node = reinterpret_cast<void**>(node[1]);

@@ -165,25 +165,25 @@ bool BSMeshCombiner::MaterialsCompatible(const BSTriShape* apShape0, const BSTri
         apShape1->spShaderProperty->pMaterial->ComputeCRC32(0, true))
         return false;
 
-    const NiAlphaProperty* pAlpha0 = apShape0->spAlphaProperty;
-    const NiAlphaProperty* pAlpha1 = apShape1->spAlphaProperty;
-    if (pAlpha0) {
-        if (!pAlpha1) {
+    const NiAlphaProperty* palpha0 = apShape0->spAlphaProperty;
+    const NiAlphaProperty* palpha1 = apShape1->spAlphaProperty;
+    if (palpha0) {
+        if (!palpha1) {
         incompat:
             return false;
         }
-        if (pAlpha0->GetAlphaTesting() != pAlpha1->GetAlphaTesting())
+        if (palpha0->GetAlphaTesting() != palpha1->GetAlphaTesting())
             return false;
-        if (pAlpha0->GetAlphaTesting() &&
-            (pAlpha0->ucTestRef != pAlpha1->ucTestRef || pAlpha0->GetTestMode() != pAlpha1->GetTestMode()))
+        if (palpha0->GetAlphaTesting() &&
+            (palpha0->ucTestRef != palpha1->ucTestRef || palpha0->GetTestMode() != palpha1->GetTestMode()))
             return false;
-        if (pAlpha0->GetAlphaBlending() != pAlpha1->GetAlphaBlending())
+        if (palpha0->GetAlphaBlending() != palpha1->GetAlphaBlending())
             return false;
-        if (pAlpha0->GetAlphaBlending() &&
-            (pAlpha0->GetSrcBlendMode() != pAlpha1->GetSrcBlendMode() ||
-             pAlpha0->GetDestBlendMode() != pAlpha1->GetDestBlendMode()))
+        if (palpha0->GetAlphaBlending() &&
+            (palpha0->GetSrcBlendMode() != palpha1->GetSrcBlendMode() ||
+             palpha0->GetDestBlendMode() != palpha1->GetDestBlendMode()))
             return false;
-    } else if (pAlpha1) {
+    } else if (palpha1) {
         // Listing +0x00ed..+0x00f2 emits `test rdx, rdx; jne +0xe9; mov al, 1`, sharing the single
         // `xor al, al; jmp +0xf4` block at +0x00e9; plain `return false` here falls through `je +0xf6`
         // into a non-whole block (13 B <= 20 B tail-merge threshold) and duplicates `xor al, al; jmp`.
@@ -1036,9 +1036,9 @@ void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -1076,9 +1076,9 @@ void BSTScatterTableBase_KillTable_BSGraphics_TriShape(PoolOwner* owner, void (*
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -2036,9 +2036,9 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)

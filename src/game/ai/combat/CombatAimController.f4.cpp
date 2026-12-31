@@ -268,23 +268,23 @@ public:
 };
 // src: PC_PDB_2019 0x140fef920
 bool CombatAimController::IsTargetKnown(float afTime) const {
-  bool known;
+  bool bresult;
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
     CombatState *info = pCombatController->pTargetInfo;
-    known = !info->bTargetInvestigated && (info->bTargetKnown || !(pCombatController->pCombatGroup->GetTargetLastKnownTime(sptarget.pActor) >= afTime));
+    bresult = !info->bTargetInvestigated && (info->bTargetKnown || !(pCombatController->pCombatGroup->GetTargetLastKnownTime(sptarget.pActor) >= afTime));
   } else {
     ActorRef spattacker(GetAttacker());
     Actor *held = spattacker.held;
     Actor *attacker = spattacker.actor;
     if (attacker && sptarget.ref && sptarget.pActor)
-      known = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
-      known = true;
+      bresult = true;
     if (held)
       held->handle.release();
   }
-  return known;
+  return bresult;
 }
 }   // namespace ns_CombatAimController_IsTargetKnown
 
@@ -387,23 +387,23 @@ public:
 };
 // src: PC_PDB_2019 0x140fefad0
 bool CombatAimController::IsTargetSuspected(float afTime) const {
-  bool suspected;
+  bool bresult;
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
     CombatState *info = pCombatController->pTargetInfo;
-    suspected = !info->bTargetInvestigated && (info->bTargetSuspected || (afTime > 0.0f && !(pCombatController->pCombatGroup->GetTargetLastSuspectedTime(sptarget.pActor) >= afTime)));
+    bresult = !info->bTargetInvestigated && (info->bTargetSuspected || (afTime > 0.0f && !(pCombatController->pCombatGroup->GetTargetLastSuspectedTime(sptarget.pActor) >= afTime)));
   } else {
     ActorRef spattacker(GetAttacker());
     Actor *held = spattacker.held;
     Actor *attacker = spattacker.actor;
     if (attacker && sptarget.ref && sptarget.pActor)
-      suspected = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
-      suspected = true;
+      bresult = true;
     if (held)
       held->handle.release();
   }
-  return suspected;
+  return bresult;
 }
 }   // namespace ns_CombatAimController_IsTargetSuspected
 
@@ -1834,11 +1834,11 @@ extern const float real_ff7fffff;
 extern float AITimer_fTimer;
 // src: PC_PDB_2019 0x140ff2140
 bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
-  bool good = true;
+  bool bresult = true;
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.ref && !Flags.test(9)) {
     if (!CheckFiringArc(afMaxAngle))
-      good = false;
+      bresult = false;
     else {
       ActorRef spattacker(GetAttacker());
       Actor *held = spattacker.held;
@@ -1847,10 +1847,10 @@ bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
           Flags.test(6) ? NiPoint3(x, AimLocation.y, AimLocation.z)
                         : NiPoint3(AimOffset.x + x, AimOffset.y + AimLocation.y,
                                    AimOffset.z + AimLocation.z);
-      good = CheckProjectileAim(spattacker.actor, sptarget.ref,
+      bresult = CheckProjectileAim(spattacker.actor, sptarget.ref,
                                 AnticipatedFireLocation, aimLocation,
                                 TargetLocation);
-      if (good) {
+      if (bresult) {
         Flags.set(5, false);
         fBlockedTimeStamp = -FLT_MAX;
       } else if (!Flags.test(5) && fBlockedTimeStamp <= real_ff7fffff)
@@ -1859,8 +1859,8 @@ bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
         held->handle.release();
     }
   }
-  Flags.set(15, !good && !Flags.test(5));
-  return good;
+  Flags.set(15, !bresult && !Flags.test(5));
+  return bresult;
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_float
 

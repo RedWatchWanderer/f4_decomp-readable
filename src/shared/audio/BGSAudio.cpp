@@ -325,12 +325,12 @@ extern char str_empty[];
 int BGSAudio_GetSoundKeywordPriority(BGSKeyword* arSoundKeyword)
 {
     const char* name = arSoundKeyword->GetFormEditorID();
-    const char* cursor = name ? name : str_empty;
+    const char* pkeywordName = name ? name : str_empty;
 
-    while (!isdigit((unsigned char)*cursor) && *cursor != '\0')
-        ++cursor;
+    while (!isdigit((unsigned char)*pkeywordName) && *pkeywordName != '\0')
+        ++pkeywordName;
 
-    int value = atoi(cursor);
+    int value = atoi(pkeywordName);
     if (value < 0)
         value = -value;
     return value;
@@ -2041,17 +2041,17 @@ void ArrayQuickSortRecursive_lambda_4c9e77fa(KeywordArray* arArray, const Keywor
 
     unsigned int lowIndex = aiLowIndex;
     const KeywordCompare* pCompare = arFunctor;
-    unsigned int pivotIndex;
+    unsigned int pivotPosition;
 
     do
     {
-        pivotIndex = ArrayPartitionRecursive_lambda_4c9e77fa(arArray, pCompare, lowIndex, aiHighIndex);
-        if (pivotIndex != 0)
-            ArrayQuickSortRecursive_lambda_4c9e77fa(arArray, arFunctor, lowIndex, pivotIndex - 1);
-        if (pivotIndex >= arArray->size - 1)
+        pivotPosition = ArrayPartitionRecursive_lambda_4c9e77fa(arArray, pCompare, lowIndex, aiHighIndex);
+        if (pivotPosition != 0)
+            ArrayQuickSortRecursive_lambda_4c9e77fa(arArray, arFunctor, lowIndex, pivotPosition - 1);
+        if (pivotPosition >= arArray->size - 1)
             break;
         pCompare = arFunctor;
-        lowIndex = pivotIndex + 1;
+        lowIndex = pivotPosition + 1;
     } while (lowIndex < aiHighIndex);
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4c9e77fa
@@ -2646,9 +2646,9 @@ void Buckets::Flush(int aeType)
 {
     Bucket& forms = buckets[aeType];
     for (Form** it = forms.begin(), **last = forms.end(); it != last; ++it) {
-        Form* form = *it;
-        if (form && !form->IsBit5Set())
-            KeywordStringSearchTree_Insert(&SKMSearchTree, form);
+        Form* pform = *it;
+        if (pform && !pform->IsBit5Set())
+            KeywordStringSearchTree_Insert(&SKMSearchTree, pform);
     }
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_58e8db15

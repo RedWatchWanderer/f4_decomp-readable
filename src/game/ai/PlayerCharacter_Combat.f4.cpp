@@ -493,8 +493,8 @@ void PlayerCharacter::UpdateHomingTargetActor() {
   if (weapon.object) {
     TBO_InstanceData *data = weapon.data;
     TESAmmo *ammo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
-    BGSProjectile *projectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, data);
-    homing = projectile && projectile->isHoming();
+    BGSProjectile *pweapProjectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, data);
+    homing = pweapProjectile && pweapProjectile->isHoming();
   } else
     homing = false;
   NiPointer<Actor> spautoAimActor;

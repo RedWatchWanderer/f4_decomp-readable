@@ -153,9 +153,9 @@ TESObjectREFR *FindMagRefr(TESObjectREFR &arWorkshopItem,
   hkVector4f margin = xmm_3f4000003f4000003f4000003f400000;
   transformedAABB.m_max.add(margin);
   transformedAABB.m_min.sub(margin);
-  bhkWorld *world =
+  bhkWorld *pw =
       arContext.pParentCell ? arContext.pParentCell->GetbhkWorld() : 0;
-  hknpBSWorld *physics = world ? world->spWorldNP : 0;
+  hknpBSWorld *physics = pw ? pw->spWorldNP : 0;
   if (physics && hkAabb_isValid(&transformedAABB)) {
     hknpAabbQuery query(transformedAABB);
     query.m_filter = physics->GetQueryFilter();

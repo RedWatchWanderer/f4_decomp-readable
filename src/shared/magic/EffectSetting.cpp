@@ -488,9 +488,9 @@ bool EffectSetting::Load(TESFile* apFile)
         case 'LMBO':
         case 'TLBO':
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         case 'MAND':
@@ -867,13 +867,13 @@ static_assert(sizeof(EffectSetting) == 0x1b0, "Effect setting layout");
 // src: CommonLibF4 EffectSetting and TESForm copy interface.
 void EffectSetting::Copy(TESForm* apCopy)
 {
-    const auto* source = dynamic_cast<EffectSetting*>(apCopy);
-    if (!source)
+    const auto* psetting = dynamic_cast<EffectSetting*>(apCopy);
+    if (!psetting)
         return;
 
     TESForm_CopyAllComponents(this, apCopy);
     auto& target = data;
-    const auto& from = source->data;
+    const auto& from = psetting->data;
     const uint32_t noDurationOrMagnitude = (1u << 9) | (1u << 10);
 
     target.flags = from.flags;
@@ -933,9 +933,9 @@ void EffectSetting::Copy(TESForm* apCopy)
     target.perk = from.perk;
     target.imageSpaceMod = from.imageSpaceMod;
 
-    EffectSetting_SetCounterEffects(this, source->counterEffects);
-    description.BSFixedStringCS_operator_assign(source->description);
-    conditions.Copy(source->conditions, nullptr);
+    EffectSetting_SetCounterEffects(this, psetting->counterEffects);
+    description.BSFixedStringCS_operator_assign(psetting->description);
+    conditions.Copy(psetting->conditions, nullptr);
 
     if (!IsTemporary() && formID == 0)
         SetFormID(TESDataHandler_GetNextID(BSTSingletonSDMBase_pinstanceS_TESDataHandler), true);
@@ -1076,7 +1076,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
     void* item;
     void* mem;
     BSSimpleList* newNode;
-    const BSSimpleList* list = arCounterEffects;
+    const BSSimpleList* pnode = arCounterEffects;
 
     if (counterEffects.m_pkNext != nullptr) {
         do {
@@ -1096,8 +1096,8 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
     counterEffects.m_item = nullptr;
     iNumCounterEffects = 0;
 
-    for (; list != nullptr; list = list->m_pkNext) {
-        item = list->m_item;
+    for (; pnode != nullptr; pnode = pnode->m_pkNext) {
+        item = pnode->m_item;
         if (item == nullptr)
             break;
         if (counterEffects.m_item != nullptr) {
@@ -1142,9 +1142,9 @@ struct EffectSetting {
 void* EffectSetting::GetResistanceVariable()
 {
     if (data_eArchetype == 0x2d) {
-        Other* o = data_pAssociatedForm;
-        if (o)
-            return o->field20;
+        Other* pdamageType = data_pAssociatedForm;
+        if (pdamageType)
+            return pdamageType->field20;
         return 0;
     }
     return data_pResistVariable;
@@ -1302,8 +1302,8 @@ void SetValueAndApplyFlags(void* object, uint32_t value)
     *reinterpret_cast<uint32_t*>(bytes + 0xd0) = value;
 
     uint32_t flags = 0;
-    uint32_t secondaryFlags = 0;
-    EffectArchetypes_GetEffectSettingFlags(value, &flags, &secondaryFlags);
+    uint32_t earchetypeDisabledFlags = 0;
+    EffectArchetypes_GetEffectSettingFlags(value, &flags, &earchetypeDisabledFlags);
 
     if (flags != 0) {
         *reinterpret_cast<uint32_t*>(bytes + 0x70) |= flags;
@@ -1367,9 +1367,9 @@ struct EffectSetting {
 
 void* EffectSetting::GetAssociatedKeyword()
 {
-    TESForm* o = data_pAssociatedForm;
-    if (o && o->cFormType == 4)
-        return o;
+    TESForm* pform = data_pAssociatedForm;
+    if (pform && pform->cFormType == 4)
+        return pform;
     return 0;
 }
 }   // namespace ns_EffectSetting_GetAssociatedKeyword
@@ -1402,15 +1402,15 @@ uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 
 bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const KeywordQueryContext* apData) const
 {
-    bool hasKeyword = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
-    if (!hasKeyword && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && apKeyword)
+    bool bresult = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
+    if (!bresult && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && apKeyword)
     {
         const BGSKeyword* associated = GetAssociatedForm();
         if (!associated || associated->cFormType != 4)
             associated = 0;
-        hasKeyword = apKeyword == associated;
+        bresult = apKeyword == associated;
     }
-    return hasKeyword;
+    return bresult;
 }
 }   // namespace ns_EffectSetting_HasKeyword
 
@@ -2349,17 +2349,17 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsign
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned int)aP0;
 	v1->u8 = aP1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_EffectSetting
 
@@ -3247,10 +3247,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<SoundPair*>(array->data) + index) SoundPair(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<SoundPair*>(array->data) + iindex) SoundPair(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
 
@@ -3746,10 +3746,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -3760,8 +3760,8 @@ void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*apDeallocateFn)(vo
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

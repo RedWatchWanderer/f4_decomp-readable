@@ -463,17 +463,17 @@ bool CombatThreatMap_CheckLocationForThreats(const CombatThreatMap* apMap, const
 // src: PC_PDB_2019 0x141109620
 void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 {
-	CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
-	CombatArea* pArea = pController->pCombatArea;
-	CombatAimController* pSearch = pController->pCoverSearch;
-	if (pSearch && pArea && pArea->GetClassType() == CombatAreaHoldPosition::GetStaticClassType())
+	CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pTree->pController;
+	CombatArea* pcombatArea = pcombatController->pCombatArea;
+	CombatAimController* pactiveAimController = pcombatController->pCoverSearch;
+	if (pactiveAimController && pcombatArea && pcombatArea->GetClassType() == CombatAreaHoldPosition::GetStaticClassType())
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
-		BGSWorldLocation holdPositionWorldLoc = pArea->GetWorldLocation();
+		BGSWorldLocation holdPositionWorldLoc = pcombatArea->GetWorldLocation();
 		if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.kLocation) > real_42c80000)
 		{
-			float fRange = Min(pController->pInventory->fMaxRange1b0, pController->pInventory->fRange1dc);
+			float fRange = Min(pcombatController->pInventory->fMaxRange1b0, pcombatController->pInventory->fRange1dc);
 			if (!(GetSquaredDistance(holdPositionWorldLoc.kLocation, sptarget.pPointer->GetPosition()) >= fRange * fRange)
 				&& BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckLOF(spattacker.pPointer, holdPositionWorldLoc.kLocation))
 			{
@@ -482,7 +482,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 				BSPointerHandle<Actor> h(CombatBehaviorController_pCurrentThread->pTree->pController->hAttacker);
 				float fTime = fDistance / CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_3);
 				if (!CombatThreatMap_CheckLocationForThreats(pThreatMap, h, holdPositionWorldLoc.kLocation, spattacker.pPointer->GetRadius(), fTime)
-					&& pSearch->vf07(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
+					&& pactiveAimController->vf07(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
 				{
 					spPath.NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(CombatPathUtilities::CreatePath(spattacker.pPointer, holdPositionWorldLoc, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(3)));
 					spPath->Start();
@@ -1018,14 +1018,14 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
     float fTotalCost = fCost * afCostMult + apParentNode->fCost;
     uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
             uiKey, arNode, fTotalCost, fHeur);
-    if (pNew) {
-        pNew->pParent = apParentNode;
-        pNew->kEdge = arLink;
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->kEdge = arLink;
     }
-    return pNew;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel
 
@@ -1170,14 +1170,14 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
     float fTotalCost = fCost * afCostMult + apParentNode->fCost;
     uint32_t uiKey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pNew =
+    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
             uiKey, arNode, fTotalCost, fHeur);
-    if (pNew) {
-        pNew->pParent = apParentNode;
-        pNew->kEdge = arLink;
+    if (pnode) {
+        pnode->pParent = apParentNode;
+        pnode->kEdge = arLink;
     }
-    return pNew;
+    return pnode;
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
 

@@ -375,7 +375,7 @@ struct BSBNetAccountManager {
 // Submits LoginAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b2ac0
 uint64_t BSBNetAccountManager::LoginAsync(const char* apUsername, const char* apPassword, Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pSessionDestroy) {
         pSessionDestroy(pSession);
     }
@@ -383,17 +383,17 @@ uint64_t BSBNetAccountManager::LoginAsync(const char* apUsername, const char* ap
     if (pPlatform && pPlatform->bInitialized) {
         if (BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(this, apUsername) && BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(this, apPassword)) {
             AsyncOp asyncProxy = bnet_Account_CredentialsAuthenticate(apUsername, apPassword, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnAuthenticate));
-            uiReqId = asyncProxy.uiRequestId;
-            if (uiReqId != (uint64_t)-1) {
+            uirequestId = asyncProxy.uiRequestId;
+            if (uirequestId != (uint64_t)-1) {
                 BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-                BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-                BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_CredentialsAuthenticate);
+                BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+                BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_CredentialsAuthenticate);
             }
         } else if (aCallback) {
-            aCallback(static_cast<BNetResult>(0x6a), uiReqId);
+            aCallback(static_cast<BNetResult>(0x6a), uirequestId);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -721,7 +721,7 @@ private:
 uint64_t BSBNetAccountManager::LoginSteamAsync(unsigned char* apAppTicket, uint64_t auiTicketSize,
                                               LoginCallback aCallback)
 {
-    uint64_t requestID = uint64_t(-1);
+    uint64_t uirequestId = uint64_t(-1);
     upUser.Reset();
 
     if (pParent && pParent->online && apAppTicket && auiTicketSize) {
@@ -732,16 +732,16 @@ uint64_t BSBNetAccountManager::LoginSteamAsync(unsigned char* apAppTicket, uint6
                                bnet::CallbackBind<AuthenticateCallback, BSBNetAccountManager>(
                                    this, &BSBNetAccountManager::OnAuthenticate));
 
-        requestID = asyncProxy.GetRequestID();
-        if (requestID != uint64_t(-1)) {
+        uirequestId = asyncProxy.GetRequestID();
+        if (uirequestId != uint64_t(-1)) {
             BSAsyncRequestBase* request =
                 new BSAsyncRequest<LoginCallback>(std::move(asyncProxy), std::move(aCallback));
-            pParent->AddRequest(requestID, request);
-            BSBNetLogger::SubmitRequestForLogging(requestID, "bnet::Account::ExternalAuthenticate");
+            pParent->AddRequest(uirequestId, request);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Account::ExternalAuthenticate");
         }
     }
 
-    return requestID;
+    return uirequestId;
 }
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_LoginSteamAsync
@@ -1001,17 +1001,17 @@ namespace BSPlatform {
 // Submits an asynchronous platform request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b3c70
 uint64_t Manager::SubmitAsync(Func aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, true)) {
         AsyncOp asyncProxy = bnet_Account_IsAccountLinkable(pSession, 2, CallbackBind(this, BSPlatform_BSBNetAccountManager_OnIsAccountLinkable));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_IsAccountLinkable);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_IsAccountLinkable);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1186,17 +1186,17 @@ struct BSBNetAccountManager {
 // Submits LinkSteamAsync request with Steam ticket credentials and registers its completion callback.
 // src: PC_PDB_2019 0x1425b3f50
 uint64_t BSBNetAccountManager::LinkSteamAsync(const uint8_t* apAppTicket, size_t auiTicketSize, Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false) && apAppTicket && auiTicketSize) {
         AsyncOp asyncProxy = bnet_Account_LinkAccount(pSession, SteamCreds(apAppTicket, auiTicketSize), CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnLinkAccount));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_LinkAccount);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_LinkAccount);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1464,19 +1464,19 @@ private:
 };
 
 uint64_t BSBNetAccountManager::UnlinkSteamAsync(const char* apPassword, UnlinkCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (IsLoggedIn(false) && apPassword && *apPassword) {
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Account_UnlinkAccount(
         GetAccount(), 2, apPassword,
         bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSBNetAccountManager>(
             this, &BSBNetAccountManager::OnUnlinkAccount));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::Account::UnlinkAccount");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Account::UnlinkAccount");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -1677,19 +1677,19 @@ private:
 };
 
 uint64_t BSBNetAccountManager::UnlinkPS4Async(const char* apPassword, UnlinkCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (IsLoggedIn(false) && apPassword && *apPassword) {
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Account_UnlinkAccount(
         GetAccount(), 1, apPassword,
         bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSBNetAccountManager>(
             this, &BSBNetAccountManager::OnUnlinkAccount));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::Account::UnlinkAccount");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Account::UnlinkAccount");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -1890,19 +1890,19 @@ private:
 };
 
 uint64_t BSBNetAccountManager::UnlinkXboxOneAsync(const char* apPassword, UnlinkCallback aCallback) {
-  uint64_t uiRequest = static_cast<uint64_t>(-1);
+  uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (IsLoggedIn(false) && apPassword && *apPassword) {
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Account_UnlinkAccount(
         GetAccount(), 0, apPassword,
         bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, BSBNetAccountManager>(
             this, &BSBNetAccountManager::OnUnlinkAccount));
-    uiRequest = asyncProxy.uiId;
-    if (uiRequest != static_cast<uint64_t>(-1)) {
-      pPlatform->AddRequest(uiRequest, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
-      BSBNetLogger::SubmitRequestForLogging(uiRequest, "bnet::Account::UnlinkAccount");
+    uirequestId = asyncProxy.uiId;
+    if (uirequestId != static_cast<uint64_t>(-1)) {
+      pPlatform->AddRequest(uirequestId, new BSAsyncRequest<UnlinkCallback>(asyncProxy, std::move(aCallback)));
+      BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Account::UnlinkAccount");
     }
   }
-  return uiRequest;
+  return uirequestId;
 }
 
 }
@@ -2043,20 +2043,20 @@ struct BSBNetAccountManager {
 // Submits VerifyLinkAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b4ea0
 uint64_t BSBNetAccountManager::VerifyLinkAsync(int32_t aePlatform, Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false)) {
         int32_t authScheme = 2;
         if (aePlatform == ::BSPlatform::BNET_PS4) authScheme = 1;
         else if (aePlatform == ::BSPlatform::BNET_XB1) authScheme = 0;
         AsyncOp asyncProxy = bnet_Account_VerifyLink(pSession, authScheme, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnVerifyLink));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_VerifyLink);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_VerifyLink);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2197,17 +2197,17 @@ struct BSBNetAccountManager {
 // Submits RequestCodeAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b5190
 uint64_t BSBNetAccountManager::RequestCodeAsync(Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, true)) {
         AsyncOp asyncProxy = bnet_Account_AddFingerprint(pSession, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnAddFingerprint));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_AddFingerprint);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_AddFingerprint);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2333,17 +2333,17 @@ namespace BSPlatform {
 // Submits an asynchronous platform request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b5460
 uint64_t Manager::SubmitAsync(const char* apOTPCode, Func aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, true) && apOTPCode && *apOTPCode) {
         AsyncOp asyncProxy = bnet_Account_VerifyFingerprint_2(pSession, apOTPCode, CallbackBind(this, BSPlatform_BSBNetAccountManager_OnVerifyFingerprint));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_VerifyFingerprint);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_VerifyFingerprint);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -2709,7 +2709,7 @@ private:
 uint64_t BSBNetAccountManager::GetLegalDocumentsListAsync(bool abDownloadContent,
                                                          LegalDocumentsCallback aCallback)
 {
-    uint64_t requestId = UINT64_MAX;
+    uint64_t uirequestId = UINT64_MAX;
     if (pParent && pParent->online) {
         bnet::AsyncOperationProxy asyncProxy(
             abDownloadContent,
@@ -2718,15 +2718,15 @@ uint64_t BSBNetAccountManager::GetLegalDocumentsListAsync(bool abDownloadContent
             bnet::CallbackBind<bnet::LegalDocumentsCallback, BSBNetAccountManager>(
                 this, &BSBNetAccountManager::OnListLegalDocuments),
             bnet::_impl::LegalDocumentFilterStorage(str_TXT));
-        requestId = asyncProxy.GetRequestID();
-        if (requestId != UINT64_MAX) {
+        uirequestId = asyncProxy.GetRequestID();
+        if (uirequestId != UINT64_MAX) {
             BSAsyncRequestBase* request = new BSAsyncRequest<LegalDocumentsCallback>(
                 std::move(asyncProxy), std::move(aCallback));
-            pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, "bnet::Legal::ListLegalDocuments");
+            pParent->AddRequest(uirequestId, request);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Legal::ListLegalDocuments");
         }
     }
-    return requestId;
+    return uirequestId;
 }
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync
@@ -2850,17 +2850,17 @@ namespace BSPlatform {
 // Submits an asynchronous platform request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b5f80
 uint64_t Manager::SubmitAsync(uint32_t aiDocumentId, Func aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false)) {
         AsyncOp asyncProxy = bnet_Legal_AcceptLegalDocument(pSession, aiDocumentId, CallbackBind(this, BSPlatform_BSBNetAccountManager_OnAcceptLegalDocument));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Legal_AcceptLegalDocument);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Legal_AcceptLegalDocument);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -3008,17 +3008,17 @@ struct BSBNetAccountManager {
 // Submits GetEntitlementsListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425b62a0
 uint64_t BSBNetAccountManager::GetEntitlementsListAsync(Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false)) {
         AsyncOp asyncProxy = bnet_Entitlements_List(pSession, iEnv, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnListEntitlements));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Entitlements_List);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Entitlements_List);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform

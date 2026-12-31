@@ -351,16 +351,16 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
         if (!static_cast<bool>((pRef->iFormFlags >> 11) & 1) && !static_cast<bool>((pRef->iFormFlags >> 5) & 1) && !pRef->GetQuestObject()
             && !static_cast<bool>((pRef->iFormFlags >> 25) & 1)) {
             FindObjectIterator* pIterator = arSelf.pIterator;
-            float fDistSq;
+            float fdistanceSquared;
             if (0.0f < pIterator->fRadius) {
-                fDistSq = pRef->GetDistanceSqFromPoint(pIterator->Position);
+                fdistanceSquared = pRef->GetDistanceSqFromPoint(pIterator->Position);
             } else {
-                fDistSq = real_ff7fffff;
+                fdistanceSquared = real_ff7fffff;
             }
-            if (fDistSq < arSelf.pIterator->fRadius * arSelf.pIterator->fRadius) {
+            if (fdistanceSquared < arSelf.pIterator->fRadius * arSelf.pIterator->fRadius) {
                 if (arSelf.rpLastObject != *arSelf.rList.ppFirst) {
                     arSelf.pIterator->hFoundRef = ahRef;
-                    arSelf.pIterator->fFoundDistSq = fDistSq;
+                    arSelf.pIterator->fFoundDistSq = fdistanceSquared;
                     TESForm* pBase = pRef->pObjectReference;
                     if (pBase->cFormType == CONT_ID) {
                         if (static_cast<TESObjectCONT*>(pBase)->CanActivate(pRef, arSelf.GetActivator(), false)
@@ -382,7 +382,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
                     }
                     if ((unsigned char)bMatch && ((arSelf.ruiFlags & 8) || CheckCanAccess(pRef, arSelf.GetActivator()))) {
                         TBO_InstanceData* pData = pRef->pExtraList->GetInstanceData();
-                        arSelf.pIterator->Results.Add(ahRef, BGSObjectInstance(pRef->pObjectReference, pData), fDistSq);
+                        arSelf.pIterator->Results.Add(ahRef, BGSObjectInstance(pRef->pObjectReference, pData), fdistanceSquared);
                     }
                 }
             }

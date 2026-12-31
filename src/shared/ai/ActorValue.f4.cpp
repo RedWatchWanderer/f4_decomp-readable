@@ -145,35 +145,35 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0, false));
-    ActorValueInfo* info;
+    ActorValueInfo* pinfo;
     if (pMemory != nullptr)
-        info = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
+        pinfo = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
     else
-        info = nullptr;
+        pinfo = nullptr;
 
-    info->uiSortIndex = auiSortIndex;
-    std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(&info->pDerivationFunction, &apDerivationFunction);
+    pinfo->uiSortIndex = auiSortIndex;
+    std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(&pinfo->pDerivationFunction, &apDerivationFunction);
 
     uint32_t uiDependentCount = auiNumDependentActorValues < 15 ? auiNumDependentActorValues : 15;
-    info->uiNumDependentActorValues = uiDependentCount;
+    pinfo->uiNumDependentActorValues = uiDependentCount;
 
     if (auiNumDependentActorValues > 0)
     {
         va_list ap;
         va_start(ap, auiNumDependentActorValues);
-        for (uint32_t i = 0; i < info->uiNumDependentActorValues; ++i)
-            info->pDependentActorValues[i] = va_arg(ap, const ActorValueInfo*);
+        for (uint32_t i = 0; i < pinfo->uiNumDependentActorValues; ++i)
+            pinfo->pDependentActorValues[i] = va_arg(ap, const ActorValueInfo*);
         va_end(ap);
     }
 
     if ((auFlags & 0x10) != 0)
     {
-        info->iFullCacheIndex = ActorValue_iFullCacheIndexCounter;
+        pinfo->iFullCacheIndex = ActorValue_iFullCacheIndexCounter;
         ++ActorValue_iFullCacheIndexCounter;
     }
     if ((auFlags & 0x20) != 0)
     {
-        info->iPermanentCacheIndex = ActorValue_iPermanentCacheIndexCounter;
+        pinfo->iPermanentCacheIndex = ActorValue_iPermanentCacheIndexCounter;
         ++ActorValue_iPermanentCacheIndexCounter;
     }
 
@@ -184,12 +184,12 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
     {
         ActorValueInfo** entry = reinterpret_cast<ActorValueInfo**>(array.allocator.data) + uiIndex;
         if (entry != nullptr)
-            *entry = info;
+            *entry = pinfo;
     }
 
     ++this->uiAVTypeCounts[aeAVType];
 
-    return info;
+    return pinfo;
 }
 }   // namespace ns_ActorValue_RegisterActorValue
 

@@ -321,11 +321,11 @@ public:
 
 void AIProcess::SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipResourceHandle& arhAnim, BSSoundHandle ahSound)
 {
-    BSFaceGenAnimationData* pFaceAnimationData = GetFaceAnimationData(arActor);
-    if (pFaceAnimationData)
+    BSFaceGenAnimationData* panimData = GetFaceAnimationData(arActor);
+    if (panimData)
     {
-        pFaceAnimationData->hCurrentSound = ahSound;
-        pFaceAnimationData->SetLipSynchAnimResource(arhAnim);
+        panimData->hCurrentSound = ahSound;
+        panimData->SetLipSynchAnimResource(arhAnim);
         return;
     }
 

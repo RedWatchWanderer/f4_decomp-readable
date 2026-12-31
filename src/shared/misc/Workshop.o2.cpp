@@ -9465,11 +9465,11 @@ uint32_t BSTTupleTESBoundObjectUintArray::Add(const BSTTupleTESBoundObjectUint& 
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESBoundObjectUint));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleTESBoundObjectUint*>(data)[index]) BSTTupleTESBoundObjectUint(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESBoundObjectUint));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleTESBoundObjectUint*>(data)[iindex]) BSTTupleTESBoundObjectUint(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_Add
 
@@ -10606,16 +10606,16 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
 
     if (this->InputsOnly && arConnection.uiConnector != 0)
     {
-        TESObjectREFR* formRoot = TESForm_GetFormByNumericID(aRoot);
-        TESObjectREFR* formConn = TESForm_GetFormByNumericID(arConnection.uiConnection);
-        if (formRoot != nullptr && formConn != nullptr)
+        TESObjectREFR* proot = TESForm_GetFormByNumericID(aRoot);
+        TESObjectREFR* pconnection = TESForm_GetFormByNumericID(arConnection.uiConnection);
+        if (proot != nullptr && pconnection != nullptr)
         {
             unsigned int linkTypeA = 0;
             unsigned int linkTypeB = 0;
             unsigned int handleStorageB;
             unsigned int handleStorageA;
-            const unsigned int* handleB = TESObjectREFR_GetHandle(formConn, &handleStorageB);
-            const unsigned int* handleA = TESObjectREFR_GetHandle(formRoot, &handleStorageA);
+            const unsigned int* handleB = TESObjectREFR_GetHandle(pconnection, &handleStorageB);
+            const unsigned int* handleA = TESObjectREFR_GetHandle(proot, &handleStorageA);
             bool connected = false;
 
             NiPointerTESObjectREFR spSmartPointerOut;
@@ -10650,11 +10650,11 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
         bResult = (arConnection.uiConnector != 0);
         if (!bResult)
         {
-            const TESObjectREFR* formRoot = TESForm_GetFormByNumericID(aRoot);
-            if (formRoot != nullptr && PowerUtils_TransmitsPowerWhenSnapped(formRoot))
+            const TESObjectREFR* proot = TESForm_GetFormByNumericID(aRoot);
+            if (proot != nullptr && PowerUtils_TransmitsPowerWhenSnapped(proot))
             {
-                const TESObjectREFR* formConn = TESForm_GetFormByNumericID(arConnection.uiConnection);
-                bResult = (formConn != nullptr && PowerUtils_TransmitsPowerWhenSnapped(formConn));
+                const TESObjectREFR* pconnection = TESForm_GetFormByNumericID(arConnection.uiConnection);
+                bResult = (pconnection != nullptr && PowerUtils_TransmitsPowerWhenSnapped(pconnection));
             }
         }
         goto done;
@@ -12769,8 +12769,8 @@ bool PowerUtils::PowerGrid::GatherDirectlyConnected(
     unsigned int aNode,
     BSScrapArray<PowerUtils::GridConnection>& arAdjacentAndConnectionA) const {
     bool bFound = false;
-    const GridConnectionSet* pSet = NULL;
-    if (AdjacencyMap.GetAt(aNode, pSet) && pSet) {
+    const GridConnectionSet* padjacencySet = NULL;
+    if (AdjacencyMap.GetAt(aNode, padjacencySet) && padjacencySet) {
         struct LambdaCapture {
             BSScrapArray<GridConnection>* pArray;
         };
@@ -12779,7 +12779,7 @@ bool PowerUtils::PowerGrid::GatherDirectlyConnected(
         };
         LambdaCapture capture = { &arAdjacentAndConnectionA };
         SetForEachConstShimFunctor shim = { &capture };
-        BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(&pSet->Table, &shim);
+        BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(&padjacencySet->Table, &shim);
         bFound = true;
     }
     return bFound && (arAdjacentAndConnectionA.size != 0);

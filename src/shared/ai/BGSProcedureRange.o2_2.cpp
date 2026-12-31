@@ -402,9 +402,9 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
 {
     uint32_t count = self->count;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    uint32_t idx = self->array.AddUninitialized(f, count, 0x1c);
-    if (idx != 0xFFFFFFFFu) {
-        Item* slot = &((Item*)self->data)[idx];
+    uint32_t iindex = self->array.AddUninitialized(f, count, 0x1c);
+    if (iindex != 0xFFFFFFFFu) {
+        Item* slot = &((Item*)self->data)[iindex];
         if (slot) {
             slot->a = src->a;
             slot->b = src->b;
@@ -415,7 +415,7 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
             slot->g = src->g;
         }
     }
-    return idx;
+    return iindex;
 }
 
 // @f4 0x140021d30  bscore/BSTArray.inl:584
@@ -463,13 +463,13 @@ void BSPathingNode_ctor_2(void*, void*);
 bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t index, void* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    bool ok = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->data, self->capacity, index, 0x48);
-    if (ok) {
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->data, self->capacity, index, 0x48);
+    if (bres) {
         void* p = (char*)self->data + (uint64_t)index * 72;
         if (p)
             BSPathingNode_ctor_2(p, value);
     }
-    return ok;
+    return bres;
 }
 
 // @f4 0x140025040  bscore/bstevent.h:131

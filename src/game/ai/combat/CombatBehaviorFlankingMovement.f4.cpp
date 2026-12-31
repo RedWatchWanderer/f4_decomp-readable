@@ -511,7 +511,7 @@ public:
 // src: PC_PDB_2019 0x141117370
 bool CombatBehaviorContextFlankingMovement::CheckShouldStop(float afDistance)
 {
-	bool bResult = false;
+	bool bresult = false;
 	if (spTargetLocation)
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
@@ -519,12 +519,12 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStop(float afDistance)
 		if (!sptarget.pPointer->GetMoving() && !(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, sptarget.pPointer) >= afDistance * afDistance))
 		{
 			if (spTargetLocation->CheckAngle(sptarget.pPointer->GetPosition(), spattacker.pPointer->GetPosition(), real_3f800000))
-				bResult = true;
+				bresult = true;
 			else if (CombatTargetMapUtilities::ReserveCurrentLocation(spattacker.pPointer, sptarget.pPointer, spTargetLocation))
-				bResult = true;
+				bresult = true;
 		}
 	}
-	return bResult;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStop
 
@@ -1436,7 +1436,7 @@ void CombatBehaviorStalk::Update() {
   }
   controller = CurrentController();
   CombatInventory *inventory = controller->pCombatInventory;
-  float radius = inventory->fOptimalMinRange;
+  float foptimalRange = inventory->fOptimalMinRange;
   if (spPath) {
     spPath->Update();
     if (spPath->IsMoving() && (CombatPath_GetPathController_CombatApproachTargetPathController(spPath)->Flags & 1) &&
@@ -1451,10 +1451,10 @@ void CombatBehaviorStalk::Update() {
     float range = inventory->fMaxRange;
     if (CombatUtilities::CalculateMeleeDistanceSquared(attacker, target) >
             range * range &&
-        controller->CheckTargetReachable(radius)) {
-      NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreatePath(attacker, target, radius, 4));
+        controller->CheckTargetReachable(foptimalRange)) {
+      NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreatePath(attacker, target, foptimalRange, 4));
       spPath->AddPathController(new CombatApproachTargetPathController(
-          CurrentController()->hTarget, radius,
+          CurrentController()->hTarget, foptimalRange,
           fCombatFlankingStalkRange.uValue.f, 5, 0));
       CombatPath::CombatPathingRequest *request = spPath->GetRequest();
       request->flags &= ~1;
@@ -2181,9 +2181,9 @@ void CombatBehaviorDistract::Enter() {
     ActorRef spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
     c = CurrentController();
     ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
-    float distance = CombatAIFormulas::CalcDistractDistance(spattacker.actor, sptarget.actor);
+    float fdistractDistance = CombatAIFormulas::CalcDistractDistance(spattacker.actor, sptarget.actor);
     spSearchData =
-        new (AllocateObject<CombatFlankingSearchData>()) CombatFlankingSearchData(distance, 0.0f);
+        new (AllocateObject<CombatFlankingSearchData>()) CombatFlankingSearchData(fdistractDistance, 0.0f);
     CombatPathDestinationActor destination(sptarget.actor, CombatPath_DEFAULT_RADIUS);
     CombatPathingGoalPolicyDistract goalPolicy(spSearchData.ptr);
     // Both policies start with the same search data and an empty target search.
@@ -2616,8 +2616,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyDistract(Source* source, voi
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyDistract
 
@@ -2713,8 +2713,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFlank(Source* source, void* 
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlank
 
@@ -2784,8 +2784,8 @@ bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
-    bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
-    return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlankDistant
 

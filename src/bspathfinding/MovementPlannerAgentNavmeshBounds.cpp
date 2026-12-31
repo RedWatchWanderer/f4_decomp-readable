@@ -1633,18 +1633,18 @@ struct CheckPathAgainstPolygonFunctor
 // src: PC_PDB_2019 0x14254a8b0
 BSContainer::ForEachResult CheckPathAgainstPolygonFunctor::operator()(const NiPoint3A& arEdgeVert0, const NiPoint3A& arEdgeVert1)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eres = BSContainer::FER_CONTINUE;
     for (uint32_t i = 0; i < kPoints.size - 1; ++i)
     {
-        if (eResult != BSContainer::FER_CONTINUE)
+        if (eres != BSContainer::FER_CONTINUE)
             break;
         const NiPoint3A& pNext = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i + 1];
         const NiPoint3A& pCur = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i];
         bIntersects = BSNavmeshMath::Find2DIntersection(NiPoint2(pCur), NiPoint2(pNext), NiPoint2(arEdgeVert0), NiPoint2(arEdgeVert1));
         if (bIntersects)
-            eResult = BSContainer::FER_STOP;
+            eres = BSContainer::FER_STOP;
     }
-    return eResult;
+    return eres;
 }
 }
 
@@ -2014,11 +2014,11 @@ void VelocityObstacle_ObstaclePolygon_Read(Element* element, BSPathingStreamRead
 
 bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* arRetVal)
 {
-    uint32_t count;
-    source->unk20(&count);
-    BSTArray_SetSize_VelocityObstacle(arRetVal, count);
+    uint32_t isize;
+    source->unk20(&isize);
+    BSTArray_SetSize_VelocityObstacle(arRetVal, isize);
 
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < isize; i++)
     {
         Element* data = (arRetVal->flags & 0x80000000) ? (Element*)((uint8_t*)arRetVal + 8) : arRetVal->data;
         uint32_t index = i;

@@ -85,25 +85,25 @@ class BGSAutoWater {
 
 // src: PC_PDB_2019 0x1407d1710
 void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
-    TESObjectLAND* land = apCell->GetLand();
-    float waterHeight = apCell->GetExteriorWaterHeight();
-    if (land && waterHeight > real_ff7fffff) {
-        bool loaded = land->pLoadedData != 0;
-        if (!loaded) land->LoadVertices(false,true);
-        NiPoint2 heightExtents = land->GetMinMaxLandHeight();
-        if (heightExtents.y < waterHeight) {
-            NiPoint3 cellBlockZeroOffset = land->GetWorldOffsetForBlock(0);
-            NiPoint3 center(cellBlockZeroOffset.x,cellBlockZeroOffset.y,waterHeight);
+    TESObjectLAND* pland = apCell->GetLand();
+    float fwaterHeight = apCell->GetExteriorWaterHeight();
+    if (pland && fwaterHeight > real_ff7fffff) {
+        bool loaded = pland->pLoadedData != 0;
+        if (!loaded) pland->LoadVertices(false,true);
+        NiPoint2 heightExtents = pland->GetMinMaxLandHeight();
+        if (heightExtents.y < fwaterHeight) {
+            NiPoint3 cellBlockZeroOffset = pland->GetWorldOffsetForBlock(0);
+            NiPoint3 center(cellBlockZeroOffset.x,cellBlockZeroOffset.y,fwaterHeight);
             NiPoint3 halfExtents(2048,2048,0);
             MultiBoundsA.Add(new BSMultiBoundAABB(center,halfExtents));
         } else {
             NiPoint3 landPt(NiPoint3_ZERO.x,NiPoint3_ZERO.y,NiPoint3_ZERO.z);
             BoundBuilder builder;
             for (unsigned block = 0; block < 4; ++block) {
-                NiPoint3 blockOffset = land->GetWorldOffsetForBlock(block);
+                NiPoint3 blockOffset = pland->GetWorldOffsetForBlock(block);
                 for (unsigned vertex = 0; vertex < 289; ++vertex) {
-                    land->GetVertex(block,vertex,landPt);
-                    if (landPt.z < waterHeight) {
+                    pland->GetVertex(block,vertex,landPt);
+                    if (landPt.z < fwaterHeight) {
                         landPt.x += blockOffset.x;
                         landPt.y += blockOffset.y;
                         landPt.z += blockOffset.z;
@@ -111,9 +111,9 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
                     }
                 }
             }
-            BoundBuilder_GetMultiBounds(&builder,MultiBoundsA,waterHeight);
+            BoundBuilder_GetMultiBounds(&builder,MultiBoundsA,fwaterHeight);
         }
-        if (!loaded) land->UnLoadVertices();
+        if (!loaded) pland->UnLoadVertices();
     }
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

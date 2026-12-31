@@ -87,8 +87,8 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESOb
         float fMaxHeight = fAIMinLocationHeight.uValue.f;
         if (afRadius > fMaxHeight)
             fMaxHeight = afRadius;
-        TESBoundObject* pObj = arLocRef.data.pObjectReference;
-        if (pObj->IsHeadingMarker() || pObj == pXMarker) {
+        TESBoundObject* pbound = arLocRef.data.pObjectReference;
+        if (pbound->IsHeadingMarker() || pbound == pXMarker) {
             if (afRadius <= fAIMarkerDestinationRadius.uValue.f)
                 afRadius = fAIMarkerDestinationRadius.uValue.f;
         } else if (arLocRef.IsFurniture()) {
@@ -227,31 +227,31 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationPoint(
     float afRadius)
 {
     bool bResult = false;
-    TESObjectCELL* pRefCell = arTestRef.pParentCell;
+    TESObjectCELL* prefCell = arTestRef.pParentCell;
     if (apLocCell && !apLocCell->IsInteriorCell()) {
         apLocCell = 0;
     }
-    if (pRefCell && !pRefCell->IsInteriorCell()) {
-        pRefCell = 0;
+    if (prefCell && !prefCell->IsInteriorCell()) {
+        prefCell = 0;
     }
-    bool bSame = false;
-    if (pRefCell || apLocCell) {
-        bSame = (pRefCell == apLocCell);
+    bool bsameSpace = false;
+    if (prefCell || apLocCell) {
+        bsameSpace = (prefCell == apLocCell);
     } else if (apLocWorldSpace) {
-        bSame = (arTestRef.GetWorldspace() == apLocWorldSpace);
+        bsameSpace = (arTestRef.GetWorldspace() == apLocWorldSpace);
     }
-    if (bSame) {
-        float fHeight = afRadius;
-        float fRadiusSq = afRadius * afRadius;
-        if (fHeight <= fAIMinLocationHeight.uValue.f) {
-            fHeight = fAIMinLocationHeight.uValue.f;
+    if (bsameSpace) {
+        float fheight = afRadius;
+        float fradiusSqr = afRadius * afRadius;
+        if (fheight <= fAIMinLocationHeight.uValue.f) {
+            fheight = fAIMinLocationHeight.uValue.f;
         }
-        if (fabsf(arTestRef.data.Location.z - arLocPoint.z) <= fHeight) {
+        if (fabsf(arTestRef.data.Location.z - arLocPoint.z) <= fheight) {
             float fX = arTestRef.data.Location.x;
             float fY = arTestRef.data.Location.y;
             float fSq = (fY - arLocPoint.y) * (fY - arLocPoint.y);
             fSq += (fX - arLocPoint.x) * (fX - arLocPoint.x);
-            bResult = (fSq <= fRadiusSq);
+            bResult = (fSq <= fradiusSqr);
         }
     }
     return bResult;

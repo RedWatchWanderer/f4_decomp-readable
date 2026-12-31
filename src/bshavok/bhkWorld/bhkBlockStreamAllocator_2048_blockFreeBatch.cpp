@@ -102,14 +102,14 @@ template <>
 void bhkBlockStreamAllocator<2048>::blockFreeBatch(hkBlockStreamBase::Block** apBlocksA, int ainBlocks)
 {
     int iFreedBlocks = 0;
-    int iQueuedNonRoots = 0;
+    int ifreedNonRoots = 0;
     Block* pFreeRoots = 0;
 
     for (; ainBlocks; ++iFreedBlocks, --ainBlocks) {
         if (!pBlockQueue->TryAdd(apBlocksA[iFreedBlocks])) {
             break;
         }
-        iQueuedNonRoots += !IsRootBlock(apBlocksA[iFreedBlocks]);
+        ifreedNonRoots += !IsRootBlock(apBlocksA[iFreedBlocks]);
     }
 
     for (; ainBlocks; ++iFreedBlocks) {
@@ -129,19 +129,19 @@ void bhkBlockStreamAllocator<2048>::blockFreeBatch(hkBlockStreamBase::Block** ap
     if (pFreeRoots) {
         BSAutoLock<BSNonReentrantSpinLock> lock(FreeRootBlocksProtect);
         do {
-            Block* pNext = pFreeRoots->m_next;
+            Block* pnext = pFreeRoots->m_next;
             pFreeRoots->m_next = pFreeRootBlocks;
             pFreeRootBlocks = pFreeRoots;
-            pFreeRoots = pNext;
+            pFreeRoots = pnext;
         } while (pFreeRoots);
     }
 
-    if (iQueuedNonRoots) {
+    if (ifreedNonRoots) {
         int iCurrent = iNonRootsOnQueue;
         int iPrevious;
         do {
             iPrevious = iCurrent;
-            iCurrent = _InterlockedCompareExchange(&iNonRootsOnQueue, iCurrent + iQueuedNonRoots, iPrevious);
+            iCurrent = _InterlockedCompareExchange(&iNonRootsOnQueue, iCurrent + ifreedNonRoots, iPrevious);
         } while (iCurrent != iPrevious);
     }
 

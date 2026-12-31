@@ -420,10 +420,10 @@ void __fastcall ComputeBodyTransf_Workshop(const NiTransform* arCurTransf,
                               const bhkNPCollisionObject* arBody,
                               hkTransformf* arBodyTransfOUT)  // src: PDB 1.10.155 `anonymous namespace'::ComputeBodyTransf
 {
-    TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D(arBody->m_pkSceneObject);
-    if (reference != nullptr)
+    TESObjectREFR* prefr = TESObjectREFR_FindReferenceFor3D(arBody->m_pkSceneObject);
+    if (prefr != nullptr)
     {
-        NiAVObject* body3D = reference->Get3D();
+        NiAVObject* body3D = prefr->Get3D();
         ComputeBodyTransf_NiAVObject(body3D, arCurTransf, arBody, arBodyTransfOUT);
     }
 }

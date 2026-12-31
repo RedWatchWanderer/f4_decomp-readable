@@ -265,7 +265,7 @@ struct ExpandedIds : BSTArray<uint64_t, BSTArrayHeapAllocator> {
 // src: PC_PDB_2019 0x1425c6a00
 uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
     const Entitlements &arEntitlementIdList, Completion aCallback) {
-  uint64_t id = uint64_t(-1);
+  uint64_t uirequestId = uint64_t(-1);
   if (pParent && pParent->initialized && arEntitlementIdList.size > 0) {
     BSSearchParams searchParams;
     int count = searchParams.iCount, page = searchParams.iPage;
@@ -305,13 +305,13 @@ uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
         entitlementIdList.size};
     Operation asyncProxy = bnet_Ugc_ListContentByVccsEntitlementIds(entitlementIdListView, browseInfo,
                                          CreationCallback(this));
-    id = asyncProxy.id;
-    if (id != uint64_t(-1)) {
+    uirequestId = asyncProxy.id;
+    if (uirequestId != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
-      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_ListContentByVccsEntitlementIds);
+      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListContentByVccsEntitlementIds);
     }
   }
-  return id;
+  return uirequestId;
 }

@@ -80,9 +80,9 @@ bool ApplyCurrent(Actor &actor, float afDeltaTime, const hkVector4f &arLinVel,
         total.z = water.z + curVelocityVector.z;
         float length = total.Length();
         if (length > 0) {
-          float maxSpeed = IMovementState_GetMaxSpeed(&actor);
-          if (length > maxSpeed) {
-            float scale = maxSpeed / length;
+          float fmaxSpeed = IMovementState_GetMaxSpeed(&actor);
+          if (length > fmaxSpeed) {
+            float scale = fmaxSpeed / length;
             total.x *= scale;
             total.y *= scale;
             currentX = total.x - curVelocityVector.x;

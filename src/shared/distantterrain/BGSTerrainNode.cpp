@@ -464,15 +464,15 @@ void BGSTerrainNode::CheckIntersectsLoadedRange()
         uiNodeState &= 0xffffbfff;
         return;
     }
-    View* view = tes_2;
-    int32_t left = view->extent;
-    int32_t top = view->origin;
+    View* tes = tes_2;
+    int32_t istartingCellX = tes->extent;
+    int32_t istartingCellY = tes->origin;
     uint32_t flags = uiNodeState;
     int32_t margin = BGSTerrainNode_Settings_uGridsToLoad >> 1;
     int32_t span = (flags >> 0x15) & 0x3fc;
-    left -= margin;
-    top -= margin;
-    if (uGridsToLoad_uValue_str + left < sBaseCellX || left > sBaseCellX + span || uGridsToLoad_uValue_str + top < sBaseCellY || top > sBaseCellY + span)
+    istartingCellX -= margin;
+    istartingCellY -= margin;
+    if (uGridsToLoad_uValue_str + istartingCellX < sBaseCellX || istartingCellX > sBaseCellX + span || uGridsToLoad_uValue_str + istartingCellY < sBaseCellY || istartingCellY > sBaseCellY + span)
         flags &= ~0x4000u;
     else
         flags |= 0x4000;
@@ -721,7 +721,7 @@ struct TerrainNode
 
 TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size)
 {
-    TerrainNode* found = 0;
+    TerrainNode* pnode = 0;
     if (BGSTerrainNode_GetPointIsInNode(this, point))
     {
         if (size == ((packedSize >> 21) & 0x3fc))
@@ -729,15 +729,15 @@ TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, ui
 
         if (children)
         {
-            for (int32_t index = 0; index < 4; ++index)
+            for (int32_t i = 0; i < 4; ++i)
             {
-                found = Child(index)->BGSTerrainNode_GetNodeForPoint(point, size);
-                if (found)
+                pnode = Child(i)->BGSTerrainNode_GetNodeForPoint(point, size);
+                if (pnode)
                     break;
             }
         }
     }
-    return found;
+    return pnode;
 }
 
 // @f4 0x1407c6860  shared/distantterrain/BGSTerrainNode.cpp:863
@@ -1613,26 +1613,26 @@ extern "C" float BGSTerrainNode_GetRangeSq(const BGSTerrainNode* node, const NiP
 
 char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
 {
-    unsigned int level = (uiNodeState >> 21) & 0x3FC;
+    unsigned int uilevel = (uiNodeState >> 21) & 0x3FC;
 
-    float distantLODMult;
+    float fmult;
     if (TES_GetWorldSpace(tes_2) != nullptr)
-        distantLODMult = TES_GetWorldSpace(tes_2)->fDistantLODMult;
+        fmult = TES_GetWorldSpace(tes_2)->fDistantLODMult;
     else
-        distantLODMult = pManager->pWorld->fDistantLODMult;
-    distantLODMult *= BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData.LODMult;
+        fmult = pManager->pWorld->fDistantLODMult;
+    fmult *= BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData.LODMult;
 
-    if (level == pManager->iMinLevel)
+    if (uilevel == pManager->iMinLevel)
         return false;
     if (pManager->bLockedLOD)
-        return level != pManager->uiLockedTerrainLOD;
+        return uilevel != pManager->uiLockedTerrainLOD;
     if (QIntersectsLoadedRange())
         return true;
 
     float rangeSq = BGSTerrainNode_GetRangeSq(this, aViewPosition);
 
     float distanceSq;
-    switch (level) {
+    switch (uilevel) {
     case 8:
         distanceSq = BGSTerrainNode_Settings.fBlockLevel0DistanceSq;
         break;
@@ -1645,7 +1645,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
     default:
         return false;
     }
-    return (distanceSq * distantLODMult > rangeSq) ? 1 : 0;
+    return (distanceSq * fmult > rangeSq) ? 1 : 0;
 }
 }   // namespace ns_BGSTerrainNode_ShouldSplitObjects
 
@@ -1746,11 +1746,11 @@ bool BGSTerrainNode::CheckNodeVisible(TESObjectCELL* apCurrentCell, bool abStric
     }
 
     TESWorldSpace* pManagerWorld = pManager->pWorld;
-    const bool bSameWorld = pManagerWorld == apCurrentCell->GetWorldSpace();
+    const bool inLODWorld = pManagerWorld == apCurrentCell->GetWorldSpace();
     if (abStrict) {
-        BGSTerrainVisibilityData* pData = apCurrentCell->GetVisibilityData();
-        if (pData && bSameWorld) {
-            return pData->QVisible(this);
+        BGSTerrainVisibilityData* pvisdata = apCurrentCell->GetVisibilityData();
+        if (pvisdata && inLODWorld) {
+            return pvisdata->QVisible(this);
         }
         return true;
     }
@@ -1759,22 +1759,22 @@ bool BGSTerrainNode::CheckNodeVisible(TESObjectCELL* apCurrentCell, bool abStric
         int iy32;
         int ix32;
         apCurrentCell->GetDataXandY(ix32, iy32);
-        TESWorldSpace* pWorld = apCurrentCell->GetWorldSpace();
-        if (bSameWorld) {
+        TESWorldSpace* pworld = apCurrentCell->GetWorldSpace();
+        if (inLODWorld) {
             const int iCellX = static_cast<short>(ix32);
             const int iCellY = static_cast<short>(iy32);
-            for (short i = -1; i <= 1; ++i) {
-                for (short j = -1; j <= 1; ++j) {
-                    const unsigned int uiKey = ((iCellX + i) << 16) | static_cast<unsigned short>(iCellY + j);
-                    TESObjectCELL* pCell = pWorld->GetCellFromKey(uiKey);
-                    if (!pCell) {
+            for (short x = -1; x <= 1; ++x) {
+                for (short y = -1; y <= 1; ++y) {
+                    const unsigned int uiKey = ((iCellX + x) << 16) | static_cast<unsigned short>(iCellY + y);
+                    TESObjectCELL* pcell = pworld->GetCellFromKey(uiKey);
+                    if (!pcell) {
                         return true;
                     }
-                    BGSTerrainVisibilityData* pData = pCell->GetVisibilityData();
-                    if (!pData) {
+                    BGSTerrainVisibilityData* pvisdata = pcell->GetVisibilityData();
+                    if (!pvisdata) {
                         return true;
                     }
-                    if (pData->QVisible(this)) {
+                    if (pvisdata->QVisible(this)) {
                         return true;
                     }
                 }

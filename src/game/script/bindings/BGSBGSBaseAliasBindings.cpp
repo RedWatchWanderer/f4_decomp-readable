@@ -106,9 +106,9 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 void IVirtualMachine::GameScript_mem_Alias_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
-	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-	if (entry) {
-		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA0, apSelf));
+	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+	if (pprofiler) {
+		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->Query(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -174,9 +174,9 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 void IVirtualMachine::GameScript_mem_Alias_StopObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
-	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-	if (entry) {
-		GameScript_Profiler_UnregisterObjectForProfile(entry, GetTarget()->Query(0xA0, apSelf));
+	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+	if (pprofiler) {
+		GameScript_Profiler_UnregisterObjectForProfile(pprofiler, GetTarget()->Query(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);

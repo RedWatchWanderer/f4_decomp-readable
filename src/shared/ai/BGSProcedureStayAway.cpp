@@ -103,9 +103,9 @@ struct BGSProcessParams { Actor* p0; };
 struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
 void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
 {
-    Actor* p = arContext->p0->p0;
-    if (!p->p300) return;
-    if (Actor_GetProcessLevel(p)) return;
+    Actor* ractor = arContext->p0->p0;
+    if (!ractor->p300) return;
+    if (Actor_GetProcessLevel(ractor)) return;
     if (!arContext->p0->p0->p300) return;
     void* p8 = arContext->p8;
     BGSProcedureStayAway_UpdateExecState(self, arContext);
@@ -346,10 +346,10 @@ protected:
 void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
   BGSProcedureStayAwayExecState *pState = arContext.state;
   Actor &rProcessingActor = *arContext.package->rProcessingActor;
-  BGSPackageDataList &data = *arContext.package->PackageData;
+  BGSPackageDataList &ppackData = *arContext.package->PackageData;
   if (pState->uiAvoidedCount == 0) {
     TargetData *pTarget =
-        static_cast<TargetData *>(Parameters.GetParam(0, data));
+        static_cast<TargetData *>(Parameters.GetParam(0, ppackData));
     if (pTarget) {
       TargetContext targContext(rProcessingActor, arContext.package->package);
       ObjectListIterInterface *pList = pTarget->GetObjectList();
@@ -364,9 +364,9 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
     }
   }
   FloatData *pDistance =
-      static_cast<FloatData *>(Parameters.GetParam(2, data));
-  IntData *pData3 = static_cast<IntData *>(Parameters.GetParam(3, data));
-  IntData *pData1 = static_cast<IntData *>(Parameters.GetParam(1, data));
+      static_cast<FloatData *>(Parameters.GetParam(2, ppackData));
+  IntData *pData3 = static_cast<IntData *>(Parameters.GetParam(3, ppackData));
+  IntData *pData1 = static_cast<IntData *>(Parameters.GetParam(1, ppackData));
   pState->fData14 =
       pDistance->value > fAIDistanceRadiusMinLocation_uValue_str ? pDistance->value : fAIDistanceRadiusMinLocation_uValue_str;
   pState->iData18 = pData3->value;
@@ -387,9 +387,9 @@ struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
 void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
 {
     if (!arContext->p0->p0->p300) return;
-    void* p8 = arContext->p8;
+    void* rexecState = arContext->p8;
     BGSProcedureStayAway_UpdateExecState(self, arContext);
-    BGSProcedureStayAwayExecState_ProcessHigh(p8, arContext);
+    BGSProcedureStayAwayExecState_ProcessHigh(rexecState, arContext);
 }
 }   // namespace ns_BGSProcedureStayAway_ProcessHigh
 
@@ -409,12 +409,12 @@ extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* p300; };
 void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
 {
-    S* s = *pp;
-    void* p = s->p300;
-    if (!p) return;
-    void* r = AIProcess_GetPackageThatIsRunning_2(p);
-    if (*(uint32_t*)((char*)r + 0xc0) != 50) return;
-    Actor_EndInterruptPackage(s, 0);
+    S* ractor = *pp;
+    void* pproc = ractor->p300;
+    if (!pproc) return;
+    void* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
+    if (*(uint32_t*)((char*)ppack + 0xc0) != 50) return;
+    Actor_EndInterruptPackage(ractor, 0);
 }
 
 // @f4 0x140027d30  shared/ai/BGSProcedureStayAway.cpp:346

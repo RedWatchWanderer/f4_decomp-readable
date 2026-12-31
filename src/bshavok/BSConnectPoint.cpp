@@ -894,8 +894,8 @@ void Parent::ConnectChild(ConnectData &arData, bool abSkinned) {
     } else
       cursor = cursor->parent;
   }
-  NiNode *destination = BSConnectPoint_Parent_FindParent(this, arData.parent, arData.key, root);
-  if (!destination)
+  NiNode *pparent = BSConnectPoint_Parent_FindParent(this, arData.parent, arData.key, root);
+  if (!pparent)
     return;
   NiTransform trn;
   trn.scale = 1.0f;
@@ -903,7 +903,7 @@ void Parent::ConnectChild(ConnectData &arData, bool abSkinned) {
   trn.translate = translation;
   trn.scale = scale;
   NiObjectNET_SetName(arData.object, &Name);
-  destination->methods->attach(destination, arData.object, true);
+  pparent->methods->attach(pparent, arData.object, true);
   if (abSkinned) {
     if (arData.object) {
       NiNode_ForEachChild_lambda_c623097b(arData.object, &trn);
@@ -1326,8 +1326,8 @@ struct Ctx {
 extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* arBone)
 {
     if (obj != nullptr) {
-        void* rbp = reinterpret_cast<NiNode*>(obj)->IsNode();
-        if (rbp != nullptr && arBone->unk08 < 0) {
+        void* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
+        if (pnode != nullptr && arBone->unk08 < 0) {
             void* p = arBone->unk00;
             void* r = reinterpret_cast<NiNode*>(p)->IsNode();
             if (r != nullptr) {
@@ -1335,13 +1335,13 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj
                 ctx.unk00 = self;
                 ctx.unk08 = &r;
                 ctx.unk10 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
-                NiNode_ForEachChild_lambda_c6a322de(rbp, &ctx);
+                NiNode_ForEachChild_lambda_c6a322de(pnode, &ctx);
             }
         }
-        void* p28 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28);
-        if (p28 != nullptr) {
-            void** vtbl3 = *reinterpret_cast<void***>(p28);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl3[0x3d])(p28, obj);
+        void* pparent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28);
+        if (pparent != nullptr) {
+            void** vtbl3 = *reinterpret_cast<void***>(pparent);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl3[0x3d])(pparent, obj);
         }
     }
     return BSContainer::Continue;
@@ -3387,12 +3387,12 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(Table* self, void (&aFunct
     Entry* p = self->pTable;
     if (p)
     {
-        unsigned int n = self->uiSize;
-        if (n)
+        unsigned int uisize = self->uiSize;
+        if (uisize)
         {
             do
             {
-                --n;
+                --uisize;
                 if (p->next)
                 {
                     aFunctor(p->key, p->value);
@@ -3403,7 +3403,7 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(Table* self, void (&aFunct
                     if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
                 }
                 ++p;
-            } while (n);
+            } while (uisize);
         }
         if (abFreeMemory) { self->uiSize = 0; self->pTable = 0; }
     }
@@ -5938,7 +5938,7 @@ struct ConnectPointName
 
 void ConnectPointName::Init(const FixedString* arName)
 {
-    const char* cursor = BSFixedString_QString(arName) + 2;
+    const char* psrc = BSFixedString_QString(arName) + 2;
     char* category = this->category;
     char* name = this->name;
     const char* categoryEnd = category + sizeof(this->category) - 1;
@@ -5947,7 +5947,7 @@ void ConnectPointName::Init(const FixedString* arName)
     bool keepReading = true;
     do
     {
-        const char character = *cursor++;
+        const char character = *psrc++;
         switch (field)
         {
         case 0:
@@ -7408,29 +7408,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -7536,18 +7536,18 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
 };
 
 bool SmartPtrArray::BSTArray_SetSize_BSConnectPoint(uint32_t newSize) {
-    bool ok = true;
+    bool bres = true;
     if (newSize == 0) {
         Clear();
     } else if (newSize == size) {
-        ok = true;
+        bres = true;
     } else if (newSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(SmartPtr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(SmartPtr));
         }
-        if (ok) {
+        if (bres) {
             ConstructItems(size, newSize - size);
         }
     } else if (newSize < size) {
@@ -7555,10 +7555,10 @@ bool SmartPtrArray::BSTArray_SetSize_BSConnectPoint(uint32_t newSize) {
     } else {
         ConstructItems(size, newSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = newSize;
     }
-    return ok;
+    return bres;
 }
 
 // @f4 0x141d6c3c0  bscore/BSTScatterTable.h:1617

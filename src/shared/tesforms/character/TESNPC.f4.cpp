@@ -698,7 +698,7 @@ public:
 void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* weight) const {
     BoneScaleMap kboneScaleMap;
     NiPointer<TESObjectREFR> sprequester;
-    BoneScaleMap* scales = &kboneScaleMap;
+    BoneScaleMap* pmap = &kboneScaleMap;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRequester, sprequester);
     TESObjectREFR* const object = sprequester.pointer;
 
@@ -706,11 +706,11 @@ void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, con
         NiPoint3 referenceWeight;
         referenceWeight = NiPoint3_ZERO;
         GetWeight(*object, referenceWeight);
-        FillBoneScaleMap(apRoot, scales, &referenceWeight);
+        FillBoneScaleMap(apRoot, pmap, &referenceWeight);
     } else {
-        FillBoneScaleMap(apRoot, scales, weight);
+        FillBoneScaleMap(apRoot, pmap, weight);
     }
-    ScaleSkinBones(ahRequester, apRoot, scales, false);
+    ScaleSkinBones(ahRequester, apRoot, pmap, false);
     if (object)
         object->DecRefCount();
 }
@@ -1284,13 +1284,13 @@ public:
 void TESNPC::ScaleSkinBone(NiAVObject* apRoot, const char* apBoneName, NiPoint3& arkScale)
 {
     BSFixedString cboneName(apBoneName);
-    BSFlattenedBoneTree* pBoneTree = BSUtilities::GetFlattenedBoneTree(apRoot);
-    if (pBoneTree && pBoneTree->iBoneCount != 0)
+    BSFlattenedBoneTree* pflattenedNode = BSUtilities::GetFlattenedBoneTree(apRoot);
+    if (pflattenedNode && pflattenedNode->iBoneCount != 0)
     {
-        for (unsigned int uiBone = 0; uiBone < static_cast<unsigned int>(pBoneTree->iBoneCount); ++uiBone)
+        for (unsigned int uiBone = 0; uiBone < static_cast<unsigned int>(pflattenedNode->iBoneCount); ++uiBone)
         {
             BSFlattenedBoneRef foundBone;
-            if (BSFlattenedBoneTree::GetBoneByName(pBoneTree, cboneName, foundBone))
+            if (BSFlattenedBoneTree::GetBoneByName(pflattenedNode, cboneName, foundBone))
             {
                 NiMatrix3 rot = foundBone.GetRotate();
                 BSUtilities::NonUniformScaleAVObject(rot, 1.0f, arkScale.y, arkScale.z);
@@ -2234,11 +2234,11 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 
     RecalculateSkillsIfReady();
 
-    for (unsigned flagIndex = 0; flagIndex < kTemplateUseFlagCount; ++flagIndex) {
-        const TEMPLATE_USE_FLAG flag = static_cast<TEMPLATE_USE_FLAG>(flagIndex);
+    for (unsigned i = 0; i < kTemplateUseFlagCount; ++i) {
+        const TEMPLATE_USE_FLAG flag = static_cast<TEMPLATE_USE_FLAG>(i);
         if (GetTemplateUseFlag(flag)) {
-            if (TESForm* form = GetLeveledTemplateForFlagInHierarchy(this, flag)) {
-                SetTemplateForm(form, flag);
+            if (TESForm* pleveledtemplate = GetLeveledTemplateForFlagInHierarchy(this, flag)) {
+                SetTemplateForm(pleveledtemplate, flag);
             }
         }
     }
@@ -2854,20 +2854,20 @@ int PresetIndexSortFunction(TESNPC* const& arA, TESNPC* const& arB);
 // src: PC_PDB_2019 0x1405ba4f0
 void TESNPC::FillCharGenPresetList(TESRace* apRace, SEX aeSex, BSScrapArray<TESNPC*>& arOutList)
 {
-    bool bRequirePreset = true;
+    bool bcheckflag = true;
     for (;;)
     {
         BSTArray<TESNPC*>& npcs = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetNPCArray();
         for (BSTArray<TESNPC*>::iterator it = npcs.begin(), itEnd = npcs.end(); it != itEnd; ++it)
         {
             TESNPC* pNPC = *it;
-            if (pNPC && pNPC->GetRace() == apRace && pNPC->GetSex() == aeSex && (!bRequirePreset || pNPC->IsCharGenFacePreset()) &&
+            if (pNPC && pNPC->GetRace() == apRace && pNPC->GetSex() == aeSex && (!bcheckflag || pNPC->IsCharGenFacePreset()) &&
                 pNPC != pPlayer_2->GetBaseObject())
                 arOutList.push_back(pNPC);
         }
-        if (arOutList.QSize() != 0 || !bRequirePreset)
+        if (arOutList.QSize() != 0 || !bcheckflag)
             break;
-        bRequirePreset = false;
+        bcheckflag = false;
     }
 
     ArrayQuickSort(arOutList, PresetIndexSortFunction);
@@ -3438,9 +3438,9 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<
     efilter = abInOpOrder ? 0 : 3;
     for (unsigned pass = 0; pass < 3;) {
       if (apObject && !cpri) {
-        for (const BGSMod::Template::Item *item = GetItem(*apObject); item;
-             item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.VisitProperties(propvisitor);
+        for (const BGSMod::Template::Item *pitem = GetItem(*apObject); pitem;
+             pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
+          pitem->properties.VisitProperties(propvisitor);
         }
       }
       VisitActiveMods(
@@ -3514,11 +3514,11 @@ bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         BGSCharacterMorph_Transform_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform
 
@@ -3561,11 +3561,11 @@ bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_sourc
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         BGSCharacterTint_Entry_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry
 

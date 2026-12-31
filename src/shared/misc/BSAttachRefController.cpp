@@ -206,8 +206,8 @@ private:
 // src: PC_PDB_2019 0x1401c9050
 void BSAttachRefController::Update(NiUpdateData& UpdateData)
 {
-    NiAVObject* object = static_cast<NiAVObject*>(target);
-    if (object && spParentNode.ptr && object->GetSelectiveUpdateTransforms())
+    NiAVObject* pkTarget = static_cast<NiAVObject*>(target);
+    if (pkTarget && spParentNode.ptr && pkTarget->GetSelectiveUpdateTransforms())
     {
         NiTransform transform;
         const NiTransform* parentWorld;
@@ -222,7 +222,7 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
         {
             parentWorld = &spParentNode.ptr->world;
         }
-        object->SetLocalTransform(*parentWorld * Offset);
+        pkTarget->SetLocalTransform(*parentWorld * Offset);
     }
 }
 }   // namespace ns_BSAttachRefController_Update

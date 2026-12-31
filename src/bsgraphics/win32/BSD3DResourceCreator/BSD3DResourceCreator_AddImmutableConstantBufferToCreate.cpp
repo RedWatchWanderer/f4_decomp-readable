@@ -238,7 +238,7 @@ public:
 // src: PC_PDB_2019 0x141d491a0
 BSGraphics::ImmutableConstantBuffer* BSD3DResourceCreator::AddImmutableConstantBufferToCreate(const BufferCreationRequest& arRequest, const void* apSrcData)
 {
-    BSGraphics::ImmutableConstantBuffer* pBuffer = ImmutableConstantBufferCache.Get();
+    BSGraphics::ImmutableConstantBuffer* pbuffer = ImmutableConstantBufferCache.Get();
 
     RequestAvailable.Wait();
     Request* pRequest = ResourceRequestQueue.kUnknownB.Next();
@@ -247,22 +247,22 @@ BSGraphics::ImmutableConstantBuffer* BSD3DResourceCreator::AddImmutableConstantB
     pRequest->kBufferRequest.DataSize = arRequest.DataSize;
     pRequest->kBufferRequest.bBypassHeap = arRequest.bBypassHeap;
 
-    pBuffer->pBuffer = NULL;
-    pBuffer->RefCount = 2;
-    pBuffer->pSrcData = new char[arRequest.DataSize];
-    memcpy_s(pBuffer->pSrcData, arRequest.DataSize, apSrcData, arRequest.DataSize);
-    pRequest->kBufferRequest.pImmutableConstantBufferToProcess = pBuffer;
+    pbuffer->pBuffer = NULL;
+    pbuffer->RefCount = 2;
+    pbuffer->pSrcData = new char[arRequest.DataSize];
+    memcpy_s(pbuffer->pSrcData, arRequest.DataSize, apSrcData, arRequest.DataSize);
+    pRequest->kBufferRequest.pImmutableConstantBufferToProcess = pbuffer;
 
     unsigned __int64 uiIndex = ++CurrentEventFlagIndex & 0xfff;
     BSEventFlag* pEvent = &pEventFlagsA[uiIndex];
     pEvent->Reset();
-    pBuffer->pRequestEventToWait = pEvent;
-    ++pBuffer->PendingRequests;
-    pRequest->pEventToSignal = pBuffer->pRequestEventToWait;
+    pbuffer->pRequestEventToWait = pEvent;
+    ++pbuffer->PendingRequests;
+    pRequest->pEventToSignal = pbuffer->pRequestEventToWait;
 
     ResourceRequestQueue.kUnknownA.Add(pRequest);
     RequestAdded.Set();
-    return pBuffer;
+    return pbuffer;
 }
 
 static_assert(offsetof(BSD3DResourceCreator, ResourceRequestQueue) == 256, "ResourceRequestQueue offset");

@@ -88,11 +88,11 @@ TESIdleForm* TESIdleManager::GetIdleToPlay(BGSActionData* apActionData) {
                 pIdle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
             }
             if (pIdle) {
-                BSFixedString& rEvent = pIdle->AnimEventName;
-                if (rEvent == 0) {
+                BSFixedString& reventName = pIdle->AnimEventName;
+                if (reventName == 0) {
                     pIdle = 0;
                 }
-                apActionData->AnimEvent = rEvent;
+                apActionData->AnimEvent = reventName;
                 apActionData->pAnimObjIdle = pIdle;
             }
         } else {

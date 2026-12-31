@@ -152,22 +152,22 @@ TESObjectREFR *mem_ObjectReference_PlaceAtMe(
     ObjectRefHandle handle;
     handle.iBits = BSUntypedPointerHandle_21_5_hNull;
     NiPointer<TESObjectREFR> spplaceatref(handle);
-    unsigned short level;
+    unsigned short uscalcLevel;
     if (apSelf->pRef) {
       spplaceatref = NiPointer<TESObjectREFR>(
           apSelf->pRef->spExtraList.pPtr->GetContainerReferenceHandle());
       if (!spplaceatref.m_pObject)
         spplaceatref = apSelf->pRef;
-      level = TESObjectREFR_GetCalcLevel(apSelf->pRef);
+      uscalcLevel = TESObjectREFR_GetCalcLevel(apSelf->pRef);
     } else {
       spplaceatref = apSelf->pContainer;
-      level = TESObjectREFR_GetCalcLevel(spplaceatref.m_pObject);
+      uscalcLevel = TESObjectREFR_GetCalcLevel(spplaceatref.m_pObject);
     }
 
     TESObjectREFR *place = spplaceatref.m_pObject;
     TESObjectCELL *cell = place->pParentCell;
     result = GameScript_PlaceAtMeHelper(place->data.Location, place->data.Angle, cell,
-                           TESObjectREFR_GetWorldSpace(place), *object, arg2, level,
+                           TESObjectREFR_GetWorldSpace(place), *object, arg2, uscalcLevel,
                            arg3, arg4, arg5, 0);
   }
   return result;

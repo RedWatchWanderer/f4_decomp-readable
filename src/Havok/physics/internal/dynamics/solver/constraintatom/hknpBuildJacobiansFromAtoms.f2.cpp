@@ -968,12 +968,12 @@ void buildJacobianFromAngMotorAtom<hkpConstraintQueryIn>(const hkpAngMotorConstr
       *hkAddByteOffset(reinterpret_cast<float *>(sr), atom.m_previousTargetAngleOffset);
   const hkVector4f &ca =
       *hkAddByteOffset(&baseA.getColumn<0>(), modulo3Table[atom.m_motorAxis + 1]);
-  const hkVector4f &la =
+  const hkVector4f &negZeroErrorAxisBinW =
       *hkAddByteOffset(&baseB.getColumn<0>(), modulo3Table[atom.m_motorAxis + 2]);
 
-  hkSimdFloat32 sinx = ca.dot<3>(la);
+  hkSimdFloat32 sinx = ca.dot<3>(negZeroErrorAxisBinW);
   hkVector4f cosCheck;
-  cosCheck.setCross(la, baseB.getColumn(atom.m_motorAxis));
+  cosCheck.setCross(negZeroErrorAxisBinW, baseB.getColumn(atom.m_motorAxis));
   hkSimdFloat32 cosx = ca.dot<3>(cosCheck);
   hkSimdFloat32 angle;
   angle.m_real = hkMath::quadAtan2(sinx.m_real, cosx.m_real);

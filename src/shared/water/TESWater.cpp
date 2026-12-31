@@ -642,10 +642,10 @@ void TESWaterDisplacement::SetPosition(const NiPoint3& arPos)
         pos.y = obj->kLocalTranslate.y;
         pos.z = arPos.z;
         obj->kLocalTranslate = pos;
-        BSGeometry* geom = spDisplacement->IsGeometry();
-        if (geom)
+        BSGeometry* pgeom = spDisplacement->IsGeometry();
+        if (pgeom)
         {
-            BSShaderProperty* prop = geom->spShaderProperty;
+            BSShaderProperty* prop = pgeom->spShaderProperty;
             if (prop && prop->GetRTTI() == &BSWaterShaderProperty_ms_RTTI)
                 prop->fWaterHeight = arPos.z;
         }
@@ -1890,12 +1890,12 @@ extern ShadowSceneNode* BSShaderManager_St;
 bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const NiPoint3& arViewPoint, BSCullingProcess* apCullingProcess) {
     NiAVObject* object = apWaterObject->object;
     BSGeometry* geometry = object->IsGeometry();
-    BSMultiBoundNode* boundNode = static_cast<BSMultiBoundNode*>(object->parent);
+    BSMultiBoundNode* pmbnode = static_cast<BSMultiBoundNode*>(object->parent);
     bool passesFade = true;
-    BSFadeNode* fadeNode = nullptr;
+    BSFadeNode* pfadenode = nullptr;
     if (geometry && geometry->m_uiRefCount > 1 && geometry->shaderProperty) {
-        fadeNode = geometry->shaderProperty->fadeNode;
-        passesFade = !(fadeNode->currentFade <= 0.01f);
+        pfadenode = geometry->shaderProperty->fadeNode;
+        passesFade = !(pfadenode->currentFade <= 0.01f);
     }
 
     TESWorldSpace* currentWorld = worldSpace;
@@ -1904,59 +1904,59 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
     }
 
     bool visible;
-    if (fadeNode && (tes_2->interiorCell || (currentWorld && (currentWorld->flags & TESWorldSpace::kNoSky)))) {
-        if (fadeNode->parent) {
-            BSPortalGraphEntry* cameraEntry = appMain->GetCameraPortalGraphEntry();
-            NiNode* parent = fadeNode->parent;
-            BSCompoundFrustum* frustum;
+    if (pfadenode && (tes_2->interiorCell || (currentWorld && (currentWorld->flags & TESWorldSpace::kNoSky)))) {
+        if (pfadenode->parent) {
+            BSPortalGraphEntry* pgentry = appMain->GetCameraPortalGraphEntry();
+            NiNode* parent = pfadenode->parent;
+            BSCompoundFrustum* pcf;
             if (parent && parent->GetRTTI() == &BSMultiBoundRoom_ms_RTTI) {
-                frustum = cameraEntry->GetVisibilityFromMap(parent);
+                pcf = pgentry->GetVisibilityFromMap(parent);
             } else if (parent && parent->GetRTTI() == &BSPortalSharedNode_ms_RTTI) {
                 BSPortalSharedNode* sharedNode = static_cast<BSPortalSharedNode*>(parent);
-                frustum = cameraEntry->GetVisibilityFromMap(sharedNode);
-                if (!frustum) {
+                pcf = pgentry->GetVisibilityFromMap(sharedNode);
+                if (!pcf) {
                     const BSPortal* portal = sharedNode->portal;
                     const BSMultiBoundRoom* room = portal->rooms[0];
-                    frustum = cameraEntry->GetVisibilityFromMap(room);
+                    pcf = pgentry->GetVisibilityFromMap(room);
                 }
-                if (!frustum) {
+                if (!pcf) {
                     const BSPortal* portal = sharedNode->portal;
                     const BSMultiBoundRoom* room = portal->rooms[1];
-                    frustum = cameraEntry->GetVisibilityFromMap(room);
+                    pcf = pgentry->GetVisibilityFromMap(room);
                 }
             } else {
-                frustum = cameraEntry->hasExteriorFrustum ? &cameraEntry->exteriorFrustum : nullptr;
+                pcf = pgentry->hasExteriorFrustum ? &pgentry->exteriorFrustum : nullptr;
             }
-            if (frustum) {
+            if (pcf) {
                 int puisaveActive[256];
                 if (apWaterObject->bounds.size > 0) {
                     uint32_t index = 0;
                     visible = false;
                     do {
-                        frustum->GetActivePlaneState(puisaveActive, 256);
+                        pcf->GetActivePlaneState(puisaveActive, 256);
                         BSMultiBoundShape* shape = apWaterObject->bounds[index];
                         const uint32_t basePlaneState = apCullingProcess->activePlaneState;
-                        bool shapeVisible = frustum->includesBaseFrustum || apCullingProcess->TestBaseVisibility(*shape);
-                        if (shapeVisible) {
-                            shapeVisible = frustum->WalkToLeaf(reinterpret_cast<TreeContext*>(shape));
+                        bool bmbvis = pcf->includesBaseFrustum || apCullingProcess->TestBaseVisibility(*shape);
+                        if (bmbvis) {
+                            bmbvis = pcf->WalkToLeaf(reinterpret_cast<TreeContext*>(shape));
                         }
-                        shape->visibility = shapeVisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
-                        visible |= shapeVisible;
-                        frustum->SetActivePlaneState(puisaveActive, 256);
+                        shape->visibility = bmbvis ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+                        visible |= bmbvis;
+                        pcf->SetActivePlaneState(puisaveActive, 256);
                         apCullingProcess->activePlaneState = basePlaneState;
                     } while (++index < apWaterObject->bounds.size && !visible);
                 } else {
-                    frustum->GetActivePlaneState(puisaveActive, 256);
+                    pcf->GetActivePlaneState(puisaveActive, 256);
                     const uint32_t basePlaneState = apCullingProcess->activePlaneState;
-                    if (!frustum->includesBaseFrustum && !apCullingProcess->TestBaseVisibility(object->worldBound)) {
+                    if (!pcf->includesBaseFrustum && !apCullingProcess->TestBaseVisibility(object->worldBound)) {
                         goto culled;
                     }
                     visible = true;
-                    if (!frustum->Process(object)) {
+                    if (!pcf->Process(object)) {
                     culled:
                         visible = false;
                     }
-                    frustum->SetActivePlaneState(puisaveActive, 256);
+                    pcf->SetActivePlaneState(puisaveActive, 256);
                     apCullingProcess->activePlaneState = basePlaneState;
                 }
             } else {
@@ -1970,8 +1970,8 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                 shape->visibility = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
             }
         }
-        if (boundNode) {
-            boundNode->multiBound->shape->visibility = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+        if (pmbnode) {
+            pmbnode->multiBound->shape->visibility = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
         }
     } else {
         ShadowSceneNode* shadowScene = BSShaderManager_St;
@@ -1979,8 +1979,8 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
             object->parent->GetRTTI() == &BSMultiBoundNode_ms_RTTI) {
             visible = true;
             if (apWaterObject->bounds.size > 0) {
-                if (boundNode) {
-                    boundNode->multiBound->shape->visibility = BSMultiBoundShape::kCulled;
+                if (pmbnode) {
+                    pmbnode->multiBound->shape->visibility = BSMultiBoundShape::kCulled;
                 }
                 for (uint32_t index = 0; index < apWaterObject->bounds.size; ++index) {
                     BSMultiBoundShape* shape = apWaterObject->bounds[index];
@@ -1989,8 +1989,8 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                     if (shape->visibility == BSMultiBoundShape::kVisible) {
                         visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
                         if (visible) {
-                            if (boundNode) {
-                                boundNode->multiBound->shape->visibility = BSMultiBoundShape::kVisible;
+                            if (pmbnode) {
+                                pmbnode->multiBound->shape->visibility = BSMultiBoundShape::kVisible;
                             }
                             break;
                         }
@@ -1998,12 +1998,12 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                         visible = false;
                     }
                 }
-            } else if (boundNode) {
-                boundNode->multiBound->shape->visibility = BSMultiBoundShape::kUntested;
-                shadowScene->UpdateMultiboundVisibility(boundNode, arViewPoint, *apCullingProcess);
+            } else if (pmbnode) {
+                pmbnode->multiBound->shape->visibility = BSMultiBoundShape::kUntested;
+                shadowScene->UpdateMultiboundVisibility(pmbnode, arViewPoint, *apCullingProcess);
                 visible = IsWaterObjectVisible(apWaterObject->object);
                 if (visible) {
-                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, boundNode->multiBound);
+                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, pmbnode->multiBound);
                 }
             }
         } else {
@@ -2269,11 +2269,11 @@ void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, 
     }
     else
     {
-        float weight = real_7f7fffff;
-        TESWaterReflections* config = TESWaterSystem_FindWaterReflectionSkyOnly(output);
-        if (config)
-            weight = config->weight;
-        TESWaterSystem_AddWater(output, apLODWater, result, weight, zero, (uint8_t)zero, (uint8_t)zero);
+        float fheight = real_7f7fffff;
+        TESWaterReflections* preflect = TESWaterSystem_FindWaterReflectionSkyOnly(output);
+        if (preflect)
+            fheight = preflect->weight;
+        TESWaterSystem_AddWater(output, apLODWater, result, fheight, zero, (uint8_t)zero, (uint8_t)zero);
     }
 
     apWaterLODRoot->setData(apBound, true);
@@ -2660,12 +2660,12 @@ extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
     uint32_t i = 0;
     if (self->WaterDisplacements_iSize > 0) {
         do {
-            void* item = self->WaterDisplacements_pBuffer[i];
-            void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(item) + 0x30);
+            void* pdisplacement = self->WaterDisplacements_pBuffer[i];
+            void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
             void** vtbl = *reinterpret_cast<void***>(obj);
             typedef void (*Fn)(void*, uint8_t);
             reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
-            reinterpret_cast<uint8_t*>(item)[0x28] &= 0xFE;
+            reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
             ++i;
         } while (i < self->WaterDisplacements_iSize);
     }
@@ -4454,7 +4454,7 @@ int DoAddWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoAddWater_operator_call(visitor, apAVObject);
@@ -4463,9 +4463,9 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, Tr
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoAddWater(child, visitor);
                 }
             }
@@ -4484,7 +4484,7 @@ int DoRemoveWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = DoRemoveWater_operator_call(visitor, apAVObject);
@@ -4493,9 +4493,9 @@ int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject,
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitor);
                 }
             }
@@ -4685,22 +4685,22 @@ namespace BSVisit {
 template <class T>
 BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, T& visitor)
 {
-    BSVisitControl result = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject) {
-        BSGeometry* geometry = apAVObject->IsGeometry();
-        if (geometry) {
-            result = visitor(geometry);
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            econtrol = visitor(pgeom);
         } else {
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                unsigned int count = node->GetArrayCount();
-                for (unsigned int i = 0; i < count && result != kStop; ++i) {
-                    result = TraverseScenegraphGeometries(node->GetAt(i), visitor);
+                unsigned int icount = node->GetArrayCount();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i) {
+                    econtrol = TraverseScenegraphGeometries(node->GetAt(i), visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 template BSVisitControl TraverseScenegraphGeometries<DoFadeWaterRipples>(NiAVObject* apAVObject,
@@ -5445,10 +5445,10 @@ extern "C" int DoAddWater_operator_call(Cls* self, Obj* apAVObject)
     void* r = apAVObject->vtbl->unk50(apAVObject);
     void* rdi = r;
     if (r != nullptr) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
-        if (p != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(p);
-            void* type = reinterpret_cast<void*(*)(void*)>(vtbl[2])(p);
+        void* pprop = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
+        if (pprop != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(pprop);
+            void* type = reinterpret_cast<void*(*)(void*)>(vtbl[2])(pprop);
             if (type == &BSWaterShaderProperty_ms_RTTI) {
                 uint8_t b19 = self->unk19;
                 void* r8 = self->unk00;

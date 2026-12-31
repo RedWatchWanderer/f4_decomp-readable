@@ -601,9 +601,9 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                     hknpWorld* world = havokWorld->world;
                     if (world->isBodyValid(hit.hitBody.m_bodyId))
                     {
-                        const unsigned int material = bhkUtilFunctions::GetMaterialForShape(
+                        const unsigned int matType = bhkUtilFunctions::GetMaterialForShape(
                             world->getBody(hit.hitBody.m_bodyId).shape, hit.hitBody.m_shapeKey);
-                        aMaterialID = bhkUtilFunctions::AddTagForMaterial(pMaterialProperties, material);
+                        aMaterialID = bhkUtilFunctions::AddTagForMaterial(pMaterialProperties, matType);
                     }
 
                     {

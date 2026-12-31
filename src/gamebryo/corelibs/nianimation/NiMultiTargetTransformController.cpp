@@ -74,8 +74,8 @@ void NiMultiTargetTransformController::NiMultiTargetTransformController_CopyMemb
 {
     NiInterpController_CopyMembers(this, pkDest, kCloning);
     NiMultiTargetTransformController_AllocateStorage(pkDest, m_usNumInterps);
-    for (uint16_t i = 0; i < m_usNumInterps; ++i) {
-        items[i].NiBlendTransformInterpolator_CreateCloneInPlace(&pkDest->items[i], kCloning);
+    for (uint16_t us = 0; us < m_usNumInterps; ++us) {
+        items[us].NiBlendTransformInterpolator_CreateCloneInPlace(&pkDest->items[us], kCloning);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_CopyMembers
@@ -148,12 +148,12 @@ void NiMultiTargetTransformController::LoadBinary(NiStream& kStream)
     NiInterpController_LoadBinary(kStream);
     kStream.istr->Read(&numExtraTargets, 2);
     NiMultiTargetTransformController_AllocateStorage(numExtraTargets);
-    for (uint16_t i = 0; i < numExtraTargets; ++i)
+    for (uint16_t us = 0; us < numExtraTargets; ++us)
     {
-        NiAVObject* target = kStream.NiStream_ResolveLinkID();
-        extraTargets[i] = target;
-        if (target)
-            target->flags.flags |= 0x80;
+        NiAVObject* pav = kStream.NiStream_ResolveLinkID();
+        extraTargets[us] = pav;
+        if (pav)
+            pav->flags.flags |= 0x80;
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_LoadBinary
@@ -185,9 +185,9 @@ void NiMultiTargetTransformController_LinkObject(void* self)
     NiInterpController_LinkObject(self);
 
     NodeList* list = (NodeList*)self;
-    for (uint16_t i = 0; i < list->count; ++i)
+    for (uint16_t us = 0; us < list->count; ++us)
     {
-        NodeEntry* entry = list->items[i];
+        NodeEntry* entry = list->items[us];
         if (entry != 0)
             entry->flags |= 0x80;
     }
@@ -278,8 +278,8 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
     NiInterpController_SaveBinary(controller, kStream);
     NiBinaryStream* output = kStream.output;
     output->bytesDone += output->Write(&controller->targetCount, sizeof(controller->targetCount));
-    for (unsigned short i = 0; i < controller->targetCount; ++i) {
-        kStream.SaveLinkID(controller->m_ppkTargets[i]);
+    for (unsigned short us = 0; us < controller->targetCount; ++us) {
+        kStream.SaveLinkID(controller->m_ppkTargets[us]);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_SaveBinary
@@ -784,8 +784,8 @@ public:
 // src: RTTI (slot 61 of NiMultiTargetTransformController's vtable) and a reasoned name. Passes the update on to every interpolator it holds.
 void UpdateInterpolators(NiMultiTargetTransformController* controller, float fStartTime, float fEndTime)
 {
-    for (uint16_t i = 0; i < controller->interpolatorCount; ++i) {
-        controller->interpolators[i].Update(fStartTime, fEndTime);
+    for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
+        controller->interpolators[us].Update(fStartTime, fEndTime);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange

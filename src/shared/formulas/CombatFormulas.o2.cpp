@@ -191,26 +191,26 @@ float CombatFormulas::CalcWeaponDamage(
   } else if (actor && !apAmmo) {
     bonus = actor->get(BSTSingletonImplicit_ActorValue_QInstance().pUNARMED_DAMAGE);
   }
-  float skillValue = actor && skill && skill->eAVType == 2
+  float fskill = actor && skill && skill->eAVType == 2
                          ? ActorValueOwner_GetClampedActorValue(actor, *skill)
                          : 100.0f;
   float skillMult = actor && skill && skill->eAVType == 2
-                        ? CombatFormulas_GetDamageSkillMultiplier(actor, skillValue)
+                        ? CombatFormulas_GetDamageSkillMultiplier(actor, fskill)
                         : 1.0f;
   float multiplier = skillMult * afDamageMultiplier * meleeMult;
-  float damage = 0;
+  float fdamageWeapon = 0;
   if (apWeapon) {
     float baseMultiplier = fDamageWeaponMult_uValue_str;
-    damage = TESObjectWEAP_CalculateAttackDamage(*apWeapon, apAmmo) * baseMultiplier;
+    fdamageWeapon = TESObjectWEAP_CalculateAttackDamage(*apWeapon, apAmmo) * baseMultiplier;
   }
   if (actor && actor->ops->isPlayer(actor) && apWeapon &&
       apWeapon->eType == 0) {
     float strengthMult = fDamageStrengthMult_uValue_str;
     const ActorValueInfo *value = BSTSingletonImplicit_ActorValue_QInstance().pSTRENGTH;
     float strengthBase = fDamageStrengthBase_uValue_str;
-    damage *= actor->get(value) * strengthMult + strengthBase;
+    fdamageWeapon *= actor->get(value) * strengthMult + strengthBase;
   }
-  return (damage + conditionBonus + bonus) * multiplier;
+  return (fdamageWeapon + conditionBonus + bonus) * multiplier;
 }
 }   // namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo
 
@@ -282,18 +282,18 @@ inline float normalizedAccuracy(float value, float minimum, float maximum) {
 // src: weapon accuracy game settings and the public aim model layout
 float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *apActor) {
   float score = 0.0f;
-  BGSAimModel *aim = weapon->aimModel();
-  if (aim) {
+  BGSAimModel *paimModel = weapon->aimModel();
+  if (paimModel) {
     float modifier = 1.0f;
     if (apActor)
       BGSEntryPoint_HandleEntryPoint(0x86, apActor, weapon, modifier);
     float cone =
-        (aim->minCone + aim->maxCone) * aim->ironSightsMultiplier * modifier;
+        (paimModel->minCone + paimModel->maxCone) * paimModel->ironSightsMultiplier * modifier;
     float coneScore =
         1.0f - normalizedAccuracy(cone, fWeaponAccuracyConeOfFireNormalizationMin_uValue_str, fWeaponAccuracyConeOfFireNormalizationMax_uValue_str);
     float recoilMultiplier = TESObjectWEAP_GetShotsPerSecond(weapon->weapon, weapon->instance);
-    float shots = float(aim->shotsForRunaway);
-    float recoil = (aim->maxRecoil + aim->minRecoil) * recoilMultiplier /
+    float shots = float(paimModel->shotsForRunaway);
+    float recoil = (paimModel->maxRecoil + paimModel->minRecoil) * recoilMultiplier /
                    (shots > 0.0f ? shots : 1.0f);
     float recoilScore =
         1.0f - normalizedAccuracy(recoil, fWeaponAccuracyRecoilNormalizationMin_uValue_str, fWeaponAccuracyRecoilNormalizationMax_uValue_str);
@@ -539,7 +539,7 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
         return 0.0f;
     }
     const float base = HitData_PredictBaseDamage(apActorForm);
-    float noise = CombatFormulas_CalcWeaponAttacksPerSecond(apActorForm, arWeapon) * base;
+    float fdamagePerSecond = CombatFormulas_CalcWeaponAttacksPerSecond(apActorForm, arWeapon) * base;
     TESNPC* weapon;
     if (apActorForm->cFormType == 0x2D) {
         weapon = reinterpret_cast<TESNPC*>(apActorForm);
@@ -558,25 +558,25 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
         }
     }
     if (weapon && !(arWeapon->actor && arWeapon->actor->stance) && weapon->pFormRace && TESRace_QCanUseMeleeWeapons(weapon->pFormRace)) {
-        noise *= fDamageUnarmedPenalty_uValue_str;
+        fdamagePerSecond *= fDamageUnarmedPenalty_uValue_str;
     }
     if (apCombatStyle) {
         const int32_t stance = arWeapon->actor ? arWeapon->actor->stance : 0;
         if (stance) {
             if (static_cast<uint32_t>(stance - 7) <= 3) {
-                noise *= apCombatStyle->GeneralData_fRangedScoreMult;
+                fdamagePerSecond *= apCombatStyle->GeneralData_fRangedScoreMult;
             } else {
-                noise *= apCombatStyle->GeneralData_fMeleeScoreMult;
+                fdamagePerSecond *= apCombatStyle->GeneralData_fMeleeScoreMult;
             }
         } else {
-            noise *= apCombatStyle->GeneralData_fUnarmedScoreMult;
+            fdamagePerSecond *= apCombatStyle->GeneralData_fUnarmedScoreMult;
         }
     }
 done:
     if (arWeapon->actor && N_F920Bit(arWeapon->actor->flags, 13)) {
-        noise += fCombatBoundWeaponDPSBonus_uValue_str;
+        fdamagePerSecond += fCombatBoundWeaponDPSBonus_uValue_str;
     }
-    return noise;
+    return fdamagePerSecond;
 }
 }   // namespace ns_CombatFormulas_CalcCombatWeaponDPS
 
@@ -865,14 +865,14 @@ static inline Actor* ActorFromOwner(ActorValueOwner* apOwner)
 // src: PC_PDB_2019 0x140660220
 STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget, int aiStaggerMagnitude)
 {
-    Actor* attacker = ActorFromOwner(apAttacker);
-    Actor* target = ActorFromOwner(apTarget);
-    int attackerLevel = attacker ? attacker->GetActorBase()->iLevel : 1;
+    Actor* pattackerActor = ActorFromOwner(apAttacker);
+    Actor* ptargetActor = ActorFromOwner(apTarget);
+    int attackerLevel = pattackerActor ? pattackerActor->GetActorBase()->iLevel : 1;
     aiStaggerMagnitude += attackerLevel;
-    int targetLevel = target ? target->GetActorBase()->iLevel : 1;
+    int targetLevel = ptargetActor ? ptargetActor->GetActorBase()->iLevel : 1;
     float ftempMagnitude = (float)(aiStaggerMagnitude - targetLevel);
-    BGSObjectInstance attackerInstance((TESForm*)attacker, 0);
-    BGSObjectInstance targetInstance((TESForm*)target, 0);
+    BGSObjectInstance attackerInstance((TESForm*)pattackerActor, 0);
+    BGSObjectInstance targetInstance((TESForm*)ptargetActor, 0);
     if (attackerInstance.pObject)
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModStaggerAttacker, (Actor*)attackerInstance.pObject, &targetInstance, &ftempMagnitude);
     if (targetInstance.pObject)
@@ -966,9 +966,9 @@ float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSA
 		BGSObjectInstanceT<TESObjectWEAP> weaponInstance;
 		BGSObjectInstance unarmedInstance;
 
-		float fFormWeight = TESWeightForm_GetFormWeight(arWeapon.pObject, arWeapon.spInstanceData.pPtr);
-		fFormWeight = fFormWeight > 0.0f ? fFormWeight : real_3f800000;
-		fresult = (fActionPointsAttackWeaponMult_uValue_str * fFormWeight + fActionPointsAttackWeaponBase_uValue_str) * fPowerAttackActionPointsPenalty_uValue_str;
+		float fweaponWeight = TESWeightForm_GetFormWeight(arWeapon.pObject, arWeapon.spInstanceData.pPtr);
+		fweaponWeight = fweaponWeight > 0.0f ? fweaponWeight : real_3f800000;
+		fresult = (fActionPointsAttackWeaponMult_uValue_str * fweaponWeight + fActionPointsAttackWeaponBase_uValue_str) * fPowerAttackActionPointsPenalty_uValue_str;
 
 		const BGSObjectInstanceT<TESObjectWEAP>* pUnarmedWeapon = Actor_GetUnarmedWeapon(pActor, &weaponInstance);
 		BGSObjectInstance_ctor(&unarmedInstance, pUnarmedWeapon);
@@ -1065,15 +1065,15 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t max);
 
 bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
 {
-    bool result = false;
+    bool bresult = false;
     uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
-    float value = apActor->GetActorValue(id);
-    if (value > 0.0f && (value - static_cast<float>(aiDamage)) > 0.0f) {
+    float fcurrentHealth = apActor->GetActorValue(id);
+    if (fcurrentHealth > 0.0f && (fcurrentHealth - static_cast<float>(aiDamage)) > 0.0f) {
         id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
         float max = apActor->GetBaseActorValue(id);
         if (static_cast<float>(aiDamage) / max * real_42c80000 > fKnockdownBaseHealthThreshold_uValue_str) {
-            result = true;
-        } else if (static_cast<float>(aiDamage) / value * real_42c80000 > fKnockdownCurrentHealthThreshold_uValue_str) {
+            bresult = true;
+        } else if (static_cast<float>(aiDamage) / fcurrentHealth * real_42c80000 > fKnockdownCurrentHealthThreshold_uValue_str) {
             float chance = (static_cast<float>(aiDamage) * fKnockdownDamageMult_uValue_str + fKnockdownDamageBase_uValue_str) /
                            (real_42480000 * fKnockdownAgilMult_uValue_str + fKnockdownAgilBase_uValue_str);
             if (chance >= fKnockdownChance_uValue_str)
@@ -1081,10 +1081,10 @@ bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
             unsigned int roll = BSRandom_UnsignedInt_uint(0xFFFFFFFFu) % 1000;
             chance *= real_447a0000;
             if (static_cast<int>(roll) < static_cast<int>(chance))
-                result = true;
+                bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatFormulas_CheckKnockdown
 
@@ -1325,14 +1325,14 @@ extern float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern bool Actor_IsBlindFiring(Actor* owner);
 
 float CombatFormulas_CalculateActorAccuracyMult(Actor* arActor) {
-    float result = Actor_GetCombatStyle()->value;
-    result *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(arActor), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
+    float faccuracyMult = Actor_GetCombatStyle()->value;
+    faccuracyMult *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(arActor), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
     if (Actor_IsBlindFiring(arActor))
-        result *= fCombatAccuracyBlindFireMult_uValue_str;
+        faccuracyMult *= fCombatAccuracyBlindFireMult_uValue_str;
     CombatController* sub = arActor->sub;
     if (sub && sub->flag->flag != 0)
-        result *= fCombatAccuracyTargetLostMult_uValue_str;
-    return result;
+        faccuracyMult *= fCombatAccuracyTargetLostMult_uValue_str;
+    return faccuracyMult;
 }
 }   // namespace ns_CombatFormulas_CalculateActorAccuracyMult
 
@@ -1827,13 +1827,13 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
         closure.pFunctor = &functor;
         BGSBodyPartData_ForEachPart_lambda_057807cb(data, closure);
     }
-    float wobble;
+    float fwobble;
     if (count > 1) {
-        wobble = fAimCrippleWobbleMultipleLimbs_uValue_str;
+        fwobble = fAimCrippleWobbleMultipleLimbs_uValue_str;
     } else if (count != 0) {
-        wobble = fAimCrippleWobbleSingleLimb_uValue_str;
+        fwobble = fAimCrippleWobbleSingleLimb_uValue_str;
     } else {
-        wobble = 0.0f;
+        fwobble = 0.0f;
     }
     LocalBGSObjectInstanceT weapon = arActor.Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     uint32_t state = (arActor.uiStateFlags >> 14) & 0xf;
@@ -1847,14 +1847,14 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
             }
         }
         if (flagSet) {
-            wobble *= fAimCrippleWobbleScopeMult_uValue_str;
+            fwobble *= fAimCrippleWobbleScopeMult_uValue_str;
         } else {
-            wobble *= fAimCrippleWobbleIronSightMult_uValue_str;
+            fwobble *= fAimCrippleWobbleIronSightMult_uValue_str;
         }
     } else {
-        wobble *= fAimCrippleWobbleHipMult_uValue_str;
+        fwobble *= fAimCrippleWobbleHipMult_uValue_str;
     }
-    return wobble;
+    return fwobble;
 }
 }   // namespace ns_CombatFormulas_CalculateAimCrippleWobble
 
@@ -1930,23 +1930,23 @@ public:
 // True when a body part tracked by this condition value has the value at or below zero.
 bool CombatFormulas::IsConditionCrippled(const Actor& arActor, const ActorValueInfo& arActorValue)
 {
-    bool bCrippled = false;
-    BGSBodyPartData* pData = arActor.GetBodyPartData();
-    if (pData) {
+    bool bcrippled = false;
+    BGSBodyPartData* pbodyPartData = arActor.GetBodyPartData();
+    if (pbodyPartData) {
         bool bContinue = true;
         for (uint32_t i = 0; i < 26 && bContinue; ++i) {
-            BGSBodyPart* pPart = pData->PartDataA[i];
+            BGSBodyPart* pPart = pbodyPartData->PartDataA[i];
             if (pPart) {
                 const ActorValueInfo* pValue = pPart->pActorValue;
                 if (pValue && pValue == &arActorValue) {
                     if (!(arActor.ValueOwner.GetActorValue(*pValue) > 0.0f))
-                        bCrippled = true;
+                        bcrippled = true;
                 }
-                bContinue = !bCrippled;
+                bContinue = !bcrippled;
             }
         }
     }
-    return bCrippled;
+    return bcrippled;
 }
 }   // namespace ns_CombatFormulas_IsConditionCrippled
 
@@ -2159,8 +2159,8 @@ float CombatFormulas::GetWeaponDisplayDamage(
                                     pPlayer_2, &arWeapon, 0, &fretVal);
   }
   fretVal *= GetPlayer()->actorValues.GetValue(*ActorValue::QInstance().pDamageValue);
-  BGSProjectile *projectile = arWeapon.pObject ? static_cast<TESObjectWEAP *>(arWeapon.pObject)->GetProjectile(apAmmo, static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.pInstanceData)) : 0;
-  BGSExplosion *explosion = projectile ? projectile->GetExplosion() : 0;
+  BGSProjectile *pprojectile = arWeapon.pObject ? static_cast<TESObjectWEAP *>(arWeapon.pObject)->GetProjectile(apAmmo, static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.pInstanceData)) : 0;
+  BGSExplosion *explosion = pprojectile ? pprojectile->GetExplosion() : 0;
   if (explosion)
     explosionDmg = explosion->fDamage;
   fretVal += ModExplosionDamage(arWeapon, explosionDmg);
@@ -2307,17 +2307,17 @@ extern SettingT<GameSettingCollection> fDispRangeMaxRangeMult;
 // src: PC_PDB_2019 0x140661dd0
 float CombatFormulas::GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
     float fMinRange;
-    float fMaxRange;
-    fMinRange = fMaxRange = 0.0f;
+    float fmaxRange;
+    fMinRange = fmaxRange = 0.0f;
     if (arWeapon.pObject) {
         float fRangeMult = 1.0f;
         if (pPlayer_2) {
             BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x8D), pPlayer_2, &arWeapon, &fRangeMult);
         }
         fMinRange = TESObjectWEAP::GetMinRange(arWeapon) * fRangeMult;
-        fMaxRange = TESObjectWEAP::GetMaxRange(arWeapon) * fRangeMult;
+        fmaxRange = TESObjectWEAP::GetMaxRange(arWeapon) * fRangeMult;
     }
-    return fDispRangeMaxRangeMult.uValue.f * fMaxRange + fDispRangeMinRangeMult.uValue.f * fMinRange;
+    return fDispRangeMaxRangeMult.uValue.f * fmaxRange + fDispRangeMinRangeMult.uValue.f * fMinRange;
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayRange
 
@@ -2390,8 +2390,8 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* arWeapon)
 
     if (arWeapon->m_pHolder != 0)
     {
-        Node* pNode = arWeapon->m_pHolder->Query();
-        if (pNode != 0 && pNode->m_inner.Check(IgnoreWeapAccBonusInUI_pForm, arWeapon->m_pHolder))
+        Node* pkeywords = arWeapon->m_pHolder->Query();
+        if (pkeywords != 0 && pkeywords->m_inner.Check(IgnoreWeapAccBonusInUI_pForm, arWeapon->m_pHolder))
         {
             uint8_t ucIndex;
             if (arWeapon->m_pHolder != 0)

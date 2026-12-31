@@ -426,32 +426,32 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
                    bool abActiveOnly) {
   if (!apObject)
     return;
-  SceneObject *root = apObject->AsNode();
-  if (!root || (abActiveOnly && !root->visible()))
+  SceneObject *pnode = apObject->AsNode();
+  if (!pnode || (abActiveOnly && !pnode->visible()))
     return;
-  if (root->parent && root->parent->GetRTTI() == &ShadowSceneNode_ms_RTTI) {
+  if (pnode->parent && pnode->parent->GetRTTI() == &ShadowSceneNode_ms_RTTI) {
     NiBound lightBound;
     lightBound.center = NiPoint3(observer->m_kWorld_m_Translate);
     lightBound.radius = observer->radius;
-    for (unsigned i = 0; i < root->extent; ++i) {
-      SceneObject *item = root->children[i];
-      SceneObject *node = item ? item->AsNode() : 0;
-      if (!node)
+    for (unsigned I = 0; I < pnode->extent; ++I) {
+      SceneObject *item = pnode->children[I];
+      SceneObject *pn = item ? item->AsNode() : 0;
+      if (!pn)
         continue;
-      if (!node->flag(11)) {
-        SceneObject *boundNode = node->AsMultiBoundNode();
-        if (boundNode && (!abActiveOnly || boundNode->visible()) &&
-            !boundNode->multiBound->volume->test(lightBound))
+      if (!pn->flag(11)) {
+        SceneObject *pchild = pn->AsMultiBoundNode();
+        if (pchild && (!abActiveOnly || pchild->visible()) &&
+            !pchild->multiBound->volume->test(lightBound))
           continue;
       }
-      for (unsigned j = 0; j < node->extent; ++j) {
-        SceneObject *child = node->children[j];
+      for (unsigned J = 0; J < pn->extent; ++J) {
+        SceneObject *child = pn->children[J];
         if (child && (!abActiveOnly || child->visible()))
           BSLight_ParseObjectAddRadiusRec(child, apCullingProcess, abActiveOnly);
       }
     }
   } else {
-    BSLight_ParseObjectAddRadiusRec(root, apCullingProcess, abActiveOnly);
+    BSLight_ParseObjectAddRadiusRec(pnode, apCullingProcess, abActiveOnly);
   }
 }
 }   // namespace ns_BSLight_ParseObjectAddRadius
@@ -1699,10 +1699,10 @@ void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, SceneFilter* apPortal
     int groupIndex = owner->groups.find(apRoom);
     if (groupIndex != -1)
         owner->groups.removeAt(groupIndex);
-    SceneLink* link = apRoom->kPortalList_m_pkHead;
-    while (link) {
-        BSPortal*& value = link->member;
-        link = link->next;
+    SceneLink* kportaliter = apRoom->kPortalList_m_pkHead;
+    while (kportaliter) {
+        BSPortal*& value = kportaliter->member;
+        kportaliter = kportaliter->next;
         BSPortal* member = value;
         if (member && (!apPortalGraphEntry || !BSPortalGraphEntry_GetVisibilityFromMap(apPortalGraphEntry, member->spSharedGeometry))) {
             int objectOwnerIndex = member->spSharedGeometry->owners.find(owner);
@@ -2735,17 +2735,17 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
     if (kShape == aShape) return;
     kShape = aShape;
     bStencilVolume = false;
-    BSDFLightShader* shader = reinterpret_cast<BSDFLightShader*>(BSShaderManager_GetShader(5));
-    if (!shader) return;
+    BSDFLightShader* pdflightshader = reinterpret_cast<BSDFLightShader*>(BSShaderManager_GetShader(5));
+    if (!pdflightshader) return;
     switch (kShape) {
-    case Screen: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spScreenShape); break;
-    case Sphere: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spSphereShape); break;
+    case Screen: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spScreenShape); break;
+    case Sphere: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spSphereShape); break;
     case Hemisphere:
-        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spHemisphereShape);
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spHemisphereShape);
         bStencilVolume = true;
         break;
     case Box:
-        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spBoxShape);
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spBoxShape);
         fCenterAndHalfExtents[0] = afParamX;
         fCenterAndHalfExtents[1] = afParamY;
         fCenterAndHalfExtents[2] = afParamZ;

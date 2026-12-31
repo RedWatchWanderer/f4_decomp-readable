@@ -301,10 +301,10 @@ bool NiTransformData::IsEqual(NiObject* pkObject)
     }
 
     // The keys are packed arrays whose element size is only known at run time.
-    NiKeyEqualFunc pfnRotEqual = NiAnimationKey_ms_equals[2][m_eRotType];
+    NiKeyEqualFunc rotEqual = NiAnimationKey_ms_equals[2][m_eRotType];
     for (unsigned int uiIndex = 0; uiIndex < m_usNumRotKeys; uiIndex++)
     {
-        if (!pfnRotEqual((const char*) m_pkRotKeys + uiIndex * m_ucRotSize,
+        if (!rotEqual((const char*) m_pkRotKeys + uiIndex * m_ucRotSize,
                          (const char*) pkOther->m_pkRotKeys + uiIndex * m_ucRotSize))
             return false;
     }
@@ -317,10 +317,10 @@ bool NiTransformData::IsEqual(NiObject* pkObject)
             return false;
     }
 
-    NiKeyEqualFunc pfnScaleEqual = NiAnimationKey_ms_equals[0][m_eScaleType];
+    NiKeyEqualFunc fltEqual = NiAnimationKey_ms_equals[0][m_eScaleType];
     for (unsigned int uiIndex = 0; uiIndex < m_usNumScaleKeys; uiIndex++)
     {
-        if (!pfnScaleEqual((const char*) m_pkScaleKeys + uiIndex * m_ucScaleSize,
+        if (!fltEqual((const char*) m_pkScaleKeys + uiIndex * m_ucScaleSize,
                          (const char*) pkOther->m_pkScaleKeys + uiIndex * m_ucScaleSize))
             return false;
     }

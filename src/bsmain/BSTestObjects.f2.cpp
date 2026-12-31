@@ -170,20 +170,20 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
         kForward = NiPoint3(0.0f, 0.0f, 0.0f);
     }
 
-    NiPoint3 kForwardOffset = kForward * afForwardDepth;
-    NiPoint3 kBackwardOffset = -afBackwardDepth * kForward;
+    NiPoint3 forwardDepthVector = kForward * afForwardDepth;
+    NiPoint3 backwardDepthVector = -afBackwardDepth * kForward;
     NiPoint3 kUpOffset(0.0f, 0.0f, afUpwardHeight);
-    NiPoint3 kDownOffset(0.0f, 0.0f, -afDownwardHeight);
+    NiPoint3 downwardHeightVector(0.0f, 0.0f, -afDownwardHeight);
 
     NiPoint3 vertices[8];
-    vertices[0] = arRightCorner + kBackwardOffset + kUpOffset;
-    vertices[1] = arRightCorner + kForwardOffset + kUpOffset;
-    vertices[2] = arRightCorner + kBackwardOffset + kDownOffset;
-    vertices[3] = arRightCorner + kForwardOffset + kDownOffset;
-    vertices[4] = arLeftCorner + kBackwardOffset + kUpOffset;
-    vertices[5] = arLeftCorner + kForwardOffset + kUpOffset;
-    vertices[6] = arLeftCorner + kBackwardOffset + kDownOffset;
-    vertices[7] = arLeftCorner + kForwardOffset + kDownOffset;
+    vertices[0] = arRightCorner + backwardDepthVector + kUpOffset;
+    vertices[1] = arRightCorner + forwardDepthVector + kUpOffset;
+    vertices[2] = arRightCorner + backwardDepthVector + downwardHeightVector;
+    vertices[3] = arRightCorner + forwardDepthVector + downwardHeightVector;
+    vertices[4] = arLeftCorner + backwardDepthVector + kUpOffset;
+    vertices[5] = arLeftCorner + forwardDepthVector + kUpOffset;
+    vertices[6] = arLeftCorner + backwardDepthVector + downwardHeightVector;
+    vertices[7] = arLeftCorner + forwardDepthVector + downwardHeightVector;
 
     NiColorA colors[8];
     if (apLeftColor || apRightColor) {
@@ -204,16 +204,16 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
         colors[7] = *apLeftColor;
     }
 
-    uint16_t* pusIndices = static_cast<uint16_t*>(MemoryManager::Instance().Allocate(sizeof(Box_BSTestObjects_BSTestObjects_CreateBox), 0, false));
-    memcpy(pusIndices, Box_BSTestObjects_BSTestObjects_CreateBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateBox));
+    uint16_t* indices = static_cast<uint16_t*>(MemoryManager::Instance().Allocate(sizeof(Box_BSTestObjects_BSTestObjects_CreateBox), 0, false));
+    memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateBox));
 
-    BSTriShape* pkShape = IRendererResourceManager_pInstance->CreateTriShape(
-        12, 8, vertices, 0, (apLeftColor || apRightColor) ? colors : 0, pusIndices);
+    BSTriShape* ptrishape = IRendererResourceManager_pInstance->CreateTriShape(
+        12, 8, vertices, 0, (apLeftColor || apRightColor) ? colors : 0, indices);
     NiProperty* pkProp = IRendererResourceManager_pInstance->CreateEffectShaderProperty(false, false);
     if (pkProp)
-        pkProp->SetupGeometry(pkShape);
-    pkShape->m_spShaderProperty = pkProp;
-    return pkShape;
+        pkProp->SetupGeometry(ptrishape);
+    ptrishape->m_spShaderProperty = pkProp;
+    return ptrishape;
 }
 }   // namespace ns_BSTestObjects_CreateBox_float_2
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -328,32 +328,32 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const 
   NiPoint3 side = (arLeftCorner - arRightCorner).cross(up);
   side.z = 0;
   side.normalize();
-  NiPoint3 leftOffset = side * afForwardDepth;
-  NiPoint3 rightOffset = side * -afBackwardDepth;
+  NiPoint3 forwardDepthVector = side * afForwardDepth;
+  NiPoint3 backwardDepthVector = side * -afBackwardDepth;
   const float lowerHeight = -afDownwardHeight;
   NiPoint3 vertices[8];
-  const NiPoint3 upperStartRightBase = arRightCorner + rightOffset;
+  const NiPoint3 upperStartRightBase = arRightCorner + backwardDepthVector;
   vertices[0] = NiPoint3(upperStartRightBase.x, upperStartRightBase.y,
                          upperStartRightBase.z + afUpwardHeight);
-  const NiPoint3 upperStartLeftBase = arRightCorner + leftOffset;
+  const NiPoint3 upperStartLeftBase = arRightCorner + forwardDepthVector;
   vertices[1] = NiPoint3(upperStartLeftBase.x, upperStartLeftBase.y,
                          upperStartLeftBase.z + afUpwardHeight);
-  const NiPoint3 lowerStartRightBase = arRightCorner + rightOffset;
+  const NiPoint3 lowerStartRightBase = arRightCorner + backwardDepthVector;
   vertices[2] = NiPoint3(lowerStartRightBase.x, lowerStartRightBase.y,
                          lowerStartRightBase.z + lowerHeight);
-  const NiPoint3 lowerStartLeftBase = arRightCorner + leftOffset;
+  const NiPoint3 lowerStartLeftBase = arRightCorner + forwardDepthVector;
   vertices[3] = NiPoint3(lowerStartLeftBase.x, lowerStartLeftBase.y,
                          lowerStartLeftBase.z + lowerHeight);
-  const NiPoint3 upperEndRightBase = arLeftCorner + rightOffset;
+  const NiPoint3 upperEndRightBase = arLeftCorner + backwardDepthVector;
   vertices[4] = NiPoint3(upperEndRightBase.x, upperEndRightBase.y,
                          upperEndRightBase.z + afUpwardHeight);
-  const NiPoint3 upperEndLeftBase = arLeftCorner + leftOffset;
+  const NiPoint3 upperEndLeftBase = arLeftCorner + forwardDepthVector;
   vertices[5] = NiPoint3(upperEndLeftBase.x, upperEndLeftBase.y,
                          upperEndLeftBase.z + afUpwardHeight);
-  const NiPoint3 lowerEndRightBase = arLeftCorner + rightOffset;
+  const NiPoint3 lowerEndRightBase = arLeftCorner + backwardDepthVector;
   vertices[6] = NiPoint3(lowerEndRightBase.x, lowerEndRightBase.y,
                          lowerEndRightBase.z + lowerHeight);
-  const NiPoint3 lowerEndLeftBase = arLeftCorner + leftOffset;
+  const NiPoint3 lowerEndLeftBase = arLeftCorner + forwardDepthVector;
   vertices[7] = NiPoint3(lowerEndLeftBase.x, lowerEndLeftBase.y,
                          lowerEndLeftBase.z + lowerHeight);
   NiPoint2 texcoords[8];
@@ -382,14 +382,14 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const 
   unsigned short *indices = static_cast<unsigned short *>(
       MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox), 0, false));
   memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateTexturedBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox));
-  BSTriShape *mesh = IRendererResourceManager_pInstance->methods->createShape(
+  BSTriShape *ptrishape = IRendererResourceManager_pInstance->methods->createShape(
       IRendererResourceManager_pInstance, 12, 8, vertices, texcoords, apLeftColor || apRightColor ? colors : 0,
       indices);
   BSEffectShaderProperty *property =
       IRendererResourceManager_pInstance->methods->createEffectProperty(IRendererResourceManager_pInstance, false, false);
   if (property)
-    property->methods->attach(property, mesh);
-  mesh->properties[1] = property;
-  return mesh;
+    property->methods->attach(property, ptrishape);
+  ptrishape->properties[1] = property;
+  return ptrishape;
 }
 }   // namespace ns_BSTestObjects_CreateTexturedBox

@@ -75,10 +75,10 @@ public:
 NiObject* NiFloatExtraData::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kExtraData);
-    NiFloatExtraData* clone = new NiFloatExtraData;
-    CopyMembers(clone, kCloning);
-    clone->m_fValue = m_fValue;
-    return clone;
+    NiFloatExtraData* pkObject = new NiFloatExtraData;
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_fValue = m_fValue;
+    return pkObject;
 }
 }   // namespace ns_NiFloatExtraData_CreateClone
 

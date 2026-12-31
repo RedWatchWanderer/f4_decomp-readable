@@ -413,9 +413,9 @@ void bhkCharacterPointCollector::addHit(const hknpCollisionResult &arEvent, bool
 
   if (pWorld) {
     if (pWorld->spWorldNP->isBodyValid(hitBodyId)) {
-      hknpBSWorld *world = pWorld->spWorldNP;
-      const hknpBody &body = world->getBody(hitBodyId);
-      const hknpMaterialLibrary *library = world->getMaterialLibrary();
+      hknpBSWorld *pnpWorld = pWorld->spWorldNP;
+      const hknpBody &body = pnpWorld->getBody(hitBodyId);
+      const hknpMaterialLibrary *library = pnpWorld->getMaterialLibrary();
       if (!library->m_entries[body.m_materialId.value()].m_isExclusive) {
         hknpCollisionResult hit;
         hit.m_hitResult = arEvent.m_hitResult;

@@ -141,14 +141,14 @@ void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
 
     int iIndex = 0;
     // interned strings: equal entries are the same pointer (the PDB's BSFixedString has no operator==)
-    const BSFixedString& rEvent = apEvent->strUserEvent; // Q14: the event's user-event string, kept for the bytes (the PDB lists no such local; read at each use instead, the target DIFFERs)
-    if (rEvent.pData == UserEvents::QLeft().pData || rEvent.pData == UserEvents::QRight().pData
-        || rEvent.pData == UserEvents::QKeyLeft().pData || rEvent.pData == UserEvents::QKeyRight().pData)
+    const BSFixedString& revent = apEvent->strUserEvent; // Q14: the event's user-event string, kept for the bytes (the PDB lists no such local; read at each use instead, the target DIFFERs)
+    if (revent.pData == UserEvents::QLeft().pData || revent.pData == UserEvents::QRight().pData
+        || revent.pData == UserEvents::QKeyLeft().pData || revent.pData == UserEvents::QKeyRight().pData)
     {
         iIndex = 1;
     }
-    else if (rEvent.pData == UserEvents::QUp().pData || rEvent.pData == UserEvents::QDown().pData
-        || rEvent.pData == UserEvents::QKeyUp().pData || rEvent.pData == UserEvents::QKeyDown().pData)
+    else if (revent.pData == UserEvents::QUp().pData || revent.pData == UserEvents::QDown().pData
+        || revent.pData == UserEvents::QKeyUp().pData || revent.pData == UserEvents::QKeyDown().pData)
     {
         iIndex = 2;
     }

@@ -385,8 +385,8 @@ void BSTScatterTableBase<TTraits>::KillTable(lambda_d477fbafef1d7201ec510220a167
     EntryType* pEntry = pTable;
     if (pEntry)
     {
-        unsigned int uiCount = this->uiSize;
-        while (uiCount--)
+        unsigned int uisize = this->uiSize;
+        while (uisize--)
         {
             if (pEntry->pNext)
             {

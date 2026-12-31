@@ -544,10 +544,10 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         if (menu->mode == 2) {
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingEntered")));
             if (container.ref) {
-                Reference* actor = container.ref->formType == 0x41 ? container.ref : 0;
-                if (actor && PowerArmor_QActorInPowerArmor(actor) && !TESObjectREFR_WornHasKeyword(container.ref, PowerArmor_GetPreventCoreStealingKeyword())) {
-                    if (!(Actor_GetCurrentPackage(actor) && Actor_GetCurrentPackage(actor)->pCamera[0x1c] == 0x2c)) {
-                        if (ExtraDataList_GetPowerArmorState(actor->unk100) == 2)
+                Reference* pactor = container.ref->formType == 0x41 ? container.ref : 0;
+                if (pactor && PowerArmor_QActorInPowerArmor(pactor) && !TESObjectREFR_WornHasKeyword(container.ref, PowerArmor_GetPreventCoreStealingKeyword())) {
+                    if (!(Actor_GetCurrentPackage(pactor) && Actor_GetCurrentPackage(pactor)->pCamera[0x1c] == 0x2c)) {
+                        if (ExtraDataList_GetPowerArmorState(pactor->unk100) == 2)
                             ContainerMenu_AddTempFusionCore(menu);
                     }
                 }
@@ -1074,8 +1074,8 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
     bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.StackIndices[0]);
     eresult = (pobj && spcontainer) ? TRANSFER_4 : TRANSFER_0;
     if (!abFromContainer && eresult == TRANSFER_4) {
-      TESBoundObject *pbase = spcontainer->pObjectReference;
-      TESObjectCONT *pcont = pbase && pbase->cFormType == 0x1f ? static_cast<TESObjectCONT *>(pbase) : 0;
+      TESBoundObject *pcontainerObject = spcontainer->pObjectReference;
+      TESObjectCONT *pcont = pcontainerObject && pcontainerObject->cFormType == 0x1f ? static_cast<TESObjectCONT *>(pcontainerObject) : 0;
       if (pcont && pcont->pContentFilter) {
         bool canContain = false;
         BGSListForm_ForEachInList_lambda_d94bfea7(pcont->pContentFilter, CanContainFunc(pobj, canContain, pinst));
@@ -1571,21 +1571,21 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
     const InventoryUserUIInterfaceEntry& arEntry, Scaleform::GFx::Value& arMenuObj)
 {
     ContainerMenuBase::PopulateMenuObj(ahInventoryRef, arEntry, arMenuObj);
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
-    if (item) {
+    const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
+    if (apItem) {
         if (ahInventoryRef != hPlayer_2) {
             if (eMode != 3) {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahInventoryRef, spRef);
                 arMenuObj.SetMember("isStealing",
-                    Scaleform::GFx::Value(arEntry.GetIsStolen(spRef, item->GetInventoryValue(arEntry.GetFirstStack(), false))));
+                    Scaleform::GFx::Value(arEntry.GetIsStolen(spRef, apItem->GetInventoryValue(arEntry.GetFirstStack(), false))));
             }
             arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(true));
             unsigned int stack = arEntry.GetFirstStack();
-            TESForm* object = item->object;
+            TESForm* object = apItem->object;
             arMenuObj.SetMember("suppressQuantityMenu",
-                Scaleform::GFx::Value(!(TESWeightForm::GetFormWeight(object, item->GetInstanceData(stack)) > 0.0f)));
-        } else if (eMode == 4 || ShouldPlantExplosiveWeapon(*item)) {
+                Scaleform::GFx::Value(!(TESWeightForm::GetFormWeight(object, apItem->GetInstanceData(stack)) > 0.0f)));
+        } else if (eMode == 4 || ShouldPlantExplosiveWeapon(*apItem)) {
             arMenuObj.SetMember("suppressQuantityMenu", Scaleform::GFx::Value(true));
         }
     }
@@ -2575,10 +2575,10 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
     {
         const InventoryUserUIInterfaceEntry* pEntry =
             (aSelectedIndex != -1) ? GetInventoryItemByListIndex(aInContainer, aSelectedIndex) : 0;
-        const BGSInventoryItem* pItem = pEntry ? BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->QInvHandle()) : 0;
+        const BGSInventoryItem* pitem = pEntry ? BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->QInvHandle()) : 0;
 
         int iPickpocketResult = 0;
-        if (pItem)
+        if (pitem)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcontainer(QContainerRef());
             if (spcontainer)
@@ -2588,7 +2588,7 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
                 Actor* pActor = (spcontainer->cFormType == 0x41) ? static_cast<Actor*>(spcontainer.getPtr()) : 0;
                 if (pActor)
                 {
-                    if (ShouldPlantExplosiveWeapon(*pItem))
+                    if (ShouldPlantExplosiveWeapon(*pitem))
                         aQuantity = 1;
                     else if (aQuantity == -1)
                         aQuantity = static_cast<int>(pEntry->GetEntryCount());
@@ -2598,7 +2598,7 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
                         spcontainer, aQuantity, aInContainer);
                     // Q14: the weight of the selected quantity, kept for the bytes (the PDB lists no such local)
                     const float fWeight =
-                        TESWeightForm::GetFormWeight(pItem->QObject(), 0) * static_cast<unsigned int>(aQuantity);
+                        TESWeightForm::GetFormWeight(pitem->QObject(), 0) * static_cast<unsigned int>(aQuantity);
                     iPickpocketResult = AiFormulas::ComputePickpocketSuccess(
                         pPlayer_2->GetActorValue(ActorValue::QAGILITY()),
                         pActor->GetActorValue(ActorValue::QPERCEPTION()),
@@ -2606,13 +2606,13 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
                         fWeight,
                         pPlayer_2,
                         pActor,
-                        pItem->QObject(),
+                        pitem->QObject(),
                         !aInContainer);
                 }
             }
         }
 
-        Scaleform::GFx::Value argsA[3] = { pItem != 0, aInContainer, iPickpocketResult };
+        Scaleform::GFx::Value argsA[3] = { pitem != 0, aInContainer, iPickpocketResult };
         MenuObj.Invoke("UpdatePickpocketInfo", 0, argsA, 3);
     }
 }
@@ -3522,10 +3522,10 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
                 sTeammateOverencumbered.uValue.str);
             SendHUDMessage::ShowHUDMessage(message, 0, true, true);
         } else {
-            TRANSFER_RESULT result = TransferItem(entry, uiamount, abFromContainer);
-            if (result == kTransferTooHeavy) {
+            TRANSFER_RESULT transResult = TransferItem(entry, uiamount, abFromContainer);
+            if (transResult == kTransferTooHeavy) {
                 UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QContainerMenu(), kHide);
-            } else if (result == kTransferStolen) {
+            } else if (transResult == kTransferStolen) {
                 PlayerInv.QueueListUpdate();
                 ContainerInv.QueueListUpdate();
                 if (eMode == kSteal || eMode == kPickpocket || eMode == kStealingPowerArmor) {
@@ -4092,7 +4092,7 @@ extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;     
 // src: PC_PDB_2019 0x141265c80
 bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
 {
-    bool bEquippable = false;
+    bool result = false;
     if (aItemIndex > -1)
     {
         // the player equips, or in the container's list the container itself when it is an actor
@@ -4106,36 +4106,36 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
         if (pEquipper)
         {
             InventoryUserUIInterfaceEntry& rEntry = aInContainer ? ContainerInv.GetEntry(aItemIndex) : PlayerInv.GetEntry(aItemIndex);
-            const BGSInventoryItem* pInvItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEntry.QInvHandle());
-            TESBoundObject* pBaseObject = pInvItem ? pInvItem->QObject() : 0;
+            const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEntry.QInvHandle());
+            TESBoundObject* pBaseObject = pitem ? pitem->QObject() : 0;
             if (pBaseObject)
             {
                 switch (pBaseObject->GetFormType())
                 {
                 case 0x2b:   // the PDB's WEAP_ID
-                    bEquippable = pEquipper->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(pBaseObject), 0), true);
+                    result = pEquipper->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(pBaseObject), 0), true);
                     break;
 
                 case 0x1d:   // the PDB's ARMO_ID
                     {
                         TESNPC* pNPC = pEquipper->GetNPC();
-                        bEquippable = pNPC && pNPC->GetRace() && static_cast<TESObjectARMO*>(pBaseObject)->UseArmor(pNPC->GetRace());
+                        result = pNPC && pNPC->GetRace() && static_cast<TESObjectARMO*>(pBaseObject)->UseArmor(pNPC->GetRace());
                     }
                     break;
                 }
 
-                if (bEquippable)
+                if (result)
                 {
                     const ActorEquipManager::CanEquipResult eResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->CanEquip(*pEquipper, rEntry.QInvHandle(), rEntry.QStackID(0));
 
                     // an item whose equip state is locked still counts as equippable for anyone but the player
-                    bEquippable = eResult == ActorEquipManager::SUCCESS ||
+                    result = eResult == ActorEquipManager::SUCCESS ||
                                   (!pEquipper->QIsPlayer() && eResult == ActorEquipManager::EQUIP_STATE_LOCKED);
                 }
             }
         }
     }
-    return bEquippable;
+    return result;
 }
 }   // namespace ns_ContainerMenu_GetCanEquipItem
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -4321,44 +4321,44 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
         }
         if (pPlayer != nullptr)
         {
-            InventoryUserUIInterfaceEntry* pEntry;
+            InventoryUserUIInterfaceEntry* rcurrEntry;
             if (aInContainer)
             {
                 if (!this->ContainerInv.bEntriesInvalid
                     && aItemIndex >= 0
                     && (unsigned int)aItemIndex < this->ContainerInv.StackedEntriesA.size)
-                    pEntry = &((InventoryUserUIInterfaceEntry*)this->ContainerInv.StackedEntriesA.data)[(unsigned int)aItemIndex];
+                    rcurrEntry = &((InventoryUserUIInterfaceEntry*)this->ContainerInv.StackedEntriesA.data)[(unsigned int)aItemIndex];
                 else
-                    pEntry = &InventoryUserUIInterface_INVALID_ENTRY;
+                    rcurrEntry = &InventoryUserUIInterface_INVALID_ENTRY;
             }
             else
             {
                 if (!this->PlayerInv.bEntriesInvalid
                     && aItemIndex >= 0
                     && (unsigned int)aItemIndex < this->PlayerInv.StackedEntriesA.size)
-                    pEntry = &((InventoryUserUIInterfaceEntry*)this->PlayerInv.StackedEntriesA.data)[(unsigned int)aItemIndex];
+                    rcurrEntry = &((InventoryUserUIInterfaceEntry*)this->PlayerInv.StackedEntriesA.data)[(unsigned int)aItemIndex];
                 else
-                    pEntry = &InventoryUserUIInterface_INVALID_ENTRY;
+                    rcurrEntry = &InventoryUserUIInterface_INVALID_ENTRY;
             }
 
-            const BGSInventoryItem* pItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, pEntry->hInvHandle.uiID);
-            if (pItem != nullptr)
+            const BGSInventoryItem* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, rcurrEntry->hInvHandle.uiID);
+            if (apItem != nullptr)
             {
-                TESBoundObject* pObject = pItem->pObject;
+                TESBoundObject* pObject = apItem->pObject;
                 if (pObject != nullptr && pObject->cFormType != 44)
                 {
                     if (this->eMode == TEAMMATE)
                         pPlayer->uiMoreFlags |= 0x1000;
 
                     unsigned char* pBuffer;
-                    if (pEntry->usStackIndexA.usesInternalBuffer)
-                        pBuffer = (unsigned char*)&pEntry->usStackIndexA.Buffer;
+                    if (rcurrEntry->usStackIndexA.usesInternalBuffer)
+                        pBuffer = (unsigned char*)&rcurrEntry->usStackIndexA.Buffer;
                     else
-                        pBuffer = (unsigned char*)pEntry->usStackIndexA.Buffer.pExternal;
+                        pBuffer = (unsigned char*)rcurrEntry->usStackIndexA.Buffer.pExternal;
 
                     ActorEquipManager_ToggleEquipItem(BSTSingletonSDMBase_pinstanceS_ActorEquipManager,
                                   pPlayer,
-                                  pEntry->hInvHandle,
+                                  rcurrEntry->hInvHandle,
                                   *(unsigned short*)pBuffer,
                                   nullptr,
                                   true,

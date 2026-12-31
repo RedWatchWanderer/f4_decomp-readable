@@ -1324,9 +1324,9 @@ void CombatObjectT_LoadGame_CombatObject(CombatCluster* cluster, CombatClusterLo
 void CombatCluster_LoadGame(CombatCluster* cluster, CombatClusterLoadBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(cluster, apLoadGameBuffer);
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_Actor(&cluster->MemberArray, count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    BSTArray_SetSize_Actor(&cluster->MemberArray, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &cluster->MemberArray.data[i]);
     }
     CombatMathUtilities_Load_Shape(apLoadGameBuffer, cluster->unk30);
@@ -1812,9 +1812,9 @@ bool CombatGroup::CopyMember(const CombatMember& arCombatMember)
         if (CombatGroup_AddMember(this, actor) != 0)
         {
             ((void (*)(Actor*, void*))actor->vtable[0x798 / 8])(actor, this);
-            CombatMember* member = CombatGroup_GetCombatMemberForActor(this, actor);
-            if (member != nullptr)
-                CombatMember_MergeData(member, &arCombatMember);
+            CombatMember* pnewCombatMember = CombatGroup_GetCombatMemberForActor(this, actor);
+            if (pnewCombatMember != nullptr)
+                CombatMember_MergeData(pnewCombatMember, &arCombatMember);
             copied = true;
         }
         HandleRefObject* handleRef = &actor->handleRef;
@@ -2166,9 +2166,9 @@ extern "C" void CombatGroup_IncrementAttackerCount(CombatGroup* self, Actor* arg
     }
     void* out;
     void* result = Actor_GetActorHandle(arg, &out);
-    void* obj = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, result);
-    if (obj != nullptr) {
-        ++*reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(obj) + 0xc8);
+    void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, result);
+    if (pcombatTarget != nullptr) {
+        ++*reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xc8);
     }
 }
 }   // namespace ns_CombatGroup_IncrementAttackerCount
@@ -2187,9 +2187,9 @@ extern "C" void CombatGroup_DecrementAttackerCount(CombatGroup* self, Actor* arg
     }
     void* out;
     void* p = Actor_GetActorHandle(arg, &out);
-    void* result = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, p);
-    if (result != nullptr) {
-        *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(result) + 0xC8) += 0xFFFF;
+    void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, p);
+    if (pcombatTarget != nullptr) {
+        *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xC8) += 0xFFFF;
     }
 }
 }   // namespace ns_CombatGroup_DecrementAttackerCount
@@ -2327,9 +2327,9 @@ extern "C" bool CombatGroup_GetTargetLost(void* self, Actor* arg)
     if (arg != nullptr) {
         void* key;
         void* entry = Actor_GetActorHandle(arg, &key);
-        void* found = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, entry);
-        if (found != nullptr) {
-            result = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(found) + 0xC) >> 0x11) & 1) != 0;
+        void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, entry);
+        if (pcombatTarget != nullptr) {
+            result = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xC) >> 0x11) & 1) != 0;
         }
     }
     return result;
@@ -2367,10 +2367,10 @@ bool CombatGroup::CombatGroup_GetTargetKnown(Actor* source)
     if (source)
     {
         Key key;
-        Entry* entry = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
-        if (entry)
+        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
+        if (pcombatTarget)
         {
-            return entry->IsEnabled();
+            return pcombatTarget->IsEnabled();
         }
     }
     return false;
@@ -2431,9 +2431,9 @@ bool CombatGroup::CombatGroup_GetTargetSuspected(Actor* apTarget)
     if (apTarget)
     {
         void* scratch;
-        Entry* entry = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(apTarget, &scratch));
-        if (entry)
-            result = (entry->flags >> 20) & 1;
+        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(apTarget, &scratch));
+        if (pcombatTarget)
+            result = (pcombatTarget->flags >> 20) & 1;
         else
             result = false;
     }
@@ -2465,9 +2465,9 @@ bool HasTestFlag(void* self, void* object)
     if (object != NULL) {
         uint32_t id;
         uint32_t* resolved = Actor_GetActorHandle(object, &id);
-        LookupResult* result = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, resolved);
-        if (result != NULL)
-            found = ((result->flags0c >> 0x15) & 1) != 0;
+        LookupResult* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, resolved);
+        if (pcombatTarget != NULL)
+            found = ((pcombatTarget->flags0c >> 0x15) & 1) != 0;
     }
 
     return found;
@@ -2505,12 +2505,12 @@ float CombatGroup::CombatGroup_GetTargetLastKnownTime(SourceObject* source)
     if (source)
     {
         uint32_t key;
-        TrackRecord* record = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
-        if (record)
+        TrackRecord* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
+        if (pcombatTarget)
         {
-            if (record->flags & 1)
+            if (pcombatTarget->flags & 1)
                 return 0.0f;
-            return AITimer_fTimer - record->startTime;
+            return AITimer_fTimer - pcombatTarget->startTime;
         }
     }
     return FLT_MAX;
@@ -2569,9 +2569,9 @@ public:
 float CombatGroup::GetTargetLastAttackTime(Actor* a_actor)
 {
 	if (a_actor) {
-		const CombatTarget* target = GetCombatTargetForActor(a_actor->GetActorHandle());
-		if (target) {
-			AITimeStamp lastSeen = target->lastSeen;
+		const CombatTarget* pcombatTarget = GetCombatTargetForActor(a_actor->GetActorHandle());
+		if (pcombatTarget) {
+			AITimeStamp lastSeen = pcombatTarget->lastSeen;
 			return AITimer_fTimer - lastSeen.time;
 		}
 	}
@@ -2701,9 +2701,9 @@ float CombatGroup_GetTargetStealthPoints(const ReferenceSettingsTable* table, co
     if (reference)
     {
         ReferenceHandle handle;
-        const ReferenceSettings* settings = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(table, Actor_GetActorHandle(reference, &handle));
-        if (settings)
-            return settings->weight;
+        const ReferenceSettings* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(table, Actor_GetActorHandle(reference, &handle));
+        if (pcombatTarget)
+            return pcombatTarget->weight;
     }
     return fCombatStealthPointMax_uValue_str;
 }
@@ -2769,11 +2769,11 @@ public:
 
 AITimeStamp CombatGroup::GetTargetLastDetectedTimeStamp(Actor* apTarget) const
 {
-    const CombatTarget* pTarget = 0;
+    const CombatTarget* pcombatTarget = 0;
     if (apTarget) {
-        pTarget = GetCombatTargetForActor(apTarget->GetActorHandle());
+        pcombatTarget = GetCombatTargetForActor(apTarget->GetActorHandle());
     }
-    AITimeStamp stamp = pTarget ? pTarget->fLastDetectedTimeStamp : AITimeStamp();
+    AITimeStamp stamp = pcombatTarget ? pcombatTarget->fLastDetectedTimeStamp : AITimeStamp();
     return stamp;
 }
 }   // namespace ns_CombatGroup_GetTargetLastDetectedTimeStamp
@@ -2887,12 +2887,12 @@ public:
 // src: PC_PDB_2019 0x141028950
 bool CombatGroup::GetTargetLastKnownLocation(Actor* apTarget, BGSWorldLocation& arLastKnownLocation, float afMaxTime) const
 {
-    const CombatTarget* target = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : 0;
-    if (target && !(target->lastKnownTime.GetElapsedTime() >= afMaxTime))
-        arLastKnownLocation = target->lastKnownLocation;
+    const CombatTarget* pcombatTarget = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : 0;
+    if (pcombatTarget && !(pcombatTarget->lastKnownTime.GetElapsedTime() >= afMaxTime))
+        arLastKnownLocation = pcombatTarget->lastKnownLocation;
     else
-        target = 0;
-    return target != 0;
+        pcombatTarget = 0;
+    return pcombatTarget != 0;
 }
 }   // namespace ns_CombatGroup_GetTargetLastKnownLocation
 
@@ -2950,14 +2950,14 @@ struct CombatGroup
 bool CombatGroup::CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation& arLastVisibleLocation, float afMaxTime)
 {
 	uint32_t handle;
-	CacheEntry* entry = a_ref ? CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(a_ref, &handle)) : 0;
-	if (entry && !(AITimer_fTimer - entry->m_time >= afMaxTime)) {
-		arLastVisibleLocation.m_position = entry->m_position;
-		arLastVisibleLocation.pSpace = entry->m_value;
+	CacheEntry* pcombatTarget = a_ref ? CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(a_ref, &handle)) : 0;
+	if (pcombatTarget && !(AITimer_fTimer - pcombatTarget->m_time >= afMaxTime)) {
+		arLastVisibleLocation.m_position = pcombatTarget->m_position;
+		arLastVisibleLocation.pSpace = pcombatTarget->m_value;
 	} else {
-		entry = 0;
+		pcombatTarget = 0;
 	}
-	return entry != 0;
+	return pcombatTarget != 0;
 }
 }   // namespace ns_CombatGroup_GetTargetLastVisibleLocation
 
@@ -3076,13 +3076,13 @@ public:
 // src: PC_PDB_2019 0x141028b90
 bool CombatGroup::GetTargetLastAttackLocation(Actor* apTarget, BGSWorldLocation& arLastAttackLocation,
                                               float afMaxTime) const {
-    const CombatTarget* pTarget = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : nullptr;
-    if (pTarget && !(AITimer_fTimer - pTarget->fLastAttackTime >= afMaxTime)) {
-        arLastAttackLocation = pTarget->LastAttackLocation;
+    const CombatTarget* pcombatTarget = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : nullptr;
+    if (pcombatTarget && !(AITimer_fTimer - pcombatTarget->fLastAttackTime >= afMaxTime)) {
+        arLastAttackLocation = pcombatTarget->LastAttackLocation;
     } else {
-        pTarget = nullptr;
+        pcombatTarget = nullptr;
     }
-    return pTarget != nullptr;
+    return pcombatTarget != nullptr;
 }
 }   // namespace ns_CombatGroup_GetTargetLastAttackLocation
 
@@ -3138,12 +3138,12 @@ public:
 
 bool CombatGroup::GetTargetLastDetectedEventLocation(Actor& arTarget, BGSWorldLocation& arLastDetectedEventLocation, float afMaxTime) const
 {
-    const CombatTarget* pTarget = &arTarget ? GetCombatTargetForActor(arTarget.GetActorHandle()) : NULL;
-    if (!pTarget || GetElapsed(pTarget->LastDetectedEventTime) >= afMaxTime)
-        pTarget = NULL;
+    const CombatTarget* pcombatTarget = &arTarget ? GetCombatTargetForActor(arTarget.GetActorHandle()) : NULL;
+    if (!pcombatTarget || GetElapsed(pcombatTarget->LastDetectedEventTime) >= afMaxTime)
+        pcombatTarget = NULL;
     else
-        arLastDetectedEventLocation = pTarget->LastDetectedEventLocation;
-    return pTarget != NULL;
+        arLastDetectedEventLocation = pcombatTarget->LastDetectedEventLocation;
+    return pcombatTarget != NULL;
 }
 }   // namespace ns_CombatGroup_GetTargetLastDetectedEventLocation
 
@@ -3227,30 +3227,30 @@ void CombatGroup_AddSearchLocation(CombatGroup* apGroup, Actor* apAttacker, BGSW
 
 void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
 {
-    CombatTarget* pTarget;
+    CombatTarget* pcombatTarget;
     if (apAttacker) {
         uint64_t hActor;
-        pTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(this, Actor_GetActorHandle(apAttacker, &hActor));
+        pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(this, Actor_GetActorHandle(apAttacker, &hActor));
     } else {
-        pTarget = 0;
+        pcombatTarget = 0;
     }
 
-    if (!apMember || !pTarget)
+    if (!apMember || !pcombatTarget)
         return;
 
     void* pSpace = TESObjectREFR_GetSpace(apAttacker);
     bool bInView = Actor_IsPointInViewCone(apMember, &apAttacker->Pos, DEG_180_CombatGroup);
-    pTarget->SetAttackLocation(CalculateModifiedAttackLocation(apMember, pTarget, &apAttacker->Pos, bInView), pSpace);
-    pTarget->uiFlags &= ~0x00400000u;
+    pcombatTarget->SetAttackLocation(CalculateModifiedAttackLocation(apMember, pcombatTarget, &apAttacker->Pos, bInView), pSpace);
+    pcombatTarget->uiFlags &= ~0x00400000u;
 
-    float* pT = &pTarget->fAttackedTimer;
+    float* pT = &pcombatTarget->fAttackedTimer;
     float fTimer = *pT;
     if (fTimer >= fCombatStealthPointAttackedMaxValue_uValue_str)
         fTimer = fCombatStealthPointAttackedMaxValue_uValue_str;
     *pT = fTimer;
 
     if (uiSearchCount > 0) {
-        CombatGroup_AddSearchLocation(this, apAttacker, &pTarget->AttackLoc, 3, fCombatSearchLocationAttackHitRadius_uValue_str, real_ff7fffff);
+        CombatGroup_AddSearchLocation(this, apAttacker, &pcombatTarget->AttackLoc, 3, fCombatSearchLocationAttackHitRadius_uValue_str, real_ff7fffff);
     }
 }
 }   // namespace ns_CombatGroup_NotifyMemberAttacked
@@ -3461,12 +3461,12 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
           pPlayer_2);
   if (memberArray.size) {
     Actor *speaker;
-    TESTopicInfo *topic =
+    TESTopicInfo *pdialogue =
         CombatDialogueManager_FindDialogue(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, memberArray.items()[0].actor, apMember, 3,
                       0x24, true, -1.0f);
-    if (topic && CombatUtilities_CheckLOS(*memberArray.items()[0].actor, *apMember) &&
+    if (pdialogue && CombatUtilities_CheckLOS(*memberArray.items()[0].actor, *apMember) &&
         CombatDialogueManager_StartDialogue_TESTopicInfo(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, memberArray.items()[0].actor, apMember, 3,
-                      0x24, topic, -1.0f))
+                      0x24, pdialogue, -1.0f))
       speaker = memberArray.items()[0].actor;
     else
       speaker = 0;
@@ -4414,17 +4414,17 @@ extern "C" bool CombatGroup_IsTarget(void* a, void* b);
 
 bool CombatGroup_CheckTargetValid(void* self, Actor* apTarget)
 {
-    bool result = true;
+    bool bresult = true;
     if (!apTarget) goto fail;
     if ((apTarget->flags130 & 0x1e0000u) == 0x60000u) goto fail;
     uint32_t flags = apTarget->flags10.raw;
-    bool b11 = (flags >> 11) & (uint32_t)result;
-    bool b5 = (flags >> 5) & (uint32_t)result;
+    bool b11 = (flags >> 11) & (uint32_t)bresult;
+    bool b5 = (flags >> 5) & (uint32_t)bresult;
     if (b11) goto fail;
     if (b5) goto fail;
     if (apTarget->vtable->query(apTarget, 0)) goto fail;
-    if (!CombatGroup_IsTarget(self, apTarget)) result = false;
-    return result;
+    if (!CombatGroup_IsTarget(self, apTarget)) bresult = false;
+    return bresult;
 fail:
     return false;
 }
@@ -5279,11 +5279,11 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
 {
   int i2;
   int64_t l3;
-  uint8_t u4;
+  uint8_t baggressor;
   uint32_t h8[2];
   int64_t spmember[2];
 
-  u4 = 0;
+  baggressor = 0;
   if (((fields::CombatGroup *)self)->MemberArray_iSize > 0) {
     h8[0] = **(uint32_t* *)&((fields::CombatGroup *)self)->MemberArray_pBuffer;
     spmember[0] = 0;
@@ -5292,7 +5292,7 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
     if (spmember[0] != 0) {
       int64_t* pProcess = *(int64_t**)(l3 + 0x300);
       if (pProcess != 0) {
-        u4 = AIProcess_GetIsAggressor(pProcess);
+        baggressor = AIProcess_GetIsAggressor(pProcess);
       }
       int64_t* sub90 = (int64_t*)(l3 + 0x20);
       i2 = _InterlockedExchangeAdd((long*)(sub90 + 1), -1);
@@ -5301,7 +5301,7 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
       }
     }
   }
-  return u4;
+  return baggressor;
 }
 }   // namespace ns_CombatGroup_GetCombatGroupIsAggressor
 
@@ -6436,13 +6436,13 @@ void CombatGroup::UpdateCounts()
     uiFleeingMemberCount = 0;
     uiNonFleeingMemberCount = 0;
 
-    for (uint32_t index = 0; index < MemberCount; ++index)
+    for (uint32_t i = 0; i < MemberCount; ++i)
     {
-        Actor* spmember = GetSmartPointer(MemberArray[index].hMember);
+        Actor* spmember = GetSmartPointer(MemberArray[i].hMember);
         if (spmember == 0)
         {
-            CombatGroup_RemoveMember_uint(this, index);
-            --index;
+            CombatGroup_RemoveMember_uint(this, i);
+            --i;
         }
         else
         {
@@ -7054,19 +7054,19 @@ Location GetCombatDetectionAttackLocation(const Observer &arMember,
                                           const DetectionState &arCombatTarget,
                                           const Location &arAttackLocation,
                                           bool abLocationVisible) {
-  float distance = detectionOffsetRadius(arCombatTarget, abLocationVisible);
+  float foffset = detectionOffsetRadius(arCombatTarget, abLocationVisible);
   Location calculated;
   bool hasOffset = false;
-  if (distance > 0.0f) {
+  if (foffset > 0.0f) {
     if (BSRandom_UnsignedInt() >= 0x7fffffffU)
-      distance = -distance;
+      foffset = -foffset;
     BasisDirection up = NiPoint3_UNIT_Z.packed();
     BasisDirection dir = BasisDirection::fromXYZ(
         arAttackLocation.x - arMember.position.x, arAttackLocation.y - arMember.position.y,
         arAttackLocation.z - arMember.position.z);
     BasisDirection side = up.crossFrom(dir);
     side.normalize();
-    side.put(_mm_mul_ps(side.get(), _mm_set1_ps(distance)));
+    side.put(_mm_mul_ps(side.get(), _mm_set1_ps(foffset)));
 
     calculated = Location(side.xyz[0], side.xyz[1], side.xyz[2]);
     hasOffset = true;
@@ -7132,9 +7132,9 @@ int Lambda::CombatGroup_lambda_65dba650_operator_call(TESObjectREFR* apMember)
     } scratch;
 
     void* worldResult = TESObjectREFR_GetWorldLocation(apMember, &scratch.location);
-    float distance = BGSWorldLocation_GetDistanceSquared(mLocation, worldResult);
+    float fdistanceSquared = BGSWorldLocation_GetDistanceSquared(mLocation, worldResult);
     float radius = mRadius->radius;
-    if (!(distance >= radius * radius))
+    if (!(fdistanceSquared >= radius * radius))
     {
         Array* array = mArray;
         int low = 0;
@@ -7153,9 +7153,9 @@ int Lambda::CombatGroup_lambda_65dba650_operator_call(TESObjectREFR* apMember)
                 {
                     int mid = low + ((high - low) >> 1);
                     Entry* entry = (Entry*)((uint8_t*)array->allocator.data + ((uint64_t)(uint32_t)mid << 4));
-                    if (!(distance > entry->distance))
+                    if (!(fdistanceSquared > entry->distance))
                     {
-                        if (entry->distance > distance)
+                        if (entry->distance > fdistanceSquared)
                             high = mid - 1;
                         else
                             index = mid;
@@ -7183,7 +7183,7 @@ int Lambda::CombatGroup_lambda_65dba650_operator_call(TESObjectREFR* apMember)
             Entry* inserted = (Entry*)((uint8_t*)array->allocator.data + ((uint64_t)(uint32_t)index << 4));
             if (inserted != 0)
             {
-                inserted->distance = distance;
+                inserted->distance = fdistanceSquared;
                 inserted->refr = apMember;
             }
         }
@@ -8303,12 +8303,12 @@ unsigned int BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>:
 {
     typedef BSTTuple<float, BGSWorldLocation> Entry;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    const unsigned int index = AddUninitialized(allocator, this->capacity, sizeof(Entry));
-    if (index != static_cast<unsigned int>(-1)) {
+    const unsigned int iindex = AddUninitialized(allocator, this->capacity, sizeof(Entry));
+    if (iindex != static_cast<unsigned int>(-1)) {
         const BGSWorldLocation location(second);
-        new (static_cast<Entry*>(this->data) + index) Entry(first, location);
+        new (static_cast<Entry*>(this->data) + iindex) Entry(first, location);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_BGSWorldLocation
 
@@ -8426,12 +8426,12 @@ struct LocationEntryScrapArray {
 uint32_t LocationEntryScrapArray::Add(void* aP0, void* aP1, const NiPoint4& aP2)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(LocationEntry));
-    if (index != 0xFFFFFFFF) {
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(LocationEntry));
+    if (iindex != 0xFFFFFFFF) {
         NiPoint4 location = aP2;
-        new (static_cast<LocationEntry*>(allocator.data) + index) LocationEntry(aP0, aP1, location);
+        new (static_cast<LocationEntry*>(allocator.data) + iindex) LocationEntry(aP0, aP1, location);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ClusterMember
 
@@ -8594,12 +8594,12 @@ void ArrayQuickSortRecursive_BGSWorldLocation(Sorter* arArray, void* arFunctor, 
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_BGSWorldLocation(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_BGSWorldLocation(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_BGSWorldLocation(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_BGSWorldLocation(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -10409,12 +10409,12 @@ struct CombatGroup
 int CombatGroup::ForEachActiveMemberT(const Functor& arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t index = 0; index < MemberCount; ++index)
+    for (uint32_t i = 0; i < MemberCount; ++i)
     {
         if (result != 1)
             break;
 
-        Actor* spmember = GetSmartPointer(MemberArray[index].hMember);
+        Actor* spmember = GetSmartPointer(MemberArray[i].hMember);
         if (spmember != 0)
         {
             if (Actor_IsInActiveCombat(spmember))
@@ -10922,12 +10922,12 @@ struct CombatGroup
 int CombatGroup::ForEachActiveMemberT(const Functor& arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t index = 0; index < MemberCount; ++index)
+    for (uint32_t i = 0; i < MemberCount; ++i)
     {
         if (result != 1)
             break;
 
-        Actor* spmember = GetSmartPointer(MemberArray[index].hMember);
+        Actor* spmember = GetSmartPointer(MemberArray[i].hMember);
         if (spmember != 0)
         {
             if (Actor_IsInActiveCombat(spmember))
@@ -12833,16 +12833,16 @@ void BSTScatterTableBase_KillTable_Actor_BSTSetKeyValuePolicy(EntryTable* table,
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;

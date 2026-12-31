@@ -636,7 +636,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 
 	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
 	float ffireActionCost;
-	TESAmmo* ammo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+	TESAmmo* pammo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
 
 	bool bWeaponFlag = weapon.pObject != 0 && QWeaponFlag3(weapon) != 0;
 
@@ -651,8 +651,8 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 		iAmmoPerShot = 0;
 
 	int iInventoryAmmoTotal;
-	if (ammo == 0 || QAmmoNotFlag1(ammo))
-		iInventoryAmmoTotal = TESAmmo::GetInventoryAmmoTotal(*pPlayer_2, ammo);
+	if (pammo == 0 || QAmmoNotFlag1(pammo))
+		iInventoryAmmoTotal = TESAmmo::GetInventoryAmmoTotal(*pPlayer_2, pammo);
 	else
 		iInventoryAmmoTotal = 0x7fffffff;
 
@@ -688,8 +688,8 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 		}
 	}
 
-	bool bCanQueue = (weapon.pObject == 0 && ammo == 0)
-		|| (weapon.pObject != 0 && ((ammo != 0 && iInventoryAmmoTotal > (int)uiQueuedAmmoUsed) || (unsigned int)(static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType + 1) <= 7));
+	bool bCanQueue = (weapon.pObject == 0 && pammo == 0)
+		|| (weapon.pObject != 0 && ((pammo != 0 && iInventoryAmmoTotal > (int)uiQueuedAmmoUsed) || (unsigned int)(static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType + 1) <= 7));
 	int iGroup = MapCategoryToGroup(weapon.pObject != 0 ? static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType : 0);
 	if (!bCanQueue)
 	{
@@ -718,7 +718,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 		fCostPerRound /= (float)(int)uiNumRounds;
 
 	unsigned int uiRoundsToFire = 1;
-	if (ammo != 0)
+	if (pammo != 0)
 	{
 		uiRoundsToFire = ClampAmmo(iInventoryAmmoTotal - (int)uiQueuedAmmoUsed, (int)uiNumRounds);
 	}
@@ -732,9 +732,9 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 	if (bCanQueue && !bMeleeAttacking && (int)uiRoundsToFire > (int)uiCurrentAmmo)
 	{
 		float fCurrentCost = (float)(int)uiCurrentAmmo * fCostPerRound;
-		float fAttackCost = ActionPoints::GetActionPoints(ActionPoints::ACTION_RELOAD, true, false);
+		float freloadCost = ActionPoints::GetActionPoints(ActionPoints::ACTION_RELOAD, true, false);
 		float fCostBeforeReload = fCurrentCost + fQueuedCost;
-		float fReloadPart = fCostBeforeReload + fAttackCost;
+		float fReloadPart = fCostBeforeReload + freloadCost;
 		float fRemPart = (float)((int)uiRoundsToFire - (int)uiCurrentAmmo) * fCostPerRound;
 		float fTotalCost = fRemPart + fReloadPart;
 		if (fTotalCost <= fCurrentAP)
@@ -749,8 +749,8 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 			}
 			if (iInventoryAmmoTotal > (int)uiQueuedAmmoUsed)
 			{
-				fQueuedCost += fAttackCost;
-				newActionGroup.Add(ActionPoints::ACTION_RELOAD, fAttackCost, sptarget);
+				fQueuedCost += freloadCost;
+				newActionGroup.Add(ActionPoints::ACTION_RELOAD, freloadCost, sptarget);
 				uiCurrentAmmo = ClampAmmo(iAmmoPerShot, iInventoryAmmoTotal - (int)uiQueuedAmmoUsed);
 			}
 		}

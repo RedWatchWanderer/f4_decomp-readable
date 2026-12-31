@@ -532,17 +532,17 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
 
     // Only an interior cell counts as the target's cell; outdoors its worldspace is compared instead.
     TESWorldSpace* pTargetWorld = sptargref->GetWorldSpace();
-    TESObjectCELL* pTargetCell = sptargref->parentCell;
-    if (pTargetCell && !pTargetCell->IsInterior())
-        pTargetCell = 0;
+    TESObjectCELL* ptargintcell = sptargref->parentCell;
+    if (ptargintcell && !ptargintcell->IsInterior())
+        ptargintcell = 0;
 
     // The actor must be in the target's interior cell or, outdoors, in the target's worldspace.
     TESWorldSpace* pActorWorld = apMobileObject->GetWorldSpace();
     TESObjectCELL* pActorCell = apMobileObject->parentCell;
     if (pActorCell && pActorCell->IsInterior()) {
-        if (pActorCell != pTargetCell)
+        if (pActorCell != ptargintcell)
             return false;
-    } else if (pTargetCell || pActorWorld != pTargetWorld) {
+    } else if (ptargintcell || pActorWorld != pTargetWorld) {
         return false;
     }
 
@@ -552,7 +552,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
     // set straight from the result of IsAtPoint, it compiles to different code.
     bool bAtTarget = false;
     Actor* pTargetActor = sptargref->GetAsActor();
-    SIT_SLEEP_STATE eSitSleepState = pActor->GetSitSleepState();
+    SIT_SLEEP_STATE esitSleepState = pActor->GetSitSleepState();
     if (sptargref->IsFurniture() && apMobileObject->pCurrentProcess) {
         // Furniture is reached within 10 units; at process level 0 the point is the furniture's entry position.
         if (apMobileObject->Actor_GetProcessLevel() == 0)
@@ -569,7 +569,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
         if (pTargetActor->GetSitSleepState() == SIT_SLEEP_STATE_IS_SLEEPING) {
             iRadius = 90;
             bExactRadius = true;
-        } else if (eSitSleepState == SIT_SLEEP_STATE_IS_SITTING) {
+        } else if (esitSleepState == SIT_SLEEP_STATE_IS_SITTING) {
             iRadius = 200;
             bExactRadius = true;
         } else {
@@ -590,7 +590,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
     // as well.
     if (sptargref->IsFurniture() && apMobileObject->pCurrentProcess) {
         if (GetXYDistance(targloc, apMobileObject->location) < 100.0f) {
-            if (eSitSleepState == SIT_SLEEP_STATE_IS_SITTING || eSitSleepState == SIT_SLEEP_STATE_IS_SLEEPING)
+            if (esitSleepState == SIT_SLEEP_STATE_IS_SITTING || esitSleepState == SIT_SLEEP_STATE_IS_SLEEPING)
                 bAtTarget = true;
         }
     }

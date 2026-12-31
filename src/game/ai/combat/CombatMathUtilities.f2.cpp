@@ -1210,22 +1210,22 @@ public:
 // src: PC_PDB_2019 0x1408c8c20
 void CreateCapsule(Actor *apActor, const NiPoint3 &arLocation,
                    Capsule &arCapsule, float afRadiusOffset) {
-  float radius = apActor->GetRadius();
-  float height = apActor->GetCurrentHeight();
-  float lift = apActor->GetFloatHeight() > 0.0f ? fCombatPathingFloatHeightOffset_uValue_str : 0.0f;
-  if (!(radius * 2.0f > height + lift)) {
-    NiPoint3 from = arLocation + NiPoint3(0, 0, radius - lift);
-    NiPoint3 to = arLocation + NiPoint3(0, 0, height - radius);
-    arCapsule = Capsule(from, to, ClampRadius(radius + afRadiusOffset));
+  float factorRadius = apActor->GetRadius();
+  float factorHeight = apActor->GetCurrentHeight();
+  float fheightOffset = apActor->GetFloatHeight() > 0.0f ? fCombatPathingFloatHeightOffset_uValue_str : 0.0f;
+  if (!(factorRadius * 2.0f > factorHeight + fheightOffset)) {
+    NiPoint3 start = arLocation + NiPoint3(0, 0, factorRadius - fheightOffset);
+    NiPoint3 end = arLocation + NiPoint3(0, 0, factorHeight - factorRadius);
+    arCapsule = Capsule(start, end, ClampRadius(factorRadius + afRadiusOffset));
   } else {
-    float half = (height + lift) * 0.5f;
-    NiPoint3 center(arLocation.x, arLocation.y, arLocation.z + half);
+    float fradius = (factorHeight + fheightOffset) * 0.5f;
+    NiPoint3 center(arLocation.x, arLocation.y, arLocation.z + fradius);
     NiPoint3 headingVector;
     CombatUtilities_CalculateHeadingVector_2(apActor->methods->heading(apActor), apActor->GetLooking(),
                   headingVector);
-    headingVector *= radius - half;
+    headingVector *= factorRadius - fradius;
     arCapsule = Capsule(center - headingVector, center + headingVector,
-                        ClampRadius(half + afRadiusOffset));
+                        ClampRadius(fradius + afRadiusOffset));
   }
 }
 } // namespace CombatMathUtilities
@@ -28231,22 +28231,22 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char {
       searching = -1,
       separated = 0,
       intersects = 1
     };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20;
-         ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20;
+         ++uiiterations) {
       const NiPoint3 previous(x, y, z);
       const NiPoint3 direction(-x, -y, -z);
       simplex.push_back(CalculateSupport(arShape1, arShape2, direction));
       distance = previous.Length();
       const float projection = previous.Dot(simplex.back()) / distance;
-      lowerBound = lowerBound > projection ? lowerBound : projection;
-      if (distance < 0.01 || distance < lowerBound + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f) {
         result = separated;
       } else {
         const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29981,8 +29981,8 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
       intersects = 1
     };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20;
-         ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20;
+         ++uiiterations) {
       const NiPoint3 previous(x, y, z);
       const float dx = -previous.x, dy = -previous.y, dz = -previous.z;
       const NiPoint3 direction(dx, dy, dz);
@@ -35077,9 +35077,9 @@ float CalculateDistance(const Capsule &arShape1, const Box &arShape2) {
   currentPoint.y = y;
   currentPoint.z = z;
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     NiPoint3 previous;
     previous.x = x;
     previous.y = y;
@@ -35090,9 +35090,9 @@ float CalculateDistance(const Capsule &arShape1, const Box &arShape2) {
     simplex.push_back(point - opposite);
     distance = previous.Length();
     const float projection = previous.dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35289,9 +35289,9 @@ float CalculateDistance(const Capsule &arShape1, const Cone &arShape2) {
   currentPoint.y = y;
   currentPoint.z = z;
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     NiPoint3 previous;
     previous.x = x;
     previous.y = y;
@@ -35302,9 +35302,9 @@ float CalculateDistance(const Capsule &arShape1, const Cone &arShape2) {
     simplex.push_back(point - opposite);
     distance = previous.Length();
     const float projection = previous.dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35501,9 +35501,9 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
   currentPoint.y = y;
   currentPoint.z = z;
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     NiPoint3 previous;
     previous.x = x;
     previous.y = y;
@@ -35514,9 +35514,9 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
     simplex.push_back(point - opposite);
     distance = previous.Length();
     const float projection = previous.dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);

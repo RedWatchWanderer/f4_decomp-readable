@@ -1940,11 +1940,11 @@ bool MoveToFunctor::LoadImpl(const BSStorage &aStorage,
   failed:
     success = false;
   }
-  unsigned char flag = 0;
-  success = success && aStorage.read(flag);
-  matchRotation = flag != 0;
-  success = success && aStorage.read(flag);
-  useTargetCoordinates = flag != 0;
+  unsigned char boolVal = 0;
+  success = success && aStorage.read(boolVal);
+  matchRotation = boolVal != 0;
+  success = success && aStorage.read(boolVal);
+  useTargetCoordinates = boolVal != 0;
   return success;
 }
 } // namespace
@@ -2877,15 +2877,15 @@ bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
 {
     int tmp;
     float tmp2[4];
-    unsigned char value9;
+    unsigned char retVal;
     if ((unsigned int)apArg3 >= 7)
     {
-        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
+        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
     }
     else
     {
         tmp = 0;
-        value9 = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
+        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
         UniqueID = 0;
         (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
@@ -2908,7 +2908,7 @@ bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
         }
         DoneRunning = 0;
     }
-    if (value9 != 0)
+    if (retVal != 0)
     {
         int result5 = aStorage->Read(4, &tmp2[0]);
         if (result5 == 0)
@@ -3121,15 +3121,15 @@ bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
 {
     int tmp;
     float tmp2[4];
-    unsigned char value9;
+    unsigned char retVal;
     if ((unsigned int)apArg3 >= 7)
     {
-        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
+        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
     }
     else
     {
         tmp = 0;
-        value9 = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
+        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
         UniqueID = 0;
         (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
@@ -3152,7 +3152,7 @@ bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
         }
         DoneRunning = 0;
     }
-    if (value9 != 0)
+    if (retVal != 0)
     {
         int result5 = aStorage->Read(4, &tmp2[0]);
         if (result5 == 0)
@@ -4277,9 +4277,9 @@ namespace GameScript
     // src: RTTI, virtual slot 6; reasoned name (DelayFunctor load: restores the target, then re-attaches the VM)
     bool ClearDestructionFunctor::LoadImpl(const BSStorage& aStorage, uint32_t version, void* arDataValid)
     {
-        bool result = GameScript_LoadObjectReferenceHandle(&aStorage, &targetHandle, arDataValid);
+        bool retVal = GameScript_LoadObjectReferenceHandle(&aStorage, &targetHandle, arDataValid);
         vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
-        return result;
+        return retVal;
     }
 }
 }   // namespace ns_GameScript_ClearDestructionFunctor_LoadImpl
@@ -4701,24 +4701,24 @@ namespace GameScript
         {
             if (apSelf->GetMapMarkerData())
             {
-                MapMarkerData* pData = apSelf->GetMapMarkerData();
-                bool mapAdded = !pData->GetVisible() || pData->GetHidden();
-                pData->SetVisible(true);
-                pData->SetHidden(false);
+                MapMarkerData* rmarker = apSelf->GetMapMarkerData();
+                bool markerAdded = !rmarker->GetVisible() || rmarker->GetHidden();
+                rmarker->SetVisible(true);
+                rmarker->SetHidden(false);
                 apSelf->AddChange(TESObjectREFR::CHANGE_REFR_MAP_MARKER_FLAGS);
                 if (arg1)
                 {
-                    mapAdded |= !pData->GetTravelLoc();
+                    markerAdded |= !rmarker->GetTravelLoc();
                     apSelf->GetMapMarkerData()->SetTravelLoc(true);
                 }
-                if (mapAdded)
+                if (markerAdded)
                 {
-                    char acBuffer[260];
+                    char mapAdded[260];
                     const char* pFormat = sMapMarkerAdded_uValue_str;
-                    FormatTextBuffer(acBuffer, sizeof(acBuffer), pFormat, pData->GetLocationName());
-                    SendHUDMessage::ShowHUDMessage(acBuffer, 0, true, true);
+                    FormatTextBuffer(mapAdded, sizeof(mapAdded), pFormat, rmarker->GetLocationName());
+                    SendHUDMessage::ShowHUDMessage(mapAdded, 0, true, true);
                 }
-                TravelMarkerStateChange::NotifyOfChange(apSelf->GetHandle(), pData, 0, mapAdded);
+                TravelMarkerStateChange::NotifyOfChange(apSelf->GetHandle(), rmarker, 0, markerAdded);
             }
             else
             {
@@ -6726,13 +6726,13 @@ public:
 bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int auiStackID, Context* ctx, void* arg1)
 {
     char smessageBuffer[0x400];
-    bool result = false;
-    if (!ctx->source.V21(arg1, &result))
+    bool bret = false;
+    if (!ctx->source.V21(arg1, &bret))
     {
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), str_cannot_fetch_variable_named_s_of_type_bo, BSFixedString_QString(arg1));
         GameScript_LogFormError_TESForm(ctx, smessageBuffer, this, auiStackID, 2);
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableBool
 
@@ -6868,14 +6868,14 @@ void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, Err
 // Reads a form's value from the owner, reporting an error naming the form when it has none.
 float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, TESForm* arg1)
 {
-    float value = 0.0f;
-    if (!owner->provider.GetValue(arg1, &value))
+    float fret = 0.0f;
+    if (!owner->provider.GetValue(arg1, &fret))
     {
         char smessageBuffer[1024];
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), str_cannot_fetch_variable_named_s_of_type_fl, BSFixedString_QString(arg1));
         GameScript_LogFormError_TESForm(owner, smessageBuffer, apVM, auiStackID, 2);
     }
-    return value;
+    return fret;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableFloat
 
@@ -8300,21 +8300,21 @@ struct HasStackKeywordsVisitor
 // src: PC_PDB_2019 0x141408480
 void HasStackKeywordsVisitor::BGSTESObjectREFRBindings_lambda_15176b79_operator_call(const BGSInventoryItem& aItem, const BGSInventoryItem::Stack& aStack) const
 {
-    const ExtraDataList* pExtra = aStack.spExtra.get();
-    const TESForm* pForm = pExtra->GetLevCreaOriginalBase();
+    const ExtraDataList* extraData = aStack.spExtra.get();
+    const TESForm* pForm = extraData->GetLevCreaOriginalBase();
     if (!pForm)
         pForm = aItem.pObject;
-    const BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordFormConst(pForm);
-    const TBO_InstanceData* pInstanceData = pExtra->GetInstanceData();
+    const BGSKeywordForm* pbasekeywords = BGSKeywordForm::GetFormAsKeywordFormConst(pForm);
+    const TBO_InstanceData* pInstanceData = extraData->GetInstanceData();
     const KeywordArena& kKeywords = aKeywords;
     for (KeywordArena::Iterator kIter = kKeywords.begin(), kEnd = kKeywords.end(); kIter != kEnd; ++kIter)
     {
         const BGSKeyword* pKeyword = *kIter;
-        if (pKeywordForm)
-            retVal = pKeywordForm->HasKeyword(pKeyword, pInstanceData);
+        if (pbasekeywords)
+            retVal = pbasekeywords->HasKeyword(pKeyword, pInstanceData);
         if (!retVal)
-            retVal = pExtra->HasKeyWordOnAlias(pKeyword);
-        retVal = pExtra->ApplyKeywordOverrides(*pKeyword, retVal);
+            retVal = extraData->HasKeyWordOnAlias(pKeyword);
+        retVal = extraData->ApplyKeywordOverrides(*pKeyword, retVal);
         if (retVal)
             break;
     }
@@ -8722,10 +8722,10 @@ class IVirtualMachine;
 // src: PC_PDB_2019 0x141408dd0
 bool GameScript_mem_ObjectReference_IsInDialogueWithPlayer(IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf)
 {
-    Actor* actor = apSelf->formType == 0x41 ? (Actor*)apSelf : 0;
+    Actor* pactor = apSelf->formType == 0x41 ? (Actor*)apSelf : 0;
     bool result = false;
-    if (actor)
-        result = actor->IsInDialogue();
+    if (pactor)
+        result = pactor->IsInDialogue();
     else if (apSelf->pBaseObject->formType == 0x1c)
     {
         uint32_t speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speakerHandle;
@@ -9837,20 +9837,20 @@ void GameScript_LogFormError_TESForm(TESObjectREFR* form, const char* text, Virt
 bool GameScript_mem_ObjectReference_PlayGamebryoAnimation(VirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1, bool arg2, float arg3)
 {
     bool ret = false;
-    NiAVObject* root = apSelf->Get3D();
-    if (root) {
-        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(root);
-        if (manager) {
-            NiControllerSequence* sequence = NiControllerManager_GetSequenceByName(manager, arg1);
+    NiAVObject* pobj = apSelf->Get3D();
+    if (pobj) {
+        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pobj);
+        if (pmanager) {
+            NiControllerSequence* sequence = NiControllerManager_GetSequenceByName(pmanager, arg1);
             if (sequence) {
                 apSelf->AddChange(0x10000000);
-                for (unsigned int i = 0; i < manager->sequenceCount; ++i) {
-                    NiControllerSequence* other = manager->sequences[i];
+                for (unsigned int i = 0; i < pmanager->sequenceCount; ++i) {
+                    NiControllerSequence* other = pmanager->sequences[i];
                     if (_stricmp(BSFixedString_QString(&other->name), animGroupInfo) != 0)
                         other->Deactivate(0.0f, false);
                 }
                 sequence->Activate(0, arg2, 1.0f, arg3, 0, false);
-                manager->flags |= 8;
+                pmanager->flags |= 8;
                 apSelf->SetAltered(true);
                 ret = true;
             } else {
@@ -10119,7 +10119,7 @@ namespace GameScript
         {
     BSFixedString sanim1(arg1);
     BSFixedString sanim2(arg3);
-    bool bResult = false;  // Q14: result accumulator, kept for the bytes (the PDB lists no such local)
+    bool breturn = false;  // Q14: result accumulator, kept for the bytes (the PDB lists no such local)
     TESObjectREFR* pSelf = (apSelf->cFormType == 0x41 ? apSelf : (TESObjectREFR*)0);  // Q14: form-type-checked self, kept for the bytes (the PDB lists no such local)
 
     if (arg2)
@@ -10128,8 +10128,8 @@ namespace GameScript
         {
             if ((arg2->cFormType == 0x41 ? arg2 : (TESObjectREFR*)0) == 0)
             {
-                bResult = apSelf->NotifyAnimationGraph(sanim1);
-                bResult = arg2->NotifyAnimationGraph(sanim2) || bResult;
+                breturn = apSelf->NotifyAnimationGraph(sanim1);
+                breturn = arg2->NotifyAnimationGraph(sanim2) || breturn;
             }
             else
             {
@@ -10147,7 +10147,7 @@ namespace GameScript
                                        auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
-            return bResult;
+            return breturn;
         }
     }
 }
@@ -10653,16 +10653,16 @@ extern "C" void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* obj);
 extern "C" void GameScript_ModifyInventoryItemMod_ushort(uint64_t a, uint16_t b, uint32_t c, uint8_t d, uint8_t e);
 
 void LocalFn(void*, void*, Arg3* apSelf) {
-    TESObjectREFR* obj = apSelf->obj;
-    if (obj) {
-        ExtraDataList* s = obj->spExtraList;
+    TESObjectREFR* pselfRef = apSelf->obj;
+    if (pselfRef) {
+        ExtraDataList* s = pselfRef->spExtraList;
         bool res;
         {
             AutoWriteLock guard(&s->lock);
             res = BaseExtraList_RemoveExtra_uchar(s->unk08, 0x35);
         }
         if (res) {
-            GameScript_A0x4e78afc4_Reload3DHelper(obj);
+            GameScript_A0x4e78afc4_Reload3DHelper(pselfRef);
         }
     } else {
         GameScript_ModifyInventoryItemMod_ushort(apSelf->a, apSelf->b, 0, 0xff, 0);
@@ -10772,11 +10772,11 @@ void GameScript_mem_ObjectReference_SayCustom(ScriptLog* apVM, uint32_t auiStack
 {
     if (arg1) {
         Package* package = 0;
-        PackageMatch* match = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, DST_PLAYERDIALOGUE_CUSTOM, apSelf, arg4, 0, 0, arg1);
-        if (match) {
-            package = match->package;
+        PackageMatch* pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, DST_PLAYERDIALOGUE_CUSTOM, apSelf, arg4, 0, 0, arg1);
+        if (pinfo) {
+            package = pinfo->package;
         }
-        return GameScript_SayTopic(apSelf, package, match, arg2, arg4, arg3);
+        return GameScript_SayTopic(apSelf, package, pinfo, arg2, arg4, arg3);
     }
     return GameScript_LogFormError_TESForm(apSelf, "no keyword supplied", apVM, auiStackID, 2);
 }
@@ -11572,11 +11572,11 @@ public:
 
 bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_LoadImpl(IStorage* aStorage, void*, void* arDataValid)
 {
-	uint8_t value = 0;
-	bool ok = GameScript_LoadObjectReferenceHandle(aStorage, &unk10, arDataValid) && aStorage->ReadValue(value);
-	unk14 = value;
-	ok = ok && aStorage->ReadValue(value);
-	unk20 = value != 0;
+	uint8_t tempValue = 0;
+	bool ok = GameScript_LoadObjectReferenceHandle(aStorage, &unk10, arDataValid) && aStorage->ReadValue(tempValue);
+	unk14 = tempValue;
+	ok = ok && aStorage->ReadValue(tempValue);
+	unk20 = tempValue != 0;
 	unk18 = BSTSingletonSDMBase_pinstanceS_GameVM->unkB0;
 	return ok;
 }
@@ -11797,16 +11797,16 @@ namespace
 // finished animation sequence and drops any saved animation state.
 void mem_ObjectReference_SetOpen(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, bool arg1)
 {
-    BGSOpenCloseForm::OPEN_STATE eState = BGSOpenCloseForm::GetOpenState(apSelf);
+    BGSOpenCloseForm::OPEN_STATE eopenState = BGSOpenCloseForm::GetOpenState(apSelf);
     if (arg1)
     {
-        if (eState == BGSOpenCloseForm::OPEN_STATE_CLOSED || eState == BGSOpenCloseForm::OPEN_STATE_CLOSING)
+        if (eopenState == BGSOpenCloseForm::OPEN_STATE_CLOSED || eopenState == BGSOpenCloseForm::OPEN_STATE_CLOSING)
             apSelf->ActivateRef(0, 0, 1, false, false, false);
         apSelf->SetLastFinishedSequence("Open");
     }
     else
     {
-        if (eState == BGSOpenCloseForm::OPEN_STATE_OPEN || eState == BGSOpenCloseForm::OPEN_STATE_OPENING)
+        if (eopenState == BGSOpenCloseForm::OPEN_STATE_OPEN || eopenState == BGSOpenCloseForm::OPEN_STATE_OPENING)
             apSelf->ActivateRef(0, 0, 1, false, false, false);
         apSelf->SetLastFinishedSequence("Close");
     }
@@ -16282,10 +16282,10 @@ class FormValueArray : public BSTArrayHeapAllocator, public BSTArrayBase
 uint32_t BSTArray_Add_BGSTypedFormValuePair(FormValueArray* array, void* aP0, SharedVal aP1)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t result = array->AddUninitialized(functor, array->capacity, 0x10);
-    if (result != 0xFFFFFFFF)
+    uint32_t iindex = array->AddUninitialized(functor, array->capacity, 0x10);
+    if (iindex != 0xFFFFFFFF)
     {
-        void* dst = (uint8_t*)array->data + (((uint64_t)result) << 4);
+        void* dst = (uint8_t*)array->data + (((uint64_t)iindex) << 4);
         uint32_t field = aP1.value;
         if (dst != 0)
         {
@@ -16293,7 +16293,7 @@ uint32_t BSTArray_Add_BGSTypedFormValuePair(FormValueArray* array, void* aP0, Sh
             *(uint32_t*)((uint8_t*)dst + 8) = field;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSTESObjectREFRBindings
 
@@ -17748,20 +17748,20 @@ void TESObjectCELL_QueueCombinedObjectArt(Candidate* candidate);
 
 int GridCellArray_ForEachCell_lambda_c1995f41(GridCellArray* owner, FilterResults* arFunctor)
 {
-    for (uint32_t outer = 0; outer < owner->iDimension; ++outer) {
-        for (uint32_t inner = 0; inner < owner->iDimension; ++inner) {
-            Candidate* candidate = *GridCellArray_Get(owner, outer, inner);
-            if (!candidate)
+    for (uint32_t x = 0; x < owner->iDimension; ++x) {
+        for (uint32_t y = 0; y < owner->iDimension; ++y) {
+            Candidate* pcell = *GridCellArray_Get(owner, x, y);
+            if (!pcell)
                 continue;
 
-            if (!TES_IsCellLoaded(tes_2, candidate, 0) ||
-                ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, candidate, 0)) {
+            if (!TES_IsCellLoaded(tes_2, pcell, 0) ||
+                ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, pcell, 0)) {
                 *arFunctor->accepted = false;
                 continue;
             }
-            if (!TESObjectCELL_HasLoadedCombinedObjects(candidate) ||
-                (candidate->unkEC != 0 && !TESObjectCELL_HasPrecomputedVisibilityData(candidate))) {
-                TESObjectCELL_QueueCombinedObjectArt(candidate);
+            if (!TESObjectCELL_HasLoadedCombinedObjects(pcell) ||
+                (pcell->unkEC != 0 && !TESObjectCELL_HasPrecomputedVisibilityData(pcell))) {
+                TESObjectCELL_QueueCombinedObjectArt(pcell);
                 continue;
             }
             ++*arFunctor->matches;
@@ -18352,13 +18352,13 @@ int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(void* target, Item* i
 
 // Walks one list and stops at the first matching item the target rejects.
 void TESDataHandler_ForEachFormOfType_lambda_c97253a8(TESDataHandler* owner, int aeType, Query* arFunc) {
-    for (Item* item : owner->lists[aeType]) {
-        if (item) {
+    for (Item* pform : owner->lists[aeType]) {
+        if (pform) {
             int kind = *arFunc->wanted;
-            if (kind == 10 || item->kind == kind) {
-                bool disabled = ((item->flags >> 1) & 1) != 0;
+            if (kind == 10 || pform->kind == kind) {
+                bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(arFunc->target, item) == 0)
+                    if (BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(arFunc->target, pform) == 0)
                         break;
                 }
             }
@@ -18409,13 +18409,13 @@ int BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(void* target, Item* i
 
 // Walks one list and stops at the first matching item the target rejects.
 void TESDataHandler_ForEachFormOfType_lambda_8c2c1fc8(TESDataHandler* owner, int aeType, Query* arFunc) {
-    for (Item* item : owner->lists[aeType]) {
-        if (item) {
+    for (Item* pform : owner->lists[aeType]) {
+        if (pform) {
             int kind = *arFunc->wanted;
-            if (kind == 10 || item->kind == kind) {
-                bool disabled = ((item->flags >> 1) & 1) != 0;
+            if (kind == 10 || pform->kind == kind) {
+                bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(arFunc->target, item) == 0)
+                    if (BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(arFunc->target, pform) == 0)
                         break;
                 }
             }
@@ -19184,10 +19184,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_14b10196<UniqueIDOwner0ec14f25>(UniqueIDOwner0ec14f25& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -19226,13 +19226,13 @@ uint32_t ExtraDataList_HasQuestObjectAlias(void* object, Cell*** result);
 
 uint32_t BGSInventoryItem_ForEachStack_lambda_d2c58d7f(Container* container, Target* arFunctor)
 {
-    Node* node = container->head;
+    Node* pstack = container->head;
     uint32_t status = 1;
-    while (node != 0)
+    while (pstack != 0)
     {
         uint16_t found;
         uint32_t extra;
-        void* object = node->object;
+        void* object = pstack->object;
         uint32_t* extraPtr = &extra;
         uint16_t* foundPtr = &found;
         *foundPtr = 0;
@@ -19245,9 +19245,9 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_d2c58d7f(Container* container, Tar
             Cell*** result = arFunctor->result;
             status = 0;
             Cell** cell = *result;
-            (*cell)->value = ExtraDataList_HasQuestObjectAlias(node->object, result);
+            (*cell)->value = ExtraDataList_HasQuestObjectAlias(pstack->object, result);
         }
-        node = node->next;
+        pstack = pstack->next;
         if (status == 1)
             continue;
         break;
@@ -19339,9 +19339,9 @@ void ExtraDataList_GetUniqueID(Item_BGSInventoryItem_ForEachStack_lambda_4756887
 uint32_t BGSInventoryItem_ForEachStack_lambda_47568879(BGSInventoryItem* self, Ctx_BGSInventoryItem_ForEachStack_lambda_47568879* arFunctor) {
     uint32_t keepGoing = 1;
     uint32_t zero = 0;
-    Stack* node = self->spStackData;
-    while (node) {
-        Item_BGSInventoryItem_ForEachStack_lambda_47568879* item = node->item;
+    Stack* pstack = self->spStackData;
+    while (pstack) {
+        Item_BGSInventoryItem_ForEachStack_lambda_47568879* item = pstack->item;
         uint16_t id = 0;
         uint32_t extra = 0;
         ExtraDataList_GetUniqueID(item, &id, &extra);
@@ -19350,7 +19350,7 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_47568879(BGSInventoryItem* self, C
         } else {
             ++*arFunctor->counter;
         }
-        node = node->spNextStack;
+        pstack = pstack->spNextStack;
         keepGoing = (*arFunctor->found == zero);
         if (keepGoing == 1) {
             continue;
@@ -19377,11 +19377,11 @@ static inline void StoreResult(void* object, void**** result)
 }
 uint32_t BGSInventoryItem::ForEachStack(Target* arFunctor)
 {
-    Node* node = head;
+    Node* pstack = head;
     uint32_t status = 1;
-    while (node != 0)
+    while (pstack != 0)
     {
-        uint16_t found; uint32_t extra; void* object = node->object;
+        uint16_t found; uint32_t extra; void* object = pstack->object;
         uint32_t* extraPtr = &extra; uint16_t* foundPtr = &found;
         *foundPtr = 0; *extraPtr = 0;
         ExtraDataList_GetUniqueID(object, foundPtr, extraPtr);
@@ -19389,9 +19389,9 @@ uint32_t BGSInventoryItem::ForEachStack(Target* arFunctor)
         if (found == id)
         {
             status = 0;
-            StoreResult(node->object, arFunctor->result);
+            StoreResult(pstack->object, arFunctor->result);
         }
-        node = node->next;
+        pstack = pstack->next;
         if (status == 1) continue;
         break;
     }
@@ -19569,13 +19569,13 @@ uint32_t ExtraDataList_HasOwnerRef(void* object, Cell*** result);
 
 uint32_t BGSInventoryItem_ForEachStack_lambda_d2c58d7f(Container* container, Target* arFunctor)
 {
-    Node* node = container->head;
+    Node* pstack = container->head;
     uint32_t status = 1;
-    while (node != 0)
+    while (pstack != 0)
     {
         uint16_t found;
         uint32_t extra;
-        void* object = node->object;
+        void* object = pstack->object;
         uint32_t* extraPtr = &extra;
         uint16_t* foundPtr = &found;
         *foundPtr = 0;
@@ -19588,9 +19588,9 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_d2c58d7f(Container* container, Tar
             Cell*** result = arFunctor->result;
             status = 0;
             Cell** cell = *result;
-            (*cell)->value = ExtraDataList_HasOwnerRef(node->object, result);
+            (*cell)->value = ExtraDataList_HasOwnerRef(pstack->object, result);
         }
-        node = node->next;
+        pstack = pstack->next;
         if (status == 1)
             continue;
         break;
@@ -20393,7 +20393,7 @@ int BGSTESObjectREFRBindings_lambda_c823770f_operator_call(Context* context, NiA
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_c823770f(NiAVObject* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
@@ -20405,9 +20405,9 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c823770f(NiAVObject* apAVObject
         } else {
             NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    NiAVObject* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    NiAVObject* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_c823770f(item, visitor);
                 }
             }

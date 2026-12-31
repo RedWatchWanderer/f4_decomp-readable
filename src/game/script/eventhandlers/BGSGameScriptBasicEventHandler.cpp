@@ -1904,24 +1904,24 @@ GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent(Translat
               const TESObjectREFRTranslationEvent &arEvt,
               BSTEventSource<TESObjectREFRTranslationEvent> *) {
   MemoryContext context(18);
-  const uint64_t handle = sink->handles->methods->getHandle(
+  const uint64_t hobjHandle = sink->handles->methods->getHandle(
       sink->handles, arEvt.reference->formType, arEvt.reference);
   switch (arEvt.state) {
   case TESObjectREFRTranslationEvent::Failed: {
     EventFilter filter;
-    GameVM_SendEventToObjectAndRelated(sink->gameVM, handle, sOnTranslationFailedEventC, BSScript_ZeroFunctionArguments, filter,
+    GameVM_SendEventToObjectAndRelated(sink->gameVM, hobjHandle, sOnTranslationFailedEventC, BSScript_ZeroFunctionArguments, filter,
                   CallbackPtr());
     break;
   }
   case TESObjectREFRTranslationEvent::Complete: {
     EventFilter filter;
-    GameVM_SendEventToObjectAndRelated(sink->gameVM, handle, sOnTranslationCompleteEventC, BSScript_ZeroFunctionArguments, filter,
+    GameVM_SendEventToObjectAndRelated(sink->gameVM, hobjHandle, sOnTranslationCompleteEventC, BSScript_ZeroFunctionArguments, filter,
                   CallbackPtr());
     break;
   }
   case TESObjectREFRTranslationEvent::AlmostComplete: {
     EventFilter filter;
-    GameVM_SendEventToObjectAndRelated(sink->gameVM, handle, sOnTranslationAlmostCompleteEventC, BSScript_ZeroFunctionArguments, filter,
+    GameVM_SendEventToObjectAndRelated(sink->gameVM, hobjHandle, sOnTranslationAlmostCompleteEventC, BSScript_ZeroFunctionArguments, filter,
                   CallbackPtr());
     break;
   }

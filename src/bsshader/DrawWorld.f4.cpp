@@ -496,13 +496,13 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                             if (pPortal && apCullingProcess->AddShared(pPortal->spSharedGeometry)) {
                                 BSPortalSharedNode* pShared = pPortal->spSharedGeometry;
                                 if (pShared) {
-                                    BSCompoundFrustum* pFrustum = BSShaderManager_St->BuildSharedCompoundFrustum(apCullingProcess, pPortal);
-                                    if (pFrustum) {
+                                    BSCompoundFrustum* pfrustum = BSShaderManager_St->BuildSharedCompoundFrustum(apCullingProcess, pPortal);
+                                    if (pfrustum) {
                                         BSCullingGroup& group = AddGroup(aRoomAndPortalGroups);
                                         group.StartAdding(apCullingProcess->m_pkCamera);
                                         group.bCallFadeNodeOnVisible = true;
-                                        group.SetCompoundFrustum(pFrustum);
-                                        pEntry->AddVisibilityToMap(pPortal->spSharedGeometry, pFrustum);
+                                        group.SetCompoundFrustum(pfrustum);
+                                        pEntry->AddVisibilityToMap(pPortal->spSharedGeometry, pfrustum);
                                         for (unsigned m = 0; m < pShared->GetArrayCount(); ++m) {
                                             NiAVObject* pLeaf = pShared->m_kChildren.GetAt(m);
                                             if (pLeaf && !pLeaf->GetAppCulled())
@@ -805,7 +805,7 @@ void MainAccum() {
     BSShaderManager_spCamera = DrawWorld_pVisCamera;
     DrawWorld_pCullingProcess->pCamera = DrawWorld_pVisCamera;
     BSShaderManager_St->PreOnVisible(*DrawWorld_pDrawWorldGeomListCullProc0);
-    bool bpreCulled = BSPreCulledObjects::QEnabled() && BSShaderManager_St->usPreCulledCount > 0;
+    bool bforlocalshadowsonly = BSPreCulledObjects::QEnabled() && BSShaderManager_St->usPreCulledCount > 0;
 
     DrawWorld_kCullingGroup[3].StartAdding(DrawWorld_pVisCamera);
     BSCompoundFrustum *pfrustum = pentry->QCompoundFrustum();
@@ -814,7 +814,7 @@ void MainAccum() {
     DrawWorld_kCullingGroup[0].StartAdding(DrawWorld_pVisCamera);
     DrawWorld_kCullingGroup[0].bActive = true;
     DrawWorld_kCullingGroup[0].SetCompoundFrustum(pfrustum);
-    DrawWorld_kCullingGroup[0].bSkipShadow = bpreCulled;
+    DrawWorld_kCullingGroup[0].bSkipShadow = bforlocalshadowsonly;
     DrawWorld_kCullingGroup[1].StartAdding(DrawWorld_pVisCamera);
     DrawWorld_kCullingGroup[1].bActive = true;
     DrawWorld_kCullingGroup[1].SetCompoundFrustum(pfrustum);
@@ -822,12 +822,12 @@ void MainAccum() {
     BuildSceneLists(DrawWorld_pDrawWorldGeomListCullProc0, DrawWorld_kCullingGroup[0], DrawWorld_kCullingGroup[1], DrawWorld_kCullingGroup[3], DrawWorld_kRoomAndPortalGroups, BSPreCulledObjects::QEnabled());
     DrawWorld_LandscapeCullFunc();
 
-    if (!BSPreCulledObjects::QEnabled() || bpreCulled) {
+    if (!BSPreCulledObjects::QEnabled() || bforlocalshadowsonly) {
         BSPortalGraph *pgraph = pentry->pPortalGraph;
-        BSCullingGroup &group = DrawWorld_kRoomAndPortalGroups[DrawWorld_kRoomAndPortalGroups.AddDefault()];
-        group.StartAdding(DrawWorld_pDrawWorldGeomListCullProc0->pCamera);
-        group.bActive = true;
-        group.SetCompoundFrustum(0);
+        BSCullingGroup &rcullingGroup = DrawWorld_kRoomAndPortalGroups[DrawWorld_kRoomAndPortalGroups.AddDefault()];
+        rcullingGroup.StartAdding(DrawWorld_pDrawWorldGeomListCullProc0->pCamera);
+        rcullingGroup.bActive = true;
+        rcullingGroup.SetCompoundFrustum(0);
         for (NiAVObject *&object : pgraph->AlwaysRenderArray) {
             if (object->QAppCulled())
                 continue;
@@ -839,13 +839,13 @@ void MainAccum() {
                     if (pchild && !pchild->QAppCulled()) {
                         if (pchild->QCastsShadow())
                             DrawWorld_kCullingGroup[0].Add(pchild, pchild->QWorldBound(), 0);
-                        else if (!bpreCulled)
+                        else if (!bforlocalshadowsonly)
                             DrawWorld_kCullingGroup[1].Add(pchild, pchild->QWorldBound(), 0);
                     }
                     ++i;
                 }
             } else {
-                group.Add(object, object->QWorldBound(), 0);
+                rcullingGroup.Add(object, object->QWorldBound(), 0);
             }
         }
     }
@@ -1494,7 +1494,7 @@ void DrawWorld::RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& 
     BSGraphics::RenderTargetManager::QInstance().SetCurrentViewportDefault();
 
     BSTriShape* pUnitBox = DrawWorld_spUnitBox;
-    BSDFCompositeShader* pShader = static_cast<BSDFCompositeShader*>(BSShaderManager::GetShader(6));
+    BSDFCompositeShader* pshader = static_cast<BSDFCompositeShader*>(BSShaderManager::GetShader(6));
     BSGraphics::Renderer::QInstance().VSSetStructuredBufferSR(8, pDecalCSOutput);
     BSGraphics::Renderer::QInstance().PSSetStructuredBufferSR(8, pDecalCSOutput);
     BSGraphics::RenderTargetManager::QInstance().SetTextureRenderTarget(1, 28, false);
@@ -1504,17 +1504,17 @@ void DrawWorld::RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& 
     rState.SetPSTextureFilterMode(1, 0);
     BSGraphics::RendererShadowState::QInstance().SetDepthStencilDepthMode(1);
     unsigned int uiFirstDecal = 0;
-    pShader->uiCurrentTechniqueID = 0;
+    pshader->uiCurrentTechniqueID = 0;
 
     for (unsigned int uiGroup = 0; uiGroup < auiInstanceGroupCount; ++uiGroup)
     {
-        BSDeferredDecal::BSDFDecal* pDecal = arVisibleDecals[uiFirstDecal];
-        bool bUseNormalTexture = pDecal->UseNormalTexture();
+        BSDeferredDecal::BSDFDecal* pdecal = arVisibleDecals[uiFirstDecal];
+        bool bUseNormalTexture = pdecal->UseNormalTexture();
         BSGraphics::Context* pContext = BSGraphics_pCurContext;
-        unsigned int uiStencilRef = pDecal->uiStencilRef;
+        unsigned int uiStencilRef = pdecal->uiStencilRef;
         BSGraphics::RendererShadowState* pDecalState = pContext ? &pContext->ShadowState : &BSGraphics_pDefaultContext->ShadowState;
         pDecalState->SetDepthStencilStencilMode(21, uiStencilRef);
-        pShader->SetupDecalGeometry(pDecal, uiFirstDecal, bUseNormalTexture);
+        pshader->SetupDecalGeometry(pdecal, uiFirstDecal, bUseNormalTexture);
         unsigned int uiInstances = rInstancesPerGroup[uiGroup];
         BSGraphics::Renderer::QInstance().DrawInstancedTriShape(pUnitBox->GetRendererData(), 0, pUnitBox->GetTriangleCount(), uiInstances, pUnitBox->GetVertexDesc(), nullptr);
         uiFirstDecal += uiInstances;

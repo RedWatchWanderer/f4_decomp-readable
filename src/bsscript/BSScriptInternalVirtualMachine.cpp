@@ -7591,17 +7591,17 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
-	if (v2)
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	if (ploc)
 	{
-	v2->u0 = amValue->u0;
-	v2->p8 = amValue->p8;
+	ploc->u0 = amValue->u0;
+	ploc->p8 = amValue->p8;
 	Stack* v3 = amValue->p8;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
-	v2->p10 = amValue->p10;
+	ploc->p10 = amValue->p10;
 	IFuncCallQuery* p102 = amValue->p10;
 	if (p102)
 	{
@@ -7757,9 +7757,9 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -7824,17 +7824,17 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	unsigned int v2 = (unsigned int)r0;
-	if (v1)
+	if (ploc)
 	{
-	v1->p0 = amValue->p0;
+	ploc->p0 = amValue->p0;
 	Stack* v3 = amValue->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
-	v1->p8 = amValue->p8;
+	ploc->p8 = amValue->p8;
 	IFuncCallQuery* v4 = amValue->p8;
 	if (v4)
 	{
@@ -7898,13 +7898,13 @@ public:
 uint32_t ElemArray::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const SuspendedStack* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(SuspendedStack));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(SuspendedStack));
+    if (iindex != 0xffffffff)
     {
-        SuspendedStack* item = items() + index;
+        SuspendedStack* item = items() + iindex;
         new (item) SuspendedStack(*aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2
 
@@ -8114,10 +8114,10 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* a
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->m_o8, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->m_o8, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        Elem* elem = self->m_o0 + idx;
+    if (iindex != 0xFFFFFFFF) {
+        Elem* elem = self->m_o0 + iindex;
         if (elem) {
             elem->m_o0 = 0;
             *(uint32_t*)&elem->m_o0 = 0;
@@ -8125,7 +8125,7 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* a
             BSScript_Variable_Assign(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
@@ -8274,8 +8274,8 @@ void BuildReloadListFunctor::AddNodeAndChildrenToList(const SmartPointer& apNode
     if (node != nullptr)
     {
         BSScript_Internal_BuildReloadListFunctor_AddScriptToList(this, reinterpret_cast<uint8_t*>(node) + 8);
-        for (uint32_t index = 0; index < nodePtr->pPtr->childCount; ++index)
-            AddNodeAndChildrenToList(reinterpret_cast<SmartPointer*>(nodePtr->pPtr->children)[index]);
+        for (uint32_t uicurChild = 0; uicurChild < nodePtr->pPtr->childCount; ++uicurChild)
+            AddNodeAndChildrenToList(reinterpret_cast<SmartPointer*>(nodePtr->pPtr->children)[uicurChild]);
     }
 }
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_AddNodeAndChildrenToList
@@ -10928,9 +10928,9 @@ struct EntryContainer {
 // into both slots of the result, or a null pointer when the array is empty.
 EntryPointerPair* BSTScatterTableBase_EndImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(EntryContainer* owner, EntryPointerPair* result) {
     RangeEntry* data = owner->data;
-    RangeEntry* end = data ? data + owner->count : nullptr;
-    result->first = end;
-    result->second = end;
+    RangeEntry* pend = data ? data + owner->count : nullptr;
+    result->first = pend;
+    result->second = pend;
     return result;
 }
 

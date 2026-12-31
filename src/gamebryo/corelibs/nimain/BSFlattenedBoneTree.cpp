@@ -344,18 +344,18 @@ public:
 // object, name map entry) and clears it, and does the same with the bone itself.
 void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
 {
-    FlattenedBone& bone = pBoneA[aBoneIndex];
+    FlattenedBone& rbone = pBoneA[aBoneIndex];
 
     // Unlink the bone from its parent.
-    if (bone.sParentIndex >= 0) {
-        FlattenedBone& parent = pBoneA[bone.sParentIndex];
+    if (rbone.sParentIndex >= 0) {
+        FlattenedBone& parent = pBoneA[rbone.sParentIndex];
         if (parent.sFirstChild == aBoneIndex) {
-            parent.sFirstChild = bone.sNextSibling;
+            parent.sFirstChild = rbone.sNextSibling;
         } else {
             for (unsigned int i = 0; i < parent.usChildCount; ++i) {
                 FlattenedBone& firstChild = pBoneA[parent.sFirstChild];
                 if (firstChild.sNextSibling == aBoneIndex) {
-                    firstChild.sNextSibling = bone.sNextSibling;
+                    firstChild.sNextSibling = rbone.sNextSibling;
                     break;
                 }
             }
@@ -367,8 +367,8 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
     // the loop: this is the shape the game's code has (the pointer's store sits in the loop preheader).
     unsigned int i = 0;
     unsigned int index;                    // the value the map hands back; not used
-    int16_t child = bone.sFirstChild;
-    if (i < bone.usChildCount) {
+    int16_t child = rbone.sFirstChild;
+    if (i < rbone.usChildCount) {
         unsigned int* pIndex = &index;
         do {
             FlattenedBone& childBone = pBoneA[child];
@@ -378,16 +378,16 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
             }
             BoneMap.m_kernel.Remove(childBone.m_kName, &index, &pIndex);
             childBone.Clear();
-        } while (++i < bone.usChildCount);
+        } while (++i < rbone.usChildCount);
     }
 
     // Remove the bone itself.
-    if (bone.m_spObject) {
-        bone.m_spObject->DetachFromScenegraph();
+    if (rbone.m_spObject) {
+        rbone.m_spObject->DetachFromScenegraph();
     }
 
-    BoneMap.m_kernel.Remove(bone.m_kName, &index);
-    bone.Clear();
+    BoneMap.m_kernel.Remove(rbone.m_kName, &index);
+    rbone.Clear();
 }
 }   // namespace ns_BSFlattenedBoneTree_RemoveBone
 
@@ -464,7 +464,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
         if (bones)
         {
             FlattenedBone* e = bones;
-            for (uint32_t n = count; n != 0; --n, ++e)
+            for (uint32_t uicount = count; uicount != 0; --uicount, ++e)
                 e->~FlattenedBone();
             FlattenedBone* array = bones;
             if (array)
@@ -1127,12 +1127,12 @@ void BSFlattenedBoneTree::AttachDeferredNodes()
     if ((uint8_t)(m_uFlags >> 50) & 1) {
         uint8_t bdefer = 0;
         for (int i = 0; i < iBoneCount; i++) {
-            FlattenedBone* entry = &pBoneA[i];
-            if (entry->pending98) {
-                NiNode* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, entry->id80, &bdefer);
-                if (target && entry->data88)
-                    target->Apply(entry->data88, true);
-                entry->pending98 = 0;
+            FlattenedBone* rbone = &pBoneA[i];
+            if (rbone->pending98) {
+                NiNode* pparentNode = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, rbone->id80, &bdefer);
+                if (pparentNode && rbone->data88)
+                    pparentNode->Apply(rbone->data88, true);
+                rbone->pending98 = 0;
             }
         }
         m_uFlags &= ~(1ULL << 50);
@@ -1476,14 +1476,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint32_t** arFunctor)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -1502,10 +1502,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int
 

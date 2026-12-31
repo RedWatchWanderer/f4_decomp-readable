@@ -199,11 +199,11 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
         if (!bResult) {
             break;
         }
-        CHUNK_ID eChunk = apFile->GetTESChunk();
-        if (!eChunk) {
+        CHUNK_ID chunkid = apFile->GetTESChunk();
+        if (!chunkid) {
             break;
         }
-        switch (eChunk) {
+        switch (chunkid) {
         case CHUNK_DATA:
             bResult = apFile->m_actualChunkSize == 3;
             if (bResult) {

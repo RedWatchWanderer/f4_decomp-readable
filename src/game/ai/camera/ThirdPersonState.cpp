@@ -947,23 +947,23 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
 {
     NiPointer<Actor> sptarget;
     if (rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
-        bool bVanity = Actor_UseScreenSpaceMovement(sptarget) && rCamera->InVanity();
-        bool bMoving = Actor_GetDesiredSpeed(sptarget) > 0.0f || (sptarget->flags130 & 0x1e0000) == 0x100000;
-        bool bEnable = (abCameraEnable && (!bMoving || bVanity)) || sptarget->Check277();
+        bool busingScreenSpaceMovement = Actor_UseScreenSpaceMovement(sptarget) && rCamera->InVanity();
+        bool btargetMoving = Actor_GetDesiredSpeed(sptarget) > 0.0f || (sptarget->flags130 & 0x1e0000) == 0x100000;
+        bool bEnable = (abCameraEnable && (!btargetMoving || busingScreenSpaceMovement)) || sptarget->Check277();
         bEnable = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ? true : bEnable;
         if (bFreeRotationEnabled != bEnable && !BSTSingletonSDMBase_pinstanceS_PlayerControls->b8a && !bAnimatorMode) {
-            if (abModifyRotation && !bWasUsingScreenSpaceLastFrame && (bMoving || !abCameraEnable) && sptarget == TESObjectREFR_pPlayerRefr) {
+            if (abModifyRotation && !bWasUsingScreenSpaceLastFrame && (btargetMoving || !abCameraEnable) && sptarget == TESObjectREFR_pPlayerRefr) {
                 Actor_ModHeading(sptarget, FreeRotation.x);
                 Actor_ModLooking(sptarget, -FreeRotation.y);
             }
-            if (bVanity) {
+            if (busingScreenSpaceMovement) {
                 FreeRotation.x = sptarget->GetYaw199();
             } else {
                 FreeRotation = NiPoint2_ZERO;
             }
             bFreeRotationEnabled = bEnable;
         }
-        bWasUsingScreenSpaceLastFrame = bVanity;
+        bWasUsingScreenSpaceLastFrame = busingScreenSpaceMovement;
     }
 }
 }   // namespace ns_ThirdPersonState_SetFreeRotationMode
@@ -1522,10 +1522,10 @@ extern float appTimer_fRealTimeDelta;
 void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* arInput)
 {
     if (BSTSingletonSDMBase_pinstanceS_PlayerControls->enabled) {
-        float delta = fThumbstickZoomSpeed_G_uValue_str * arInput->y;
+        float zoomdelta = fThumbstickZoomSpeed_G_uValue_str * arInput->y;
         if (bInvertYValues_G_uValue_str)
-            delta *= -1.0f;
-        fTargetZoomOffset -= delta;
+            zoomdelta *= -1.0f;
+        fTargetZoomOffset -= zoomdelta;
         if (fTargetZoomOffset > 1.0f)
             fTargetZoomOffset = 1.0f;
         else if (!(fTargetZoomOffset >= fMinCurrentZoom_G_uValue_str))
@@ -1562,15 +1562,15 @@ void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
     }
     auto playerMethods = *reinterpret_cast<GetPlayerAngle**>(pPlayer_2);
     const float playerAngle = playerMethods[199](pPlayer_2);
-    float relativeAngle = *reinterpret_cast<const float*>(state + 0xC0) - playerAngle;
+    float fheading = *reinterpret_cast<const float*>(state + 0xC0) - playerAngle;
     const float otherAngle = Actor_GetLooking(pPlayer_2);
     const float limit = DEG_180_ThirdPersonState;
-    if (relativeAngle > limit) {
-        relativeAngle -= DEG_360_ThirdPersonState;
-    } else if (!(relativeAngle >= -limit)) {
-        relativeAngle += DEG_360_ThirdPersonState;
+    if (fheading > limit) {
+        fheading -= DEG_360_ThirdPersonState;
+    } else if (!(fheading >= -limit)) {
+        fheading += DEG_360_ThirdPersonState;
     }
-    PlayerCamera_SetSittingRotationPitch(BSTSingletonSDMBase_pinstanceS_PlayerCamera, relativeAngle, otherAngle);
+    PlayerCamera_SetSittingRotationPitch(BSTSingletonSDMBase_pinstanceS_PlayerCamera, fheading, otherAngle);
     Actor_SetLooking(pPlayer_2, 0.0f);
 }
 }   // namespace ns_ThirdPersonState_Set1stPersonSittingValues
@@ -1597,14 +1597,14 @@ extern "C" bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAV
 
 bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apObj)
 {
-    void* v = reinterpret_cast<ThirdPersonState*>(apObj)->ptr28;
-    if (v != nullptr) {
+    void* pparent = reinterpret_cast<ThirdPersonState*>(apObj)->ptr28;
+    if (pparent != nullptr) {
         void* p = pPlayer_2;
         void* r = reinterpret_cast<void* (*)(void*)>(
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(
                 *reinterpret_cast<void**>(p)) + 0x460))(p);
         if (apObj != r) {
-            ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(v));
+            ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(pparent));
         }
         Cls_c updateData;
         updateData.f00 = 0.0f;

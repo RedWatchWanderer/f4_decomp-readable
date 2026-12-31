@@ -683,10 +683,10 @@ public:
 bool PowerArmorModMenu::GetCanRepairSelectedItem()
 {
     const StackList* entry = &entries.GetEntry(GetSelectedIndex());
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->id);
-    if (item) {
-        if (GetIndexedStackNodeValue(item, entry->stacks.GetData()[0])) {
-            if (IsEntry25ValueBelowThreshold(GetIndexedStackNodeValue(item, entry->stacks.GetData()[0])) && CheckRequirements(RepairData, true))
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->id);
+    if (pitem) {
+        if (GetIndexedStackNodeValue(pitem, entry->stacks.GetData()[0])) {
+            if (IsEntry25ValueBelowThreshold(GetIndexedStackNodeValue(pitem, entry->stacks.GetData()[0])) && CheckRequirements(RepairData, true))
                 return true;
         }
     }
@@ -997,13 +997,13 @@ public:
 
 bool PowerArmorModMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, unsigned int auiStackID) const
 {
-    bool bValid = InventoryUserUIUtils::IsValidItem(arItem, auiStackID);
-    if (bValid) {
+    bool isValid = InventoryUserUIUtils::IsValidItem(arItem, auiStackID);
+    if (isValid) {
         TESBoundObject* pObject = arItem.pObject;
-        bValid = pObject && pObject->cFormType == ARMO_ID
+        isValid = pObject && pObject->cFormType == ARMO_ID
             && static_cast<TESObjectARMO*>(pObject)->KeywordForm.HasKeyword(PowerArmor_GetArmorKeyword(), arItem.GetInstanceData(auiStackID));
     }
-    return bValid;
+    return isValid;
 }
 }   // namespace ns_PowerArmorModMenu_GetIsValidInventoryItem
 
@@ -1868,12 +1868,12 @@ void PowerArmorModMenu::ShowCurrent3D() {
     UIUtils::SetText(ItemName_tf, itemName, true, true);
 
     BSStringT<char, -1, DynamicMemoryManagementPol> description;
-    BGSInventoryItem* item = GetModdedInventoryItem();
-    if (item) {
-        const ExtraDataList* extra = item->GetExtraDataAt(0);
-        BGSMod::Attachment::Mod* legendaryMod = extra->GetLegendaryMod();
-        if (legendaryMod) {
-            legendaryMod->kDescription.GetDescription(description, 0);
+    BGSInventoryItem* pmoddedInventoryItem = GetModdedInventoryItem();
+    if (pmoddedInventoryItem) {
+        const ExtraDataList* extra = pmoddedInventoryItem->GetExtraDataAt(0);
+        BGSMod::Attachment::Mod* plegendaryMod = extra->GetLegendaryMod();
+        if (plegendaryMod) {
+            plegendaryMod->kDescription.GetDescription(description, 0);
         }
         MenuObj.SetMember("legendaryItemDescription", Scaleform::GFx::Value(description.pString ? description.pString : ""));
     }
@@ -2121,27 +2121,27 @@ struct Owner
 int Owner::PowerArmorModMenu_lambda_e5813745_operator_call(Args* arItem)
 {
     Form* a = arItem->form;
-    int result = 0;
+    int available = 0;
     Form* first = (a && a->type == 0x23) ? a : 0;
     Form* b = source->form;
     Form* second = (b && b->type == 8) ? b : 0;
     if (first && second)
     {
-        result = BGSTypedFormValuePair_GetFormValue(first->field158, second);
-        if (result)
+        available = BGSTypedFormValuePair_GetFormValue(first->field158, second);
+        if (available)
         {
             int sum = 0;
             SumValues f = { &sum };
             VisitList(arItem->list, f);
-            result *= sum;
+            available *= sum;
         }
     }
     else if (a == b)
     {
-        SumValues f = { &result };
+        SumValues f = { &available };
         VisitList(arItem->list, f);
     }
-    *dest += result;
+    *dest += available;
     return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_e5813745_operator_call
@@ -3812,12 +3812,12 @@ void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_4bb371bd(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_4bb371bd
@@ -3842,12 +3842,12 @@ void BGSInventoryItem_ForEachStack_lambda_02fae3ed(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_636a6957(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_02fae3ed(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_02fae3ed(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_636a6957
@@ -3983,13 +3983,13 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR
     if (abSkipIfOriginalContainer != 0) {
         return;
     }
-    void* obj = TESObjectREFR_HasContainer(self);
-    if (obj != nullptr) {
+    void* pcontainer = TESObjectREFR_HasContainer(self);
+    if (pcontainer != nullptr) {
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
         local[1] = arFunctor;
-        TESContainer_ForEachContainerObject_lambda_6651f1b0(obj, local);
+        TESContainer_ForEachContainerObject_lambda_6651f1b0(pcontainer, local);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6fac978e
@@ -4013,13 +4013,13 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR
     if (abSkipIfOriginalContainer != 0) {
         return;
     }
-    void* obj = TESObjectREFR_HasContainer(self);
-    if (obj != nullptr) {
+    void* pcontainer = TESObjectREFR_HasContainer(self);
+    if (pcontainer != nullptr) {
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
         local[1] = arFunctor;
-        TESContainer_ForEachContainerObject_lambda_b549ae02(obj, local);
+        TESContainer_ForEachContainerObject_lambda_b549ae02(pcontainer, local);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b
@@ -4268,7 +4268,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     __int64 v1026;
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
-    int v_lh0;
+    int uiindex;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
@@ -4310,7 +4310,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
     eresult = (int)((int)1);
-    v_lh0 = (int)((unsigned int)(v1007));
+    uiindex = (int)((unsigned int)(v1007));
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
@@ -4318,7 +4318,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     v1041 = (__int64)((__int64)&lframe + (__int64)32);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1009);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
-    v1042 = ((__int64)&v_lh0);
+    v1042 = ((__int64)&uiindex);
     v1043 = (__int64)((__int64)&eresult);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1042);
     v1043 = (__int64)((__int64)&eresult);
@@ -4357,7 +4357,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
     if (eresult == (int)1) {
-        v_lh0 = (int)(v_lh0 + (int)1);
+        uiindex = (int)(uiindex + (int)1);
         v1071 = (__int64)(v1010);
         parentItem = (__int64)BGSMod_Template_Item_GetParentItem((__int64)(v1071));
         v1010 = (__int64)(parentItem);
@@ -4466,16 +4466,16 @@ struct Map {
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_BGSKeyword_BSTScatterTableScrapAllocator(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* e = m->entries;
-    if (e) {
-        uint32_t n = m->cap;
-        while (n) {
-            --n;
-            if (e->next) {
-                aFunctor(&e->key, &e->val);
-                e->next = 0;
+    Entry* pentry = m->entries;
+    if (pentry) {
+        uint32_t uisize = m->cap;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(&pentry->key, &pentry->val);
+                pentry->next = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(m->alloc, m->entries);
@@ -4535,32 +4535,32 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableScrapAllocator_NoOpPr
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -4616,32 +4616,32 @@ bool BSTScatterTableKernel_SetAt_PowerArmorModMenu(HashTable* table, HashEntry* 
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -5579,7 +5579,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_PowerArmorModMenu() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -5601,19 +5601,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PowerArmorModMenu() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_PowerArmorModMenu_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_PowerArmorModMenu_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PowerArmorModMenu
@@ -5650,28 +5650,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BSTScatterTableScrapAllocator(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -5712,28 +5712,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_PowerArmorModMenu_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_PowerArmorModMenu(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

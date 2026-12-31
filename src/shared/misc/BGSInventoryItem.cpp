@@ -1176,12 +1176,12 @@ void* ExtraDataList_GetInstanceData(void* a_entry);
 
 int BGSInventoryItem::GetInstanceDataStack(const TBO_InstanceData* apInstanceData)
 {
-    int index = 0;
-    for (Stack* node = head; node != 0; node = node->spNextStack) {
-        if (ExtraDataList_GetInstanceData(node->entry) == apInstanceData) {
-            return index;
+    int uistackCounter = 0;
+    for (Stack* pstack = head; pstack != 0; pstack = pstack->spNextStack) {
+        if (ExtraDataList_GetInstanceData(pstack->entry) == apInstanceData) {
+            return uistackCounter;
         }
-        ++index;
+        ++uistackCounter;
     }
     return -1;
 }
@@ -2781,7 +2781,7 @@ int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
     uint64_t l2 = self[1];
     uint8_t scale = abScale;
     uint64_t* p = self;
-    int i3 = 0;
+    int ivalue = 0;
     while (HasStack(l2, l2))
     {
         int i1 = BGSInventoryItemUtils_GetInventoryValue(p[0], *(uint64_t*)(l2 + 0x18));
@@ -2790,9 +2790,9 @@ int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
             i1 = i1 * *(int32_t*)(l2 + 0x20);
         }
         l2 = *(uint64_t*)(l2 + 0x10);
-        i3 = i3 + i1;
+        ivalue = ivalue + i1;
     }
-    return i3;
+    return ivalue;
 }
 }   // namespace ns_BGSInventoryItem_GetInventoryValue
 
@@ -4206,9 +4206,9 @@ void BGSInventoryItem::WriteStackData(
     if (uiCount != 1 && arWriteFunc.bShouldSplitStacks) {
       spTargetStack->uiCount = uiCount - 1;
       BSTSmartPointer<Stack> spNewStack;
-      ExtraDataList *pExtra = new ExtraDataList;
-      pExtra->CopyList(spTargetStack->spExtra.pPointer);
-      spNewStack = new Stack(pExtra, 1, spTargetStack->usFlags);
+      ExtraDataList *pnewExtra = new ExtraDataList;
+      pnewExtra->CopyList(spTargetStack->spExtra.pPointer);
+      spNewStack = new Stack(pnewExtra, 1, spTargetStack->usFlags);
       if (arWriteFunc.bTransferEquippedToSplitStack) {
         spNewStack->usFlags |= spTargetStack->usFlags & 0x17;
         spTargetStack->usFlags &= ~0x17;
@@ -4959,13 +4959,13 @@ template <class Functor>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(Functor& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* pStack = spStackData.pPtr;
+    Stack* pstack = spStackData.pPtr;
     do
     {
-        if (pStack == nullptr)
+        if (pstack == nullptr)
             break;
 
-        ExtraDataList* pExtra = pStack->spExtra.pPtr;
+        ExtraDataList* pExtra = pstack->spExtra.pPtr;
         result = BSContainer::kContinue;
 
         unsigned char cExtra = arFunctor.cExtra;
@@ -4981,7 +4981,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(Functor& arFunctor
             result = BSContainer::kStop;
         }
 
-        pStack = pStack->spNextStack.pPtr;
+        pstack = pstack->spNextStack.pPtr;
     } while (result == BSContainer::kContinue);
 
     return result;
@@ -5083,13 +5083,13 @@ struct GetItemOwnershipFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GetItemOwnershipFunctor>(GetItemOwnershipFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(stack->extra);
-        stack = stack->nextStack;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    Stack* pstack = stacks;
+    while (eresult == BSContainer::kContinue && pstack) {
+        eresult = functor(pstack->extra);
+        pstack = pstack->nextStack;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_GetItemOwnershipFunctor
 
@@ -5131,19 +5131,19 @@ public:
 // src: PC_PDB_2019 0x1401a9670
 int BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
 {
-    Stack* stack = spStackData;
+    Stack* pstack = spStackData;
     bool done = false;
     while (!done)
     {
-        if (!stack) done = true;
+        if (!pstack) done = true;
         else
         {
             TESBoundObject* obj = arFunctor.item.pObject;
-            int value = BGSInventoryItemUtils::GetInventoryValue(obj, *stack->spExtra);
+            int value = BGSInventoryItemUtils::GetInventoryValue(obj, *pstack->spExtra);
             if (arFunctor.bScale)
-                value *= stack->uiCount;
+                value *= pstack->uiCount;
             arFunctor.total += value;
-            stack = stack->spNext;
+            pstack = pstack->spNext;
         }
     }
     return BSContainer::Continue;
@@ -5308,10 +5308,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GetValueFunctor>(GetValueFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }
@@ -5356,16 +5356,16 @@ struct BGSInventoryItem {
 // Adds value(form) * count of every entry to the running total; always asks to continue (1).
 int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetWeightFunctor(GetWeightFunctor* arFunctor)
 {
-    Stack* entry = spStackData;
+    Stack* pstack = spStackData;
     bool done = false;
     while (!done) {
-        if (!entry) {
+        if (!pstack) {
             done = true;
         } else {
-            uint32_t count = entry->uiCount;
-            TESForm* form = entry->spExtra->ExtraDataList_GetInstanceData();
+            uint32_t count = pstack->uiCount;
+            TESForm* form = pstack->spExtra->ExtraDataList_GetInstanceData();
             arFunctor->fWeight += arFunctor->pObject->TESWeightForm_GetFormWeight(form) * static_cast<float>(count);
-            entry = entry->spNextStack;
+            pstack = pstack->spNextStack;
         }
     }
     return BSContainer::Continue;
@@ -5696,9 +5696,9 @@ struct OwnedCountVisitor
 
 uint32_t OwnedCountVisitor::GetStealValueFunctor_operator_call(ItemStack* arStack)
 {
-	void* stackOwner = ExtraDataList_GetOwner(arStack->extra);
-	bool match = !stackOwner && allowUnowned;
-	match |= stackOwner && stackOwner == owner;
+	void* pextraOwner = ExtraDataList_GetOwner(arStack->extra);
+	bool match = !pextraOwner && allowUnowned;
+	match |= pextraOwner && pextraOwner == owner;
 	if (match)
 		total += arStack->count * valueEach;
 	remaining -= arStack->count;

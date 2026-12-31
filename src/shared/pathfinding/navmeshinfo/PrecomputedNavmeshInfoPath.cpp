@@ -1510,21 +1510,21 @@ void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(BlockPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
+        PoolBlock* pallocAddr = pool->freeList;
+        if (pallocAddr) {
+            pool->freeList = pallocAddr->next;
         } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
+            pallocAddr = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
         }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
+        if (pallocAddr) {
+            pallocAddr->next = 0;
+            *pool->tailLink = pallocAddr;
+            pool->tailLink = &pallocAddr->next;
         }
-        pool->current = block;
-        pool->cursor = block->items;
+        pool->current = pallocAddr;
+        pool->cursor = pallocAddr->items;
         if (!pool->first) {
-            pool->first = block;
+            pool->first = pallocAddr;
         }
     }
     void** slot = pool->cursor;

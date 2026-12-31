@@ -372,7 +372,7 @@ template<> bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::G
 // src: PC_PDB_2019 0x1406c2650
 bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AITargetContext &arTargContext, bool abAllowStealGround, bool abAllowPickpocket, bool abAllowKill)
 {
-    bool bValid = false;
+    bool ballowAcquire = false;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef = arAcquireItem.GetRefOrContainer(arTargContext);
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
@@ -383,7 +383,7 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
         case 0:
         case 1:
         case 2:
-            bValid = true;
+            ballowAcquire = true;
             break;
         case 3:
             bAllow = abAllowStealGround;
@@ -396,13 +396,13 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
             break;
         }
         if (bAllow) {
-            bValid = true;
+            ballowAcquire = true;
             TESObjectREFR &rUser = arTargContext.rUser;
             Actor *pActor = rUser.cFormType == 0x41 ? static_cast<Actor *>(&rUser) : 0;   // kFormType ACHR
             if (pActor) {
                 Actor *pTarget = spref->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(spref)) : 0;
                 if (pTarget && !pTarget->IsDead(false)) {
-                    bValid = pActor->GetShouldAttackActor(pTarget, -1);
+                    ballowAcquire = pActor->GetShouldAttackActor(pTarget, -1);
                 } else if (spref->GetHasOwner()) {
                     TESActorBase *pBase = pActor->GetActorBase();
                     const ExtraDataList *pExtraList = pActor->spExtraList.pPtr;   // Q14: the list is read into a local before the call
@@ -415,15 +415,15 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
                     const TESActorBase *pOwnerBase = TESObjectREFR_GetOwnerAsNPC(spref);
                     if (pOwnerBase) {
                         for (TESFaction *pFaction : myfactionsA) {
-                            if (!bValid)
+                            if (!ballowAcquire)
                                 break;
                             for (const FACTION_RANK &arRank : pOwnerBase->FactionsA) {
                                 int iRelation = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(arRank.faction));
                                 if (iRelation == 2 || iRelation == 3) {
-                                    bValid = false;
+                                    ballowAcquire = false;
                                     break;
                                 }
-                                bValid = true;
+                                ballowAcquire = true;
                             }
                         }
                     } else {
@@ -431,8 +431,8 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
                         if (pOwnerFaction) {
                             for (TESFaction *pFaction : myfactionsA) {
                                 int iRelation = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(pOwnerFaction));
-                                bValid = !(iRelation == 2 || iRelation == 3);
-                                if (!bValid)
+                                ballowAcquire = !(iRelation == 2 || iRelation == 3);
+                                if (!ballowAcquire)
                                     break;
                             }
                         }
@@ -440,7 +440,7 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
                 }
             }
         }
-        if (bValid) {
+        if (ballowAcquire) {
             hAcquireRef = hRef;
             pAcquireObject = arAcquireItem.GetObjectA(arTargContext);
             uiAcquireType = acquireType;
@@ -449,5 +449,5 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
             pTarget->SetTargReference(hRef);
         }
     }
-    return bValid;
+    return ballowAcquire;
 }

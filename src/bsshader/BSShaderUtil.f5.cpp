@@ -766,13 +766,13 @@ void BSShaderUtil::RenderSceneDeferred(
 
             if (BSShaderManager_St_usDebugMode == 32)
             {
-                BSGeometry* pSphere = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->spSphereShape;
-                pSphere->m_kWorld.m_Translate = plight->spLight->m_kWorld.m_Translate;
-                pSphere->m_kWorld.m_fScale = plight->spLight->m_kSpec.r;
-                pSphere->m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
+                BSGeometry* pshape = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->spSphereShape;
+                pshape->m_kWorld.m_Translate = plight->spLight->m_kWorld.m_Translate;
+                pshape->m_kWorld.m_fScale = plight->spLight->m_kSpec.r;
+                pshape->m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
                 SetAlphaBlendMode(BSGraphics::ALPHA_BLEND_MODE_ONE_ONE);
                 BSShaderProperty::RenderPassArray* pPasses =
-                    static_cast<BSShaderProperty*>(pSphere->spProperties[1].operator NiProperty*())->GetRenderPasses(pSphere, 0xFF, apAccumulator);
+                    static_cast<BSShaderProperty*>(pshape->spProperties[1].operator NiProperty*())->GetRenderPasses(pshape, 0xFF, apAccumulator);
                 BSBatchRenderer::RenderPassImmediately(pPasses->pPassList, pPasses->pPassList->uiPassEnum, false);
             }
         }

@@ -331,11 +331,11 @@ void Sun::Update(Sky *apSky, float afSecondsPassed) {
 
         float fSunriseMid = (apSky->GetSunriseEnd() + apSky->GetSunriseBegin()) * 0.5f;
         float fSunsetMid = (apSky->GetSunsetEnd() + apSky->GetSunsetBegin()) * 0.5f;
-        float fHalfTrans = Sun_fSunAlphaTransTime.Float() * 0.5f;
-        float fStartRise = fSunriseMid - fHalfTrans;
-        float fEndRise = fSunriseMid + fHalfTrans;
-        float fStartSet = fSunsetMid - fHalfTrans;
-        float fEndSet = fSunsetMid + fHalfTrans;
+        float fhalftrans = Sun_fSunAlphaTransTime.Float() * 0.5f;
+        float fStartRise = fSunriseMid - fhalftrans;
+        float fEndRise = fSunriseMid + fhalftrans;
+        float fStartSet = fSunsetMid - fhalftrans;
+        float fEndSet = fSunsetMid + fhalftrans;
 
         float fAlpha = 1.0f;
         if (fStartRise > fCurrentGameHour || fCurrentGameHour > fEndSet) {

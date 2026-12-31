@@ -479,12 +479,12 @@ void TESObjectREFR::InitItemImpl() {
         }
         BSTSingletonSDMBase_pinstanceS_VATS->InitVATSActor(pActor);
     }
-    TESFile *pFile = GetFile(-1);
-    if (pFile && !TESFile_GetMaster(pFile)) {
+    TESFile *preffile = GetFile(-1);
+    if (preffile && !TESFile_GetMaster(preffile)) {
         unsigned uiFormID = iFormID;
-        if ((unsigned char)(uiFormID >> 24) != pFile->GetCompileIndex() || HasLocationRefType(0)) {
-            TESForm *pForm = TESForm::GetFormByNumericID(BGSLocation::GetPluginLocData(GetHandle()));
-            BGSLocation *pLocation = pForm && pForm->cFormType == 0x6b ? static_cast<BGSLocation *>(pForm) : 0;
+        if ((unsigned char)(uiFormID >> 24) != preffile->GetCompileIndex() || HasLocationRefType(0)) {
+            TESForm *pform = TESForm::GetFormByNumericID(BGSLocation::GetPluginLocData(GetHandle()));
+            BGSLocation *pLocation = pform && pform->cFormType == 0x6b ? static_cast<BGSLocation *>(pform) : 0;
             if (pLocation)
                 pLocation->AddSpecialRef(this);
         }
@@ -1455,9 +1455,9 @@ void TESObjectREFR::Set3DSimple(NiAVObject* ap3D, bool abQueue3DTasks)
 
     if (spExtraList->HasType(0x35))
     {
-        BGSObjectInstanceExtra* pInstance = reinterpret_cast<BGSObjectInstanceExtra*>(spExtraList->GetByType(0x35));
-        if (pInstance)
-            pInstance->RecreateSubsegmentDamage(*this, false);
+        BGSObjectInstanceExtra* pobjectInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(spExtraList->GetByType(0x35));
+        if (pobjectInstanceExtra)
+            pobjectInstanceExtra->RecreateSubsegmentDamage(*this, false);
     }
 
     if (ap3D && HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))

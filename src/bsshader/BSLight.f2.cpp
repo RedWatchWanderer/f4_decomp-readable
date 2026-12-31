@@ -178,7 +178,7 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
         bound.radius = spLight->radius;
     }
     spLight->bound = bound;
-    NiLight *light = spLight;
+    NiLight *pnilight = spLight;
     if ((spLight->flags & 1) || bOccluded || (spLight->color == NiColor_BLACK && !bAmbientLight))
         culled = 255;
     for (unsigned i = 0; i < 6 && culled != 255; ++i) {
@@ -189,8 +189,8 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
     float fade = fLODDimmer;
     if (culled != 255)
         fade = 1.0f;
-    if (light && light->parent && light->parent->hasFlag(14)) {
-        BSFadeNode *node = light->parent->IsFadeNode();
+    if (pnilight && pnilight->parent && pnilight->parent->hasFlag(14)) {
+        BSFadeNode *node = pnilight->parent->IsFadeNode();
         if (node) {
             if (culled != 255)
                 node->OnVisibleFrameOnly();
@@ -278,10 +278,10 @@ bool BSLight::BoundWithinLightRadius(const NiBound& apBound, NiLight* apLight, f
         return true;
     }
 
-    NiPoint3 kLightDelta = apLight->m_kWorld.m_Translate;
-    kLightDelta -= apBound.m_kCenter;
-    kLightDelta -= BSShaderManager_St->kEyePos;
-    float fDist = sqrtf(kLightDelta.x * kLightDelta.x + kLightDelta.y * kLightDelta.y + kLightDelta.z * kLightDelta.z);
+    NiPoint3 objtolight = apLight->m_kWorld.m_Translate;
+    objtolight -= apBound.m_kCenter;
+    objtolight -= BSShaderManager_St->kEyePos;
+    float fDist = sqrtf(objtolight.x * objtolight.x + objtolight.y * objtolight.y + objtolight.z * objtolight.z);
     return (fDist - apBound.m_fRadius * afRadiusScale) < apLight->m_kSpec.r;
 }
 }   // namespace ns_BSLight_BoundWithinLightRadius
@@ -712,10 +712,10 @@ public:
 };
 // src: PC_PDB_2019 0x14285d000
 void BSLight::UpdateGoboProjection() {
-  bool spot = kShape == 6;
+  bool bspotlight = kShape == 6;
   if (!spCamera.ptr) {
     spCamera = new NiCamera;
-    if (spot) {
+    if (bspotlight) {
       float cosine = fSpotParam[1];
       float angle = (cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f) * 2.0f;
       SetFrustumFOV(angle, angle, spCamera.ptr, 1.0f, 256.0f);
@@ -728,7 +728,7 @@ void BSLight::UpdateGoboProjection() {
       spCamera->SetViewFrustum(kfrustum);
     }
   }
-  if (spot) {
+  if (bspotlight) {
     spCamera->world.translate = spLight->world.translate;
     spCamera->world.rotate = spLight->world.rotate;
   } else {
@@ -736,7 +736,7 @@ void BSLight::UpdateGoboProjection() {
     NiMatrix3 rotation = spLight->world.rotate.Copy();
     spCamera->world.rotate = rotation;
   }
-  ComputeProjection(kGoboProjection, spCamera.ptr, spCamera->frustum, !spot);
+  ComputeProjection(kGoboProjection, spCamera.ptr, spCamera->frustum, !bspotlight);
 }
 }   // namespace ns_BSLight_UpdateGoboProjection
 
@@ -1024,16 +1024,16 @@ void BSLight::ParseObjectAddRadiusRec(NiAVObject* apObject, BSCullingProcess* ap
             return;
     }
 
-    NiNode* pkNode = apObject->IsNode();
-    if (!pkNode)
+    NiNode* pnode = apObject->IsNode();
+    if (!pnode)
         return;
 
     if (apCullingProcess && bPortalStrict)
     {
-        if (pkNode->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)
+        if (pnode->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)
         {
             BSPortalGraphEntry* pkPortalEntry = apCullingProcess->pPortalGraphEntry; // Q14: the culling process's portal entry, kept for the bytes (the PDB lists no such local); 409 B with it, 413 B without
-            if (pkPortalEntry->GetVisibilityFromMap(pkNode))
+            if (pkPortalEntry->GetVisibilityFromMap(pnode))
             {
                 // Visible: fall through to the fade-node handling below.
             }
@@ -1042,34 +1042,34 @@ void BSLight::ParseObjectAddRadiusRec(NiAVObject* apObject, BSCullingProcess* ap
                 return;
             }
         }
-        else if (pkNode->GetRTTI() == &BSPortalSharedNode_ms_RTTI)
+        else if (pnode->GetRTTI() == &BSPortalSharedNode_ms_RTTI)
         {
             BSPortalGraphEntry* pkPortalEntry = apCullingProcess->pPortalGraphEntry; // Q14: the culling process's portal entry, kept for the bytes (the PDB lists no such local); 409 B with it, 413 B without
-            if (!pkPortalEntry->GetVisibilityFromMap(pkNode))
+            if (!pkPortalEntry->GetVisibilityFromMap(pnode))
                 return;
         }
     }
 
-    unsigned int uiIndex = 0;
+    unsigned int i = 0;
 
-    if (pkNode->m_uFlags.GetBit(NiAVObject::TOP_FADENODE))
+    if (pnode->m_uFlags.GetBit(NiAVObject::TOP_FADENODE))
     {
-        BSFadeNode* pkFadeNode = pkNode->IsFadeNode();
-        if (pkFadeNode)
+        BSFadeNode* pfadenode = pnode->IsFadeNode();
+        if (pfadenode)
         {
-            AddFadeNode(pkFadeNode);
+            AddFadeNode(pfadenode);
             return;
         }
     }
 
-    for (; uiIndex < pkNode->m_kChildren.GetSize(); ++uiIndex)
+    for (; i < pnode->m_kChildren.GetSize(); ++i)
     {
-        NiAVObject* pkChild = pkNode->GetAt(uiIndex);
-        if (!pkChild)
+        NiAVObject* child = pnode->GetAt(i);
+        if (!child)
             continue;
 
-        NiTFlags<unsigned __int64, NiAVObject> kChildFlags = pkChild->m_uFlags; // Q14: the child's flags, kept for the bytes (the PDB lists no such local); 409 B with it, 410 B without
-        if (!kChildFlags.GetBit(NiAVObject::ALWAYS_DRAW) && 0.0f == pkChild->m_kWorldBound.m_fRadius)
+        NiTFlags<unsigned __int64, NiAVObject> kChildFlags = child->m_uFlags; // Q14: the child's flags, kept for the bytes (the PDB lists no such local); 409 B with it, 410 B without
+        if (!kChildFlags.GetBit(NiAVObject::ALWAYS_DRAW) && 0.0f == child->m_kWorldBound.m_fRadius)
             continue;
 
         if (kChildFlags.GetBit(NiAVObject::APP_CULLED_MASK))
@@ -1079,7 +1079,7 @@ void BSLight::ParseObjectAddRadiusRec(NiAVObject* apObject, BSCullingProcess* ap
             !kChildFlags.GetBit(NiAVObject::ALWAYS_DRAW))
             continue;
 
-        ParseObjectAddRadiusRec(pkChild, apCullingProcess, abActiveOnly);
+        ParseObjectAddRadiusRec(child, apCullingProcess, abActiveOnly);
     }
 }
 }   // namespace ns_BSLight_ParseObjectAddRadiusRec

@@ -210,8 +210,8 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     }
     ImageSpaceTexture_SetTextureRenderTarget(&bloom, 0x45);
     bloom.AcquireTarget();
-    int itarget = 0x46;
-    ImageSpaceTexture_SetTextureRenderTarget(&pdst, itarget);
+    int idownsampletarget = 0x46;
+    ImageSpaceTexture_SetTextureRenderTarget(&pdst, idownsampletarget);
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(pTextures.GetAt(1)));
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
     BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
@@ -259,7 +259,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
             iwidth = ipw;
             int iph = (iheight % 64) ? iheight / 64 + 1 : iheight / 64;
             iheight = iph;
-            itarget += 3;
+            idownsampletarget += 3;
         } else {
             idownsample = 1;
             int iqw = (iwidth % 4) ? iwidth / 4 + 1 : iwidth / 4;
@@ -270,14 +270,14 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
             if (iqh < 1)
                 iqh = 1;
             iheight = iqh;
-            itarget++;
+            idownsampletarget++;
         }
         if (iheight == 1 && iwidth == 1) {
             s_ipingpong_ImageSpaceEffectHDRCS = 1 - s_ipingpong_ImageSpaceEffectHDRCS;
-            itarget += s_ipingpong_ImageSpaceEffectHDRCS;
+            idownsampletarget += s_ipingpong_ImageSpaceEffectHDRCS;
         }
-        ImageSpaceTexture_SetTextureRenderTarget(&pdst, itarget);
-        BSGraphics_gRenderTargetManager.AcquireRenderTarget(itarget);
+        ImageSpaceTexture_SetTextureRenderTarget(&pdst, idownsampletarget);
+        BSGraphics_gRenderTargetManager.AcquireRenderTarget(idownsampletarget);
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
         if (ImageSpaceEffectHDRCS_spAdaptedLight.iRenderTarget < 0 || iheight > 1 || iwidth > 1) {
             if (bfirst) {
@@ -393,7 +393,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     peffect->Render(apGeometry, pparam);
 
     bloom.ReleaseTarget();
-    for (int i = 0x47; i < itarget; i++) {
+    for (int i = 0x47; i < idownsampletarget; i++) {
         if (BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, i))
             BSGraphics_gRenderTargetManager.ReleaseRenderTarget(i);
     }

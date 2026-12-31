@@ -259,7 +259,7 @@ extern Operation bnet_Ugc_Browse(void *, const bnet::BrowseParams &,
 // src: PC_PDB_2019 0x1425c5eb0
 uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &arSearchParams,
                                                     Completion aCallback) {
-  uint64_t id = uint64_t(-1);
+  uint64_t uirequestId = uint64_t(-1);
   if (pParent && pParent->initialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
     int limit = arSearchParams.limit, offset = arSearchParams.offset, searchOrder = arSearchParams.searchOrder;
@@ -302,13 +302,13 @@ uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &arSea
       }
     }
     Operation asyncProxy = bnet_Ugc_Browse(pAccountManager->GetService(), browseInfo, SearchCallback(this));
-    id = asyncProxy.id;
-    if (id != uint64_t(-1)) {
+    uirequestId = asyncProxy.id;
+    if (uirequestId != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
-      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, "bnet::Ugc::Browse");
+      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::Browse");
     }
   }
-  return id;
+  return uirequestId;
 }

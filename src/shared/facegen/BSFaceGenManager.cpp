@@ -650,12 +650,12 @@ void BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSFaceGenManager* controller, 
     if (apHeadNode == 0)
         return;
 
-    Provider* provider = ((GetProviderFn)apHeadNode->vtbl[0x2e])(apHeadNode, &apHeadPart->cFormEditorID);
-    if (provider == 0)
+    Provider* pobj = ((GetProviderFn)apHeadNode->vtbl[0x2e])(apHeadNode, &apHeadPart->cFormEditorID);
+    if (pobj == 0)
         return;
 
     Locals pmodelFG;
-    pmodelFG.ref2 = ((GetRefFn)provider->vtbl[0x0a])(provider);
+    pmodelFG.ref2 = ((GetRefFn)pobj->vtbl[0x0a])(pobj);
     AddRef(pmodelFG.ref2);
 
     pmodelFG.local = 0;
@@ -758,15 +758,15 @@ bool BSFaceGenManager::CheckNPCUsesPreCalcFace(TESNPC* apNPC)
     while (apNPC && apNPC->pFaceNPC)
         apNPC = apNPC->pFaceNPC;
 
-    bool usePreCalc = apNPC && apNPC->formID != 7 && apNPC != PlayerSpouseFemale_pForm &&
+    bool usesPrecalc = apNPC && apNPC->formID != 7 && apNPC != PlayerSpouseFemale_pForm &&
         apNPC != PlayerSpouseMale_pForm && !apNPC->HasKeyword(PlayerChildKeyword_pForm, 0) &&
         !pSaveLoadGame->GetChange(apNPC, appearanceChange);
 
-    TESFile* file = apNPC ? apNPC->GetFile(-1) : 0;
-    if (usePreCalc && file)
-        usePreCalc = file->GetMaster() && (!file->GetCompileIndex() ||
-            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->cFilename));
-    return usePreCalc;
+    TESFile* pfile = apNPC ? apNPC->GetFile(-1) : 0;
+    if (usesPrecalc && pfile)
+        usesPrecalc = pfile->GetMaster() && (!pfile->GetCompileIndex() ||
+            BSGameDataSystemUtility::IsDLCMasterOrCCFile(pfile->cFilename));
+    return usesPrecalc;
 }
 }   // namespace ns_BSFaceGenManager_CheckNPCUsesPreCalcFace
 
@@ -1586,9 +1586,9 @@ void BGSCharacterTint_Entries_MakeContiguous(TintArray* tints, TESNPC* npc);
 
 // Copies the actor's tint layers (the player's own list for the player) and then its base form's.
 void PrepareTintingArrayForNPC(TintArray* arOutTintingArray, ActorTints* apNPC) {
-    TintArray* source = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : apNPC->tints;
-    if (source) {
-        CopyCharacterTints(arOutTintingArray, source);
+    TintArray* pentries = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : apNPC->tints;
+    if (pentries) {
+        CopyCharacterTints(arOutTintingArray, pentries);
     }
     BGSCharacterTint_Entries_MakeContiguous(arOutTintingArray, TESNPC_GetTintingTemplate(apNPC));
 }
@@ -2395,11 +2395,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BSFaceGenManager_lambda_32f222b5_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BSFaceGenManager_lambda_32f222b5_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -3867,28 +3867,28 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(LockFreePointerRing* ring, void* apElement)
 {
-    long reserved = ring->reserveIndex;
+    long i = ring->reserveIndex;
     for (;;) {
-        if (((ring->readIndex ^ (reserved + 1)) & 0xff) == 0) {
+        if (((ring->readIndex ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
-            reserved = ring->reserveIndex;
+            i = ring->reserveIndex;
             continue;
         }
-        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+        if (_InterlockedCompareExchange(&ring->reserveIndex, i + 1, i) == i) {
             break;
         }
-        reserved = ring->reserveIndex;
+        i = ring->reserveIndex;
     }
-    ring->slots[reserved & 0xff] = apElement;
-    long published = ring->publishIndex;
-    while (ring->slots[published & 0xff]) {
+    ring->slots[i & 0xff] = apElement;
+    long j = ring->publishIndex;
+    while (ring->slots[j & 0xff]) {
         if (ring->publishIndex == ring->reserveIndex) {
             break;
         }
-        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+        if (_InterlockedCompareExchange(&ring->publishIndex, j + 1, j) != j) {
             break;
         }
-        published = ring->publishIndex;
+        j = ring->publishIndex;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager
@@ -4633,7 +4633,7 @@ struct BSTObjectArena : public BSTObjectArenaHeapAlloc
 void BSTObjectArena::RemoveHeadPage(bool abFreeMemory)
 {
     Page* pHead = this->pHead;
-    Page* pNext = pHead->pNext;
+    Page* pnext = pHead->pNext;
     if (pHead == this->pCurr)
     {
         this->ppTail = (Page**)this;
@@ -4643,18 +4643,18 @@ void BSTObjectArena::RemoveHeadPage(bool abFreeMemory)
     }
     else
     {
-        this->pCurrHeadPos = (char*)pNext;
+        this->pCurrHeadPos = (char*)pnext;
     }
     if (abFreeMemory)
     {
         this->Deallocate(pHead);
-        this->pHead = pNext;
+        this->pHead = pnext;
     }
     else
     {
         pHead->pNext = this->pAvail;
         Page* oldHead = this->pHead;
-        this->pHead = pNext;
+        this->pHead = pnext;
         this->pAvail = oldHead;
     }
 }
@@ -4755,14 +4755,14 @@ struct Cls {
 extern "C" bool BSTCommonStaticMessageQueue_TryPush_BSFaceGenManager(Cls* self, void* aMessage)
 {
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(self->unk3080 + 0x2600);
-    bool bl = rax != nullptr;
-    if (bl) {
+    bool bresult = rax != nullptr;
+    if (bresult) {
         if (rax != nullptr) {
             rax = BSFaceGenManager_PendingCustomizationData_ctor(rax, aMessage);
         }
         BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->unk3080 + 0x1c00, rax);
     }
-    return bl;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPush_BSFaceGenManager
 

@@ -168,36 +168,36 @@ struct ActorFollowers : Actor
 bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, TESWorldSpace* apWorld, float afHeading, NiPoint3& arInOutLocation)
 {
     float fOffset = Actor_ComputeOffsetForFollowers(this);
-    bool bResult = fOffset > 0.0f;
-    if (bResult)
+    bool bres = fOffset > 0.0f;
+    if (bres)
     {
         MovementControllerNPC* pController = spMovementController.pPtr;
         if (pController)
             _InterlockedIncrement(&pController->refCounted.uiRefCount);
-        bResult = pController != 0;
-        if (bResult)
+        bres = pController != 0;
+        if (bres)
         {
             IMovementQueryPathingState* pPathingState = static_cast<IMovementQueryPathingState*>(pController->GetInterface(IMovementQueryPathingState_TypeString));
-            bResult = pPathingState != 0;
-            if (bResult)
+            bres = pPathingState != 0;
+            if (bres)
             {
                 BSPathingSolutionPtr sppath;
                 sppath.pPtr = 0;
-                bResult = pPathingState->GetCurrentPath(sppath);
-                if (bResult)
+                bres = pPathingState->GetCurrentPath(sppath);
+                if (bres)
                 {
                     BSPathingLocation startingPathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(arInOutLocation, apCell, apWorld);
                     BSPathingLocation ignoreLoc;
                     BSPathingLocation_ctor(&ignoreLoc);
                     float fclosestPathLocParameter = 0.0f;
-                    bResult = sppath.pPtr->FindClosestPointOnVirtualPath(startingPathingLoc, ignoreLoc, fclosestPathLocParameter);
-                    if (bResult)
+                    bres = sppath.pPtr->FindClosestPointOnVirtualPath(startingPathingLoc, ignoreLoc, fclosestPathLocParameter);
+                    if (bres)
                     {
                         BSPathingLocation teleportPathLoc;
                         BSPathingLocation_ctor(&teleportPathLoc);
                         float fignore;
-                        bResult = sppath.pPtr->FindPointOnVirtualPath(fclosestPathLocParameter, fOffset, true, fignore, teleportPathLoc);
-                        if (bResult && BSPathingLocation_GetCell(&teleportPathLoc).pPtr && BSPathingLocation_GetCell(&startingPathingLoc).pPtr
+                        bres = sppath.pPtr->FindPointOnVirtualPath(fclosestPathLocParameter, fOffset, true, fignore, teleportPathLoc);
+                        if (bres && BSPathingLocation_GetCell(&teleportPathLoc).pPtr && BSPathingLocation_GetCell(&startingPathingLoc).pPtr
                             && BSPathingLocation_GetCell(&teleportPathLoc).pPtr->IsInSameSpace(BSPathingLocation_GetCell(&startingPathingLoc)))
                         {
                             arInOutLocation = teleportPathLoc.Location;
@@ -213,7 +213,7 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
             }
         }
 
-        if (!bResult)
+        if (!bres)
         {
             float fRadius = reinterpret_cast<MovementStateQueries*>(static_cast<ActorState*>(this))->DoGetMovementRadius();
             NiPoint3 directionVector = NiPoint3_ZERO;
@@ -255,5 +255,5 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
         if (pController && _InterlockedDecrement(&pController->refCounted.uiRefCount) == 0)
             delete pController;
     }
-    return bResult;
+    return bres;
 }

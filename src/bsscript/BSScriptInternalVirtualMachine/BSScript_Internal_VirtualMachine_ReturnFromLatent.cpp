@@ -763,14 +763,14 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
             if (kWaitingLatentReturns.GetAt(auiStackID, kwaitingStack))
             {
                 kWaitingLatentReturns.RemoveAt(auiStackID);
-                StackFrame* pTop = kstack->QTopFrame();
-                StackFrame* pPrevious = pTop->pPreviousFrame;
+                StackFrame* pourFrame = kstack->QTopFrame();
+                StackFrame* pPrevious = pourFrame->pPreviousFrame;
                 if (pPrevious)
                 {
-                    BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spTopSelf = pTop->kSelf.AsObjectReference();
+                    BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spTopSelf = pourFrame->kSelf.AsObjectReference();
                     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spPreviousSelf = pPrevious->kSelf.AsObjectReference();
                     if (spTopSelf && spPreviousSelf && spTopSelf == spPreviousSelf)
-                        pTop->kSelf = Variable::QNoneValue();
+                        pourFrame->kSelf = Variable::QNoneValue();
                 }
                 kstack->SetState(Stack::STATE_RUNNING, *this);
                 kstack->kReturnValue = arRetValue;

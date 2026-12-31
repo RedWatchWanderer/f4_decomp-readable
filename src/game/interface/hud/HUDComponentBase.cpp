@@ -119,13 +119,13 @@ struct HUDActionPointMeter {
 void HUDActionPointMeter::HUDComponentBase_UpdateHUDMode()
 {
     HUDModes_OnHUDModesChanged(&control);
-    const uint8_t state = ReadMeterState();
-    const float percentage = state ? 100.0f : 0.0f;
+    const uint8_t bvisible = ReadMeterState();
+    const float newAlpha = bvisible ? 100.0f : 0.0f;
     {
         MeterUpdate_BSGFxDisplayObjectScopedUpdate_dtor update;
-        BSGFxDisplayObjectScopedUpdate_ctor(&update, this)->BSGFxDisplayObjectScopedUpdate_SetAlpha(percentage);
+        BSGFxDisplayObjectScopedUpdate_ctor(&update, this)->BSGFxDisplayObjectScopedUpdate_SetAlpha(newAlpha);
     }
-    displayState = state == 0;
+    displayState = bvisible == 0;
 }
 
 // @f4 0x140a22ca0  game/interface/hud/HUDComponentBase.cpp:79

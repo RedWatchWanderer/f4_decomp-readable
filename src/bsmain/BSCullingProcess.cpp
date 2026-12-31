@@ -195,13 +195,13 @@ bool BSPreCulledObjects_QEnabled();
 int BSCuller::Add(NiAVObject *apObj, const NiBound &aBound,
                   int aiCombinedStart) {
   int next = -1;
-  bool skip = BSPreCulledObjects_QEnabled() && !bIgnorePrecull;
+  bool bprecull = BSPreCulledObjects_QEnabled() && !bIgnorePrecull;
   if (aiCombinedStart < 0) {
     objects[count] = apObj;
     putBound(aBound);
-    finish(apObj->flagged() || skip);
+    finish(apObj->flagged() || bprecull);
   }
-  if (!skip && apObj->IsGeometry() && apObj->IsGeometry()->type == 15) {
+  if (!bprecull && apObj->IsGeometry() && apObj->IsGeometry()->type == 15) {
     InstancedGeometry *geometry = static_cast<InstancedGeometry *>(apObj);
     unsigned i = aiCombinedStart > 0 ? aiCombinedStart : 0;
     for (; i < geometry->instanceCount; ++i) {
@@ -714,12 +714,12 @@ struct BSCullingGroup {
 
 void BSCullingGroup::Add(NiAVObject *apObj,
                    const NiBound &aBound, unsigned aFlags) {
-  BSGeometry *geometry = apObj->IsGeometry();
-  if (geometry) {
+  BSGeometry *pgeo = apObj->IsGeometry();
+  if (pgeo) {
     bool start = (aFlags & 4) != 0;
     bool end = (aFlags & 8) != 0;
     bool marked = (aFlags & 16) != 0;
-    if (!(aFlags & 1) && geometry->geometry) {
+    if (!(aFlags & 1) && pgeo->geometry) {
       if (this->geometry.current->count >= 512) {
         this->geometry.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&this->geometry.pool);
         this->geometry.current->skipOverride = skipOverride;
@@ -2462,7 +2462,7 @@ extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, CullingProcess *apAccumulator) {
   int instanceIndex = -1;
   RenderObject *group = nullptr;
-  bool appended = true;
+  bool bcombinedaccumulated = true;
   for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
     for (unsigned i = 0; i < work->count; ++i) {
@@ -2482,21 +2482,21 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, CullingProcess
         unsigned scanIndex = 0;
         if (!group) {
           group = object;
-          appended = false;
+          bcombinedaccumulated = false;
           scanIndex = 1;
-        } else if (appended) {
+        } else if (bcombinedaccumulated) {
           const unsigned remaining = group->instanceCount - instanceIndex;
           if (i + remaining > work->count) {
             instanceIndex += work->count - i;
             i = work->count;
           } else {
             i = i + remaining - 1;
-            appended = false;
+            bcombinedaccumulated = false;
             instanceIndex = -1;
             group = nullptr;
           }
         }
-        if (group && !appended) {
+        if (group && !bcombinedaccumulated) {
           unsigned count = group->instanceCount;
           unsigned start = instanceIndex < 0 ? 0 : instanceIndex;
           unsigned remaining = count - start;
@@ -2510,14 +2510,14 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, CullingProcess
             ++scanIndex;
           }
           if (visible) {
-            appended = true;
+            bcombinedaccumulated = true;
             apAccumulator->methods->append(apAccumulator, group);
           }
           if (i + remaining + (instanceIndex < 0) <= work->count) {
             i += group->instanceCount -
                  (instanceIndex + 1 < 0 ? 0 : instanceIndex + 1);
             instanceIndex = -1;
-            appended = false;
+            bcombinedaccumulated = false;
             group = nullptr;
           } else {
             instanceIndex += work->count - i;
@@ -2652,7 +2652,7 @@ extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, CullingProcess *apAccumulator) {
   int instanceIndex = -1;
   RenderObject *group = nullptr;
-  bool appended = true;
+  bool bcombinedaccumulated = true;
   for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
     for (unsigned i = 0; i < work->count; ++i) {
@@ -2672,21 +2672,21 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, CullingProcess *ap
         unsigned scanIndex = 0;
         if (!group) {
           group = object;
-          appended = false;
+          bcombinedaccumulated = false;
           scanIndex = 1;
-        } else if (appended) {
+        } else if (bcombinedaccumulated) {
           const unsigned remaining = group->instanceCount - instanceIndex;
           if (i + remaining > work->count) {
             instanceIndex += work->count - i;
             i = work->count;
           } else {
             i = i + remaining - 1;
-            appended = false;
+            bcombinedaccumulated = false;
             instanceIndex = -1;
             group = nullptr;
           }
         }
-        if (group && !appended) {
+        if (group && !bcombinedaccumulated) {
           unsigned count = group->instanceCount;
           unsigned start = instanceIndex < 0 ? 0 : instanceIndex;
           unsigned remaining = count - start;
@@ -2700,14 +2700,14 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, CullingProcess *ap
             ++scanIndex;
           }
           if (visible) {
-            appended = true;
+            bcombinedaccumulated = true;
             apAccumulator->methods->append(apAccumulator, group);
           }
           if (i + remaining + (instanceIndex < 0) <= work->count) {
             i += group->instanceCount -
                  (instanceIndex + 1 < 0 ? 0 : instanceIndex + 1);
             instanceIndex = -1;
-            appended = false;
+            bcombinedaccumulated = false;
             group = nullptr;
           } else {
             instanceIndex += work->count - i;
@@ -2863,8 +2863,8 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(Owner
     Entry* e = self->entries;
     if (e)
     {
-        int n = self->count;
-        while (n--)
+        int uisize = self->count;
+        while (uisize--)
         {
             if (e->handle)
             {
@@ -2938,32 +2938,32 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3730,11 +3730,11 @@ uint32_t BatchParamArray::Add()
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BatchParam));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BatchParam*>(data)[index]) BatchParam;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BatchParam));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BatchParam*>(data)[iindex]) BatchParam;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add
 
@@ -6178,7 +6178,7 @@ void BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
 void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6197,24 +6197,24 @@ void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool
 
@@ -6391,29 +6391,29 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

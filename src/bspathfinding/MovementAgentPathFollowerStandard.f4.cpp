@@ -1191,9 +1191,9 @@ bool LocalFn(const PathingOwner* self, float afTime, void* arRetPoint, void* arR
     if ((s == 1 || s == 2 || s == 3 || s == 4 || s == 6 || s == 7 || s == 8 || s == 13 || s == 15 || s == 16 || s == 17)
         && self->path190 && self->path190->sizeA0) {
         float d = self->GetSpeedProvider()->GetSpeed() * afTime;
-        float dist = self->dist168;
-        BSPathingSolution_ComputeApproxLocationForDistance(self->path190, dist, d, dist, arRetPoint);
-        res = BSPathingSolution_FindTangentOnPath(self->path190, dist, arRetDirection);
+        float fnewParameter = self->dist168;
+        BSPathingSolution_ComputeApproxLocationForDistance(self->path190, fnewParameter, d, fnewParameter, arRetPoint);
+        res = BSPathingSolution_FindTangentOnPath(self->path190, fnewParameter, arRetDirection);
     }
     return res;
 }
@@ -1975,9 +1975,9 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
     float fhalfwayParameter = (actionParameter + currentParameter) * 0.2f;
     if (solution->IsValidNodeIndex(actionNodeIndex)) {
         const BSPathingNode& node = solution->GetNode(actionNodeIndex);
-        BSTSmartPointer<MovementMessage> message;
-        if (node.GetActionAtNode(message)) {
-            if (IPathFollowerAction* action = message->GetPathFollowerAction())
+        BSTSmartPointer<MovementMessage> spaction;
+        if (node.GetActionAtNode(spaction)) {
+            if (IPathFollowerAction* action = spaction->GetPathFollowerAction())
                 action->Init(data, static_cast<float>(actionNodeIndex), fhalfwayParameter);
         }
     }
@@ -2083,7 +2083,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 {
     Movement::MaxSpeeds maxSpeeds;
 
-    bool result = true;
+    bool bret = true;
     const IMovementState* state = *reinterpret_cast<const IMovementState* const*>(
         this + 0x10);
 
@@ -2118,7 +2118,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
                         this + 0x10);
                     state->GetRotation(curEuler);
 
-                    result = MovementUtils_CanReachGoalAtCurrentSpeed(
+                    bret = MovementUtils_CanReachGoalAtCurrentSpeed(
                         curLoc.pos,
                         requestLocation->pos,
                         curEuler.z,
@@ -2129,7 +2129,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
         }
     }
 
-    return result;
+    return bret;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed
 
@@ -2279,9 +2279,9 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
     if (nodeIndex < path.nodes.size) {
         const BSPathingNode* pathNodes = static_cast<const BSPathingNode*>(path.nodes.data);
         if (pathNodes[nodeIndex].GetActionAtNode(spactionAtNode)) {
-            IPathFollowerAction* action = spactionAtNode->AsPathFollowerAction();
+            IPathFollowerAction* paction = spactionAtNode->AsPathFollowerAction();
             PathFollowerActionPrepareData data = { 0.0f };
-            if (action && action->Prepare(arUpdateData, data)) {
+            if (paction && paction->Prepare(arUpdateData, data)) {
                 const float speed = data.normalizedSpeed;
                 useDefaultAction = false;
                 actionSpeed = speed;

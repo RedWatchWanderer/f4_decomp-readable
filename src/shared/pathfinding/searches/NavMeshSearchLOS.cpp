@@ -513,19 +513,19 @@ struct RefCounted {
 
 extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void* apRhs)
 {
-    void* old = self->ptr;
-    if (apRhs != old) {
+    void* ptmp = self->ptr;
+    if (apRhs != ptmp) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(apRhs)->refCount);
         }
         self->ptr = apRhs;
-        if (old != nullptr) {
-            if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount) == 0) {
-                BSPathingLOSMap_dtor(old);
+        if (ptmp != nullptr) {
+            if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(ptmp)->refCount) == 0) {
+                BSPathingLOSMap_dtor(ptmp);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
             }
         }
     }

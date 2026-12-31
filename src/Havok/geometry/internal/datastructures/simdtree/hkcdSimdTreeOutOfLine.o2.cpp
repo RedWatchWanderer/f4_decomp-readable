@@ -1423,13 +1423,13 @@ namespace hkcdSimdTreeUtils
 		hkVector4ComparisonMask::Mask mask = (hkVector4ComparisonMask::Mask)((transposedMasks >> (4 * J)) & 0xf);
 		if (mask)
 		{
-			PairwiseQueryWrapper<false, QUERY> leafQuery(dataValuesB.getU32<J>(), query);
+			PairwiseQueryWrapper<false, QUERY> subQuery(dataValuesB.getU32<J>(), query);
 			hkcdSimdTree::TransposedAabb aabbT;
 			aabbT.splat<J>(nodeB);
 			hkIntVector internals;
 			int count = COMPACT::compactAndCount(mask, dataValuesA, &internals);
 			internals.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, leafQuery, stack, stack + count);
+			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, subQuery, stack, stack + count);
 		}
 	}
 
@@ -1752,13 +1752,13 @@ namespace hkcdSimdTreeUtils
 		hkVector4ComparisonMask::Mask mask = (hkVector4ComparisonMask::Mask)((transposedMasks >> (4 * J)) & 0xf);
 		if (mask)
 		{
-			PairwiseQueryWrapper<false, QUERY> leafQuery(dataValuesB.getU32<J>(), query);
+			PairwiseQueryWrapper<false, QUERY> subQuery(dataValuesB.getU32<J>(), query);
 			hkcdSimdTree::TransposedAabb aabbT;
 			aabbT.splat<J>(nodeB);
 			hkIntVector internals;
 			int count = COMPACT::compactAndCount(mask, dataValuesA, &internals);
 			internals.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, leafQuery, stack, stack + count);
+			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, subQuery, stack, stack + count);
 		}
 	}
 
@@ -2081,13 +2081,13 @@ namespace hkcdSimdTreeUtils
 		hkVector4ComparisonMask::Mask mask = (hkVector4ComparisonMask::Mask)((transposedMasks >> (4 * J)) & 0xf);
 		if (mask)
 		{
-			PairwiseQueryWrapper<false, QUERY> leafQuery(dataValuesB.getU32<J>(), query);
+			PairwiseQueryWrapper<false, QUERY> subQuery(dataValuesB.getU32<J>(), query);
 			hkcdSimdTree::TransposedAabb aabbT;
 			aabbT.splat<J>(nodeB);
 			hkIntVector internals;
 			int count = COMPACT::compactAndCount(mask, dataValuesA, &internals);
 			internals.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, leafQuery, stack, stack + count);
+			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, subQuery, stack, stack + count);
 		}
 	}
 
@@ -2410,13 +2410,13 @@ namespace hkcdSimdTreeUtils
 		hkVector4ComparisonMask::Mask mask = (hkVector4ComparisonMask::Mask)((transposedMasks >> (4 * J)) & 0xf);
 		if (mask)
 		{
-			PairwiseQueryWrapper<false, QUERY> leafQuery(dataValuesB.getU32<J>(), query);
+			PairwiseQueryWrapper<false, QUERY> subQuery(dataValuesB.getU32<J>(), query);
 			hkcdSimdTree::TransposedAabb aabbT;
 			aabbT.splat<J>(nodeB);
 			hkIntVector internals;
 			int count = COMPACT::compactAndCount(mask, dataValuesA, &internals);
 			internals.store<4, HK_IO_NATIVE_ALIGNED>(stack);
-			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, leafQuery, stack, stack + count);
+			aabbOverlaps_Internal<COMPACT, false, false, true>(aabbT, nodesA, subQuery, stack, stack + count);
 		}
 	}
 

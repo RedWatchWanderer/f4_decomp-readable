@@ -94,13 +94,13 @@ void BSPlayerDistanceCheckController::Update(NiUpdateData& __formal)
 {
     if (pfnCallback && pPlayer_2 && tes_2 && !tes_2->bFlagC5 && !tes_2->bFlagC6)
     {
-        NiAVObject* pObject = static_cast<NiAVObject*>(NiObject::DynamicCast(&NiAVObject_ms_RTTI, m_pTarget));
-        if (pObject)
+        NiAVObject* ptarget = static_cast<NiAVObject*>(NiObject::DynamicCast(&NiAVObject_ms_RTTI, m_pTarget));
+        if (ptarget)
         {
             NiPoint3A objectPos;
-            objectPos.x = pObject->worldTranslate.x;
-            objectPos.y = pObject->worldTranslate.y;
-            objectPos.z = pObject->worldTranslate.z;
+            objectPos.x = ptarget->worldTranslate.x;
+            objectPos.y = ptarget->worldTranslate.y;
+            objectPos.z = ptarget->worldTranslate.z;
 
             __m128 delta = _mm_sub_ps(pPlayer_2->location.m_quad, objectPos.m_quad);
             delta = _mm_mul_ps(delta, delta);
@@ -115,14 +115,14 @@ void BSPlayerDistanceCheckController::Update(NiUpdateData& __formal)
             {
                 for (int i = 0; i < 2; ++i)
                 {
-                    const float fCheck = fCheckDistance[(unsigned int)i > 1 ? 1u : (unsigned int)i];
-                    if (fLastDistance > fCheck && fDistance < fCheck)
+                    const float fthreshold = fCheckDistance[(unsigned int)i > 1 ? 1u : (unsigned int)i];
+                    if (fLastDistance > fthreshold && fDistance < fthreshold)
                     {
-                        pfnCallback(pObject, i, true);
+                        pfnCallback(ptarget, i, true);
                     }
-                    else if (fLastDistance <= fCheck && fDistance > fCheck)
+                    else if (fLastDistance <= fthreshold && fDistance > fthreshold)
                     {
-                        pfnCallback(pObject, i, false);
+                        pfnCallback(ptarget, i, false);
                     }
                 }
             }

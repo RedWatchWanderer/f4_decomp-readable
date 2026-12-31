@@ -231,20 +231,20 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, 
     if (!form || form->formType != 0x68) {
         form = 0;
     }
-    BGSBlockBashData* data = GetData();
-    if (form && !data) {
+    BGSBlockBashData* pbbdata = GetData();
+    if (form && !pbbdata) {
         CreateData();
-        data = GetData();
+        pbbdata = GetData();
         if (apObj) {
             SourceSettings* settings = GetSourceSettings(apObj);
             if (settings) {
-                data->InitFrom(settings);
+                pbbdata->InitFrom(settings);
             }
         }
     }
-    if (data) {
-        data->pBlockBashImpactDataSet = form;
-        if (!form && !data->pAltBlockMaterialType) {
+    if (pbbdata) {
+        pbbdata->pBlockBashImpactDataSet = form;
+        if (!form && !pbbdata->pAltBlockMaterialType) {
             RemoveData();
         }
     }
@@ -432,18 +432,18 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, T
 {
     TESForm* form = arMod.Data;
     TESForm* attached = form && form->formType == 0x66 ? form : 0;
-    BGSBlockBashData* data = GetData();
-    if (attached && !data) {
+    BGSBlockBashData* pbbdata = GetData();
+    if (attached && !pbbdata) {
         CreateData();
-        data = GetData();
+        pbbdata = GetData();
         SharedFormPart* part = GetSharedPart(apObj);
         if (part) {
-            data->InitFrom(part);
+            pbbdata->InitFrom(part);
         }
     }
-    if (data) {
-        data->pAltBlockMaterialType = attached;
-        if (!data->pBlockBashImpactDataSet && !attached) {
+    if (pbbdata) {
+        pbbdata->pAltBlockMaterialType = attached;
+        if (!pbbdata->pBlockBashImpactDataSet && !attached) {
             DestroyData();
         }
     }

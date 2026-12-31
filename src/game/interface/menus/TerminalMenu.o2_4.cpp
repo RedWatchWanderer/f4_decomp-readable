@@ -125,11 +125,11 @@ void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
             iDelta = -1;
             if (HackingGame_uiCurWordIndex < HackingGame_GameWordMap.size)
             {
-                unsigned int uiOffset = uiCurIndex - HackingGame_GameWordMap[HackingGame_uiCurWordIndex].uiPosition + 1; // Q14: the distance from the word start, kept for the bytes (the PDB lists no such local); 485 B with it, 494 B spelling the distance inline
-                iDelta = static_cast<int>(uiOffset);
-                if (uiOffset <= uiColumn)
+                unsigned int uiwantDelta = uiCurIndex - HackingGame_GameWordMap[HackingGame_uiCurWordIndex].uiPosition + 1; // Q14: the distance from the word start, kept for the bytes (the PDB lists no such local); 485 B with it, 494 B spelling the distance inline
+                iDelta = static_cast<int>(uiwantDelta);
+                if (uiwantDelta <= uiColumn)
                 {
-                    iDelta = -static_cast<int>(uiOffset);
+                    iDelta = -static_cast<int>(uiwantDelta);
                 }
                 else
                 {

@@ -246,10 +246,10 @@ public:
 // Refreshes the menu's item list from its container, when there is one, while holding the item lock.
 void BarterMenu::GameMenuBase_TransferCachedShaderFXQuadsForRenderer()
 {
-    Container* container = source.Interface3D_Renderer_GetByName();
-    if (container) {
+    Container* prenderer = source.Interface3D_Renderer_GetByName();
+    if (prenderer) {
         ItemLockGuard guard(itemLock);
-        container->Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(reinterpret_cast<ItemList*>(&items), reinterpret_cast<ItemFilter*>(&filter));
+        prenderer->Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(reinterpret_cast<ItemList*>(&items), reinterpret_cast<ItemFilter*>(&filter));
     }
 }
 

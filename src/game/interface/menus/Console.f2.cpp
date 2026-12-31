@@ -79,7 +79,7 @@ protected:
 void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead) {
     if (!bUseConsoleHotkeys_uValue_str || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0 || BSTSingletonSDMBase_pinstanceS_ControlMap->ucBlocked > 0 || !ConsoleHotkeyArray_2.size)
         return;
-    unsigned modifiers = 0;
+    unsigned uiflags = 0;
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
         const ButtonEvent *button =
             event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
@@ -89,13 +89,13 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
             const unsigned &key = button->idCode;
             switch (key) {
                 case LeftShift:
-                    modifiers |= 1;
+                    uiflags |= 1;
                     break;
                 case LeftControl:
-                    modifiers |= 2;
+                    uiflags |= 2;
                     break;
                 case LeftAlt:
-                    modifiers |= 4;
+                    uiflags |= 4;
                     break;
             }
         }
@@ -108,7 +108,7 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
             unsigned index = (unsigned)-1;
             for (unsigned i = 0; i < ConsoleHotkeyArray_2.size && index == (unsigned)-1; ++i) {
                 const ConsoleHotkey &hotkey = static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[i];
-                if (hotkey.idCode == idCode && hotkey.modifiers == modifiers && hotkey.device == event->device)
+                if (hotkey.idCode == idCode && hotkey.modifiers == uiflags && hotkey.device == event->device)
                     index = i;
             }
             if (index != (unsigned)-1) {

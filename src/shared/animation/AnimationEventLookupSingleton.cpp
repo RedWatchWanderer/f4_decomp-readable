@@ -929,10 +929,10 @@ namespace
     {
         if (BSSubBehaviorUtils::DoesBehaviorWrap(arBehaviorName.QString()))
         {
-            BehaviorSpecificData* pData;
-            if (kBehaviorMap.GetAt(arBehaviorName, pData) && pData && pData->kRemappedBehaviorName.QLength() > 0)
+            BehaviorSpecificData* prootBehaviorData;
+            if (kBehaviorMap.GetAt(arBehaviorName, prootBehaviorData) && prootBehaviorData && prootBehaviorData->kRemappedBehaviorName.QLength() > 0)
             {
-                arBehaviorName = pData->kRemappedBehaviorName;
+                arBehaviorName = prootBehaviorData->kRemappedBehaviorName;
                 return true;
             }
         }
@@ -1181,10 +1181,10 @@ uint32_t BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString(Out
 {
     uint32_t count = self->count;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    uint32_t idx = self->array.AddUninitialized(f, count, 0x28);
+    uint32_t iindex = self->array.AddUninitialized(f, count, 0x28);
     f.IAllocatorFunctor::IAllocatorFunctor();
-    if (idx != 0xFFFFFFFFu) {
-        Item_bda0* slot = &self->data[idx];
+    if (iindex != 0xFFFFFFFFu) {
+        Item_bda0* slot = &self->data[iindex];
         if (slot) {
             void* p = BSFixedString_QString(aP0);
             BSFixedString_ctor_char(slot, p);
@@ -1193,7 +1193,7 @@ uint32_t BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString(Out
             *(uint8_t*)((char*)slot + 0x20) = 0;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString
 
@@ -1213,17 +1213,17 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add_char(Outer_be40
 {
     uint32_t count = self->flags & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    uint32_t idx = self->array.AddUninitialized(f, count, 8);
+    uint32_t iindex = self->array.AddUninitialized(f, count, 8);
     f.IAllocatorFunctor::IAllocatorFunctor();
-    if (idx != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         uint64_t* data = (self->flags & 0x80000000u)
             ? (uint64_t*)((char*)self + 8)
             : *(uint64_t**)((char*)self + 8);
-        uint64_t* slot = &data[idx];
+        uint64_t* slot = &data[iindex];
         if (slot)
             BSFixedString_ctor_char(slot, aP0);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add_char
 
@@ -1585,14 +1585,14 @@ template<class T, class Predicate, class Allocator, class Value>
 // src: PC_PDB_2019 0x14002c3f0
 unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
               unsigned aiStartIndex, Predicate& arFunctor) {
-    unsigned found = ~0u;
-    const unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned iretIndex = ~0u;
+    const unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         const T* entries = static_cast<const T*>(arArray.data);
         if (arFunctor(entries[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 
 typedef bool EventPredicate(const ImportantEventData&, const BSFixedString&);
@@ -2017,17 +2017,17 @@ void ScatterTable::BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpec
 {
     if (entries)
     {
-        Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                BSFixedString_dtor(entry->key);
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                BSFixedString_dtor(pentry->key);
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -4525,7 +4525,7 @@ extern "C" void BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificD
 template <>
 void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
     uint32_t oldCapacity = capacity;
-    Entry* oldEntries = entries;
+    Entry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
@@ -4547,19 +4547,19 @@ void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
         }
     }
 
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BehaviorGraphSpecificData
@@ -4650,27 +4650,27 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScat
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

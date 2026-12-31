@@ -136,11 +136,11 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
   if (m_uiDefaultPoolSize == 0xFFFFFFFF)
     m_uiDefaultPoolSize = usMaxNumParticles;
   m_kPools.SetSize(uiNumGenerations);
-  for (unsigned int i = 0; i < uiNumGenerations; i++) {
+  for (unsigned int uiLoop = 0; uiLoop < uiNumGenerations; uiLoop++) {
     NiTObjectArray<NiPointer<NiAVObject> > *pool =
         new NiTObjectArray<NiPointer<NiAVObject> >;
     pool->SetSize(m_uiDefaultPoolSize);
-    m_kPools.SetAt(i, pool);
+    m_kPools.SetAt(uiLoop, pool);
   }
 }
 }   // namespace ns_NiMeshPSysData_ctor_ushort

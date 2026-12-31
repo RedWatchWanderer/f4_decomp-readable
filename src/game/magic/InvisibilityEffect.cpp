@@ -221,9 +221,9 @@ struct Result {
 // Resets the effect and applies the context.  src: reasoned name
 void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
 {
-    Result* r = (Result*)BGSLoadFormData_GetActor((char*)apLoadGameBuffer + 0x28);
+    Result* pactor = (Result*)BGSLoadFormData_GetActor((char*)apLoadGameBuffer + 0x28);
     ActiveEffect_Revert(self, apLoadGameBuffer);
-    r->m_pVTable->m_pMethod232(r, true, 0.0f);
+    pactor->m_pVTable->m_pMethod232(pactor, true, 0.0f);
 }
 
 // @f4 0x140c60110  game/magic/InvisibilityEffect.cpp:71
@@ -305,12 +305,12 @@ float GetInvisibilityMinRefraction();
 // src: PC_PDB_2019 0x140c60120
 void InvisibilityEffect::Start()
 {
-    Actor* actor = target ? target->GetTargetAsActor() : 0;
+    Actor* ptargetActor = target ? target->GetTargetAsActor() : 0;
     ValueModifierEffect::Start();
-    if (actor) {
-        actor->SetAlpha(1.0f);
+    if (ptargetActor) {
+        ptargetActor->SetAlpha(1.0f);
         const ActorValueInfo& invisibilityValue = *ActorValue::QInstance().invisibility;
-        const float value = actor->GetActorValueOwner().GetActorValue(invisibilityValue) * 0.01f;
+        const float value = ptargetActor->GetActorValueOwner().GetActorValue(invisibilityValue) * 0.01f;
         float invisibility = 0.0f;
         if (value >= 0.0f) {
             invisibility = value;
@@ -319,7 +319,7 @@ void InvisibilityEffect::Start()
         }
         const float maximum = MagicSystem::GetInvisibilityMaxRefraction();
         const float minimum = MagicSystem::GetInvisibilityMinRefraction();
-        actor->SetRefraction(true, minimum + (maximum - minimum) * (1.0f - invisibility));
+        ptargetActor->SetRefraction(true, minimum + (maximum - minimum) * (1.0f - invisibility));
     }
 }
 }   // namespace ns_InvisibilityEffect_Start

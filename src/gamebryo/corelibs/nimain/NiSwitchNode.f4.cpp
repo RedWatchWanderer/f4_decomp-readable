@@ -12,7 +12,7 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Array{char fields[0x12];unsigned short count;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
 struct NiSwitchNode{char fields[0x140];unsigned short flags;unsigned value;char rest[8];Array children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
-NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* result=new NiSwitchNode;result->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(result,kCloning);result->flags=flags;result->value=value;return result;}
+NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* pkObject=new NiSwitchNode;pkObject->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(pkObject,kCloning);pkObject->flags=flags;pkObject->value=value;return pkObject;}
 }   // namespace ns_NiSwitchNode_CreateClone
 
 // @f4 0x141ba74e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:395
@@ -150,27 +150,27 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
     NiPointer<NiAVObject> spObject;
     revision = 1;
     unsigned int count = childCount;
-    unsigned int index = 0;
+    unsigned int i = 0;
     if (count != 0)
     {
         NiAVObject** entries = children;
         do
         {
-            if (child == entries[index])
+            if (child == entries[i])
             {
-                if (index < revCount)
+                if (i < revCount)
                 {
-                    unsigned int oldRev = childRevIds[index];
-                    childRevIds[index] = 0;
+                    unsigned int oldRev = childRevIds[i];
+                    childRevIds[i] = 0;
                     if (oldRev != 0)
                         --revUsed;
                     const unsigned int last = static_cast<unsigned short>(revCount - 1);
-                    if (index == last)
+                    if (i == last)
                         revCount = last;
                 }
                 break;
             }
-        } while (++index < count);
+        } while (++i < count);
     }
     spObject.object = 0;
     NiNode_DetachChild_NiPointer(this, child, &spObject);

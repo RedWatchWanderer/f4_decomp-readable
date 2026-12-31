@@ -46,14 +46,14 @@ private:
 };
 
 void BSPCKeyboardDevice::Poll(float afPollDelta) {
-    for (uint32_t i = 0; i < 256; ++i) {
-        if (i == 9 && (pCurrKeyboardStateA[0xA4] || pCurrKeyboardStateA[0xA5] ||
+    for (uint32_t uikeyCt = 0; uikeyCt < 256; ++uikeyCt) {
+        if (uikeyCt == 9 && (pCurrKeyboardStateA[0xA4] || pCurrKeyboardStateA[0xA5] ||
                        pCurrKeyboardStateA[0xA0] || pCurrKeyboardStateA[0xA1]))
             continue;
 
-        const bool prev = pPrevKeyboardStateA[i];
-        if (prev || pCurrKeyboardStateA[i] != prev)
-            CreateButtonEvent(static_cast<int>(i), afPollDelta, prev, pCurrKeyboardStateA[i]);
+        const bool prev = pPrevKeyboardStateA[uikeyCt];
+        if (prev || pCurrKeyboardStateA[uikeyCt] != prev)
+            CreateButtonEvent(static_cast<int>(uikeyCt), afPollDelta, prev, pCurrKeyboardStateA[uikeyCt]);
     }
 
     bool* dst = pPrevKeyboardStateA; const bool* src = pCurrKeyboardStateA;

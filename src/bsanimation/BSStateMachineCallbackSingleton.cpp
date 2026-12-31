@@ -101,9 +101,9 @@ void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingle
 {
     if ((arStateMachineC->unknown030 & 4) > 0)
     {
-        void* found = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
-        if (found)
-            BShkbAnimationGraph_PushSpeedContour(found, arContextC, arStateMachineC);
+        void* panimGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
+        if (panimGraph)
+            BShkbAnimationGraph_PushSpeedContour(panimGraph, arContextC, arStateMachineC);
     }
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl
@@ -136,9 +136,9 @@ void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactiva
 {
     if ((arStateMachineC->flags & 4) > 0)
     {
-        StateHandler* handler = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
-        if (handler)
-            BShkbAnimationGraph_PopSpeedContour(handler, arContextC, arStateMachineC);
+        StateHandler* panimGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
+        if (panimGraph)
+            BShkbAnimationGraph_PopSpeedContour(panimGraph, arContextC, arStateMachineC);
     }
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl

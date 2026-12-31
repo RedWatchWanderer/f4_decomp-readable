@@ -200,15 +200,15 @@ bool CombatCoverReservation::ReserveCover(CombatCoverLocation *apCoverLocation) 
   bool bReserved = false;
   ActorPtr spactor(apCoverLocation->hActor);
   if (spactor) {
-    float fWidth;
+    float fwidth;
     if (apCoverLocation->CoverEdgeSegment.IsFlagSet(2)) {
-      fWidth = apCoverLocation->CoverEdgeSegment.fStart[1] - apCoverLocation->CoverEdgeSegment.fStart[0];
+      fwidth = apCoverLocation->CoverEdgeSegment.fStart[1] - apCoverLocation->CoverEdgeSegment.fStart[0];
     } else {
       float fLength = Actor_GetForwardLength(spactor) * 2.0f;
       float fDiameter = Actor_GetWidth(spactor);
-      fWidth = fDiameter > fLength ? fDiameter : fLength;
+      fwidth = fDiameter > fLength ? fDiameter : fLength;
     }
-    fWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
+    fwidth = CombatCoverUtilities::CalculateReservationWidth(fwidth);
     if (SegmentArray.size == 0) {
       CombatCoverSegment segment;
       segment.pCoverLocation = 0;
@@ -220,9 +220,9 @@ bool CombatCoverReservation::ReserveCover(CombatCoverLocation *apCoverLocation) 
       CombatCoverSegment &rSegment = SegmentArray[i];
       if (!rSegment.pCoverLocation) {
         float fOffset = apCoverLocation->fCoverOffset;
-        float fHalf = fWidth * 0.5f - fReservationEpsilon;
+        float fHalf = fwidth * 0.5f - fReservationEpsilon;
         if (fOffset - fHalf >= rSegment.fStart && !(fHalf + fOffset > rSegment.fEnd)) {
-          ReserveCoverSegment(apCoverLocation, i, fWidth);
+          ReserveCoverSegment(apCoverLocation, i, fwidth);
           bReserved = true;
           break;
         }

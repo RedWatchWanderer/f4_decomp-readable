@@ -2249,15 +2249,15 @@ void TaskQueueInterface::QueueHavokDetach(TESObjectREFR* apRef)
         return;
     }
 
-    NiAVObject* node = apRef->vtable->Get3D(apRef);
+    NiAVObject* p3d = apRef->vtable->Get3D(apRef);
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.pTaskDataA[0].iData = TASK_HAVOKDETACH;
     task.pTaskDataA[1].pData = apRef;
-    task.pTaskDataA[2].pData = node;
+    task.pTaskDataA[2].pData = p3d;
     _InterlockedIncrement(&apRef->m_uiRefCount);
-    if (node) {
-        _InterlockedIncrement(&node->m_uiRefCount);
+    if (p3d) {
+        _InterlockedIncrement(&p3d->m_uiRefCount);
     }
     bool queued = false;
     if (TaskQueueInterface_bActive) {
@@ -7037,16 +7037,16 @@ struct IndexedBuffer {
 
 void ProcessLists_ForHighProcessArray_bool(IndexedBuffer* buffer, bool (*aVisitor)(uint32_t*))
 {
-    uint32_t index = 0;
+    uint32_t j = 0;
     bool keepGoing = true;
-    if (buffer->count > index) {
+    if (buffer->count > j) {
         do {
             if (!keepGoing)
                 break;
             uint32_t* items = buffer->items;
-            keepGoing = aVisitor(&items[index]);
-            ++index;
-        } while (index < buffer->count);
+            keepGoing = aVisitor(&items[j]);
+            ++j;
+        } while (j < buffer->count);
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_bool
@@ -7186,8 +7186,8 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 {
 	NiNodeSetEntry* entry = aTable->pTable;
 	if (entry != nullptr) {
-		for (uint32_t i = aTable->uiSize; i != 0; ++entry) {
-			--i;
+		for (uint32_t uisize = aTable->uiSize; uisize != 0; ++entry) {
+			--uisize;
 			if (entry->pNext != nullptr) {
 				aFunctor(entry->Item, entry->Item);
 				NiNode* object = entry->Item.m_pObject;
@@ -8405,11 +8405,11 @@ void  BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQue
 // table under their untagged key, then hands the old block back to the pool.
 void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    Cell16D* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    Cell16D* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -8436,21 +8436,21 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        Cell16D* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(self, self->buckets, s->entry >> 4, s);
+    if (poldTable != NULL) {
+        Cell16D* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
+                    BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(self, self->buckets, pentry->entry >> 4, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy
@@ -8476,10 +8476,10 @@ bool InsertPointerHashEntry(PointerHashTable* table, PointerHashEntry* entries,
 {
     if (entries) {
     uint32_t mask = table->capacity - 1;
-    PointerHashEntry* bucket = &entries[hash & static_cast<uint64_t>(mask)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(PointerHashEntry), value, sizeof(PointerHashEntry));
-        bucket->next = table->sentinel;
+    PointerHashEntry* phead = &entries[hash & static_cast<uint64_t>(mask)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(PointerHashEntry), value, sizeof(PointerHashEntry));
+        phead->next = table->sentinel;
         --table->freeCount;
         return true;
     }
@@ -8495,19 +8495,19 @@ bool InsertPointerHashEntry(PointerHashTable* table, PointerHashEntry* entries,
         --table->freeCount;
     }
 
-    PointerHashEntry* owner = &entries[static_cast<uint32_t>(bucket->key >> 4) & static_cast<uint64_t>(mask)];
-    if (bucket == owner) {
+    PointerHashEntry* pcoll = &entries[static_cast<uint32_t>(phead->key >> 4) & static_cast<uint64_t>(mask)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(PointerHashEntry), value, sizeof(PointerHashEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
 
-    while (owner->next != bucket)
-        owner = owner->next;
-    memcpy_s(freeEntry, sizeof(PointerHashEntry), bucket, sizeof(PointerHashEntry));
-    owner->next = freeEntry;
-    memcpy_s(bucket, sizeof(PointerHashEntry), value, sizeof(PointerHashEntry));
-    bucket->next = table->sentinel;
+    while (pcoll->next != phead)
+        pcoll = pcoll->next;
+    memcpy_s(freeEntry, sizeof(PointerHashEntry), phead, sizeof(PointerHashEntry));
+    pcoll->next = freeEntry;
+    memcpy_s(phead, sizeof(PointerHashEntry), value, sizeof(PointerHashEntry));
+    phead->next = table->sentinel;
     }
     return true;
     }

@@ -140,10 +140,10 @@ struct OverageCheck {
 
 // src: PC_PDB_2019 0x1413776c0
 void GameVM::HandleOverflows() {
-    uint32_t currentTime;
+    uint32_t uicurrentTimeC;
     {
         BSAutoLock<BSSpinLock> lock(kVMTimeLock);
-        currentTime = uiCurrentMenuModeTime;
+        uicurrentTimeC = uiCurrentMenuModeTime;
     }
 
     bool bissueWarning = false;
@@ -152,7 +152,7 @@ void GameVM::HandleOverflows() {
     bool bStackMem;
     {
         BSAutoLock<BSSpinLock> lock(kStatsWarningLock);
-        OverageCheck check(this, currentTime, bissueWarning);
+        OverageCheck check(this, uicurrentTimeC, bissueWarning);
         bSuspended = check(2, uiInitialSuspendOverageTime);
         bRunning = check(4, uiInitialRunningOverageTime);
         bStackMem = check(8, uiInitialStackMemoryOverageTime);

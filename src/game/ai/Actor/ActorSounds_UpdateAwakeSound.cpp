@@ -75,26 +75,26 @@ namespace ActorSounds {
 void ActorSounds::UpdateAwakeSound(Actor& arActor)
 {
     const BGSSoundDescriptorForm* descriptor = 0;
-    unsigned descriptorID = 0;
-    NiAVObject* object = TESObjectREFR_Get3D(&arActor);
-    if (object && TES_IsCellLoaded(tes_2, arActor.pParentCell, true)) {
-        const TESNPC* base = static_cast<const TESNPC*>(arActor.data.pObjectReference);
-        if (base) {
-            const CreatureSounds* sounds = base->GetEffectiveCreatureSounds();
-            if (sounds && !GetLifeStateStopsAwakeSound(arActor, *sounds) && !GetFurnitureStopsAwakeSound(arActor)) {
-                const BGSKeyword* filter = ActorUtils_GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
-                descriptor = CreatureSounds_PickCreatureSound(sounds, CreatureSounds_QAwakeTag(), filter);
-                descriptorID = descriptor ? descriptor->iFormID : 0;
+    unsigned uidesiredID = 0;
+    NiAVObject* p3d = TESObjectREFR_Get3D(&arActor);
+    if (p3d && TES_IsCellLoaded(tes_2, arActor.pParentCell, true)) {
+        const TESNPC* pnpc = static_cast<const TESNPC*>(arActor.data.pObjectReference);
+        if (pnpc) {
+            const CreatureSounds* pcreatureSounds = pnpc->GetEffectiveCreatureSounds();
+            if (pcreatureSounds && !GetLifeStateStopsAwakeSound(arActor, *pcreatureSounds) && !GetFurnitureStopsAwakeSound(arActor)) {
+                const BGSKeyword* pcurrArchetypeKeyword = ActorUtils_GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
+                descriptor = CreatureSounds_PickCreatureSound(pcreatureSounds, CreatureSounds_QAwakeTag(), pcurrArchetypeKeyword);
+                uidesiredID = descriptor ? descriptor->iFormID : 0;
             }
         }
     }
 
     BGSAwakeSoundData localData;
-    bool hadSound = ExtraDataList_GetCreatureAwakeSound(arActor.spExtraList, localData);
-    if (!descriptor && !hadSound)
+    bool bhasData = ExtraDataList_GetCreatureAwakeSound(arActor.spExtraList, localData);
+    if (!descriptor && !bhasData)
         return;
-    bool stopped = localData.eState != 0;
-    if (hadSound && (localData.uiSoundFormID != descriptorID || !descriptor || stopped)) {
+    bool buserStopped = localData.eState != 0;
+    if (bhasData && (localData.uiSoundFormID != uidesiredID || !descriptor || buserStopped)) {
         BSSoundHandle_FadeOutAndRelease(&localData.hSound, uAwakeSoundTransitionTimeMS_uValue_str);
         localData.hSound.iSoundID = ~0u;
         localData.hSound.bAssumeSuccess = false;
@@ -102,12 +102,12 @@ void ActorSounds::UpdateAwakeSound(Actor& arActor)
         localData.uiSoundFormID = 0;
     }
     if (descriptor) {
-        if (!stopped) {
-            if (localData.uiSoundFormID != descriptorID || !static_cast<unsigned char>(BSSoundHandle_IsValid(&localData.hSound))) {
-                float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), object->m_kWorld.m_Translate);
-                BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), localData.hSound, *descriptor, distance, 0, 0);
-                BSSoundHandle_SetObjectToFollow(&localData.hSound, object);
-                localData.uiSoundFormID = descriptorID;
+        if (!buserStopped) {
+            if (localData.uiSoundFormID != uidesiredID || !static_cast<unsigned char>(BSSoundHandle_IsValid(&localData.hSound))) {
+                float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), p3d->m_kWorld.m_Translate);
+                BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), localData.hSound, *descriptor, fdistance, 0, 0);
+                BSSoundHandle_SetObjectToFollow(&localData.hSound, p3d);
+                localData.uiSoundFormID = uidesiredID;
             }
             BSSoundHandle_SetVolume(&localData.hSound, localData.fVolume);
             if (!BSSoundHandle_IsPlaying(&localData.hSound))

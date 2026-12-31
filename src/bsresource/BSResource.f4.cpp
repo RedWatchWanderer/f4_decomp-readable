@@ -435,8 +435,8 @@ int GlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char*
 {
     BSAutoLock guard(&lock);
     int result = 1;
-    for (Entry* node = head; node && result; node = node->next)
-        result = arFunctor(node->location, apPath);
+    for (Entry* pcurr = head; pcurr && result; pcurr = pcurr->next)
+        result = arFunctor(pcurr->location, apPath);
     return result;
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream
@@ -515,8 +515,8 @@ ErrorCode GlobalLocations::Traverse<TCreateStreamFunctor<BSTSmartPointer<Stream>
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
     ErrorCode eResult = kErrorNotExist;
-    for (Node* pNode = pHead; pNode && eResult != kErrorNone; pNode = pNode->pNext)
-        eResult = arFunctor(pNode->pLocation, apPath);
+    for (Node* pcurr = pHead; pcurr && eResult != kErrorNone; pcurr = pcurr->pNext)
+        eResult = arFunctor(pcurr->pLocation, apPath);
     return eResult;
 }
 }
@@ -579,9 +579,9 @@ uint32_t GlobalLocations::Traverse(void* apPath, GetInfoFunctor* arFunctor)
 {
     S_LockGuard guard(&m_o14);
     uint32_t result = 1;
-    for (Entry* node = m_o20; node && result; node = node->m_o0)
+    for (Entry* pcurr = m_o20; pcurr && result; pcurr = pcurr->m_o0)
     {
-        result = node->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
+        result = pcurr->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
     }
     return result;
 }
@@ -707,21 +707,21 @@ static __forceinline void ProcessFinalPrefix(const char* prefix, RegisterPrefixC
 void RegisterResourcePrefixes(const char* str, RegisterPrefixCtx* ctx) {
     char buf[260];
     char* out = nullptr;
-    int ch = 0;
+    int c = 0;
     int state = 0;
     while (state != 2) {
         switch (state) {
         case 0:
-            ch = *str++;
-            if (ch == 0) {
+            c = *str++;
+            if (c == 0) {
                 state = 2;
-            } else if (ch != '\t' && ch != ' ') {
+            } else if (c != '\t' && c != ' ') {
                 state = 1;
                 out = buf;
             }
             break;
         case 1:
-            switch (ch) {
+            switch (c) {
             case 0:
                 *out = 0;
                 ProcessFinalPrefix(buf, ctx);
@@ -733,8 +733,8 @@ void RegisterResourcePrefixes(const char* str, RegisterPrefixCtx* ctx) {
                 state = 0;
                 break;
             default:
-                *out++ = static_cast<char>(ch);
-                ch = *str++;
+                *out++ = static_cast<char>(c);
+                c = *str++;
                 break;
             }
             break;
@@ -1516,9 +1516,9 @@ public:
 void GlobalLocations::BSResource_GlobalLocations_DoUnmount()
 {
     BSAutoLock guard(&lock);
-    for (LocationEntry* e = head; e; e = e->next)
+    for (LocationEntry* pcurr = head; pcurr; pcurr = pcurr->next)
     {
-        Location* loc = e->location;
+        Location* loc = pcurr->location;
         if (loc->state)
             loc->Update();
     }

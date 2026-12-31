@@ -255,23 +255,23 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
     fArmCondition = fArmCondition >= 0 ? fArmCondition : 0;
     fArmCondition = fArmCondition * fArmConditionMult + fArmConditionBase;
     float fDistance = Length3(pPlayer_2->data.Location - arTarget.data.Location);
-    float fDistanceTerm;
-    float fMaxRange = aWeapon.pObject ? aWeapon.GetMaxRange() : 0.0f;
-    if (fMaxRange > 0 && fVATSChanceWeaponDistanceMultiplier.uValue.f > 0)
-        fDistanceTerm = ClampLow(1 - fDistance / (fMaxRange * fVATSChanceWeaponDistanceMultiplier.uValue.f), fVATSChanceDistanceTermMin.uValue.f, 1);
+    float fdistanceTerm;
+    float fweaponMaxRange = aWeapon.pObject ? aWeapon.GetMaxRange() : 0.0f;
+    if (fweaponMaxRange > 0 && fVATSChanceWeaponDistanceMultiplier.uValue.f > 0)
+        fdistanceTerm = ClampLow(1 - fDistance / (fweaponMaxRange * fVATSChanceWeaponDistanceMultiplier.uValue.f), fVATSChanceDistanceTermMin.uValue.f, 1);
     else
-        fDistanceTerm = 1;
-    BGSAimModel* pAimModel = aWeapon.pObject ? aWeapon.GetAimModel() : 0;
-    if (pAimModel)
+        fdistanceTerm = 1;
+    BGSAimModel* paimModel = aWeapon.pObject ? aWeapon.GetAimModel() : 0;
+    if (paimModel)
     {
-        float fCone = Clamp(pAimModel->fConeMinDegrees / fVATSChanceConeDistanceMaxDegrees.uValue.f, 0, 1);
+        float fCone = Clamp(paimModel->fConeMinDegrees / fVATSChanceConeDistanceMaxDegrees.uValue.f, 0, 1);
         float fConeDistance = (1 - fCone) * fVATSChanceConeDistanceMult.uValue.f + fVATSChanceConeDistanceOffset.uValue.f;
         if (fConeDistance > 0)
-            fDistanceTerm += fVATSChanceConeDistanceBonus.uValue.f * Clamp(1 - fDistance / fConeDistance, 0, 1);
+            fdistanceTerm += fVATSChanceConeDistanceBonus.uValue.f * Clamp(1 - fDistance / fConeDistance, 0, 1);
     }
     float fchanceToHit = (fVATSChancePerceptionMultiplier.uValue.f * fPerception + fVATSChanceWeaponBaseMultiplier.uValue.f * fAccuracy + fVATSChanceWeaponPerceptionOffset.uValue.f)
         * (fArmCondition * fVisibility) * (fVATSChanceBodyPartMultiplier.uValue.f * fBodyTerm + fVATSChanceBodyPartOffset.uValue.f)
-        * (fVATSChanceDistanceMultiplier.uValue.f * fDistanceTerm + fVATSChanceDistanceOffset.uValue.f) + fVATSChanceOffset.uValue.f;
+        * (fVATSChanceDistanceMultiplier.uValue.f * fdistanceTerm + fVATSChanceDistanceOffset.uValue.f) + fVATSChanceOffset.uValue.f;
     if (aWeapon.pObject && static_cast<unsigned int>(aWeapon.pObject->weaponData.cType + 1) > 7)
     {
         if (fVisibility > 0)

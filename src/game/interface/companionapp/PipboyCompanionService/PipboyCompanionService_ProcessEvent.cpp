@@ -143,39 +143,39 @@ BSEventNotifyControl PipboyCompanionService::ProcessEvent(const LocalMapPostRend
 {
     BSGraphics::TextureAccess textureAccess;
     int uiWidth;
-    int uiHeight;
-    unsigned int DepthPitch;
+    int textureHeight;
+    unsigned int memorySize;
     unsigned char* pOldMapData;
     void* pMapData;
-    unsigned int uiNewSize;
+    unsigned int memorySizeWithHeader;
 
     uiWidth = (int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_20_uiWidth;
-    uiHeight = (int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_20_uiHeight;
+    textureHeight = (int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_20_uiHeight;
     BSGraphics::BSGraphics_gRenderer.Lock();
 
     BSGraphics::BSGraphics_gRenderer.MapTexture(spLocalMapTexture.m_pObject->pRendererTexture, BSGraphics::MAP_READ, textureAccess);
-    DepthPitch = textureAccess.MappedResource.DepthPitch;
+    memorySize = textureAccess.MappedResource.DepthPitch;
     pOldMapData = pCachedMapData;
     pMapData = textureAccess.MappedResource.pData;
-    uiNewSize = DepthPitch + 32;
+    memorySizeWithHeader = memorySize + 32;
 
     if (pOldMapData == nullptr)
     {
-        void* newData = MemoryManager::Instance().Allocate(uiNewSize, 0, false);
-        pCachedMapMemorySize = uiNewSize;
+        void* newData = MemoryManager::Instance().Allocate(memorySizeWithHeader, 0, false);
+        pCachedMapMemorySize = memorySizeWithHeader;
         pCachedMapData = (unsigned char*)newData;
     }
-    else if (pCachedMapMemorySize != uiNewSize)
+    else if (pCachedMapMemorySize != memorySizeWithHeader)
     {
         MemoryManager::Instance().Deallocate(pOldMapData, false);
-        void* newData = MemoryManager::Instance().Allocate(uiNewSize, 0, false);
-        pCachedMapMemorySize = uiNewSize;
+        void* newData = MemoryManager::Instance().Allocate(memorySizeWithHeader, 0, false);
+        pCachedMapMemorySize = memorySizeWithHeader;
         pCachedMapData = (unsigned char*)newData;
     }
 
-    memcpy_s(pCachedMapData + 32, DepthPitch, pMapData, DepthPitch);
+    memcpy_s(pCachedMapData + 32, memorySize, pMapData, memorySize);
     WriteInt(uiWidth, 0, pCachedMapData);
-    WriteInt(uiHeight, 4, pCachedMapData);
+    WriteInt(textureHeight, 4, pCachedMapData);
     WriteFloat(e.TopLeft.x, 8, pCachedMapData);
     WriteFloat(e.TopLeft.y, 12, pCachedMapData);
     WriteFloat(e.TopRight.x, 16, pCachedMapData);

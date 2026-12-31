@@ -16,10 +16,10 @@ struct MemoryContextScope {
 // src: PC_PDB_2019 0x14014fa60
 void TESDescription::CopyComponent(BaseFormComponent* apCopyFC) {
     MemoryContextScope scope(0x62);
-    TESDescription* pCopy = dynamic_cast<TESDescription*>(apCopyFC);
-    if (pCopy) {
-        DescriptionText = pCopy->DescriptionText;
-        uiFileOffset = pCopy->uiFileOffset;
-        uiChunkOffset = pCopy->uiChunkOffset;
+    TESDescription* pcopy = dynamic_cast<TESDescription*>(apCopyFC);
+    if (pcopy) {
+        DescriptionText = pcopy->DescriptionText;
+        uiFileOffset = pcopy->uiFileOffset;
+        uiChunkOffset = pcopy->uiChunkOffset;
     }
 }

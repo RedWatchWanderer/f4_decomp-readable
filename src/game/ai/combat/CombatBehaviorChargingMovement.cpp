@@ -2821,9 +2821,9 @@ bool CombatBehaviorChargePast::BuildPath()
                 Sprint = true;
         }
 
-        float fRadius = Actor_GetWidth(spattacker.pPointer);
+        float fattackerRadius = Actor_GetWidth(spattacker.pPointer);
         __declspec(align(16)) NiPoint3A destination = CalculateDestination();
-        spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, destination, fRadius, Sprint ? 7 : 5);
+        spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, destination, fattackerRadius, Sprint ? 7 : 5);
         spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_5);
         spPath->Start();
         SavedTargetPos.NiPoint3::operator=(sptarget.pPointer->GetLocationOnActor());
@@ -5182,12 +5182,12 @@ public:
 float CombatPathingSearchPolicyCharge::CalculateCost(const CombatNavmeshSearchNode& arStartLocation,
     const CombatNavmeshSearchNode& arEndLocation, const BSFastNavmeshEdgeHandle& arConnection, float afDistance)
 {
-    float fCost = CombatPathingSearchPolicyStandard::CalculateCost(arStartLocation, arEndLocation, arConnection,
+    float fcost = CombatPathingSearchPolicyStandard::CalculateCost(arStartLocation, arEndLocation, arConnection,
         afDistance);
 
     unsigned int uiLevel = GetChargeLevel();
     if (uiLevel / 2)
-        fCost *= (float)((uiLevel / 2 + 1) / 2) * fCombatChargingDirectionOffsetCostMult_uValue_str;
+        fcost *= (float)((uiLevel / 2 + 1) / 2) * fCombatChargingDirectionOffsetCostMult_uValue_str;
 
     float fScale = real_3f800000 / fCombatChargingLocationGridSize_uValue_str;
     int iX = (int)(fScale * arEndLocation.Location.x);
@@ -5196,8 +5196,8 @@ float CombatPathingSearchPolicyCharge::CalculateCost(const CombatNavmeshSearchNo
 
     BSTTuple<unsigned char, bool> nodeData;
     if (NodeMap.GetAt(uiKey, nodeData) && nodeData.first)
-        fCost *= (float)((nodeData.first + 1) / 2) * fCombatChargingAngleOffsetCostMult_uValue_str;
-    return fCost;
+        fcost *= (float)((nodeData.first + 1) / 2) * fCombatChargingAngleOffsetCostMult_uValue_str;
+    return fcost;
 }
 }   // namespace ns_CombatPathingSearchPolicyCharge_CalculateCost
 
@@ -5329,11 +5329,11 @@ void CombatPathingSearchPolicyCharge::Setup(CombatNavmeshSearch* apSearch)
     }
     else
     {
-        uint32_t dir = this->spSearchData->uiDirection & 1;
+        uint32_t uileft = this->spSearchData->uiDirection & 1;
         uint32_t i = 0;
         if (iCombatChargingDirectionOffsetCount.uValue.u + 1 != 0)
         {
-            uint32_t d = dir;
+            uint32_t d = uileft;
             do
             {
                 this->spSearchData->uiDirection = d;
@@ -5348,7 +5348,7 @@ void CombatPathingSearchPolicyCharge::Setup(CombatNavmeshSearch* apSearch)
         vec.y = startNode.Location.y - goalLocation->y;
         vec.z = startNode.Location.z - goalLocation->z;
         float delta;
-        if (dir != 0)
+        if (uileft != 0)
         {
             float startAngle = this->spSearchData->fStartAngle;
             delta = startAngle - NiPoint3_GetZAngleFromVector(&vec);
@@ -8302,30 +8302,30 @@ void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
 
 void BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* node = *appNode;
-	if (node)
+	TreeNode* pnode = *appNode;
+	if (pnode)
 	{
-		uint32_t count = node->count;
-		if (count)
+		uint32_t uientry = pnode->count;
+		if (uientry)
 		{
-			TreeNode** child = node->children;
+			TreeNode** ppcurr = pnode->children;
 			do
 			{
-				BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, child, arFunctor, abFreeMemory);
-				++child;
-			} while (--count);
-			BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, child, arFunctor, abFreeMemory);
+				BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, ppcurr, arFunctor, abFreeMemory);
+				++ppcurr;
+			} while (--uientry);
+			BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, ppcurr, arFunctor, abFreeMemory);
 		}
 		if (abFreeMemory)
 		{
-			BSTObjectArenaHeapAlloc_Deallocate(pool, node);
+			BSTObjectArenaHeapAlloc_Deallocate(pool, pnode);
 			pool->unk04 -= 84;
 		}
 		else
 		{
-			node->children[0] = pool->freeList;
-			node->count = 0;
-			pool->freeList = node;
+			pnode->children[0] = pool->freeList;
+			pnode->count = 0;
+			pool->freeList = pnode;
 		}
 	}
 	*appNode = 0;
@@ -12973,9 +12973,9 @@ void OwnerStub::BSTScatterTableBase_KillTable_BSTTuple_uchar(void (*aFunctor)(No
     NodeStub *node = this->list;
 
     if (node != 0) {
-        unsigned int count = this->count;
-        while (count != 0) {
-            --count;
+        unsigned int uisize = this->count;
+        while (uisize != 0) {
+            --uisize;
             if (node->field8 != 0) {
                 aFunctor(node, &node->field4);
                 node->field8 = 0;
@@ -13571,32 +13571,32 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_NoOpPrevious
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -13652,13 +13652,13 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(HashTable* table
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -13666,18 +13666,18 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(HashTable* table
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -13748,17 +13748,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->entryList_3018, index, item, arg3, arg4);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->entryList_3018, index, item, arg3, arg4);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(self);
-        result = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->entryList_3018, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->entryList_3018, index, item, arg3, arg4);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x14085b560  bscore/BSTScatterTable.h:1058
@@ -16164,11 +16164,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorChargePast(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorChargePast
@@ -16256,11 +16256,11 @@ class CombatBehaviorContextChargingMovement
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegate<Event> delegate;
-    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(thread, static_cast<Behavior*>(this));
+    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
-    thread->pCombatGroup->pEventSource->Register(CombatEventT_CombatActorHitEvent_uiEventID, delegate);
+    pthread->pCombatGroup->pEventSource->Register(CombatEventT_CombatActorHitEvent_uiEventID, delegate);
 }
 
 template CombatBehaviorEventSink<CombatBehaviorContextChargingMovement, const CombatActorHitEvent>::CombatBehaviorEventSink();
@@ -16298,12 +16298,12 @@ extern "C" void CombatEventSource_Register(void* target, uint32_t id, CallbackCo
 // CombatBehaviorEventSink_ctor_CombatBehaviorContextChargingMovement: registers a callback context for the supplied argument.
 void* CombatBehaviorEventSink_ctor_CombatBehaviorContextChargingMovement(char* arg)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     CallbackContext delegate;
     char* adjusted = arg ? (arg - 0x11) : nullptr;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, state, (intptr_t)adjusted);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, (intptr_t)adjusted);
     delegate.callback = (void*)&CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent;
-    CombatEventSource_Register(state->registry->handler, CombatEventT_CombatMeleeAttackEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->registry->handler, CombatEventT_CombatMeleeAttackEvent_uiEventID, &delegate);
     return arg;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatMeleeAttackEvent
@@ -16344,11 +16344,11 @@ void CombatEventSource_Register(WorkQueue* queue, uint32_t category, WorkRequest
 
 uintptr_t CombatBehaviorEventSink_ctor_CombatBehaviorFlipDynamicObject(uintptr_t handle)
 {
-    WorkContext* context = CombatBehaviorController_pCurrentThread;
+    WorkContext* pthread = CombatBehaviorController_pCurrentThread;
     WorkRequest delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate.range, context, handle ? handle - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate.range, pthread, handle ? handle - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject;
-    CombatEventSource_Register(context->group->queue, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->group->queue, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
     return handle;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorFlipDynamicObject
@@ -16383,11 +16383,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe
@@ -16422,11 +16422,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway
@@ -16461,11 +16461,11 @@ void CombatEventSource_Register(Target* target, int id, Request* request);
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     Request delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWithdraw;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatNonSupportContactEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw

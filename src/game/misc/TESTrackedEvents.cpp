@@ -604,9 +604,9 @@ void BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler(const BGSKeywordFo
 {
     for (unsigned int i = 0; i < apForm->uiNumKeywords; ++i)
         arFunc(apForm->pKeywordsA[i]);
-    BGSKeyword* pDefault = apForm->GetDefaultKeyword();
-    if (pDefault)
-        arFunc(pDefault);
+    BGSKeyword* pdef = apForm->GetDefaultKeyword();
+    if (pdef)
+        arFunc(pdef);
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler
 
@@ -658,7 +658,7 @@ struct ActorKillToMiscStatHandler : public BSTEventSink<ActorKill::Event>
 // src: PC_PDB_2019 0x140d66f90
 BSContainer::ForEachResult ActorKillToMiscStatHandler::operator()(const BGSKeyword* apKeyword)
 {
-    const BGSKeyword* first = ActorTypeHuman_DO_pForm;
+    const BGSKeyword* pkwPerson = ActorTypeHuman_DO_pForm;
     const TESForm* second = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[260];
     const TESForm* third = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[262];
 
@@ -667,7 +667,7 @@ BSContainer::ForEachResult ActorKillToMiscStatHandler::operator()(const BGSKeywo
         MiscStatManager::Increment(TESTrackedEvents_strSynthsKilled, true);
         bStatIncremented = true;
     }
-    else if (apKeyword == first)
+    else if (apKeyword == pkwPerson)
     {
         MiscStatManager::Increment(TESTrackedEvents_strPeopleKilled, true);
         bStatIncremented = true;
@@ -3748,26 +3748,26 @@ public:
 
 int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& arEvt, void* source)
 {
-    ConsumableItemForm* item = arEvt.pItem;
-    if (item && arEvt.pEquipper && arEvt.pEquipper == TESObjectREFR_pPlayerRefr) {
-        if (item->cFormType == 0x30) {
+    ConsumableItemForm* palchItem = arEvt.pItem;
+    if (palchItem && arEvt.pEquipper && arEvt.pEquipper == TESObjectREFR_pPlayerRefr) {
+        if (palchItem->cFormType == 0x30) {
             TESForm* firstKeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[392];
-            if (item->HasKeyword(firstKeyword, 0)) {
+            if (palchItem->HasKeyword(firstKeyword, 0)) {
                 MiscStatManager::Increment(TESTrackedEvents_strFoodEaten, true);
             } else {
                 TESForm* secondKeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[390];
-                if (item->HasKeyword(secondKeyword, 0)) {
+                if (palchItem->HasKeyword(secondKeyword, 0)) {
                     MiscStatManager::Increment(TESTrackedEvents_strChemsTaken, true);
                 }
             }
-            if (item->HasKeyword(KeywordStimpakObject_pForm, 0)) {
+            if (palchItem->HasKeyword(KeywordStimpakObject_pForm, 0)) {
                 MiscStatManager::Increment(TESTrackedEvents_strStimpaksTaken, true);
-            } else if (item == RadAwayObject_pForm) {
+            } else if (palchItem == RadAwayObject_pForm) {
                 MiscStatManager::Increment(TESTrackedEvents_strRadAwayTaken, true);
-            } else if (item == RadXObject_pForm) {
+            } else if (palchItem == RadXObject_pForm) {
                 MiscStatManager::Increment(TESTrackedEvents_strRadXTaken, true);
             }
-        } else if (item->cFormType == 0x21 && item->IsFood()) {
+        } else if (palchItem->cFormType == 0x21 && palchItem->IsFood()) {
             MiscStatManager::Increment(TESTrackedEvents_strFoodEaten, true);
         }
     }
@@ -4291,12 +4291,12 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt
         void* pCreatedItem = pRecipe->pCreatedItem;
         if (pCreatedItem != nullptr)
         {
-            BGSKeywordForm* formAsKeywordForm = reinterpret_cast<BGSKeywordForm*>(BGSKeywordForm_GetFormAsKeywordForm(pCreatedItem));
-            if (formAsKeywordForm != nullptr)
+            BGSKeywordForm* pkeywordForm = reinterpret_cast<BGSKeywordForm*>(BGSKeywordForm_GetFormAsKeywordForm(pCreatedItem));
+            if (pkeywordForm != nullptr)
             {
                 // CraftedItemDLC03
                 const void* keyword = (const void*)CraftedItemDLC03_DO_pForm;
-                if (formAsKeywordForm->keywordFormBase.HasKeyword(keyword, nullptr))
+                if (pkeywordForm->keywordFormBase.HasKeyword(keyword, nullptr))
                 {
                     MiscStatManager_Increment(TESTrackedEvents_strItemsCraftedDLC03, true); // strItemsCraftedDLC03
                     return Continue;
@@ -4304,7 +4304,7 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt
 
                 // NukaColaRecipe
                 keyword = (const void*)NukaColaRecipe_DO_pForm;
-                if (formAsKeywordForm->keywordFormBase.HasKeyword(keyword, nullptr))
+                if (pkeywordForm->keywordFormBase.HasKeyword(keyword, nullptr))
                 {
                     MiscStatManager_Increment(TESTrackedEvents_strNukaColaFlavorsCreated, true); // strNukaColaFlavorsCreated
                 }
@@ -4929,13 +4929,13 @@ extern "C" void* pPlayer_2;
 
 extern "C" int InventoryToMiscStatHandler_UpdateMaxGold()
 {
-    int ebx = MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, 0, true);
+    int imax = MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, 0, true);
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    int eax = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x38));
-    if (eax > ebx) {
-        return MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, eax - ebx, true);
+    int iwholeCount = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x38));
+    if (iwholeCount > imax) {
+        return MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, iwholeCount - imax, true);
     }
-    return eax;
+    return iwholeCount;
 }
 }   // namespace ns_InventoryToMiscStatHandler_UpdateMaxGold
 

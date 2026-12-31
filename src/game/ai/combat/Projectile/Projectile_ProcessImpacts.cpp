@@ -1236,17 +1236,17 @@ bool Projectile::ProcessImpacts()
                 {
                     pImpactDataSet = pAVEffect->GetImpactDataSet(((uiFlags >> 28) & 1) != 0);
                 }
-                BGSImpactData* pImpactData;
+                BGSImpactData* pimpactData;
                 if (pImpactDataSet && pImpact->pMaterialType)
                 {
-                    pImpactData = pImpactDataSet->GetImpactData(pImpact->pMaterialType);
+                    pimpactData = pImpactDataSet->GetImpactData(pImpact->pMaterialType);
                 }
                 else
                 {
-                    pImpactData = nullptr;
+                    pimpactData = nullptr;
                 }
                 ApplyDecals(pImpact->kLocation, pImpact->kNormal,
-                            pImpact->pMaterialType ? pImpact->pMaterialType->uiMaterialID : 0, false, pImpactData, 0,
+                            pImpact->pMaterialType ? pImpact->pMaterialType->uiMaterialID : 0, false, pimpactData, 0,
                             false, pImpact);
                 if (pImpact->hImpactDecalQuery.IsValid())
                 {
@@ -1274,12 +1274,12 @@ bool Projectile::ProcessImpacts()
                                                         &WeaponSource, &shooterInstance, &fmaxChance);
                         float fminChance = fRicochetMaxChanceMult_uValue_str * fmaxChance;
                         ActorValueInfo* permanentInfo = ActorValue::QInstance().pHEALTH;
-                        float fPermanentHealth = pcollideeActor->GetPermanentActorValue(*permanentInfo);
+                        float fmaxHealth = pcollideeActor->GetPermanentActorValue(*permanentInfo);
                         float fHealthPercent;
-                        if (fPermanentHealth > 0.0f)
+                        if (fmaxHealth > 0.0f)
                         {
                             ActorValueInfo* currentInfo = ActorValue::QInstance().pHEALTH;
-                            fHealthPercent = pcollideeActor->GetActorValue(*currentInfo) / fPermanentHealth;
+                            fHealthPercent = pcollideeActor->GetActorValue(*currentInfo) / fmaxHealth;
                         }
                         else
                         {
@@ -1309,14 +1309,14 @@ bool Projectile::ProcessImpacts()
                             NiPointer<NiAVObject> sp3D = spshooter->GetCurrent3D();
                             if (pShooterActor && pBodyPartData && sp3D)
                             {
-                                BGSBodyPart* pBodyPart = pBodyPartData->GetBodyPart(impact.eDamageLimb);
-                                if (!pBodyPart)
+                                BGSBodyPart* ptargetPart = pBodyPartData->GetBodyPart(impact.eDamageLimb);
+                                if (!ptargetPart)
                                 {
-                                    pBodyPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
+                                    ptargetPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
                                 }
-                                if (pBodyPart)
+                                if (ptargetPart)
                                 {
-                                    spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, pBodyPart->sPartNode, true, true);
+                                    spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, ptargetPart->sPartNode, true, true);
                                     if (spTargetLimbObj)
                                     {
                                         newLocation = spTargetLimbObj->kWorld.m_Translate;
@@ -1390,13 +1390,13 @@ bool Projectile::ProcessImpacts()
                                 BSAutoReadLock kLock(&pExtraList->kExtraRWLock);
                                 pBreakable = static_cast<ExtraObjectBreakable*>(pExtraList->kExtraList.GetExtraData(0xc6));
                             }
-                            const hknpBody* pBody = nullptr;
+                            const hknpBody* pbody = nullptr;
                             if (impact.spColObj)
                             {
-                                pBody = impact.spColObj->GetBody();
+                                pbody = impact.spColObj->GetBody();
                             }
                             if (((spcollidee->iFormFlags >> 24) & 1) ||
-                                (pBody && (pBody->m_flags & 2) && !(pBody->m_flags & 4)))
+                                (pbody && (pbody->m_flags & 2) && !(pbody->m_flags & 4)))
                             {
                                 spcollidee->SetVelocity(GetVelocity());
                             }
@@ -1448,10 +1448,10 @@ bool Projectile::ProcessImpacts()
                             }
                             if (!impact.bContinuousUpdate)
                             {
-                                MagicCaster* pCaster = DetermineMagicCaster();
-                                if (pCaster)
+                                MagicCaster* pcaster = DetermineMagicCaster();
+                                if (pcaster)
                                 {
-                                    pCaster->FindTargets(impact.kLocation, this, spcollidee, -1.0f, -1.0f, false, false);
+                                    pcaster->FindTargets(impact.kLocation, this, spcollidee, -1.0f, -1.0f, false, false);
                                 }
                             }
                             if ((static_cast<unsigned char>(spcollidee->iFormFlags >> 23) & 1) && spshooter &&

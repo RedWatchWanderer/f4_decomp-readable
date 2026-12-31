@@ -344,12 +344,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(Variabl
 	Return_14144f550* (*apStub)(IVirtualMachine_14144f550*, unsigned int, Self_14144f550*), VirtualMachine_14144f550* apVM,
 	unsigned int auiStackID, Variable_14144f550& arRetValue)
 {
-	Self_14144f550* pSelf = reinterpret_cast<Self_14144f550*>(BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14144f550* self = reinterpret_cast<Self_14144f550*>(BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_14144f550 kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144f550*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144f550*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

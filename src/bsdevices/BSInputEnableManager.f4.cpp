@@ -868,17 +868,17 @@ bool BSInputEnableManager_lambda_3abba1c1_operator_call::operator()(unsigned int
 		atexit(atexit_lambda_3abba1c1_operator_sUnknownFlagC);
 	}
 	arName = sUnknownFlagC_BSInputEnableManager;
-	bool bFound = false;
-	unsigned int i = 0;
+	bool bretVal = false;
+	unsigned int uicurFlag = 0;
 	do {
-		if (i >= 11)
+		if (uicurFlag >= 11)
 			break;
-		bFound = kFlagReferenceMapC_BSInputEnableManager[i].uiFlag == auiFlag;
-		if (bFound)
-			arName = kFlagReferenceMapC_BSInputEnableManager[i].pName;
-		++i;
-	} while (!bFound);
-	return bFound;
+		bretVal = kFlagReferenceMapC_BSInputEnableManager[uicurFlag].uiFlag == auiFlag;
+		if (bretVal)
+			arName = kFlagReferenceMapC_BSInputEnableManager[uicurFlag].pName;
+		++uicurFlag;
+	} while (!bretVal);
+	return bretVal;
 }
 }   // namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call
 

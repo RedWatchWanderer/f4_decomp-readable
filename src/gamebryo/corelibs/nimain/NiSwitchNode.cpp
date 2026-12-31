@@ -848,9 +848,9 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
                     controller->OnVisible(culler);
                 }
             }
-            SwitchChild* child = node->children[(uint32_t)node->index];
-            if (child) {
-                child->OnVisible(culler);
+            SwitchChild* pkChild = node->children[(uint32_t)node->index];
+            if (pkChild) {
+                pkChild->OnVisible(culler);
             }
         }
     } else {
@@ -1443,8 +1443,8 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
     if (static_cast<int32_t>(index) < 0)
         return;
 
-    NiAVObject* animation = controller->m_kChildren_m_pBase[index];
-    if (!animation)
+    NiAVObject* pkChild = controller->m_kChildren_m_pBase[index];
+    if (!pkChild)
         return;
 
     if (controller->m_kChildRevID.values[index] != controller->m_uiRevID)
@@ -1456,9 +1456,9 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
         UpdateData.enabled = (controller->m_uFlags & 2) ? true : false;
         UpdateData.startOffset = 0;
         UpdateData.endOffset = 0;
-        animation->dispatch->update(animation, &UpdateData, false);
+        pkChild->dispatch->update(pkChild, &UpdateData, false);
     }
-    NiAVObject_Cull(animation, kCuller);
+    NiAVObject_Cull(pkChild, kCuller);
 }
 }   // namespace ns_NiSwitchNode_OnVisible
 

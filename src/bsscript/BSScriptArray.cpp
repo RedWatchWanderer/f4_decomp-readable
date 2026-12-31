@@ -194,25 +194,25 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadIn
         __int64 eighth;
     } uicurElement;
     unsigned int value3;
-    unsigned char flag;
+    unsigned char bretVal;
     __int64 value4;
     __int64 third2;
     __int64 sixth2;
     __int64 fifth2;
     value3 = 0;
-    flag = 1;
+    bretVal = 1;
     uicurElement.first = value3;
     again:
     if (value3 < (unsigned int)*(int*)(obj + 0x28)) {
-        if (flag != 0) {
+        if (bretVal != 0) {
             if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + *(__int64*)(obj + 0x18), arStorage, aSaveLoadInterface) != 0) {
-                flag = 1;
+                bretVal = 1;
                 goto done;
             }
         }
         value4 = (__int64)&uicurElement;
         third2 = (__int64)&uicurElement.third;
-        flag = 0;
+        bretVal = 0;
         uicurElement.sixth = aSaveLoadInterface;
         uicurElement.seventh = obj;
         uicurElement.eighth = value4;
@@ -228,9 +228,9 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadIn
         done:
         value3 = (unsigned int)uicurElement.first + 1;
         uicurElement.first = value3;
-        if (flag != 0) goto again;
+        if (bretVal != 0) goto again;
     }
-    return (unsigned int)flag;
+    return (unsigned int)bretVal;
 }
 }   // namespace ns_BSScript_Array_SaveArray
 

@@ -1538,24 +1538,24 @@ void BuildClothJobs(BSJobs::JobList* apJobList) {
 
     TESObjectCELL* pCell = pPlayer_2->parentCell;
     if (pCell) {
-        bhkWorld* pWorld = pCell->GetHavokWorld();
-        if (pWorld) {
+        bhkWorld* pworld = pCell->GetHavokWorld();
+        if (pworld) {
             Sky* pSky = Sky::GetInstance();
             if (pSky) {
                 if (!pPlayer_2->GetInterior()) {
-                    pWorld->SetGlobalWindActivated(true);
+                    pworld->SetGlobalWindActivated(true);
                     WindUpdateData updateData;
                     pSky->GetWindUpdateData(updateData);
-                    pWorld->UpdateGlobalWindValues(updateData);
+                    pworld->UpdateGlobalWindValues(updateData);
                 } else {
-                    pWorld->SetGlobalWindActivated(false);
+                    pworld->SetGlobalWindActivated(false);
                 }
             }
             if (JobListManager_pPlayerClothJobList->IsSubmitted()) {
                 BSJobs_JobList_Wait(JobListManager_pPlayerClothJobList);
             }
-            pWorld->InitializeClothJobs(BSJobs_GetNumJobThreads());
-            pWorld->BuildClothJobsForStep(apJobList, &NonPlayerClothFilter);
+            pworld->InitializeClothJobs(BSJobs_GetNumJobThreads());
+            pworld->BuildClothJobsForStep(apJobList, &NonPlayerClothFilter);
         }
     }
 
@@ -2495,11 +2495,11 @@ bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** arpE
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;

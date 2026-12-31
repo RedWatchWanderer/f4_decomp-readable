@@ -2153,12 +2153,12 @@ struct StringElementArray {
 // src: reasoned name (one instance of an array template). Destroys count elements from the index.
 void BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems(StringElementArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    StringElement* element = array->data + aiStartIndex;
+    StringElement* ploc = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t left = aiCount;
         do {
-            BSFixedString_dtor(element);
-            ++element;
+            BSFixedString_dtor(ploc);
+            ++ploc;
         } while (--left);
     }
 }

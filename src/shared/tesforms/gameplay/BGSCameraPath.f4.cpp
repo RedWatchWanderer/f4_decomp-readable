@@ -70,12 +70,12 @@ BGSCameraPath::~BGSCameraPath()
         } else {
             NiFormArray* roots = BGSCameraPathManager_GetRootPathArray(pCameraPathManager);
             if (roots) {
-                unsigned index = NiFormArray_GetIndexForForm(roots, this);
-                if (index != unsigned(-1)) {
-                    BGSCameraPath* next = static_cast<BGSCameraPath*>(NiFormArray_GetFormAt(roots, index + 1));
-                    if (next)
-                        next->pPrevPath = pPrevPath;
-                    NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(roots, index);
+                unsigned iindex = NiFormArray_GetIndexForForm(roots, this);
+                if (iindex != unsigned(-1)) {
+                    BGSCameraPath* pnextpath = static_cast<BGSCameraPath*>(NiFormArray_GetFormAt(roots, iindex + 1));
+                    if (pnextpath)
+                        pnextpath->pPrevPath = pPrevPath;
+                    NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(roots, iindex);
                     NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(roots);
                 }
             }

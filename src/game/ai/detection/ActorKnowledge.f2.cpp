@@ -51,20 +51,20 @@ struct Request
 
 Result* Request::GetResult(int aePriority)
 {
-    Result* current = result;
+    Result* pdetectionState = result;
     float now = AITimer_fTimer;
-    if (current) {
+    if (pdetectionState) {
         if (fixedTime != real_ff7fffff)
-            return current;
-        Time stamp = current->time;
+            return pdetectionState;
+        Time stamp = pdetectionState->time;
         float age = now - stamp.seconds;
         if (age > fPriorityThresholds[aePriority].maxAge)
-            current = 0;
+            pdetectionState = 0;
         else if (!(age > fPriorityThresholds[aePriority].minAge))
-            return current;
+            return pdetectionState;
     }
     pDetectionManager->DetectionManager_QueueDetectionRequest(this, Time(now));
-    return current;
+    return pdetectionState;
 }
 }   // namespace ns_ActorKnowledge_RequestDetectionState
 

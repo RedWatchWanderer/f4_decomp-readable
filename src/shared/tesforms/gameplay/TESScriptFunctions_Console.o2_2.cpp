@@ -2191,9 +2191,9 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 {
     int iRet = 0;
     if (ap1 && ap2) {
-        unsigned int type1 = formEnumString[ap1->cFormType].formCode;
-        unsigned int type2 = formEnumString[ap2->cFormType].formCode;
-        if (type1 == type2) {
+        unsigned int uitype1 = formEnumString[ap1->cFormType].formCode;
+        unsigned int uitype2 = formEnumString[ap2->cFormType].formCode;
+        if (uitype1 == uitype2) {
             int cmp = _stricmp(ap1->GetFormEditorID(), ap2->GetFormEditorID());
             if (cmp == 0) {
                 if (ap1->iFormID != ap2->iFormID) {
@@ -2202,7 +2202,7 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
             }
             return cmp;
         }
-        return type1 > type2 ? 1 : -1;
+        return uitype1 > uitype2 ? 1 : -1;
     } else if (ap1) {
         return 1;
     } else if (ap2) {
@@ -4419,9 +4419,9 @@ uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_TESScriptFunctions_Cons
 {
     uint32_t currentCapacity = capacity & 0x7FFFFFFF;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(this);
-    uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(OwnedPointer));
-    new (GetData() + index) OwnedPointer(amValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, currentCapacity, sizeof(OwnedPointer));
+    new (GetData() + iindex) OwnedPointer(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_TESScriptFunctions_Console
 
@@ -4455,10 +4455,10 @@ uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(Obj* self, void* a
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        Elem* elem = self->m_o8 + idx;
+    if (iindex != 0xFFFFFFFF) {
+        Elem* elem = self->m_o8 + iindex;
         if (elem) {
             elem->m_o0 = 0;
             *(uint32_t*)&elem->m_o0 = 0;
@@ -4466,7 +4466,7 @@ uint32_t BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add(Obj* self, void* a
             BSScript_Variable_Assign(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add
 
@@ -5414,10 +5414,10 @@ struct SharedDataArray {
 // Ends count elements starting at an index, dropping their references.
 void SharedDataArray::BSTArray_DestructItems_PropertyGroupInfo(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SharedDataPointer* item = &data[aiStartIndex];
+    SharedDataPointer* ploc = &data[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        item->~SharedDataPointer();
-        ++item;
+        ploc->~SharedDataPointer();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console
@@ -5628,8 +5628,8 @@ static inline void applyFlushResult(uint32_t* state, uint32_t* length, uint32_t 
 
 uint64_t OutputInfoStream::DoWrite(const uint8_t* apvBuffer, uint64_t auiBytes)
 {
-    uint64_t index = 0;
-    uint8_t* dest = buffer + uiPos;
+    uint64_t uiwrite = 0;
+    uint8_t* pdst = buffer + uiPos;
 
     while (auiBytes != 0) {
         --auiBytes;
@@ -5638,12 +5638,12 @@ uint64_t OutputInfoStream::DoWrite(const uint8_t* apvBuffer, uint64_t auiBytes)
             uint32_t result = BSSystemFile_DoWrite(&File_uiFlags, buffer, 0x200, &out);
             applyFlushResult(&File_uiFlags, &uiPos, result);
         }
-        *dest++ = apvBuffer[index];
-        ++index;
+        *pdst++ = apvBuffer[uiwrite];
+        ++uiwrite;
         ++uiPos;
     }
 
-    return index;
+    return uiwrite;
 }
 }   // namespace ns_OutputInfoStream_DoWrite
 
@@ -6512,11 +6512,11 @@ bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** out)
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *out = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *out = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -7972,20 +7972,20 @@ uint64_t BSBitReader_Read(BitCursor* cursor, uint64_t bitCount)
 {
     uint64_t bitPos = cursor->bitPos;
     uint64_t* words = cursor->words;
-    uint64_t value = words[0] >> bitPos;
-    uint64_t end = bitPos + bitCount;
+    uint64_t uiresult = words[0] >> bitPos;
+    uint64_t uinewOffset = bitPos + bitCount;
 
-    if (end > 64)
+    if (uinewOffset > 64)
     {
         uint64_t highShift = 64 - bitPos;
-        value += words[1] << highShift;
+        uiresult += words[1] << highShift;
     }
 
-    cursor->bitPos = end & 63;
-    cursor->words = words + (end >> 6);
+    cursor->bitPos = uinewOffset & 63;
+    cursor->words = words + (uinewOffset >> 6);
 
     uint64_t mask = (1ULL << bitCount) - 1;
-    return value & mask;
+    return uiresult & mask;
 }
 
 // @f4 0x1405504b0  bscore/BSTScatterTable.h:916
@@ -8023,9 +8023,9 @@ void BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTa
 
 void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8044,23 +8044,23 @@ void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(Table_BSTScat
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy
@@ -8312,7 +8312,7 @@ void ListNode::BSSimpleList_TESQuestStageItem_RemoveAll(void (*apDeallocateFn)(L
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -8323,7 +8323,7 @@ void ListNode::BSSimpleList_TESQuestStageItem_RemoveAll(void (*apDeallocateFn)(L
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }
@@ -8808,29 +8808,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -8912,7 +8912,7 @@ public:
 
 bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -8936,15 +8936,15 @@ bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocat
         uint32_t cur = size;
         if (aiNewSize == cur)
         {
-            ok = true;
+            bres = true;
         }
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSScript::Variable));
+                bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSScript::Variable));
             else
-                ok = BSScrapArrayAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(BSScript::Variable));
-            if (ok)
+                bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(BSScript::Variable));
+            if (bres)
                 ConstructItems(size, aiNewSize - size);
         }
         else if (aiNewSize < cur)
@@ -8956,9 +8956,9 @@ bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocat
             ConstructItems(cur, aiNewSize - cur);
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize
 

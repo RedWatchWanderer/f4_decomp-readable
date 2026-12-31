@@ -417,15 +417,15 @@ inline void NiSinCosQ(float afRadians, float& arSin, float& arCos)
 
 void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* apRequester, float afDeltaTime)
 {
-    NiPointLight* pPointLight = static_cast<NiPointLight*>(aspLight.m_pObject);
+    NiPointLight* ppointLight = static_cast<NiPointLight*>(aspLight.m_pObject);
     if (data.flags & 8)
     {
         float fAnimOffset0 = 1.0f;
         float fAnimOffset1 = 0.0f;
         float fAnimOffset2 = 0.0f;
         float fDeltaTime = afDeltaTime * data.fFlickerPeriodRecip;
-        if (pPointLight)
-            pPointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+        if (ppointLight)
+            ppointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
 
         fAnimOffset0 += BSRandom::Float(1.1f, 13.1f) * fDeltaTime;
         fAnimOffset1 += BSRandom::Float(1.2f, 13.2f) * fDeltaTime;
@@ -438,20 +438,20 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
         if (fAnimOffset2 > TWOPI_TESLight)
             fAnimOffset2 -= TWOPI_TESLight;
 
-        if (pPointLight)
-            pPointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+        if (ppointLight)
+            ppointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
 
         float fSin0 = NiSinQ(fAnimOffset0 + 1.7f);
         float fSin1 = NiSinQ(fAnimOffset1 + 0.5f);
         float fSin2 = NiSinQ(fAnimOffset2 + 0.3f);
 
         float fMovementAmplitude = data.fFlickerMovementAmplitude;
-        float fMovement = fMovementAmplitude * fSin0 * fSin1 * 0.5f;
-        if (!(fMovement + fMovementAmplitude > 0.0f))
-            fMovement = 0.0f;
+        float fextraflicker = fMovementAmplitude * fSin0 * fSin1 * 0.5f;
+        if (!(fextraflicker + fMovementAmplitude > 0.0f))
+            fextraflicker = 0.0f;
 
         NiLight* pLight = aspLight.m_pObject;
-        NiPoint3 kTranslate(fMovement * fSin0, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
+        NiPoint3 kTranslate(fextraflicker * fSin0, fextraflicker * fSin1, fextraflicker * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
         pLight->m_kLocal.m_Translate.x = kTranslate.x;
         pLight->m_kLocal.m_Translate.y = kTranslate.y;
         pLight->m_kLocal.m_Translate.z = kTranslate.z;
@@ -479,15 +479,15 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
         float fAnimOffset0 = 1.0f;
         float fAnimOffset1 = 0.0f;
         float fAnimOffset2 = 0.0f;
-        if (pPointLight)
-            pPointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+        if (ppointLight)
+            ppointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
 
         fAnimOffset0 += afDeltaTime;
         if (fAnimOffset0 > TWOPI_TESLight)
             fAnimOffset0 -= TWOPI_TESLight;
 
-        if (pPointLight)
-            pPointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+        if (ppointLight)
+            ppointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
 
         float fFadeValue = fFade;
         if (apRequester)
@@ -548,7 +548,7 @@ public:
 
 // src: PC_PDB_2019 0x140321e10
 bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLightPoint, float &rfRadius) {
-  bool bFound = false;
+  bool bcollide = false;
   if (!pObject)
     return false;
   NiNode *pNode = pObject->IsNode();
@@ -558,27 +558,27 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
     float dz = rLightPoint.z - pNode->worldBoundCenter.z;
     float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pNode->worldBoundRadius;
     if (!(fDistance > rfRadius)) {
-      unsigned i = pNode->childrenSize;
-      while (i) {
-        --i;
-        NiAVObject *pChild = pNode->childrenData[i];
-        bFound |= GetLightDistance(pChild, rLightPoint, rfRadius);
+      unsigned I = pNode->childrenSize;
+      while (I) {
+        --I;
+        NiAVObject *pChild = pNode->childrenData[I];
+        bcollide |= GetLightDistance(pChild, rLightPoint, rfRadius);
       }
     }
   } else {
-    BSGeometry *pGeometry = pObject->IsGeometry();
-    if (pGeometry) {
-      float dx = rLightPoint.x - pGeometry->worldBoundCenter.x;
-      float dy = rLightPoint.y - pGeometry->worldBoundCenter.y;
-      float dz = rLightPoint.z - pGeometry->worldBoundCenter.z;
-      float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pGeometry->worldBoundRadius;
+    BSGeometry *pgeom = pObject->IsGeometry();
+    if (pgeom) {
+      float dx = rLightPoint.x - pgeom->worldBoundCenter.x;
+      float dy = rLightPoint.y - pgeom->worldBoundCenter.y;
+      float dz = rLightPoint.z - pgeom->worldBoundCenter.z;
+      float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pgeom->worldBoundRadius;
       if (fDistance < rfRadius) {
         rfRadius = fDistance;
-        bFound = true;
+        bcollide = true;
       }
     }
   }
-  return bFound;
+  return bcollide;
 }
 }   // namespace ns_TESObjectLIGH_GetLightDistance
 
@@ -694,31 +694,31 @@ extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fQuadraticValue; // f
 
 // src: PC_PDB_2019 0x140322080
 void SetLightAttenuation(NiLight *apLight, unsigned int aiRadius) {
-  NiPointLight *pPointLight =
+  NiPointLight *ppointLight =
       apLight ? (apLight->IsKindOf(&NiPointLight_ms_RTTI) ? (NiPointLight *)apLight : 0)
               : 0;
-  if (!pPointLight)
+  if (!ppointLight)
     return;
 
-  pPointLight->m_fAtten0 = (ATTENUATION_SETTINGS_cUsageFlags & 1) ? ATTENUATION_SETTINGS_fConstantValue.uValue.f : 0.0f;
-  pPointLight->m_fAtten1 = 0.0f;
-  pPointLight->m_fAtten2 = 0.0f;
+  ppointLight->m_fAtten0 = (ATTENUATION_SETTINGS_cUsageFlags & 1) ? ATTENUATION_SETTINGS_fConstantValue.uValue.f : 0.0f;
+  ppointLight->m_fAtten1 = 0.0f;
+  ppointLight->m_fAtten2 = 0.0f;
 
   if ((ATTENUATION_SETTINGS_cUsageFlags & 2) ||
       (tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
-    float fRadius = (float)aiRadius * ATTENUATION_SETTINGS_fLinearRadiusMult.uValue.f;
+    float useRadius = (float)aiRadius * ATTENUATION_SETTINGS_fLinearRadiusMult.uValue.f;
     switch (ATTENUATION_SETTINGS_eLinearMethod.uValue.u) {
     case 0:
-      pPointLight->m_fAtten1 = ATTENUATION_SETTINGS_fLinearValue.uValue.f;
+      ppointLight->m_fAtten1 = ATTENUATION_SETTINGS_fLinearValue.uValue.f;
       break;
     case 1:
     default:
-      pPointLight->m_fAtten1 =
-          fRadius != 0.0f ? ATTENUATION_SETTINGS_fLinearValue.uValue.f * (1.0f / fRadius) : 0.01f;
+      ppointLight->m_fAtten1 =
+          useRadius != 0.0f ? ATTENUATION_SETTINGS_fLinearValue.uValue.f * (1.0f / useRadius) : 0.01f;
       break;
     case 2:
-      pPointLight->m_fAtten1 = fRadius != 0.0f
-                                   ? ATTENUATION_SETTINGS_fLinearValue.uValue.f / (fRadius * fRadius)
+      ppointLight->m_fAtten1 = useRadius != 0.0f
+                                   ? ATTENUATION_SETTINGS_fLinearValue.uValue.f / (useRadius * useRadius)
                                    : 0.01f;
       break;
     }
@@ -726,19 +726,19 @@ void SetLightAttenuation(NiLight *apLight, unsigned int aiRadius) {
 
   if ((ATTENUATION_SETTINGS_cUsageFlags & 4) ||
       (!tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
-    float fRadius = (float)aiRadius * ATTENUATION_SETTINGS_fQuadraticRadiusMult.uValue.f;
+    float useRadius = (float)aiRadius * ATTENUATION_SETTINGS_fQuadraticRadiusMult.uValue.f;
     switch (ATTENUATION_SETTINGS_eQuadraticMethod.uValue.u) {
     case 0:
-      pPointLight->m_fAtten2 = ATTENUATION_SETTINGS_fQuadraticValue.uValue.f;
+      ppointLight->m_fAtten2 = ATTENUATION_SETTINGS_fQuadraticValue.uValue.f;
       break;
     case 1:
-      pPointLight->m_fAtten2 =
-          fRadius != 0.0f ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f * (1.0f / (float)aiRadius)
+      ppointLight->m_fAtten2 =
+          useRadius != 0.0f ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f * (1.0f / (float)aiRadius)
                           : 0.01f;
       break;
     default:
-      pPointLight->m_fAtten2 = fRadius != 0.0f
-                                   ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f / (fRadius * fRadius)
+      ppointLight->m_fAtten2 = useRadius != 0.0f
+                                   ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f / (useRadius * useRadius)
                                    : 0.01f;
       break;
     }

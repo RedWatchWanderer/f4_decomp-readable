@@ -194,28 +194,28 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
   unsigned ibone = 0;
   bool bUpdated = true;
   if (apRef && Get3DOf(apRef) && iBoneCount) {
-    NiAVObject *object = Get3DOf(apRef);
-    NiNode *node = object ? AsNode(object) : 0;
-    bhkNPCollisionObject *collision = bhkUtilFunctions_FindFirstCollisionObject(object);
-    hknpBSWorld *world = collision ? bhkNPCollisionObject_GetWorld(collision) : 0;
+    NiAVObject *pav = Get3DOf(apRef);
+    NiNode *pnode = pav ? AsNode(pav) : 0;
+    bhkNPCollisionObject *pcolObj = bhkUtilFunctions_FindFirstCollisionObject(pav);
+    hknpBSWorld *world = pcolObj ? bhkNPCollisionObject_GetWorld(pcolObj) : 0;
     WorldLock lock(world);
     if (apRef->AsActor())
       RagDollData_UpdateBip01NodeFromRagdollData(this, apRef);
-    bUpdated = RagDollData_UpdateNodeFromRagDollData(this, node, ibone);
+    bUpdated = RagDollData_UpdateNodeFromRagDollData(this, pnode, ibone);
     NiMatrix3 rot;
     TESObjectREFR_GetOrientation(apRef, rot);
-    if (object) {
-      if (!(object->m_kLocalTranslate == apRef->location &&
-            object->m_kLocalRotate == rot)) {
-        object->m_kLocalTranslate = apRef->location;
-        object->m_kLocalRotate = rot;
-        bhkNPCollisionObject_ResetSim(object, true);
+    if (pav) {
+      if (!(pav->m_kLocalTranslate == apRef->location &&
+            pav->m_kLocalRotate == rot)) {
+        pav->m_kLocalTranslate = apRef->location;
+        pav->m_kLocalRotate = rot;
+        bhkNPCollisionObject_ResetSim(pav, true);
         NiUpdateData UpdateData;
-        NiAVObject_Update(object, UpdateData);
+        NiAVObject_Update(pav, UpdateData);
       }
     }
     if (!bUpdated)
-      bhkWorld_SetMotion((NiAVObject *)node, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
+      bhkWorld_SetMotion((NiAVObject *)pnode, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
     if (apRef->animationHolder.HasAnimationGraphManager()) {
       RagdollFlag syncTransfFunc = {false};
       {

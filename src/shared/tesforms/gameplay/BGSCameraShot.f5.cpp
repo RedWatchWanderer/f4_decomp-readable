@@ -558,7 +558,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
             BGSCameraShot_rContext.CurrentCameraPos = BGSCameraShot_rContext.spCameraNode->GetTranslate();
 
         AlignedPoint cameraPos(BGSCameraShot_rContext.CurrentCameraPos);
-        float ftime = appTimer_fRealTimeDelta;
+        float frealTimeDeltaSec = appTimer_fRealTimeDelta;
 
         REFRHandleSmartPointer spattacker(BGSCameraShot_rContext.hAttackerRef);
         REFRHandleSmartPointer sptarget(BGSCameraShot_rContext.hTargetRef);
@@ -592,7 +592,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                 if (BGSCameraShot_rContext.LocationPitchSpring.Position == 0.0f)
                     BGSCameraShot_rContext.LocationPitchSpring.Position = frefrLookPitchDiff;
                 BGSCameraShot_rContext.LocationPitchSpring.fSpringConstant = fCameraShotPitchAdjustSpring.Float();
-                BSSpring_SpringState_float_Simulate(&BGSCameraShot_rContext.LocationPitchSpring, ftime, frefrLookPitchDiff);
+                BSSpring_SpringState_float_Simulate(&BGSCameraShot_rContext.LocationPitchSpring, frealTimeDeltaSec, frefrLookPitchDiff);
 
                 BGSCameraShot_rContext.fCameraPosYaw = MovementUtils::ComputeHeadingFromVector(targetDir);
                 BGSCameraShot_rContext.fCameraPosPitch = -(ftargetPitch + BGSCameraShot_rContext.LocationPitchSpring.Position);
@@ -655,7 +655,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
 
                 if (BGSCameraShot_rContext.LocationRadiusSpring.Position == NiPoint3_INFINITY_POINT3)
                     BGSCameraShot_rContext.LocationRadiusSpring.Position = camXYAdjust;
-                BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationRadiusSpring, ftime, camXYAdjust);
+                BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationRadiusSpring, frealTimeDeltaSec, camXYAdjust);
                 cameraPos += BGSCameraShot_rContext.LocationRadiusSpring.Position;
             }
         }
@@ -673,7 +673,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                     AlignedPoint locationRefrPos = GetLocationOnReference(plocationRefr);
                     BGSCameraShot_rContext.LocationSpring.Position -= BGSCameraShot_rContext.RefrRelativeLocationPos;
                     // Q14: Build both relative spring targets as aligned points, one coordinate at a time.
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationSpring, ftime,
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationSpring, frealTimeDeltaSec,
                         AlignedPoint(BGSCameraShot_rContext.spLocationNode->GetWorldTranslate().x - locationRefrPos.x,
                             BGSCameraShot_rContext.spLocationNode->GetWorldTranslate().y - locationRefrPos.y,
                             BGSCameraShot_rContext.spLocationNode->GetWorldTranslate().z - locationRefrPos.z));
@@ -681,7 +681,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                 }
                 else
                 {
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationSpring, ftime, BGSCameraShot_rContext.spLocationNode->GetWorldTranslate());
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationSpring, frealTimeDeltaSec, BGSCameraShot_rContext.spLocationNode->GetWorldTranslate());
                 }
                 cameraPos += BGSCameraShot_rContext.LocationSpring.Position;
             }
@@ -717,10 +717,10 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                     BGSCameraShot_rContext.TargetSpring.Position -= BGSCameraShot_rContext.TargetRefrPosSpring.Position;
                     const NiPoint3& rorigin = GetLocationOnReference(ptargetRefr);
                     const NiPoint3& rtarget = BGSCameraShot_rContext.spTargetNode->GetWorldTranslate();
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetSpring, ftime,
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetSpring, frealTimeDeltaSec,
                         AlignedPoint(rtarget.x - rorigin.x, rtarget.y - rorigin.y, rtarget.z - rorigin.z));
                     BGSCameraShot_rContext.TargetRefrPosSpring.fSpringConstant = fCameraShotTargetReferencePosSpring.Float();
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetRefrPosSpring, ftime, GetLocationOnReference(ptargetRefr));
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetRefrPosSpring, frealTimeDeltaSec, GetLocationOnReference(ptargetRefr));
                     BGSCameraShot_rContext.TargetSpring.Position += BGSCameraShot_rContext.TargetRefrPosSpring.Position;
 
                     if (BGSCameraShot_rContext.fTargetOffscreenBorder > 0.0f)
@@ -737,12 +737,12 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                             if (BGSCameraShot_rContext.TargetOffscreenSpring.Velocity == NiPoint3::ZERO)
                                 BGSCameraShot_rContext.TargetOffscreenSpring.Position = BGSCameraShot_rContext.TargetSpring.Position;
                             // Q14: Keep the spring step in each branch that advances it.
-                            BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetOffscreenSpring, ftime, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
+                            BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetOffscreenSpring, frealTimeDeltaSec, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
                             BGSCameraShot_rContext.TargetSpring.Position = BGSCameraShot_rContext.TargetOffscreenSpring.Position;
                         }
                         else if (SqrLength(BGSCameraShot_rContext.TargetOffscreenSpring.Velocity) > 1e-6f)
                         {
-                            BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetOffscreenSpring, ftime, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
+                            BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetOffscreenSpring, frealTimeDeltaSec, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
                             BGSCameraShot_rContext.TargetSpring.Position = BGSCameraShot_rContext.TargetOffscreenSpring.Position;
                         }
                         else
@@ -754,7 +754,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                 }
                 else
                 {
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetSpring, ftime, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetSpring, frealTimeDeltaSec, BGSCameraShot_rContext.spTargetNode->GetWorldTranslate());
                 }
             }
             else
@@ -764,7 +764,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
         }
 
         BGSCameraShot_rContext.RotationOffsetSpring.fSpringConstant = fCameraShotRotationOffsetSpring.Float();
-        BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.RotationOffsetSpring, ftime, NiPoint3(Data.fRotationOffsetX, Data.fRotationOffsetY, Data.fRotationOffsetZ));
+        BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.RotationOffsetSpring, frealTimeDeltaSec, NiPoint3(Data.fRotationOffsetX, Data.fRotationOffsetY, Data.fRotationOffsetZ));
 
         BGSCameraShot_rContext.RefrRelativeLocationPos = plocationRefr ? GetLocationOnReference(plocationRefr) : NiPoint3_INFINITY_POINT3;
     }

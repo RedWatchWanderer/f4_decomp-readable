@@ -132,16 +132,16 @@ void* TESObjectCELL_GetbhkWorld(Resource* resource);
 bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source)
 {
     bool result = false;
-    hkbBehaviorGraph* holder = source.holder ? source.holder : source.parent->holder;
-    if (holder)
+    hkbBehaviorGraph* prootBehavior = source.holder ? source.holder : source.parent->holder;
+    if (prootBehavior)
     {
-        SceneNode* node = holder->node;
-        if (node)
+        SceneNode* panimGraph = prootBehavior->node;
+        if (panimGraph)
         {
-            TypedObject* object = node->object;
-            if (object)
+            TypedObject* pRef = panimGraph->object;
+            if (pRef)
             {
-                TypedObject* typed = object->type == 0x41 ? object : 0;
+                TypedObject* typed = pRef->type == 0x41 ? pRef : 0;
                 if (typed)
                 {
                     void* scratch;
@@ -265,9 +265,9 @@ public:
 // Creates the cast info for the source and returns status 0.
 Status BSLimbIKModifierUtility::ConstructPickCacheImpl(BSLimbIKModifierUtilityCastInfo** aprCastInfo, void* arContext)
 {
-    BSLimbIKModifierUtilityCastInfo* created = new BSLimbIKModifierUtilityCastInfo;
-    BSLimbIKModifierUtilityCastInfo_SetCastInfo(created, arContext);
-    *aprCastInfo = created;
+    BSLimbIKModifierUtilityCastInfo* pci = new BSLimbIKModifierUtilityCastInfo;
+    BSLimbIKModifierUtilityCastInfo_SetCastInfo(pci, arContext);
+    *aprCastInfo = pci;
     return Status(0);
 }
 }   // namespace ns_BSLimbIKModifierUtility_ConstructPickCacheImpl

@@ -514,7 +514,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                     if (pinputsA && pinputsA->size && output < 0.0f) {
                         unsigned inputCount = pinputsA->size;
                         unsigned active = 0;
-                        unsigned resolved = 0;
+                        unsigned processedCount = 0;
                         unsigned interrupted = 0;
                         unsigned unpoweredGates = 0;
                         unsigned gates = 0;
@@ -523,7 +523,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                         for (; input != end; ++input) {
                             // Negative states still need their source evaluated.
                             if (input->state >= 0.0f) {
-                                ++resolved;
+                                ++processedCount;
                                 float value = logicOutput(input->ref);
                                 if (gateOperation(input->ref) != NoOperation && value >= 0.0f) {
                                     ++gates;
@@ -543,7 +543,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                         on = value > 0.0f;
                                         if (!arPoweredItemSet.tree.QContainsKeyImpl(input->ref))
                                             ++unpoweredGates;
-                                        ++resolved;
+                                        ++processedCount;
                                     }
                                 } else {
                                     bool blocked = interruptsPowerFn(input->ref);
@@ -555,7 +555,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                     } else if (blocked || isSwitch) {
                                         ++interrupted;
                                     }
-                                    ++resolved;
+                                    ++processedCount;
                                 }
                                 active += on ? 1 : 0;
                                 input->state = on ? 1.0f : 0.0f;
@@ -582,12 +582,12 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                         if (aOverrideState) processedNodeSet.Insert(input->ref);
                                         else processedNodeSet.Insert(input->ref);
                                     }
-                                    ++resolved;
+                                    ++processedCount;
                                 }
                             }
                         }
 
-                        if (inputCount == resolved) {
+                        if (inputCount == processedCount) {
                         if (!arPoweredItemSet.tree.Contains(prefr)
                             && (active || (gates && (!unpoweredGates || unpoweredGates != gates))))
                             arPoweredItemSet.Insert(prefr);

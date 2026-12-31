@@ -317,7 +317,7 @@ void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
     TESValueForm* pVal = dynamic_cast<TESValueForm*>(this);
     TESHealthForm* pHealth = dynamic_cast<TESHealthForm*>(this);
     TESWeightForm* pWeight = dynamic_cast<TESWeightForm*>(this);
-    TESAttackDamageForm* pDamage = dynamic_cast<TESAttackDamageForm*>(this);
+    TESAttackDamageForm* pAttack = dynamic_cast<TESAttackDamageForm*>(this);
 
     if (pVal && uiOffset < uiChunkLen) {
         int iVal;
@@ -339,10 +339,10 @@ void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
         uiOffset += uiSize;
         pWeight->fWeight = fWeight;
     }
-    if (pDamage && uiOffset < uiChunkLen) {
+    if (pAttack && uiOffset < uiChunkLen) {
         unsigned short sDmg;
         memcpy(&sDmg, pTemp + uiOffset, sizeof(unsigned short));
-        pDamage->sAttackDamage = sDmg;
+        pAttack->sAttackDamage = sDmg;
     }
 }
 }   // namespace ns_TESForm_LoadData

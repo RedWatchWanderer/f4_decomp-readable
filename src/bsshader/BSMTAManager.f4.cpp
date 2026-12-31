@@ -157,13 +157,13 @@ void BSMTAManager::RegisterObjects(BSMTAManager::JobData& arJobData)
     uint32_t idx = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
     while (idx < BSMTAManager_RegisterObjectTasksA_iSize)
     {
-        RegisterObjectTask& task = BSMTAManager_RegisterObjectTasksA[idx];
-        task.pJobData = &arJobData;
-        task.uiStartA = arJobData.uiSizeA;
-        task.uiStartB = arJobData.uiSizeB;
-        task.Execute();
-        task.uiCountA = arJobData.uiSizeA - task.uiStartA;
-        task.uiCountB = arJobData.uiSizeB - task.uiStartB;
+        RegisterObjectTask& rtask = BSMTAManager_RegisterObjectTasksA[idx];
+        rtask.pJobData = &arJobData;
+        rtask.uiStartA = arJobData.uiSizeA;
+        rtask.uiStartB = arJobData.uiSizeB;
+        rtask.Execute();
+        rtask.uiCountA = arJobData.uiSizeA - rtask.uiStartA;
+        rtask.uiCountB = arJobData.uiSizeB - rtask.uiStartB;
         idx = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
     }
 }

@@ -1083,16 +1083,16 @@ private:
 void BGSTerrainNode::UpdateBlockVisibility() {
   if (!BlockHandle || !BlockHandle->Loaded())
     return;
-  BGSDistantObjectBlock *block = BlockHandle->object;
-  if (!block)
+  BGSDistantObjectBlock *pblock = BlockHandle->object;
+  if (!pblock)
     return;
   const bool &active = HasState(14);
   const bool &hideLOD = active && !tes_2->pInteriorCell;
   unsigned i;
-  unsigned meshCount = block->spNode->m_kChildren_m_usESize;
+  unsigned meshCount = pblock->spNode->m_kChildren_m_usESize;
   if (!hideLOD) {
     for (unsigned i = 0; i < meshCount; ++i) {
-      BSSubIndexTriShape *mesh = block->GetMesh(i);
+      BSSubIndexTriShape *mesh = pblock->GetMesh(i);
       mesh->methods->GetSegmentData(mesh)->EnableAllSegments();
     }
   } else {
@@ -1100,7 +1100,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
     BSScrapArray<TESObjectCELL *> cellCache;
     BuildCellCache(cellCache);
     for (i = 0; i < meshCount; ++i) {
-      BSSubIndexTriShape *mesh = block->GetMesh(i);
+      BSSubIndexTriShape *mesh = pblock->GetMesh(i);
       BSGeometrySegmentData *segments = mesh->methods->GetSegmentData(mesh);
       unsigned count = segments->bIgnoreSegments ? 1 : segments->uiNumSegments;
       for (unsigned j = 0; j < count; ++j) {
@@ -1117,7 +1117,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
       segments->UpdateDrawData();
     }
   }
-  block->UpdateInstanceVisibility(!hideLOD);
+  pblock->UpdateInstanceVisibility(!hideLOD);
 }
 }   // namespace ns_BGSTerrainNode_UpdateBlockVisibility
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

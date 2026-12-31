@@ -193,12 +193,12 @@ public:
 
 // src: PC_PDB_2019 0x1406fedf0
 void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
-    SitExecState *pExecState = arContext.pExecState;
+    SitExecState *rexecState = arContext.pExecState;
     if (!arContext.pPackageContext->bLoadIntoFurniture)
         return;
-    if (!pExecState->pTarget)
+    if (!rexecState->pTarget)
         InitExecState(arContext);
-    IAITarget *pTarget = pExecState->pTarget;
+    IAITarget *pTarget = rexecState->pTarget;
     if (!pTarget)
         return;
     Actor *pActor = arContext.pPackageContext->pActor;
@@ -210,14 +210,14 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
     NiPointer<TESObjectREFR> spfurniture;
     for (;;) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hfurniture, spfurniture);
-        bool bMore = pExecState->pTarget->HasMoreTargets();
+        bool bMore = rexecState->pTarget->HasMoreTargets();
         TESObjectREFR *pFurniture = spfurniture.m_pObject;
         if (pFurniture && TESObjectREFR_IsFurniture(pFurniture) && !IsDisabled(pFurniture) &&
             TESObjectREFR_Util_ExistInSameSpace(pFurniture, pActor, false) && TESObjectREFR_IsAnOwner(pFurniture, pActor, true, false)) {
-            TESObjectCELL *pCell = pFurniture->pParentCell;
+            TESObjectCELL *pfurnCell = pFurniture->pParentCell;
             unsigned iMarker = (unsigned)-1;
             bool bOccupied = false;
-            if (TESObjectREFR_IsPerch(pFurniture) || (*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pCell && pCell->cellState >= 2)) {
+            if (TESObjectREFR_IsPerch(pFurniture) || (*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pfurnCell && pfurnCell->cellState >= 2)) {
                 bOccupied = true;
                 ObjectRefHandle hCurrent;
                 ActorHandle actorHandle, user;
@@ -256,7 +256,7 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
                 if (bOccupied)
                     (*reinterpret_cast<ActorMethods **>(pActor))->UseFurniture(pActor, pFurniture, iMarker);
                 else
-                    AIProcess_SetSitSleepState(pActor->pCurrentProcess, pActor, pExecState->bSleep ? SS_SLEEPING : SS_SITTING);
+                    AIProcess_SetSitSleepState(pActor->pCurrentProcess, pActor, rexecState->bSleep ? SS_SLEEPING : SS_SITTING);
                 return;
             }
         }
@@ -264,8 +264,8 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
             arContext.SetNodeFailed();
             return;
         }
-        pExecState->pTarget->NextTarget();
+        rexecState->pTarget->NextTarget();
         ObjectRefHandle next;
-        hfurniture = *pExecState->pTarget->GetTargetHandle(&next, targContext);
+        hfurniture = *rexecState->pTarget->GetTargetHandle(&next, targContext);
     }
 }

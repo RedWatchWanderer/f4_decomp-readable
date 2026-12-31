@@ -238,13 +238,13 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
                              TESBoundObject *apObjecttoGet, int aiCount) {
   Actor *actor =
       apActionRef->cFormType == 0x41 ? static_cast<Actor *>(apActionRef) : 0;
-  Projectile *projectile =
+  Projectile *pactivatedProjectile =
       apItemActivated->Methods().IsProjectile(apItemActivated);
   bool handled = false;
-  if (actor && projectile) {
-    if (projectile->GetProjectileBase()->Data.IsSet(5) &&
-        !projectile->IsSet(9)) {
-      if (projectile->Methods().TurnOff(projectile, actor, false)) {
+  if (actor && pactivatedProjectile) {
+    if (pactivatedProjectile->GetProjectileBase()->Data.IsSet(5) &&
+        !pactivatedProjectile->IsSet(9)) {
+      if (pactivatedProjectile->Methods().TurnOff(pactivatedProjectile, actor, false)) {
         handled = true;
         if (actor == TESObjectREFR_pPlayerRefr) {
           PickRefStateChangedEvent event = {true, true};
@@ -254,16 +254,16 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
           BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->source, event);
         }
       }
-    } else if (projectile->GetProjectileBase()->Data.IsSet(6)) {
+    } else if (pactivatedProjectile->GetProjectileBase()->Data.IsSet(6)) {
       BGSObjectInstance projectileObject(
-          projectile->pAmmoSource
-              ? BGSObjectInstance(projectile->pAmmoSource, 0)
-              : BGSObjectInstance(projectile->WeaponSource));
-      TESObjectCELL *parent = projectile->pParentCell;
+          pactivatedProjectile->pAmmoSource
+              ? BGSObjectInstance(pactivatedProjectile->pAmmoSource, 0)
+              : BGSObjectInstance(pactivatedProjectile->WeaponSource));
+      TESObjectCELL *parent = pactivatedProjectile->pParentCell;
       TESBoundObject *baseObject =
           static_cast<TESBoundObject *>(projectileObject.pObject);
-      TESWorldSpace *world = projectile->GetWorldSpace();
-      NEW_REFR_DATA refData(projectile->location, projectile->angle, baseObject,
+      TESWorldSpace *world = pactivatedProjectile->GetWorldSpace();
+      NEW_REFR_DATA refData(pactivatedProjectile->location, pactivatedProjectile->angle, baseObject,
                             parent, world, 0);
       NiPointer<TESObjectREFR> spobject =
           BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData).get();
@@ -272,7 +272,7 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
         handled = spobject->ActivateRef(apActionRef, apObjecttoGet, aiCount,
                                         false, false, false);
       }
-      projectile->Kill();
+      pactivatedProjectile->Kill();
     }
   }
   return handled;

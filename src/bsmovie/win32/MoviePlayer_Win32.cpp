@@ -151,13 +151,13 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
     }
 
     // The localized file wins when it exists; it carries its speech on track 1.
-    unsigned int uiaudioTrack = arSettings.PreferredAudioTrack;
+    unsigned int audioTrackToUse = arSettings.PreferredAudioTrack;
     struct stat stats;
     const char* pvideoPath = NULL;
     if (stat(localizedVideoPath, &stats) != -1)
     {
         pvideoPath = localizedVideoPath;
-        uiaudioTrack = 1;
+        audioTrackToUse = 1;
     }
     else if (stat(defaultVideoPath, &stats) != -1)
     {
@@ -174,7 +174,7 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
                 uibinkOpenFlags |= BINKPRELOADALL;
             }
         }
-        SelectSoundTrack(uiaudioTrack, uibinkOpenFlags);
+        SelectSoundTrack(audioTrackToUse, uibinkOpenFlags);
         // Off the player's own thread, Bink must not start its background reader.
         DWORD currentThread = GetCurrentThreadId();
         if (currentThread != pMoviePlayer->GetThreadID())
@@ -190,7 +190,7 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
         }
         else
         {
-            SetupAudioHandler(uiaudioTrack);
+            SetupAudioHandler(audioTrackToUse);
         }
         if (pMoviePlayer->IsRunning())
         {
@@ -371,11 +371,11 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_CLEAR, 0, false);
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
             BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
-            bool bindTarget = pMoviePlayer->IsRenderTargetBound() == false;
-            if (bindTarget)
+            bool bnewFrame = pMoviePlayer->IsRenderTargetBound() == false;
+            if (bnewFrame)
                 BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
             Blit_RAD_3D_image_pow2(texture);
-            if (bindTarget)
+            if (bnewFrame)
                 BSGraphics_Renderer_End(&BSGraphics_gRenderer);
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
@@ -1103,25 +1103,25 @@ static void Setup_Renderstate() {
 void Blit_RAD_3D_image_pow2(BINKTEXTURESET *rad_image) {
   Setup_Renderstate();
   currentState().setMode(0);
-  Texture **texture = rad_image->d3d_textures;
+  Texture **textures = rad_image->d3d_textures;
   if (!pVertexShader_2)
     CreateShaders();
   BSGraphics_Renderer_SetShaders(&BSGraphics_gRenderer, pVertexShader_2, 0, 0, pPixelShader);
   unsigned index = 0;
-  for (unsigned row = 0; row < rad_image->textures_down; ++row) {
+  for (unsigned y = 0; y < rad_image->textures_down; ++y) {
     for (unsigned col = 0; col < rad_image->textures_across; ++col) {
-      rad_image->drawTile(texture, index);
+      rad_image->drawTile(textures, index);
     }
     if (rad_image->remnant_width) {
-      rad_image->drawTile(texture, index);
+      rad_image->drawTile(textures, index);
     }
   }
   if (rad_image->remnant_height) {
     for (unsigned col = 0; col < rad_image->textures_across; ++col) {
-      rad_image->drawTile(texture, index);
+      rad_image->drawTile(textures, index);
     }
     if (rad_image->remnant_width) {
-      bindTexture(0, *texture);
+      bindTexture(0, *textures);
       rad_image->drawGeometry(index);
     }
   }
@@ -1161,13 +1161,13 @@ void BSGraphics_Renderer_UnmapTexture(void* context, void* frameData);
 uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
 {
     uint32_t flags = (aCopyAll ? 0x80000000u : 0u) | 3u;
-    uint32_t skipped = 0;
+    uint32_t droppedFrames = 0;
 
     BinkDoFrame(bink);
     while (BinkShouldSkip(bink)) {
         BinkNextFrame(bink);
         BinkDoFrame(bink);
-        ++skipped;
+        ++droppedFrames;
     }
 
     uint32_t zero = 0;
@@ -1184,19 +1184,19 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
         uint32_t srcX = column * tile;
         uint32_t srcY = row * tile;
         uint32_t srcW = column >= image->textures_across ? image->remnant_width : tile;
-        uint32_t srcH = row < image->textures_down ? tile : image->remnant_height;
+        uint32_t src_h = row < image->textures_down ? tile : image->remnant_height;
 
         image->texture_count = frame + 1;
         bool succeeded = BinkCopyToBufferRect(bink, buffer.MappedResource_pData, buffer.MappedResource_RowPitch, bink->Height,
-                                              zero, zero, srcX, srcY, srcW, srcH, flags) != 0;
+                                              zero, zero, srcX, srcY, srcW, src_h, flags) != 0;
         BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count - 1]);
         if (!succeeded)
             continue;
-        return skipped;
+        return droppedFrames;
     }
 
     image->texture_count = zero;
-    return skipped;
+    return droppedFrames;
 }
 }   // namespace ns_Decompress_frame
 

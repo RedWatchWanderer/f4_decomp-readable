@@ -2295,8 +2295,8 @@ extern void BSResource_RHandleType_operator_assign_TESDataHandler(StreamedResour
 // src: reasoned name
 void ResourceSlotTable141c98cb0::CopyLoadedResources(ResourceSlotTable141c98cb0* arFunctor)
 {
-    for (uint32_t i = 0; i < slotCount; ++i) {
-        StreamedResource141c98cb0* resource = slots[i];
+    for (uint32_t ui = 0; ui < slotCount; ++ui) {
+        StreamedResource141c98cb0* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_NiTexture) {
             StreamedResource141c98cb0* acquired = 0;
             uint32_t flags = resource->stateFlags;
@@ -2311,7 +2311,7 @@ void ResourceSlotTable141c98cb0::CopyLoadedResources(ResourceSlotTable141c98cb0*
                     break;
             }
             if (acquired)
-                BSResource_RHandleType_operator_assign_TESDataHandler(arFunctor->slots, slots[i]);
+                BSResource_RHandleType_operator_assign_TESDataHandler(arFunctor->slots, slots[ui]);
         }
     }
 }
@@ -4061,11 +4061,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_NiTexture(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -5093,21 +5093,21 @@ Object2* BSResource_REntryCache_AcquireFresh_NiTexture(void*, void*, void*, void
 
 int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData, Object3* arResult, void* apArg1)
 {
-    Object2* result = (Object2*)(BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1));
-    BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, result);
-    if ((void*)result->m20 != arResult->m0)
+    Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1));
+    BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, pentry);
+    if ((void*)pentry->m20 != arResult->m0)
     {
         void* value5 = arResult->m0;
-        Object5* value6 = result->m20;
+        Object5* value6 = pentry->m20;
         if (arResult->m0 != 0)
         {
-            void* value3 = result->m20;
+            void* value3 = pentry->m20;
             void* value4 = arResult->m0;
             _InterlockedIncrement((long*)&arResult->m0->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }
-        result->m20 = (Object5*)value5;
+        pentry->m20 = (Object5*)value5;
         if (value6 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value6->m8);
@@ -5117,7 +5117,7 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
             }
         }
     }
-    BSResource_EntryDBBaseUtil_PostDemandEntryAction(result);
+    BSResource_EntryDBBaseUtil_PostDemandEntryAction(pentry);
     return ::BSResource::EC_NONE;
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSTextureDB

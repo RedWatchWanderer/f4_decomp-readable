@@ -1880,10 +1880,10 @@ void ContainerMenuBase::InspectItem()
     menuObj.GetMember("selectedIndex", &selectedIndex);
     const InventoryUserUIInterfaceEntry* entry = GetEntry(inContainer.GetBool(), selectedIndex.GetUInt());
     if (entry) {
-        const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle.id);
-        if (item) {
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle.id);
+        if (pitem) {
             SetMenuSuppressed(true);
-            ExamineMenu::ShowInspectMenu(GetPlayerOwnsItem(*item) ? pPlayer_2->GetHandle() : hContainerRef,
+            ExamineMenu::ShowInspectMenu(GetPlayerOwnsItem(*pitem) ? pPlayer_2->GetHandle() : hContainerRef,
                 entry->hInvHandle, entry->GetFirstStack(), true, false, true);
         }
     }
@@ -2075,16 +2075,16 @@ public:
 void ContainerMenuBase::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
     const InventoryUserUIInterfaceEntry& arEntry, Scaleform::GFx::Value& arMenuObj)
 {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
-    if (item) {
+    const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
+    if (apItem) {
         InventoryUserUIUtils::PopulateMenuObj(ahInventoryRef, arEntry, arMenuObj);
         InventoryUserUIUtils::PopulateItemCardInfo(arEntry, arMenuObj);
         bool inContainer = ahInventoryRef != hPlayer_2;
         unsigned int stack = arEntry.GetFirstStack();
         float weight = inContainer ? DisableHeavyFunc.containerWeight : DisableHeavyFunc.playerWeight;
         float capacity = inContainer ? DisableHeavyFunc.containerCapacity : DisableHeavyFunc.playerCapacity;
-        TESForm* object = item->object;
-        float itemWeight = TESWeightForm::GetFormWeight(object, item->GetInstanceData(stack));
+        TESForm* object = apItem->object;
+        float itemWeight = TESWeightForm::GetFormWeight(object, apItem->GetInstanceData(stack));
         bool tooHeavy = itemWeight > 0.0f && itemWeight + weight > capacity;
         arMenuObj.SetMember("enabled", Scaleform::GFx::Value(!tooHeavy));
         arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(ahInventoryRef != hPlayer_2));
@@ -3097,27 +3097,27 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
         TBO_InstanceData* data2 = BGSInventoryItem_GetInstanceData(apItem2, auiStackID2);
         BGSObjectInstance0600 itemInstance2(form, data2);
 
-        float weight1 = TESWeightForm_GetFormWeight(apItem1->form, itemInstance1.data);
-        weight1 = (0.0f < weight1) ? weight1 : 0.0f;
+        float fweight1 = TESWeightForm_GetFormWeight(apItem1->form, itemInstance1.data);
+        fweight1 = (0.0f < fweight1) ? fweight1 : 0.0f;
 
-        float weight2 = TESWeightForm_GetFormWeight(apItem2->form, itemInstance2.data);
-        weight2 = (0.0f < weight2) ? weight2 : 0.0f;
+        float fweight2 = TESWeightForm_GetFormWeight(apItem2->form, itemInstance2.data);
+        fweight2 = (0.0f < fweight2) ? fweight2 : 0.0f;
 
         if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID1))
             {
                 Actor* h = pPlayer_2;
                 TESForm0600* f1 = apItem1->form;
-                weight1 = h->AdjustItemWeight(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), weight1, 0);
+                fweight1 = h->AdjustItemWeight(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), fweight1, 0);
             }
 
         if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID2))
             {
                 Actor* h = pPlayer_2;
                 TESForm0600* f2 = apItem2->form;
-                weight2 = h->AdjustItemWeight(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), weight2, 0);
+                fweight2 = h->AdjustItemWeight(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), fweight2, 0);
             }
 
-        if (weight2 > weight1) result = 1; else result = (weight1 > weight2) ? -1 : 0;
+        if (fweight2 > fweight1) result = 1; else result = (fweight1 > fweight2) ? -1 : 0;
     }
     return result;
 }

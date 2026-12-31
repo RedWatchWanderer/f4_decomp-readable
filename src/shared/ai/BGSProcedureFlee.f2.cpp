@@ -231,10 +231,10 @@ NiPoint3 BGSProcedureFleeExecState::CalculateFleePointInterior(
         }
         fleepoint = origin + distance * direction;
         NiPoint3 probe = fleepoint;
-        TESObjectCELL *cell = apActor->parentCell;
+        TESObjectCELL *pCell = apActor->parentCell;
         Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         TESWorldSpace *world = apActor->GetWorldSpace();
-        pathing->FindPointOnNavMesh(world, cell, probe, 200.f, &fleepoint);
+        pathing->FindPointOnNavMesh(world, pCell, probe, 200.f, &fleepoint);
       } else {
         fleepoint = TESObjectREFR_GetLinkedDoorTeleportPosition(spteldoor);
       }
@@ -764,16 +764,16 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
     if (!BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
         return;
     Actor* pActor = arContext.pData->pActor;
-    AIProcess* pProcess = pActor->pCurrentProcess;
+    AIProcess* pproc = pActor->pCurrentProcess;
     TESObjectCELL* pCell = pActor->pParentCell;
     NiPointer<TESObjectREFR> spfleeToRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle(hRefFleeTo), spfleeToRef);
     NiPointer<TESObjectREFR> spteleportDoor;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle(hTeleportDoor), spteleportDoor);
-    if (pProcess) {
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pProcess);
-        if (pPackage)
-            pActor->actorState.DoSetMoveMode(pActor->actorState.GetMoveModeForMaxSpeed(TESPackage_QMaxSpeed(pPackage)));
+    if (pproc) {
+        TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
+        if (ppack)
+            pActor->actorState.DoSetMoveMode(pActor->actorState.GetMoveModeForMaxSpeed(TESPackage_QMaxSpeed(ppack)));
     }
     float fDist = fFleeDist;
     fMaxDistRemaining = 0.0f;
@@ -784,8 +784,8 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
             fDist = fFleeDoneDistanceExterior_uValue_str;
     }
     pActor->Dispatch()->Slot175(pActor, true);
-    if (pProcess)
-        pProcess->StopCurrentIdle(*pActor, false, true);
+    if (pproc)
+        pproc->StopCurrentIdle(*pActor, false, true);
     StartFleeDialogue(arContext);
     if (!pLocation && !spteleportDoor.ptr) {
         RefHandle havoidRef = GetClosestAvoidedRef(BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(pActor));
@@ -863,9 +863,9 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
         sprequest->Start.SetHeading(pActor->Dispatch()->GetHeading(pActor));
         sprequest->uiSearchFlags |= 1;
         if (spteleportDoor.ptr) {
-            DoorTeleportData* pTeleport = spteleportDoor->GetTeleport();
+            DoorTeleportData* pteleportData = spteleportDoor->GetTeleport();
             BGSWorldLocation teleportWorldLoc;
-            pTeleport->GetTeleportWorldLocation(teleportWorldLoc);
+            pteleportData->GetTeleportWorldLocation(teleportWorldLoc);
             sprequest->Goal.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportWorldLoc));
             hTeleportDoor = BSUntypedPointerHandle_21_5_hNull;
         } else {

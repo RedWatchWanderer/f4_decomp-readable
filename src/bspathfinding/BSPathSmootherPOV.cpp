@@ -2794,10 +2794,10 @@ Object* BSTBTreePolicy_ctor_BSPathSmootherPOVNode(Object* object)
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
     object->unknown004 = 0x54;
-    Allocated* allocated = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
-    allocated->unknown7e8 = 0;
-    allocated->unknown540 = 0;
-    object->unknown008 = allocated;
+    Allocated* pnode = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
+    pnode->unknown7e8 = 0;
+    pnode->unknown540 = 0;
+    object->unknown008 = pnode;
     return object;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSPathSmootherPOVNode
@@ -5077,22 +5077,22 @@ template <>
 void BSTObjectArena<AStarNodeBSPathSmootherPOVNodeBSPathSmootherPOVLinkItem, BSTObjectArenaHeapAlloc, 512>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
-    Page* next = page->next;
+    Page* pnext = page->next;
     if (page == last) {
         tail = &head;
         back = 0;
         front = 0;
         last = 0;
     } else {
-        front = next->items;
+        front = pnext->items;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(page);
-        head = next;
+        head = pnext;
     } else {
         page->next = freePages;
         freePages = head;
-        head = next;
+        head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode

@@ -147,17 +147,17 @@ void NiPosKey_CoordinateFrame(float fTime, NiPosKey* pKey0, NiPosKey* pKey1,
                    NiPoint3 &binormal, float &curvature) {
   NiPoint3 d1, d2;
   KeyDerivative firstDerivative = NiAnimationKey_ms_interpd1s_6[eType];
-  KeyDerivative secondDerivative = NiAnimationKey_ms_interpd2s_6[eType];
+  KeyDerivative d2Func = NiAnimationKey_ms_interpd2s_6[eType];
   firstDerivative(fTime, pKey0, pKey1, d1);
-  secondDerivative(fTime, pKey0, pKey1, d2);
-  float speedSquared = d1.dot(d1);
-  float inverseSpeed = 1.0f / sqrtf(speedSquared);
+  d2Func(fTime, pKey0, pKey1, d2);
+  float fLengthSqr = d1.dot(d1);
+  float inverseSpeed = 1.0f / sqrtf(fLengthSqr);
   tangent = d1 * inverseSpeed;
   curvature =
       d1.cross(d2).length() * inverseSpeed * inverseSpeed;
   if (fabsf(curvature) > 1e-6f) {
     normal =
-        speedSquared * d2 - d1.dot(d2) * d1;
+        fLengthSqr * d2 - d1.dot(d2) * d1;
   } else {
     curvature = 0.0f;
     if (fabsf(tangent.x) > 1e-6f || fabsf(tangent.y) > 1e-6f) {

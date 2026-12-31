@@ -321,8 +321,8 @@ void NiNode::LinkObject(NiStream& kStream)
         children.NiTArray_SetSize_NiAVObject_NiTNewInterface(count);
         for (uint32_t i = 0; i < count; ++i)
         {
-            NiAVObject* child = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
-            SetAt(i, child);
+            NiAVObject* pkChild = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
+            SetAt(i, pkChild);
         }
     }
     if (kStream.bsStreamHeader.version < 0x6B)
@@ -424,9 +424,9 @@ bool NiNode::NiNode_RegisterStreamables(NiStream& kStream)
         return false;
     for (uint32_t i = 0; i < m_children.m_emptyRunStart; ++i)
     {
-        NiAVObject* child = m_children.m_data[i];
-        if (child)
-            child->RegisterStreamables(kStream);
+        NiAVObject* pkChild = m_children.m_data[i];
+        if (pkChild)
+            pkChild->RegisterStreamables(kStream);
     }
     return true;
 }
@@ -1161,9 +1161,9 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
     uint16_t count = table->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        NiAVObject* entry = table->m_kChildren_m_pBase[i];
-        if (entry != 0)
-            entry->PerformOp(&arOperation);
+        NiAVObject* pchild = table->m_kChildren_m_pBase[i];
+        if (pchild != 0)
+            pchild->PerformOp(&arOperation);
     }
 }
 }   // namespace ns_NiNode_PerformOp
@@ -1243,9 +1243,9 @@ void* FindFirst(SearchOwner* self, void* arg)
         return found;
 
     for (uint32_t i = 0; i < self->m_uiCount; ++i) {
-        Searchable* item = self->m_pItems[i];
-        if (item != NULL) {
-            void* result = item->Find(arg);
+        Searchable* pkChild = self->m_pItems[i];
+        if (pkChild != NULL) {
+            void* result = pkChild->Find(arg);
             if (result != NULL)
                 return result;
         }
@@ -1321,12 +1321,12 @@ void NiNode_UpdateControllers(NiNode* self, NiUpdateData& arData)
         for (NiTimeController* child = self->m_spControllers; child; child = child->m_spNext)
             child->Accept(&arData);
     }
-    uint32_t count = self->m_kChildren_m_usSize;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = self->m_kChildren_m_usSize;
+    for (uint32_t i = 0; i < isize; ++i)
     {
-        NiAVObject* item = self->m_kChildren_m_pBase[i];
-        if (item)
-            item->Accept(&arData);
+        NiAVObject* pkChild = self->m_kChildren_m_pBase[i];
+        if (pkChild)
+            pkChild->Accept(&arData);
     }
 }
 }   // namespace ns_NiNode_UpdateControllers
@@ -1484,13 +1484,13 @@ void NiNode::UpdateDownwardPass(NiUpdateData& arData, unsigned int uFlags)
     if (m_uFlags.IsSet(0))
         uFlags |= 1;
 
-    unsigned int uiCount = m_kChildren.m_usSize;
+    unsigned int isize = m_kChildren.m_usSize;
     unsigned int i = 0;
     NiAVObject* pkChild;
     if (!m_uFlags.IsSet(13))
     {
         m_kWorldBound.m_fRadius = 0.0f;
-        for (; i < uiCount; ++i)
+        for (; i < isize; ++i)
         {
             pkChild = m_kChildren[i];
             if (pkChild)
@@ -1505,7 +1505,7 @@ void NiNode::UpdateDownwardPass(NiUpdateData& arData, unsigned int uFlags)
             }
         }
     }
-    for (; i < uiCount; ++i)
+    for (; i < isize; ++i)
     {
         pkChild = m_kChildren[i];
         if (pkChild)
@@ -1515,7 +1515,7 @@ void NiNode::UpdateDownwardPass(NiUpdateData& arData, unsigned int uFlags)
                 m_kWorldBound.Merge(&pkChild->m_kWorldBound);
         }
     }
-    if (!uiCount && !m_uFlags.IsSet(13))
+    if (!isize && !m_uFlags.IsSet(13))
         m_kWorldBound.m_kCenter = m_kWorld.m_Translate;
 }
 }   // namespace ns_NiNode_UpdateDownwardPass
@@ -1713,13 +1713,13 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
     if ((unsigned char)m_uFlags.Flags & 1)
         uFlags |= 1;
 
-    unsigned int numChildren = m_kChildren.m_usSize;
+    unsigned int isize = m_kChildren.m_usSize;
     unsigned int childIndex = 0;
     if (((unsigned char)(m_uFlags.Flags >> 13) & 1) == 0)
     {
         if (updateTransforms)
             m_kWorldBound.m_iRadiusAsInt = 0;
-        for (; childIndex < numChildren; ++childIndex)
+        for (; childIndex < isize; ++childIndex)
         {
             NiAVObject* child = m_kChildren.m_pBase[childIndex].m_pObject;
             if (child != nullptr)
@@ -1746,7 +1746,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
         }
     }
 
-    for (; childIndex < numChildren; ++childIndex)
+    for (; childIndex < isize; ++childIndex)
     {
         NiAVObject* child = m_kChildren.m_pBase[childIndex].m_pObject;
         if (child != nullptr)
@@ -1786,11 +1786,11 @@ struct Vtbl2 {
 extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
 {
     Vtbl* vt = self->vtable;
-    void* field28 = self->field28;
+    void* pParent = self->field28;
     vt->func198(self, arg);
-    if (field28 != nullptr) {
-        Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(field28);
-        vt2->func210(field28, arg);
+    if (pParent != nullptr) {
+        Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(pParent);
+        vt2->func210(pParent, arg);
     }
 }
 
@@ -2017,9 +2017,9 @@ void NiNode::UpdateRigidDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 
     const unsigned int childCount = m_children.GetSize();
     for (unsigned int index = 0; index < childCount; ++index) {
-        NiAVObject* child = m_children.GetAt(index);
-        if (child && child->GetSelectiveUpdate())
-            child->UpdateRigidDownwardPass(arData, uFlags);
+        NiAVObject* pkChild = m_children.GetAt(index);
+        if (pkChild && pkChild->GetSelectiveUpdate())
+            pkChild->UpdateRigidDownwardPass(arData, uFlags);
     }
 }
 }   // namespace ns_NiNode_UpdateRigidDownwardPass
@@ -2115,11 +2115,11 @@ public:
 void NiNode::UpdateTransformAndBounds(NiUpdateData &arData) {
   if (TransformFlag())
     UpdateWorldData(arData);
-  unsigned count = m_kChildren.m_usSize;
+  unsigned isize = m_kChildren.m_usSize;
   unsigned i = 0;
   if (!BoundFlag13()) {
     m_kWorldBound.m_iRadiusAsInt = 0;
-    for (; i < count; ++i) {
+    for (; i < isize; ++i) {
       NiAVObject *child = m_kChildren.m_pBase[i];
       if (child) {
         child->UpdateTransformAndBounds(arData);
@@ -2136,7 +2136,7 @@ void NiNode::UpdateTransformAndBounds(NiUpdateData &arData) {
       }
     }
   }
-  for (; i < count; ++i) {
+  for (; i < isize; ++i) {
     NiAVObject *child = m_kChildren.m_pBase[i];
     if (child) {
       child->UpdateTransformAndBounds(arData);
@@ -2485,34 +2485,34 @@ public:
 // src: PC_PDB_2019 0x141b99c00
 void NiNode::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid)
 {
-    const bool bTransformController = HasTransformController();
-    if (!bSelectiveUpdateTransforms && (bTransformController || GetSelectivePropertyController())) {
+    const bool bAnimatedTransform = HasTransformController();
+    if (!bSelectiveUpdateTransforms && (bAnimatedTransform || GetSelectivePropertyController())) {
         bSelectiveUpdateTransforms = true;
     }
     bSelectiveUpdate = bSelectiveUpdateTransforms;
 
     bool bSelUpdate = bSelectiveUpdateTransforms;
-    bool bRigidChildren = false;
-    for (unsigned int i = 0; i < m_kChildren.GetSize(); i++) {
-        NiAVObject* pkChild = m_kChildren.GetAt(i);
+    bool bRigidAccum = false;
+    for (unsigned int ui = 0; ui < m_kChildren.GetSize(); ui++) {
+        NiAVObject* pkChild = m_kChildren.GetAt(ui);
         if (pkChild) {
             bool bSelectiveUpdateTemp = false;
             bool bRigidTemp = true;
             pkChild->SetSelectiveUpdateFlags(bSelectiveUpdateTemp, bSelectiveUpdateTransforms, bRigidTemp);
             bSelUpdate |= bSelectiveUpdateTemp;
-            bRigidChildren &= bRigidTemp;
+            bRigidAccum &= bRigidTemp;
         }
     }
 
     const bool bUpdate = bSelUpdate || m_spControllers;
     SetSelectiveUpdate(bUpdate);
     SetSelectiveUpdateTransforms(bSelectiveUpdateTransforms);
-    SetSelectiveUpdateRigid(bRigidChildren);
-    if (bTransformController) {
-        bRigidChildren = false;
+    SetSelectiveUpdateRigid(bRigidAccum);
+    if (bAnimatedTransform) {
+        bRigidAccum = false;
     }
     bSelectiveUpdate = bUpdate;
-    bRigid = bRigidChildren;
+    bRigid = bRigidAccum;
 }
 }   // namespace ns_NiNode_SetSelectiveUpdateFlags
 
@@ -2582,9 +2582,9 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 
     for (uint32_t i = 0; i < parent->m_kChildren_m_usSize; i++)
     {
-        Child* child = parent->m_kChildren_m_pBase[i];
-        if (child)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)child)[0x100 / 8])(child, kCloning);
+        Child* pkChild = parent->m_kChildren_m_pBase[i];
+        if (pkChild)
+            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone
@@ -2615,17 +2615,17 @@ struct BGSDecalNode
 
 void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* apProp)
 {
-    const uint32_t childSlots = node->childSlots;
-    if (childSlots)
+    const uint32_t iarraycount = node->childSlots;
+    if (iarraycount)
     {
-        size_t remaining = childSlots;
+        size_t remaining = iarraycount;
         size_t index = 0;
         do
         {
-            SceneObject* child = node->children[index];
-            if (child)
+            SceneObject* pchild = node->children[index];
+            if (pchild)
             {
-                child->dispatch->visit(child, apProp);
+                pchild->dispatch->visit(pchild, apProp);
             }
             ++index;
         } while (--remaining);
@@ -3287,8 +3287,8 @@ struct ControlledObject
 void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_context)
 {
     if (a_context->flags & 1) {
-        for (ChainedController* controller = controllers; controller; controller = controller->next) {
-            controller->Update(a_context);
+        for (ChainedController* pkControl = controllers; pkControl; pkControl = pkControl->next) {
+            pkControl->Update(a_context);
         }
     }
 }

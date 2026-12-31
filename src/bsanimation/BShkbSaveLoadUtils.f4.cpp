@@ -1490,10 +1490,10 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& context, float, hkbCli
 {
     BSStaticStringT<260> behaviorClipName;
     BShkbUtils::CreateBehaviorPrependedName(context.m_behavior, clip.m_name, behaviorClipName);
-    BSFixedString key(behaviorClipName.c_str());
+    BSFixedString clipGenName(behaviorClipName.c_str());
     ClipSaveData clipSaveData;
 
-    if (saveData->clips->GetAt(key, clipSaveData)) {
+    if (saveData->clips->GetAt(clipGenName, clipSaveData)) {
         float localTime = clipSaveData.localTime;
         if (clip.m_runtimeFlags & 8) {
             clip.m_animationName = clipSaveData.animationName.QString();

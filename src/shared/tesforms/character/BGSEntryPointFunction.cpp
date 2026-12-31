@@ -1079,10 +1079,10 @@ bool TESFile_GetChunkData_uint(TESFile* source, void* destination, uint32_t size
 
 bool BGSEntryPointFunctionDataOneValue_LoadImpl(BGSEntryPointFunctionDataOneValue* target, TESFile* apFile)
 {
-    bool matched = apFile->m_actualChunkSize == 4;
-    if (matched)
+    bool retVal = apFile->m_actualChunkSize == 4;
+    if (retVal)
         TESFile_GetChunkData_uint(apFile, &target->fValue, 4);
-    return matched;
+    return retVal;
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl
 
@@ -1176,14 +1176,14 @@ struct PointPair {
 
 bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValue* output, TESFile* node)
 {
-    bool matches = node->m_actualChunkSize == 8;
-    if (matches) {
+    bool retVal = node->m_actualChunkSize == 8;
+    if (retVal) {
         PointPair point;
         TESFile_GetChunkData_uint(node, &point, 8);
         output->x = point.x;
         output->y = point.y;
     }
-    return matches;
+    return retVal;
 }
 }   // namespace ns_BGSEntryPointFunctionDataTwoValue_LoadImpl
 
@@ -1228,14 +1228,14 @@ struct BGSEntryPointFunctionDataAVAndValue {
 
 extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, void* other)
 {
-    bool bl = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
-    if (bl) {
+    bool retVal = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
+    if (retVal) {
         struct { uint32_t a; float b; } out;
         TESFile_GetChunkData_uint(other, &out, 8);
         self->unk18 = static_cast<uint64_t>(out.a);
         self->unk20 = out.b;
     }
-    return bl;
+    return retVal;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl
 
@@ -1335,10 +1335,10 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 void BGSEntryPointFunctionDataLeveledList_InitItem(BGSEntryPointFunctionDataLeveledList* a_self, TESForm* apOwner)
 {
     if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
+        unsigned int itempint = a_self->ref.id;
         TESFile* file = apOwner->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+        TESForm::AddCompileIndex(itempint, file);
+        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(itempint), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                TESLevItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
@@ -1361,9 +1361,9 @@ void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
 uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* source)
 {
-    bool equal = (source->unknown2b8 == 4);
-    uint8_t result = equal;
-    if (equal)
+    bool retVal = (source->unknown2b8 == 4);
+    uint8_t result = retVal;
+    if (retVal)
     {
         uint32_t value = 0;
         TESFile_GetChunkData_uint(source, &value, 4);
@@ -1414,9 +1414,9 @@ void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
 uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* source)
 {
-    bool equal = (source->unknown2b8 == 4);
-    uint8_t result = equal;
-    if (equal)
+    bool retVal = (source->unknown2b8 == 4);
+    uint8_t result = retVal;
+    if (retVal)
     {
         uint32_t value = 0;
         TESFile_GetChunkData_uint(source, &value, 4);
@@ -1685,7 +1685,7 @@ public:
 // Reads the label (EPF2), flags (EPF3, whose layout changed with the form version) and spell (EPFD) subrecords.
 bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 {
-    bool bResult = true;
+    bool retVal = true;
     switch (apFile->GetTESChunk())
     {
     case CHUNK_EPF2:
@@ -1700,8 +1700,8 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
         }
         else if (apFile->m_currentform.formVersion < 127)
         {
-            bResult = apFile->m_actualChunkSize == 4;
-            if (bResult)
+            retVal = apFile->m_actualChunkSize == 4;
+            if (retVal)
             {
                 struct
                 {
@@ -1715,15 +1715,15 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
         }
         else
         {
-            bResult = apFile->m_actualChunkSize == 2;
-            if (bResult)
+            retVal = apFile->m_actualChunkSize == 2;
+            if (retVal)
                 apFile->GetChunkData(&usFlags, sizeof(usFlags));
         }
         break;
 
     case CHUNK_EPFD:
-        bResult = apFile->m_actualChunkSize == 4;
-        if (bResult)
+        retVal = apFile->m_actualChunkSize == 4;
+        if (retVal)
         {
             unsigned int spellID = 0;
             apFile->GetChunkData(&spellID, sizeof(spellID));
@@ -1731,7 +1731,7 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
         }
         break;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl
 

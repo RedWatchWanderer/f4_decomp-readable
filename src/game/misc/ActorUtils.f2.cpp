@@ -157,9 +157,9 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 
 bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTarget, bool& arAttack)
 {
-    bool result = Actor_GetActorAggression() == 3;
-    arAttack = result;
-    if (result)
+    bool frenzied = Actor_GetActorAggression() == 3;
+    arAttack = frenzied;
+    if (frenzied)
     {
         if (&arTarget == TESObjectREFR_pPlayerRefr || ((uint8_t)(arTarget.flags >> 0x1a) & 1))
         {
@@ -172,7 +172,7 @@ bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTar
                 arAttack = false;
         }
     }
-    return result;
+    return frenzied;
 }
 
 // @f4 0x140ca70c0  game/misc/ActorUtils.cpp:975
@@ -484,13 +484,13 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
     const ActorValueInfo* pInfo = apForm ? static_cast<BGSDamageType*>(apForm)->QResistance() : 0;
     if (!pInfo) return BSContainer::Continue;
 
-    float fTotalValue = (pactorRace ? pactorRace->GetPropertyValue(*pInfo) : 0)
+    float fsave = (pactorRace ? pactorRace->GetPropertyValue(*pInfo) : 0)
         + (pactorClass ? pactorClass->GetPropertyValue(*pInfo) : 0)
         + (pactorBase ? pactorBase->GetPropertyValue(*pInfo) : 0);
 
-    if (fTotalValue != 0)
+    if (fsave != 0)
     {
-        new (saveValuesA.Allocate()) BSTTuple<const ActorValueInfo&, float>(*pInfo, fTotalValue);
+        new (saveValuesA.Allocate()) BSTTuple<const ActorValueInfo&, float>(*pInfo, fsave);
     }
 
     arActor.SetActorValue(*pInfo, 0);

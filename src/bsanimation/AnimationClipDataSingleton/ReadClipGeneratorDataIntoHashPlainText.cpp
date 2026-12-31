@@ -490,8 +490,8 @@ void ReadClipGeneratorDataIntoHashPlainText(unsigned int aVersion,
 {
     char readData[1024];
     BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
-    unsigned int count = atoi(readData);
-    for (unsigned int i = 0; i < count; ++i) {
+    unsigned int uinumGeneratorData = atoi(readData);
+    for (unsigned int i = 0; i < uinumGeneratorData; ++i) {
         char generatorName[1024];
         char boundAnimName[1024];
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, generatorName, 1024, '\n');
@@ -513,12 +513,12 @@ void ReadClipGeneratorDataIntoHashPlainText(unsigned int aVersion,
         }
 
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
-        int parsedEventCount = atoi(readData);
-        unsigned int eventCount = parsedEventCount >= 0 ? parsedEventCount : 0;
-        EventsMap eventsMap(eventCount);
-        if (eventCount > 0) {
+        int itemp = atoi(readData);
+        unsigned int uinumEvents = itemp >= 0 ? itemp : 0;
+        EventsMap eventsMap(uinumEvents);
+        if (uinumEvents > 0) {
             EventEntry* entries = eventsMap.pTable;
-            for (unsigned int j = 0; j < eventCount; ++j) {
+            for (unsigned int j = 0; j < uinumEvents; ++j) {
                 BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
                 BSStringUtilities::Rstrip(readData);
                 char* colon = strchr(readData, ':');

@@ -338,12 +338,12 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
         BGSObjectInstanceT<TESObjectWEAP> weapon(pPlayer_2->Calls()->GetCurrentWeapon());
         if (weapon.GetObject()) {
             const TESObjectWEAP::InstanceData* pdata = weapon.GetInstanceData();
-            BGSProjectile* pprojectile =
+            BGSProjectile* pweaponProjectile =
                 weapon.GetObject()->GetProjectile(pdata ? pdata->pAmmo : weapon.GetObject()->pAmmo, pdata);
-            if (pprojectile) {
-                float fweaponRange = pprojectile->fRange;
+            if (pweaponProjectile) {
+                float fweaponRange = pweaponProjectile->fRange;
                 fweaponRangeSq = fweaponRange * fweaponRange;
-                if (static_cast<unsigned char>(pprojectile->uiFlags >> 11) & 1)
+                if (static_cast<unsigned char>(pweaponProjectile->uiFlags >> 11) & 1)
                     BGSEntryPoint_HandleEntryPoint(0x69, pPlayer_2, &weapon, &fminPartVisibility);
             }
         }

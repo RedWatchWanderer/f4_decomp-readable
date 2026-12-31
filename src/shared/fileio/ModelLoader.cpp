@@ -605,9 +605,9 @@ void QueuedReference::UseDistant3D()
               NiObject* clone = NiObject_Clone((&spnode.pObject)[0]);
               if (static_cast<uint8_t>(clone->GetFlags() >> 14) & 1)
               {
-                  FadeNode* fade = clone->AsFadeNode();
-                  if (fade != 0)
-                      BSFadeNode_SetLODMultType(fade, LOD_MULT_DISTANTLOD);
+                  FadeNode* pfn = clone->AsFadeNode();
+                  if (pfn != 0)
+                      BSFadeNode_SetLODMultType(pfn, LOD_MULT_DISTANTLOD);
               }
               SetCloned3D(clone);
           }
@@ -1334,8 +1334,8 @@ void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
     args.f3 = 1;
     args.f4 = 0;
     args.f5 = 1;
-    Query* query = source->GetQuery();
-    if (query && query->handler)
+    Query* pswap = source->GetQuery();
+    if (pswap && pswap->handler)
         args.f5 = 0;
     uint32_t saved = HandlesA_iSize;
     TESModelDB_TESQueuedHandles_AddRequest(this, source, &args);
@@ -1963,17 +1963,17 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
         return;
     }
 
-    uint32_t references;
+    uint32_t iqueuedReferenceCount;
     {
         SpinLockGuard guard(&LockReferences);
-        references = QueuedReferences_uiSize - QueuedReferences_uiFree;
+        iqueuedReferenceCount = QueuedReferences_uiSize - QueuedReferences_uiFree;
     }
 
     TaskCounters* counters = pBackgroundProcessThread;
-    uint32_t background = counters->unk1388 + counters->unk135c;
-    uint32_t tasks = pIOManager_2->unk1430;
-    uint32_t postProcessing = pIOManager_2->unk135c;
-    if (tasks == 0 && background == 0 && references == 0 && postProcessing == 0) {
+    uint32_t ibackgroundProcessingCount = counters->unk1388 + counters->unk135c;
+    uint32_t iqueuedCount = pIOManager_2->unk1430;
+    uint32_t ipostProcessingCount = pIOManager_2->unk135c;
+    if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
             bjustDisplayedDebugText = false;
             imp_SetWindowTextA(appMain->handle, pAppClassName);
@@ -1982,7 +1982,7 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
         char pmessage[260];
         BSsprintf_char_uint64(pmessage, sizeof(pmessage),
                       "Loading %u references( %u background processing ) and %u tasks( %u post processing )",
-                      references, background, tasks, postProcessing);
+                      iqueuedReferenceCount, ibackgroundProcessingCount, iqueuedCount, ipostProcessingCount);
         bjustDisplayedDebugText = true;
     }
 }
@@ -3462,34 +3462,34 @@ public:
 // src: PC_PDB_2019 0x1400e69c0
 TESModel* GetModelForBoundObject(TESBoundObject* apBoundObject, TESObjectREFR* apQueuedForRef, bool aUse1stPersonModelIfAvailable)
 {
-    TESModel* result = 0;
+    TESModel* pmodel = 0;
     if (apBoundObject)
     {
         if (aUse1stPersonModelIfAvailable && apBoundObject->formType == 0x2b)
-            result = apBoundObject->firstPersonModel;
+            pmodel = apBoundObject->firstPersonModel;
         else if (apQueuedForRef && apQueuedForRef->pBaseObject == apBoundObject)
-            result = apQueuedForRef->GetModel();
-        if (!result)
+            pmodel = apQueuedForRef->GetModel();
+        if (!pmodel)
         {
-            result = dynamic_cast<TESModel*>(apBoundObject);
-            if (!result)
+            pmodel = dynamic_cast<TESModel*>(apBoundObject);
+            if (!pmodel)
             {
-                TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apBoundObject);
-                if (biped)
+                TESBipedModelForm* pbipedModel = dynamic_cast<TESBipedModelForm*>(apBoundObject);
+                if (pbipedModel)
                 {
-                    SEX sex = SEX_MALE;
+                    SEX esex = SEX_MALE;
                     if (apQueuedForRef)
                     {
-                        TESForm* owner = apQueuedForRef->GetOwner();
-                        if (owner && owner->formType == 0x2d)
-                            sex = ((TESNPC*)owner)->GetSex();
+                        TESForm* powner = apQueuedForRef->GetOwner();
+                        if (powner && powner->formType == 0x2d)
+                            esex = ((TESNPC*)powner)->GetSex();
                     }
-                    result = biped->GetWorldTESModel(sex);
+                    pmodel = pbipedModel->GetWorldTESModel(esex);
                 }
             }
         }
     }
-    return result;
+    return pmodel;
 }
 }   // namespace ns_GetModelForBoundObject
 
@@ -4192,10 +4192,10 @@ void Table_BSTScatterTableBase_KillTable_QueuedReference::BSTScatterTableBase_Ki
 {
 	Slot_BSTScatterTableBase_KillTable_QueuedReference* slot = slots;
 	if (slot) {
-		uint32_t n = count;
-		if (n) {
+		uint32_t uisize = count;
+		if (uisize) {
 			do {
-				--n;
+				--uisize;
 				if (slot->next) {
 					Key_BSTScatterTableBase_KillTable_QueuedReference key;
 					key.key = slot->key;
@@ -4208,7 +4208,7 @@ void Table_BSTScatterTableBase_KillTable_QueuedReference::BSTScatterTableBase_Ki
 					}
 				}
 				++slot;
-			} while (n);
+			} while (uisize);
 		}
 		if (abFreeMemory) {
 			Slot_BSTScatterTableBase_KillTable_QueuedReference* memory = slots;
@@ -4395,30 +4395,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4454,30 +4454,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_2(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4513,30 +4513,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_3(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_6(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_6(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4572,30 +4572,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4631,30 +4631,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -4690,30 +4690,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_6(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_6(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -5715,7 +5715,7 @@ namespace BSResource
                 result = ECTRR_NO_RELEASE;
                 if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
                 {
-                    unsigned int count = TableSize;
+                    unsigned int toexamine = TableSize;
                     unsigned int mask = TableSize - 1;
                     unsigned int index = apEntry->QNameID().uiFile & mask;
                     result = ECTRR_NOT_FOUND;
@@ -5731,10 +5731,10 @@ namespace BSResource
                             break;
                         }
                         if (!pEntry)
-                            count = 1;
+                            toexamine = 1;
                         else
                             index = (index * 5 + 1) & mask;
-                    } while (--count != 0);
+                    } while (--toexamine != 0);
                 }
                 ReleaseWriteCtrl();
                 retry = false;
@@ -5926,7 +5926,7 @@ EntryCacheTryReleaseResult CoordDataCache::TryRelease(CoordDataEntry* apEntry,
             result = ECTRR_NO_RELEASE;
             if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
             {
-                unsigned int count = TableSize;
+                unsigned int toexamine = TableSize;
                 unsigned int mask = TableSize - 1;
                 unsigned int index = apEntry->QNameID().uiFile & mask;
                 result = ECTRR_NOT_FOUND;
@@ -5942,10 +5942,10 @@ EntryCacheTryReleaseResult CoordDataCache::TryRelease(CoordDataEntry* apEntry,
                         break;
                     }
                     if (!pEntry)
-                        count = 1;
+                        toexamine = 1;
                     else
                         index = (index * 5 + 1) & mask;
-                } while (--count != 0);
+                } while (--toexamine != 0);
             }
             ReleaseWriteCtrl();
             retry = false;
@@ -6162,7 +6162,7 @@ namespace BSResource
                 result = ECTRR_NO_RELEASE;
                 if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
                 {
-                unsigned int count = TableSize;
+                unsigned int toexamine = TableSize;
                 unsigned int mask = TableSize - 1;
                 unsigned int index = apEntry->QNameID().uiFile & mask;
                 result = ECTRR_NOT_FOUND;
@@ -6178,10 +6178,10 @@ namespace BSResource
                         break;
                     }
                     if (!pEntry)
-                        count = 1;
+                        toexamine = 1;
                     else
                         index = (index * 5 + 1) & mask;
-                } while (--count != 0);
+                } while (--toexamine != 0);
                 }
                 ReleaseWriteCtrl();
                 retry = false;
@@ -6396,7 +6396,7 @@ namespace BSResource
                 result = ECTRR_NO_RELEASE;
                 if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
                 {
-                unsigned int count = TableSize;
+                unsigned int toexamine = TableSize;
                 unsigned int mask = TableSize - 1;
                 unsigned int index = apEntry->QNameID().uiFile & mask;
                 result = ECTRR_NOT_FOUND;
@@ -6412,10 +6412,10 @@ namespace BSResource
                         break;
                     }
                     if (!pEntry)
-                        count = 1;
+                        toexamine = 1;
                     else
                         index = (index * 5 + 1) & mask;
-                } while (--count != 0);
+                } while (--toexamine != 0);
                 }
                 ReleaseWriteCtrl();
                 retry = false;
@@ -10025,31 +10025,31 @@ public:
 void StreamRequestQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(StreamRequest* apElement)
 {
     // Reserve a slot; wait while the ring is full.
-    unsigned int alloced = uiQueueAlloced;
+    unsigned int i = uiQueueAlloced;
     for (;;) {
-        unsigned int next = alloced + 1;
+        unsigned int next = i + 1;
         if (((uiQueueFetched ^ next) & kMask) == 0) {
             Sleep(0);
-            alloced = uiQueueAlloced;
+            i = uiQueueAlloced;
             continue;
         }
-        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueAlloced, next, alloced)) == alloced) {
+        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueAlloced, next, i)) == i) {
             break;
         }
-        alloced = uiQueueAlloced;
+        i = uiQueueAlloced;
     }
-    QueueA[alloced & kMask] = apElement;
+    QueueA[i & kMask] = apElement;
 
     // Publish every filled slot from the current end on.
-    unsigned int end = uiQueueEnd;
-    while (QueueA[end & kMask]) {
+    unsigned int j = uiQueueEnd;
+    while (QueueA[j & kMask]) {
         if (static_cast<unsigned int>(uiQueueEnd) == static_cast<unsigned int>(uiQueueAlloced)) {
             break;
         }
-        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueEnd, end + 1, end)) != end) {
+        if (static_cast<unsigned int>(_InterlockedCompareExchange(&uiQueueEnd, j + 1, j)) != j) {
             break;
         }
-        end = uiQueueEnd;
+        j = uiQueueEnd;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096
@@ -10120,30 +10120,30 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	void PtrMultiProdCons<T, SIZE, FLAGS>::Add(T* apElement)
 	{
-		long alloced = uiQueueAlloced;
+		long i = uiQueueAlloced;
 		for (;;)
 		{
-			if ((((alloced + 1) ^ uiQueueFetched) & (SIZE - 1)) == 0)
+			if ((((i + 1) ^ uiQueueFetched) & (SIZE - 1)) == 0)
 			{
 				Sleep(0);
-				alloced = uiQueueAlloced;
+				i = uiQueueAlloced;
 			}
-			else if (_InterlockedCompareExchange(&uiQueueAlloced, alloced + 1, alloced) == alloced)
+			else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i)
 			{
 				break;
 			}
 			else
 			{
-				alloced = uiQueueAlloced;
+				i = uiQueueAlloced;
 			}
 		}
-		QueueA[alloced & (SIZE - 1)] = apElement;
+		QueueA[i & (SIZE - 1)] = apElement;
 
-		for (long end = uiQueueEnd; QueueA[end & (SIZE - 1)] != 0; end = uiQueueEnd)
+		for (long j = uiQueueEnd; QueueA[j & (SIZE - 1)] != 0; j = uiQueueEnd)
 		{
 			if (uiQueueEnd == uiQueueAlloced)
 				break;
-			if (_InterlockedCompareExchange(&uiQueueEnd, end + 1, end) != end)
+			if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j)
 				break;
 		}
 	}
@@ -10252,26 +10252,26 @@ public:
 // src: PC_PDB_2019 0x1400ed230
 template <>
 void BSTLocklessQueue::PtrMultiProdCons<TexRequest, 2048, 0>::Add(TexRequest* apElement) {
-    unsigned long uiCur = uiWriteIndex;
+    unsigned long i = uiWriteIndex;
     for (;;) {
-        unsigned long uiNext = uiCur + 1;
+        unsigned long uiNext = i + 1;
         if (((uiReadIndex ^ uiNext) & kMask) == 0) {
             imp_Sleep(0);
-            uiCur = uiWriteIndex;
+            i = uiWriteIndex;
             continue;
         }
-        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiWriteIndex, uiNext, uiCur)) == uiCur)
+        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiWriteIndex, uiNext, i)) == i)
             break;
-        uiCur = uiWriteIndex;
+        i = uiWriteIndex;
     }
-    pData[uiCur & kMask] = apElement;
-    unsigned long uiCommit = uiCommitIndex;
-    while (pData[uiCommit & kMask]) {
+    pData[i & kMask] = apElement;
+    unsigned long j = uiCommitIndex;
+    while (pData[j & kMask]) {
         if (uiCommitIndex == uiWriteIndex)
             break;
-        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiCommitIndex, uiCommit + 1, uiCommit)) != uiCommit)
+        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiCommitIndex, j + 1, j)) != j)
             break;
-        uiCommit = uiCommitIndex;
+        j = uiCommitIndex;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiTexture
@@ -11974,7 +11974,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -11984,11 +11984,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -12122,7 +12122,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -12132,11 +12132,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -12269,7 +12269,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -12279,11 +12279,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -12563,11 +12563,11 @@ bool BSResource_EntryQueue_Pop_NiNode(LockedQueue* queue, QueueNode** arpEntry)
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -13218,11 +13218,11 @@ int atexit_atonexit(void (*function)());          // atexit
 
 StaticObject* BSTSingletonImplicit_MemoryLevelManager_QInstance()
 {
-    uint32_t state = BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier;
-    if (state != 2)
+    uint32_t witness = BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier;
+    if (witness != 2)
     {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier, 1, 0);
-        if (state == 1)
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier, 1, 0);
+        if (witness == 1)
         {
             uint32_t spinCount = 0;
             do
@@ -13238,8 +13238,8 @@ StaticObject* BSTSingletonImplicit_MemoryLevelManager_QInstance()
                     milliseconds = 1;
                 }
                 Sleep(milliseconds);
-                state = BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier;
+            } while (witness == 1);
         }
     }
     if ((BSTSingletonImplicit_MemoryLevelManager_QInstance_local_static_guard & 1) == 0)
@@ -13248,7 +13248,7 @@ StaticObject* BSTSingletonImplicit_MemoryLevelManager_QInstance()
         MemoryLevelManager_ctor(&BSTSingletonImplicit_MemoryLevelManager_QInstance_instance);
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_MemoryLevelManager);
     }
-    if (state == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_MemoryLevelManager_QInstance_initBarrier = 2;
@@ -13338,7 +13338,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence_address != 2) {
@@ -13355,8 +13355,8 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -13367,7 +13367,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence_address != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QueuedReference
@@ -15141,14 +15141,14 @@ Iter Table::RemoveAtImpl(Iter aWhere)
             if (next == sentinel) {
                 uint32_t h;
                 BSCRC32_GenerateCRC_2(&h, cur->key, 0);
-                Entry* bucket = &entries[h & (capacity - 1)];
-                if (bucket != cur) {
-                    if (bucket->next != cur) {
+                Entry* pprev = &entries[h & (capacity - 1)];
+                if (pprev != cur) {
+                    if (pprev->next != cur) {
                         do {
-                            bucket = bucket->next;
-                        } while (bucket->next != cur);
+                            pprev = pprev->next;
+                        } while (pprev->next != cur);
                     }
-                    bucket->next = sentinel;
+                    pprev->next = sentinel;
                 }
                 toFree = cur;
                 ++cur;
@@ -15838,29 +15838,29 @@ bool BSTScatterTableKernel_SetAt_ModelLoader_2(ScatterTable* table, ScatterEntry
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QueuedReference(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_QueuedReference(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

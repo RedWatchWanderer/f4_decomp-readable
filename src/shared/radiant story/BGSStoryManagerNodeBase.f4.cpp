@@ -129,9 +129,9 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
             case 'LMBO':
             case 'ETBO':
             case 'TLBO': {
-                void* objectTemplate = form->FindTemplate();
-                if (objectTemplate != nullptr)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = form->FindTemplate();
+                if (ptemplate != nullptr)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
                 break;
             }
             case 'PCTS':

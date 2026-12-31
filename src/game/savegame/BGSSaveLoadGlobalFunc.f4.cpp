@@ -404,15 +404,15 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
                         const NiAVObject *apObject, bool aIgnoreDecal,
                         bool aIgnoreSkinnedDecal,
                         unsigned aiUnusuedMetaDataArg) {
-  TESObjectREFR *ref =
+  TESObjectREFR *pobjectReference =
       apObject ? TESObjectREFR_FindReferenceFor3D(const_cast<NiAVObject *>(apObject)) : 0;
-  bool valid = ref && ValidReference(ref);
+  bool valid = pobjectReference && ValidReference(pobjectReference);
   int itemCount = -1, index = -1;
   NiAVObject *first = 0;
-  int rootIndex = ref ? GetObjectIndexInSceneGraph(ref->Get3D(), apObject, true, true) : -1;
+  int rootIndex = pobjectReference ? GetObjectIndexInSceneGraph(pobjectReference->Get3D(), apObject, true, true) : -1;
   if (rootIndex > 0) {
     first = const_cast<NiAVObject *>(apObject);
-    NiAVObject *root = ref->Get3D();
+    NiAVObject *root = pobjectReference->Get3D();
     while (first) {
       NiNode *parent = first->m_pkParent;
       if (parent == root) {
@@ -439,7 +439,7 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
   }
   apSaveGameBuffer->Save(&valid, sizeof(valid), aiUnusuedMetaDataArg);
   if (valid) {
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ref, aiUnusuedMetaDataArg);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pobjectReference, aiUnusuedMetaDataArg);
     SceneName str(first ? BSFixedString_QString(&first->m_kName) : str_empty);
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&str), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&itemCount, sizeof(itemCount), aiUnusuedMetaDataArg);

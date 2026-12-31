@@ -230,10 +230,10 @@ void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* arStream)
             size_t pairCount = pairs;
             do
             {
-                SceneNode* node = static_cast<SceneNode*>(NiStream_GetObjectFromLinkID(arStream));
-                SceneObject* child = static_cast<SceneObject*>(NiStream_GetObjectFromLinkID(arStream));
-                if (node && child)
-                    node->dispatch[58](node, child, false);
+                SceneNode* pparent = static_cast<SceneNode*>(NiStream_GetObjectFromLinkID(arStream));
+                SceneObject* pchild = static_cast<SceneObject*>(NiStream_GetObjectFromLinkID(arStream));
+                if (pparent && pchild)
+                    pparent->dispatch[58](pparent, pchild, false);
             } while (--pairCount);
         }
     }
@@ -299,15 +299,15 @@ public:
 void BSNodeReferences::SaveBinary(NiStream& arStream)
 {
     NiObject::SaveBinary(arStream);
-    unsigned int uiCount = usCount;
+    unsigned int iIDs = usCount;
     NiBinaryStream* pOstr = arStream.pOstr;
-    unsigned int uiLinks = uiCount * 2;
+    unsigned int uiLinks = iIDs * 2;
     pOstr->uiAbsoluteCurrentPos += pOstr->Write(&uiLinks, 4);
-    for (unsigned int i = 0; i < uiCount; ++i) {
-        NiAVObject* pEntry = ppEntries[i];
-        if (pEntry) {
-            arStream.SaveLinkID(pEntry->m_pkParent);
-            arStream.SaveLinkID(pEntry);
+    for (unsigned int i = 0; i < iIDs; ++i) {
+        NiAVObject* pchild = ppEntries[i];
+        if (pchild) {
+            arStream.SaveLinkID(pchild->m_pkParent);
+            arStream.SaveLinkID(pchild);
         }
     }
 }

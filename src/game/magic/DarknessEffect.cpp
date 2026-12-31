@@ -158,12 +158,12 @@ void DarknessEffect_Finish(Menu* menu)
         Movie* movie = MagicTarget_GetTargetAsActor(menu->source);
         if (movie && movie->dispatch->getTarget(movie)) {
             const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->property);
-            float opacity = 1.0f - percent * 0.01f;
-            if (!(opacity >= 0.0f))
-                opacity = 0.0f;
-            else if (opacity > 1.0f)
-                opacity = 1.0f;
-            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->getTarget(movie), opacity);
+            float fnewDarkness = 1.0f - percent * 0.01f;
+            if (!(fnewDarkness >= 0.0f))
+                fnewDarkness = 0.0f;
+            else if (fnewDarkness > 1.0f)
+                fnewDarkness = 1.0f;
+            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->getTarget(movie), fnewDarkness);
         }
     }
 }

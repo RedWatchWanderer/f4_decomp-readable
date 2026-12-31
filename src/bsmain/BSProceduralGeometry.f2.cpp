@@ -292,16 +292,16 @@ void OffsetHelper(
     float fInvSpan = 1.0f / static_cast<float>(usSpan);
     for (unsigned short i = 1; i < usSpan; ++i) {
         NiPoint2 kScaled = offset;
-        float fWeight = 1.0f - fabsf(static_cast<float>(i) * fInvSpan - 0.5f) * 2.0f;
-        kScaled *= fWeight;
+        float fweight = 1.0f - fabsf(static_cast<float>(i) * fInvSpan - 0.5f) * 2.0f;
+        kScaled *= fweight;
         pBase[i] += kScaled;
     }
 
     unsigned short usMidIndex = static_cast<unsigned short>(ausLeftIndex + (usSpan >> 1));
     if (usMidIndex + 1 < ausRightIndex) {
-        float fNextMagnitude = afMagnitude * 0.5f;
-        OffsetHelper(apOffsets, ausLeftIndex, usMidIndex, fNextMagnitude);
-        OffsetHelper(apOffsets, usMidIndex, ausRightIndex, fNextMagnitude);
+        float fnewMag = afMagnitude * 0.5f;
+        OffsetHelper(apOffsets, ausLeftIndex, usMidIndex, fnewMag);
+        OffsetHelper(apOffsets, usMidIndex, ausRightIndex, fnewMag);
     }
 }
 

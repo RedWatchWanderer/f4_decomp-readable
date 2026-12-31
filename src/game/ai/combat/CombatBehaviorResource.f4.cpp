@@ -174,16 +174,16 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     apLoadGameBuffer->LoadDataEndian(&uiPriority, 4, 4);
     Flags.LoadGame(apLoadGameBuffer);
 
-    CombatBehaviorThread* currentThread = CombatBehaviorController_pCurrentThread;
-    currentThread->pController->GetResource(resourceID, spResource);
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    pthread->pController->GetResource(resourceID, spResource);
 
     if (Flags.value & 0x80000000) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
 
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
-        pChildThread = memory ? new (memory) CombatBehaviorThread(currentThread->pController, currentThread) : 0;
-        pChildThread->Descend(currentThread->pRootNode);
+        pChildThread = memory ? new (memory) CombatBehaviorThread(pthread->pController, pthread) : 0;
+        pChildThread->Descend(pthread->pRootNode);
         CombatBehaviorThread::Load(apLoadGameBuffer, pChildThread);
     }
 }

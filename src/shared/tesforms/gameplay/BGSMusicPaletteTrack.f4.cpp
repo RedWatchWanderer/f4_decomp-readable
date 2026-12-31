@@ -169,11 +169,11 @@ public:
 // src: PC_PDB_2019 0x1404b69c0
 void BGSMusicPaletteTrack::Load(TESFile* apFile)
 {
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        if (IsConditionChunk(eChunk)) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        if (IsConditionChunk(chunkid)) {
             LoadConditions(apFile);
         } else {
-            switch (eChunk) {
+            switch (chunkid) {
             case CHUNK_SNAM: {
                 uint32_t uiLayer = 0;
                 uint32_t uiSize = apFile->m_actualChunkSize;

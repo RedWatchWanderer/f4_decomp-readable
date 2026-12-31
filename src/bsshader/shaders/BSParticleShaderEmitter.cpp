@@ -297,10 +297,10 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
     if (ausDepthLimit && ausCurrentDepth >= ausDepthLimit)
         return;
 
-    BSGeometry* geometry = apObject->IsGeometry();
-    if (geometry)
+    BSGeometry* pgeometry = apObject->IsGeometry();
+    if (pgeometry)
     {
-        BSShaderProperty* shader = geometry->shaderProperty.get();
+        BSShaderProperty* shader = pgeometry->shaderProperty.get();
         if (!shader || (shader->GetRTTI() != &BSLightingShaderProperty_ms_RTTI &&
                         (shader->GetRTTI() != &BSEffectShaderProperty_ms_RTTI ||
                          (shader->shaderFlags & 0x4000000ull) <= 0)))
@@ -309,28 +309,28 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
         unsigned int sourceIndex = Objects.Add();
         EmissionSource& source = Objects[sourceIndex];
         BSGeometry* previous = source.geometry.get();
-        if (previous != geometry)
+        if (previous != pgeometry)
         {
-            geometry->IncRefCount();
-            source.geometry.ReplaceRetained(geometry);
+            pgeometry->IncRefCount();
+            source.geometry.ReplaceRetained(pgeometry);
             if (previous)
                 previous->DecRefCount();
         }
 
-        BSSkin::Instance* skin = geometry->skinInstance.get();
-        if (!skin)
+        BSSkin::Instance* pskin = pgeometry->skinInstance.get();
+        if (!pskin)
             return;
 
-        unsigned int boneCount = skin->transforms.GetSize();
-        if (!boneCount)
+        unsigned int uiboneCount = pskin->transforms.GetSize();
+        if (!uiboneCount)
             return;
 
-        source.bones.SetAllocSize(boneCount);
-        for (unsigned int boneIndex = 0; boneIndex < boneCount; ++boneIndex)
+        source.bones.SetAllocSize(uiboneCount);
+        for (unsigned int uibone = 0; uibone < uiboneCount; ++uibone)
         {
             BSFlattenedBoneRef bone(-1);
             BSFlattenedBoneRef parent;
-            if (skin->GetFlattenedBoneReference(boneIndex, bone))
+            if (pskin->GetFlattenedBoneReference(uibone, bone))
             {
                 if (!bone.object.get())
                     continue;
@@ -368,8 +368,8 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
         if (!node)
             return;
 
-        const char* name = BSFixedString_QString(&node->m_kName);
-        if (name && strncmp(name, str_Bip, 3) == 0)
+        const char* pname = BSFixedString_QString(&node->m_kName);
+        if (pname && strncmp(pname, str_Bip, 3) == 0)
             return;
         if (apFilterFn && apFilterFn(node->m_kName))
             return;
@@ -485,8 +485,8 @@ bool BSParticleShaderGeometryEmitter::Generate(bool abWorldSpace, NiPoint3& arOu
             // Pick a point along a random bone segment.
             random = BSRandom::UnsignedInt(0xffffffff);
             BonePair& bones = source.Bones[random % source.Bones.GetSize()];
-            float t = BSRandom::Float0To1();
-            arOutPosition = t * bones.Start.GetWorldTranslate() + (1.0f - t) * bones.End.GetWorldTranslate();
+            float fblend = BSRandom::Float0To1();
+            arOutPosition = fblend * bones.Start.GetWorldTranslate() + (1.0f - fblend) * bones.End.GetWorldTranslate();
 
             NiPoint3 randNormal(BSRandom::Float(-1.0f, 1.0f), 0.0f, BSRandom::Float(-1.0f, 1.0f));
             randNormal.Unitize();
@@ -819,8 +819,8 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
     __int64 value2 = (__int64)&locals;
     __int64 value3 = obj + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
-    if (result != -1) {
+    unsigned int iindex = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
+    if (iindex != -1) {
         ptr = *(__int64*)aP1;
         if (ptr != 0) {
             _InterlockedIncrement((long*)(ptr + 8));
@@ -835,7 +835,7 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
         iBone2 = ((fields::BSFlattenedBoneRef *)aP0)->iBone;
         sixth2 = (__int64)&locals.sixth;
         locals.seventh = iBone2;
-        BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, result, 1, sixth2, (__int64)&locals.third);
+        BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, iindex, 1, sixth2, (__int64)&locals.third);
     }
     __int64 ptr3 = *(__int64*)aP0;
     if (ptr3 != 0) {
@@ -850,7 +850,7 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
             ((VObject2*)ptr4)->DeleteThis();
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BonePair
 
@@ -1126,12 +1126,12 @@ uint32_t Unknown_Array::BSTArray_Add_EmissionSource()
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Source));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Source));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown_Source*>(data) + index) Unknown_Source();
+    if (iindex != 0xffffffff) {
+        new (static_cast<Unknown_Source*>(data) + iindex) Unknown_Source();
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_EmissionSource
 

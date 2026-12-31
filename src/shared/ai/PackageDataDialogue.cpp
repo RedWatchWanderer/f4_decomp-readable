@@ -178,20 +178,20 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
 {
-    Object* result = (Object*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
+    Object* pcopy = (Object*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
     void* value10 = 0;
-    if (result != 0)
+    if (pcopy != 0)
     {
-        apArg1->fFov = result->m8;
-        apArg1->fDistanceStartTalking = result->m24;
-        apArg1->bNOHeadtracking = result->m20;
+        apArg1->fFov = pcopy->m8;
+        apArg1->fDistanceStartTalking = pcopy->m24;
+        apArg1->bNOHeadtracking = pcopy->m20;
         if (apArg1->pTargetLocation != 0)
         {
             apArg1->pTargetLocation->vf0(0 + 1);
             apArg1->pTargetLocation = 0;
         }
         void* value9 = 0;
-        if (result->m18 != 0)
+        if (pcopy->m18 != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -205,13 +205,13 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
                 value7 = result5;
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
-            PackageLocation_Copy(value7, result->m18, 0);
+            PackageLocation_Copy(value7, pcopy->m18, 0);
             value9 = value7;
         }
-        apArg1->ptopic = result->m10;
-        apArg1->bDoNotControlTarget = result->m21;
-        apArg1->bSayTo = result->m28;
-        apArg1->eTriggerType = result->m2c;
+        apArg1->ptopic = pcopy->m10;
+        apArg1->bDoNotControlTarget = pcopy->m21;
+        apArg1->bSayTo = pcopy->m28;
+        apArg1->eTriggerType = pcopy->m2c;
         value10 = value9;
     }
 }
@@ -228,12 +228,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
+    uint32_t itempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    outputValue1 = value61;
+    itempint = value61;
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
-    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult251);
-    const uint32_t value431 = outputValue1;
+    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
+    const uint32_t value431 = itempint;
     const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;

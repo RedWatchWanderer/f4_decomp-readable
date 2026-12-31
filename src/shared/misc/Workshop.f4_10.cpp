@@ -371,12 +371,12 @@ bool PowerUtils::PowerGrid::NeedsSplitOnRemoval(TESObjectREFR* apNode, TESObject
     bool bResult = false;
     bool bleaf = false;
     AdjacencySet* pset0;
-    AdjacencySet* pset1;
+    AdjacencySet* padjacencySet1;
     const unsigned int uiID0 = apNode->iFormID;
     if (AdjacencyMap.GetAt(uiID0, pset0)) {
         const unsigned int uiID1 = apNode1->iFormID;
-        if (AdjacencyMap.GetAt(uiID1, pset1)) {
-            if ((pset0 && pset0->size() == 1) || (pset1 && pset1->size() == 1))
+        if (AdjacencyMap.GetAt(uiID1, padjacencySet1)) {
+            if ((pset0 && pset0->size() == 1) || (padjacencySet1 && padjacencySet1->size() == 1))
                 bleaf = true;
         }
     }

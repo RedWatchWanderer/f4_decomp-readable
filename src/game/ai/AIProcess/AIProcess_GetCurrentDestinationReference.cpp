@@ -126,7 +126,7 @@ public:
 };
 // src: PC_PDB_2019 0x140e29360
 TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool abInterrupt) {
-    TESPackage *package = CurrentPackage.pPackage;
+    TESPackage *pPack = CurrentPackage.pPackage;
     int procedureIndex;
     if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this))
         procedureIndex = GetRunOnceProcedureIndex();
@@ -134,27 +134,27 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
         procedureIndex = CurrentPackage.iCurrentProcedureIndex;
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTarget, sptarget);
-    if (!abInterrupt && (!package || package->IsInterruptPackage())) {
-        package = apActor->spExtraList.pPtr->GetPackageExtra();
+    if (!abInterrupt && (!pPack || pPack->IsInterruptPackage())) {
+        pPack = apActor->spExtraList.pPtr->GetPackageExtra();
         procedureIndex = apActor->spExtraList.pPtr->GetPackageExtraIndex();
         ReferenceHandle extraTarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*ExtraDataList_GetPackageExtraTarget(apActor->spExtraList.pPtr, &extraTarget), sptarget);
     }
-    if (!package || package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
+    if (!pPack || pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_NONE)
         return 0;
     NiPointer<TESObjectREFR> spdest(sptarget);
     NiPointer<TESObjectREFR> spgenicloc;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ReferenceHandle(hGenericLocation), spgenicloc);
     TESObjectREFR *location = 0;
-    switch (Procedure_Action[package->ePROCEDURE_TYPE][procedureIndex]) {
+    switch (Procedure_Action[pPack->ePROCEDURE_TYPE][procedureIndex]) {
         case 26: {
             TESObjectREFR *targetRef = spdest.m_pObject;
             if (targetRef) {
                 Actor *targetActor = targetRef->cFormType == 0x41 ? static_cast<Actor *>(targetRef) : 0;
                 if (targetActor) {
-                    TESPackage *targetPackage = Actor_GetCurrentPackage(targetActor);
-                    if (targetPackage) {
-                        location = targetPackage->GetLocationReference(targetActor);
+                    TESPackage *ptargPack = Actor_GetCurrentPackage(targetActor);
+                    if (ptargPack) {
+                        location = ptargPack->GetLocationReference(targetActor);
                         spdest = location;
                     }
                 }
@@ -178,14 +178,14 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
         case 41:
         case 43:
         case 49:
-            if (package->pPackLoc)
-                location = package->pPackLoc->GetLocReference();
+            if (pPack->pPackLoc)
+                location = pPack->pPackLoc->GetLocReference();
             spdest = location;
             // Both location paths share the fallback after releasing the previous destination.
             goto fallback;
         case 46:
-            if (package->UseLocation() && package->pPackLoc) {
-                location = package->pPackLoc->GetLocReference();
+            if (pPack->UseLocation() && pPack->pPackLoc) {
+                location = pPack->pPackLoc->GetLocReference();
                 spdest = location;
             } else if (apActor->pCurrentProcess) {
                 if (!sptarget.m_pObject) {
@@ -196,8 +196,8 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
             }
             break;
         case 55:
-            if (package->pPackLoc) {
-                location = package->pPackLoc->GetLocReference();
+            if (pPack->pPackLoc) {
+                location = pPack->pPackLoc->GetLocReference();
                 spdest = location;
             }
         fallback:

@@ -150,25 +150,25 @@ extern void ImageSpaceEffect_SetEffect(ImageSpaceEffectVLSLight*,unsigned,Shader
 extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectVLSLight*,unsigned,unsigned,unsigned);
 void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceManager* apManager) {
     ImageSpaceEffect_SetEffectCount(effect,9);
-    LightPass* pass=createLightPass();
-    LightShader* shader=static_cast<LightShader*>(apManager->shaders->first);
-    ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect(effect,7,shader,pass,0);
-    effect->setAt(7,pass);
+    LightPass* pparam=createLightPass();
+    LightShader* pshader=static_cast<LightShader*>(apManager->shaders->first);
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
+    ImageSpaceEffect_SetEffect(effect,7,pshader,pparam,0);
+    effect->setAt(7,pparam);
     ImageSpaceEffect_SetEffectInputs(effect,7,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
-    pass=createLightPass();
-    shader=static_cast<LightShader*>(apManager->shaders->second);
-    ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect(effect,8,shader,pass,0);
-    effect->setAt(8,pass);
+    pparam=createLightPass();
+    pshader=static_cast<LightShader*>(apManager->shaders->second);
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
+    ImageSpaceEffect_SetEffect(effect,8,pshader,pparam,0);
+    effect->setAt(8,pparam);
     ImageSpaceEffect_SetEffectInputs(effect,8,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
-    pass=createLightPass();
-    shader=static_cast<LightShader*>(apManager->shaders->finalShader);
-    ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect(effect,0,shader,pass,0);
-    effect->setAt(0,pass);
+    pparam=createLightPass();
+    pshader=static_cast<LightShader*>(apManager->shaders->finalShader);
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
+    ImageSpaceEffect_SetEffect(effect,0,pshader,pparam,0);
+    effect->setAt(0,pparam);
     ImageSpaceEffect_SetEffectInputs(effect,0,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_Setup

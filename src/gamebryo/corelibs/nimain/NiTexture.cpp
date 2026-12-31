@@ -531,13 +531,13 @@ extern int (*imp_stricmp)(const char*, const char*);
 bool IsNameDDX(const char* apName)
 {
     const char* extension = nullptr;
-    int current = *apName;
-    while (current != 0)
+    int c = *apName;
+    while (c != 0)
     {
         ++apName;
-        if (current == '.')
+        if (c == '.')
             extension = apName;
-        current = *apName;
+        c = *apName;
     }
     if (extension != nullptr && imp_stricmp(extension, (const char*)str_ddx) == 0)
         return true;

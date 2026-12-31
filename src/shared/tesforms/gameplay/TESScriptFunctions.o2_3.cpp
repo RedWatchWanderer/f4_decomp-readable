@@ -70,7 +70,7 @@ bool Script::PlayImpactEffectFunction(
   NiPoint3 pickDir = {-WorldUpS.x, -WorldUpS.y, -WorldUpS.z};
   float fpickLength = real_44000000;
   unsigned uiapplyNodeRotation = 0, uiuseNodeLocalRotation = 0;
-  bool result;
+  bool bresult;
   if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject,
                       apContainer, apScript, apScriptLocals, pstring,
                       pnodeString, &pickDir.x, &pickDir.y, &pickDir.z,
@@ -81,21 +81,21 @@ bool Script::PlayImpactEffectFunction(
       NiPoint3A dir = {pickDir.x, pickDir.y, pickDir.z};
       const bool applyRotation = uiapplyNodeRotation != 0;
       const bool localRotation = uiuseNodeLocalRotation != 0;
-      result = BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactEffect(apRefObject, pstring,
+      bresult = BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactEffect(apRefObject, pstring,
                                                pnodeString, dir, fpickLength,
                                                applyRotation, localRotation);
-      if (!result && Script_m_bSystemOutput)
+      if (!bresult && Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to play the impact effect.");
     } else {
-      result = false;
+      bresult = false;
       if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Unable_to_find_the_reference_or_the_refe);
     }
   } else {
-    result = false;
+    bresult = false;
     if (Script_m_bSystemOutput)
       BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Failed to extract the parameters.");
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_Script_PlayImpactEffectFunction

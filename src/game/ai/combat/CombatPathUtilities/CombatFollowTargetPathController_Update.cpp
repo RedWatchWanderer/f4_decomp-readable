@@ -287,8 +287,8 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
         {
         if (!Flags.TestBit(0))
         {
-            float extra = CalculateRelativeSpeed(*pactor, *ptarget);
-            extra = (extra > 0.0f) ? extra : 0.0f;
+            float ftargetSpeed = CalculateRelativeSpeed(*pactor, *ptarget);
+            ftargetSpeed = (ftargetSpeed > 0.0f) ? ftargetSpeed : 0.0f;
 
             float distSq = CombatUtilities::CalculateDistanceSquared(pactor, ptarget);
             float pathDist = 0.0f;
@@ -298,7 +298,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             float denom = fCombatFollowTargetMatchSpeedTime_uValue_str;
             float speedA = CombatPath::CalculateSpeed(pactor, apPath->eSpeed);
             float speedB = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
-            float speed = pathDist / denom + extra;
+            float speed = pathDist / denom + ftargetSpeed;
             if (speed <= speedA)
                 speedA = (speed < speedB) ? speedB : speed;
             apPath->SetSpeed(speedA);
@@ -313,20 +313,20 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             else
                 Flags.ClearFlag(4);
 
-            bool inCombat = Flags.TestBit(2) && ((static_cast<const ActorState*>(ptarget)->nStance - 2 <= 3) || ptarget->nStance == 1);
+            bool btargetCrouching = Flags.TestBit(2) && ((static_cast<const ActorState*>(ptarget)->nStance - 2 <= 3) || ptarget->nStance == 1);
             if (pactor->pCombatController)
             {
                 bool actorCombat = (pactor->nStance == 1);
-                if (inCombat != actorCombat)
-                    CombatController_ChangeStance(pactor->pCombatController, inCombat ? 2 : 1);
+                if (btargetCrouching != actorCombat)
+                    CombatController_ChangeStance(pactor->pCombatController, btargetCrouching ? 2 : 1);
             }
 
-            bool clearAim = Flags.TestBit(1) && static_cast<int>(ptarget->nWeaponState) >= 3;
+            bool btargetAiming = Flags.TestBit(1) && static_cast<int>(ptarget->nWeaponState) >= 3;
             if (spAimController)
             {
-                if (!spAimController->Flags.TestBit(1) != clearAim)
+                if (!spAimController->Flags.TestBit(1) != btargetAiming)
                 {
-                    if (clearAim)
+                    if (btargetAiming)
                         spAimController->Flags.ClearFlag(2);
                     else
                     {
@@ -342,13 +342,13 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             CombatPathingSolution path;
             const float fZero = 0.0f;
             float distSq = CombatUtilities::CalculateDistanceSquared(pactor, ptarget);
-            float dist = sqrtf(distSq) - fDistance;
-            dist = (dist > fZero) ? dist : fZero;
+            float fdistanceDelta = sqrtf(distSq) - fDistance;
+            fdistanceDelta = (fdistanceDelta > fZero) ? fdistanceDelta : fZero;
 
             NiPoint3 nearPt;
-            if (dist > fCombatFollowTargetCheckNearPathDistanceThreshold_uValue_str && CombatPathUtilities::GetCurrentPath(*pactor, path) && CombatPathUtilities::CheckLocationNearPathWrap(path, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptarget), fCombatFollowTargetCheckNearPathDistance_uValue_str + fDistance, nearPt))
+            if (fdistanceDelta > fCombatFollowTargetCheckNearPathDistanceThreshold_uValue_str && CombatPathUtilities::GetCurrentPath(*pactor, path) && CombatPathUtilities::CheckLocationNearPathWrap(path, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptarget), fCombatFollowTargetCheckNearPathDistance_uValue_str + fDistance, nearPt))
             {
-                dist = fZero;
+                fdistanceDelta = fZero;
             }
             else
             {
@@ -356,14 +356,14 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
                 typedef float (*GetCurSpeedFn)(IMovementState*);
                 float curSpeed = (*reinterpret_cast<GetCurSpeedFn**>(state))[7](state);
                 if (curSpeed < fCombatFollowTargetStationarySpeedThreshold_uValue_str)
-                    dist += fCombatFollowTargetStationaryDistanceOffset_uValue_str;
+                    fdistanceDelta += fCombatFollowTargetStationaryDistanceOffset_uValue_str;
             }
 
             CombatPath::SPEED eSpeed = apPath->eSpeed;
             float denom2 = fCombatFollowTargetLeaderMatchSpeedTime_uValue_str;
             float minSpeed = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
             float targetSpeed = CombatPath::CalculateSpeed(pactor, eSpeed);
-            float adjusted = targetSpeed - dist / denom2;
+            float adjusted = targetSpeed - fdistanceDelta / denom2;
             adjusted = (adjusted > minSpeed) ? adjusted : minSpeed;
             apPath->SetSpeed(adjusted);
         }

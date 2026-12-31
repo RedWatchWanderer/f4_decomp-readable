@@ -49,9 +49,9 @@ public:
 DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* cloneData)
 {
     void* memory = GameHeapAllocateAligned(0x1f0, 0x10);
-    DebrisInstanceNode* clone = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;
-    NVFlex_DebrisInstanceNode_CopyMembers(clone, cloneData);
-    return clone;
+    DebrisInstanceNode* node = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;
+    NVFlex_DebrisInstanceNode_CopyMembers(node, cloneData);
+    return node;
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CreateClone
 

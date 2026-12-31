@@ -592,9 +592,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }
@@ -821,14 +821,14 @@ private:
 bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy)
 {
     MaterialTraits::CArgs cargs;
-    MaterialEntry* entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = entry != nullptr;
-    if (popped && !LoadEntryFromQueue(entry, cargs, abSkipIfBusy)) {
-        entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
-        while (entry) {
-            if (LoadEntryFromQueue(entry, cargs, abSkipIfBusy))
+    MaterialEntry* pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    bool popped = pentry != nullptr;
+    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+        pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
+        while (pentry) {
+            if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
                 break;
-            entry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
+            pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
         }
     }
     return popped;

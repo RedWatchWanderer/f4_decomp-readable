@@ -48,10 +48,10 @@ extern void BSInputEventQueue_AddThumbstickEvent(BSInputEventQueue *, int, int, 
 void BSPCGamepadDevice::Poll(float afPollDelta)
 {
     memcpy(&PrevState, &CurrState, sizeof(PrevState));
-    unsigned result = 1167;
+    unsigned dwresult = 1167;
     if (_DeviceID != -1 && bGamepadEnable_G_uValue_str)
-        result = XInputGetState(_DeviceID, &CurrState);
-    if (result == 0) {
+        dwresult = XInputGetState(_DeviceID, &CurrState);
+    if (dwresult == 0) {
         for (unsigned i = 0; i < 14; ++i) {
             BSInputDevice_CreateButtonEvent_bool(this, buttonEnumsA[i], afPollDelta,
                 (PrevState.buttons & buttonEnumsA[i]) != 0, (CurrState.buttons & buttonEnumsA[i]) != 0);
@@ -74,7 +74,7 @@ void BSPCGamepadDevice::Poll(float afPollDelta)
             ThumbstickDirectionHandler_HandleThumbstickEvent(&RTDirectionHandler, afPollDelta, CurrState.rx, CurrState.ry, eprevDir, ecurrDir);
             BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, ThumbstickEvent::TI_RIGHT, CurrState.rx, CurrState.ry, eprevDir, ecurrDir);
         }
-    } else if (result == 1167) {
+    } else if (dwresult == 1167) {
         memset(&CurrState, 0, sizeof(CurrState));
         handler->methods->disconnect(handler);
     }

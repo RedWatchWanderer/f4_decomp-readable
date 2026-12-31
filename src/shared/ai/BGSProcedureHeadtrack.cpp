@@ -226,10 +226,10 @@ struct T_f9f0 {
 };
 void BGSProcedureHeadtrackExecState_CleanUp(int self, T_f9f0** arCleanUpContext)
 {
-    T_f9f0* t = *arCleanUpContext;
-    if (t->p300) {
-        AIProcess_ClearProcedureHeadTrackTarget(t->p300, t, 0);
-        t->flags &= 0xffbfffffu;
+    T_f9f0* ractor = *arCleanUpContext;
+    if (ractor->p300) {
+        AIProcess_ClearProcedureHeadTrackTarget(ractor->p300, ractor, 0);
+        ractor->flags &= 0xffbfffffu;
     }
 }
 
@@ -708,16 +708,16 @@ struct Self {
 
 void BSTScatterTableBase_KillTable_IProcedure(Self* self, void (*aFunctor)(Item*, void*), bool abFreeMemory)
 {
-    Item* p = self->f1818;
-    if (p) {
-        int n = self->f4;
-        while (n--) {
-            if (p->f10) {
-                aFunctor(p, &p->f8);
-                p->f10 = 0;
-                BSFixedString_dtor(p);
+    Item* pentry = self->f1818;
+    if (pentry) {
+        int uisize = self->f4;
+        while (uisize--) {
+            if (pentry->f10) {
+                aFunctor(pentry, &pentry->f8);
+                pentry->f10 = 0;
+                BSFixedString_dtor(pentry);
             }
-            p = (Item*)((char*)p + 0x18);
+            pentry = (Item*)((char*)pentry + 0x18);
         }
         if (abFreeMemory) {
             self->f4 = 0;
@@ -2012,10 +2012,10 @@ void BGSObjectInstance_ctor(EquippedItem*, EquippedItem*) throw();
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedItem* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
-    uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
+    uint32_t iindex = self->base.AddUninitialized(functor, self->capacity, 0x28);
     functor.IAllocatorFunctor::IAllocatorFunctor();
-    if (idx != 0xffffffff) {
-        EquippedItem* dst = self->data + idx;
+    if (iindex != 0xffffffff) {
+        EquippedItem* dst = self->data + iindex;
         if (dst) {
             BGSObjectInstance_ctor(dst, aValue);
             dst->pEquipSlot = aValue->pEquipSlot;
@@ -2028,7 +2028,7 @@ uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedIt
             dst->spData = p;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add
 
@@ -2060,10 +2060,10 @@ void BGSObjectInstance_ctor(EquippedWeapon*, EquippedWeapon*) throw();
 uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, EquippedWeapon* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
-    uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
+    uint32_t iindex = self->base.AddUninitialized(functor, self->capacity, 0x28);
     functor.IAllocatorFunctor::IAllocatorFunctor();
-    if (idx != 0xffffffff) {
-        EquippedWeapon* dst = self->data + idx;
+    if (iindex != 0xffffffff) {
+        EquippedWeapon* dst = self->data + iindex;
         if (dst) {
             BGSObjectInstance_ctor(dst, aValue);
             dst->pEquipSlot = aValue->pEquipSlot;
@@ -2076,7 +2076,7 @@ uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, Equipped
             dst->spData = p;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add
 
@@ -3300,11 +3300,11 @@ template <>
 ProcedureFactory& BSTSingletonImplicit<ProcedureFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IProcedure;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_IProcedure;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IProcedure, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IProcedure, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -3318,8 +3318,8 @@ ProcedureFactory& BSTSingletonImplicit<ProcedureFactory>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_IProcedure;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_IProcedure;
+            } while (witness == 1);
         }
     }
 
@@ -3330,7 +3330,7 @@ ProcedureFactory& BSTSingletonImplicit<ProcedureFactory>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_IProcedure);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_IProcedure = 2;
@@ -3839,28 +3839,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_IProcedure(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedure(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

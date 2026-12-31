@@ -38,11 +38,11 @@ extern EnvmapValue *BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 namespace BSDFCompositeShaderEnvmapAccumulator {
 // src: PC_PDB_2019 0x14289c640
 void Init() {
-  unsigned int uiCount = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
-  BSDFCompositeShaderEnvmapAccumulator_sliceInfo = new EnvmapSlot[uiCount];
-  BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = new EnvmapCounter[uiCount];
-  BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = new EnvmapValue[uiCount];
-  for (unsigned int i = 0; i < uiCount; ++i) {
+  unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
+  BSDFCompositeShaderEnvmapAccumulator_sliceInfo = new EnvmapSlot[maxNumberOfCubemapsPerFrameC];
+  BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = new EnvmapCounter[maxNumberOfCubemapsPerFrameC];
+  BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = new EnvmapValue[maxNumberOfCubemapsPerFrameC];
+  for (unsigned int i = 0; i < maxNumberOfCubemapsPerFrameC; ++i) {
     BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i].uiValue = 0;
     BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[i].uiValue = 0;
   }

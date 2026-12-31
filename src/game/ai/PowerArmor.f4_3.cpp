@@ -860,16 +860,16 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
     int32_t iProcessLevel = Actor_GetProcessLevel(&arWearer);
 
     if (apArmorFurniture) {
-        TESForm* pOwner = apArmorFurniture->GetOwner();
-        if (!pOwner) {
+        TESForm* pownership = apArmorFurniture->GetOwner();
+        if (!pownership) {
             TESObjectCELL* pCell = apArmorFurniture->pParentCell;
             if (pCell) {
-                pOwner = pCell->GetOwner();
+                pownership = pCell->GetOwner();
             }
         }
-        if (pOwner && !apArmorFurniture->IsAnOwner(&arWearer, true, false) && !apArmorFurniture->spExtraList->GetOwnedNoCrime()) {
+        if (pownership && !apArmorFurniture->IsAnOwner(&arWearer, true, false) && !apArmorFurniture->spExtraList->GetOwnedNoCrime()) {
             BGSObjectInstance objInstance(apArmorFurniture->pObjectReference, apArmorFurniture->spExtraList->GetInstanceData());
-            arWearer.StealAlarm(apArmorFurniture, &objInstance, 1, 0, pOwner, false);
+            arWearer.StealAlarm(apArmorFurniture, &objInstance, 1, 0, pownership, false);
         }
 
         if (!apArmorFurniture->pInventoryList) {
@@ -973,10 +973,10 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
         }
 
         if (arWearer.pCurrentProcess && iProcessLevel <= 1) {
-            ExtraAnimGraphPreload* pPreload = reinterpret_cast<ExtraAnimGraphPreload*>(arWearer.spExtraList->GetByType(0xce));
-            if (pPreload) {
-                if (pPreload->IsFinishedLoading()) {
-                    pPreload->bFlag156 = true;
+            ExtraAnimGraphPreload* panimPreload = reinterpret_cast<ExtraAnimGraphPreload*>(arWearer.spExtraList->GetByType(0xce));
+            if (panimPreload) {
+                if (panimPreload->IsFinishedLoading()) {
+                    panimPreload->bFlag156 = true;
                 } else {
                     arWearer.spExtraList->RemoveExtra(0xce);
                 }

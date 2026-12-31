@@ -368,9 +368,9 @@ bool BGSMessage::Load(TESFile* apFile)
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
-                    if (objectTemplate)
-                        BGSMod_Template_Items_Load(objectTemplate, apFile);
+                    void* ptemplate = GetObjectTemplate();
+                    if (ptemplate)
+                        BGSMod_Template_Items_Load(ptemplate, apFile);
                 }
                 break;
             case 'PCTS':
@@ -622,26 +622,26 @@ void BGSMessage::InsertButtonAfter(MESSAGEBOX_BUTTON* apItem, MESSAGEBOX_BUTTON*
         return;
     }
 
-    bool bInserted = false;
-    for (ButtonNode* pNode = &ButtonList; pNode; pNode = pNode->m_pkNext) {
-        ButtonNode* pNext = pNode->m_pkNext;
-        if (!pNext && !pNode->m_item) {
+    bool bfound = false;
+    for (ButtonNode* plist = &ButtonList; plist; plist = plist->m_pkNext) {
+        ButtonNode* pnext = plist->m_pkNext;
+        if (!pnext && !plist->m_item) {
             break;
         }
-        if (bInserted) {
+        if (bfound) {
             return;
         }
-        if (pNode->m_item == apAfterItem) {
-            bInserted = true;
-            if (pNext) {
-                AddButtonHead(pNext, apItem);
+        if (plist->m_item == apAfterItem) {
+            bfound = true;
+            if (pnext) {
+                AddButtonHead(pnext, apItem);
             } else {
-                AddButtonTail(pNode, apItem);
+                AddButtonTail(plist, apItem);
             }
         }
     }
 
-    if (!bInserted) {
+    if (!bfound) {
         AddButtonHead(&ButtonList, apItem);
     }
 }
@@ -1500,10 +1500,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -1514,8 +1514,8 @@ void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void** self, void (*apDeallocateFn
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

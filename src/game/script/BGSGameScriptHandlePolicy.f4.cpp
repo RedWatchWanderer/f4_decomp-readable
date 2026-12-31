@@ -265,7 +265,7 @@ static inline unsigned __int64 PackHandle(unsigned form, unsigned short id,
 // src: PC_PDB_2019 0x1412e2370
 unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                                                   const void *apObject) const {
-  unsigned __int64 handle = EmptyHandle();
+  unsigned __int64 uiretVal = EmptyHandle();
   if (!(auiType >= 160 && auiType <= 162) && auiType != 165) {
     if (auiType != 163) {
       if (auiType != 164) {
@@ -277,15 +277,15 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                 reference->spExtraList->GetContainerReferenceHandle().get();
             TESObjectREFR *container = spcontainer.m_pObject;
             if (container) {
-              const BGSInventoryItem *entry =
+              const BGSInventoryItem *pinvItem =
                   TESObjectREFR_GetInventoryItem(container, reference->pObjectReference);
-              if (entry) {
+              if (pinvItem) {
                 FindUniqueIDVisitor kfindFunctor = {
                     reference, FindUniqueIDVisitor::Continue, 0};
-                BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(const_cast<BGSInventoryItem *>(entry),
+                BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(const_cast<BGSInventoryItem *>(pinvItem),
                               &kfindFunctor);
                 if (kfindFunctor.id)
-                  handle = PackHandle(container->formID, kfindFunctor.id, 1);
+                  uiretVal = PackHandle(container->formID, kfindFunctor.id, 1);
                 else {
                   unsigned short id = TESObjectREFR_FindNextUniqueID(container);
                   unsigned containerID = container->formID;
@@ -307,33 +307,33 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                       false);
                   if (kcompareAndWriteFunc.wrote) {
                     TESForm_SetFormRetainsID(reference, true);
-                    handle = PackHandle(containerID, id, 1);
+                    uiretVal = PackHandle(containerID, id, 1);
                   }
                 }
               }
             }
           }
-          if (handle == EmptyHandle())
-            handle = PackHandle(form->formID, 0xffff, 0);
+          if (uiretVal == EmptyHandle())
+            uiretVal = PackHandle(form->formID, 0xffff, 0);
         }
       } else {
         if (apObject)
-          handle = PackHandle(*static_cast<const unsigned *>(apObject), 0, 3);
+          uiretVal = PackHandle(*static_cast<const unsigned *>(apObject), 0, 3);
       }
     } else {
       const ActiveEffect *effect = static_cast<const ActiveEffect *>(apObject);
       if (effect && effect->pTarget && effect->usUniqueID) {
         Actor *actor = MagicTarget_GetTargetAsActor(effect->pTarget);
         if (actor)
-          handle = PackHandle(actor->formID, effect->usUniqueID, 2);
+          uiretVal = PackHandle(actor->formID, effect->usUniqueID, 2);
       }
     }
   } else {
     const Alias *alias = static_cast<const Alias *>(apObject);
     if (alias)
-      handle = PackHandle(alias->owner->formID, alias->id, 0);
+      uiretVal = PackHandle(alias->owner->formID, alias->id, 0);
   }
-  return handle;
+  return uiretVal;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_HandlePolicy_GetHandleForObject
@@ -1463,8 +1463,8 @@ namespace GameScript
             {
                 const unsigned int uiContainerID = (unsigned int)ahCObj;
                 const unsigned short usInventoryID = (unsigned short)(ahCObj >> 32);
-                TESForm* pForm = TESForm_GetFormByNumericID(uiContainerID);
-                arpContainer = pForm ? pForm->IsReference() : 0;
+                TESForm* pcontainerForm = TESForm_GetFormByNumericID(uiContainerID);
+                arpContainer = pcontainerForm ? pcontainerForm->IsReference() : 0;
                 if (arpContainer)
                 {
                     arusUniqueID = usInventoryID;
@@ -2768,16 +2768,16 @@ namespace GameScript {
 bool PersistObject(uint64_t auiHandle) {
     VMRef vm(BSTSingletonSDMBase_pinstanceS_GameVM->impl);
     TESObjectREFR *ref = vm->GetObjectHandlePolicy()->GetObjectForHandle(0x40, auiHandle);
-    bool persisted = ref != 0;
-    if (persisted) {
+    bool remove = ref != 0;
+    if (remove) {
         if (!ref->IsFlagSet(21))
             BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(ref, TESForm_GetFormByNumericID(0x28a));
         else
-            persisted = false;
+            remove = false;
     } else {
         LayerPtr pinputLayer;
 
-        persisted = true;
+        remove = true;
         BSInputEnableLayer *held = LookupLayer(auiHandle, pinputLayer);
         if (!held || !ContainsLayer(held->uiLayerID)) {
             if (held)
@@ -2786,7 +2786,7 @@ bool PersistObject(uint64_t auiHandle) {
         }
         LayerPtr::Release(held);
     }
-    return persisted;
+    return remove;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_PersistObject

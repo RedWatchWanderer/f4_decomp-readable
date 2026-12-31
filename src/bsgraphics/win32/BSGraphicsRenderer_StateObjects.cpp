@@ -187,8 +187,8 @@ void BSGraphics_CreateAlphaBlendStateObjects()
             break;
         }
 
-        for (UINT alphaToCoverage = 0; alphaToCoverage < 2; ++alphaToCoverage) {
-            switch (alphaToCoverage) {
+        for (UINT j = 0; j < 2; ++j) {
+            switch (j) {
             case 0:
                 desc.AlphaToCoverageEnable = false;
                 break;
@@ -224,7 +224,7 @@ void BSGraphics_CreateAlphaBlendStateObjects()
                     break;
                 }
 
-                BSGraphics_pData->device->CreateBlendState(&desc, &BSGraphics_AlphaBlendStateObject[mode][alphaToCoverage][writeMask]);
+                BSGraphics_pData->device->CreateBlendState(&desc, &BSGraphics_AlphaBlendStateObject[mode][j][writeMask]);
                 if (writeMask >= 9 && writeMask <= 12)
                     desc.IndependentBlendEnable = false;
             }
@@ -370,8 +370,8 @@ void BSGraphics_CreateDepthStencilStateObjects()
     desc.FrontFace.StencilDepthFailOp = D3D11_STENCIL_OP_KEEP;
     desc.BackFace.StencilDepthFailOp = D3D11_STENCIL_OP_KEEP;
 
-    for (UINT depthMode = 0; depthMode < 7; ++depthMode) {
-        switch (depthMode) {
+    for (UINT i = 0; i < 7; ++i) {
+        switch (i) {
         case 0:
             desc.DepthEnable = false;
             desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
@@ -755,7 +755,7 @@ void BSGraphics_CreateDepthStencilStateObjects()
                 break;
             }
 
-            BSGraphics_pData->device->CreateDepthStencilState(&desc, &BSGraphics_DepthStencilStateObject[depthMode][stencilMode]);
+            BSGraphics_pData->device->CreateDepthStencilState(&desc, &BSGraphics_DepthStencilStateObject[i][stencilMode]);
         }
     }
 
@@ -1018,8 +1018,8 @@ void BSGraphics_CreateRasterStateObjects() {
   desc.frontCounterClockwise = 1;
   desc.slopeScaledDepthBias = 0;
   desc.antialiasedLine = 0;
-  for (unsigned f = 0; f < 2; ++f) {
-    switch (f) {
+  for (unsigned i = 0; i < 2; ++i) {
+    switch (i) {
     case 0:
       desc.fill = 3;
       break;
@@ -1030,8 +1030,8 @@ void BSGraphics_CreateRasterStateObjects() {
       DebugBreak();
       break;
     }
-    for (unsigned c = 0; c < 3; ++c) {
-      switch (c) {
+    for (unsigned j = 0; j < 3; ++j) {
+      switch (j) {
       case 0:
         desc.cull = 1;
         break;
@@ -1081,8 +1081,8 @@ void BSGraphics_CreateRasterStateObjects() {
           DebugBreak();
           break;
         }
-        for (unsigned s = 0; s < 2; ++s) {
-          switch (s) {
+        for (unsigned l = 0; l < 2; ++l) {
+          switch (l) {
           case 0:
             desc.scissor = 0;
             break;
@@ -1095,7 +1095,7 @@ void BSGraphics_CreateRasterStateObjects() {
           }
           Device *device = BSGraphics_pData->device;
           device->methods->createRasterizerState(device, &desc,
-                                                 &BSGraphics_RasterStateObject[f][c][b][s]);
+                                                 &BSGraphics_RasterStateObject[i][j][b][l]);
         }
       }
     }

@@ -322,13 +322,13 @@ public:
 // src: PC_PDB_2019 0x1411b9cb0
 void CombatBehaviorContextCover::Enter()
 {
-    CombatController* pController = GetController();
-    if (!pController->pState->bIsDyingOrDead &&
-        pController->pBlackboard->GetValue(CoverSearchFailedTimerKey).IsElapsed())
+    CombatController* pcombatController = GetController();
+    if (!pcombatController->pState->bIsDyingOrDead &&
+        pcombatController->pBlackboard->GetValue(CoverSearchFailedTimerKey).IsElapsed())
     {
         CombatHandlePtr spattacker(GetAttacker());
-        if (pController->pCoverSettings &&
-            (pController->pCoverSettings->Flags & 0xC) == 0xC &&
+        if (pcombatController->pCoverSettings &&
+            (pcombatController->pCoverSettings->Flags & 0xC) == 0xC &&
             spattacker->CanUseCover())
         {
             UpdateTimer.Start(fCombatCoverUpdateTime_uValue_str);
@@ -336,7 +336,7 @@ void CombatBehaviorContextCover::Enter()
             if (pCover)
             {
                 NiPointer<CombatCoverLocation> spCover(pCover);
-                if (pController->pState->bInCover && CheckCoverLocation(pCover))
+                if (pcombatController->pState->bInCover && CheckCoverLocation(pCover))
                 {
                     EnteredCoverLocation(spCover);
                 }
@@ -344,7 +344,7 @@ void CombatBehaviorContextCover::Enter()
         }
         else
         {
-            pController->pBlackboard->Set(CoverSearchFailedTimerKey, AITimer(fCombatCoverSearchFailedDelayMin_uValue_str));
+            pcombatController->pBlackboard->Set(CoverSearchFailedTimerKey, AITimer(fCombatCoverSearchFailedDelayMin_uValue_str));
             Fail();
         }
     }

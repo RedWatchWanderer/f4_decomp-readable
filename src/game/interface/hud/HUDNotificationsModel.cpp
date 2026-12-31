@@ -462,22 +462,22 @@ extern "C" void HUDNotificationsModel_UpdateNotificationVignette(HUDNotification
     uint8_t buf[8];
     BSFixedString_ctor_2(buf, self->NotificationsA_pBuffer + 0x30);
     Sub* sub = reinterpret_cast<Sub*>(self->NotificationsA_pBuffer);
-    bool bl;
+    bool waitTimeComplete;
     if (sub->unk50 != 0 && appTimer_uiLastTime >= sub->unk48) {
-        bl = true;
+        waitTimeComplete = true;
     } else {
-        bl = false;
+        waitTimeComplete = false;
     }
     if (nsHUDNotifications_IsObjectiveNotification(buf)) {
-        if (bl) {
+        if (waitTimeComplete) {
             HUDNotificationsModel_UpdateObjectivesVignette(self);
         }
     } else if (nsHUDNotifications_IsQuestNotification(buf)) {
-        if (bl) {
+        if (waitTimeComplete) {
             HUDNotificationsModel_UpdateQuestVignette(self);
         }
     } else if (nsHUDNotifications_IsLocationDiscoveredNotification(buf)) {
-        if (bl) {
+        if (waitTimeComplete) {
             HUDNotificationsModel_UpdateLocationVignette(self);
         }
     }
@@ -823,13 +823,13 @@ void HUDNotificationsModel::OnExperienceRollupComplete()
                                    : uXPNormalDelay.uValue.u;
         experienceDisplayTimer.Emplace(delay);
     } else {
-        ExperienceModelData& next = experienceQueue.Front();
+        ExperienceModelData& rNewFront = experienceQueue.Front();
         if (experienceMeterDisplay.current.value.progress < 1.0f &&
-            change.level == next.change.level) {
-            if (!change.syncWithNotification && CanDisplayXPChange(next)) {
-                next.change.previousExperience = change.previousExperience;
-                next.previousProgress = oldFrontCopy.previousProgress;
-                next.change.experienceDelta += change.experienceDelta;
+            change.level == rNewFront.change.level) {
+            if (!change.syncWithNotification && CanDisplayXPChange(rNewFront)) {
+                rNewFront.change.previousExperience = change.previousExperience;
+                rNewFront.previousProgress = oldFrontCopy.previousProgress;
+                rNewFront.change.experienceDelta += change.experienceDelta;
                 OnNextExperienceDisplayed(true);
                 return;
             }
@@ -10941,11 +10941,11 @@ struct Owner
 
 void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedStringCS_dtor(entry);
-        ++entry;
+        BSFixedStringCS_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems

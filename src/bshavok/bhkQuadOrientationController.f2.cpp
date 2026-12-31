@@ -57,18 +57,18 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
     hkVector4f velocity;
     arCharCon.operations->GetLinearVelocityImpl(&arCharCon, velocity);
     velocity(2) = 0.0f;
-    float headOnCheck = 0.0f;
+    float fheadOn = 0.0f;
     if (velocity.normalizeIfNotZero<3>())
-        headOnCheck = (-velocity.dot<3>(normal)).getReal();
-    rotation *= headOnCheck;
+        fheadOn = (-velocity.dot<3>(normal)).getReal();
+    rotation *= fheadOn;
     if (rotation > 1.0f)
         rotation = 1.0f;
     else if (rotation < 0.0f)
         rotation = 0.0f;
     if (rotation > 0.0f) {
-        hkVector4f cross;
-        cross.setCross(toContact, curDirection);
-        if (cross.getComponent<2>().getReal() > 0.0f)
+        hkVector4f sideTest;
+        sideTest.setCross(toContact, curDirection);
+        if (sideTest.getComponent<2>().getReal() > 0.0f)
             rotation *= -1.0f;
         arCharConHit.SetRotationModifier(rotation * 2.0f, 0.2f);
     }
@@ -213,49 +213,49 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
     float fAngle = 0.0f;
     float fResult = afPrevAngle;
 
-    hkVector4f height0;
-    hkVector4f height1;
-    height0.setAll(FLT_MIN);
-    height1.setAll(FLT_MIN);
+    hkVector4f cachedContact0;
+    hkVector4f cachedContact1;
+    cachedContact0.setAll(FLT_MIN);
+    cachedContact1.setAll(FLT_MIN);
 
     if (bUseAverage) {
-        height0 = SupportHeight[(unsigned int)aiSupportIdx0];
+        cachedContact0 = SupportHeight[(unsigned int)aiSupportIdx0];
         unsigned int uiCount = SupportHeightCount[(unsigned int)aiSupportIdx0];
         if (uiCount > 1)
-            height0.mul(hkSimdFloat32(1.0f / uiCount));
+            cachedContact0.mul(hkSimdFloat32(1.0f / uiCount));
     }
     bool bHave0 = bUseAverage && SupportHeightCount[(unsigned int)aiSupportIdx0] != 0;
     if (bUseAverage) {
-        height1 = SupportHeight[(unsigned int)aiSupportIdx1];
+        cachedContact1 = SupportHeight[(unsigned int)aiSupportIdx1];
         unsigned int uiCount = SupportHeightCount[(unsigned int)aiSupportIdx1];
         if (uiCount > 1)
-            height1.mul(hkSimdFloat32(1.0f / uiCount));
+            cachedContact1.mul(hkSimdFloat32(1.0f / uiCount));
     }
     bool bHave1 = bUseAverage && SupportHeightCount[(unsigned int)aiSupportIdx1] != 0;
 
-    float fHeight0 = height0.getComponent<2>();
-    float fHeight1 = height1.getComponent<2>();
+    float fheight0 = cachedContact0.getComponent<2>();
+    float fheight1 = cachedContact1.getComponent<2>();
 
     if (!bHave0) {
         hkVector4f pos;
         pos.setAll(FLT_MIN);
         if (FindSupportPoint(arCharCon, aiSupportIdx0, pos, contact))
-            fHeight0 = contact.getComponent<2>();
+            fheight0 = contact.getComponent<2>();
     }
     if (!bHave1) {
         hkVector4f pos;
         pos.setAll(FLT_MIN);
         if (FindSupportPoint(arCharCon, aiSupportIdx1, pos, contact))
-            fHeight1 = contact.getComponent<2>();
+            fheight1 = contact.getComponent<2>();
     }
 
-    if (fHeight0 != FLT_MIN && fHeight1 != FLT_MIN) {
+    if (fheight0 != FLT_MIN && fheight1 != FLT_MIN) {
         hkVector4f delta;
-        float fDeltaZ = fHeight1 - fHeight0;
+        float ftiltC = fheight1 - fheight0;
         delta.setSub(SupportQueryPosA_BS[aiSupportIdx0], SupportQueryPosA_BS[aiSupportIdx1]);
         float fDist = delta.length<2>();
-        if (fDeltaZ != 0.0f && fDist != 0.0f) {
-            fAngle = atanf(fDeltaZ / fDist);
+        if (ftiltC != 0.0f && fDist != 0.0f) {
+            fAngle = atanf(ftiltC / fDist);
             float fMax = DEG_TO_RAD_bhkQuadOrientationController * afClamp;
             float fMin = -fMax;
             if (fAngle > fMax)

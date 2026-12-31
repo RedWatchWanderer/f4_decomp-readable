@@ -577,11 +577,11 @@ void TESQuest::FinishedLoadingQuestReferences()
                                 }
                                 ExtraTextDisplayData* ptextdata = ExtraDataList_UnlinkTextData(GetExtraList(spref));
                                 if (ptextdata) {
-                                    ExtraTextDisplayData* pnewtextdata = ExtraDataList_GetTextData(GetExtraList(spnewref));
-                                    if (!pnewtextdata) {
+                                    ExtraTextDisplayData* pnewtextextra = ExtraDataList_GetTextData(GetExtraList(spnewref));
+                                    if (!pnewtextextra) {
                                         GetExtraList(spnewref)->AddExtra(ptextdata);
                                     } else {
-                                        ExtraTextDisplayData_SetCustomName_ExtraDataObjects(pnewtextdata, *ptextdata);
+                                        ExtraTextDisplayData_SetCustomName_ExtraDataObjects(pnewtextextra, *ptextdata);
                                         delete ptextdata;
                                     }
                                 }

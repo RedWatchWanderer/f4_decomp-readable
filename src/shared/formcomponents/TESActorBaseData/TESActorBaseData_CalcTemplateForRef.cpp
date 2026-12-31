@@ -824,10 +824,10 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
         }
     }
 
-    TESActorBase* pbase = static_cast<TESActorBase*>(apRef->data.pObjectReference);
-    TESActorBase* pnewbase = CreateTemplateActorBase(pbase, ptemplateA);
+    TESActorBase* poriginalBase = static_cast<TESActorBase*>(apRef->data.pObjectReference);
+    TESActorBase* pnewbase = CreateTemplateActorBase(poriginalBase, ptemplateA);
     TESForm_ReserveUnloadedFormID(pnewbase->GetFormID());
-    apRef->SetLeveledCreature(pbase, ptemplateA);
+    apRef->SetLeveledCreature(poriginalBase, ptemplateA);
     apRef->SetObjectReference(pnewbase);
     Actor* pactor = AsActor(apRef);
     apRef->spExtraList.pPtr->RemoveExtra(0x35);

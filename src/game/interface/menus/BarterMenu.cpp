@@ -1205,11 +1205,11 @@ unsigned int BarterMenu::BarterMenu_GetItemValue(int auiItemIndex, bool abFromCo
     const InventoryHandle* handle = dispatch->getItemByListIndex(this, abFromContainer, auiItemIndex);
     if (handle != nullptr)
     {
-        void* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, *handle);
-        if (item != nullptr)
+        void* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, *handle);
+        if (apItem != nullptr)
         {
-            GamePlayFormulas_SetBarterSelling(ContainerMenuBase_GetPlayerOwnsItem(item));
-            return BGSInventoryItem_GetInventoryValue_uint(item, *handle->GetIndexPtr(), false);
+            GamePlayFormulas_SetBarterSelling(ContainerMenuBase_GetPlayerOwnsItem(apItem));
+            return BGSInventoryItem_GetInventoryValue_uint(apItem, *handle->GetIndexPtr(), false);
         }
         return 0;
     }
@@ -1749,11 +1749,11 @@ extern PlayerCharacter* pPlayer_2;
 struct Functor { bool* result; BGSInventoryItem* item; unsigned int* count; };
 int BarterMenu_lambda_d7954a8b_operator_call(Functor* f, Stack* arStack)
 {
-    TESForm* owner = arStack->extra->GetOwner();
+    TESForm* powner = arStack->extra->GetOwner();
     unsigned int n;
     PlayerCharacter* p;
     int v;
-    *f->result = owner && (n = (*f->count)++, p = pPlayer_2, v = f->item->GetInventoryValue(n, false), !p->IsFriendAnOwner(owner, v));
+    *f->result = powner && (n = (*f->count)++, p = pPlayer_2, v = f->item->GetInventoryValue(n, false), !p->IsFriendAnOwner(powner, v));
     return *f->result == false;
 }
 }   // namespace ns_BarterMenu_lambda_d7954a8b_operator_call
@@ -2034,23 +2034,23 @@ struct lambda_f3ce97426037ea9a8f185fc32aebff11 {
 int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185fc32aebff11 *self, uint16_t aStackID) {
   const BGSInventoryItem::Stack *stack = self->item->GetStackAt(aStackID);
   if (stack) {
-    int existing = 0;
-    self->counts->table.Get(aStackID, existing);
-    if (existing != 0 || !self->removeFromTransfer) {
-      int remaining = self->totalWanted - abs(self->counter);
-      int have = self->removeFromTransfer ? 0 : abs(existing);
+    int currentCount = 0;
+    self->counts->table.Get(aStackID, currentCount);
+    if (currentCount != 0 || !self->removeFromTransfer) {
+      int amountNeededFromStack = self->totalWanted - abs(self->counter);
+      int have = self->removeFromTransfer ? 0 : abs(currentCount);
       int totalGottenFromStack = stack->count - have;
       if (self->removeFromTransfer) {
-        int e = abs(existing);
+        int e = abs(currentCount);
         if (totalGottenFromStack > e)
           totalGottenFromStack = e;
       }
-      if (remaining < totalGottenFromStack)
-        totalGottenFromStack = remaining;
+      if (amountNeededFromStack < totalGottenFromStack)
+        totalGottenFromStack = amountNeededFromStack;
       if (!self->positive)
         totalGottenFromStack = -totalGottenFromStack;
       self->counter += totalGottenFromStack;
-      int newCount = existing + totalGottenFromStack;
+      int newCount = currentCount + totalGottenFromStack;
       self->counts->table.Set(aStackID, newCount);
       const BGSInventoryItem &rItem = *self->item;
       int value = rItem.GetInventoryValue(aStackID, false);
@@ -3349,7 +3349,7 @@ void InventoryInterface_Handle_dtor(Entry* entry);
 // Removes the entry for the key from the slot array and reports its value.
 bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, Entry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
 {
-    bool found = false;
+    bool bresult = false;
     if (apTable)
     {
         uint64_t index = (table->slotCount - 1) & auiHashValue;
@@ -3362,7 +3362,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, 
             {
                 if (entry->key == wanted)
                 {
-                    found = true;
+                    bresult = true;
                     **arFunctor = entry->value;
                     Entry* moved = entry->next;
                     if (moved == table->end)
@@ -3386,10 +3386,10 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, 
                     prev = entry;
                     entry = entry->next;
                 }
-            } while (!found && entry != table->end);
+            } while (!bresult && entry != table->end);
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface
 
@@ -4183,12 +4183,12 @@ void BGSInventoryItem_ForEachStack_lambda_6847ba7c(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_6847ba7c(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_6847ba7c(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a
@@ -4288,12 +4288,12 @@ void BGSInventoryItem_ForEachStack_lambda_398977dd(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_398977dd(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_398977dd(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d
@@ -4318,12 +4318,12 @@ void BGSInventoryItem_ForEachStack_lambda_347f0a91(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_347f0a91(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_347f0a91(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672
@@ -4348,12 +4348,12 @@ void BGSInventoryItem_ForEachStack_lambda_3ca9dff3(Handler* handler, VisitPack* 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195(Form* form_, void* arFunctor)
 {
     Form* form = form_;
-    Handler* handler = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
-    if (handler) {
+    Handler* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, form);
+    if (apItem) {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         VisitPack pack = { form, &first, &uiitemStackID, arFunctor };
-        BGSInventoryItem_ForEachStack_lambda_3ca9dff3(handler, &pack);
+        BGSInventoryItem_ForEachStack_lambda_3ca9dff3(apItem, &pack);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195
@@ -5491,16 +5491,16 @@ extern PlayerCharacter* pPlayer_2;
 struct Functor { bool* result; BGSInventoryItem* item; unsigned int* count; };
 int BGSInventoryItem_ForEachStack_lambda_d7954a8b(BGSInventoryItem* self, Functor* arFunctor)
 {
-    Stack* s = self->stack;
+    Stack* pstack = self->stack;
     int r = 1;
     do {
-        if (!s) break;
-        TESForm* owner = s->extra->GetOwner();
+        if (!pstack) break;
+        TESForm* owner = pstack->extra->GetOwner();
         unsigned int n;
         PlayerCharacter* p;
         int v;
         *arFunctor->result = owner && (n = (*arFunctor->count)++, p = pPlayer_2, v = arFunctor->item->GetInventoryValue(n, false), !p->IsFriendAnOwner(owner, v));
-        s = s->next;
+        pstack = pstack->next;
         r = (*arFunctor->result == false);
     } while (r == 1);
     return r;
@@ -5850,9 +5850,9 @@ void OwnerStub::BSTScatterTableBase_KillTable_uint_int(void (*aFunctor)(NodeStub
     NodeStub *node = this->list;
 
     if (node != 0) {
-        unsigned int count = this->count;
-        while (count != 0) {
-            --count;
+        unsigned int uisize = this->count;
+        while (uisize != 0) {
+            --uisize;
             if (node->field8 != 0) {
                 aFunctor(node, &node->field4);
                 node->field8 = 0;
@@ -5907,17 +5907,17 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     InventoryInterface_Handle_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -5974,8 +5974,8 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
     SlotEntry* entry = self->entries;
     if (entry != nullptr)
     {
-        uint32_t remaining = self->count;
-        while (remaining--)
+        uint32_t uisize = self->count;
+        while (uisize--)
         {
             if (entry->unk10 != 0)
             {
@@ -6138,13 +6138,13 @@ bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashTable* table, 
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -6152,18 +6152,18 @@ bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashTable* table, 
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_int(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -8110,9 +8110,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle
 
 void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Rehash_InventoryInterface* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_InventoryInterface* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_InventoryInterface* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8131,23 +8131,23 @@ void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Reh
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_InventoryInterface* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_InventoryInterface* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_InventoryInterface
@@ -8188,9 +8188,9 @@ void BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(Table_BSTScatt
 
 void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_int* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_uint_int* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_uint_int* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8209,23 +8209,23 @@ void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_i
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_uint_int* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_uint_int* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_int
@@ -8556,29 +8556,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InventoryInterface(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_InventoryInterface(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8611,29 +8611,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

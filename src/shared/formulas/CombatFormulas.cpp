@@ -264,28 +264,28 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
     const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(weapon.pObject);
     const TESObjectWEAP::InstanceData* pData =
         static_cast<const TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
-    float fResult;
+    float fattacksPerSecond;
     const char eType = pWeapon->WeaponData.eType;
     const bool bUsesBurstTiming = eType == 7 || eType == 9;
     if (bUsesBurstTiming) {
         float fTime = (pData ? pData->fAttackSeconds : pWeapon->WeaponData.fAttackSeconds)
             / (pData ? pData->fSpeed : pWeapon->WeaponData.fSpeed);
-        uint32_t uiBurst;
+        uint32_t uiammoCount;
         if (pData ? static_cast<bool>((pData->uiFlags >> 3) & 1)
                   : static_cast<bool>((pWeapon->WeaponData.uiFlags >> 3) & 1))
-            uiBurst = 1;
+            uiammoCount = 1;
         else
-            uiBurst = pData ? pData->usAmmoCapacity : pWeapon->WeaponData.usAmmoCapacity;
+            uiammoCount = pData ? pData->usAmmoCapacity : pWeapon->WeaponData.usAmmoCapacity;
         uint32_t uiShots = 1;
-        if (uiBurst > 1)
-            uiShots = uiBurst;
+        if (uiammoCount > 1)
+            uiShots = uiammoCount;
         if (pData ? static_cast<bool>((pData->uiFlags >> 15) & 1)
                   : static_cast<bool>((pWeapon->WeaponData.uiFlags >> 15) & 1)) {
             fTime *= static_cast<float>(uiShots) / fDispRoFShotsPerFile.uValue.f;
         } else if (pData ? static_cast<bool>((pData->uiFlags >> 22) & 1)
                   : static_cast<bool>((pWeapon->WeaponData.uiFlags >> 22) & 1)) {
             const float fAttack = pData ? pData->fAttackSeconds : pWeapon->WeaponData.fAttackSeconds;
-            fTime = (pWeapon->GetBoltChargeTime(pData) + fAttack) * static_cast<float>(uiBurst);
+            fTime = (pWeapon->GetBoltChargeTime(pData) + fAttack) * static_cast<float>(uiammoCount);
         } else {
             const float fAttackDelay = pData ? pData->fAttackDelaySec : pWeapon->WeaponData.fAttackDelaySec;
             const float fSpeed = pData ? pData->fSpeed : pWeapon->WeaponData.fSpeed;
@@ -295,14 +295,14 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
             fDelay += fCombatRangedGunShotTime.uValue.f;
             if (fDelay >= fTime)
                 fDelay = fTime;
-            if (uiBurst != 0)
-                fTime += static_cast<float>(uiBurst - 1) * fDelay;
+            if (uiammoCount != 0)
+                fTime += static_cast<float>(uiammoCount - 1) * fDelay;
             else
                 fTime = fDelay;
         }
-        fResult = 0.0f;
+        fattacksPerSecond = 0.0f;
         float fReload;
-        if (uiBurst != 0) {
+        if (uiammoCount != 0) {
             float fReloadSeconds = TESObjectWEAP_fDefaultReloadSeconds;
             const TESObjectWEAP::RangedData* pRanged =
                 pData && pData->pRangedData ? pData->pRangedData : pWeapon->WeaponData.pRangedData;
@@ -314,7 +314,7 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
         }
         fTime += fReload;
         if (fTime > 0.0f)
-            fResult = static_cast<float>(uiShots) / fTime;
+            fattacksPerSecond = static_cast<float>(uiShots) / fTime;
     } else {
         float fTime = (pData ? pData->fAttackSeconds : pWeapon->WeaponData.fAttackSeconds)
             / (pData ? pData->fSpeed : pWeapon->WeaponData.fSpeed);
@@ -322,11 +322,11 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
             && (pData ? static_cast<bool>((pData->uiFlags >> 15) & 1)
                       : static_cast<bool>((pWeapon->WeaponData.uiFlags >> 15) & 1)))
             fTime /= fDispMeleeRoFHitsPerFile.uValue.f;
-        fResult = 0.0f;
+        fattacksPerSecond = 0.0f;
         if (fTime > 0.0f)
-            fResult = 1.0f / fTime;
+            fattacksPerSecond = 1.0f / fTime;
     }
-    return fResult > fCombatAttacksPerSecondMin.uValue.f ? fResult : fCombatAttacksPerSecondMin.uValue.f;
+    return fattacksPerSecond > fCombatAttacksPerSecondMin.uValue.f ? fattacksPerSecond : fCombatAttacksPerSecondMin.uValue.f;
 }
 }   // namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond
 
@@ -531,7 +531,7 @@ extern float CombatFormulas_CalcArrowPower(float heldTime, float maxTime);
 // Computes the normalized weapon charge progress in [0.0, 1.0].  // src: reasoned name
 float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, const Actor* arFiringActor,
                                       bool abPreviousPower) {
-    float chargeProgress = 1.0f;
+    float fpower = 1.0f;
     BGSObjectInstance weapon = BGSObjectInstance_ctor(arEquippedWeapon);
 
     if (weapon.object &&
@@ -539,27 +539,27 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, cons
         BSTSingletonSDMBase_pinstanceS_VATS->mode != 1) {
         float chargeTime = weapon.GetChargeTime();
         if (arFiringActor == TESObjectREFR_pPlayerRefr && weapon.HasChargingAttack()) {
-            chargeProgress = 0.0f;
+            fpower = 0.0f;
             if (Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT)) {
-                float heldTime = abPreviousPower ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
+                float fattackHeldSec = abPreviousPower ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
                                              : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
                 if (weapon.object->weaponType == 7) {
                     float maxTime =
                         CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &weapon, arEquippedWeapon->equipIndex);
-                    chargeProgress = CombatFormulas_CalcArrowPower(heldTime, maxTime);
+                    fpower = CombatFormulas_CalcArrowPower(fattackHeldSec, maxTime);
                 } else if (chargeTime > 0.0f) {
-                    chargeProgress = heldTime / chargeTime;
+                    fpower = fattackHeldSec / chargeTime;
                 }
             }
         } else {
             AimModel* chargeState = arEquippedWeapon->data->chargeState;
             if (chargeState && chargeTime > 0.0f) {
-                chargeProgress = chargeState->fLastShotDeltaMs / (chargeTime * 1000.0f);
+                fpower = chargeState->fLastShotDeltaMs / (chargeTime * 1000.0f);
             }
         }
     }
 
-    return (chargeProgress > 1.0f) ? 1.0f : (chargeProgress >= 0.0f ? chargeProgress : 0.0f);
+    return (fpower > 1.0f) ? 1.0f : (fpower >= 0.0f ? fpower : 0.0f);
 }
 }   // namespace ns_CombatFormulas_CalcWeaponPower
 

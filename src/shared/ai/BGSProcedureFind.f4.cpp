@@ -464,14 +464,14 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
         if (pLocation) {
           TESObjectCELL *pCell = pLocation->GetCell();
           const NiPoint3 &rCenter = pLocation->GetPosition();
-          float fRadius = pLocation->GetRadius();
+          float fradius = pLocation->GetRadius();
           if (pCell && pCell->IsInterior()) {
-            pCell->EnumReferencesCloseToPoint(rCenter, fRadius, rCenter, fRadius, &EvaluateReferenceforFind,
+            pCell->EnumReferencesCloseToPoint(rCenter, fradius, rCenter, fradius, &EvaluateReferenceforFind,
                                               reinterpret_cast<__int64>(&evalContext));
           } else {
             TESWorldSpace *pWorldSpace = pLocation->GetWorldSpace();
             if (pWorldSpace)
-              pWorldSpace->EnumReferencesCloseToPoint(rCenter, fRadius, rCenter, fRadius, &EvaluateReferenceforFind,
+              pWorldSpace->EnumReferencesCloseToPoint(rCenter, fradius, rCenter, fradius, &EvaluateReferenceforFind,
                                                       reinterpret_cast<__int64>(&evalContext));
           }
         } else {
@@ -911,15 +911,15 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
         }
         break;
     case PACK_TARG_OBJECT_TYPE: {
-        PACKAGE_OBJECT_TYPE eType = rPackTarget.GetTargObjectType();
-        if (eType == PACKAGE_OBJECT_NONE || TESPackage::FormMatchesPackageObjectType(apObj, eType)) {
+        PACKAGE_OBJECT_TYPE etargetObjType = rPackTarget.GetTargObjectType();
+        if (etargetObjType == PACKAGE_OBJECT_NONE || TESPackage::FormMatchesPackageObjectType(apObj, etargetObjType)) {
             bValid = true;
         }
         break;
     }
     case PACK_TARG_KEYWORD: {
-        BGSKeyword* pKeyword = PackageTarget_GetTargKeyword(rPackTarget);
-        if (pKeyword && pCandidateRef->KeywordBase.HasKeyword(pKeyword, 0)) {
+        BGSKeyword* pkeyword = PackageTarget_GetTargKeyword(rPackTarget);
+        if (pkeyword && pCandidateRef->KeywordBase.HasKeyword(pkeyword, 0)) {
             bValid = true;
         } else {
             bValid = false;

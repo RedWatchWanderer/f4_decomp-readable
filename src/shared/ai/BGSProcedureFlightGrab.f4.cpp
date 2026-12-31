@@ -1176,20 +1176,20 @@ protected:
 void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
 {
     BGSProcedureFlightGrabExecState& rExec = static_cast<BGSProcedureFlightGrabExecState&>(arContext.rExecState);
-    Actor* pActor = arContext.rParams.pActor;
-    if (pActor->currentProcess) {
+    Actor* ractor = arContext.rParams.pActor;
+    if (ractor->currentProcess) {
         UpdateExecState(arContext);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExec.hTarget, sptarget);
         if (sptarget) {
-        if (pActor->DoesFly()) {
-            FLY_STATE eFlyState = pActor->GetFlyState();
+        if (ractor->DoesFly()) {
+            FLY_STATE eFlyState = ractor->GetFlyState();
             if (eFlyState == 0 || eFlyState == 5)
-                pActor->SetFlyState((FLY_STATE)2);
+                ractor->SetFlyState((FLY_STATE)2);
             bool bNewRequest = true;
             if (rExec.spRequest && rExec.spRequest->GetType() == PathingRequestFly_GetClassType()) {
                 BSTSmartPointer<MovementControllerNPC> spController;
-                spController = pActor->QMovementControllerNPC();
+                spController = ractor->QMovementControllerNPC();
                 TESObjectREFR* pTargetRef = sptarget;
                 if (spController) {
                     IMovementQueryPathingState* pAgent = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
@@ -1213,12 +1213,12 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
             if (bNewRequest) {
                 BSAutoMemoryContext memContext(0x4a);
                 BSTSmartPointer<PathingRequestFly> sprequest(new PathingRequestFly);
-                sprequest->hActor = pActor->GetHandle();
+                sprequest->hActor = ractor->GetHandle();
                 rExec.spRequest = sprequest;
                 BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
-                pActor->BuildRequest(rExec.spRequest, sptarget->location, sptarget->GetParentCell(), sptarget->GetWorldspace(), real_7f7fffff, 0, false);
+                ractor->BuildRequest(rExec.spRequest, sptarget->location, sptarget->GetParentCell(), sptarget->GetWorldspace(), real_7f7fffff, 0, false);
                 rExec.spRequest->SetFlightFlags();
-                pActor->SetPathfindingGoal(rExec.spRequest);
+                ractor->SetPathfindingGoal(rExec.spRequest);
             }
         }
         }

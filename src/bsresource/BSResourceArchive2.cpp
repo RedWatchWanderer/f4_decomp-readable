@@ -6506,18 +6506,18 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::Begin
     const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspSource,
     uint64_t aStartOffset,
     uint32_t& arPos) {
-    uint32_t toRead = RemainFetch < InputSize ? RemainFetch : InputSize;
+    uint32_t tofetch = RemainFetch < InputSize ? RemainFetch : InputSize;
     BSResource::Stream* stream = arspSource.pPtr;
     ErrorCode err = stream->StartRead(
         pInputBufferA[WhichFetch],
-        toRead,
+        tofetch,
         aStartOffset + arPos,
         0,
         Tags[WhichFetch],
         TagVals[WhichFetch],
         pEventFlag);
-    RemainFetch -= toRead;
-    arPos += toRead;
+    RemainFetch -= tofetch;
+    arPos += tofetch;
     return err;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_BeginMultiplexed
@@ -7067,7 +7067,7 @@ struct ResourceTree
 
 bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_Archive2(ResourcePath& arCursor, const ResourceId& arKey)
 {
-    bool found = false;
+    bool bresult = false;
     uint32_t depth = 0;
     if (arCursor.levels[0].node != root.node)
     {
@@ -7094,13 +7094,13 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_Archive2(ResourcePath& arCursor
         }
         else
         {
-            found = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.indices[level]);
+            bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.indices[level]);
             ++depth;
         }
     } while (depth < height);
 
     arCursor.depth = depth;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
 
@@ -7225,16 +7225,16 @@ template<> bool ArchiveTree::CursorInsertAt(Cursor& arCursor, const ArchiveEntry
 {
     bool inserted = false;
     if (arCursor.uiDepth == uiDepth) {
-        const unsigned int level = arCursor.uiDepth - 1;
-        const unsigned int index = arCursor.uiPosA[level];
-        PagePtr leaf = arCursor.PageA[level].pPage;
+        const unsigned int uicurr = arCursor.uiDepth - 1;
+        const unsigned int uipos = arCursor.uiPosA[uicurr];
+        PagePtr pleaf = arCursor.PageA[uicurr].pPage;
         if (abKeyFound) {
-            inserted = TryReplaceAt(leaf, arEntry, index, arPrevious);
+            inserted = TryReplaceAt(pleaf, arEntry, uipos, arPrevious);
         } else {
-            inserted = TryInsertAt(leaf, arEntry, index);
+            inserted = TryInsertAt(pleaf, arEntry, uipos);
             if (!inserted) {
-                if (level != 0) {
-                    inserted = CursorBalancedInsert(arCursor, leaf, arEntry, index, level - 1, BSIntToType<1>());
+                if (uicurr != 0) {
+                    inserted = CursorBalancedInsert(arCursor, pleaf, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                 } else {
                     Key keysplit;
                     keysplit.uiFile = 0;
@@ -7243,7 +7243,7 @@ template<> bool ArchiveTree::CursorInsertAt(Cursor& arCursor, const ArchiveEntry
                     unsigned __int64 uinewPage = 0;
                     PagePtr page;
                     if (NewPage(page, uinewPage)) {
-                        InsertSplit(page, leaf, arEntry, index, keysplit);
+                        InsertSplit(page, pleaf, arEntry, uipos, keysplit);
                         NewRoot(keysplit, uinewPage);
                         inserted = true;
                     }
@@ -7494,17 +7494,17 @@ namespace BSBTreeFile
                     if (auiParentIndex)
                     {
                         unsigned int grandparentIndex = auiParentIndex - 1;
-                        InteriorNode* grandparent = arCursor.PageA[grandparentIndex].pPage.GetInterior();
-                        unsigned int grandparentPos = arCursor.uiPosA[grandparentIndex];
-                        if (grandparentPos + 1 <= grandparent->uiCount &&
+                        InteriorNode* pparent = arCursor.PageA[grandparentIndex].pPage.GetInterior();
+                        unsigned int uiparentPos = arCursor.uiPosA[grandparentIndex];
+                        if (uiparentPos + 1 <= pparent->uiCount &&
                             InteriorPolicy::TryOverflowRight(
-                                reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos + 1]),
-                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
+                                reinterpret_cast<InteriorNode*>(pparent->ChildPageA[uiparentPos + 1]),
+                                parent, keysplit, splitPage, parentPos, pparent, uiparentPos))
                             splitPending = false;
-                        if (splitPending && grandparentPos &&
+                        if (splitPending && uiparentPos &&
                             InteriorPolicy::TryOverflowLeft(
-                                reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos - 1]),
-                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
+                                reinterpret_cast<InteriorNode*>(pparent->ChildPageA[uiparentPos - 1]),
+                                parent, keysplit, splitPage, parentPos, pparent, uiparentPos))
                             splitPending = false;
                     }
 
@@ -7806,13 +7806,13 @@ bool BSBTreeFile::BPTree<
     InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
     PagePtr kLeft;
     PagePtr kRight;
-    unsigned int uiParentPos = arCursor.uiPosA[auiParentIndex];
+    unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex];
 
-    unsigned int uiSiblings = (uiParentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiParentPos - 1], true)
+    unsigned int uiSiblings = (uiparentPos != 0)
+        ? (kLeft.pPage = pParent->ChildA[uiparentPos - 1], true)
         : false;
-    uiSiblings += (uiParentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiParentPos + 1], true)
+    uiSiblings += (uiparentPos + 1 <= pParent->uiKeyCount)
+        ? (kRight.pPage = pParent->ChildA[uiparentPos + 1], true)
         : false;
     if (uiSiblings != 0)
     {
@@ -7824,7 +7824,7 @@ bool BSBTreeFile::BPTree<
             arEntry,
             auiLeafPos,
             pParent,
-            uiParentPos,
+            uiparentPos,
             uidirtyMask);
     }
 
@@ -8521,10 +8521,10 @@ public:
 BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(const BSTSmartPointer<Stream>& arspStream, void* apData, uint64_t aSize)
 {
     unsigned char* output = static_cast<unsigned char*>(apData);
-    ErrorCode result = kNone;
-    while (aSize && result == kNone) {
+    ErrorCode eresult = kNone;
+    while (aSize && eresult == kNone) {
         if (IOBufferPos == IOBufferEnd) {
-            result = FillIOBuffer(arspStream);
+            eresult = FillIOBuffer(arspStream);
         } else {
             uint64_t count = IOBufferEnd - IOBufferPos;
             if (aSize < count)
@@ -8536,7 +8536,7 @@ BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(cons
             output += count;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_GetData
 
@@ -10612,20 +10612,20 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
 {
     const unsigned oldCapacity = capacity;
     const unsigned doubled = oldCapacity * 2;
-    const unsigned newCapacity = doubled > 2 ? doubled : 2;
-    unsigned* oldTable = table;
-    table = BSTSmallIndexScatterTableUtil::NewTable(newCapacity);
-    capacity = freeCount = newCapacity;
-    freeIndex = mask = newCapacity - 1;
+    const unsigned uinewSize = doubled > 2 ? doubled : 2;
+    unsigned* puitempTableA = table;
+    table = BSTSmallIndexScatterTableUtil::NewTable(uinewSize);
+    capacity = freeCount = uinewSize;
+    freeIndex = mask = uinewSize - 1;
 
     for (unsigned i = 0; i < oldCapacity; ++i) {
-        const unsigned index = oldTable[i] >> 16;
-        if (index == 0xffff)
+        const unsigned uiindex = puitempTableA[i] >> 16;
+        if (uiindex == 0xffff)
             continue;
 
-        const unsigned home = arContainer[index].uiFile & mask;
+        const unsigned home = arContainer[uiindex].uiFile & mask;
         if (table[home] == ~0u) {
-            table[home] = (index << 16) | 0xffff;
+            table[home] = (uiindex << 16) | 0xffff;
             --freeCount;
             continue;
         }
@@ -10638,7 +10638,7 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
         const unsigned occupant = table[home];
         unsigned parent = arContainer[occupant >> 16].uiFile & mask;
         if (parent == home) {
-            table[vacant] = (index << 16) | (occupant & 0xffff);
+            table[vacant] = (uiindex << 16) | (occupant & 0xffff);
             table[home] = (table[home] & 0xffff0000) | vacant;
         } else {
             for (;;) {
@@ -10649,11 +10649,11 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
             }
             table[vacant] = occupant;
             table[parent] = (table[parent] & 0xffff0000) | vacant;
-            table[home] = (index << 16) | 0xffff;
+            table[home] = (uiindex << 16) | 0xffff;
         }
         --freeCount;
     }
-    BSTSmallIndexScatterTableUtil::DeleteTable(oldTable);
+    BSTSmallIndexScatterTableUtil::DeleteTable(puitempTableA);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Resize_BSResource
 
@@ -10829,15 +10829,15 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(PathBuffer* buffer, ui
 
 // Inserts a point (and its data) at index when there is room.
 bool PathBuffer::BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt(const PathPoint* arKey, void* auiPageIndex, uint32_t auiPos) {
-    uint32_t current = count;
-    bool hasRoom = current < 0xcc;
-    if (hasRoom) {
-        BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(this, auiPos, current);
+    uint32_t uiactive = count;
+    bool bresult = uiactive < 0xcc;
+    if (bresult) {
+        BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(this, auiPos, uiactive);
         new (&points[auiPos]) PathPoint(*arKey);
         data[auiPos + 1] = auiPageIndex;
-        count = current + 1;
+        count = uiactive + 1;
     }
-    return hasRoom;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt
 
@@ -10908,8 +10908,8 @@ namespace BSBTreeFile
                                                     const Key& arKey, unsigned __int64 auiPageIndex, unsigned int auiPos,
                                                     InteriorNode* __restrict apParent, unsigned int auiParentPos)
     {
-        bool bRoom = Count(apLeft) < kMaxKeys;
-        if (bRoom)
+        bool bresult = Count(apLeft) < kMaxKeys;
+        if (bresult)
         {
             unsigned int uiLeftCount = Count(apLeft);
             unsigned int uiMid = (uiLeftCount + kMaxKeys) / 2;
@@ -10955,7 +10955,7 @@ namespace BSBTreeFile
                 Count(apLeft) = uiLeftCount + uiShift + 1;
             }
         }
-        return bRoom;
+        return bresult;
     }
 
     template bool PageBasics<BSResource::ID, 4096>::TryOverflowLeft(InteriorNode* __restrict, InteriorNode* __restrict,
@@ -10997,38 +10997,38 @@ bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __res
                    unsigned auiParentPos) {
   const unsigned capacity = 204;
   unsigned oldCount = apRight->count;
-  bool room = oldCount < capacity;
-  if (room) {
+  bool bresult = oldCount < capacity;
+  if (bresult) {
     unsigned middle = (oldCount + capacity) / 2;
     unsigned transfer = capacity - middle;
-    unsigned retained = middle + 1;
+    unsigned uitail = middle + 1;
     BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight(apRight, 0, transfer, oldCount);
     apRight->children[transfer] = apRight->children[0];
     (apRight->keys + transfer)[-1].copyFrom(apParent->keys[auiParentPos]);
-    if (auiPos < retained) {
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, retained, transfer - 1);
-      apRight->children[0] = apNode->children[retained];
+    if (auiPos < uitail) {
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, transfer - 1);
+      apRight->children[0] = apNode->children[uitail];
       (apParent->keys + auiParentPos)->copyFrom(apNode->keys[middle]);
       BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(apNode, auiPos, middle);
       new (apNode->keys + auiPos) ID(arKey);
       apNode->children[auiPos + 1] = auiPageIndex;
-    } else if (retained == auiPos) {
+    } else if (uitail == auiPos) {
       new (apParent->keys + auiParentPos) ID(arKey);
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, retained, transfer - 1);
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, transfer - 1);
       apRight->children[0] = auiPageIndex;
     } else {
-      unsigned slot = auiPos - retained - 1;
-      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[retained]);
-      apRight->children[0] = apNode->children[retained + 1];
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, retained + 1, slot);
+      unsigned slot = auiPos - uitail - 1;
+      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[uitail]);
+      apRight->children[0] = apNode->children[uitail + 1];
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail + 1, slot);
       new (apRight->keys + slot) ID(arKey);
       apRight->children[slot + 1] = auiPageIndex;
       BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, slot + 1, apNode, auiPos, capacity - auiPos);
     }
-    apNode->count = retained;
+    apNode->count = uitail;
     apRight->count = oldCount + transfer;
   }
-  return room;
+  return bresult;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight
 

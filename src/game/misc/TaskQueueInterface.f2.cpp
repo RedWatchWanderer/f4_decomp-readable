@@ -195,9 +195,9 @@ void TaskQueueInterface::QueueActorKill(Actor* __restrict apActor, float afDamag
         task.kArgs[0].uiValue = apActor->GetHandle().iHandle;
         task.kArgs[1].fValue = afDamage;
         task.kArgs[2].pValue = apDismemberData;
-        float fForce = apActor->pCurrentProcess ? apActor->pCurrentProcess->GetDeathForce() : 1.0f;
-        task.kArgs[3].fValue = fForce;
-        if (fForce != 1.0f) {
+        float fdeathForce = apActor->pCurrentProcess ? apActor->pCurrentProcess->GetDeathForce() : 1.0f;
+        task.kArgs[3].fValue = fdeathForce;
+        if (fdeathForce != 1.0f) {
             NiPoint3 kDirection = apActor->pCurrentProcess->GetDeathForceDirection();
             task.kArgs[4].fValue = kDirection.x;
             task.kArgs[5].fValue = kDirection.y;

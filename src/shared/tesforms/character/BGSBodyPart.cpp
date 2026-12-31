@@ -551,10 +551,10 @@ struct ObjectData
 bool BGSBodyPart_IsDamageable(ObjectData* object)
 {
     UnknownData* data = object->unknown100;
-    bool result = false;
+    bool bresult = false;
     if (data != nullptr && data->unknown170 == 5)
-        result = true;
-    return result;
+        bresult = true;
+    return bresult;
 }
 
 // @f4 0x14055d060  shared/tesforms/character/BGSBodyPart.cpp:766
@@ -765,19 +765,19 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
     int64_t geometry = (**(code_t **)(*apGeometry + 0x1d8))(apGeometry);
     if (geometry != 0)
     {
-        uint32_t index = 0;
+        uint32_t uisegmentIndex = 0;
         subCount = BSGeometrySegmentData_GetNumSegments(geometry);
         if (subCount == 0)
             return BSVisit::Continue;
         do
         {
-            if (*(uint8_t*)*self == index)
+            if (*(uint8_t*)*self == uisegmentIndex)
             {
                 BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)*self, 0xff, 1);
             }
-            ++index;
+            ++uisegmentIndex;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
-        } while (index < subCount);
+        } while (uisegmentIndex < subCount);
         return BSVisit::Continue;
     }
     return geometry;
@@ -799,14 +799,14 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
     __int64 v1013;
     __int64 v1022;
     __int64 v1023;
-    unsigned int v1024;
+    unsigned int uisegmentIndex;
     unsigned int numSegments;
     __int64 v1038;
     unsigned int v1039;
     __int64 v1040;
-    unsigned int subSegmentCount;
+    unsigned int uisubSegmentCount;
     unsigned int v1054;
-    unsigned int v1055;
+    unsigned int uisubSegmentIndex;
     unsigned int v1063;
     __int64 v1089;
     unsigned int numSegments2;
@@ -817,29 +817,29 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
     v1022 = (__int64)(v1013);
     if (v1013 != (__int64)0) {
         v1023 = (__int64)(v1013);
-        v1024 = (unsigned int)((unsigned int)0);
+        uisegmentIndex = (unsigned int)((unsigned int)0);
         numSegments = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1023));
         if (numSegments != (unsigned int)0) {
             do {
                 v1038 = (__int64)(*(__int64*)((char*)(v1007)));
-                if ((int)*(int*)((char*)(v1038)) == (int)(v1024)) {
-                    v1039 = (unsigned int)(v1024);
+                if ((int)*(int*)((char*)(v1038)) == (int)(uisegmentIndex)) {
+                    v1039 = (unsigned int)(uisegmentIndex);
                     v1040 = (__int64)(v1022);
-                    subSegmentCount = (int)BSGeometrySegmentData_GetSubSegmentCount((__int64)(v1040), (int)((int)(v1039)));
-                    v1054 = (unsigned int)(subSegmentCount);
-                    if (subSegmentCount != (unsigned int)0) {
-                        for (v1055 = (unsigned int)0; v1055 < v1054; v1055 = (unsigned int)(v1055 + (unsigned int)1)) {
-                            v1063 = (int)BSGeometrySegmentData_GetUserIndex((__int64)(v1022), (int)((int)(v1024)), (int)((int)(v1055)));
+                    uisubSegmentCount = (int)BSGeometrySegmentData_GetSubSegmentCount((__int64)(v1040), (int)((int)(v1039)));
+                    v1054 = (unsigned int)(uisubSegmentCount);
+                    if (uisubSegmentCount != (unsigned int)0) {
+                        for (uisubSegmentIndex = (unsigned int)0; uisubSegmentIndex < v1054; uisubSegmentIndex = (unsigned int)(uisubSegmentIndex + (unsigned int)1)) {
+                            v1063 = (int)BSGeometrySegmentData_GetUserIndex((__int64)(v1022), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)));
                             if (v1063 == (unsigned int)102) {
-                                BSGeometrySegmentData_DisableSegment((__int64)(v1022), (int)((int)(v1024)), (int)((int)(v1055)), 0);
+                                BSGeometrySegmentData_DisableSegment((__int64)(v1022), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)), 0);
                             }
                         }
                     }
                 }
                 v1089 = (__int64)(v1022);
-                v1024 = (unsigned int)(v1024 + (unsigned int)1);
+                uisegmentIndex = (unsigned int)(uisegmentIndex + (unsigned int)1);
                 numSegments2 = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1089));
-            } while (v1024 < numSegments2);
+            } while (uisegmentIndex < numSegments2);
             return (__int64)((int)(unsigned int)0);
         }
         return (__int64)((int)(unsigned int)0);
@@ -1007,14 +1007,14 @@ struct BSGeometry {
 };
 int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry* apGeometry)
 {
-    void* list = apGeometry->getList();
-    if (list) {
-        unsigned int i = 0;
-        if (BSGeometrySegmentData_GetNumSegments(list) == 0) return BSVisit::SkipChildren;
+    void* pseg = apGeometry->getList();
+    if (pseg) {
+        unsigned int uisegmentIndex = 0;
+        if (BSGeometrySegmentData_GetNumSegments(pseg) == 0) return BSVisit::SkipChildren;
         do {
-            if (**holder != i) BSGeometrySegmentData_DisableSegment(list, i, 0xFF, true);
-            ++i;
-        } while (i < BSGeometrySegmentData_GetNumSegments(list));
+            if (**holder != uisegmentIndex) BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, 0xFF, true);
+            ++uisegmentIndex;
+        } while (uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg));
         return BSVisit::SkipChildren;
     }
     return BSVisit::SkipChildren;
@@ -1103,28 +1103,28 @@ struct Context {
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
 {
-    WorkList* list = apGeometry->getWorkList();
-    if (list != 0) {
-        for (uint32_t index = 0; index < BSGeometrySegmentData_GetNumSegments(list); ++index) {
-            uint32_t count = BSGeometrySegmentData_GetSubSegmentCount(list, index);
-            if (count != 0) {
-                if (index == *context->unk00) {
-                    for (uint32_t sub = 0; sub < count; ++sub) {
-                        uint32_t value = BSGeometrySegmentData_GetUserIndex(list, index, sub);
-                        if (value == *context->unk08)
-                            BSGeometrySegmentData_EnableSegment(list, index, sub, false);
-                        else if (*context->unk10 != 0 || (*context->unk08 - 100 <= 1 && value == 0x66))
-                            BSGeometrySegmentData_DisableSegment(list, index, sub, false);
+    WorkList* pseg = apGeometry->getWorkList();
+    if (pseg != 0) {
+        for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
+            uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
+            if (uisubSegmentCount != 0) {
+                if (uisegmentIndex == *context->unk00) {
+                    for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
+                        uint32_t uiuserIndex = BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub);
+                        if (uiuserIndex == *context->unk08)
+                            BSGeometrySegmentData_EnableSegment(pseg, uisegmentIndex, sub, false);
+                        else if (*context->unk10 != 0 || (*context->unk08 - 100 <= 1 && uiuserIndex == 0x66))
+                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
                     }
                 } else if (*context->unk08 == 100) {
-                    for (uint32_t sub = 0; sub < count; ++sub) {
-                        if (BSGeometrySegmentData_GetUserIndex(list, index, sub) == 101)
-                            BSGeometrySegmentData_DisableSegment(list, index, sub, false);
+                    for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
+                        if (BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub) == 101)
+                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
                     }
                 }
             } else {
                 if (*context->unk10 != 0)
-                    BSGeometrySegmentData_DisableSegment(list, index, 0xff, true);
+                    BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, 0xff, true);
             }
         }
     }
@@ -1384,11 +1384,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSBodyPart_lambda_472c18a3_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSBodyPart_lambda_472c18a3_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1434,11 +1434,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSBodyPart_lambda_692286e6_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSBodyPart_lambda_692286e6_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1484,11 +1484,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1534,11 +1534,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = BGSBodyPart_lambda_85893f47_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = BGSBodyPart_lambda_85893f47_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];

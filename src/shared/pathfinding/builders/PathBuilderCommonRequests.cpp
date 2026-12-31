@@ -55,22 +55,22 @@ void BSTArray_Add_BSPathingNode(void* points, void* key, P9960Point* point);    
 // default point twice. Always continues.
 bool BuildZeroLengthPath(P9960Capture* aspRequest, BSPathingSolution** aspRetSolution)
 {
-    const void* name = aspRequest->source + 0x10;
+    const void* rorigin = aspRequest->source + 0x10;
     P9960Key key;
     BSPathingSolution* object = *aspRetSolution;
-    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
+    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, rorigin));
     object = *aspRetSolution;
-    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
+    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, rorigin));
     BSPathingSolution_SetLoadedVirtualNodeIndices(*aspRetSolution, 0, 1);
     {
         object = *aspRetSolution;
         P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
+        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, rorigin), &point);
     }
     {
         object = *aspRetSolution;
         P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
+        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, rorigin), &point);
     }
     return true;
 }

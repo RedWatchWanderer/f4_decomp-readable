@@ -375,19 +375,19 @@ VisitResult BSVisit_TraverseScenegraphGeometries_lambda_96ea360c(NiAVObject* obj
 // src: reasoned name from the reference's scene geometry traversal.
 void VisitReferenceGeometry(TESObjectREFR* apActor)
 {
-    NiAVObject* root = apActor->Get3D(false);
+    NiAVObject* proot = apActor->Get3D(false);
     VisitResult result = kContinue;
     ReferenceGeometryVisitor visitor = {apActor};
 
-    if (!root)
+    if (!proot)
         return;
 
-    if (BSGeometry* geometry = root->IsGeometry()) {
+    if (BSGeometry* geometry = proot->IsGeometry()) {
         BSDismember_CalculateBoneOriginOffset_BSGeometry(visitor.reference, geometry);
         return;
     }
 
-    if (NiNode* node = root->IsNode()) {
+    if (NiNode* node = proot->IsNode()) {
         unsigned int size = node->children.size;
         for (unsigned int index = 0; index < size; ++index) {
             if (result == kStop)
@@ -2375,12 +2375,12 @@ void ArrayQuickSortRecursive_BSDismember(Sorter* arArray, void* arFunctor, uint3
 {
     if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_BSDismember(arArray, arFunctor, aiLowIndex, aiHighIndex);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_BSDismember(arArray, arFunctor, aiLowIndex, pivot - 1);
-            if (pivot >= arArray->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_BSDismember(arArray, arFunctor, aiLowIndex, aiHighIndex);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_BSDismember(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            aiLowIndex = pivot + 1;
+            aiLowIndex = pivotPosition + 1;
         } while (aiLowIndex < aiHighIndex);
     }
 }
@@ -2594,19 +2594,19 @@ struct ChunkQueue {
 // Iterates over queued items across 256-byte pages and invokes BSDismember_CalculateValidDismembermentLocations_BSGeometry for each.
 // src: reasoned name
 uint32_t ChunkQueue::BSTObjectArena_ForEach_lambda_97616fed(void*** aFunctor) {
-    ChunkPage* page = headPage;
-    uint32_t rem = count;
+    ChunkPage* pcurr = headPage;
+    uint32_t uinumObj = count;
     uint64_t* cur = headPtr;
-    uint64_t* pageEnd = page->items + 32;
-    while (rem) {
-        --rem;
+    uint64_t* pageEnd = pcurr->items + 32;
+    while (uinumObj) {
+        --uinumObj;
         BSDismember_CalculateValidDismembermentLocations_BSGeometry(**aFunctor, *cur);
         ++cur;
         if (cur >= pageEnd) {
-            page = page->next;
-            if (page) {
-                cur = page->items;
-                pageEnd = page->items + 32;
+            pcurr = pcurr->next;
+            if (pcurr) {
+                cur = pcurr->items;
+                pageEnd = pcurr->items + 32;
             }
         }
     }
@@ -2749,13 +2749,13 @@ struct Arena
 
 int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) throw()
 {
-    Block* pBlock = self->pHead;
-    uint32_t n = self->uiSize;
+    Block* pcurr = self->pHead;
+    uint32_t uinumObj = self->uiSize;
     BSSubIndexTriShape** p = self->pCurr;
-    BSSubIndexTriShape** pEnd = pBlock->items + 32;
-    while (n != 0)
+    BSSubIndexTriShape** pEnd = pcurr->items + 32;
+    while (uinumObj != 0)
     {
-        n--;
+        uinumObj--;
         if (*aFunctor->pFlag)
         {
             if ((*p)->GetSegments())
@@ -2773,11 +2773,11 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) 
         p++;
         if (p >= pEnd)
         {
-            pBlock = pBlock->pNext;
-            if (pBlock)
+            pcurr = pcurr->pNext;
+            if (pcurr)
             {
-                p = pBlock->items;
-                pEnd = pBlock->items + 32;
+                p = pcurr->items;
+                pEnd = pcurr->items + 32;
             }
         }
     }
@@ -2854,11 +2854,11 @@ BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, con
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     const FlattenedBone& bone = pBoneA[aBoneIndex];
-    int count = bone.childCount;
-    if (count)
+    int childCount = bone.childCount;
+    if (childCount)
     {
         uint16_t child = bone.firstChild;
-        for (int i = 0; i < count; ++i)
+        for (int i = 0; i < childCount; ++i)
         {
             const FlattenedBone& current = pBoneA[(int16_t)child];
             result = arFunctor(*this, (int16_t)child);
@@ -3204,25 +3204,25 @@ namespace BSVisit
     template <class Visitor>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visitor& visitor)
     {
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
             BSGeometry* pGeometry = apAVObject->IsGeometry();
             if (pGeometry) {
-                result = visitor(pGeometry);
+                econtrol = visitor(pGeometry);
             } else {
                 NiNode* pNode = apAVObject->IsNode();
                 if (pNode) {
-                    uint32_t count = pNode->childrenSize;
-                    for (uint32_t i = 0; i < count; ++i) {
-                        if (result == kStop)
+                    uint32_t icount = pNode->childrenSize;
+                    for (uint32_t i = 0; i < icount; ++i) {
+                        if (econtrol == kStop)
                             break;
                         NiAVObject* pChild = pNode->children[i];
-                        result = TraverseScenegraphGeometries(pChild, visitor);
+                        econtrol = TraverseScenegraphGeometries(pChild, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphGeometries<CollectSubIndexTriShapes>(NiAVObject* apAVObject,
@@ -3298,8 +3298,8 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
         } else {
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                uint32_t count = node->childrenCount;
-                for (uint32_t i = 0; i < count && res != 1; ++i) {
+                uint32_t icount = node->childrenCount;
+                for (uint32_t i = 0; i < icount && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
                     res = Traverse(child, visitor);
                 }
@@ -3348,14 +3348,14 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        BSGeom* geom = apAVObject->IsGeometry();
-        if (geom) {
-            res = visitor(geom);
+        BSGeom* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            res = visitor(pgeom);
         } else {
             NiNode* node = apAVObject->IsNode();
             if (node) {
-                uint32_t count = node->childrenCount;
-                for (uint32_t i = 0; i < count && res != 1; ++i) {
+                uint32_t icount = node->childrenCount;
+                for (uint32_t i = 0; i < icount && res != 1; ++i) {
                     NiAVObject* child = node->children[i];
                     res = Traverse(child, visitor);
                 }

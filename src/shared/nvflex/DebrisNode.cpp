@@ -376,19 +376,19 @@ struct DebrisGeometryVisitor {
 template<class Visitor>
 BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visitor& visitor)
 {
-    BSVisit::BSVisitControl result = BSVisit::Continue;
+    BSVisit::BSVisitControl econtrol = BSVisit::Continue;
     if (apAVObject) {
-        if (BSGeometry* geometry = apAVObject->IsGeometry()) {
-            result = visitor(geometry);
+        if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
+            econtrol = visitor(pgeom);
         } else if (NiNode* node = apAVObject->IsNode()) {
-            const unsigned int count = node->m_kChildren.m_usSize;
-            for (unsigned int i = 0; i < count && result != BSVisit::Stop; ++i) {
+            const unsigned int icount = node->m_kChildren.m_usSize;
+            for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i) {
                 NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
-                result = TraverseScenegraphGeometries(child, visitor);
+                econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 template BSVisitControl TraverseScenegraphGeometries<DebrisGeometryVisitor>(NiAVObject*, const DebrisGeometryVisitor&);

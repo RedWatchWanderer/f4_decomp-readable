@@ -951,8 +951,8 @@ void CombatEnterCoverPathController::Update(CombatPath* apPath)
             else if (spCoverLocation->HasCoverStance() && !(spactor->GetStance() >= STANCE_COVER_VERY_LOW && spactor->GetStance() <= STANCE_COVER_HIGH) &&
                 fDistanceSquared > fCoverSprintDistanceMin * fCoverSprintDistanceMin && fDistanceSquared < fCoverSprintDistanceMax * fCoverSprintDistanceMax)
             {
-                IMovementSetSprinting* pSprintInterface = spactor->QMovementControllerNPC()->GetInterface<IMovementSetSprinting>();
-                if (pSprintInterface && pSprintInterface->CanSprint())
+                IMovementSetSprinting* pquery = spactor->QMovementControllerNPC()->GetInterface<IMovementSetSprinting>();
+                if (pquery && pquery->CanSprint())
                 {
                     coverLocationVector = spCoverLocation->QCurrentCoverLocation() - spactor->data.Location;
                     if (fabsf(GetAngleDelta(coverLocationVector.GetUnclampedZAngleFromVector(), spactor->GetHeading())) < DEG_30_CombatCoverUtilities &&

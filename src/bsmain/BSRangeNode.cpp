@@ -61,12 +61,12 @@ public:
 
 BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSRangeNode* clone = new BSRangeNode();
-    BSNiNode_CopyMembers(clone, &arCloneData);
-    ((uint8_t*)clone)[0x142] = ((uint8_t*)this)[0x142];
-    ((uint8_t*)clone)[0x143] = ((uint8_t*)this)[0x143];
-    clone->BSRangeNode_SetCurrent(((uint8_t*)this)[0x141]);
-    return clone;
+    BSRangeNode* pobj = new BSRangeNode();
+    BSNiNode_CopyMembers(pobj, &arCloneData);
+    ((uint8_t*)pobj)[0x142] = ((uint8_t*)this)[0x142];
+    ((uint8_t*)pobj)[0x143] = ((uint8_t*)this)[0x143];
+    pobj->BSRangeNode_SetCurrent(((uint8_t*)this)[0x141]);
+    return pobj;
 }
 }   // namespace ns_BSRangeNode_CreateClone
 
@@ -237,13 +237,13 @@ public:
 // src: PC_PDB_2019 0x141cbff70
 bool BSRangeNode::IsEqual(NiObject* apObject)
 {
-    bool equal = NiNode::IsEqual(apObject);
-    if (equal)
+    bool bres = NiNode::IsEqual(apObject);
+    if (bres)
     {
         BSRangeNode* node = static_cast<BSRangeNode*>(apObject);
-        equal = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
+        bres = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
     }
-    return equal;
+    return bres;
 }
 }   // namespace ns_BSRangeNode_IsEqual
 
@@ -440,17 +440,17 @@ public:
 // src: PC_PDB_2019 0x141cc00e0
 bool BSRangeNode::SetCurrent(unsigned char acVal) {
     const bool bVisible = !GetAppCulled();
-    const bool bInRange = acVal >= cMin && acVal <= cMax;
-    if (bVisible != bInRange) {
-        SetAppCulled(!bInRange);
+    const bool bEnabled = acVal >= cMin && acVal <= cMax;
+    if (bVisible != bEnabled) {
+        SetAppCulled(!bEnabled);
         if (BSRangeNode_pVisibilityChangedCB) {
-            BSRangeNode_pVisibilityChangedCB(this, bInRange);
-        } else if (bInRange) {
+            BSRangeNode_pVisibilityChangedCB(this, bEnabled);
+        } else if (bEnabled) {
             NiUpdateData kupdatedata;
             Update(kupdatedata);
         }
     }
-    return bInRange;
+    return bEnabled;
 }
 }   // namespace ns_BSRangeNode_SetCurrent
 

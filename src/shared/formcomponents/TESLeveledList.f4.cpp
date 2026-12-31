@@ -87,14 +87,14 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
                                               TESForm *apForm,
                                               ContainerItemExtra *apExtra) {
   MemoryScope memory;
-  unsigned char pos = 0;
+  unsigned char ucindex = 0;
   LEVELED_OBJECT *old = leveledLists;
   LEVELED_OBJECT *replacement = 0;
   if (old) {
-    for (; pos < count; ++pos) {
-      if (old[pos].level > asLevel)
+    for (; ucindex < count; ++ucindex) {
+      if (old[ucindex].level > asLevel)
         break;
-      if (!old[pos].form) {
+      if (!old[ucindex].form) {
         replacement = old;
         break;
       }
@@ -102,25 +102,25 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
   }
   if (!replacement)
     replacement = new LEVELED_OBJECT[count + 1];
-  LEVELED_OBJECT *entry = &replacement[pos];
-  entry->form = apForm;
-  entry->level = asLevel;
-  entry->count = asCount;
-  entry->itemExtra = apExtra;
-  entry->chanceNone = acChanceNone;
+  LEVELED_OBJECT *pnew = &replacement[ucindex];
+  pnew->form = apForm;
+  pnew->level = asLevel;
+  pnew->count = asCount;
+  pnew->itemExtra = apExtra;
+  pnew->chanceNone = acChanceNone;
   if (replacement != old) {
-    if (pos)
+    if (ucindex)
       memcpy_s(replacement, (count + 1) * sizeof(LEVELED_OBJECT), old,
-               pos * sizeof(LEVELED_OBJECT));
-    if (pos < count)
-      memcpy_s(entry + 1, (count + 1) * sizeof(LEVELED_OBJECT), old + pos,
-               (count - pos) * sizeof(LEVELED_OBJECT));
+               ucindex * sizeof(LEVELED_OBJECT));
+    if (ucindex < count)
+      memcpy_s(pnew + 1, (count + 1) * sizeof(LEVELED_OBJECT), old + ucindex,
+               (count - ucindex) * sizeof(LEVELED_OBJECT));
     for (unsigned i = 0; i < scriptListCount; ++i) {
       unsigned index =
           static_cast<unsigned>((reinterpret_cast<size_t>(scriptAddedLists[i]) -
                                  reinterpret_cast<size_t>(old)) /
                                 sizeof(LEVELED_OBJECT));
-      if (index >= pos)
+      if (index >= ucindex)
         ++index;
       scriptAddedLists[i] = replacement + index;
     }
@@ -131,7 +131,7 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
       old->LEVELED_OBJECT_vector_deleting_dtor(3);
   }
   memory.restore();
-  return entry;
+  return pnew;
 }
 }   // namespace ns_TESLeveledList_AddLeveledObject
 
@@ -1212,9 +1212,9 @@ public:
 // src: PC_PDB_2019 0x14015d3d0
 void TESLeveledList::AddScriptAddedLeveledObject(TESForm* apOwner, unsigned short asLevel, unsigned short asCount, TESForm* apForm) {
     AutoMemoryContext guard(0x62);
-    LEVELED_OBJECT* pEntry = InsertLeveledEntry(asLevel, asCount, 0, apForm, nullptr);
-    if (pEntry) {
-        AppendPointerToScriptAddedList(pEntry);
+    LEVELED_OBJECT* plev = InsertLeveledEntry(asLevel, asCount, 0, apForm, nullptr);
+    if (plev) {
+        AppendPointerToScriptAddedList(plev);
         apOwner->AddChange(0x80000000);
     }
 }
@@ -1417,12 +1417,12 @@ void TESLeveledList::CalculateCurrentForm(
     {
         int itargetlevel = iMaxLevel;
         unsigned int uiEpicRoll = BSRandom::UnsignedInt(100);
-        unsigned short usPlayerLevel = pPlayer_2->GetLevel();
+        unsigned short usplayerLevel = pPlayer_2->GetLevel();
 
         if (!abEpicLoot) {
             TESGlobal* pSpecial = GetSpecialGlobal();
             if (pSpecial && uiEpicRoll < static_cast<unsigned int>(pSpecial->fValue)) {
-                RunEpicAdjustment(usPlayerLevel, itargetlevel, arOutInstanceFilter);
+                RunEpicAdjustment(usplayerLevel, itargetlevel, arOutInstanceFilter);
                 abEpicLoot = true;
                 arOutInstanceFilter.bEpic = abEpicLoot;
                 iMaxLevel = itargetlevel;
@@ -1430,8 +1430,8 @@ void TESLeveledList::CalculateCurrentForm(
         }
 
         if (abClampToPlayer && !abEpicLoot) {
-            if (usPlayerLevel < iMaxLevel) {
-                iMaxLevel = usPlayerLevel;
+            if (usplayerLevel < iMaxLevel) {
+                iMaxLevel = usplayerLevel;
             }
         }
     }

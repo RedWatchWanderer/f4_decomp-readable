@@ -764,9 +764,9 @@ void CombatCoveredPath::ProcessEvent(CombatSuppressiveFireRequest& arRequest)
     if ((arRequest.ThreatLocation - arRequest.ActorLocation).Dot(threatVec) < 0.0f)
         return;
 
-    float fThreatAngle = threatVec.GetZAngleFromVector();
-    float fHeadingDelta = GetAngleDelta(fThreatAngle, spactor->GetHeading());
-    float fAimDelta = GetAngleDelta(fThreatAngle, spactor->GetDesiredAimHeading());
+    float fthreatAngle = threatVec.GetZAngleFromVector();
+    float fHeadingDelta = GetAngleDelta(fthreatAngle, spactor->GetHeading());
+    float fAimDelta = GetAngleDelta(fthreatAngle, spactor->GetDesiredAimHeading());
     if (fabsf(fHeadingDelta) >= fCombatCoveredPathSuppressiveFireSuppressorHeadingAngle.Float() * DEG_1_CombatCoveredPath
         && fabsf(fAimDelta) >= fCombatCoveredPathSuppressiveFireSuppressorAimAngle_uValue_str * DEG_1_CombatCoveredPath)
         return;

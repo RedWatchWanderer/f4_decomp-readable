@@ -226,9 +226,9 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
     ObjectHandle hopenerref = apAnimRef->spExtraList->GetOpenCloseActivateRef();
     if (hopenerref.iBits != BSUntypedPointerHandle_21_5_hNull) {
       NiPointer<TESObjectREFR> spactionref = hopenerref.Get();
-      BGSOpenCloseForm *form = GetAsOpenCloseForm(apAnimRef->pObjectReference);
-      if (form)
-        form->HandleOpenFinish(apAnimRef, spactionref.m_pObject);
+      BGSOpenCloseForm *pocform = GetAsOpenCloseForm(apAnimRef->pObjectReference);
+      if (pocform)
+        pocform->HandleOpenFinish(apAnimRef, spactionref.m_pObject);
       apAnimRef->spExtraList->SetOpenCloseActivateRef(ObjectHandle());
     }
     TESObjectREFR_Events::SendOpenCloseEvent(Resolve(apAnimRef->GetHandle()),
@@ -238,9 +238,9 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
     ObjectHandle hcloserref = apAnimRef->spExtraList->GetOpenCloseActivateRef();
     if (hcloserref.iBits != BSUntypedPointerHandle_21_5_hNull) {
       NiPointer<TESObjectREFR> spactionref = hcloserref.Get();
-      BGSOpenCloseForm *form = GetAsOpenCloseForm(apAnimRef->pObjectReference);
-      if (form)
-        form->HandleCloseFinish(apAnimRef, spactionref.m_pObject);
+      BGSOpenCloseForm *pocform = GetAsOpenCloseForm(apAnimRef->pObjectReference);
+      if (pocform)
+        pocform->HandleCloseFinish(apAnimRef, spactionref.m_pObject);
       apAnimRef->spExtraList->SetOpenCloseActivateRef(ObjectHandle());
     }
     TESObjectREFR_Events::SendOpenCloseEvent(Resolve(apAnimRef->GetHandle()),

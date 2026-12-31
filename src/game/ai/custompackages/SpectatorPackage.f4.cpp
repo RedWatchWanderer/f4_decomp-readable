@@ -546,14 +546,14 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
         return;
     }
     if (ThreatInfoList.size > 0) {
-        int iChance = BSRandom::UnsignedInt(0xffffffff) % 100;
+        int rnone = BSRandom::UnsignedInt(0xffffffff) % 100;
         NiPointer<Actor> sptarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ThreatInfoList[0].GetTarget(), sptarget);
         if (sptarget) {
             Actor* ptarget = sptarget->cFormType == 0x41 ? sptarget.pObject : 0;
             if (ptarget) {
                 if (apActor->currentProcess && !apActor->currentProcess->GetGreetingFlag()
-                    && !((float)iChance >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {
+                    && !((float)rnone >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {
                     apActor->dialogueItemTarget = GetHandle(ptarget);
                     apActor->currentProcess->ProcessGreet(apActor, DIALOGUE_TYPE_COMBAT, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
                     fConversationTimer = fAISpectatorCommentTimer_uValue_str;

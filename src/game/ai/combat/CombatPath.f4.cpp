@@ -988,9 +988,9 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
           spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathingState_TypeString));
       if (state && state->IsRequestProcessing(sprequest) == 2) {
         BSTSmartPointer<BSPathingSolution> sppath(0);
-        IMovementQueryPathFollowing *manager = static_cast<IMovementQueryPathFollowing *>(
+        IMovementQueryPathFollowing *pqueryPathFollowing = static_cast<IMovementQueryPathFollowing *>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
-        if (manager && manager->GetPathDistance(arfPathDistance)) {
+        if (pqueryPathFollowing && pqueryPathFollowing->GetPathDistance(arfPathDistance)) {
           success = true;
         } else if (state->GetCurrentPath(sppath)) {
           NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
@@ -1656,10 +1656,10 @@ bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocatio
       if (state && state->IsRequestProcessing(sprequest) == 2 && state->GetCurrentPath(sppath)) {
         do {
           float fcurrentPathParameter = invalidPathParameter;
-          IMovementQueryPathFollowing* manager = static_cast<IMovementQueryPathFollowing*>(
+          IMovementQueryPathFollowing* pqueryPathFollowing = static_cast<IMovementQueryPathFollowing*>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
-          if (manager) {
-            fcurrentPathParameter = manager->GetCurrentPathParameter();
+          if (pqueryPathFollowing) {
+            fcurrentPathParameter = pqueryPathFollowing->GetCurrentPathParameter();
           } else {
             NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
             BSPathingSolution_FindClosestPointOnPath(sppath.pPtr, spactor.Get()->data.Location, 0.0f, fcurrentPathParameter, closestPoint);
@@ -3799,9 +3799,9 @@ void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameB
         writer.WritePathingRequest(BSTSmartPointer<BSPathingRequest>(spRequest.get()));
     }
     const BSTArray<float>* costs = &CostArray;
-    const unsigned int count = costs ? CostArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (unsigned int index = 0; index < count; ++index)
+    const unsigned int saveGameArrayCount = costs ? CostArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int index = 0; index < saveGameArrayCount; ++index)
         apSaveGameBuffer->SaveData((*costs)[index]);
 }
 }   // namespace ns_CombatPathRequestWeightedMultiGoal_SaveGame

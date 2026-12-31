@@ -141,13 +141,13 @@ void CombatAIFormulas::CalcEffectiveDistance(Actor* apActor, Actor* apTarget, fl
         float fDX = actorAnticpatedLocation.x - targetAnticipatedLocation.x;
         float fDY = actorAnticpatedLocation.y - targetAnticipatedLocation.y;
         float fDZ = actorAnticpatedLocation.z - targetAnticipatedLocation.z;
-        float fBothFutureSq = fDX * fDX + fDY * fDY + fDZ * fDZ;
+        float feffectiveDistanceSquared3 = fDX * fDX + fDY * fDY + fDZ * fDZ;
 
-        float fMinSq = Min(fCurrentDistSq, Min(fToTargetFutureSq, fBothFutureSq));
-        float fMaxSq = Max(fCurrentDistSq, Max(fToTargetFutureSq, fBothFutureSq));
+        float feffectiveDistanceMinSquared = Min(fCurrentDistSq, Min(fToTargetFutureSq, feffectiveDistanceSquared3));
+        float feffectiveDistanceMaxSquared = Max(fCurrentDistSq, Max(fToTargetFutureSq, feffectiveDistanceSquared3));
 
-        arfEffectiveDistanceMin = sqrtf(fMinSq);
-        arfEffectiveDistanceMax = sqrtf(fMaxSq);
+        arfEffectiveDistanceMin = sqrtf(feffectiveDistanceMinSquared);
+        arfEffectiveDistanceMax = sqrtf(feffectiveDistanceMaxSquared);
     }
 }
 }   // namespace ns_CombatAIFormulas_CalcEffectiveDistance

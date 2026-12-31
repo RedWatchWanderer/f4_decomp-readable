@@ -107,24 +107,24 @@ void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
     horizontal = 122;
   else if (iBlurWidth == 1024)
     horizontal = 123;
-  ImageSpaceShaderParam *p = new ImageSpaceShaderParam;
-  ImageSpaceShader *s =
+  ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
+  ImageSpaceShader *pshader =
       static_cast<ImageSpaceShader *>(apManager->pEffectList.data[vertical]);
-  s->useCompute = true;
-  ImageSpaceShaderParam_ResizeConstantGroup(p, s->vertexConstants - 1, s->pixelConstants);
-  ImageSpaceShaderParam_SetBlurClearMode(p);
-  pEffectParamList.SetAt(0, p);
+  pshader->useCompute = true;
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  ImageSpaceShaderParam_SetBlurClearMode(pparam);
+  pEffectParamList.SetAt(0, pparam);
   if (bBrightPass)
     ImageSpaceEffect_SetEffectInputs_2(this, 0, 1, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   else
     ImageSpaceEffect_SetEffectInputs(this, 0, 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceEffect_SetEffect(this, 0, s, p, 2);
-  p = new ImageSpaceShaderParam;
-  s = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[horizontal]);
-  s->useCompute = true;
-  ImageSpaceShaderParam_ResizeConstantGroup(p, s->vertexConstants - 1, s->pixelConstants);
-  ImageSpaceShaderParam_SetBlurClearMode(p);
-  pEffectParamList.SetAt(1, p);
+  ImageSpaceEffect_SetEffect(this, 0, pshader, pparam, 2);
+  pparam = new ImageSpaceShaderParam;
+  pshader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[horizontal]);
+  pshader->useCompute = true;
+  ImageSpaceShaderParam_ResizeConstantGroup(pparam, pshader->vertexConstants - 1, pshader->pixelConstants);
+  ImageSpaceShaderParam_SetBlurClearMode(pparam);
+  pEffectParamList.SetAt(1, pparam);
   ImageSpaceEffect_SetEffectInputs(this, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceEffect_SetEffect(this, 1, s, p, 0);
+  ImageSpaceEffect_SetEffect(this, 1, pshader, pparam, 0);
 }

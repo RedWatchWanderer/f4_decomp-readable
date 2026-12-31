@@ -130,13 +130,13 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
                     if (pTalkerProcess != nullptr)
                     {
                         // a talk package keeps the scene going; any other running package ends the dialogue
-                        TESPackage* pCurrentPackage;
+                        TESPackage* pcurrent;
                         if (pStarted != apActor)
-                            pCurrentPackage = pStartedProcess->CurrentPackage.pPackage;
+                            pcurrent = pStartedProcess->CurrentPackage.pPackage;
                         else
-                            pCurrentPackage = pTalkerProcess->CurrentPackage.pPackage;
+                            pcurrent = pTalkerProcess->CurrentPackage.pPackage;
 
-                        if (pCurrentPackage != nullptr && pCurrentPackage->PackData.cPackType != 28)
+                        if (pcurrent != nullptr && pcurrent->PackData.cPackType != 28)
                         {
                             if (pScene != nullptr)
                             {

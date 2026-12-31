@@ -95,9 +95,9 @@ namespace BSBTreeFile
 	BSSystemFile::ErrorCode PageFile::Read(void* apDest, unsigned __int64 auiPageIndex)
 	{
 		unsigned __int64 ult = 0;
-		const unsigned __int64 uiOffset = auiPageIndex << uiPageShift;
-		if (uiOffset && uiOffset < uiPhysicalSize)
-			return File.ReadAt(apDest, uiPageSize, uiOffset, ult);
+		const unsigned __int64 uioffset = auiPageIndex << uiPageShift;
+		if (uioffset && uioffset < uiPhysicalSize)
+			return File.ReadAt(apDest, uiPageSize, uioffset, ult);
 		return BSSystemFile::kErrorInvalidOffset;
 	}
 }
@@ -179,15 +179,15 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 {
     unsigned __int64 ult = 0;
     BSSystemFile::ErrorCode eError = BSSystemFile::BSSF_INVALID_PARAM;
-    unsigned __int64 uiOffset = auiPageIndex << uiPageShift;
-    if (uiOffset && uiOffset < uiLogicalSize)
+    unsigned __int64 uioffset = auiPageIndex << uiPageShift;
+    if (uioffset && uioffset < uiLogicalSize)
     {
-        eError = File.Seek(uiOffset, BSSystemFile::BSSF_SEEK_SET, ult);
-        if (eError == BSSystemFile::BSSF_NONE && ult == uiOffset)
+        eError = File.Seek(uioffset, BSSystemFile::BSSF_SEEK_SET, ult);
+        if (eError == BSSystemFile::BSSF_NONE && ult == uioffset)
         {
             eError = File.Write(apSrc, uiPageSize, ult);
-            if (uiOffset + uiPageSize > uiPhysicalSize)
-                uiPhysicalSize = (unsigned int)(uiOffset + uiPageSize);
+            if (uioffset + uiPageSize > uiPhysicalSize)
+                uiPhysicalSize = (unsigned int)(uioffset + uiPageSize);
         }
     }
     return eError;
@@ -199,10 +199,10 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 // Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
 uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 {
-    uint32_t wanted = (count * 3) >> 1;
+    uint32_t uiactualPageCount = (count * 3) >> 1;
     uint32_t size = 1;
     uint32_t steps = 31;
-    while (size < wanted && steps-- != 0)
+    while (size < uiactualPageCount && steps-- != 0)
         size += size;
     return size;
 }
@@ -533,10 +533,10 @@ extern unsigned int uiPageCacheTombstone;
 // src: PC_PDB_2019 0x141b599b0
 void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead, bool abSort)
 {
-    uint32_t remaining = uiDirtyOnLRU;
+    uint32_t uicount = uiDirtyOnLRU;
     PageInfo* pl = 0;
 
-    if (remaining != 0)
+    if (uicount != 0)
     {
         PageInfo* page = pLRU;
         PageInfo* sentinel = reinterpret_cast<PageInfo*>(&uiPageCacheTombstone);
@@ -576,10 +576,10 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
                 page->pLeft = pl;
                 pl = page;
                 page->uiFlags = 0;
-                --remaining;
+                --uicount;
             }
             page = next;
-        } while (remaining != 0);
+        } while (uicount != 0);
 
         if (!abSort || pl == 0)
         {

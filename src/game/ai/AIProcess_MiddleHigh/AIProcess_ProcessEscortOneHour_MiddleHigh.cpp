@@ -267,8 +267,8 @@ static __forceinline bool IsInteriorCell(TESObjectCELL* apCell)
 // src: PC_PDB_2019 0x140e81f30 AIProcess::ProcessEscortOneHour_MiddleHigh
 bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apActor)
 {
-    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(apProcess);
-    if (!pPackage)
+    TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(apProcess);
+    if (!pPack)
         return false;
     unsigned int id = 0;
     TESBoundObject* pObject = Actor_GetObjectBeingEscorted(apActor, &id);
@@ -298,8 +298,8 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
     if (sptarget)
         pTargetActor = AsActor(sptarget);
     if (pTargetActor && sptarget != apActor) {
-        TESPackage* pTargetPackage = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
-        if (pTargetActor != pPlayer_2 && (!pTargetPackage || (pTargetPackage->ucPackType != 1 && !TESPackage_GetIsCreated(pTargetPackage)))) {
+        TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
+        if (pTargetActor != pPlayer_2 && (!prun || (prun->ucPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
             AIProcess_SetProcedureIndexRunning(apProcess, 0);
             return false;
         }
@@ -315,7 +315,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
     }
     float fRadius = 0.0f;
     if (pTargetActor) {
-        int iRadius = PackageTarget_GetTargValue(pPackage->pPackTarg);
+        int iRadius = PackageTarget_GetTargValue(pPack->pPackTarg);
         if (iRadius <= 0)
             iRadius = 200;
         if (sptarget == pPlayer_2)
@@ -326,23 +326,23 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
             fRadius = static_cast<float>(iRadius) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
-    if (pPackage->pPackLoc && (*reinterpret_cast<const PackageVirtuals* const*>(pPackage))->IsActorAtLocation(pPackage, apActor, false, real_bf800000, false)) {
+    if (pPack->pPackLoc && (*reinterpret_cast<const PackageVirtuals* const*>(pPack))->IsActorAtLocation(pPack, apActor, false, real_bf800000, false)) {
         if (!pTargetActor) {
-            PackageLocation* pLocation = pPackage->pPackLoc;
-            PackageTarget* pTarget = pPackage->pPackTarg;
+            PackageLocation* ppackloc = pPack->pPackLoc;
+            PackageTarget* pTarget = pPack->pPackTarg;
             if (pObject) {
                 NiPointer<TESObjectREFR> spgeneric;
                 RefHandles::GetSmartPointer(apProcess->hGenericLocation, spgeneric);
-                TESObjectREFR* pDest = PackageLocation_GetLocReference(pPackage->pPackLoc);
+                TESObjectREFR* pDest = PackageLocation_GetLocReference(pPack->pPackLoc);
                 if (!pDest)
                     pDest = spgeneric;
                 if (pDest && TESObjectREFR_HasContainer(pDest)) {
-                    Actor_PutItemInReference(apActor, pObject, pDest, TESPackage_GetInitialTargetCount(pPackage), id);
+                    Actor_PutItemInReference(apActor, pObject, pDest, TESPackage_GetInitialTargetCount(pPack), id);
                 } else {
-                    const NiPoint3* pDropLoc = GetDropLocation(pLocation, spgeneric);
+                    const NiPoint3* pDropLoc = GetDropLocation(ppackloc, spgeneric);
                     int iCount = 1;
                     if (!pTarget->GetTargReference().iBits)
-                        iCount = TESPackage_GetInitialTargetCount(pPackage);
+                        iCount = TESPackage_GetInitialTargetCount(pPack);
                     BGSObjectInstance kInstance(pObject, nullptr);
                     ObjectRefHandle hDropped;
                     (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
@@ -358,19 +358,19 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                             ReleaseOwner(reinterpret_cast<Owner*>(apProcess->pAcquireObject), 1);
                         apProcess->pAcquireObject = nullptr;
                         if (pDest && TESObjectREFR_HasContainer(pDest)) {
-                            Actor_PutItemInReference(apActor, pItem, pDest, TESPackage_GetInitialTargetCount(pPackage), id);
+                            Actor_PutItemInReference(apActor, pItem, pDest, TESPackage_GetInitialTargetCount(pPack), id);
                         } else {
-                            const NiPoint3* pDropLoc = GetDropLocation(pLocation, spgenericloc);
+                            const NiPoint3* pDropLoc = GetDropLocation(ppackloc, spgenericloc);
                             int iCount = 1;
                             if (!pTarget->GetTargReference().iBits)
-                                iCount = TESPackage_GetInitialTargetCount(pPackage);
+                                iCount = TESPackage_GetInitialTargetCount(pPack);
                             BGSObjectInstance kInstance(pItem, nullptr);
                             ObjectRefHandle hDropped;
                             (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
                         }
                     }
-                    ActorPackage* pActorPackage = apProcess->CurrentPackage.pPackage ? &apProcess->CurrentPackage : nullptr;
-                    TESObjectREFR_InitDefaultWorn(apActor, !(pActorPackage && IsBitSet(pActorPackage->iModifiedPackageFlag, 21)), true);
+                    ActorPackage* pactorPack = apProcess->CurrentPackage.pPackage ? &apProcess->CurrentPackage : nullptr;
+                    TESObjectREFR_InitDefaultWorn(apActor, !(pactorPack && IsBitSet(pactorPack->iModifiedPackageFlag, 21)), true);
                 }
                 AIProcess_SetCurrentActionComplete(apProcess, true);
             }

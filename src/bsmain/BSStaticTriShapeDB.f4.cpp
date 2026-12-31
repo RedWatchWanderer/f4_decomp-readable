@@ -2019,24 +2019,24 @@ namespace BSStaticTriShapeDB
 bool BSStaticTriShapeDB::Builder::AddShape(BSGraphics::TriShape* apShape, unsigned int aTotalVertexes,
                                            unsigned int aTotalIndexes, BSStaticTriShapeDB::ShapeID& aOutID)
 {
-    unsigned int uiVertexBytes = BSGraphics::VertexDesc::GetSize(apShape->uiVertexDesc) * aTotalVertexes;
-    unsigned int uiIndexBytes = aTotalIndexes * 2;
-    unsigned int uiTotalBytes = uiVertexBytes + uiIndexBytes;
+    unsigned int vertexDataSize = BSGraphics::VertexDesc::GetSize(apShape->uiVertexDesc) * aTotalVertexes;
+    unsigned int indexBufferSize = aTotalIndexes * 2;
+    unsigned int uiTotalBytes = vertexDataSize + indexBufferSize;
     MemoryManager::AutoScrapBuffer buff(uiTotalBytes, 8);
     char* pData = static_cast<char*>(buff.pData);
 
-    if (apShape->pVB && apShape->pVB->pData && apShape->pVB->uiSize == uiVertexBytes
-        && apShape->pIB && apShape->pIB->pData && apShape->pIB->uiSize == uiIndexBytes)
+    if (apShape->pVB && apShape->pVB->pData && apShape->pVB->uiSize == vertexDataSize
+        && apShape->pIB && apShape->pIB->pData && apShape->pIB->uiSize == indexBufferSize)
     {
-        memcpy_s(pData, uiVertexBytes, apShape->pVB->pData, uiVertexBytes);
-        memcpy_s(pData + uiVertexBytes, uiIndexBytes, apShape->pIB->pData, uiIndexBytes);
+        memcpy_s(pData, vertexDataSize, apShape->pVB->pData, vertexDataSize);
+        memcpy_s(pData + vertexDataSize, indexBufferSize, apShape->pIB->pData, indexBufferSize);
     }
     else
     {
-        BSGraphics::TriShapeDataAccess* pAccess = BSGraphics_gRenderer.GetTriShapeDataAccess(apShape, true);
-        memcpy_s(pData, uiVertexBytes, pAccess->pVertexData, uiVertexBytes);
-        memcpy_s(pData + uiVertexBytes, uiIndexBytes, pAccess->GetIndexData(), uiIndexBytes);
-        BSGraphics_gRenderer.ReleaseTriShapeDataAccess(pAccess);
+        BSGraphics::TriShapeDataAccess* paccess = BSGraphics_gRenderer.GetTriShapeDataAccess(apShape, true);
+        memcpy_s(pData, vertexDataSize, paccess->pVertexData, vertexDataSize);
+        memcpy_s(pData + vertexDataSize, indexBufferSize, paccess->GetIndexData(), indexBufferSize);
+        BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
     }
 
     return AddShape(apShape->uiVertexDesc, pData, uiTotalBytes, aTotalVertexes, aTotalIndexes, aOutID);
@@ -3439,9 +3439,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BSStaticTriShapeDB::DBTraits, EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }

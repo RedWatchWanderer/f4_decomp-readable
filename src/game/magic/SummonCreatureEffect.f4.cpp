@@ -236,13 +236,13 @@ extern void TESObjectREFR_SetDelete(TESObjectREFR *self, bool abDeleted);
 // src: PC_PDB_2019 0x140c85af0
 void SummonCreatureEffect::DoSummon() {
     if (!target) return;
-    Actor* owner = MagicTarget_GetTargetAsActor(target);
-    if (!owner || bSummonStarted) return;
+    Actor* pownerActor = MagicTarget_GetTargetAsActor(target);
+    if (!pownerActor || bSummonStarted) return;
     TESBoundObject* creature = ActiveEffect_QEffectSetting(this)->associatedItem;
     if (!creature || !creature->Methods()->IsBoundObject(creature)) return;
-    TESObjectCELL* cell = owner->pParentCell;
+    TESObjectCELL* cell = pownerActor->pParentCell;
     NiPointer<TESObjectREFR> spcreatureref;
-    TESWorldSpace* world = TESObjectREFR_GetWorldSpace(owner);
+    TESWorldSpace* world = TESObjectREFR_GetWorldSpace(pownerActor);
     NEW_REFR_DATA refData;
     refData.location = AppearLocation;
     refData.direction = AppearRotation;
@@ -274,9 +274,9 @@ void SummonCreatureEffect::DoSummon() {
             actor->Methods()->MoveHavok(actor, false);
             bool bdeleteCreature;
             Actor_ChangeProcessLevel_bool(actor, bdeleteCreature, false, false);
-            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, actor, owner);
-            if (AIProcess* process = owner->pCurrentProcess)
-                AIProcess_SetActorsDetectionEvent(process, owner, AppearLocation, AiFormulas_GetSoundLevelValue(SOUND_LEVEL_LOUD, 1.0f), actor);
+            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, actor, pownerActor);
+            if (AIProcess* process = pownerActor->pCurrentProcess)
+                AIProcess_SetActorsDetectionEvent(process, pownerActor, AppearLocation, AiFormulas_GetSoundLevelValue(SOUND_LEVEL_LOUD, 1.0f), actor);
             if (bdeleteCreature) {
                 ObjectRefHandle handle;
                 DeferredDeleter_Add_BSPointerHandle(actor->GetHandle(&handle));
@@ -678,10 +678,10 @@ public:
 bool SummonCreatureEffect::GetBestSummonLocation(Actor* apOwnerActor, NiPoint3& arReturnLocation)
 {
     bool bfound = false;
-    TESForm* pform = QEffectSetting()->data.pAssociatedForm;
-    if (pform && pform->IsBoundObject())
+    TESForm* passociatedItem = QEffectSetting()->data.pAssociatedForm;
+    if (passociatedItem && passociatedItem->IsBoundObject())
     {
-        TESBoundObject* pobject = static_cast<TESBoundObject*>(pform);
+        TESBoundObject* pobject = static_cast<TESBoundObject*>(passociatedItem);
         BSPathingLocation ownerPathingLocation = Pathing::QInstance()->MakePathingLocation(apOwnerActor);
         float fownerRadius = apOwnerActor->GetRadius();
         float fsummonRadius = pobject->GetBoundXYSize();

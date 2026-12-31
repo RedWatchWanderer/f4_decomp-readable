@@ -95,8 +95,8 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
     point.x = position->x;
     point.y = position->y;
     point.z = position->z;
-    FootIKUtils_SetPositionUsingCastResults_Reference* reference = Actor_GetCharController(this);
-    bool opted = reference ? ((reference->flags >> 0x11) & 1) != 0 : false;
+    FootIKUtils_SetPositionUsingCastResults_Reference* pcon = Actor_GetCharController(this);
+    bool opted = pcon ? ((pcon->flags >> 0x11) & 1) != 0 : false;
     if (!opted) {
         bool found = false;
         BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, this, &found);

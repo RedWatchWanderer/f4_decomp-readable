@@ -4,15 +4,15 @@
 template <>
 bool SettingCollection<Setting>::WriteSettingsToFile()
 {
-    bool ok = false;
+    bool bres = false;
     if (pSettingFile)
     {
-        ok = Open(true);
+        bres = Open(true);
     }
-    if (ok)
+    if (bres)
     {
-        ok = WriteSettings();
+        bres = WriteSettings();
         Close();
     }
-    return ok;
+    return bres;
 }

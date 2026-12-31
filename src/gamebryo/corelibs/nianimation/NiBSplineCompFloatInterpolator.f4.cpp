@@ -84,10 +84,10 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(NiCloningProcess& kCloning
 {
     AllocContext context;
     context.Enter(0x74);
-    NiBSplineCompFloatInterpolator* pkClone = new NiBSplineCompFloatInterpolator();
-    CopyMembers(pkClone, kCloning);
+    NiBSplineCompFloatInterpolator* pkObject = new NiBSplineCompFloatInterpolator();
+    CopyMembers(pkObject, kCloning);
     context.Leave();
-    return pkClone;
+    return pkObject;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CreateClone
 

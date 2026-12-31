@@ -331,7 +331,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
     uint32_t state = BGSOpenCloseForm_GetOpenState(this);
     if (state == 3 || state == 4)
         draw = true;
-    BGSOpenCloseForm* handler = BGSOpenCloseForm_GetAsOpenCloseForm(base);
+    BGSOpenCloseForm* pocform = BGSOpenCloseForm_GetAsOpenCloseForm(base);
     void* root = NiControllerManager_GetNiControllerManager(Get3D());
     if (root) {
         NiControllerSequence* nodeA = NiControllerManager_GetSequenceByName(root, &FixedStrings_strOpenString);
@@ -339,43 +339,43 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         if (nodeA && nodeB) {
             if (nodeA->m_eState == NiControllerSequence::ANIMATING || nodeB->m_eState == NiControllerSequence::ANIMATING)
                 return;
-            bool instant = !(race && race->type == 8);
+            bool bsnapped = !(race && race->type == 8);
             NiControllerSequence* first;
             NiControllerSequence* second;
             if (draw) {
                 first = nodeA;
                 second = nodeB;
                 TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
-                if (handler)
-                    handler->OnDraw(this, apActionRef, instant);
+                if (pocform)
+                    pocform->OnDraw(this, apActionRef, bsnapped);
             } else {
                 first = nodeB;
                 second = nodeA;
                 TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
-                if (handler)
-                    handler->OnSheathe(this, apActionRef, instant);
+                if (pocform)
+                    pocform->OnSheathe(this, apActionRef, bsnapped);
             }
             if (!bAnimateDoorPhysics_uValue_str && apActionRef) {
                 ItemForm* weapon = apActionRef->formType == 0x41 ? apActionRef : 0;
-                if (weapon && apActionRef != pPlayer_2 && Get3D() && !instant && HasFlaggedProcess()) {
+                if (weapon && apActionRef != pPlayer_2 && Get3D() && !bsnapped && HasFlaggedProcess()) {
                     if (base->formType != 0x20 || (!(base->flags & 0x10) && !TESObjectREFR_GetTeleport(this)))
                         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, Get3D());
                 }
             }
-            PlayOpenCloseAnimHelper(this, root, first, second, instant);
-            if (apActionRef && !instant) {
+            PlayOpenCloseAnimHelper(this, root, first, second, bsnapped);
+            if (apActionRef && !bsnapped) {
                 void* list = spExtraList;
                 uint32_t handle;
                 ExtraDataList_SetOpenCloseActivateRef(list, TESObjectREFR_GetHandle(apActionRef, &handle));
             }
             SetFlags(0x80000000);
-            if (!instant)
+            if (!bsnapped)
                 return;
-            if (handler) {
+            if (pocform) {
                 if (draw)
-                    handler->OnDrawDone(this, apActionRef);
+                    pocform->OnDrawDone(this, apActionRef);
                 else
-                    handler->OnSheatheDone(this, apActionRef);
+                    pocform->OnSheatheDone(this, apActionRef);
             }
             return;
         }
@@ -389,12 +389,12 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         if (AttemptOpenCloseAnimation(this, draw)) {
             if (draw) {
                 TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
-                if (handler)
-                    handler->OnDraw(this, apActionRef, false);
+                if (pocform)
+                    pocform->OnDraw(this, apActionRef, false);
             } else {
                 TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
-                if (handler)
-                    handler->OnSheathe(this, apActionRef, false);
+                if (pocform)
+                    pocform->OnSheathe(this, apActionRef, false);
             }
             return;
         }
@@ -416,11 +416,11 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(selfPtr, &self.ptr);
         TESObjectREFR_Events_SendOpenCloseEvent(&self.ptr, &target.ptr, draw);
     }
-    if (handler) {
+    if (pocform) {
         if (draw)
-            handler->OnDrawDone(this, apActionRef);
+            pocform->OnDrawDone(this, apActionRef);
         else
-            handler->OnSheatheDone(this, apActionRef);
+            pocform->OnSheatheDone(this, apActionRef);
     }
 }
 }   // namespace ns_BGSOpenCloseForm_HandleActivate
@@ -643,17 +643,17 @@ public:
 // src: PC_PDB_2019 0x1401433d0
 bool BGSOpenCloseForm::HandleAnimEndHavok(TESObjectREFR* apAnimRef, NiControllerSequence* apEndSeq)
 {
-  bool bResult = false;
+  bool bwasOpenCloseAnim = false;
   if (apAnimRef && apEndSeq) {
-    bResult = apEndSeq->m_kName == FixedStrings_strOpenString || apEndSeq->m_kName == FixedStrings_strCloseString;
-    if (!bAnimateDoorPhysics.uValue.b && bResult) {
+    bwasOpenCloseAnim = apEndSeq->m_kName == FixedStrings_strOpenString || apEndSeq->m_kName == FixedStrings_strCloseString;
+    if (!bAnimateDoorPhysics.uValue.b && bwasOpenCloseAnim) {
       NiAVObject* p3D = apAnimRef->Get3D();
       if (p3D && apAnimRef->HasLoadedHavok()) {
         TaskQueueInterface_pInstance->QueueHavokAdd(p3D, 0, 0, NUMFILTERPARTS);
       }
     }
   }
-  return bResult;
+  return bwasOpenCloseAnim;
 }
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEndHavok
 
@@ -771,19 +771,19 @@ bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* apRef)
 {
     bool valid = false;
     if (apRef && IsOpenCloseForm(apRef->GetBaseObject())) {
-        NiControllerManager* manager = NiControllerManager::GetNiControllerManager(apRef->Get3D());
-        if (manager) {
-            const auto& sequences = manager->GetSequences();
-            const unsigned int count = sequences.GetSize();
-            if (count < 4) {
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(apRef->Get3D());
+        if (pmanager) {
+            const auto& sequences = pmanager->GetSequences();
+            const unsigned int uicount = sequences.GetSize();
+            if (uicount < 4) {
                 valid = true;
-                for (unsigned int i = 0; i < count && valid; ++i) {
+                for (unsigned int i = 0; i < uicount && valid; ++i) {
                     const BSFixedString idleName = OpenCloseStringSC;
                     const BSFixedString openName = FixedStrings_strOpenString;
                     const BSFixedString closeName = FixedStrings_strCloseString;
-                    NiControllerSequence* sequence = sequences.GetAt(i).get();
-                    if (sequence) {
-                        const BSFixedString& name = sequence->GetName();
+                    NiControllerSequence* pseq = sequences.GetAt(i).get();
+                    if (pseq) {
+                        const BSFixedString& name = pseq->GetName();
                         valid = name == openName || name == closeName || name == idleName;
                     } else {
                         valid = false;
@@ -875,18 +875,18 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
         if (apRef->Get3D() && apRef->TestInGameFlag(2) && ExtraDataList_HasExtra(apRef->pExtra, 0xad)) {
             NiTransform initialtransform;
             if (!ExtraDataList_GetAttachNodeInitialTransform(apRef->pExtra, initialtransform)) {
-                NiAVObject* node = BSUtilities_GetObjectByName(apRef->Get3D(), FixedStrings_strRefAttachNode, true, true);
-                if (node) {
+                NiAVObject* pattachobj = BSUtilities_GetObjectByName(apRef->Get3D(), FixedStrings_strRefAttachNode, true, true);
+                if (pattachobj) {
                     NiUpdateData ud;
                     NiAVObject_Update(apRef->Get3D(), ud);
-                    initialtransform = node->m_kLocal;
+                    initialtransform = pattachobj->m_kLocal;
                     ExtraDataList_SetAttachNodeInitialTransform(apRef->pExtra, initialtransform);
                 }
             }
         }
-        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(apRef->Get3D());
-        if (manager)
-            result = NiControllerManager_GetSequenceByName(manager, FixedStrings_strOpenString) || NiControllerManager_GetSequenceByName(manager, FixedStrings_strCloseString);
+        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(apRef->Get3D());
+        if (pmanager)
+            result = NiControllerManager_GetSequenceByName(pmanager, FixedStrings_strOpenString) || NiControllerManager_GetSequenceByName(pmanager, FixedStrings_strCloseString);
         if (result && apRef != TESObjectREFR_pBackgroundLoadingRef)
             QueueStateChange(*apRef, abOpen, abSnap);
         else
@@ -1533,19 +1533,19 @@ bool Workshop_IsWorkshopItem(QueryOwner* owner);
 // picks which pair of entries is tested.
 bool AttemptOpenCloseAnimation(QueryOwner* arItemActivated, bool abOpen)
 {
-    bool result = false;
+    bool bresult = false;
     if (Workshop_IsWorkshopItem(arItemActivated)) {
         const void* excluded = FixedStrings_strCloseString;
         if (abOpen) {
             excluded = FixedStrings_strOpenString;
         }
         if (arItemActivated->query.Contains(excluded)) {
-            result = false;
+            bresult = false;
         } else if (arItemActivated->query.Contains(abOpen ? sStartOpenEvent : sStartCloseEvent)) {
-            result = true;
+            bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_AttemptOpenCloseAnimation
 
@@ -1795,7 +1795,7 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_BSTScatterTableHeapAllocator(un
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -1865,32 +1865,32 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor(Has
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2930,7 +2930,7 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2947,8 +2947,8 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2959,7 +2959,7 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator
@@ -3047,27 +3047,27 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

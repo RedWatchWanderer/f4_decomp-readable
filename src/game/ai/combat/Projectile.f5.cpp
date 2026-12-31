@@ -843,10 +843,10 @@ private:
 // src: PC_PDB_2019 0x140fcb850
 void Projectile::Init3D()
 {
-    NiAVObject* p3D = Get3D();
-    if (p3D)
+    NiAVObject* pn = Get3D();
+    if (pn)
     {
-        p3D->m_kLocal.m_fScale = fabsf(fScale);
+        pn->m_kLocal.m_fScale = fabsf(fScale);
 
         NiAVObject* p3D2 = Get3D();
         if (p3D2)
@@ -859,18 +859,18 @@ void Projectile::Init3D()
             for (int i = 0; i < 0; ++i) {}
         }
 
-        p3D->SetSelectiveUpdate(false);
-        if (p3D->IsNode() && HasAddonFlags(p3D->IsNode()))
-            AddMasterParticleAddonNodes(p3D->IsNode(), false);
+        pn->SetSelectiveUpdate(false);
+        if (pn->IsNode() && HasAddonFlags(pn->IsNode()))
+            AddMasterParticleAddonNodes(pn->IsNode(), false);
 
         if (pParticles)
             pParticles->Apply(this, 1);
 
         BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
         if (!GetAnimationGraphManager(spmanager))
-            NiTimeController::StartAnimations(p3D);
+            NiTimeController::StartAnimations(pn);
 
-        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(p3D);
+        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(pn);
     }
 }
 }   // namespace ns_Projectile_Init3D
@@ -1246,12 +1246,12 @@ void Projectile::UpdateInInventory()
             Actor* pActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
             if (pActor)
             {
-                AIProcess* pProcess = pActor->pCurrentProcess;
-                if (pProcess)
+                AIProcess* pproc = pActor->pCurrentProcess;
+                if (pproc)
                 {
-                    pProcess->SetPlantedExplosive(true);
-                    pProcess->ProcessGreet(pActor, (DIALOGUE_TYPE)3, (DIALOGUE_SUBTYPE)0x1F, pActor, 0, false, false, false, false);
-                    pProcess->SetupSpecialIdle(*pActor, (DEFAULT_OBJECT)0x2B, 0, true, 0);
+                    pproc->SetPlantedExplosive(true);
+                    pproc->ProcessGreet(pActor, (DIALOGUE_TYPE)3, (DIALOGUE_SUBTYPE)0x1F, pActor, 0, false, false, false, false);
+                    pproc->SetupSpecialIdle(*pActor, (DEFAULT_OBJECT)0x2B, 0, true, 0);
                 }
             }
         }
@@ -1920,9 +1920,9 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     if (fExplosionTimer > 0.0f) {
                         fBlinkTimer -= afDelta;
                         if (!(fBlinkTimer > 0.0f)) {
-                            NiAVObject *node = BSUtilities_GetObjectByName(Get3D(), FixedStrings_strLightOn, true, true);
-                            if (node)
-                                TaskQueueInterface_QueueSetLightState(TaskQueueInterface_pInstance, *this, (node->flagsByte & 1) != 0);
+                            NiAVObject *pobj = BSUtilities_GetObjectByName(Get3D(), FixedStrings_strLightOn, true, true);
+                            if (pobj)
+                                TaskQueueInterface_QueueSetLightState(TaskQueueInterface_pInstance, *this, (pobj->flagsByte & 1) != 0);
                             const float time = fExplosionTimer;
                             const float limit = fMinesBlinkMax.Float();
                             if (time > limit)

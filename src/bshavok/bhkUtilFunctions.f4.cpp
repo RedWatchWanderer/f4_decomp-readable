@@ -761,9 +761,9 @@ bool bhkUtilFunctions::CanAddToCombinedShape(const hknpShape* apShape)
         switch (apShape->getType()) {
         case 5: {
             hknpShapeKey shapeKey = 0xffffffff;
-            for (int more = apShape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
-                 more && shapeKey != 0xffffffff && bResult;
-                 more = apShape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
+            for (int numKeys = apShape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
+                 numKeys && shapeKey != 0xffffffff && bResult;
+                 numKeys = apShape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
                 hknpShapeCollectorWithInplaceTriangle collector;
                 collector.reset(hkTransformf::getIdentity(), 10);
                 apShape->getLeafShapes(&shapeKey, 1, &collector);
@@ -948,7 +948,7 @@ void AttachCollisionObjects(
   CollisionArena collisionObjectsA;
   BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, CollectObjects(&collisionObjectsA));
   if (collisionObjectsA.count > 1) {
-    hknpBSWorld *world = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
+    hknpBSWorld *pWorld = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
     float totalMass = 0.0f;
     hkLocalArray<hknpBodyId> bodiesToAttach(collisionObjectsA.count);
     for (auto object = collisionObjectsA.begin(), end = collisionObjectsA.end();
@@ -958,19 +958,19 @@ void AttachCollisionObjects(
         totalMass += bhkNPCollisionObject_GetMass(*object);
       }
     if (bodiesToAttach.getSize() > 1) {
-      hknpConstraintManager::Iterator it = world->getConstraintIterator();
+      hknpConstraintManager::Iterator it = pWorld->getConstraintIterator();
       for (; it.id.value() != 0x7fffffff; it.next()) {
         if (bodiesToAttach.indexOf(it.getConstraint().m_bodyIdA) != -1 &&
             bodiesToAttach.indexOf(it.getConstraint().m_bodyIdB) != -1)
-          hknpWorld_disableConstraint(world, it.id.value());
+          hknpWorld_disableConstraint(pWorld, it.id.value());
       }
-      hknpBSWorld_attachBodies(world, bodiesToAttach[0], bodiesToAttach.begin() + 1,
+      hknpBSWorld_attachBodies(pWorld, bodiesToAttach[0], bodiesToAttach.begin() + 1,
                     bodiesToAttach.getSize() - 1, 2);
       if (aeAttachCollisionObjectsMassMode != AttachCollisionObjectsMassMode::KeepMass) {
-        const hknpBSWorld::Body &body = world->getBody(bodiesToAttach[0]);
-        hknpWorld_rebuildMotionMassProperties(world, body.motionId, 0);
+        const hknpBSWorld::Body &body = pWorld->getBody(bodiesToAttach[0]);
+        hknpWorld_rebuildMotionMassProperties(pWorld, body.motionId, 0);
         if (aeAttachCollisionObjectsMassMode == AttachCollisionObjectsMassMode::CombinedMass)
-          hknpBSWorld_setBodyMass(world, bodiesToAttach[0], totalMass);
+          hknpBSWorld_setBodyMass(pWorld, bodiesToAttach[0], totalMass);
       }
     }
   }
@@ -1112,27 +1112,27 @@ void DetachCollisionObjects(
   CollisionArena collisionObjectsA;
   BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, CollectObjects(&collisionObjectsA));
   if (collisionObjectsA.count > 1) {
-    hknpBSWorld *world = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
+    hknpBSWorld *pworld = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
     hkLocalArray<hknpBodyId> bodiesToDetach(collisionObjectsA.count);
     for (auto object = collisionObjectsA.begin(), end = collisionObjectsA.end();
          object != end; ++object)
       if (bhkNPCollisionObject_IsAddedToWorld(*object))
         bodiesToDetach.pushBack((*object)->GetBodyId());
     if (bodiesToDetach.getSize() > 1) {
-      world->m_threadSafetyCheck.acquireReadAccess();
-      hknpConstraintManager::Iterator it(world->m_constraintManager);
-      world->m_threadSafetyCheck.releaseReadAccess();
+      pworld->m_threadSafetyCheck.acquireReadAccess();
+      hknpConstraintManager::Iterator it(pworld->m_constraintManager);
+      pworld->m_threadSafetyCheck.releaseReadAccess();
       for (; it.id.value() != 0x7fffffff; it.next()) {
         if (bodiesToDetach.indexOf(it.getConstraint().m_bodyIdA) != -1 &&
             bodiesToDetach.indexOf(it.getConstraint().m_bodyIdB) != -1)
-          hknpWorld_enableConstraint(world, it.id.value(), hknpActivationMode::ACTIVATE);
+          hknpWorld_enableConstraint(pworld, it.id.value(), hknpActivationMode::ACTIVATE);
       }
-      hknpBSWorld_detachBodies(world, bodiesToDetach.begin(), bodiesToDetach.getSize(), 0);
+      hknpBSWorld_detachBodies(pworld, bodiesToDetach.begin(), bodiesToDetach.getSize(), 0);
       if (aeDetachCollisionObjectsMassMode ==
           DetachCollisionObjectsMassMode::RestoreMass) {
         for (auto body = bodiesToDetach.begin(), end = bodiesToDetach.end();
              body != end; ++body) {
-          bhkNPCollisionObject *object = bhkNPCollisionObject_Getbhk_hknpBSWorld(world, *body);
+          bhkNPCollisionObject *object = bhkNPCollisionObject_Getbhk_hknpBSWorld(pworld, *body);
           if (object)
             bhkNPCollisionObject_SetMass(object, bhkNPCollisionObject_GetMassFromSystemData(object));
         }

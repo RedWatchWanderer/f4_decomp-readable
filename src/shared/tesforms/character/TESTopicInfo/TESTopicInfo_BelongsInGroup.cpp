@@ -21,11 +21,11 @@ bool TESTopicInfo::TESTopicInfo_BelongsInGroup(FORM* apGroupFORM, bool abAllowPa
 {
 	bool bBelongs = false;
 	if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString) {
-		TESTopic* pTopic = pParentTopic;
-		if (pTopic) {
+		TESTopic* pparenttopic = pParentTopic;
+		if (pparenttopic) {
 			if (abAllowParentGroups)
-				bBelongs = pTopic->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
-			if (!bBelongs && apGroupFORM->iFormID == 7 && TESForm_FormIDMatchesWithoutIndex(pTopic, apGroupFORM->flags))
+				bBelongs = pparenttopic->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+			if (!bBelongs && apGroupFORM->iFormID == 7 && TESForm_FormIDMatchesWithoutIndex(pparenttopic, apGroupFORM->flags))
 				bBelongs = true;
 		}
 	}

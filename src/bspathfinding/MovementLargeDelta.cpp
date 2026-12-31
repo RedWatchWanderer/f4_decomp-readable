@@ -243,10 +243,10 @@ void MovementLargeDelta::GenerateIdleSelectionString(const CurrentState& arFromS
     const char* const* speedNames = (const char* const*)(&__ImageBase[0x38a4818]);
     const char* const* directionNames = (const char* const*)(&__ImageBase[0x38a4830]);
 
-    bool moving = arFromState.eFromSpeed != ::MovementLargeDelta::STANDING;
+    bool bfromSpeedNotZero = arFromState.eFromSpeed != ::MovementLargeDelta::STANDING;
     BSsprintf(apBuffer, auiMaxBufferSize, "%s%s%s", speedNames[arFromState.eFromSpeed],
-              moving ? str_empty_15 : str_empty,
-              moving ? directionNames[arFromState.eFromDirection] : str_empty);
+              bfromSpeedNotZero ? str_empty_15 : str_empty,
+              bfromSpeedNotZero ? directionNames[arFromState.eFromDirection] : str_empty);
 }
 }   // namespace ns_MovementLargeDelta_GenerateIdleSelectionString_CurrentState
 
@@ -296,10 +296,10 @@ void GenerateIdleSelectionString(const DesiredState& arToState, char* apBuffer, 
 
 void GenerateIdleSelectionString(const DesiredState& arToState, char* apBuffer, unsigned int auiMaxBufferSize)
 {
-    const bool bMoving = arToState.eToSpeed != STANDING;
-    const bool bNotStrafing = arToState.eToDirection < TO_STRAFING_RIGHT || arToState.eToDirection > TO_STRAFING_LEFT;
-    const char* pszDirection = (bMoving || bNotStrafing) ? ToDirectionNames[arToState.eToDirection] : "";
-    const char* pszSeparator = (bMoving || bNotStrafing) ? "_" : "";
+    const bool btoSpeedNotZero = arToState.eToSpeed != STANDING;
+    const bool btoDirectionNotStrafing = arToState.eToDirection < TO_STRAFING_RIGHT || arToState.eToDirection > TO_STRAFING_LEFT;
+    const char* pszDirection = (btoSpeedNotZero || btoDirectionNotStrafing) ? ToDirectionNames[arToState.eToDirection] : "";
+    const char* pszSeparator = (btoSpeedNotZero || btoDirectionNotStrafing) ? "_" : "";
     BSsprintf(apBuffer, auiMaxBufferSize, "%s%s%s", SpeedNames[arToState.eToSpeed], pszSeparator, pszDirection);
 }
 }

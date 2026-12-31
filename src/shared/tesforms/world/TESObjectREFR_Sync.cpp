@@ -367,20 +367,20 @@ bool Add(TESObjectREFR* apTarget, TESObjectREFR* apSource, NiAVObject* apSourceO
     if (!apSource || !apTarget)
         return false;
 
-    NiAVObject* pTarget3D = apTarget->Get3D(false);
-    if (pTarget3D) {
-        bool bAdded = REFRSyncController::Add(apTarget->GetHandle(), pTarget3D, apSource->GetHandle(), apSourceObject,
+    NiAVObject* ptargetAV = apTarget->Get3D(false);
+    if (ptargetAV) {
+        bool bsuccess = REFRSyncController::Add(apTarget->GetHandle(), ptargetAV, apSource->GetHandle(), apSourceObject,
                                               arOffsetC, abSyncWithRigidBody, true) != 0;
 
         NiAVObject* pFirstPerson3D = apTarget->Get3D(true);
-        if (pFirstPerson3D && pFirstPerson3D != pTarget3D) {
-            if (bAdded && REFRSyncController::Add(apTarget->GetHandle(), pFirstPerson3D, apSource->GetHandle(),
+        if (pFirstPerson3D && pFirstPerson3D != ptargetAV) {
+            if (bsuccess && REFRSyncController::Add(apTarget->GetHandle(), pFirstPerson3D, apSource->GetHandle(),
                                                   apSourceObject, arOffsetC, abSyncWithRigidBody, false))
                 return true;
             return false;
         }
 
-        return bAdded;
+        return bsuccess;
     }
 
     return false;
@@ -682,15 +682,15 @@ TESObjectREFRSync::REFRSyncController::Add(
   REFRSyncController *result = 0;
   if (apSource) {
     if (abSyncRigidBody) {
-      bhkNPCollisionObject *collision =
+      bhkNPCollisionObject *pcol =
           bhkUtilFunctions::FindFirstCollisionObject(apSource);
-      if (collision &&
-          collision->GetBodyId().m_value != hknpBodyId::InvalidValue &&
-          !collision->IsTrigger()) {
+      if (pcol &&
+          pcol->GetBodyId().m_value != hknpBodyId::InvalidValue &&
+          !pcol->IsTrigger()) {
         MemoryContext scope(116);
         Remove(apTarget);
         result = new (AllocateDefaultAlignedBytes(sizeof(REFRSyncController)))
-            REFRSyncController(ahSource, apSource, collision, ahTarget,
+            REFRSyncController(ahSource, apSource, pcol, ahTarget,
                                apTarget, arOffsetC, abSyncTranslation);
       }
     } else {
@@ -906,24 +906,24 @@ namespace BSVisit
     BSVisitControl TraverseScenegraphAVObjects<BSVisitControl(NiAVObject*)>(
         NiAVObject* apAVObject, BSVisitControl (&visitor)(NiAVObject*))
     {
-        BSVisitControl result = Continue;
+        BSVisitControl econtrol = Continue;
         unsigned int index = 0;
         if (apAVObject) {
-            result = visitor(apAVObject);
-            if (result == SkipChildren) {
-                result = Continue;
+            econtrol = visitor(apAVObject);
+            if (econtrol == SkipChildren) {
+                econtrol = Continue;
             } else if (NiNode* node = apAVObject->IsNode()) {
-                const unsigned int childCount = node->m_kChildren.m_usSize;
-                for (; index < childCount; ++index) {
-                    if (result == Stop)
+                const unsigned int icount = node->m_kChildren.m_usSize;
+                for (; index < icount; ++index) {
+                    if (econtrol == Stop)
                         break;
 
                     NiAVObject* child = node->m_kChildren.m_pBase[index].m_pObject;
-                    result = TraverseScenegraphAVObjects(child, visitor);
+                    econtrol = TraverseScenegraphAVObjects(child, visitor);
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSVisitControl

@@ -673,10 +673,10 @@ void NiPSysData_ResolveAddedParticles(NiMeshPSysData* data);  // the base data's
 // active ones, then runs the base data's reset.
 void ResetMeshes(NiMeshPSysData* data)
 {
-    for (uint16_t i = data->activeCount; i < data->addedCount + data->activeCount; ++i) {
-        NiAVObject* mesh = data->meshes->m_kChildren_m_pBase[i];
-        if (mesh) {
-            mesh->SetAppCulled(false);
+    for (uint16_t us = data->activeCount; us < data->addedCount + data->activeCount; ++us) {
+        NiAVObject* pkMesh = data->meshes->m_kChildren_m_pBase[us];
+        if (pkMesh) {
+            pkMesh->SetAppCulled(false);
         }
     }
     NiPSysData_ResolveAddedParticles(data);

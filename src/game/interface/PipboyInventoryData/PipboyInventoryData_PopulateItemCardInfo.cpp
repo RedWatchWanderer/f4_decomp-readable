@@ -597,8 +597,8 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
     {
         TESObjectWEAP* pweapon = static_cast<TESObjectWEAP*>(pobject);
         BGSObjectInstanceT<TESObjectWEAP> weapInstance(itemInstance.pObject, itemInstance.spInstanceData.pPtr);
-        TESObjectWEAP::InstanceData* pweapData = static_cast<TESObjectWEAP::InstanceData*>(weapInstance.spInstanceData.pPtr ? weapInstance.spInstanceData.pPtr : (weapInstance.pObject ? static_cast<TESBoundObject*>(weapInstance.pObject)->GetBaseInstanceData() : 0));
-        TESAmmo* pammo = pweapData ? pweapData->pAmmo : pweapon->pAmmo;
+        TESObjectWEAP::InstanceData* pweapdata = static_cast<TESObjectWEAP::InstanceData*>(weapInstance.spInstanceData.pPtr ? weapInstance.spInstanceData.pPtr : (weapInstance.pObject ? static_cast<TESBoundObject*>(weapInstance.pObject)->GetBaseInstanceData() : 0));
+        TESAmmo* pammo = pweapdata ? pweapdata->pAmmo : pweapon->pAmmo;
         if (pammo)
         {
             bool breloadsWithAmmoRef = TESAmmo::GetReloadsWithAmmoRef(pammo);
@@ -623,7 +623,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         }
         else
         {
-            AddItemCardInfoEntry(PipboyInventoryData_ItemCardRoFKeySC, CombatFormulas::GetWeaponDisplayRateOfFire(*pweapon, pweapData), itemArray);
+            AddItemCardInfoEntry(PipboyInventoryData_ItemCardRoFKeySC, CombatFormulas::GetWeaponDisplayRateOfFire(*pweapon, pweapdata), itemArray);
             AddItemCardInfoEntry(PipboyInventoryData_ItemCardRangeKeySC, CombatFormulas::GetWeaponDisplayRange(weapInstance), itemArray);
             AddItemCardInfoEntry(PipboyInventoryData_ItemCardAccuracyKeySC, CombatFormulas::GetWeaponDisplayAccuracy(weapInstance, pPlayer), itemArray);
         }

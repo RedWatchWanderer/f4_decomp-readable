@@ -636,24 +636,24 @@ struct TriShape
 // Builds a geometry object from the shape's mapped vertex and index data, or returns null without renderer data.
 BuiltGeometry* TriShape::CreatePositionData()
 {
-    uint32_t vertices = vertexCount;
+    uint32_t uinumverts = vertexCount;
     uint32_t indexCount = triangleCount * 3;
     if (rendererData)
     {
-        TriShapeDataAccess* lock = BSGraphics_Utility_GetTriShapeDataAccess(true);
-        char* vertexData = lock->pData;
-        char* indexData = lock->pQuery ? vertexData + lock->uiVBSize : lock->pIndices;
+        TriShapeDataAccess* pdata = BSGraphics_Utility_GetTriShapeDataAccess(true);
+        char* vertexData = pdata->pData;
+        char* indexData = pdata->pQuery ? vertexData + pdata->uiVBSize : pdata->pIndices;
         VertexDescInfo vertexDescInfo;
         vertexDescInfo.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
         vertexDescInfo.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
         vertexDescInfo.NormalOffset = (uint32_t)((vertexDesc >> 14) & 0x3C);
-        bool skinned = skinInstance != 0;
-        if (skinned)
+        bool hasSkinData = skinInstance != 0;
+        if (hasSkinData)
         {
             vertexDescInfo.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
         }
-        BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, vertices, indexCount, &vertexDescInfo, skinned);
-        BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, lock);
+        BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, uinumverts, indexCount, &vertexDescInfo, hasSkinData);
+        BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pdata);
         return geometry;
     }
     return 0;
@@ -822,15 +822,15 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
             return;
         }
 
-        BSPositionData* positionData = static_cast<BSPositionData*>(apObject->IsTriShape()->GetExtraData(BSPositionData_TagS));
-        if (positionData)
-            ++positionData->uiUnknown30;
+        BSPositionData* pposData = static_cast<BSPositionData*>(apObject->IsTriShape()->GetExtraData(BSPositionData_TagS));
+        if (pposData)
+            ++pposData->uiUnknown30;
         else
         {
-            positionData = CreatePositionData(apObject->IsTriShape());
-            if (!positionData)
+            pposData = CreatePositionData(apObject->IsTriShape());
+            if (!pposData)
                 return;
-            apObject->AddExtraData(positionData);
+            apObject->AddExtraData(pposData);
         }
 
         for (auto it = apEmitters.begin(), end = apEmitters.end(); it != end; ++it)
@@ -1701,8 +1701,8 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* apAVObject, 
         NiNode* node = apAVObject->AsNode();
         if (node)
         {
-            unsigned int count = node->children.firstFree;
-            for (unsigned int i = 0; i < count; ++i)
+            unsigned int icount = node->children.firstFree;
+            for (unsigned int i = 0; i < icount; ++i)
             {
                 if (result == 1)
                     break;
@@ -1724,7 +1724,7 @@ int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visit
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
@@ -1733,9 +1733,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObjec
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
                 }
             }

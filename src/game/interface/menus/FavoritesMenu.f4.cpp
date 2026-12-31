@@ -674,24 +674,24 @@ public:
 // src: PC_PDB_2019 0x14126fcb0
 bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
-    const PipboyObject* entry = GetQuickkeyInvEntry(aQuickkeyIndex);
+    const PipboyObject* quickkeyEntry = GetQuickkeyInvEntry(aQuickkeyIndex);
     bool equipped = false;
-    if (entry) {
+    if (quickkeyEntry) {
         const unsigned int currentQuickkey = GetCurrentWeaponQuickkey();
         if (currentQuickkey <= kQuickkeyCount - 1) {
             const unsigned int ammo = pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
             QuickkeyAmmo[currentQuickkey] = static_cast<int>(ammo);
         }
 
-        const unsigned int handleID = entry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
-        const PipboyArray* stacks = entry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
+        const unsigned int handleID = quickkeyEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
+        const PipboyArray* stacks = quickkeyEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
         const TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
-        const bool isStimpak = object == SuperStimpakObject_pForm || object == StimpakObject_pForm;
+        const bool bstimpak = object == SuperStimpakObject_pForm || object == StimpakObject_pForm;
         if (!allowStimpak) {
-            if (isStimpak)
+            if (bstimpak)
                 goto done;
-        } else if (isStimpak) {
+        } else if (bstimpak) {
             pPlayer_2->SetStimpakTarget(nullptr);
         }
 
@@ -855,14 +855,14 @@ public:
 void FavoritesManager::QueueBufferedGeometry(int aStoredSlot) {
   if (static_cast<unsigned>(aStoredSlot) > 11)
     return;
-  const PipboyObject *entry = GetQuickkeyInvEntry(aStoredSlot);
+  const PipboyObject *quickkeyEntry = GetQuickkeyInvEntry(aStoredSlot);
   if (spBufferedFavGeometryA[aStoredSlot]) {
     DeferredDeleter_Add_QueuedFile(reinterpret_cast<const NiPointer<BSCloneReserver> &>(spBufferedFavGeometryA[aStoredSlot]));
     spBufferedFavGeometryA[aStoredSlot] = 0;
   }
-  if (entry) {
-    unsigned handleID = entry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->value;
-    const PipboyArray *stackIDs = entry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
+  if (quickkeyEntry) {
+    unsigned handleID = quickkeyEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->value;
+    const PipboyArray *stackIDs = quickkeyEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     unsigned stackID = static_cast<const PipboyPrimitiveValue<unsigned int> *>(stackIDs->Elements[0])->value;
     TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
     if (object && object->formType == 43) {
@@ -2708,9 +2708,9 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
     for (unsigned i = 0; !found && i < ReadValue28((ObjectWithValue28 *)inventory);
          ++i) {
       PipboyObject *item = inventory->items[i];
-      PipboyUInt *kind = (PipboyUInt *)LocalScatterTableFindValue(
+      PipboyUInt *pammoEntry = (PipboyUInt *)LocalScatterTableFindValue(
           (LocalOwner *)item, (const unsigned __int64 &)PipboyInventoryData_DamageTypeKeySC);
-      if (kind && kind->value == Value::VT_DisplayObject) {
+      if (pammoEntry && pammoEntry->value == Value::VT_DisplayObject) {
         PipboySubMenu_UpdateCSStringDataEntry(item, PipboyInventoryData_TextKeySC, PipboyInventoryMenu_ScaleformAmmoTextKeySC, favFlashEntry);
         PipboyInventoryMenu_UpdateConditionalDataEntry(item, PipboyInventoryData_ValueTypeKeySC, PipboyInventoryData_ValueKeySC, PipboyInventoryMenu_ScaleformAmmoCountKeySC,
                       favFlashEntry);

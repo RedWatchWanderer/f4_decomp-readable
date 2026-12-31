@@ -885,30 +885,30 @@ public:
 // src: PC_PDB_2019 0x1406f3bb0
 void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const
 {
-    BGSProcedureSandboxExecState& rState = static_cast<BGSProcedureSandboxExecState&>(arContext.rExecState);
+    BGSProcedureSandboxExecState& rexecState = static_cast<BGSProcedureSandboxExecState&>(arContext.rExecState);
     if (arContext.rParams.pActor->state.DoGetSitSleepState() != 0) {
         return;
     }
-    if (!rState.pLocation || !rState.pLocation->IsValid()) {
+    if (!rexecState.pLocation || !rexecState.pLocation->IsValid()) {
         InitExecState(arContext);
-        if (!rState.pLocation || !rState.pLocation->IsValid()) {
+        if (!rexecState.pLocation || !rexecState.pLocation->IsValid()) {
             arContext.SetNodeFailed();
             return;
         }
     }
 
     NiPointer<TESObjectREFR> sptarget;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 && (rState.bShouldPickNewProcedure || !sptarget)) {
-        rState.PickProcedure(arContext, *arContext.rParams.pActor, true, 0xffffffff, false);
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hTarget, sptarget);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 && (rexecState.bShouldPickNewProcedure || !sptarget)) {
+        rexecState.PickProcedure(arContext, *arContext.rParams.pActor, true, 0xffffffff, false);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hTarget, sptarget);
     }
     if (sptarget && sptarget->data.pObjectReference->cFormType == 0x31) {
-        arVisitor.SetInitialRef(rState.hTarget);
+        arVisitor.SetInitialRef(rexecState.hTarget);
     } else {
-        arVisitor.SetInitialLocation(rState.pLocation);
+        arVisitor.SetInitialLocation(rexecState.pLocation);
         arVisitor.bRandomizeLocationInInterior = true;
-        arVisitor.bPreferredTrisOnly = rState.bWanderPreferred;
+        arVisitor.bPreferredTrisOnly = rexecState.bWanderPreferred;
     }
 }
 }   // namespace ns_BGSProcedureSandbox_InitActorLocation
@@ -1659,21 +1659,21 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
       eState = 3;
     case 3:
       if (pLocation && !spPathRequest) {
-        float radius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
+        float fradius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
         if (!UpdateIsActorAtLocation(actor)) {
           if (actor.GetSitSleepState())
             actor.StopInteractingQuick(true, true, true);
           ReleaseReservations();
           MoveToNextLocation(actor);
-          TESObjectCELL *parent = actor.parentCell;
+          TESObjectCELL *poldCell = actor.parentCell;
           TESObjectCELL *cell = pLocation->GetParentCell();
-          if (parent && parent == cell && !tes_2->IsCellLoaded(parent, false)) {
+          if (poldCell && poldCell == cell && !tes_2->IsCellLoaded(poldCell, false)) {
             float heading = pLocation->GetPathingShouldOrientAtEnd() ? pLocation->GetOrientation() : actor.GetHeading();
             actor.WarpTo(pLocation->GetLocationCoord(), heading, 0.0f, cell, pLocation->GetWorldSpace(), false, false, false);
           } else {
             MemoryContextScope context(0x4a);
             spPathRequest = new PathingRequest;
-            Actor_BuildRequest_TESObjectCELL(&actor, spPathRequest, pLocation->GetLocationCoord(), pLocation->GetParentCell(), pLocation->GetWorldSpace(), radius, 0, false);
+            Actor_BuildRequest_TESObjectCELL(&actor, spPathRequest, pLocation->GetLocationCoord(), pLocation->GetParentCell(), pLocation->GetWorldSpace(), fradius, 0, false);
             BSPathingLocation &goal = spPathRequest->Goal.Location;
             goal.uiClientData &= ~1;
             goal.uiClientData |= 2;
@@ -1881,32 +1881,32 @@ protected:
 
 // src: PC_PDB_2019 0x1406f6280
 bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
-  bool bMoved = false;
+  bool bmove = false;
   if (bMightHaveNextLocation && pLocation) {
     BSPointerHandleSmartPointer<TESObjectREFR> sploc(pLocation->GetRefHandle());
     if (sploc) {
       if (!(NextTimeToChangeLocations.value - AITimer_fTimer > 0)) {
         TESObjectREFR *pNext = sploc->pExtraList->GetLinkedRef(0, true);
         if (pNext && pNext != sploc) {
-          const IAIWorldLocation *pNewLoc;
+          const IAIWorldLocation *pnewLocation;
           if (pNext->pExtraList->GetPrimitive())
-            pNewLoc = BGSAIWorldLocationPrimitive::Allocate(
+            pnewLocation = BGSAIWorldLocationPrimitive::Allocate(
                 pNext);
           else
-            pNewLoc = BGSAIWorldLocationRefRadius::Allocate(
+            pnewLocation = BGSAIWorldLocationRefRadius::Allocate(
                 pNext, pLocation->GetRadius());
           BGSAIWorldLocationFactory::DestroySafe(pLocation);
-          pLocation = pNewLoc;
+          pLocation = pnewLocation;
           if (arActor.currentProcess)
-            arActor.currentProcess->SetSandboxLocation(pNewLoc);
-          bMoved = true;
+            arActor.currentProcess->SetSandboxLocation(pnewLocation);
+          bmove = true;
         } else {
           bMightHaveNextLocation = false;
         }
       }
     }
   }
-  return bMoved;
+  return bmove;
 }
 }   // namespace ns_BGSProcedureSandboxExecState_MoveToNextLocation
 
@@ -2101,14 +2101,14 @@ extern const float real_3f800000;  // 1.0f
 // src: PC_PDB_2019 0x1406f67c0
 bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
 {
-    AIProcess* pProcess = arActor.pCurrentProcess;
+    AIProcess* pproc = arActor.pCurrentProcess;
     NiPointer<TESObjectREFR> spfurn;
-    if ((arActor.IsTryingToEnterFurniture() || arActor.IsInSittingSleepingState(false)) && pProcess)
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pProcess->GetCurrentFurniture(), spfurn);
+    if ((arActor.IsTryingToEnterFurniture() || arActor.IsInSittingSleepingState(false)) && pproc)
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pproc->GetCurrentFurniture(), spfurn);
 
     bool bActorAtLocation = pLocation->IsRefAtLocation(&arActor);
-    bool bFurnitureAtLocation = spfurn && pLocation->IsRefAtLocation(spfurn);
-    bool bAtLocation = bActorAtLocation || bFurnitureAtLocation;
+    bool bfurnitureWithinSandbox = spfurn && pLocation->IsRefAtLocation(spfurn);
+    bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
     if (bAtLocation && pLocation->UseHeightLimits() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
         const NiPoint3& rLocation = pLocation->GetLocation();
@@ -2116,7 +2116,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
             bAtLocation = false;
-            if (spfurn && bFurnitureAtLocation)
+            if (spfurn && bfurnitureWithinSandbox)
             {
                 fDelta = spfurn->kLocation.z - rLocation.z;
                 if (!(fDelta > HeightUp) && fDelta >= HeightDown)
@@ -2746,14 +2746,14 @@ public:
 // marker the actor was using, and re-initialises the world location.
 void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor* actor = apLoadGameBuffer->GetActor();
-    int32_t targetCount = PotentialTargets.size;
+    Actor* pactor = apLoadGameBuffer->GetActor();
+    int32_t count = PotentialTargets.size;
     int32_t index = 0;
     void* queueMemory = AllocateMemory(sizeof(BSActorPathingMessageQueue));
     spPathToFurnitureQueue = new (queueMemory) BSActorPathingMessageQueue;
     iNumPendingPathRequests = 0;
     bool targetLost = false;
-    while (index < targetCount) {
+    while (index < count) {
         SandBoxTarget& target = PotentialTargets[index];
         bool keep = true;
         if (target.kind == 0) {
@@ -2768,7 +2768,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         }
         if (!keep) {
             PotentialTargets.RemoveFast(index);
-            --targetCount;
+            --count;
             targetLost = true;
         } else {
             ++index;
@@ -2783,21 +2783,21 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         SmartPtr spuser;
         ResolveHandle(&userHandle.handle, spuser);
         if (spuser) {
-            if (spuser != actor) {
-                const uint32_t marker = spcurrentTargetObject->SetFirstFreeMarkerReserved(actor, false);
+            if (spuser != pactor) {
+                const uint32_t marker = spcurrentTargetObject->SetFirstFreeMarkerReserved(pactor, false);
                 if (marker == 0xffffffff)
                     targetLost = true;
                 else
                     cCurrentTargetMarker = static_cast<uint8_t>(marker);
             }
         } else {
-            spcurrentTargetObject->SetMarkerReserved(cCurrentTargetMarker, actor, true, false);
+            spcurrentTargetObject->SetMarkerReserved(cCurrentTargetMarker, pactor, true, false);
         }
     }
 
-    PackageTarget* packageTarget = TargetWrapper.target;
-    packageTarget->SetTargType(PACK_TARG_REFERENCE);
-    packageTarget->SetTargReference(hCurrentTargetObject);
+    PackageTarget* ppackTarget = TargetWrapper.target;
+    ppackTarget->SetTargType(PACK_TARG_REFERENCE);
+    ppackTarget->SetTargReference(hCurrentTargetObject);
     if (!targetLost && spcurrentTargetObject) {
         switch (eProcedure) {
         case 0:
@@ -3358,9 +3358,9 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
   TESObjectCELL *cell = pLocation->GetCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
   NiPoint3 packageLoc = pLocation->GetLocation();
-  float radius = pLocation->GetRadius();
-  if (!(radius > 0))
-    radius = fSandBoxSearchRadius_uValue_str;
+  float fsearchDist = pLocation->GetRadius();
+  if (!(fsearchDist > 0))
+    fsearchDist = fSandBoxSearchRadius_uValue_str;
   if (!cell || !cell->IsInterior())
     cell = 0;
   BSPathingLocation *path = 0;
@@ -3378,7 +3378,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
   context.quest = apQuest;
   context.state = this;
   context.allowed = pAllowedTargets;
-  context.radius = radius;
+  context.radius = fsearchDist;
   context.packageLoc = path;
   context.filter = pfilter;
   if (abInitializingProcedure || BGSAIOperationsMeter_CheckPermissionForEnumRefs(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter)) {
@@ -3386,10 +3386,10 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     float now = AITimer_fTimer;
     NextTimeToScanWorld = now + BSRandom_Float(fMinSandboxRescanSeconds_uValue_str, fMaxSandboxRescanSeconds_uValue_str);
     if (TestFlag(3))
-      BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(pLoadedReferenceCollection, packageLoc, radius, EvaluateReferenceforUse,
+      BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(pLoadedReferenceCollection, packageLoc, fsearchDist, EvaluateReferenceforUse,
                     reinterpret_cast<__int64>(&context));
     if ((TestFlag(4)) || (TestFlag(1)) || (TestFlag(6)))
-      BGSLoadedReferenceCollection_EnumFurnitureCloseToPoint(pLoadedReferenceCollection, packageLoc, radius, EvaluateReferenceforUse,
+      BGSLoadedReferenceCollection_EnumFurnitureCloseToPoint(pLoadedReferenceCollection, packageLoc, fsearchDist, EvaluateReferenceforUse,
                     reinterpret_cast<__int64>(&context));
   }
   if (uiBitFlag & 1)

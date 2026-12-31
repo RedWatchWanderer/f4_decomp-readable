@@ -180,9 +180,9 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
             NamedForm* form = static_cast<NamedForm*>(TESForm_GetFormByEditorID_char(BGSLoadGameBuffer_LoadStringA_char(&loadBuffer, ptempString)));
             if (form) {
                 const char* name = form->name.GetName();
-                size_t length = strlen(name);
-                char* copy = operator_new_array(length + 1);
-                strcpy_s(copy, length + 1, name);
+                size_t uiraceNameLen = strlen(name);
+                char* copy = operator_new_array(uiraceNameLen + 1);
+                strcpy_s(copy, uiraceNameLen + 1, name);
                 BGSSaveLoadFileEntry_SetRaceName(&arFileEntry, copy);
             }
             int16_t isex = 0;
@@ -278,15 +278,15 @@ void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* apFile, 
     uint32_t size = aiWidth * aiHeight * 4;
     void* pixels = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 8);
     BGSSaveLoadFile_Read(apFile, pixels, size);
-    NiTexture* texture;
+    NiTexture* psrctex;
     {
         // The texture's name string only lives for the create call.
         FixedString name;
-        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, type == UIST_SCENE ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
+        psrctex = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, type == UIST_SCENE ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
         BSFixedString_dtor(&name);
     }
-    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
-    *out = texture;
+    psrctex->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
+    *out = psrctex;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), pixels);

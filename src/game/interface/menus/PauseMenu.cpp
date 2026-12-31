@@ -1001,12 +1001,12 @@ void PauseMenu::GetHelpText(unsigned int auiIndex, void* apReturnVal)
     ListForm* list = *(ListForm**)(mgr + (int64_t)idx * 8 + 0x20);
     if (list)
     {
-        Form* form = BGSListForm_GetItemAtFormListIndex(list, auiIndex);
-        if (form)
+        Form* phelpTopic = BGSListForm_GetItemAtFormListIndex(list, auiIndex);
+        if (phelpTopic)
         {
             void* messtext[1];
             BSFixedString_ctor(messtext);
-            BGSMessage_GetConvertedDescription(form, messtext);
+            BGSMessage_GetConvertedDescription(phelpTopic, messtext);
             Movie* m = movie;
             UIUtils_CreateManagedString(m, apReturnVal, BSFixedString_QString(messtext));
             BSFixedString_dtor(messtext);

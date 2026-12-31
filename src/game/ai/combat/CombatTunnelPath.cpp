@@ -325,14 +325,14 @@ public:
 // src: PC_PDB_2019 0x1409b9eb0
 float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest& arRequest)
 {
-    float fDistanceSquared = arRequest.GetDistanceSquared();
+    float fgoalDistanceSquared = arRequest.GetDistanceSquared();
 
     int iFlags = arRequest.Flags.Flags;
     float fCost = FLT_MAX;
-    if (!(static_cast<uint8_t>(static_cast<unsigned int>(iFlags) >> 16) & 1) || fDistanceSquared >= fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f * fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f) {
+    if (!(static_cast<uint8_t>(static_cast<unsigned int>(iFlags) >> 16) & 1) || fgoalDistanceSquared >= fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f * fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f) {
         int iSearchType = (iFlags >> CombatPathingRequest::kSearchTypeShift) & CombatPathingRequest::kSearchTypeMask;
         if (iSearchType == 1) {
-            fCost = MapRangeClamped(fDistanceSquared,
+            fCost = MapRangeClamped(fgoalDistanceSquared,
                                     fCombatPathingTunnelSearchCostDistanceMin.uValue.f *
                                         fCombatPathingTunnelSearchCostDistanceMin.uValue.f,
                                     fCombatPathingTunnelSearchCostDistanceMax.uValue.f *
@@ -590,8 +590,8 @@ inline bool HasFlag2(FoundRecord7C* record)
 // src: reasoned name. Whether the key's record exists and has flag bit 2.
 bool CanTunnel(void* key)
 {
-    FoundRecord7C* record = TES_GetMaterial(tes_2, key);
-    if (record && HasFlag2(record)) {
+    FoundRecord7C* pmaterial = TES_GetMaterial(tes_2, key);
+    if (pmaterial && HasFlag2(pmaterial)) {
         return true;
     }
     return false;

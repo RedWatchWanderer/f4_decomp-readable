@@ -367,18 +367,18 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
         const ObjectListItem* items = static_cast<const ObjectListItem*>(Array.data);
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(items[0].hRef, spRef);
 
-        float radius;
+        float fadjustedRadius;
         if (fRadius > 0.0f)
-            radius = fRadius;
+            fadjustedRadius = fRadius;
         else
         {
-            radius = fAIDistanceRadiusMinLocation.uValue.f;
+            fadjustedRadius = fAIDistanceRadiusMinLocation.uValue.f;
             if (spRef)
             {
                 TESObjectREFR* ref = spRef;
                 Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
                 if (actor)
-                    radius += ref->GetRadius();
+                    fadjustedRadius += ref->GetRadius();
             }
         }
 
@@ -387,10 +387,10 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
             if (spRef->spExtraList->GetPrimitive())
                 result = BGSAIWorldLocationPrimitive::Allocate(spRef);
             else
-                result = BGSAIWorldLocationRefRadius::Allocate(spRef, radius);
+                result = BGSAIWorldLocationRefRadius::Allocate(spRef, fadjustedRadius);
         }
         else
-            result = BGSAIWorldLocationRefRadius::Allocate(spUser, radius);
+            result = BGSAIWorldLocationRefRadius::Allocate(spUser, fadjustedRadius);
     }
     return result;
 }

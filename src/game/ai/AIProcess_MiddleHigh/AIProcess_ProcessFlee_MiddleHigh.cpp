@@ -332,12 +332,12 @@ static inline void InitiateDoNothingPackage(Actor* apActor)
 // src: PC_PDB_2019 0x140e7f1b0
 void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
 {
-    FleePackage* pFleePack = dynamic_cast<FleePackage*>(GetPackageThatIsRunning());
+    FleePackage* pPack = dynamic_cast<FleePackage*>(GetPackageThatIsRunning());
     if (GetCurrentSpell()) {
         if (GetCurrentSpell()->IsLoaded()) {
-            MagicCaster* pCaster = GetMagicCaster(apActor, 4);
-            if (pCaster)
-                pCaster->CastSpell(GetCurrentSpell(), apActor, false);
+            MagicCaster* pcaster = GetMagicCaster(apActor, 4);
+            if (pcaster)
+                pcaster->CastSpell(GetCurrentSpell(), apActor, false);
             GetCurrentSpell()->Unload(false);
             SetCurrentSpell(0);
             goto spell_done;
@@ -347,29 +347,29 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
     } else {
     spell_done:
 
-    if (!pFleePack)
+    if (!pPack)
         return;
 
-    pFleePack->UpdateAvoidedRefList(*apActor);
-    if (!pFleePack->pPackTarg)
+    pPack->UpdateAvoidedRefList(*apActor);
+    if (!pPack->pPackTarg)
         return;
-    if (pFleePack->pPackTarg->GetTargReference().iBits == 0)
+    if (pPack->pPackTarg->GetTargReference().iBits == 0)
         return;
     {
         NiPointer<TESObjectREFR> spTarg;
-        ResolveHandle(pFleePack->pPackTarg->GetTargReference(), spTarg);
+        ResolveHandle(pPack->pPackTarg->GetTargReference(), spTarg);
         if (!spTarg)
             return;
     }
 
-    float fFleeTimer = pFleePack->fFleeTimer;
+    float fFleeTimer = pPack->fFleeTimer;
     ObjectRefHandle hActor = CreateRefHandle(apActor);
     NiPointer<TESObjectREFR> spactor;
-    ResolveHandle(pFleePack->GetClosestAvoidedRef(hActor), spactor);
+    ResolveHandle(pPack->GetClosestAvoidedRef(hActor), spactor);
 
     if (!spactor) {
-        pFleePack->bFleeFailed = true;
-        pFleePack->fFleeTimer += appTimer_fDelta;
+        pPack->bFleeFailed = true;
+        pPack->fFleeTimer += appTimer_fDelta;
         if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
             AddToProcedureIndexRunning(apActor, 1);
         return;
@@ -381,17 +381,17 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
     } else {
         TESObjectCELL* pCell = apActor->pParentCell;
         if (pCell) {
-            pFleePack->fFleeTimer -= appTimer_fDelta;
+            pPack->fFleeTimer -= appTimer_fDelta;
             float fDistSq = TESObjectREFR_GetDistanceSqFromReference(apActor, spactor, false, false, true);
             float fFleeDist = (reinterpret_cast<TESObjectCELL_Fields*>(pCell)->sCellFlags & 1) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
             if (!(fDistSq >= fFleeDist * fFleeDist) && Actor_IsPathingComplete(apActor)) {
                 NiPointer<TESObjectREFR> spfleeDest;
-                ObjectRefHandle hDest = pFleePack->hFleeDest;
+                ObjectRefHandle hDest = pPack->hFleeDest;
                 ResolveHandle(hDest, spfleeDest);
                 if (fEssentialDownTimer > 0.0f)
                     fEssentialDownTimer -= appTimer_fDelta;
                 if (!spfleeDest) {
-                    pFleePack->FindTeleportDoor(apActor, spactor);
+                    pPack->FindTeleportDoor(apActor, spactor);
                     BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount> spfleeRequest(new PathingRequestFlee());
                     spfleeRequest->ucTraversalFlags = Actor_GetTraversalFlags(apActor);
                     {
@@ -412,13 +412,13 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
                     }
                     {
                         PathingRequestFlee* pReq = spfleeRequest;
-                        float fRadius = static_cast<float>(pFleePack->GetLocationRadius(apActor));
+                        float fRadius = static_cast<float>(pPack->GetLocationRadius(apActor));
                         if (!(fRadius > 0.0f))
                             fRadius = real_7f7fffff;
                         pReq->fRadius = fRadius;
                     }
                     {
-                        BSTSmartPointer<BSPathingAvoidNodeArray, BSPathingAvoidNodeRefCount> spAvoid(pFleePack->CreateAvoidNodeArray());
+                        BSTSmartPointer<BSPathingAvoidNodeArray, BSPathingAvoidNodeRefCount> spAvoid(pPack->CreateAvoidNodeArray());
                         spfleeRequest->spAvoidNodes = static_cast<BSPathingAvoidNodeArray*>(spAvoid);
                     }
                     spfleeRequest->fFleeDistance = 1000.0f;
@@ -434,13 +434,13 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
                     if (!SetupPathFinding(apActor, pDest->data.Location, pDestCell, TESObjectREFR_GetWorldSpace(pDest)))
                         return;
                 }
-                pFleePack->bFleeFailed = false;
-                pFleePack->fFleeTimer *= 0.0f;
+                pPack->bFleeFailed = false;
+                pPack->fFleeTimer *= 0.0f;
             }
 
             if (Actor_IsPathingComplete(apActor)) {
-                pFleePack->bFleeFailed = true;
-                pFleePack->fFleeTimer += appTimer_fDelta;
+                pPack->bFleeFailed = true;
+                pPack->fFleeTimer += appTimer_fDelta;
                 if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
                     AddToProcedureIndexRunning(apActor, 1);
             }

@@ -1034,8 +1034,8 @@ void BGSDistantTreeBlock::DeallocateStaticData()
         const uint32_t distantTreeContext = 0x53;
         ScopedMemoryContext context(distantTreeContext);
 
-        for (uint32_t index = 0; index < BGSDistantTreeBlock_TreeTypes.GetSize(); ++index)
-            BGSDistantTreeBlock_TreeTypes[index].renderResource = nullptr;
+        for (uint32_t i = 0; i < BGSDistantTreeBlock_TreeTypes.GetSize(); ++i)
+            BGSDistantTreeBlock_TreeTypes[i].renderResource = nullptr;
 
         BGSDistantTreeBlock_TreeTypes.Clear();
         BGSDistantTreeBlock_spSharedAlpha = nullptr;
@@ -1538,14 +1538,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7ff);
+                BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x7ff);
                 uint32_t slot = 0x800;
                 uint32_t probes = 0x800;
                 do {
@@ -1561,14 +1561,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x800);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -1664,9 +1664,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BGSBttDB::DBTraits, EntryDB<BGSBttDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }
@@ -1863,10 +1863,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();

@@ -121,7 +121,7 @@ public:
 bool CheckVelocityAgainstPolygons(const BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>& arPolygons, const NiPoint3& arLocation, const NiPoint3& arVelocity, float afTimeToStop, float& arfInOutMinTOI)
 {
 	typedef BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32> Arena;
-	bool bResult = true;
+	bool bret = true;
 	float fMinTOI = FLT_MAX;
 	Arena::const_iterator robstaclePolygonIteratorC = arPolygons.begin();
 	Arena::const_iterator end = arPolygons.end();
@@ -135,14 +135,14 @@ bool CheckVelocityAgainstPolygons(const BSTObjectArena<VelocityObstacle::Obstacl
 			float fLimit = !(fMinTOI >= afTimeToStop) ? fMinTOI : afTimeToStop;
 			if (!(ftoi >= fLimit))
 			{
-				bResult = false;
+				bret = false;
 				fMinTOI = ftoi;
 			}
 		}
 	}
-	if (!bResult)
+	if (!bret)
 		arfInOutMinTOI = fMinTOI;
-	return bResult;
+	return bret;
 }
 
 // @f4 0x142b3cd30  bspathfinding/MovementPlannerArbiter.cpp:46

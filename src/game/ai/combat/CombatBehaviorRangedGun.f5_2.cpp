@@ -248,8 +248,8 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
     ActorRef sptarget(ActorSource(active->spCachedTarget, ActorHandleCopy(active->hTarget)));
     Actor *actor = spattacker.actor;
     Actor *target = sptarget.actor;
-    CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    if (controller->pCombatState->bTarget360LOS && CanStrafe(*actor) &&
+    CombatController *pcombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
+    if (pcombatController->pCombatState->bTarget360LOS && CanStrafe(*actor) &&
         Actor_IsPointInAimCone(actor, target->data.Location, DEG_45_CombatBehaviorRangedGun) && !Actor_GetMobilityCrippled(actor)) {
         NiPointer<CombatBehaviorResource> spresource;
         if (CombatBehaviorController_GetResource(Controller(), CombatMovementResource, spresource) && spresource->priority() <= 1) {
@@ -257,15 +257,15 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
                 Unpack(_mm_sub_ps(_mm_load_ps(&actor->data.Location.x), _mm_load_ps(&target->data.Location.x)));
             NiPoint3 leftVector;
             NiPoint3_UnitCross(&targetVec, &leftVector, NiPoint3_UNIT_Z);
-            bool direction = CombatController_ChooseBestMovementDirection(controller, leftVector, -leftVector, 0.5f);
+            bool direction = CombatController_ChooseBestMovementDirection(pcombatController, leftVector, -leftVector, 0.5f);
             float width = Actor_GetWidth(actor);
             for (unsigned n = 0; n < 2; direction = !direction, ++n) {
                 NiPoint3 location = Translate(actor->data.Location,
                                               leftVector * width * fCombatRangedGunReloadBehindCoverWidthMultMax_uValue_str * (direction ? 1.0f : -1.0f));
-                float speed = CombatPath_CalculateSpeed_DIRECTION(actor, 3, direction ? 2 : 3);
-                float minDistance = fCombatRangedGunReloadBehindCoverWidthMultMin_uValue_str * width;
-                if (CombatController_CheckStraightPath(controller, location, speed, minDistance, 5) &&
-                    !CombatController_CheckLOS(controller, ActorStance(), location)) {
+                float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 3, direction ? 2 : 3);
+                float fminDistance = fCombatRangedGunReloadBehindCoverWidthMultMin_uValue_str * width;
+                if (CombatController_CheckStraightPath(pcombatController, location, fspeed, fminDistance, 5) &&
+                    !CombatController_CheckLOS(pcombatController, ActorStance(), location)) {
                     if (CombatBehaviorResource_ForceAcquireResource(spresource, CombatBehaviorController_pCurrentThread)) {
 
                         // Q14: Form the components from highest to lowest before the aligned conversion.
@@ -276,11 +276,11 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
                         CombatMovementAnimation shuffleAnim;
                         CombatMovementAnimation_ctor(&shuffleAnim, actor, 29, movement);
                         if (roll(fCombatRangedGunReloadBehindCoverShuffleChance_uValue_str) &&
-                            CombatMovementAnimation_FindAnimation(&shuffleAnim, minDistance, shuffleAnim.fMovementDistance, 0,
+                            CombatMovementAnimation_FindAnimation(&shuffleAnim, fminDistance, shuffleAnim.fMovementDistance, 0,
                                           DEG_180_CombatBehaviorRangedGun) &&
-                            CombatController_CheckLocation(controller, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
+                            CombatController_CheckLocation(pcombatController, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
                                           5) &&
-                            !CombatController_CheckLOS(controller, ActorStance(), shuffleAnim.EndLocation))
+                            !CombatController_CheckLOS(pcombatController, ActorStance(), shuffleAnim.EndLocation))
                             NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatMovementAnimation_Execute(&shuffleAnim)
                                                        ? CombatPathUtilities_CreateAnimatedPath(actor, shuffleAnim.EndLocation, 0)
                                                        : 0);

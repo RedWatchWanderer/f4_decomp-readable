@@ -17,10 +17,10 @@ float BSNoise1D_Noise(float afX) {
             fg1[i] = BSRandom_Float(-1.0f, 1.0f);
         }
         while (--i) {
-            int value = ipermutation[i];
+            int k = ipermutation[i];
             int j = BSRandom_UnsignedInt_uint(256);
             ipermutation[i] = ipermutation[j];
-            ipermutation[j] = value;
+            ipermutation[j] = k;
         }
         for (i = 0; i < 258; ++i) {
             ipermutation[256 + i] = ipermutation[i];
@@ -30,13 +30,13 @@ float BSNoise1D_Noise(float afX) {
     }
     float t = afX + 4096.0f;
     int lattice = static_cast<int>(t);
-    int left = lattice & 255;
-    int right = (left + 1) & 255;
+    int bx0 = lattice & 255;
+    int bx1 = (bx0 + 1) & 255;
     t -= static_cast<float>(lattice);
-    float a = t * fg1[ipermutation[left]];
-    float b = (t - 1.0f) * fg1[ipermutation[right]];
+    float u = t * fg1[ipermutation[bx0]];
+    float v = (t - 1.0f) * fg1[ipermutation[bx1]];
     float cube = t*t*t;
     float fourth = cube*t;
     float blend = 6.0f*(fourth*t) - 15.0f*fourth + 10.0f*cube;
-    return a + blend*(b-a);
+    return u + blend*(v-u);
 }

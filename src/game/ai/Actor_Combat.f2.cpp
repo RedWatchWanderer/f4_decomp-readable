@@ -212,8 +212,8 @@ static_assert(sizeof(Actor) == 0x310, "Actor process at 0x300");
 
 void Actor::SetHitDirection(TESObjectREFR* apSource)
 {
-    AIProcess* pProcess = pCurrentProcess;
-    if (pProcess)
+    AIProcess* pprocess = pCurrentProcess;
+    if (pprocess)
     {
         float fDirection = 0.0f;
         if (apSource)
@@ -221,14 +221,14 @@ void Actor::SetHitDirection(TESObjectREFR* apSource)
             NiPoint3 vec = apSource->kLocation - kLocation;
             if (vec.x != 0.0f || vec.y != 0.0f)
             {
-                float fAngle = vec.GetZAngleFromVector();
-                fDirection = fmodf(GetHeading() - fAngle, DEG_360_Actor_Combat);
+                float fangle = vec.GetZAngleFromVector();
+                fDirection = fmodf(GetHeading() - fangle, DEG_360_Actor_Combat);
                 if (fDirection < 0.0f)
                     fDirection += DEG_360_Actor_Combat;
                 fDirection /= TWOPI_Actor_Combat;
             }
         }
-        pProcess->SetStaggerDirection(fDirection);
+        pprocess->SetStaggerDirection(fDirection);
         kGraphHolder.SetGraphVariable(FixedStrings_strStaggerDirection, fDirection);
         kGraphHolder.SetGraphVariable(FixedStrings_strHitReactionDir, (int)(fDirection * 4.0f + 0.5f) % 4);
     }
@@ -467,19 +467,19 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
     if (*attackData != nullptr && !actor->magicTarget.vtable->IsInvulnerable(&actor->magicTarget)) {
         if ((*attackData)->IsPowerAttack())
             actor->vtable->StartPowerAttackCoolDown(actor);
-        ActorValueInfo* costValue = Actor_GetActionCostActorValue(actor);
+        ActorValueInfo* ravToDrain = Actor_GetActionCostActorValue(actor);
         float drain = CombatFormulas_CalcAttackActionPointsDrain(&actor->actorValueOwner, *attackData, &weapon);
         if (drain > 0.0f) {
-            float before = actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, costValue);
-            actor->actorValueOwner.vtable->ModActorValue(&actor->actorValueOwner, 2, costValue, -drain);
-            if (!(actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, costValue) > 0.0f) && actor->currentProcess != nullptr) {
-                float rate = Actor_GetRestoreActorValueRate(actor, costValue);
-                AIProcess_SetRegenDelay(actor->currentProcess, costValue, (drain - before) / rate);
+            float before = actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, ravToDrain);
+            actor->actorValueOwner.vtable->ModActorValue(&actor->actorValueOwner, 2, ravToDrain, -drain);
+            if (!(actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, ravToDrain) > 0.0f) && actor->currentProcess != nullptr) {
+                float rate = Actor_GetRestoreActorValueRate(actor, ravToDrain);
+                AIProcess_SetRegenDelay(actor->currentProcess, ravToDrain, (drain - before) / rate);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[39], nullptr);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[35], nullptr);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[42], nullptr);
                 if (actor == TESObjectREFR_pPlayerRefr)
-                    SendHUDMessage_SendFlashMeterMessage(costValue);
+                    SendHUDMessage_SendFlashMeterMessage(ravToDrain);
             }
         } else if (actor == TESObjectREFR_pPlayerRefr && PowerArmor_QActorInPowerArmor(actor)) {
             PowerArmor_DrainPlayerBattery(fPowerArmorPowerDrainPerMeleeAttack_uValue_str);
@@ -523,9 +523,9 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
         if (target != nullptr && (Actor_GetGhost(target) || target == actor))
             target = nullptr;
 
-        float sweep = 0.0f;
-        BGSEntryPoint_HandleEntryPoint(50, actor, &weapon, &sweep);
-        if (sweep != 0.0f) {
+        float fsweep = 0.0f;
+        BGSEntryPoint_HandleEntryPoint(50, actor, &weapon, &fsweep);
+        if (fsweep != 0.0f) {
             SweepAttackFunctor visitor;
             visitor.attackData = *attackData;
             visitor.equipIndex = aEquipIndex;

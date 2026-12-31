@@ -648,8 +648,8 @@ public:
 // src: PC_PDB_2019 0x140f28eb0
 void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
   PathingStreamSaveGame saveStream(&arStream);
-  Actor *pSavedActor = arStream.GetActor();
-  if (pSavedActor && Actor_ShouldSaveAnimationData(pSavedActor)) {
+  Actor *psavingActor = arStream.GetActor();
+  if (psavingActor && Actor_ShouldSaveAnimationData(psavingActor)) {
     SaveMessages(saveStream, spMessagesA);
     SaveWarpMessages(saveStream, WarpToMessagesA);
   } else {
@@ -695,7 +695,7 @@ void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
   saveAgents.pStream = &saveStream;
   BSTArray_ForEach_SaveAgent(&spAgentsA, saveAgents);
 
-  if (pSavedActor && Actor_ShouldSaveAnimationData(pSavedActor)) {
+  if (psavingActor && Actor_ShouldSaveAnimationData(psavingActor)) {
     saveStream.Write(true);
     if (spIdleMessage) {
       saveStream.Write(true);
@@ -1064,12 +1064,12 @@ uint32_t Unknown::BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, co
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(OptWarpToMessage));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(OptWarpToMessage));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<OptWarpToMessage*>(data) + index) OptWarpToMessage(aP0, aP1, aP2);
+    if (iindex != 0xffffffff) {
+        new (static_cast<OptWarpToMessage*>(data) + iindex) OptWarpToMessage(aP0, aP1, aP2);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_OptWarpToMessage
 

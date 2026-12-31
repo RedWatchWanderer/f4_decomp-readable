@@ -669,9 +669,9 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
   AutoMemContext current(kScript, true, 0, 0);
   TESQuest *quest = 0;
   if (aEvt.usQuestStageID != TESQuestStage_usInvalidStageIndexC) {
-    TESForm *form = TESForm::GetFormByNumericID(aEvt.uiSceneFormID);
-    if (form && form->formType == 126)
-      quest = static_cast<BGSScene *>(form)->pParentQuest;
+    TESForm *psceneForm = TESForm::GetFormByNumericID(aEvt.uiSceneFormID);
+    if (psceneForm && psceneForm->formType == 126)
+      quest = static_cast<BGSScene *>(psceneForm)->pParentQuest;
   }
   BSFixedString objName, funcName;
   rFragmentSystem.GetSceneActionFragment(aEvt.uiSceneFormID, aEvt.uiActionID,
@@ -890,11 +890,11 @@ BSEventNotifyControl
 FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
                                    BSTEventSource<TESSceneEvent> *) {
   AutoMemContext current(kScript, true, 0, 0);
-  TESQuest *quest = 0;
+  TESQuest *pquest = 0;
   if (aEvt.usQuestStageID != TESQuestStage_usInvalidStageIndexC) {
-    TESForm *form = TESForm::GetFormByNumericID(aEvt.uiSceneFormID);
-    if (form && form->formType == 126)
-      quest = static_cast<BGSScene *>(form)->pParentQuest;
+    TESForm *psceneForm = TESForm::GetFormByNumericID(aEvt.uiSceneFormID);
+    if (psceneForm && psceneForm->formType == 126)
+      pquest = static_cast<BGSScene *>(psceneForm)->pParentQuest;
   }
   BSFixedString objName, funcName, eventName;
   if (aEvt.eType == 0) {
@@ -908,7 +908,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
   ArgumentFiller zero = BSScript::ZeroFunctionArguments;
   QuestSetter setter = {&aEvt};
   GameVM_DispatchFragment(&rGameVM, aEvt.uiSceneFormID, objName, funcName,
-                EventFunction(zero), eventName, EventFunction(zero), quest,
+                EventFunction(zero), eventName, EventFunction(zero), pquest,
                 aEvt.usQuestStageID, aEvt.spCallback, SetterFunction(setter));
   return kContinue;
 }
@@ -1079,11 +1079,11 @@ FragmentEventHandler::ProcessEvent(const TESScenePhaseEvent &aEvt,
     ~ScopedMemoryContext() { etMemContextS = saved; }
   } context;
   {
-    TESQuest *quest = 0;
+    TESQuest *pquest = 0;
     if (aEvt.stage != TESQuestStage_usInvalidStageIndexC) {
-      TESForm *form = TESForm_GetFormByNumericID(aEvt.sceneID);
-      if (form && form->formType == 126)
-        quest = static_cast<BGSScene *>(form)->parentQuest;
+      TESForm *psceneForm = TESForm_GetFormByNumericID(aEvt.sceneID);
+      if (psceneForm && psceneForm->formType == 126)
+        pquest = static_cast<BGSScene *>(psceneForm)->parentQuest;
     }
     BSFixedString objName, funcName, eventName;
     if (aEvt.type == 0) {
@@ -1104,7 +1104,7 @@ FragmentEventHandler::ProcessEvent(const TESScenePhaseEvent &aEvt,
                   ArgumentFunction(std::allocator_arg, Allocator(),
                                    SingleSimpleArgument<unsigned>(
                                        aEvt.phaseIndex + 1, spVM)),
-                  quest, aEvt.stage, aEvt.callback, SceneNameFunction(aEvt));
+                  pquest, aEvt.stage, aEvt.callback, SceneNameFunction(aEvt));
   }
   return Continue;
 }

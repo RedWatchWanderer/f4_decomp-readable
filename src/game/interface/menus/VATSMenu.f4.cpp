@@ -1494,20 +1494,20 @@ void VatsMenuObj::CollectTargetableParts() {
   if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(this, sptarget)) {
     Actor *ptargetActor =
         sptarget.m_pObject->cFormType == 65 ? static_cast<Actor *>(sptarget.m_pObject) : 0;
-    BGSBodyPartData *parts = ptargetActor ? Actor_GetBodyPartData(ptargetActor) : 0;
+    BGSBodyPartData *ppartData = ptargetActor ? Actor_GetBodyPartData(ptargetActor) : 0;
     NiPointer<NiAVObject> sptarget3D(Get3D(sptarget));
     if (sptarget3D.m_pObject) {
-      if (parts) {
+      if (ppartData) {
         bool brestricted =
             reinterpret_cast<KeywordInterface *>(static_cast<IKeywordFormBase *>(sptarget.m_pObject))
                 ->HasKeyword(VATSRestrictedTarget_DO_pForm, 0);
         lambda_eef387d645cbda73c6cac67e00eaf5b4 collector = {this, brestricted, ptargetActor,
                                                              sptarget3D};
         if (bMeleeAttacking) {
-          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, BGSBodyPartDefs::LIMB_HEAD_1))
+          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(ppartData, BGSBodyPartDefs::LIMB_HEAD_1))
             collector(*part);
         }
-        parts->ForEachPart(collector);
+        ppartData->ForEachPart(collector);
       } else {
         unsigned index = BSTArray_Add_PartInfo_896(&targetParts, nullptr, sptarget3D);
         BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> effect(
@@ -2980,12 +2980,12 @@ uint32_t Unknown_Array::BSTArray_Add_3_2944(const Unknown_Item& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacityAndFlag & 0x7fffffff, sizeof(Unknown_Item));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacityAndFlag & 0x7fffffff, sizeof(Unknown_Item));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (GetData() + index) Unknown_Item(aValue);
+    if (iindex != 0xffffffff) {
+        new (GetData() + iindex) Unknown_Item(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_3_2944
 

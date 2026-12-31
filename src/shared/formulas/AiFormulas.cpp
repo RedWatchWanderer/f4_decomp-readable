@@ -176,21 +176,21 @@ public:
 
 float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSelling, TESObjectREFR* apRefTarget)
 {
-    float fPriceFactor;
+    float fmult;
     if (abSelling)
     {
-        fPriceFactor = real_3f800000 / (fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd);
-        fPriceFactor = (fPriceFactor >= 0.0f)
-            ? ((fPriceFactor > real_3f800000) ? real_3f800000 : fPriceFactor)
+        fmult = real_3f800000 / (fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd);
+        fmult = (fmult >= 0.0f)
+            ? ((fmult > real_3f800000) ? real_3f800000 : fmult)
             : real_3f800000;
     }
     else
     {
-        fPriceFactor = fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd;
-        fPriceFactor = (fPriceFactor >= real_3f800000) ? fPriceFactor : real_3f800000;
+        fmult = fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd;
+        fmult = (fmult >= real_3f800000) ? fmult : real_3f800000;
     }
 
-    float fnewPrice = fPriceFactor * afBaseValue;
+    float fnewPrice = fmult * afBaseValue;
     BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(
         abSelling ? BGSEntryPoint::eBarterSell : BGSEntryPoint::eBarterBuy,

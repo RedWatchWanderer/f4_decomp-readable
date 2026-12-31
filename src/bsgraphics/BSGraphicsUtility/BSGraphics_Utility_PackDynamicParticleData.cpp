@@ -374,7 +374,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
     }
     XMVECTOR kUp = XMVectorSet(akModel[0].x, akModel[0].y, akModel[0].z, 0.0f);
     XMVECTOR kRight = XMVectorSet(akModel[1].x, akModel[1].y, akModel[1].z, 0.0f);
-    XMVECTOR kFacing = XMVector3Cross(kRight, kUp);
+    XMVECTOR kModelNormal = XMVector3Cross(kRight, kUp);
     float fAspect = pkData->fAspectRatio;
     XMVECTOR kScaledUp = XMVectorScale(kUp, 1.0f / fAspect);
 
@@ -398,7 +398,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
         const unsigned char* indices;
     };
     ParticleAttributes attributes(pkData);
-    NiPoint3 kCenter = apGeom->kModelBound.m_kCenter;
+    NiPoint3 posadjust = apGeom->kModelBound.m_kCenter;
 
     // Q14: Store the view direction as three floats before constructing the sorter.
     NiPoint3 viewdir;
@@ -428,9 +428,9 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
 
             if (pkData->flagBytes.high & 1)
             {
-                XMVECTOR kVelocity = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(kVelocity, kUp), kUp),
-                                                      XMVectorMultiply(XMVector3Dot(kVelocity, kRight), kRight));
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
+                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
+                                                      XMVectorMultiply(XMVector3Dot(vel, kRight), kRight));
                 float fSpeed = XMVectorGetX(XMVector3Length(kPlaneVelocity));
                 float fSpeed2 = pkData->fSpeedToAspectSpeed2;
                 float fSpeed1 = pkData->fSpeedToAspectSpeed1;
@@ -441,7 +441,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
                 kScaledUp = XMVectorScale(kUp, 1.0f / fAspect);
             }
 
-            XMVECTOR kQuat = XMQuaternionRotationNormal(XMVector3Normalize(XMVectorNegate(kFacing)), fRotation);
+            XMVECTOR kQuat = XMQuaternionRotationNormal(XMVector3Normalize(XMVectorNegate(kModelNormal)), fRotation);
             // Q14: Rotate both axes before scaling either one.
             XMVECTOR kRotatedUp = XMVector3Rotate(kScaledUp, kQuat);
             XMVECTOR kRotatedRight = XMVector3Rotate(kRight, kQuat);
@@ -450,7 +450,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
             XMVECTOR kPlus = XMVectorAdd(kCornerRight, kCornerUp);
             XMVECTOR kMinus = XMVectorSubtract(kCornerUp, kCornerRight);
 
-            NiPoint3 adjustpos = kPosition - kCenter;
+            NiPoint3 adjustpos = kPosition - posadjust;
             XMVECTOR kPos = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&adjustpos));
             XMVECTOR kCorner0 = XMVectorSubtract(kPos, kPlus);
             XMVECTOR kCorner1 = XMVectorSubtract(kPos, kMinus);
@@ -486,9 +486,9 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
             bool bSpeedToAspect = (pkData->flagBytes.high & 1) != 0;
             if (bSpeedToAspect)
             {
-                XMVECTOR kVelocity = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(kVelocity, kUp), kUp),
-                                                      XMVectorMultiply(XMVector3Dot(kVelocity, kRight), kRight));
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
+                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
+                                                      XMVectorMultiply(XMVector3Dot(vel, kRight), kRight));
                 float fSpeed = XMVectorGetX(XMVector3Length(kPlaneVelocity));
                 float fSpeed2 = pkData->fSpeedToAspectSpeed2;
                 float fSpeed1 = pkData->fSpeedToAspectSpeed1;
@@ -500,10 +500,10 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
             bool bVelocityAligned = (pkData->flagBytes.low & 1) != 0;
             if (bVelocityAligned)
             {
-                XMVECTOR kVelocity = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                kUp = XMVector3Normalize(XMVectorAdd(XMVectorMultiply(XMVector3Dot(kVelocity, kUp), kUp),
-                                                     XMVectorMultiply(XMVector3Dot(kVelocity, kRight), kRight)));
-                kRight = XMVector3Cross(kUp, kFacing);
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
+                kUp = XMVector3Normalize(XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
+                                                     XMVectorMultiply(XMVector3Dot(vel, kRight), kRight)));
+                kRight = XMVector3Cross(kUp, kModelNormal);
             }
             if (bSpeedToAspect || bVelocityAligned)
             {
@@ -516,7 +516,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
             XMVECTOR kPlus = XMVectorScale(kPlusAxis, fScale);
             XMVECTOR kMinus = XMVectorScale(kMinusAxis, fScale);
 
-            NiPoint3 adjustpos = kPosition - kCenter;
+            NiPoint3 adjustpos = kPosition - posadjust;
             XMVECTOR kPos = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&adjustpos));
             XMVECTOR kCorner0 = XMVectorSubtract(kPos, kPlus);
             XMVECTOR kCorner1 = XMVectorSubtract(kPos, kMinus);

@@ -213,28 +213,28 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
     }
     else if (TerminalMenuUtils_spTerminalRef && arMessage.eType == UI_MESSAGE_TYPE_SCALEFORM && arMessage.QData())
     {
-        const BSUIMessageData* pdata = static_cast<const BSUIMessageData*>(arMessage.QData());
-        if (pdata)
+        const BSUIMessageData* pmessage = static_cast<const BSUIMessageData*>(arMessage.QData());
+        if (pmessage)
         {
-            if (pdata->fixedData == "SetExitButtonText")
+            if (pmessage->fixedData == "SetExitButtonText")
             {
-                BSString strbuttonText(pdata->bData ? sBack.uValue.str : sExit.uValue.str);
+                BSString strbuttonText(pmessage->bData ? sBack.uValue.str : sExit.uValue.str);
                 Scaleform::GFx::Value buttonText(strbuttonText.c_str());
                 MenuObj.Invoke("SetExitButtonText", 0, &buttonText, 1);
                 eResult = UI_MESSAGE_RESULT_HANDLED;
             }
-            else if (pdata->fixedData == "SetHolotapeButtonText")
+            else if (pmessage->fixedData == "SetHolotapeButtonText")
             {
                 BSString strbuttonText;
                 Scaleform::GFx::Value buttonText;
                 BSPointerHandle<TESObjectREFR> href;
                 unsigned int uiIndex;
                 unsigned short usFlags;
-                BGSNote* pholotape = TerminalMenuUtils::GetCurrentHolotape(href, uiIndex, usFlags);
-                if (pholotape)
+                BGSNote* pcurrentHolotape = TerminalMenuUtils::GetCurrentHolotape(href, uiIndex, usFlags);
+                if (pcurrentHolotape)
                 {
                     const char* pformat = sEjectTape.uValue.str;
-                    strbuttonText.SPrintF("%s: %s", pformat, pholotape->kFullName.GetFullName());
+                    strbuttonText.SPrintF("%s: %s", pformat, pcurrentHolotape->kFullName.GetFullName());
                 }
                 else
                 {
@@ -244,7 +244,7 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
                 MenuObj.Invoke("SetHolotapeButtonText", 0, &buttonText, 1);
                 eResult = UI_MESSAGE_RESULT_HANDLED;
             }
-            else if (pdata->fixedData == "ToggleHolotapeButtonState")
+            else if (pmessage->fixedData == "ToggleHolotapeButtonState")
             {
                 MenuObj.Invoke("ToggleHolotapeButtonState");
                 TerminalMenuUtils_bHolotapeButtonVisible = true;

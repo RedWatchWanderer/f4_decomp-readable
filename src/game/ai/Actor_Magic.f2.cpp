@@ -102,8 +102,8 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
   bool dead = methods->isDead(this, false);
   arfWhen = 0;
   arfDamage = 0;
-  float damage = 0, total = 0, longest = 0;
-  float dual = abDualCast ? MagicFormulas_CalcDualCastingEffectivenessMult(apCaster ? &apCaster->values : 0,
+  float finstantHealthDamage = 0, total = 0, longest = 0;
+  float fpower = abDualCast ? MagicFormulas_CalcDualCastingEffectivenessMult(apCaster ? &apCaster->values : 0,
                                           MagicItem_GetCost(apSpell, apCaster))
                           : 1.0f;
   for (unsigned i = 0; i < apSpell->size; ++i) {
@@ -126,13 +126,13 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
     float duration = float(EffectItem_GetDuration(effect));
     if (abDualCast) {
       if (effect->pEffectSetting->flag(22))
-        duration *= dual;
+        duration *= fpower;
       if (effect->pEffectSetting->flag(21))
-        magnitude *= dual;
+        magnitude *= fpower;
     }
     magnitude *=
         magicTarget.methods->effectiveness(&magicTarget, apSpell, effect, 0);
-    damage += magnitude;
+    finstantHealthDamage += magnitude;
     if (duration > 0) {
       total += duration * magnitude;
       if (duration > longest)
@@ -140,17 +140,17 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
     }
   }
   ActorValueInfo *hpInfo = BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
-  float hp = values.GetValue(*hpInfo);
+  float fcurrentHealth = values.GetValue(*hpInfo);
   ActorValueInfo *wardInfo = BSTSingletonImplicit_ActorValue_QInstance().pWARD_POWER;
   float ward = values.GetValue(*wardInfo);
   if (ward > 0) {
-    damage -= ward;
+    finstantHealthDamage -= ward;
     total -= ward;
   }
-  arfDamage = damage;
-  if (hp - damage <= 0) {
+  arfDamage = finstantHealthDamage;
+  if (fcurrentHealth - finstantHealthDamage <= 0) {
     dead = true;
-  } else if (hp - total <= 0) {
+  } else if (fcurrentHealth - total <= 0) {
     arfWhen = longest;
     dead = true;
     arfDamage += total;

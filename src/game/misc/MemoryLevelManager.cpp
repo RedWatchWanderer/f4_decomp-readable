@@ -1181,12 +1181,12 @@ bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** arpEntry)
     }
     _mm_mfence();
     bool result;
-    Node* node = head;
-    if (node)
+    Node* pentry = head;
+    if (pentry)
     {
-        *arpEntry = node;
-        head = node->next;
-        node->next = 0;
+        *arpEntry = pentry;
+        head = pentry->next;
+        pentry->next = 0;
         result = true;
         if (!head)
             tail = &head;

@@ -107,10 +107,10 @@ struct BSTempEffect {
 // BSTempEffectWeaponBlood::Update  // src: PDB 1.10.155
 char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTimeDelta)
 {
-    char bResult = BSTempEffect_Update(pThis, afTimeDelta);
+    char bkeep = BSTempEffect_Update(pThis, afTimeDelta);
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
 
-    if (!bResult) {
+    if (!bkeep) {
         float fDiff = pThis->fAge - pThis->fLifetime;
         float fFade = fWeaponBloodFadeDuration_uValue_str;
         if (fDiff <= fFade) {
@@ -137,6 +137,6 @@ char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTime
         BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(BSTempEffectWeaponBlood_EffectMap_at_8, BSTempEffectWeaponBlood_EffectMap_pTable, aiCRC, &arKey, &arFunctor);
     }
 
-    return bResult;
+    return bkeep;
 }
 }   // namespace ns_BSTempEffectWeaponBlood_Update

@@ -346,12 +346,12 @@ bool BSScript::Internal::VirtualMachine::BindNativeMethod(IFunction* apFunction)
 {
     AutoMemContext context(0x15);
     BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> spfunction(apFunction);
-    const BSFixedString& typeName = apFunction->GetObjectTypeName();
+    const BSFixedString& sobjName = apFunction->GetObjectTypeName();
     ObjectTypeInfoPtr pobjType;
     kTypeInfoLock.Lock();
-    if (!kObjectTypeMap.GetAt(typeName, pobjType) || !pobjType) {
-        pobjType = new ObjectTypeInfo(typeName);
-        kObjectTypeMap.table.SetAt(typeName, pobjType);
+    if (!kObjectTypeMap.GetAt(sobjName, pobjType) || !pobjType) {
+        pobjType = new ObjectTypeInfo(sobjName);
+        kObjectTypeMap.table.SetAt(sobjName, pobjType);
     }
     bool bound = pobjType->BindNativeFunction(apFunction, rkErrorLogger);
     kTypeInfoLock.Unlock();

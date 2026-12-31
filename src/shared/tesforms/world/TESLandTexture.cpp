@@ -498,9 +498,9 @@ bool TESLandTexture::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_TNAM: {
@@ -769,10 +769,10 @@ struct TESLandTexture
 
 float TESLandTexture::TESLandTexture_GetHavokFrictionValue() const
 {
-    float v = HavokData_cFriction * real_3c23d70a;
-    if (v > real_3f800000)
-        v = real_3f800000;
-    return v;
+    float fretval = HavokData_cFriction * real_3c23d70a;
+    if (fretval > real_3f800000)
+        fretval = real_3f800000;
+    return fretval;
 }
 }   // namespace ns_TESLandTexture_GetHavokFrictionValue
 
@@ -791,10 +791,10 @@ extern const float real_3c23d70a;
 float TESLandTexture::GetHavokRestitutionValue()
 {
     float maximum = real_3ffeb852;
-    float value = HavokData_cRestitution * real_3c23d70a;
-    if (value > maximum)
+    float fretval = HavokData_cRestitution * real_3c23d70a;
+    if (fretval > maximum)
         return maximum;
-    return value;
+    return fretval;
 }
 }   // namespace ns_TESLandTexture_GetHavokRestitutionValue
 
@@ -1465,10 +1465,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_TESGrass_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (apDeallocateFn != nullptr) {
                 apDeallocateFn(self[1], apArg);
@@ -1479,8 +1479,8 @@ void BSSimpleList_TESGrass_RemoveAll(void** self, void (*apDeallocateFn)(void*, 
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

@@ -1428,13 +1428,13 @@ namespace GameScript
     // src: PC_PDB_2019 0x1412ec5b0 (in an anonymous namespace in the game)
     bool FormPassesFilter(const TESForm* apFormToCheck, uint64_t ahFormToCheckAgainst, const BSScript::IObjectHandlePolicy& aHandlePolicy)
     {
-        bool bPasses = ahFormToCheckAgainst == aHandlePolicy.EmptyHandle();
-        if (!bPasses && apFormToCheck)
+        bool bretVal = ahFormToCheckAgainst == aHandlePolicy.EmptyHandle();
+        if (!bretVal && apFormToCheck)
         {
-            const TESForm* pFilterForm = static_cast<const TESForm*>(aHandlePolicy.GetObjectForHandle(0, ahFormToCheckAgainst));
-            if (pFilterForm)
+            const TESForm* pform = static_cast<const TESForm*>(aHandlePolicy.GetObjectForHandle(0, ahFormToCheckAgainst));
+            if (pform)
             {
-                bPasses = GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler(apFormToCheck, pFilterForm);
+                bretVal = GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler(apFormToCheck, pform);
             }
             else
             {
@@ -1452,7 +1452,7 @@ namespace GameScript
                             {
                                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > paliasedObj(pQuest->GetAliasedRef(pAlias->uiAliasID));
                                 if (paliasedObj)
-                                    bPasses = paliasedObj->uiFormID == pRef->uiFormID;
+                                    bretVal = paliasedObj->uiFormID == pRef->uiFormID;
                             }
                         }
                         else if (ehandleType == 0xa5)
@@ -1460,13 +1460,13 @@ namespace GameScript
                             const BGSRefCollectionAlias* pCollection = static_cast<const BGSRefCollectionAlias*>(aHandlePolicy.GetObjectForHandle(0xa5, ahFormToCheckAgainst));
                             TESQuest* pQuest = pCollection ? pCollection->GetOwningQuest() : 0;
                             if (pQuest)
-                                bPasses = pQuest->FindRefInCollectionAlias(*pCollection, *TESForm::GetFormByNumericID(pRef->uiFormID)->AsReference()) != 0xffffffff;
+                                bretVal = pQuest->FindRefInCollectionAlias(*pCollection, *TESForm::GetFormByNumericID(pRef->uiFormID)->AsReference()) != 0xffffffff;
                         }
                     }
                 }
             }
         }
-        return bPasses;
+        return bretVal;
     }
 }
 }   // namespace ns_GameScript_FormPassesFilter_uint64
@@ -1710,22 +1710,22 @@ bool GameScript::HitFilterSet::Load(
     {
         count = out;
     }
-    bool ok = (status == 0);
+    bool retVal = (status == 0);
 
     filters.Clear();
 
     uint32_t index = 0;
-    while (ok && index < count)
+    while (retVal && index < count)
     {
         HitFilter newFilter;
-        ok = GameScript_HitFilter_Load(&newFilter, aHandleReaderWriter, aStorage);
-        if (ok)
+        retVal = GameScript_HitFilter_Load(&newFilter, aHandleReaderWriter, aStorage);
+        if (retVal)
         {
             filters.PushBack(newFilter);
         }
         ++index;
     }
-    return ok;
+    return retVal;
 }
 }   // namespace ns_GameScript_HitFilterSet_Load
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2371,9 +2371,9 @@ bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const 
     if (error == 0) {
         total = count;
     }
-    bool result = error == 0;
+    bool bretVal = error == 0;
     filters.Clear();
-    for (uint32_t i = 0; result && i < total; ++i) {
+    for (uint32_t i = 0; bretVal && i < total; ++i) {
         Unknown_Filter newFilter;
         newFilter.formID = 0;
         newFilter.match = true;
@@ -2383,16 +2383,16 @@ bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const 
         uint8_t matchByte;
         if (read && aStorage.Read(1, &matchByte) == 0) {
             match = matchByte;
-            result = true;
+            bretVal = true;
         } else {
-            result = false;
+            bretVal = false;
         }
         newFilter.match = match != 0;
-        if (result) {
+        if (bretVal) {
             filters.Add(newFilter);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameScript_MagicEffectApplyFilterSet_Load
 
@@ -7758,25 +7758,25 @@ struct LoadKeyFunctor {
 bool GameScript_LoadMap_HitFilterSet(FilterSetMap& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
                    const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid)
 {
-    uint32_t uiSize = 0;
-    bool bretVal = aStorage.ReadValue(uiSize) == BSStorageDefs::kSuccess;
-    aMapToLoad.reserve(uiSize);
+    uint32_t valueCount = 0;
+    bool retVal = aStorage.ReadValue(valueCount) == BSStorageDefs::kSuccess;
+    aMapToLoad.reserve(valueCount);
     ObjectPtr key;
 
-    for (uint32_t i = 0; bretVal && i < uiSize; ++i)
+    for (uint32_t i = 0; retVal && i < valueCount; ++i)
     {
         bool entryValid = true;
-        bretVal = aLoadKeyFunctor(key, entryValid);
-        if (bretVal)
+        retVal = aLoadKeyFunctor(key, entryValid);
+        if (retVal)
         {
             FilterSetPtr spnewValue(new HitFilterSet);
-            bretVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bretVal && entryValid && !spnewValue->IsEmpty())
+            retVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !spnewValue->IsEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bretVal;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_HitFilterSet
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -8086,25 +8086,25 @@ struct LoadKeyFunctor {
 bool GameScript_LoadMap_MagicEffectApplyFilterSet(FilterSetMap& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
                    const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid)
 {
-    uint32_t uiSize = 0;
-    bool bretVal = aStorage.ReadValue(uiSize) == BSStorageDefs::kSuccess;
-    aMapToLoad.reserve(uiSize);
+    uint32_t valueCount = 0;
+    bool retVal = aStorage.ReadValue(valueCount) == BSStorageDefs::kSuccess;
+    aMapToLoad.reserve(valueCount);
     ObjectPtr key;
 
-    for (uint32_t i = 0; bretVal && i < uiSize; ++i)
+    for (uint32_t i = 0; retVal && i < valueCount; ++i)
     {
         bool entryValid = true;
-        bretVal = aLoadKeyFunctor(key, entryValid);
-        if (bretVal)
+        retVal = aLoadKeyFunctor(key, entryValid);
+        if (retVal)
         {
             FilterSetPtr spnewValue(new MagicEffectApplyFilterSet);
-            bretVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bretVal && entryValid && !spnewValue->IsEmpty())
+            retVal = spnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !spnewValue->IsEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bretVal;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_MagicEffectApplyFilterSet
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -8494,11 +8494,11 @@ bool GameScript_LoadMap_HitRegistrationList(BSTHashMap<unsigned __int64, ListPtr
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage,
     bool& arDataValid)
 {
-    uint32_t uiCount = 0;
-    bool bResult = aStorage.Read(uiCount) == BSStorageDefs::kErrorNone;
-    aMapToLoad.Reserve(uiCount);
+    uint32_t valueCount = 0;
+    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    aMapToLoad.Reserve(valueCount);
     unsigned __int64 key;
-    for (uint32_t i = 0; bResult && i < uiCount; ++i) {
+    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
         bool entryValid = true;
         bResult = aLoadKeyFunctor(key);
         if (bResult) {
@@ -8897,11 +8897,11 @@ bool GameScript_LoadMap_MagicEffectApplyRegistrationList(BSTHashMap<unsigned __i
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage,
     bool& arDataValid)
 {
-    uint32_t uiCount = 0;
-    bool bResult = aStorage.Read(uiCount) == BSStorageDefs::kErrorNone;
-    aMapToLoad.Reserve(uiCount);
+    uint32_t valueCount = 0;
+    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    aMapToLoad.Reserve(valueCount);
     unsigned __int64 key;
-    for (uint32_t i = 0; bResult && i < uiCount; ++i) {
+    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
         bool entryValid = true;
         bResult = aLoadKeyFunctor(key);
         if (bResult) {

@@ -220,21 +220,21 @@ bool NiBlendPoint3Interpolator::BlendValues(float fTime, NiObjectNET *pkInterpTa
                                             NiPoint3 &kValue) {
   valid = false;
   value = NiPoint3_ZERO;
-  float totalWeight = 1.0f;
-  for (unsigned char i = 0; i < arraySize; ++i) {
-    NiInterpolator *child = items[i].interpolator;
-    if (child && items[i].normalizedWeight > 0.0f) {
+  float fTotalNormalizedWeight = 1.0f;
+  for (unsigned char uc = 0; uc < arraySize; ++uc) {
+    NiInterpolator *pkInterpolator = items[uc].interpolator;
+    if (pkInterpolator && items[uc].normalizedWeight > 0.0f) {
       NiPoint3 kvalue2;
-      float sampleTime = fTime;
-      if (!updateTime(i, sampleTime)) {
-        totalWeight -= items[i].normalizedWeight;
+      float fUpdateTime = fTime;
+      if (!updateTime(uc, fUpdateTime)) {
+        fTotalNormalizedWeight -= items[uc].normalizedWeight;
         continue;
       }
-      if (child->methods->update(child, sampleTime, pkInterpTarget, kvalue2)) {
-        value += kvalue2 * items[i].normalizedWeight;
+      if (pkInterpolator->methods->update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
+        value += kvalue2 * items[uc].normalizedWeight;
         valid = true;
       } else {
-        totalWeight -= items[i].normalizedWeight;
+        fTotalNormalizedWeight -= items[uc].normalizedWeight;
       }
     }
   }
@@ -243,7 +243,7 @@ bool NiBlendPoint3Interpolator::BlendValues(float fTime, NiObjectNET *pkInterpTa
     kValue = value;
     return false;
   }
-  value *= 1.0f / totalWeight;
+  value *= 1.0f / fTotalNormalizedWeight;
   kValue = value;
   return true;
 }

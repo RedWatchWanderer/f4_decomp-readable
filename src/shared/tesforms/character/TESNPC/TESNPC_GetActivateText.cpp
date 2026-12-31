@@ -622,7 +622,7 @@ extern SettingT<INISettingCollection> sLanguage;
 // src: PC_PDB_2019 0x1405b6fe0
 bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
                              BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString) {
-  bool result = false;
+  bool bretVal = false;
   if (apItemActivated) {
     Actor *actor = apItemActivated->cFormType == 0x41
                        ? static_cast<Actor *>(apItemActivated)
@@ -637,7 +637,7 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
           arstrResultString.SPrintF("%s - %s",
                                     spcommander.m_pObject->GetDisplayFullName(),
                                     actor->GetDisplayFullName());
-        result = true;
+        bretVal = true;
       }
     }
     NiPointer<TESObjectREFR> spdroppedWeapon, spdroppedShieldTorchStaff;
@@ -653,11 +653,11 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
                    pPlayer_2->GetActorDoingPlayerCommand() != actor &&
                    actor && !actor->IsDead(false) &&
                    !pPlayer_2->ObjectCloseEnoughToPickUp(actor);
-    if (!result) {
-      result = true;
+    if (!bretVal) {
+      bretVal = true;
       if (actor && actor->GetCurrentScene() &&
           actor->GetCurrentScene()->QPlayerDialogueScene())
-        result = false;
+        bretVal = false;
       else if (command)
         arstrResultString.SPrintF(
             "%s\n%s", apItemActivated->GetDisplayFullName(), sAttack.uValue.str);
@@ -690,8 +690,8 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
         arstrResultString.SPrintF("%s\n%s",
                                   apItemActivated->GetDisplayFullName(), verb);
       } else
-        result = false;
+        bretVal = false;
     }
   }
-  return result;
+  return bretVal;
 }

@@ -268,17 +268,17 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
             bNextNodeSpeedNormalized ? IMovementState_DenormalizeSpeed(arData.pState, fNextNodeSpeed) : fNextNodeSpeed;
       }
       float heading = IMovementState_GetMovementHeading(arData.pState);
-      float angleDelta;
+      float fdeltaRequestToLastFrameYaw;
       if (movementDirection.x == 0 && movementDirection.y == 0)
-        angleDelta = real_40490fdb;
+        fdeltaRequestToLastFrameYaw = real_40490fdb;
       else {
-        angleDelta = movementDirection.GetZAngleFromVector() - heading;
-        if (angleDelta > real_40490fdb)
-          angleDelta = fmodf(angleDelta - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-        else if (angleDelta < real_c0490fdb)
-          angleDelta = fmodf(angleDelta - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+        fdeltaRequestToLastFrameYaw = movementDirection.GetZAngleFromVector() - heading;
+        if (fdeltaRequestToLastFrameYaw > real_40490fdb)
+          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - real_c0490fdb, real_40c90fdb) - real_40490fdb;
+        else if (fdeltaRequestToLastFrameYaw < real_c0490fdb)
+          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - real_c0490fdb, real_40c90fdb) + real_40490fdb;
       }
-      if (!bActorVectorToPathContributing && fabsf(angleDelta) < MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC && bPathFollowerTweenBackToPathCenter_uValue_str) {
+      if (!bActorVectorToPathContributing && fabsf(fdeltaRequestToLastFrameYaw) < MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC && bPathFollowerTweenBackToPathCenter_uValue_str) {
         PathVector actorToPathVector;
         _mm_store_ps(&actorToPathVector.x, *arData.pActorPosition - arData.position);
         actorToPathVector.z = 0;
@@ -298,11 +298,11 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         length = _mm_and_ps(length, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
         float magnitude = _mm_cvtss_f32(length);
         if (magnitude > threshold) {
-          float limit = (*reinterpret_cast<const MovementStateMethods *const *>(arData.pState))
+          float fmaxDelta = (*reinterpret_cast<const MovementStateMethods *const *>(arData.pState))
                             ->GetMaxSpeed(arData.pState) *
                         real_3d072b02 * arData.fDeltaTime;
-          if (!(magnitude < limit))
-            magnitude = limit;
+          if (!(magnitude < fmaxDelta))
+            magnitude = fmaxDelta;
           v = _mm_mul_ps(v, _mm_set1_ps(magnitude));
           float vY = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55));
           float vX = _mm_cvtss_f32(v);

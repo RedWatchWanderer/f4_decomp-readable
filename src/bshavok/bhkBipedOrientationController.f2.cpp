@@ -212,11 +212,11 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientation
     const bool holdAngles = static_cast<uint8_t>(flags >> 17) & 1;
     const float maximumDegrees = bhkCharacterController_fMaxSlopeDefaultS;
     const __m128 aimDirection = _mm_load_ps(rotDir.m128_f32);
-    const float limit = maximumDegrees * 0.0174532924f;
+    const float fmaxAngleC = maximumDegrees * 0.0174532924f;
 
     if (static_cast<uint8_t>(flags >> 26) & 1)
     {
-        float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_4_bhkBipedOrientationController) * -1.0f, limit);
+        float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_4_bhkBipedOrientationController) * -1.0f, fmaxAngleC);
         float difference = target - arCharCon->fRollAngle;
         if (difference != 0.0f)
             arCharCon->fRollAngle = difference * arCharCon->fPitchMult + arCharCon->fRollAngle;
@@ -228,7 +228,7 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientation
 
     if (static_cast<uint8_t>(flags >> 25) & 1)
     {
-        float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_8_bhkBipedOrientationController), limit);
+        float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_8_bhkBipedOrientationController), fmaxAngleC);
         float difference = target - arCharCon->fPitchAngle;
         if (difference != 0.0f)
             arCharCon->fPitchAngle = difference * arCharCon->fPitchMult + arCharCon->fPitchAngle;

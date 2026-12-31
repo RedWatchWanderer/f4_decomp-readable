@@ -1803,8 +1803,8 @@ bool GameScript::Internal::LOSEventData::Load(
     uint16_t a_version,
     BSScript::IVirtualMachine& arVM)
 {
-    uint64_t objHandle = 0;
-    bool ok = ReadUInt64(a_storage, objHandle);
+    uint64_t uiobjectID = 0;
+    bool ok = ReadUInt64(a_storage, uiobjectID);
 
     if (a_version < 13) {
         uint32_t viewerFormID = 0;
@@ -1835,7 +1835,7 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     }
 
-    if (!aSaveLoadInterface.GetReadableObject(objHandle, object)) {
+    if (!aSaveLoadInterface.GetReadableObject(uiobjectID, object)) {
         BSScript::Object* old = object;
         if (old) {
             object = 0;
@@ -1845,7 +1845,7 @@ bool GameScript::Internal::LOSEventData::Load(
             }
         }
 
-        HandleRefCapture cap = { &objHandle };
+        HandleRefCapture cap = { &uiobjectID };
         CachedErrorMessageStub errMsg(cap);
         arVM.ReportError(errMsg.base.base, 2);
     }

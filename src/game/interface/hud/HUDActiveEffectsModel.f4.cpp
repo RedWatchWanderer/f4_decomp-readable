@@ -817,8 +817,8 @@ public:
 int ValueEventSource::BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent(EventSink** arEvent)
 {
     BSAutoLock guard(&lock);
-    EventSink* sink = *arEvent;
-    sink->Receive(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
+    EventSink* rsink = *arEvent;
+    rsink->Receive(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
     return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent

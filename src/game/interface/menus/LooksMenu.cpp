@@ -796,12 +796,12 @@ void LooksMenu::ThrowPick()
     Main_spWorldRoot->camera->WindowPointToRay(static_cast<long>(LooksMenu_CursorLocation), static_cast<long>(LooksMenu_CursorLocation_y),
         origin, dir, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 
-    TESObjectREFR* reference = LooksMenu_uiSelectedCharacter && LooksMenuUtils_pTarget2 ? LooksMenuUtils_pTarget2 : LooksMenuUtils_pTarget1;
+    TESObjectREFR* pcurrentTarget = LooksMenu_uiSelectedCharacter && LooksMenuUtils_pTarget2 ? LooksMenuUtils_pTarget2 : LooksMenuUtils_pTarget1;
 
-    if (reference && reference->AsActor()) {
-        const SEX sex = static_cast<Actor*>(reference)->GetSex();
+    if (pcurrentTarget && pcurrentTarget->AsActor()) {
+        const SEX sex = static_cast<Actor*>(pcurrentTarget)->GetSex();
         LooksMenu_uiPickedRegionMask = 0;
-        LooksMenuUtils_eType = BSFaceGenUtils::PickFaceRegion(reference, origin, dir, LooksMenu_uiPickedRegionMask,
+        LooksMenuUtils_eType = BSFaceGenUtils::PickFaceRegion(pcurrentTarget, origin, dir, LooksMenu_uiPickedRegionMask,
             LooksMenuUtils_FaceRegionPickMask[sex], LooksMenuUtils_uiMaskWidth[sex], LooksMenuUtils_EditMode != kEyeRegionMode);
     }
 
@@ -1889,9 +1889,9 @@ void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*aFunctor)(Node
     NodeStub *node = this->list;
 
     if (node != 0) {
-        unsigned int count = this->count;
-        while (count != 0) {
-            --count;
+        unsigned int uisize = this->count;
+        while (uisize != 0) {
+            --uisize;
             if (node->field8 != 0) {
                 aFunctor(node, &node->field4);
                 node->field8 = 0;
@@ -1962,13 +1962,13 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -1976,18 +1976,18 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HeadPartType(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2042,21 +2042,21 @@ void bhkNPCollisionObject_GetCollisionFilterInfo(CollisionObject* object, uint32
 // src: reasoned name from setting collision filter bit 19 on the scene object and its descendants.
 uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalState* visitor)
 {
-    uint32_t index = 0;
+    uint32_t i = 0;
     uint32_t result = 0;
     if (object) {
-        CollisionObject* collision = *reinterpret_cast<CollisionObject**>(
+        CollisionObject* pcolObj = *reinterpret_cast<CollisionObject**>(
             reinterpret_cast<unsigned char*>(object) + 0x100);
-        if (collision) {
+        if (pcolObj) {
             typedef void* (*GetBody)(CollisionObject*);
-            GetBody* getBody = *reinterpret_cast<GetBody**>(collision);
-            if (getBody[25](collision)) {
+            GetBody* getBody = *reinterpret_cast<GetBody**>(pcolObj);
+            if (getBody[25](pcolObj)) {
                 uint32_t filterInfo;
-                bhkNPCollisionObject_GetCollisionFilterInfo(collision, &filterInfo);
+                bhkNPCollisionObject_GetCollisionFilterInfo(pcolObj, &filterInfo);
                 filterInfo = (filterInfo & 0xffff) | (1u << 19);
                 typedef void (*SetFilterInfo)(CollisionObject*, uint32_t);
-                SetFilterInfo* setFilter = *reinterpret_cast<SetFilterInfo**>(collision);
-                setFilter[48](collision, filterInfo);
+                SetFilterInfo* setFilter = *reinterpret_cast<SetFilterInfo**>(pcolObj);
+                setFilter[48](pcolObj, filterInfo);
             }
         }
 
@@ -2072,10 +2072,10 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
                     if (result == 1) {
                         break;
                     }
-                    NiAVObject* child = children->entries[index];
+                    NiAVObject* child = children->entries[i];
                     result = SetSceneCollisionFilterBit19(child, visitor);
-                    ++index;
-                } while (index < count);
+                    ++i;
+                } while (i < count);
             }
         }
     }
@@ -3562,9 +3562,9 @@ void BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAll
 
 void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_HeadPartType* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_HeadPartType* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_HeadPartType* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3583,23 +3583,23 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_HeadPartType* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_HeadPartType* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_HeadPartType
@@ -3673,29 +3673,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

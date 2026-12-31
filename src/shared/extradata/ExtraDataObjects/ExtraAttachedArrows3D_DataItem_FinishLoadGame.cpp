@@ -258,21 +258,21 @@ void ExtraAttachedArrows3D::DataItem::FinishLoadGame(
   NiPointer<NiNode> sploadedArrow3D;
   BSModelDB::Demand(pSource->GetModel(), sploadedArrow3D,
                     BSModelDB::DBTraits::ArgsType());
-  NiObject *clone = sploadedArrow3D ? sploadedArrow3D->Clone() : 0;
-  spArrow3D = clone ? clone->IsNode() : 0;
+  NiObject *pclone = sploadedArrow3D ? sploadedArrow3D->Clone() : 0;
+  spArrow3D = pclone ? pclone->IsNode() : 0;
   if (spArrow3D) {
     if (TESObjectREFR::HasAddonFlags(spArrow3D->IsNode()))
       TESObjectREFR::DetachAddonNodes(spArrow3D->IsNode());
     bhkWorld::RemoveObjects(spArrow3D, true, false);
     bhkUtilFunctions::RemoveHavokFromSceneGraph(spArrow3D);
     spArrow3D->m_uFlags |= 0x400;
-    bhkNPCollisionObject *collision = GetCollisionObjectByIndexInSceneGraph(
+    bhkNPCollisionObject *pcol = GetCollisionObjectByIndexInSceneGraph(
         ap3DRoot, index, true, true, true);
-    NiNode *parent = collision && collision->m_pkSceneObject
-                         ? collision->m_pkSceneObject->IsNode()
+    NiNode *pparent = pcol && pcol->m_pkSceneObject
+                         ? pcol->m_pkSceneObject->IsNode()
                          : 0;
-    if (parent) {
-      parent->AttachChild(spArrow3D, true);
+    if (pparent) {
+      pparent->AttachChild(spArrow3D, true);
       spArrow3D->m_kLocal.m_Translate = translate;
       spArrow3D->m_kLocal.m_Rotate = rotate;
       spArrow3D->m_kLocal.m_fScale = fabsf(scale);

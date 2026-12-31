@@ -86,9 +86,9 @@ public:
 NiObject* NiPSysEmitterCtlr::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kParticle);
-    NiPSysEmitterCtlr* clone = new NiPSysEmitterCtlr;
-    CopyMembers(clone, kCloning);
-    return clone;
+    NiPSysEmitterCtlr* pkObject = new NiPSysEmitterCtlr;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPSysEmitterCtlr_CreateClone
 

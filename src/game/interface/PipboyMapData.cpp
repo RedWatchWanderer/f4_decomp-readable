@@ -1581,7 +1581,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   uint64_t value2;
   int64_t *value3;
   int64_t *value4;
-  uint8_t *worldMapTextureName;
+  uint8_t *pworldMapTextureName;
   uint8_t *value6;
   uint8_t auStackX_10 [8];
 
@@ -1595,10 +1595,10 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x28)))((uint64_t)(value4));
     }
     BSFixedStringCS_dtor((uint64_t)(value3));
-    worldMapTextureName = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
+    pworldMapTextureName = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
     value6 = str_empty;
-    if (worldMapTextureName != (uint8_t *)0x0) {
-      value6 = worldMapTextureName;
+    if (pworldMapTextureName != (uint8_t *)0x0) {
+      value6 = pworldMapTextureName;
     }
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value6));
     value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC)));
@@ -2066,16 +2066,16 @@ void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* members, cons
 
 void PipboyMapData::PipboyMapData_UpdateWorldMapExtents()
 {
-    void* world = WorldCameraMode_DetermineMapWorld(this);
-    if (world)
+    void* pmapWorld = WorldCameraMode_DetermineMapWorld(this);
+    if (pmapWorld)
     {
-        MapCell* cell = TESWorldSpace_GetWorldMapData(world);
-        if (cell)
+        MapCell* pmapData = TESWorldSpace_GetWorldMapData(pmapWorld);
+        if (pmapData)
         {
             UpdatePipboyMapCorners((PipboyDataGroup*)this, pWorldMapExtents,
-                MapPoint(cell->left, cell->top),
-                MapPoint(cell->right, cell->top),
-                MapPoint(cell->left, cell->bottom));
+                MapPoint(pmapData->left, pmapData->top),
+                MapPoint(pmapData->right, pmapData->top),
+                MapPoint(pmapData->left, pmapData->bottom));
         }
     }
 }
@@ -2953,7 +2953,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
     const BSFixedString* arName,
     const BGSLocalizedString* aValue)
 {
-    void* v6;
+    void* pmember;
     __int64 aRhs[1];
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2961,23 +2961,23 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
         MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    v6 = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    pmember = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
 
-    if (v6 != nullptr)
+    if (pmember != nullptr)
     {
         BSFixedStringCS_ctor_2(aRhs, aValue);
-        PipboyValue_ctor(v6, thisPtr);
-        *(__int64*)v6 = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
-        BSFixedStringCS_ctor_2((void*)((char*)v6 + 0x18), aRhs);
+        PipboyValue_ctor(pmember, thisPtr);
+        *(__int64*)pmember = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
+        BSFixedStringCS_ctor_2((void*)((char*)pmember + 0x18), aRhs);
         BSFixedStringCS_dtor(aRhs);
     }
     else
     {
-        v6 = nullptr;
+        pmember = nullptr;
     }
 
-    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)v6);
-    return (PipboyPrimitiveValue_BGSLocalizedString*)v6;
+    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)pmember);
+    return (PipboyPrimitiveValue_BGSLocalizedString*)pmember;
 }
 }   // namespace ns_PipboyObject_CreateMember_BGSLocalizedString
 
@@ -3343,23 +3343,23 @@ extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Gr
     uint32_t ebp = 0;
     if (eax != 0) {
         do {
-            uint32_t ebx = 0;
+            uint32_t y = 0;
             if (eax != 0) {
                 do {
-                    void* rax = GridCellArray_Get(self, ebp, ebx);
-                    void* rcx = *static_cast<void**>(rax);
-                    if (rcx != nullptr && *(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
+                    void* rax = GridCellArray_Get(self, ebp, y);
+                    void* pcell = *static_cast<void**>(rax);
+                    if (pcell != nullptr && *(reinterpret_cast<uint8_t*>(pcell) + 0x44) == 8) {
                         if (apStartCell != nullptr) {
-                            if (apStartCell != rcx) {
+                            if (apStartCell != pcell) {
                                 goto next;
                             }
                             apStartCell = nullptr;
                         }
-                        TESObjectCELL_BuildLocalMapDoorList(rcx, *arFunctor);
+                        TESObjectCELL_BuildLocalMapDoorList(pcell, *arFunctor);
                     }
                 next:
-                    ++ebx;
-                } while (ebx < self->iDimension);
+                    ++y;
+                } while (y < self->iDimension);
             }
             eax = self->iDimension;
             ++ebp;
@@ -3546,8 +3546,8 @@ extern int PipboyMapData_lambda_dce3c2e4_operator_call(void* context, const void
 int BGSLocation::ForEachSpecialRef(void* aVisitor)
 {
     int result = 1;
-    uint32_t count = SpecialRefsA.base.size;
-    for (uint32_t index = 0; index < count && result == 1; ++index) {
+    uint32_t uicount = SpecialRefsA.base.size;
+    for (uint32_t index = 0; index < uicount && result == 1; ++index) {
         Item* entries = static_cast<Item*>(SpecialRefsA.allocator.data);
         result = PipboyMapData_lambda_dce3c2e4_operator_call(aVisitor, entries + index);
     }
@@ -4163,16 +4163,16 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_BSTSetKeyValuePolicy(EntryTab
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -7569,7 +7569,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_MapMarkerData() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -7591,19 +7591,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_MapMarkerData() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_MapMarkerData
@@ -7645,9 +7645,9 @@ void BSTScatterTableKernel_SetAt_PipboyMapData_3(Table_BSTScatterTableBase_Rehas
 
 void BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject(Table_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7666,23 +7666,23 @@ void BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject(Table_BSTScatterTab
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_PipboyMapData_3(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_PipboyMapData_3(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject
@@ -7723,9 +7723,9 @@ void BSTScatterTableKernel_SetAt_PipboyMapData_4(Table_BSTScatterTableBase_Rehas
 
 void BSTScatterTableBase_Rehash_PipboyMapData(Table_BSTScatterTableBase_Rehash_PipboyMapData* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_PipboyMapData* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_PipboyMapData* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7744,23 +7744,23 @@ void BSTScatterTableBase_Rehash_PipboyMapData(Table_BSTScatterTableBase_Rehash_P
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_PipboyMapData* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_PipboyMapData* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_PipboyMapData_4(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_PipboyMapData_4(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PipboyMapData
@@ -8207,28 +8207,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_MapMarkerData(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_MapMarkerData(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -8257,29 +8257,29 @@ bool BSTScatterTableKernel_SetAt_PipboyMapData_3(ScatterTable* table, ScatterEnt
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -8312,29 +8312,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_PipboyMapData_4(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

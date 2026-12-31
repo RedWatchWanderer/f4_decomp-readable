@@ -241,10 +241,10 @@ static inline void SetDepthMode(unsigned mode) {
 }
 // src: PC_PDB_2019 0x1428bf180
 void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
-    unsigned technique = uiCurrentTechniqueID;
-    ParticleProperty *property = apCurrentPass->property;
+    unsigned uitechniqueID = uiCurrentTechniqueID;
+    ParticleProperty *pprop = apCurrentPass->property;
     ShaderLayout *layout = BSShader_pCurrentVertexShader;
-    BSGeometry *geometry = apCurrentPass->geometry;
+    BSGeometry *pgeom = apCurrentPass->geometry;
     BSGraphics_CheckCurrentThread();
     ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(vertex);
@@ -252,13 +252,13 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     BSGraphics_CheckCurrentThread();
     ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(pixel);
-    BSParticleShader_GeometrySetupConstantWorldViewProj(this, technique, vertex, geometry->world);
-    CubeEmitter *emitter;
-    NiPoint3 *snow;
-    switch (technique) {
+    BSParticleShader_GeometrySetupConstantWorldViewProj(this, uitechniqueID, vertex, pgeom->world);
+    CubeEmitter *pcubemitter;
+    NiPoint3 *pframevelocity;
+    switch (uitechniqueID) {
     case 1: case 2: case 3:
-        if (property->gradient) {
-            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 1, property->gradient->rendererTexture, 0);
+        if (pprop->gradient) {
+            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 1, pprop->gradient->rendererTexture, 0);
             RendererData *data = BSGraphics_pCurContext;
             RendererState &state = data ? data->state : BSGraphics_pDefaultContext->state;
             if (state.filterMode[1] != 1) {
@@ -269,91 +269,91 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     case 0: {
         float *constants = VertexSlot(vertex, 0x69);
         constants[0] = 0.0f;
-        constants[1] = property->velocityX;
-        constants[2] = property->velocityY;
-        constants[3] = property->velocityZ;
+        constants[1] = pprop->velocityX;
+        constants[2] = pprop->velocityY;
+        constants[3] = pprop->velocityZ;
         NiPoint3 *vector = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x6a));
-        vector->x = property->scales.x;
-        vector->y = property->scales.y;
-        vector->z = property->scales.z;
+        vector->x = pprop->scales.x;
+        vector->y = pprop->scales.y;
+        vector->z = pprop->scales.z;
         Float4 *color = reinterpret_cast<Float4 *>(VertexSlot(vertex, 0x6b));
-        color->x = property->colorScale.x;
-        color->y = property->colorScale.y;
-        color->z = property->colorScale.z;
-        color->w = property->colorScale.w;
+        color->x = pprop->colorScale.x;
+        color->y = pprop->colorScale.y;
+        color->z = pprop->colorScale.z;
+        color->w = pprop->colorScale.w;
         constants = VertexSlot(vertex, 0x6c);
-        if (property->localSpace) {
-            constants[0] = geometry->world.m_Translate.x;
-            constants[1] = geometry->world.m_Translate.y;
-            constants[2] = geometry->world.m_Translate.z;
+        if (pprop->localSpace) {
+            constants[0] = pgeom->world.m_Translate.x;
+            constants[1] = pgeom->world.m_Translate.y;
+            constants[2] = pgeom->world.m_Translate.z;
         } else {
             constants[0] = 0.0f;
             constants[1] = 0.0f;
             constants[2] = 0.0f;
         }
-        constants[3] = property->alpha;
+        constants[3] = pprop->alpha;
         constants = VertexSlot(vertex, 0x6d);
-        constants[0] = 1.0f / (float)property->framesX;
-        constants[1] = 1.0f / (float)property->framesY;
+        constants[0] = 1.0f / (float)pprop->framesX;
+        constants[1] = 1.0f / (float)pprop->framesY;
         vector = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x71));
-        vector->x = property->acceleration1.x;
-        vector->y = property->acceleration1.y;
-        vector->z = property->acceleration1.z;
+        vector->x = pprop->acceleration1.x;
+        vector->y = pprop->acceleration1.y;
+        vector->z = pprop->acceleration1.z;
         vector = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x72));
-        vector->x = property->acceleration2.x;
-        vector->y = property->acceleration2.y;
-        vector->z = property->acceleration2.z;
-        __declspec(align(16)) NiPoint3A windPoint(property->windPoint);
-        if (!property->localSpace) {
+        vector->x = pprop->acceleration2.x;
+        vector->y = pprop->acceleration2.y;
+        vector->z = pprop->acceleration2.z;
+        __declspec(align(16)) NiPoint3A windPoint(pprop->windPoint);
+        if (!pprop->localSpace) {
             NiTransform geometryWorldInvert;
             geometryWorldInvert.m_fScale = 1.0f;
-            InvertTransform(geometry->world, geometryWorldInvert);
+            InvertTransform(pgeom->world, geometryWorldInvert);
             windPoint = ApplyTransform(geometryWorldInvert, windPoint);
         }
         constants = VertexSlot(vertex, 0x74);
         constants[0] = windPoint.x;
         constants[1] = windPoint.y;
         constants[2] = windPoint.z;
-        constants[3] = property->windRadius;
-        PixelSlot(pixel, 0x58)[0] = property->scaleAdjust;
+        constants[3] = pprop->windRadius;
+        PixelSlot(pixel, 0x58)[0] = pprop->scaleAdjust;
         color = reinterpret_cast<Float4 *>(VertexSlot(vertex, 0x6e));
-        color->x = property->color1.x;
-        color->y = property->color1.y;
-        color->z = property->color1.z;
-        color->w = property->color1.w;
+        color->x = pprop->color1.x;
+        color->y = pprop->color1.y;
+        color->z = pprop->color1.z;
+        color->w = pprop->color1.w;
         color = reinterpret_cast<Float4 *>(VertexSlot(vertex, 0x6f));
-        color->x = property->color2.x;
-        color->y = property->color2.y;
-        color->z = property->color2.z;
-        color->w = property->color2.w;
+        color->x = pprop->color2.x;
+        color->y = pprop->color2.y;
+        color->z = pprop->color2.z;
+        color->w = pprop->color2.w;
         color = reinterpret_cast<Float4 *>(VertexSlot(vertex, 0x70));
-        color->x = property->color3.x;
-        color->y = property->color3.y;
-        color->z = property->color3.z;
-        color->w = property->color3.w;
+        color->x = pprop->color3.x;
+        color->y = pprop->color3.y;
+        color->z = pprop->color3.z;
+        color->w = pprop->color3.w;
         break;
     }
     case 5:
-        emitter = AsEmitter(property->emitter, 4);
-        snow = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x71));
-        snow->x = emitter->snowParams.x;
-        snow->y = emitter->snowParams.y;
-        snow->z = emitter->snowParams.z;
+        pcubemitter = AsEmitter(pprop->emitter, 4);
+        pframevelocity = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x71));
+        pframevelocity->x = pcubemitter->snowParams.x;
+        pframevelocity->y = pcubemitter->snowParams.y;
+        pframevelocity->z = pcubemitter->snowParams.z;
         // the snow case joins the rain case after its own emitter cast (the game jumps past the rain cast)
         goto shared;
     case 4: {
-        emitter = AsEmitter(property->emitter, 3);
+        pcubemitter = AsEmitter(pprop->emitter, 3);
     shared:
         float *offset = VertexSlot(vertex, 0x69);
         float *camera = VertexSlot(vertex, 0x6a);
-        offset[0] = emitter->direction.x - emitter->cameraOffset.x + emitter->lodOffset[apCurrentPass->lod].x;
-        offset[1] = emitter->direction.y - emitter->cameraOffset.y + emitter->lodOffset[apCurrentPass->lod].y;
-        offset[2] = emitter->direction.z - emitter->cameraOffset.z + emitter->lodOffset[apCurrentPass->lod].z;
-        offset[3] = emitter->density;
-        camera[0] = emitter->cameraOffset.x;
-        camera[1] = emitter->cameraOffset.y;
-        camera[2] = emitter->cameraOffset.z;
-        float fade = emitter->lodCount - (float)apCurrentPass->lod;
+        offset[0] = pcubemitter->direction.x - pcubemitter->cameraOffset.x + pcubemitter->lodOffset[apCurrentPass->lod].x;
+        offset[1] = pcubemitter->direction.y - pcubemitter->cameraOffset.y + pcubemitter->lodOffset[apCurrentPass->lod].y;
+        offset[2] = pcubemitter->direction.z - pcubemitter->cameraOffset.z + pcubemitter->lodOffset[apCurrentPass->lod].z;
+        offset[3] = pcubemitter->density;
+        camera[0] = pcubemitter->cameraOffset.x;
+        camera[1] = pcubemitter->cameraOffset.y;
+        camera[2] = pcubemitter->cameraOffset.z;
+        float fade = pcubemitter->lodCount - (float)apCurrentPass->lod;
         camera[3] = Min(Max(fade, 0.0f), 1.0f);
         RendererState &blend = CurrentState2();
         if (blend.blendMode != 2) {
@@ -365,13 +365,13 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             cull.dirty |= 8;
             cull.cullMode = 0;
         }
-        VertexSlot(vertex, 0x6b)[0] = emitter->velocity;
+        VertexSlot(vertex, 0x6b)[0] = pcubemitter->velocity;
         PixelSlot(pixel, 0x58)[0] = 1.0f;
         break;
     }
     }
     {
-        NiTexture *texture = property->base;
+        NiTexture *texture = pprop->base;
         Texture *rendererTexture = texture ? texture->rendererTexture : 0;
         void *view = rendererTexture ? rendererTexture->pSRView : 0;
         RendererState &state = CurrentState();
@@ -389,10 +389,10 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             state.filterMode[0] = 2;
         }
     }
-    if (!((property->flags & 0x80000000ui64) > 0))
+    if (!((pprop->flags & 0x80000000ui64) > 0))
         SetDepthMode(0);
-    SetDepthMode((property->flags & 0x100000000ui64) > 0 ? 3 : 1);
-    if (technique - 4 <= 1 && BSShaderManager_St_uiCameraInWaterState != 0) {
+    SetDepthMode((pprop->flags & 0x100000000ui64) > 0 ? 3 : 1);
+    if (uitechniqueID - 4 <= 1 && BSShaderManager_St_uiCameraInWaterState != 0) {
         RendererState &state = CurrentState();
         if (state.stencilMode != 0x26 || state.stencilRef != 0xff) {
             state.dirty |= 4;

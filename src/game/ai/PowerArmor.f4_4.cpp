@@ -197,9 +197,9 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 }
                 DoActorToFurnitureSwap(actor, *furniture, type);
             }
-            TESObjectCELL* cell = actor.parentCell;
-            if (!furniture->GetHasOwner() && furniture->parentCell && cell->GetOwner()) {
-                if (&actor == TESObjectREFR_pPlayerRefr || !cell->IsActorCellOwner(&actor)) {
+            TESObjectCELL* pcell = actor.parentCell;
+            if (!furniture->GetHasOwner() && furniture->parentCell && pcell->GetOwner()) {
+                if (&actor == TESObjectREFR_pPlayerRefr || !pcell->IsActorCellOwner(&actor)) {
                     if (actor.GetCanDoFavor(true)) {
                         furniture->SetOwner(PlayerCharacter::GetSingleton()->objectReference);
                     } else {

@@ -206,18 +206,18 @@ bool InventoryEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSave
 {
     MemoryContextScope kContext(0x12);
     BSAutoLock<BSSpinLock> kLock(InventoryFilterLock);
-    unsigned uiCount = 0;
-    bool bResult = !aStorage.ReadValue(uiCount);
-    BSTScatterTableBase_ReserveImpl_InventoryFilter(&InventoryFilters.kernel, uiCount);
+    unsigned filterCount = 0;
+    bool retVal = !aStorage.ReadValue(filterCount);
+    BSTScatterTableBase_ReserveImpl_InventoryFilter(&InventoryFilters.kernel, filterCount);
     unsigned long long objectID = 0;
     BSScript::ObjectPtr spobject;
-    for (unsigned i = 0; bResult && i < uiCount; ++i) {
-        bResult = !aStorage.ReadValue(objectID);
-        if (bResult) {
+    for (unsigned i = 0; retVal && i < filterCount; ++i) {
+        retVal = !aStorage.ReadValue(objectID);
+        if (retVal) {
             Filter *filter = new Filter;
             FilterPtr spnewFilter(filter);
-            bResult = filter->Load(aStorage, aLoadVersion);
-            if (bResult && !filter->Filters.set.empty()) {
+            retVal = filter->Load(aStorage, aLoadVersion);
+            if (retVal && !filter->Filters.set.empty()) {
                 if (aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface, objectID, spobject)) {
                     InventoryFilters.kernel.set(spobject, spnewFilter);
                 } else {
@@ -231,6 +231,6 @@ bool InventoryEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSave
             spnewFilter.Release(filter);
         }
     }
-    return bResult;
+    return retVal;
 }
 }

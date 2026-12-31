@@ -379,11 +379,11 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
 {
     float viewingOffset = FLT_MAX;
     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->dialogueActive && DialogueRotationInterp_bFinished) {
-        TESObjectREFR* speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue();
-        if (speaker) {
+        TESObjectREFR* pspeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue();
+        if (pspeaker) {
             NiPoint3 lookAtLocations[2];
             const NiPoint3& playerLookAt = GetLookingAtLocation(lookAtLocations[0]);
-            const NiPoint3 lookDelta = speaker->GetLookingAtLocation(lookAtLocations[1]) - playerLookAt;
+            const NiPoint3 lookDelta = pspeaker->GetLookingAtLocation(lookAtLocations[1]) - playerLookAt;
             if (lookDelta.x != 0.0f || lookDelta.y != 0.0f) {
                 const float yaw = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
                 viewingOffset = lookDelta.GetZAngleFromVector() - yaw;
@@ -413,9 +413,9 @@ struct PlayerCharacter {
 
 extern "C" float PlayerCharacter_GetHeading(PlayerCharacter* self)
 {
-    float v = Actor_GetHeading(self);
-    v += self->fSitHeadingDelta;
-    float r = fmodf_2(v, DEG_360_PlayerCharacter);
+    float fheading = Actor_GetHeading(self);
+    fheading += self->fSitHeadingDelta;
+    float r = fmodf_2(fheading, DEG_360_PlayerCharacter);
     if (r < 0.0f) {
         r += DEG_360_PlayerCharacter;
     }
@@ -564,12 +564,12 @@ bool TESObjectREFR_IsFurniture(const TESObjectREFR* reference);
 // src: PC_PDB_2019 0x140eb1e40
 bool PlayerCharacter::IsStandingOnFurniture()
 {
-    bool result = false;
-    bhkCharacterController* controller = Actor_GetCharController(this);
-    if (controller)
+    bool bresult = false;
+    bhkCharacterController* pcon = Actor_GetCharController(this);
+    if (pcon)
     {
-        bhkNPCollisionObject* supportBody = bhkCharacterController_GetSupportBody(controller);
-        NiAVObject* sceneObject = supportBody ? supportBody->sceneObject : 0;
+        bhkNPCollisionObject* pcol = bhkCharacterController_GetSupportBody(pcon);
+        NiAVObject* sceneObject = pcol ? pcol->sceneObject : 0;
         TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D(sceneObject);
         if (reference)
         {
@@ -578,12 +578,12 @@ bool PlayerCharacter::IsStandingOnFurniture()
             {
                 float supportHeight = reference->height + 20.0f;
                 if (supportHeight < this->height)
-                    result = true;
+                    bresult = true;
             }
             reference->handleRefObject.release();
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_PlayerCharacter_IsStandingOnFurniture
 
@@ -675,11 +675,11 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
     unsigned uiLOSCount = 1;
     bool stationary = false;
     bool warning = false;
-    int detection;
+    int idetection;
     if (methods->IsInCombat(this)) {
         float lost = BSTSingletonSDMBase_pinstanceS_CombatManager->GetTargetLostPercentage(pPlayer_2);
         if (lost < 1.0f) {
-            detection = static_cast<int>(lost * 100.0f);
+            idetection = static_cast<int>(lost * 100.0f);
             elastKnownSneakMode = Danger;
         } else {
             if (elastKnownSneakMode != Caution) {
@@ -690,30 +690,30 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
                 }
                 BSFixedString_dtor(&key);
             }
-            detection = static_cast<int>(BSTSingletonSDMBase_pinstanceS_CombatManager->GetStealthPoints(this));
+            idetection = static_cast<int>(BSTSingletonSDMBase_pinstanceS_CombatManager->GetStealthPoints(this));
             elastKnownSneakMode = Caution;
         }
         warning = true;
     } else {
-        detection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount);
-        elastKnownSneakMode = detection > 0 ? Detected : Hidden;
-        if (detection < 0)
-            detection *= static_cast<unsigned>(100.0f / fSneakVisualBaseValue_uValue_str);
+        idetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount);
+        elastKnownSneakMode = idetection > 0 ? Detected : Hidden;
+        if (idetection < 0)
+            idetection *= static_cast<unsigned>(100.0f / fSneakVisualBaseValue_uValue_str);
         stationary = !GetMoving();
     }
     const char* text = SneakModeTextA[elastKnownSneakMode]->uValue.str;
-    if (detection > 100)
-        detection = 100;
-    else if (detection < 0)
-        detection = 0;
-    float percent = static_cast<float>(detection);
+    if (idetection > 100)
+        idetection = 100;
+    else if (idetection < 0)
+        idetection = 0;
+    float percent = static_cast<float>(idetection);
     if (IsSneaking())
         SendHUDMessage::ShowStealthMeter(text, percent, warning);
     else
         SendHUDMessage::HideStealthMeter();
     if (IsSneaking() && uiLOSCount && !stationary) {
         ActorValueInfo* skill = BSTSingletonImplicit<ActorValue>::QInstance().pSNEAK;
-        methods->UseSkill(this, skill, GamePlayFormulas::GetSneakPerSecondSkillUsage(detection) * afDelta, 0);
+        methods->UseSkill(this, skill, GamePlayFormulas::GetSneakPerSecondSkillUsage(idetection) * afDelta, 0);
     }
 }
 }   // namespace ns_PlayerCharacter_ShowStealthMeter
@@ -793,7 +793,7 @@ const BSFixedString& InterfaceStrings_QWorkshopMenu();
 // src: PC_PDB_2019 0x140eb71f0
 bool PlayerCharacter::CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef) const
 {
-    bool result = false;
+    bool bretVal = false;
     if (apRef != nullptr)
     {
         UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -811,10 +811,10 @@ bool PlayerCharacter::CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef)
             dist2 += dx * dx;
             dist2 += dz * dz;
             if (range * range >= dist2)
-                result = true;
+                bretVal = true;
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate
 
@@ -1663,7 +1663,7 @@ void PlayerCharacter::UpdateControllerSprint()
 {
     NiPointer<Actor> spactor;
     if (GetControllingActor(spactor)) {
-        const bool wasSprinting = spactor->GetWantSprinting();
+        const bool boriginalWantSprint = spactor->GetWantSprinting();
         PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
         const bool canSprint =
             CanRun() && static_cast<float>(sqrt(controls->moveX * controls->moveX + controls->moveY * controls->moveY)) >
@@ -1694,9 +1694,9 @@ void PlayerCharacter::UpdateControllerSprint()
             TES_ForEachLoadedCell_lambda_50357a28(tes_2, visitor, location, fPlayerDisableSprintingLoadingCellDistance_uValue_str);
         }
 
-        const bool sprinting = bSprintToggled && !spactor->IsFalling();
-        if (wasSprinting != sprinting) {
-            if (sprinting) {
+        const bool bwantSprint = bSprintToggled && !spactor->IsFalling();
+        if (boriginalWantSprint != bwantSprint) {
+            if (bwantSprint) {
                 if (PowerArmor::QActorInPowerArmor(*this) && PowerArmor_GetBatteryDrainSound())
                     PowerArmor::PlaySoundAtPlayer(*PowerArmor_GetBatteryDrainSound());
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kSprintStart, ActionInput::kTry);
@@ -2208,50 +2208,50 @@ protected:
 // src: PC_PDB_2019 0x140ec1b40
 bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) const
 {
-    bool bThirdPerson = IsInThirdPerson();
-    if (!((bThirdPerson && bDampenThirdPlayerControlsSC.uValue.b) || (!bThirdPerson && bDampenFirstPlayerControlsSC.uValue.b)))
+    bool binThirdPersonC = IsInThirdPerson();
+    if (!((binThirdPersonC && bDampenThirdPlayerControlsSC.uValue.b) || (!binThirdPersonC && bDampenFirstPlayerControlsSC.uValue.b)))
         return false;
 
-    bool bPowerArmor = PowerArmor::QActorInPowerArmor(*this);
-    float fAccelerationTime;
-    float fDecelerationTime;
-    if (bThirdPerson)
+    bool binPowerArmorC = PowerArmor::QActorInPowerArmor(*this);
+    float dampenAccelerationTime;
+    float dampenDecelerationTime;
+    if (binThirdPersonC)
     {
-        if (bPowerArmor)
+        if (binPowerArmorC)
         {
-            fAccelerationTime = fPlayerThirdPowerArmorAccelerationDampenTimeS.uValue.f;
-            fDecelerationTime = fPlayerThirdPowerArmorDecelerationDampenTimeS.uValue.f;
+            dampenAccelerationTime = fPlayerThirdPowerArmorAccelerationDampenTimeS.uValue.f;
+            dampenDecelerationTime = fPlayerThirdPowerArmorDecelerationDampenTimeS.uValue.f;
         }
         else
         {
-            fAccelerationTime = fPlayerThirdAccelerationDampenTimeS.uValue.f;
-            fDecelerationTime = fPlayerThirdDecelerationDampenTimeS.uValue.f;
+            dampenAccelerationTime = fPlayerThirdAccelerationDampenTimeS.uValue.f;
+            dampenDecelerationTime = fPlayerThirdDecelerationDampenTimeS.uValue.f;
         }
     }
-    else if (bPowerArmor)
+    else if (binPowerArmorC)
     {
-        fAccelerationTime = fPlayerFirstPowerArmorAccelerationDampenTimeS.uValue.f;
-        fDecelerationTime = fPlayerFirstPowerArmorDecelerationDampenTimeS.uValue.f;
+        dampenAccelerationTime = fPlayerFirstPowerArmorAccelerationDampenTimeS.uValue.f;
+        dampenDecelerationTime = fPlayerFirstPowerArmorDecelerationDampenTimeS.uValue.f;
     }
     else
     {
-        fAccelerationTime = fPlayerFirstAccelerationDampenTimeS.uValue.f;
-        fDecelerationTime = fPlayerFirstDecelerationDampenTimeS.uValue.f;
+        dampenAccelerationTime = fPlayerFirstAccelerationDampenTimeS.uValue.f;
+        dampenDecelerationTime = fPlayerFirstDecelerationDampenTimeS.uValue.f;
     }
 
-    if (fAccelerationTime < FLT_EPSILON)
-        fAccelerationTime = 0.1f;
-    if (fDecelerationTime < FLT_EPSILON)
-        fAccelerationTime = 0.1f;   // the game resets the acceleration time here as well
+    if (dampenAccelerationTime < FLT_EPSILON)
+        dampenAccelerationTime = 0.1f;
+    if (dampenDecelerationTime < FLT_EPSILON)
+        dampenAccelerationTime = 0.1f;   // the game resets the acceleration time here as well
 
-    float fSpeed = DoGetMovementSpeed();
-    TESRace* pRace = GetVisualRace();
-    BGSMovementType* pMovementType = pRace ? pRace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
+    float currentSpeedC = DoGetMovementSpeed();
+    TESRace* prace = GetVisualRace();
+    BGSMovementType* pMovementType = prace ? prace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
     if (pMovementType)
     {
-        arAcceleration = pMovementType->kMaxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / fAccelerationTime;
+        arAcceleration = pMovementType->kMaxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / dampenAccelerationTime;
         float fMaxSpeed = pMovementType->kMaxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
-        arDeceleration = (fMaxSpeed > fSpeed ? fMaxSpeed : fSpeed) / fDecelerationTime;
+        arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
     }
     else
     {
@@ -2259,13 +2259,13 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
         if (DoGetCurrentMaxSpeeds(maxSpeeds))
         {
             float fMaxSpeed = maxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
-            arAcceleration = fMaxSpeed / fAccelerationTime;
-            arDeceleration = (fMaxSpeed > fSpeed ? fMaxSpeed : fSpeed) / fDecelerationTime;
+            arAcceleration = fMaxSpeed / dampenAccelerationTime;
+            arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
         }
         else
         {
-            arAcceleration = fSpeed * 10.0f;
-            arDeceleration = fSpeed * 10.0f;
+            arAcceleration = currentSpeedC * 10.0f;
+            arDeceleration = currentSpeedC * 10.0f;
             return true;
         }
     }
@@ -2493,10 +2493,10 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
       if (_strnicmp(BSFixedString_QString(&apChild->m_kName), prefix, length) == 0 &&
           ((static_cast<unsigned char>(apChild->m_uFlags) & 1) != 0) == show) {
         if (show && bPipboyEffectColorOnLight.uValue.b) {
-          BSGeometry *shape = apChild->methods->IsGeometry(apChild);
-          if (shape && shape->spProperties[1]) {
-            BSShaderMaterial *material = shape->spProperties[1]->pMaterial;
-            if (material && material->methods->GetType(material) ==
+          BSGeometry *pgeom = apChild->methods->IsGeometry(apChild);
+          if (pgeom && pgeom->spProperties[1]) {
+            BSShaderMaterial *pmat = pgeom->spProperties[1]->pMaterial;
+            if (pmat && pmat->methods->GetType(pmat) ==
                                 BSShaderMaterial::Effect) {
               float r = fPipboyEffectColorR.uValue.f;
               float g = fPipboyEffectColorG.uValue.f;
@@ -2513,7 +2513,7 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
               g = clampChannel(g);
               b = clampChannel(b);
               BSEffectShaderMaterial *effect =
-                  static_cast<BSEffectShaderMaterial *>(material);
+                  static_cast<BSEffectShaderMaterial *>(pmat);
               effect->kBaseColor.r = r;
               effect->kBaseColor.g = g;
               effect->kBaseColor.b = b;
@@ -2548,7 +2548,7 @@ float CombatUtilities_CalculateBoundDistanceSquared(__int64, __int64);
 bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRadarDistance)
 {
     uint64_t handle;
-    bool result = false;
+    bool bresult = false;
     __int64 ref = (__int64)&arRef;
     __int64 vtable = (__int64)arRef.vtable;
 
@@ -2577,10 +2577,10 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
             boundDistance = CombatUtilities_CalculateBoundDistanceSquared((__int64)pPlayer_2, ref);
             threshold = threshold * threshold;
             if (threshold > boundDistance)
-                result = true;
+                bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_PerkUtilities_CheckComponentRadarDistance
 
@@ -2828,10 +2828,10 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
 BSContainer::ForEachResult NiNode::ForEachChild(const GlowMeshVisitor& aFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (uint32_t index = 0; result == BSContainer::Continue && index < childCount; ++index) {
-        NiAVObject* child = children[index];
-        if (child)
-            result = aFunctor(child);
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < childCount; ++uicurChild) {
+        NiAVObject* pchild = children[uicurChild];
+        if (pchild)
+            result = aFunctor(pchild);
     }
     return result;
 }

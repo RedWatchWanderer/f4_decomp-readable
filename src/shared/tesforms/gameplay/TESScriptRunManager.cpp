@@ -538,18 +538,18 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     if (aeNextExp == SCRIPT_OUTPUT_REF) {
         int32_t id = *(const int16_t*)(apScript->pData + auiDataOffset);
         auiDataOffset += 2;
-        SCRIPT_REFERENCED_OBJECT* found;
-        found = Script_GetReferencedObject(apScript, id, m_currentVars);
-        if (found != 0)
-            if (found->pForm != 0)
-                *appRefObject = dynamic_cast<TESObjectREFR*>(found->pForm);
+        SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
+        pScriptRefObj = Script_GetReferencedObject(apScript, id, m_currentVars);
+        if (pScriptRefObj != 0)
+            if (pScriptRefObj->pForm != 0)
+                *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
         aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->pData + auiDataOffset);
         auiDataOffset += 2;
 
-        if (*appRefObject == 0 && (found == 0 || found->uiVariableID == 0)) {
-            SCRIPT_FUNCTION* func = ScriptCompiler_GetFunctionDef(aeNextExp);
-            if (func != 0)
-                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_for_function_s, func->pFunctionName, apScript->GetFormEditorID());
+        if (*appRefObject == 0 && (pScriptRefObj == 0 || pScriptRefObj->uiVariableID == 0)) {
+            SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler_GetFunctionDef(aeNextExp);
+            if (pFunctionDef != 0)
+                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_for_function_s, pFunctionDef->pFunctionName, apScript->GetFormEditorID());
             else
                 ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
             return false;

@@ -585,15 +585,15 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
 {
     Actor& actor = arContext.QActor();
     BGSProcedureHeadtrackExecState& execState = static_cast<BGSProcedureHeadtrackExecState&>(arContext.QExecState());
-    AIProcess* process = actor.pCurrentProcess;
-    if (!process)
+    AIProcess* pproc = actor.pCurrentProcess;
+    if (!pproc)
         return;
     const PROCESS_TYPE level = actor.GetProcessLevel();
     if (level != PROCESS_TYPE_HIGH && level != PROCESS_TYPE_MIDDLE_HIGH)
         return;
 
-    IAITarget* target = static_cast<IAITarget*>(Parameters.GetParam(0, arContext.QPackageData()));
-    if (!target)
+    IAITarget* ptargetData = static_cast<IAITarget*>(Parameters.GetParam(0, arContext.QPackageData()));
+    if (!ptargetData)
         return;
 
     const bool bInitialized = execState.bInitialized;
@@ -617,17 +617,17 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
             {
                 do
                 {
-                    target->AdvanceToNextTarget();
-                } while (!BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(target->GetRefOrContainer(targContext))
-                         && target->GetHasFurtherTargets());
+                    ptargetData->AdvanceToNextTarget();
+                } while (!BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(ptargetData->GetRefOrContainer(targContext))
+                         && ptargetData->GetHasFurtherTargets());
             }
         }
     }
 
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(target->GetRefOrContainer(targContext));
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(ptargetData->GetRefOrContainer(targContext));
     if (sptarget)
     {
-        process->SetProcedureHeadTrackTarget(&actor, sptarget);
+        pproc->SetProcedureHeadTrackTarget(&actor, sptarget);
         const BGSPackageDataBool* rotate = static_cast<const BGSPackageDataBool*>(Parameters.GetParam(4, arContext.QPackageData()));
         const bool bRotate = rotate ? rotate->QData() : false;
         const BGSPackageDataBool* sceneRotation = static_cast<const BGSPackageDataBool*>(Parameters.GetParam(1, arContext.QPackageData()));

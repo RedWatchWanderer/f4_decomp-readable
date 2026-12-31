@@ -76,12 +76,12 @@ public:
 NiObject* BSMultiStreamInstanceTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(0x3B);
-    BSMultiStreamInstanceTriShape* clone = new BSMultiStreamInstanceTriShape();
-    CopyMembers(clone, kCloning);
-    clone->uiNumTrianglesPerInstance = uiNumTrianglesPerInstance;
-    clone->uiMaxInstancesPerGroup = uiMaxInstancesPerGroup;
-    clone->fMaxFar = fMaxFar;
-    return clone;
+    BSMultiStreamInstanceTriShape* pkObject = new BSMultiStreamInstanceTriShape();
+    CopyMembers(pkObject, kCloning);
+    pkObject->uiNumTrianglesPerInstance = uiNumTrianglesPerInstance;
+    pkObject->uiMaxInstancesPerGroup = uiMaxInstancesPerGroup;
+    pkObject->fMaxFar = fMaxFar;
+    return pkObject;
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_CreateClone
 
@@ -1051,8 +1051,8 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
     kMax.x += afBoundRadius;
     kMax.y += afBoundRadius;
 
-    NiPoint3 kCenter = (kMax - kMin) * 0.5f + kMin;
-    InstanceGroup* pGroup = new InstanceGroup(kCenter, kMax - kCenter, true, uiNumTrianglesPerInstance * auiInstanceCount,
+    NiPoint3 center = (kMax - kMin) * 0.5f + kMin;
+    InstanceGroup* pGroup = new InstanceGroup(center, kMax - center, true, uiNumTrianglesPerInstance * auiInstanceCount,
         auiInstanceCount, apfInstanceData, auiFloatsPerInstance);
 
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();

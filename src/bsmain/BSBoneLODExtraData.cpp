@@ -140,8 +140,8 @@ extern void BSBoneLODExtraData_AddBoneLODData(EntryList* target, uint32_t id, BS
 void EntryList_CopyTo(EntryList* list, EntryList* pDest)
 {
     NiExtraData_CopyMembers(list, pDest);
-    for (uint32_t i = 0; i < list->base.size; ++i) {
-        Entry boneLODData = static_cast<Entry*>(list->allocator.data)[i];
+    for (uint32_t ui = 0; ui < list->base.size; ++ui) {
+        Entry boneLODData = static_cast<Entry*>(list->allocator.data)[ui];
         BSBoneLODExtraData_AddBoneLODData(pDest, boneLODData.id, &boneLODData.name);
     }
 }
@@ -231,10 +231,10 @@ extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *sel
     NiBinaryStream *ostr = arStream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &boneLODCount, 4u);
 
-    for (unsigned int i = 0; i < boneLODCount; ++i)
+    for (unsigned int ui = 0; ui < boneLODCount; ++ui)
     {
         ostr = arStream.m_pkOstr;
-        BSFixedString *entry = (BSFixedString *)((char *)self->BoneLODA.data + (uint64_t)i * 16);
+        BSFixedString *entry = (BSFixedString *)((char *)self->BoneLODA.data + (uint64_t)ui * 16);
         ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, entry, 4u);
         NiStream_SaveFixedString(&arStream, entry + 1);
     }
@@ -1004,7 +1004,7 @@ struct KeyedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 bool KeyedStringArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         KeyedString* items = static_cast<KeyedString*>(data);
         if (items) {
@@ -1014,22 +1014,22 @@ bool KeyedStringArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(uin
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0)
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(KeyedString));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(KeyedString));
         else
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(KeyedString));
-        if (result)
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(KeyedString));
+        if (bres)
             BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     } else if (aiNewSize < size) {
         BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_DestructItems(aiNewSize, size - aiNewSize);
     } else {
         BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize
 

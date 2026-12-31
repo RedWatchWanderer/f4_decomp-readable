@@ -805,7 +805,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     ActorRef spunreachableTarget(hCurrentTarget);
     if (spunreachableTarget) {
       CombatState *pcombatState = CurrentController()->pCombatState;
-      float fdistance = pcombatState->GetUnreachableTargetDistance(spunreachableTarget);
+      float funreachableTargetDistance = pcombatState->GetUnreachableTargetDistance(spunreachableTarget);
       BSTSmartPointer<BSPathingRequest> sprequest;
       BSTSmartPointer<BSPathingSolution> spsolution;
       if (spPath->eResult == 8 && BSTSingletonSDMBase_pinstanceS_CombatPathManager->GetPath(spPath, sprequest, spsolution) &&
@@ -818,7 +818,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
                                                                sprequest->Goal.Location.Location,
                                                                Actor_GetHeight(spattacker.actor),
                                                                Actor_GetHeight(spunreachableTarget)) <
-              fdistance * fdistance) {
+              funreachableTargetDistance * funreachableTargetDistance) {
             float fdeltaX = sprequest->Goal.Location.Location.x - pathEndLocation.Location.x;
             float fdeltaY = sprequest->Goal.Location.Location.y - pathEndLocation.Location.y;
             float fdistanceSquared = fdeltaX * fdeltaX + fdeltaY * fdeltaY;
@@ -831,14 +831,14 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
                     pathEndLocation.Location + NiPoint3(0.0f, 0.0f, GetEyeOffset(*spattacker.actor)),
                     sprequest->Goal.Location.Location + NiPoint3(0.0f, 0.0f, GetEyeOffset(*spunreachableTarget)),
                     0, 0, 0)) {
-              fdistance = fdistanceSquared > fradiusSquared ? sqrtf(fdistanceSquared) : 0.0f;
+              funreachableTargetDistance = fdistanceSquared > fradiusSquared ? sqrtf(fdistanceSquared) : 0.0f;
             }
           }
         }
       }
       BGSWorldLocation worldLocation(spPath->GetPathingRequest()->Goal.Location);
       CurrentController()->pCombatState->ModifyUnreachableTargetDistance(spunreachableTarget, worldLocation,
-                                                                         fdistance, false);
+                                                                         funreachableTargetDistance, false);
     }
     AITimeStamp now = { AITimer_fTimer };
     UnreachableTargetMap.SetAt(hCurrentTarget, now);

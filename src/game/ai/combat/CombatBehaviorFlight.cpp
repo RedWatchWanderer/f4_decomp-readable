@@ -1991,9 +1991,9 @@ BSContainer::ForEachResult CombatBehaviorFlight_lambda_f9eeca40_operator_call(co
             goto nextPerch;
 
         NiAVObject* root = aspPerch.pointer->virtualFunctions->Get3D(aspPerch.pointer);
-        NiAVObject* marker = BSUtilities_GetObjectByName(root, FixedStrings_strPerchFireNode, true, true);
-        if (!marker || !CombatUtilities::CalculateLOS(nullptr, search->targetContext->actor,
-                                                       marker->worldTranslate,
+        NiAVObject* pperchFireNode = BSUtilities_GetObjectByName(root, FixedStrings_strPerchFireNode, true, true);
+        if (!pperchFireNode || !CombatUtilities::CalculateLOS(nullptr, search->targetContext->actor,
+                                                       pperchFireNode->worldTranslate,
                                                        search->targetContext->actor->location, -1)) {
             search->flightContext->actor->ClearFurniture();
             goto nextPerch;

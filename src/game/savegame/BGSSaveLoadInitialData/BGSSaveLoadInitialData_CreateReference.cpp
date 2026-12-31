@@ -122,49 +122,49 @@ public:
 TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceInitialData* apReferenceInitialData, TESForm* apPreExistingForm) throw()
 {
     TESForm* form = apPreExistingForm ? apPreExistingForm : TESForm_GetFormByNumericID(aiFormID);
-    TESBoundObject* bound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->baseID));
-    if (!bound) {
+    TESBoundObject* pbound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->baseID));
+    if (!pbound) {
         SaveGameWarning(str_Bound_object_08X_no_longer_exists_Refere, apReferenceInitialData->baseID, aiFormID);
         return 0;
     }
     if (form) {
-        const TESObjectREFR* ref = form->IsReference();
-        if (!ref || (ref->data.pObjectReference != bound &&
-            (!ref->AsActor() || ref->spExtraList->GetLevCreaOriginalBase() != bound))) {
+        const TESObjectREFR* pref = form->IsReference();
+        if (!pref || (pref->data.pObjectReference != pbound &&
+            (!pref->AsActor() || pref->spExtraList->GetLevCreaOriginalBase() != pbound))) {
             pSaveLoadGame->ClearForm(form);
             form = 0;
         }
     }
-    unsigned char flags = apReferenceInitialData->flags;
+    unsigned char ccreatedType = apReferenceInitialData->flags;
     if (!form) {
         NiPointer<TESObjectREFR> spref;
         unsigned refType = 0x40;
-        switch (bound->cFormType) {
+        switch (pbound->cFormType) {
         case 0x2d: refType = 0x41; break;
-        case 0x33: refType = static_cast<BGSProjectile*>(bound)->GetProjectileRefFormType(); break;
+        case 0x33: refType = static_cast<BGSProjectile*>(pbound)->GetProjectileRefFormType(); break;
         case 0x34: refType = 0x49; break;
         case 0x5a:
             spref = new Explosion;
             ReferenceHandles::CreateHandle(spref.ptr);
             break;
         }
-        if (flags & 4) refType = 0x1c;
-        if (flags & 3) {
+        if (ccreatedType & 4) refType = 0x1c;
+        if (ccreatedType & 3) {
             if (!spref.ptr) {
                 BSPointerHandle<TESObjectREFR> href = TESObjectREFR::CreateReference(static_cast<unsigned char>(refType), true);
                 ReferenceHandles::GetSmartPointer(href, spref);
             }
-            spref.ptr->SetObjectReference(bound);
+            spref.ptr->SetObjectReference(pbound);
             spref.ptr->SetFormID(aiFormID, true);
             form = spref.ptr;
         } else {
             SaveGameWarning(str_Invalid_created_reference_type_u_for_for,
-                            flags, aiFormID, apReferenceInitialData->baseID, apReferenceInitialData->locationID);
+                            ccreatedType, aiFormID, apReferenceInitialData->baseID, apReferenceInitialData->locationID);
         }
     }
-    if (form && (flags & 2)) {
+    if (form && (ccreatedType & 2)) {
         static_cast<TESObjectREFR*>(form)->SetRefPersists(true);
-        TESForm_SetInGameFormFlags(form, 0x40, (flags & 8) != 0);
+        TESForm_SetInGameFormFlags(form, 0x40, (ccreatedType & 8) != 0);
     }
     if (form) form->iFormFlags |= 0x200000;
     return form;

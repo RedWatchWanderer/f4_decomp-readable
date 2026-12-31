@@ -216,12 +216,12 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
   Actor *leader =
       ref ? (ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0) : 0;
   if (leader) {
-    Actor *actor = &arContext.rParams.rProcessingActor;
+    Actor *ractor = &arContext.rParams.rProcessingActor;
     if (BGSProcedureRangeExecState_ShouldIdle(&state) &&
         (leader != pPlayer_2 || !IsPlayerInDialogue())) {
       guided = false;
     } else {
-      NiPoint3 actorPos = actor->data.Location;
+      NiPoint3 actorPos = ractor->data.Location;
       NiPoint3 leaderPos = leader->data.Location;
       NiPoint3 leaderVel;
       const ReferenceMethods *methods = *reinterpret_cast<const ReferenceMethods *const *>(leader);
@@ -235,10 +235,10 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
         float currentTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
         BGSProcedureRangeExecState_UpdateInvalidWaypoints(&state, currentTime);
         BSTSmartPointer<BSPathingRequest> spcurrentRequest;
-        Actor_GetCurrentPathingRequest(actor, &spcurrentRequest);
+        Actor_GetCurrentPathingRequest(ractor, &spcurrentRequest);
         if (spcurrentRequest.pObject &&
             state.spRequest.pObject == spcurrentRequest.pObject &&
-            Actor_DidPathingFail(actor) &&
+            Actor_DidPathingFail(ractor) &&
             state.CurrentWaypoint.usTriangleIndex != 0xffff)
           BGSProcedureRangeExecState_AddInvalidWaypoint(&state, state.CurrentWaypoint, currentTime);
         if (state.CurrentWaypoint.usTriangleIndex != 0xffff &&
@@ -249,7 +249,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
           guided = true;
         } else {
           BSNavmeshWaypoint targetWaypoint;
-          if (BGSProcedureRangeExecState_SelectBestWaypointForActor(&state, actor, targetWaypoint)) {
+          if (BGSProcedureRangeExecState_SelectBestWaypointForActor(&state, ractor, targetWaypoint)) {
             if (!state.spRequest.pObject ||
                 targetWaypoint.usTriangleIndex !=
                     state.CurrentWaypoint.usTriangleIndex ||
@@ -260,7 +260,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
               state.CurrentWaypoint = targetWaypoint;
               NiPoint3 newTargetPos(targetWaypoint.Position);
               PathLocation currentLoc;
-              const IMovementState *movement = actor;
+              const IMovementState *movement = ractor;
               const MovementMethods *movementMethods =
                   *reinterpret_cast<const MovementMethods *const *>(movement);
               movementMethods->GetPathingLocation(movement, currentLoc);
@@ -270,15 +270,15 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
               BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&state.spRequest, new PathingRequest);
               state.spParameters->fMaxSpeed = 2.5f;
               state.spParameters->MaxRotationSpeedMult = DefaultRotationSpeedMultS_BGSProcedureRange;
-              state.spParameters->fAcceleration = Actor_GetNormalizedAcceleration(actor);
-              state.spParameters->fDeceleration = Actor_GetNormalizedDeceleration(actor);
-              state.spParameters->fAngleAcceleration = Actor_GetNormalizedAngleAcceleration(actor);
+              state.spParameters->fAcceleration = Actor_GetNormalizedAcceleration(ractor);
+              state.spParameters->fDeceleration = Actor_GetNormalizedDeceleration(ractor);
+              state.spParameters->fAngleAcceleration = Actor_GetNormalizedAngleAcceleration(ractor);
               state.bDoSplice = false;
               BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&state.spSolution, 0);
-              Actor_BuildRequest_BSPathingLocation(actor, &state.spRequest, state.CurrentTargetLocation,
+              Actor_BuildRequest_BSPathingLocation(ractor, &state.spRequest, state.CurrentTargetLocation,
                             fRangingGoalRadiusSC_uValue_str, 0, false);
               state.spRequest->spDefaultParameters = state.spParameters.pObject;
-              Actor_SetPathfindingGoal_BSTSmartPointer(actor, &state.spRequest);
+              Actor_SetPathfindingGoal_BSTSmartPointer(ractor, &state.spRequest);
               state.eState = state.Guided;
             }
             guided = true;
@@ -928,17 +928,17 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
     // Q14: the lookup goes through an inline helper that returns the pointer; filling a plain pointer here and
     // handing it to the holder loads the pointer right after the lookup instead of after QFollowerInfo.
     BSScopedHandleRef<Actor> spfollower(LookupActorByHandle(ahfollower));
-    RangeFollowerInfo* pInfo = pThis->QFollowerInfo(ahfollower);
+    RangeFollowerInfo* pfollowerInfo = pThis->QFollowerInfo(ahfollower);
 
     // A follower leaves when all are dropped, when it or its info is gone, when it is disabled or deleted, or
     // when its time is up.
-    abremoveFollower = bClearAll || !spfollower || !pInfo || spfollower->IsDisabled() || spfollower->IsDeleted()
-        || pInfo->fExpireTime - AITimer_fTimer <= 0.0f;
+    abremoveFollower = bClearAll || !spfollower || !pfollowerInfo || spfollower->IsDisabled() || spfollower->IsDeleted()
+        || pfollowerInfo->fExpireTime - AITimer_fTimer <= 0.0f;
 
     if (abremoveFollower)
     {
         // Free its info and take it out of the table.
-        GetHeapManager().Deallocate(pInfo, false);
+        GetHeapManager().Deallocate(pfollowerInfo, false);
         pThis->followerInfoMap.Remove(ahfollower);
         bRemovedAny = true;
     }

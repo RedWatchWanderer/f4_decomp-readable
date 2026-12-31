@@ -73,11 +73,11 @@ extern "C" void Workshop_GetEmbeddedNavmesh(TESObjectREFR* apRef, void* arspOUTE
     if (apRef == nullptr) {
         return;
     }
-    void* p = apRef->data.pObjectReference;
-    if (p != nullptr) {
-        void* r = BGSNavmeshableObject_GetAsNavmeshableObject(p);
-        if (r != nullptr) {
-            BGSNavmeshableObject_GetEmbeddedNavmesh(r, arspOUTEmbeddedNavmesh);
+    void* pboundObject = apRef->data.pObjectReference;
+    if (pboundObject != nullptr) {
+        void* pnavmeshable = BGSNavmeshableObject_GetAsNavmeshableObject(pboundObject);
+        if (pnavmeshable != nullptr) {
+            BGSNavmeshableObject_GetEmbeddedNavmesh(pnavmeshable, arspOUTEmbeddedNavmesh);
         }
     }
 }

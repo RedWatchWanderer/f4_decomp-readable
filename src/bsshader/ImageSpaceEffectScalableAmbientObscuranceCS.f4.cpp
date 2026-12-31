@@ -147,8 +147,8 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
         sliState.version = sizeof(sliState) | 0x10000;
         NvAPI_D3D_GetCurrentSLIState(BSGraphics_gRenderer_Data_pDevice, &sliState);
         if (sliState.numAFRGroups > 1) {
-          int target = ImageSpaceTexture_GetRenderTarget(GetOutputTexture(i, 0));
-          unsigned platformTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, target);
+          int rendertargetidx = ImageSpaceTexture_GetRenderTarget(GetOutputTexture(i, 0));
+          unsigned platformTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
           BSGraphics_gRenderer_Data_pRenderTargetsA_0_pUAView[platformTarget].view->GetResource(&pSAOTexture);
           NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pSAOTexture,
                                                &nvHandle);

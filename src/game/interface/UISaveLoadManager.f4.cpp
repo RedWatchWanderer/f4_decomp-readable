@@ -119,10 +119,10 @@ void UISaveLoadManager::StartSaveLoadListLoading(Scaleform::GFx::Movie* apMovie,
 {
     if (apMovie && !bSaveLoadEntryListInitialized && SaveLoadEntryList.IsArray() && byBatchSize > 0) {
         if (aSetRecentCharacter) {
-            const unsigned __int64 uiPlayerID = GetContinueCharacter();
-            if (uiPlayerID) {
+            const unsigned __int64 continueCharacter = GetContinueCharacter();
+            if (continueCharacter) {
                 pSaveLoadManager->DeleteSaveGameList();
-                pSaveLoadManager->ChangeDisplayPlayerID(uiPlayerID);
+                pSaveLoadManager->ChangeDisplayPlayerID(continueCharacter);
             }
         }
         BGSSaveLoadManager* pManager = pSaveLoadManager;
@@ -132,7 +132,7 @@ void UISaveLoadManager::StartSaveLoadListLoading(Scaleform::GFx::Movie* apMovie,
 
         // One placeholder entry per save; the batches fill them in.
         SaveLoadEntryList.ClearElements();
-        for (unsigned int ui = 0; ui < pSaveLoadManager->uiNumSaveGames; ++ui) {
+        for (unsigned int i = 0; i < pSaveLoadManager->uiNumSaveGames; ++i) {
             Scaleform::GFx::Value newObj;
             Scaleform_GFx_Movie_CreateObject(apMovie, &newObj, nullptr, nullptr, 0);
             SaveLoadEntryList.PushBack(newObj);
@@ -538,28 +538,28 @@ public:
 // src: PC_PDB_2019 0x1412bccb0
 bool UISaveLoadManager::PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value& arSaveEntry, UI_SCREENSHOT_TYPE aShotType)
 {
-    BGSSaveLoadFileEntry* pEntry = GetSaveGame(aiSaveIndex);
+    BGSSaveLoadFileEntry* psave = GetSaveGame(aiSaveIndex);
     bool bPrepared = false;
-    if (pEntry && !arSaveEntry.IsNull())
+    if (psave && !arSaveEntry.IsNull())
     {
         NiPointer<NiTexture> spscreenShot;
-        if (pEntry->GetScreenshotHeight(aShotType) != 0)
-            pEntry->GetScreenshot(aShotType, spscreenShot, BSGraphics::USAGE_DEFAULT);
+        if (psave->GetScreenshotHeight(aShotType) != 0)
+            psave->GetScreenshot(aShotType, spscreenShot, BSGraphics::USAGE_DEFAULT);
         ScreenshotTexture[static_cast<unsigned int>(aShotType)].SetTexture(spscreenShot);
 
-        arSaveEntry.SetMember("corrupt", pEntry->IsCorrupt() || pEntry->GetNeedsSync());
-        arSaveEntry.SetMember("obsolete", pEntry->QVersion() < BGSSaveLoadHeader_LAST_COMPATIBLE_MAJOR_VERSION && !pEntry->GetNeedsSync());
-        arSaveEntry.SetMember("name", pEntry->GetPlayerName());
-        arSaveEntry.SetMember("level", static_cast<unsigned long>(pEntry->GetPlayerLevel()));
+        arSaveEntry.SetMember("corrupt", psave->IsCorrupt() || psave->GetNeedsSync());
+        arSaveEntry.SetMember("obsolete", psave->QVersion() < BGSSaveLoadHeader_LAST_COMPATIBLE_MAJOR_VERSION && !psave->GetNeedsSync());
+        arSaveEntry.SetMember("name", psave->GetPlayerName());
+        arSaveEntry.SetMember("level", static_cast<unsigned long>(psave->GetPlayerLevel()));
 
         float fProgress;
         float fThreshold;
-        pEntry->GetPlayerLevelProgress(fProgress, fThreshold);
+        psave->GetPlayerLevelProgress(fProgress, fThreshold);
         arSaveEntry.SetMember("progress", fProgress / fThreshold);
-        arSaveEntry.SetMember("loaded", pEntry->IsLoaded() || !pEntry->GetNeedsSync());
+        arSaveEntry.SetMember("loaded", psave->IsLoaded() || !psave->GetNeedsSync());
 
-        SetLocationName(arSaveEntry, pEntry);
-        SetPlayTime(arSaveEntry, pEntry);
+        SetLocationName(arSaveEntry, psave);
+        SetPlayTime(arSaveEntry, psave);
         bPrepared = true;
     }
     return bPrepared;

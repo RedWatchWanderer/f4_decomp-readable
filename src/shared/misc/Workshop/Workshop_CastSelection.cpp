@@ -1317,13 +1317,13 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 {
                     const hknpShape* shape = collision.GetShape();
                     shape->calcAabb(hkTransformf::getIdentity(), shapeAABB);
-                    const float upperCap = Workshop_fWorkshopForwardCastMaxXYBound_uValue_str;
+                    const float maxXY = Workshop_fWorkshopForwardCastMaxXYBound_uValue_str;
                     float* upper = shapeAABB.m_max.getQuad().m128_f32;
-                    upper[0] = upper[0] >= upperCap ? upperCap : upper[0];
-                    upper[1] = upper[1] >= upperCap ? upperCap : upper[1];
-                    upper[2] = upper[2] >= upperCap ? upperCap : upper[2];
+                    upper[0] = upper[0] >= maxXY ? maxXY : upper[0];
+                    upper[1] = upper[1] >= maxXY ? maxXY : upper[1];
+                    upper[2] = upper[2] >= maxXY ? maxXY : upper[2];
 
-                    const float lowerCap = -upperCap;
+                    const float lowerCap = -maxXY;
                     float* lower = shapeAABB.m_min.getQuad().m128_f32;
                     lower[0] = lower[0] > lowerCap ? lower[0] : lowerCap;
                     lower[1] = lower[1] > lowerCap ? lower[1] : lowerCap;

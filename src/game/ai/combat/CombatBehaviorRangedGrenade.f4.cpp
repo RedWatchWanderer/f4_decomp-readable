@@ -286,16 +286,16 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
     Weapon = BGSObjectInstanceT<TESObjectWEAP>(item);
   }
   EquipIndex = spattacker.actor->GetEquipIndex(apEquippedItem->Slot);
-  TESAmmo* ammo = static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
-  BGSProjectile* projectile = Weapon.GetObject()->GetProjectile(
-      ammo, Weapon.GetInstanceData());
-  if (projectile) {
+  TESAmmo* pammo = static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
+  BGSProjectile* pprojectile = Weapon.GetObject()->GetProjectile(
+      pammo, Weapon.GetInstanceData());
+  if (pprojectile) {
     void* memory = MemoryManager::Instance().Allocate(sizeof(CombatProjectileAimController), 0, false);
     CombatProjectileAimController* aim;
     if (memory) {
       CombatController* owner = CombatBehaviorController_pCurrentThread->pController->pCombatController;
       float range = apEquippedItem->methods->GetMaxRange(apEquippedItem);
-      aim = new (memory) CombatProjectileAimController(owner, projectile, Weapon, 0, range, CombatAimController::kNormal);
+      aim = new (memory) CombatProjectileAimController(owner, pprojectile, Weapon, 0, range, CombatAimController::kNormal);
     } else {
       aim = 0;
     }
@@ -312,9 +312,9 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
     spAimController.ptr->fProjectileDelay = fCombatRangedGrenadeProjectileDelay_uValue_str;
     if (spAimController.ptr->UpdateTimer.Expired() && spAimController.ptr->CanUpdate())
       spAimController.ptr->Update();
-    BGSExplosion* explosion = projectile->pExplosion;
-    fExplosionRadius = explosion ? CombatFormulas::CalcExplosionPowerDistance(explosion->fInnerRadius,
-        explosion->fOuterRadius, fCombatRangedGrenadeExplosionRadiusPower_uValue_str) : 0;
+    BGSExplosion* pexplosion = pprojectile->pExplosion;
+    fExplosionRadius = pexplosion ? CombatFormulas::CalcExplosionPowerDistance(pexplosion->fInnerRadius,
+        pexplosion->fOuterRadius, fCombatRangedGrenadeExplosionRadiusPower_uValue_str) : 0;
   }
 }
 }   // namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem
@@ -793,15 +793,15 @@ public:
 bool CombatBehaviorContextGrenade::StartThrow()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    const bool bThrown = CombatAnimation::Execute(spattacker, CombatAnimation::kThrowGrenade, EquipIndex);
-    if (bThrown && spAimController) {
+    const bool bresult = CombatAnimation::Execute(spattacker, CombatAnimation::kThrowGrenade, EquipIndex);
+    if (bresult && spAimController) {
         spAimController->StartFiring();
         fLastThrowTimeStamp = AITimeStamp(AITimer_fTimer);
         BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 35, false, -1.0f);
         CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup->pBlackboard->Set<AITimeStamp>(LastGrenadeThrowTimeStampKey,
             AITimeStamp(AITimer_fTimer));
     }
-    return bThrown;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextGrenade_StartThrow
 
@@ -1038,10 +1038,10 @@ void CombatBehaviorContextGrenade::ProcessEvent(
         const NiPoint3 &target = spAimController
                                      ? spAimController->TargetLocation
                                      : state->GetTargetLocation();
-        float score =
+        float fscore =
             arRequest.CalculateSuppressorScore(spattacker.pActor, target);
-        score *= fCombatRangedGrenadeSuppressScoreMult.uValue.f;
-        arRequest.AddSuppressor(score, GetCombatController());
+        fscore *= fCombatRangedGrenadeSuppressScoreMult.uValue.f;
+        arRequest.AddSuppressor(fscore, GetCombatController());
       }
     }
   }
@@ -1270,14 +1270,14 @@ public:
 // src: PC_PDB_2019 0x140887ca0
 void CombatBehaviorGrenadeThrow::Enter() {
   ActorRef spattacker(CurrentController()->Attacker());
-  CombatBehaviorContextGrenade *context = CombatBehaviorContextGrenade::GetContext();
+  CombatBehaviorContextGrenade *pcontext = CombatBehaviorContextGrenade::GetContext();
   if (spattacker.actor->IsStartingAttack(BGSEquipIndex_INVALID) ||
-      !spattacker.actor->CanThrow(context->EquipIndex) || !context->CheckShouldThrow() ||
+      !spattacker.actor->CanThrow(pcontext->EquipIndex) || !pcontext->CheckShouldThrow() ||
       !CurrentController()->pCombatState->bCanAttack ||
-      (context->pAimController && !context->pAimController->CheckRange()) ||
-      (context->pAimController &&
-       !context->pAimController->CheckAim(fCombatRangedGrenadeProjectileFiringArc.uValue.f)) ||
-      !context->StartThrow()) {
+      (pcontext->pAimController && !pcontext->pAimController->CheckRange()) ||
+      (pcontext->pAimController &&
+       !pcontext->pAimController->CheckAim(fCombatRangedGrenadeProjectileFiringArc.uValue.f)) ||
+      !pcontext->StartThrow()) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
     thread->Ascend();
@@ -1665,11 +1665,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

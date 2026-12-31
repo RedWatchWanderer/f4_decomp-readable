@@ -308,21 +308,21 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
     arStream.GetBufferInfo(kfileinfo);
 
     unsigned int uiTotalSize = (unsigned int)kfileinfo.uiTotalSize;
-    Texture* result = nullptr;
+    Texture* pbsgtex = nullptr;
     if (uiTotalSize != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* data = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
-        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(data, uiTotalSize);
+        void* pbuffer = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
+        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(pbuffer, uiTotalSize);
 
-        unsigned int flags = *(unsigned int*)((char*)data + 0x50);
-        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)data + 0x54) == 0x30315844;
+        unsigned int flags = *(unsigned int*)((char*)pbuffer + 0x50);
+        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)pbuffer + 0x54) == 0x30315844;
 
         if ((flags & 0x40) != 0 &&
-            *(unsigned int*)((char*)data + 0x58) == 24 &&
-            *(unsigned int*)((char*)data + 0x10) == 256 &&
-            *(unsigned int*)((char*)data + 0xc) == 16)
+            *(unsigned int*)((char*)pbuffer + 0x58) == 24 &&
+            *(unsigned int*)((char*)pbuffer + 0x10) == 256 &&
+            *(unsigned int*)((char*)pbuffer + 0xc) == 16)
         {
             desc.Depth = 16;
             desc.Width = 16;
@@ -336,47 +336,47 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
 
             void* instance = MemoryManager_Instance();
             void* heap = MemoryManager_GetThreadScrapHeap(instance);
-            void* scratch = ScrapHeap_Allocate(heap, 0x4000, 8);
+            void* pmem = ScrapHeap_Allocate(heap, 0x4000, 8);
 
             unsigned int offset = 0x80 + (dxt ? 0x14 : 0);
-            unsigned char* src = (unsigned char*)data + offset;
-            unsigned char* dstBase = (unsigned char*)scratch;
+            unsigned char* psrc = (unsigned char*)pbuffer + offset;
+            unsigned char* dstBase = (unsigned char*)pmem;
             for (__int64 layer = 16; layer != 0; --layer)
             {
-                unsigned char* dst = dstBase;
+                unsigned char* pdst = dstBase;
                 for (__int64 row = 16; row != 0; --row)
                 {
                     for (__int64 pixel = 4; pixel != 0; --pixel)
                     {
-                        dst[2] = src[0];
-                        dst[1] = src[1];
-                        unsigned char red0 = src[2];
-                        dst[3] = 0;
-                        dst[0] = red0;
-                        dst[6] = src[3];
-                        dst[5] = src[4];
-                        unsigned char red1 = src[5];
-                        dst[7] = 0;
-                        dst[4] = red1;
-                        dst[10] = src[6];
-                        dst[9] = src[7];
-                        unsigned char red2 = src[8];
-                        dst[11] = 0;
-                        dst[8] = red2;
-                        dst[14] = src[9];
-                        dst[13] = src[10];
-                        unsigned char red3 = src[11];
-                        dst[15] = 0;
-                        dst[12] = red3;
-                        dst += 16;
-                        src += 12;
+                        pdst[2] = psrc[0];
+                        pdst[1] = psrc[1];
+                        unsigned char red0 = psrc[2];
+                        pdst[3] = 0;
+                        pdst[0] = red0;
+                        pdst[6] = psrc[3];
+                        pdst[5] = psrc[4];
+                        unsigned char red1 = psrc[5];
+                        pdst[7] = 0;
+                        pdst[4] = red1;
+                        pdst[10] = psrc[6];
+                        pdst[9] = psrc[7];
+                        unsigned char red2 = psrc[8];
+                        pdst[11] = 0;
+                        pdst[8] = red2;
+                        pdst[14] = psrc[9];
+                        pdst[13] = psrc[10];
+                        unsigned char red3 = psrc[11];
+                        pdst[15] = 0;
+                        pdst[12] = red3;
+                        pdst += 16;
+                        psrc += 12;
                     }
-                    dst += 960;
+                    pdst += 960;
                 }
                 dstBase += 64;
             }
 
-            srd.pSysMem = scratch;
+            srd.pSysMem = pmem;
             srd.SysMemPitch = (unsigned int)nil;
             srd.SysMemSlicePitch = (unsigned int)nil;
             BSGraphics_GetSurfaceInfo(desc.Width, desc.Height, desc.Format, &srd.SysMemSlicePitch, &srd.SysMemPitch);
@@ -390,25 +390,25 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             SRVDesc.Body.Texture3D[1] = 1;
 
             BSD3DResourceCreator* creator = Data.D3DResourceCreator;
-            result = (Texture*)BSGraphics_ResourceCache_BSGraphics_Texture_Get(&creator->TextureCache);
-            result->uiRefCount = 1;
-            result->pTexture2D = (void*)nil;
-            result->uiMinLOD = (unsigned char)nil;
+            pbsgtex = (Texture*)BSGraphics_ResourceCache_BSGraphics_Texture_Get(&creator->TextureCache);
+            pbsgtex->uiRefCount = 1;
+            pbsgtex->pTexture2D = (void*)nil;
+            pbsgtex->uiMinLOD = (unsigned char)nil;
             device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&result->pSRView);
+            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&pbsgtex->pSRView);
             ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* heap2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-            ScrapHeap_Deallocate(heap2, scratch);
+            ScrapHeap_Deallocate(heap2, pmem);
         }
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pbuffer, false);
     }
-    return result;
+    return pbsgtex;
 }
 }   // namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream
 
@@ -711,16 +711,16 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
 {
     StreamInfo kfileinfo;
     stream->GetInfo(&kfileinfo);
-    const uint32_t size = (uint32_t)kfileinfo.size;
+    const uint32_t uifilesize = (uint32_t)kfileinfo.size;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* buffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(buffer, size);
+    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uifilesize, 0, false);
+    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(pbuffer, uifilesize);
 
-    const DDSFile* file = (const DDSFile*)buffer;
+    const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
     const uint32_t dataOffset = 0x80 + (isDX10 ? 0x14 : 0);
-    const uint8_t* data = buffer + dataOffset;
+    const uint8_t* data = pbuffer + dataOffset;
     const uint32_t isCubemap = (file->caps2 >> 9) & 1;
     const uint32_t mipMapCount = file->mipMapCount;
     const uint8_t format = BSGraphics_GetDXGIFormat(&file->pixelFormat);
@@ -735,7 +735,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
     desc.unk07 = 0;
     BSGraphics_Renderer_SetSRGB(&desc, DirectX_IsSRGB(apTexture->desc.format));
 
-    bool result = desc.height == apTexture->desc.height
+    bool bresult = desc.height == apTexture->desc.height
         && desc.width == apTexture->desc.width
         && desc.format == apTexture->desc.format
         && desc.isCubemap == apTexture->desc.isCubemap
@@ -745,13 +745,13 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
         *apOutSourceHeader = desc;
         apOutSourceHeader->unk07 = 0;
     }
-    if (result)
-        result = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, size - dataOffset, auiSlice);
+    if (bresult)
+        bresult = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, uifilesize - dataOffset, auiSlice);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
-    return result;
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pbuffer, false);
+    return bresult;
 }
 }   // namespace ns_BSGraphics_Renderer_ReadTextureDataToAraySlice
 
@@ -1087,7 +1087,7 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
     case 0x5b: case 0x5c: case 0x5d:
         break;
     }
-    unsigned int width = aHeader.uiWidth;
+    unsigned int uiw = aHeader.uiWidth;
     unsigned int height = aHeader.uiHeight;
     unsigned int i = 0;
     unsigned int minimum = i + 1;
@@ -1095,17 +1095,17 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
         unsigned int rowSize, numRows;
         if (compressed) {
             unsigned int w = 0;
-            if (width) { w = (width + 3) >> 2; if (w < minimum) w = minimum; }
+            if (uiw) { w = (uiw + 3) >> 2; if (w < minimum) w = minimum; }
             unsigned int h = 0;
             if (height) { h = (height + 3) >> 2; if (h < minimum) h = minimum; }
             rowSize = w * blockSize;
             numRows = h;
         } else {
-            rowSize = (BitsPerPixel((DXGI_FORMAT)aHeader.uiFormat) * width + 7) >> 3;
+            rowSize = (BitsPerPixel((DXGI_FORMAT)aHeader.uiFormat) * uiw + 7) >> 3;
             numRows = height;
         }
         unsigned int size = numRows * rowSize;
-        width >>= 1; if (width < minimum) width = minimum;
+        uiw >>= 1; if (uiw < minimum) uiw = minimum;
         height >>= 1;
         apOutSizes[i] = size;
         if (height < minimum) height = minimum;
@@ -1304,7 +1304,7 @@ unsigned int BitsPerPixel(DXGI_FORMAT aeFormat);
 void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int* apNumBytesOut, unsigned int* apRowBytesOut)
 {
     unsigned int numBytes = 0;
-    unsigned int rowBytes = 0;
+    unsigned int uirowbytes = 0;
     unsigned int numRows = 0;
 
     bool bc = false;
@@ -1361,24 +1361,24 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
             if (numBlocksHigh < 1)
                 numBlocksHigh = 1;
         }
-        rowBytes = numBlocksWide * bcnumBytesPerBlock;
+        uirowbytes = numBlocksWide * bcnumBytesPerBlock;
         numRows = numBlocksHigh;
     }
     else if (packed)
     {
-        rowBytes = ((auiWidth + 1) >> 1) * 4;
+        uirowbytes = ((auiWidth + 1) >> 1) * 4;
         numRows = auiHeight;
     }
     else
     {
         unsigned int bpp = BitsPerPixel(aeFormat);
-        rowBytes = (auiWidth * bpp + 7) / 8;
+        uirowbytes = (auiWidth * bpp + 7) / 8;
         numRows = auiHeight;
     }
 
-    numBytes = rowBytes * numRows;
+    numBytes = uirowbytes * numRows;
     *apNumBytesOut = numBytes;
-    *apRowBytesOut = rowBytes;
+    *apRowBytesOut = uirowbytes;
 }
 }
 }   // namespace ns_BSGraphics_GetSurfaceInfo
@@ -1409,14 +1409,14 @@ void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMi
     uint32_t width = aHeader->width >> auiSkippedMips;
     uint32_t height = aHeader->height >> auiSkippedMips;
     uint32_t arraySize = (aHeader->flags & 1) ? 6 : 1;
-    uint32_t mipCount = aHeader->mipCount - auiSkippedMips;
-    const uint8_t* end = apBuffer + auiBufferSize;
+    uint32_t uimipcount = aHeader->mipCount - auiSkippedMips;
+    const uint8_t* pend = apBuffer + auiBufferSize;
     const uint8_t* srcBits = apBuffer;
-    uint32_t index = 0;
+    uint32_t uiindex = 0;
     for (uint32_t j = 0; j < arraySize; j++) {
         uint32_t w = width;
         uint32_t h = height;
-        for (uint32_t i = 0; i < mipCount; i++) {
+        for (uint32_t i = 0; i < uimipcount; i++) {
             uint32_t bytesPerBlock = 0;
             bool packed = false;
             switch (aHeader->format) {
@@ -1454,11 +1454,11 @@ void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMi
                 numRows = h;
             }
             uint32_t numBytes = rowBytes * numRows;
-            apInitData[index].pSysMem = srcBits;
-            apInitData[index].SysMemPitch = rowBytes;
-            apInitData[index].SysMemSlicePitch = numBytes;
-            index++;
-            srcBits = srcBits + numBytes <= end ? srcBits + numBytes : apBuffer;
+            apInitData[uiindex].pSysMem = srcBits;
+            apInitData[uiindex].SysMemPitch = rowBytes;
+            apInitData[uiindex].SysMemSlicePitch = numBytes;
+            uiindex++;
+            srcBits = srcBits + numBytes <= pend ? srcBits + numBytes : apBuffer;
             w >>= 1;
             if (w == 0)
                 w = 1;
@@ -1846,11 +1846,11 @@ void LoadTextureData(Texture *apTexture, const char *apData,
                                                        &SRVDesc, &pnewsrv);
       if (apTexture->firstMip < apTexture->header.levels) {
         BSGraphics_gRenderer.Lock();
-        unsigned int oldMip = apTexture->firstMip;
-        for (unsigned int i = oldMip; i < apTexture->header.levels; ++i)
+        unsigned int uioldimpoffset = apTexture->firstMip;
+        for (unsigned int i = uioldimpoffset; i < apTexture->header.levels; ++i)
           BSGraphics_pContext->methods->CopySubresourceRegion(
               BSGraphics_pContext, pnewtex, i - auiFirstMip, 0, 0, 0,
-              apTexture->texture, i - oldMip, 0);
+              apTexture->texture, i - uioldimpoffset, 0);
         BSGraphics_gRenderer.Unlock();
       }
       if (apTexture->texture) {
@@ -2019,31 +2019,31 @@ static inline void surfaceSize(unsigned width, unsigned height,
 }
 bool BSGraphics_LoadTextureDataToArraySlice(RenderTexture *apTexture, const unsigned char *apData,
                    unsigned auiBufferSize, unsigned auiSlice) {
-  Texture *texture = apTexture->resource;
+  Texture *pD3DDestTex2D = apTexture->resource;
   TextureDesc tdesc;
-  texture->methods->getDesc(texture, &tdesc);
-  unsigned subresource = tdesc.mips * auiSlice;
+  pD3DDestTex2D->methods->getDesc(pD3DDestTex2D, &tdesc);
+  unsigned uidstIndex = tdesc.mips * auiSlice;
   unsigned faces = (tdesc.misc & 4) ? 6 : 1;
-  unsigned consumed = 0;
+  unsigned uitotalSize = 0;
   const unsigned char *cursor = apData;
   BSGraphics_gRenderer.Lock();
   for (unsigned face = 0; face < faces; ++face) {
-    unsigned width = tdesc.width, height = tdesc.height;
-    for (unsigned mip = 0; mip < tdesc.mips; ++mip, ++subresource) {
+    unsigned width = tdesc.width, uiheight = tdesc.height;
+    for (unsigned uiml = 0; uiml < tdesc.mips; ++uiml, ++uidstIndex) {
       unsigned pitch, bytes;
-      surfaceSize(width == 0 ? 1u : width, height == 0 ? 1u : height,
+      surfaceSize(width == 0 ? 1u : width, uiheight == 0 ? 1u : uiheight,
                   tdesc.format, pitch, bytes);
-      BSGraphics_pContext->methods->update(BSGraphics_pContext, texture, subresource, 0,
+      BSGraphics_pContext->methods->update(BSGraphics_pContext, pD3DDestTex2D, uidstIndex, 0,
                                      cursor, pitch, 0);
-      consumed += bytes;
-      if (consumed >= auiBufferSize) {
+      uitotalSize += bytes;
+      if (uitotalSize >= auiBufferSize) {
         cursor = apData;
-        consumed = 0;
+        uitotalSize = 0;
       }
       cursor += bytes;
 
       width >>= 1;
-      height >>= 1;
+      uiheight >>= 1;
     }
   }
   BSGraphics_gRenderer.Unlock();
@@ -2201,34 +2201,34 @@ BSGraphics::Texture* BSGraphics::CreateLooseDDSTexture(BSResourceNiBinaryStream*
     {
         // Q14: the file buffer never overlaps the local texture header, and __restrict says so; with it the
         // mip-count load is hoisted up to the width load.
-        DdsFile* __restrict pFile = static_cast<DdsFile*>(MemoryManager::Instance().Allocate(uiTotalSize, 0, false));
-        apStream->m_uiAbsoluteCurrentPos += apStream->Read(pFile, uiTotalSize);
+        DdsFile* __restrict pbuffer = static_cast<DdsFile*>(MemoryManager::Instance().Allocate(uiTotalSize, 0, false));
+        apStream->m_uiAbsoluteCurrentPos += apStream->Read(pbuffer, uiTotalSize);
 
-        const DdsPixelFormat& pixelFormat = pFile->header.ddspf;
+        const DdsPixelFormat& pixelFormat = pbuffer->header.ddspf;
         const bool bDX10 = (pixelFormat.dwFlags & DDPF_FOURCC) != 0 && pixelFormat.dwFourCC == DDS_FOURCC_DX10;
-        const char* pFileBytes = reinterpret_cast<const char*>(pFile);
-        const DdsHeaderDx10* pDx10Header = bDX10 ? reinterpret_cast<const DdsHeaderDx10*>(pFileBytes + sizeof(DdsFile)) : nullptr;
+        const char* pFileBytes = reinterpret_cast<const char*>(pbuffer);
+        const DdsHeaderDx10* pdxt10header = bDX10 ? reinterpret_cast<const DdsHeaderDx10*>(pFileBytes + sizeof(DdsFile)) : nullptr;
         const uint32_t uiDataOffset = sizeof(DdsFile) + (bDX10 ? sizeof(DdsHeaderDx10) : 0);
         const char* pTextureData = pFileBytes + uiDataOffset;
-        const DXGI_FORMAT eFormat = pDx10Header ? pDx10Header->dxgiFormat : GetDdsDxgiFormat(pixelFormat);
+        const DXGI_FORMAT eFormat = pdxt10header ? pdxt10header->dxgiFormat : GetDdsDxgiFormat(pixelFormat);
 
         uint32_t uiDegrade = 1;
         TextureHeader header;
-        header.usWidth = static_cast<uint16_t>(pFile->header.dwWidth);
-        uint32_t uiMipCount = pFile->header.dwMipMapCount;
-        header.usHeight = static_cast<uint16_t>(pFile->header.dwHeight);
+        header.usWidth = static_cast<uint16_t>(pbuffer->header.dwWidth);
+        uint32_t uiMipCount = pbuffer->header.dwMipMapCount;
+        header.usHeight = static_cast<uint16_t>(pbuffer->header.dwHeight);
         header.eFormat = static_cast<uint8_t>(eFormat);
         header.uiMipLevels = uiMipCount < 1 ? 1 : static_cast<uint8_t>(uiMipCount);
-        header.bCube = (pFile->header.dwCaps2 & DDSCAPS2_CUBEMAP) != 0;
+        header.bCube = (pbuffer->header.dwCaps2 & DDSCAPS2_CUBEMAP) != 0;
         header.unk07 = 0;
 
         Texture* pTexture = CreateTexture(header, abForceSRGB);
-        if (pFile->header.dwWidth < 0x100 || pFile->header.dwHeight < 0x100 || !aAllowDegrade)
+        if (pbuffer->header.dwWidth < 0x100 || pbuffer->header.dwHeight < 0x100 || !aAllowDegrade)
             uiDegrade = 0;
         pTexture->usFlags |= static_cast<uint8_t>(uiDegrade);
 
         LoadTextureData(pTexture, pTextureData, uiTotalSize - uiDataOffset, 0);
-        MemoryManager::Instance().Deallocate(pFile, false);
+        MemoryManager::Instance().Deallocate(pbuffer, false);
         pResult = pTexture;
     }
     return pResult;
@@ -2292,25 +2292,25 @@ void InitImagespaceLUT()
     MemoryManager::AutoScrapBuffer buffer(0x4000, 8);
 
     uint8_t* pixels = (uint8_t*)buffer.m_pBuffer;
-    uint32_t blue = 0;
+    uint32_t k = 0;
     do
     {
-        uint32_t green = 0;
+        uint32_t j = 0;
         do
         {
-            uint32_t red = 0;
+            uint32_t i = 0;
             do
             {
-                *pixels++ = (uint8_t)red;
-                *pixels++ = (uint8_t)green;
-                *pixels++ = (uint8_t)blue;
+                *pixels++ = (uint8_t)i;
+                *pixels++ = (uint8_t)j;
+                *pixels++ = (uint8_t)k;
                 *pixels++ = 0xff;
-                red += 0x11;
-            } while (red <= 0xff);
-            green += 0x11;
-        } while (green <= 0xff);
-        blue += 0x11;
-    } while (blue <= 0xff);
+                i += 0x11;
+            } while (i <= 0xff);
+            j += 0x11;
+        } while (j <= 0xff);
+        k += 0x11;
+    } while (k <= 0xff);
 
     D3D11_SUBRESOURCE_DATA srd;
     srd.pSysMem = buffer.m_pBuffer;
@@ -2421,8 +2421,8 @@ bool BSGraphics::CreateStreamingDDSTexture(const BSTextureStreamer::NativeDesc<T
                                            BSTextureStreamer::ChunkReadDesc &arOutDesc, bool aAllowDegrade) {
   TextureHeader desc = arInDesc.header;
   unsigned faces = (desc.flags & 1) ? 6 : 1;
-  unsigned mipCount = desc.mipCount;
-  Texture *pTexture = CreateTexture(arInDesc.header, abForceSRGB);
+  unsigned uimipcount = desc.mipCount;
+  Texture *pbsgtex = CreateTexture(arInDesc.header, abForceSRGB);
   unsigned count = arInDesc.chunkCount;
   const BSTextureStreamer::ChunkDesc *pChunks = BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc);
   unsigned *pSizes = arOutDesc.pSizes;
@@ -2432,25 +2432,25 @@ bool BSGraphics::CreateStreamingDDSTexture(const BSTextureStreamer::NativeDesc<T
   arOutDesc.chunkCount = arInDesc.chunkCount;
   arOutDesc.dataFileIndex = arInDesc.dataFileIndex;
   if (arInDesc.chunkCount != 1 && BSGraphics_bEnableDegrades && (desc.height >= 0x200 || desc.width >= 0x200) &&
-      mipCount != 1 && faces != 6 && aAllowDegrade) {
-    unsigned last = arInDesc.chunkCount - 1;
-    unsigned first = (last == 3) + 1;
-    unsigned mip = BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc)[first].first;
+      uimipcount != 1 && faces != 6 && aAllowDegrade) {
+    unsigned uilastChunk = arInDesc.chunkCount - 1;
+    unsigned first = (uilastChunk == 3) + 1;
+    unsigned uifirstResidentMip = BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc)[first].first;
     unsigned limit = BSGraphics_uiLODLevel;
-    if (limit > mip && limit <= mipCount - 1)
-      mip = limit;
-    while (mip > BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc)[first].last && first <= last)
+    if (limit > uifirstResidentMip && limit <= uimipcount - 1)
+      uifirstResidentMip = limit;
+    while (uifirstResidentMip > BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc)[first].last && first <= uilastChunk)
       ++first;
-    if (first <= last)
+    if (first <= uilastChunk)
       BSTextureStreamer_TextureDescHeader_QChunkA(&arInDesc);
-    pTexture->flags |= 1;
+    pbsgtex->flags |= 1;
     arOutDesc.firstChunk = first;
-    arOutDesc.lastChunk = last;
+    arOutDesc.lastChunk = uilastChunk;
   } else {
     arOutDesc.firstChunk = 0;
     arOutDesc.lastChunk = arInDesc.chunkCount - 1;
   }
-  *ppTexture = pTexture;
+  *ppTexture = pbsgtex;
   return true;
 }
 }   // namespace ns_BSGraphics_CreateStreamingDDSTexture

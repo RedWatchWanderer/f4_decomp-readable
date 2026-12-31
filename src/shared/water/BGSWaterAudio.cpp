@@ -630,9 +630,9 @@ void CollectionStore::BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*
 {
     StoreItem* items = data;
     if (items) {
-        uint32_t count = m_items.size;
-        while (count != 0) {
-            count--;
+        uint32_t uisize = m_items.size;
+        while (uisize != 0) {
+            uisize--;
             if (items->m_itemId_m_dynamicBuffer__Myend) {
                 aFunctor(items, &items->m_itemId_m_dynamicBuffer__Mylast);
                 items->m_itemId_m_dynamicBuffer__Myend = NULL;
@@ -694,16 +694,16 @@ void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(HashMap* map, EntryOwner* 
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
+        uint32_t uisize = map->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->next != 0) {
                     SoundIDReleaseFunc_operator_call_NiNode(aFunctor, entry->key, entry->value);
                     entry->next = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             entry = map->buckets;
@@ -1359,12 +1359,12 @@ public:
 uint32_t PointSmallArray::PushBack(const LocalNiPoint3& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<108> > functor(this);
-    uint32_t index = AddUninitialized(functor, capacity & 0x7FFFFFFF, sizeof(LocalNiPoint3));
-    if (index != 0xFFFFFFFF) {
+    uint32_t iindex = AddUninitialized(functor, capacity & 0x7FFFFFFF, sizeof(LocalNiPoint3));
+    if (iindex != 0xFFFFFFFF) {
         LocalNiPoint3* items = (capacity & 0x80000000) ? (LocalNiPoint3*)local : (LocalNiPoint3*)heap;
-        new (&items[index]) LocalNiPoint3(aValue);
+        new (&items[iindex]) LocalNiPoint3(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Add
 
@@ -1925,7 +1925,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_NiNode_BSSoundHandle() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -1947,19 +1947,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_NiNode_BSSoundHandle() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNode_BSSoundHandle
@@ -2230,27 +2230,27 @@ bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHe
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

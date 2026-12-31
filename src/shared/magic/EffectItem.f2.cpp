@@ -135,10 +135,10 @@ const char *EffectItemReplaceTagsFunc::operator()(const char *apTag, const char 
     if (item) {
         if (!_stricmp(apTag, "MAG")) {
             if (!item->pEffectSetting->data.HasFlag(10)) {
-                ActorValueInfo *av = item->pEffectSetting->data.pPrimaryAV;
-                float value = magnitude == FLT_MAX ? item->GetMagnitude() : magnitude;
-                if (av && av->IsPercentage()) value *= 100.0f;
-                FormatBSString(&result, "%s%u%s", prefix, static_cast<unsigned>(value), suffix);
+                ActorValueInfo *pprimaryAV = item->pEffectSetting->data.pPrimaryAV;
+                float fmagnitude = magnitude == FLT_MAX ? item->GetMagnitude() : magnitude;
+                if (pprimaryAV && pprimaryAV->IsPercentage()) fmagnitude *= 100.0f;
+                FormatBSString(&result, "%s%u%s", prefix, static_cast<unsigned>(fmagnitude), suffix);
             }
         } else if (!_stricmp(apTag, "DUR")) {
             if (!item->pEffectSetting->data.HasFlag(9)) {
@@ -149,9 +149,9 @@ const char *EffectItemReplaceTagsFunc::operator()(const char *apTag, const char 
             if (!item->pEffectSetting->data.HasFlag(11))
                 FormatBSString(&result, "%s%d%s", prefix, item->GetArea(), suffix);
         } else if (!_stricmp(apTag, "GLOBAL")) {
-            TESForm *form = TESForm_GetFormByEditorID_char(apLabel);
-            if (form && form->cFormType == 11)
-                FormatBSString(&result, "%s%u%s", prefix, static_cast<unsigned>(static_cast<TESGlobal *>(form)->fValue), suffix);
+            TESForm *pform = TESForm_GetFormByEditorID_char(apLabel);
+            if (pform && pform->cFormType == 11)
+                FormatBSString(&result, "%s%u%s", prefix, static_cast<unsigned>(static_cast<TESGlobal *>(pform)->fValue), suffix);
         } else {
             FormatBSString(&result, "%s%s%s", prefix, apTag, suffix);
         }

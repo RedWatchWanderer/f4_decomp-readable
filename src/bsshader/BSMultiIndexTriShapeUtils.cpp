@@ -589,11 +589,11 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
         if (geom) {
             res = visitor(geom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                uint32_t count = node->childrenCount;
-                for (uint32_t i = 0; i < count && res != 1; ++i) {
-                    NiAVObject* child = node->children[i];
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                uint32_t icount = pnode->childrenCount;
+                for (uint32_t i = 0; i < icount && res != 1; ++i) {
+                    NiAVObject* child = pnode->children[i];
                     res = Traverse(child, visitor);
                 }
             }
@@ -991,11 +991,11 @@ BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexGeometry::
             bLighting = pShader->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
         if ((pShader->m_uiFlags & 0x4000000) > 0)
             bFlag = true;
-        NiAlphaProperty* pAlpha = pGeometry->m_spAlphaProperty;
-        if (pAlpha)
+        NiAlphaProperty* palphaprop = pGeometry->m_spAlphaProperty;
+        if (palphaprop)
         {
-            bAlphaTest = (pAlpha->m_uFlags >> 9) & 1;
-            bAlphaBlend = pAlpha->m_uFlags & 1;
+            bAlphaTest = (palphaprop->m_uFlags >> 9) & 1;
+            bAlphaBlend = palphaprop->m_uFlags & 1;
         }
         if (bLighting && !bAlphaTest && !bAlphaBlend && (!bFlag || bType1))
         {
@@ -1060,29 +1060,29 @@ struct DoSetShaderProperty {
 
 int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(DoProcessShaderProperty* self, BSGeometry* apGeometry)
 {
-    BSMultiIndexTriShape* tri = apGeometry->vftable->IsMultiIndexTriShape(apGeometry);
-    if (tri)
+    BSMultiIndexTriShape* pmitrishape = apGeometry->vftable->IsMultiIndexTriShape(apGeometry);
+    if (pmitrishape)
     {
         BSFadeNode* fadeNode = self->pFadeNode;
         BSMaterialObject* material = self->pMaterial;
         {
             DoSetShaderProperty setShaderPropertyFunctor;
             setShaderPropertyFunctor.pFadeNode = fadeNode;
-            setShaderPropertyFunctor.pMITriShape = tri;
+            setShaderPropertyFunctor.pMITriShape = pmitrishape;
             material->vftable->EnsureLoaded(material);
             BSTArray_ForEach_NiProperty(&material->PropertyA, &setShaderPropertyFunctor);
         }
 
-        NiColorA params = tri->fMaterialParams;
+        NiColorA params = pmitrishape->fMaterialParams;
         params.r = self->pMaterial->fFalloffScale;
         params.g = self->pMaterial->fFalloffBias;
         params.b = 1.0f / self->pMaterial->fNoiseUVScale;
-        tri->fMaterialParams = params;
+        pmitrishape->fMaterialParams = params;
         float fScale = 0.0001f;
         if (1.0f / self->pMaterial->fMaterialUVScale >= fScale)
             fScale = 1.0f / self->pMaterial->fMaterialUVScale;
-        tri->fMaterialScale = fScale;
-        tri->fNormalDampener = self->pMaterial->fNormalDampener;
+        pmitrishape->fMaterialScale = fScale;
+        pmitrishape->fNormalDampener = self->pMaterial->fNormalDampener;
     }
     return BSVisit::Continue;
 }

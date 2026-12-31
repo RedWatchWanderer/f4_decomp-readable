@@ -1076,8 +1076,8 @@ public:
 protected:
     virtual bool MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, uint32_t auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const
     {
-        uint32_t uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-        P1 p1 = TypeTraits<P1>::GetFromStackFrame(arStackFrame, 0, uiPage, arVM);
+        uint32_t uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+        P1 p1 = TypeTraits<P1>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
         return StubHandler<RetT, P1, StubBaseTrait<BaseT>::isStatic, DummyStruct>::CallStub(arSelf, pStub, p1, &arVM, auiStackID, arRetVal);
     }
 

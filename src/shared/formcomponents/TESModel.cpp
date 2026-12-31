@@ -553,18 +553,18 @@ public:
 
 bool TESModel::GetFacebonesModelAvailability()
 {
-    const char* pModelName = GetModelName();
-    if (!pModelName || !*pModelName)
+    const char* modelPath = GetModelName();
+    if (!modelPath || !*modelPath)
         return false;
 
-    bool bFileOkay = false;
+    bool retVal = false;
 
     BSStringT<char, 260, FixedLengthMemoryManagementPol> fileName;
     fileName.Set("Meshes\\");
     fileName += GetModelName();
 
-    bFileOkay = BSFaceGenUtils::VerifyFileOkay(fileName.c_str(), true);
-    if (bFileOkay)
+    retVal = BSFaceGenUtils::VerifyFileOkay(fileName.c_str(), true);
+    if (retVal)
     {
         char faceBoneFile[260];
         PathParts filePath(fileName.c_str());
@@ -574,9 +574,9 @@ bool TESModel::GetFacebonesModelAvailability()
         strcpy_s(filePath.m_filename, sizeof(filePath.m_filename), fileName.c_str());
 
         filePath.GetFullPath(faceBoneFile, sizeof(faceBoneFile));
-        bFileOkay = BSResource::Exists(faceBoneFile, 0);
+        retVal = BSResource::Exists(faceBoneFile, 0);
     }
-    return bFileOkay;
+    return retVal;
 }
 }   // namespace ns_TESModel_GetFacebonesModelAvailability
 

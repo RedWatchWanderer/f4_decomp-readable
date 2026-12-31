@@ -152,20 +152,20 @@ int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, b
             ReadGuard guard(&extras->ExtraRWLock);
             path = static_cast<ExtraRefrPath*>(extras->ExtraData.GetExtraData(0xa1));
         }
-        bool done = false;
+        bool doneMoving = false;
         if (path) {
             NiPoint3 newRefPos;
             newRefPos = NiPoint3(spref->data.Location);
             NiPoint3 prevRefEuler(spref->data.Angle);
             NiPoint3 newRefEuler(prevRefEuler);
             bool balmostDoneMoving = false;
-            done = path->ComputeNextPosition(prevRefEuler, *time, newRefPos, newRefEuler, balmostDoneMoving);
+            doneMoving = path->ComputeNextPosition(prevRefEuler, *time, newRefPos, newRefEuler, balmostDoneMoving);
             TESObjectREFR_SetLocationOnReference(spref.m_pObject, newRefPos);
             if (spref.m_pObject != TESObjectREFR_pPlayerRefr)
                 TESObjectREFR_SetAngleOnReference(spref.m_pObject, newRefEuler);
             if (balmostDoneMoving)
                 TESObjectREFR_Events_SendTranslationEvent(spref, 2);
-            if (done) {
+            if (doneMoving) {
                 spref->spExtraList.pPtr->RemoveExtra(0xa1);
                 abRemove = true;
                 Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, false);
@@ -174,7 +174,7 @@ int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, b
                 BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(Methods(spref.m_pObject)->Get3D(spref.m_pObject), ClearVelocity());
             }
         }
-        Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, done);
+        Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, doneMoving);
         if (!cell->IsInterior() && cell->pWorldSpace && !cell->IsPersistent() &&
             cell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location) != cell)
             BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(moved, spref);

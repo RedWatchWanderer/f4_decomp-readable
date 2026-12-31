@@ -120,7 +120,7 @@ void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString* key, uint32_t cou
 
 int MiscStatManager_ModVal(BSFixedString* astrID, int aiVal, bool abShouldSendStatUpdateEvent)
 {
-    int result = -1;
+    int iresult = -1;
     if (bMiscStatsInitialized)
     {
         for (uint32_t i = 0; i < MiscStatsA_iSize; i++)
@@ -128,14 +128,14 @@ int MiscStatManager_ModVal(BSFixedString* astrID, int aiVal, bool abShouldSendSt
             if (MiscStatsA[i].key == astrID->id)
             {
                 MiscStatsA[i].count += aiVal;
-                result = MiscStatsA[i].count;
+                iresult = MiscStatsA[i].count;
                 i = MiscStatsA_iSize;
                 if (abShouldSendStatUpdateEvent && aiVal)
-                    TESObjectREFR_Events_SendTrackedStatsEvent(astrID, result);
+                    TESObjectREFR_Events_SendTrackedStatsEvent(astrID, iresult);
             }
         }
     }
-    return result;
+    return iresult;
 }
 }   // namespace ns_MiscStatManager_ModVal
 
@@ -843,13 +843,13 @@ uint32_t BSTArray_MiscStat_BSTArrayHeapAllocator_Add(MiscStatArray* aArray, cons
 {
     HeapAllocatorFunctor functor(aArray);
     uint32_t capacity = aArray->allocator.capacity;
-    uint32_t index = aArray->base.AddUninitialized(
+    uint32_t iindex = aArray->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, 0x20);
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xFFFFFFFF) {
-        MiscStat* slot = static_cast<MiscStat*>(aArray->allocator.data) + index;
+    if (iindex != 0xFFFFFFFF) {
+        MiscStat* slot = static_cast<MiscStat*>(aArray->allocator.data) + iindex;
         if (slot != nullptr) {
             BSFixedString_ctor_2(&slot->strID, &aValue->strID);
             BSFixedString_ctor_2(&slot->strDisplayName, &aValue->strDisplayName);
@@ -858,7 +858,7 @@ uint32_t BSTArray_MiscStat_BSTArrayHeapAllocator_Add(MiscStatArray* aArray, cons
             slot->bShowIfZero = aValue->bShowIfZero;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Add
 

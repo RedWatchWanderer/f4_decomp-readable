@@ -706,17 +706,17 @@ uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* aP0) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        Elem* elem = self->m_o8 + idx;
+    if (iindex != 0xFFFFFFFF) {
+        Elem* elem = self->m_o8 + iindex;
         if (elem) {
             elem->m_o0 = 0;
             elem->m_o8 = 0;
             BSStringT_char_1_DynamicMemoryManagementPol_Set(elem, aP0, 0);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MainMenu_ModManager
 

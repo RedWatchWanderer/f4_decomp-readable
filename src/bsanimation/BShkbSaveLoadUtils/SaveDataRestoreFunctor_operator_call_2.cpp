@@ -398,10 +398,10 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                                 if (ref.m_stateMachineId != -1) {
                                     hkbBehaviorGraph::GlobalTransitionData* global = root->m_globalTransitionData;
                                     if (global) {
-                                        hkbStateMachine* target = global->m_idToStateMachineTemplateMap.getWithDefault(
+                                        hkbStateMachine* ptemplate = global->m_idToStateMachineTemplateMap.getWithDefault(
                                             static_cast<unsigned short>(ref.m_stateMachineId), 0);
-                                        if (target) {
-                                            int index = global->m_stateMachineTemplateToIndexMap.getWithDefault(target, -1);
+                                        if (ptemplate) {
+                                            int index = global->m_stateMachineTemplateToIndexMap.getWithDefault(ptemplate, -1);
                                             if (index >= 0 && index < global->m_stateMachineInfos.getSize()) {
                                                 hkbBehaviorGraph::StateMachineInfo* info = &global->m_stateMachineInfos[index];
                                                 if (info) {

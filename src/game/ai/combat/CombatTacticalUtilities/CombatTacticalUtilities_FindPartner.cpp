@@ -134,14 +134,14 @@ bool CombatTacticalUtilities::FindPartner(Actor& arActor, float afDistance, Comb
 {
     ArrayClear(arPartnerArray);
 
-    CombatController* pController = arActor.pCombatController;
+    CombatController* pcombatController = arActor.pCombatController;
     float fmaxDistanceSquared = afDistance * afDistance;
-    if (pController && pController->pCombatGroup->GetMemberCount() > 1) {
-        BSSpinLockReleaseGuard release(pController->Lock);
+    if (pcombatController && pcombatController->pCombatGroup->GetMemberCount() > 1) {
+        BSSpinLockReleaseGuard release(pcombatController->Lock);
 
         BSScrapArray<PartnerScore> partnerScoreArray;
         PartnerScorer scorer = { arActor, fmaxDistanceSquared, aFlags, partnerScoreArray };
-        CombatGroup_ForEachActiveMemberT_lambda_be87cff8(pController->pCombatGroup, scorer, &arActor);
+        CombatGroup_ForEachActiveMemberT_lambda_be87cff8(pcombatController->pCombatGroup, scorer, &arActor);
 
         ArrayReserve(arPartnerArray, arPartnerArray.size + partnerScoreArray.size);
 

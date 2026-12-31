@@ -873,15 +873,15 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
       if ((unsigned short)itriangle == goalTriangle && spGoalMesh == pMesh) {
         breached = true;
       } else {
-        int iedge = pMesh->FindInterectingEdge((unsigned short)itriangle, -1, start, end, &intersection);
-        while (iedge != -1) {
+        int currentEdgeIndex = pMesh->FindInterectingEdge((unsigned short)itriangle, -1, start, end, &intersection);
+        while (currentEdgeIndex != -1) {
           BSNavmesh *potherMesh;
           int iotherEdge;
           unsigned short usotherTri;
-          if (!pcurrentMesh->GetMatchingEdge(uscurrentTri, iedge, potherMesh, usotherTri, iotherEdge))
+          if (!pcurrentMesh->GetMatchingEdge(uscurrentTri, currentEdgeIndex, potherMesh, usotherTri, iotherEdge))
             break;
           const BSNavmeshTriangle *potherTriangle = potherMesh->GetTriangle(usotherTri);
-          if (BSNavmesh::GetEdgeType(BSFastNavmeshEdgeHandle(pcurrentMesh, uscurrentTri, iedge)) == kBlockedEdge)
+          if (BSNavmesh::GetEdgeType(BSFastNavmeshEdgeHandle(pcurrentMesh, uscurrentTri, currentEdgeIndex)) == kBlockedEdge)
             break;
           if (!potherTriangle || (potherTriangle->cFlags & 0x10) || (potherTriangle->cFlags & 8))
             break;
@@ -908,7 +908,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
           crossedTriangles.Add(CrossedTriangle(iindex, potherMesh->Triangles[usotherTri].GetNeighborCount()));
 
           NiPoint2 newIntersection;
-          iedge = potherMesh->FindInterectingEdge(usotherTri, iotherEdge, intersection, end, &newIntersection);
+          currentEdgeIndex = potherMesh->FindInterectingEdge(usotherTri, iotherEdge, intersection, end, &newIntersection);
           intersection = newIntersection;
           if (uscurrentTri == goalTriangle && spGoalMesh == pcurrentMesh) {
             breached = true;

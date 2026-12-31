@@ -252,11 +252,11 @@ bool BGSMod::Attachment::Mod::TryAttach3DRecurse(NiNode* apRoot, const char* apS
         {
             if (BSModelDB::Demand(GetModel(), spobject, args) == BSResource::kNone)
             {
-                TESObjectREFR* pRef = TESObjectREFR_FindReferenceFor3D(apRoot);
-                float fScale = pRef != nullptr ? TESObjectREFR_GetScale(pRef) : 1.0f;
+                TESObjectREFR* pref = TESObjectREFR_FindReferenceFor3D(apRoot);
+                float fscale = pref != nullptr ? TESObjectREFR_GetScale(pref) : 1.0f;
 
                 NiCloningProcess cloneData;
-                cloneData.Scale.x = cloneData.Scale.y = cloneData.Scale.z = fScale;
+                cloneData.Scale.x = cloneData.Scale.y = cloneData.Scale.z = fscale;
 
                 spobject = static_cast<NiNode*>(spobject->Clone(cloneData));
             }

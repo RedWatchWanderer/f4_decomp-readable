@@ -214,12 +214,12 @@ void NiPSysMeshEmitter::TransformIntoCoordinateSpace(NiAVObject *pkObj, NiPoint3
     case VELOCITY_USE_DIRECTION: {
         __m128 direction = rotation.rotate(m_kEmitAxis);
         float variation = BSRandom::Float0To1();
-        NiPoint3 unit(direction.m128_f32[0], direction.m128_f32[1], direction.m128_f32[2]);
+        NiPoint3 kDirection(direction.m128_f32[0], direction.m128_f32[1], direction.m128_f32[2]);
         float speed = m_fSpeed + (variation - 0.5f) * m_fSpeedVar;
-        unit.Unitize();
-        kVelocity.x = unit.x;
-        kVelocity.y = unit.y;
-        kVelocity.z = unit.z;
+        kDirection.Unitize();
+        kVelocity.x = kDirection.x;
+        kVelocity.y = kDirection.y;
+        kVelocity.z = kDirection.z;
         kVelocity = _mm_mul_ps(_mm_load_ps(&kVelocity.x), _mm_set1_ps(speed));
         break;
     }
@@ -370,26 +370,26 @@ void Geometry::GetSkinnedVertex(unsigned auiIndex, Point &aVertex, Point &aNorma
   Skin *instance = skin;
   GeometryData *data = NiObjectNET_GetExtraData(&BSPositionData_TagS);
   if (data && instance) {
-    unsigned short *positions = data->vectors;
-    unsigned short *normals = positions + 3u * vertexCount;
+    unsigned short *ppositions = data->vectors;
+    unsigned short *pnormals = ppositions + 3u * vertexCount;
     unsigned offset = auiIndex * 3;
-    readPoint(aVertex, positions + offset);
-    readPoint(aNormal, normals + offset);
+    readPoint(aVertex, ppositions + offset);
+    readPoint(aNormal, pnormals + offset);
     float weights[4];
     unsigned char indices[4];
-    unsigned char *stream = data->weights;
+    unsigned char *pskindata = data->weights;
     unsigned base = auiIndex * 12;
     weights[0] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12)));
+        *reinterpret_cast<const unsigned short *>(pskindata + (auiIndex * 12)));
     weights[1] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12 + 2)));
+        *reinterpret_cast<const unsigned short *>(pskindata + (auiIndex * 12 + 2)));
     weights[2] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (auiIndex * 12 + 4)));
+        *reinterpret_cast<const unsigned short *>(pskindata + (auiIndex * 12 + 4)));
 
-    indices[0] = stream[base + 8];
-    indices[1] = stream[base + 9];
-    indices[2] = stream[base + 10];
-    indices[3] = stream[base + 11];
+    indices[0] = pskindata[base + 8];
+    indices[1] = pskindata[base + 9];
+    indices[2] = pskindata[base + 10];
+    indices[3] = pskindata[base + 11];
     weights[3] = 1.0f - (weights[0] + weights[1] + weights[2]);
     Point outvert = {NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z};
 

@@ -219,13 +219,13 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
     float ftanFOV;
     if (m_spInterpolator && m_spInterpolator->methods->UpdateFloat(
             m_spInterpolator, m_fScaledTime, m_pkTarget, ftanFOV)) {
-        NiCamera* camera = m_pkTarget;
-        NiFrustum newFrustum = camera->m_kViewFrustum;
+        NiCamera* pcam = m_pkTarget;
+        NiFrustum newFrustum = pcam->m_kViewFrustum;
         newFrustum.m_fLeft = -ftanFOV;
         newFrustum.m_fRight = ftanFOV;
         newFrustum.m_fTop = ftanFOV * 0.75f;
         newFrustum.m_fBottom = ftanFOV * -0.75f;
-        NiCamera_SetViewFrustum(camera, newFrustum);
+        NiCamera_SetViewFrustum(pcam, newFrustum);
     }
 }
 }   // namespace ns_BSFrustumFOVController_Update

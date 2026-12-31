@@ -353,7 +353,7 @@ namespace BSPlatform
 uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
     unsigned char* apAppTicket, uint64_t auiTicketSize, EntitlementCallback aCallback)
 {
-    uint64_t requestId = uint64_t(-1);
+    uint64_t uirequestId = uint64_t(-1);
     if (pParent && pParent->online && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
         bnet::SteamExternalAuthInfo authInfo(apAppTicket, auiTicketSize);
@@ -363,17 +363,17 @@ uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
             bnet::CallbackBind<RefreshCallback, BSCreationClubManager>(
                 this, &BSCreationClubManager::OnRefreshFirstPartyEntitlements));
 
-        requestId = asyncProxy.GetRequestId();
-        if (requestId != uint64_t(-1))
+        uirequestId = asyncProxy.GetRequestId();
+        if (uirequestId != uint64_t(-1))
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::Initialize();
 
             BSAsyncRequestBase* request = new BSAsyncRequest<EntitlementCallback>(
                 std::move(asyncProxy), std::move(aCallback));
-            pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn);
+            pParent->AddRequest(uirequestId, request);
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn);
         }
     }
-    return requestId;
+    return uirequestId;
 }

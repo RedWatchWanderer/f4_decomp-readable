@@ -369,22 +369,22 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
         BGSObjectInstanceT<TESObjectARMO> shieldInstance = sptarget.get()->GetCurrentShield();
         bool bBlocking = sptarget.get()->GetBit(31) ? false : sptarget.get()->GetBlocking();
 
-        bool unarmedBlocking = !shieldInstance.GetObject() && !sptarget.get()->GetWeaponEquipIndex(nullptr).IsValid() && bBlocking;
+        bool bblockUsingHands = !shieldInstance.GetObject() && !sptarget.get()->GetWeaponEquipIndex(nullptr).IsValid() && bBlocking;
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spsourceRef(hSourceRef);
 
-        bool withinStrikeAngle = false;
+        bool bwithinStrikeAngle = false;
         if (spsourceRef.get())
-            withinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(sptarget.get(), spsourceRef.get(), 0, fOne, 0, false);
+            bwithinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(sptarget.get(), spsourceRef.get(), 0, fOne, 0, false);
         else if (spaggressor.get())
         {
             if (spaggressor.get() == TESObjectREFR_pPlayerRefr && Weapon.GetObject() && Weapon.GetObject()->weaponType == 7)
-                withinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(spaggressor.get(), sptarget.get(), 0, fOne, 0, false);
+                bwithinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(spaggressor.get(), sptarget.get(), 0, fOne, 0, false);
             else
-                withinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(sptarget.get(), spaggressor.get(), 0, fOne, 0, false);
+                bwithinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(sptarget.get(), spaggressor.get(), 0, fOne, 0, false);
         }
 
-        if (bBlocking && (IsFlagSet(kFlagStrikeAngleBypass) || withinStrikeAngle) && eStagger == kStaggerNone)
+        if (bBlocking && (IsFlagSet(kFlagStrikeAngleBypass) || bwithinStrikeAngle) && eStagger == kStaggerNone)
         {
             uiFlags |= 1;
 
@@ -393,30 +393,30 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
             if (weaponBlock)
                 canBlock = true;
 
-            if (unarmedBlocking && ((Weapon.GetObject() && !Weapon.GetObject()->IsMelee()) || spsourceRef.get()))
+            if (bblockUsingHands && ((Weapon.GetObject() && !Weapon.GetObject()->IsMelee()) || spsourceRef.get()))
             {
                 fPercentBlocked = 0.0f;
             }
             else
             {
-                float blockMagnitude;
+                float frating;
                 if (shieldInstance.GetObject())
                 {
-                    blockMagnitude = (float)(shieldInstance.GetInstanceData() ? shieldInstance.GetInstanceData()->armorRating : shieldInstance.GetObject()->instanceData.armorRating);
+                    frating = (float)(shieldInstance.GetInstanceData() ? shieldInstance.GetInstanceData()->armorRating : shieldInstance.GetObject()->instanceData.armorRating);
                 }
                 else if (Weapon.GetObject())
                 {
-                    blockMagnitude = TESObjectWEAP::CalculateAttackDamage(Weapon.GetObject()->instanceData, pAmmo);
+                    frating = TESObjectWEAP::CalculateAttackDamage(Weapon.GetObject()->instanceData, pAmmo);
                 }
                 else
                 {
-                    blockMagnitude = 0.0f;
+                    frating = 0.0f;
                 }
 
                 bool blockArg = IsFlagSet(kFlagBlockArg);
                 ActorValueInfo* modifierInfo = ActorValue::QInstance().pSHIELD_PERKS;
                 ActorValueInfo* skillInfo = ActorValue::QInstance().pBLOCK;
-                fPercentBlocked = CombatFormulas::CalcBlock(blockMagnitude, sptarget.get()->GetActorValue(*skillInfo), sptarget.get()->GetActorValue(*modifierInfo), canBlock, unarmedBlocking, blockArg);
+                fPercentBlocked = CombatFormulas::CalcBlock(frating, sptarget.get()->GetActorValue(*skillInfo), sptarget.get()->GetActorValue(*modifierInfo), canBlock, bblockUsingHands, blockArg);
             }
 
             BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyPercentBlocked, sptarget.get(), &fPercentBlocked);
@@ -436,7 +436,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
             else
                 uiFlags &= ~2u;
 
-            if (!unarmedBlocking)
+            if (!bblockUsingHands)
             {
                 float resisted = fResistedPhysicalDamage;
                 float blockedResisted = (fOne - clampedPercent) * resisted;

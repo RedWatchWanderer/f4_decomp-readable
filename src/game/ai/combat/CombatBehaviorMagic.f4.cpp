@@ -977,20 +977,20 @@ public:
 // src: PC_PDB_2019 0x14115ec60
 bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
-    bool result = false;
+    bool bresult = false;
     if (pMagicCaster->state == 0) {
         CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
         CombatHandlePtr<Actor> sptarget(targetProxy);
         if (abDualCast) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
-            result = spattacker->DualCastSpell(sptarget);
+            bresult = spattacker->DualCastSpell(sptarget);
         } else if (pMagicCaster->GetCastingSource() == 3) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
             spattacker->QuickRelease(pSpell, sptarget, 0);
-            result = true;
+            bresult = true;
         } else {
-            result = pMagicCaster->CastSpell(pSpell, sptarget, false);
-            if (result && pSpell->GetCastingType() == 2) {
+            bresult = pMagicCaster->CastSpell(pSpell, sptarget, false);
+            if (bresult && pSpell->GetCastingType() == 2) {
                 spCombatMagicCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
                 if (spAimController) {
                     spAimController->StartFiring();
@@ -998,7 +998,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
             }
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextMagic_CastSpell
 
@@ -1274,9 +1274,9 @@ bool CombatBehaviorContextMagic::CheckStartCast() const
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController::GetCurrentCombatController()->GetAttacker());
     bool bResult = false;
-    const MagicSystem::CastingSource eSource = pMagicCaster->GetCastingSource();
-    if (!pMagicCaster->pUnknown28 && spattacker->CanCast(eSource)
-        && (eSource != MagicSystem::CASTING_SOURCE_1 || !spattacker->GetIsDualCasting())) {
+    const MagicSystem::CastingSource esource = pMagicCaster->GetCastingSource();
+    if (!pMagicCaster->pUnknown28 && spattacker->CanCast(esource)
+        && (esource != MagicSystem::CASTING_SOURCE_1 || !spattacker->GetIsDualCasting())) {
         bResult = spCaster->CheckStartCast(CombatBehaviorController::GetCurrentCombatController());
     }
     return bResult;
@@ -1927,8 +1927,8 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() const
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController::GetCurrentCombatController()->GetAttacker());
     const float fCost = pMagicCaster->pUnknown28 ? pMagicCaster->GetCurrentSpellCost() : pMagic->GetCost(spattacker);
     const float fDualCastCost = MagicFormulas::CalcDualCastCost(spattacker, fCost);
-    const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(pMagic, MagicSystem::CASTING_SOURCE_0);
-    return !pResource || spattacker->GetActorValue(*pResource) >= fDualCastCost;
+    const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(pMagic, MagicSystem::CASTING_SOURCE_0);
+    return !presource || spattacker->GetActorValue(*presource) >= fDualCastCost;
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckDualCastCost
 

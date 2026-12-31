@@ -2089,11 +2089,11 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
   if (!spworkshop) {
     return;
   }
-  Workshop__ExtraData *arExtra;
+  Workshop__ExtraData *pworkshopExtra;
   {
     ExtraDataList *extraList = (spworkshop->spExtraList).pPtr;
     BSAutoReadLock lock(extraList->ExtraRWLock);
-    arExtra = (Workshop__ExtraData *)BaseExtraList_GetExtraData((BaseExtraList*)(&extraList->ExtraData), (uint8_t)(0xbf));
+    pworkshopExtra = (Workshop__ExtraData *)BaseExtraList_GetExtraData((BaseExtraList*)(&extraList->ExtraData), (uint8_t)(0xbf));
   }
   if (Workshop_hPlacementItem.iBits == BSUntypedPointerHandle_21_5_hNull) {
     return;
@@ -2119,7 +2119,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       if (!TESForm_IsCreated(spref) &&
          (hsplineAttachPoint1.iBits == BSUntypedPointerHandle_21_5_hNull || hsplineAttachPoint2.iBits == BSUntypedPointerHandle_21_5_hNull) &&
          !workshopQExtra(spref).GetExtraFlag(EXTRA_FLAG_POWER_CONNECTOR_FIXED)) {
-        Workshop_FixSpline(arExtra, spref, (void*)(&hsplineAttachPoint1), (void*)(&hsplineAttachPoint2));
+        Workshop_FixSpline(pworkshopExtra, spref, (void*)(&hsplineAttachPoint1), (void*)(&hsplineAttachPoint2));
       }
       NiPointer<TESObjectREFR> spendPoint1;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hsplineAttachPoint1, spendPoint1);
@@ -2141,10 +2141,10 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
         }
         Workshop_hFirstPowerConnection = Workshop_hLastPlacedSplineMarker;
         Workshop_FirstPowerConnectionType = Workshop_LastPlacedSplineConnectionType;
-        Workshop_ExtraData_RemoveItem(arExtra, spref);
+        Workshop_ExtraData_RemoveItem(pworkshopExtra, spref);
         SplineUtils_DisconnectSpline(spref);
-        if (Workshop_ExtraData_GetPowerGrid(arExtra, spendPoint1) && Workshop_ExtraData_GetPowerGrid(arExtra, spendPoint2)) {
-          Workshop_ExtraData_RemoveConnection(arExtra, spendPoint1, spendPoint2, spref, true);
+        if (Workshop_ExtraData_GetPowerGrid(pworkshopExtra, spendPoint1) && Workshop_ExtraData_GetPowerGrid(pworkshopExtra, spendPoint2)) {
+          Workshop_ExtraData_RemoveConnection(pworkshopExtra, spendPoint1, spendPoint2, spref, true);
         }
         NiPointer<TESObjectREFR> spconnection;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hFirstPowerConnection, spconnection);
@@ -2158,7 +2158,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     } else {
       if (PowerUtils_ItemIsPowerConnection(spref) && !TESForm_IsCreated(spref) &&
          !workshopQExtra(spref).GetExtraFlag(EXTRA_FLAG_POWER_CONNECTOR_FIXED)) {
-        Workshop_CheckPowerConnection(arExtra, spref);
+        Workshop_CheckPowerConnection(pworkshopExtra, spref);
       }
     }
     SoundUtils_DisableAcousticSpaceForRef(spref);

@@ -406,11 +406,11 @@ void BSShaderUtil_SetMaterialAlpha(NiNode* apNode, float afAlpha, bool abOnlyFad
 // BSTempEffectDebris::Update // src: RTTI
 bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTimeDelta)
 {
-    bool bResult = BSTempEffect_Update(a_this, afTimeDelta);
+    bool bactive = BSTempEffect_Update(a_this, afTimeDelta);
     if (a_this->bForceDelete)
         return false;
 
-    if (bResult)
+    if (bactive)
     {
         if (a_this->b1stPerson)
         {
@@ -441,19 +441,19 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
             }
         }
 
-        float fRemaining = a_this->fLifetime - a_this->fAge;
-        if (fRemaining >= 0.0f && fRemaining <= fDebrisFadeTime_uValue_str)
+        float ftimer = a_this->fLifetime - a_this->fAge;
+        if (ftimer >= 0.0f && ftimer <= fDebrisFadeTime_uValue_str)
         {
-            NiAVObject* p3D = a_this->Get3D();
-            if (p3D != nullptr)
+            NiAVObject* p3d = a_this->Get3D();
+            if (p3d != nullptr)
             {
-                NiNode* pNode = p3D->IsNode_2();
+                NiNode* pNode = p3d->IsNode_2();
                 if (pNode != nullptr)
-                    BSShaderUtil_SetMaterialAlpha(pNode, fRemaining / fDebrisFadeTime_uValue_str, true);
+                    BSShaderUtil_SetMaterialAlpha(pNode, ftimer / fDebrisFadeTime_uValue_str, true);
             }
         }
     }
 
-    return bResult;
+    return bactive;
 }
 }   // namespace ns_BSTempEffectDebris_Update

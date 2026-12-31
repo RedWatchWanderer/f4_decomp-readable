@@ -658,12 +658,12 @@ namespace BSScript {
     void Object::UnlockForRunning(Stack* apStack)
     {
         if (apStack) {
-            int64_t current = lockStructure;
+            int64_t uioldValue = lockStructure;
             do {
-                if ((Stack*)(current & ~1ll) != apStack) {
+                if ((Stack*)(uioldValue & ~1ll) != apStack) {
                     return;
                 }
-            } while (!CompareExchange(&lockStructure, current & 1, current));
+            } while (!CompareExchange(&lockStructure, uioldValue & 1, uioldValue));
             apStack->DecRef();
         }
     }

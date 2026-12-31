@@ -118,28 +118,28 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
         bOverride = false;
     }
     float fVignetteStrength = pstate->fVignetteStrength;
-    bool bVignette = fVignetteStrength > 0.0f;
+    bool bvignette = fVignetteStrength > 0.0f;
     unsigned uiType = uiMode & 3;
-    if (uiType == 3 && !bVignette)
+    if (uiType == 3 && !bvignette)
         return;
 
-    float fWidth = static_cast<float>(BSGraphics_gState_uiBackBufferWidth);
+    float screenWidth = static_cast<float>(BSGraphics_gState_uiBackBufferWidth);
     float fHeight = static_cast<float>(BSGraphics_gState_uiBackBufferHeight);
-    float fHalfWidth = fWidth * 0.5f;
+    float fHalfWidth = screenWidth * 0.5f;
     float fNear = BSShaderManager_spCamera->fNear;
     float fFar = BSShaderManager_spCamera->fFar;
     float fHalfHeight = fHeight * 0.5f;
-    float fStrength, fDistance, fRange;
+    float fdofStrength, fDistance, fRange;
     if (bHasOverride) {
-        fStrength = poverride->fStrength;
+        fdofStrength = poverride->fStrength;
         fDistance = poverride->fDistance;
         fRange = poverride->fRange;
     } else {
-        fStrength = pstate->fStrength;
+        fdofStrength = pstate->fStrength;
         fDistance = pstate->fDistance;
         fRange = pstate->fRange;
     }
-    if (fStrength == 0.0f && !bVignette)
+    if (fdofStrength == 0.0f && !bvignette)
         return;
 
     fRange = fRange > 1.0f ? fRange : 1.0f;
@@ -160,8 +160,8 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     fPixelY *= 0.81915206f;
     float fSamples = static_cast<float>(uiSamples);
     float fDepthScale = fNear * 2.0f * fFar;
-    float fDepthSum = fFar + fNear;
-    float fDepthRange = fFar - fNear;
+    float B = fFar + fNear;
+    float C = fFar - fNear;
     float fPixelXSkew = fPixelX * 0.57357645f;
 
     ImageSpaceTexture psrc;
@@ -177,9 +177,9 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[0]);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
-    ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fdofStrength, fBlurFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, B, C, fFar);
+    ImageSpaceShaderParam_SetVertexConstant(pparam, 0, screenWidth, fHeight, fHalfWidth, fHalfHeight);
     if (BSGraphics_gRenderTargetManager_bIsDynamicResolutionCurrentlyActivated)
         pparam->bClear = true;
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
@@ -211,14 +211,14 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     pparam = static_cast<ImageSpaceShaderParam*>(bOverride ? pEffectParamList.m_pBase[4] : pEffectParamList.m_pBase[3]);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fdofStrength, fBlurFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, B, C, fFar);
     if (bOverride) {
         NiColorA tint = BSWaterShader_kUnderwaterFogColor * BSWaterShaderProperty_WaterColorMult;
         ImageSpaceShaderParam_SetPixelConstant_2(pparam, 4, tint.r, tint.g, tint.b, tint.a);
         ImageSpaceShaderParam_SetPixelConstant_2(pparam, 5, BSWaterShader_kUnderwaterFogParams.r, BSWaterShader_kUnderwaterFogParams.g, BSWaterShader_kUnderwaterFogParams.b, 0.0f);
     }
-    ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
+    ImageSpaceShaderParam_SetVertexConstant(pparam, 0, screenWidth, fHeight, fHalfWidth, fHalfHeight);
     ImageSpaceTexture_SetTextureRenderTarget(&psrc, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
     ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[0]));

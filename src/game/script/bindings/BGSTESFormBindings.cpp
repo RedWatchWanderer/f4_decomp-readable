@@ -306,14 +306,14 @@ void TESValueForm_GetFormValue(void* target, void* value);
 
 void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, TESForm* apSelf)
 {
-    void* target = apSelf;
-    void* value = 0;
-    Inner_1413edf20* inner = apSelf->unk198();
-    if (inner != 0) {
-        target = inner->unkE0;
-        value = ExtraDataList_GetInstanceData(inner->unk100);
+    void* pactualForm = apSelf;
+    void* pdata = 0;
+    Inner_1413edf20* prefr = apSelf->unk198();
+    if (prefr != 0) {
+        pactualForm = prefr->unkE0;
+        pdata = ExtraDataList_GetInstanceData(prefr->unk100);
     }
-    TESValueForm_GetFormValue(target, value);
+    TESValueForm_GetFormValue(pactualForm, pdata);
 }
 }   // namespace ns_GameScript_mem_Form_GetGoldValue
 
@@ -377,14 +377,14 @@ void BSFixedString_dtor(FixedString* name);
 // Papyrus native: forwards the call to the handler registered for this object's form type.
 void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* apVM, uint32_t auiStackID, FormObject* apSelf)
 {
-    Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-    if (handle != 0) {
+    Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    if (pprofiler != 0) {
         void** machineTable = apVM->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
         void** targetTable = *reinterpret_cast<void***>(target);
         void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
             target, apSelf->formType_1a, apSelf);
-        GameScript_Profiler_RegisterObjectForProfile(handle, value);
+        GameScript_Profiler_RegisterObjectForProfile(pprofiler, value);
     } else {
         FixedString name;
         ErrorMessage message;
@@ -443,14 +443,14 @@ void BSFixedString_dtor(FixedString* name);
 // Papyrus native: forwards the call to the handler registered for this object's form type.
 void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* apVM, uint32_t auiStackID, FormObject* apSelf)
 {
-    Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-    if (handle != 0) {
+    Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    if (pprofiler != 0) {
         void** machineTable = apVM->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
         void** targetTable = *reinterpret_cast<void***>(target);
         void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
             target, apSelf->formType_1a, apSelf);
-        GameScript_Profiler_UnregisterObjectForProfile(handle, value);
+        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, value);
     } else {
         FixedString name;
         ErrorMessage message;
@@ -1619,11 +1619,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSKeyword(Variable_1
 	bool (*apStub)(IVirtualMachine_1413ef920*, unsigned int, Self_1413ef920*, const Param_1413ef920&), const Param_1413ef920& p1,
 	VirtualMachine_1413ef920* apVM, unsigned int auiStackID, Variable_1413ef920& arRetValue)
 {
-	Self_1413ef920* pSelf = reinterpret_cast<Self_1413ef920*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413ef920* self = reinterpret_cast<Self_1413ef920*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_1413ef920 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ef920*>(apVM), auiStackID, pSelf, p1));
+		Variable_1413ef920 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ef920*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1710,11 +1710,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(Variable_
 	bool (*apStub)(IVirtualMachine_1413ef9f0*, unsigned int, Self_1413ef9f0*, const Param_1413ef9f0&), const Param_1413ef9f0& p1,
 	VirtualMachine_1413ef9f0* apVM, unsigned int auiStackID, Variable_1413ef9f0& arRetValue)
 {
-	Self_1413ef9f0* pSelf = reinterpret_cast<Self_1413ef9f0*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413ef9f0* self = reinterpret_cast<Self_1413ef9f0*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_1413ef9f0 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ef9f0*>(apVM), auiStackID, pSelf, p1));
+		Variable_1413ef9f0 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ef9f0*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

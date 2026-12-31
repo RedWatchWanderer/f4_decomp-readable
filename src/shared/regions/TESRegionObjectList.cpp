@@ -251,14 +251,14 @@ bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, b
         return true;
     if (includeAll || includeLandTextures)
     {
-        for (const EntryNode* node = this; node && node->item; node = node->next)
+        for (const EntryNode* pcurrent = this; pcurrent && pcurrent->item; pcurrent = pcurrent->next)
         {
             bool search = includeAll;
-            if (!search && includeLandTextures && node->item->Unk02() && node->item->form)
-                search = dynamic_cast<TESLandTexture*>(node->item->form) != NULL;
+            if (!search && includeLandTextures && pcurrent->item->Unk02() && pcurrent->item->form)
+                search = dynamic_cast<TESLandTexture*>(pcurrent->item->form) != NULL;
             if (search)
             {
-                EntryGroup* group = node->item->group;
+                EntryGroup* group = pcurrent->item->group;
                 if (group->TESRegionObjectList_IsInListTOL(item, includeAll, includeLandTextures))
                     return true;
             }
@@ -308,19 +308,19 @@ void*TESRegionObjectList::FindByFormID(uint32_t aiID)
     if (aiID == 0)
         return 0;
 
-    for (Object* entry = HeadFor(this); entry != 0; entry = entry->next)
+    for (Object* pcurrent = HeadFor(this); pcurrent != 0; pcurrent = pcurrent->next)
     {
-        if (entry->item == 0)
+        if (pcurrent->item == 0)
             break;
 
-        if (entry->item->GetObjectA() != 0)
+        if (pcurrent->item->GetObjectA() != 0)
         {
-            Form* form = entry->item->GetObjectA();
+            Form* form = pcurrent->item->GetObjectA();
             if (form->formId == aiID)
-                return entry->item;
+                return pcurrent->item;
         }
 
-        TESRegionObjectList* context = entry->item->pChildren;
+        TESRegionObjectList* context = pcurrent->item->pChildren;
         void* result = context->FindByFormID(aiID);
         if (result != 0)
             return result;
@@ -375,30 +375,30 @@ struct TESRegionObjectList
 
 TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* apParent)
 {
-    const RegionObjectNode* node = this ? &head : 0;
-    while (node)
+    const RegionObjectNode* pcurrent = this ? &head : 0;
+    while (pcurrent)
     {
-        TESRegionObject* object = node->object;
-        if (!object)
+        TESRegionObject* pobj = pcurrent->object;
+        if (!pobj)
             break;
 
-        if (object->pForm && dynamic_cast<TESBoundObject*>(object->pForm))
+        if (pobj->pForm && dynamic_cast<TESBoundObject*>(pobj->pForm))
         {
-            if (object->Data_sGenerateNearRadius == 0 ||
+            if (pobj->Data_sGenerateNearRadius == 0 ||
                 (apParent && apParent->pForm && dynamic_cast<TESBoundObject*>(apParent->pForm) &&
-                 object->Data_sParentRadius == 0))
+                 pobj->Data_sParentRadius == 0))
             {
-                return object;
+                return pobj;
             }
         }
 
-        if (object->pChildren)
+        if (pobj->pChildren)
         {
-            TESRegionObject* match = object->pChildren->CheckForZeroRadius(object);
+            TESRegionObject* match = pobj->pChildren->CheckForZeroRadius(pobj);
             if (match)
                 return match;
         }
-        node = node->next;
+        pcurrent = pcurrent->next;
     }
     return 0;
 }
@@ -710,10 +710,10 @@ static inline void HeapFree(void* ptr) {
 
 void BSSimpleList_TESRegionObject_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
     if (self[1] != nullptr) {
-        void* next;
+        void* pkSave;
         do {
             void** node = static_cast<void**>(self[1]);
-            next = node[1];
+            pkSave = node[1];
             node[1] = nullptr;
             if (fn != nullptr) {
                 fn(self[1], ctx);
@@ -724,8 +724,8 @@ void BSSimpleList_TESRegionObject_RemoveAll(void** self, void (*fn)(void*, void*
                     HeapFree(p);
                 }
             }
-            self[1] = next;
-        } while (next != nullptr);
+            self[1] = pkSave;
+        } while (pkSave != nullptr);
     }
     self[0] = nullptr;
 }

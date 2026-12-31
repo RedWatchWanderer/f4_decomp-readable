@@ -161,22 +161,22 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
                 char* raw=static_cast<char*>(buffer.pPtr);
                 if(!raw) raw=new char[streamBytes];
                 arStream.Read(raw,streamBytes);
-                unsigned int uncompressed=0,index=0;
-                const char* end=raw+streamBytes;
-                while(raw+index<end)
+                unsigned int ibufferSize=0,nIndex=0;
+                const char* pEnd=raw+streamBytes;
+                while(raw+nIndex<pEnd)
                 {
-                    if(raw[index]) { ++uncompressed;++index; }
+                    if(raw[nIndex]) { ++ibufferSize;++nIndex; }
                     else
                     {
-                        ++index;
+                        ++nIndex;
                         unsigned short run;
-                        memcpy(&run,raw+index,2);
-                        uncompressed+=run;
-                        index+=2;
+                        memcpy(&run,raw+nIndex,2);
+                        ibufferSize+=run;
+                        nIndex+=2;
                     }
                 }
                 LHead.version=1;
-                LHead.size=uncompressed;
+                LHead.size=ibufferSize;
                 const bool flag4=(LHead.flags&4)!=0;
                 LHead.flags=1|(static_cast<unsigned int>(flag4)<<2);
                 arStream.Seek(lipStart,static_cast<BSResource::SeekMode>(0));

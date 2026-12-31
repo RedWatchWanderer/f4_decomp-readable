@@ -160,9 +160,9 @@ void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormali
       }
     }
     if (fLookCurveSensitivityThreshold_G_uValue_str > 0.0f) {
-      float t = clamp(
+      float fsensitivityStrength = clamp(
           (1.0f / (1.0f - fLookCurveSensitivityThreshold_G_uValue_str)) * (length - fLookCurveSensitivityThreshold_G_uValue_str), 0, 1);
-      arInput.scale(1.0f + (fGamepadHeadingSensitivity_G_uValue_str - 1.0f) * t);
+      arInput.scale(1.0f + (fGamepadHeadingSensitivity_G_uValue_str - 1.0f) * fsensitivityStrength);
     }
   } else {
     if (apLookNormalized) {
@@ -252,26 +252,26 @@ protected:
 // src: PC_PDB_2019 0x140f44870
 void PlayerControls::HandleMovementInput()
 {
-    int moveMode = 0;
+    int uiNewMoveMode = 0;
     if (Data.bAutoMove)
         Data.MoveInputVec.y = 1.0f;
 
     if (((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->IsSprinting(
             (ActorState*)((char*)(void*)pPlayer_2 + 0x128))
         && Actor_CanRun((void*)pPlayer_2))
-        moveMode = 0x100;
+        uiNewMoveMode = 0x100;
     if (ActorState_DoGetMoveModeBits((ActorState*)((char*)(void*)pPlayer_2 + 0x128), 0x400))
-        moveMode |= 0x400;
+        uiNewMoveMode |= 0x400;
 
     float negPi = -3.1415927f;
-    float direction = Actor_GetDirection((void*)pPlayer_2);
-    float facing = direction;
-    if (direction > real_40490fdb)
-        facing = fmodf(direction - negPi, 6.2831855f) - real_40490fdb;
-    else if (direction >= negPi)
-        facing = direction;
+    float fprevDirection = Actor_GetDirection((void*)pPlayer_2);
+    float facing = fprevDirection;
+    if (fprevDirection > real_40490fdb)
+        facing = fmodf(fprevDirection - negPi, 6.2831855f) - real_40490fdb;
+    else if (fprevDirection >= negPi)
+        facing = fprevDirection;
     else
-        facing = fmodf(direction - negPi, 6.2831855f) + real_40490fdb;
+        facing = fmodf(fprevDirection - negPi, 6.2831855f) + real_40490fdb;
 
     if (Actor_GetDesiredSpeed((void*)pPlayer_2) > 0.0f)
     {
@@ -285,30 +285,30 @@ void PlayerControls::HandleMovementInput()
             facing2 = fmodf(heading - negPi, 6.2831855f) + real_40490fdb;
 
         if (facing2 >= 0)
-            moveMode |= 4;
+            uiNewMoveMode |= 4;
         else
-            moveMode |= 8;
+            uiNewMoveMode |= 8;
         if (facing2 <= real_bfc90fdb || facing2 >= real_3fc90fdb)
-            moveMode |= 1;
+            uiNewMoveMode |= 1;
         else
-            moveMode |= 2;
+            uiNewMoveMode |= 2;
 
         NiPoint3 currentRotationSpeed;
         ((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->GetRotationSpeed(
             (ActorState*)((char*)(void*)pPlayer_2 + 0x128), &currentRotationSpeed);
         float speedZ = currentRotationSpeed.z;
         if (speedZ < 0)
-            moveMode |= 0x10;
+            uiNewMoveMode |= 0x10;
         else
-            moveMode |= 0x20;
+            uiNewMoveMode |= 0x20;
 
         if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || *(bool*)((char*)this + 0x89))
-            moveMode |= 0x80;
+            uiNewMoveMode |= 0x80;
         else
-            moveMode |= 0x40;
+            uiNewMoveMode |= 0x40;
 
         if (Actor_GetMoving((void*)pPlayer_2)
-            && ((ActorState_DoGetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128)) | moveMode) & 0xC) == 0xC
+            && ((ActorState_DoGetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128)) | uiNewMoveMode) & 0xC) == 0xC
             && fabsf(facing2 - facing) > fReverseDirThreshold_G_uValue_str * 180.0f * DEG_TO_RAD_PlayerControls)
         {
             if ((S13_PlayerControls & 1) == 0)
@@ -325,7 +325,7 @@ void PlayerControls::HandleMovementInput()
     {
         Actor_GetMoving((void*)pPlayer_2);
     }
-    ActorState_DoSetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128), (unsigned short)moveMode);
+    ActorState_DoSetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128), (unsigned short)uiNewMoveMode);
 }
 }   // namespace ns_PlayerControls_HandleMovementInput
 
@@ -1712,9 +1712,9 @@ void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
     float height = apEvent->fValue;
 
     if (height != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
-        void* actor = Actor_GetCharController(pPlayer_2);
-        bool skipAnimation = ((*(uint32_t*)((char*)actor + 0x300) >> 10) & 1) ? true : false;
-        if ((actor != 0 && skipAnimation)
+        void* pcharController = Actor_GetCharController(pPlayer_2);
+        bool skipAnimation = ((*(uint32_t*)((char*)pcharController + 0x300) >> 10) & 1) ? true : false;
+        if ((pcharController != 0 && skipAnimation)
             || Actor_IsOnMount(pPlayer_2)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
             Actor_Jump(pPlayer_2, -FLT_MAX);
@@ -2373,16 +2373,16 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
         bool holotape = sppickRef && sppickRef->pObjectReference->cFormType == 0x32;
         if (!bActionTaken && !bInQuickContainer) {
             if (holotape) {
-                BGSNote* note = static_cast<BGSNote*>(sppickRef->pObjectReference);
+                BGSNote* pholotape = static_cast<BGSNote*>(sppickRef->pObjectReference);
                 bool playImmediately = PowerArmor::QActorInPowerArmor(*pPlayer_2);
-                switch (note->GetType()) {
+                switch (pholotape->GetType()) {
                 case BGSNote::Program:
                 case BGSNote::Terminal:
                     playImmediately = false;
                     break;
                 }
                 pPlayer_2->StopHolotape(0);
-                pPlayer_2->pCurrHolotape = note;
+                pPlayer_2->pCurrHolotape = pholotape;
                 if (playImmediately)
                     pPlayer_2->PlayHolotape(0);
                 else
@@ -3366,43 +3366,43 @@ void AttackBlockHandler::HandleMagicEvent(const ButtonEvent &arEvent,
   if (Actor_GetIsDualCasting(pPlayer_2) ||
       pPlayer_2->selectedSpell[aeHand]->IsTwoHanded())
     aeHand = MagicSystem::LEFT_HAND;
-  ActorMagicCaster *caster = pPlayer_2->GetMagicCaster(aeHand);
+  ActorMagicCaster *pcaster = pPlayer_2->GetMagicCaster(aeHand);
   if (arEvent.QReleased())
     bCastAttemptMade = false;
-  if (caster) {
-    if (caster->currentSpell) {
-      switch (caster->state) {
+  if (pcaster) {
+    if (pcaster->currentSpell) {
+      switch (pcaster->state) {
       case MagicCaster::kUnk1:
       case MagicCaster::kUnk2:
         if (arEvent.QReleased())
-          MagicCaster_InterruptCast(caster, true);
+          MagicCaster_InterruptCast(pcaster, true);
         break;
       case MagicCaster::kUnk3:
         if (arEvent.QReleased()) {
-          MagicCaster_StartCast(caster);
-          VATS_ProcessSpell(BSTSingletonSDMBase_pinstanceS_VATS, *caster);
+          MagicCaster_StartCast(pcaster);
+          VATS_ProcessSpell(BSTSingletonSDMBase_pinstanceS_VATS, *pcaster);
         }
         break;
       case MagicCaster::kUnk4:
         if (arEvent.QJustPressed()) {
-          MagicCaster_InterruptCast(caster, true);
+          MagicCaster_InterruptCast(pcaster, true);
           break;
         }
       case MagicCaster::kUnk5: {
         PlayerCharacter_AddPlayerAction(pPlayer_2, PLAYER_ACTION_CAST_PROJECTILE_SPELL, 0);
-        SpellAttack::Event event = {caster->currentSpell};
+        SpellAttack::Event event = {pcaster->currentSpell};
         BSTEventSource_SpellAttack_Event_Notify(&SpellAttack_QEventSource(), event);
       }
       case MagicCaster::kUnk6:
-        if (arEvent.QReleased() && caster->currentSpell->GetCastingType() == 2 &&
-            caster->currentSpell->GetChargeTime() <= 0.0f)
-          MagicCaster_InterruptCast(caster, false);
+        if (arEvent.QReleased() && pcaster->currentSpell->GetCastingType() == 2 &&
+            pcaster->currentSpell->GetChargeTime() <= 0.0f)
+          MagicCaster_InterruptCast(pcaster, false);
         break;
       }
     } else if (!Actor_GetIsDualCasting(pPlayer_2)) {
       if (arEvent.QJustPressed() ||
           (!bCastAttemptMade && arEvent.QHeldDown(1.5f)))
-        CastSpell(caster, false);
+        CastSpell(pcaster, false);
     }
   }
 }
@@ -3568,7 +3568,7 @@ void AttackBlockHandler::HandleRightAttackEvent(
   TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(playerWeapon.pObject);
   TESObjectWEAP::InstanceData *instance =
       static_cast<TESObjectWEAP::InstanceData *>(playerWeapon.spInstanceData);
-  bool automatic = weapon && (instance ? IsAutomatic(*instance)
+  bool bautomaticWeapon = weapon && (instance ? IsAutomatic(*instance)
                                        : IsAutomatic(weapon->weaponData));
   BGSObjectInstance rightHandObject =
       pPlayer_2->GetEquippedItem(BGSEquipIndex_DEFAULT);
@@ -3593,7 +3593,7 @@ void AttackBlockHandler::HandleRightAttackEvent(
       if (eCheckForPowerAttack == kState2)
         HandlePowerAttacks(arEvent.fHeldDownSecs);
       fRightAttackHeldSeconds = arEvent.fHeldDownSecs;
-      if (automatic &&
+      if (bautomaticWeapon &&
           ((bCheckPostMeleeActions && !pPlayer_2->IsMeleeAttacking()) ||
            (bCheckPostThrowActions && !IsPlayerThrowingWeapon())))
         bRightAttackQueued = true;
@@ -3610,7 +3610,7 @@ void AttackBlockHandler::HandleRightAttackEvent(
           static_cast<float>(GetTickCount64() - uiRightAttackTimestamp) *
           0.001f;
     fRightAttackHeldSeconds = 0;
-    if (fAttackTimer >= fAttackQueueThresholdSec_uValue_str || automatic ||
+    if (fAttackTimer >= fAttackQueueThresholdSec_uValue_str || bautomaticWeapon ||
         arEvent.QUserEvent() == UserEvents::QForceRelease())
       bRightAttackQueued = false;
   }

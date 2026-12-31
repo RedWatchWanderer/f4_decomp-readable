@@ -434,7 +434,7 @@ struct BSModsManager {
 // Submits the GetAuthoredContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x142580720
 uint64_t BSModsManager::GetAuthoredContentListAsync(LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -465,14 +465,14 @@ uint64_t BSModsManager::GetAuthoredContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetAuthoredContentList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListAuthoredContent);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListAuthoredContent);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -732,7 +732,7 @@ struct BSModsManager {
 // Submits GetSubscribedContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x142580c20
 uint64_t BSModsManager::GetSubscribedContentListAsync(LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -763,14 +763,14 @@ uint64_t BSModsManager::GetSubscribedContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetSubscribedContentList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListSubscribed);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListSubscribed);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1030,7 +1030,7 @@ struct BSModsManager {
 // Submits GetFollowedContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425811a0
 uint64_t BSModsManager::GetFollowedContentListAsync(LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -1061,14 +1061,14 @@ uint64_t BSModsManager::GetFollowedContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetFollowedContentList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFollowed);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListFollowed);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -1321,29 +1321,29 @@ void BSModsManager::OnGetSubscribedContentList(uint64_t aOperationId, bnet::Uniq
 {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> Callback;
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-    if (pRequest) {
-        BSAsyncRequest<Callback>* pAsync = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-        if (pAsync) {
-            BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase) {
+        BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+        if (prequest) {
+            BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
-            if (result == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* user = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
+            if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
                     if (!it->m_isPublic) {
-                        if (BSstrempty(user))
+                        if (BSstrempty(pusername))
                             continue;
                         const char* name = it->m_username.c_str();
-                        if (strcmp(name, user) != 0)
+                        if (strcmp(name, pusername) != 0)
                             continue;
                     }
                     contentList.Add(BSUserContent(*it));
                 }
             }
-            if (pAsync->callback)
-                pAsync->callback(result, aOperationId, contentList);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId, contentList);
         }
         pParent->DeleteRequest(aOperationId);
     }
@@ -1598,29 +1598,29 @@ void BSModsManager::OnGetFollowedContentList(uint64_t aOperationId, bnet::Unique
 {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> Callback;
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-    if (pRequest) {
-        BSAsyncRequest<Callback>* pAsync = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-        if (pAsync) {
-            BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase) {
+        BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+        if (prequest) {
+            BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
-            if (result == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* user = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
+            if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().bnet_User_GetUsername() : &str_empty;
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
                     if (!it->m_isPublic) {
-                        if (BSstrempty(user))
+                        if (BSstrempty(pusername))
                             continue;
                         const char* name = it->m_username.c_str();
-                        if (strcmp(name, user) != 0)
+                        if (strcmp(name, pusername) != 0)
                             continue;
                     }
                     contentList.Add(BSUserContent(*it));
                 }
             }
-            if (pAsync->callback)
-                pAsync->callback(result, aOperationId, contentList);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId, contentList);
         }
         pParent->DeleteRequest(aOperationId);
     }
@@ -1831,32 +1831,32 @@ void BSPlatform::BSModsManager::OnGetFeaturedContentList(
 {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-    BSAsyncRequestBase* pBaseRequest = pParent->GetRequest(aOperationId);
-    if (!pBaseRequest) {
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (!prequestBase) {
         return;
     }
 
     typedef BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> > FeaturedContentRequest;
-    FeaturedContentRequest* pRequest = dynamic_cast<FeaturedContentRequest*>(pBaseRequest);
-    if (pRequest) {
+    FeaturedContentRequest* prequest = dynamic_cast<FeaturedContentRequest*>(prequestBase);
+    if (prequest) {
         BNetResult eResult = GetBNetResult(aeErrorCode);
         BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
 
         if (aspResult && eResult == BNetResult_Success) {
-            const char* pCurrentUser = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetSession()->bnet_User_GetUsername() : "";
+            const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetSession()->bnet_User_GetUsername() : "";
             for (const bnet::UgcContent* it = aspResult->begin(); it != aspResult->end(); ++it) {
                 if (!pParent->bIgnorePlatformCheck && !IsValidForCurrentPlatform(*it)) {
                     continue;
                 }
-                if (!it->bPublished && (BSstrempty(pCurrentUser) || strcmp(it->authorName.c_str(), pCurrentUser) != 0)) {
+                if (!it->bPublished && (BSstrempty(pusername) || strcmp(it->authorName.c_str(), pusername) != 0)) {
                     continue;
                 }
                 contentList.Add(BSUserContent(*it));
             }
         }
 
-        if (pRequest->callback) {
-            pRequest->callback(eResult, aOperationId, contentList);
+        if (prequest->callback) {
+            prequest->callback(eResult, aOperationId, contentList);
         }
     }
 
@@ -2111,29 +2111,29 @@ void BSModsManager::OnSearchContent(uint64_t aOperationId, bnet::UniquePtr<bnet:
 {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> Callback;
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-    if (pRequest) {
-        BSAsyncRequest<Callback>* pAsync = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-        if (pAsync) {
-            BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase) {
+        BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+        if (prequest) {
+            BNetResult eresult = GetBNetResult(aeErrorCode);
             BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
-            if (result == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
-                const char* user = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().GetUsername() : &str_empty;
+            if (eresult == BNET_SUCCESS && aspResult.m_ptr && aspResult.m_ptr->m_ugcContents.m_ptr) {
+                const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetBNetUser().GetUsername() : &str_empty;
                 for (const bnet::UgcContent* it = aspResult.m_ptr->m_ugcContents.m_ptr->begin(); it != aspResult.m_ptr->m_ugcContents.m_ptr->end(); ++it) {
                     if (!pParent->bEditor && !IsValidForCurrentPlatform(*it))
                         continue;
                     if (!it->m_isPublic) {
-                        if (BSstrempty(user))
+                        if (BSstrempty(pusername))
                             continue;
                         const char* name = it->m_username.c_str();
-                        if (strcmp(name, user) != 0)
+                        if (strcmp(name, pusername) != 0)
                             continue;
                     }
                     contentList.Add(BSUserContent(*it));
                 }
             }
-            if (pAsync->callback)
-                pAsync->callback(result, aOperationId, contentList);
+            if (prequest->callback)
+                prequest->callback(eresult, aOperationId, contentList);
         }
         pParent->DeleteRequest(aOperationId);
     }

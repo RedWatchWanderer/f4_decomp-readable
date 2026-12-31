@@ -1028,9 +1028,9 @@ void TESFile::AddMaster(const char *szMaster) {
   char message[MAX_PATH];
   WIN32_FIND_DATAA fdata;
   FormatTextBuffer(message, sizeof(message), str_s, szMaster);
-  HANDLE file = FindFirstFileA(message, &fdata);
-  if (file != reinterpret_cast<HANDLE>(-1))
-    FindClose(file);
+  HANDLE htmp = FindFirstFileA(message, &fdata);
+  if (htmp != reinterpret_cast<HANDLE>(-1))
+    FindClose(htmp);
   else
     memset(&fdata, 0, sizeof(fdata));
   ULARGE_INTEGER *size = static_cast<ULARGE_INTEGER *>(
@@ -1429,19 +1429,19 @@ void TESFile::DecompressCurrentForm()
         MemoryManager::AutoScrapBuffer buffer(m_currentform.length + 1, 8);
         char *data = buffer.data;
         if (data && m_pFile->Read(data, m_currentform.length) == m_currentform.length) {
-            unsigned size = *reinterpret_cast<unsigned *>(data);
+            unsigned ioriginalsize = *reinterpret_cast<unsigned *>(data);
             char *compressed = data + 4;
             data[m_currentform.length] = 0;
             if (pReservedDecompressionBuffer) {
-                if (size > iReservedDecompressionBufferSize) {
-                    pReservedDecompressionBuffer = ourRealloc(pReservedDecompressionBuffer, size);
-                    iReservedDecompressionBufferSize = size;
+                if (ioriginalsize > iReservedDecompressionBufferSize) {
+                    pReservedDecompressionBuffer = ourRealloc(pReservedDecompressionBuffer, ioriginalsize);
+                    iReservedDecompressionBufferSize = ioriginalsize;
                 }
             } else {
-                pReservedDecompressionBuffer = ourMalloc(size);
+                pReservedDecompressionBuffer = ourMalloc(ioriginalsize);
             }
             pDecompressedFormBuffer = static_cast<char *>(pReservedDecompressionBuffer);
-            iDecompressedFormBufferSize = size;
+            iDecompressedFormBufferSize = ioriginalsize;
 
             ZStream zstream;
             __int64 localState[0x1bf0/8];
@@ -1458,7 +1458,7 @@ void TESFile::DecompressCurrentForm()
             }
             zstream.avail_in = m_currentform.length - 4;
             zstream.next_in = compressed;
-            zstream.avail_out = size;
+            zstream.avail_out = ioriginalsize;
             zstream.next_out = pDecompressedFormBuffer;
             int result = inflate(&zstream, 0);
             if (result == -2 || result == 2 || result == -3 || result == -4) {

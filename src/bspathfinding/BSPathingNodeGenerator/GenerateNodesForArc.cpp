@@ -223,13 +223,13 @@ namespace
         const GenerateNodeForArcParameters& arParameters,
         Functor& arNodeAndTangentFunctor)
     {
-        bool bRet = false;
+        bool bret = false;
         float fAngleLength = arArc.GetAngleLength();
         if ((fAngleLength > arParameters.fMinThresholdAngle &&
              arPOV.SphereData.fRadius > arParameters.fMinThresholdRadius) ||
             fAngleLength > arParameters.fMaxThresholdAngle)
         {
-            bRet = IterateOverArc(
+            bret = IterateOverArc(
                 arNodeAndTangentFunctor,
                 arPOV,
                 arArc,
@@ -241,13 +241,13 @@ namespace
         {
             AngleSinCos midPointAngle;
             BSFastNavmeshEdgeLocation midPointLocation;
-            bRet = FindArcMidPoint(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
-            if (bRet)
+            bret = FindArcMidPoint(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
+            if (bret)
             {
                 arNodeAndTangentFunctor(midPointAngle, arArc.Dir, arPOV, midPointLocation);
             }
         }
-        return bRet;
+        return bret;
     }
 
     template bool GenerateNodesForArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(

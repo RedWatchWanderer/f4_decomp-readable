@@ -426,7 +426,7 @@ public:
 // src: PC_PDB_2019 0x1410e0360
 bool CombatBehaviorContextAvoidThreat::CheckShouldDodge() const
 {
-    bool bShouldDodge = false;
+    bool bresult = false;
 
     CombatActorPtr spattacker;
     Actor* pAcquiredAttacker;
@@ -477,7 +477,7 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldDodge() const
                         !CombatUtilities::IsTargetIncapacitated(pattacker))
                     {
                         if (pattacker != BSTSingletonSDMBase_pinstanceS_VATS->spVATSTarget.m_pObject)
-                            bShouldDodge = true;
+                            bresult = true;
                     }
                 }
             }
@@ -487,7 +487,7 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldDodge() const
     if (pAcquiredAttacker)
         pAcquiredAttacker->DecRefCount();
 
-    return bShouldDodge;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge
 

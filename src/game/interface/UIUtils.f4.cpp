@@ -372,21 +372,21 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
     case COMMAND_INSPECT:
         if (apTarget) {
             if (apTarget->IsFurniture()) {
-                TESFurniture* furniture = static_cast<TESFurniture*>(apTarget->data.pObjectReference);
+                TESFurniture* pfurn = static_cast<TESFurniture*>(apTarget->data.pObjectReference);
                 TESRace* race = commandedActor ? commandedActor->GetRace() : 0;
                 if (race) {
                     BSScrapArray<InteractionUtils::MarkerData> markersA;
                     if (InteractionUtils::GetAllAvailableEntryPoints(*commandedActor, *race, commandedActor->GetAnimationSex(),
                             commandedActor == TESObjectREFR_pPlayerRefr, false, *apTarget, markersA)
-                        && !furniture->CanSleepOn()) {
+                        && !pfurn->CanSleepOn()) {
                         if (apTarget->data.pObjectReference->formType == FORM_TERMINAL) {
-                            REFR_LOCK* lock = apTarget->GetLock();
-                            if (lock && (lock->flags & 1) && !apTarget->IsAnOwner(commandedActor, true, true))
+                            REFR_LOCK* plock = apTarget->GetLock();
+                            if (plock && (plock->flags & 1) && !apTarget->IsAnOwner(commandedActor, true, true))
                                 text = sUnlock.uValue.str;
                             else
                                 text = sUse.uValue.str;
                         } else {
-                            text = furniture->CanSitOn() ? sSit.uValue.str : sHUDCommandInspect.uValue.str;
+                            text = pfurn->CanSitOn() ? sSit.uValue.str : sHUDCommandInspect.uValue.str;
                         }
                     } else {
                         text = sHUDCommandInspect.uValue.str;
@@ -398,8 +398,8 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
                 Actor* targetActor = apTarget->formType == FORM_ACTOR ? static_cast<Actor*>(apTarget) : 0;
                 if (!targetActor && apTarget->data.pObjectReference->formType == FORM_DOOR && !apTarget->GetTeleport()) {
                     BGSOpenCloseForm::OPEN_STATE openState = BGSOpenCloseForm::GetOpenState(apTarget);
-                    REFR_LOCK* lock = apTarget->GetLock();
-                    if (lock && (lock->flags & 1) && commandedActor && !apTarget->IsAnOwner(commandedActor, true, true))
+                    REFR_LOCK* plock = apTarget->GetLock();
+                    if (plock && (plock->flags & 1) && commandedActor && !apTarget->IsAnOwner(commandedActor, true, true))
                         text = sUnlock.uValue.str;
                     else
                         text = openState == BGSOpenCloseForm::OPEN_STATE_OPEN ? sClose.uValue.str : sOpen.uValue.str;
@@ -497,17 +497,17 @@ void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* 
 {
     const size_t length = std::strlen(text);
     bool valid = true;
-    const char* cursor = text;
+    const char* pUTFTest = text;
     int encodedLength = 0;
-    if (cursor) {
+    if (pUTFTest) {
         int firstByte;
-        unsigned long codePoint = Scaleform::UTF8Util::DecodeStringChar(cursor, firstByte);
+        unsigned long codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, firstByte);
         if (!codePoint && firstByte)
             goto transcode;
         while (valid && codePoint) {
             if (codePoint == 0xfffd)
                 valid = false;
-            codePoint = Scaleform::UTF8Util::DecodeStringChar(cursor, firstByte);
+            codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, firstByte);
             if (!codePoint && firstByte)
                 goto transcode;
         }
@@ -783,8 +783,8 @@ bool HasNullMods(TESObjectREFR* apWorkbenchRef, TESObjectREFR* apInventoryRef, c
         NiPointer<TESObjectREFR> spcont;
         Workshop::GetWorkshopContainer(*pWorkshop, spcont);
         if (spcont) looseModContainersA.push_back(spcont);
-        const BGSLocation* pLocation = (pWorkshop && TESObjectREFR_GetCurrentLocation(pWorkshop)) ? TESObjectREFR_GetCurrentLocation(pWorkshop)->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
-        Workshop::AddOtherContainers(looseModContainersA, pLocation, false);
+        const BGSLocation* pcurrloc = (pWorkshop && TESObjectREFR_GetCurrentLocation(pWorkshop)) ? TESObjectREFR_GetCurrentLocation(pWorkshop)->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
+        Workshop::AddOtherContainers(looseModContainersA, pcurrloc, false);
     }
     if (apArray) {
         for (uint32_t i = 0; i < apArray->uiSize; ++i) {

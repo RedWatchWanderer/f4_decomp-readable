@@ -94,18 +94,18 @@ bool PlayerCharacter::ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, fl
     enum { kLayerMask = 0x7f, kCameraWaterLayer = 0x24 };
     const hknpWorld* world = pParentCell->GetHavokWorld()->spWorldNP.operator->();
     if ((world->getBody(aBodyId).m_collisionFilterInfo & kLayerMask) == kCameraWaterLayer) {
-        const hknpBodyId cameraBodyId = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraBodyId;
-        if (cameraBodyId.isValid()) {
-            const hknpBody& cameraBody = world->getBody(cameraBodyId);
+        const hknpBodyId cameraId = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraBodyId;
+        if (cameraId.isValid()) {
+            const hknpBody& cameraBody = world->getBody(cameraId);
             TESWaterSystem* waterSystem = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
             const float cameraHeight = cameraBody.m_transform.getTranslation().getComponent(2).getReal();
-            const bool underwater = afWaterHeight > cameraHeight;
-            if (underwater) {
+            const bool bbelow = afWaterHeight > cameraHeight;
+            if (bbelow) {
                 waterSystem->SetUnderwaterVariables(true, fHk2BSScaleSC_PlayerCharacter * afWaterHeight);
             } else {
                 waterSystem->SetUnderwaterVariables(false, real_7f7fffff);
             }
-            return underwater;
+            return bbelow;
         }
         return false;
     }

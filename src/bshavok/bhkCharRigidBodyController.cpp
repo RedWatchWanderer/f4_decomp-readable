@@ -328,11 +328,11 @@ void bhkCharRigidBodyController::OnContactImpulseEvent(const hknpEventHandlerInp
             const __m128 sum = _mm_add_ps(
                 _mm_add_ps(_mm_shuffle_ps(product, product, 0x55), _mm_shuffle_ps(product, product, 0)),
                 _mm_shuffle_ps(product, product, 0xaa));
-            float dot = _mm_cvtss_f32(sum);
+            float fVerticalComponent = _mm_cvtss_f32(sum);
             if (arInput.m_bodiesAreReversed) {
-                dot *= -1.0f;
+                fVerticalComponent *= -1.0f;
             }
-            if (!(dot > pData->maxDot)) {
+            if (!(fVerticalComponent > pData->maxDot)) {
                 bhkNonSupportContactEvent event;
                 event.m_obstacleId = otherId;
                 event.m_contactPoint = manifold.m_positions[0];
@@ -566,31 +566,31 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
     {
-        Object2* value2 = result->m8;
+        Object2* h = result->m8;
         result->m8->m0 = (const char*)str_TtbhkCharRigidBodyController_BetweenPhys;
-        value2->m8 = (int)__rdtsc();
-        result->m8 = (Object2*)&value2->m10;
+        h->m8 = (int)__rdtsc();
+        result->m8 = (Object2*)&h->m10;
     }
-    Object4* result2 = GetWorldImpl();
-    if (result2 != 0)
+    Object4* pbhkWorld = GetWorldImpl();
+    if (pbhkWorld != 0)
     {
-        void* value9 = result2->m60;
-        if (result2->m60 != 0)
+        void* value9 = pbhkWorld->m60;
+        if (pbhkWorld->m60 != 0)
         {
-            void* value4 = result2->m60;
+            void* pnpWorld = pbhkWorld->m60;
             void* value5 = CharRigidBody_spCharRigidObject;
             newContactPointsA.m0 = 0;
             newContactPointsA.m8 = 0;
             newContactPointsA.mc = 0x80000000;
             bhkCharRigidBodyController_PostCollide(this, value5, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
-            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, value4, arCollideOut, &newContactPointsA);
+            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, pnpWorld, arCollideOut, &newContactPointsA);
             newContactPointsA.m8 = 0;
             if ((int)newContactPointsA.mc >= 0)
             {
                 hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
                 obj->bufFree(newContactPointsA.m0, (newContactPointsA.mc & 0x3fffffff) * 0x40);
             }
-            value9 = value4;
+            value9 = pnpWorld;
         }
     }
     if (result->m8 < result->m18)
@@ -1341,17 +1341,17 @@ void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 {
     static_assert(offsetof(bhkCharRigidBodyController, m_v1d0) == 0x1d0, "controller vector");
     static_assert(offsetof(bhkCharRigidBodyController, body) == 0x460, "rigid body");
-    bhkCharacterRigidBodyCinfo& info = arInfo.RBInfo;
-    info.m_v70 = m_v1d0;
-    info.m_staticFriction = 4.0f;
+    bhkCharacterRigidBodyCinfo& rinfo = arInfo.RBInfo;
+    rinfo.m_v70 = m_v1d0;
+    rinfo.m_staticFriction = 4.0f;
     bhkCharacterController::Init(arInfo);
     hknpShape* pShape = GetShape();
-    info.m_ui10 = arInfo.m_ui10;
-    info.m_pShape = pShape;
-    info.m_supportDistance = 0.05f;
-    info.m_hardSupportDistance = 1.0e-6f;
-    info.m_maxSlope = 3.14159265358979323846f / 3.0f;
-    body.Init(info);
+    rinfo.m_ui10 = arInfo.m_ui10;
+    rinfo.m_pShape = pShape;
+    rinfo.m_supportDistance = 0.05f;
+    rinfo.m_hardSupportDistance = 1.0e-6f;
+    rinfo.m_maxSlope = 3.14159265358979323846f / 3.0f;
+    body.Init(rinfo);
 
     if (arInfo.m_p18)
     {
@@ -1752,10 +1752,10 @@ public:
 // src: PC_PDB_2019 0x141dcaeb0
 void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* apNewWorld)
 {
-    bhkWorld* pCurrentWorld = GetWorldImpl();
-    if (pCurrentWorld == apNewWorld)
+    bhkWorld* pcurWorld = GetWorldImpl();
+    if (pcurWorld == apNewWorld)
         return;
-    if (pCurrentWorld)
+    if (pcurWorld)
     {
         if (CharRigidBody.pRigidBody)
             CharRigidBody.pRigidBody->setListener(0);
@@ -2024,9 +2024,9 @@ void bhkCharRigidBodyController::SetPositionImpl(const hkVector4f &arPos,
   hkVector4f newLinVel = hkVector4f::getZero();
   if (!hkp.allEqual<3>(GetBody()->m_transform.getTranslation(),
                        xmm_358637bd358637bd358637bd358637bd)) {
-    float delta = bhkWorld_fPhysicsUpdateTimeS;
+    float fstepTime = bhkWorld_fPhysicsUpdateTimeS;
     bhkWorld *world = GetWorldImpl();
-    if (!abForceWarp && delta > 0.0f && world && !IsWarping()) {
+    if (!abForceWarp && fstepTime > 0.0f && world && !IsWarping()) {
       hkVector4f newCenterOfMassPosition = GetBody()->getCenterOfMassLocal();
       newCenterOfMassPosition.setRotatedDir(
           GetBody()->m_transform.getRotation(), newCenterOfMassPosition);
@@ -2035,7 +2035,7 @@ void bhkCharRigidBodyController::SetPositionImpl(const hkVector4f &arPos,
       const hknpMotion &motion = pPhysicsSystem->getWorld()->getMotion(id);
       newLinVel.setSub(newCenterOfMassPosition,
                        motion.m_centerOfMassAndMassFactor);
-      newLinVel.mul(hkSimdFloat32(1.0f / delta));
+      newLinVel.mul(hkSimdFloat32(1.0f / fstepTime));
     } else {
       CharRigidBody.SetPosition(hkp);
     }
@@ -2626,9 +2626,9 @@ void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
 // to bhkWorld_RegisterCharacterForNextUpdate for the world its virtual function 64 returns, when there is one.
 void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* object)
 {
-    void* world = object->GetWorld();
-    if (world) {
-        bhkWorld_RegisterCharacterForNextUpdate(world, object);
+    void* pbhkWorld = object->GetWorld();
+    if (pbhkWorld) {
+        bhkWorld_RegisterCharacterForNextUpdate(pbhkWorld, object);
     }
 }
 }   // namespace ns_bhkCharRigidBodyController_FinishMoveImpl
@@ -2947,20 +2947,20 @@ private:
 // src: PC_PDB_2019 0x141dcbe20
 void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<bhkNonSupportContactEvent>& arSink, bool abReceiveEvent)
 {
-    hknpBody* pBody = GetBody();
-    bhkWorld* pWorld = GetbhkWorld();
-    if (pBody && pWorld) {
+    hknpBody* pbody = GetBody();
+    bhkWorld* pbhkWorld = GetbhkWorld();
+    if (pbody && pbhkWorld) {
         if (abReceiveEvent) {
             NonSupportContactEventSource.RegisterSink(&arSink);
-            if ((~(pBody->m_flags >> 7)) & 1) {
-                hknpWorld* pHavokWorld = pWorld->pWorld;
+            if ((~(pbody->m_flags >> 7)) & 1) {
+                hknpWorld* pHavokWorld = pbhkWorld->pWorld;
                 pHavokWorld->getEventSignal(hknpEventType::CONTACT_IMPULSE, BodyId()).subscribe(this, &bhkCharRigidBodyController::OnContactImpulseEvent, "NonSupportContact");
                 pHavokWorld->enableBodyFlags(BodyId(), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
             }
         } else {
             NonSupportContactEventSource.UnregisterSink(&arSink);
-            if (NonSupportContactEventSource.Sinks.size == 0 && (pBody->m_flags & 0x80)) {
-                hknpWorld* pHavokWorld = pWorld->pWorld;
+            if (NonSupportContactEventSource.Sinks.size == 0 && (pbody->m_flags & 0x80)) {
+                hknpWorld* pHavokWorld = pbhkWorld->pWorld;
                 pHavokWorld->getEventSignal(hknpEventType::CONTACT_IMPULSE, BodyId()).unsubscribe(this, &bhkCharRigidBodyController::OnContactImpulseEvent);
                 pHavokWorld->disableBodyFlags(BodyId(), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
             }
@@ -4117,10 +4117,10 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
     uint32_t value = aValue->m8;
     tmp.m8 = aValue;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);
-    if (result != 0xFFFFFFFF)
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);
+    if (iindex != 0xFFFFFFFF)
     {
-        uint64_t offset = ((uint64_t)result + (uint64_t)result * 2) * 16;
+        uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
         void* dst = (uint8_t*)aValue->m0 + offset;
         if (dst != 0)
         {
@@ -4131,7 +4131,7 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
             sub->m28 = apArg1->m28;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
@@ -4404,13 +4404,13 @@ struct bhkCharacterRigidBody {
 // Moves the held body to a new transform under the world's write lock and tells the world it moved.
 void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform& arPos)
 {
-    bhkWorldBody* body = this->spCharRigidObject;
-    if (body) {
-        bhkWorldLockScope lock(body->world);
-        hknpCharacterRigidBody_setPosition(body, arPos);
-        body->stateWords[0] = 0;
-        if (body->world)
-            hknpWorld_rebuildBodyCollisionCaches(body->world, body->index);
+    bhkWorldBody* pp = this->spCharRigidObject;
+    if (pp) {
+        bhkWorldLockScope lock(pp->world);
+        hknpCharacterRigidBody_setPosition(pp, arPos);
+        pp->stateWords[0] = 0;
+        if (pp->world)
+            hknpWorld_rebuildBodyCollisionCaches(pp->world, pp->index);
     }
 }
 }   // namespace ns_bhkCharacterRigidBody_SetPosition

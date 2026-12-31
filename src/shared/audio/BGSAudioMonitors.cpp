@@ -35,23 +35,23 @@ extern "C" char SidechainMR;
 extern "C" void BGSAudioMonitors_InitSDM()
 {
     BSAudioManager_QInstance();
-    void* obj = BSAudioManager_QPlatformInstance();
+    void* rplatform = BSAudioManager_QPlatformInstance();
     if (bAudioRumbleEnabled_uValue_str != 0) {
-        int v1 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fSmallRumbleDecayHalflife_uValue_str);
+        int v1 = reinterpret_cast<BSAudio*>(rplatform)->CreateMonitor(fSmallRumbleDecayHalflife_uValue_str);
         uiSmallRumbleMonitorID = v1;
-        int v2 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fBigRumbleDecayHalflife_uValue_str);
+        int v2 = reinterpret_cast<BSAudio*>(rplatform)->CreateMonitor(fBigRumbleDecayHalflife_uValue_str);
         uiBigRumbleMonitorID = v2;
         uiBigRumbleID = Rumble_AddContinuousRumble(Rumble::BIG_MOTOR, 0.0f);
         uiSmallRumbleID = Rumble_AddContinuousRumble(Rumble::SMALL_MOTOR, 0.0f);
-        void** vtbl3 = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, char*, int)>(vtbl3[11])(obj, &smallAmp, uiSmallRumbleMonitorID);
-        void** vtbl4 = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, char*, int)>(vtbl4[11])(obj, &bigAmp, uiBigRumbleMonitorID);
+        void** vtbl3 = *reinterpret_cast<void***>(rplatform);
+        reinterpret_cast<void(*)(void*, char*, int)>(vtbl3[11])(rplatform, &smallAmp, uiSmallRumbleMonitorID);
+        void** vtbl4 = *reinterpret_cast<void***>(rplatform);
+        reinterpret_cast<void(*)(void*, char*, int)>(vtbl4[11])(rplatform, &bigAmp, uiBigRumbleMonitorID);
     }
-    int v3 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fSidechainDecayHalflife_uValue_str);
+    int v3 = reinterpret_cast<BSAudio*>(rplatform)->CreateMonitor(fSidechainDecayHalflife_uValue_str);
     uiSidechainMonitorID = v3;
-    void** vtbl6 = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, char*, int)>(vtbl6[11])(obj, &SidechainMR, v3);
+    void** vtbl6 = *reinterpret_cast<void***>(rplatform);
+    reinterpret_cast<void(*)(void*, char*, int)>(vtbl6[11])(rplatform, &SidechainMR, v3);
     bInitialized_2 = 1;
 }
 }   // namespace ns_BGSAudioMonitors_InitSDM

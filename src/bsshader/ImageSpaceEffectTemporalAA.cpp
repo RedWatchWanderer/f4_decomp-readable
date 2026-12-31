@@ -157,8 +157,8 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
         sliState.version = 0x1001c;
         NvAPI_D3D_GetCurrentSLIState(BSGraphics_gRenderer_Data_pDevice, &sliState);
         if (sliState.numAFRGroups > 1) {
-            const uint32_t uiTarget = ImageSpaceTexture_GetRenderTarget(kTextures.GetAt(*kEffectInputs.GetAt(uiPass)));
-            const uint32_t uiPlatform = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, uiTarget);
+            const uint32_t rendertargetidx = ImageSpaceTexture_GetRenderTarget(kTextures.GetAt(*kEffectInputs.GetAt(uiPass)));
+            const uint32_t uiPlatform = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
             BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[uiPlatform].pView->GetResource(&pTAATexture);
             NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pTAATexture, &nvHandle);
             NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 1);

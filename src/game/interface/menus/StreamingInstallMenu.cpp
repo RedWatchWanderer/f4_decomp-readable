@@ -265,16 +265,16 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
         if (arMessage.QData() && static_cast<BSUIMessageData*>(arMessage.QData())->fixedData.pData == StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo.pData) {
             BSSystemUtility::QInstance();
             BSSysInfoSystemUtility::QInstance();
-            BSSysInfoSystemUtility::LANGUAGE language = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
+            BSSysInfoSystemUtility::LANGUAGE languageC = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
             StreamingInstallMenu_VideoToPlaySuffixToTry.Set("_", 0);
             BSSystemUtility::QInstance();
             BSSysInfoSystemUtility::QInstance();
-            StreamingInstallMenu_VideoToPlaySuffixToTry += BSSysInfoSystemUtility::BSSysInfoSystemUtility_LanguageStringsA[language];
+            StreamingInstallMenu_VideoToPlaySuffixToTry += BSSysInfoSystemUtility::BSSysInfoSystemUtility_LanguageStringsA[languageC];
             BSSystemUtility::QInstance();
             BSSysInfoSystemUtility::QInstance();
             Movie::PlaybackSettings settings;
             settings = Movie::PlaybackSettings::Movie_PlaybackSettings_Create(const_cast<char*>(StreamingInstallMenu_VideoToPlay.c_str()), 0x30,
-                const_cast<char*>(StreamingInstallMenu_VideoToPlaySuffixToTry.c_str()), BSSysInfoSystemUtility::GetEFIGSLanguage(language));
+                const_cast<char*>(StreamingInstallMenu_VideoToPlaySuffixToTry.c_str()), BSSysInfoSystemUtility::GetEFIGSLanguage(languageC));
             settings.unknownFlag0 = 1;
             settings.unknownFlag2 = 1;
             settings.unknownFlag6 = 1;
@@ -848,15 +848,15 @@ uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* amValue, Ta
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(Value));
-    Value* slot = static_cast<Value*>(array->data) + index;
-    if (slot)
+    Value* ploc = static_cast<Value*>(array->data) + index;
+    if (ploc)
     {
-        slot->unk00 = 0;
-        slot->unk08 = amValue->unk08;
-        slot->unk0a = amValue->unk0a;
+        ploc->unk00 = 0;
+        ploc->unk08 = amValue->unk08;
+        ploc->unk0a = amValue->unk0a;
         void* oldPointer = amValue->unk00;
         amValue->unk00 = 0;
-        slot->unk00 = oldPointer;
+        ploc->unk00 = oldPointer;
         amValue->unk08 = 0;
         amValue->unk0a = 0;
     }

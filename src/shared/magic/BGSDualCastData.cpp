@@ -308,9 +308,9 @@ bool BGSDualCastData::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_STCP:
@@ -502,11 +502,11 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
     uint16_t w = ((fields::TESFile *)self)->m_currentform_sFormVersion;
     loc.f10 = loc.f0;
     loc.f18 = w;
-    uint8_t r = TESFile_GetChunkData_uint(self, loc.f0, loc.f8);
-    if (r)
+    uint8_t bres = TESFile_GetChunkData_uint(self, loc.f0, loc.f8);
+    if (bres)
         BGSDualCastDataDEF_LoadFrom(arg, &loc);
     BSStreamer_ScrapAllocator_Free(&loc);
-    return r;
+    return bres;
 }
 
 // @f4 0x14006bcd0  shared/formcomponents/TESForm.h:1165

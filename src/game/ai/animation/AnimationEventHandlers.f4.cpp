@@ -1404,11 +1404,11 @@ protected:
 // src: PC_PDB_2019 0x140f6d3c0
 bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
-    bhkWorld* pWorld = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
-    bhkCharacterController* pController = arActor.GetCharController();
-    const unsigned int uiGroup = pController ? pController->GetCollisionFilterInfo().QSystemGroup() : 0;
+    bhkWorld* pw = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
+    bhkCharacterController* pcon = arActor.GetCharController();
+    const unsigned int uiGroup = pcon ? pcon->GetCollisionFilterInfo().QSystemGroup() : 0;
     NiAVObject* p3D = arActor.Get3D();
-    if (pWorld && p3D)
+    if (pw && p3D)
     {
         RagdollSystemUtils::GetRagdollPhysicsWorldFunctor getRagdollWorldFunc;
         {
@@ -1427,7 +1427,7 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
                     spManager.pObject->ForEachAnimationGraph(resetRagdollFunc);
             }
             TaskQueueInterface_pInstance->QueueAddRagdollToWorld(&arActor);
-            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pWorld, uiGroup, static_cast<BIPED_PART>(32));
+            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, uiGroup, static_cast<BIPED_PART>(32));
             RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct;
             {
                 BSTSmartPointer<BSAnimationGraphManager> spManager;
@@ -2305,12 +2305,12 @@ bool RagdollStartHandler::executeHandler(Actor& arActor, const BSFixedString&)
     }
     else
     {
-        NiAVObject* p3D = arActor.Get3D();
+        NiAVObject* p3dObj = arActor.Get3D();
         arActor.uiFlags &= ~0x100;
         TESHavokUtilities::NotifyReferenceOfDynamicMovement(arActor, true);
-        bhkNPCollisionObject* pCollision = bhkUtilFunctions::FindFirstCollisionObject(p3D);
-        WorldWriteLock kLock(pCollision ? pCollision->GetWorld() : 0);
-        bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, true, true);
+        bhkNPCollisionObject* pcol = bhkUtilFunctions::FindFirstCollisionObject(p3dObj);
+        WorldWriteLock kLock(pcol ? pcol->GetWorld() : 0);
+        bhkWorld::SetMotion(p3dObj, hknpMotionPropertiesId::DYNAMIC, true, true, true);
     }
     return true;
 }
@@ -2506,24 +2506,24 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
     AIProcess* process=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
     if (process && process->GetCurrentRetrieveTarget()) {
         TESForm* target=process->GetCurrentRetrieveTarget();
-        TESObjectREFR* ref=target->methods->asReference(target);
-        if (ref) {
+        TESObjectREFR* pref=target->methods->asReference(target);
+        if (pref) {
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
-            BGSKeywordForm* keywords=BGSKeywordForm::GetFormAsKeywordForm(ref->Base());
-            BGSObjectInstance refInstance(ref,ref->Extras()->GetInstanceData());
+            BGSKeywordForm* keywords=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());
+            BGSObjectInstance refInstance(pref,pref->Extras()->GetInstanceData());
             if (pPlayer_2->HasInventoryItem(refInstance)) { process->SetCurrentRetrieveTarget(0,&arActor); return true; }
             if (keyword && keywords) {
-                TBO_InstanceData* data=ref->Extras()->GetInstanceData();
+                TBO_InstanceData* data=pref->Extras()->GetInstanceData();
                 if (keywords->Keywords()->HasKeyword(keyword,data)) return true;
             }
             {
-                NiAVObject* model=ref->methods->get3D(ref);
-                int count=static_cast<short>(GetExtraDataStackCount(ref->Extras()));
+                NiAVObject* model=pref->methods->get3D(pref);
+                int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
                 if (model) {
-                    TESBoundObject* base=ref->Base();
+                    TESBoundObject* base=pref->Base();
                     arActor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),model,base);
                 }
-                ref->ActivateRef(&arActor,0,count,false,false,false);
+                pref->ActivateRef(&arActor,0,icount,false,false,false);
             }
             return true;
         }
@@ -3318,12 +3318,12 @@ bool GetUpStartImpl(Actor& arActor)
 {
     int igetupType;
     arActor.kGraphHolder.GetGraphVariableImpl(FixedStrings_strGetUpType, igetupType);
-    bhkWorld* pWorld = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
-    bhkCharacterController* pController = arActor.GetCharController();
-    if (pController)
+    bhkWorld* pw = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
+    bhkCharacterController* pcon = arActor.GetCharController();
+    if (pcon)
     {
-        pController->uiFlags334 = 0;
-        pController->uiFlags338 = 0;
+        pcon->uiFlags334 = 0;
+        pcon->uiFlags338 = 0;
 
         float fAngle = -arActor.kAngle.z;
         float fHalfAngle = fAngle * 0.5f;
@@ -3335,24 +3335,24 @@ bool GetUpStartImpl(Actor& arActor)
         rot.m_vec.m_quad.m128_f32[1] = afQuat[1];
         rot.m_vec.m_quad.m128_f32[2] = afQuat[2];
         rot.m_vec.m_quad.m128_f32[3] = afQuat[3];
-        pController->ApplyRotation(rot, true);
-        pController->SetPosition(arActor.kLocation);
+        pcon->ApplyRotation(rot, true);
+        pcon->SetPosition(arActor.kLocation);
 
         hknpCharacterState::hknpCharacterStateType eState = hknpCharacterState::HKNP_CHARACTER_IN_AIR;
-        if (pWorld)
+        if (pw)
         {
-            bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::kWrite);
-            pController->bhkNPCollisionObject_SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
-            if (pController->GetSupportBody())
+            bhkAutoWorldMark mark(pw, bhkAutoWorldMark::kWrite);
+            pcon->bhkNPCollisionObject_SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
+            if (pcon->GetSupportBody())
                 arActor.kGraphHolder.SetGraphVariable(FixedStrings_strSyncJumpState, false);
         }
-        pController->fFallStartHeight = bhkCharacterController_fCalculatePitchTimeOut;
+        pcon->fFallStartHeight = bhkCharacterController_fCalculatePitchTimeOut;
         if (!PowerArmor::QActorInPowerArmor(arActor))
         {
             if (arActor.pRace && arActor.pRace->GetSwims())
             {
                 eState = hknpCharacterState::HKNP_CHARACTER_USER_STATE_0;
-                pController->SetTrueState(eState);
+                pcon->SetTrueState(eState);
             }
             else if (igetupType == 2)
             {
@@ -3361,8 +3361,8 @@ bool GetUpStartImpl(Actor& arActor)
                 eState = hknpCharacterState::HKNP_CHARACTER_SWIMMING;
             }
         }
-        pController->eWantState = eState;
-        TaskQueueInterface_pInstance->QueueActorSetWorldCharController(&arActor, pWorld);
+        pcon->eWantState = eState;
+        TaskQueueInterface_pInstance->QueueActorSetWorldCharController(&arActor, pw);
     }
 
     switch (igetupType)

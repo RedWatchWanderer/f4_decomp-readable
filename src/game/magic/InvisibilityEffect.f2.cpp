@@ -323,18 +323,18 @@ void InvisibilityEffect::Finish()
     ValueModifierEffect::Finish();
     if (!pTarget)
         return;
-    Actor* pActor = pTarget->GetTargetAsActor();
-    if (!pActor)
+    Actor* ptargetActor = pTarget->GetTargetAsActor();
+    if (!ptargetActor)
         return;
     const ActorValueInfo& rInvisibility = *BSTSingletonImplicit<ActorValue>::QInstance().pInvisibility;
-    float fInvisibility = pActor->ValueOwner.GetActorValue(rInvisibility) * 0.01f;
+    float fInvisibility = ptargetActor->ValueOwner.GetActorValue(rInvisibility) * 0.01f;
     fInvisibility = Clamp(fInvisibility, 0.0f, 1.0f);
     if (fInvisibility > 0.0f) {
         float fMax = MagicSystem::GetInvisibilityMaxRefraction();
         float fMin = MagicSystem::GetInvisibilityMinRefraction();
-        pActor->SetRefraction(true, (1.0f - fInvisibility * 0.01f) * (fMax - fMin) + fMin);
+        ptargetActor->SetRefraction(true, (1.0f - fInvisibility * 0.01f) * (fMax - fMin) + fMin);
     } else {
-        pActor->SetRefraction(true, 0.0f);
-        pActor->UpdateRefraction();
+        ptargetActor->SetRefraction(true, 0.0f);
+        ptargetActor->UpdateRefraction();
     }
 }

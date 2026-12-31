@@ -129,9 +129,9 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 // src: PC_PDB_2019 0x1410c3700
 void CombatBehaviorSequence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    const CombatBehaviorTreeNode* pNode = uiCurrentChild < 0xFFFFFFFFu ? CombatBehaviorController_pCurrentThread->pCurrentNode->GetNode(uiCurrentChild) : nullptr;
-    const BSFixedString* pName = pNode ? &pNode->name : &BSShaderDataEmptyPath();
-    apSaveGameBuffer->SaveString(pName->QString(), 0);
+    const CombatBehaviorTreeNode* pchild = uiCurrentChild < 0xFFFFFFFFu ? CombatBehaviorController_pCurrentThread->pCurrentNode->GetNode(uiCurrentChild) : nullptr;
+    const BSFixedString* childID = pchild ? &pchild->name : &BSShaderDataEmptyPath();
+    apSaveGameBuffer->SaveString(childID->QString(), 0);
 }
 }   // namespace ns_CombatBehaviorSequence_SaveGame
 
@@ -234,7 +234,7 @@ public:
 uint32_t RandomChanceChildSelector::SelectChild(const CombatBehaviorTreeNode* apNode, uint32_t auiCurrentChild)
 {
     Unknown_Array validChildArray(apNode->uiChildCount);
-    uint32_t result = 0xffffffff;
+    uint32_t uiselectedChild = 0xffffffff;
     for (uint32_t i = 0; i < apNode->uiChildCount; ++i) {
         if (!(uiSelectedChildren & (1 << i))) {
             float chance = apNode->pChildArray[i]->GetValue();
@@ -245,9 +245,9 @@ uint32_t RandomChanceChildSelector::SelectChild(const CombatBehaviorTreeNode* ap
     }
     if (validChildArray.base.size) {
         uint32_t index = BSRandom::UnsignedInt(validChildArray.base.size);
-        result = validChildArray.Data()[index];
-        uiSelectedChildren |= 1 << result;
+        uiselectedChild = validChildArray.Data()[index];
+        uiSelectedChildren |= 1 << uiselectedChild;
     }
-    return result;
+    return uiselectedChild;
 }
 }   // namespace ns_RandomChanceChildSelector_SelectChild

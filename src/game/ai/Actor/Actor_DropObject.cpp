@@ -474,25 +474,25 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
 {
     NiPointer<TESObjectREFR> spdroppedref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull), spdroppedref);
-    AIProcess* pprocess = pCurrentProcess;
+    AIProcess* pproc = pCurrentProcess;
     TESBoundObject* pobject = static_cast<TESBoundObject*>(arObject.pObject);
-    BGSEquipIndex equipIndex;
+    BGSEquipIndex weaponEquipIndex;
     unsigned int uiAmmoCount = 0;
-    if (pprocess) {
-        AIProcess_RemoveQueuedItem(pprocess, pobject, 0);
+    if (pproc) {
+        AIProcess_RemoveQueuedItem(pproc, pobject, 0);
         IsObjectStackEquippedFunctor func(static_cast<TESBoundObject*>(arObject.pObject));
         ForEachEquippedItem(func);
         if (func.bEquipped) {
-            equipIndex = arObject.pObject->cFormType == FORM_WEAP ? GetWeaponEquipIndex(arObject) : BGSEquipIndex_INVALID;
-            uiAmmoCount = equipIndex.IsValid() ? GetCurrentAmmoCount(equipIndex) : 0;
+            weaponEquipIndex = arObject.pObject->cFormType == FORM_WEAP ? GetWeaponEquipIndex(arObject) : BGSEquipIndex_INVALID;
+            uiAmmoCount = weaponEquipIndex.IsValid() ? GetCurrentAmmoCount(weaponEquipIndex) : 0;
             ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, this, arObject, aiNumber, 0, 0xffffffffu, false, false, true, false, 0);
         }
     }
-    TESObjectCELL* pcell = pParentCell;
-    if (TESObjectCELL_CheckNeedLootBag() && pcell) {
-        TESObjectREFR* plootBag = TESObjectCELL_GetLootBag(pcell);
+    TESObjectCELL* pparentcell = pParentCell;
+    if (TESObjectCELL_CheckNeedLootBag() && pparentcell) {
+        TESObjectREFR* plootBag = TESObjectCELL_GetLootBag(pparentcell);
         if (!plootBag)
-            plootBag = TESObjectCELL_CreateLootBagAtRef(pcell, this);
+            plootBag = TESObjectCELL_CreateLootBagAtRef(pparentcell, this);
         if (plootBag) {
             RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber, 4, plootBag, 0, 0);
             RemoveItem(data);
@@ -514,17 +514,17 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
     }
     RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber, 3, 0, apPoint, apRotate);
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(RemoveItem(data), spdroppedref);
-    if (pprocess && arObject.pObject->cFormType == FORM_AMMO && static_cast<TESAmmo*>(arObject.pObject)->uiHealth == 0) {
+    if (pproc && arObject.pObject->cFormType == FORM_AMMO && static_cast<TESAmmo*>(arObject.pObject)->uiHealth == 0) {
         unsigned int uiinventoryCount = TESObjectREFR_GetInventoryObjectCount(this, static_cast<TESBoundObject*>(arObject.pObject));
         AmmoCountFunctor ammoFunctor = { &arObject, &uiinventoryCount, this };
-        AIProcess_ForEachEquippedWeapon_lambda_765c7404(pprocess, &ammoFunctor);
+        AIProcess_ForEachEquippedWeapon_lambda_765c7404(pproc, &ammoFunctor);
     }
-    if (spdroppedref && this != TESObjectREFR_pPlayerRefr && equipIndex.IsValid()) {
+    if (spdroppedref && this != TESObjectREFR_pPlayerRefr && weaponEquipIndex.IsValid()) {
         BGSObjectInstanceT<TESObjectWEAP> weapon(arObject);
         TESAmmo* pammo = GetAmmo(weapon);
         if (uiAmmoCount && (!pammo || pammo->uiHealth == 0)) {
             ExtraDataList_SetAmmoCount(spdroppedref->pExtraList, uiAmmoCount);
-            SetCurrentAmmoCount(equipIndex, 0);
+            SetCurrentAmmoCount(weaponEquipIndex, 0);
         }
     }
     if (this != TESObjectREFR_pPlayerRefr && !IsDead(false)) {

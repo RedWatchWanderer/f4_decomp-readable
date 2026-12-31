@@ -52,14 +52,14 @@ inline void* AllocateOcclusionBox()
 BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& arCloneData) const
 {
     void* memory = AllocateOcclusionBox();
-    BSOcclusionBox* copy = memory ? BSOcclusionBox_ctor(memory) : 0;
-    BSOcclusionShape_CopyMembers(this, copy, arCloneData);
-    copy->kHalfExtents_x = kHalfExtents_x;
-    copy->kHalfExtents_y = kHalfExtents_y;
-    copy->kHalfExtents_z = kHalfExtents_z;
-    bool& boundsDirty = copy->boundsDirty;
+    BSOcclusionBox* pobj = memory ? BSOcclusionBox_ctor(memory) : 0;
+    BSOcclusionShape_CopyMembers(this, pobj, arCloneData);
+    pobj->kHalfExtents_x = kHalfExtents_x;
+    pobj->kHalfExtents_y = kHalfExtents_y;
+    pobj->kHalfExtents_z = kHalfExtents_z;
+    bool& boundsDirty = pobj->boundsDirty;
     boundsDirty = true;
-    return copy;
+    return pobj;
 }
 }   // namespace ns_BSOcclusionBox_CreateClone
 

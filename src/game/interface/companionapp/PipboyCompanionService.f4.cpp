@@ -84,10 +84,10 @@ void PipboyCompanionService::SendDataUpdate()
     if (_InterlockedCompareExchange(&UpdateSentThisFrame, 1, 0) == 0) {
         BSAutoLock<BSSpinLock> kAutoLock(kConnectionLock);
         if (pConnection && !bShuttingDown) {
-        PipboyDataManager* pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        if (!bFullSyncDone || pManager->bHasChanges) {
+        PipboyDataManager* rdataManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+        if (!bFullSyncDone || rdataManager->bHasChanges) {
             BSBinarySerializer serializer(SerializationBuffer);
-            pManager->SerializeChanges(serializer, !bFullSyncDone);
+            rdataManager->SerializeChanges(serializer, !bFullSyncDone);
             pConnection->QueueMessage(SerializationBuffer.pBuffer, SerializationBuffer.uiSize, static_cast<BSCompanionConnection::MESSAGE_TYPE>(3));
             SerializationBuffer.Clear();
             bFullSyncDone = true;
@@ -220,53 +220,53 @@ public:
 
 // src: PC_PDB_2019 0x1409fda70
 PipboyCommand* PipboyCompanionService::CreateCommand(Json::Value& arCommandData) {
-    unsigned int uiId = arCommandData[PipboyCompanionService_CommandIdKeySC.QString()].asUInt();
+    unsigned int uiCommandId = arCommandData[PipboyCompanionService_CommandIdKeySC.QString()].asUInt();
     int iType = static_cast<int>(arCommandData[PipboyCompanionService_CommandTypeKeySC.QString()].asUInt());
     Json::Value& rArgs = arCommandData[PipboyCompanionService_CommandArgumentsKeySC.QString()];
 
     PipboyCommand* pCommand = nullptr;
     switch (iType) {
     case 5:
-        pCommand = new ToggleQuestActiveStatusCommand(uiId);
+        pCommand = new ToggleQuestActiveStatusCommand(uiCommandId);
         break;
     case 6:
-        pCommand = new SetCustomMapMarkerCommand(uiId);
+        pCommand = new SetCustomMapMarkerCommand(uiCommandId);
         break;
     case 7:
-        pCommand = new RemoveCustomMapMarkerCommand(uiId);
+        pCommand = new RemoveCustomMapMarkerCommand(uiCommandId);
         break;
     case 8:
-        pCommand = new CheckFastTravelCommand(uiId);
+        pCommand = new CheckFastTravelCommand(uiCommandId);
         break;
     case 9:
-        pCommand = new FastTravelCommand(uiId);
+        pCommand = new FastTravelCommand(uiCommandId);
         break;
     case 12:
-        pCommand = new ToggleRadioStationCommand(static_cast<int>(uiId));
+        pCommand = new ToggleRadioStationCommand(static_cast<int>(uiCommandId));
         break;
     case 0:
-        pCommand = new UseItemCommand(uiId);
+        pCommand = new UseItemCommand(uiCommandId);
         break;
     case 1:
-        pCommand = new DropItemCommand(uiId);
+        pCommand = new DropItemCommand(uiCommandId);
         break;
     case 2:
-        pCommand = new SetQuickkeyCommand(uiId);
+        pCommand = new SetQuickkeyCommand(uiCommandId);
         break;
     case 4:
-        pCommand = new SortInventoryCommand(uiId);
+        pCommand = new SortInventoryCommand(uiCommandId);
         break;
     case 3:
-        pCommand = new ToggleComponentFavoriteCommand(uiId);
+        pCommand = new ToggleComponentFavoriteCommand(uiCommandId);
         break;
     case 13:
-        pCommand = new LocalMapSnapshotCommand(uiId);
+        pCommand = new LocalMapSnapshotCommand(uiCommandId);
         break;
     case 14:
-        pCommand = new ClearIdleCommand(uiId);
+        pCommand = new ClearIdleCommand(uiCommandId);
         break;
     case 15:
-        pCommand = new CheckHardcoreFastTravelCommand(uiId);
+        pCommand = new CheckHardcoreFastTravelCommand(uiCommandId);
         break;
     default:
         break;

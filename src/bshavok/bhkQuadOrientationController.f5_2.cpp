@@ -429,9 +429,9 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 			float fX = (fSlopeDiff != 0.0f) ? (fContactSlopeTerm + fContactY + fPerpSlope * fPosX - fPosY) / fSlopeDiff : 0.0f;
 			float fY = fSlope * fX - fSlope * fContactX + fContactY;
 
-			hkVector4f newPos;
-			newPos.set(fX, fY, arPos.getComponent(2));
-			arPos.setXYZ(newPos);
+			hkVector4f newCast;
+			newCast.set(fX, fY, arPos.getComponent(2));
+			arPos.setXYZ(newCast);
 		}
 
 		hkVector4f castStart;

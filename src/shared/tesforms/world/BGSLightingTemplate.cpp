@@ -78,12 +78,12 @@ struct NiColor
 
 void BGSLightingTemplate_GetDataAmbientColor(BGSLightingTemplate* source, NiColor& acolColor)
 {
-    uint32_t color = source->Data_iAmbient;
+    uint32_t iColor = source->Data_iAmbient;
     float scale = real_3b808081;
-    uint16_t word = (uint16_t)color;
-    acolColor.r = (float)(uint8_t)color * scale;
+    uint16_t word = (uint16_t)iColor;
+    acolColor.r = (float)(uint8_t)iColor * scale;
     acolColor.g = (float)(uint8_t)(word >> 8) * scale;
-    acolColor.b = (float)(uint8_t)(color >> 16) * scale;
+    acolColor.b = (float)(uint8_t)(iColor >> 16) * scale;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataAmbientColor
 
@@ -132,12 +132,12 @@ struct NiColor
 
 void BGSLightingTemplate_GetDataDirectionalColor(BGSLightingTemplate* source, NiColor& acolColor)
 {
-    uint32_t color = source->Data_iDirectional;
+    uint32_t iColor = source->Data_iDirectional;
     float scale = real_3b808081;
-    uint16_t low = (uint16_t)color;
+    uint16_t low = (uint16_t)iColor;
     uint8_t g = (uint8_t)(low >> 8);
-    uint8_t b = (uint8_t)(color >> 16);
-    acolColor.r = (float)(uint8_t)color * scale;
+    uint8_t b = (uint8_t)(iColor >> 16);
+    acolColor.r = (float)(uint8_t)iColor * scale;
     acolColor.g = (float)g * scale;
     acolColor.b = (float)b * scale;
 }
@@ -352,11 +352,11 @@ struct BGSLightingTemplate
 // src: PDB 1.10.155 BGSLightingTemplate::GetDataFogColorNear
 void BGSLightingTemplate::GetDataFogColorNear(NiColor* acolColor)
 {
-    unsigned int iFogColorNear = this->iFogColorNear;
+    unsigned int iColor = this->iFogColorNear;
     float scale = real_3b808081;
-    acolColor->r = (float)(unsigned char)(iFogColorNear) * scale;
-    acolColor->g = (float)(unsigned char)((unsigned short)iFogColorNear >> 8) * scale;
-    acolColor->b = (float)(unsigned char)(iFogColorNear >> 16) * scale;
+    acolColor->r = (float)(unsigned char)(iColor) * scale;
+    acolColor->g = (float)(unsigned char)((unsigned short)iColor >> 8) * scale;
+    acolColor->b = (float)(unsigned char)(iColor >> 16) * scale;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataFogColorNear
 
@@ -376,12 +376,12 @@ struct BGSLightingTemplate {
 // components, writing the result to out.
 void BGSLightingTemplate::GetDataFogColorFar(float* acolColor) const
 {
-    uint32_t packed = Data_iFogColorFar;
+    uint32_t iColor = Data_iFogColorFar;
     float scale = real_3b808081;
 
-    uint8_t red = uint8_t(packed);
-    uint8_t green = uint8_t(uint16_t(packed) >> 8);
-    uint8_t blue = uint8_t(packed >> 16);
+    uint8_t red = uint8_t(iColor);
+    uint8_t green = uint8_t(uint16_t(iColor) >> 8);
+    uint8_t blue = uint8_t(iColor >> 16);
 
     acolColor[0] = float(int(red)) * scale;
     acolColor[1] = float(int(green)) * scale;
@@ -408,11 +408,11 @@ struct NiColor
 
 void BGSLightingTemplate_GetDataFogColorHighNear(BGSLightingTemplate* source, NiColor& acolColor)
 {
-    uint32_t color = source->Data_iFogColorHighNear;
+    uint32_t iColor = source->Data_iFogColorHighNear;
     float scale = real_3b808081;
-    int r = (uint8_t)color;
-    int g = (uint8_t)((uint16_t)color >> 8);
-    int b = (uint8_t)(color >> 16);
+    int r = (uint8_t)iColor;
+    int g = (uint8_t)((uint16_t)iColor >> 8);
+    int b = (uint8_t)(iColor >> 16);
     acolColor.r = (float)r * scale;
     acolColor.g = (float)g * scale;
     acolColor.b = (float)b * scale;
@@ -421,12 +421,12 @@ void BGSLightingTemplate_GetDataFogColorHighNear(BGSLightingTemplate* source, Ni
 
 // @f4 0x140378f20  shared/tesforms/world/BGSLightingTemplate.cpp:302
 void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
-    const uint32_t packed = static_cast<const uint32_t*>(self)[34];
+    const uint32_t iColor = static_cast<const uint32_t*>(self)[34];
     const float scale = 1.0f / 255.0f;
 
-    out[0] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(packed))) * scale;
-    out[1] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(static_cast<uint16_t>(packed) >> 8))) * scale;
-    out[2] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(packed >> 16))) * scale;
+    out[0] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor))) * scale;
+    out[1] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(static_cast<uint16_t>(iColor) >> 8))) * scale;
+    out[2] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor >> 16))) * scale;
 }
 
 // @f4 0x140378f80  shared/tesforms/world/BGSLightingTemplate.cpp:255

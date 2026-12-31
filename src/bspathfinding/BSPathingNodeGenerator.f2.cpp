@@ -140,8 +140,8 @@ extern float BSNavmeshRaycast_fEpsilonSC;
 template <class FindMatchingEdgeFunctor, class TraverseFunctor>
 bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, TraverseFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool result = rStartLocation.navmesh != 0;
-    if (result) {
+    bool bres = rStartLocation.navmesh != 0;
+    if (bres) {
         NiPoint3 rayStart = rStartLocation.location;
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
@@ -155,12 +155,12 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
             hcurrentEdge.edge = BSNavmesh_FindExitEdge(hcurrentEdge.navmesh, hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
             if (hcurrentEdge.edge == -1)
                 break;
-            result = ++count < 1000;
-            if (!result)
+            bres = ++count < 1000;
+            if (!bres)
                 break;
             int type = BSNavmesh_GetEdgeType(hcurrentEdge);
             if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(hcurrentEdge, hmatchingEdge)) {
-                result = false;
+                bres = false;
                 break;
             }
             BSFastNavmeshEdgeLocation loc = hcurrentEdge;
@@ -170,10 +170,10 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
                 && BSNavmesh_ComputeTriangleZForLocation(hcurrentEdge.navmesh, hcurrentEdge.triangle, hcurrentEdge.location, ftriZ)
                 && planeZ < ftriZ)
                 BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(&arTraverseFunctor, loc);
-            result = true;
+            bres = true;
             if (type != -1) {
-                result = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.navmesh, hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!result)
+                bres = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.navmesh, hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres)
                     break;
                 fsegmentParameter = 0.5f;
                 BSNavmeshMath_LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
@@ -197,7 +197,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
         } while (hcurrentEdge.edge != -1);
         arOutLocation = hcurrentEdge;
 
-        if (result) {
+        if (bres) {
             arOutLocation.edge = -1;
             fsegmentParameter = rayEnd.z;
             BSNavmesh_ComputeTriangleZForLocation(arOutLocation.navmesh, arOutLocation.triangle, rayEnd, fsegmentParameter);
@@ -206,7 +206,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
             arOutLocation.location.z = fsegmentParameter;
         }
     }
-    return result;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmootherAddNodeForWaterPath>(FindMatchingEdgeFunctorUseHandles&, PathSmootherAddNodeForWaterPath&, BSFastNavmeshEdgeLocation&);

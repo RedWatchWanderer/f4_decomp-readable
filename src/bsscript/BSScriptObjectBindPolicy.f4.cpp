@@ -2997,7 +2997,7 @@ public:
 // src: PC_PDB_2019 0x1426e43a0
 bool ObjectBindPolicy::FindBoundObject(
     Handle auiCObjHandle, const IFindBoundObjectFunctor &akFunctor) const {
-  bool result = false;
+  bool bfound = false;
   HandlePolicy *handles = pVM->methods->getPolicy(pVM);
   if (auiCObjHandle != handles->methods->empty(handles)) {
     Handle parent = handles->methods->parent(handles, auiCObjHandle);
@@ -3026,9 +3026,9 @@ bool ObjectBindPolicy::FindBoundObject(
       childScripts.ForEach(visit);
       found = visit.found;
     }
-    result = found;
+    bfound = found;
   }
-  return result;
+  return bfound;
 }
 } // namespace BSScript
 }   // namespace ns_BSScript_ObjectBindPolicy_FindBoundObject
@@ -3752,12 +3752,12 @@ namespace BSScript {
                     break;
                 }
                 case TypeInfo::kStruct: {
-                    uint32_t uiCount = 0;
-                    bSuccess = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
-                    BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uiCount);
+                    uint32_t uisize = 0;
+                    bSuccess = (aStorage.Read(uisize) == BSStorageDefs::kNone);
+                    BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uisize);
                     BSFixedString selementName;
                     BoundScript::SimpleValue elementValue;
-                    for (uint32_t i = 0; bSuccess && i < uiCount; ++i) {
+                    for (uint32_t i = 0; bSuccess && i < uisize; ++i) {
                         bSuccess = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
                         elements.SetAt(selementName, elementValue);
                     }

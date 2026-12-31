@@ -539,8 +539,8 @@ bool BSTOptional_BSFixedStringCS_SetValueIfDifferent(Object* object, Object* arV
 {
     uint8_t flag = object->flag;
     int matches = flag != 0 && object->value == arValue->value;
-    bool changed = !static_cast<uint8_t>(matches);
-    if (changed)
+    bool bisDifferent = !static_cast<uint8_t>(matches);
+    if (bisDifferent)
     {
         if (flag != 0)
             BSFixedStringCS_operator_assign(object);
@@ -550,7 +550,7 @@ bool BSTOptional_BSFixedStringCS_SetValueIfDifferent(Object* object, Object* arV
             object->flag = 1;
         }
     }
-    return changed;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_SetValueIfDifferent
 

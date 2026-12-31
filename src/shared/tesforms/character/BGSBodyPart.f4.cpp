@@ -426,11 +426,11 @@ bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* 
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         OLD_PART_DATA_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_OLD_PART_DATA
 
@@ -473,10 +473,10 @@ bool TESFile_GetChunkDataStructStream_PART_DATA(SaveSource* a_source, void* aStr
     ScrapStreamer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         PART_DATA_LoadFrom(aStruct, &buffer);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_PART_DATA

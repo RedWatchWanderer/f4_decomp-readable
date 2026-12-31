@@ -535,10 +535,10 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].z, 3, pvb_current + t + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
     }
 
-    BSShaderProperty* property = arShape.shaderProperty;
+    BSShaderProperty* psp = arShape.shaderProperty;
     NiColorA* pcolors = (NiColorA*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts << 4);
     bool doColorRemap;
-    if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI && ((property->flags & 0x10) > 0 || (property->flags & 0x20) > 0)) {
+    if (psp && psp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI && ((psp->flags & 0x10) > 0 || (psp->flags & 0x20) > 0)) {
         doColorRemap = true;
         if (desc & 0x802000000000000ULL) {
             uint32_t c = arShape.GetVertexAttributeOffset(5);
@@ -626,28 +626,28 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
             desc = BSGraphics::Utility::InsertVertexColors(pvb_current, desc, uiTotalVerts, pcolors, withColor);
             BSMeshCombinerUtility::TryScrapFree(pvb_current);
             pvb_current = withColor;
-            property->SetFlag(0x25, true);
+            psp->SetFlag(0x25, true);
         }
     }
 
     uint32_t uitotalSize = uiTotalVerts * uidstVertSize;
-    BSGraphics::TriShape* data = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
+    BSGraphics::TriShape* pdata = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
     arShape.TriangleCount = uiTotalPrims;
     BSMeshCombinerUtility::TryScrapFree(ppos);
     BSMeshCombinerUtility::TryScrapFree(pnbt);
     BSMeshCombinerUtility::TryScrapFree(pvb_current);
     BSMeshCombinerUtility::TryScrapFree(pib_current);
     BSMeshCombinerUtility::TryScrapFree(pcolors);
-    if (doColorRemap && property->QShader() == 8) {
-        if (property->material->uiUniqueCode == 0)
-            property->SetMaterial(property->material, true);
-        property->material->emitScale = 1.0f;
+    if (doColorRemap && psp->QShader() == 8) {
+        if (psp->material->uiUniqueCode == 0)
+            psp->SetMaterial(psp->material, true);
+        psp->material->emitScale = 1.0f;
     }
     arShape.radius = b.radius;
     arShape.translate = b.center;
-    BSGraphics::WaitBufferUntilReady(data->stream10, false);
-    BSGraphics::WaitBufferUntilReady(data->stream08, false);
-    arShape.SetRendererData(data);
+    BSGraphics::WaitBufferUntilReady(pdata->stream10, false);
+    BSGraphics::WaitBufferUntilReady(pdata->stream08, false);
+    arShape.SetRendererData(pdata);
     arShape.flags &= ~0x200ULL;
     arShape.RemoveExtraData(BSPackedCombinedGeomDataExtra_TagS);
 }
@@ -1127,7 +1127,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     }
 
     unsigned int uitotalSize = uitotalVerts * vertexSize;
-    TriShape *ptriShape =
+    TriShape *pdata =
         BSGraphics_Renderer_CreateTriShape_uint_ushort(BSGraphics_gRenderer, uitotalSize, pvertexBuffer, uidesc, pindexBuffer, uitotalIndices);
     arShape.usNumVerts = static_cast<unsigned short>(uitotalVerts);
     arShape.uiTotalAlignedTris = uitotalTris;
@@ -1146,12 +1146,12 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
 
     arShape.fWorldBoundRadius = mergedObjectBounds.fRadius;
     arShape.kLocalTranslate = mergedObjectBounds.kCenter;
-    BSGraphics_Renderer_CreateBufferSR_VertexBuffer(BSGraphics_gRenderer, ptriShape->pVB);
-    BSGraphics_Renderer_CreateBufferSR_IndexBuffer(BSGraphics_gRenderer, ptriShape->pIB);
-    BSMergeInstancedTriShape_SetupVertexShaderConstants(&arShape, ptriShape->uiVertexDesc, bestIndexAlignment);
-    BSGraphics_WaitBufferUntilReady_bool(ptriShape->pIB, false);
-    BSGraphics_WaitBufferUntilReady_bool(ptriShape->pVB, false);
-    BSGeometry_SetRendererData(&arShape, ptriShape);
+    BSGraphics_Renderer_CreateBufferSR_VertexBuffer(BSGraphics_gRenderer, pdata->pVB);
+    BSGraphics_Renderer_CreateBufferSR_IndexBuffer(BSGraphics_gRenderer, pdata->pIB);
+    BSMergeInstancedTriShape_SetupVertexShaderConstants(&arShape, pdata->uiVertexDesc, bestIndexAlignment);
+    BSGraphics_WaitBufferUntilReady_bool(pdata->pIB, false);
+    BSGraphics_WaitBufferUntilReady_bool(pdata->pVB, false);
+    BSGeometry_SetRendererData(&arShape, pdata);
     arShape.uiFlags &= ~0x200ui64;
     NiObjectNET_RemoveExtraData(&arShape, BSPackedCombinedGeomDataExtra_TagS);
 }

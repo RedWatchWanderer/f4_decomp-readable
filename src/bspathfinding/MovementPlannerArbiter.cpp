@@ -534,15 +534,15 @@ public:
 // src: PC_PDB_2019 0x14253b450
 bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
 {
-    bool bAdded = false;
+    bool bret = false;
     if (aspAgent) {
         IMovementPlannerAgent* pAgent = aspAgent->QueryArbiterInterface(QArbiterType());
-        bAdded = pAgent != 0;
-        if (bAdded) {
+        bret = pAgent != 0;
+        if (bret) {
             pAgentsA.Add(pAgent);
         }
     }
-    return bAdded;
+    return bret;
 }
 }   // namespace ns_MovementPlannerArbiter_AddAgent
 
@@ -1220,20 +1220,20 @@ static __forceinline void Help_2(Object2*& item, void* apArg2, void* apArg3)
 
 uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, void* aP0, void* aP1)
 {
-    uint32_t result;
+    uint32_t iindex;
 
     Functor functor;
 
     (&functor.m0)[0] = BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable;
     (&functor.m8)[0] = apArg1;
     uint32_t hoist0 = (&apArg1->m10)[0];
-    result = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
+    iindex = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
     {
       Object2* item;
-    if (0xFFFFFFFF != result)
+    if (0xFFFFFFFF != iindex)
     {
         auto t1 = (uint8_t*)apArg1->m8;
-        item = (Object2*)(t1 + ((uint64_t)result << 7));
+        item = (Object2*)(t1 + ((uint64_t)iindex << 7));
         if (item)
         {
             (&item->m0)[0] = 0;
@@ -1257,7 +1257,7 @@ uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, v
           }
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta
 
@@ -2896,8 +2896,8 @@ public:
 bool VisitReturnData::GetFirst(VisitOut* arRetModifier)
 {
     VisitContainer* c = container;
-    bool empty = c->count == 0;
-    if (!empty) {
+    bool bempty = c->count == 0;
+    if (!bempty) {
         field10 = 0;
         VisitElement* e = (VisitElement*)(c->data + offset);
         arRetModifier->value = e->value;
@@ -2913,7 +2913,7 @@ bool VisitReturnData::GetFirst(VisitOut* arRetModifier)
             }
         }
     }
-    return !empty;
+    return !bempty;
 }
 }   // namespace ns_VisitReturnData_GetFirst_BSTSmartPointer
 
@@ -3070,14 +3070,14 @@ struct WeightedModifier
 bool VisitReturnData_GetNext_BSTSmartPointer(VisitData* self, WeightedModifier* arRetModifier)
 {
 	++self->index;
-	bool b = self->arr->count > self->index;
-	if (b)
+	bool bmore = self->arr->count > self->index;
+	if (bmore)
 	{
 		Delta* d = (Delta*)(self->arr->data + ((unsigned __int64)self->index << 7) + (unsigned __int64)(__int64)self->deltaOffset);
 		arRetModifier->weight = d->weight;
 		arRetModifier->value = d->value;
 	}
-	return b;
+	return bmore;
 }
 }   // namespace ns_VisitReturnData_GetNext_BSTSmartPointer
 

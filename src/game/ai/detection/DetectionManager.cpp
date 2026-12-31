@@ -307,12 +307,12 @@ TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* obj);
 // src: reasoned name
 bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, const NiPoint3* arLocation) {
     (void)self;
-    bool result;
+    bool bresult;
     NiLight* niLight = light->niLight;
     if (!niLight) {
-        result = true;
+        bresult = true;
     } else {
-        result = true;
+        bresult = true;
         float radius = FLT_MAX;
         NiPoint3 lightLocation;
         if (light->IsDirectional()) {
@@ -337,12 +337,12 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, c
         pickRes.pickType = 1;
 
         NiAVObject* hitObj = TES_Pick(tes_2, &pickRes);
-        TESObjectREFR* hitRef = hitObj ? TESObjectREFR_FindReferenceFor3D(hitObj) : nullptr;
-        if (hitRef != apActor && hitObj != nullptr) {
-            result = false;
+        TESObjectREFR* phitref = hitObj ? TESObjectREFR_FindReferenceFor3D(hitObj) : nullptr;
+        if (phitref != apActor && hitObj != nullptr) {
+            bresult = false;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_DetectionManager_CheckLightVisibility
 
@@ -1862,10 +1862,10 @@ bool BSTBinaryHeap<T, TCompare, TAllocator>::PushImpl(const T & arElement)
             *pSlot = arElement;
     }
 
-    bool bPushed = uiIndex != 0xFFFFFFFFu;
-    if (bPushed)
+    bool bresult = uiIndex != 0xFFFFFFFFu;
+    if (bresult)
         BSTBinaryHeap_MoveUp_NiPointer(this, uiIndex);
-    return bPushed;
+    return bresult;
 }
 
 template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>;

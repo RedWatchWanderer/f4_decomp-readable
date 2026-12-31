@@ -133,8 +133,8 @@ CellLoaderTask::CellLoaderTask(ExteriorCellLoader* loader, int x, int y, TESWorl
       preloadRequest()
 {
     const unsigned int key = (static_cast<unsigned int>(x) << 16) | static_cast<uint16_t>(y);
-    TESObjectCELL* cell = worldSpace->GetCellFromKey(key);
-    if (!cell || !cell->GetFile() || cell->GetFile()->GetMaster()) {
+    TESObjectCELL* pcell = worldSpace->GetCellFromKey(key);
+    if (!pcell || !pcell->GetFile() || pcell->GetFile()->GetMaster()) {
         BGSCombinedCellGeometryDB::RequestPreload(worldSpace->GetFormID(), x, y, worldSpace,
                                                   preloadRequest, priority);
     }
@@ -815,17 +815,17 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
     short aiCellX, short aiCellY, bool abFull3D, IO_TASK_PRIORITY aePriority, bool abPreload)
 {
     if (!apWorld && !apInterior) return;
-    TESObjectCELL *cell = apInterior ? apInterior : apWorld->GetCellFromKey(
+    TESObjectCELL *pcell = apInterior ? apInterior : apWorld->GetCellFromKey(
         (static_cast<unsigned int>(static_cast<int>(aiCellX)) << 16) | static_cast<unsigned short>(aiCellY));
-    if (cell && tes_2->IsBuffered(cell))
+    if (pcell && tes_2->IsBuffered(pcell))
     {
         if (abPreload)
-            tes_2->AddToPreloadedExtCellBuffer(*cell);
+            tes_2->AddToPreloadedExtCellBuffer(*pcell);
         else
         {
-            tes_2->AddToBuffer(cell);
-            GridCell *grid = tes_2->GetGridCellForCell(cell);
-            if (grid && !grid->pCell) grid->pCell = cell;
+            tes_2->AddToBuffer(pcell);
+            GridCell *pgrid = tes_2->GetGridCellForCell(pcell);
+            if (pgrid && !pgrid->pCell) pgrid->pCell = pcell;
         }
         return;
     }

@@ -698,7 +698,7 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    unsigned int v1028;
+    unsigned int uiimpactIndex;
     FlagsA* flags1;
     Flags16* flags2;
 
@@ -710,19 +710,19 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
     v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
     if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
     {
-        v1028 = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
-        if (v1028 == (unsigned int)-1) goto LocalL;
+        uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
+        if (uiimpactIndex == (unsigned int)-1) goto LocalL;
         if (*(int*)(v1006 + 288) == 0) goto LocalL;
         flags1 = (FlagsA*)(v1006 + 608);
         flags2 = (Flags16*)(v1006 + 608);
         if ((flags1->value & 1) == 0) goto LocalL;
         if (((unsigned char)(flags2->value >> 1) & 1) != 0) goto LocalL;
         *(int*)(v1006 + 624) = 0;
-        return v1028;
+        return uiimpactIndex;
     }
-    v1028 = (unsigned int)-1;
+    uiimpactIndex = (unsigned int)-1;
 LocalL:
-    return v1028;
+    return uiimpactIndex;
 }
 
 // @f4 0x140fa89a0  game/ai/combat/ConeProjectile.cpp:85
@@ -782,19 +782,19 @@ public:
 // src: PC_PDB_2019 0x140fa89a0
 void ConeProjectile::Handle3DLoaded()
 {
-    bool bAim;
+    bool bihitscanMode;
     if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1)
-        bAim = false;
+        bihitscanMode = false;
     else
-        bAim = GetProjectileBase()->GetFlag1();
+        bihitscanMode = GetProjectileBase()->GetFlag1();
     bool bGravity = GetProjectileBase()->GetGravity() > 0.0f;
-    SetFlag(1, bAim);
-    SetFlag(8, bAim);
-    SetFlag(0x20, bAim);
-    SetFlag(2, bAim);
-    SetFlag(0x40, bGravity && !bAim);
-    SetFlag(0x8000, !bAim);
-    SetFlag(0x2000, bAim);
+    SetFlag(1, bihitscanMode);
+    SetFlag(8, bihitscanMode);
+    SetFlag(0x20, bihitscanMode);
+    SetFlag(2, bihitscanMode);
+    SetFlag(0x40, bGravity && !bihitscanMode);
+    SetFlag(0x8000, !bihitscanMode);
+    SetFlag(0x2000, bihitscanMode);
     uiFlags |= 0x800000;
 
     BGSProjectile* pBase = GetProjectileBase();
@@ -945,9 +945,9 @@ bool ConeProjectile::DoPick(TESObjectREFR *apCollidee, bhkWorld *apWorld, bhkPic
     int otherHits = 0;
     for (int i = 0; i < collector.m_hits.getSize(); ++i) {
         const hknpRayCastQueryResult &hit = static_cast<const hknpRayCastQueryResult &>(collector.m_hits[i]);
-        NiAVObject *object = arPickData.GetNiAVObject(hit);
-        if (object) {
-            NiPointer<TESObjectREFR> reference(TESObjectREFR::FindReferenceFor3D(object));
+        NiAVObject *ptargetObject = arPickData.GetNiAVObject(hit);
+        if (ptargetObject) {
+            NiPointer<TESObjectREFR> reference(TESObjectREFR::FindReferenceFor3D(ptargetObject));
             if (reference.m_pObject && reference.m_pObject != spshooter.m_pObject &&
                 reference.m_pObject != apCollidee) ++otherHits;
         }
@@ -978,13 +978,13 @@ struct LocalCls {
 
 extern "C" void ConeProjectile_InitializeCollisionRadiusData(ConeProjectile* self)
 {
-    LocalCls* p = static_cast<LocalCls*>(Projectile_GetProjectileBase(self));
+    LocalCls* pprojectileBase = static_cast<LocalCls*>(Projectile_GetProjectileBase(self));
     float v = 0.0f;
-    if (p->f120 > 0.0f) {
-        v = tanf_2(p->f120 * DEG_TO_RAD_ConeProjectile);
+    if (pprojectileBase->f120 > 0.0f) {
+        v = tanf_2(pprojectileBase->f120 * DEG_TO_RAD_ConeProjectile);
     }
     self->fConeAngleTangent = v;
-    self->fInitialCollisionSphereRadius = p->u124;
+    self->fInitialCollisionSphereRadius = pprojectileBase->u124;
 }
 }   // namespace ns_ConeProjectile_InitializeCollisionRadiusData
 

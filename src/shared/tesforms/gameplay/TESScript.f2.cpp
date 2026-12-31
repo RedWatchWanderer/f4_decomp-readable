@@ -129,24 +129,24 @@ public:
 // src: PC_PDB_2019 0x1404e10e0
 void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t count = 0;
-    const uint32_t position = apSaveGameBuffer->StartVariableSizedValue();
-    for (BSSimpleList<SCRIPT_LOCAL*>* node = m_pLocalList; node; node = node->m_pkNext) {
-        SCRIPT_LOCAL* local = node->m_item;
-        if (local && 0.0f != local->fValue) {
-            if (IsReferenceVariable(local->uiID)) {
-                const uint32_t formID = *(uint32_t*)&local->fValue;
-                const uint32_t ivarID = local->uiID | 0x80000000;
+    uint32_t icount = 0;
+    const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
+    for (BSSimpleList<SCRIPT_LOCAL*>* plist = m_pLocalList; plist; plist = plist->m_pkNext) {
+        SCRIPT_LOCAL* plocal = plist->m_item;
+        if (plocal && 0.0f != plocal->fValue) {
+            if (IsReferenceVariable(plocal->uiID)) {
+                const uint32_t formID = *(uint32_t*)&plocal->fValue;
+                const uint32_t ivarID = plocal->uiID | 0x80000000;
                 apSaveGameBuffer->Write(ivarID);
                 apSaveGameBuffer->SaveFormID(formID, 0);
             } else {
-                apSaveGameBuffer->Write(local->uiID);
-                apSaveGameBuffer->Write(local->fValue);
+                apSaveGameBuffer->Write(plocal->uiID);
+                apSaveGameBuffer->Write(plocal->fValue);
             }
-            ++count;
+            ++icount;
         }
     }
-    apSaveGameBuffer->SaveVariableSizedValue(count, position);
+    apSaveGameBuffer->SaveVariableSizedValue(icount, isaveGameBufferPos);
     const bool bhasScriptEffectData = m_pScriptEffectData != 0;
     apSaveGameBuffer->Write(bhasScriptEffectData);
     if (bhasScriptEffectData)

@@ -326,8 +326,8 @@ void MenuTopicManager::UpdateSpeaker() {
       RefPtr sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
       if (bNeedEnterDialogueAction && pactor) {
         bknockedout = bDialogueUseFrustrumCheckNotPick_uValue_str && (pactor->nVisFlags & 1);
-        DialogueItem *pgreeting = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
-        if (!pgreeting || !DialogueItem_GetCurrentResponse(pgreeting) || !DialogueItem_GetCurrentResponse(pgreeting)->pSound ||
+        DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
+        if (!pitem || !DialogueItem_GetCurrentResponse(pitem) || !DialogueItem_GetCurrentResponse(pitem)->pSound ||
             AIProcess_GetPickNewIdle(pactor->pCurrentProcess)) {
           if (!AIProcess_GetSkipVoiceEndIdleStop(pactor->pCurrentProcess))
             AIProcess_SetPickNewIdle(pactor->pCurrentProcess, true);

@@ -327,7 +327,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 bool TESQuest::Load(TESFile *apFile) {
   if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != 80)
     return false;
-  TESQuestStage *stage = 0;
+  TESQuestStage *pNewStage = 0;
   TESQuestStageItem *item = 0;
   BGSQuestObjective *objective = 0;
   TESQuestTarget *target = 0;
@@ -506,7 +506,7 @@ bool TESQuest::Load(TESFile *apFile) {
       break;
     }
     case 'ATSQ': {
-      stage = 0;
+      pNewStage = 0;
       item = 0;
       void *storage = operator_new(sizeof(TESQuestTarget));
       target = storage ? new (storage) TESQuestTarget : 0;
@@ -522,19 +522,19 @@ bool TESQuest::Load(TESFile *apFile) {
     }
     case 'XDNI': {
       void *storage = operator_new(sizeof(TESQuestStage));
-      stage = storage ? new (storage) TESQuestStage : 0;
-      TESQuestStage_Load(stage, apFile);
-      m_listStages.Add(stage, true);
+      pNewStage = storage ? new (storage) TESQuestStage : 0;
+      TESQuestStage_Load(pNewStage, apFile);
+      m_listStages.Add(pNewStage, true);
       itemIndex = 0;
       break;
     }
     case 'TDSQ':
-      if (stage) {
+      if (pNewStage) {
         void *storage = operator_new(sizeof(TESQuestStageItem));
         item = storage ? new (storage) TESQuestStageItem : 0;
         TESQuestStageItem_Load(item, apFile);
         item->ucIndex = itemIndex++;
-        TESQuestStage_AddStageItem(stage, item);
+        TESQuestStage_AddStageItem(pNewStage, item);
       }
       continue;
     case 'ADCS':
@@ -2416,9 +2416,9 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     GlobalLock globalLock;
     {
         BSAutoWriteLock guard(&lock);
-        uint32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(object);
-        if (index != 0xffffffff) {
-            TESQuest_ClearAliasAtIndex(index);
+        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(object);
+        if (uiindex != 0xffffffff) {
+            TESQuest_ClearAliasAtIndex(uiindex);
         }
     }
     BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&globalLock);
@@ -3192,9 +3192,9 @@ void TESQuest::ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation* apLoc)
             TESQuest_ReservedFormMap.SetAtVal(apLoc->uiFormID, uicount);
         }
         if (pAlias->TestBoolFlag(8)) {
-            BGSQuestInstanceText* pInstance = GetInstanceData(uiCurrentInstanceID);
-            if (pInstance) {
-                pInstance->UpdateValueForAlias(pAlias, this);
+            BGSQuestInstanceText* ptextdata = GetInstanceData(uiCurrentInstanceID);
+            if (ptextdata) {
+                ptextdata->UpdateValueForAlias(pAlias, this);
                 ClearCachedTextDataOnAliases();
             }
         }

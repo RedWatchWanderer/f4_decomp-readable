@@ -10066,10 +10066,10 @@ struct ScrapArr {
 
 // src: PC_PDB_2019 0x1416405c0
 void ScrapArr::DestructItems(uint32_t aiStartIndex, uint32_t aiCount) {
-    Elem* p = &data[aiStartIndex];
+    Elem* ploc = &data[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        p->~Elem();
-        ++p;
+        ploc->~Elem();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_SavedIntervalTransitionInfo
@@ -10096,9 +10096,9 @@ struct NamedValueArray {
 
 // Destroys count entries starting at index.
 void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_DestructItems(NamedValueArray* array, uint32_t aiStartIndex, uint32_t aiCount) {
-    NamedValue* entry = &array->data[aiStartIndex];
+    NamedValue* ploc = &array->data[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        entry[i].~NamedValue();
+        ploc[i].~NamedValue();
     }
 }
 }   // namespace ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_DestructItems
@@ -11671,12 +11671,12 @@ bool ScrapArray::BSTArray_InitialSetup_SavedActiveTransitionInfo(uint32_t aiRese
 {
     entries.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&entries, &functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x48u);
-    if (ok && aiInitialSize) {
+    bool bres = BSTArrayBase_InitialReserve(&entries, &functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x48u);
+    if (bres && aiInitialSize) {
         BSTArray_ConstructDefaultItems_SavedActiveTransitionInfo(this, 0, aiInitialSize);
         entries.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_SavedActiveTransitionInfo
 
@@ -11714,15 +11714,15 @@ bool ScrapArray::BSTArray_InitialSetup_SavedIntervalTransitionInfo(uint32_t aiRe
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t reserve = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, reserve, sizeof(Element));
-    if (ok && aiInitialSize)
+    bool bres = BSTArrayBase_InitialReserve(&base, functor, reserve, sizeof(Element));
+    if (bres && aiInitialSize)
     {
         Element* items = (Element*)data;
         for (uint32_t i = 0; i < aiInitialSize; ++i)
             new (&items[i]) Element();
         base.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_SavedIntervalTransitionInfo
 

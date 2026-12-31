@@ -126,8 +126,8 @@ extern Inner *MagicTarget_GetTargetAsActor(Inner *a);
 bool StaggerEffect_CheckTarget(CheckTargetArgs *arArgs)
 {
     Inner *a = arArgs->pTarget;
-    Inner *b = a ? MagicTarget_GetTargetAsActor(a) : nullptr;
-    return b && !b->table->fn(b, 0) && (b->flags & 0x1e0000) != 0x20000;
+    Inner *pactor = a ? MagicTarget_GetTargetAsActor(a) : nullptr;
+    return pactor && !pactor->table->fn(pactor, 0) && (pactor->flags & 0x1e0000) != 0x20000;
 }
 }   // namespace ns_StaggerEffect_CheckTarget
 

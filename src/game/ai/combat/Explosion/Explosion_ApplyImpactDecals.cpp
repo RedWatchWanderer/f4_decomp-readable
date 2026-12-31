@@ -1144,9 +1144,9 @@ void Explosion::ApplyImpactDecals()
     {
         bool bDone = false;
         uiFlags |= 1;
-        bhkWorld* pWorld = pParentCell->GetHavokWorld();
+        bhkWorld* pworld = pParentCell->GetHavokWorld();
         StartTimeBudget(fDebrisDecalTimer.Float());
-        hknpBSWorld* pNpWorld = pWorld->pWorld;
+        hknpBSWorld* pNpWorld = pworld->pWorld;
         for (int i = 0; !TimeBudgetExpired() && !bDone && i < Collector.getNumHits(); ++i)
         {
             const hknpCollisionResult& rResult = Collector.getHits()[i];
@@ -1239,13 +1239,13 @@ void Explosion::ApplyImpactDecals()
                                 if (pTexSet)
                                 {
                                     hknpUniqueBodyIdHitCollector collector;
-                                    float fDecalSize = BSRandom::Float(pImpact->DData.fDecalMinWidth, pImpact->DData.fDecalMaxWidth);
+                                    float fdecalSize = BSRandom::Float(pImpact->DData.fDecalMinWidth, pImpact->DData.fDecalMaxWidth);
                                     if (!(S19_Explosion & 1))
                                     {
                                         S19_Explosion |= 1;
                                         customDecalCollision_Explosion = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, true);
                                     }
-                                    DecalCaster::GetPenetrations(pWorld, contactPoint, fDecalSize, collector, customDecalCollision_Explosion);
+                                    DecalCaster::GetPenetrations(pworld, contactPoint, fdecalSize, collector, customDecalCollision_Explosion);
                                     NiMatrix3 rot;
                                     BSUtilities::GetRotationZToVectorTranspose(Negate(ClosestPointNormal), rot);
                                     NiMatrix3 kzrot;
@@ -1255,7 +1255,7 @@ void Explosion::ApplyImpactDecals()
                                     for (int k = 0; !TimeBudgetExpired() && k < collector.m_hits.getSize(); ++k)
                                     {
                                         const hknpCollisionResult& rDecalHit = collector.m_hits[k];
-                                        const hknpBody& rDecalBody = pWorld->pWorld->getBody(rDecalHit.m_hitBodyInfo.m_bodyId);
+                                        const hknpBody& rDecalBody = pworld->pWorld->getBody(rDecalHit.m_hitBodyInfo.m_bodyId);
                                         bool bFilterGroup1 = CFilter(rDecalBody.m_collisionFilterInfo).GetGroup() == 1;
                                         if (bhkUtilFunctions::GetMaterialForShape(rDecalBody.m_shape, rDecalHit.m_hitBodyInfo.m_shapeKey) == uiMaterial || bFilterGroup7)
                                         {
@@ -1266,11 +1266,11 @@ void Explosion::ApplyImpactDecals()
                                                 continue;
                                             bool bDynamic = (pCollisionObject && !pCollisionObject->IsBodyStatic()) ||
                                                 (spDecalRef && spDecalRef->GetLoadedFlag(13));
-                                            TESObjectCELL* pCell = tes->GetCellForPoint(contactPoint);
+                                            TESObjectCELL* pcell = tes->GetCellForPoint(contactPoint);
                                             DECAL_CREATION_DATA data;
                                             data.pOrigin = ClosestPoint;
-                                            data.fDecalWidth = fDecalSize;
-                                            data.fDecalHeight = fDecalSize;
+                                            data.fDecalWidth = fdecalSize;
+                                            data.fDecalHeight = fdecalSize;
                                             data.pDirection = Negate(ClosestPointNormal);
                                             data.fDecalDepth = pImpact->DData.fDepth;
                                             data.spAVObj = bDynamic ? pDecalObject : 0;
@@ -1289,7 +1289,7 @@ void Explosion::ApplyImpactDecals()
                                             data.ucParallaxOcclusionMaxPasses = pImpact->DData.cParallaxPasses;
                                             data.kVertexColor = NiColor(pImpact->DData.ucColorR * (1.0f / 255.0f), pImpact->DData.ucColorG * (1.0f / 255.0f),
                                                 pImpact->DData.ucColorB * (1.0f / 255.0f));
-                                            pCell->AddDecal(data, false);
+                                            pcell->AddDecal(data, false);
                                         }
                                     }
                                 }

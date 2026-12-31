@@ -465,11 +465,11 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
   if (explosion) {
     HitData secondaryHitData;
     secondaryHitData.uiFlags |= 0x4000;
-    float power =
+    float fexplosionPower =
         CombatFormulas_CalcExplosionPower(explosion->innerRadius, explosion->outerRadius,
                       projectile->hasFlag(2) ? fCombatPredictDamageExplosionAltDistance_uValue_str : fCombatPredictDamageExplosionDistance_uValue_str);
     HitData_InitializeExplosionData_BGSObjectInstanceT(&secondaryHitData, apAggressor, apTarget, arWeapon,
-                  *explosion, explosion->damage, power);
+                  *explosion, explosion->damage, fexplosionPower);
     fsecondaryDamage = secondaryHitData.fHealthDamage;
   }
   DamageVisitor visitor = {fsecondaryDamage};
@@ -1107,15 +1107,15 @@ void HitData::AdjustAttackDamage() {
       aggressor == TESObjectREFR_pPlayerRefr && target &&
       (target->formType == 0x41 ? target : 0) && !target->IsDead(false) &&
       Actor_IsSneaking(aggressor)) {
-    CombatController *controller = target->combatController;
-    CombatGroup *group = target->GetCombatGroup();
-    bool hasTargets = group && group->targetCount > 0;
+    CombatController *pcombatController = target->combatController;
+    CombatGroup *pcombatGroup = target->GetCombatGroup();
+    bool hasTargets = pcombatGroup && pcombatGroup->targetCount > 0;
     bool inCombat =
-        controller &&
-        AITimer_fTimer - controller->lastCombatTime >= fCombatSneakAttackCombatTimeThreshold_uValue_str &&
+        pcombatController &&
+        AITimer_fTimer - pcombatController->lastCombatTime >= fCombatSneakAttackCombatTimeThreshold_uValue_str &&
         Actor_IsInCombatWithActor(target, aggressor);
     if (hasTargets || !inCombat ||
-        (group && !(group->detectedCount > 0u) &&
+        (pcombatGroup && !(pcombatGroup->detectedCount > 0u) &&
          Actor_RequestDetectionLevel(target, aggressor, DETECTION_PRIORITY_VERY_LOW) <= 0)) {
       bool ranged = Weapon.pObject && Weapon.pObject->type >= 7 &&
                     Weapon.pObject->type <= 9;
@@ -1133,22 +1133,22 @@ void HitData::AdjustAttackDamage() {
       }
     }
   }
-  float mult = 1.0f;
+  float fdamageMult = 1.0f;
   if (target && Actor_InKillMove(target) && !TestFlag(14))
-    mult = fCombatKillMoveDamageMult_uValue_str;
+    fdamageMult = fCombatKillMoveDamageMult_uValue_str;
   if (aggressor) {
     ActorValueOwner &owner = aggressor->avOwner;
-    mult *= owner.Value(*BSTSingletonImplicit_ActorValue_QInstance().attackDamageMult);
+    fdamageMult *= owner.Value(*BSTSingletonImplicit_ActorValue_QInstance().attackDamageMult);
   }
   if (TestFlag(18) && aggressor && aggressor->pRace->HasFlag(19)) {
     unsigned count = CombatFormulas_GetNumCrippledAttackConditions(*aggressor);
-    mult *= count > 1 ? fCombatDamageMeleeCrippledMultipleMult_uValue_str : count ? fCombatDamageMeleeCrippledSingleMult_uValue_str : 1.0f;
+    fdamageMult *= count > 1 ? fCombatDamageMeleeCrippledMultipleMult_uValue_str : count ? fCombatDamageMeleeCrippledSingleMult_uValue_str : 1.0f;
   }
   if (spVATSCommand)
-    mult *= spVATSCommand->damageMult;
-  mult *= fBonusHealthDamageMult;
-  fHealthDamage *= mult;
-  fPhysicalDamage *= mult;
+    fdamageMult *= spVATSCommand->damageMult;
+  fdamageMult *= fBonusHealthDamageMult;
+  fHealthDamage *= fdamageMult;
+  fPhysicalDamage *= fdamageMult;
 }
 }   // namespace ns_HitData_AdjustAttackDamage
 
@@ -1340,19 +1340,19 @@ void HitData::DetermineOutcome()
     int chance = 0;
 
     if (eDamageLimb != BGSBodyPartDefs::kNone) {
-        BGSBodyPartData* parts = Actor_GetBodyPartData_(sptarget);
-        if (parts) {
-            BGSBodyPart* part = parts->GetBodyPart(eDamageLimb);
-            if (part) {
-                const unsigned char flags = part->Flags();
+        BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData_(sptarget);
+        if (pbodyPartData) {
+            BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(eDamageLimb);
+            if (pbodyPart) {
+                const unsigned char flags = pbodyPart->Flags();
                 if (flags & BGSBodyPart::kExplodable) {
-                    chance = part->ExplosionChance();
+                    chance = pbodyPart->ExplosionChance();
                     absolute = (flags & BGSBodyPart::kChanceIsAbsolute) != 0;
                     alwaysExplode = absolute && chance >= 100;
                 }
-                ActorValueInfo* condition = part->Condition();
-                if (condition && GetValueType(condition) == static_cast<ActorValue::AVType>(5)) {
-                    const float value = sptarget->GetActorValue(*condition);
+                ActorValueInfo* pinfo = pbodyPart->Condition();
+                if (pinfo && GetValueType(pinfo) == static_cast<ActorValue::AVType>(5)) {
+                    const float value = sptarget->GetActorValue(*pinfo);
                     if (value > 0.0f && !(value - fTargetedLimbDamage > 0.0f))
                         uiFlags |= kCripple;
                 }

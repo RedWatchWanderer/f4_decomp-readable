@@ -353,11 +353,11 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
         case CHUNK_VTXT:
             if (Data.iFlags & 4) {
                 if (iquadrant >= 0 && ilayer >= 0) {
-                    unsigned int uisize = pfile->GetActualChunkSize();
-                    if (!(uisize & 7)) {
-                        VERTEX_TEXTURE* pdata = (VERTEX_TEXTURE*)ourMalloc(uisize);
-                        pfile->GetChunkData(pdata, uisize);
-                        for (unsigned int i = 0; i < uisize / 8; ++i)
+                    unsigned int ivertcount = pfile->GetActualChunkSize();
+                    if (!(ivertcount & 7)) {
+                        VERTEX_TEXTURE* pdata = (VERTEX_TEXTURE*)ourMalloc(ivertcount);
+                        pfile->GetChunkData(pdata, ivertcount);
+                        for (unsigned int i = 0; i < ivertcount / 8; ++i)
                             SetTexturePercent((unsigned char)iquadrant, pdata[i].sPosition, (unsigned short)ilayer, pdata[i].fOpacity);
                         ourFree(pdata);
                     } else {
@@ -818,7 +818,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     mat.spTexture = BSGraphics_gState_pDefaultHeightMap_m_pObject;
     pproperty->SetMaterial(reinterpret_cast<BSShaderMaterial*>(&mat), true);
     if (!bDisableLandTextureLoad_uValue_str) {
-        const unsigned uilevel = NiTexture::QLoadLevel();
+        const unsigned uiprevLoadLevel = NiTexture::QLoadLevel();
         NiTexture::SetLoadLevel(0);
         BGSTextureSet* const pset = pdefault && pdefault->pTextureSet ? pdefault->pTextureSet : pDefText->pTextureSet;
         pproperty->SetLandscapeTextureSet(0, pset->GetAsShaderTextureSet(), pset->QShaderData());
@@ -829,7 +829,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
                     pproperty->SetLandscapeTextureSet(i, playerSet->GetAsShaderTextureSet(), playerSet->QShaderData());
             }
         }
-        NiTexture::SetLoadLevel(uilevel);
+        NiTexture::SetLoadLevel(uiprevLoadLevel);
     }
     const bool bnormals = tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetTerrainManager(false) ? tes_2->GetWorldSpace()->GetTerrainManager(false)->QHasNormals() : false;
     pproperty->SetFlag(14, true);

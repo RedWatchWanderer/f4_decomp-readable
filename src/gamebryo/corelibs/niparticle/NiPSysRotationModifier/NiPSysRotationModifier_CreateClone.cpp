@@ -112,14 +112,14 @@ public:
 NiObject* NiPSysRotationModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x3e), false, 0, 0);
-    NiPSysRotationModifier* pkClone = new NiPSysRotationModifier;
-    CopyMembers(pkClone, kCloning);
-    pkClone->m_fInitialRotSpeed = m_fInitialRotSpeed;
-    pkClone->m_fInitialRotSpeedVar = m_fInitialRotSpeedVar;
-    pkClone->m_bRandomRotSpeedSign = m_bRandomRotSpeedSign;
-    pkClone->m_fInitialRotAngle = m_fInitialRotAngle;
-    pkClone->m_fInitialRotAngleVar = m_fInitialRotAngleVar;
-    pkClone->m_bRandomInitialAxis = m_bRandomInitialAxis;
-    pkClone->m_kInitialAxis = m_kInitialAxis;
-    return pkClone;
+    NiPSysRotationModifier* pkObject = new NiPSysRotationModifier;
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_fInitialRotSpeed = m_fInitialRotSpeed;
+    pkObject->m_fInitialRotSpeedVar = m_fInitialRotSpeedVar;
+    pkObject->m_bRandomRotSpeedSign = m_bRandomRotSpeedSign;
+    pkObject->m_fInitialRotAngle = m_fInitialRotAngle;
+    pkObject->m_fInitialRotAngleVar = m_fInitialRotAngleVar;
+    pkObject->m_bRandomInitialAxis = m_bRandomInitialAxis;
+    pkObject->m_kInitialAxis = m_kInitialAxis;
+    return pkObject;
 }

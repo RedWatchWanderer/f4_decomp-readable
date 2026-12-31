@@ -390,8 +390,8 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
   if (bhasTarget) {
     unsigned formID;
     arStream.ReadFormID(formID);
-    TESForm *pForm = TESForm::GetFormByNumericID(formID);
-    hTarget = GetHandle(pForm ? pForm->AsReference() : 0);
+    TESForm *pform = TESForm::GetFormByNumericID(formID);
+    hTarget = GetHandle(pform ? pform->AsReference() : 0);
   }
   TargetLocation.Read(arStream);
   bool bhasIdle = false;

@@ -227,13 +227,13 @@ void CombatBehaviorAttackLow::Update()
     CombatHandlePtr spattacker(CombatBehaviorController_pCurrentThread->GetCombatController()->GetAttacker());
     CombatHandlePtr sptarget(CombatBehaviorController_pCurrentThread->GetCombatController()->GetTarget());
 
-    float fDamage = spattacker->GetDamagePerSecond(sptarget);
+    float fdps = spattacker->GetDamagePerSecond(sptarget);
     float fChance = sptarget->IsFleeing() ? fCombatLowFleeingTargetHitPercent_uValue_str : fCombatLowTargetHitPercent_uValue_str;
     if (BSRandom::Float0To1() > fChance)
         return;
 
     HitData data;
-    data.InitializeHitData(spattacker, sptarget, fDamage);
+    data.InitializeHitData(spattacker, sptarget, fdps);
     sptarget->HitMe(data);
 }
 }   // namespace ns_CombatBehaviorAttackLow_Update

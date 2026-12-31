@@ -145,16 +145,16 @@ private:
 // that range.
 NiInterpolator* NiColorInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
-    NiColorInterpolator* sequenceInterpolator =
+    NiColorInterpolator* pseqInterp =
         static_cast<NiColorInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (m_spColorData && sequenceInterpolator)
+    if (m_spColorData && pseqInterp)
     {
         NiPointer<NiColorData> spnewColorData;
         m_spColorData->GetSequenceData(aStartTime, aEndTime, spnewColorData);
-        sequenceInterpolator->SetColorData(spnewColorData);
-        sequenceInterpolator->m_uiLastIdx = 0;
+        pseqInterp->SetColorData(spnewColorData);
+        pseqInterp->m_uiLastIdx = 0;
     }
 
-    return sequenceInterpolator;
+    return pseqInterp;
 }
 }   // namespace ns_NiColorInterpolator_GetSequenceInterpolator

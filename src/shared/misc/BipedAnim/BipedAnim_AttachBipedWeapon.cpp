@@ -889,15 +889,15 @@ void BipedAnim::AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWea
         return;
 
     // Q14: the weapon's biped slot, kept for the bytes (the PDB lists no such local)
-    const BIPED_OBJECT eBipedObject = GetBipedObject(spactorRef, arWeapon.pObject, aEquipIndex);
-    if (eBipedObject == BO_NONE)
+    const BIPED_OBJECT eboWeapon = GetBipedObject(spactorRef, arWeapon.pObject, aEquipIndex);
+    if (eboWeapon == BO_NONE)
         return;
 
-    if (arWeapon == object[eBipedObject].Parent && object[eBipedObject].spPartClone)
+    if (arWeapon == object[eboWeapon].Parent && object[eboWeapon].spPartClone)
         return;
-    if (object[eBipedObject].pPart && bufferedObjects[eBipedObject].spPartClone &&
-        object[eBipedObject].pPart == bufferedObjects[eBipedObject].pPart &&
-        object[eBipedObject].Parent == bufferedObjects[eBipedObject].Parent)
+    if (object[eboWeapon].pPart && bufferedObjects[eboWeapon].spPartClone &&
+        object[eboWeapon].pPart == bufferedObjects[eboWeapon].pPart &&
+        object[eboWeapon].Parent == bufferedObjects[eboWeapon].Parent)
         return;
 
     SetBipedWeapon(arWeapon, aEquipIndex);
@@ -911,33 +911,33 @@ void BipedAnim::AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWea
     if (spactorRef == pPlayer_2)
     {
         bfirstPerson = pPlayer_2->Is1stPersonBiped(spthis);
-        object[eBipedObject].spPartClone = LoadAndAttachAddOn(object[eBipedObject].pPart, eBipedObject, spactorRef, spthis,
+        object[eboWeapon].spPartClone = LoadAndAttachAddOn(object[eboWeapon].pPart, eboWeapon, spactorRef, spthis,
                                                               pPlayer_2->Get3D(bfirstPerson));
     }
     else
     {
-        object[eBipedObject].spPartClone = LoadAndAttachAddOn(object[eBipedObject].pPart, eBipedObject, spactorRef, spthis, 0);
+        object[eboWeapon].spPartClone = LoadAndAttachAddOn(object[eboWeapon].pPart, eboWeapon, spactorRef, spthis, 0);
     }
 
-    if (object[eBipedObject].spPartClone)
+    if (object[eboWeapon].spPartClone)
     {
         char newName[260];
-        BSsprintf(newName, 260, "Weapon %s (%08X)", object[eBipedObject].Parent->GetFormEditorID(),
-                  object[eBipedObject].Parent->GetFormID());
-        object[eBipedObject].spPartClone->SetName(BSFixedString(newName));
+        BSsprintf(newName, 260, "Weapon %s (%08X)", object[eboWeapon].Parent->GetFormEditorID(),
+                  object[eboWeapon].Parent->GetFormID());
+        object[eboWeapon].spPartClone->SetName(BSFixedString(newName));
 
-        if (CreateAnimationGraphManagerHolder(eBipedObject, *spactorRef))
-            object[eBipedObject].spObjectGraphManager->SetGraphVariable(FixedStrings::QWeaponSpeed(),
+        if (CreateAnimationGraphManagerHolder(eboWeapon, *spactorRef))
+            object[eboWeapon].spObjectGraphManager->SetGraphVariable(FixedStrings::QWeaponSpeed(),
                                                                          arWeapon->GetSpeed(arWeapon.QInstanceData()));
 
         if (pactor)
         {
             if (pactor->pCurrentProcess && !pSaveLoadGame->GetSaveGameLoading())
-                pactor->pCurrentProcess->ForceWeaponDrawnSheathed(spthis, pactor, eBipedObject);
+                pactor->pCurrentProcess->ForceWeaponDrawnSheathed(spthis, pactor, eboWeapon);
 
             ShadowSceneNode* pssn = BSShaderManager::GetShadowSceneNode(0);
             if (pssn)
-                BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(object[eBipedObject].spPartClone, lambda_b548809170cc7245b61d6187626d0412(pssn, pactor, bfirstPerson));
+                BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(object[eboWeapon].spPartClone, lambda_b548809170cc7245b61d6187626d0412(pssn, pactor, bfirstPerson));
         }
     }
 }

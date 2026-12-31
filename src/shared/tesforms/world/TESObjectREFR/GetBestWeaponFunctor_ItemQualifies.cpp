@@ -402,15 +402,15 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
 
     const BGSObjectInstanceT<TESObjectWEAP>& weapon = static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(arObject);
     const TESObjectWEAP::InstanceData* instanceData = static_cast<const TESObjectWEAP::InstanceData*>(arObject.spInstanceData.pPtr);
-    TESAmmo* ammo = instanceData ? instanceData->pAmmo : static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.pAmmo;
-    const TESObjectREFR* reference = pUser ? pUser->IsReference() : nullptr;
+    TESAmmo* pammo = instanceData ? instanceData->pAmmo : static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.pAmmo;
+    const TESObjectREFR* pref = pUser ? pUser->IsReference() : nullptr;
     // Q14: Keep the reference fallback separate from the NPC race check.
-    const TESNPC* npc = pUser && pUser->cFormType == NPC__ID ? static_cast<const TESNPC*>(pUser) :
-        NPCFromReference(reference);
+    const TESNPC* pnpc = pUser && pUser->cFormType == NPC__ID ? static_cast<const TESNPC*>(pUser) :
+        NPCFromReference(pref);
 
-    if (npc)
+    if (pnpc)
     {
-        if (!npc->pFormRace->QCanUseWeaponType(
+        if (!pnpc->pFormRace->QCanUseWeaponType(
                 static_cast<WEAPON_TYPE>(static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.eType)))
             return false;
     }
@@ -423,19 +423,19 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
     if (eWeaponType != WEAPON_NONE && static_cast<const TESObjectWEAP*>(arObject.pObject)->WeaponData.eType != eWeaponType)
         return false;
 
-    if (ammo)
+    if (pammo)
     {
         bool hasAmmo;
-        if (reference)
+        if (pref)
         {
-            hasAmmo = TESObjectREFR_HasObjectId(reference, ammo->GetFormID(), false);
+            hasAmmo = TESObjectREFR_HasObjectId(pref, pammo->GetFormID(), false);
         }
         else
         {
-            if (!npc)
+            if (!pnpc)
                 return false;
 
-            hasAmmo = npc->HasObject(ammo);
+            hasAmmo = pnpc->HasObject(pammo);
         }
 
         if (!hasAmmo)

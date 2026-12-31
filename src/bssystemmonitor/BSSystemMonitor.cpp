@@ -211,31 +211,31 @@ void BSSystemMonitor::SendClientMemOpMessage(BSSystemMonitorMessageMemOps::MemOp
     const bool* pbsend = &bSendMemOpMessages;
     if (*pbsend)
     {
-        BSSystemMonitorMessageMemOps::MemOp* pMemOp =
+        BSSystemMonitorMessageMemOps::MemOp* pmemOp =
             popQueue.Next();
         SendPtr pbsendVolatile = const_cast<bool*>(pbsend);
-        while (pMemOp == nullptr)
+        while (pmemOp == nullptr)
         {
             if (!*pbsendVolatile)
                 break;
             SetEvent(ClientMemOpMessageEvent);
             WaitForSingleObjectEx(MessageAvailEvent, 100, FALSE);
-            pMemOp =
+            pmemOp =
                 popQueue.Next();
         }
 
-        if (pMemOp)
+        if (pmemOp)
         {
             if (*pbsendVolatile)
             {
-                ptrQueue.Add(new (pMemOp) BSSystemMonitorMessageMemOps::MemOp(aeType, (unsigned __int64)apAddressC, auiSize, aeContext));
+                ptrQueue.Add(new (pmemOp) BSSystemMonitorMessageMemOps::MemOp(aeType, (unsigned __int64)apAddressC, auiSize, aeContext));
 
                 if (ptrQueue.Count() > 0x400)
                     SetEvent(ClientMemOpMessageEvent);
             }
             else
             {
-                popQueue.Add(pMemOp);
+                popQueue.Add(pmemOp);
                 SetEvent(MessageAvailEvent);
             }
         }
@@ -1038,12 +1038,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_NiNode;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_NiNode && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->extra, current);
             result = SendModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -2115,26 +2115,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7ff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x7ff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x7ff]) {
+    items[i & 0x7ff] = apElement;
+    long j = writeTail;
+    if (items[j & 0x7ff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x7ff]);
+            j = writeTail;
+        } while (items[j & 0x7ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps

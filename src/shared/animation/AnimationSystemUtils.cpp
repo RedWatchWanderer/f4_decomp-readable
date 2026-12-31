@@ -495,16 +495,16 @@ struct UtilsClipData {
 void GetTranslationFromClipData(const BSScrapArray<UtilsClipData> &arClipData,
                                 float afTime, NiPoint3 &arOut) {
   arOut = NiPoint3_ZERO;
-  for (unsigned i = 0; i < arClipData.size; ++i) {
-    if (arClipData.data[i].bound && arClipData.data[i].clip) {
+  for (unsigned ui = 0; ui < arClipData.size; ++ui) {
+    if (arClipData.data[ui].bound && arClipData.data[ui].clip) {
       NiPoint3 niptempTranslation = NiPoint3_ZERO;
-      arClipData.data[i].bound->GetTranslationAtTime(
-          arClipData.data[i].TimeAt(afTime), niptempTranslation);
-      if (arClipData.data[i].speed < 0)
-        niptempTranslation -= arClipData.data[i].bound->Translations.last();
-      niptempTranslation *= arClipData.data[i].weight;
+      arClipData.data[ui].bound->GetTranslationAtTime(
+          arClipData.data[ui].TimeAt(afTime), niptempTranslation);
+      if (arClipData.data[ui].speed < 0)
+        niptempTranslation -= arClipData.data[ui].bound->Translations.last();
+      niptempTranslation *= arClipData.data[ui].weight;
       float fX = niptempTranslation.x;
-      if (arClipData.data[i].clip->mirror)
+      if (arClipData.data[ui].clip->mirror)
         fX = -fX;
       arOut.x += fX;
       arOut.y += niptempTranslation.y;
@@ -2414,10 +2414,10 @@ uint32_t BSTArray_Add_AnimationSystemUtils(ScrapArray* array, const ClipGenerato
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(UtilsClipData));
-    if (index != 0xffffffff)
-        new (array->data + index) UtilsClipData(aP0, aP1);
-    return index;
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(UtilsClipData));
+    if (iindex != 0xffffffff)
+        new (array->data + iindex) UtilsClipData(aP0, aP1);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationSystemUtils
 
@@ -2446,10 +2446,10 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f10 = aP2;
@@ -2459,7 +2459,7 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 	v1->f18 = aP4;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ClipGeneratorData_BoundAnimationData_float
 
@@ -2519,25 +2519,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_SubgraphIdentifier(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_SubgraphIdentifier(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_SubgraphIdentifier(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_SubgraphIdentifier(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_SubgraphIdentifier(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -4441,14 +4441,14 @@ void BSFixedStringArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount)
         : (BSFixedString*)heapBlock;
 
     uint64_t index = aiStartIndex;
-    BSFixedString* item = &base[index];
+    BSFixedString* ploc = &base[index];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            BSFixedString_dtor(item);
-            item++;
+            BSFixedString_dtor(ploc);
+            ploc++;
         } while (--remaining != 0);
     }
 }

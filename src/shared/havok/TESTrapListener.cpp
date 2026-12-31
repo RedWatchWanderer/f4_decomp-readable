@@ -215,11 +215,11 @@ struct Cell {
 extern "C" void* TESTrapListener_GetListener(Cell* self)
 {
     if (self != nullptr) {
-        void* cell = self->cell;
-        if (cell != nullptr) {
-            void* world = TESObjectCELL_GetbhkWorld(cell);
-            if (world != nullptr) {
-                void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(world) + 0x160);
+        void* pcell = self->cell;
+        if (pcell != nullptr) {
+            void* pw = TESObjectCELL_GetbhkWorld(pcell);
+            if (pw != nullptr) {
+                void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pw) + 0x160);
                 if (p != nullptr) {
                     return reinterpret_cast<uint8_t*>(p) - 0x10;
                 }
@@ -480,14 +480,14 @@ public:
 // src: PC_PDB_2019 0x1406412a0
 bool TESTrapListener::contactPointAddedCallback(const hknpCollisionResult& arCollision)
 {
-    const hknpBSWorld& world = *pWorld->pWorld;
-    TESObjectREFR* pTrap = TESHavokUtilities::FindBodyIdRef(world, arCollision.m_hitBodyInfo.m_bodyId);
-    TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(world, arCollision.m_queryBodyInfo.m_bodyId);
+    const hknpBSWorld& pphysicsWorldNP = *pWorld->pWorld;
+    TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_hitBodyInfo.m_bodyId);
+    TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_queryBodyInfo.m_bodyId);
     bool bResult = false;
-    if (pTrap && pTarget) {
+    if (ptrapRef && pTarget) {
         TESObjectREFR* pActor = pTarget->formType == 0x41 ? pTarget : 0;
-        if (pActor && (pTrap->pObjectReference->formType != 0x1b || TESObjectACTI::GetCanInteract(*pTarget, *pTrap)))
-            bResult = AddZoneTargetPair(world, arCollision, pTrap->GetHandle(), pTarget->GetHandle(), 0, true) != 0;
+        if (pActor && (ptrapRef->pObjectReference->formType != 0x1b || TESObjectACTI::GetCanInteract(*pTarget, *ptrapRef)))
+            bResult = AddZoneTargetPair(pphysicsWorldNP, arCollision, ptrapRef->GetHandle(), pTarget->GetHandle(), 0, true) != 0;
     }
     return bResult;
 }
@@ -1263,13 +1263,13 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     StackObj20 query;
     unsigned char result;
     Object2* result2;
-    uint64_t value3;
+    uint64_t layerFlags;
     unsigned char result3;
-    Object6* result4;
+    Object6* pworld;
     Object4* result5;
-    void* result6;
+    void* rsignal;
     unsigned char result7;
-    Object5* result8;
+    Object5* pbody;
     void* value10;
     void* value12;
     void* value14;
@@ -1279,36 +1279,36 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     {
         result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
         uint32_t layer = result2->m0 & 0x7f;
-        value3 = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
+        layerFlags = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
         result3 = apArg1->m8->IsDead(1, layer);
-        if ((result3 != 0 && (0x100000000 & value3) != 0) || (value3 & 0x100) != 0)
+        if ((result3 != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
         {
-            result4 = bhkNPCollisionObject_AccessWorld(apColObj);
+            pworld = bhkNPCollisionObject_AccessWorld(apColObj);
             result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
-            result6 = hknpWorld_getEventSignal_hknpBodyId(result4, 0, result5->m0);
-            result7 = hkSignal2_hasSubscription(result6, 0, ActiveTriggers_ContactEvent);
+            rsignal = hknpWorld_getEventSignal_hknpBodyId(pworld, 0, result5->m0);
+            result7 = hkSignal2_hasSubscription(rsignal, 0, ActiveTriggers_ContactEvent);
             if (result7 != 0)
             {
-                result8 = bhkNPCollisionObject_GetBody(apColObj);
+                pbody = bhkNPCollisionObject_GetBody(apColObj);
                 query.mc = 0;
                 query.m10 = 0;
                 query.m0 = 0;
                 query.m18 = 0;
                 query.m8 = 0xffff;
-                query.m8 = result8->m70;
-                query.mc = result8->m44;
-                query.m10 = result8->m88;
-                value10 = result8->m48;
-                query.m30 = result8;
+                query.m8 = pbody->m70;
+                query.mc = pbody->m44;
+                query.m10 = pbody->m88;
+                value10 = pbody->m48;
+                query.m30 = pbody;
                 query.m28 = 0.0f;
                 query.m20 = value10;
                 {
-                    ReadAccessGuard guard(&result4->m690);
-                    value12 = result4->m150->m5e8;
+                    ReadAccessGuard guard(&pworld->m690);
+                    value12 = pworld->m150->m5e8;
                 }
                 value14 = apArg1->m0;
                 query.m0 = value12;
-                hknpWorld_getClosestPoints(result4, &query, result8, value14);
+                hknpWorld_getClosestPoints(pworld, &query, pbody, value14);
             }
         }
     }
@@ -1598,14 +1598,14 @@ template<class T, class Predicate, class Allocator, class Value>
 // src: PC_PDB_2019 0x140642b40
 unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
               unsigned aiStartIndex, Predicate& arFunctor) {
-    unsigned found = ~0u;
-    const unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned iretIndex = ~0u;
+    const unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         const T* entries = static_cast<const T*>(arArray.data);
         if (arFunctor(entries[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 
 typedef bool TriggerPredicate(const ActiveTriggers::TrapTriggerInfo&, const ActiveTriggers::TrapTriggerInfo&);
@@ -1772,8 +1772,8 @@ struct SetNode
 // src: PC_PDB_2019 0x140642cc0
 BSContainer::ForEachResult BSTBTreePolicy_IterateNode_BSPointerHandle(const SetNode* apNode, const Shim& arFunctor)
 {
-    unsigned int count = apNode->count;
-    if (count != 0)
+    unsigned int uientry = apNode->count;
+    if (uientry != 0)
     {
         SetNode* const* child = apNode->children;
         const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* entry = apNode->entries;
@@ -1795,7 +1795,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_BSPointerHandle(const SetN
                 refr.m_pObject->refCounted.DecRefCount();
             ++entry;
             ++child;
-        } while (--count);
+        } while (--uientry);
         return *child ? BSTBTreePolicy_IterateNode_BSPointerHandle(*child, arFunctor) : BSContainer::kContinue;
     }
     return BSContainer::kContinue;
@@ -1829,21 +1829,21 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = TESTrapListener_lambda_aa2890f4_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = TESTrapListener_lambda_aa2890f4_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, visitor);
                 }
             }
@@ -2762,10 +2762,10 @@ public:
 uint32_t EntryArray::Add(const TrapTriggerInfo& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
-    uint32_t index = array.AddUninitialized(functor, capacity, 0x28);
+    uint32_t iindex = array.AddUninitialized(functor, capacity, 0x28);
     *(void**)&functor = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        TrapTriggerInfo* entry = &items[index];
+    if (iindex != 0xFFFFFFFF) {
+        TrapTriggerInfo* entry = &items[iindex];
         if (entry) {
             entry->id = aValue.id;
             entry->value = aValue.value;
@@ -2773,7 +2773,7 @@ uint32_t EntryArray::Add(const TrapTriggerInfo& aValue)
             entry->extra = aValue.extra;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add
 

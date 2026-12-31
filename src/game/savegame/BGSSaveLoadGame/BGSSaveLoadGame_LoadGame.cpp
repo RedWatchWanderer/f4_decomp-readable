@@ -530,7 +530,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 			bool bSkip;   // Q14: set on both paths, tested after the change removal
 			if (uiFormID)
 			{
-				BGSChangeFlags savedFlags = pformData->iChangeFlags;
+				BGSChangeFlags ichangeFlags = pformData->iChangeFlags;
 				BGSChangeFlags ioldChangeFlags = pChangesMap->GetChangeFlags(uiFormID);
 				BGSChangeFlags inewChangeFlags = pnewChangesMap->GetChangeFlags(uiFormID);
 				if (inewChangeFlags.iFlags)
@@ -538,7 +538,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 					ioldChangeFlags.iFlags |= inewChangeFlags.iFlags;
 					pnewChangesMap->RemoveChanges(uiFormID);
 				}
-				pnewChangesMap->SetChangeFlags(uiFormID, savedFlags);
+				pnewChangesMap->SetChangeFlags(uiFormID, ichangeFlags);
 				pformData->iOldChangeFlags = ioldChangeFlags;
 				pformData->pForm = TESForm_GetFormByNumericID(uiFormID);
 				pformData->SkipData(apFile, CheckInitialData(apFile, pformData, &oldFormIDMap));
@@ -570,7 +570,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 						static_cast<BGSLoadFormData&>(lfb) = *pformData;
 						lfb.iBufferPosition = 0;
 						pform->Revert(&lfb);
-						BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, savedFlags, eFormType, true);
+						BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, ichangeFlags, eFormType, true);
 						if (iunrevertibleChanges.iFlags && !HandleUnrevertibleChanges(pform, iunrevertibleChanges, false))
 						{
 							ReconstructForms.AddForm(pform, 0);

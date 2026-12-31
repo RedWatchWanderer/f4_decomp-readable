@@ -61,12 +61,12 @@ public:
 
 BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arCloneData)
 {
-    BSMultiBoundCapsule* clone = new BSMultiBoundCapsule();
-    BSMultiBoundShape_CopyMembers(this, clone, arCloneData);
-    clone->pointA = pointA;
-    clone->pointB = pointB;
-    clone->radius = radius;
-    return clone;
+    BSMultiBoundCapsule* pobj = new BSMultiBoundCapsule();
+    BSMultiBoundShape_CopyMembers(this, pobj, arCloneData);
+    pobj->pointA = pointA;
+    pobj->pointB = pointB;
+    pobj->radius = radius;
+    return pobj;
 }
 }   // namespace ns_BSMultiBoundCapsule_CreateClone
 

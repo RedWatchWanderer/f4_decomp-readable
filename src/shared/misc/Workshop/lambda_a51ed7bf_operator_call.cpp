@@ -402,10 +402,10 @@ BSContainer::ForEachResult lambda_a51ed7bf7388483aa26c2292d1687327::operator()(E
                         const TESForm* pForm = Workshop_ppAssignmentCategoryActorValueFormsA[i];
                         if (pForm)
                         {
-                            const ActorValueInfo* pAVInfo = pForm->cFormType == 0x62 // AVIF_ID (src: PDB 1.10.155)
+                            const ActorValueInfo* pav = pForm->cFormType == 0x62 // AVIF_ID (src: PDB 1.10.155)
                                 ? static_cast<const ActorValueInfo*>(pForm)
                                 : static_cast<const ActorValueInfo*>(static_cast<const BGSDefaultObject*>(pForm)->QForm());
-                            if (pAVInfo && spitem->GetBaseActorValue(*pAVInfo) > 0.0f)
+                            if (pav && spitem->GetBaseActorValue(*pav) > 0.0f)
                                 category = static_cast<Workshop::AssignmentCategory>(i);
                         }
                         ++i;

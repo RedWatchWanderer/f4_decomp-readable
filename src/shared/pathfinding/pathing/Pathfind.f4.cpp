@@ -1022,10 +1022,10 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
             }
         }
 
-        unsigned __int64 uiLastTime = appTimer_uiLastTime;
+        unsigned __int64 uitimeStamp = appTimer_uiLastTime;
         if (uiFoundIndex != -1)
         {
-            static_cast<RecentEntry*>(recent.data)[uiFoundIndex].first = uiLastTime;
+            static_cast<RecentEntry*>(recent.data)[uiFoundIndex].first = uitimeStamp;
             if (static_cast<RecentEntry*>(recent.data)[uiFoundIndex].second.pPtr)
                 spCell = static_cast<RecentEntry*>(recent.data)[uiFoundIndex].second;
         }
@@ -1041,12 +1041,12 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
 
             if (RecentCells.size >= 0x20)
             {
-                static_cast<RecentEntry*>(recent.data)[uiOldestIndex].first = uiLastTime;
+                static_cast<RecentEntry*>(recent.data)[uiOldestIndex].first = uitimeStamp;
                 static_cast<RecentEntry*>(recent.data)[uiOldestIndex].second = spCell;
             }
             else
             {
-                recent.Add(uiLastTime, spCell);
+                recent.Add(uitimeStamp, spCell);
             }
         }
     }
@@ -2114,16 +2114,16 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     const NiPoint3& arAABBMax,
     Functor& arFunctor)
 {
-    bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == 1) {
-        for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
+    bool bret = (apNavmeshInfo != 0);
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == 1) {
+        for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
             if (pAdj) {
                 BSNavmeshBounds bounds;
                 if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.minPt, &bounds.maxPt, &arAABBMin, &arAABBMax)) {
-                        bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
@@ -2132,7 +2132,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2140,7 +2140,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
             }
         }
     }
-    return bContinue;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray
 
@@ -2251,16 +2251,16 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     const NiPoint3& arAABBMax,
     Functor& arFunctor)
 {
-    bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == 1) {
-        for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
+    bool bret = (apNavmeshInfo != 0);
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == 1) {
+        for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
             if (pAdj) {
                 BSNavmeshBounds bounds;
                 if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.minPt, &bounds.maxPt, &arAABBMin, &arAABBMax)) {
-                        bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
@@ -2269,7 +2269,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2277,7 +2277,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
             }
         }
     }
-    return bContinue;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena
 
@@ -2388,16 +2388,16 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     const NiPoint3& arAABBMax,
     Functor& arFunctor)
 {
-    bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
-        for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
+    bool bret = (apNavmeshInfo != 0);
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
+        for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
             if (pAdj) {
                 BSNavmeshBounds bounds;
                 if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.minPt, &bounds.maxPt, &arAABBMin, &arAABBMax)) {
-                        bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
@@ -2406,7 +2406,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2414,7 +2414,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
             }
         }
     }
-    return bContinue;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator
 
@@ -2525,16 +2525,16 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     const NiPoint3& arAABBMax,
     Functor& arFunctor)
 {
-    bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
-        for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
+    bool bret = (apNavmeshInfo != 0);
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
+        for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
             if (pAdj) {
                 BSNavmeshBounds bounds;
                 if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.minPt, &bounds.maxPt, &arAABBMin, &arAABBMax)) {
-                        bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
@@ -2543,7 +2543,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bContinue = bContinue && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2551,7 +2551,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
             }
         }
     }
-    return bContinue;
+    return bret;
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor
 

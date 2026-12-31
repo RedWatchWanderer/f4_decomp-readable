@@ -297,11 +297,11 @@ namespace
         NiAVObject* p3d = arRefr.Get3D();
         if (p3d)
         {
-            BSConnectPoint::Parents* pParents = static_cast<BSConnectPoint::Parents*>(p3d->GetExtraData(BSConnectPoint_Parents_TagS));
-            if (pParents)
+            BSConnectPoint::Parents* pconPoints = static_cast<BSConnectPoint::Parents*>(p3d->GetExtraData(BSConnectPoint_Parents_TagS));
+            if (pconPoints)
             {
                 BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> ppoint =
-                    pParents->FindMatch(arString, 0);
+                    pconPoints->FindMatch(arString, 0);
                 if (ppoint != 0)
                 {
                     arspPoint = ppoint;

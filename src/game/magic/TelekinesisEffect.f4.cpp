@@ -174,9 +174,9 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTargetRef, spref);
     TESObjectCELL *cell = spgrab.pObject ? spgrab.pObject->parentCell : 0;
-    TESObjectCELL *playerCell = pPlayer_2->parentCell;
+    TESObjectCELL *pplayerCell = pPlayer_2->parentCell;
     bhkWorld *world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
-    bhkWorld *playerWorld = playerCell ? TESObjectCELL_GetbhkWorld(playerCell) : 0;
+    bhkWorld *playerWorld = pplayerCell ? TESObjectCELL_GetbhkWorld(pplayerCell) : 0;
     valid = spref.pObject == spgrab.pObject && pPlayer_2->eGrabType == 2 &&
             playerWorld && playerWorld == world;
   }

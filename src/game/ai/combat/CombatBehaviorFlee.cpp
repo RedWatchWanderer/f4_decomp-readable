@@ -3720,8 +3720,8 @@ public:
 };
 
 void CombatBehaviorStack::Deallocate() {
-    uint32_t uiBlockSize = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee()->uiTotalSize + 3u) & ~3u) + 4u;
-    uint8_t* pBase = pData + (uiSize - uiBlockSize);
+    uint32_t uiobjectSize = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee()->uiTotalSize + 3u) & ~3u) + 4u;
+    uint8_t* pBase = pData + (uiSize - uiobjectSize);
 
     CombatStaticBlackboardMemberArray* pMembers = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee();
     if (pMembers->uiCount != 0) {
@@ -3731,7 +3731,7 @@ void CombatBehaviorStack::Deallocate() {
         }
     }
 
-    uiSize -= (uiBlockSize + 3u) & ~3u;
+    uiSize -= (uiobjectSize + 3u) & ~3u;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextFlee
 
@@ -3780,8 +3780,8 @@ public:
 template <class T>
 void CombatBehaviorStack::Deallocate()
 {
-    uint32_t size = ((GetSingletonArray()->size + 3) & 0xFFFFFFFC) + 0x20;
-    char* base = static_cast<char*>(memory) + (offset - size);
+    uint32_t uiobjectSize = ((GetSingletonArray()->size + 3) & 0xFFFFFFFC) + 0x20;
+    char* base = static_cast<char*>(memory) + (offset - uiobjectSize);
 
     SingletonArray* array = GetSingletonArray();
     if (array->count != 0)
@@ -3793,7 +3793,7 @@ void CombatBehaviorStack::Deallocate()
         }
     }
 
-    offset -= (size + 3) & 0xFFFFFFFC;
+    offset -= (uiobjectSize + 3) & 0xFFFFFFFC;
 }
 
 template void CombatBehaviorStack::Deallocate<CombatBehaviorContextHide>();
@@ -7572,12 +7572,12 @@ struct Obj {
 };
 
 Obj* Obj::InitFields() {
-    DescList* desc = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee();
-    if (desc->count) {
-        memset(dataBlock, 0, desc->allocSize);
-        for (uint32_t i = 0; i < desc->count; ++i) {
-            DescItem* item = desc->items[i];
-            item->InitField((uint8_t*)this + item->offset);
+    DescList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee();
+    if (memberArray->count) {
+        memset(dataBlock, 0, memberArray->allocSize);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            DescItem* pmember = memberArray->items[i];
+            pmember->InitField((uint8_t*)this + pmember->offset);
         }
     }
     return this;
@@ -7954,8 +7954,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextFlee(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -11375,10 +11375,10 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 // src: PC_PDB_2019 0x141147030
 template <> void CombatBehaviorContext<CombatBehaviorContextFlee>::Abort() {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->state() == CombatBehaviorThread::Aborted && thread->flags().abortDuringUpdate() && (!thread->parent() || thread->parent()->state() != CombatBehaviorThread::Aborted)) {
-            thread->state() = CombatBehaviorThread::Normal;
-            thread->flags().clearAbort();
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
+            pthread->state() = CombatBehaviorThread::Normal;
+            pthread->flags().clearAbort();
         }
     Fail();
 }
@@ -12269,10 +12269,10 @@ CombatPathRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFlee(Re
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x198, 0, false);
-    CombatPathRequest* replacement = storage ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlee_2(storage) : 0;
+    CombatPathRequest* pnewRequest = storage ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlee_2(storage) : 0;
 
-    holder->request->CopyStateTo(replacement);
-    holder->Assign(replacement);
+    holder->request->CopyStateTo(pnewRequest);
+    holder->Assign(pnewRequest);
     return holder->request;
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFlee
@@ -13960,10 +13960,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextHide>::EnterContex
     CombatBehaviorStack::ObjectPtr newContext = { &apThread->stack, apThread->lastObjectOffset - 1 };
     apThread->context = newContext;
     void* node = apThread->activeNode;
-    CombatBehaviorContextHide* context = apContextPtr.Get<CombatBehaviorContextHide>();
-    context->Enter();
+    CombatBehaviorContextHide* pcontext = apContextPtr.Get<CombatBehaviorContextHide>();
+    pcontext->Enter();
     if (node == apThread->activeNode) {
-        context->Update();
+        pcontext->Update();
         if (apThread->state != 1) {
             apThread->CombatBehaviorThread_Descend_uint(0);
         }

@@ -146,12 +146,12 @@ void StimpakEffect::Start()
     NiPointer<Actor> spcaster;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(casterHandle, spcaster);
 
-    Actor* target = GetTarget();
-    if (target && target->IsPlayerTeammate() && (target->lifeStateFlags & 0x1e0000) == 0xe0000 &&
-        target->IsEssential() && !target->BlocksEssentialRecovery()) {
+    Actor* ptarget = GetTarget();
+    if (ptarget && ptarget->IsPlayerTeammate() && (ptarget->lifeStateFlags & 0x1e0000) == 0xe0000 &&
+        ptarget->IsEssential() && !ptarget->BlocksEssentialRecovery()) {
         EssentialTeammate = true;
-        target->RestoreFullHealthAndConditions();
-        target->SetEssentialDown(false);
+        ptarget->RestoreFullHealthAndConditions();
+        ptarget->SetEssentialDown(false);
         Dispel(false);
     } else {
         ActorValue& values = ActorValue::QInstance();
@@ -160,7 +160,7 @@ void StimpakEffect::Start()
         ActorValueInfo* health = values.health;
         actorValue = health;
         secondaryWeight = weight;
-        magnitude = target->GetPermanentActorValue(*health) * oldMagnitude * 0.01f;
+        magnitude = ptarget->GetPermanentActorValue(*health) * oldMagnitude * 0.01f;
         ValueModifierEffect::Start();
     }
 }

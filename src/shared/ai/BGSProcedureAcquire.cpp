@@ -356,14 +356,14 @@ protected:
 
 // src: PC_PDB_2019 0x1406c2340
 void BGSProcedureAcquire::SubProcessSneakAndActivate(BGSProcessContext& arContext) const {
-    Actor* pActor = arContext.rParams.pUnknownActor00;
-    pActor->SetUnknown08Bit30(true);
-    if (pActor->GetUnknown0CBits11() == 1 &&
-        (!pActor->IsMoveModeSneaking() || PowerArmor::QActorInPowerArmor(*pActor)) && !pActor->IsOnMount()) {
+    Actor* ractor = arContext.rParams.pUnknownActor00;
+    ractor->SetUnknown08Bit30(true);
+    if (ractor->GetUnknown0CBits11() == 1 &&
+        (!ractor->IsMoveModeSneaking() || PowerArmor::QActorInPowerArmor(*ractor)) && !ractor->IsOnMount()) {
         SubProcessActivate(arContext);
     }
     if (arContext.bNodeDone) {
-        pActor->SetUnknown08Bit30(false);
+        ractor->SetUnknown08Bit30(false);
     }
 }
 }   // namespace ns_BGSProcedureAcquire_SubProcessSneakAndActivate
@@ -565,24 +565,24 @@ protected:
 // src: PC_PDB_2019 0x1406c23e0
 void BGSProcedureAcquire::SubProcedureComplete(BGSProcessContext& arContext, bool abAcquired) const
 {
-    BGSProcedureAcquireExecState& state = static_cast<BGSProcedureAcquireExecState&>(arContext.rExecState);
+    BGSProcedureAcquireExecState& rexecState = static_cast<BGSProcedureAcquireExecState&>(arContext.rExecState);
     IAITarget* target = GetParam<IAITarget>(arContext, 0);
-    const unsigned int count = target->GetCount();
-    if (abAcquired && count >= state.remainingCount) {
-        state.remainingCount = 0;
+    const unsigned int inumAcquired = target->GetCount();
+    if (abAcquired && inumAcquired >= rexecState.remainingCount) {
+        rexecState.remainingCount = 0;
         arContext.SetNodeSucceeded();
     } else {
         if (abAcquired)
-            state.remainingCount -= count;
+            rexecState.remainingCount -= inumAcquired;
         if (target->HasNext())
             target->Next();
         else
             arContext.SetNodeFailed();
     }
 
-    if (state.activateState)
-        BGSProcedureTreeExecStateFactory::Recycle(state.activateState);
-    state.ResetActivation();
+    if (rexecState.activateState)
+        BGSProcedureTreeExecStateFactory::Recycle(rexecState.activateState);
+    rexecState.ResetActivation();
 }
 }   // namespace ns_BGSProcedureAcquire_SubProcedureComplete
 

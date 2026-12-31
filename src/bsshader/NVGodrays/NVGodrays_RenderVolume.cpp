@@ -566,11 +566,11 @@ namespace NVGodrays
         NiLight* pLight = apShadowLight->spLight;
         float fDimmer = pLight->m_fDimmer;
         float fGodray = apShadowLight->QGodrayIntensity();
-        NiColor kDiff = pLight->m_kDiff;
+        NiColor light_intensity = pLight->m_kDiff;
         float fScale = fGodray * fDimmer;
-        lightDesc.vIntensity.x = kDiff.r * fScale;
-        lightDesc.vIntensity.y = kDiff.g * fScale;
-        lightDesc.vIntensity.z = kDiff.b * fScale;
+        lightDesc.vIntensity.x = light_intensity.r * fScale;
+        lightDesc.vIntensity.y = light_intensity.g * fScale;
+        lightDesc.vIntensity.z = light_intensity.b * fScale;
 
         {
             NiCamera light_camera;

@@ -225,9 +225,9 @@ bool BGSKeyword::Load(TESFile *apFile) {
         case kOBML:
         case kOBTE:
         case kOBLT: {
-            BGSMod::Template::Items *items = GetObjectTemplate();
-            if (items)
-                items->Load(apFile);
+            BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->Load(apFile);
             break;
         }
         case kSTCP:

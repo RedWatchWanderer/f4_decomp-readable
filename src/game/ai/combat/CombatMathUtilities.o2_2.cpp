@@ -2631,10 +2631,10 @@ struct SmallTripleArray {
 // Appends item and returns its index.
 uint32_t SmallTripleArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const NiPoint3& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(NiPoint3));
-    NiPoint3* slot = static_cast<NiPoint3*>(allocator.GetData()) + index;
-    new (slot) NiPoint3(amValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(NiPoint3));
+    NiPoint3* ploc = static_cast<NiPoint3*>(allocator.GetData()) + iindex;
+    new (ploc) NiPoint3(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add
 

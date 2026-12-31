@@ -793,16 +793,16 @@ namespace Interface3D
 // Walks down the first children of the offscreen element and highlights the first geometry found with a VATS effect.
 void Interface3D::Renderer::Debug_HighlightFirstObjectInOffscreen3D()
 {
-    NiAVObject* pObject = spOffscreenElement;
-    while (pObject) {
-        if (!pObject->IsNode()) {
-            if (pObject->IsGeometry()) {
-                BSTSmartPointer<VatsEffectTarget> sptarget(new VatsEffectTarget(pObject));
+    NiAVObject* pobj = spOffscreenElement;
+    while (pobj) {
+        if (!pobj->IsNode()) {
+            if (pobj->IsGeometry()) {
+                BSTSmartPointer<VatsEffectTarget> sptarget(new VatsEffectTarget(pobj));
                 VatsEffectControl::AddTarget(sptarget);
             }
             return;
         }
-        pObject = pObject->IsNode()->children._data[0];
+        pobj = pobj->IsNode()->children._data[0];
     }
 }
 }   // namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D
@@ -1131,9 +1131,9 @@ static __forceinline bool StartsWith(const char* apString, const char* apPrefix,
 void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 {
     const BSFixedString& rGeomName = apGeometry->GetName();
-    const BSFixedString& rMaterialName = GetMaterialName(apGeometry);
+    const BSFixedString& rmaterialName = GetMaterialName(apGeometry);
     bool bHasGeomName = rGeomName.QLength() != 0;
-    bool bHasMaterialName = rMaterialName.QLength() != 0;
+    bool bHasMaterialName = rmaterialName.QLength() != 0;
     if (bHasGeomName || bHasMaterialName) {
         bool bMasked = false;
         if (strMaskedGeomName.QLength() || strMaskedMaterialName.QLength()) {
@@ -1141,7 +1141,7 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
             if (strMaskedGeomName.QLength())
                 bMasked &= bHasGeomName && StartsWith(rGeomName.QString(), strMaskedGeomName.QString(), strMaskedGeomName);
             if (bMasked && strMaskedMaterialName.QLength())
-                bMasked &= bHasMaterialName && rMaterialName == strMaskedMaterialName;
+                bMasked &= bHasMaterialName && rmaterialName == strMaskedMaterialName;
         }
         if (bMasked) {
             static_cast<BSShaderProperty*>(static_cast<NiProperty*>(apGeometry->spProperties[1]))->SetFlag(11, true);
@@ -1152,7 +1152,7 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
                 if (strScreenGeomName.QLength())
                     bScreen &= bHasGeomName && StartsWith(rGeomName.QString(), strScreenGeomName.QString(), strScreenGeomName);
                 if (bScreen && strScreenMaterialName.QLength())
-                    bScreen &= bHasMaterialName && rMaterialName == strScreenMaterialName;
+                    bScreen &= bHasMaterialName && rmaterialName == strScreenMaterialName;
             }
             if (bScreen)
                 SetupDisplay(apGeometry);
@@ -1472,17 +1472,17 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
 
     if (bOffscreen) {
-        ImageSpaceManager *pManager = ImageSpaceManager_pInstance;
-        ImageSpaceManager_PushEOFData(pManager);
-        const ImageSpaceBaseData *pOldData = pManager->pOverrideBaseData;
-        ImageSpaceManager_SetOverrideBaseData(pManager, &ImageSpaceManager_kInitBaseData);
-        ImageSpaceManager_ResetToBaseData(pManager);
+        ImageSpaceManager *pimageSpaceManager = ImageSpaceManager_pInstance;
+        ImageSpaceManager_PushEOFData(pimageSpaceManager);
+        const ImageSpaceBaseData *pOldData = pimageSpaceManager->pOverrideBaseData;
+        ImageSpaceManager_SetOverrideBaseData(pimageSpaceManager, &ImageSpaceManager_kInitBaseData);
+        ImageSpaceManager_ResetToBaseData(pimageSpaceManager);
         CurrentRenderState().SetMode(2);
         DrawModel(spOffscreenElement, spOffscreenSSN, GetCamera(target), menuTarget, !UsesDeferredRenderer(), true, !bPostAA);
         CurrentRenderState().SetMode(1);
-        ImageSpaceManager_SetOverrideBaseData(pManager, pOldData);
-        ImageSpaceManager_ResetToBaseData(pManager);
-        ImageSpaceManager_RestoreEOFData(pManager);
+        ImageSpaceManager_SetOverrideBaseData(pimageSpaceManager, pOldData);
+        ImageSpaceManager_ResetToBaseData(pimageSpaceManager);
+        ImageSpaceManager_RestoreEOFData(pimageSpaceManager);
         if (postfx != 3 && postfx != 4)
             ImageSpaceManager_Gamma(menuTarget, target, false);
         else
@@ -2094,10 +2094,10 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     bool bOldState = ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = false;
 
-    bool bOldSetting = NVHBAO_bEnable.uValue.b;
+    bool hbao = NVHBAO_bEnable.uValue.b;
     bool bOldEffectA = ImageSpaceManager_pInstance->pEffects->pEffectA->IsActive();
     bool bOldEffectB = ImageSpaceManager_pInstance->pEffects->pEffectB->IsActive();
-    bool bOldOption = ImageSpaceManager_pInstance->pEffects->pEffectC->bOption;
+    bool saocs = ImageSpaceManager_pInstance->pEffects->pEffectC->bOption;
     if (!EnableAO) {
         ImageSpaceManager_pInstance->pEffects->pEffectB->bIsActive = false;
         NVHBAO_bEnable.uValue.b = false;
@@ -2155,13 +2155,13 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
         else
             BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 
-        bool bDistantEnabled = BSDistantObjectInstanceRenderer_QInstance().bEnabled;
-        if (bDistantEnabled)
+        bool blodEnabled = BSDistantObjectInstanceRenderer_QInstance().bEnabled;
+        if (blodEnabled)
             BSDistantObjectInstanceRenderer_QInstance().bEnabled = false;
         BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
         CurrentPassState().SetTarget(0);
         BSShaderUtil_RenderSceneDeferred(apCamera, spAccum, culler, apSSN, auiTarget, 1, postfx == 3, aCameraJitter);
-        if (bDistantEnabled)
+        if (blodEnabled)
             BSDistantObjectInstanceRenderer_QInstance().bEnabled = true;
 
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, auiTarget, BSGraphics::SRTM_NO_CLEAR);
@@ -2194,10 +2194,10 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     BSShaderManager_SetDirectionalAmbientColors(dirambold, NiColor(ambspecold.r, ambspecold.g, ambspecold.b), ambspecold.a);
     if (!EnableAO) {
         ImageSpaceManager_pInstance->pEffects->pEffectB->bIsActive = bOldEffectB;
-        NVHBAO_bEnable.uValue.b = bOldSetting;
+        NVHBAO_bEnable.uValue.b = hbao;
         SettingHandlerMap_SettingUpdated(NVHBAO_bEnable);
         ImageSpaceManager_pInstance->pEffects->pEffectA->bIsActive = bOldEffectA;
-        ImageSpaceManager_pInstance->pEffects->pEffectC->SetOption(bOldOption);
+        ImageSpaceManager_pInstance->pEffects->pEffectC->SetOption(saocs);
     }
     BSShaderManager_St_cSceneGraph = 0;
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = bOldState;
@@ -2416,19 +2416,19 @@ private:
 void Renderer::SetupDisplay(BSGeometry* apDisplay)
 {
     spDisplayGeometryA.AddUnique(Unknown_Ptr(apDisplay));
-    BSShaderProperty* pShader = apDisplay->spShaderProperty;
-    if (!pShader->pMaterial->uiUniqueCode) {
-        pShader->SetMaterial(pShader->pMaterial, true);
+    BSShaderProperty* psp = apDisplay->spShaderProperty;
+    if (!psp->pMaterial->uiUniqueCode) {
+        psp->SetMaterial(psp->pMaterial, true);
     }
     if (!omsize) {
-        pShader->SetFlag(60, true);
-        pShader->SetFlag(55, false);
+        psp->SetFlag(60, true);
+        psp->SetFlag(55, false);
     } else {
-        pShader->SetFlag(60, false);
-        pShader->SetFlag(55, true);
+        psp->SetFlag(60, false);
+        psp->SetFlag(55, true);
     }
     apDisplay->SetAppCulled(false);
-    pShader->ClearRenderPasses();
+    psp->ClearRenderPasses();
 }
 
 }

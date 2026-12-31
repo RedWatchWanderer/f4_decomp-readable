@@ -374,21 +374,21 @@ void CombatApproachTargetPathController::Update(CombatPath* apPath)
         if (spactor.spObject && sptarget.spObject)
         {
             apPath->GetPathDistance(fPathingDistance);
-            float fDistSq = CombatUtilities::CalculateDistanceSquared(spactor.spObject, sptarget.spObject);
+            float ftargetDistanceSquared = CombatUtilities::CalculateDistanceSquared(spactor.spObject, sptarget.spObject);
             float fPathingDistSq = fPathingDistance * fPathingDistance;
-            if (!(fPathingDistSq > fDistSq))
-                fPathingDistSq = fDistSq;
+            if (!(fPathingDistSq > ftargetDistanceSquared))
+                fPathingDistSq = ftargetDistanceSquared;
 
             bool bSprint = false;
             bool bSlowdown = false;
-            bool bLOS;
+            bool btargetLOS;
             if (Flags.Check(2) && (!spactor.spObject->pCombatController || !(spactor.spObject->pCombatController->hTarget == hTarget)))
-                bLOS = spactor.spObject->Request360LOS(sptarget.spObject, DETECTION_PRIORITY_NORMAL);
+                btargetLOS = spactor.spObject->Request360LOS(sptarget.spObject, DETECTION_PRIORITY_NORMAL);
             else
-                bLOS = spactor.spObject->pCombatController->pCombatState->bTarget360LOS;
+                btargetLOS = spactor.spObject->pCombatController->pCombatState->bTarget360LOS;
 
             float fSpeed;
-            if (fPathingDistSq > fOuterRadius * fOuterRadius || CombatUtilities::IsTargetIncapacitated(sptarget.spObject) || !bLOS)
+            if (fPathingDistSq > fOuterRadius * fOuterRadius || CombatUtilities::IsTargetIncapacitated(sptarget.spObject) || !btargetLOS)
             {
                 fSpeed = CombatPath::CalculateSpeed(spactor.spObject, eSpeed);
                 bSprint = true;
@@ -400,13 +400,13 @@ void CombatApproachTargetPathController::Update(CombatPath* apPath)
                     fRelativeSpeed = 0.0f;
                 float fMinSpeed = CombatPath::CalculateSpeed(spactor.spObject, apPath->eSpeed);
                 float fMaxSpeed = CombatPath::CalculateSpeed(spactor.spObject, eSpeed);
-                fSpeed = CombatAIFormulas::Interpolate(fDistSq, fInnerRadius * fInnerRadius,
+                fSpeed = CombatAIFormulas::Interpolate(ftargetDistanceSquared, fInnerRadius * fInnerRadius,
                                                         fOuterRadius * fOuterRadius, fMinSpeed, fMaxSpeed) +
                          fRelativeSpeed;
 
                 float fSlowdownDistSq = fCombatApproachTargetSlowdownDistance_uValue_str + fInnerRadius;
                 fSlowdownDistSq = fSlowdownDistSq * fSlowdownDistSq;
-                if (fDistSq < fSlowdownDistSq)
+                if (ftargetDistanceSquared < fSlowdownDistSq)
                 {
                     float fAngle = CombatUtilities::CalculateVelocityAngle(spactor.spObject, sptarget.spObject->Location);
                     if (fabsf(fAngle) < DEG_1_CombatPathUtilities * fCombatApproachTargetSlowdownVelocityAngle_uValue_str)
@@ -418,7 +418,7 @@ void CombatApproachTargetPathController::Update(CombatPath* apPath)
                     }
                     if (fSpeed >= fMaxSpeed)
                         fSpeed = fMaxSpeed;
-                    fSpeed = CombatAIFormulas::Interpolate(fDistSq, 0.0f, fInnerRadius * fInnerRadius, fSlowdownDistSq,
+                    fSpeed = CombatAIFormulas::Interpolate(ftargetDistanceSquared, 0.0f, fInnerRadius * fInnerRadius, fSlowdownDistSq,
                                                            fMinSpeed * 0.5f, fMinSpeed, fSpeed);
                 }
                 else if (fSpeed > fMaxSpeed)

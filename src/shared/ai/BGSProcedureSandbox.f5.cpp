@@ -1260,21 +1260,21 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
         {
             const BSPathingLocation& rLocation = spPathRequest->kStart;
             BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> splocCell = rLocation.GetCell();
-            TESObjectCELL* pCell = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, splocCell);
+            TESObjectCELL* plocintcell = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, splocCell);
             TESWorldSpace* pWorldSpace = Pathing_GetWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, splocCell);
-            if (pCell && !pCell->IsInterior())
-                pCell = 0;
+            if (plocintcell && !plocintcell->IsInterior())
+                plocintcell = 0;
             TESWorldSpace* pSandboxWorldSpace = pLocation->GetWorldSpace();
-            TESObjectCELL* pSandboxCell = pLocation->GetCell();
-            if (pSandboxCell && !pSandboxCell->IsInterior())
-                pSandboxCell = 0;
+            TESObjectCELL* psandboxIntCell = pLocation->GetCell();
+            if (psandboxIntCell && !psandboxIntCell->IsInterior())
+                psandboxIntCell = 0;
             bool bSameSpace = false;
-            if (!pSandboxCell)
+            if (!psandboxIntCell)
             {
-                if (!pCell && pSandboxWorldSpace == pWorldSpace)
+                if (!plocintcell && pSandboxWorldSpace == pWorldSpace)
                     bSameSpace = true;
             }
-            else if (pSandboxCell == pCell)
+            else if (psandboxIntCell == plocintcell)
             {
                 bSameSpace = true;
             }

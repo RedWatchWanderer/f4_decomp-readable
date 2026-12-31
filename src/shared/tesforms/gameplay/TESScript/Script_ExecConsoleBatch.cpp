@@ -297,15 +297,15 @@ void Script::ExecConsoleBatch(NiBinaryStream& arFile, ScriptCompiler& arCompiler
     char pstring[260] = { 0 };
     while (arFile.GetLine(pstring, sizeof(pstring)))
     {
-        size_t i;
+        size_t len;
         int c;
-        for (i = 0; (c = pstring[i]) != 0; ++i)
+        for (len = 0; (c = pstring[len]) != 0; ++len)
         {
             if (c == '\r')
-                pstring[i] = ' ';
+                pstring[len] = ' ';
         }
 
-        if (i > 1)
+        if (len > 1)
         {
             AutoMemContext memContext(MC_UI_SYSTEM, false, 0, 0);
             if (apStringForwarder)

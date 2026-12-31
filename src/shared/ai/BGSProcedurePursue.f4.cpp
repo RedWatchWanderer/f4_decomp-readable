@@ -184,10 +184,10 @@ public:
 
 // src: PC_PDB_2019 0x1406f22e0
 void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
-  BGSProcedurePursueExecState *pState = arContext.state;
+  BGSProcedurePursueExecState *rfollowExecState = arContext.state;
   Actor &rProcessingActor = *arContext.package->rProcessingActor;
   NiPointer<TESObjectREFR> sptarget;
-  RefrHandles::GetSmartPointer(pState->hTarget, sptarget);
+  RefrHandles::GetSmartPointer(rfollowExecState->hTarget, sptarget);
   if (!sptarget) {
     TargetData *pTarget = static_cast<TargetData *>(Parameters.GetParam(0, arContext.Data()));
     if (pTarget) {
@@ -199,14 +199,14 @@ void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
         RefrHandles::GetSmartPointer(pTarget->GetTarget(targContext), sptarget);
       }
       if (sptarget) {
-        pState->hTarget = htarget;
-        AllocateLocation(arContext, 1, pState->pLocation);
-        AllocateLocation(arContext, 2, pState->pTargetLocation);
-        pState->bFlag6b = GetBool(arContext, 3);
-        pState->fFloat5c = fFollowSlowdownZoneWidth_uValue_str;
-        pState->fFloat60 = fFollowMatchSpeedZoneWidth_uValue_str;
-        pState->bFlag69 = false;
-        pState->bFlag6a = true;
+        rfollowExecState->hTarget = htarget;
+        AllocateLocation(arContext, 1, rfollowExecState->pLocation);
+        AllocateLocation(arContext, 2, rfollowExecState->pTargetLocation);
+        rfollowExecState->bFlag6b = GetBool(arContext, 3);
+        rfollowExecState->fFloat5c = fFollowSlowdownZoneWidth_uValue_str;
+        rfollowExecState->fFloat60 = fFollowMatchSpeedZoneWidth_uValue_str;
+        rfollowExecState->bFlag69 = false;
+        rfollowExecState->bFlag6a = true;
       } else
         arContext.SetNodeFailed();
     } else
@@ -331,11 +331,11 @@ public:
 // src: PC_PDB_2019 0x1406f2500
 void BGSProcedurePursue::Process(BGSProcessContext& arContext) const
 {
-    BGSProcedureFollowExecState& rState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
+    BGSProcedureFollowExecState& rfollowExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
 
     // Find the reference that is pursued.
     NiPointer<TESObjectREFR> sptarget;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
 
     // Q14: the follow step is written once per branch, each with a holder that is tested before the call; one call
     // behind 'if (!sptarget) { set up again; look up again; }' keeps a second null test before the release, and
@@ -344,14 +344,14 @@ void BGSProcedurePursue::Process(BGSProcessContext& arContext) const
         // The target is known: follow it.
         BSScopedHandleRef<TESObjectREFR> sphold(sptarget);
         if (sphold)
-            rState.Process(arContext, false);
+            rfollowExecState.Process(arContext, false);
     } else {
         // No target yet: set the exec state up again and follow the target it finds.
         InitExecState(arContext);
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
         BSScopedHandleRef<TESObjectREFR> sphold(sptarget);
         if (sphold)
-            rState.Process(arContext, false);
+            rfollowExecState.Process(arContext, false);
     }
 }
 }   // namespace ns_BGSProcedurePursue_Process

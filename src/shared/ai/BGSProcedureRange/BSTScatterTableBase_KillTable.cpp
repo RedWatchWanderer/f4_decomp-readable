@@ -121,8 +121,8 @@ void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory
     typename Traits::entry_type* entry = pTable;
     if (entry)
     {
-        unsigned int remaining = this->uiSize;
-        while (remaining--)
+        unsigned int uisize = this->uiSize;
+        while (uisize--)
         {
             if (entry->pNext)
             {

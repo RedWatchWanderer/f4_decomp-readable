@@ -39,8 +39,8 @@ public:
 template <class T>
 bool BSTOptional<T>::SetValueIfDifferent(const T& arValue)
 {
-	const bool bDifferent = !IsEqual(arValue);
-	if (bDifferent)
+	const bool bisDifferent = !IsEqual(arValue);
+	if (bisDifferent)
 	{
 		if (HasValue())
 		{
@@ -52,7 +52,7 @@ bool BSTOptional<T>::SetValueIfDifferent(const T& arValue)
 			hasValue = true;
 		}
 	}
-	return bDifferent;
+	return bisDifferent;
 }
 
 template bool BSTOptional<NiColorA>::SetValueIfDifferent(const NiColorA&);

@@ -451,13 +451,13 @@ inline void HashPath(uint32_t& hash, const BSTextureSet* textures, uint32_t slot
 }
 
 uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMaterial* material, uint32_t auiUnique, bool ignoreGrayscale) {
-    uint32_t hash = BSShaderMaterial_ComputeCRC32(material, auiUnique, ignoreGrayscale);
+    uint32_t CRC = BSShaderMaterial_ComputeCRC32(material, auiUnique, ignoreGrayscale);
     if (material->textureSet) {
-        HashPath(hash, material->textureSet, 0);
-        HashPath(hash, material->textureSet, 1);
-        HashPath(hash, material->textureSet, 2);
-        HashPath(hash, material->textureSet, 7);
-        HashPath(hash, material->textureSet, 3);
+        HashPath(CRC, material->textureSet, 0);
+        HashPath(CRC, material->textureSet, 1);
+        HashPath(CRC, material->textureSet, 2);
+        HashPath(CRC, material->textureSet, 7);
+        HashPath(CRC, material->textureSet, 3);
     }
     uint32_t db[19];
     db[0] = material->textureFlags;
@@ -483,7 +483,7 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMateria
     else
         db[18] = Quantize(material->grayscaleScale * 100.0f);
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, db, sizeof(db), hash);
+    BSCRC32_GenerateCRC(&result, db, sizeof(db), CRC);
     return result;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_ComputeCRC32

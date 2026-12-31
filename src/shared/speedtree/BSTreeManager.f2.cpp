@@ -58,8 +58,8 @@ void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)
     if (abMenuMode || !bTreesEnabled || !bTreeAnimationsEnabled) {
         return;
     }
-    const float frameTime = appTimer_fDelta;
-    float budget = 35.0f - (frameTime * 1000.0f - fLastUpdateTime);
+    const float fdelta = appTimer_fDelta;
+    float budget = 35.0f - (fdelta * 1000.0f - fLastUpdateTime);
     if (!(budget > 0.0f)) {
         budget = 0.0f;
     }
@@ -75,7 +75,7 @@ void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)
     if (apCullingProcess) {
         BSTreeManager_UpdateTreeVisibility(this, apCullingProcess);
     }
-    BSTreeManager_UpdateTreeAnimations(this, frameTime);
+    BSTreeManager_UpdateTreeAnimations(this, fdelta);
     if (kSortedVisibleTreeA_pBuffer) {
         kSortedVisibleTreeA_iSize = 0;
     }
@@ -219,28 +219,28 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
     offset.Unitize();
     NiPoint3 branchWindTangent;
     branchWindTangent = RotateTangent(parent, tangent);
-    const float alignment = offset.Dot(wind);
+    const float dota = offset.Dot(wind);
     const float back = arData.fBackAmplitude;
     const float front = arData.fFrontAmplitude;
     float amplitude;
     if (back == front) amplitude = back;
     else {
-      float t = (1.0f - (alignment + 1.0f) * 0.5f - back) / (front - back);
+      float t = (1.0f - (dota + 1.0f) * 0.5f - back) / (front - back);
       t = t > 0.0f ? (t < 1.0f ? t : 1.0f) : 0.0f;
       float value = front > t ? front : t;
       amplitude = back < value ? back : value;
     }
-    const float speed = alignment > 0 ? arData.fFrontFrequency : arData.fBackFrequency;
+    const float speed = dota > 0 ? arData.fFrontFrequency : arData.fBackFrequency;
     const float fSideAmplitude = arData.fSideAmplitude;
-    const float time =
+    const float fphase =
         (apTreeNode->fRunningTime + s_fCosTableA[static_cast<int>((512.0f / NI_TWO_PI_BSTreeManager) * phase) & 511]) *
         afWindStrength;
-    const float side = GetWindNoise(time * arData.fSideFrequency, BranchNoise);
-    const float bend = GetWindNoise(time * speed, BranchNoise);
+    const float side = GetWindNoise(fphase * arData.fSideFrequency, BranchNoise);
+    const float bend = GetWindNoise(fphase * speed, BranchNoise);
     NiQuaternion quatFrontAndBack(bend * amplitude, branchWindTangent);
     NiQuaternion quatSide(side * fSideAmplitude, trunkAxis);
     NiQuaternion finalQuat;
-    finalQuat.Slerp(fabsf(alignment), quatSide, quatFrontAndBack);
+    finalQuat.Slerp(fabsf(dota), quatSide, quatFrontAndBack);
     NiMatrix3 rMatrix;
     finalQuat.ToRotation(rMatrix);
     const NiMatrix3 rotation = rMatrix;

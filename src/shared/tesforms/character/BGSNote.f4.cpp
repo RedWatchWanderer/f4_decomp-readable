@@ -426,9 +426,9 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x4c4d424f:
         case 0x544c424f:
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         }

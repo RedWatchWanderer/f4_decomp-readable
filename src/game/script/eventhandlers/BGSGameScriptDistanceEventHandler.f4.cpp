@@ -1443,10 +1443,10 @@ bool DistanceEventData::GetObjectA(unsigned __int64 ahObj, const BSScript::IObje
 {
     arpReference = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(0x40, ahObj));
     if (!arpReference) {
-        BGSRefAlias* paliasedObj = static_cast<BGSRefAlias*>(aHandlePolicy.GetObjectForHandle(0xa1, ahObj));
-        TESQuest* pQuest = paliasedObj ? paliasedObj->GetOwningQuest() : 0;
+        BGSRefAlias* palias = static_cast<BGSRefAlias*>(aHandlePolicy.GetObjectForHandle(0xa1, ahObj));
+        TESQuest* pQuest = palias ? palias->GetOwningQuest() : 0;
         if (pQuest) {
-            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pQuest->GetAliasedRef(paliasedObj->aliasID));
+            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pQuest->GetAliasedRef(palias->aliasID));
             arpReference = spRef;
             return arpReference != 0;
         }

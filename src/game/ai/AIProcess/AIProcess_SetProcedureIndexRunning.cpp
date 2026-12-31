@@ -21,7 +21,7 @@ uint8_t AIProcess_SetRunOnceProcedureIndex(uint8_t *, int);
 void AIProcess::SetProcedureIndexRunning(int ainumb)
 {
     uint8_t *self = (uint8_t *)this;
-    int v1;
+    int irange;
     int v2;
     int64_t v3;
     int64_t middleHigh;
@@ -39,7 +39,7 @@ void AIProcess::SetProcedureIndexRunning(int ainumb)
             *(int *)(self + 0x34) = ainumb;
         }
         if (v3 == 0) break;
-        v1 = ::Procedure::GetProcedureCount((::PACKAGE_PROCEDURE_TYPE)(*(uint32_t *)(v3 + 0xc0)));
+        irange = ::Procedure::GetProcedureCount((::PACKAGE_PROCEDURE_TYPE)(*(uint32_t *)(v3 + 0xc0)));
         v3 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
         if (v3 != 0) {
             v2 = ((::AIProcess *)(self))->GetRunOnceProcedureIndex();
@@ -47,10 +47,10 @@ void AIProcess::SetProcedureIndexRunning(int ainumb)
         else {
             v2 = *(int *)(self + 0x34);
         }
-        if (v2 < v1) {
+        if (v2 < irange) {
             return;
         }
-        ainumb = v1 + -1;
+        ainumb = irange + -1;
     }
     return;
 }

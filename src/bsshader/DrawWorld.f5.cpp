@@ -1412,11 +1412,11 @@ void DeferredComposite() {
   BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray();
   BSThreadStagesManager_SetThreadStage(DrawWorld_CompositeThreadStage);
   BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, 0.0f, 1.0f);
-  bool bDecals = BSShaderAccumulator_GetPassesInGroup(DrawWorld_spDrawWorldAccum, 10);
-  bool bSSR = BSShaderManager_St_ScreenSpaceReflectionsEnabled && !BSShaderManager_St_ForceDisableSSR;
-  bool bWetness = BSShaderManager_St_ScreenSpaceSubsurfaceScatteringEnabled;
-  bool bSplit = bSSR || bWetness;
-  if (bSplit)
+  bool hasUnderwaterPasses = BSShaderAccumulator_GetPassesInGroup(DrawWorld_spDrawWorldAccum, 10);
+  bool needSSR = BSShaderManager_St_ScreenSpaceReflectionsEnabled && !BSShaderManager_St_ForceDisableSSR;
+  bool needSSSSS = BSShaderManager_St_ScreenSpaceSubsurfaceScatteringEnabled;
+  bool needSecondPass = needSSR || needSSSSS;
+  if (needSecondPass)
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 2, ::BSGraphics::SRTM_NO_CLEAR);
   else
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 1, ::BSGraphics::SRTM_NO_CLEAR);
@@ -1424,9 +1424,9 @@ void DeferredComposite() {
   BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
   BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
   unsigned int uiFlags = 8;
-  if (!bSplit) {
+  if (!needSecondPass) {
     uiFlags |= 0x20;
-    if (!bDecals)
+    if (!hasUnderwaterPasses)
       uiFlags |= 0x40;
     if (ImageSpaceManager_pInstance->GetEffect(69)->IsActive() || ImageSpaceManager_pInstance->GetEffect(70)->IsActive() ||
         static_cast<ImageSpaceEffectOption *>(ImageSpaceManager_pInstance->GetEffect(71))->bEnabled)
@@ -1436,14 +1436,14 @@ void DeferredComposite() {
     uiFlags |= 0x20000;
   if (DrawWorld_bTiledLighting)
     uiFlags |= 0x10000;
-  if (bWetness)
+  if (needSSSSS)
     uiFlags |= 0x80;
   BSRenderPass temppass(BSDFCompositeShader_pInstance, 0, static_cast<BSDFCompositeShader *>(BSShaderManager_GetShader(6))->pScreenGeometry,
                         uiFlags, 0, 0);
   temppass.ucLODMode = 0;
   BSBatchRenderer_RenderPassImmediately(&temppass, temppass.uiPassEnum, false);
   BSBatchRenderer_EndPass();
-  if (bDecals) {
+  if (hasUnderwaterPasses) {
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
     unsigned int uiOldDepthMode = GetDepthStencilDepthMode();
     SetDepthStencilDepthMode(9);
@@ -1458,7 +1458,7 @@ void DeferredComposite() {
     if (ImageSpaceEffectTemporalAA_MaskS < 1 || ImageSpaceEffectTemporalAA_MaskS > 4 || ImageSpaceEffectTemporalAA_MaskS == 2)
       ImageSpaceEffectTemporalAA_MaskS = 0;
   }
-  if (bSSR) {
+  if (needSSR) {
     BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, 2);
     bool bHadDecals = DrawWorld_hasWaterPrepass;
     DrawWorld_hasWaterPrepass = DrawWorld_spDrawWorldAccum->pDecalState && DrawWorld_spDrawWorldAccum->pDecalState->iCount != 0;
@@ -1495,13 +1495,13 @@ void DeferredComposite() {
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
   }
   BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, false, DrawWorld_fFullNear, DrawWorld_fFullFar);
-  if (bSplit) {
+  if (needSecondPass) {
     unsigned int uiFogFlags = 0x20;
-    if (!bDecals)
+    if (!hasUnderwaterPasses)
       uiFogFlags |= 0x40;
-    if (bSSR)
+    if (needSSR)
       uiFogFlags |= 0x800;
-    if (bWetness) {
+    if (needSSSSS) {
       uiFogFlags |= 0x100;
       BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode(&BSGraphics_gRenderTargetManager, 15, 40, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T, false);
       SetTextureFilterMode(15, 0);
@@ -1520,7 +1520,7 @@ void DeferredComposite() {
       BSBatchRenderer_EndPass();
     }
   }
-  if (bDecals) {
+  if (hasUnderwaterPasses) {
     BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
     BSRenderPass temppass(BSDFCompositeShader_pInstance, 0, static_cast<BSDFCompositeShader *>(BSShaderManager_GetShader(6))->pScreenGeometry,
                           BSWaterShader_bUnderWater ? 0x8040 : 0x40, 0, 0);

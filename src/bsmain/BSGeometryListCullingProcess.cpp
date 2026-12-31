@@ -233,9 +233,9 @@ public:
 // answer slot 8 go to slot 27 with that answer; the rest are appended to the list at +0x1A0.
 void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object)
 {
-    CulledObject* node = object->Slot08();
-    if (node) {
-        Slot27(node);
+    CulledObject* pgeom = object->Slot08();
+    if (pgeom) {
+        Slot27(pgeom);
         return;
     }
     geometry.PushBack(object);
@@ -534,14 +534,14 @@ struct BSTArray_bool_BSTArrayHeapAllocator_Add_Array {
 uint32_t BSTArray_bool_BSTArrayHeapAllocator_Add(BSTArray_bool_BSTArrayHeapAllocator_Add_Array* array, const uint8_t* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 1);
-    if (index != 0xffffffff) {
-        uint8_t* slot = (uint8_t*)array->allocator.data + index;
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 1);
+    if (iindex != 0xffffffff) {
+        uint8_t* slot = (uint8_t*)array->allocator.data + iindex;
         if (slot) {
             *slot = *value;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1429782c0  bscore/BSTArray.inl:731

@@ -741,18 +741,18 @@ bool BSScript::ObjectTypeInfo::GetVariableInitialValue(uint32_t auiVarIndex, BSS
     bool bFound = false;
     if (eLinkedValid == kLinkedValid || (!abCheckValid && eLinkedValid == kLinkedInvalid))
     {
-        const BSScript::InitialValueInfo* pInfo = reinterpret_cast<const BSScript::InitialValueInfo*>(
+        const BSScript::InitialValueInfo* piv = reinterpret_cast<const BSScript::InitialValueInfo*>(
             reinterpret_cast<const char*>(pData) + uiVariableCount * sizeof(BSScript::VariableInfo) + uiUserFlagCount * sizeof(BSScript::UserFlagInfo));
-        const BSScript::InitialValueInfo* pEnd = pInfo + uiInitialValueCount;
+        const BSScript::InitialValueInfo* pEnd = piv + uiInitialValueCount;
 
-        while (pInfo != pEnd && !bFound)
+        while (piv != pEnd && !bFound)
         {
-            if (pInfo->uiVariableIndex == auiVarIndex)
+            if (piv->uiVariableIndex == auiVarIndex)
             {
                 bFound = true;
-                arInitialValue.Assign(pInfo->initialValue);
+                arInitialValue.Assign(piv->initialValue);
             }
-            ++pInfo;
+            ++piv;
         }
 
         if (!bFound && pParentTypeInfo.pPtr != nullptr)
@@ -1980,19 +1980,19 @@ private:
 IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString const& asState, BSFixedString const& asName) const
 {
     IFunction* result = 0;
-    FuncNode* node = pData;
-    if (node) {
-        while (node) {
+    FuncNode* psearch = pData;
+    if (psearch) {
+        while (psearch) {
             if (result) break;
-            IFunction* f = node->func;
-            if (f && f->GetName()->pData == asName.pData) {
-                bool st = f->IsStatic();
-                if (abStatic ? st : (!st && f->GetState()->pData == asState.pData)) {
-                    result = f;
+            IFunction* pfunc = psearch->func;
+            if (pfunc && pfunc->GetName()->pData == asName.pData) {
+                bool st = pfunc->IsStatic();
+                if (abStatic ? st : (!st && pfunc->GetState()->pData == asState.pData)) {
+                    result = pfunc;
                     continue;
                 }
             }
-            node = node->next;
+            psearch = psearch->next;
         }
     }
     return result;
@@ -2045,19 +2045,19 @@ bool IFunction::HasSameSignature(const IFunction& other) const
 {
     const bool isStatic = GetIsStatic();
     uint32_t count;
-    bool same = isStatic == other.GetIsStatic() &&
+    bool bmatches = isStatic == other.GetIsStatic() &&
                 (count = GetParamCount(), count == other.GetParamCount());
-    for (uint32_t index = 0; same && index < GetParamCount(); ++index) {
-        TypeInfo type;
-        TypeInfo otherType;
+    for (uint32_t index = 0; bmatches && index < GetParamCount(); ++index) {
+        TypeInfo ktype1;
+        TypeInfo ktype2;
         BSFixedString sdummy;
         BSFixedString_ctor(&sdummy);
-        GetParam(index, sdummy, type);
-        other.GetParam(index, sdummy, otherType);
-        same = otherType.bits == type.bits;
+        GetParam(index, sdummy, ktype1);
+        other.GetParam(index, sdummy, ktype2);
+        bmatches = ktype2.bits == ktype1.bits;
         BSFixedString_dtor(&sdummy);
     }
-    if (same && other.GetReturnType().bits == GetReturnType().bits) {
+    if (bmatches && other.GetReturnType().bits == GetReturnType().bits) {
         return true;
     }
     return false;
@@ -2327,26 +2327,26 @@ struct ObjectTypeInfo
 
 NamedStateInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedStateInfo* apBase, uint32_t auiCount, const char* asName)
 {
-    NamedStateInfo* found = 0;
+    NamedStateInfo* presult = 0;
     if (auiCount != 0)
     {
         uint32_t lower = 0;
         uint32_t upper = auiCount;
         do
         {
-            const uint32_t midpoint = (lower + upper) / 2;
-            NamedStateInfo* entry = apBase + midpoint;
-            const char* entryName = BSFixedString_QString(entry);
+            const uint32_t uimid = (lower + upper) / 2;
+            NamedStateInfo* pitem = apBase + uimid;
+            const char* entryName = BSFixedString_QString(pitem);
             const int order = _stricmp(asName, entryName);
             if (order < 0)
-                upper = midpoint;
+                upper = uimid;
             else if (order > 0)
-                lower = midpoint + 1;
+                lower = uimid + 1;
             else
-                found = entry;
-        } while (lower < upper && !found);
+                presult = pitem;
+        } while (lower < upper && !presult);
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo
 
@@ -2358,19 +2358,19 @@ struct ObjectTypeInfo {
     PropertyInfo* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(PropertyInfo* entries, unsigned int count, const char* name);
 };
 PropertyInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(PropertyInfo* apBase, unsigned int auiCount, const char* asName) {
-    PropertyInfo* found = 0;
+    PropertyInfo* presult = 0;
     if (auiCount) {
         unsigned int lo = 0, hi = auiCount;
         do {
-            unsigned int mid = (hi + lo) >> 1;
-            PropertyInfo* e = &apBase[mid];
-            int c = _stricmp(asName, BSFixedString_QString(&e->name));
-            if (c < 0) hi = mid;
-            else if (c > 0) lo = mid + 1;
-            else found = e;
-        } while (lo < hi && !found);
+            unsigned int uimid = (hi + lo) >> 1;
+            PropertyInfo* pitem = &apBase[uimid];
+            int c = _stricmp(asName, BSFixedString_QString(&pitem->name));
+            if (c < 0) hi = uimid;
+            else if (c > 0) lo = uimid + 1;
+            else presult = pitem;
+        } while (lo < hi && !presult);
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo
 
@@ -2392,25 +2392,25 @@ const char* BSFixedString_QString(VariableInfo* entry);
 VariableInfo* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void* owner, VariableInfo* apBase, uint32_t auiCount, const char* asName)
 {
     uint32_t lo = 0;
-    VariableInfo* found = nullptr;
+    VariableInfo* presult = nullptr;
     uint32_t hi = auiCount;
     if (auiCount != 0)
     {
         lo = 0;
         do
         {
-            uint32_t mid = (lo + hi) >> 1;
-            VariableInfo* entry = &apBase[mid];
-            int cmp = _stricmp(asName, BSFixedString_QString(entry));
+            uint32_t uimid = (lo + hi) >> 1;
+            VariableInfo* pitem = &apBase[uimid];
+            int cmp = _stricmp(asName, BSFixedString_QString(pitem));
             if (cmp < 0)
-                hi = mid;
+                hi = uimid;
             else if (cmp > 0)
-                lo = mid + 1;
+                lo = uimid + 1;
             else
-                found = entry;
-        } while (lo < hi && found == nullptr);
+                presult = pitem;
+        } while (lo < hi && presult == nullptr);
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_VariableInfo
 
@@ -2997,21 +2997,21 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(void* names
 template<>
 BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97faa5deb677ac3050ba9713194352dc>(lambda_97faa5deb677ac3050ba9713194352dc& visitor, ParentTraversalOrder order) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (order == kParentsFirst && pParentTypeInfo)
-            result = pParentTypeInfo->ForEachProperty(visitor, order);
+            econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
         const PropertyInfo* property = GetPropertyIter();
         const PropertyInfo* end = property + uiPropertyCount;
-        while (property != end && result == BSContainer::kContinue) {
+        while (property != end && econtinue == BSContainer::kContinue) {
             BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(visitor.names, property->sName);
             ++property;
-            result = BSContainer::kContinue;
+            econtinue = BSContainer::kContinue;
         }
-        if (order == kParentsLast && pParentTypeInfo && result == BSContainer::kContinue)
-            result = pParentTypeInfo->ForEachProperty(visitor, order);
+        if (order == kParentsLast && pParentTypeInfo && econtinue == BSContainer::kContinue)
+            econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
     }
-    return result;
+    return econtinue;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_ForEachProperty_lambda_97faa5de
 
@@ -3069,17 +3069,17 @@ namespace BSScript {
 // src: PC_PDB_2019 0x1426f8b60 (ObjectTypeInfo::ForEachPropertyGroup<lambda>)
 BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachPropertyGroup(PropertyGroupFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult econtinue = BSContainer::FER_CONTINUE;
     if (eLinkedValid == LVS_LINKED_VALID) {
         if (aeTraverseParents == PTO_PARENTS_FIRST && pParentTypeInfo)
-            eResult = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
-        if (eResult == BSContainer::FER_CONTINUE) {
-            eResult = BSTArray_ForEach_lambda_35d1acc0(&kPropertyGroups, arFunctor);
-            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::FER_CONTINUE)
-                eResult = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
+            econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
+        if (econtinue == BSContainer::FER_CONTINUE) {
+            econtinue = BSTArray_ForEach_lambda_35d1acc0(&kPropertyGroups, arFunctor);
+            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::FER_CONTINUE)
+                econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         }
     }
-    return eResult;
+    return econtinue;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_ForEachPropertyGroup_lambda_35d1acc0
 
@@ -3170,12 +3170,12 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo != nullptr)
             iResult = pParentTypeInfo->ForEachVariable(arFunctor, kParentsFirst);
 
-        VariableInfo* pVariable = (VariableInfo*)&pData[uiUserFlagCount];
-        VariableInfo* pEnd = pVariable + uiVariableCount;
+        VariableInfo* pvar = (VariableInfo*)&pData[uiUserFlagCount];
+        VariableInfo* pEnd = pvar + uiVariableCount;
         uint64_t* pUserFlagWord = pData;
         uint64_t uiFlagSlot = 0;
 
-        for (; pVariable != pEnd; ++pVariable)
+        for (; pvar != pEnd; ++pvar)
         {
             if (iResult != 1)
                 break;
@@ -3207,7 +3207,7 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
                 }
             }
 
-            iResult = arFunctor->operator()(pVariable, uiUserFlags);
+            iResult = arFunctor->operator()(pvar, uiUserFlags);
         }
 
         if (aeTraverseParents == kParentsLast && pParentTypeInfo != nullptr && iResult == 1)
@@ -3322,36 +3322,36 @@ template <class F>
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
     F& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo.pPtr)
-            result = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
 
         const size_t flagOffset = sizeof(void*) * uiUserFlagCount + sizeof(VariableInfo) * uiVariableCount
             + 24 * size_t(uiInitialValueCount) + 72 * size_t(uiPropertyCount)
             + sizeof(void*) * uiStaticFunctionCount + sizeof(void*) * uiEmptyStateMemberFunctionCount
             + sizeof(NamedStateInfo) * uiNamedStateCount;
-        BSBitReader kReader(reinterpret_cast<uint64_t*>(static_cast<char*>(pData) + flagOffset));
+        BSBitReader flagReader(reinterpret_cast<uint64_t*>(static_cast<char*>(pData) + flagOffset));
         const VariableInfo* var = reinterpret_cast<const VariableInfo*>(
             static_cast<const char*>(pData) + sizeof(void*) * uiUserFlagCount);
         const VariableInfo* end = var + uiVariableCount;
-        for (; var != end && result == BSContainer::kContinue; ++var) {
+        for (; var != end && econtinue == BSContainer::kContinue; ++var) {
             uint32_t uiUserFlags = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32) {
                     const uint64_t uiBits = uiVariableUserFlagCount;
-                    uiUserFlags = (uint32_t)kReader.Read(uiBits);
+                    uiUserFlags = (uint32_t)flagReader.Read(uiBits);
                 } else {
-                    uiUserFlags = (uint32_t)kReader.Read(32);
+                    uiUserFlags = (uint32_t)flagReader.Read(32);
                 }
             }
-            result = BSScript_MemberHashBuilderFunctor_operator_call(arFunctor, var->sName, var->kType, uiUserFlags, var->bConst);
+            econtinue = BSScript_MemberHashBuilderFunctor_operator_call(arFunctor, var->sName, var->kType, uiUserFlags, var->bConst);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && result == BSContainer::kContinue)
-            result = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
+        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && econtinue == BSContainer::kContinue)
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
     }
-    return result;
+    return econtinue;
 }
 
 template BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
@@ -5138,29 +5138,29 @@ bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(ScatterTable* table, S
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -5256,18 +5256,18 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
 };
 
 bool SmartPtrArray::BSTArray_SetSize_PropertyGroupInfo(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SmartPtr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SmartPtr));
         }
-        if (ok) {
+        if (bres) {
             ConstructItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -5275,10 +5275,10 @@ bool SmartPtrArray::BSTArray_SetSize_PropertyGroupInfo(uint32_t aiNewSize) {
     } else {
         ConstructItems(size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_PropertyGroupInfo
 
@@ -5295,18 +5295,18 @@ public:
 
 void BSBitWriter::Write(uint64_t aBits, uint64_t aCount) {
     uint64_t offset = m_bitOffset;
-    uint64_t newOffset = offset + aCount;
-    uint64_t mask = (1ULL << aCount) - 1;
-    aBits &= mask;
+    uint64_t uinewOffset = offset + aCount;
+    uint64_t uimask = (1ULL << aCount) - 1;
+    aBits &= uimask;
 
-    *m_buf = (*m_buf & ~(mask << offset)) | (aBits << offset);
-    if (newOffset > 64) {
+    *m_buf = (*m_buf & ~(uimask << offset)) | (aBits << offset);
+    if (uinewOffset > 64) {
         uint64_t rem = 64 - m_bitOffset;
-        m_buf[1] = (m_buf[1] & ~(mask >> rem)) | (aBits >> rem);
+        m_buf[1] = (m_buf[1] & ~(uimask >> rem)) | (aBits >> rem);
     }
 
-    m_bitOffset = newOffset & 63;
-    m_buf += newOffset >> 6;
+    m_bitOffset = uinewOffset & 63;
+    m_buf += uinewOffset >> 6;
 }
 
 // @f4 0x1426fca10  bsmain/bsbitstream.h:278

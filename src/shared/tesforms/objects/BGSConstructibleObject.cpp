@@ -1226,16 +1226,16 @@ extern void* pPlayer_2;
 bool TESCondition_IsTrue_TESObjectREFR(void** slot, void* a, void* b);
 
 bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self, TESFurniture* apBench, bool abCheckConditions) {
-    bool found;
+    bool bretval;
     if (apBench) {
-        found = apBench->source.Query(self->pBenchKeyword, 0);
-        if (found && self->Conditions && abCheckConditions) {
+        bretval = apBench->source.Query(self->pBenchKeyword, 0);
+        if (bretval && self->Conditions && abCheckConditions) {
             return TESCondition_IsTrue_TESObjectREFR(&self->Conditions, pPlayer_2, pPlayer_2);
         }
     } else {
-        found = false;
+        bretval = false;
     }
-    return found;
+    return bretval;
 }
 }   // namespace ns_BGSConstructibleObject_CanBeCreatedOnWorkbench
 
@@ -2356,7 +2356,7 @@ void BSTScatterTableBase_KillTable_BGSArtObject(unsigned char* table, void (*aFu
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -2779,13 +2779,13 @@ extern "C" bool RecipeFinder_operator_call(Cls* self, void* apForm)
 {
     if (apForm != nullptr) {
         if (*(static_cast<uint8_t*>(apForm) + 0x1a) == 0x8f) {
-            void* p = *reinterpret_cast<void**>(static_cast<uint8_t*>(apForm) + 0x60);
+            void* plist = *reinterpret_cast<void**>(static_cast<uint8_t*>(apForm) + 0x60);
             void* q = self->unk00;
-            if (p == q) {
+            if (plist == q) {
                 self->unk08 = apForm;
-            } else if (p != nullptr) {
-                if (*(static_cast<uint8_t*>(p) + 0x1a) == 0x5e) {
-                    if (BGSListForm_GetItemIndex(p, q) >= 0) {
+            } else if (plist != nullptr) {
+                if (*(static_cast<uint8_t*>(plist) + 0x1a) == 0x5e) {
+                    if (BGSListForm_GetItemIndex(plist, q) >= 0) {
                         self->unk08 = apForm;
                     }
                 }
@@ -3424,7 +3424,7 @@ void BSTScatterTableBase_Rehash_BGSArtObject(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3441,8 +3441,8 @@ void BSTScatterTableBase_Rehash_BGSArtObject(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -3453,7 +3453,7 @@ void BSTScatterTableBase_Rehash_BGSArtObject(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSArtObject
@@ -3539,27 +3539,27 @@ bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTScatterT
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

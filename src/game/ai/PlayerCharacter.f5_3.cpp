@@ -415,13 +415,13 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     MagicTarget_Dispel_EffectArchetypes(kMagicTarget, EffectArchetypes::GUIDE, 0);
     ProcessLists_RemoveDetectionEventsOnActors(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 
-    bool bWasInterior = !pParentCell || pParentCell->IsInterior();
+    bool bfromInterior = !pParentCell || pParentCell->IsInterior();
     bool bIsInterior = apCell->IsInterior();
     if (apCell != pParentCell)
         DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    if (bIsInterior ^ bWasInterior) {
+    if (bIsInterior ^ bfromInterior) {
         Sky_GetInstance()->uiFlags |= 0x1000000;
-        if (!bWasInterior && bIsInterior) {
+        if (!bfromInterior && bIsInterior) {
             kExteriorPosition = kLocation;
             TESWorldSpace* pWorldSpace = TESObjectREFR_GetWorldSpace(this);
             if (pWorldSpace)
@@ -496,9 +496,9 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
                 }
             }
             if (pParentCell) {
-                bhkWorldData* pbhkWorld = TESObjectCELL_GetbhkWorld(pParentCell);
-                if (pbhkWorld) {
-                    hknpBSWorld* pWorld = pbhkWorld->pWorld;
+                bhkWorldData* pbhkPhysicsWorld = TESObjectCELL_GetbhkWorld(pParentCell);
+                if (pbhkPhysicsWorld) {
+                    hknpBSWorld* pWorld = pbhkPhysicsWorld->pWorld;
                     if (pWorld) {
                         MemoryContextScope kMemoryContext(0x32);
                         WorldLock kLock(pWorld);
@@ -518,10 +518,10 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
             UpdateSceneNode(pFirstPerson, fCellAppTime, Main_spWorldRoot->pCamera);
         Actor_Update(this, 0.0f);
         PlayerCharacter_UpdateCamera(this);
-        TESWorldSpace* pLODWorld = BGSTerrainManager_GetLODWorld(pParentCell);
-        if (pLODWorld && TESWorldSpace_GetTerrainManager(pLODWorld, false)) {
+        TESWorldSpace* plodworld = BGSTerrainManager_GetLODWorld(pParentCell);
+        if (plodworld && TESWorldSpace_GetTerrainManager(plodworld, false)) {
             int eUpdateType = 2;
-            BGSTerrainManager_Update(TESWorldSpace_GetTerrainManager(pLODWorld, false), realPos, eUpdateType, false);
+            BGSTerrainManager_Update(TESWorldSpace_GetTerrainManager(plodworld, false), realPos, eUpdateType, false);
         } else {
             BSShaderManager_St_ClipVolume_0_x = NiPoint3_ZERO;
             BSShaderManager_St_ClipVolume_1_x = NiPoint3_ZERO;

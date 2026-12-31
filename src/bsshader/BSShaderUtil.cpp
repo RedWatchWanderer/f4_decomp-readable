@@ -350,50 +350,50 @@ public:
 // src: PC_PDB_2019 0x14281ab10
 bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& akViewPoint, NiCullingProcess& akCuller, BSMultiBoundShape* apMultiBoundShape)
 {
-    bool bVisible = true;
-    NiTListItem<BSOcclusionShape*>* pItem = BSShaderManager_St->pPortalGraph->kOccluders.pHead;
-    while (pItem && bVisible)
+    bool bresult = true;
+    NiTListItem<BSOcclusionShape*>* kiter = BSShaderManager_St->pPortalGraph->kOccluders.pHead;
+    while (kiter && bresult)
     {
-        BSOcclusionShape*& rpShape = pItem->Element;
-        pItem = pItem->pNext;
-        BSOcclusionShape* pShape = rpShape;
-        if (!pShape)
+        BSOcclusionShape*& rpShape = kiter->Element;
+        kiter = kiter->pNext;
+        BSOcclusionShape* poccluder = rpShape;
+        if (!poccluder)
             continue;
 
-        if (pShape->IsPlane())
+        if (poccluder->IsPlane())
         {
-            BSOcclusionPlane* pPlane = static_cast<BSOcclusionPlane*>(pShape);
-            bool bActive = pPlane->uiCullState != 2;
+            BSOcclusionPlane* pPlane = static_cast<BSOcclusionPlane*>(poccluder);
+            bool bvis = pPlane->uiCullState != 2;
             if (pPlane->uiCullState == 0)
             {
-                bActive = pPlane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld.m_Translate);
-                bActive &= pPlane->ViewerOnCorrectSide(akViewPoint);
-                pPlane->uiCullState = bActive ? 1 : 2;
+                bvis = pPlane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld.m_Translate);
+                bvis &= pPlane->ViewerOnCorrectSide(akViewPoint);
+                pPlane->uiCullState = bvis ? 1 : 2;
             }
-            if (bActive)
+            if (bvis)
             {
                 pPlane->UpdateFrustumPlanes(akViewPoint);
                 if (apMultiBoundShape->CompletelyWithinFrustum(pPlane->kCachedPlanes))
-                    bVisible = false;
+                    bresult = false;
             }
         }
         else
         {
-            BSOcclusionBox* pBox = static_cast<BSOcclusionBox*>(pShape);
-            bool bActive = pBox->uiCullState != 2;
+            BSOcclusionBox* pBox = static_cast<BSOcclusionBox*>(poccluder);
+            bool bvis = pBox->uiCullState != 2;
             if (pBox->uiCullState == 0)
             {
-                bActive = pBox->WithinFrustum(*akCuller.m_pkCamera, akCuller.m_kPlanes);
-                if (bActive)
-                    bActive = pBox->UpdateFrustumPlanes(*akCuller.m_pkCamera);
-                pBox->uiCullState = bActive ? 1 : 2;
+                bvis = pBox->WithinFrustum(*akCuller.m_pkCamera, akCuller.m_kPlanes);
+                if (bvis)
+                    bvis = pBox->UpdateFrustumPlanes(*akCuller.m_pkCamera);
+                pBox->uiCullState = bvis ? 1 : 2;
             }
-            if (bActive && apMultiBoundShape->CompletelyWithinFrustum(pBox->kCachedPlanes[0])
+            if (bvis && apMultiBoundShape->CompletelyWithinFrustum(pBox->kCachedPlanes[0])
                 && apMultiBoundShape->CompletelyWithinFrustum(pBox->kCachedPlanes[1]))
-                bVisible = false;
+                bresult = false;
         }
     }
-    return bVisible;
+    return bresult;
 }
 }   // namespace ns_BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBoundShape
 
@@ -468,12 +468,12 @@ public:
 // src: PC_PDB_2019 0x14281acb0
 NiColorA BSShaderUtil::GetMultiBoundDebugColor(NiCullingProcess& akCuller, BSMultiBound* apMultiBound)
 {
-    bool bInFrustum = apMultiBound->spShape->WithinFrustum(akCuller.m_kPlanes);
+    bool bfrust = apMultiBound->spShape->WithinFrustum(akCuller.m_kPlanes);
     BSMultiBoundShape* pShape = apMultiBound->spShape;
     if (pShape->kCullResult == BSMultiBoundShape::BS_CULL_UNTESTED) {
-        bool bVisible = GetMultiBoundVisibleAgainstActiveOccluders(akCuller.m_pkCamera->m_kWorldTranslate, akCuller, pShape);
-        if (bInFrustum) {
-            if (bVisible) {
+        bool boccvis = GetMultiBoundVisibleAgainstActiveOccluders(akCuller.m_pkCamera->m_kWorldTranslate, akCuller, pShape);
+        if (bfrust) {
+            if (boccvis) {
                 apMultiBound->spShape->kCullResult = BSMultiBoundShape::BS_CULL_VISIBLE;
                 return BSMultiBoundShape_DebugVisColors[BSMultiBoundShape::BS_CULL_VISIBLE];
             }
@@ -1179,7 +1179,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     const int vertexCount = 3 * faceCount;
     const float latitudeStep = 0.174532935f;
     const float longitudeStep = 0.34906587f;
-    unsigned short* indices = static_cast<unsigned short*>(MemoryManager_Allocate(meshHeap(), 1782 * sizeof(unsigned short), 0, false));
+    unsigned short* ptrilist = static_cast<unsigned short*>(MemoryManager_Allocate(meshHeap(), 1782 * sizeof(unsigned short), 0, false));
     NiPoint3* vertices = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiPoint3), 0, false)) NiPoint3[vertexCapacity];
     NiColorA* colors = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiColorA), 0, false)) NiColorA[vertexCapacity];
 
@@ -1269,11 +1269,11 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
         c[1] = akSphereColor;
         c[0] = akSphereColor;
     }
-    for (int i = 0; i < vertexCount; ++i) indices[i] = static_cast<unsigned short>(i);
-    BSTriShape* mesh = BSGraphics_Utility_CreateTriShape(faceCount, indices, vertexCount, vertices, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
+    for (int i = 0; i < vertexCount; ++i) ptrilist[i] = static_cast<unsigned short>(i);
+    BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(faceCount, ptrilist, vertexCount, vertices, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
     MemoryManager_Deallocate(meshHeap(), vertices, false);
     MemoryManager_Deallocate(meshHeap(), colors, false);
-    MemoryManager_Deallocate(meshHeap(), indices, false);
+    MemoryManager_Deallocate(meshHeap(), ptrilist, false);
     NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
     if (alpha) {
         NiObjectNET_ctor(alpha);
@@ -1286,20 +1286,20 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    mesh->methods->attach(mesh, alpha);
+    ptrishape->methods->attach(ptrishape, alpha);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
     BSShaderProperty_SetFlag(property, 31, true);
     BSShaderProperty_SetFlag(property, 32, false);
-    if (property) property->methods->attach(property, mesh);
-    NiProperty* old = mesh->properties[1];
+    if (property) property->methods->attach(property, ptrishape);
+    NiProperty* old = ptrishape->properties[1];
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
-        mesh->properties[1] = property;
+        ptrishape->properties[1] = property;
         if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
     }
-    return mesh;
+    return ptrishape;
 }
 }   // namespace ns_BSShaderUtil_GenerateHemisphere
 
@@ -1399,7 +1399,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
         4, 6, 7, 4, 5, 6
     };
     NiColorA pcolors[] = {akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor};
-    BSTriShape* mesh = BSGraphics_Utility_CreateTriShape(12, ptrilist, 8, pverts, 0, 0, 0, 0, 0, pcolors, 0, 0, 0, 0, 0, false);
+    BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(12, ptrilist, 8, pverts, 0, 0, 0, 0, 0, pcolors, 0, 0, 0, 0, 0, false);
     NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
     if (alpha) {
         NiObjectNET_ctor(alpha);
@@ -1412,21 +1412,21 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    mesh->methods->attach(mesh, alpha);
+    ptrishape->methods->attach(ptrishape, alpha);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
     BSShaderProperty_SetFlag(property, 31, true);
     BSShaderProperty_SetFlag(property, 32, false);
     if (abWireframe) BSShaderProperty_SetFlag(property, 48, true);
-    if (property) property->methods->attach(property, mesh);
-    NiProperty* old = mesh->properties[1];
+    if (property) property->methods->attach(property, ptrishape);
+    NiProperty* old = ptrishape->properties[1];
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
-        mesh->properties[1] = property;
+        ptrishape->properties[1] = property;
         if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
     }
-    return mesh;
+    return ptrishape;
 }
 }   // namespace ns_BSShaderUtil_GenerateBox
 
@@ -1520,7 +1520,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
       2, 3, 1, 2, 1, 0, 5, 7, 6, 5, 6, 4, 7, 2, 6, 7, 3, 2,
       4, 0, 5, 5, 0, 1, 6, 0, 4, 6, 2, 0, 3, 7, 1, 7, 5, 1,
   };
-  BSTriShape *mesh = BSGraphics_Utility_CreateTriShape(12, ktriconn, 8, kpoints, 0, 0, 0, 0, 0, 0,
+  BSTriShape *ptrishape = BSGraphics_Utility_CreateTriShape(12, ktriconn, 8, kpoints, 0, 0, 0, 0, 0, 0,
                                    0, 0, 0, 0, 0, false);
   NiAlphaProperty *alpha = static_cast<NiAlphaProperty *>(
       MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
@@ -1535,26 +1535,26 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   alpha->flags.flags |= 1;
   alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
   alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-  mesh->methods->attach(mesh, alpha);
+  ptrishape->methods->attach(ptrishape, alpha);
   void *storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
   BSShaderProperty_SetFlag(property, 31, true);
   BSShaderProperty_SetFlag(property, 32, false);
   if (property)
-    property->methods->attach(property, mesh);
-  NiProperty *old = mesh->properties[1];
+    property->methods->attach(property, ptrishape);
+  NiProperty *old = ptrishape->properties[1];
   if (old != property) {
     if (property)
       _InterlockedIncrement(&property->refCount);
-    mesh->properties[1] = property;
+    ptrishape->properties[1] = property;
     if (old) {
       long remaining = _InterlockedDecrement(&old->refCount);
       if (!remaining)
         old->methods->deleteThis(old);
     }
   }
-  return mesh;
+  return ptrishape;
 }
 }   // namespace ns_BSShaderUtil_GenerateUnscaledBox
 
@@ -2567,11 +2567,11 @@ struct SetGeometryAlphaFunctor
 
 uint32_t SetGeometryAlphaFunctor::BSShaderUtil_lambda_053cdb09_operator_call(BSGeometry* apGeometry)
 {
-	BSShaderProperty* pProperty = apGeometry->pShaderProperty;
-	if (pProperty && (!bOnlyIfLower || pProperty->GetAlpha() > fAlpha)) {
-		if (pProperty->pMaterial->uiRefCount == 0)
-			pProperty->SetMaterial(pProperty->pMaterial, true);
-		pProperty->SetAlpha(fAlpha);
+	BSShaderProperty* pshaderProp = apGeometry->pShaderProperty;
+	if (pshaderProp && (!bOnlyIfLower || pshaderProp->GetAlpha() > fAlpha)) {
+		if (pshaderProp->pMaterial->uiRefCount == 0)
+			pshaderProp->SetMaterial(pshaderProp->pMaterial, true);
+		pshaderProp->SetAlpha(fAlpha);
 	}
 	return BSVisit::Continue;
 }
@@ -2736,10 +2736,10 @@ struct Object
 
 bool BSShaderUtil_lambda_0e61fceb_operator_call(void* const& object, Object* apGeometry)
 {
-    BSShaderProperty* target = apGeometry->target;
-    if (target != NULL)
+    BSShaderProperty* psp = apGeometry->target;
+    if (psp != NULL)
     {
-        target->ForEachTexture(object);
+        psp->ForEachTexture(object);
     }
     return true;
 }
@@ -2818,10 +2818,10 @@ struct Holder
 
 int BSShaderUtil_lambda_d171ebc8_operator_call(Holder* holder, Container* apGeometry)
 {
-    BSShaderProperty* object = apGeometry->object;
-    if (object != NULL)
+    BSShaderProperty* psp = apGeometry->object;
+    if (psp != NULL)
     {
-        object->ForEachTexture(holder->value);
+        psp->ForEachTexture(holder->value);
     }
     return BSVisit::Continue;
 }
@@ -3078,16 +3078,16 @@ void BSGraphics::FillCanMergeStruct(CanMergeStruct &arData,
                           pMaterial->spSmoothSpecTexture, (NiTexture *)0};
   if (pMaterial->GetType() == 2)
     pnitex[3] = pMaterial->spEnvironmentTexture;
-  for (unsigned int i = 0; i < 5; ++i) {
-    if (pnitex[i]) {
-      Texture *pTexture = pnitex[i]->pRendererTexture;
-      BSGraphics_gRenderer.GetTextureDimensions(pTexture, arData.uiWidth[i],
-                                         arData.uiHeight[i]);
-      arData.eFormat[i] = BSGraphics_gRenderer.GetTextureFormat(pTexture);
+  for (unsigned int j = 0; j < 5; ++j) {
+    if (pnitex[j]) {
+      Texture *ptex = pnitex[j]->pRendererTexture;
+      BSGraphics_gRenderer.GetTextureDimensions(ptex, arData.uiWidth[j],
+                                         arData.uiHeight[j]);
+      arData.eFormat[j] = BSGraphics_gRenderer.GetTextureFormat(ptex);
     } else {
-      arData.eFormat[i] = FORMAT_UNKNOWN;
-      arData.uiHeight[i] = 0;
-      arData.uiWidth[i] = 0;
+      arData.eFormat[j] = FORMAT_UNKNOWN;
+      arData.uiHeight[j] = 0;
+      arData.uiWidth[j] = 0;
     }
   }
   arData.b3c = pShaderProp->GetFlag(0x4000000);
@@ -3478,13 +3478,13 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) cons
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     Page* pPage = pHead;
-    unsigned int uiLeft = Size;
+    unsigned int uinumObj = Size;
     BSTObjectArenaBucket* pCurr = reinterpret_cast<BSTObjectArenaBucket*>(pCurrHeadPos);
     BSTObjectArenaBucket* pEnd = pPage->aBuckets + 32;
 
-    while (uiLeft != 0)
+    while (uinumObj != 0)
     {
-        --uiLeft;
+        --uinumObj;
         if (eResult != BSContainer::kContinue)
             break;
 
@@ -3544,11 +3544,11 @@ struct UnkCombineContext
 uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkCombineContext* a_context)
 {
     UnkShapeBlock* block = a_list->firstBlock;
-    uint32_t remaining = a_list->size;
+    uint32_t uinumObj = a_list->size;
     UnkShapeBucket* it = a_list->first;
     UnkShapeBucket* end = block->buckets + 0x20;
-    while (remaining) {
-        --remaining;
+    while (uinumObj) {
+        --uinumObj;
         if (it->count) {
             BSShaderUtil::CombineSortedObjects(*a_context->root, it->shapes, it->count, *a_context->flag);
         }
@@ -4338,21 +4338,21 @@ struct GeometryVisitor {
 // src: PC_PDB_2019 0x1428239c0
 BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const GeometryVisitor& visitor)
 {
-    BSVisitControl eResult = BSVISIT_CONTINUE;
+    BSVisitControl econtrol = BSVISIT_CONTINUE;
     if (apAVObject) {
-        BSGeometry* pGeometry = apAVObject->IsGeometry();
-        if (pGeometry) {
-            eResult = visitor(pGeometry);
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            econtrol = visitor(pgeom);
         } else {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode) {
-                unsigned int uiCount = pNode->m_kChildren.m_usSize;
-                for (unsigned int i = 0; i < uiCount && eResult != BSVISIT_STOP; ++i)
-                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.m_pBase[i], visitor);
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                unsigned int icount = pnode->m_kChildren.m_usSize;
+                for (unsigned int i = 0; i < icount && econtrol != BSVISIT_STOP; ++i)
+                    econtrol = TraverseScenegraphGeometries(pnode->m_kChildren.m_pBase[i], visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 
 }
@@ -5070,18 +5070,18 @@ struct DoEnableWeaponBlood
 
 BSVisit::BSVisitControl DoEnableWeaponBlood::operator()(NiAVObject* apAVObject)
 {
-    BSGeometry* pGeometry = apAVObject->IsGeometry();
-    if (pGeometry)
+    BSGeometry* pgeom = apAVObject->IsGeometry();
+    if (pgeom)
     {
-        BSShaderProperty* pProperty = pGeometry->pShaderProperty;
-        if (pProperty && pProperty->GetFlag(uiFlag) && !pProperty->GetFlag(35))
+        BSShaderProperty* pprop = pgeom->pShaderProperty;
+        if (pprop && pprop->GetFlag(uiFlag) && !pprop->GetFlag(35))
         {
-            pGeometry->SetSkinnedDecalsEnabled(!bEnabled);
-            pProperty->SetFlag(0x31, true);
-            BSGeometryRendererData* pRendererData = pGeometry->pRendererData;
-            if (pRendererData && pProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+            pgeom->SetSkinnedDecalsEnabled(!bEnabled);
+            pprop->SetFlag(0x31, true);
+            BSGeometryRendererData* pRendererData = pgeom->pRendererData;
+            if (pRendererData && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 pRendererData->usFlags &= 0xfe01;
-            pGeometry->pShaderProperty->iLastRenderPassState = 0x7fffffff;
+            pgeom->pShaderProperty->iLastRenderPassState = 0x7fffffff;
         }
     }
     return BSVisit::BSVISIT_CONTINUE;
@@ -5625,16 +5625,16 @@ extern "C" char* BSGraphics_pDefaultContext;
 
 void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode aeMode)
 {
-    DepthStencilExtraState* state;
+    DepthStencilExtraState* rshadowState;
     if (BSGraphics_pCurContext)
-        state = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pCurContext + 0x1b70);
+        rshadowState = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pCurContext + 0x1b70);
     else
-        state = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pDefaultContext + 0x1b70);
+        rshadowState = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pDefaultContext + 0x1b70);
 
     const uint32_t value = static_cast<uint32_t>(aeMode);
-    if (state->extraMode != value) {
-        state->flags |= 4u;
-        state->extraMode = value;
+    if (rshadowState->extraMode != value) {
+        rshadowState->flags |= 4u;
+        rshadowState->extraMode = value;
     }
 }
 

@@ -413,28 +413,28 @@ extern "C" const hknpBody* bhkNPCollisionObject_GetBody(const bhkNPCollisionObje
 // MagicUtilities::IsValidTelekinesisRef
 bool MagicUtilities_IsValidTelekinesisRef(TESObjectREFR* apRef)
 {
-    bool bValid = false;
+    bool bvalid = false;
     if (apRef == pcachedREFR) {
         return bcachedResult;
     }
     if (apRef) {
         if (apRef->data_objectReference->formType != 0x1f) {
-            bhkNPCollisionObject* pCollision = bhkUtilFunctions_FindFirstCollisionObject(apRef->Get3D());
+            bhkNPCollisionObject* pcol = bhkUtilFunctions_FindFirstCollisionObject(apRef->Get3D());
             hknpBodyId bodyId;
-            if (pCollision && bhkNPCollisionObject_GetBodyId(pCollision, &bodyId)->value != 0x7fffffff) {
-                const hknpBody* pBody = bhkNPCollisionObject_GetBody(pCollision);
-                if (pBody && !(pBody->flags & 5)) {
-                    uint32_t layer = pBody->collisionFilterInfo & 0x7f;
+            if (pcol && bhkNPCollisionObject_GetBodyId(pcol, &bodyId)->value != 0x7fffffff) {
+                const hknpBody* pbody = bhkNPCollisionObject_GetBody(pcol);
+                if (pbody && !(pbody->flags & 5)) {
+                    uint32_t layer = pbody->collisionFilterInfo & 0x7f;
                     if (layer - 4 <= 1 || layer == 0x1d) {
-                        bValid = true;
+                        bvalid = true;
                     }
                 }
             }
         }
         pcachedREFR = apRef;
-        bcachedResult = bValid;
+        bcachedResult = bvalid;
     }
-    return bValid;
+    return bvalid;
 }
 }   // namespace ns_MagicUtilities_IsValidTelekinesisRef
 
@@ -1105,9 +1105,9 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
         EffectSetting* data2 = apItem->data10;
         if (data2) {
             if (data2->data_eArchetype == 0x12) {
-                SubObject* sub = data2->data_pAssociatedForm;
-                if (sub && sub->marker1A == 0x2d) {
-                    ThirdObject* third = sub->linked1B8;
+                SubObject* pform = data2->data_pAssociatedForm;
+                if (pform && pform->marker1A == 0x2d) {
+                    ThirdObject* third = pform->linked1B8;
                     if (third && third->type1AC == 3)
                         bSummonsExtraLargeCreature = true;
                 }
@@ -1748,13 +1748,13 @@ int MagicUtilities_lambda_676bdbe2_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
 void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int aeType, Query* arFunc) {
-    for (Item* item : owner->lists[aeType]) {
-        if (item) {
+    for (Item* pform : owner->lists[aeType]) {
+        if (pform) {
             int kind = *arFunc->wanted;
-            if (kind == 10 || item->kind == kind) {
-                bool disabled = ((item->flags >> 1) & 1) != 0;
+            if (kind == 10 || pform->kind == kind) {
+                bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (MagicUtilities_lambda_676bdbe2_operator_call(arFunc->target, item) == 0)
+                    if (MagicUtilities_lambda_676bdbe2_operator_call(arFunc->target, pform) == 0)
                         break;
                 }
             }

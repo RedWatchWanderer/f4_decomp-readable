@@ -1582,21 +1582,21 @@ uint32_t BSTArray_Add_CollectQualifyingSubgraphsHelperData(
 {
     ScrapAllocatorFunctor functor(&thisPtr->allocator);
     uint32_t capacity = thisPtr->allocator.capacity;
-    uint32_t index = thisPtr->base.AddUninitialized(
+    uint32_t iindex = thisPtr->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, 0x30u);
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         CollectQualifyingSubgraphsHelperData* record =
-            static_cast<CollectQualifyingSubgraphsHelperData*>(thisPtr->allocator.data) + index;
+            static_cast<CollectQualifyingSubgraphsHelperData*>(thisPtr->allocator.data) + iindex;
         if (record != nullptr) {
             BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(record, aP1);
             record->identifier = aP0->identifier;
             record->flags = aP2;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CollectQualifyingSubgraphsHelperData
 
@@ -1626,17 +1626,17 @@ uint32_t BSTArray_Add_BGSInteractionUtils(Array* pThis, void* aP0, void* aP1, vo
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_pArray = pThis;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (idx != 0xFFFFFFFFu) {
-        void* pElem = reinterpret_cast<uint8_t*>(pThis->m_o8) + (static_cast<size_t>(idx) << 5);
+    if (iindex != 0xFFFFFFFFu) {
+        void* pElem = reinterpret_cast<uint8_t*>(pThis->m_o8) + (static_cast<size_t>(iindex) << 5);
         if (pElem != nullptr) {
             BGSBehaviorRootData_ctor_BSFixedString(pElem, aP0, aP1, aP2, aP3);
         }
     }
 
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInteractionUtils_2
 
@@ -1727,10 +1727,10 @@ uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t aP
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        Elem* pDst = &pThis->m_o8[idx];
+    if (iindex != 0xFFFFFFFF) {
+        Elem* pDst = &pThis->m_o8[iindex];
         if (pDst) {
             pDst->m_o0 = *aP3;
             BSFixedString_ctor_2(&pDst->m_o8, aP1);
@@ -1738,7 +1738,7 @@ uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t aP
             pDst->m_o18 = aP0;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CollectQualifyingIdlesHelperData
 
@@ -1872,15 +1872,15 @@ struct NameTable
 int32_t NameTable::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    int32_t index = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
-    if (index == -1)
+    int32_t uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    if (uielementIndex == -1)
     {
-        index = count;
+        uielementIndex = count;
         void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve();
         if (slot)
             BSFixedString_ctor_2(slot, arValue);
     }
-    return index;
+    return uielementIndex;
 }
 }   // namespace ns_AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32
 
@@ -2398,17 +2398,17 @@ typedef bool (*EntryPredicate)(SearchEntry* entry, void* context);
 uint32_t Find_CollectQualifyingSubgraphsHelperData(SearchCollection* arArray, void* arValue,
                        uint32_t aiStartIndex, EntryPredicate arFunctor)
 {
-    const uint32_t count = arArray->count;
+    const uint32_t isize = arArray->count;
     const uint32_t invalidIndex = static_cast<uint32_t>(-1);
-    uint32_t found = invalidIndex;
-    for (uint32_t index = aiStartIndex; index < count && found == invalidIndex; ++index)
+    uint32_t iretIndex = invalidIndex;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == invalidIndex; ++i)
     {
-        if (arFunctor(&arArray->entries[index], arValue))
+        if (arFunctor(&arArray->entries[i], arValue))
         {
-            found = index;
+            iretIndex = i;
         }
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_CollectQualifyingSubgraphsHelperData
 
@@ -3231,8 +3231,8 @@ CollectMarkerDataFunctor* CollectMarkerDataFunctor_ctor(CollectMarkerDataFunctor
     self->InteractingSex = aInteractingSex;
     self->bQueryFirst = 0;
     self->bEntering = abEntering;
-    void* handle = TESObjectREFR_IsFurniture(&arInteractionRef) ? arInteractionRef.data_pObjectReference : 0;
-    if (abForPlayer && handle && TESFurniture_IsFirstOnly(&arInteractionRef))
+    void* pfurniture = TESObjectREFR_IsFurniture(&arInteractionRef) ? arInteractionRef.data_pObjectReference : 0;
+    if (abForPlayer && pfurniture && TESFurniture_IsFirstOnly(&arInteractionRef))
     {
         self->bQueryFirst = 1;
         return self;
@@ -4482,11 +4482,11 @@ struct HitRecordArray {
 // Appends a copy of record and returns its index (or -1).
 uint32_t HitRecordArray::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Add(const HitRecord* record) {
     uint32_t cap = allocator.capacity;
-    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&allocator), cap, sizeof(HitRecord));
-    if (index != static_cast<uint32_t>(-1)) {
-        new (&static_cast<HitRecord*>(allocator.data)[index]) HitRecord(*record);
+    uint32_t iindex = base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&allocator), cap, sizeof(HitRecord));
+    if (iindex != static_cast<uint32_t>(-1)) {
+        new (&static_cast<HitRecord*>(allocator.data)[iindex]) HitRecord(*record);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1401a1460  bscore/BSTArray.inl:616
@@ -4524,14 +4524,14 @@ struct ElementArray {
 uint32_t ElementArray::BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Add()
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(Element));
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(Element));
     // The functor's destructor.
     *reinterpret_cast<const void* const**>(&functor) = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff)
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<Element*>(allocator.data) + index) Element;
+        new (static_cast<Element*>(allocator.data) + iindex) Element;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Add
 
@@ -5318,13 +5318,13 @@ struct InnerArrayList {
 
 // Destroys count inner arrays starting at index.
 void BSTArray_DestructItems_CollectQualifyingSubgraphsHelperData(InnerArrayList* list, uint32_t aiStartIndex, uint32_t aiCount) {
-    InnerArray* inner = &list->data[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++inner) {
-        if (inner->data) {
-            BSScrapArrayAllocator_Deallocate(inner);
-            inner->base.size = 0;
+    InnerArray* ploc = &list->data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc->data) {
+            BSScrapArrayAllocator_Deallocate(ploc);
+            ploc->base.size = 0;
         }
-        BSTArrayBase_dtor(&inner->base);
+        BSTArrayBase_dtor(&ploc->base);
     }
 }
 }   // namespace ns_BSTArray_DestructItems_CollectQualifyingSubgraphsHelperData

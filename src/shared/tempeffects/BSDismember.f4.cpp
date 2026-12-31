@@ -1199,8 +1199,8 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
     if (arLimbreplacement) {
         NiAVObject* pObject = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
         if ((arInput.bExplode && arInput.eLimb == ::BGSBodyPartDefs::LIMB_TORSO) || arLimbreplacement) {
-            BGSBodyPartData* pBodyPartData = pActor->GetBodyPartData();
-            pActor->ProcessNonLethalDismemberment(pBodyPartData ? pBodyPartData->GetBodyPart(arInput.eLimb) : 0);
+            BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();
+            pActor->ProcessNonLethalDismemberment(pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0);
             ProcessDismemberedLimb(arInput, arLimbreplacement, aspPrevLimbReplacement);
             if (arLimbreplacement) {
                 BSDismembermentLimbExtraData* pExtraData = new BSDismembermentLimbExtraData(arInput.eLimb, (BSDismembermentLimbExtraData::GEOMETRY_TYPE)0);
@@ -1375,9 +1375,9 @@ bhkNPCollisionObject *FindFirstCollisionObject(NiAVObject *apObject);
 namespace {
 // src: PC_PDB_2019 0x1402b27c0
 void FixRootBoneCollision(NiPointer<NiNode> &arspRootBone) {
-  bhkNPCollisionObject *collision = bhkUtilFunctions::FindFirstCollisionObject(arspRootBone);
-  NiPointer<NiNode> node(collision && collision->m_pkSceneObject
-                            ? collision->m_pkSceneObject->IsNode()
+  bhkNPCollisionObject *pfirstColObj = bhkUtilFunctions::FindFirstCollisionObject(arspRootBone);
+  NiPointer<NiNode> node(pfirstColObj && pfirstColObj->m_pkSceneObject
+                            ? pfirstColObj->m_pkSceneObject->IsNode()
                             : nullptr);
   if (node != arspRootBone && node && node->m_pkParent) {
     NiUpdateData updateData;
@@ -1600,16 +1600,16 @@ namespace
         bool appliedData = false;
         if (arLimbPhysicsLoadData.Size)
         {
-            NiAVObject* p3D = arRefr.Get3D();
-            if (p3D)
+            NiAVObject* p3d = arRefr.Get3D();
+            if (p3d)
             {
-                NiAVObject* pObject = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
-                if (pObject)
+                NiAVObject* pseveredLimbNode = BSUtilities::GetObjectByName(p3d, FixedStrings_strLimbNodeName, true, true);
+                if (pseveredLimbNode)
                 {
                     bhkWorldLock lock(arRefr.pParentCell ? arRefr.pParentCell->GetbhkWorld() : 0, bhkWorldLock::kWrite);
                     LimbPhysicsArena::iterator limbPhysicsLoadDataIter = arLimbPhysicsLoadData.begin();
                     if (limbPhysicsLoadDataIter != arLimbPhysicsLoadData.end())
-                        BSVisit::TraverseScenegraphNPCollision(pObject, ApplyLimbLoadDataFunctor(limbPhysicsLoadDataIter, appliedData, arLimbPhysicsLoadData));
+                        BSVisit::TraverseScenegraphNPCollision(pseveredLimbNode, ApplyLimbLoadDataFunctor(limbPhysicsLoadDataIter, appliedData, arLimbPhysicsLoadData));
                 }
             }
         }

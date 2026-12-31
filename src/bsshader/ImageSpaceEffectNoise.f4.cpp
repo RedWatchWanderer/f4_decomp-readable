@@ -107,15 +107,15 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* apManager, ImageSpaceEffect
     if (!bUtilityBuffersInitialized) {
         InitializeUtilityBuffers();
     }
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    ImageSpaceShader* shader = ImageSpaceShader::FromEffect(apManager->GetEffect(150));
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    kEffectParams.SetAt(0, param);
-    SetEffect(0, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(150));
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    kEffectParams.SetAt(0, pparam);
+    SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
 
-    param = new ImageSpaceShaderParam();
-    shader = ImageSpaceShader::FromEffect(apManager->GetEffect(151));
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    kEffectParams.SetAt(1, param);
-    SetEffect(1, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
+    pparam = new ImageSpaceShaderParam();
+    pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(151));
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    kEffectParams.SetAt(1, pparam);
+    SetEffect(1, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
 }

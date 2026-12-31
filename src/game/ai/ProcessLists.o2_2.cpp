@@ -368,15 +368,15 @@ void ProcessLists::UpdateActorAnimScenegraph(const NiPointer<Actor>& aspActor)
 		if (sp3D)
 			sp3D->IncRefCount();
 		bool bVisible = TestVisibility(sp3D);
-		AIProcess* pProcess = aspActor.m_pObject->currentProcess;
-		if (pProcess) {
-			pProcess->CheckForExpiredDetectionEvent();
+		AIProcess* pprocess = aspActor.m_pObject->currentProcess;
+		if (pprocess) {
+			pprocess->CheckForExpiredDetectionEvent();
 			aspActor.m_pObject->UpdateNonRenderSafe(appTimer_fDelta);
-			if (pProcess != aspActor.m_pObject->currentProcess)
-				pProcess = aspActor.m_pObject->currentProcess;
+			if (pprocess != aspActor.m_pObject->currentProcess)
+				pprocess = aspActor.m_pObject->currentProcess;
 			else if (bVisible)
-				pProcess->CalculateLightValue(aspActor.m_pObject, false);
-			pProcess->ResolveEquipmentQueue(aspActor.m_pObject);
+				pprocess->CalculateLightValue(aspActor.m_pObject, false);
+			pprocess->ResolveEquipmentQueue(aspActor.m_pObject);
 			hknpBSWorld::DeferPhysicsCommands(true);
 			aspActor.m_pObject->UpdateQueuedScenegraph();
 			hknpBSWorld::DeferPhysicsCommands(false);

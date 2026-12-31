@@ -199,11 +199,11 @@ bool BroadcastEventManager::LoadGame(
     const BSStorage &aStorage, bool &arDataValid, const char *aEventType,
     const BSScript::IVirtualMachine &aVM) {
   BSAutoLock<BSSpinLock> lock(EventLock);
-  unsigned count = 0;
-  bool success = !aStorage.ReadValue(count);
+  unsigned eventCount = 0;
+  bool success = !aStorage.ReadValue(eventCount);
   unsigned long long objectID = 0;
   BSScript::ObjectPtr spobject;
-  for (unsigned i = 0; i < count && success; ++i) {
+  for (unsigned i = 0; i < eventCount && success; ++i) {
     success = !aStorage.ReadValue(objectID);
     if (success) {
       if (aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface,

@@ -258,12 +258,12 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
         upd.FadeNodeDepth = 0;
         upd.fTime = 0.0f;
         NiAVObject_Update(apShape, &upd);
-        BSTriShape* marker = static_cast<BSTriShape*>(NiObject_Clone(apShape));
+        BSTriShape* pmarker = static_cast<BSTriShape*>(NiObject_Clone(apShape));
         for (unsigned int row = 0; row < 3; ++row)
-            marker->m_kLocal.m_Rotate.m_pEntry[row] = apShape->m_kWorld.m_Rotate.m_pEntry[row];
-        marker->m_kLocal.m_Translate = apShape->m_kWorld.m_Translate;
-        NiAVObject_Update(marker, &upd);
-        BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(&markers, marker);
+            pmarker->m_kLocal.m_Rotate.m_pEntry[row] = apShape->m_kWorld.m_Rotate.m_pEntry[row];
+        pmarker->m_kLocal.m_Translate = apShape->m_kWorld.m_Translate;
+        NiAVObject_Update(pmarker, &upd);
+        BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(&markers, pmarker);
     }
 }
 }   // namespace ns_BSMeshCombiner_AddTriShape

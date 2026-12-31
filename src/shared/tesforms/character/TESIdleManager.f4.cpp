@@ -376,23 +376,23 @@ bool TESIdleManager::CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apT
 
     for (IDLE_ANIM_ROOT* pAnimRoot : animRootArray)
     {
-        TESIdleForm* idleForm = static_cast<TESIdleForm*>(pAnimRoot->ActionAnimA.GetFormAt(arAction.uiIndex));
-        if (idleForm && ((uint8_t)(idleForm->iFormFlags >> 5) & 1) == 0)
+        TESIdleForm* pidleRoot = static_cast<TESIdleForm*>(pAnimRoot->ActionAnimA.GetFormAt(arAction.uiIndex));
+        if (pidleRoot && ((uint8_t)(pidleRoot->iFormFlags >> 5) & 1) == 0)
         {
             CollectIdleFunctor functor = { &arActionRef, &apTargetRef, &arIdleArray };
 
-            bool result = functor(idleForm);
+            bool result = functor(pidleRoot);
             if (result == true)
             {
-                if (idleForm->pChildIdles)
+                if (pidleRoot->pChildIdles)
                 {
                     uint32_t uiChildIndex = 0;
                     bool bFinished = false;	// Q14: loop finished flag, kept for the bytes (the PDB lists no such local)
                     do
                     {
-                        if (uiChildIndex >= idleForm->pChildIdles->uiSize)
+                        if (uiChildIndex >= pidleRoot->pChildIdles->uiSize)
                             break;
-                        TESIdleForm* childIdle = static_cast<TESIdleForm*>(idleForm->pChildIdles->pFormData[uiChildIndex]);
+                        TESIdleForm* childIdle = static_cast<TESIdleForm*>(pidleRoot->pChildIdles->pFormData[uiChildIndex]);
                         if (childIdle)
                             TESIdleForm_ForEachIdle_lambda_75c70356(childIdle, functor);
                         ++uiChildIndex;

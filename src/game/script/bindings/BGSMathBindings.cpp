@@ -738,8 +738,8 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_int_float(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
@@ -827,8 +827,8 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t page = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, page)) : A1();
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
 }
 
@@ -1038,9 +1038,9 @@ bool NativeFunction2<StaticFunctionTag, float, float, float >::MarshallAndDispat
     uint32_t auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const {
-    uint32_t page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-    float arg1 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 0, page, arVM);
-    float arg2 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 1, page, arVM);
+    uint32_t uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    float arg1 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
+    float arg2 = TypeTraits<float >::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
     return BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings(arSelf, pStub, arg1, arg2, &arVM, auiStackID, arRetVal);
 }
 

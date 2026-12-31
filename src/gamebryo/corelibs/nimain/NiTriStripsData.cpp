@@ -70,12 +70,12 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
         bool bHasList;
         kStream.Read(bHasList);
         if (bHasList) {
-            unsigned count = static_cast<unsigned short>(m_usTriangles + 2 * m_usStrips);
+            unsigned uiStripLengthSum = static_cast<unsigned short>(m_usTriangles + 2 * m_usStrips);
             if (GetGroup())
-                m_pusStripLists = static_cast<unsigned short*>(GetGroup()->Allocate(count * sizeof(unsigned short)));
+                m_pusStripLists = static_cast<unsigned short*>(GetGroup()->Allocate(uiStripLengthSum * sizeof(unsigned short)));
             else
-                m_pusStripLists = static_cast<unsigned short*>(NiMalloc_uint64(count * sizeof(unsigned short)));
-            kStream.m_pkIstr->Read(m_pusStripLists, count * sizeof(unsigned short));
+                m_pusStripLists = static_cast<unsigned short*>(NiMalloc_uint64(uiStripLengthSum * sizeof(unsigned short)));
+            kStream.m_pkIstr->Read(m_pusStripLists, uiStripLengthSum * sizeof(unsigned short));
         }
     }
 }

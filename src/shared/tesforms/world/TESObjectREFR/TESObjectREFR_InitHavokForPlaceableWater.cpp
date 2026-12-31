@@ -174,7 +174,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
   TESObjectCELL *cell = self->pParentCell;
   if (!cell)
     return;
-  bhkWorld *world = TESObjectCELL_GetbhkWorld(cell);
+  bhkWorld *pw = TESObjectCELL_GetbhkWorld(cell);
   unsigned char autoWater;
   if (self->IsWater()) {
     TESObjectACTI *activator = static_cast<TESObjectACTI *>(self->data.pObjectReference);
@@ -182,7 +182,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
   } else {
     autoWater = 0;
   }
-  if (!world)
+  if (!pw)
     return;
   TESWaterForm *water = self->data.pObjectReference->GetWaterType();
   if (autoWater) {
@@ -211,7 +211,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
     if (!TESObjectCELL_QAutoWater(self->pParentCell) ||
         !EqualBounds(TESObjectCELL_QAutoWater(self->pParentCell)->Aabb, aabb)) {
       void *memory = BGSWaterCollisionManager_AutoWater_operator_new(sizeof(AutoWater));
-      AutoWater *plane = memory ? BGSWaterCollisionManager_AutoWater_ctor(memory, aabb, *world) : 0;
+      AutoWater *plane = memory ? BGSWaterCollisionManager_AutoWater_ctor(memory, aabb, *pw) : 0;
       ExtraDataList_SetWater(self->spExtraList.pPtr, plane);
       TESObjectCELL_SetAutoWater(self->pParentCell, plane);
       plane->pWaterType = water;
@@ -232,14 +232,14 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
           actions = ExtraDataList_GetWaterCurrentActionArray(self->pParentCell->GetExtraList(), true, 6);
           BSCurrent_ActionArray_Add(actions, linear, angular);
         } else {
-          Action *action = BSCurrent_ActionArray_GetFirstActionOfType(actions, Action::Velocity, 0);
-          if (action) {
-            __m128 lastAngular = action->angular;
+          Action *paction = BSCurrent_ActionArray_GetFirstActionOfType(actions, Action::Velocity, 0);
+          if (paction) {
+            __m128 lastAngular = paction->angular;
             const __m128 zero = _mm_setzero_ps();
-            if (_mm_movemask_ps(_mm_cmpeq_ps(action->linear, zero)) == 15)
-              BSCurrent_Velocities_SetVel(linear, action->linear);
+            if (_mm_movemask_ps(_mm_cmpeq_ps(paction->linear, zero)) == 15)
+              BSCurrent_Velocities_SetVel(linear, paction->linear);
             if (_mm_movemask_ps(_mm_cmpeq_ps(lastAngular, zero)) == 15)
-              BSCurrent_Velocities_SetVel(angular, action->angular);
+              BSCurrent_Velocities_SetVel(angular, paction->angular);
           }
         }
       }
@@ -252,8 +252,8 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
     bhkNPCollisionObject *pcolObj = 0;
     BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(root, FindCollision(pcolObj));
     if (pcolObj) {
-      WorldLock lock(world);
-      pcolObj->methods->AddToWorld(pcolObj, *world);
+      WorldLock lock(pw);
+      pcolObj->methods->AddToWorld(pcolObj, *pw);
       void *memory = operator_new(sizeof(bhkPlaceableWater));
       bhkPlaceableWater *plane = memory ? BGSWaterCollisionManager_bhkPlaceableWater_ctor(memory, pcolObj) : 0;
       ExtraDataList_SetWater(self->spExtraList.pPtr, plane);

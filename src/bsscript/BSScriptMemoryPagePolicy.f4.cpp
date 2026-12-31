@@ -84,10 +84,10 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
     AllocationStatus status = ALLOC_SUCCESS;
     DisposePage(apNewPage);
     LockGuard guard(&kDataLock);
-    uint32_t sz = (auiSizeInBytes > uiMinPageSizeC) ? auiSizeInBytes : uiMinPageSizeC;
-    if (uiMaxAllocatedMemoryC > uiCurrentMemorySize && (uiMaxAllocatedMemoryC - uiCurrentMemorySize) >= sz) {
-        if (BSScript_IMemoryPagePolicy_CreatePage(sz, &apNewPage)) {
-            uiCurrentMemorySize += sz;
+    uint32_t uiallocSize = (auiSizeInBytes > uiMinPageSizeC) ? auiSizeInBytes : uiMinPageSizeC;
+    if (uiMaxAllocatedMemoryC > uiCurrentMemorySize && (uiMaxAllocatedMemoryC - uiCurrentMemorySize) >= uiallocSize) {
+        if (BSScript_IMemoryPagePolicy_CreatePage(uiallocSize, &apNewPage)) {
+            uiCurrentMemorySize += uiallocSize;
         } else {
             status = ALLOC_FAILURE;
         }
@@ -99,8 +99,8 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
             outOfMem = true;
         } else {
             bOutOfMemory = bIgnoreMemoryLimit;
-            if (BSScript_IMemoryPagePolicy_CreatePage(sz, &apNewPage)) {
-                uiCurrentMemorySize += sz;
+            if (BSScript_IMemoryPagePolicy_CreatePage(uiallocSize, &apNewPage)) {
+                uiCurrentMemorySize += uiallocSize;
                 uint32_t excess = uiCurrentMemorySize - uiMaxAllocatedMemoryC;
                 uiMaxAdditionalAllocations = (uiMaxAdditionalAllocations > excess) ? uiMaxAdditionalAllocations : excess;
             } else {

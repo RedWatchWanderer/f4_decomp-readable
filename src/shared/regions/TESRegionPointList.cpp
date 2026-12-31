@@ -989,7 +989,7 @@ void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* head, ReleaseNode apDealloc
 {
     while (head->next)
     {
-        ListNode* following = head->next->next;
+        ListNode* pkSave = head->next->next;
         head->next->next = 0;
         if (apDeallocateFn)
         {
@@ -1006,7 +1006,7 @@ void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* head, ReleaseNode apDealloc
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
             }
         }
-        head->next = following;
+        head->next = pkSave;
     }
     head->value = 0;
 }

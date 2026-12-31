@@ -173,19 +173,19 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     }
     kCachedPlanes[0].m_uiActivePlanes = 0;
     kCachedPlanes[1].m_uiActivePlanes = 0;
-    unsigned int uiSet = 0;
-    unsigned int uiPlane = 0;
+    unsigned int uiplaneset = 0;
+    unsigned int uiplaneindex = 0;
     for (unsigned int i = 0; i < uiHullLength; i++) {
       NiPoint3A knewpoint(kviewpos);
-      const NiPoint3A &kvertex = kCachedVertices[uiHullIndex[i]];
+      const NiPoint3A &k0 = kCachedVertices[uiHullIndex[i]];
       const NiPoint3A &knext = kCachedVertices[uiHullIndex[(i + 1) % uiHullLength]];
-      NiPoint3A k2 = kvertex - knewpoint + kvertex;
-      kCachedPlanes[uiSet].EnablePlane(uiPlane);
-      kCachedPlanes[uiSet].m_akCullingPlanes[uiPlane] = NiPlane(kvertex, k2, knext);
-      uiPlane++;
-      if (uiPlane >= 6) {
-        uiPlane = 0;
-        uiSet++;
+      NiPoint3A k2 = k0 - knewpoint + k0;
+      kCachedPlanes[uiplaneset].EnablePlane(uiplaneindex);
+      kCachedPlanes[uiplaneset].m_akCullingPlanes[uiplaneindex] = NiPlane(k0, k2, knext);
+      uiplaneindex++;
+      if (uiplaneindex >= 6) {
+        uiplaneindex = 0;
+        uiplaneset++;
       }
     }
     for (unsigned int i = 0; i < 6; i++) {
@@ -194,13 +194,13 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
       if (kplane.WhichSide(kviewpos) == NiPlane::POSITIVE_SIDE) {
         iSecondaryFacePlanes[i] = -1;
       } else {
-        kCachedPlanes[uiSet].EnablePlane(uiPlane);
-        kCachedPlanes[uiSet].m_akCullingPlanes[uiPlane] = kplane;
-        iSecondaryFacePlanes[i] = (uiSet << 8) | uiPlane;
-        uiPlane++;
-        if (uiPlane >= 6) {
-          uiPlane = 0;
-          uiSet++;
+        kCachedPlanes[uiplaneset].EnablePlane(uiplaneindex);
+        kCachedPlanes[uiplaneset].m_akCullingPlanes[uiplaneindex] = kplane;
+        iSecondaryFacePlanes[i] = (uiplaneset << 8) | uiplaneindex;
+        uiplaneindex++;
+        if (uiplaneindex >= 6) {
+          uiplaneindex = 0;
+          uiplaneset++;
         }
       }
     }

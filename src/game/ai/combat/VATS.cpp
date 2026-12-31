@@ -2109,8 +2109,8 @@ void VATS::VATS_GetUpdateMult(Form* apUpdatingRef)
 {
     if (apUpdatingRef)
     {
-        Form* actor = apUpdatingRef->formType == 0x41 ? apUpdatingRef : NULL;
-        if (actor && (actor == TESObjectREFR_pPlayerRefr || (spStranger && actor == spStranger)))
+        Form* pactor = apUpdatingRef->formType == 0x41 ? apUpdatingRef : NULL;
+        if (pactor && (pactor == TESObjectREFR_pPlayerRefr || (spStranger && pactor == spStranger)))
         {
             VATS_GetPlayerUpdateMult(this, apUpdatingRef);
             return;
@@ -2497,8 +2497,8 @@ void VATS::CreateVATSLight()
         void* value5;
         if (result2 != 0)
         {
-            void* result3 = NiPointLight_ctor(result2);
-            value5 = result3;
+            void* pnewlight = NiPointLight_ctor(result2);
+            value5 = pnewlight;
         }
         else
         {
@@ -2770,18 +2770,18 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
     }
 
     SceneSettings* settings = observer->controller->settings;
-    Reference* reference = *selected;
-    if (settings && reference && reference == loadedReference)
+    Reference* pfollowProjectile = *selected;
+    if (settings && pfollowProjectile && pfollowProjectile == loadedReference)
     {
         if (settings->primaryMode == 1 && !BGSCameraShot_GetLocationNode(settings))
         {
-            SceneNode* node = reference->Get3D();
+            SceneNode* node = pfollowProjectile->Get3D();
             BGSCameraShot_SetCameraLocation(observer->controller->settings, node);
         }
         SceneSettings* secondarySettings = observer->controller->settings;
         if (secondarySettings->secondaryMode == 1 && !BGSCameraShot_GetTargetNode(secondarySettings))
         {
-            SceneNode* node = reference->Get3D();
+            SceneNode* node = pfollowProjectile->Get3D();
             BGSCameraShot_SetCameraTarget(observer->controller->settings, node);
             VATSCameraContext_StartCameraImagespaceMod(observer->controller);
         }
@@ -4746,13 +4746,13 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
             shape->Release();
 
         void* systemStorage = Allocate(0x28, 0, false);
-        PhysicsSystem* system = systemStorage ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(systemStorage, data) : 0;
+        PhysicsSystem* psystem = systemStorage ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(systemStorage, data) : 0;
         data->Release();
 
         AllocationContext collisionContext;
         collisionContext.Enter(0x41);
         void* collisionStorage = Allocate(0x30, 0, false);
-        bhkNPCollisionObject* collision = collisionStorage ? bhkNPCollisionObject_ctor(collisionStorage, 0, system) : 0;
+        bhkNPCollisionObject* collision = collisionStorage ? bhkNPCollisionObject_ctor(collisionStorage, 0, psystem) : 0;
         Projectile_SetCollisionController(aspProjectile.object, collision);
         collision->Attach(worldOwner);
         collisionContext.Leave();
@@ -7134,13 +7134,13 @@ extern "C" void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode)
 void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> item_t;
-    item_t* item = reinterpret_cast<item_t*>(this->data) + aiStartIndex;
+    item_t* ploc = reinterpret_cast<item_t*>(this->data) + aiStartIndex;
     if (aiCount != 0)
     {
         unsigned __int64 remaining = aiCount;
         do
         {
-            VATSCommand* object = item->pPointee;
+            VATSCommand* object = ploc->pPointee;
 
             if (object)
             {
@@ -7165,7 +7165,7 @@ void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BS
                 }
             }
 
-            ++item;
+            ++ploc;
         } while (--remaining != 0);
     }
 }

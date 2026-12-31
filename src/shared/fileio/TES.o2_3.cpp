@@ -61,10 +61,10 @@ void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
 void RemoveEntriesMatchingSource(void* owner, const void* source)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
-    for (uint32_t index = 0; index < count; ++index) {
+    for (uint32_t i = 0; i < count; ++i) {
         void** entries = *reinterpret_cast<void***>(
             static_cast<uint8_t*>(owner) + 0x68);
-        uint8_t* entry = static_cast<uint8_t*>(entries[index]);
+        uint8_t* entry = static_cast<uint8_t*>(entries[i]);
         if (entry) {
             const void* entrySource = (entry[0x40] & 1)
                 ? 0
@@ -72,7 +72,7 @@ void RemoveEntriesMatchingSource(void* owner, const void* source)
             if (entrySource == source) {
                 TES_RemoveCellFromExteriorBuffer(owner, entry, true);
                 count = iExteriorBufferSize_uValue_str;
-                --index;
+                --i;
             }
         }
     }
@@ -125,11 +125,11 @@ bool TES::IsCoordInLoadedArea(const NiPoint3& aCoord)
     if (pInteriorCell)
         return true;
 
-    int iCellX = (int)FloorFloat(aCoord.x) >> 12;
-    int iCellY = (int)FloorFloat(aCoord.y) >> 12;
-    int iMinX = iCurrentGridX - (int)(uGridsToLoad_uValue_str >> 1);
-    int iMinY = iCurrentGridY - (int)(uGridsToLoad_uValue_str >> 1);
-    if (iCellX >= iMinX && iCellX < (int)(uGridsToLoad_uValue_str + iMinX) && iCellY >= iMinY && iCellY < (int)(uGridsToLoad_uValue_str + iMinY))
+    int icellx = (int)FloorFloat(aCoord.x) >> 12;
+    int icelly = (int)FloorFloat(aCoord.y) >> 12;
+    int istartingCellX = iCurrentGridX - (int)(uGridsToLoad_uValue_str >> 1);
+    int istartingCellY = iCurrentGridY - (int)(uGridsToLoad_uValue_str >> 1);
+    if (icellx >= istartingCellX && icellx < (int)(uGridsToLoad_uValue_str + istartingCellX) && icelly >= istartingCellY && icelly < (int)(uGridsToLoad_uValue_str + istartingCellY))
         return true;
     return false;
 }
@@ -302,15 +302,15 @@ void TES::GetLoadedAreaRect(tagRECT& aOutRect, float afOffsetInside)
 {
     int iHalfGrid = uGridsToLoad.uValue.u >> 1;
     int iMinX = iCurrentGridX - iHalfGrid;
-    int iMinY = iCurrentGridY - iHalfGrid;
-    int iMaxX = iCurrentGridX + iHalfGrid;
-    int iMaxY = iCurrentGridY + iHalfGrid;
-    int iOffset = (int)afOffsetInside;
+    int startingCellY = iCurrentGridY - iHalfGrid;
+    int endingCellX = iCurrentGridX + iHalfGrid;
+    int endingCellY = iCurrentGridY + iHalfGrid;
+    int ioffsetInside = (int)afOffsetInside;
 
-    aOutRect.left = (iMinX << 12) + iOffset;
-    aOutRect.bottom = (iMinY << 12) + iOffset;
-    aOutRect.right = ((iMaxX + 1) << 12) - iOffset;
-    aOutRect.top = ((iMaxY + 1) << 12) - iOffset;
+    aOutRect.left = (iMinX << 12) + ioffsetInside;
+    aOutRect.bottom = (startingCellY << 12) + ioffsetInside;
+    aOutRect.right = ((endingCellX + 1) << 12) - ioffsetInside;
+    aOutRect.top = ((endingCellY + 1) << 12) - ioffsetInside;
 }
 }   // namespace ns_TES_GetLoadedAreaRect
 
@@ -340,10 +340,10 @@ void* TES::LineIntersectsLoadedCells(void* aStartPt, void* aEndPt, NiPoint3& aOu
     loadedRect.d = ((cellY - half) << 12) + m;
     loadedRect.c = ((half + 1 + cellX) << 12) - m;
     loadedRect.b = ((half + 1 + cellY) << 12) - m;
-    void* result = 0;
+    void* pIntersectCell = 0;
     if (TES_LineVsRect(&loadedRect, aStartPt, aEndPt, &aOutputIntersectPt))
-        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aOutputIntersectPt.x, aOutputIntersectPt.y, extra, 0);
-    return result;
+        pIntersectCell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aOutputIntersectPt.x, aOutputIntersectPt.y, extra, 0);
+    return pIntersectCell;
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
 

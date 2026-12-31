@@ -84,20 +84,20 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
         return;
 
     void* refrMemory = MemoryManager::Instance().Allocate(0x110, 0x10, true);
-    TESObjectREFR* reference;
+    TESObjectREFR* ptempRef;
     if (refrMemory)
-        reference = new (refrMemory) TESObjectREFR();
+        ptempRef = new (refrMemory) TESObjectREFR();
     else
-        reference = 0;
-    TESForm_SetTemporary(reference);
-    reference->SetOwner(reinterpret_cast<WorkshopOwnerSource*>(pPlayer_2)->owner);
+        ptempRef = 0;
+    TESForm_SetTemporary(ptempRef);
+    ptempRef->SetOwner(reinterpret_cast<WorkshopOwnerSource*>(pPlayer_2)->owner);
 
     void* taskMemory = MemoryManager::Instance().Allocate(0xf8, 0, false);
     nsInventory3DManager::NewInventoryMenuItemLoadTask* task;
     if (taskMemory) {
         float scale = auiAvailableCount > 0 ? 0.0f : fWorkshopFadeOut3DAlpha_uValue_str;
         task = static_cast<nsInventory3DManager::NewInventoryMenuItemLoadTask*>(taskMemory);
-        nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(task, apForm, bound, reference, auiUniqueIndex, scale, 1);
+        nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(task, apForm, bound, ptempRef, auiUniqueIndex, scale, 1);
         task->pQueuedFileVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
         task->pPostFlushNotifyVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
     } else {

@@ -363,9 +363,9 @@ void CombatBehaviorChase::Enter() {
   Actor *target = sptarget.actor;
   controller = CurrentController();
   CombatState *state = controller->pCombatState;
-  CombatInventory *inventory = controller->pCombatInventory;
-  float maxRange = state->bTargetKnown ? inventory->fMaxRange : fCombatAcquireTargetRange_uValue_str;
-  float range = state->bTargetKnown ? inventory->fOptimalMinRange : fCombatAcquireTargetRange_uValue_str;
+  CombatInventory *pinventory = controller->pCombatInventory;
+  float maxRange = state->bTargetKnown ? pinventory->fMaxRange : fCombatAcquireTargetRange_uValue_str;
+  float range = state->bTargetKnown ? pinventory->fOptimalMinRange : fCombatAcquireTargetRange_uValue_str;
   NiPointer<CombatTargetLocation> sptargetLocation;
   if (CombatUtilities::CalculateMeleeDistanceSquared(attacker, target) <= maxRange * maxRange &&
       CombatTargetMapUtilities::ReserveCurrentLocation(attacker, target, sptargetLocation)) {

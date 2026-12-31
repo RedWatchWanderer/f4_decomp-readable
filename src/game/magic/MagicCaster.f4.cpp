@@ -668,8 +668,8 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
     BGSExplosion* pExplosion = pBaseEffect->GetExplosion(GetIsDualCasting());
     if (pExplosion)
     {
-        NiNode* pMagicNode = GetMagicNode();
-        NiMatrix3 rotMatrix = pMagicNode ? pMagicNode->m_kWorld.m_Rotate : NiMatrix3_IDENTITY;
+        NiNode* pnode = GetMagicNode();
+        NiMatrix3 rotMatrix = pnode ? pnode->m_kWorld.m_Rotate : NiMatrix3_IDENTITY;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hDesiredTarget);
         float fScale = 1.0f;
         if (GetIsDualCasting() && !apDominantEffect->pEffectSetting->IsExplosionScaleOverridden())
@@ -697,10 +697,10 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
     {
         // Q14: the units-per-foot value read before the area call
         const float fUnitsPerFoot = fMagicUnitsPerFoot_uValue_str;
-        float fArea = static_cast<float>(apDominantEffect->GetArea()) * fUnitsPerFoot;
-        if (fArea > 0.0f)
+        float farea = static_cast<float>(apDominantEffect->GetArea()) * fUnitsPerFoot;
+        if (farea > 0.0f)
         {
-            float fHalf = fArea * 0.5f;
+            float fHalf = farea * 0.5f;
             NiPoint3 kExtent(fHalf, fHalf, fHalf);
             hkAabb aabb;
             // Q14: the lower corner as the negated extent plus the source location
@@ -730,12 +730,12 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
                 if (pActor)
                 {
                     NiPointer<Actor> spActor(pActor);
-                    if (pActor != pCaster && pActor->Get3D() && !(pActor->GetDistanceSqFromPoint(arSourceLoc) > fArea * fArea) && !pActor->IsDead(false) && !pActor->GetGhost() && CheckWillKill(pActor, apSpell))
+                    if (pActor != pCaster && pActor->Get3D() && !(pActor->GetDistanceSqFromPoint(arSourceLoc) > farea * farea) && !pActor->IsDead(false) && !pActor->GetGhost() && CheckWillKill(pActor, apSpell))
                         ExplodeActor(pActor, arSourceLoc, apDominantEffect);
                 }
             }
 
-            if (pPlayer_2 && pPlayer_2 != pCaster && pPlayer_2->Get3D() && !(pPlayer_2->GetDistanceFromPoint(arSourceLoc) > fArea * fArea) && !pPlayer_2->IsDead(false) && !pPlayer_2->GetGhost() && CheckWillKill(pPlayer_2, apSpell))
+            if (pPlayer_2 && pPlayer_2 != pCaster && pPlayer_2->Get3D() && !(pPlayer_2->GetDistanceFromPoint(arSourceLoc) > farea * farea) && !pPlayer_2->IsDead(false) && !pPlayer_2->GetGhost() && CheckWillKill(pPlayer_2, apSpell))
                 ExplodeActor(pPlayer_2, arSourceLoc, apDominantEffect);
         }
     }
@@ -927,13 +927,13 @@ public:
 // src: PC_PDB_2019 0x140c66750
 void MagicCaster::FinishCast()
 {
-    MagicItem* pSpell = pCurrentSpell;
-    if (BSTSingletonSDMBase_pinstanceS_Projectile && pSpell && pSpell->GetCastingType() == 2 && pSpell->GetDelivery() == 2)
+    MagicItem* pcurrentSpell = pCurrentSpell;
+    if (BSTSingletonSDMBase_pinstanceS_Projectile && pcurrentSpell && pcurrentSpell->GetCastingType() == 2 && pcurrentSpell->GetDelivery() == 2)
     {
         ProjectileLaunchData data;
         data.pShooter = GetCasterStatsObject(false);
         const bool bDualCasting = GetIsDualCasting();
-        data.pProjectileBase = pSpell->GetAVEffect()->GetProjectile(bDualCasting);
+        data.pProjectileBase = pcurrentSpell->GetAVEffect()->GetProjectile(bDualCasting);
         data.eCastingSource = GetCastingSource();
         Projectile::FindMatchingProjectileFunctor functor;
         NiPointer<Projectile> spprojectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(data, functor);

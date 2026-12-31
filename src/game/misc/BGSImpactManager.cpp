@@ -204,7 +204,7 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
         pHandle1 = pSoundHandle1;
     if (arSD.pSoundHandle2 != nullptr)
         pHandle2 = arSD.pSoundHandle2;
-    bool sound1Played = false;
+    bool bsoundPlayed = false;
     bool result;
 
     if (arSD.pPool == nullptr)
@@ -212,19 +212,19 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
         if (arSD.bPlaySound1)
         {
             BGSSoundDescriptorForm* sound = arSD.rImpactData.pSound1;
-            sound1Played = PlayOneShot(pHandle1, sound, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
+            bsoundPlayed = PlayOneShot(pHandle1, sound, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
         }
         if (arSD.bPlaySound2)
             result = PlayOneShot(pHandle2, arSD.rImpactData.pSound2, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
         else
-            return sound1Played;
+            return bsoundPlayed;
     }
     else
     {
         if (arSD.bPlaySound1)
         {
             BGSSoundDescriptorForm* sound = arSD.rImpactData.pSound1;
-            sound1Played = BGSImpactManager_SoundHandlePool_PlayInstance(arSD.pPool, sound, arSD.rLocation, arSD.pObjectToFollow);
+            bsoundPlayed = BGSImpactManager_SoundHandlePool_PlayInstance(arSD.pPool, sound, arSD.rLocation, arSD.pObjectToFollow);
         }
         if (arSD.bPlaySound2)
         {
@@ -232,9 +232,9 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
             result = BGSImpactManager_SoundHandlePool_PlayInstance(arSD.pPool, sound, arSD.rLocation, arSD.pObjectToFollow);
         }
         else
-            return sound1Played;
+            return bsoundPlayed;
     }
-    if (result || sound1Played)
+    if (result || bsoundPlayed)
         return true;
     return false;
 }
@@ -721,18 +721,18 @@ static inline uint32_t GetWaterMaterial(Actor* actor)
 void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* arLocation)
 {
     TES* source = tes_2;
-    CellState* cell = source->pInteriorCell;
-    bool haveCell = cell != 0;
+    CellState* pcell = source->pInteriorCell;
+    bool haveCell = pcell != 0;
 
     if (!haveCell)
     {
         DataHandlerState* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         WorldSpaceState* world = TES_GetWorldSpace(source);
-        cell = TESDataHandler_GetCellFromWorldCoord(handler, arLocation->x, arLocation->y, world, haveCell);
+        pcell = TESDataHandler_GetCellFromWorldCoord(handler, arLocation->x, arLocation->y, world, haveCell);
     }
 
     *material = 0;
-    if (!cell)
+    if (!pcell)
         return;
 
     float depth = Actor_IsPointDeepUnderWater(arActor, arLocation, arActor->pParentCell, 0);
@@ -743,10 +743,10 @@ void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* ar
     }
     else
     {
-        bhkCharacterController* controller = Actor_GetCharController(arActor);
-        if (!controller)
+        bhkCharacterController* pcontroller = Actor_GetCharController(arActor);
+        if (!pcontroller)
             goto afterMaterial;
-        value = controller->eSupportMaterial;
+        value = pcontroller->eSupportMaterial;
     }
     *material = value;
 
@@ -756,19 +756,19 @@ afterMaterial:
     if (haveCell)
         return;
 
-    LandState* land = TESObjectCELL_GetLand(cell);
-    if (!land)
+    LandState* pland = TESObjectCELL_GetLand(pcell);
+    if (!pland)
         return;
 
     COORD_DATA cdata;
-    TESObjectLAND_GetCoordData(land, &cdata, arLocation, 1u);
-    LandTextureState* texture = TESObjectLAND_GetMainTexture_uchar(land, cdata.unk18, cdata.unk3c);
-    if (texture)
-        *material = TESLandTexture_GetHavokMaterialType(texture);
+    TESObjectLAND_GetCoordData(pland, &cdata, arLocation, 1u);
+    LandTextureState* plandTex = TESObjectLAND_GetMainTexture_uchar(pland, cdata.unk18, cdata.unk3c);
+    if (plandTex)
+        *material = TESLandTexture_GetHavokMaterialType(plandTex);
 
-    float height = 0.0f;
-    if (TESObjectCELL_GetLandHeight(cell, arLocation, height))
-        arLocation->z = height;
+    float fheight = 0.0f;
+    if (TESObjectCELL_GetLandHeight(pcell, arLocation, fheight))
+        arLocation->z = fheight;
 }
 }   // namespace ns_GetFootstepLocationDetails
 
@@ -845,15 +845,15 @@ bool PlayCollisionSound(const BGSMaterialType& arMType1, BGSMaterialType& arMTyp
         BGSImpactData* pData = pSet->GetImpactData(&arMType2);
         if (pData)
         {
-            bool bLoud = pData->pSound1 && !(fCollisionSoundHeavyThreshold_uValue_str > arEvt.fVelocity);
+            bool bplaySound2 = pData->pSound1 && !(fCollisionSoundHeavyThreshold_uValue_str > arEvt.fVelocity);
             BGSImpactManager::ImpactSoundData soundData;
             soundData.pImpactData = pData;
             soundData.pLocation = &arEvt.kPos;
             soundData.pObject = 0;
             soundData.pSound1 = 0;
             soundData.pSound2 = 0;
-            soundData.bPlaySound1 = !bLoud;
-            soundData.bPlaySound2 = bLoud;
+            soundData.bPlaySound1 = !bplaySound2;
+            soundData.bPlaySound2 = bplaySound2;
             soundData.bFlag = true;
             soundData.pPool = &CollisionPool;
             BGSImpactManager::ImpactSoundDebugData debugData;
@@ -2241,8 +2241,8 @@ bool PlayOneShot(BSSoundHandle* arSoundHandle, Object* apSoundForm, Subject* arL
 {
     if (apSoundForm && ImpactSoundDistanceTest(apSoundForm, arLocation))
     {
-        float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), arLocation);
-        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arSoundHandle, apSoundForm->member, value, 0x10, 0);
+        float fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), arLocation);
+        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arSoundHandle, apSoundForm->member, fdistance, 0x10, 0);
         if (apObjectToFollow)
             BSSoundHandle_SetObjectToFollow(arSoundHandle, apObjectToFollow);
         else
@@ -2319,29 +2319,29 @@ struct BGSImpactManagerDebugDatumArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool BGSImpactManagerDebugDatumArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize
 

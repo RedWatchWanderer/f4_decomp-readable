@@ -253,13 +253,13 @@ public:
 // src: PC_PDB_2019 0x141105ff0
 bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 {
-    CombatInventory* inventory = CombatBehaviorController_pCurrentThread->obj->controller->inventory;
-    CombatInventoryItem* item = inventory->equipment.GetItem((uint16_t)(1 << uiSlot));
-    if (item == spItem.object || !inventory->CanEquip(uiSlot, item)) {
-        if (!bEquipped || !spItem.object || inventory->IsItemEquipped(spItem.object))
+    CombatInventory* pcombatInventory = CombatBehaviorController_pCurrentThread->obj->controller->inventory;
+    CombatInventoryItem* pnewItem = pcombatInventory->equipment.GetItem((uint16_t)(1 << uiSlot));
+    if (pnewItem == spItem.object || !pcombatInventory->CanEquip(uiSlot, pnewItem)) {
+        if (!bEquipped || !spItem.object || pcombatInventory->IsItemEquipped(spItem.object))
             return false;
     }
-    spItem = item;
+    spItem = pnewItem;
     bEquipped = false;
     return true;
 }
@@ -1018,10 +1018,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, BG
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext

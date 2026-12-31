@@ -1517,10 +1517,10 @@ void Actor::MoveHavok(bool abForceRec)
     }
 
     bool bmoveBodies = false;
-    NiAVObject* p3D = TESObjectREFR::Get3D();
-    pcharController->SetSceneObject(p3D);
+    NiAVObject* pav = TESObjectREFR::Get3D();
+    pcharController->SetSceneObject(pav);
     if (pCurrentProcess && pCurrentProcess->GetPoseBound())
-        pCurrentProcess->GetPoseBound()->SetSceneObject(p3D);
+        pCurrentProcess->GetPoseBound()->SetSceneObject(pav);
 
     const bool bhasWorld = pworld != 0;
     if (bhasWorld && (bragdoll || !bsitSleepNormal))
@@ -1534,7 +1534,7 @@ void Actor::MoveHavok(bool abForceRec)
         const CFilter poseFilter(COL_LAYER_TRANSPARENT_WALL, uigroup);
         pCurrentProcess->GetPoseBound()->SetCollisionFilterInfo(poseFilter);
         CollisionGroupVisitor groupVisitor = { pworld, uigroup };
-        BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(p3D, groupVisitor);
+        BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(pav, groupVisitor);
 
         RagdollSystemUtils::RagdollInstanceCreated ragdollInstanceCreated;
         {
@@ -1549,17 +1549,17 @@ void Actor::MoveHavok(bool abForceRec)
             if (filter.GetLayer() == COL_LAYER_DEADBIP)
                 filter.SetNoCollideWithCharController();
             pcharController->SetCollisionFilterInfo(filter);
-            bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::KEYFRAMED, true, true, true);
+            bhkWorld::SetMotion(pav, hknpMotionPropertiesId::KEYFRAMED, true, true, true);
             pCurrentProcess->GetPoseBound()->VSlot045(pworld);
             KeyframedVisitor keyframedVisitor = { pworld };
-            BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(p3D, keyframedVisitor);
+            BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(pav, keyframedVisitor);
         }
 
         if (bragdoll)
         {
             const bool bflag = pCurrentProcess && pCurrentProcess->GetShouldWeaponsBeCulled();
             RagdollVisitor ragdollVisitor = { pworld, bflag };
-            BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(p3D, ragdollVisitor);
+            BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(pav, ragdollVisitor);
         }
 
         if (!bmoveBodies && (!bworldChanged || !bhasWorld))
@@ -1581,7 +1581,7 @@ void Actor::MoveHavok(bool abForceRec)
             }
             NiPointer<Actor> spmount;
             if (GetMount(spmount))
-                bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_CHARCONTROLLER, GetCharControllerFilter(spmount).GetSystemGroup());
+                bhkUtilFunctions::SetLayerAndGroup(pav, COL_LAYER_CHARCONTROLLER, GetCharControllerFilter(spmount).GetSystemGroup());
             if (!(IsDead(true) && bragdoll) && pCurrentProcess && pCurrentProcess->GetPoseBound())
                 pCurrentProcess->GetPoseBound()->VSlot046(pworld);
         }

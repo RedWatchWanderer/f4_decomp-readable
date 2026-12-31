@@ -1584,10 +1584,10 @@ bool ExamineMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
 {
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.handle);
-    const BGSInventoryItem::Stack* stack = item ? item->GetStackAt(entry.GetFirstStack()) : 0;
+    const BGSInventoryItem::Stack* pstack = item ? item->GetStackAt(entry.GetFirstStack()) : 0;
     BSScrapArray<NiPointer<TESObjectREFR> > containerToEvalA(1);
     containerToEvalA.PushBack(spSharedContainerRef);
-    return UIUtils::ShouldShowModSlot(apKeyword, item, stack, containerToEvalA);
+    return UIUtils::ShouldShowModSlot(apKeyword, item, pstack, containerToEvalA);
 }
 }   // namespace ns_ExamineMenu_ShouldShowModSlot
 

@@ -83,17 +83,17 @@ float NiTimeController::ComputeScaledTime(float time) {
   }
   lastTime = time;
   weightedLastTime += delta * frequency;
-  float value = weightedLastTime + phase;
+  float fScaledTime = weightedLastTime + phase;
   unsigned cycle = (flags >> 1) & 3;
   const unsigned short timeFlags = flags;
   if (hiKeyTime == sfLastHi && sfLastLo == loKeyTime &&
-      value == sfLastTime && seLastCycle == cycle)
+      fScaledTime == sfLastTime && seLastCycle == cycle)
     return sfLastScaled;
   float high = hiKeyTime;
   float low = loKeyTime;
   sfLastHi = high;
   sfLastLo = low;
-  sfLastTime = value;
+  sfLastTime = fScaledTime;
   seLastCycle = cycle;
   if (high != -FLT_MAX && low != FLT_MAX) {
 
@@ -101,35 +101,35 @@ float NiTimeController::ComputeScaledTime(float time) {
     case Loop: {
       float duration = high - low;
       if (duration != 0.0f) {
-        value = low + fmodf(value - low, duration);
-        if (value < low)
-          value += duration;
+        fScaledTime = low + fmodf(fScaledTime - low, duration);
+        if (fScaledTime < low)
+          fScaledTime += duration;
       } else
-        value = low;
+        fScaledTime = low;
       break;
     }
     case Reverse: {
       float duration = high - low;
       if (duration != 0.0f) {
-        float period = 2.0f * duration;
-        delta = fmodf(value, period);
+        float fDoubleSpan = 2.0f * duration;
+        delta = fmodf(fScaledTime, fDoubleSpan);
         if (delta < 0.0f)
-          delta += period;
-        value = delta > duration ? (period - delta) + low : low + delta;
+          delta += fDoubleSpan;
+        fScaledTime = delta > duration ? (fDoubleSpan - delta) + low : low + delta;
       } else
-        value = low;
+        fScaledTime = low;
       break;
     }
     }
   }
-  if (value > high)
-    value = high;
-  else if (value < low)
-    value = low;
+  if (fScaledTime > high)
+    fScaledTime = high;
+  else if (fScaledTime < low)
+    fScaledTime = low;
   if (static_cast<unsigned char>(timeFlags >> 4) & 1)
-    value = high - (value - low);
-  sfLastScaled = value;
-  return value;
+    fScaledTime = high - (fScaledTime - low);
+  sfLastScaled = fScaledTime;
+  return fScaledTime;
 }
 
 // @f4 0x142aeed60  gamebryo/corelibs/nimain/NiQuaternion.inl:220

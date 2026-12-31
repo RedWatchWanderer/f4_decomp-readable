@@ -470,12 +470,12 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
             const float fCastDepth = fUnsupportCastLengthS_uValue_str;
             float fGravityScale = fUnsupportedGravMultS_uValue_str;
             const float fHeight = arInput.GetCenterHeight();
-            const float fDistance = pickData.GetHitFraction() * (fHeight + fCastDepth);
+            const float fcastLenToHit = pickData.GetHitFraction() * (fHeight + fCastDepth);
             const hkSimdFloat32 gravityZ = gravity.getComponent<2>();
-            if (fDistance >= 0.0f && arInput.StepInfo.m_deltaTime > 0.0f && !gravityZ.equalZero().anyIsSet())
+            if (fcastLenToHit >= 0.0f && arInput.StepInfo.m_deltaTime > 0.0f && !gravityZ.equalZero().anyIsSet())
             {
                 const float fAcceleration =
-                    -(fDistance / (arInput.StepInfo.m_deltaTime * arInput.StepInfo.m_deltaTime));
+                    -(fcastLenToHit / (arInput.StepInfo.m_deltaTime * arInput.StepInfo.m_deltaTime));
                 const float fScale = fAcceleration / gravityZ;
                 if (fGravityScale >= fScale)
                     fGravityScale = fScale;

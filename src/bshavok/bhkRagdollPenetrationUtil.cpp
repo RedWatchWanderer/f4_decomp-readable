@@ -100,9 +100,9 @@ struct bhkRagdollPenetrationUtil {
 
 void bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
 {
-    for (uint32_t i = 0; i < ActiveSystems.size; ++i) {
-        ((RagdollConstrainedSystem**)ActiveSystems.data)[i]->bPenetrating = true;
-        hkaNpRagdollPenetrationDetector_resetBoneStates(((RagdollConstrainedSystem**)ActiveSystems.data)[i]->pDetectionUtil);
+    for (uint32_t ui = 0; ui < ActiveSystems.size; ++ui) {
+        ((RagdollConstrainedSystem**)ActiveSystems.data)[ui]->bPenetrating = true;
+        hkaNpRagdollPenetrationDetector_resetBoneStates(((RagdollConstrainedSystem**)ActiveSystems.data)[ui]->pDetectionUtil);
     }
 
     float scaledUpdateTime = real_447a0000 * bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;

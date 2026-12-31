@@ -41,15 +41,15 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* kCloning)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    NiStringsExtraData* clone = static_cast<NiStringsExtraData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(NiStringsExtraData), 0, false));
-    if (clone) {
-        NiExtraData_ctor(clone);
-        clone->strings = 0;
-        clone->vtable = &NiStringsExtraData_vftable;
-        clone->stringCount = 0;
+    NiStringsExtraData* pkObject = static_cast<NiStringsExtraData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(NiStringsExtraData), 0, false));
+    if (pkObject) {
+        NiExtraData_ctor(pkObject);
+        pkObject->strings = 0;
+        pkObject->vtable = &NiStringsExtraData_vftable;
+        pkObject->stringCount = 0;
     } else {
-        clone = 0;
+        pkObject = 0;
     }
-    NiStringsExtraData_CopyMembers(this, clone, kCloning);
-    return clone;
+    NiStringsExtraData_CopyMembers(this, pkObject, kCloning);
+    return pkObject;
 }

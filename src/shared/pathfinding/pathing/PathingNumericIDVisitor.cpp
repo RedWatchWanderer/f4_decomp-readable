@@ -82,9 +82,9 @@ public:
 
 void PathingNumericIDVisitor::FixupNumericID(unsigned int& arInOutID)
 {
-    unsigned int uiNewID = arInOutID;
-    CheckinIDRemap.GetAt(arInOutID, uiNewID);
-    arInOutID = uiNewID;
+    unsigned int inewID = arInOutID;
+    CheckinIDRemap.GetAt(arInOutID, inewID);
+    arInOutID = inewID;
 }
 
 // @f4 0x14077b4d0

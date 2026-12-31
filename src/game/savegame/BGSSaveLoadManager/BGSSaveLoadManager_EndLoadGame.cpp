@@ -888,10 +888,10 @@ void BGSSaveLoadManager::EndLoadGame()
     NiObjectGarbage::ClearAll(false);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->FixupCollisionForLandedFlyingActors();
 
-    TESTrapListener* pTrapListener = TESTrapListener::GetListener(pPlayer);
-    if (pTrapListener) {
-        pTrapListener->bUnk20 = true;
-        pTrapListener->Update(0.0f);
+    TESTrapListener* plistener = TESTrapListener::GetListener(pPlayer);
+    if (plistener) {
+        plistener->bUnk20 = true;
+        plistener->Update(0.0f);
     }
 
     BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->MakeSureStartUpQuestsRunning();

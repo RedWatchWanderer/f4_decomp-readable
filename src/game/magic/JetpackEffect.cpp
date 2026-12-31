@@ -324,24 +324,24 @@ public:
 // src: PC_PDB_2019 0x140c60d10
 void JetpackEffect::JetpackStop()
 {
-    Actor* pTarget = GetTarget();
-    if (pTarget) {
-        bhkCharacterController* pController = pTarget->GetCharController();
-        if (pController) {
-            if (pController->Context.getState() == hknpCharacterState::kStateJetpack) {
+    Actor* ptarget = GetTarget();
+    if (ptarget) {
+        bhkCharacterController* pcon = ptarget->GetCharController();
+        if (pcon) {
+            if (pcon->Context.getState() == hknpCharacterState::kStateJetpack) {
                 NiPoint3 vpos;
-                pController->GetPosition(vpos);
-                pController->eWantState = hknpCharacterState::hknpCharacterStateType(2);
-                pController->fFallStartHeight = vpos.z;
-                BGSAction* pAction = JetpackUtils::GetActionPostJetpack();
-                TESActionData actionData(ActionInput::Normal, pTarget, pAction, 0, ActionInput::Data(0));
+                pcon->GetPosition(vpos);
+                pcon->eWantState = hknpCharacterState::hknpCharacterStateType(2);
+                pcon->fFallStartHeight = vpos.z;
+                BGSAction* paction = JetpackUtils::GetActionPostJetpack();
+                TESActionData actionData(ActionInput::Normal, ptarget, paction, 0, ActionInput::Data(0));
                 actionData.DoIt();
-                pController->fFallTime = -(fVelocityModAccumulated * 0.00145574531f);
+                pcon->fFallTime = -(fVelocityModAccumulated * 0.00145574531f);
             }
             BSSoundHandle_Stop(&JetpackThrustSound);
             JetpackThrustSound = BSSoundHandle_NullHandle;
             bJetpackThrustActive = false;
-            pController->iFlags &= ~0x8000u;
+            pcon->iFlags &= ~0x8000u;
         }
     }
 }
@@ -429,8 +429,8 @@ extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)
 {
     void* p = self->pTarget;
     if (p != nullptr) {
-        void* r = MagicTarget_GetTargetAsActor(p);
-        if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {
+        void* ptargetActor = MagicTarget_GetTargetAsActor(p);
+        if (ptargetActor != nullptr && ptargetActor == TESObjectREFR_pPlayerRefr) {
             void* base = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             BSTEventSource_MenuModeChangeEvent_RegisterSink(reinterpret_cast<uint8_t*>(base) + 0x70, reinterpret_cast<uint8_t*>(self) + 0xC8);
         }

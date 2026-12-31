@@ -543,7 +543,7 @@ extern "C" char BSGraphics_gRenderer;
 
 extern "C" void BSMTAManager_WaitForJobs()
 {
-    bool flag = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
+    bool wasLocked = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
     uint8_t* rbx = reinterpret_cast<uint8_t*>(&BSMTAManager_JobDataA_0_FinishedEvent_hEvent);
     uint64_t count = 3;
     do {
@@ -553,7 +553,7 @@ extern "C" void BSMTAManager_WaitForJobs()
         --count;
     } while (count != 0);
     BSJobs_JobList_Wait(BSMTAManager_pJobList);
-    if (flag) {
+    if (wasLocked) {
         BSGraphics_Renderer_LockForDebugGeometry(&BSGraphics_gRenderer);
     }
 }

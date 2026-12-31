@@ -883,29 +883,29 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
     TESObjectREFR *phitRef = 0;
     float fhitFraction = 0.0f;
     NiPoint3 hitLocation = NiPoint3::ZERO;
-    bool clear = true;
+    bool bresult = true;
     if (!CombatUtilities_CalculateProjectileLOS(apAttacker, pProjectile, fProjectileSpeed, arFireLocation, arAimLocation, &hitLocation,
                        &phitRef, &fhitFraction)) {
-        clear = false;
-        Actor *hitActor = 0;
+        bresult = false;
+        Actor *phitActor = 0;
         if (phitRef)
-            hitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
-        Actor *targetActor = 0;
+            phitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
+        Actor *ptargetActor = 0;
         if (apTarget)
-            targetActor = apTarget->cFormType == kActorReference ? static_cast<Actor *>(apTarget) : 0;
+            ptargetActor = apTarget->cFormType == kActorReference ? static_cast<Actor *>(apTarget) : 0;
         if (phitRef && (phitRef == apTarget ||
-                        (HasFlag(2) && targetActor && hitActor && Actor_IsInCombatWithActor(apAttacker, hitActor)))) {
-            clear = true;
-        } else if (targetActor && !hitActor && fProjectileRadius > 0.0f &&
+                        (HasFlag(2) && ptargetActor && phitActor && Actor_IsInCombatWithActor(apAttacker, phitActor)))) {
+            bresult = true;
+        } else if (ptargetActor && !phitActor && fProjectileRadius > 0.0f &&
                    SqrLength(hitLocation - arTargetLocation) < fProjectileRadius * fProjectileRadius) {
             NiPoint3 modifiedHitLocation = hitLocation - (hitLocation - arFireLocation) * 0.0001f;
-            if (MagicCaster_RunExplosionLOSPick(modifiedHitLocation, targetActor))
-                clear = true;
+            if (MagicCaster_RunExplosionLOSPick(modifiedHitLocation, ptargetActor))
+                bresult = true;
         }
-        if (!clear && !hitActor) {
+        if (!bresult && !phitActor) {
             if ((Flags & 0x3000) && fhitFraction > fCombatAimProjectileSuppressiveFireHitFraction.Float() &&
                 !CombatAimController_IsTargetSeen(this)) {
-                clear = true;
+                bresult = true;
             } else if (phitRef && HasFormFlag(*phitRef, 24) && !HasFormFlag(*phitRef, 23)) {
                 if (CombatUtilities_CalculateDistanceSquared_NiPoint3(phitRef, arFireLocation) >
                     fCombatAimProjectileDestructibleMinDistance.Float() *
@@ -914,12 +914,12 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
                     float distance = sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(phitRef, arTargetLocation));
                     if (fCombatAimProjectileDestructibleMaxDamage.Float() >
                         BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR(phitRef, distance, requiredDamage, 0))
-                        clear = true;
+                        bresult = true;
                 }
             }
         }
     }
-    return clear;
+    return bresult;
 }
 }   // namespace ns_CombatProjectileAimController_CheckProjectileAim
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1027,47 +1027,47 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
                    NiPoint3 &arTargetLocation, NiPoint3 &arAimLocation, float &arfImpactTime) {
   arTargetLocation += arTargetLocationOffset;
   arAimLocation = arTargetLocation;
-  float delay = state->fFireTime + state->delay +
+  float ftimeOffset = state->fFireTime + state->delay +
                 (state->usesOwnDelay() ? 0.0f : appTimer_fDelta);
-  float scale =
+  float fgravity =
       state->pProjectile && state->speed < real_7f7fffff
           ? (state->pProjectile->unitScale() ? 1.0f : state->pProjectile->Data_fGravity) *
                 CombatUtilities_fWorldGravity
           : 0.0f;
-  NiPoint3 delta = arTargetLocation - arFireLocation;
-  if (abAnticipateTargetLocation && (state->speed < real_7f7fffff || delay > fCombatAimDeltaThreshold_uValue_str)) {
-    float previous = 0.0f, adjustment = 0.0f;
+  NiPoint3 targetVec = arTargetLocation - arFireLocation;
+  if (abAnticipateTargetLocation && (state->speed < real_7f7fffff || ftimeOffset > fCombatAimDeltaThreshold_uValue_str)) {
+    float previous = 0.0f, fangle = 0.0f;
     for (unsigned i = 0; i < iCombatAimMaxIterations_uValue_str; ++i) {
-      float t = delay;
-      if (scale > 0.0f) {
-        float xy = delta.lengthXY();
-        adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
-        t += CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
+      float ftime = ftimeOffset;
+      if (fgravity > 0.0f) {
+        float xy = targetVec.lengthXY();
+        fangle = CombatUtilities_FindAngleOfProjectile(xy, targetVec.z, state->speed, fgravity, false);
+        ftime += CombatUtilities_ComputeProjectileTime_float(xy, fangle, state->speed);
       } else {
-        t +=
-            state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
+        ftime +=
+            state->speed < real_7f7fffff ? targetVec.length() / state->speed : 0.0f;
       }
 
-      if (fabsf(t - previous) < fCombatAimDeltaThreshold_uValue_str)
+      if (fabsf(ftime - previous) < fCombatAimDeltaThreshold_uValue_str)
         break;
-      CombatUtilities_CalculateAnticipatedLocation(arTarget, t, arTargetLocation);
+      CombatUtilities_CalculateAnticipatedLocation(arTarget, ftime, arTargetLocation);
       arTargetLocation += arTargetLocationOffset;
-      delta = arTargetLocation - arFireLocation;
-      previous = t;
+      targetVec = arTargetLocation - arFireLocation;
+      previous = ftime;
     }
     arfImpactTime = previous - state->delay;
     arAimLocation = arTargetLocation;
-    arAimLocation.z = adjustment != 0.0f
+    arAimLocation.z = fangle != 0.0f
                    ? state->AnticipatedFireLocation.z +
-                         (arTargetLocation - state->AnticipatedFireLocation).lengthXY() * tanf(adjustment)
+                         (arTargetLocation - state->AnticipatedFireLocation).lengthXY() * tanf(fangle)
                    : arAimLocation.z;
-  } else if (scale > 0.0f) {
-    float xy = delta.lengthXY();
-    float adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
-    arAimLocation.z = state->AnticipatedFireLocation.z + xy * tanf(adjustment);
-    arfImpactTime = CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
+  } else if (fgravity > 0.0f) {
+    float xy = targetVec.lengthXY();
+    float fangle = CombatUtilities_FindAngleOfProjectile(xy, targetVec.z, state->speed, fgravity, false);
+    arAimLocation.z = state->AnticipatedFireLocation.z + xy * tanf(fangle);
+    arfImpactTime = CombatUtilities_ComputeProjectileTime_float(xy, fangle, state->speed);
   } else {
-    arfImpactTime = state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
+    arfImpactTime = state->speed < real_7f7fffff ? targetVec.length() / state->speed : 0.0f;
   }
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR
@@ -1125,14 +1125,14 @@ void CombatProjectileAimController::CalculateAimLocation(const NiPoint3& arFireL
     arAimLocation = arTargetAimLocation;
     if (!pProjectile || fProjectileSpeed >= FLT_MAX)
         return;
-    float fGravity = pProjectile->GetGravity() * CombatUtilities_fWorldGravity;
-    if (fGravity > 0.0f)
+    float fgravity = pProjectile->GetGravity() * CombatUtilities_fWorldGravity;
+    if (fgravity > 0.0f)
     {
         float fDeltaX = arTargetAimLocation.x - arFireLocation.x;
         float fDeltaY = arTargetAimLocation.y - arFireLocation.y;
         float fDeltaZ = arTargetAimLocation.z - arFireLocation.z;
         float fDistance = sqrtf(fDeltaY * fDeltaY + fDeltaX * fDeltaX);
-        float fAngle = CombatUtilities::FindAngleOfProjectile(fDistance, fDeltaZ, fProjectileSpeed, fGravity, false);
+        float fAngle = CombatUtilities::FindAngleOfProjectile(fDistance, fDeltaZ, fProjectileSpeed, fgravity, false);
         arAimLocation.z = tanf(fAngle) * fDistance + AnticipatedFireLocation.z;
     }
 }

@@ -339,14 +339,14 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
     if (!pboneBaseScales)
         return;
 
-    BSFlattenedBoneTree* pTree = BSUtilities::GetFlattenedBoneTree(apRoot);
-    if (pTree && pTree->uiNumBones)
+    BSFlattenedBoneTree* pflattenedNode = BSUtilities::GetFlattenedBoneTree(apRoot);
+    if (pflattenedNode && pflattenedNode->uiNumBones)
     {
         // Q14: a signed index compared unsigned (the bone offset is strength-reduced)
-        for (int i = 0; (unsigned int)i < pTree->uiNumBones; ++i)
+        for (int i = 0; (unsigned int)i < pflattenedNode->uiNumBones; ++i)
         {
-            const BSFixedString& name = pTree->pBones[i].kName;
-            const char* pName = name.QString();
+            const BSFixedString& boneName = pflattenedNode->pBones[i].kName;
+            const char* pName = boneName.QString();
             if (!pName)
                 continue;
             size_t uiLength = strlen(pName);
@@ -354,12 +354,12 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
                 continue;
 
             BSFlattenedBoneRef foundBone;
-            if (BSFlattenedBoneTree::GetBoneByName(reinterpret_cast<NiAVObject*>(pTree), name, foundBone))
+            if (BSFlattenedBoneTree::GetBoneByName(reinterpret_cast<NiAVObject*>(pflattenedNode), boneName, foundBone))
             {
                 BGSCharacterMorph::BoneBaseScales* pbaseScales;
-                if (pboneBaseScales->GetAt(name, pbaseScales))
+                if (pboneBaseScales->GetAt(boneName, pbaseScales))
                 {
-                    TESNPC_lambda_ded00be0_operator_call(&fnGetBoneScales, name, pbaseScales);
+                    TESNPC_lambda_ded00be0_operator_call(&fnGetBoneScales, boneName, pbaseScales);
                     BSFixedString cname(pName);
                     if (!(scales.x == NiPoint3_UNIT_ALL && scales.y == NiPoint3_UNIT_ALL_y && scales.z == NiPoint3_UNIT_ALL_z))
                     {
@@ -630,16 +630,16 @@ template<class T> struct ArrayIterator
 bool TESNPC::SwitchRace(TESRace* apRace)
 {
     bool bIsPlayer = GetFormID() == 7;
-    TESRace* pOldRace = pFormRace;
+    TESRace* pcurrentRace = pFormRace;
     if (!apRace)
         apRace = pOriginalRace;
-    if (!apRace || apRace == pOldRace)
+    if (!apRace || apRace == pcurrentRace)
         return false;
 
     SetAlternateHeadPartList(this, nullptr, 0);
     if (pPlayer && bIsPlayer && pPlayer->pTintingData->size)
     {
-        TESRace::FaceRelatedData* pFaceData = pOldRace->pFaceRelatedData[GetSex()];
+        TESRace::FaceRelatedData* pFaceData = pcurrentRace->pFaceRelatedData[GetSex()];
         if (pFaceData && pFaceData->pTintGroups)
         {
             NiColorA newBody;
@@ -675,7 +675,7 @@ bool TESNPC::SwitchRace(TESRace* apRace)
         }
         AddChange(0x800);
         if (!pOriginalRace)
-            pOriginalRace = pOldRace;
+            pOriginalRace = pcurrentRace;
         if (bIsPlayer && !pPlayer->pCharGenRace)
             pPlayer->pCharGenRace = pOriginalRace;
     }
@@ -721,7 +721,7 @@ bool TESNPC::SwitchRace(TESRace* apRace)
                 MemoryManager::Instance().Deallocate(pParts, false);
         }
         if (!pOriginalRace)
-            pOriginalRace = pOldRace;
+            pOriginalRace = pcurrentRace;
         if (bIsPlayer && !pPlayer->pCharGenRace)
             pPlayer->pCharGenRace = pOriginalRace;
     }

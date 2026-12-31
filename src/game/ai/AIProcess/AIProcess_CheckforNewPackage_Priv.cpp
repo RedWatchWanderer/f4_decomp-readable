@@ -177,9 +177,9 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
   if (!abFlag && Actor_IsAlarmed(apActor))
     return false;
   bool changed = true;
-  ActorPackage *running = process->CurrentPackage.pPackage ? &process->CurrentPackage : 0;
+  ActorPackage *pactorPackage = process->CurrentPackage.pPackage ? &process->CurrentPackage : 0;
   bool continuing =
-      running ? (static_cast<unsigned char>(running->iModifiedPackageFlag >> 9) & 1) != 0
+      pactorPackage ? (static_cast<unsigned char>(pactorPackage->iModifiedPackageFlag >> 9) & 1) != 0
               : false;
   if ((apActor->uiFlags & 1) &&
       ((*reinterpret_cast<ActorMethods **>(apActor))->GetCurrentScene(apActor) || (old && old->type == 28)))

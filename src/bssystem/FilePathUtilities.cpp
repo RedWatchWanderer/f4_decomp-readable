@@ -49,12 +49,12 @@ bool FilePathUtilities::Join(const char* apDirPathStart, const char* apDirPathEn
     const unsigned int uiStartLength = apDirPathStart ? static_cast<unsigned int>(strlen(apDirPathStart)) : 0;
     BSStaticStringT<260> sdirPathEnd;
     sdirPathEnd.Set(apDirPathEnd, 0);
-    bool bAddSlash = false;
+    bool needsLastSlash = false;
     if (apDirPathStart && uiStartLength > 1 && uiStartLength - 1 != FindLastSlash_char(apDirPathStart)) {
-        bAddSlash = true;
+        needsLastSlash = true;
     }
     arsReturnPath.Set(apDirPathStart, 0);
-    if (bAddSlash) {
+    if (needsLastSlash) {
         arsReturnPath += "\\";
     }
     arsReturnPath += sdirPathEnd.c_str();

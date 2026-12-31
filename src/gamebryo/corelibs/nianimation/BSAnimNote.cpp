@@ -467,8 +467,8 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
     NiObject_SaveBinary(notes, arStream);
     NiBinaryStream* output = arStream.output;
     output->bytesDone += output->Write(&notes->noteCount, sizeof(notes->noteCount));
-    for (unsigned int i = 0; i < notes->noteCount; ++i) {
-        arStream.SaveLinkID(notes->NoteA[i]);
+    for (unsigned int ui = 0; ui < notes->noteCount; ++ui) {
+        arStream.SaveLinkID(notes->NoteA[ui]);
     }
 }
 }   // namespace ns_BSAnimNotes_SaveBinary
@@ -633,9 +633,9 @@ public:
 
 BSAnimNotes::~BSAnimNotes() throw()
 {
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t ui = 0; ui < count; ++ui)
     {
-        BSAnimNote* note = notes[i];
+        BSAnimNote* note = notes[ui];
         if (note)
             delete note;
     }

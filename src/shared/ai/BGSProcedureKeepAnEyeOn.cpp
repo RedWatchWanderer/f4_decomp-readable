@@ -669,26 +669,26 @@ struct BGSProcedureKeepAnEyeOn {
 bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, BGSProcessContext& arContext) const
 {
     BGSProcessParams* params = arContext.rParams;
-    ExecState* state = arContext.rExecState;
-    Actor* actor = params->rProcessingActor;
+    ExecState* rexecState = arContext.rExecState;
+    Actor* ractor = params->rProcessingActor;
     bool result = false;
-    if (apTarget && actor != apTarget && !apTarget->IsDisabledVirtual(0)
+    if (apTarget && ractor != apTarget && !apTarget->IsDisabledVirtual(0)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x20000
         && !apTarget->IsKnockedOut()
         && !((unsigned char)(apTarget->uiActorFlags >> 31) & 1)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x60000
-        && state->pFirst->Accepts(apTarget)
-        && !(state->pSecond && state->pSecond->Accepts(apTarget))) {
-        DetectionState* ds = actor->RequestDetectionState(apTarget, DETECTION_PRIORITY_NORMAL);
+        && rexecState->pFirst->Accepts(apTarget)
+        && !(rexecState->pSecond && rexecState->pSecond->Accepts(apTarget))) {
+        DetectionState* pstate = ractor->RequestDetectionState(apTarget, DETECTION_PRIORITY_NORMAL);
         unsigned int levelBits = 0;
-        if (ds) levelBits = ds->uiLevelBits;
+        if (pstate) levelBits = pstate->uiLevelBits;
         float level = *(float*)&levelBits;
-        if (ds && level > 0.0f && !((unsigned char)(ds->uiFlags >> 3) & 1)) {
+        if (pstate && level > 0.0f && !((unsigned char)(pstate->uiFlags >> 3) & 1)) {
             void* p1 = AllocFrom((void*)&Params, 1, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc1 = p1 ? (IPackageDataAIWorldLocationHandle*)((char*)p1 - 8) : 0;
             void* p2 = AllocFrom((void*)&Params, 2, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc2 = p2 ? (IPackageDataAIWorldLocationHandle*)((char*)p2 - 8) : 0;
-            actor->InitiateKeepAnEyeOnPackage(apTarget, loc1, loc2);
+            ractor->InitiateKeepAnEyeOnPackage(apTarget, loc1, loc2);
             result = true;
         }
     }

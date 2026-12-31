@@ -293,10 +293,10 @@ EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TE
     // the lookup is re-read from the stack at the end and keeps one saved register less (333 bytes).
     BSScopedHandleRef<TESObjectREFR> spInventoryRef(LookupRefByHandle(ahInventoryRef));
     // The item of the entry and its first stack.
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle.id);
-    if (pItem) {
-        const BGSInventoryItem::Stack* pStack = pItem->GetStackAt(usStackIndexA[0]);
-        if (pStack && spInventoryRef) {
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle.id);
+    if (pitem) {
+        const BGSInventoryItem::Stack* pstack = pitem->GetStackAt(usStackIndexA[0]);
+        if (pstack && spInventoryRef) {
             Actor* pActor = spInventoryRef->AsActor();
             if (pActor) {
                 if (aCheckTempUnequippedItems) {
@@ -308,7 +308,7 @@ EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TE
                 }
                 // Otherwise the stack itself tells.
                 if (eState == EQUIP_TYPE_NONE)
-                    eState = PipboyInventoryUtils::GetEquipState(pItem, pStack);
+                    eState = PipboyInventoryUtils::GetEquipState(pitem, pstack);
             }
         }
     }
@@ -1492,14 +1492,14 @@ float nsInventoryUserUIInterface::GetInventoryDisplayDamageHelper(const BGSInven
   BGSObjectInstance objInst(pObject, arItem.GetInstanceData(aStackID));
   BGSObjectInstanceT<TESObjectWEAP> weapInst(arItem.pObject->formType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(objInst) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
   const TESAmmo *pAmmo = arItem.pObject->formType == 0x2c ? reinterpret_cast<TESAmmo *>(objInst.pObject) : 0;
-  float fCondition = arItem.GetStackAt(aStackID) ? arItem.GetStackAt(aStackID)->pExtra->GetHealthPerc() : 1.0f;
+  float itemHealth = arItem.GetStackAt(aStackID) ? arItem.GetStackAt(aStackID)->pExtra->GetHealthPerc() : 1.0f;
   if (weapInst.pObject && !pAmmo) {
     if (weapInst.pInstanceData)
       pAmmo = static_cast<TESObjectWEAP::InstanceData *>(weapInst.pInstanceData)->pAmmo;
     else
       pAmmo = static_cast<TESObjectWEAP *>(weapInst.pObject)->weaponData.pAmmo;
   }
-  return CombatFormulas::GetWeaponDisplayDamage(weapInst, pAmmo, fCondition);
+  return CombatFormulas::GetWeaponDisplayDamage(weapInst, pAmmo, itemHealth);
 }
 }   // namespace ns_nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper
 

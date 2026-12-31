@@ -363,18 +363,18 @@ enum { MagicEffect = 0x15, Spell = 0x19, Book = 0x1e, Light = 0x22, Shout = 0x7b
 // src: PC_PDB_2019 0x14128d6b0
 void Inventory3DManager::FinishItemLoadTask() {
     NiPointer<NiAVObject> spnewModel;
-    TESForm* form = spLoadTask->pFormToLoad;
-    TESBoundObject* bound = spLoadTask->pBound;
-    if (bound) {
-        unsigned type = form->cFormType;
+    TESForm* pitemBase = spLoadTask->pFormToLoad;
+    TESBoundObject* pboundObj = spLoadTask->pBound;
+    if (pboundObj) {
+        unsigned type = pitemBase->cFormType;
         if (type == Spell || type == Shout || type == MagicEffect) {
-            bound->methods->Clone3D(bound, 0, spnewModel);
+            pboundObj->methods->Clone3D(pboundObj, 0, spnewModel);
         } else if (type == Book) {
             if (spLoadTask->HandlesA.size)
                 spnewModel = static_cast<NiAVObject*>(spLoadTask->HandlesA.buffer()->handle->model->Clone());
         } else if (pTempRef) {
             bool wasSet = false;
-            TESObjectLIGH *light = static_cast<TESObjectLIGH*>(bound);
+            TESObjectLIGH *light = static_cast<TESObjectLIGH*>(pboundObj);
             if (type == Light) {
                 wasSet = ((light->data.flags >> 5) & 1) != 0;
                 light->data.flags |= 0x20;
@@ -385,18 +385,18 @@ void Inventory3DManager::FinishItemLoadTask() {
                 else light->data.flags &= ~0x20u;
             }
         }
-        TESModel *model = pTempRef ? pTempRef->methods->GetTESModel(pTempRef) : 0;
+        TESModel *pmodel = pTempRef ? pTempRef->methods->GetTESModel(pTempRef) : 0;
         if (spnewModel) {
-            if (model) {
-                BGSModelMaterialSwap *swap = model->methods->GetAsModelMaterialSwap(model);
+            if (pmodel) {
+                BGSModelMaterialSwap *swap = pmodel->methods->GetAsModelMaterialSwap(pmodel);
                 if (swap && (swap->pSwapForm || swap->fColorRemappingIndex != FLT_MAX)) {
                     spnewModel->SetAppCulled(true);
                     TaskQueueInterface_pInstance->QueueApplyMaterialSwap(spnewModel, swap->pSwapForm, swap->fColorRemappingIndex, true, true);
                 }
             }
             const unsigned __int64& itemHash = spLoadTask->ItemHash;
-            AddLoadedModel(form, bound, spnewModel, itemHash);
-            SetupItemForDisplay(form);
+            AddLoadedModel(pitemBase, pboundObj, spnewModel, itemHash);
+            SetupItemForDisplay(pitemBase);
         }
     }
     spLoadTask = 0;

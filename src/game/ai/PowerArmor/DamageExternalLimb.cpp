@@ -219,8 +219,8 @@ namespace
 void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart& arExternalBodyPart)
 {
     float flimbDamage;
-    BGSBodyPartData* pbodyPartData = arHitActor.pRace->GetBodyPartData();
-    BGSBodyPart* phumanBodyPart = pbodyPartData ? pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(arExternalBodyPart.cType)) : 0;
+    BGSBodyPartData* phumanBodyPartData = arHitActor.pRace->GetBodyPartData();
+    BGSBodyPart* phumanBodyPart = phumanBodyPartData ? phumanBodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(arExternalBodyPart.cType)) : 0;
     if (phumanBodyPart && phumanBodyPart->pActorValue)
     {
         DamageEquippedLimbClosure kFunctor = { &phumanBodyPart, &arHitActor, &arHitData, &arExternalBodyPart };

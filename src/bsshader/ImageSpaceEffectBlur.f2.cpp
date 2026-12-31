@@ -43,13 +43,13 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   textures.data[2]->GetDimensions(iwidth, iheight);
   const float widthF = float(iwidth);
   const float heightF = float(iheight);
-  int lower = radius - 1;
-  int upper = lower + 1;
+  int iindex = radius - 1;
+  int upper = iindex + 1;
   if (upper > 7)
     upper = 7;
-  if (lower < 1)
-    lower = 1;
-  const int first = (7 - upper) * 4;
+  if (iindex < 1)
+    iindex = 1;
+  const int ioffset = (7 - upper) * 4;
   float blend = 1.0f - (float(radius) - ImageSpaceEffectBlur_fBlurRadius);
   if (blend == 0.0f)
     blend = 1.0f;
@@ -63,11 +63,11 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
     pgBlurWeightsXA[4 * i + 0] = offset * dx;
     pgBlurWeightsXA[4 * i + 1] = 0.0f;
     pgBlurWeightsXA[4 * i + 2] =
-        aBlurWeights[lower - 1][i * 4 + 2] +
-        (aBlurWeights[upperIndex - 1][i * 4 + 2] - aBlurWeights[lower - 1][i * 4 + 2]) * blend;
+        aBlurWeights[iindex - 1][i * 4 + 2] +
+        (aBlurWeights[upperIndex - 1][i * 4 + 2] - aBlurWeights[iindex - 1][i * 4 + 2]) * blend;
     pgBlurWeightsYA[4 * i + 0] = 0.0f;
     pgBlurWeightsYA[4 * i + 1] = offset * dy;
-    const float& lowerWeight = aBlurWeights[lower - 1][i * 4 + 2];
+    const float& lowerWeight = aBlurWeights[iindex - 1][i * 4 + 2];
     const float& upperWeight = aBlurWeights[upperIndex - 1][i * 4 + 2];
     pgBlurWeightsYA[4 * i + 2] =
         lowerWeight + (upperWeight - lowerWeight) * blend;
@@ -79,12 +79,12 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
     vertical->SetPixelConstant(compute ? 1 : 0, ImageSpaceEffectBlur_fBrightPassThresh, ImageSpaceEffectBlur_fBrightPassOffset, 0.0f, 0.0f);
     if (!compute)
       vertical->SetPixelConstant(1, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((compute ? 1 : 0) + 2, pgBlurWeightsYA + first, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((compute ? 1 : 0) + 2, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
   } else {
     vertical->SetBlurClearMode();
     if (!compute)
       vertical->SetPixelConstant(0, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsYA + first, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
   }
   if (compute)
     vertical->SetPixelConstant(0, widthF, heightF, dx, dy);
@@ -93,7 +93,7 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   horizontal->SetBlurClearMode();
   if (!compute)
     horizontal->SetPixelConstant(0, dx, 0.0f, 0.0f, 0.0f);
-  horizontal->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsXA + first, (2 * upper + 1) * (4 * sizeof(float)));
+  horizontal->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsXA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
   if (compute) {
     horizontal->SetPixelConstant(0, widthF, heightF, dx, dy);
     const int heightNow = iheight;
@@ -194,8 +194,8 @@ struct ImageSpaceEffectFullScreenBlur {
 void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam) {
   methods->begin(this,apParam);
   ImageSpaceEffect_AcquireRenderTargets();
-  float radius = ImageSpaceManager_pInstance->radius;
-  unsigned selected = static_cast<unsigned>(ceilf(radius));
+  float fradius = ImageSpaceManager_pInstance->radius;
+  unsigned selected = static_cast<unsigned>(ceilf(fradius));
   if ((ImageSpaceEffectFullScreenBlur_kCamDir != NiPoint3_UNIT_ALL || ImageSpaceEffectFullScreenBlur_kCamDir_y != NiPoint3_UNIT_ALL_y ||
        ImageSpaceEffectFullScreenBlur_kCamDir_z != NiPoint3_UNIT_ALL_z) && ImageSpaceEffectFullScreenBlur_bMoving && BSShaderManager_bFakeFullScreenMotionBlur)
     selected = selected < 2 ? 2 : selected;
@@ -206,12 +206,12 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* apGeometry, ImageSpaceEf
       draw(i,apGeometry,apParam);
     }
   }
-  if (radius<1.0f) {
+  if (fradius<1.0f) {
     draw(9,apGeometry,apParam);
     SetBlendMode(1);
   }
   draw(8,apGeometry,apParam);
-  if (radius<1.0f)
+  if (fradius<1.0f)
     SetBlendMode(0);
   ImageSpaceEffect_ReleaseRenderTargets();
   methods->end(this);

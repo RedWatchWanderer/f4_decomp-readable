@@ -49,12 +49,12 @@ Property* BSEffectShaderProperty_CreateClone(Property* self, void* arCloneData)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x88, 0, false);
-    Property* copy = memory ? BSEffectShaderProperty_ctor(memory) : 0;
+    Property* pprop = memory ? BSEffectShaderProperty_ctor(memory) : 0;
     {
         ScopedMemoryContext inner(0x1c);
-        BSShaderProperty_CopyMembers(self, copy, arCloneData);
+        BSShaderProperty_CopyMembers(self, pprop, arCloneData);
     }
-    return copy;
+    return pprop;
 }
 }   // namespace ns_BSEffectShaderProperty_CreateClone
 
@@ -181,52 +181,52 @@ void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStrea
 
     Object* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     void* memory = ScrapHeap_Allocate(heap, 0xb8, 8);
-    Material* material = memory ? BSEffectShaderMaterial_ctor(memory) : 0;
+    Material* pmat = memory ? BSEffectShaderMaterial_ctor(memory) : 0;
 
     BSShaderProperty_SetMaterial(property, 0, false);
-    property->pMaterial = material;
-    BSShaderProperty_LoadBinary_BSShaderMaterial(property, &kStream, material);
+    property->pMaterial = pmat;
+    BSShaderProperty_LoadBinary_BSShaderMaterial(property, &kStream, pmat);
 
-    NiStream_LoadCStringAsFixedString(&kStream, &material->unk88);
+    NiStream_LoadCStringAsFixedString(&kStream, &pmat->unk88);
 
     uint32_t colorBits;
     kStream.Read(&colorBits, 4);
-    material->unkB4 = static_cast<uint8_t>(colorBits);
+    pmat->unkB4 = static_cast<uint8_t>(colorBits);
     uint8_t green = static_cast<uint8_t>(colorBits >> 8);
     if (green != 0)
-        material->unkB5 = green;
-    material->unkB6 = static_cast<uint8_t>(colorBits >> 16);
+        pmat->unkB5 = green;
+    pmat->unkB6 = static_cast<uint8_t>(colorBits >> 16);
 
-    kStream.Read(&material->unk38, 0x10);
-    NiColorA_LoadBinary(&material->color, &kStream);
+    kStream.Read(&pmat->unk38, 0x10);
+    NiColorA_LoadBinary(&pmat->color, &kStream);
 
-    kStream.Read(&material->unk84, 4);
-    kStream.Read(&material->unk80, 4);
-    NiStream_LoadCStringAsFixedString(&kStream, &material->unk90);
+    kStream.Read(&pmat->unk84, 4);
+    kStream.Read(&pmat->unk80, 4);
+    NiStream_LoadCStringAsFixedString(&kStream, &pmat->unk90);
 
     if (kStream.m_BSStreamHeader_uiVersion >= 0x6c)
     {
-        NiStream_LoadCStringAsFixedString(&kStream, &material->unk98);
-        NiStream_LoadCStringAsFixedString(&kStream, &material->unkA8);
+        NiStream_LoadCStringAsFixedString(&kStream, &pmat->unk98);
+        NiStream_LoadCStringAsFixedString(&kStream, &pmat->unkA8);
     }
     else
     {
         EnsureEmptyString();
-        BSFixedString_operator_assign(&material->unk98, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&pmat->unk98, BSFixedString_QEmptyString_empty);
         EnsureEmptyString();
-        BSFixedString_operator_assign(&material->unkA8, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&pmat->unkA8, BSFixedString_QEmptyString_empty);
     }
 
     if (kStream.m_BSStreamHeader_uiVersion >= 0x6e)
     {
-        NiStream_LoadCStringAsFixedString(&kStream, &material->unkA0);
-        kStream.Read(&material->unkB0, 4);
+        NiStream_LoadCStringAsFixedString(&kStream, &pmat->unkA0);
+        kStream.Read(&pmat->unkB0, 4);
     }
     else
     {
         EnsureEmptyString();
-        BSFixedString_operator_assign(&material->unkA0, BSFixedString_QEmptyString_empty);
-        material->unkB0 = 1.0f;
+        BSFixedString_operator_assign(&pmat->unkA0, BSFixedString_QEmptyString_empty);
+        pmat->unkB0 = 1.0f;
     }
 }
 }   // namespace ns_BSEffectShaderProperty_LoadBinary
@@ -281,16 +281,16 @@ void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& k
 {
     BSShaderProperty_LinkObject(self);
 
-    BSShaderMaterial* material = self->pMaterial;
+    BSShaderMaterial* pmat = self->pMaterial;
     self->pMaterial = NULL;
-    BSShaderProperty_SetMaterial(self, material, false);
+    BSShaderProperty_SetMaterial(self, pmat, false);
 
-    if (material != NULL)
+    if (pmat != NULL)
     {
-        material->~BSShaderMaterial();
+        pmat->~BSShaderMaterial();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(((MemoryManager*)MemoryManager_Instance_cbuffer)->GetThreadScrapHeap(), material);
+        ScrapHeap_Deallocate(((MemoryManager*)MemoryManager_Instance_cbuffer)->GetThreadScrapHeap(), pmat);
     }
 
     BSShaderMaterial* created = self->pMaterial;

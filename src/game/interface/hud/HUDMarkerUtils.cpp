@@ -482,8 +482,8 @@ uint32_t CollectFunctor::HUDMarkerUtils_lambda_67e68ebd_operator_call(const Obje
     ResolvedReference resolved(Resolve(ahActor));
     TESObjectREFR* reference = resolved.reference;
     if (reference && *count < 0x10) {
-        bool special = ActorUtils_IsReconScopeTarget(reference);
-        receiver->CalculateCompassMarkersFunctor_CalculateCompassAngle(ahActor, special ? 10 : 4, special, true);
+        bool isReconScope = ActorUtils_IsReconScopeTarget(reference);
+        receiver->CalculateCompassMarkersFunctor_CalculateCompassAngle(ahActor, isReconScope ? 10 : 4, isReconScope, true);
     }
     return *count < 0x10;
 }
@@ -645,11 +645,11 @@ uint32_t ArrayPartitionRecursive_CompassLocationComparator(SortableArray* array,
 void ArrayQuickSortRecursive_CompassLocationComparator(SortableArray* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     if (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot != 0)
-            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, pivot - 1);
-        if (pivot < arArray->size - 1)
-            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, pivot + 1, aiHighIndex);
+        uint32_t pivotPosition = ArrayPartitionRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0)
+            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+        if (pivotPosition < arArray->size - 1)
+            ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, pivotPosition + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_CompassLocationComparator
@@ -1136,22 +1136,22 @@ struct Queue {
 };
 void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage

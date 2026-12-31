@@ -179,46 +179,46 @@ void JobListManager_Init()
         S38_JobListManager |= 1;
         numJobsListManagerThreadsC = 6;
     }
-    uint32_t threads = numJobsListManagerThreadsC;
+    uint32_t numThreads = numJobsListManagerThreadsC;
 
-    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_MainRenderA, "DuringMainRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_MainRenderA, "DuringMainRenderJobList", 0x23, numThreads));
 
     void* memory = HeapAllocate(0x18);
-    JobList* list = memory ? new (memory) JobList(BSFixedString("ActorUpdateJobList"), threads, 0x200, 4) : 0;
+    JobList* list = memory ? new (memory) JobList(BSFixedString("ActorUpdateJobList"), numThreads, 0x200, 4) : 0;
     JobListManager_ActorProcessJobListIndex = JobListManager_pJobListA.PushIndex(list);
 
-    JobListManager_pJobListA.PushIndex(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_AfterActorUpdateA, "AfterActorUpdateJobList", 0x23, threads));
+    JobListManager_pJobListA.PushIndex(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_AfterActorUpdateA, "AfterActorUpdateJobList", 0x23, numThreads));
 
     memory = HeapAllocate(0x18);
-    list = memory ? new (memory) JobList(BSFixedString("RagdollVelocityJobList"), threads, 0x1000, 0) : 0;
+    list = memory ? new (memory) JobList(BSFixedString("RagdollVelocityJobList"), numThreads, 0x1000, 0) : 0;
     JobListManager_ActorRagdollVelocityUpdateListIndex = JobListManager_pJobListA.PushIndex(list);
     list->work.table = JobListManager_UpdatePhysicsWorld;
 
     memory = HeapAllocate(0x18);
-    list = memory ? new (memory) JobList(BSFixedString("AfterPhysicsJobList"), threads, 0x200, 0) : 0;
+    list = memory ? new (memory) JobList(BSFixedString("AfterPhysicsJobList"), numThreads, 0x200, 0) : 0;
     JobListManager_AfterPhysicsJobListIndex = JobListManager_pJobListA.PushIndex(list);
     list->work.table = JobListManager_WaitDFComposite;
 
     memory = HeapAllocate(0x18);
-    JobListManager_pPostPhysicsUpdateJobList.Set(memory ? new (memory) JobList(BSFixedString("PostPhysicsUpdateJobList"), threads, 0x10, 0) : 0);
+    JobListManager_pPostPhysicsUpdateJobList.Set(memory ? new (memory) JobList(BSFixedString("PostPhysicsUpdateJobList"), numThreads, 0x10, 0) : 0);
 
-    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_CompositeRenderA, "Composite/AlphaRenderJobList", 0x23, threads));
-    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostMainRenderA, "PostMainRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_CompositeRenderA, "Composite/AlphaRenderJobList", 0x23, numThreads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostMainRenderA, "PostMainRenderJobList", 0x23, numThreads));
 
     memory = HeapAllocate(0x18);
-    list = memory ? new (memory) JobList(BSFixedString("CellAttachJobList"), threads, 0x1000, 4) : 0;
+    list = memory ? new (memory) JobList(BSFixedString("CellAttachJobList"), numThreads, 0x1000, 4) : 0;
     list->work.table = JobListManager_CellAttachJobListEnd;
     JobListManager_CellAttachJobListIndex = JobListManager_pJobListA.PushIndex(list);
 
     memory = HeapAllocate(0x18);
-    list = memory ? new (memory) JobList(BSFixedString("DynamicJobList"), threads, 0x1000, 8) : 0;
+    list = memory ? new (memory) JobList(BSFixedString("DynamicJobList"), numThreads, 0x1000, 8) : 0;
     list->work.table = JobListManager_DynamicJobListEnd;
     JobListManager_DynamicJobListIndex = JobListManager_pJobListA.PushIndex(list);
 
-    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostAllRenderA, "PostAllRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostAllRenderA, "PostAllRenderJobList", 0x23, numThreads));
 
     memory = HeapAllocate(0x18);
-    JobListManager_pPlayerClothJobList.Set(memory ? new (memory) JobList(BSFixedString("PlayerClothJobList"), threads, 0x1000, 8) : 0);
+    JobListManager_pPlayerClothJobList.Set(memory ? new (memory) JobList(BSFixedString("PlayerClothJobList"), numThreads, 0x1000, 8) : 0);
 
     save.Restore();
 }

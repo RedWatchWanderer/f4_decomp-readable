@@ -962,13 +962,13 @@ void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* apShape, BSCo
         }
         return;
     }
-    bool accepted = false;
+    bool bvis = false;
     BSOcclusionBox_UpdateVertices(apShape);
     if (!apCompoundFrustum || apCompoundFrustum->BSCompoundFrustum_ProcessMultiBound(apShape->owner))
     {
-        accepted = BSCompoundFrustum_AddOcclusionBox(apShape);
+        bvis = BSCompoundFrustum_AddOcclusionBox(apShape);
     }
-    apShape->state = accepted ? 1 : 2;
+    apShape->state = bvis ? 1 : 2;
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionShapeIfVisible
 
@@ -1038,13 +1038,13 @@ void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* apShape
         }
     } else {
         BSOcclusionBox* box = static_cast<BSOcclusionBox*>(apShape);
-        bool visible = false;
+        bool bvis = false;
         if (box->visibility == BSOcclusionShape::Visible ||
             (box->visibility == BSOcclusionShape::Untested && box->WithinFrustum(*camera, aViewPlanes))) {
             if (abAddIntersection)
                 StartGroupIntersection();
             const unsigned int operationsBeforeBox = operationCount;
-            visible = AddOcclusionBox(box);
+            bvis = AddOcclusionBox(box);
             if (abAddIntersection) {
                 if (operationsBeforeBox == operationCount)
                     --operationCount;
@@ -1052,7 +1052,7 @@ void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* apShape
                     abAddIntersection = false;
             }
         }
-        box->visibility = visible ? BSOcclusionShape::Visible : BSOcclusionShape::Hidden;
+        box->visibility = bvis ? BSOcclusionShape::Visible : BSOcclusionShape::Hidden;
     }
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionShapeIfBaseVisible
@@ -2112,29 +2112,29 @@ struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool NiFrustumPlanesArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 112  /* sizeof(NiFrustumPlanes) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 112  /* sizeof(NiFrustumPlanes) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 112  /* sizeof(NiFrustumPlanes) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 112  /* sizeof(NiFrustumPlanes) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize
 

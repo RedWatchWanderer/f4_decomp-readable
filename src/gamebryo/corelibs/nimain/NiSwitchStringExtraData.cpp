@@ -312,13 +312,13 @@ public:
 NiSwitchStringExtraData* NiSwitchStringExtraData_CreateObject()
 {
     MemoryContextScope scope(0x3C);
-    NiSwitchStringExtraData* data =
+    NiSwitchStringExtraData* pkObject =
         static_cast<NiSwitchStringExtraData*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(NiSwitchStringExtraData), 0, false));
-    if (data)
+    if (pkObject)
     {
-        NiExtraData_ctor(data);
-        data->NiSwitchStringExtraData::NiSwitchStringExtraData();
-        return data;
+        NiExtraData_ctor(pkObject);
+        pkObject->NiSwitchStringExtraData::NiSwitchStringExtraData();
+        return pkObject;
     }
     return NULL;
 }

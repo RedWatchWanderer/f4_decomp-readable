@@ -131,8 +131,8 @@ struct Cls_141c7eca0 {
 
 extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* self, void* arg)
 {
-    bool result = NiPSysModifier_RegisterStreamables(self, arg);
-    if (result) {
+    bool bresult = NiPSysModifier_RegisterStreamables(self, arg);
+    if (bresult) {
         void* obj = self->ptr48;
         if (obj != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj);
@@ -141,7 +141,7 @@ extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* se
             fn(obj, arg);
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x141c7ecf0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:121

@@ -336,7 +336,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     if (abFirstPerson && Actor_ShouldBeRagdolled(this))
         return;
 
-    bool bSwitching = bIs3rdPersonModelShown == abFirstPerson;
+    bool bchanging = bIs3rdPersonModelShown == abFirstPerson;
     bIs3rdPersonModelShown = !abFirstPerson;
 
     bool bFirstPersonCulled = (pFirstPerson3D->m_uFlags & 1) != 0;
@@ -412,7 +412,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     PlayerCharacter_EnableTorchLight(this);
     Actor_InitLightingPropertyPtr(this, pCurrent3D);
 
-    if (bSwitching)
+    if (bchanging)
     {
         if (abFirstPerson)
         {
@@ -495,6 +495,6 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     }
 
     bSwitchingPerspectives = false;
-    if (bSwitching && !abFirstPerson)
+    if (bchanging && !abFirstPerson)
         PipboyManager_PlayItemAnimOnClose(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 }

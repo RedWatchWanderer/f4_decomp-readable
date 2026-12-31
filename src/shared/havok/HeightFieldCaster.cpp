@@ -2055,31 +2055,31 @@ struct BSTBTreePolicy : public BSTObjectArenaScrapAlloc
 // src: PC_PDB_2019 0x140063590
 void BSTBTreePolicy::BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory)
 {
-    Node* pNode = *appNode;
-    if (pNode)
+    Node* pnode = *appNode;
+    if (pnode)
     {
-        uint32_t uiCount = pNode->uiEntryCount;
-        if (uiCount)
+        uint32_t uientry = pnode->uiEntryCount;
+        if (uientry)
         {
-            Node** ppChild = pNode->pChildren;
+            Node** ppcurr = pnode->pChildren;
             do
             {
-                BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(ppChild, arFunctor, abFreeMemory);
-                ++ppChild;
-                --uiCount;
-            } while (uiCount);
-            BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(ppChild, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry);
+            BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, pNode);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
             uiAllocatedCount -= 6;
         }
         else
         {
-            pNode->pChildren[0] = static_cast<Node*>(pFreeList);
-            pNode->uiEntryCount = 0;
-            pFreeList = pNode;
+            pnode->pChildren[0] = static_cast<Node*>(pFreeList);
+            pnode->uiEntryCount = 0;
+            pFreeList = pnode;
         }
     }
     *appNode = 0;
@@ -2461,8 +2461,8 @@ public:
         Entry* pEntry = m_pTable;
         if (pEntry)
         {
-            unsigned int i = m_uiCapacity;
-            while (i-- != 0)
+            unsigned int uisize = m_uiCapacity;
+            while (uisize-- != 0)
             {
                 if (pEntry->next)
                 {
@@ -4945,7 +4945,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -4958,17 +4958,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -5104,7 +5104,7 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
+    Entry* poldTable = allocator.entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
     Entry* newEntries = allocator.Allocate(newCapacity);
     this->capacity = newCapacity;
@@ -5117,17 +5117,17 @@ void BSTScatterTableBase<Traits>::Rehash()
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t count = oldCapacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.Deallocate(oldEntries);
+        allocator.Deallocate(poldTable);
     }
 }
 
@@ -5165,29 +5165,29 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            entry->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (entry == home) {
-                memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = entry->next;
-                entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != entry) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                entry->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             result = true;
         }
@@ -5236,29 +5236,29 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            entry->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             result = true;
         } else {
             ScatterEntry* freeEntry = GetNewEntry(entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (entry == home) {
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
                 memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = entry->next;
-                entry->next = freeEntry;
+                freeEntry->next = phead->next;
+                phead->next = freeEntry;
             } else {
-                while (home->next != entry) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                home->next = freeEntry;
-                memcpy_s(entry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                entry->next = sentinel;
+                memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = freeEntry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             result = true;
         }

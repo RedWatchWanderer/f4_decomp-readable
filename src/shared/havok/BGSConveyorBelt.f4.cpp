@@ -340,13 +340,13 @@ struct TESObjectREFR
 Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
 {
     ExtraDataList* t = spExtraList;
-    Found* found;
+    Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        found = BaseExtraList_GetExtraData(t->entries, 0x16);
+        pextra = BaseExtraList_GetExtraData(t->entries, 0x16);
     }
-    if (found)
-        return ExtraInitActions_Find(found, 2);
+    if (pextra)
+        return ExtraInitActions_Find(pextra, 2);
     return 0;
 }
 }   // namespace ns_BGSConveyorBelt_GetConveyorBelt
@@ -766,9 +766,9 @@ BGSConveyorBelt::Errors BGSConveyorBelt::ConveyorBelt::Remove(TESObjectREFR& arR
     // Q14: Keep one result through the surface-velocity cleanup.
     Errors result = NoSurfaceVelocity;
     if (spSurfVel) {
-        if (NiAVObject* root = arReference.Get3D()) {
+        if (NiAVObject* p3d = arReference.Get3D()) {
             BSFlattenedBoneRef refData;
-            if (BSFlattenedBoneTree::GetBoneByName(root, Target, refData)) {
+            if (BSFlattenedBoneTree::GetBoneByName(p3d, Target, refData)) {
                 ClearSurfaceVelocity visitor = { this };
                 BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(refData.object, visitor);
             }

@@ -191,19 +191,19 @@ GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
         *reinterpret_cast<const ActorHandle*>(pController + 0x68)));         // attacker handle
 
     Actor* pAttacker = spattacker.pObject;
-    float fLookAtHeading = Actor_GetLookAtHeading(pAttacker);
-    if (fLookAtHeading < FLT_MAX)
+    float flookAtHeading = Actor_GetLookAtHeading(pAttacker);
+    if (flookAtHeading < FLT_MAX)
     {
         float fAngle;
         if (pAttacker->nGunState - 1 <= 2)
         {
-            float fAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), fLookAtHeading));
-            float fActualAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetActualAimHeading(pAttacker), fLookAtHeading));
-            fAngle = fActualAimAngle + (fabsf(fLookAtHeading) - fabsf(fLookAtHeading)) < fAimAngle ? fActualAimAngle : fAimAngle;
+            float fAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), flookAtHeading));
+            float fActualAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetActualAimHeading(pAttacker), flookAtHeading));
+            fAngle = fActualAimAngle + (fabsf(flookAtHeading) - fabsf(flookAtHeading)) < fAimAngle ? fActualAimAngle : fAimAngle;
         }
         else
         {
-            fAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), fLookAtHeading));
+            fAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), flookAtHeading));
         }
 
         float fMaxAngle = (pAttacker->nGunState - 1 <= 2 ? fCombatRangedGunReadyHeadingAngleMin_uValue_str : fCombatRangedGunReadyHeadingAngleMax_uValue_str) * DEG_1_CombatBehaviorRangedGun;
@@ -490,10 +490,10 @@ void CombatBehaviorGunReloadBehindCover::Update() {
     NiPoint3 movement = StartLocation - attacker->data.Location;
     NiPoint3 lateral = delta.Cross(NiPoint3::UNIT_Z);
     float side = movement.x * lateral.x + movement.y * lateral.y + movement.z * lateral.z;
-    float speed =
+    float fspeed =
         CombatPath::CalculateSpeed(attacker, CombatPath::ShuffleSpeed,
                                    side > 0.0f ? CombatPath::PositiveSide : CombatPath::NegativeSide);
-    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(StartLocation, speed, real_bf800000,
+    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(StartLocation, fspeed, real_bf800000,
                                                                          5)) {
       const NiPoint3 &start = StartLocation;
       NiPoint3 displacement;

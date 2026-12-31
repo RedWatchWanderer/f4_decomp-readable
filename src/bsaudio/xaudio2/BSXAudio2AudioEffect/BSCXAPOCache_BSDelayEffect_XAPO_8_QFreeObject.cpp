@@ -91,9 +91,9 @@ namespace
     T* BSCXAPOCache<T, N>::QFreeObject()
     {
         T* pFree = nullptr;
-        for (unsigned int i = 0; !pFree && i < N; ++i)
+        for (unsigned int ui = 0; !pFree && ui < N; ++ui)
         {
-            T& kObject = ObjectA[i];
+            T& kObject = ObjectA[ui];
             if (kObject.m_lReferenceCount == 1)
             {
                 if (kObject.AddRef() == 2)

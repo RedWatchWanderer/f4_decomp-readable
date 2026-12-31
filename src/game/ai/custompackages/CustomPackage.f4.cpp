@@ -132,17 +132,17 @@ struct CustomActorPackageData
 // and lets it load; when the reference is an actor that no longer owns it, the handler is discarded.
 void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args)
 {
-    TESPackage* reference = args->pPackage;
-    SaveBuffer* buffer = args->pBuffer;
+    TESPackage* ppack = args->pPackage;
+    SaveBuffer* apLoadGameBuffer = args->pBuffer;
     Actor* actor = 0;
-    if (reference)
-        actor = TESPackage_GetCustomPackageData(reference);
+    if (ppack)
+        actor = TESPackage_GetCustomPackageData(ppack);
     uint32_t isavedVersion = 0;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &isavedVersion, 4, 4);
-    BGSPackageDataList_LoadGame(data, buffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &isavedVersion, 4, 4);
+    BGSPackageDataList_LoadGame(data, apLoadGameBuffer);
     BSFixedString string;
     BSFixedString_ctor(&string);
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &string);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
     IProcedureTreeExecState* created = 0;
     Registry* registry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     uint32_t hash;
@@ -152,13 +152,13 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
         created = entry->value->Create();
     pProcedureExecState = created;
     if (created)
-        created->Load(buffer, this);
-    if (actor && !TESForm_IsCreated(reference) && !TESCustomPackageData_IsVersionCurrent(actor, isavedVersion))
+        created->Load(apLoadGameBuffer, this);
+    if (actor && !TESForm_IsCreated(ppack) && !TESCustomPackageData_IsVersionCurrent(actor, isavedVersion))
     {
-        uint32_t formID = reference->iFormID;
-        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, reference->GetName(), formID);
+        uint32_t formID = ppack->iFormID;
+        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, ppack->GetName(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
         pProcedureExecState = 0;
-        Detach(reference);
+        Detach(ppack);
     }
 }

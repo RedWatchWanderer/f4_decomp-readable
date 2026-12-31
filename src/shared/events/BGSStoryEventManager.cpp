@@ -1320,29 +1320,29 @@ struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 // destructor); false when the block could not grow.
 bool BGSStoryEventArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 56  /* sizeof(BGSStoryEvent) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 56  /* sizeof(BGSStoryEvent) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 56  /* sizeof(BGSStoryEvent) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 56  /* sizeof(BGSStoryEvent) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize
 

@@ -150,26 +150,26 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
         bGenerate = false;
     } else {
         std::swap(pLastOutput, pOutput);
-        short newest = older;
+        short usolderInterpPose = older;
         older ^= 1;
         bool interpolate = false;
         if (arUpdateData.pOptionalEyePosition && !arUpdateData.bForceUpdate && arUpdateData.bCanInterpolate &&
             !bControlsGamebryoAnimation && (!arUpdateData.bVisible || pLastOutput->HasPose())) {
-            float distanceSq = FLT_MAX;
+            float fdistSquared = FLT_MAX;
             if (spSkeletonRoot && arUpdateData.bVisible)
-                distanceSq = spSkeletonRoot->worldTranslate.SquaredDistance(*arUpdateData.pOptionalEyePosition);
+                fdistSquared = spSkeletonRoot->worldTranslate.SquaredDistance(*arUpdateData.pOptionalEyePosition);
             if (spSkeletonRoot && spSkeletonRoot->boundRadiusBits != 0) {
                 float scale = 80.0f / spSkeletonRoot->boundRadius;
-                distanceSq *= scale * scale;
+                fdistSquared *= scale * scale;
             }
-            if (distanceSq > fAnimInterpNearDistS_uValue_str * fAnimInterpNearDistS_uValue_str) {
+            if (fdistSquared > fAnimInterpNearDistS_uValue_str * fAnimInterpNearDistS_uValue_str) {
                 float interval = fAnimInterpMaxTimeS_uValue_str;
-                if (distanceSq < fAnimInterpFarDistS_uValue_str * fAnimInterpFarDistS_uValue_str)
-                    interval = fAnimInterpMinTimeS_uValue_str + (sqrtf(distanceSq) - fAnimInterpNearDistS_uValue_str) / (fAnimInterpFarDistS_uValue_str - fAnimInterpNearDistS_uValue_str) * (interval - fAnimInterpMinTimeS_uValue_str);
+                if (fdistSquared < fAnimInterpFarDistS_uValue_str * fAnimInterpFarDistS_uValue_str)
+                    interval = fAnimInterpMinTimeS_uValue_str + (sqrtf(fdistSquared) - fAnimInterpNearDistS_uValue_str) / (fAnimInterpFarDistS_uValue_str - fAnimInterpNearDistS_uValue_str) * (interval - fAnimInterpMinTimeS_uValue_str);
                 float eventTime = BShkbUtils_GetTimeUntilEvent(*sphkbBehaviorGraph);
                 if (eventTime <= interval)
                     interval = eventTime - dt * 0.5f;
-                float next = fInterpolationTimeOffsetA[newest] + interval;
+                float next = fInterpolationTimeOffsetA[usolderInterpPose] + interval;
                 if (next > dt * (1.0f + fAnimInterpSlopS_uValue_str)) {
                     fInterpolationTimeOffsetA[older] = next;
                     dt = interval;
@@ -178,8 +178,8 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
             }
         }
         if (!interpolate) {
-            if (-fInterpolationTimeOffsetA[newest] < dt)
-                dt = -fInterpolationTimeOffsetA[newest];
+            if (-fInterpolationTimeOffsetA[usolderInterpPose] < dt)
+                dt = -fInterpolationTimeOffsetA[usolderInterpPose];
             if (dt < 0) {
                 dt = 0;
             } else {

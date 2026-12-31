@@ -420,9 +420,9 @@ namespace
                     {
                         hkbCharacter tempCharacter;
                         tempCharacter.setSetup(&arCharacterSetup);
-                        hkbBehaviorGraph* pBehaviorGraph = arUniqueGraphA.QSize() ? arUniqueGraphA[0].spLoadedBehavior.GetPtr() : 0;
-                        tempCharacter.setBehavior(pBehaviorGraph);
-                        if (pBehaviorGraph)
+                        hkbBehaviorGraph* prootBehavior = arUniqueGraphA.QSize() ? arUniqueGraphA[0].spLoadedBehavior.GetPtr() : 0;
+                        tempCharacter.setBehavior(prootBehavior);
+                        if (prootBehavior)
                         {
                             hkbSymbolLinker hkbattributeSymbolLinker;
                             LinkBehavior(arUniqueGraphA, hkbattributeSymbolLinker, arVariableLinker, arEventLinker, arCharacterPropertyLinker);
@@ -438,7 +438,7 @@ namespace
                                 CompileExpressionFunctor functor;
                                 BShkbUtils::GraphInspection(config, tempCharacter, functor);
                             }
-                            if (pBehaviorGraph->getData()) pBehaviorGraph->getData()->m_variableBounds.clear();
+                            if (prootBehavior->getData()) prootBehavior->getData()->m_variableBounds.clear();
                         }
                         _mm_mfence();
                         unsigned int uiOld;

@@ -382,23 +382,23 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     vector.z *= range;
     location = CoverData.peekTimer >= 0.0f ? GetCoverPos(location.z)
         : location;
-    bool bgunDown = !(CalculatePickHitFraction(location, vector, true) >= real_3f800000);
-    if (!bgunDown && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active) {
+    bool bblocked = !(CalculatePickHitFraction(location, vector, true) >= real_3f800000);
+    if (!bblocked && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active) {
         unsigned hRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle;
         SmartPtr spdialogueRef(&hRef);
         TESObjectREFR *ref = spdialogueRef.p;
-        bgunDown = ref && Actor_IsPointInAimCone(pPlayer_2, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
+        bblocked = ref && Actor_IsPointInAimCone(pPlayer_2, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
                    IsWithin(ref, fPlayerDialogueGunDownDistance_uValue_str);
         if (ref)
             ref->refObj.DecRefCount();
     }
-    float t = bgunDown == CoverData.gunBlocked ? afUpdateTime + CoverData.blockedTimer : 0.0f;
-    CoverData.gunBlocked = bgunDown;
+    float t = bblocked == CoverData.gunBlocked ? afUpdateTime + CoverData.blockedTimer : 0.0f;
+    CoverData.gunBlocked = bblocked;
     CoverData.blockedTimer = t;
-    bool var = false;
+    bool bgunDown = false;
     const ActorStateFlags2 &st = state2;
     if (st.nGunState != 6 && st.nGunState != 8) {
-        if (holder.GetVar(0x18, &var) && CoverData.gunBlocked != var) {
+        if (holder.GetVar(0x18, &bgunDown) && CoverData.gunBlocked != bgunDown) {
             float thresh = CoverData.gunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
             if (CoverData.blockedTimer >= thresh || afUpdateTime == 0.0f) {
                 Actor_ChangeGunState(this, CoverData.gunBlocked ? 2 : 0);
@@ -656,17 +656,17 @@ bool PlayerCharacter::CanEnterIronSights() {
                 if (CalculatePickHitFraction(NiPoint3(location.x, location.y, Actor_GetStanceEyeLevel(this, stance) + this->location.z), vector, true) >= 1.0f)
                     CoverData.peekState = 1;
             }
-            unsigned count = CoverData.peekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
+            unsigned uicount = CoverData.peekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
             NiPoint3A offset(0.0f, 0.0f, fPlayerCoverMoveHeightCheck.uValue.f);
             __m128 sum = _mm_add_ps(this->location.Load(), offset.Load());
             NiPoint3 checkMovementLocation(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
             float buffer = fPlayerCoverPeekBufferDistance.uValue.f;
-            float total = (float)count * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
+            float total = (float)uicount * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
             float leftMax = CalculatePickHitFraction(checkMovementLocation, sideways * total, false) * total - buffer;
             float rightBuffer = fPlayerCoverPeekBufferDistance.uValue.f;
-            float rightMax = CalculatePickHitFraction(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
+            float fmaxDistanceLeft = CalculatePickHitFraction(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
             NiPoint3 far = NiPoint3_ZERO;
-            for (unsigned i = 1; i <= count; ++i) {
+            for (unsigned i = 1; i <= uicount; ++i) {
                 if (CoverData.peekState > 1)
                     break;
                 float dist = (float)i * fPlayerCoverPeekIntervalDistance.uValue.f;
@@ -675,7 +675,7 @@ bool PlayerCharacter::CanEnterIronSights() {
                 if (!(dist > leftMax) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
                     CalculatePickHitFraction(location + far, vector, true) >= 1.0f) {
                     CoverData.peekState = 3;
-                } else if (!(dist > rightMax) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
+                } else if (!(dist > fmaxDistanceLeft) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
                            CalculatePickHitFraction(location - far, vector, true) >= 1.0f) {
                     CoverData.peekState = 2;
                 }
@@ -759,19 +759,19 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
                 ironsightsModifier->SetPermanent();
         }
         if (ironsightsModifier) {
-            const float current = ironsightsModifier->strength;
+            const float fcurrentDist = ironsightsModifier->strength;
             float elapsed = appTimer_fDelta;
-            if (!(afPickDistance > current))
+            if (!(afPickDistance > fcurrentDist))
                 elapsed = -elapsed;
             const float maximum = fIronSightsDOFMaxDist_uValue_str;
             elapsed *= fIronSightsDOFRateOfChange_uValue_str;
-            const float scale = maximum > 0.0f ? maximum : 1.0f;
+            const float fmaxDist = maximum > 0.0f ? maximum : 1.0f;
             const float minimum = fIronSightsDOFMinMult_uValue_str;
-            float fraction = current / scale;
+            float fraction = fcurrentDist / fmaxDist;
             if (minimum > fraction)
                 fraction = minimum;
             fraction *= fraction;
-            float remaining = fabsf(afPickDistance - current);
+            float remaining = fabsf(afPickDistance - fcurrentDist);
             const float lower = -remaining;
             const float step = (fraction + minimum) * elapsed;
             if (!(step > remaining)) {
@@ -780,12 +780,12 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
                 else
                     remaining = step;
             }
-            float strength = remaining + current;
-            if (strength > maximum)
-                strength = maximum;
-            else if (strength < 0.0f)
-                strength = 0.0f;
-            ironsightsModifier->strength = strength;
+            float fnewDist = remaining + fcurrentDist;
+            if (fnewDist > maximum)
+                fnewDist = maximum;
+            else if (fnewDist < 0.0f)
+                fnewDist = 0.0f;
+            ironsightsModifier->strength = fnewDist;
         }
     }
 }

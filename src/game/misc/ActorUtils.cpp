@@ -111,12 +111,12 @@ AnimationGraph* ExtraDataList_GetInstanceData(GraphHolder* holder);
 
 bool ActorUtils_IsDogmeat(TESObjectREFR* arActor)
 {
-    AnimationManager* manager = DogmeatKeyword_pForm;
-    if (manager)
+    AnimationManager* pdogmeatKeyword = DogmeatKeyword_pForm;
+    if (pdogmeatKeyword)
     {
         GraphHolder* holder = arActor->spExtraList;
         AnimationGraph* graph = ExtraDataList_GetInstanceData(holder);
-        if (arActor->graphInterface.TestGraph(manager, graph))
+        if (arActor->graphInterface.TestGraph(pdogmeatKeyword, graph))
             return true;
     }
     return false;
@@ -156,11 +156,11 @@ struct TESObjectREFR
 
 bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
 {
-    GlobalSubject* subject = LegendaryNPCKeyword_pForm;
-    if (subject)
+    GlobalSubject* pkeyword = LegendaryNPCKeyword_pForm;
+    if (pkeyword)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.GetFormComponentType(subject, value))
+        if (part.GetFormComponentType(pkeyword, value))
             return true;
     }
     return false;
@@ -448,11 +448,11 @@ struct Actor
 
 bool Actor::ActorUtils_IsInRoboticsExpertCommandMode()
 {
-    GlobalSubject* subject = KeywordRoboticsExpertCommandMode_pForm;
-    if (subject)
+    GlobalSubject* pkeywordRoboticsExpertCommandMode = KeywordRoboticsExpertCommandMode_pForm;
+    if (pkeywordRoboticsExpertCommandMode)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.GetFormComponentType(subject, value))
+        if (part.GetFormComponentType(pkeywordRoboticsExpertCommandMode, value))
             return true;
     }
     return false;
@@ -487,11 +487,11 @@ extern void* KeywordPlayerCanRepairKit_pForm;
 
 bool TESObjectREFR::ActorUtils_PlayerCanRepairKit()
 {
-    void* target = KeywordPlayerCanRepairKit_pForm;
-    if (target)
+    void* pkeywordCanRepairKit = KeywordPlayerCanRepairKit_pForm;
+    if (pkeywordCanRepairKit)
     {
         void* context = ExtraDataList_GetInstanceData(spExtraList);
-        if (checker.Check(target, context) && ActorUtils_IsRobot(this))
+        if (checker.Check(pkeywordCanRepairKit, context) && ActorUtils_IsRobot(this))
             return true;
     }
     return false;
@@ -640,17 +640,17 @@ namespace ActorUtils
 // src: PC_PDB_2019 0x140ca57c0
 bool ActorUtils::HasHealObject(const TESObjectREFR& arActor)
 {
-    bool bResult = false;
+    bool hasHealObject = false;
     BGSKeyword* pKwStimpak = KeywordPlayerCanStimpak_pForm;
     if (pKwStimpak && arActor.HasKeyword(pKwStimpak) && !IsRobot(arActor))
     {
         TESForm* pStimpak = StimpakObject_pForm;
         if (pStimpak && pStimpak->IsBoundObject() && arActor.HasObjectId(pStimpak->uiFormID, false))
         {
-            bResult = true;
+            hasHealObject = true;
         }
     }
-    if (!bResult)
+    if (!hasHealObject)
     {
         BGSKeyword* pKwRepair = KeywordPlayerCanRepairKit_pForm;
         if (pKwRepair && arActor.HasKeyword(pKwRepair) && IsRobot(arActor))
@@ -658,11 +658,11 @@ bool ActorUtils::HasHealObject(const TESObjectREFR& arActor)
             TESForm* pKit = RepairKitObject_pForm;
             if (pKit && pKit->IsBoundObject() && arActor.HasObjectId(pKit->uiFormID, false))
             {
-                bResult = true;
+                hasHealObject = true;
             }
         }
     }
-    return bResult;
+    return hasHealObject;
 }
 }   // namespace ns_ActorUtils_HasHealObject
 
@@ -1595,22 +1595,22 @@ extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint
 bool ActorUtils_IsConditionDismembered(Actor* arActor, const void* arCondition)
 {
     bool found = false;
-    ExtraDismemberedLimbs* limbData = ExtraDataList_GetDismembermentExtra(arActor->spExtraList);
-    if (limbData != 0)
+    ExtraDismemberedLimbs* pdismemberedLimbs = ExtraDataList_GetDismembermentExtra(arActor->spExtraList);
+    if (pdismemberedLimbs != 0)
     {
         if (arActor == TESObjectREFR_pPlayerRefr && !arActor->unk00[192](arActor, false))
         {
             ExtraDataList_RemoveDismembermentExtra(arActor->spExtraList);
         }
-        else if (limbData->DismemberedLimbs_iSize > 0)
+        else if (pdismemberedLimbs->DismemberedLimbs_iSize > 0)
         {
-            void* source = Actor_GetBodyPartData(arActor);
-            if (source != 0)
+            void* pbodyPartData = Actor_GetBodyPartData(arActor);
+            if (pbodyPartData != 0)
             {
-                for (uint32_t i = 0; i < limbData->DismemberedLimbs_iSize && !found; ++i)
+                for (uint32_t i = 0; i < pdismemberedLimbs->DismemberedLimbs_iSize && !found; ++i)
                 {
-                    Limb* limb = limbData->DismemberedLimbs_pBuffer[i];
-                    Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(source, limb->limb);
+                    Limb* limb = pdismemberedLimbs->DismemberedLimbs_pBuffer[i];
+                    Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, limb->limb);
                     found = match != 0 && match->bound == arCondition;
                 }
             }
@@ -2262,52 +2262,52 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Info* info, void* target)
 
 int ActorUtils_lambda_1d0727b0_operator_call(Source* source, Context* context)
 {
-    Node* node = context->node;
-    if (node == 0)
+    Node* pobj = context->node;
+    if (pobj == 0)
         return 1;
 
     Info func;
     bool flag;
 
-    uint8_t kind = node->kind;
+    uint8_t kind = pobj->kind;
     if (kind == 0x1d)
     {
         func.unk00 = 0;
         func.unk08 = 0;
-        func.unk10 = node;
+        func.unk10 = pobj;
         func.unk18 = 0;
         BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(context, &func);
 
-        Resolver* __restrict resolved = BGSInventoryItem_GetInstanceData(context, func.unk08);
-        if (resolved == 0)
-            resolved = node->unk2b8();
+        Resolver* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
+        if (pinstanceData == 0)
+            pinstanceData = pobj->unk2b8();
 
         flag = true;
-        if (resolved != 0)
+        if (pinstanceData != 0)
         {
             func.unk00 = source->unk00;
             func.unk08Ptr = &flag;
-            BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(&func, resolved->unk38);
+            BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(&func, pinstanceData->unk38);
         }
     }
     else if (kind == 0x2b)
     {
         func.unk00 = 0;
         func.unk08 = 0;
-        func.unk10 = node;
+        func.unk10 = pobj;
         func.unk18 = 0;
         BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(context, &func);
 
-        Resolver* __restrict resolved = BGSInventoryItem_GetInstanceData(context, func.unk08);
-        if (resolved == 0)
-            resolved = node->unk2b8();
+        Resolver* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
+        if (pinstanceData == 0)
+            pinstanceData = pobj->unk2b8();
 
         flag = true;
-        if (resolved != 0)
+        if (pinstanceData != 0)
         {
             func.unk00 = source->unk00;
             func.unk08Ptr = &flag;
-            BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&func, resolved->unkB8);
+            BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&func, pinstanceData->unkB8);
         }
     }
 
@@ -2906,18 +2906,18 @@ struct Item {
 extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, void* aFunctor)
 {
     uint8_t* rbx = self->unk08;
-    uint32_t esi = self->unk38;
+    uint32_t uinumObj = self->unk38;
     Item* rdi = reinterpret_cast<Item*>(self->unk30);
     uint8_t* rbp = rbx + 0x200;
     void* r14 = aFunctor;
-    if (esi != 0) {
+    if (uinumObj != 0) {
         do {
             void** rcx = *reinterpret_cast<void***>(r14);
             void* rdx = rdi->unk00;
             float xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdi) + 8);
             void** vtbl = reinterpret_cast<void**>(rcx[0xb]);
             void* obj = reinterpret_cast<uint8_t*>(rcx) + 0x58;
-            --esi;
+            --uinumObj;
             reinterpret_cast<void(*)(void*, void*, float)>(vtbl[5])(obj, rdx, xmm2);
             rdi = reinterpret_cast<Item*>(reinterpret_cast<uint8_t*>(rdi) + 0x10);
             if (reinterpret_cast<uint8_t*>(rdi) >= rbp) {
@@ -2927,7 +2927,7 @@ extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, void* aFunctor)
                     rbp = rbx + 0x200;
                 }
             }
-        } while (esi != 0);
+        } while (uinumObj != 0);
     }
     return 1;
 }
@@ -3770,16 +3770,16 @@ struct ClearableTable
 
 void ClearableTable::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy aFunctor, bool abFreeMemory)
 {
-    TableEntry* entry = entries;
-    if (entry) {
-        unsigned int remaining = capacity;
-        while (remaining) {
-            --remaining;
-            if (entry->next) {
-                aFunctor(entry, &entry->value);
-                entry->next = 0;
+    TableEntry* pentry = entries;
+    if (pentry) {
+        unsigned int uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry, &pentry->value);
+                pentry->next = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(allocator, entries);
@@ -3885,32 +3885,32 @@ bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -4276,15 +4276,15 @@ struct Inner {
 
 extern "C" int DamageResistanceCollector_operator_call(Cls* self, void** arEquippedItem)
 {
-    Sub* sub = static_cast<Sub*>(*arEquippedItem);
-    if (sub != nullptr && sub->unk1a == 0x1d) {
-        if (TESObjectARMO_Protects(sub, self->unk00, 0)) {
+    Sub* pobj = static_cast<Sub*>(*arEquippedItem);
+    if (pobj != nullptr && pobj->unk1a == 0x1d) {
+        if (TESObjectARMO_Protects(pobj, self->unk00, 0)) {
             Inner* inner = static_cast<Inner*>(BGSInventoryItem_GetInstanceData(arEquippedItem, 0));
             uint16_t v;
             if (inner != nullptr) {
                 v = inner->unk54;
             } else {
-                v = sub->unk2a4;
+                v = pobj->unk2a4;
             }
             float f = static_cast<float>(static_cast<int>(v));
             f = f + self->unk08;
@@ -4337,14 +4337,14 @@ void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(ArmorVisitor* visito
 
 uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visitor, const InventoryEntry* arEquippedItem)
 {
-    Armor* armor = arEquippedItem->form;
-    if (armor && armor->formType == 0x1d)
+    Armor* pobj = arEquippedItem->form;
+    if (pobj && pobj->formType == 0x1d)
     {
-        ArmorInstance* instance = BGSInventoryItem_GetInstanceData(arEquippedItem, 0);
-        if (!instance)
-            instance = armor->dispatch->getDefaultInstance(armor);
-        if (instance)
-            BGSTypedFormValuePair_ForEachPair_ResistanceCollection(visitor, instance->armorData);
+        ArmorInstance* pinstanceData = BGSInventoryItem_GetInstanceData(arEquippedItem, 0);
+        if (!pinstanceData)
+            pinstanceData = pobj->dispatch->getDefaultInstance(pobj);
+        if (pinstanceData)
+            BGSTypedFormValuePair_ForEachPair_ResistanceCollection(visitor, pinstanceData->armorData);
     }
     return 1;
 }
@@ -5229,28 +5229,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSDamageType(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

@@ -195,17 +195,17 @@ bool TESSpellList::AddSpell(TESForm* apSpellIn)
     {
         AddSpell(static_cast<SpellItem*>(apSpellIn));
     }
-    else if (SpellItem* spell = dynamic_cast<SpellItem*>(apSpellIn))
+    else if (SpellItem* pspell = dynamic_cast<SpellItem*>(apSpellIn))
     {
-        added = AddSpell(spell);
+        added = AddSpell(pspell);
     }
-    else if (TESLevSpell* leveledSpell = dynamic_cast<TESLevSpell*>(apSpellIn))
+    else if (TESLevSpell* pleveledSpell = dynamic_cast<TESLevSpell*>(apSpellIn))
     {
-        added = AddSpell(leveledSpell);
+        added = AddSpell(pleveledSpell);
     }
-    else if (TESShout* shout = dynamic_cast<TESShout*>(apSpellIn))
+    else if (TESShout* pshout = dynamic_cast<TESShout*>(apSpellIn))
     {
-        added = AddSpell(shout);
+        added = AddSpell(pshout);
     }
     return added;
 }

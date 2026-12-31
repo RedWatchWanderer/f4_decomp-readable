@@ -436,9 +436,9 @@ bool BGSTextureSet::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
-            if (objectTemplate)
-                objectTemplate->BGSMod_Template_Items_Load(apFile);
+            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
         }
         case CHUNK_TX00:
@@ -922,20 +922,20 @@ void BGSTextureSet::GetTexturesFromMaterial()
         return;
     }
 
-    uint32_t index = 0;
-    while (index < 8)
+    uint32_t i = 0;
+    while (i < 8)
     {
-        const char* slotText = provider ? provider->GetTextureFilename(index) : 0;
+        const char* slotText = provider ? provider->GetTextureFilename(i) : 0;
         AllocationContextScope outer;
         outer.Enter(0x62);
-        if ((int)index < 8)
+        if ((int)i < 8)
         {
             AllocationContextScope inner;
             inner.Enter(0x62);
-            slots[(int)index].value = slotText;
+            slots[(int)i].value = slotText;
             inner.Leave();
         }
-        ++index;
+        ++i;
         outer.Leave();
     }
 

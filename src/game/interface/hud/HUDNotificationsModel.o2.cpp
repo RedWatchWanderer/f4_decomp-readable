@@ -2513,22 +2513,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_ExperienceModelData(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ExperienceModelData
@@ -2689,18 +2689,18 @@ struct OptionalVec3
 bool OptionalVec3::BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(const ExperienceMeterDisplayData* arValue)
 {
     int s = IsSame();
-    bool changed = (uint8_t)s == 0;
-    if (changed)
+    bool bisDifferent = (uint8_t)s == 0;
+    if (bisDifferent)
     {
         if (hasValue)
         {
             value = *arValue;
-            return changed;
+            return bisDifferent;
         }
         value = *arValue;
         hasValue = true;
     }
-    return changed;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent
 
@@ -2731,8 +2731,8 @@ struct OptionalString
 
 bool OptionalString::BSTOptional_BSFixedString_SetValueIfDifferent(const BSFixedString* arValue)
 {
-    bool changed = (uint8_t)Equals(arValue) == 0;
-    if (changed)
+    bool bisDifferent = (uint8_t)Equals(arValue) == 0;
+    if (bisDifferent)
     {
         if (hasValue)
             BSFixedString_operator_assign(&value, arValue);
@@ -2742,7 +2742,7 @@ bool OptionalString::BSTOptional_BSFixedString_SetValueIfDifferent(const BSFixed
             hasValue = true;
         }
     }
-    return changed;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_BSFixedString_SetValueIfDifferent
 
@@ -2787,11 +2787,11 @@ void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(LockedValueO
 bool BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(LockedValueOwner18* owner, const void* arValue)
 {
     BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(owner->value, arValue);
-    if (changed) {
+    bool valueSet = BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(owner->value, arValue);
+    if (valueSet) {
         BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(owner);
     }
-    return changed;
+    return valueSet;
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent
 

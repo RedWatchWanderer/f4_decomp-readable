@@ -205,11 +205,11 @@ void BSPlatform::BSModsManager::OnGetBlacklist(unsigned __int64 aOperationId,
     bnet::BNetError aeErrorCode, bnet::HttpResponseInfo const& arHttpResponseInfo)
 {
     BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* request = pParent->GetRequest(aOperationId);
-    if (request)
+    BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+    if (prequestBase)
     {
         BSAsyncRequest<BlacklistCallback>* asyncRequest =
-            dynamic_cast<BSAsyncRequest<BlacklistCallback>*>(request);
+            dynamic_cast<BSAsyncRequest<BlacklistCallback>*>(prequestBase);
         if (asyncRequest)
         {
             BNetResult result = GetBNetResult(aeErrorCode);

@@ -367,8 +367,8 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         goto fail;
     }
 
-    PackageTarget* pPackTarg = pPackage->pPackTarg;
-    if (pPackTarg->GetTargType() == PACK_TARG_TYPE_REF || pPackTarg->GetTargType() == PACK_TARG_TYPE_ALIAS)
+    PackageTarget* ptarg = pPackage->pPackTarg;
+    if (ptarg->GetTargType() == PACK_TARG_TYPE_REF || ptarg->GetTargType() == PACK_TARG_TYPE_ALIAS)
         iNumberItemsActivate = 0;
     if (pPackage->PackData.cPackType == 9 && !pPackage->IsActorAtLocation(apActor, false, real_43960000, false))
         AddToProcedureIndexRunning(apActor, -2);
@@ -388,23 +388,23 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
 
     if (abInterateindex) {
         TESBoundObject* pObject = 0;
-        bool bDead = false;
-        int iCount = 1;
+        bool bkill = false;
+        int inumber = 1;
         if (pAcquireObject) {
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pAcquireObject->hRef, spref);
             if (!spref || static_cast<RefSlots*>(static_cast<TESObjectREFR*>(spref))->IsDead(false) || !AsActor(spref)) {
                 pObject = pAcquireObject->pObject;
-                iCount = pAcquireObject->iamount;
-                iNumberItemsActivate -= iCount;
+                inumber = pAcquireObject->iamount;
+                iNumberItemsActivate -= inumber;
                 if (static_cast<RefSlots*>(static_cast<TESObjectREFR*>(spref))->IsDead(false))
-                    bDead = true;
+                    bkill = true;
             }
             if (iNumberItemsActivate <= 0)
                 AddToProcedureIndexRunning(apActor, 2);
         }
 
-        if (AsActor(sptarget) && !bDead) {
+        if (AsActor(sptarget) && !bkill) {
             if (!AsActor(sptarget))
                 return true;
             if (sptarget == pPlayer_2 && pPlayer_2->IsSleepingorResting() && !(pPlayer_2->ucPlayerFlags & 8)) {
@@ -419,7 +419,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
                 }
                 if (!pAcquire->bSteal)
                     return true;
-                TESObjectREFR_ActivateRef(sptarget, apActor, pAcquire->pObject, iCount, false, false, false);
+                TESObjectREFR_ActivateRef(sptarget, apActor, pAcquire->pObject, inumber, false, false, false);
                 if (pAcquireObject)
                     ObjectstoAcquire_scalar_deleting_dtor(pAcquireObject, 1);
                 pAcquireObject = 0;
@@ -434,7 +434,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
             AddToProcedureIndexRunning(apActor, 2);
             goto fail;
         }
-        TESObjectREFR_ActivateRef(sptarget, apActor, pObject, iCount, false, false, false);
+        TESObjectREFR_ActivateRef(sptarget, apActor, pObject, inumber, false, false, false);
         if (pAcquireObject)
             ObjectstoAcquire_scalar_deleting_dtor(pAcquireObject, 1);
         pAcquireObject = 0;

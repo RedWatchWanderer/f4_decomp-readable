@@ -658,8 +658,8 @@ bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActiva
     if (!form || !form->AsActor()) {
         return false;
     }
-    TargetData* data = TESObjectREFR_GetLock(apItemActivated);
-    if (!data || !(data->flags & 1)) {
+    TargetData* pLock = TESObjectREFR_GetLock(apItemActivated);
+    if (!pLock || !(pLock->flags & 1)) {
         return true;
     }
     TESForm* actor = form->AsActor();
@@ -667,7 +667,7 @@ bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActiva
         return true;
     }
     uint32_t result = 0;
-    if (data->faction && Actor_HasObjects(actor, data->faction, 0, 1, 0, &result)) {
+    if (pLock->faction && Actor_HasObjects(actor, pLock->faction, 0, 1, 0, &result)) {
         return true;
     }
     if (abAllowLockpicking && Actor_HasObjects(actor, pLockpick, 0, 1, 0, &result)) {
@@ -743,59 +743,59 @@ public:
 // src: PC_PDB_2019 0x140339c60
 bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                                     BSString &arstrResultString) {
-  REFR_LOCK *lock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)
+  REFR_LOCK *plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)
                         ? TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)->lock
                         : TESObjectREFR_GetLock(apItemActivated);
-  bool locked = lock && lock->IsLocked();
-  int level = lock ? REFR_LOCK_GetLockLevel(lock, apItemActivated) : 9;
+  bool blocked = plock && plock->IsLocked();
+  int level = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
   bool empty = TESObjectREFR_GetInventoryCount(apItemActivated, false, false) == 0;
-  bool crime = TESObjectREFR_IsCrimeToActivate(apItemActivated);
+  bool bstealFrom = TESObjectREFR_IsCrimeToActivate(apItemActivated);
   bool command = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) &&
-                 !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer_2, apItemActivated) && !locked &&
-                 !crime;
-  TESForm *owner = TESObjectREFR_GetOwnerRawForm(apItemActivated);
+                 !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer_2, apItemActivated) && !blocked &&
+                 !bstealFrom;
+  TESForm *powner = TESObjectREFR_GetOwnerRawForm(apItemActivated);
   const char *ptargetString = TESObjectREFR_GetDisplayFullName(apItemActivated);
   char buffer[260] = {0};
-  if (owner &&
+  if (powner &&
       (static_cast<unsigned char>(static_cast<unsigned>(Data.cFlags) >> 2) &
        1)) {
     const char *ownerMarker = strstr(sContainerActivate_uValue_str, "[$OWNER]");
-    const char *containerMarker = strstr(sContainerActivate_uValue_str, "[$CONTAINER]");
+    const char *pcontTagPos = strstr(sContainerActivate_uValue_str, "[$CONTAINER]");
     size_t length = strlen(sContainerActivate_uValue_str);
-    unsigned i = 0;
-    for (const char *cursor = sContainerActivate_uValue_str;
-         size_t(cursor - sContainerActivate_uValue_str) < length;) {
-      if (cursor == ownerMarker) {
-        const char *name = TESFullName_GetFullName_TESForm(owner);
-        strcpy_s(buffer + i, 260 - i, name);
-        i += static_cast<unsigned>(strlen(name));
-        cursor += 8;
-      } else if (cursor == containerMarker) {
+    unsigned itargetIdx = 0;
+    for (const char *psourcePos = sContainerActivate_uValue_str;
+         size_t(psourcePos - sContainerActivate_uValue_str) < length;) {
+      if (psourcePos == ownerMarker) {
+        const char *name = TESFullName_GetFullName_TESForm(powner);
+        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, name);
+        itargetIdx += static_cast<unsigned>(strlen(name));
+        psourcePos += 8;
+      } else if (psourcePos == pcontTagPos) {
         const char *name = TESObjectREFR_GetDisplayFullName(apItemActivated);
-        strcpy_s(buffer + i, 260 - i, name);
-        i += static_cast<unsigned>(strlen(name));
-        cursor += 12;
+        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, name);
+        itargetIdx += static_cast<unsigned>(strlen(name));
+        psourcePos += 12;
       } else
-        buffer[i++] = *cursor++;
+        buffer[itargetIdx++] = *psourcePos++;
     }
-    buffer[i] = '\0';
+    buffer[itargetIdx] = '\0';
     ptargetString = buffer;
   }
   if (command)
     arstrResultString.SPrintF("%s\n%s", ptargetString, sTakeAll_uValue_str);
-  else if (crime)
+  else if (bstealFrom)
     arstrResultString.SPrintF("%s\n%s", ptargetString, sStealFrom_uValue_str);
-  else if (locked)
+  else if (blocked)
     arstrResultString.SPrintF("%s\n%s", ptargetString, sUnlock_uValue_str);
   else
     arstrResultString.SPrintF("%s\n%s", ptargetString, sSearch_uValue_str);
   if (empty)
     arstrResultString.SPrintF("%s\n%s", arstrResultString.c_str(),
                               sEmpty_uValue_str);
-  else if (locked) {
+  else if (blocked) {
     const char *description =
-        lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->formID, true)
-            ? BGSLocalizedString_QString(&lock->pKey->fullName)
+        plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->formID, true)
+            ? BGSLocalizedString_QString(&plock->pKey->fullName)
             : pLockLevelNames[level]->uValue.str;
     arstrResultString.SPrintF("%s\n[%s]", arstrResultString.c_str(),
                               description);

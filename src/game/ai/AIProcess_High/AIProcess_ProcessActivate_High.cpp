@@ -561,7 +561,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     {
         DoorTeleportData *teleport = TESObjectREFR_GetTeleport(target);
         bool moveMode = false;
-        float packageRadius = package->GetPackageRadiusActorToRefTarget(apActor, false);
+        float fdistance = package->GetPackageRadiusActorToRefTarget(apActor, false);
         bool isFurniture = TESObjectREFR_IsFurniture(target);
         minimumRotation = real_00800000;
 
@@ -654,13 +654,13 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             __m128 length = _mm_sqrt_ps(_mm_shuffle_ps(sum, sum, 0));
             float distance = _mm_cvtss_f32(_mm_and_ps(length, _mm_cmpneq_ps(length, DirectX_g_XMInfinity)));
             if (Actor_IsPathingComplete(apActor) ||
-                distance > (fAIMoveDistanceToRecalcFollowPath_uValue_str < packageRadius * 0.75f ? fAIMoveDistanceToRecalcFollowPath_uValue_str : packageRadius * 0.75f))
+                distance > (fAIMoveDistanceToRecalcFollowPath_uValue_str < fdistance * 0.75f ? fAIMoveDistanceToRecalcFollowPath_uValue_str : fdistance * 0.75f))
             {
                 if (teleport)
                 {
                     TESObjectCELL *cell = target->pParentCell;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                    if (!Actor_SetPathfindingGoal_NiPoint3(apActor, *TESObjectREFR_GetLinkedDoorTeleportPosition(target), cell, world, packageRadius, nullptr))
+                    if (!Actor_SetPathfindingGoal_NiPoint3(apActor, *TESObjectREFR_GetLinkedDoorTeleportPosition(target), cell, world, fdistance, nullptr))
                         return false;
                 }
                 else if (TESObjectREFR_IsFurniture(target))
@@ -691,7 +691,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                         GetSitSleepState(GetActorState(*AsActor(sptarget)));
                     TESObjectCELL *cell = target->pParentCell;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                    const bool reached = Actor_SetPathfindingGoal_NiPoint3(apActor, goal, cell, world, packageRadius, nullptr);
+                    const bool reached = Actor_SetPathfindingGoal_NiPoint3(apActor, goal, cell, world, fdistance, nullptr);
                     if (!reached)
                     {
                         result = reached;

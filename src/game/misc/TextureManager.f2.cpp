@@ -111,12 +111,12 @@ BSContainer::ForEachResult ResetToggle(NiAVObject* apObject);
 BSContainer::ForEachResult ResetToggle(NiAVObject* apObject)
 {
     if (apObject) {
-        NiNode* node = apObject->IsNode();
-        if (node && (node->m_kWorldBound.m_fRadius != 0.0f || node->GetRTTI() == &BSPortalSharedNode_ms_RTTI || node->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)) {
+        NiNode* pnode = apObject->IsNode();
+        if (pnode && (pnode->m_kWorldBound.m_fRadius != 0.0f || pnode->GetRTTI() == &BSPortalSharedNode_ms_RTTI || pnode->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)) {
             struct Visitor {
                 BSContainer::ForEachResult operator()(NiAVObject* c) const { ResetToggle(c); return BSContainer::Continue; }
             };
-            node->ForEachChild(Visitor());
+            pnode->ForEachChild(Visitor());
         }
         apObject->m_uFlags.flags &= ~(1ULL << 43);
     }
@@ -161,21 +161,21 @@ extern float fLevelDistancesDegrade[2]; // fLevelDistancesDegrade
 // src: PC_PDB_2019 0x140d6a5b0
 unsigned int GetDesiredDegradeLevel(const NiPoint3& arLocation, float afAdditionalRadius)
 {
-    unsigned int uiLevel = 0;
+    unsigned int uiret = 0;
     if (pPlayer_2 && (pPlayer_2->flags & 0x10) != 0)
-        return uiLevel + 2;
+        return uiret + 2;
 
-    float fDistance = (arLocation - TextureUpdateStage_WorldCenter).Length() - afAdditionalRadius;
+    float fdistance = (arLocation - TextureUpdateStage_WorldCenter).Length() - afAdditionalRadius;
 
     const float* pfThreshold = fLevelDistancesDegrade;
     do
     {
-        if (!(fDistance > *pfThreshold))
+        if (!(fdistance > *pfThreshold))
             break;
-        ++uiLevel;
+        ++uiret;
         pfThreshold = pPlayer_2 ? pfThreshold + 1 : pfThreshold + 1; // Q14:
-    } while (uiLevel < 2);
-    return uiLevel;
+    } while (uiret < 2);
+    return uiret;
 }
 }   // namespace ns_GetDesiredDegradeLevel
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -376,13 +376,13 @@ inline BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
 // src: PC_PDB_2019 0x140d6c5b0
 BSVisitControl ProcessObjects4::Run() {
   BSVisitControl result = BSVisit::Continue;
-  BSPortalGraph *graph = BSShaderManager_St->pBSPortalGraph;
-  if (graph) {
-    for (unsigned i = 0;
-         i < graph->GetAlwaysRenderArrayCount() && result != BSVisit::Stop;
-         ++i) {
-      NiAVObject *object = graph->GetAlwaysRenderAt(i);
-      result = UpdateRec(object);
+  BSPortalGraph *pgraph = BSShaderManager_St->pBSPortalGraph;
+  if (pgraph) {
+    for (unsigned I = 0;
+         I < pgraph->GetAlwaysRenderArrayCount() && result != BSVisit::Stop;
+         ++I) {
+      NiAVObject *pobj = pgraph->GetAlwaysRenderAt(I);
+      result = UpdateRec(pobj);
     }
   }
   return result;
@@ -518,9 +518,9 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
     } else {
       if (BSFadeNode *fade = object->methods->IsFadeNode(object)) {
         if (fade->m_kWorldBound.radius != 0) {
-          bool calculate = bCalculateWantState;
+          bool saveCalculateWantState = bCalculateWantState;
           unsigned saved = uiWantState;
-          if (calculate && fade->MergedGeomBounds.size > 0u) {
+          if (saveCalculateWantState && fade->MergedGeomBounds.size > 0u) {
             bCalculateWantState = false;
             const NiBound &first = fade->MergedGeomBounds.data[0];
             unsigned lowest =
@@ -540,7 +540,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
             AdditionalDegrade = 1;
           ObjectVisitor visit = {control, this};
           NiNode_ForEachChild_lambda_5c1e66f3(fade, visit);
-          bCalculateWantState = calculate;
+          bCalculateWantState = saveCalculateWantState;
           uiWantState = saved;
           AdditionalDegrade = 0;
         }
@@ -757,20 +757,20 @@ public:
 BSVisit::BSVisitControl ProcessObjectsLocal::UpdateRec(NiAVObject* apObject)
 {
     if (apObject) {
-        BSGeometry* geom = apObject->IsGeometry();
-        if (geom) {
-            BSShaderProperty* shader = static_cast<BSShaderProperty*>(geom->properties[1].m_pObject);
-            if (shader)
-                shader->ForEachTexture(this);
+        BSGeometry* pgeom = apObject->IsGeometry();
+        if (pgeom) {
+            BSShaderProperty* pprop = static_cast<BSShaderProperty*>(pgeom->properties[1].m_pObject);
+            if (pprop)
+                pprop->ForEachTexture(this);
         } else {
-            NiNode* node = apObject->IsNode();
-            if (node && (node->m_kWorldBound.m_fRadius != 0.0f || node->GetRTTI() == &BSPortalSharedNode_ms_RTTI)) {
+            NiNode* pnode = apObject->IsNode();
+            if (pnode && (pnode->m_kWorldBound.m_fRadius != 0.0f || pnode->GetRTTI() == &BSPortalSharedNode_ms_RTTI)) {
                 struct Visitor {
                     ProcessObjectsLocal* self;
                     BSContainer::ForEachResult operator()(NiAVObject* c) const { self->UpdateRec(c); return BSContainer::Continue; }
                 };
                 Visitor v = { this };
-                node->ForEachChild(v);
+                pnode->ForEachChild(v);
             }
         }
     }

@@ -161,10 +161,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::SearchCreations(
 
     if (pParent && pParent->initialized && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
-        const uint64_t request = SearchCreationsAsync(arSearchParams, SearchCreationsCapture(eresult, arCreationsOut));
-        if (request != uint64_t(-1))
+        const uint64_t uirequestId = SearchCreationsAsync(arSearchParams, SearchCreationsCapture(eresult, arCreationsOut));
+        if (uirequestId != uint64_t(-1))
         {
-            pParent->FlushRequest(request);
+            pParent->FlushRequest(uirequestId);
             return eresult;
         }
         return RequestRejected;

@@ -1315,8 +1315,8 @@ void FormatPathingLocation(const PathingLocation& location, char* apBuffer, int 
     } else if (location.meshes) {
         char list[260];
         FormatTextBuffer(list, sizeof(list), "[");
-        unsigned count = location.meshes->size < 20 ? location.meshes->size : 20;
-        for (unsigned i = 0; i < count; ++i) {
+        unsigned uiSize = location.meshes->size < 20 ? location.meshes->size : 20;
+        for (unsigned i = 0; i < uiSize; ++i) {
             char meshID[260];
             FormatTextBuffer(meshID, sizeof(meshID), "%08x", (*location.meshes)[i]->id);
             strcat_s(list, sizeof(list), meshID);
@@ -2392,7 +2392,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t value = 0;
-    uint8_t success = object->unknown060(&value);
+    uint8_t bret = object->unknown060(&value);
     if (value != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
@@ -2401,7 +2401,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStre
     {
         *arpVal = NULL;
     }
-    return success;
+    return bret;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation
 

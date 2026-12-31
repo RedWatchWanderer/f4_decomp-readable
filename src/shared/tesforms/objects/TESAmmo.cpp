@@ -430,9 +430,9 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
         case kOBTE:
         case kOBLT:
         case kOBML: {
-            void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
-            if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, apFile);
+            void* ptemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
+            if (ptemplate)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case kMODS: {
@@ -670,9 +670,9 @@ struct ModelLoader {
 void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
     TESBoundObject_Clone3D_bool(base, root);
     if ((flags & 4) && *root) {
-        NiAVObject* found = (*root)->GetObjectByName(base && ExtraDataList_GetCount(base->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
-        if (found && found != *root) {
-            found->controller->Detach(found);
+        NiAVObject* pchild = (*root)->GetObjectByName(base && ExtraDataList_GetCount(base->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
+        if (pchild && pchild != *root) {
+            pchild->controller->Detach(pchild);
             NiAVObject* object = *root;
             bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1(&object);
         }
@@ -987,15 +987,15 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
     unsigned int uitotalAmmo = 0;
     if (apAmmo) {
         if (apAmmo->data.health > 0) {
-            const BGSInventoryItem* item = arRef.GetInventoryItem(apAmmo);
-            if (item) {
+            const BGSInventoryItem* pinvItem = arRef.GetInventoryItem(apAmmo);
+            if (pinvItem) {
                 Actor* actor = arRef.formType == 0x41 ? static_cast<Actor*>(&arRef) : nullptr;
                 BGSObjectInstance ammoInstance(apAmmo, nullptr);
                 float fammoHealthMult = real_3f800000;
                 if (actor)
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAmmoHealthMult, actor, &ammoInstance, &fammoHealthMult);
                 AmmoStackVisitor visitor = { uitotalAmmo, apAmmo, fammoHealthMult };
-                BGSInventoryItem_ForEachStack_lambda_6d0ff646(item, visitor);
+                BGSInventoryItem_ForEachStack_lambda_6d0ff646(pinvItem, visitor);
                 ammoInstance.ReleaseInstanceData();
             }
         } else {
@@ -1245,11 +1245,11 @@ struct lambda_6d0ff64618133919ea31a0498591426b {
 BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(const InventoryStack& arStack) const
 {
     ExtraDataList* pExtra = arStack.pExtra;
-    float fHealth = pExtra->GetHealthPerc();
-    if (!(fHealth >= 0.0f))
-        fHealth = real_3f800000;
+    float fstackHealth = pExtra->GetHealthPerc();
+    if (!(fstackHealth >= 0.0f))
+        fstackHealth = real_3f800000;
     unsigned int uiValue = pObject->uiValue;
-    uiTotal += (unsigned int)(((float)uiValue) * (arStack.uiCount * fHealth) * fMult);
+    uiTotal += (unsigned int)(((float)uiValue) * (arStack.uiCount * fstackHealth) * fMult);
     return BSContainer::kContinue;
 }
 }   // namespace ns_TESAmmo_lambda_6d0ff646_operator_call
@@ -1955,14 +1955,14 @@ public:
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const Stack* s = spStackData;
+    const Stack* pstack = spStackData;
     do
     {
-        if (!s)
+        if (!pstack)
             break;
-        BSContainer::ForEachResult res = arFunctor(*s);
+        BSContainer::ForEachResult res = arFunctor(*pstack);
         result = res;
-        s = s->pNextStack;
+        pstack = pstack->pNextStack;
     } while (result == BSContainer::kContinue);
     return result;
 }

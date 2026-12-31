@@ -219,9 +219,9 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
     case 21:
     {
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[21], pNew);
-        EffectSetting* pEffect = dynamic_cast<EffectSetting*>(pNew);
-        if (pEffect)
-            EffectSettingCollection::AddEffect(pEffect);
+        EffectSetting* psetting = dynamic_cast<EffectSetting*>(pNew);
+        if (psetting)
+            EffectSettingCollection::AddEffect(psetting);
         break;
     }
     case 98:

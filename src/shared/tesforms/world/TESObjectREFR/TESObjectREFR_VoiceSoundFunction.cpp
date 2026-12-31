@@ -321,7 +321,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
                                        const BGSSoundOutput *apOutputModel,
                                        const BGSSoundCategory *apCategory) {
   DialogueItem *item = spExtraList->GetExtraSayToTopicDialogueItem();
-  bool result = false;
+  bool bsaid = false;
   if (!item && apTopic) {
     item = TESTopic_CreateDialogueItem(apTopic, this, apTarget, 0, 0, 0);
     SetSayToTopic(apTopic);
@@ -331,8 +331,8 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
   }
   if (item) {
     bool radio = spExtraList->HasExtra(100);
-    DialogueResponse *response = item->GetCurrentResponse();
-    if (BGSSoundDescriptorForm *sound = response ? response->pVoiceSound : 0) {
+    DialogueResponse *presponse = item->GetCurrentResponse();
+    if (BGSSoundDescriptorForm *sound = presponse ? presponse->pVoiceSound : 0) {
       if (radio) {
         if (GetCurrentScene()) {
           unsigned id =
@@ -341,14 +341,14 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         }
       } else {
         NiAVObject *model = Get3D(false);
-        float distance =
+        float fdistance =
             model ? BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), Location) : 0.0f;
         BSSoundHandle soundHand;
         soundHand.iSoundID = ~0u;
         soundHand.bAssumeSuccess = false;
         soundHand.eState = 0;
         BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHand,
-                      *sound, distance, 16,
+                      *sound, fdistance, 16,
                       0);
         if (model) {
           soundHand.SetPosition(Location);
@@ -360,28 +360,28 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         soundHand.Play();
       }
     }
-    TESTopicInfo *info = item->pInfo;
-    if (info) {
-      result = true;
+    TESTopicInfo *ptopicinfo = item->pInfo;
+    if (ptopicinfo) {
+      bsaid = true;
       if (!apOutputModel &&
-          (info->UsesOutput() ||
-           (info->pDataInfo && info->pDataInfo->UsesOutput())))
-        apOutputModel = TESTopicInfo_GetSoundOutputModel(info);
-      TESTopicInfo_RunResult(info, TIRS_BEGIN, HandleFor(this), false);
-      if (response) {
-        const char *voice = BSFixedString_QString(&response->strVoice);
-        if (voice && *voice) {
+          (ptopicinfo->UsesOutput() ||
+           (ptopicinfo->pDataInfo && ptopicinfo->pDataInfo->UsesOutput())))
+        apOutputModel = TESTopicInfo_GetSoundOutputModel(ptopicinfo);
+      TESTopicInfo_RunResult(ptopicinfo, TIRS_BEGIN, HandleFor(this), false);
+      if (presponse) {
+        const char *psoundFilepath = BSFixedString_QString(&presponse->strVoice);
+        if (psoundFilepath && *psoundFilepath) {
           LipHandle hlipFile;
-          LipSynchAnimDB_Request_char(voice, &hlipFile);
-          VoiceFile tmpID(voice);
+          LipSynchAnimDB_Request_char(psoundFilepath, &hlipFile);
+          VoiceFile tmpID(psoundFilepath);
           if (radio && GetCurrentScene())
             RadioManager_RadioFile(GetCurrentScene()->iFormID, *this, arOutHandle,
-                          &tmpID.id, voice);
+                          &tmpID.id, psoundFilepath);
           else {
             if (!apOutputModel)
               apOutputModel = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().dialogueOutput;
             BSAudioManager_GetSoundHandleByFile(&BSAudioManager_QInstance(), arOutHandle, &tmpID.id, 0x90, 0x80,
-                          voice);
+                          psoundFilepath);
             if (apOutputModel && (apOutputModel->uiFlags & 1)) {
               if (NiAVObject *model = Get3D())
                 arOutHandle.SetObjectToFollow(model);
@@ -415,13 +415,13 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         bool spokenToPlayer = apTarget == pPlayer_2 ||
                               (apOutputModel && !(apOutputModel->uiFlags & 1));
         if (!radio || !GetCurrentScene())
-          SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, response->cText, info,
+          SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, presponse->cText, ptopicinfo,
                         spokenToPlayer);
       }
     }
     item->NextResponse();
   }
-  if (result)
+  if (bsaid)
     TalkingSequenceStart();
-  return result;
+  return bsaid;
 }

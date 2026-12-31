@@ -733,18 +733,18 @@ ShadowSceneNode::ShadowSceneNode(unsigned int auiLightQueueAddSize, unsigned int
     pBSPortalGraph = 0;
     uiPrevTransformIndex = 0;
 
-    NiDirectionalLight* pDirLight = new NiDirectionalLight;
-    pDirLight->SetDiffuseColor(NiColor_BLACK);
-    pDirLight->SetSpecularColor(NiColor_BLACK);
+    NiDirectionalLight* pdefaultsun = new NiDirectionalLight;
+    pdefaultsun->SetDiffuseColor(NiColor_BLACK);
+    pdefaultsun->SetSpecularColor(NiColor_BLACK);
 
     pSunLight = new BSLight;
-    pSunLight->SetLight(pDirLight);
+    pSunLight->SetLight(pdefaultsun);
     pCloudSunLight = 0;
     pLocalSunLight = 0;
 
-    unsigned int uiShadowMapIndex = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
-    pSunShadowLight = new BSShadowDirectionalLight(uiShadowMapIndex);
-    pSunShadowLight->SetLight(pDirLight);
+    unsigned int splits = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
+    pSunShadowLight = new BSShadowDirectionalLight(splits);
+    pSunShadowLight->SetLight(pdefaultsun);
     pSunShadowLight->SetGodrayEmitter(true);
     pSunShadowLight->SetGodrayNearClipDistance(1.0f);
     BSShadowLight_SetGodrayNearClipDistance(pSunShadowLight, 0.0f);
@@ -1322,10 +1322,10 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
                 apSSLight->InsertUnusedFence();
             }
 
-            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* pAccum = apSSLight->IsShadowLight() ? &apSSLight->kAccumArray : nullptr;
-            if (pAccum) {
-                pAccum->Clear(false);
-                UpdateQueuedLightHelper_AddToAccumArray(this, apSSLight, pAccum, bUseMainScene);
+            BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* paccumA = apSSLight->IsShadowLight() ? &apSSLight->kAccumArray : nullptr;
+            if (paccumA) {
+                paccumA->Clear(false);
+                UpdateQueuedLightHelper_AddToAccumArray(this, apSSLight, paccumA, bUseMainScene);
             } else if (pPortalGraph && pPortalGraph->kRooms.size != 0) {
                 NiBound klightbound;
                 NiLight* pLight = apSSLight->spLight.ptr;
@@ -1480,17 +1480,17 @@ void ShadowSceneNode::SetSunLight(NiDirectionalLight* apLight)
     }
     else
     {
-        NiDirectionalLight* pNewLight = new NiDirectionalLight;
+        NiDirectionalLight* pdefaultsun = new NiDirectionalLight;
 
-        pNewLight->uiDiffuse[0] = NiColor_BLACK;
-        pNewLight->uiDiffuse[1] = NiColor_BLACK_g;
-        pNewLight->uiDiffuse[2] = NiColor_BLACK_b;
-        pNewLight->uiSpecular[0] = NiColor_BLACK;
-        pNewLight->uiSpecular[1] = NiColor_BLACK_g;
-        pNewLight->uiSpecular[2] = NiColor_BLACK_b;
+        pdefaultsun->uiDiffuse[0] = NiColor_BLACK;
+        pdefaultsun->uiDiffuse[1] = NiColor_BLACK_g;
+        pdefaultsun->uiDiffuse[2] = NiColor_BLACK_b;
+        pdefaultsun->uiSpecular[0] = NiColor_BLACK;
+        pdefaultsun->uiSpecular[1] = NiColor_BLACK_g;
+        pdefaultsun->uiSpecular[2] = NiColor_BLACK_b;
 
         pSunLight = new BSLight;
-        pSunLight->SetLight(pNewLight);
+        pSunLight->SetLight(pdefaultsun);
     }
 }
 }   // namespace ns_ShadowSceneNode_SetSunLight
@@ -1689,10 +1689,10 @@ void ShadowSceneNode::UpdateOcclusionPlaneVisibility(NiCamera* apCamera)
     NiFrustumPlanes kPlanes;  // declared but never used, as the PDB and the game's code show
     while (position)
     {
-        BSOcclusionShape* shape = occluders.GetNext(position);
-        if (shape && shape->GetIsPlane())
+        BSOcclusionShape* poccluder = occluders.GetNext(position);
+        if (poccluder && poccluder->GetIsPlane())
         {
-            BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(shape);
+            BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(poccluder);
             bool within = plane->WithinAdjustedFrustum(kcullproc.GetCamera()->GetWorldTranslate());
             bool correctSide = plane->ViewerOnCorrectSide(apCamera->GetWorldTranslate());
             plane->SetCullResult((within & correctSide) ? BSMultiBoundShape::BS_CULL_VISIBLE

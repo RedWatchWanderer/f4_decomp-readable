@@ -195,7 +195,7 @@ private:
 
 // src: PC_PDB_2019 0x140e80ba0
 bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex) {
-  TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(this);
+  TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(this);
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
   int eState = apActor->State.GetSitSleepState();
@@ -207,13 +207,13 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
     AddToProcedureIndexRunning(apActor, 1);
     return false;
   }
-  TESObjectREFR *pLocation = pPackage->GetLocationReference(apActor);
-  if (pLocation && pLocation->IsFurniture() &&
+  TESObjectREFR *pref = pPack->GetLocationReference(apActor);
+  if (pref && pref->IsFurniture() &&
       (sptarget->GetObjectReference()->IsHeadingMarker() || sptarget->GetObjectReference() == pXMarker)) {
-    SetActionHeadTrackTarget(apActor, pLocation);
+    SetActionHeadTrackTarget(apActor, pref);
     return true;
   }
-  if (pPackage->cPackType == 9 && !pPackage->IsInRange(apActor, 300))
+  if (pPack->cPackType == 9 && !pPack->IsInRange(apActor, 300))
     AddToProcedureIndexRunning(apActor, -1);
 
   bool bAtTarget = false;
@@ -238,7 +238,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
       ClearTarget();
       return false;
     }
-    if (pPackage->IsAtLocation(apActor, 0))
+    if (pPack->IsAtLocation(apActor, 0))
       bAtTarget = true;
   }
 
@@ -282,7 +282,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
         Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
         if (apActor->GetCurrentProcessType() != 1 || apActor->GetDesiredProcessLevel() != 1)
           bAbort = true;
-        else if (pPackage->IsAtLocation(apActor, 0))
+        else if (pPack->IsAtLocation(apActor, 0))
           bAtTarget = true;
       }
     }
@@ -296,7 +296,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
     return false;
   }
   if (abInterateindex) {
-    if (!Actor_DidPathingFail(apActor) && !pPackage->GetOncePerDay())
+    if (!Actor_DidPathingFail(apActor) && !pPack->GetOncePerDay())
       AddToProcedureIndexRunning(apActor, 1);
     if (!Actor_DidPathingFail(apActor)) {
       if (sptarget->IsFurniture()) {
@@ -315,7 +315,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
       } else if (pAcquireObject) {
         sptarget->ActivateRef(apActor, pAcquireObject->pObject, 1, false, false, false);
       } else {
-        if (!sptarget->AsActor() && !sptarget->ActivateRef(apActor, 0, 1, false, false, false) && pPackage->GetOncePerDay())
+        if (!sptarget->AsActor() && !sptarget->ActivateRef(apActor, 0, 1, false, false, false) && pPack->GetOncePerDay())
           AddToProcedureIndexRunning(apActor, -1);
       }
     }

@@ -187,7 +187,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* apManager, ImageSpaceEffectP
         pTextures.SetSize(3);
 
     // the blur effects of each kind are ordered by radius
-    int radiusOffset = iRadius - 1;
+    int iblurRadius = iRadius - 1;
     int horizontal = (bHDRPass || bComputeShader) ? ImageSpaceManager::EFFECT_SHADER_BLUR_START
                                                   : ImageSpaceManager::EFFECT_SHADER_NONHDR_BLUR_START;
     int vertical = bBrightPass ? ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_BLUR_START : horizontal;
@@ -200,9 +200,9 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* apManager, ImageSpaceEffectP
                                       ImageSpaceManager::EFFECT_SHADER_BLUR_START;
     }
     ImageSpaceManager::ImageSpaceEffectEnum verticalEffect =
-        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(vertical + radiusOffset);
+        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(vertical + iblurRadius);
     ImageSpaceManager::ImageSpaceEffectEnum horizontalEffect =
-        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(horizontal + radiusOffset);
+        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(horizontal + iblurRadius);
 
     ImageSpaceShaderParam* verticalParam = new ImageSpaceShaderParam;
     BSImagespaceShader* verticalShader = static_cast<BSImagespaceShader*>(

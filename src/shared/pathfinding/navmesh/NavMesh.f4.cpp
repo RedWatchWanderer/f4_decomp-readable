@@ -258,9 +258,9 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned int aiIndex)
         triangle = portal->triangle;
         NiPointer<TESObjectREFR> spdoor = portal->door->QDoor().get();
         if (spdoor) {
-            ExtraNavMeshPortal* extra = static_cast<ExtraNavMeshPortal*>(spdoor->GetExtraData(0x57));
-            if (extra && extra->navMeshID == iFormID)
-                spdoor->spExtraList.pPtr->RemoveExtra(extra, true);
+            ExtraNavMeshPortal* pextra = static_cast<ExtraNavMeshPortal*>(spdoor->GetExtraData(0x57));
+            if (pextra && pextra->navMeshID == iFormID)
+                spdoor->spExtraList.pPtr->RemoveExtra(pextra, true);
         }
     }
 
@@ -354,11 +354,11 @@ bool NavMesh::UpdateNavMeshInfo()
 {
     if (!meshInfo) {
         void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NavMeshInfo), 0, false);
-        NavMeshInfo* info = storage ? new (storage) NavMeshInfo : nullptr;
-        info->CreateFromNavMesh(*this);
-        info->SetNavMesh(this);
-        tes_2->GetNavMeshInfoMap()->AddNavMeshInfo(info);
-        meshInfo = info;
+        NavMeshInfo* pnavInfo = storage ? new (storage) NavMeshInfo : nullptr;
+        pnavInfo->CreateFromNavMesh(*this);
+        pnavInfo->SetNavMesh(this);
+        tes_2->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);
+        meshInfo = pnavInfo;
     } else {
         meshInfo->CreateFromNavMesh(*this);
     }

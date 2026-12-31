@@ -273,10 +273,10 @@ private:
 void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 {
     const PropertyBits property = bits;
-    TESForm* form = nullptr;
+    TESForm* pform = nullptr;
     if (property.eType == kForm) {
-        form = Data.form;
-        Data.words.low = form ? form->formID : 0;
+        pform = Data.form;
+        Data.words.low = pform ? pform->formID : 0;
     }
 
     const float step = static_cast<float>(sStep) * 0.01f;
@@ -287,8 +287,8 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
     arStream << static_cast<unsigned int>(property.eType) << operation << target << low << high;
     arStream << step;
 
-    if (form) {
-        Data.form = form;
+    if (pform) {
+        Data.form = pform;
     }
 }
 }   // namespace ns_BGSMod_Property_Mod_Save

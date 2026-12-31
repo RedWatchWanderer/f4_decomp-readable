@@ -427,13 +427,13 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
     float fConeAngle = 0.0f;
     TESObjectREFR* pSource = apProjectile;
     float fRange = 0.0f;
-    float fSpeed;
+    float fspeed;
     if (apProjectile->uiFlags & 1)
-        fSpeed = real_7f7fffff;
+        fspeed = real_7f7fffff;
     else
-        fSpeed = apProjectile->GetSpeed();
+        fspeed = apProjectile->GetSpeed();
 
-    if (fSpeed > fCombatThreatLOFSpeedThreshold_uValue_str)
+    if (fspeed > fCombatThreatLOFSpeedThreshold_uValue_str)
     {
         NiPointer<TESObjectREFR> spshooter;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(apProjectile->hShooter), spshooter);
@@ -456,11 +456,11 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
     float fDuration = real_7f7fffff;
     float fDangerTime = 0.0f;
     BGSProjectile* pBase = apProjectile->GetProjectileBase();
-    BGSExplosion* pExplosion = pBase->Data.pExplosionType;
+    BGSExplosion* pexplosion = pBase->Data.pExplosionType;
     bool bExplodes = (pBase->Data.iFlags >> 1) & 1;
-    if (bExplodes && pExplosion)
+    if (bExplodes && pexplosion)
     {
-        fDamage += pExplosion->fDamage;
+        fDamage += pexplosion->fDamage;
         if (pBase->HasAltTrigger() && pBase->Data.fExplosionProximity > 0.0f)
         {
             fDuration = fCombatThreatMineEndTime_uValue_str;
@@ -476,7 +476,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
                 fLeft = 0.0f;
             if (!(fDangerTime < fLeft))
                 fDangerTime = fLeft;
-            fRadius = CalculateExplosionThreatRadius(pExplosion);
+            fRadius = CalculateExplosionThreatRadius(pexplosion);
             uiClassType = CombatThreatExplosion_GetClassType();
         }
     }
@@ -501,7 +501,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
             fConeAngle = DEG_1_CombatThreatMap * pBase->fConeSpread;
         }
         if (fDuration == real_7f7fffff)
-            fDuration = fCombatThreatProjectileMaxDistance_uValue_str / fSpeed;
+            fDuration = fCombatThreatProjectileMaxDistance_uValue_str / fspeed;
 
         float fPadRadius = fCombatThreatBufferRadius_uValue_str;
         float fGravity = apProjectile->GetGravity();

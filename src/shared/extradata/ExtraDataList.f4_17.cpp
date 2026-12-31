@@ -112,12 +112,12 @@ void ExtraDataList::SetItemDropper(ObjectRefHandle ahDropper)
 {
     ScopedMemoryContext context(94);
     if (ahDropper.IsValid()) {
-        ExtraItemDropper* pExtra = static_cast<ExtraItemDropper*>(ExtraDataList_GetExtraData(this, kExtraData_ItemDropper));
-        if (!pExtra) {
-            pExtra = new ExtraItemDropper();
-            AddExtra(pExtra);
+        ExtraItemDropper* pextra = static_cast<ExtraItemDropper*>(ExtraDataList_GetExtraData(this, kExtraData_ItemDropper));
+        if (!pextra) {
+            pextra = new ExtraItemDropper();
+            AddExtra(pextra);
         }
-        pExtra->hDropper = ahDropper.uiHandle;
+        pextra->hDropper = ahDropper.uiHandle;
     } else {
         RemoveExtra(kExtraData_ItemDropper);
     }

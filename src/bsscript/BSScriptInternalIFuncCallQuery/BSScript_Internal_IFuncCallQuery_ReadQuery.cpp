@@ -255,11 +255,11 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     bool validType = akStorage.Read(1, &type) == 0 && (decoded = type) < 4;
     uint32_t kind = decoded;
 
-    ReadableStringTable* table = akSaveLoadInterface.GetStringTable();
+    ReadableStringTable* kstringTable = akSaveLoadInterface.GetStringTable();
     BSFixedString sobjTypeName;
     BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pobjType;
     pobjType.ptr = 0;
-    bool readFuncName = validType && table->ReadString(akStorage, sobjTypeName);
+    bool readFuncName = validType && kstringTable->ReadString(akStorage, sobjTypeName);
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -280,7 +280,7 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     }
 
     BSFixedString sfuncName;
-    bool readObjType = readFuncName && table->ReadString(akStorage, sfuncName);
+    bool readObjType = readFuncName && kstringTable->ReadString(akStorage, sfuncName);
 
     BSScript::Variable kself;
     bool readArg = readObjType && kself.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);

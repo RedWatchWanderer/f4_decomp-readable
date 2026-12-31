@@ -2689,17 +2689,17 @@ unsigned int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char(Obj
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
 	v1->u8 = (unsigned char)((unsigned char)aP1);
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char
 
@@ -2726,13 +2726,13 @@ uint32_t FlagArray::BSTArray_Add_BGSKeyword_bool(void* aP0, bool aP1)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t capacity = this->capacity;
-    uint32_t index = base.AddUninitialized(functor, capacity, 0x10);
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, capacity, 0x10);
+    if (iindex != 0xffffffff)
     {
-        Elem* item = items() + index;
+        Elem* item = items() + iindex;
         new (item) Elem(aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSKeyword_bool
 
@@ -2769,11 +2769,11 @@ uint32_t Container::Add(Handle aP0, int aP1)
 {
     uint32_t cap = allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, cap, sizeof(Entry));
-    if (index != -1) {
-        Construct(static_cast<Entry*>(allocator.data) + index, aP0, aP1);
+    uint32_t iindex = base.AddUninitialized(functor, cap, sizeof(Entry));
+    if (iindex != -1) {
+        Construct(static_cast<Entry*>(allocator.data) + iindex, aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_int
 
@@ -2812,11 +2812,11 @@ uint32_t Container::BSTArray_Add_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntype
 {
     uint32_t cap = allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, cap, sizeof(Entry));
-    if (index != -1) {
-        Construct(static_cast<Entry*>(allocator.data) + index, aP0, aP1);
+    uint32_t iindex = base.AddUninitialized(functor, cap, sizeof(Entry));
+    if (iindex != -1) {
+        Construct(static_cast<Entry*>(allocator.data) + iindex, aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
@@ -2994,14 +2994,14 @@ unsigned int ArrayPartitionRecursive_bool(SortedRange* range, void* items, unsig
 void ArrayQuickSortRecursive_bool(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_bool(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_bool(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_bool(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_bool(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_bool
@@ -3026,11 +3026,11 @@ void SortedArray::ArrayQuickSortRecursive_ExtraLinkedRef(Comparison* arFunctor, 
 {
     if (aiLowIndex < aiHighIndex)
     {
-        uint32_t pivot = ArrayPartitionRecursive_ExtraLinkedRef(arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot != 0)
-            ArrayQuickSortRecursive_ExtraLinkedRef(arFunctor, aiLowIndex, pivot - 1);
-        if (pivot < size - 1)
-            ArrayQuickSortRecursive_ExtraLinkedRef(arFunctor, pivot + 1, aiHighIndex);
+        uint32_t pivotPosition = ArrayPartitionRecursive_ExtraLinkedRef(arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0)
+            ArrayQuickSortRecursive_ExtraLinkedRef(arFunctor, aiLowIndex, pivotPosition - 1);
+        if (pivotPosition < size - 1)
+            ArrayQuickSortRecursive_ExtraLinkedRef(arFunctor, pivotPosition + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ExtraLinkedRef
@@ -4043,17 +4043,17 @@ typedef bool (*ArrayElementPredicate)(const void* element, const void* key);
 uint32_t FindArrayElementIndex(const BSTArrayHeapAllocator* arArray, const void* arValue,
                                uint32_t aiStartIndex, const ArrayElementPredicate* arFunctor)
 {
-    const uint32_t count = reinterpret_cast<const BSTArrayBase*>(arArray + 1)->size;
-    uint32_t match = UINT32_MAX;
+    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(arArray + 1)->size;
+    uint32_t iretIndex = UINT32_MAX;
 
-    for (uint32_t index = aiStartIndex; index < count && match == UINT32_MAX; ++index) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == UINT32_MAX; ++i) {
         const unsigned char* elements = static_cast<const unsigned char*>(arArray->data);
-        if ((*arFunctor)(elements + static_cast<size_t>(index) * 24, arValue)) {
-            match = index;
+        if ((*arFunctor)(elements + static_cast<size_t>(i) * 24, arValue)) {
+            iretIndex = i;
         }
     }
 
-    return match;
+    return iretIndex;
 }
 }   // namespace ns_Find_ExtraGuardedRefData_GuardInfo_bool
 
@@ -5478,10 +5478,10 @@ bool BSTScatterTableKernel_GetAt_ExtraDataObjects_4(LookupTable* table, LookupNo
         }
     }
 
-    bool matched = (found != NULL);
-    if (matched)
+    bool result = (found != NULL);
+    if (result)
         BSTSmartPointer_operator_assign_ExtraAnimSounds(aValue, &found->value);
-    return matched;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_4
 
@@ -5583,7 +5583,7 @@ void BSTScatterTableBase_KillTable_BSMagicShaderParticles(unsigned char* table, 
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -5637,17 +5637,17 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSActionData(Container* contai
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -6030,9 +6030,9 @@ struct BaseNameParserFunc {
 template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFunc) {
   if (!strchr(aInOutText.c_str(), '<'))
     return;
-  unsigned size = aInOutText.length() + 1;
-  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
-  strcpy_s(copy, size, aInOutText.c_str());
+  unsigned uibuffsize = aInOutText.length() + 1;
+  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
+  strcpy_s(copy, uibuffsize, aInOutText.c_str());
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   char *cursor = copy;
   char *open = strchr(copy, '<');
@@ -6202,17 +6202,17 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 }
             }
 
-            const char* pReplacement = arReplaceFunc.TextPairParserFunc_operator_call(pTagStart + 1, pMember, pLabel);
-            if (pReplacement)
+            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(pTagStart + 1, pMember, pLabel);
+            if (pswaptext)
             {
                 *pTagStart = 0;
                 aInOutText += pText;
                 unsigned int uiStart = 0;
                 if (bCapitalize)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
-                aInOutText += pReplacement;
-                if (bCapitalize && *pReplacement && !isupper(static_cast<unsigned char>(*pReplacement)))
-                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pReplacement))));
+                aInOutText += pswaptext;
+                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
                 pText = pTagEnd + 1;
                 bReplaced = true;
             }
@@ -7058,21 +7058,21 @@ int ExtraDataObjects_lambda_eee3c07a_operator_call(Context* context, Node* node)
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = ExtraDataObjects_lambda_eee3c07a_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = ExtraDataObjects_lambda_eee3c07a_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(item, visitor);
                 }
             }
@@ -14202,11 +14202,11 @@ uint32_t BSTTupleBGSKeywordBoolArray::Add(const BSTTupleBGSKeywordBool& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordBool));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSKeywordBool*>(data)[index]) BSTTupleBGSKeywordBool(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordBool));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleBGSKeywordBool*>(data)[iindex]) BSTTupleBGSKeywordBool(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Add
 
@@ -14298,10 +14298,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FACTION_RANK& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<FACTION_RANK*>(array->data) + index) FACTION_RANK(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<FACTION_RANK*>(array->data) + iindex) FACTION_RANK(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add
 
@@ -14355,16 +14355,16 @@ uint32_t BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add(void* self, co
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = self;
     uint32_t cap = *reinterpret_cast<uint32_t*>(self) & 0x7FFFFFFF;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x78, &functor, cap, 0x70);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x78, &functor, cap, 0x70);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
+    if (iindex != 0xFFFFFFFF) {
         char* base = (*reinterpret_cast<uint32_t*>(self) & 0x80000000) ? (static_cast<char*>(self) + 8) : *reinterpret_cast<char**>(static_cast<char*>(self) + 8);
-        char* elem = base + static_cast<uint64_t>(idx) * 0x70;
+        char* elem = base + static_cast<uint64_t>(iindex) * 0x70;
         if (elem) {
             SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add
 

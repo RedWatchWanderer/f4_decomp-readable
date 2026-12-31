@@ -104,10 +104,10 @@ public:
 void BGSProcedureOrbitExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (!apLoadGameBuffer->GetSkipPathRestore() && bHasPathingRequest) {
-        Actor* pActor = apLoadGameBuffer->GetActor();
-        if (pActor) {
+        Actor* pactor = apLoadGameBuffer->GetActor();
+        if (pactor) {
             BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
-            Actor_GetCurrentPathingRequest(pActor, sprequest);  // Actor::GetCurrentPathingSolution (unbound)
+            Actor_GetCurrentPathingRequest(pactor, sprequest);  // Actor::GetCurrentPathingSolution (unbound)
             spPathRequest = sprequest;
         }
     }

@@ -31,23 +31,23 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
         atexit((void (*)())&atexit_UserEvents_FlagToString_sUnknownFlagC);
     }
     BSFixedString_operator_assign(arsString, &sUnknownFlagC_UserEventDefines);
-    bool found = false;
-    uint32_t i = 0;
+    bool bretVal = false;
+    uint32_t uicurFlag = 0;
     do
     {
-        if (i >= 0xc)
+        if (uicurFlag >= 0xc)
         {
             goto tail_p2;
         }
-        found = (kFlagReferenceMapC_UserEventDefines[i].flag == aeFlag);
-        if (found)
+        bretVal = (kFlagReferenceMapC_UserEventDefines[uicurFlag].flag == aeFlag);
+        if (bretVal)
         {
-            BSFixedString_operator_shl(arsString, kFlagReferenceMapC_UserEventDefines[i].str);
+            BSFixedString_operator_shl(arsString, kFlagReferenceMapC_UserEventDefines[uicurFlag].str);
         }
-        ++i;
-    } while (!found);
+        ++uicurFlag;
+    } while (!bretVal);
     tail_p2:
-    return found;
+    return bretVal;
 }
 }   // namespace ns_UserEvents_FlagToString
 

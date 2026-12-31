@@ -211,34 +211,34 @@ void AIProcess::PendingActorHeadData::PostProcess() throw() {
     Actor* actor = 0;
     if (spref) actor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
     if (actor && actor->pCurrentProcess) {
-        AIProcess* process = actor->pCurrentProcess;
+        AIProcess* pproc = actor->pCurrentProcess;
         if (spFaceNode) {
             BSFaceGenAnimationData* anim = spFaceNode->spAnimationData;
-            if (anim) anim->CopyDataForCharGen(process->GetFaceAnimationData(*actor));
+            if (anim) anim->CopyDataForCharGen(pproc->GetFaceAnimationData(*actor));
         }
-        usUpdateFlags |= process->GetAll3DUpdateFlags();
+        usUpdateFlags |= pproc->GetAll3DUpdateFlags();
         usUpdateFlags &= ~0xc;
-        process->ClearAll3DUpdateFlags();
-        process->DoUpdate3dModel(actor, usUpdateFlags & 0x20);
-        if (process->pHigh && process->pHigh->uiEyeTrackHandle != EyeTrackingService_uiInvalidEyeHandleC) {
-            EyeTrackingService::RemoveEyeTarget(process->pHigh->uiEyeTrackHandle, &PlayerEyeSwapUV);
-            process->pHigh->uiEyeTrackHandle = EyeTrackingService_uiInvalidEyeHandleC;
+        pproc->ClearAll3DUpdateFlags();
+        pproc->DoUpdate3dModel(actor, usUpdateFlags & 0x20);
+        if (pproc->pHigh && pproc->pHigh->uiEyeTrackHandle != EyeTrackingService_uiInvalidEyeHandleC) {
+            EyeTrackingService::RemoveEyeTarget(pproc->pHigh->uiEyeTrackHandle, &PlayerEyeSwapUV);
+            pproc->pHigh->uiEyeTrackHandle = EyeTrackingService_uiInvalidEyeHandleC;
         }
         NiPointer<NiAVObject> root = actor->Get3D();
         if (root && root->IsNode()) {
             BSFaceGenNiNode* face = actor->GetFaceNodeSkinned();
             if (face && face->m_pkParent) {
-                process->SetFaceSkinnedNode(0);
+                pproc->SetFaceSkinnedNode(0);
                 BSClothUtils::RemoveClothFromWorld(*face);
                 face->m_pkParent->DetachChild(face);
             }
         }
-        process->ClearFaceAnimationData();
+        pproc->ClearFaceAnimationData();
         Attach(spref);
-        process->ResetEyeTracking(actor);
-        process->DoUpdate3dModel(actor, usUpdateFlags & 0x113);
-        if (process->pHigh)
-            process->pHigh->bFaceGenLoadPending = false;
+        pproc->ResetEyeTracking(actor);
+        pproc->DoUpdate3dModel(actor, usUpdateFlags & 0x113);
+        if (pproc->pHigh)
+            pproc->pHigh->bFaceGenLoadPending = false;
     }
 }
 }   // namespace ns_AIProcess_PendingActorHeadData_PostProcess

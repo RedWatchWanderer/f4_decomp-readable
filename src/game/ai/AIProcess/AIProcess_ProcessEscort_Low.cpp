@@ -913,7 +913,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                 {
                     const NiPoint3* pDropLocation = 0;
                     PackageLocation* pPackLoc = pPackage->pPackLoc;
-                    PackageTarget* pPackTarg = pPackage->pPackTarg;
+                    PackageTarget* ppacktarg = pPackage->pPackTarg;
                     if (pPackLoc)
                     {
                         TESObjectREFR* pGenericLocRef = pPackLoc->GetLocReference();
@@ -926,7 +926,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                     }
 
                     int iDropCount = 1;
-                    if (pPackTarg->GetTargReference().iBits == 0)
+                    if (ppacktarg->GetTargReference().iBits == 0)
                         iDropCount = pPackage->GetInitialTargetCount();
 
                     apActor->DropObject(pEscortedObject, 0, iDropCount, pDropLocation, 0);
@@ -942,7 +942,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
     }
     else
     {
-        const int iRadius = static_cast<int>(GetCurrentPackage()->GetPackageRadiusActorToRefTarget(apActor, false));
+        const int distance = static_cast<int>(GetCurrentPackage()->GetPackageRadiusActorToRefTarget(apActor, false));
         float fMydistance = 0.0f;
         float ftargdistance = 0.0f;
         Actor* pTargetActor = sptarget->IsActor();
@@ -959,7 +959,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                 BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(pl3, pl2, &ftargdistance);
             }
             if (apActor->GetDistanceSqFromReference(sptarget, false, false, true) >=
-                    static_cast<float>(iRadius * iRadius) &&
+                    static_cast<float>(distance * distance) &&
                 !(fMydistance > ftargdistance))
                 return;
         }

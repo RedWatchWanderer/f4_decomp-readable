@@ -145,31 +145,31 @@ void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shap
     NiFrustumPlanes planes = arCuller.planes;
     float viewDistance = shape->viewDistance;
     if (viewDistance != 0.0f) {
-        const NiTransform& world = arCuller.camera->world;
-        NiPoint3 direction(world.rotate.entry[0][0], world.rotate.entry[0][1], world.rotate.entry[0][2]);
+        const NiTransform& xform = arCuller.camera->world;
+        NiPoint3 direction(xform.rotate.entry[0][0], xform.rotate.entry[0][1], xform.rotate.entry[0][2]);
         NiPoint3 pt = direction * viewDistance;
-        pt += world.translate;
+        pt += xform.translate;
         NiPoint3 normal = -direction;
         NiPlane farPlane;
         planes.cullingPlanes[1] = *NiPlane_ctor_NiPoint3(&farPlane, normal, pt);
     }
 
-    uint32_t visibleCount = 0;
-    for (uint32_t index = 0; index < shape->instanceArray.size; ++index) {
-        BSMultiStreamInstance* instance = static_cast<BSMultiStreamInstance**>(shape->instanceAllocator.data)[index];
-        if (instance) {
-            if (!instance->culled) {
+    uint32_t uinumVisible = 0;
+    for (uint32_t i = 0; i < shape->instanceArray.size; ++i) {
+        BSMultiStreamInstance* pgroup = static_cast<BSMultiStreamInstance**>(shape->instanceAllocator.data)[i];
+        if (pgroup) {
+            if (!pgroup->culled) {
                 uint32_t activePlanes = planes.activePlanes;
-                bool visible = instance->IsVisible(planes);
-                instance->visible = visible;
+                bool bvisible = pgroup->IsVisible(planes);
+                pgroup->visible = bvisible;
                 planes.activePlanes = activePlanes;
-                visibleCount += visible;
+                uinumVisible += bvisible;
             } else {
-                instance->visible = false;
+                pgroup->visible = false;
             }
         }
     }
-    if (visibleCount != 0) {
+    if (uinumVisible != 0) {
         BSGeometry_OnVisible(shape, &arCuller);
     }
 }
@@ -240,21 +240,21 @@ bool BSMultiStreamInstanceTriShape::CullGroups(const DirectX::XMFLOAT4* apPlanes
         planes[1].w = point * normal;
     }
 
-    uint32_t uiVisibleCount = 0;
+    uint32_t uinumVisible = 0;
     for (uint32_t i = 0; i < instanceArray.size; ++i) {
         InstanceGroup* pGroup = static_cast<InstanceGroup**>(instanceAllocator.data)[i];
         if (pGroup) {
             if (!pGroup->bHidden) {
-                bool bVisible = pGroup->Bound.WithinPlanes(planes);
-                pGroup->bVisible = bVisible;
-                uiVisibleCount += bVisible;
+                bool bvisible = pGroup->Bound.WithinPlanes(planes);
+                pGroup->bVisible = bvisible;
+                uinumVisible += bvisible;
             } else {
                 pGroup->bVisible = false;
             }
         }
     }
 
-    return uiVisibleCount != 0;
+    return uinumVisible != 0;
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_CullGroups
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -143,8 +143,8 @@ void Simulation::updateCollisionGeometryCache(float) throw() {
                 for (; it.m_bodyIndex != -1; it.next()) {
                     const hknpBody& body = it.m_bodyManager.m_bodies[it.m_bodyIndex];
                     if (body.m_flags & 0x10000000) continue;
-                    bhkNPCollisionObject* object = bhkNPCollisionObject::Getbhk(body);
-                    if (object && object->IsTrigger()) continue;
+                    bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
+                    if (pcolObj && pcolObj->IsTrigger()) continue;
                     if (body.HasFilterFlag(14)) continue;
                     const int layer = body.m_collisionFilterInfo & 127;
                     const unsigned __int64 cachedLayers = 0xff833c3e2000ULL;

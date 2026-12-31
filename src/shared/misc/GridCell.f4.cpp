@@ -66,19 +66,19 @@ extern BSSpinLock AttachDetachQueueLock;
 // src: PC_PDB_2019 0x1401d2f40
 void GridCellArray::Detach(unsigned aiX, unsigned aiY)
 {
-    GridCell* gridCell = Get(aiX, aiY);
-    if (gridCell->pCell) {
+    GridCell* pgridcell = Get(aiX, aiY);
+    if (pgridcell->pCell) {
         if (bQueueCellAttachDetach_uValue_str && !CellAttachDetachQueueDisabled) {
             BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock);
-            if (gridCell->pCell->cCellState == 8) {
-                QueuedDetach item = { gridCell->pCell, 0 };
+            if (pgridcell->pCell->cCellState == 8) {
+                QueuedDetach item = { pgridcell->pCell, 0 };
                 if (QueuedDetachA.Find(item) == ~0u)
                     QueuedDetachA.Add(item);
             } else {
-                RemoveFirstEqual_GridCellArray_QueuedAttach(&QueuedAttachA, gridCell->pCell);
+                RemoveFirstEqual_GridCellArray_QueuedAttach(&QueuedAttachA, pgridcell->pCell);
             }
         } else {
-            TESObjectCELL_Detach(gridCell->pCell, true, false);
+            TESObjectCELL_Detach(pgridcell->pCell, true, false);
         }
         methods->ClearTileExtraPair(this, aiX, aiY);
     }
@@ -153,10 +153,10 @@ void GridCellArray::AttachAllLand3D()
 {
     if (!landAttached) {
         AutoMemContext memContext(MC_LAND, true, 0, 0);
-        uint32_t size = length;
-        for (uint32_t x = 0; x < size; ++x) {
-            for (uint32_t y = 0; y < size; ++y) {
-                GridCell* gridCell = Get(x, y);
+        uint32_t idim = length;
+        for (uint32_t ix = 0; ix < idim; ++ix) {
+            for (uint32_t y = 0; y < idim; ++y) {
+                GridCell* gridCell = Get(ix, y);
                 if (gridCell && gridCell->cell) {
                     gridCell->cell->GetLand()->Attach3D(true);
                     gridCell->cell->SetupCellHfCollision();
@@ -239,24 +239,24 @@ extern void TESObjectCELL_AttachToWorld(TESObjectCELL *self, class NiNode *apRoo
 
 // src: PC_PDB_2019 0x1401d3430
 void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
-  GridCell *gridCell = Get(aiX, aiY);
-  if (gridCell->pCell) {
+  GridCell *pgridcell = Get(aiX, aiY);
+  if (pgridcell->pCell) {
     if (bQueueCellAttachDetach_uValue_str && !CellAttachDetachQueueDisabled) {
       BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock);
-      if (gridCell->pCell->cCellState != 8) {
-        QueuedAttach item = {gridCell->pCell, 0};
+      if (pgridcell->pCell->cCellState != 8) {
+        QueuedAttach item = {pgridcell->pCell, 0};
         if (QueuedAttachA.Find(item) == ~0u)
           QueuedAttachA.Add(item);
-        TESObjectCELL_Load3D(gridCell->pCell);
-        TESObjectCELL_LoadAndAttachVisibilityData(gridCell->pCell);
-        TESObjectLAND_Attach3D(TESObjectCELL_GetLand(gridCell->pCell), true);
-        gridCell->pCell->cCellState = 6;
+        TESObjectCELL_Load3D(pgridcell->pCell);
+        TESObjectCELL_LoadAndAttachVisibilityData(pgridcell->pCell);
+        TESObjectLAND_Attach3D(TESObjectCELL_GetLand(pgridcell->pCell), true);
+        pgridcell->pCell->cCellState = 6;
       } else {
-        QueuedDetach item = {gridCell->pCell, 0};
+        QueuedDetach item = {pgridcell->pCell, 0};
         RemoveFirstEqual_GridCellArray_QueuedDetach(&QueuedDetachA, &item);
       }
     } else {
-      TESObjectCELL_AttachToWorld(gridCell->pCell, apRoot);
+      TESObjectCELL_AttachToWorld(pgridcell->pCell, apRoot);
     }
   }
 }

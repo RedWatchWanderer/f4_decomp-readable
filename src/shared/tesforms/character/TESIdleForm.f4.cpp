@@ -72,20 +72,20 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
     }
     unsigned index = 0;
     if (parent) {
-        NiFormArray* array = TESIdleForm_CreateChildArray(parent);
-        if (array) {
+        NiFormArray* parray = TESIdleForm_CreateChildArray(parent);
+        if (parray) {
             if (previous) {
-                unsigned previousIndex = NiFormArray_GetIndexForForm(array, previous);
+                unsigned previousIndex = NiFormArray_GetIndexForForm(parray, previous);
                 if (previousIndex != unsigned(-1))
                     ++previousIndex;
                 index = previousIndex;
             }
             if (index == unsigned(-1) || IsDeleted())
-                index = array->size + 1;
-            NiFormArray_InsertFormAt(array, index, this);
-            TESIdleForm_FixNextIdles(this, array);
+                index = parray->size + 1;
+            NiFormArray_InsertFormAt(parray, index, this);
+            TESIdleForm_FixNextIdles(this, parray);
             if (abForcePrevOnNext) {
-                TESIdleForm* next = static_cast<TESIdleForm*>(NiFormArray_GetFormAt(array, index + 1));
+                TESIdleForm* next = static_cast<TESIdleForm*>(NiFormArray_GetFormAt(parray, index + 1));
                 if (next)
                     next->pPrevIdle = this;
             }

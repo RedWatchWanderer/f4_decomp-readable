@@ -588,7 +588,7 @@ public:
 // src: PC_PDB_2019 0x1410f7830
 bool CombatBehaviorContextCloseMovement::CheckShouldStop(float afDistance)
 {
-	bool bStop = false;
+	bool bresult = false;
 	if (spTargetLocation)
 	{
 		CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
@@ -597,12 +597,12 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float afDistance)
 			&& !(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject) >= afDistance * afDistance))
 		{
 			if (spTargetLocation->CheckAngle(sptarget.pObject->data.location, spattacker.pObject->data.location, fCombatTargetLocationRepositionAngleMult_uValue_str))
-				bStop = true;
+				bresult = true;
 			else if (CombatTargetMapUtilities::ReserveCurrentLocation(spattacker.pObject, sptarget.pObject, spTargetLocation))
-				bStop = true;
+				bresult = true;
 		}
 	}
-	return bStop;
+	return bresult;
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_CheckShouldStop
 
@@ -1368,22 +1368,22 @@ void CombatBehaviorSurround::Enter()
     Actor* target = sptarget.Resolve(targetLookup);
     CombatBehaviorController* behavior = CombatBehaviorController_pCurrentThread->pController;
     sptarget.pObject = target;
-    CombatController* controller = behavior->pCombatController;
+    CombatController* pcombatController = behavior->pCombatController;
 
     CombatRange advanceRanges;
     CombatAIFormulas::CalcAdvanceRanges(attacker, target, advanceRanges);
-    const float optimalMinRange = controller->pCombatInventory->fOptimalMinRange;
+    const float optimalMinRange = pcombatController->pCombatInventory->fOptimalMinRange;
     const float minDistance = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMin.uValue.f;
-    const float maxDistance = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMax.uValue.f;
-    const float desiredDistance = (maxDistance + minDistance) * real_3f000000;
+    const float fdistanceMax = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMax.uValue.f;
+    const float fdistance = (fdistanceMax + minDistance) * real_3f000000;
 
-    if (!CombatController_CheckMovement_BGSWorldLocation(controller, target->GetWorldLocation(), desiredDistance))
+    if (!CombatController_CheckMovement_BGSWorldLocation(pcombatController, target->GetWorldLocation(), fdistance))
         goto checkPath;
 
     {
         const float distanceSquared = CombatUtilities::CalculateDistanceSquared(attacker, target);
-        if (distanceSquared > maxDistance * maxDistance) {
-            spPath = CombatPathUtilities::CreatePath(attacker, target, desiredDistance, CombatPath::SPEED_RUN);
+        if (distanceSquared > fdistanceMax * fdistanceMax) {
+            spPath = CombatPathUtilities::CreatePath(attacker, target, fdistance, CombatPath::SPEED_RUN);
             CombatPathingRequest* request = spPath->GetRequest();
             request->Goal.Location.uiClientData &= ~1;
             request->Goal.Location.uiClientData |= 2;
@@ -1393,7 +1393,7 @@ void CombatBehaviorSurround::Enter()
                 advanceRanges.fMinRange, advanceRanges.fMaxRange, optimalMinRange));
             spPath->Start();
         } else if (!(distanceSquared >= minDistance * minDistance)) {
-            CombatPathingGoalPolicyRetreat retreatPolicy(*target, desiredDistance);
+            CombatPathingGoalPolicyRetreat retreatPolicy(*target, fdistance);
             spPath = CombatPathUtilities::CreateGenericPath(attacker, retreatPolicy, CombatPath::SPEED_RUN);
             spPath->GetRequest()->SearchParameters.uiFlags |= BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH;
             spPath->AddPathController(new CombatApproachTargetPathController(
@@ -2500,17 +2500,17 @@ void CombatBehaviorCircleDistant::Enter() {
     const NiPoint3 attackerPosition(attacker->Location.x, attacker->Location.y, attacker->Location.z);
     NiPoint3 vec = attackerPosition - targetLocation;
     NiPoint3 newLocation(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
-    bool left = !(BSRandom_Float0To1() > 0.5f);
+    bool bleft = !(BSRandom_Float0To1() > 0.5f);
     float angle = CombatAIFormulas_CalcCircleAngle(attacker, target) * DEG_1_CombatBehaviorCloseMovement;
-    for (unsigned attempt = 0; attempt < 2; left = !left, ++attempt) {
-      BSUtilities_RotateVector_2(vec, left ? -angle : angle, newLocation, 2);
+    for (unsigned attempt = 0; attempt < 2; bleft = !bleft, ++attempt) {
+      BSUtilities_RotateVector_2(vec, bleft ? -angle : angle, newLocation, 2);
       newLocation += targetLocation;
       float minimum = fCombatCircleMinMovementDistance_uValue_str;
       float radius = Actor_GetRadius(attacker);
       if (!(radius > minimum))
         radius = minimum;
       controller = CurrentController();
-      float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, left ? 2 : 3);
+      float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, bleft ? 2 : 3);
       if (controller->CheckStraightPath(newLocation, speed, radius, 1)) {
         spPath = CombatPathUtilities::CreateStraightPath(attacker, newLocation, -1.0f, 2);
         spPath.pObject->Start();
@@ -3102,8 +3102,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyRetreat(Source_141101050* so
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef_141101050 request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyRetreat
 

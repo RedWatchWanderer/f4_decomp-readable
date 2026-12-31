@@ -82,9 +82,9 @@ public:
 NiObject* BSDynamicLines::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x3B);
-    BSDynamicLines* pkClone = new BSDynamicLines;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    BSDynamicLines* pkObject = new BSDynamicLines;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSDynamicLines_CreateClone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

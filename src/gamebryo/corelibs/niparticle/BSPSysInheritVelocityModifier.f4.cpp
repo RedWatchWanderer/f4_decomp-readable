@@ -55,12 +55,12 @@ static_assert(sizeof(BSPSysInheritVelocityModifier)==96,"modifier layout");
 NiObject* BSPSysInheritVelocityModifier::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(0x3e);
-    BSPSysInheritVelocityModifier* clone = new BSPSysInheritVelocityModifier;
-    CopyMembers(clone, kCloning);
-    clone->fChanceToInherit = fChanceToInherit;
-    clone->fVelocityMultiplier = fVelocityMultiplier;
-    clone->fVelocityVariation = fVelocityVariation;
-    return clone;
+    BSPSysInheritVelocityModifier* pkObject = new BSPSysInheritVelocityModifier;
+    CopyMembers(pkObject, kCloning);
+    pkObject->fChanceToInherit = fChanceToInherit;
+    pkObject->fVelocityMultiplier = fVelocityMultiplier;
+    pkObject->fVelocityVariation = fVelocityVariation;
+    return pkObject;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CreateClone
 

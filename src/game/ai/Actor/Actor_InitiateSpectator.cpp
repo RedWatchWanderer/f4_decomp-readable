@@ -1159,8 +1159,8 @@ void Actor::InitiateSpectator(Actor* apCombatant)
             return;
     }
 
-    AIProcess* pprocess = pCurrentProcess;
-    if (!pprocess)
+    AIProcess* pproc = pCurrentProcess;
+    if (!pproc)
         return;
 
     TESNPC* pnpc = static_cast<TESNPC*>(data.pObjectReference);
@@ -1182,7 +1182,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
         }
     }
 
-    if (IsSpectatorBlockingProcedure(pprocess->GetRunOncePackage()) || IsSpectatorBlockingProcedure(pprocess->CurrentPackage.pPackage))
+    if (IsSpectatorBlockingProcedure(pproc->GetRunOncePackage()) || IsSpectatorBlockingProcedure(pproc->CurrentPackage.pPackage))
         return;
 
     SpectatorPackage* pspectatorPackage = new SpectatorPackage;

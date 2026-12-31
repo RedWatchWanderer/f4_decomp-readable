@@ -653,13 +653,13 @@ uint32_t BSTObjectArena_ForEach_ThrottleMessageData(Queue* queue, SearchContext*
 {
     uint32_t result = 1;
     Chunk* chunk = queue->chunk;
-    uint32_t remaining = queue->remaining;
+    uint32_t uinumObj = queue->remaining;
     Object* cursor = queue->cursor;
     Object* bufferEnd = chunk->entries + 8;
 
-    while (remaining != 0)
+    while (uinumObj != 0)
     {
-        --remaining;
+        --uinumObj;
         if (result != 1)
             break;
 
@@ -4076,22 +4076,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent
@@ -4120,7 +4120,7 @@ void BSTObjectArenaHeapAlloc_Deallocate(Pool* pool, Node* node);
 void BSTObjectArena_RemoveHeadPage_ThrottleMessageData(Pool* pool, bool abFreeMemory)
 {
     Node* node = pool->head;
-    Node* next = node->next;
+    Node* pnext = node->next;
     if (node == pool->tail)
     {
         pool->self = pool;
@@ -4130,18 +4130,18 @@ void BSTObjectArena_RemoveHeadPage_ThrottleMessageData(Pool* pool, bool abFreeMe
     }
     else
     {
-        pool->cursor28 = next;
+        pool->cursor28 = pnext;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(pool, node);
-        pool->head = next;
+        pool->head = pnext;
     }
     else
     {
         node->next = pool->freeList;
         Node* old = pool->head;
-        pool->head = next;
+        pool->head = pnext;
         pool->freeList = old;
     }
 }

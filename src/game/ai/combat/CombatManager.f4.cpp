@@ -204,8 +204,8 @@ void CombatManager::Update(bool abTimeStopped)
     AllocationTagScope tag(0x71);
     if (!abTimeStopped) {
         LockGuard guard(&CombatGroupLock);
-        for (uint32_t index = 0; index < CombatGroups_m_usSize; ++index) {
-            Child* child = CombatGroups_m_pBase[index];
+        for (uint32_t i = 0; i < CombatGroups_m_usSize; ++i) {
+            Child* child = CombatGroups_m_pBase[i];
             if (child && !CombatGroup_IsEmpty(child)) {
                 CombatGroup_Update(child);
             }

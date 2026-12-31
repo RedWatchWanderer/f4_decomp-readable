@@ -438,18 +438,18 @@ struct BGSPackageDataList
 bool BGSPackageDataList::QUsesCurrLoc()
 {
     uint32_t index = 0;
-    bool found = false;
+    bool bresult = false;
     while (index < count)
     {
         Entry* entry = entries[index];
         if (entry && entry->unknown060())
         {
             index = count;
-            found = true;
+            bresult = true;
         }
         ++index;
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BGSPackageDataList_QUsesCurrLoc
 
@@ -548,21 +548,21 @@ public:
 // src: PC_PDB_2019 0x1406a7830
 void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGSPackageDataList* apBaselineData)
 {
-    uint32_t uiSaved = 0;
-    const uint32_t uiOffset = apSaveGameBuffer->StartVariableSizedValue();
+    uint32_t ialteredData = 0;
+    const uint32_t icountPosition = apSaveGameBuffer->StartVariableSizedValue();
     for (uint32_t i = 0; i < uiDataSize; ++i) {
         IPackageData* pData = pDataA[i];
         uint8_t uID = pUIDsA[i];
-        const BSFixedString& rTypeName = pData->GetTypeName();
+        const BSFixedString& typeID = pData->GetTypeName();
         IPackageData* pBaseline = apBaselineData->GetByUID(uID);
-        if (!(pBaseline->GetTypeName() == rTypeName) || pData->Compare(pBaseline)) {
-            ++uiSaved;
+        if (!(pBaseline->GetTypeName() == typeID) || pData->Compare(pBaseline)) {
+            ++ialteredData;
             apSaveGameBuffer->SaveData(uID);
-            apSaveGameBuffer->SaveString(rTypeName.QString(), 0);
+            apSaveGameBuffer->SaveString(typeID.QString(), 0);
             pData->SaveGame(apSaveGameBuffer);
         }
     }
-    apSaveGameBuffer->SaveVariableSizedValue(uiSaved, uiOffset);
+    apSaveGameBuffer->SaveVariableSizedValue(ialteredData, icountPosition);
 }
 }   // namespace ns_BGSPackageDataList_SaveGame
 
@@ -663,17 +663,17 @@ private:
 // The metadata argument is unused by these writes and the game's code shows no value for it: written 0.
 void BGSPackageDataList::SaveGameAllData(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    unsigned int countPosition = apSaveGameBuffer->StartVariableSizedValue();
+    unsigned int icountPosition = apSaveGameBuffer->StartVariableSizedValue();
     for (unsigned int i = 0; i < uiDataSize; ++i)
     {
-        IPackageData* data = pDataA[i];
+        IPackageData* pdata = pDataA[i];
         unsigned char uID = pUIDsA[i];
-        const BSFixedString& type = data->QType();
+        const BSFixedString& typeID = pdata->QType();
         apSaveGameBuffer->SaveData(&uID, sizeof(uID), 0);
-        apSaveGameBuffer->SaveString(type.QString(), 0);
-        data->SaveGame(apSaveGameBuffer);
+        apSaveGameBuffer->SaveString(typeID.QString(), 0);
+        pdata->SaveGame(apSaveGameBuffer);
     }
-    apSaveGameBuffer->SaveVariableSizedValue(uiDataSize, countPosition);
+    apSaveGameBuffer->SaveVariableSizedValue(uiDataSize, icountPosition);
 }
 }   // namespace ns_BGSPackageDataList_SaveGameAllData
 
@@ -819,22 +819,22 @@ public:
 
 unsigned char BGSPackageDataList::GetNextUID()
 {
-    unsigned char ucUID = ucNextUID;
+    unsigned char ucresult = ucNextUID;
     bool bInUse = true;
     unsigned int uiTries = 0;
     while (bInUse && uiTries < 0xff)
     {
-        ucUID = ucNextUID;
+        ucresult = ucNextUID;
         unsigned int uiCount = usCount;
         ++uiTries;
-        unsigned char ucNext = ucUID + 1;
+        unsigned char ucNext = ucresult + 1;
         ucNextUID = ucNext;
         if (ucNextUID >= 0xff)
             ucNextUID = 0;
         bInUse = false;
         for (unsigned int i = 0; i < uiCount; ++i)
         {
-            if (pUIDs[i] == ucUID)
+            if (pUIDs[i] == ucresult)
             {
                 bInUse = true;
                 i = uiCount;
@@ -842,8 +842,8 @@ unsigned char BGSPackageDataList::GetNextUID()
         }
     }
     if (bInUse)
-        ucUID = 0xff;
-    return ucUID;
+        ucresult = 0xff;
+    return ucresult;
 }
 
 // @f4 0x1406a7d40  shared/ai/BGSNamedPackageData.cpp:787
@@ -1389,17 +1389,17 @@ void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback aFun
 {
     if (entries)
     {
-        Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        Entry* pentry = entries;
+        uint32_t uisize = capacity;
+        while (uisize--)
         {
-            if (entry->next)
+            if (pentry->next)
             {
-                aFunctor(&entry->pair.key, &entry->pair.value);
-                entry->next = 0;
-                entry->pair.~Pair();
+                aFunctor(&pentry->pair.key, &pentry->pair.value);
+                pentry->next = 0;
+                pentry->pair.~Pair();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1736,20 +1736,20 @@ struct Obj {
 };
 
 uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* aValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         Functor f(this);
-        idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x10);
+        iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x10);
     }
-    if (idx != 0xFFFFFFFF) {
-        NameMapData* dst = reinterpret_cast<NameMapData*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(idx) << 4));
+    if (iindex != 0xFFFFFFFF) {
+        NameMapData* dst = reinterpret_cast<NameMapData*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(iindex) << 4));
         if (dst) {
             BSFixedString_ctor_2(dst, aValue);
             dst->m_o8 = aValue->m_o8;
             dst->m_o9 = aValue->m_o9;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData
 
@@ -1795,12 +1795,12 @@ uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapA
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_NameMapData));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_NameMapData));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown_NameMapData*>(data) + index) Unknown_NameMapData();
+    if (iindex != 0xffffffff) {
+        new (static_cast<Unknown_NameMapData*>(data) + iindex) Unknown_NameMapData();
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2
 
@@ -1970,11 +1970,11 @@ struct Owner
 
 void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor(entry);
-        ++entry;
+        BSFixedString_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap
@@ -2211,11 +2211,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IPackageData;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_IPackageData;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IPackageData, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IPackageData, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -2229,8 +2229,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_IPackageData;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_IPackageData;
+            } while (witness == 1);
         }
     }
 
@@ -2241,7 +2241,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_IPackageData);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_IPackageData = 2;

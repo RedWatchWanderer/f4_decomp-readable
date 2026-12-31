@@ -1269,21 +1269,21 @@ protected:
 // src: PC_PDB_2019 0x141258e90
 void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength)
 {
-    bool bInTag = false;
-    for (unsigned int i = 0; i < auiStrLength; ++i)
+    bool bwithinTag = false;
+    for (unsigned int uicurrChar = 0; uicurrChar < auiStrLength; ++uicurrChar)
     {
-        if (astrBookText[i] == '<')
+        if (astrBookText[uicurrChar] == '<')
         {
-            if (!bInTag)
-                bInTag = true;
+            if (!bwithinTag)
+                bwithinTag = true;
 
             char tagName[4] = { 0 };
-            strncpy_s(tagName, 4, astrBookText + i + 1, 3);
+            strncpy_s(tagName, 4, astrBookText + uicurrChar + 1, 3);
             if (strcmp(tagName, "img") == 0)
             {
                 char strTexturePath[260] = { 0 };
                 NiPointer<NiTexture> sptexture;
-                GetIMGTagFilename(astrBookText, (unsigned int)auiStrLength, i, strTexturePath);
+                GetIMGTagFilename(astrBookText, (unsigned int)auiStrLength, uicurrChar, strTexturePath);
                 if (strTexturePath[0])
                 {
                     unsigned int uiIndex = BookTextures.Add();
@@ -1301,16 +1301,16 @@ void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength
             }
         }
 
-        if (bInTag)
+        if (bwithinTag)
         {
-            if (astrBookText[i] == '>')
-                bInTag = false;
-            else if (astrBookText[i] == '"')
-                astrBookText[i] = '\'';
+            if (astrBookText[uicurrChar] == '>')
+                bwithinTag = false;
+            else if (astrBookText[uicurrChar] == '"')
+                astrBookText[uicurrChar] = '\'';
         }
 
-        if (astrBookText[i] == '\r')
-            astrBookText[i] = ' ';
+        if (astrBookText[uicurrChar] == '\r')
+            astrBookText[uicurrChar] = ' ';
     }
 }
 }   // namespace ns_BookMenu_PrepareBookText
@@ -1485,15 +1485,15 @@ void BookMenu::LoadBook() {
     NiUpdateData update;
     NiAVObject_Update(spBookModel.p, update);
     UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.p,ILS_BOOK_MENU);
-    Renderer *render = static_cast<Renderer *>(Interface3D_Renderer_Create(name,UIDP_BOOK,0.0f,false));
-    if (render && spBookModel.p) {
-        Interface3D_Renderer_Enable(render,false);
-        Interface3D_Renderer_MainScreen_SetBackgroundMode(render,Interface3D::BG_LIVE);
-        Interface3D_Renderer_MainScreen_SetScreenAttached3D(render,spBookModel.p);
-        Interface3D_Renderer_Offscreen_SetRenderTargetSize(render,Interface3D::OM_FULL_FRAME_TEXT);
-        Interface3D_Renderer_Offscreen_SetDisplayMode(render,2,"Base Page1",0);
-        Interface3D_Renderer_Offscreen_SetPostEffect(render,Interface3D::PE_NONE);
-        render->enabledTargets=1;
+    Renderer *prenderer = static_cast<Renderer *>(Interface3D_Renderer_Create(name,UIDP_BOOK,0.0f,false));
+    if (prenderer && spBookModel.p) {
+        Interface3D_Renderer_Enable(prenderer,false);
+        Interface3D_Renderer_MainScreen_SetBackgroundMode(prenderer,Interface3D::BG_LIVE);
+        Interface3D_Renderer_MainScreen_SetScreenAttached3D(prenderer,spBookModel.p);
+        Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer,Interface3D::OM_FULL_FRAME_TEXT);
+        Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer,2,"Base Page1",0);
+        Interface3D_Renderer_Offscreen_SetPostEffect(prenderer,Interface3D::PE_NONE);
+        prenderer->enabledTargets=1;
         Rect renderArea = {fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2};
         if (!bSetBookOffsetOverride && BookMenu_pBookObject) {
             uiBookOffsetX=BookMenu_pBookObject->offsetX;
@@ -1506,7 +1506,7 @@ void BookMenu::LoadBook() {
         vt->SetRenderArea(this,renderArea);
         NiPoint3 location(fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str);
         NiColor diffuse(fBookMenuLightDiffuseX_uValue_str,fBookMenuLightDiffuseY_uValue_str,fBookMenuLightDiffuseZ_uValue_str);
-        Interface3D_Renderer_MainScreen_AddPointLight(render,location,diffuse,fBookMenuLightSpecularX_uValue_str,fBookMenuLightDimmerVal_uValue_str);
+        Interface3D_Renderer_MainScreen_AddPointLight(prenderer,location,diffuse,fBookMenuLightSpecularX_uValue_str,fBookMenuLightDimmerVal_uValue_str);
     }
     ++ImageSpaceManager_pInstance->loads;
     NiTexture_SetAllowDegrade(true);
@@ -1540,12 +1540,12 @@ uint32_t BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::Add()
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSScaleformExternalTexture));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSScaleformExternalTexture));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSScaleformExternalTexture*>(data) + index) BSScaleformExternalTexture();
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSScaleformExternalTexture*>(data) + iindex) BSScaleformExternalTexture();
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Add
 

@@ -665,12 +665,12 @@ void CombatController::FiredProjectile(Projectile* apProjectile)
     else if (apProjectile->pSpell)
         id = CombatAimController::MakeID(apProjectile->pSpell, apProjectile->eCastingSource);
 
-    unsigned index = id < ~0u ? FindController(id) : ~0u;
-    if (index < AimControllerArray.size)
+    unsigned uiindex = id < ~0u ? FindController(id) : ~0u;
+    if (uiindex < AimControllerArray.size)
     {
         // Q14: Query the flag through the array before updating the selected controller.
-        CombatAimController* controller = ControllerAt(index);
-        if (!ControllerAt(index)->HasFlag(10))
+        CombatAimController* controller = ControllerAt(uiindex);
+        if (!ControllerAt(uiindex)->HasFlag(10))
             controller->Flags_Flags &= ~0x40u;
     }
 }
@@ -1275,21 +1275,21 @@ void CombatController::UpdateTarget() {
       pSelector->Update();
   }
   SortSelectors(TargetSelectorArray, SortTargetSelectors);
-  ActorHandle hNewTarget = BSUntypedPointerHandle_21_5_hNull;
+  ActorHandle hselectedTarget = BSUntypedPointerHandle_21_5_hNull;
   pActiveTargetSelector = 0;
   for (unsigned i = 0; i < TargetSelectorArray.size; ++i) {
     CombatTargetSelector *pSelector = TargetSelectorArray[i];
     if (pSelector->IsEnabled() && pSelector->IsUnblocked()) {
       ActorHandle hSelected;
-      hNewTarget = pSelector->SelectTarget(hSelected);
-      if (hNewTarget.value) {
+      hselectedTarget = pSelector->SelectTarget(hSelected);
+      if (hselectedTarget.value) {
         pActiveTargetSelector = TargetSelectorArray[i];
         break;
       }
     }
   }
-  if (hNewTarget.value != hTarget.value && CanChangeTarget()) {
-    ActorHandle hSmartTarget = hNewTarget;
+  if (hselectedTarget.value != hTarget.value && CanChangeTarget()) {
+    ActorHandle hSmartTarget = hselectedTarget;
     NiPointer<Actor> spTarget;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hSmartTarget, spTarget);
     Actor *pTarget = spTarget.object;
@@ -2396,7 +2396,7 @@ void* TESObjectREFR_GetWorldLocation(void* arg, Local* local);
 bool CombatController::CheckCombatArea(Actor* apActor)
 {
     CombatArea* component = pActiveCombatArea;
-    bool result = true;
+    bool bresult = true;
     if (component)
     {
         Vtable* vtable = component->vtable;
@@ -2404,9 +2404,9 @@ bool CombatController::CheckCombatArea(Actor* apActor)
         Local local;
         void* data = TESObjectREFR_GetWorldLocation(apActor, &local);
         if (!vtable->unk30(pActiveCombatArea, data, value))
-            result = false;
+            bresult = false;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatController_CheckCombatArea
 
@@ -4431,10 +4431,10 @@ public:
 void CombatController::CombatController_RemoveCombatArea(uint32_t auiIndex)
 {
     if (auiIndex < list.count) {
-        CombatArea* entry = list.entries[auiIndex];
-        entry->OnRemoved();
+        CombatArea* pcombatArea = list.entries[auiIndex];
+        pcombatArea->OnRemoved();
         list.BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove(auiIndex, 1);
-        if (entry == pActiveCombatArea) {
+        if (pcombatArea == pActiveCombatArea) {
             CombatController_UpdateActiveCombatArea();
         }
     }
@@ -5292,14 +5292,14 @@ uint32_t ArrayPartitionRecursive_CombatTargetSelector(SortedArray10* array, Sort
 void ArrayQuickSortRecursive_CombatTargetSelector(SortedArray10* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_CombatTargetSelector(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_CombatTargetSelector(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_CombatTargetSelector(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_CombatTargetSelector(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_CombatTargetSelector
@@ -5353,14 +5353,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint64_t** arFunctor)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
@@ -5379,10 +5379,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree
 
@@ -5812,8 +5812,8 @@ struct Array
 uint32_t Find_NiPointer_CombatArea_lambda_97f61ca6_BSTArrayHeapAllocator_TESForm(Array* arArray, const uint64_t* arValue, uint32_t aiStartIndex, const uint32_t* const* arFunctor)
 {
     uint32_t result = 0xffffffff;
-    uint32_t count = arArray->size;
-    for (uint32_t i = aiStartIndex; i < count && result == 0xffffffff; ++i)
+    uint32_t isize = arArray->size;
+    for (uint32_t i = aiStartIndex; i < isize && result == 0xffffffff; ++i)
     {
         Object* object = arArray->data[i];
         if (object->id == *arValue)
@@ -6815,19 +6815,19 @@ struct ScatterTable
 
 void ScatterTable::BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2(void (*aFunctor)(TableKey&, TableValue&), bool abFreeMemory)
 {
-    TableEntry* entry = entries;
-    if (entry)
+    TableEntry* pentry = entries;
+    if (pentry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
-            --remaining;
-            if (entry->next)
+            --uisize;
+            if (pentry->next)
             {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -6874,17 +6874,17 @@ void BSTScatterTableBase_KillTable_CombatController(Container* container, void (
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -6931,17 +6931,17 @@ void BSTScatterTableBase_KillTable_CombatController_2(Container* container, void
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -7038,9 +7038,9 @@ void BucketTable::BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase
     Bucket* bucket = buckets;
     if (bucket)
     {
-        for (uint32_t remaining = capacity; remaining; ++bucket)
+        for (uint32_t uisize = capacity; uisize; ++bucket)
         {
-            --remaining;
+            --uisize;
             if (bucket->next)
             {
                 BucketValue* value = bucket->value;
@@ -9050,14 +9050,14 @@ public:
 uint32_t CombatDelegateArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Add(const CombatDelegateBase& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(CombatDelegateBase));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(CombatDelegateBase));
+    if (iindex != 0xffffffff)
     {
-        CombatDelegateBase* element = &((CombatDelegateBase*)GetData())[index];
+        CombatDelegateBase* element = &((CombatDelegateBase*)GetData())[iindex];
         if (element)
             *element = aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Add
 
@@ -10530,11 +10530,11 @@ template <>
 CombatManager& BSTSingletonImplicit<CombatManager>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -10548,8 +10548,8 @@ CombatManager& BSTSingletonImplicit<CombatManager>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier;
+            } while (witness == 1);
         }
     }
 
@@ -10560,7 +10560,7 @@ CombatManager& BSTSingletonImplicit<CombatManager>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorTreeManager);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance_initBarrier = 2;
@@ -10658,7 +10658,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatController() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -10680,19 +10680,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatController() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_CombatController_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_CombatController_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatController
@@ -10977,28 +10977,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatController_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_CombatController(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_CombatController(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -11182,7 +11182,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -11193,14 +11193,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -11208,10 +11208,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<CombatArea> , BSTArrayHeapAllocator>::SetSize(uint32_t);
@@ -11272,7 +11272,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -11283,14 +11283,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -11298,10 +11298,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<CombatObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
@@ -11348,7 +11348,7 @@ private:
 template <>
 bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384> >::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (GetData())
@@ -11356,7 +11356,7 @@ bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384> >::SetSize(uin
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else
     {
@@ -11364,10 +11364,10 @@ bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384> >::SetSize(uin
         if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                result = Allocate(aiNewSize, sizeof(CombatDelegateBase), 384);
+                bres = Allocate(aiNewSize, sizeof(CombatDelegateBase), 384);
             else
-                result = Reallocate(aiNewSize, size, 0, 0, sizeof(CombatDelegateBase), 384);
-            if (result)
+                bres = Reallocate(aiNewSize, size, 0, 0, sizeof(CombatDelegateBase), 384);
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         }
         else if (aiNewSize >= size)
@@ -11375,9 +11375,9 @@ bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384> >::SetSize(uin
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetSize
 

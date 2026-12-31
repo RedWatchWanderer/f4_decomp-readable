@@ -107,8 +107,8 @@ public:
 // src: PC_PDB_2019 0x141ce2e00
 void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation)
 {
-    BSDiskConstructor kDisk(afRadius);
-    AddShape(kDisk, arCenter, arColor, arOrientation);
+    BSDiskConstructor diskConstructor(afRadius);
+    AddShape(diskConstructor, arCenter, arColor, arOrientation);
 }
 
 // @f4 0x141ce2ee0  bsmain/BSGeometryConstructor.cpp:373

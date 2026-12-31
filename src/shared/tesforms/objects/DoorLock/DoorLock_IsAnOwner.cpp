@@ -227,31 +227,31 @@ bool DoorLock::IsAnOwner(Actor* apActor, bool abUseFaction) const
         // Q14: a meaning-preserving def of the flag through a merge node: it keeps the flag a value the compiler reads
         // back (dil) at every return instead of folding it to a constant true.
         bIsOwner = pDoorCell != nullptr ? true : bIsOwner;
-        TESBoundObject* pBaseObject = reinterpret_cast<TESObjectREFRVirtuals*>(apActor)->GetLeveledBaseObject();
-        if (!pBaseObject)
+        TESBoundObject* pbase = reinterpret_cast<TESObjectREFRVirtuals*>(apActor)->GetLeveledBaseObject();
+        if (!pbase)
         {
-            pBaseObject = apActor->data.pObjectReference;
+            pbase = apActor->data.pObjectReference;
         }
-        TESActorBase* pActorBase = nullptr;
-        if (pBaseObject->cFormType == kNPCFormType)
+        TESActorBase* pactorbase = nullptr;
+        if (pbase->cFormType == kNPCFormType)
         {
-            pActorBase = dynamic_cast<TESActorBase*>(pBaseObject);
+            pactorbase = dynamic_cast<TESActorBase*>(pbase);
         }
         if (pOwnershipForm == TESObjectREFR_GetOriginalObjectReference(apActor))
         {
             return bIsOwner;
         }
-        TESFaction* pFaction = nullptr;
+        TESFaction* pfac = nullptr;
         if (pOwnershipForm && pOwnershipForm->cFormType == kFactionFormType)
         {
-            pFaction = reinterpret_cast<TESFaction*>(pOwnershipForm);
+            pfac = reinterpret_cast<TESFaction*>(pOwnershipForm);
         }
-        if (!pFaction || !abUseFaction)
+        if (!pfac || !abUseFaction)
         {
             if (apActor == TESObjectREFR_pPlayerRefr)
             {
                 int iTrespassGold = iCrimeGoldTrespass.uValue.i;
-                int iFavor = BGSRelationship::GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer), static_cast<const TESNPC*>(pBaseObject));
+                int iFavor = BGSRelationship::GetRelationshipFavorPointsValue(Actor_GetNPC(pPlayer), static_cast<const TESNPC*>(pbase));
                 if (iTrespassGold > iFavor)
                 {
                     bIsOwner = true;
@@ -262,15 +262,15 @@ bool DoorLock::IsAnOwner(Actor* apActor, bool abUseFaction) const
                 bIsOwner = false;
             }
         }
-        if (pFaction && pActorBase)
+        if (pfac && pactorbase)
         {
-            if (pActorBase->GetFactionRank(pFaction, apActor == TESObjectREFR_pPlayerRefr) < iOwnershipRank)
+            if (pactorbase->GetFactionRank(pfac, apActor == TESObjectREFR_pPlayerRefr) < iOwnershipRank)
             {
                 bIsOwner = false;
                 if (apActor == TESObjectREFR_pPlayerRefr)
                 {
                     int iTrespassGold = iCrimeGoldTrespass.uValue.i;
-                    if (iTrespassGold <= PlayerCharacter_GetOwnerFactionFriendshipValue(pPlayer, pFaction))
+                    if (iTrespassGold <= PlayerCharacter_GetOwnerFactionFriendshipValue(pPlayer, pfac))
                     {
                         bIsOwner = true;
                     }

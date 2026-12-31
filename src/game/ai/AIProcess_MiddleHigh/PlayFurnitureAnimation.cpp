@@ -186,9 +186,9 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
                              0, ActionInput::Data(0.f));
     bool tweening = false;
     if (apFurnitureIdle) {
-        TESFurniture* furniture = TESObjectREFR_IsFurniture(&arFurnitureRef) ? GetBaseFurniture(arFurnitureRef) : 0;
-        if (furniture) {
-            const BSFurnitureMarker* marker = furniture->GetMarker(arProcess.pMiddleHigh ?
+        TESFurniture* pfurn = TESObjectREFR_IsFurniture(&arFurnitureRef) ? GetBaseFurniture(arFurnitureRef) : 0;
+        if (pfurn) {
+            const BSFurnitureMarker* marker = pfurn->GetMarker(arProcess.pMiddleHigh ?
                 arProcess.pMiddleHigh->iCurrentFurnitureMarkerId : ~0u);
             if (marker) {
                 NiTransform tweenXForm, markerXForm;

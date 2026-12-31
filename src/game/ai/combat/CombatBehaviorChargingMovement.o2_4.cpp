@@ -78,11 +78,11 @@ unsigned int BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(CombatProblematicTargets::Target));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<BSPointerHandle<TESObjectREFR> >(uiIndex, 1, aP0);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(CombatProblematicTargets::Target));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<BSPointerHandle<TESObjectREFR> >(iindex, 1, aP0);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatProblematicTargets
 

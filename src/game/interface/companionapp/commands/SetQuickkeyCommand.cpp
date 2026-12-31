@@ -210,11 +210,11 @@ void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
     {
         if (BGSInventoryInterface_IsValidHandle(self->subject))
         {
-            void* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->subject);
-            for (uint32_t i = 0; i < self->StackIds_iSize && ok; ++i)
+            void* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->subject);
+            for (uint32_t uiindex = 0; uiindex < self->StackIds_iSize && ok; ++uiindex)
             {
                 uint32_t* thresholds = self->StackIds_pBuffer;
-                ok = BGSInventoryItem_GetStackCount(item) > thresholds[i];
+                ok = BGSInventoryItem_GetStackCount(pitem) > thresholds[uiindex];
             }
         }
         else

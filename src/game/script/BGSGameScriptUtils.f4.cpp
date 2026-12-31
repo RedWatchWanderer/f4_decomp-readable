@@ -1146,28 +1146,28 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
         NiPoint3 targetPosition = GetPositionWithNode(*apTargetRefr, asTargetNode);
         arbPickPerformed = true;
 
-        bhkNPCollisionObject* pViewerCollision = bhkUtilFunctions::FindFirstCollisionObject(apViewerRefr->Get3D());
+        bhkNPCollisionObject* pviewerCollisionObj = bhkUtilFunctions::FindFirstCollisionObject(apViewerRefr->Get3D());
         // Q14: the filter is declared after the collision lookup (declared before it, its zero lives across the call in a
         // saved register instead of the game's edx)
         CFilter kViewerFilter;
-        if (pViewerCollision)
-            kViewerFilter = pViewerCollision->GetCollisionFilterInfo();
+        if (pviewerCollisionObj)
+            kViewerFilter = pviewerCollisionObj->GetCollisionFilterInfo();
         CFilter kPickFilter;
         kPickFilter.uiFilter = (kViewerFilter.GetSystemGroup() << 16) | 0x29;   // the viewer's system group, layer 41 (line of sight)
 
         __declspec(align(16)) bhkPickData pickData(kPickFilter, startPosition, targetPosition);
         NiAVObject* pHit = tes_2->Pick(pickData);
-        TESObjectREFR* pHitRefr = TESObjectREFR::FindReferenceFor3D(pHit);
-        if (pHitRefr == apTargetRefr)
+        TESObjectREFR* sphitref = TESObjectREFR::FindReferenceFor3D(pHit);
+        if (sphitref == apTargetRefr)
         {
             bResult = true;
         }
-        else if (!pHitRefr && pHit)
+        else if (!sphitref && pHit)
         {
-            bhkNPCollisionObject* pHitCollision = bhkNPCollisionObject::GetbhkNPCollisionObject(pHit);
-            if (pHitCollision)
+            bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(pHit);
+            if (pcol)
             {
-                const CFilter fltr = pHitCollision->GetCollisionFilterInfo();   // Q14: a named copy (read through the returned
+                const CFilter fltr = pcol->GetCollisionFilterInfo();   // Q14: a named copy (read through the returned
                                                                                       // pointer, only the high word is loaded)
                 const unsigned int uiGroup = fltr.GetSystemGroup();
                 bResult = uiGroup != 1 && uiGroup != 7;
@@ -1319,15 +1319,15 @@ bool GameScript::CheckDetectionLOSValid(Actor* apViewer, TESObjectREFR* apTarget
     if (apViewer) {
         if (apTarget) {
             Actor* targetActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
-            bool targetIsActor = targetActor != 0;
-            if (!targetIsActor) {
+            bool bretVal = targetActor != 0;
+            if (!bretVal) {
                 if (apViewer != TESObjectREFR_pPlayerRefr) {
                     apVM->PostErrorToLogger("Non-player actors cannot request detection-based LOS to a non-actor", auiStackID, BSScript::ErrorLogger::kError);
                 } else {
                     return true;
                 }
             }
-            return targetIsActor;
+            return bretVal;
         }
         apVM->PostErrorToLogger("Cannot check for detection LOS with a None target", auiStackID, BSScript::ErrorLogger::kError);
         return false;
@@ -1639,7 +1639,7 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
                         BSScript::IVirtualMachine &arVM, BSScript::Variable &arVarOut)
 {
     unsigned uinativeTypeID = 0;
-    bool bNative = arVM.GetTypeForName(apTargetType->name, &uinativeTypeID);
+    bool bisNativeType = arVM.GetTypeForName(apTargetType->name, &uinativeTypeID);
     BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pnewObj;
     bool bResult;
     BSScript::IObjectHandlePolicy &rkPolicy = *arVM.GetHandlePolicy();
@@ -1647,11 +1647,11 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
         bResult = true;
     } else {
         const char *name = BSFixedString_QString(&apTargetType->name);
-        if (arVM.GetObjectForHandle(ahObjToConvert, name, !bNative, &pnewObj, false) && pnewObj.ptr) {
+        if (arVM.GetObjectForHandle(ahObjToConvert, name, !bisNativeType, &pnewObj, false) && pnewObj.ptr) {
             bResult = true;
         } else {
             bResult = false;
-            if (bNative) {
+            if (bisNativeType) {
                 if (arVM.GetHandlePolicy()->HandleIsLoaded(uinativeTypeID, ahObjToConvert)
                     && arVM.CreateObject(apTargetType->name, pnewObj) && pnewObj.ptr) {
                     bResult = true;

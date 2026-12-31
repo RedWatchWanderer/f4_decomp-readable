@@ -429,14 +429,14 @@ public:
 // src: PC_PDB_2019 0x140fa3310
 void BarrierProjectile::InitHavok()
 {
-    bhkWorld* world;
+    bhkWorld* pw;
     if (pParentCell != 0)
-        world = pParentCell->GetHavokWorld();
+        pw = pParentCell->GetHavokWorld();
     else
-        world = 0;
+        pw = 0;
 
-    NiNode* node = Get3D()->IsNode();
-    if (world != 0 && node != 0)
+    NiNode* pnode = Get3D()->IsNode();
+    if (pw != 0 && pnode != 0)
     {
         NiTransform trn;
         GetOrientation(trn.m_Rotate);
@@ -480,10 +480,10 @@ public:
 
 bool BarrierProjectile::ProcessImpacts()
 {
-    bool result = Projectile_ProcessImpacts();
+    bool bresult = Projectile_ProcessImpacts();
     Projectile_RemoveImpacts();
     flags &= ~0x400000ull;
-    return result;
+    return bresult;
 }
 }   // namespace ns_BarrierProjectile_ProcessImpacts
 

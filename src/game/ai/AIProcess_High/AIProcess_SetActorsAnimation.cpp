@@ -223,15 +223,15 @@ void AIProcess::SetActorsAnimation(Actor* apActor, int emovemode, bool abCheckAl
     if (!pHigh || pHigh->bStop)
         return;
 
-    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(this);
+    ActorPackage* ppack = AIProcess_GetActorPackageThatIsRunning(this);
     NiPointer<Actor> spactor;
     Actor_GetControllingActor_NiPointer(apActor, spactor);
 
     if (emovemode == -1)
         emovemode = DefaultMoveMode;
 
-    if (abCheckAlwaysRun && package && TestPackageFlag<PackageAlwaysRunBit>(package->iModifiedPackageFlag))
-        emovemode = ActorState_GetMoveModeForMaxSpeed(GetMovementState(*spactor), package->ucPreferredSpeed);
+    if (abCheckAlwaysRun && ppack && TestPackageFlag<PackageAlwaysRunBit>(ppack->iModifiedPackageFlag))
+        emovemode = ActorState_GetMoveModeForMaxSpeed(GetMovementState(*spactor), ppack->ucPreferredSpeed);
 
     unsigned short oldMoveMode = ActorState_DoGetMoveMode(GetMovementState(*spactor));
     ActorState_DoSetMoveMode(GetMovementState(*spactor),

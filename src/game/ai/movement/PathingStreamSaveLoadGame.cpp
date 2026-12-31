@@ -1061,11 +1061,11 @@ struct ElementArray
 void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t aiStartIndex, uint32_t aiCount,
                    void* aP0, SmartPointer aP1)
 {
-    Element* element = &self->m_pData[aiStartIndex];
+    Element* ploc = &self->m_pData[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (element) Element(aP0, aP1);
-        ++element;
+        new (ploc) Element(aP0, aP1);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingSolution
@@ -1462,8 +1462,8 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
             off += 0x10;
         } while (i < count);
     }
-    bool found = idx != 0xFFFFFFFF;
-    if (found) {
+    bool bret = idx != 0xFFFFFFFF;
+    if (bret) {
         void** arr = self->data;
         uint64_t slot = static_cast<uint64_t>(idx) * 2 + 1;
         void* newPtr = arr[slot];
@@ -1481,7 +1481,7 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
             }
         }
     }
-    return found;
+    return bret;
 }
 
 // @f4 0x140f41070  bspathfinding/bstpathingsmartpointermap.h:104
@@ -1595,10 +1595,10 @@ struct EntryArray
 bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* array, const void* const& arpPtr1, Reference& aspPtr2)
 {
     uint32_t index;
-    const bool found = array->Find(arpPtr1, index);
-    if (found)
+    const bool bret = array->Find(arpPtr1, index);
+    if (bret)
         aspPtr2.Assign(array->entries[index].value.object);
-    return found;
+    return bret;
 }
 }   // namespace ns_BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult
 
@@ -1776,11 +1776,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingSolution;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_BSPathingSolution;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSPathingSolution, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSPathingSolution, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -1794,8 +1794,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingSolution;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_BSPathingSolution;
+            } while (witness == 1);
         }
     }
 
@@ -1806,7 +1806,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_BSPathingSolution);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_BSPathingSolution = 2;

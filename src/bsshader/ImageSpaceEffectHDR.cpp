@@ -51,7 +51,7 @@ struct ImageSpaceEffectHDR {
 extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 {
     self->vtable = &ImageSpaceEffectHDR_vftable;
-    uint32_t esi = 0;
+    uint32_t i = 0;
     uint32_t edi = 0;
     do {
         void** arr = self->pEffectParamList_m_pBase;
@@ -60,8 +60,8 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
             void** vtbl = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
             uint16_t ax = self->pEffectParamList_m_usSize;
-            if (esi >= ax) {
-                self->pEffectParamList_m_usSize = static_cast<uint16_t>(esi + 1);
+            if (i >= ax) {
+                self->pEffectParamList_m_usSize = static_cast<uint16_t>(i + 1);
             } else {
                 void** arr2 = self->pEffectParamList_m_pBase;
                 if (arr2[edi] != nullptr) {
@@ -71,9 +71,9 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
             void** arr3 = self->pEffectParamList_m_pBase;
             arr3[edi] = nullptr;
         }
-        ++esi;
+        ++i;
         ++edi;
-    } while (esi < 9);
+    } while (i < 9);
     ImageSpaceEffect_dtor(self);
 }
 }   // namespace ns_ImageSpaceEffectHDR_dtor

@@ -194,8 +194,8 @@ struct HavokSaveEntry {
 // The shared class lacks this member, so make its receiver explicit.
 // src: PC_PDB_2019 0x1403f2060
 void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPoint3 &arNewAng) {
-  ExtraSavedHavokData *savedHavokData = self->spExtraList.pPtr->GetSavedHavokData();
-  if (!savedHavokData)
+  ExtraSavedHavokData *psavedHavokExtra = self->spExtraList.pPtr->GetSavedHavokData();
+  if (!psavedHavokExtra)
     return;
 
   NiTransform deltaTransf;
@@ -213,7 +213,7 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
   HavokSaveEntry *entries;
   {
     BGSLoadFormBuffer lfb;
-    savedHavokData->Buffer.CreateLoadFormData(lfb, self);
+    psavedHavokExtra->Buffer.CreateLoadFormData(lfb, self);
     lfb.LoadDataEndian(&csaveDataFlags, 1, 1);
     count = lfb.LoadVariableSizedValue();
     if (csaveDataFlags & 0x10) {
@@ -285,7 +285,7 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
     }
 
     BGSLoadGameSubBuffer subBuffer(saveFormBuffer);
-    savedHavokData->DeleteBuffer();
+    psavedHavokExtra->DeleteBuffer();
     self->spExtraList.pPtr->SetSavedHavokData(subBuffer);
   }
   MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(entries);

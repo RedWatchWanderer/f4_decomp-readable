@@ -167,11 +167,11 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
     MemoryContextScope scope(0x70);
     arActorPack.packageLock.Lock();
     bool result = false;
-    TESPackage* basePackage = arActorPack.package;
-    if (basePackage) {
-        TESCustomPackageData* customData = basePackage->GetCustomPackageData();
-        if (customData) {
-            const IProcedureTreeItem* tree = customData->GetProcedureTree();
+    TESPackage* ppack = arActorPack.package;
+    if (ppack) {
+        TESCustomPackageData* pcustomData = ppack->GetCustomPackageData();
+        if (pcustomData) {
+            const IProcedureTreeItem* tree = pcustomData->GetProcedureTree();
             if (tree && arActorPack.data) {
                 BGSPackageDataList& packageData = arActorPack.data->packageData;
                 IProcedureTreeExecState* execState = arActorPack.GetProcedureExecState();
@@ -182,7 +182,7 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
                 if (abEvaluateConditions) {
                     arActorPack.ResetFlagsFromBasePackage();
                 }
-                BGSProcessParams processParams(arActor, arActorPack, basePackage->ownerQuest, packageData, abEvaluateConditions, arVisitor,
+                BGSProcessParams processParams(arActor, arActorPack, ppack->ownerQuest, packageData, abEvaluateConditions, arVisitor,
                                         afSeconds, abPackageDone, abLoadIntoFurniture);
                 BGSProcessContext processContext(processParams, execState, tree->GetSucceedsPackage());
                 uint32_t passes = 0;
@@ -1019,14 +1019,14 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
             PackageTarget* pPackTarget = pPackage->pPackTarget;
             pPackTarget->SetTargValue(apEscort->pPackTarget->GetTargValue());
             pPackage->CopyAllFlags(apEscort);
-            AIProcess* pProcess = pTarget->pCurrentProcess;
-            pProcess->fHourLastProcessed = AIProcess_fCurrentGameHour;
-            pProcess->fTimeAdjustmentsMade = 0.0f;
-            pProcess->iDateLastProcessed = ((AIProcess_iCurrentGameYear << 4 | AIProcess_eCurrentGameMonth) << 9) | AIProcess_cCurrentGameDay;
-            pProcess->SavePackageToExtraData(pTarget);
+            AIProcess* ptargetAIProc = pTarget->pCurrentProcess;
+            ptargetAIProc->fHourLastProcessed = AIProcess_fCurrentGameHour;
+            ptargetAIProc->fTimeAdjustmentsMade = 0.0f;
+            ptargetAIProc->iDateLastProcessed = ((AIProcess_iCurrentGameYear << 4 | AIProcess_eCurrentGameMonth) << 9) | AIProcess_cCurrentGameDay;
+            ptargetAIProc->SavePackageToExtraData(pTarget);
             apActor->AddFollower(pTarget, (float)apEscort->GetEscortFollowDistance());
             pTarget->PutCreatedPackage(pPackage, false, true, false);
-            pProcess->SetTarget(apActor, BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apActor));
+            ptargetAIProc->SetTarget(apActor, BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apActor));
         }
     }
 }
@@ -1148,13 +1148,13 @@ void AIProcess::SavePackageToExtraData(Actor* apMob)
 
     apMob->ProcessPackageUpdate(0x80000000u);
 
-    ActorPackageData* data = CurrentPackage.data;
-    if (data) {
+    ActorPackageData* pinstanceData = CurrentPackage.data;
+    if (pinstanceData) {
         ActorPackage_StealInstanceData(&CurrentPackage);
-        ActorPackageData* saved = ExtraDataList_GetActorPackageData(apMob->extraDataList);
-        if (saved)
-            saved->SaveData(1);
-        ExtraDataList_SetActorPackageData(apMob->extraDataList, data);
+        ActorPackageData* pExtraActorPD = ExtraDataList_GetActorPackageData(apMob->extraDataList);
+        if (pExtraActorPD)
+            pExtraActorPD->SaveData(1);
+        ExtraDataList_SetActorPackageData(apMob->extraDataList, pinstanceData);
     }
 }
 }   // namespace ns_AIProcess_SavePackageToExtraData
@@ -1983,17 +1983,17 @@ static __forceinline TESObjectREFR *Pop(LocationList &list) {
 TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPackage *apPackage,
                                      bool abSecondLoc) {
   TESObjectREFR *locationRef = 0;
-  PackageLocation *location =
+  PackageLocation *pLoc =
       abSecondLoc ? apPackage->GetPackageSecondLocation() : apPackage->pPackLoc;
-  if (location) {
-    if (location->GetLocType() == kReference)
-      locationRef = location->GetLocReference();
-    if (location->GetLocType() == kLinkedReference) {
+  if (pLoc) {
+    if (pLoc->GetLocType() == kReference)
+      locationRef = pLoc->GetLocReference();
+    if (pLoc->GetLocType() == kLinkedReference) {
       locationRef = TESObjectREFR_GetLinkedRef(apActor, 0);
-    } else if (location->IsLocationGeneric()) {
+    } else if (pLoc->IsLocationGeneric()) {
       if (process->pMiddleHigh || apPackage->HasPackageFlag(2)) {
         if (PackageLocationList::Empty(process->GenericLocationsList)) {
-          TESObjectCELL *cell = apActor->pParentCell;
+          TESObjectCELL *pCell = apActor->pParentCell;
           const NiPoint3 &pointA = apActor->data.Location;
           NiPoint3 pointB;
           pointB.x = pointA.x;
@@ -2001,17 +2001,17 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
           pointB.z = pointA.z;
           GenericLocationResults results;
           results.pActor = apActor;
-          PACK_LOC_TYPE type = location->GetLocType();
-          if (type == kObject) {
-            results.pObject = PackageLocation_GetLocObject(location);
+          PACK_LOC_TYPE etype = pLoc->GetLocType();
+          if (etype == kObject) {
+            results.pObject = PackageLocation_GetLocObject(pLoc);
             results.type = kAnyObject;
-          } else if (type == kObjectType) {
-            results.type = location->GetLocObjectType();
+          } else if (etype == kObjectType) {
+            results.type = pLoc->GetLocObjectType();
           }
           float facquireDist = 0;
           if (!apPackage || !apPackage->GetAcquireRadius(apActor, facquireDist))
             facquireDist = fAIAcquireObjectDistance.uValue.f;
-          BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(cell, pointB, facquireDist, pointA,
+          BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointA,
                                                     facquireDist, EvaluateGenericLocation,
                                                     reinterpret_cast<__int64>(&results));
           for (unsigned i = 0; i < results.locations.size; ++i) {
@@ -2337,12 +2337,12 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                 if (!AtDestination(CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
                     Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-                    float range=TESPackage_GetPackageRadiusActorToLocation((&CurrentPackage_pPackage)[0],actor,0);
+                    float fradius=TESPackage_GetPackageRadiusActorToLocation((&CurrentPackage_pPackage)[0],actor,0);
                     TESPackage* current=CurrentPackage_pPackage;
-                    if (Field<unsigned char>(current,0x24)==5) range=0;
+                    if (Field<unsigned char>(current,0x24)==5) fradius=0;
                     void* world=TESPackage_GetLocationWorld(current,actor);
                     void* cell=TESPackage_GetLocationCell(current,actor);
-                    Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,range,0);
+                    Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,fradius,0);
                 }
                 if (Actor_GetProcessLevel(actor)==2 && AtDestination(CurrentPackage_pPackage,actor)) {
                     if (UsesHeading(target) || HasLocationType3(CurrentPackage_pPackage)) {
@@ -2661,17 +2661,17 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
     }
     else
     {
-        float radius = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
+        float distance = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
         bool sameWorld = true;
         TESWorldSpace* actorWorld = apActor->GetWorldspace();
         if (actorWorld != sptarget->GetWorldspace())
             sameWorld = false;
         if (!Actor_IsPathing(apActor) && sptarget &&
-            (!sameWorld || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > radius * radius))
+            (!sameWorld || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > distance * distance))
         {
             TESObjectCELL* cell = sptarget->pParentCell;
             apActor->SetPathfindingGoal(sptarget->data.Location, cell,
-                                        sptarget->GetWorldspace(), radius, 0);
+                                        sptarget->GetWorldspace(), distance, 0);
         }
     }
 }
@@ -3076,22 +3076,22 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
         world = warnFrom->GetWorldSpace();
         radius = warnFrom->GetRadius();
     } else {
-        PackageLocation* packageLocation = package->pLocation;
+        PackageLocation* ploc = package->pLocation;
         PackageTarget* packageTarget = package->pTarget;
-        if (packageLocation && packageLocation->GetLocType() == kAtEditorLocation) {
+        if (ploc && ploc->GetLocType() == kAtEditorLocation) {
             location = NiPoint3(apActor->EditorLocCoord.x, apActor->EditorLocCoord.y, apActor->EditorLocCoord.z);
             cell = apActor->GetEditorLocationInteriorCell();
             world = apActor->GetEditorLocationWorld();
         } else {
-            if (packageLocation) {
-                if (packageLocation->GetLocType() == kNearSelf) {
+            if (ploc) {
+                if (ploc->GetLocType() == kNearSelf) {
                     target = apActor;
-                } else if (packageLocation->GetLocType() == kLinkedReference) {
+                } else if (ploc->GetLocType() == kLinkedReference) {
                     target = apActor->GetLinkedRef(0);
                 } else {
                     NiPointer<TESObjectREFR> spgenericloc;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hGenericLocation, spgenericloc);
-                    target = packageLocation->GetLocReference();
+                    target = ploc->GetLocReference();
                     TESObjectREFR* genericLocation = spgenericloc.get();
                     if (!target && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
                         target = genericLocation;
@@ -3105,7 +3105,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
             }
         }
 
-        if (packageLocation) {
+        if (ploc) {
             radius = static_cast<float>(package->GetLocationRadius(apActor));
         } else if (packageTarget) {
             radius = static_cast<float>(packageTarget->GetTargValue());

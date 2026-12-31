@@ -368,7 +368,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         rankCount = static_cast<unsigned char>(apForm->Data.numRanks);
     }
 
-    PipboyObject* chain;
+    PipboyObject* rperkChainObject;
     bool basePerk;
     ActorValueInfo* pSPECIALInfo;
     {
@@ -376,24 +376,24 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         if (!prootPerk || !maxPerkRank || prootPerk->Data.hidden || visited.contains(prootPerk) ||
             !BGSPerk_IsPerkAttainable(prootPerk, pPlayer_2))
             return true;
-        chain = &PipboyArray_CreateElement_PipboyObject(&data->rPerkChains);
+        rperkChainObject = &PipboyArray_CreateElement_PipboyObject(&data->rPerkChains);
         pSPECIALInfo = 0;
         unsigned SPECIALValue = 0;
         BGSPerk_GetSPECIALForPerk(prootPerk, pSPECIALInfo, SPECIALValue);
         bool invalidIndex = UIUtils_GetSPECIALIndex(pSPECIALInfo) == ~0u;
         basePerk = SPECIALValue == 0 && !invalidIndex;
-        PipboyObject_CreateMember_BSFixedStringCS(chain, PipboyPerksData_PerkChainNameKeySC, BSFixedStringCS(PipboyPerksData_GetPerkChainName(prootPerk)));
-        PipboyObject_CreateMember_unsigned_int(chain, PipboyPerksData_PerkChainMaxRankKeySC, maxPerkRank);
+        PipboyObject_CreateMember_BSFixedStringCS(rperkChainObject, PipboyPerksData_PerkChainNameKeySC, BSFixedStringCS(PipboyPerksData_GetPerkChainName(prootPerk)));
+        PipboyObject_CreateMember_unsigned_int(rperkChainObject, PipboyPerksData_PerkChainMaxRankKeySC, maxPerkRank);
     }
-    PipboyObject_CreateMember_unsigned_int(chain, PipboyPerksData_PerkChainClipKeySC, prootPerk->GetFormID());
-    PipboyObject_CreateMember_BSFixedStringCS(chain, PipboyPerksData_PerkChainSWFFileKeySC, prootPerk->SWFFile);
-    PipboyObject_CreateMember_bool_PipboyInventoryData(chain, PipboyPerksData_PerkChainListVisibilityKeySC, !basePerk);
-    PipboyObject_CreateMember_unsigned_int(chain, PipboyPerksData_PerkChainRankKeySC, highestPlayerPerkRank);
+    PipboyObject_CreateMember_unsigned_int(rperkChainObject, PipboyPerksData_PerkChainClipKeySC, prootPerk->GetFormID());
+    PipboyObject_CreateMember_BSFixedStringCS(rperkChainObject, PipboyPerksData_PerkChainSWFFileKeySC, prootPerk->SWFFile);
+    PipboyObject_CreateMember_bool_PipboyInventoryData(rperkChainObject, PipboyPerksData_PerkChainListVisibilityKeySC, !basePerk);
+    PipboyObject_CreateMember_unsigned_int(rperkChainObject, PipboyPerksData_PerkChainRankKeySC, highestPlayerPerkRank);
 
-    PipboyArray& ranks = PipboyObject_CreateMember_PipboyArray(chain, PipboyPerksData_PerkChainPerksKeySC);
+    PipboyArray& rperksArray = PipboyObject_CreateMember_PipboyArray(rperkChainObject, PipboyPerksData_PerkChainPerksKeySC);
     const BGSPerk* current = prootPerk;
     for (unsigned rank = 0; rank < rankCount && current; ++rank) {
-        PipboyObject& entry = PipboyArray_CreateElement_PipboyObject(&ranks);
+        PipboyObject& entry = PipboyArray_CreateElement_PipboyObject(&rperksArray);
         PerkDescription description;
         TESDescription_GetDescription(&current->description, &description, 0);
         PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&entry, PipboyPerksData_PerkDescriptionKeySC,

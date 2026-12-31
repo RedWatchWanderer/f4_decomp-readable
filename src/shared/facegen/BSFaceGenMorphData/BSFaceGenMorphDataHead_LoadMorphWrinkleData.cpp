@@ -204,11 +204,11 @@ int BSsprintf(char* buffer, uint64_t size, const char* format, ...);
 // src: PC_PDB_2019 0x140683730
 void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char* apWrinkleMapPath)
 {
-    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
-    uint32_t totalMorphs = triFileData->diffMorphCount;
+    ScrapHeap* pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    uint32_t uinumMorphs = triFileData->diffMorphCount;
 
     CompactingStore::Accessor access;
-    uint32_t destVertCount = triFileData->GetDiffMorph(access, 0)->uiDestVertCount;
+    uint32_t uinumBaseVerts = triFileData->GetDiffMorph(access, 0)->uiDestVertCount;
 
     pWrinkleWeightData = (WrinkleWeightData**)MemoryManager::Instance().Allocate(0x1b0, 0, false);
 
@@ -216,7 +216,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
         pWrinkleWeightData[i] = 0;
 
     uint32_t morphIndex = 0;
-    for (; morphIndex < totalMorphs; ++morphIndex)
+    for (; morphIndex < uinumMorphs; ++morphIndex)
     {
         WrinkleWeightData* result = 0;
         const FffTriDiffMorphS* diff = triFileData->GetDiffMorph(access, morphIndex);
@@ -246,11 +246,11 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
             args.bLoadTextures = true;
 
             BSModelDB::Demand(strWrinkleFilename, pn, args);
-            uint32_t* childBuffer = (uint32_t*)heap->Allocate((size_t)destVertCount * sizeof(uint32_t), 8);
+            uint32_t* childBuffer = (uint32_t*)pScrapHeap->Allocate((size_t)uinumBaseVerts * sizeof(uint32_t), 8);
 
             uint32_t uirle = 0;
             uint32_t uilast = 0;
-            ExtractWrinkleDataFunctor processExtractWrinkleData((float*)childBuffer, uirle, uilast, destVertCount);
+            ExtractWrinkleDataFunctor processExtractWrinkleData((float*)childBuffer, uirle, uilast, uinumBaseVerts);
 
             BSVisit::TraverseScenegraphGeometries(pn, processExtractWrinkleData);
 
@@ -264,7 +264,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
                 memcpy_s(result->array, bytes, childBuffer + uirle, bytes);
             }
 
-            heap->Deallocate(childBuffer);
+            pScrapHeap->Deallocate(childBuffer);
 
 
         }

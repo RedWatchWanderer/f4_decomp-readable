@@ -1795,11 +1795,11 @@ void CombatBehaviorFindCover::Update()
     if (spCoverSearch.m_pObject && (spPath->eLastState == 1 || spPath->eLastState == 7) &&
         !spPath->IsBusy())
     {
-        CombatBehaviorContextCover& rContext = QContext();
+        CombatBehaviorContextCover& pcontext = QContext();
         if (spPath->eState == COMBAT_PATH_STATE_FAILED ||
             !spCoverSearchResult->GetResult(spCoverLocation))
         {
-            if (!rContext.spCoverLocation.m_pObject)
+            if (!pcontext.spCoverLocation.m_pObject)
             {
                 CombatBehaviorController* const pController =
                     CombatBehaviorThread::GetCurrentThread()->pController;
@@ -1815,7 +1815,7 @@ void CombatBehaviorFindCover::Update()
         spCoverSearch = 0;
         spCoverSearchResult = 0;
         if (spPath->IsAbandoned() ||
-            !rContext.RequestSuppressiveFire(spCoverLocation->QThreatenedLocation(),
+            !pcontext.RequestSuppressiveFire(spCoverLocation->QThreatenedLocation(),
                                              spSuppressiveFireBehavior) ||
             (spSuppressiveFireBehavior->Flags.Flags & 1) != 0)
             StartPath();
@@ -6178,10 +6178,10 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
     if (!node)
         return;
     Wrapper* wrapper = Actor_QMovementControllerNPC(node);
-    IMovementQueryPathFollowing* target = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
-    if (!target)
+    IMovementQueryPathFollowing* pquery = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
+    if (!pquery)
         goto release;
-    if (!target->getPoint(&pathTangent.point))
+    if (!pquery->getPoint(&pathTangent.point))
         goto release;
     if (pathTangent.point.x == 0.0f && pathTangent.point.y == 0.0f)
         goto release;

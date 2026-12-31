@@ -134,12 +134,12 @@ public:
 // src: PC_PDB_2019 0x1409b4250
 CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& arActor, Actor& arPartner,
     const NiPoint3& arDestination, float afSearchDistance) {
-    CombatPath* path = CombatPathUtilities_CreateFollowPath(&arPartner, &arActor, fCombatSharedPathPartnerFollowDistance_uValue_str, 0x16);
-    path->AddAvoidNode(CombatPathUtilities_CreateActorAvoidNode(arPartner, FLT_MAX));
-    path->request()->searchDistance = afSearchDistance;
-    path->request()->SetGoal(BSPathingLocation(arDestination, path->request()->goal));
-    path->finalize();
-    return path;
+    CombatPath* ppath = CombatPathUtilities_CreateFollowPath(&arPartner, &arActor, fCombatSharedPathPartnerFollowDistance_uValue_str, 0x16);
+    ppath->AddAvoidNode(CombatPathUtilities_CreateActorAvoidNode(arPartner, FLT_MAX));
+    ppath->request()->searchDistance = afSearchDistance;
+    ppath->request()->SetGoal(BSPathingLocation(arDestination, ppath->request()->goal));
+    ppath->finalize();
+    return ppath;
 }
 }   // namespace ns_CombatSharedPath_CreatePartnerFollowPath
 

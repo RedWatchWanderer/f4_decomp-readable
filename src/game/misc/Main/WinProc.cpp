@@ -160,8 +160,8 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
         break;
     case WM_SETCURSOR:
         if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
-            __int64 result = DefWindowProcA(ahWnd, aiMsg, awParam, alParam);
-            if (!result) {
+            __int64 retVal = DefWindowProcA(ahWnd, aiMsg, awParam, alParam);
+            if (!retVal) {
                 bool bShowCursor = false;
                 if (bBackgroundMouse_G_uValue_str)
                     bShowCursor = LOWORD(alParam) != HTCLIENT;
@@ -176,7 +176,7 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
                     cursorShown = false;
                 }
             }
-            return result;
+            return retVal;
         }
         break;
     case WM_WINDOWPOSCHANGED: {

@@ -542,9 +542,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* pActor = arContext.rParams.pActor;
     bool bDualCast = false;
-    AIProcess* pProcess = pActor->pProcess;
+    AIProcess* pproc = pActor->pProcess;
     NiPointer<TESObjectREFR> sptarget;
-    if (!pProcess)
+    if (!pproc)
         return;
     UseMagicExecState* pExecState = &arContext.rExecState;
     uint32_t handle1;
@@ -555,9 +555,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
     RefPtr spmagicItemRef;
     TargetPair targetContext;
     if (pExecState->phase != 4 && pExecState->state != 0)
-        AIProcess_SetPickNewIdle(pProcess, false);
-    AIProcess_SetDetectAlert(pProcess, true);
-    AIProcess_SetProcedureDoesEquip(pProcess, true);
+        AIProcess_SetPickNewIdle(pproc, false);
+    AIProcess_SetDetectAlert(pproc, true);
+    AIProcess_SetProcedureDoesEquip(pproc, true);
     int life = pActor->state.GetLifeState();
     if (life == 3 || life == 7) {
         pActor->ResetCombat();
@@ -646,7 +646,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         }
         {
             uint32_t handle = pExecState->targetHandle;
-            AIProcess_SetTarget(pProcess, pActor, &handle);
+            AIProcess_SetTarget(pproc, pActor, &handle);
         }
         if (pLocation->IsValidFor(pActor) && pLocation->IsValidFor(spTargetRef) && spTargetRef) {
             sptarget = spTargetRef;
@@ -720,7 +720,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 } else {
                     int ereason = MagicSystem::NOCAST_OK;
                     Actor_FindASpellToUse(pActor, kind, bDualCast, &ereason);
-                    pExecState->item = pProcess->GetCurrentPackageSpell();
+                    pExecState->item = pproc->GetCurrentPackageSpell();
                     if (!pExecState->item || ereason)
                         pExecState->failure = ereason;
                 }
@@ -760,9 +760,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pCaster->SetDrawn(bDualCast);
                 if (bDualCast) {
                     MagicItem* current = pExecState->item;
-                    bEquipped = current == pProcess->GetEquippedItem(pLeftSlot).pObject;
+                    bEquipped = current == pproc->GetEquippedItem(pLeftSlot).pObject;
                     current = pExecState->item;
-                    bool bEquippedRight = current == pProcess->GetEquippedItem(pRightSlot).pObject;
+                    bool bEquippedRight = current == pproc->GetEquippedItem(pRightSlot).pObject;
                     if (bEquipped)
                         goto equipped;
                     if (!bEquippedRight) {
@@ -773,7 +773,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     }
                 } else {
                     MagicItem* current = pExecState->item;
-                    bEquipped = current == pProcess->GetEquippedItem(pSlot).pObject;
+                    bEquipped = current == pproc->GetEquippedItem(pSlot).pObject;
                     if (bEquipped)
                         goto equipped;
                 }
@@ -826,7 +826,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             if (pExecState->sight && !pExecState->sight->CanSee(spTargetRef))
                 pExecState->state = 1;
             if (sptarget && sptarget != pActor) {
-                if (!pProcess->AimAtTarget(pActor, spTargetRef, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation))
+                if (!pproc->AimAtTarget(pActor, spTargetRef, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation))
                     pExecState->state = 2;
             }
             if (useCover) {
@@ -935,7 +935,7 @@ finish:
         if (sptarget) {
             if (sptarget != pActor) {
                 pActor->SetLookAtTarget(sptarget->location, fCombatAngleTolerance_uValue_str * DEG_TO_RAD_BGSProcedureUseMagic, real_3f800000, real_3f800000);
-                pProcess->AimAtTarget(pActor, sptarget, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation);
+                pproc->AimAtTarget(pActor, sptarget, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation);
             } else {
                 Actor_ClearLookAtTarget(pActor);
             }
@@ -944,7 +944,7 @@ finish:
             Actor_ClearLookAtTarget(pActor);
         }
         // Q14: the head-track target is passed through a conditionally built smart pointer (the game's two destruction flags)
-        pProcess->SetProcedureHeadTrackTarget(pActor, hit ? sptarget : NiPointer<TESObjectREFR>());
+        pproc->SetProcedureHeadTrackTarget(pActor, hit ? sptarget : NiPointer<TESObjectREFR>());
     }
 }
 }   // namespace ns_BGSProcedureUseMagic_ProcessHigh

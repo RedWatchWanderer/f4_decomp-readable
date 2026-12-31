@@ -1067,8 +1067,8 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptravelDestination(pTargetLoc->hFastTravelMarker);
                     if (sptravelDestination != 0)
                     {
-                        BGSKeyword* pKeyword = GetFormAsTypeChecked<BGSKeyword>(FastTravelFlightLandingLinkedRefKeyword_DO_pForm);
-                        TESObjectREFR* pLinkedRef = sptravelDestination->GetLinkedRef(pKeyword);
+                        BGSKeyword* pfastTravelLinkKeyword = GetFormAsTypeChecked<BGSKeyword>(FastTravelFlightLandingLinkedRefKeyword_DO_pForm);
+                        TESObjectREFR* pLinkedRef = sptravelDestination->GetLinkedRef(pfastTravelLinkKeyword);
                         if (!pLinkedRef)
                             pLinkedRef = sptravelDestination->GetLinkedRef(0);
                         if (pLinkedRef)
@@ -1082,10 +1082,10 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                             {
                                 ActorPackage* pActorPackage = pProcess->GetActorPackageThatIsRunning();
                                 pActorPackage->SetUseMaxSpeed();
-                                TESPackage* pPackage = pProcess->GetPackageThatIsRunning();
-                                pPackage->SetUseMaxSpeed();
-                                pPackage->SetFlyProceduralFastTravelLand();
-                                pPackage->SetMaxSpeed((PACK_MAX_SPEED)iFlyMountedFastTravelPreferredSpeed_uValue_str);
+                                TESPackage* ppack = pProcess->GetPackageThatIsRunning();
+                                ppack->SetUseMaxSpeed();
+                                ppack->SetFlyProceduralFastTravelLand();
+                                ppack->SetMaxSpeed((PACK_MAX_SPEED)iFlyMountedFastTravelPreferredSpeed_uValue_str);
                                 pActorPackage->ResetFlagsFromBasePackage();
                                 VertibirdMenu::OnBeginFastTravel();
                             }
@@ -1118,11 +1118,11 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
 
         bool bFaderMenuClosed = true;
         bool bInteriorPathTaken = false;
-        bool bIsInterior = (GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0) || (localTargetLoc.pInterior && (((unsigned char)(localTargetLoc.pInterior->iFormFlags >> 4)) & 1) != 0);
+        bool belevator = (GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0) || (localTargetLoc.pInterior && (((unsigned char)(localTargetLoc.pInterior->iFormFlags >> 4)) & 1) != 0);
 
-        BGSLocation* pLocation = 0;
+        BGSLocation* ploadlocation = 0;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfastTravel(localTargetLoc.hFastTravelMarker);
-        if (bIsInterior || (localTargetLoc.bPreventLoadMenu && localTargetLoc.pInterior))
+        if (belevator || (localTargetLoc.bPreventLoadMenu && localTargetLoc.pInterior))
         {
             TES_bLoadingMenuDisabled = true;
             bInteriorPathTaken = true;
@@ -1142,7 +1142,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         {
             if (localTargetLoc.bAllowAutoSave && bSaveOnTravel_uValue_str && GetDifficultyLevel() != DifficultyLevelUnknown6)
                 pSaveLoadManager->Autosave();
-            pLocation = spfastTravel->GetCurrentLocation();
+            ploadlocation = spfastTravel->GetCurrentLocation();
             float fBestPathLength = real_7f7fffff;
             TESObjectREFR* pCandidate = spfastTravel->GetLinkedRef(0);
             TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0);
@@ -1164,8 +1164,8 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             {
                 SetLocationOnReferenceSimple(spfastTravel->data.Location);
                 spfastTravel = pCandidate;
-                if (!pLocation)
-                    pLocation = pCandidate->GetCurrentLocation();
+                if (!ploadlocation)
+                    ploadlocation = pCandidate->GetCurrentLocation();
             }
             else
             {
@@ -1173,13 +1173,13 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                 fBestPathLength = GetPathingInstance().ComputeTeleportDoorPathLength(GetPathingInstance().MakePathingLocation(this), GetPathingInstance().MakePathingLocation(spfastTravel), 0.0f, &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_UNKNOWN0);
             }
             localTargetLoc.fFastTravelDist = fBestPathLength;
-            TESObjectCELL* pDestCell = spfastTravel->GetParentCell();
-            if (pDestCell)
+            TESObjectCELL* pcenterCell = spfastTravel->GetParentCell();
+            if (pcenterCell)
             {
-                if (pDestCell->GetInterior())
-                    bDestLoaded = tes_2->IsCellLoaded(pDestCell, false);
+                if (pcenterCell->GetInterior())
+                    bDestLoaded = tes_2->IsCellLoaded(pcenterCell, false);
                 else
-                    bDestLoaded = tes_2->AllCellsInGridLoaded(pDestCell->GetWorldSpace(), pDestCell->GetDataX(), pDestCell->GetDataY());
+                    bDestLoaded = tes_2->AllCellsInGridLoaded(pcenterCell->GetWorldSpace(), pcenterCell->GetDataX(), pcenterCell->GetDataY());
             }
         }
         else if (localTargetLoc.pWorld)
@@ -1189,22 +1189,22 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                 localTargetLoc.Location.x = CellToWorldCoord(localTargetLoc.pWorld->QFixedCenterX());
                 localTargetLoc.Location.y = CellToWorldCoord(localTargetLoc.pWorld->QFixedCenterY());
             }
-            pLocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
+            ploadlocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
             TESObjectCELL* pCell = localTargetLoc.pWorld->GetCellFromWorldCoord(localTargetLoc.Location);
             if (pCell)
                 bDestLoaded = tes_2->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
         }
         else if (localTargetLoc.pInterior)
         {
-            pLocation = localTargetLoc.pInterior->GetLocation();
+            ploadlocation = localTargetLoc.pInterior->GetLocation();
             bDestLoaded = true;
         }
 
-        tes_2->ShowLoadingMenu(pLocation, bDestLoaded, false);
+        tes_2->ShowLoadingMenu(ploadlocation, bDestLoaded, false);
         if (bShouldFreeReleasedObjects && !bDestLoaded && !(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
             tes_2->ClearAllCells(true, false);
         GetStoryTellerInstance().RunStartUpQuests();
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::PRE_POSITION_PLAYER, bIsInterior));
+        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::PRE_POSITION_PLAYER, belevator));
         bPositioning = true;
         if (localTargetLoc.bSkyTransition)
         {
@@ -1237,12 +1237,12 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                     if (GetParentCell() && !GetParentCell()->GetInterior())
                         Main::ForceDegradeAllTextures();
                     PositionPlayerExterior(localTargetLoc.Location, localTargetLoc.Angle, localTargetLoc.pWorld, localTargetLoc.bResetWeather);
-                    pLocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
+                    ploadlocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
                 }
                 else
                 {
                     PositionPlayer(localTargetLoc.Location, localTargetLoc.Angle, localTargetLoc.pInterior, localTargetLoc.bResetWeather);
-                    pLocation = localTargetLoc.pInterior->GetLocation();
+                    ploadlocation = localTargetLoc.pInterior->GetLocation();
                 }
                 if (localTargetLoc.pfnArrivalFunc)
                     localTargetLoc.pfnArrivalFunc(localTargetLoc.iArrivalFuncData);
@@ -1269,15 +1269,15 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             BSSleep(10);
         }
         bPositioning = false;
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::POST_POSITION_PLAYER, bIsInterior));
+        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::POST_POSITION_PLAYER, belevator));
         if (!localTargetLoc.bPreventLoadMenu)
             pIOManager_2->LoadAllQueuedPriorities();
         if (GetParentCell())
         {
-            bhkWorld* pHavokWorld = GetParentCell()->GetbhkWorld();
-            if (pHavokWorld)
+            bhkWorld* pbhkPhysicsWorld = GetParentCell()->GetbhkWorld();
+            if (pbhkPhysicsWorld)
             {
-                hknpBSWorld* pWorld = pHavokWorld->AccessNPWorld();
+                hknpBSWorld* pWorld = pbhkPhysicsWorld->AccessNPWorld();
                 if (pWorld)
                 {
                     AutoMemContext tempMemContext50(MC_HAVOK, true, __FILE__, __LINE__);
@@ -1291,12 +1291,12 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         VisitActiveGraph(visithkbJigglerFunctor);
         if (localTargetLoc.pTransitionTel)
         {
-            TESWorldSpace* pTeleportWorldSpace = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
-            if (pTeleportWorldSpace)
+            TESWorldSpace* pworld = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
+            if (pworld)
             {
-                tes_2->PreloadWorld(pTeleportWorldSpace, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
-                if (pTeleportWorldSpace->GetTerrainManager(false))
-                    pTeleportWorldSpace->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
+                tes_2->PreloadWorld(pworld, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
+                if (pworld->GetTerrainManager(false))
+                    pworld->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
             }
             else
             {
@@ -1307,16 +1307,16 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         GetGrassManagerInstance().ProcessAttachQueue();
         TESObjectCELL::PerformQueuedChildAttaches();
         tes_2->UpdateFadeNodesForAttachedCells();
-        if (!bIsInterior)
+        if (!belevator)
             Main::ForceUpdateTextures();
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::FINISH_POSITION_PLAYER, bIsInterior));
+        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::FINISH_POSITION_PLAYER, belevator));
         if (!(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
             GetProcessListsInstance().SkipHighListFadeIn();
         if (bDoorAutosaveQueued && !localTargetLoc.bSkyTransition)
         {
-            TESTrapListener* pListener = TESTrapListener::GetListener(this);
-            if (pListener)
-                pListener->ForceUpdateAll();
+            TESTrapListener* plistener = TESTrapListener::GetListener(this);
+            if (plistener)
+                plistener->ForceUpdateAll();
             tes_2->UpdateCellAnimations(0);
             pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK_UNKNOWN1);
             bDoorAutosaveQueued = false;
@@ -1324,7 +1324,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         if (bInteriorPathTaken)
             TES_bLoadingMenuDisabled = false;
         if (!localTargetLoc.bPreventLoadMenu)
-            tes_2->HideLoadingMenu(pLocation, !bFaderMenuClosed, -1.0f, false);
+            tes_2->HideLoadingMenu(ploadlocation, !bFaderMenuClosed, -1.0f, false);
         if (localTargetLoc.pWalkThroughDoor)
             InitiateWalkThroughDoor(localTargetLoc.pWalkThroughDoor);
         if (!localTargetLoc.bSkyTransition)
@@ -1525,9 +1525,9 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
       }
     }
     if (allowed) {
-      TESObjectCELL *cell = parentCell;
-      TESWorldSpace *world = TESObjectREFR_GetWorldSpace(this);
-      if ((cell && TESObjectCELL_CantTravelFrom(cell)) || (world && TESWorldSpace_CantTravelFrom(world))) {
+      TESObjectCELL *pcurrCell = parentCell;
+      TESWorldSpace *pcurrWorld = TESObjectREFR_GetWorldSpace(this);
+      if ((pcurrCell && TESObjectCELL_CantTravelFrom(pcurrCell)) || (pcurrWorld && TESWorldSpace_CantTravelFrom(pcurrWorld))) {
         arFailureMessage.Set(sNoFastTravelCell_uValue_str);
         allowed = false;
       } else if (auiMarkerID != ~0u && Actor_IsOnMount(this) &&
@@ -4147,10 +4147,10 @@ void PlayerCharacter::UpdateActor3DPosition()
         }
 
         NiAVObject* pAttach = p3D;
-        BGSBodyPartData* pBodyPartData = GetBodyPartData();
-        if (pBodyPartData)
+        BGSBodyPartData* pbodyData = GetBodyPartData();
+        if (pbodyData)
         {
-            BGSBodyPart* pBodyPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE);
+            BGSBodyPart* pBodyPart = pbodyData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE);
             if (pBodyPart)
             {
                 NiAVObject* pNamed = BSUtilities::GetObjectByName(p3D, *pBodyPart, true, true);

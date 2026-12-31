@@ -145,11 +145,11 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
             const BSPathingLocation& rLoc = pRequest->Goal.Location;
             if (static_cast<unsigned char>(rLoc.uiFlags & 2) <= 0)
             {
-                float fAngle;
+                float heading;
                 if ((pRequest->Goal.Location.uiClientData & 0xc) == 4)
-                    fAngle = pRequest->Goal.GetZAngle(real_7f7fffff);
+                    heading = pRequest->Goal.GetZAngle(real_7f7fffff);
                 else
-                    fAngle = (*reinterpret_cast<ActorVTable**>(pActor))->GetHeading(pActor);
+                    heading = (*reinterpret_cast<ActorVTable**>(pActor))->GetHeading(pActor);
 
                 BSPathingCell* pPathingCell = BSPathingLocation_GetCell(&rLoc).pPtr;
                 TESObjectCELL* pCell = 0;
@@ -159,7 +159,7 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
                     pCell = reinterpret_cast<PathingCell*>(pPathingCell)->GetCell();
                     pWorldSpace = reinterpret_cast<PathingCell*>(pPathingCell)->GetWorldSpace();
                 }
-                Actor_FinalizeInitPackageLocationsFromPathing(pActor, rLoc.Location, fAngle, pCell, pWorldSpace);
+                Actor_FinalizeInitPackageLocationsFromPathing(pActor, rLoc.Location, heading, pCell, pWorldSpace);
             }
             abRemove = true;
         }

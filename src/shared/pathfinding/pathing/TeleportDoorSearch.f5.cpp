@@ -261,17 +261,17 @@ public:
 bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRetNodes) {
   DoorList doorList;
   const float radius = fMaxDist - apNode->fCost;
-  const NiPoint3 &location = apNode->pParentAStarNode ? apNode->ParentLink.Position : StartLocation.Location;
+  const NiPoint3 &startPt = apNode->pParentAStarNode ? apNode->ParentLink.Position : StartLocation.Location;
   if (apNode->NodeData.bWorldSpace) {
     TESWorldSpace *space = apNode->NodeData.pWorldSpace;
     if (fMaxDist != 0.0f)
-      space->FindTeleportDoorsForLocation(location, radius, doorList);
+      space->FindTeleportDoorsForLocation(startPt, radius, doorList);
     else
       space->BuildTeleportDoorList(doorList);
   } else {
     TESObjectCELL *cell = apNode->NodeData.pCell;
     if (fMaxDist != 0.0f)
-      cell->FindTeleportDoorsForLocation(location, radius, doorList);
+      cell->FindTeleportDoorsForLocation(startPt, radius, doorList);
     else
       cell->BuildTeleportDoorList(doorList);
   }
@@ -311,7 +311,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
       }
       if (DoorLockDisposition != BSPathing::IgnoreAll && TESObjectREFR_GetMinUseDoor(door))
         penalty = fMinimalUsePathingCostSC_uValue_str;
-      float cost = apNode->fCost + TESObjectREFR_GetDistanceFromPoint(door, location) + penalty;
+      float cost = apNode->fCost + TESObjectREFR_GetDistanceFromPoint(door, startPt) + penalty;
       unsigned __int64 key = world ? reinterpret_cast<unsigned __int64>(world) : reinterpret_cast<unsigned __int64>(cell);
       Node *pnode;
       switch (GetOrCreateAStarNode(key, cost, pnode)) {

@@ -364,19 +364,19 @@ float CombatAIFormulas::CalcRangedGunAccurateRange(Actor& arActor, TESObjectREFR
 {
     float fRange = FLT_MAX;
     const TESObjectWEAP::InstanceData* pInstance = static_cast<const TESObjectWEAP::InstanceData*>(arWeapon.spInstanceData.pPtr);
-    const BGSAimModel* pAimModel = pInstance ? pInstance->pAimModel : static_cast<const TESObjectWEAP*>(arWeapon.pObject)->WeaponData.pAimModel;
-    if (pAimModel) {
+    const BGSAimModel* paimModel = pInstance ? pInstance->pAimModel : static_cast<const TESObjectWEAP*>(arWeapon.pObject)->WeaponData.pAimModel;
+    if (paimModel) {
         const TESAmmo* pAmmo = pInstance ? pInstance->pAmmo : static_cast<const TESObjectWEAP*>(arWeapon.pObject)->WeaponData.pAmmo;
-        const BGSProjectile* pProjectile = static_cast<const TESObjectWEAP*>(arWeapon.pObject)->GetProjectile(pAmmo, pInstance);
-        const BGSExplosion* pExplosion = pProjectile ? pProjectile->GetExplosion() : 0;
-        const float fExplosionSize = pExplosion ? fCombatRangedGunAccuracyExplosionRadiusMult.uValue.f * pExplosion->Data.fInnerRadius : 0.0f;   // src: reasoned (local names)
+        const BGSProjectile* pprojectile = static_cast<const TESObjectWEAP*>(arWeapon.pObject)->GetProjectile(pAmmo, pInstance);
+        const BGSExplosion* pexplosion = pprojectile ? pprojectile->GetExplosion() : 0;
+        const float fprojectileRadius = pexplosion ? fCombatRangedGunAccuracyExplosionRadiusMult.uValue.f * pexplosion->Data.fInnerRadius : 0.0f;   // src: reasoned (local names)
 
         float fTargetSize;   // src: reasoned
         if (apTarget) {
-            Actor* pActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;   // src: reasoned (0x41: the actor form type)
-            if (pActor) {
-                const float fHeight = pActor->GetHeight();
-                fTargetSize = pActor->GetWidth();
+            Actor* ptarget = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;   // src: reasoned (0x41: the actor form type)
+            if (ptarget) {
+                const float fHeight = ptarget->GetHeight();
+                fTargetSize = ptarget->GetWidth();
                 if (fTargetSize >= fHeight) {
                     fTargetSize = fHeight;
                 }
@@ -392,8 +392,8 @@ float CombatAIFormulas::CalcRangedGunAccurateRange(Actor& arActor, TESObjectREFR
             fTargetSize = fCombatRangedGunAccuracyTargetDefaultSize.uValue.f;
         }
 
-        fTargetSize += fExplosionSize;
-        const float fCone = pAimModel->AimModelData.fAimModelConeIronSightsMultiplier * pAimModel->AimModelData.fAimModelMinConeDegrees;   // src: reasoned
+        fTargetSize += fprojectileRadius;
+        const float fCone = paimModel->AimModelData.fAimModelConeIronSightsMultiplier * paimModel->AimModelData.fAimModelMinConeDegrees;   // src: reasoned
         fRange = fTargetSize / ((fCone > fCombatRangedGunAccuracyMinFireConeSize.uValue.f ? fCone : fCombatRangedGunAccuracyMinFireConeSize.uValue.f) * DEG_1_CombatAIFormulas_Ranged * fCombatRangedGunAccuracyMinAccuracy.uValue.f);
 
         pInstance = static_cast<const TESObjectWEAP::InstanceData*>(arWeapon.spInstanceData.pPtr);

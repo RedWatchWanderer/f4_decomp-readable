@@ -822,14 +822,14 @@ NiNode* ActorMagicCaster::GetMagicNode()
         return node;
     if (!actor->Get460())
         return 0;
-    bool flag;
+    bool bfirstPerson;
     if (actor == TESObjectREFR_pPlayerRefr)
-        flag = !actor->Get470();
+        bfirstPerson = !actor->Get470();
     else
-        flag = false;
+        bfirstPerson = false;
     const BSFixedString& name = GetMagicCastingNodeName(index);
     bool create = true;
-    NiNode* found = BSUtilities_GetObjectByName(actor->Get458(flag), name, create, create);
+    NiNode* found = BSUtilities_GetObjectByName(actor->Get458(bfirstPerson), name, create, create);
     node = found ? found->GetNode() : 0;
     return node;
 }
@@ -1081,20 +1081,20 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
             if (!apSpell->IgnoresResourceCost()
                 && !(type == 6 && apSpell->GetCastingType() == 1 && auiTargetCount == 0)
                 && MagicUtilities::UsesResourceOnRelease(apSpell, eCastingSource)) {
-                float cost = apSpell->GetCost(pCasterActor);
+                float fcost = apSpell->GetCost(pCasterActor);
                 if (IsDualCasting()) {
-                    cost = MagicFormulas::CalcDualCastCost(pCasterActor, cost);
+                    fcost = MagicFormulas::CalcDualCastCost(pCasterActor, fcost);
                 }
                 const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(apSpell, eCastingSource);
-                if (resource && cost > 0.0f) {
-                    pCasterActor->ModActorValue(2, *resource, -cost);
+                if (resource && fcost > 0.0f) {
+                    pCasterActor->ModActorValue(2, *resource, -fcost);
                 }
             }
-            EffectArchetypes::ArchetypeID archetype = EffectArchetypes::kInvisibility;
+            EffectArchetypes::ArchetypeID exception = EffectArchetypes::kInvisibility;
             if (!apSpell->HasEffect(EffectArchetypes::kInvisibility)) {
-                archetype = apSpell->HasEffect(EffectArchetypes::kEtherealize) ? EffectArchetypes::kEtherealize : EffectArchetypes::kNone;
+                exception = apSpell->HasEffect(EffectArchetypes::kEtherealize) ? EffectArchetypes::kEtherealize : EffectArchetypes::kNone;
             }
-            pCasterActor->DispelAlteredStates(archetype);
+            pCasterActor->DispelAlteredStates(exception);
             if (pCasterActor == TESObjectREFR_pPlayerRefr) {
                 EffectSetting* effect = apSpell->GetAVEffect();
                 if (effect && effect->imageSpaceModifier) {
@@ -1416,14 +1416,14 @@ private:
 void ActorMagicCaster::AdjustLight(NiPoint3 const& arAdjustPos)
 {
     if (spLight) {
-        NiAVObjectLike* pNode = spLight->pNode;
-        if (pNode) {
-            NiPoint3 const& src = pNode->localTranslate;
+        NiAVObjectLike* plight = spLight->pNode;
+        if (plight) {
+            NiPoint3 const& src = plight->localTranslate;
             NiPoint3 t;
             t.x = src.x - arAdjustPos.x;
             t.y = src.y - arAdjustPos.y;
             t.z = src.z - arAdjustPos.z;
-            pNode->localTranslate = t;
+            plight->localTranslate = t;
         }
     }
 }
@@ -1693,32 +1693,32 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
     if (pWeaponEnchantmentController)
         return;
 
-    MagicItem* item = pCasterActor->equippedItems[eCastingSource];
-    if (!item)
+    MagicItem* pselectedSpell = pCasterActor->equippedItems[eCastingSource];
+    if (!pselectedSpell)
         return;
-    if (item->table->GetSpellType(item) != 6)
+    if (pselectedSpell->table->GetSpellType(pselectedSpell) != 6)
         return;
-    if (!item->table->IsEnchantment(item))
+    if (!pselectedSpell->table->IsEnchantment(pselectedSpell))
         return;
 
-    const ActorValueInfo* resource = MagicUtilities_GetAssociatedResource(item, eCastingSource);
+    const ActorValueInfo* resource = MagicUtilities_GetAssociatedResource(pselectedSpell, eCastingSource);
     if (resource)
     {
-        if (!(pCasterActor->GetValue(resource) >= MagicItem_GetCost(item, pCasterActor)))
+        if (!(pCasterActor->GetValue(resource) >= MagicItem_GetCost(pselectedSpell, pCasterActor)))
             return;
     }
 
     void* memory = operator_new(0x40);
     if (memory)
-        memory = WeaponEnchantmentController_ctor(memory, this, pCasterActor, item);
+        memory = WeaponEnchantmentController_ctor(memory, this, pCasterActor, pselectedSpell);
     pWeaponEnchantmentController = memory;
 
-    EffectSetting* effect = (EffectSetting*)MagicItem_GetAVEffect(item);
-    BGSReferenceEffect* record = effect->pEnchantVisuals;
-    TESEffectShader* shader = record ? record->tData_pEffectShader : effect->pEnchantEffect;
+    EffectSetting* peffect = (EffectSetting*)MagicItem_GetAVEffect(pselectedSpell);
+    BGSReferenceEffect* record = peffect->pEnchantVisuals;
+    TESEffectShader* shader = record ? record->tData_pEffectShader : peffect->pEnchantEffect;
     if (shader)
     {
-        TESEffectShader* shaderAgain = record ? record->tData_pEffectShader : effect->pEnchantEffect;
+        TESEffectShader* shaderAgain = record ? record->tData_pEffectShader : peffect->pEnchantEffect;
         if (shaderAgain->flags & 1)
         {
             void* equipObject = pCasterActor->GetBiped(pCasterActor == (Actor*)TESObjectREFR_pPlayerRefr && !pCasterActor->Is3rdPersonVisible());
@@ -1805,14 +1805,14 @@ void ActorMagicCaster::SwitchCastingNode()
     if (self->casterActor != (void*)TESObjectREFR_pPlayerRefr)
         return;
 
-    unsigned char attached;
+    unsigned char bhandleCastingArt;
     if (self->castingArtData.spRoot == nullptr || self->castingArtData.spAttaching == nullptr)
     {
-        attached = false;
+        bhandleCastingArt = false;
     }
     else
     {
-        attached = true;
+        bhandleCastingArt = true;
         if (self->isLightAttached())
         {
             ActorMagicCaster_DetachLight(self);
@@ -1842,7 +1842,7 @@ void ActorMagicCaster::SwitchCastingNode()
     }
 
     ((void(__fastcall*)(ActorMagicCaster*))self->vftable[0x80 / 8])(self); // ClearMagicNode
-    if (attached)
+    if (bhandleCastingArt)
     {
         void* node = ((void* (__fastcall*)(ActorMagicCaster*))self->vftable[0x78 / 8])(self); // GetMagicNode
         BSAttachTechniques_AttachTechniqueInput_SetRoot(&self->castingArtData, node);
@@ -2384,10 +2384,10 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         AnimationStreamSaveGame* saveStream = new (saveStreamStorage) AnimationStreamSaveGame(apSaveGameBuffer);
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
-        const uint32_t uistart = apSaveGameBuffer->StartVariableSizedValue();
+        const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
         const uint32_t uiposition = apSaveGameBuffer->m_size;
         SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs());
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, uistart);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
 }
@@ -2876,14 +2876,14 @@ void ActorMagicCaster::ActorMagicCaster_AttachLight()
     if (Actor_GetCurrentProcessType(caster) == PROCESS_TYPE_HIGH)
     {
         int castingSource = this->eCastingSource;
-        LocalMagicItem* spell = this->vtable->GetCasterAsActor(this)->pSelectedSpell[castingSource];
-        LocalTESObjectLIGH* light = spell != nullptr ? MagicItem_GetAVEffect(spell)->GetLight() : nullptr;
-        if (light != nullptr)
+        LocalMagicItem* pspell = this->vtable->GetCasterAsActor(this)->pSelectedSpell[castingSource];
+        LocalTESObjectLIGH* plight = pspell != nullptr ? MagicItem_GetAVEffect(pspell)->GetLight() : nullptr;
+        if (plight != nullptr)
         {
             NiNode* magicNode = this->vtable->GetMagicNode(this);
             Actor* casterActor = this->vtable->GetCasterAsActor(this);
-            NiLight* created = TESObjectLIGH_GenDynamic(light, casterActor, magicNode, true, true, true, nullptr, 0.0f, false);
-            BSLight* queuedLight = ShadowSceneNode_GetQueuedLight(BSShaderManager_St, created);
+            NiLight* pnewLight = TESObjectLIGH_GenDynamic(plight, casterActor, magicNode, true, true, true, nullptr, 0.0f, false);
+            BSLight* queuedLight = ShadowSceneNode_GetQueuedLight(BSShaderManager_St, pnewLight);
             BSLight* previous = this->spLight.m_pObject;
             if (previous != queuedLight)
             {
@@ -3096,8 +3096,8 @@ void ActorMagicCaster_AdjustActiveEffect(ActorMagicCaster* pCaster, ActiveEffect
             pOwner = nullptr;
 
         float cost = MagicItem_GetCost(apActiveEffect->pSpell, pCasterActor);
-        float mult = MagicFormulas_CalcDualCastingEffectivenessMult(pOwner, cost);
-        MagicCaster_AdjustActiveEffect(pCaster, apActiveEffect, mult, false);
+        float fdualCastMult = MagicFormulas_CalcDualCastingEffectivenessMult(pOwner, cost);
+        MagicCaster_AdjustActiveEffect(pCaster, apActiveEffect, fdualCastMult, false);
     }
 }
 }   // namespace ns_ActorMagicCaster_AdjustActiveEffect
@@ -3150,10 +3150,10 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
     const BSFixedString& name = GetMagicCastingNodeName(*(unsigned int*)(this + 0xf4));
     PlayerCharacter* owner = *(PlayerCharacter**)(this + 0xb8);
     NiAVObject* parent = ((NiAVObject* (*)(PlayerCharacter*, int))(*(void***)owner)[0x458 / 8])(owner, 0);
-    NiAVObject* node = BSUtilities::GetObjectByName(parent, name, true, true);
-    if (node)
+    NiAVObject* pobj = BSUtilities::GetObjectByName(parent, name, true, true);
+    if (pobj)
     {
-        return ((NiAVObject* (*)(NiAVObject*))(*(void***)node)[0x20 / 8])(node);
+        return ((NiAVObject* (*)(NiAVObject*))(*(void***)pobj)[0x20 / 8])(pobj);
     }
     return 0;
 }
@@ -3487,22 +3487,22 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t 
     uint8_t *v3;
     uint8_t *instance;
     char *v5;
-    float v6;
+    float fdistance;
 
     v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if ((*(int64_t *)v2 == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
         if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
             instance = (uint8_t *)BSAudioManager_QInstance();
-            v6 = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
+            fdistance = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
         }
         else {
-            v6 = 0.0f;
+            fdistance = 0.0f;
         }
         SoundHandle handle;
         v5 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
         instance = (uint8_t *)BSAudioManager_QInstance();
-        ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v5), v6, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
+        ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v5), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
         ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(v3));
         ((BSSoundHandle *)((uint8_t *)&handle))->Play();
         return Continue;

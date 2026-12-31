@@ -196,11 +196,11 @@ public:
 // src: PC_PDB_2019 0x1406fdd00
 void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
   Actor *actor = arContext.rParams.actor;
-  AIProcess *process = actor->pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = actor->pCurrentProcess;
+  if (!pproc)
     return;
-  BGSProcedureSayExecState &state = arContext.rExecState;
-  if (state.started) {
+  BGSProcedureSayExecState &rexecState = arContext.rExecState;
+  if (rexecState.started) {
     if (!ExtraDataList_GetExtraSayToTopic(actor->extraList) && !ExtraDataList_GetExtraSayToTopicDialogueItem(actor->extraList))
       BGSProcessContext_SetNodeSucceeded(&arContext);
   } else {
@@ -226,39 +226,39 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     else
       targetActor = 0;
     bool bdispositionFailure;
-    TESTopicInfo *info =
+    TESTopicInfo *ptopicInfo =
         BGSPackageDataTopic_GetTopicInfo(data, actor, sptarget.ptr, bdispositionFailure);
-    if (!info)
+    if (!ptopicInfo)
       return;
-    TESTopic *topic = info->pParentTopic;
+    TESTopic *topic = ptopicInfo->pParentTopic;
     bool wait = BoolParam(arContext, 2, true);
-    bool track = BoolParam(arContext, 3, true);
+    bool bheadTrackTarget = BoolParam(arContext, 3, true);
     bool forceSub = BoolParam(arContext, 4, false);
-    state.started = true;
+    rexecState.started = true;
     actor->ops->StopCurrentDialogue(actor, false);
     if (!actor->ops->IsDead(actor, true)) {
-      AIProcess_ClearLipAnim(process, actor);
-      AIProcess_ClearGreetingInfoData(process);
+      AIProcess_ClearLipAnim(pproc, actor);
+      AIProcess_ClearGreetingInfoData(pproc);
       if (Actor_GetCurrentProcessType(actor) == 0) {
-        if (targetActor && track) {
+        if (targetActor && bheadTrackTarget) {
           AIProcess *targetProcess = targetActor->pCurrentProcess;
           AIProcess_ClearScriptHeadTrackTarget(targetProcess, targetActor);
           AIProcess_SetActionHeadTrackTarget(targetProcess, targetActor, actor);
           targetActor->SetDialogueItemTarget(actor->GetHandle());
         }
-        AIProcess_ClearScriptHeadTrackTarget(process, actor);
+        AIProcess_ClearScriptHeadTrackTarget(pproc, actor);
         if (sptarget.ptr)
-          AIProcess_SetActionHeadTrackTarget(process, actor, sptarget.ptr);
+          AIProcess_SetActionHeadTrackTarget(pproc, actor, sptarget.ptr);
       }
       if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(actor) == 0 &&
           !(Actor_GetEssential(actor, true) &&
             (actor->movementFlags & 0x1e0000) == 0xe0000)) {
         if (targetActor)
           actor->SetDialogueItemTarget(targetActor->GetActorHandle());
-        AIProcess_ProcessGreet_TESTopic(process, actor, topic, info, forceSub, false, true, true);
+        AIProcess_ProcessGreet_TESTopic(pproc, actor, topic, ptopicInfo, forceSub, false, true, true);
       } else {
         DialogueItem voice;
-        if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.ptr, info, 0, 0)) {
+        if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.ptr, ptopicInfo, 0, 0)) {
           DialogueItem_FirstResponse(&voice);
           DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
           DialogueItem_RunResult(&voice, TIRS_END, false);

@@ -751,7 +751,7 @@ void NavMeshObstacleManager::Update()
 {
     uint8_t *self = (uint8_t *)this;
     uint32_t v5;
-    uint32_t v6;
+    uint32_t iBackgroundTaskCount;
 
     MemoryContextScope ctx0(0x4b);
     ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->LockForWrite();
@@ -766,8 +766,8 @@ void NavMeshObstacleManager::Update()
     case 2:
         if (((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount() != 0) {
             v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
-            v6 = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
-            if (v5 != v6) break;
+            iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
+            if (v5 != iBackgroundTaskCount) break;
             if (self[0x2ac] == 0) {
                 ((BSPathManager *)(((uint8_t *)(BSPathManager::QInstance()))))->RequestPause();
                 self[0x2ac] = 1;
@@ -819,15 +819,15 @@ void NavMeshObstacleManager::Update()
         }
         ((NavMeshObstacleManager *)(self))->ProcessMovingReferences();
         v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
-        v6 = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
+        iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
         if ((int)(*(uint32_t *)(self + 0x24c) - *(uint32_t *)(self + 0x250)) != 0) {
-            if (v6 != 0) goto chk;
+            if (iBackgroundTaskCount != 0) goto chk;
             goto ready;
         } else {
-            if (v6 == 0) break;
+            if (iBackgroundTaskCount == 0) break;
         }
     chk:
-        if (v6 != v5) break;
+        if (iBackgroundTaskCount != v5) break;
     ready:
         if (0.0f >= *(float *)(self + 0x2b0)) {
             if (self[0x2ac] == 0) {
@@ -1246,9 +1246,9 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
             TESWorldSpace* pWorldSpace = pCurrentCell->pWorldSpace;
             for (int x = cellx - 1; x <= cellx + 1; ++x) {
                 for (int y = celly - 1; y <= celly + 1; ++y) {
-                    TESObjectCELL* pCell = pWorldSpace->GetCellFromKey((static_cast<short>(x) << 16) | static_cast<unsigned short>(y));
-                    if (pCell) {
-                        NavMeshArray* pNavMeshes = pCell->GetNavMeshArray();
+                    TESObjectCELL* pgridCell = pWorldSpace->GetCellFromKey((static_cast<short>(x) << 16) | static_cast<unsigned short>(y));
+                    if (pgridCell) {
+                        NavMeshArray* pNavMeshes = pgridCell->GetNavMeshArray();
                         if (pNavMeshes) {
                             for (uint32_t i = 0; i < pNavMeshes->size; ++i) {
                                 NiPointer<NavMesh> spNavMesh = pNavMeshes->GetNavMesh(i);
@@ -5131,8 +5131,8 @@ void NavMeshObstacleManager::AddActivationListener(const bhkNPCollisionObject* a
     hknpBSWorld* pWorld = pColObj->spSystem->accessWorld();
     if (pWorld)
     {
-        hknpEventSignal& signal = pWorld->getEventSignal(hknpEventType::BODY_DEACTIVATED, pColObj->GetBodyId());
-        signal.hkSignal2_subscribe_hknpEventHandlerInput_NavMeshObstacleManager(this, &NavMeshObstacleManager::onBodyDeactivatedEvent, "NavMeshObstacleManager");
+        hknpEventSignal& activationSignal = pWorld->getEventSignal(hknpEventType::BODY_DEACTIVATED, pColObj->GetBodyId());
+        activationSignal.hkSignal2_subscribe_hknpEventHandlerInput_NavMeshObstacleManager(this, &NavMeshObstacleManager::onBodyDeactivatedEvent, "NavMeshObstacleManager");
         RemoveSignalSet.Insert(apColObj);
     }
 }

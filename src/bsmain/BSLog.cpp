@@ -235,14 +235,14 @@ bool BSLog::WriteData(char* apBuffer, unsigned int auiBytes, bool abFlush)
     if (uiBufferSizeC == 0)
         return WriteToFile(kLog, apBuffer, auiBytes);
 
-    char* wrapBase = 0;
+    char* psegment2Start = 0;
 
     if (auiBytes > uiBufferSizeC)
     {
         success = FlushBufferToFile(uiBufferSizeC, false);
-        unsigned int excess = auiBytes - uiBufferSizeC;
-        success = success && WriteToFile(kLog, apBuffer, excess);
-        apBuffer += excess;
+        unsigned int uileftoverBytes = auiBytes - uiBufferSizeC;
+        success = success && WriteToFile(kLog, apBuffer, uileftoverBytes);
+        apBuffer += uileftoverBytes;
         auiBytes = uiBufferSizeC;
     }
     else
@@ -252,36 +252,36 @@ bool BSLog::WriteData(char* apBuffer, unsigned int auiBytes, bool abFlush)
             success = FlushBufferToFile(auiBytes - freeSpace, false);
     }
 
-    char* dest = pWritePos;
-    unsigned int copyCount = auiBytes;
-    unsigned int wrapCount = 0;
+    char* psegment1Start = pWritePos;
+    unsigned int uisegment1Length = auiBytes;
+    unsigned int uisegment2Length = 0;
 
     if (auiBytes == uiBufferSizeC)
     {
-        dest = pBuffer;
-        pWritePos = dest;
-        pReadPos = dest;
+        psegment1Start = pBuffer;
+        pWritePos = psegment1Start;
+        pReadPos = psegment1Start;
     }
     else
     {
         if (pReadPos == 0)
-            pReadPos = dest;
+            pReadPos = psegment1Start;
         char* base = pBuffer;
-        char* end = base + uiBufferSizeC;
-        if (dest + auiBytes >= end)
+        char* pbufferEnd = base + uiBufferSizeC;
+        if (psegment1Start + auiBytes >= pbufferEnd)
         {
-            copyCount = static_cast<unsigned int>(end - dest);
-            wrapCount = auiBytes - copyCount;
-            wrapBase = base;
-            pWritePos = base + wrapCount;
+            uisegment1Length = static_cast<unsigned int>(pbufferEnd - psegment1Start);
+            uisegment2Length = auiBytes - uisegment1Length;
+            psegment2Start = base;
+            pWritePos = base + uisegment2Length;
         }
         else
             pWritePos += auiBytes;
     }
 
-    memcpy_s(dest, uiBufferSizeC, apBuffer, copyCount);
-    if (wrapBase != 0 && wrapCount != 0)
-        memcpy_s(wrapBase, uiBufferSizeC, apBuffer + copyCount, wrapCount);
+    memcpy_s(psegment1Start, uiBufferSizeC, apBuffer, uisegment1Length);
+    if (psegment2Start != 0 && uisegment2Length != 0)
+        memcpy_s(psegment2Start, uiBufferSizeC, apBuffer + uisegment1Length, uisegment2Length);
 
     SetEvent(BSTSingletonImplicit<LogWriteThread>::QInstance().hWriteEvent);
     return success;

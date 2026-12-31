@@ -1068,17 +1068,17 @@ void Actor::DoHitMe(const HitData& arData)
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyKnockbackSpeed, this, &fknockbackSpeed);
                     delta.Unitize();
                     const NiPoint3 velocity = fknockbackSpeed * delta;
-                    if (bhkCharacterController* pcontroller = GetCharController())
-                        pcontroller->SetVelocityModifier(AlignedPoint3A(velocity), fKnockbackTime_uValue_str);
+                    if (bhkCharacterController* pcon = GetCharController())
+                        pcon->SetVelocityModifier(AlignedPoint3A(velocity), fKnockbackTime_uValue_str);
                 }
 
                 AIProcess* pprocess = pCurrentProcess;
                 const bool bplayHitReaction = this != TESObjectREFR_pPlayerRefr && (visibilityFlags & 7) == 7 && pprocess &&
                     pprocess->GetHitReactionTimer() < 0.0f && GetLoadedFlag(1);
                 if (bplayHitReaction) {
-                    NiAVObject* proot = Get3DForPerspective(false);
+                    NiAVObject* p3d = Get3DForPerspective(false);
                     BGSBodyPartData* pbodyPartData = GetBodyPartData();
-                    if (proot && pbodyPartData) {
+                    if (p3d && pbodyPartData) {
                         BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(arData.eDamageLimb);
                         NiAVObject* pcontact;
                         if (!pbodyPart) {
@@ -1086,23 +1086,23 @@ void Actor::DoHitMe(const HitData& arData)
                             hitSphere.center = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arData.ImpactData.position.x), vBS2HkScaleSC_Actor_Combat),
                                 DirectX::g_XMMask3);
                             hitSphere.radius = fBS2HkScaleSC_Actor_Combat * 20.0f;
-                            pcontact = TESHavokUtilities::GetClosestBipedAVObject(proot, hitSphere, false);
+                            pcontact = TESHavokUtilities::GetClosestBipedAVObject(p3d, hitSphere, false);
                         } else {
-                            pcontact = BSUtilities::GetObjectByName(proot, pbodyPart->node, true, true);
+                            pcontact = BSUtilities::GetObjectByName(p3d, pbodyPart->node, true, true);
                         }
-                        for (unsigned uilimb = 0; uilimb < 26; ++uilimb) {
-                            pbodyPart = pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(uilimb));
+                        for (unsigned ui = 0; ui < 26; ++ui) {
+                            pbodyPart = pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(ui));
                             if (!pbodyPart)
                                 continue;
                             const HitReactionData& chain = pbodyPart->GetFlag(BGSBodyPart::HitReaction) ? pbodyPart->reaction : pbodyPartData->reaction;
                             if (!chain.startBone.QLength() || !chain.endBone.QLength())
                                 continue;
-                            NiAVObject* pstart = BSUtilities::GetObjectByName(proot, chain.startBone, true, true);
-                            NiAVObject* pend = BSUtilities::GetObjectByName(proot, chain.endBone, true, true);
+                            NiAVObject* pstart = BSUtilities::GetObjectByName(p3d, chain.startBone, true, true);
+                            NiAVObject* pend = BSUtilities::GetObjectByName(p3d, chain.endBone, true, true);
                             if (!pstart || !pend || pstart == pend)
                                 continue;
                             bool bwithinChain = false;
-                            for (NiAVObject* pnode = pcontact; pnode && pnode != proot && !bwithinChain; pnode = pnode->parent)
+                            for (NiAVObject* pnode = pcontact; pnode && pnode != p3d && !bwithinChain; pnode = pnode->parent)
                                 bwithinChain = (pnode == pstart);
                             if (!bwithinChain)
                                 continue;
@@ -1149,10 +1149,10 @@ void Actor::DoHitMe(const HitData& arData)
                 }
             }
 
-            unsigned uirestrictions = CalcRestrictions(appTimer_fDelta);
+            unsigned iframeRateRestrict = CalcRestrictions(appTimer_fDelta);
             if (spaggressor && spaggressor == TESObjectREFR_pPlayerRefr)
-                uirestrictions &= ~8u;
-            const bool bbleeds = !arData.GetFlag(15) && !arData.GetFlag(16) && fhealthDamage > 0.0f && !(uirestrictions & 0xe);
+                iframeRateRestrict &= ~8u;
+            const bool bbleeds = !arData.GetFlag(15) && !arData.GetFlag(16) && fhealthDamage > 0.0f && !(iframeRateRestrict & 0xe);
             if (bbleeds) {
                 CreateBlood(fhealthDamage, arData);
                 if (spaggressor)

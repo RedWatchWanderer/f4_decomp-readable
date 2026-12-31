@@ -78,12 +78,12 @@ void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arS
 	const float fDistSqr = _mm_cvtss_f32(kDist);
 	if (_mm_cvtss_f32(kDist) > afRadiusSqr)
 		return;
-	const float fStagger = (afRadiusSqr - fDistSqr) / afRadiusSqr * afMagnitude;
-	if (fStagger == 0.0f)
+	const float fadjustedMagnitude = (afRadiusSqr - fDistSqr) / afRadiusSqr * afMagnitude;
+	if (fadjustedMagnitude == 0.0f)
 		return;
 	ActorValueOwner* pTarget = apActor ? &apActor->kActorValueOwner : 0;
 	BGSAction* pAction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pStaggerAction;
-	apActor->Stagger(CombatFormulas::CalcStagger(0, pTarget, (int)fStagger), pAction, 0);
+	apActor->Stagger(CombatFormulas::CalcStagger(0, pTarget, (int)fadjustedMagnitude), pAction, 0);
 }
 
 // @f4 0x140d1bd20  game/misc/BGSImpactManager.cpp:178

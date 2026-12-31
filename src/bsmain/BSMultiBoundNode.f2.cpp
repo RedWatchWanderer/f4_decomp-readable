@@ -160,16 +160,16 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess& kCuller)
         return;
 
     BSCullingProcess& kBSCuller = static_cast<BSCullingProcess&>(kCuller);
-    BSCullingProcess::BSCPCullingType eOldMode = kBSCuller.kCullMode;
+    BSCullingProcess::BSCPCullingType kpushcull = kBSCuller.kCullMode;
 
     if (!GetAppCulled()
-        && eOldMode != BSCullingProcess::BSCP_CULL_ALLPASS
-        && eOldMode != BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS
+        && kpushcull != BSCullingProcess::BSCP_CULL_ALLPASS
+        && kpushcull != BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS
         && spMultiBound)
     {
         BSMultiBoundShape* pShape = spMultiBound->spShape;
         int eResult = pShape->kCullResult;
-        if (eOldMode == BSCullingProcess::BSCP_CULL_FORCEMULTIBOUNDSNOUPDATE)
+        if (kpushcull == BSCullingProcess::BSCP_CULL_FORCEMULTIBOUNDSNOUPDATE)
         {
             eResult = pShape->WithinFrustum(kCuller.m_kPlanes) ? BSMultiBoundShape::BS_CULL_VISIBLE
                                                                 : BSMultiBoundShape::BS_CULL_CULLED;
@@ -202,7 +202,7 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess& kCuller)
         }
     }
 
-    if (CullingMode == BSCullingProcess::BSCP_CULL_ALLPASS && eOldMode != BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS)
+    if (CullingMode == BSCullingProcess::BSCP_CULL_ALLPASS && kpushcull != BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS)
         kBSCuller.kCullMode = BSCullingProcess::BSCP_CULL_ALLPASS;
 
     for (uint32_t i = 0; i < m_kChildren.m_usSize; ++i)
@@ -212,6 +212,6 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess& kCuller)
             pkChild->Cull(kCuller);
     }
 
-    kBSCuller.kCullMode = eOldMode;
+    kBSCuller.kCullMode = kpushcull;
 }
 }   // namespace ns_BSMultiBoundNode_OnVisible

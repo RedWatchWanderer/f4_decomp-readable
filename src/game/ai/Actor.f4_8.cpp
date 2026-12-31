@@ -178,15 +178,15 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
     TaskQueueInterface_pInstance->QueueActorSetPosition(this, cell, data.location, fHeading,
                                          true, false);
   if (abUpdateData) {
-    if (AIProcess *process = pCurrentProcess) {
+    if (AIProcess *pproc = pCurrentProcess) {
       unsigned savedContext = etMemContextS;
       etMemContextS = 0x4a;
       GetCurrentActorMover()->ClearPath();
       etMemContextS = savedContext;
       TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
       EndInterruptPackage(false);
-      process->ComputeLastTimeProcessed();
-      process->CheckforNewPackage(this, true);
+      pproc->ComputeLastTimeProcessed();
+      pproc->CheckforNewPackage(this, true);
     }
     if (spMovementController)
       spMovementController->methods->Clear(spMovementController);

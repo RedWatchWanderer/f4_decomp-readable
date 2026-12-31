@@ -931,12 +931,12 @@ BSPointerHandle __fastcall CreateHandle(Hazard* apPtr) {
                     outHandle.uiHandle = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v | age;
                     NiPointer_BSHandleRefObject_operator_assign(&entry.pObject, &apPtr->kRefObj);
                     apPtr->kRefObj.SetHandleEntryIndex(BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v);
-                    uint32_t nextFree = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
-                    if (nextFree == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
+                    uint32_t ifreeListNext = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v].GetNextFree();
+                    if (ifreeListNext == BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v) {
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = 0xFFFFFFFFu;
                         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = 0xFFFFFFFFu;
                     } else {
-                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = nextFree;
+                        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.v = ifreeListNext;
                     }
                 }
             }
@@ -1221,9 +1221,9 @@ public:
 void GuideEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (apLoadGameBuffer->GetVersion() >= 52) {
-        uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-        hazardsA.BSTArray_SetSize_Hazard(uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i) {
+        uint32_t saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+        hazardsA.BSTArray_SetSize_Hazard(saveGameArrayCount);
+        for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
             apLoadGameBuffer->LoadFormID(hazardsA[i]);
         }
     }

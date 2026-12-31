@@ -774,11 +774,11 @@ bool Script::DamageActorValueFunction(
         return false;
     }
 
-    Actor* pActor = dynamic_cast<Actor*>(apRefObject);
+    Actor* pactor = dynamic_cast<Actor*>(apRefObject);
     if (apRefObject && pinfo) {
         if (!pinfo->IsNonScriptModifiable()) {
-            if (pActor && pinfo == ActorValue::QInstance().pHealth && pActor->IsInPowerArmor()) {
-                pActor->DamageHealth(0, -fvalue);
+            if (pactor && pinfo == ActorValue::QInstance().pHealth && pactor->IsInPowerArmor()) {
+                pactor->DamageHealth(0, -fvalue);
                 return true;
             }
             float fMod = fvalue;
@@ -789,22 +789,22 @@ bool Script::DamageActorValueFunction(
             float fPrev = apRefObject->GetValue(*pinfo);
             apRefObject->ModValue(2, *pinfo, fMod);
 
-            if (pinfo->eAVType != 5 || fPrev <= 0.0f || apRefObject->GetValue(*pinfo) > 0.0f || !pActor) {
+            if (pinfo->eAVType != 5 || fPrev <= 0.0f || apRefObject->GetValue(*pinfo) > 0.0f || !pactor) {
                 return true;
             }
             ActorValueInfo* pIgnoreAV = ActorValue::QInstance().pIgnoreCrippledLimbs;
-            if (pActor->GetValue(*pIgnoreAV) != 0.0f) {
+            if (pactor->GetValue(*pIgnoreAV) != 0.0f) {
                 return true;
             }
-            if (pActor->IsKnockedDown()) {
+            if (pactor->IsKnockedDown()) {
                 TESActionData action(ActionInput::PRIORITY_2, apRefObject, ActionLegsCritical_pForm, 0, ActionInput::Data(), 0);
                 action.DoIt();
-            } else if (pActor->CanMove()) {
-                pActor->Stagger(STAGGER_EXTRA_LARGE, BGSDefaultObjectManager::QInstance().pStaggerAction, 0);
+            } else if (pactor->CanMove()) {
+                pactor->Stagger(STAGGER_EXTRA_LARGE, BGSDefaultObjectManager::QInstance().pStaggerAction, 0);
             }
 
-            BGSBodyPartData* pBodyPartData = pActor->GetBodyPartData();
-            pBodyPartData->ForEachBodyPart(CrippleLimbFunctor(pActor, pinfo));
+            BGSBodyPartData* pBodyPartData = pactor->GetBodyPartData();
+            pBodyPartData->ForEachBodyPart(CrippleLimbFunctor(pactor, pinfo));
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* pConsole = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             pConsole->PrintLine("Actor Value '%s' cannot be modified in scripts or the console.", pinfo->GetFormEditorID());
@@ -1355,17 +1355,17 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             }
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Travel %f units", fSegmentLength);
 
-            TESObjectREFR* pDoorRef = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
-            DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pDoorRef);
+            TESObjectREFR* pdoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
+            DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pdoor);
             BSStringT<char, -1, DynamicMemoryManagementPol> flagtext;
-            if (TESObjectREFR_GetLock(pDoorRef) != NULL && (TESObjectREFR_GetLock(pDoorRef)->uiFlags & 1) != 0)
+            if (TESObjectREFR_GetLock(pdoor) != NULL && (TESObjectREFR_GetLock(pdoor)->uiFlags & 1) != 0)
                 flagtext += "-Locked";
             NiPointer<TESObjectREFR> splinkedDoor;
             // Q14: the linked-door handle is passed as a temporary copy, as the listing shows.
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(pTeleport->linkedDoor), splinkedDoor);
-            if (((unsigned char)(pDoorRef->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
+            if (((unsigned char)(pdoor->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
                 flagtext += "-Disabled";
-            if (TESObjectREFR_GetMinUseDoor(pDoorRef) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
+            if (TESObjectREFR_GetMinUseDoor(pdoor) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
                 flagtext += "-MinUse";
             {
                 TESObjectREFR* pActivateDoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
@@ -1509,10 +1509,10 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, co
         return false;
 
     Registry* registry = tes_2;
-    ImageSpaceList* node = &registry->list;
-    if (node) {
+    ImageSpaceList* plist = &registry->list;
+    if (plist) {
         do {
-            ImageSpaceRef current(node->m_item);
+            ImageSpaceRef current(plist->m_item);
             if (current.item) {
                 MatchResult* result = current.item->getKey();
                 if (result && result->key == pmod) {
@@ -1520,8 +1520,8 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, co
                     break;
                 }
             }
-            node = node->m_pkNext;
-        } while (node);
+            plist = plist->m_pkNext;
+        } while (plist);
     }
 
     if (afReturnValue != 0.0f) BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ImageSpace is active ");
@@ -2260,12 +2260,12 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
             }
 
             if (apObject->formType == 0x2e || apObject->formType == 0x38) {
-                unsigned short calcLevel = apPlaceAtRef->GetCalcLevel();
+                unsigned short icalclevel = apPlaceAtRef->GetCalcLevel();
                 BSScrapArray<CALCED_OBJECT> calcobjA;
                 calcobjA.InitialReserve(
                     BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&calcobjA), 0x10, 0x58);
                 static_cast<TESBoundObject*>(apObject)->leveledList.CalculateCurrentFormList(
-                    calcLevel, (unsigned short)aiCount, calcobjA, LLABF_None, true, 0, 0);
+                    icalclevel, (unsigned short)aiCount, calcobjA, LLABF_None, true, 0, 0);
                 for (unsigned int index = 0; index < calcobjA.size; ++index) {
                     if (calcobjA[index].object && calcobjA[index].count > 0) {
                         do {

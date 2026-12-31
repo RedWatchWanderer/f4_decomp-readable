@@ -748,37 +748,37 @@ void CombatBehaviorCoverAdvance::Enter()
 {
     CombatHandlePtr<Actor> spattacker(GetCombatController()->GetAttacker());
 
-    CombatController* const pController = GetCombatController();
+    CombatController* const pcombatController = GetCombatController();
     NiPoint3 targetLocation;
-    if (pController->pCombatState->GetTargetLastSuspectedLocation(targetLocation))
+    if (pcombatController->pCombatState->GetTargetLastSuspectedLocation(targetLocation))
     {
         Actor* const pattacker = spattacker;
         CombatRange optimalRange;
         CombatAIFormulas::CalcOptimalRanges(pattacker, targetLocation, optimalRange);
 
         NiPoint3 targetVec = pattacker->data.Location - NiPoint3A(targetLocation);
-        const float fDistanceSquared = targetVec.Dot(targetVec);
+        const float ftargetDistanceSquared = targetVec.Dot(targetVec);
 
-        const bool bTargetSuspected = pController->pCombatState->bTargetLocationSuspected;
+        const bool bTargetSuspected = pcombatController->pCombatState->bTargetLocationSuspected;
         const bool bWithinDetectionRange = bTargetSuspected
-            && fDistanceSquared < pController->pCombatInventory->fDetectionRange
-                * pController->pCombatInventory->fDetectionRange;
+            && ftargetDistanceSquared < pcombatController->pCombatInventory->fDetectionRange
+                * pcombatController->pCombatInventory->fDetectionRange;
 
         const float fAdvanceRange = bTargetSuspected
             ? CombatAIFormulas::Interpolate(fCombatCoverAdvanceOptimalRangeMult.uValue.f,
                                             optimalRange.fMinRange, optimalRange.fMaxRange)
             : fCombatCoverAdvanceMinAdvanceDistanceMin.uValue.f;
 
-        if (fDistanceSquared >= fAdvanceRange * fAdvanceRange)
+        if (ftargetDistanceSquared >= fAdvanceRange * fAdvanceRange)
         {
-            const float fDistance = sqrtf(fDistanceSquared);
+            const float ftargetDistance = sqrtf(ftargetDistanceSquared);
             float fAdvanceDistance;
             if (bWithinDetectionRange)
                 fAdvanceDistance =
-                    fDistance - fCombatCoverAdvanceMinAdvanceDistanceMin.uValue.f;
+                    ftargetDistance - fCombatCoverAdvanceMinAdvanceDistanceMin.uValue.f;
             else
                 fAdvanceDistance =
-                    fDistance - fCombatCoverAdvanceMinAdvanceDistanceMax.uValue.f;
+                    ftargetDistance - fCombatCoverAdvanceMinAdvanceDistanceMax.uValue.f;
             if (!(fAdvanceDistance > 0.0f))
                 fAdvanceDistance = 0.0f;
 
@@ -787,7 +787,7 @@ void CombatBehaviorCoverAdvance::Enter()
             CombatAIFormulas::CalcCoverRanges(spattacker, targetLocation, coverRange);
             coverRange.LimitTo(fAdvanceDistance);
 
-            float fMaximumRange = pController->pCombatInventory->fMaxRange;
+            float fMaximumRange = pcombatController->pCombatInventory->fMaxRange;
             if (fMaximumRange >= fAdvanceDistance)
                 fMaximumRange = fAdvanceDistance;
             maximumCoverRange.fMinRange = coverRange.fMinRange;
@@ -813,15 +813,15 @@ void CombatBehaviorCoverAdvance::Enter()
                 spPath = CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFindCover>(
                     spattacker, coverGoal, 5);
                 CombatPath_SetSearchRadius(spPath,
-                              fCombatCoverAdvanceSearchRadiusOffset.uValue.f + fDistance);
+                              fCombatCoverAdvanceSearchRadiusOffset.uValue.f + ftargetDistance);
                 CombatPath_SetSearchDistance(spPath,
-                              fCombatCoverAdvanceSearchDistanceOffset.uValue.f + fDistance);
+                              fCombatCoverAdvanceSearchDistanceOffset.uValue.f + ftargetDistance);
 
                 AddPathSearchArea(spPath,
                                   CombatMathUtilities::GenericShape(BuildSearchSphere(
                                       (spattacker->data.Location + NiPoint3A(targetLocation))
                                           * 0.5f,
-                                      fDistance * 0.5f
+                                      ftargetDistance * 0.5f
                                           + fCombatCoverAdvanceSearchCenterOffset.uValue.f)));
 
                 if (bTargetSuspected)

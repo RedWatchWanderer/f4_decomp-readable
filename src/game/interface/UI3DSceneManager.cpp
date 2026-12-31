@@ -151,13 +151,13 @@ void UI3DSceneManager_AttachChild(UI3DSceneManager* pManager, NiAVObject* apNewC
     void** vtable = apNewChild->vtable;
     BSFixedString name;
     void* pName = BSFixedString_ctor_char(&name, str_LoadScreen01_0);
-    NiAVObject* foundChild = ((GetObjectByNameFn)vtable[0x170 / 8])(apNewChild, pName);
+    NiAVObject* pscreen = ((GetObjectByNameFn)vtable[0x170 / 8])(apNewChild, pName);
     BSFixedString_dtor(&name);
 
-    if (foundChild != nullptr)
+    if (pscreen != nullptr)
     {
-        BSShaderProperty_SetFlagRecurse(foundChild, BSShaderProperty::BSSP_FLAG_MENU_SCREEN, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
-        BSShaderUtil_ClearRenderPasses(foundChild);
+        BSShaderProperty_SetFlagRecurse(pscreen, BSShaderProperty::BSSP_FLAG_MENU_SCREEN, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
+        BSShaderUtil_ClearRenderPasses(pscreen);
     }
 }
 }   // namespace ns_UI3DSceneManager_AttachChild

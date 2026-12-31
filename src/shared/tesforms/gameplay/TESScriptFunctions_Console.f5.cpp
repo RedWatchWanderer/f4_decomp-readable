@@ -240,12 +240,12 @@ public:
 bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
                       TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                       ScriptLocals *apScriptLocals, float &afReturnValue, unsigned &auiOffset) {
-  NiCamera *camera = Main_spWorldRoot->camera;
+  NiCamera *pcamera = Main_spWorldRoot->camera;
   DECAL_CREATION_DATA data;
-  data.pOrigin = camera->position;
-  TESObjectCELL *cell = 0;
+  data.pOrigin = pcamera->position;
+  TESObjectCELL *pcell = 0;
   if (apRefObject) {
-    cell = apRefObject->pParentCell;
+    pcell = apRefObject->pParentCell;
     if (Methods(apRefObject)->Get3D(apRefObject)) {
       NiAVObject *object = Methods(apRefObject)->Get3D(apRefObject);
       EquippedWeapon weapon;
@@ -263,7 +263,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
           data.iBodyParts |= mask;
         }
       data.iIndex = -1;
-      NiPoint3 direction = camera->forward;
+      NiPoint3 direction = pcamera->forward;
       if (!object->collisionObject && !AsActor(apRefObject))
         direction = -direction;
       NiMatrix3 rot, kzrot;
@@ -283,10 +283,10 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
         Handle handle;
         data.hObjRefr = TESObjectREFR_GetHandle(apRefObject, handle);
       }
-      TESObjectCELL_AddDecal(cell, data, true);
+      TESObjectCELL_AddDecal(pcell, data, true);
     }
   } else if (tes_2->pInteriorCell)
-    cell = tes_2->GetCurrentCell();
+    pcell = tes_2->GetCurrentCell();
   return true;
 }
 }   // namespace ns_Script_AddDecal

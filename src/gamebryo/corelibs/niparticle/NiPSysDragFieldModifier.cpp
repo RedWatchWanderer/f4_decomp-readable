@@ -261,18 +261,18 @@ Object* NiPSysDragFieldModifier_CreateObject()
     etMemContextS = 0x3e;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Object* object = (Object*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-    if (object)
+    Object* pkObject = (Object*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    if (pkObject)
     {
-        NiPSysFieldModifier_ctor(object);
-        object->unk50 = 0;
-        object->vtable = &NiPSysDragFieldModifier_vftable;
-        object->unk54 = NiPoint3_ZERO;
-        object->unk58 = NiPoint3_ZERO_y;
-        object->unk5c = NiPoint3_ZERO_z;
+        NiPSysFieldModifier_ctor(pkObject);
+        pkObject->unk50 = 0;
+        pkObject->vtable = &NiPSysDragFieldModifier_vftable;
+        pkObject->unk54 = NiPoint3_ZERO;
+        pkObject->unk58 = NiPoint3_ZERO_y;
+        pkObject->unk5c = NiPoint3_ZERO_z;
     }
     etMemContextS = saved.value;
-    return object;
+    return pkObject;
 }
 }   // namespace ns_NiPSysDragFieldModifier_CreateObject
 

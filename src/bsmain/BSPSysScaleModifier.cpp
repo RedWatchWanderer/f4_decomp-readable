@@ -211,18 +211,18 @@ void* BSPSysScaleModifier_CreateObject()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    BSPSysScaleModifier* object = (BSPSysScaleModifier*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
-    if (object != nullptr)
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    if (pkObject != nullptr)
     {
-        NiPSysModifier_ctor(object);
-        object->vftable = BSPSysScaleModifier_vftable;
-        object->tableCurveObject = nullptr;
+        NiPSysModifier_ctor(pkObject);
+        pkObject->vftable = BSPSysScaleModifier_vftable;
+        pkObject->tableCurveObject = nullptr;
         etMemContextS = marker.saved;
-        return object;
+        return pkObject;
     }
 
     etMemContextS = marker.saved;
-    return object;
+    return pkObject;
 }
 }   // namespace ns_BSPSysScaleModifier_CreateObject
 

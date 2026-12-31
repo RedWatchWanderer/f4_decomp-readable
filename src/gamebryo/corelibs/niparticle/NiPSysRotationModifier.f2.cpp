@@ -349,18 +349,18 @@ void NiPSysRotationModifier::Initialize(NiPSysData *pkData, unsigned short usNew
         NiPoint3 &axis = axes[usNewParticle];
         if (m_bRandomInitialAxis)
         {
-            float z = NiCosQ(BSRandom::Float0To1() * 3.1415927f);
-            float radius = NiSqrt(1.0f - z * z);
+            float fZ = NiCosQ(BSRandom::Float0To1() * 3.1415927f);
+            float radius = NiSqrt(1.0f - fZ * fZ);
             float random = BSRandom::Float0To1();
             float twoPi = NI_TWO_PI_NiPSysRotationModifier;
-            float azimuth = random * twoPi;
+            float fTheta = random * twoPi;
             float sine, cosine;
-            NiSinCosQ(azimuth, sine, cosine);
+            NiSinCosQ(fTheta, sine, cosine);
             // Convert the planar cosine/sine basis to the particle axis basis.
             NiPoint3 planar(cosine, sine, 0.0f);
             planar.y *= radius;
             planar.x *= radius;
-            axis.z = z;
+            axis.z = fZ;
             axis.x = planar.y;
             axis.y = planar.x;
         }
@@ -373,22 +373,22 @@ void NiPSysRotationModifier::Initialize(NiPSysData *pkData, unsigned short usNew
         {
             NiPoint3 kcamup, kcamright, kcamdir;
             ReadCameraVectors(IRendererResourceManager_pInstance, kcamup, kcamright, kcamdir);
-            NiPoint3 velocity = pkData->m_pkParticleInfo[usNewParticle].m_kVelocity;
-            velocity.Unitize();
-            NiPoint3 projected = kcamup * velocity.Dot(kcamup) + kcamright * velocity.Dot(kcamright);
-            projected.Unitize();
-            NiPoint3 crossed = projected.Cross(kcamup);
+            NiPoint3 vel = pkData->m_pkParticleInfo[usNewParticle].m_kVelocity;
+            vel.Unitize();
+            NiPoint3 projvel = kcamup * vel.Dot(kcamup) + kcamright * vel.Dot(kcamright);
+            projvel.Unitize();
+            NiPoint3 crossed = projvel.Cross(kcamup);
             crossed.Unitize();
-            m_fInitialRotAngle = acosf(projected.Dot(kcamup));
+            m_fInitialRotAngle = acosf(projvel.Dot(kcamup));
             if ((crossed - kcamdir).Length() < 0.5f)
                 m_fInitialRotAngle = TWOPI_NiPSysRotationModifier - m_fInitialRotAngle;
         }
         float angle = BSRandom::Float(-1.0f, 1.0f) * m_fInitialRotAngleVar + m_fInitialRotAngle;
         pkData->m_pfRotationAngles[usNewParticle] = angle;
-        float speed = BSRandom::Float(-1.0f, 1.0f) * m_fInitialRotSpeedVar + m_fInitialRotSpeed;
+        float fInitialRotSpeed = BSRandom::Float(-1.0f, 1.0f) * m_fInitialRotSpeedVar + m_fInitialRotSpeed;
         if (m_bRandomRotSpeedSign && BSRandom::Float0To1() <= 0.5f)
-            speed = -speed;
-        pkData->m_pfRotationSpeeds[usNewParticle] = speed;
+            fInitialRotSpeed = -fInitialRotSpeed;
+        pkData->m_pfRotationSpeeds[usNewParticle] = fInitialRotSpeed;
     }
 }
 }   // namespace ns_NiPSysRotationModifier_Initialize

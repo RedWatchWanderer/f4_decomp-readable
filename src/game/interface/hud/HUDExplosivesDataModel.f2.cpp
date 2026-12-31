@@ -296,23 +296,23 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
     if (pProjectile->IsDestroyed() || pProjectile->IsDisarmed())
         return kContinue;
 
-    float fTimer = pProjectile->GetProjectileBase()->GetExplosion() == 0 ? 0.0f : pProjectile->GetExplosionTimer();
-    if (!(fTimer > 0.0f) || fTimer >= real_7f7fffff)
+    float timer = pProjectile->GetProjectileBase()->GetExplosion() == 0 ? 0.0f : pProjectile->GetExplosionTimer();
+    if (!(timer > 0.0f) || timer >= real_7f7fffff)
         return kContinue;
 
     __m128 kDelta = _mm_sub_ps(_mm_load_ps(&pProjectile->GetLocation().x), _mm_load_ps(&kPlayerPos.x));
     float fX = kDelta.m128_f32[0];
     float fY = kDelta.m128_f32[1];
     float fZ = kDelta.m128_f32[2];
-    float fDistanceSquared = fX * fX + fY * fY + fZ * fZ;
-    float fRadius = pProjectile->GetProjectileBase()->GetExplosion()->GetRadius() + fExtraRadius;
-    if (fDistanceSquared > fRadius * fRadius)
+    float distSquared = fX * fX + fY * fY + fZ * fZ;
+    float range = pProjectile->GetProjectileBase()->GetExplosion()->GetRadius() + fExtraRadius;
+    if (distSquared > range * range)
         return kContinue;
 
-    float fHeading = 0.0f;
-    if (fDistanceSquared != 0.0f)
-        fHeading = -atan2f(fY, fX) - fPlayerHeading;
-    BSTArray_Add_HUDExplosiveIndicatorData(kIndicators, pProjectile->IsLiveGrenade() ? EIT_Grenade : EIT_Explosive, fDistanceSquared, fHeading);
+    float theta = 0.0f;
+    if (distSquared != 0.0f)
+        theta = -atan2f(fY, fX) - fPlayerHeading;
+    BSTArray_Add_HUDExplosiveIndicatorData(kIndicators, pProjectile->IsLiveGrenade() ? EIT_Grenade : EIT_Explosive, distSquared, theta);
     return kContinue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call

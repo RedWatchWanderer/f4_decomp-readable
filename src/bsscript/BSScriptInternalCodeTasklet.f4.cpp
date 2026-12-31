@@ -6444,9 +6444,9 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
         if (arrayVar &&
             arrayVar->VarType.GetRawType() == TypeInfo::ArrayStruct) {
           BSFixedString svarName(BSScript_Variable_AsStringReference(&structVarNameVar));
-          StructTypeInfo *info = arrayVar->VarType.GetArrayStructTypeInfo();
-          if (info && info->HasVariable(svarName, true)) {
-            TypeInfo targetVarType = info->GetVariable(svarName, true);
+          StructTypeInfo *pstructTypeInfo = arrayVar->VarType.GetArrayStructTypeInfo();
+          if (pstructTypeInfo && pstructTypeInfo->HasVariable(svarName, true)) {
+            TypeInfo targetVarType = pstructTypeInfo->GetVariable(svarName, true);
             bool bsearchForNone = TypeInfo(TypeInfo::None) == elementToFindVar.VarType;
             if (!bsearchForNone && targetVarType != elementToFindVar.VarType) {
               ErrorLogger &logger = rkErrorLogger;
@@ -6454,7 +6454,7 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
               ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_vftable, lambda);
               BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
             } else {
-              unsigned ivarIndex = info->GetVariableIndex(svarName);
+              unsigned ivarIndex = pstructTypeInfo->GetVariableIndex(svarName);
               int found = BSScript_Internal_CodeTasklet_FindArrayElementImpl(this, BSScript_Variable_AsArrayReference(arrayVar),
                                         startIndexVar.GetInt(), abReverseFind,
                                         BSTThreadScrapFunction_bool_cdecl_BSScript_Variable_ctor_lambda_14bc8f35(FindFunc().address(),
@@ -6736,15 +6736,15 @@ extern BSFixedString sSelfVarNameC_BSScriptInternalCodeTasklet;
 bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDestArgument, const TypeInfo& aDestType,
 	const TypeInfo& aSourceType, bool abAssignNoneOnMismatch, bool& arbForceNone)
 {
-	bool bResult = true;
+	bool bsuccess = true;
 	arbForceNone = false;
 	if (aSourceType != aDestType)
 	{
 		BSFixedString svarName;
-		TypeInfo::RawType eDestType = aDestType.GetRawType();
+		TypeInfo::RawType edestRawType = aDestType.GetRawType();
 		TypeInfo::RawType eSourceType = aSourceType.GetRawType();
 		if (eSourceType != TypeInfo::NONE
-			|| (!aDestType.IsArray() && eDestType != TypeInfo::OBJECT && eDestType != TypeInfo::STRUCT))
+			|| (!aDestType.IsArray() && edestRawType != TypeInfo::OBJECT && edestRawType != TypeInfo::STRUCT))
 		{
 			if (aDestArgument.eType == ByteCode::Argument::kLocalVar)
 			{
@@ -6775,9 +6775,9 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 					break;
 				default:
 					{
-						Variable& rSelf = pTopFrame->kSelf;
-						if (BSScript_TypeTraits_TypeMatches(rSelf, *rkVM) && !BSScript_Variable_IsNone(&rSelf))
-							BSScript_ObjectTypeInfo_GetNameForVariable(BSScript_Variable_AsObjectReference(&rSelf).pObject->pType, svarName, uivarIndex - 2);
+						Variable& selfVar = pTopFrame->kSelf;
+						if (BSScript_TypeTraits_TypeMatches(selfVar, *rkVM) && !BSScript_Variable_IsNone(&selfVar))
+							BSScript_ObjectTypeInfo_GetNameForVariable(BSScript_Variable_AsObjectReference(&selfVar).pObject->pType, svarName, uivarIndex - 2);
 					}
 					break;
 				}
@@ -6786,7 +6786,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 
 		if (eSourceType == TypeInfo::NONE)
 		{
-			if (!aDestType.IsArray() && eDestType != TypeInfo::OBJECT && eDestType != TypeInfo::STRUCT)
+			if (!aDestType.IsArray() && edestRawType != TypeInfo::OBJECT && edestRawType != TypeInfo::STRUCT)
 			{
 				rkErrorLogger->PostError(InvalidDestNameCapture(this, svarName), ErrorLogger::ERR_WARNING);
 			}
@@ -6794,7 +6794,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 		else if (!abAssignNoneOnMismatch)
 		{
 			rkErrorLogger->PostError(AssignErrorNameCapture(this, svarName), ErrorLogger::ERR_ERROR);
-			bResult = false;
+			bsuccess = false;
 		}
 		else
 		{
@@ -6802,7 +6802,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 			arbForceNone = true;
 		}
 	}
-	return bResult;
+	return bsuccess;
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_ValidateType
 
@@ -7437,9 +7437,9 @@ bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource
             bResult = eSourceType == TypeInfo::kNone;
             if (!bResult && eSourceType == TypeInfo::kObject) {
                 BSTSmartPointer<ObjectTypeInfo> ptargetObjType(aTargetType.GetObjectTypeInfo());
-                const BSTSmartPointer<Object>& spSourceObj = aSource.AsObjectReference();
-                if (spSourceObj.pPtr) {
-                    bResult = rkVM.CanCastObject(ptargetObjType, spSourceObj);
+                const BSTSmartPointer<Object>& pobj = aSource.AsObjectReference();
+                if (pobj.pPtr) {
+                    bResult = rkVM.CanCastObject(ptargetObjType, pobj);
                 } else {
                     BSTSmartPointer<ObjectTypeInfo> spSourceType(aSource.VarType.GetObjectTypeInfo());
                     BSTSmartPointer<ObjectTypeInfo> spCurrent(spSourceType);
@@ -8331,15 +8331,15 @@ void BSScript::Internal::CodeTasklet::SetupFromStack(BSBitReader& arOutInstructi
 
     IFunction* pCodeFunction = pFunction.m_ptr;
     if (pCodeFunction) {
-        ByteCodeChunk* pCode = &pCodeFunction->kByteCode;
-        if (pCode) {
-            const void* pData = pCode->pInstructionDataStart;
+        ByteCodeChunk* pinstructions = &pCodeFunction->kByteCode;
+        if (pinstructions) {
+            const void* pData = pinstructions->pInstructionDataStart;
             pInstructionDataStart = pData;
             if (pData) {
-                ubJumpBitCount = pCode->ubJumpBitCount;
-                ubLocalVarBitCount = pCode->ubLocalVarBitCount;
-                ubMemberVarBitCount = pCode->ubMemberVarBitCount;
-                uiInstructionDataBitCount = pCode->uiInstructionDataBitCount;
+                ubJumpBitCount = pinstructions->ubJumpBitCount;
+                ubLocalVarBitCount = pinstructions->ubLocalVarBitCount;
+                ubMemberVarBitCount = pinstructions->ubMemberVarBitCount;
+                uiInstructionDataBitCount = pinstructions->uiInstructionDataBitCount;
 
                 BSBitReader kReader;
                 kReader.pPtr = reinterpret_cast<const uint64_t*>(pData) + (pTopFrame->uiIP >> 6);

@@ -705,14 +705,14 @@ extern PipboyObject *GetItemCardDamageEntry(PipboyObject *, unsigned);
 extern int PipboyInventoryUtils_GetComparisonDiff(float, float);
 
 void SetDamageComparisonDifference(PipboyObject *apItemObj, PipboyObject *apCompareObj) {
-  float total = 0.0f, previous = 0.0f;
+  float totalItemDamage = 0.0f, totalCompareDamage = 0.0f;
   for (unsigned i = 0; i < InventoryUserUIUtils_GetNumDamagePositions(); ++i) {
     PipboyObject *a = GetItemCardDamageEntry(apItemObj, i + 1);
     if (a)
-      total += a->get<float>(PipboyInventoryData_ValueKeySC)->value;
+      totalItemDamage += a->get<float>(PipboyInventoryData_ValueKeySC)->value;
     PipboyObject *b = GetItemCardDamageEntry(apCompareObj, i + 1);
     if (b)
-      previous += b->get<float>(PipboyInventoryData_ValueKeySC)->value;
+      totalCompareDamage += b->get<float>(PipboyInventoryData_ValueKeySC)->value;
   }
   for (unsigned i = 0; i < InventoryUserUIUtils_GetNumDamagePositions(); ++i) {
     PipboyObject *a = GetItemCardDamageEntry(apItemObj, i + 1);
@@ -720,8 +720,8 @@ void SetDamageComparisonDifference(PipboyObject *apItemObj, PipboyObject *apComp
       PipboyPrimitive<float> *difference = a->get<float>(PipboyInventoryData_DifferenceKeySC);
       PipboyPrimitive<int> *rating = a->get<int>(PipboyInventoryData_DiffRatingKeySC);
       if (difference && rating) {
-        difference->set(total - previous);
-        rating->set(PipboyInventoryUtils_GetComparisonDiff(total, previous));
+        difference->set(totalItemDamage - totalCompareDamage);
+        rating->set(PipboyInventoryUtils_GetComparisonDiff(totalItemDamage, totalCompareDamage));
       }
     }
   }

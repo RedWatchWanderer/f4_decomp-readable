@@ -248,12 +248,12 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
     if (apTempItemToAdd) TESObjectREFR_AddTemporaryInventoryItem(&arFurniture, *apTempItemToAdd);
     NiNode* pfurn3d = arFurniture.Get3D() ? arFurniture.Get3D()->IsNode() : 0;
     if (pfurn3d) {
-        BGSObjectInstanceExtra* old = static_cast<BGSObjectInstanceExtra*>(arFurniture.spExtraList->Get(0x35));
-        if (old) {
+        BGSObjectInstanceExtra* ppreFurnitureinstanceExtra = static_cast<BGSObjectInstanceExtra*>(arFurniture.spExtraList->Get(0x35));
+        if (ppreFurnitureinstanceExtra) {
             ScrapMods amodsToRemove;
             {
                 bool stop = false;
-                BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(old, VisitMods(VisitMod(stop, CollectMods(amodsToRemove))));
+                BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(ppreFurnitureinstanceExtra, VisitMods(VisitMod(stop, CollectMods(amodsToRemove))));
             }
             RemoveVisuals(pfurn3d, amodsToRemove);
         }

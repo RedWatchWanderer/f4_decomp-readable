@@ -301,8 +301,8 @@ static_assert(offsetof(NiPSysBoundUpdateModifier, m_pkSkipBounds) == 56, "saved 
 // src: PC_PDB_2019 0x141c6b950
 bool NiPSysBoundUpdateModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVerts, NiPoint3 *, NiColorA *)
 {
-    unsigned short active = pkData->m_usActive;
-    if (!active)
+    unsigned short usNumParticles = pkData->m_usActive;
+    if (!usNumParticles)
     {
         pkData->m_kBound.SetCenter(NiPoint3::ZERO);
         pkData->m_kBound.SetRadius(0.0f);
@@ -318,21 +318,21 @@ bool NiPSysBoundUpdateModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
             SetUpdateSkip(static_cast<short>(pkData->m_usVertices / 50 + 1));
         const float *radii = pkData->m_pfRadii;
         const float *sizes = pkData->m_pfSizes;
-        int step = active / 50 + 1;
+        int step = usNumParticles / 50 + 1;
         if (m_sUpdateSkip < step)
             step = m_sUpdateSkip;
         step = step > 1 ? step : 1;
         NiPoint3 kMin = apVerts[0];
         NiPoint3 kMax = kMin;
-        for (int i = m_usUpdateCount; i < active; i += step)
+        for (int i = m_usUpdateCount; i < usNumParticles; i += step)
         {
-            float radius = sizes[i] * radii[i];
-            kMin.x = MinFloat(kMin.x, apVerts[i].x - radius);
-            kMax.x = MaxFloat(kMax.x, apVerts[i].x + radius);
-            kMin.y = MinFloat(kMin.y, apVerts[i].y - radius);
-            kMax.y = MaxFloat(kMax.y, apVerts[i].y + radius);
-            kMin.z = MinFloat(kMin.z, apVerts[i].z - radius);
-            kMax.z = MaxFloat(kMax.z, apVerts[i].z + radius);
+            float fFinalSize = sizes[i] * radii[i];
+            kMin.x = MinFloat(kMin.x, apVerts[i].x - fFinalSize);
+            kMax.x = MaxFloat(kMax.x, apVerts[i].x + fFinalSize);
+            kMin.y = MinFloat(kMin.y, apVerts[i].y - fFinalSize);
+            kMax.y = MaxFloat(kMax.y, apVerts[i].y + fFinalSize);
+            kMin.z = MinFloat(kMin.z, apVerts[i].z - fFinalSize);
+            kMax.z = MaxFloat(kMax.z, apVerts[i].z + fFinalSize);
         }
         __declspec(align(16)) NiPoint3A minimumCopy(kMin);
         __declspec(align(16)) NiPoint3A maximumCopy(kMax);
@@ -407,16 +407,16 @@ struct NiPSysBoundUpdateModifier {
 void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
                                               const NiMeshPSysData &pkMeshData) {
   unsigned short active = pkMeshData.active;
-  NiNode *node = pkMeshData.m_spParticleMeshes;
+  NiNode *pkContainer = pkMeshData.m_spParticleMeshes;
   if (updateSkip == -1)
     SetUpdateSkip(static_cast<short>(pkMeshData.capacity / 20 + 1));
   int requested = active / 20 + 1;
   int capped = updateSkip < requested ? updateSkip : requested;
   int stride = capped > 1 ? capped : 1;
-  NiBound kTotal = node->m_kChildren_m_pBase[0]->worldBound;
+  NiBound kTotal = pkContainer->m_kChildren_m_pBase[0]->worldBound;
   for (unsigned short index = updateIndex; index < active;
        index += static_cast<unsigned short>(stride)) {
-    kTotal.Merge(node->m_kChildren_m_pBase[index]->worldBound);
+    kTotal.Merge(pkContainer->m_kChildren_m_pBase[index]->worldBound);
   }
   bounds[updateIndex].center = kTotal.center;
   bounds[updateIndex].radius = kTotal.radius;
@@ -431,8 +431,8 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
   float radius = kTotal.radius;
   if (radius == 0.0f)
     radius = pkMeshData.radii[0] * pkMeshData.m_pfSizes[0];
-  node->worldBound.center = kTotal.center;
-  node->worldBound.radius = radius;
+  pkContainer->worldBound.center = kTotal.center;
+  pkContainer->worldBound.radius = radius;
   if (++updateIndex >= stride)
     updateIndex = 0;
 }
@@ -644,23 +644,23 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
         step = skip;
     float minX = FLT_MAX, minY = FLT_MAX, minZ = FLT_MAX;
     float maxX = -FLT_MAX, maxY = -FLT_MAX, maxZ = -FLT_MAX;
-    for (unsigned short strip = m_usUpdateCount; strip < active; strip += step)
+    for (unsigned short usparticle = m_usUpdateCount; usparticle < active; usparticle += step)
     {
-        unsigned int count = pkStripData->GetPointCount(strip);
-        if (count >= 2)
+        unsigned int uipointCount = pkStripData->GetPointCount(usparticle);
+        if (uipointCount >= 2)
         {
-            unsigned short point = static_cast<unsigned short>(pkStripData->pStripList[strip].iFirstIndex);
-            for (unsigned short visited = 0; visited < count; ++visited)
+            unsigned short point = static_cast<unsigned short>(pkStripData->pStripList[usparticle].iFirstIndex);
+            for (unsigned short visited = 0; visited < uipointCount; ++visited)
             {
-                const NiPoint3 *position = pkStripData->GetPointVerts(strip, point);
-                float radius = pkStripData->GetPointRadii(strip, point) * pkStripData->GetPointSize(strip, point);
+                const NiPoint3 *position = pkStripData->GetPointVerts(usparticle, point);
+                float radius = pkStripData->GetPointRadii(usparticle, point) * pkStripData->GetPointSize(usparticle, point);
                 minX = MinFloat(minX, position->x - radius);
                 maxX = MaxFloat(maxX, position->x + radius);
                 minY = MinFloat(minY, position->y - radius);
                 maxY = MaxFloat(maxY, position->y + radius);
                 minZ = MinFloat(minZ, position->z - radius);
                 maxZ = MaxFloat(maxZ, position->z + radius);
-                int capacity = pkStripData->pStripList[strip].usMaxPointCount;
+                int capacity = pkStripData->pStripList[usparticle].usMaxPointCount;
                 int next = (point + 1) % capacity;
                 if (next < 0)
                     next += capacity;

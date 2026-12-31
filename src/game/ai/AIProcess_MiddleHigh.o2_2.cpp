@@ -156,7 +156,7 @@ private:
 // src: PC_PDB_2019 0x140e79f30
 void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
 {
-    const Actor* actor = saveBuffer->GetActor();
+    const Actor* pactor = saveBuffer->GetActor();
     if (!middleHigh) {
         return;
     }
@@ -186,7 +186,7 @@ void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
     saveBuffer->SaveData(&linearVelocity);
 
     float ftemp;
-    if (actor) {
+    if (pactor) {
         ftemp = controller->fallStartTime;
         saveBuffer->SaveData(&ftemp);
         ftemp = controller->fallStartHeight;

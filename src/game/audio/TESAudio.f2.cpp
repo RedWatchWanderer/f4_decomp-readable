@@ -109,23 +109,23 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* arMapping, NiAVObject
 {
     float scale = BSTimer_fGlobalTimeMultiplierTarget;
     float factor = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
-    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &arSoundNode.m_kWorld_m_Translate_x);
+    float dist = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &arSoundNode.m_kWorld_m_Translate_x);
 
-    Object* fieldObject;
+    Object* pattackDesc;
     bool high;
     if (arMapping->pVATSDescriptor && factor <= arMapping->fVATSDescThreshold)
     {
-        fieldObject = arMapping->pVATSDescriptor;
+        pattackDesc = arMapping->pVATSDescriptor;
         high = true;
     }
     else
     {
-        fieldObject = arMapping->pDescriptor;
+        pattackDesc = arMapping->pDescriptor;
         high = false;
     }
 
-    if (fieldObject)
-        Apply(arAttackHandle, fieldObject, &arSoundNode, value);
+    if (pattackDesc)
+        Apply(arAttackHandle, pattackDesc, &arSoundNode, dist);
 
     if (high)
         return;
@@ -139,7 +139,7 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* arMapping, NiAVObject
         if (!secondaryField)
             return;
     }
-    Apply(arReverbHandle, secondaryField, &arSoundNode, value);
+    Apply(arReverbHandle, secondaryField, &arSoundNode, dist);
 }
 }   // namespace ns_TESAudio_PlayWeaponFireSounds
 
@@ -453,15 +453,15 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 	if (!bDeleted)
 	{
 		BGSSoundCategory* pcat = static_cast<BGSSoundCategory*>(apForm);
-		float fMult = rpSnapshot ? rpSnapshot->GetCategoryMult(pcat) : real_3f800000;
-		if (static_cast<BGSSoundCategory*>(apForm)->fCurrentMult != fMult)
+		float fdesiredMult = rpSnapshot ? rpSnapshot->GetCategoryMult(pcat) : real_3f800000;
+		if (static_cast<BGSSoundCategory*>(apForm)->fCurrentMult != fdesiredMult)
 		{
 			TESAudio::SnapTransitionData newData;
 			// __restrict (project rules allow it): tells cl the newData stores cannot alias the captured time,
 			// so the post-RA scheduler hoists the fTarget store above subss/divss like the game.
 			const float* __restrict pfTime = &rfTime;
-			newData.fStep = (fMult - static_cast<BGSSoundCategory*>(apForm)->fCurrentMult) / *pfTime;
-			newData.fTarget = fMult;
+			newData.fStep = (fdesiredMult - static_cast<BGSSoundCategory*>(apForm)->fCurrentMult) / *pfTime;
+			newData.fTarget = fdesiredMult;
 			lambda_b8533e12_operator_call_data.SetAt(pcat, newData, static_cast<BGSSoundCategory*>(apForm));
 		}
 	}
@@ -501,10 +501,10 @@ public:
 // src: PC_PDB_2019 0x140c91bd0
 bool AudioFunctor::operator()(AudioObject* obj) const
 {
-    float distance;
-    AudioShape* shape = (AudioShape*)((void* (__fastcall*)(AudioObject*))obj->vtbl[0x5c])(obj);
-    if (shape) {
-        distance = TESAudio_lambda_804b1305_operator_call(context, shape);
+    float entryDistSq;
+    AudioShape* pscene = (AudioShape*)((void* (__fastcall*)(AudioObject*))obj->vtbl[0x5c])(obj);
+    if (pscene) {
+        entryDistSq = TESAudio_lambda_804b1305_operator_call(context, pscene);
     }
     else {
         __m128 delta;
@@ -516,8 +516,8 @@ bool AudioFunctor::operator()(AudioObject* obj) const
         squared = _mm_add_ss(squared, shuffled);
         shuffled = _mm_shuffle_ps(shuffled, shuffled, 0x55);
         squared = _mm_add_ss(squared, shuffled);
-        distance = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0));
+        entryDistSq = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0));
     }
-    return distance <= *limit;
+    return entryDistSq <= *limit;
 }
 }   // namespace ns_TESAudio_lambda_b8ce1088_operator_call

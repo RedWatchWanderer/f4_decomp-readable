@@ -1410,11 +1410,11 @@ void RunEpicAdjustment(unsigned short aPlayerLevel, int& arTargetLevel, INSTANCE
     float playerLevel = static_cast<float>(aPlayerLevel);
     float targetLevel = static_cast<float>(arTargetLevel);
 
-    float minLevel = fSpecialLootMinPCLevelMult_uValue_str * playerLevel + fSpecialLootMinPCLevelBase_uValue_str + fSpecialLootMinZoneLevelBase_uValue_str + fSpecialLootMinZoneLevelMult_uValue_str * targetLevel;
+    float fminlev = fSpecialLootMinPCLevelMult_uValue_str * playerLevel + fSpecialLootMinPCLevelBase_uValue_str + fSpecialLootMinZoneLevelBase_uValue_str + fSpecialLootMinZoneLevelMult_uValue_str * targetLevel;
     float maxLevel = fSpecialLootMaxPCLevelMult_uValue_str * playerLevel + fSpecialLootMaxPCLevelBase_uValue_str + fSpecialLootMaxZoneLevelBase_uValue_str + fSpecialLootMaxZoneLevelMult_uValue_str * targetLevel;
     float curve = fSpecialLootWeighting_uValue_str;
     float roll = powf(BSRandom::Float0To1(), curve);
-    arTargetLevel = static_cast<int>(minLevel + roll * (maxLevel - minLevel));
+    arTargetLevel = static_cast<int>(fminlev + roll * (maxLevel - fminlev));
 
     if (EpicLootEpicKeyword_pForm && static_cast<int>(BSRandom::UnsignedInt(100)) < iSpecialLootEpicKeywordChance_uValue_str) {
         BGSKeyword* keyword = EpicLootEpicKeyword_pForm;
@@ -1553,10 +1553,10 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 uint32_t ScrapPairArray::BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(aP0, aP1);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
+    if (iindex != 0xFFFFFFFF)
+        new (&static_cast<ScrapPairItem*>(data)[iindex]) ScrapPairItem(aP0, aP1);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator
 
@@ -2033,7 +2033,7 @@ void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*a
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -2640,11 +2640,11 @@ uint32_t UcharArrayScrap::Add(const uint8_t& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[index]) uint8_t(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<uint8_t*>(data)[iindex]) uint8_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add
 
@@ -2673,11 +2673,11 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::Add(const BSTTupleBGSKeywordUint& aVa
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[index]) BSTTupleBGSKeywordUint(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[iindex]) BSTTupleBGSKeywordUint(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_TESLeveledList
 
@@ -3218,7 +3218,7 @@ extern "C" void BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterT
 template <>
 void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
-    Entry* oldEntries = entries;
+    Entry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
@@ -3240,19 +3240,19 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
         }
     }
 
-    if (oldEntries) {
-        Entry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        Entry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLeveledList
@@ -3409,27 +3409,27 @@ bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAll
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLeveledList(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESLeveledList(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

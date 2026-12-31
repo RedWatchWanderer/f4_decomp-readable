@@ -197,7 +197,7 @@ namespace BSResource
                 result = ECTRR_NO_RELEASE;
                 if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
                 {
-                unsigned int count = TableSize;
+                unsigned int toexamine = TableSize;
                 unsigned int mask = TableSize - 1;
                 unsigned int index = apEntry->QNameID().uiFile & mask;
                 result = ECTRR_NOT_FOUND;
@@ -213,10 +213,10 @@ namespace BSResource
                         break;
                     }
                     if (!pEntry)
-                        count = 1;
+                        toexamine = 1;
                     else
                         index = (index * 5 + 1) & mask;
-                } while (--count != 0);
+                } while (--toexamine != 0);
                 }
                 ReleaseWriteCtrl();
                 retry = false;

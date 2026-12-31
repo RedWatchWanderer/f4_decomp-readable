@@ -237,11 +237,11 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
     return NiPointer<DebrisInstanceNode>();
   if (geom->effect && (geom->effect->flags & 1))
     return NiPointer<DebrisInstanceNode>();
-  BSLightingShaderMaterial *material = prop->material;
-  BSTextureSet *textures = material->spTextureSet;
+  BSLightingShaderMaterial *mat = prop->material;
+  BSTextureSet *textures = mat->spTextureSet;
   NiPointer<BSTextureSet> keep(textures);
   UIPropCRC db;
-  db.type = material->GetType();
+  db.type = mat->GetType();
   if (textures) {
     BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[0], textures->GetTexturePath(0), 2, 0);
     BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[1], textures->GetTexturePath(1), 2, 0);

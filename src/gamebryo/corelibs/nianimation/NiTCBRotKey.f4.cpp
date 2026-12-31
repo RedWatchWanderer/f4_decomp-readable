@@ -234,12 +234,12 @@ bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNum
         }
 
         NiQuaternion kQ = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, keySize);
-        NiTCBRotKey& insertedKey = newKeys[index];
-        insertedKey.m_time = fTime;
-        insertedKey.m_rotation = kQ;
-        insertedKey.m_tension = 0.0f;
-        insertedKey.m_continuity = 0.0f;
-        insertedKey.m_bias = 0.0f;
+        NiTCBRotKey& pkNewKey = newKeys[index];
+        pkNewKey.m_time = fTime;
+        pkNewKey.m_rotation = kQ;
+        pkNewKey.m_tension = 0.0f;
+        pkNewKey.m_continuity = 0.0f;
+        pkNewKey.m_bias = 0.0f;
 
         ++uiNumKeys;
         delete[] oldKeys;

@@ -143,16 +143,16 @@ private:
 // that range.
 NiInterpolator* NiQuaternionInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
 {
-    NiQuaternionInterpolator* sequenceInterpolator =
+    NiQuaternionInterpolator* pseqInterp =
         static_cast<NiQuaternionInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
     if (m_spQuaternionData)
     {
         NiPointer<NiRotData> spnewQuaternionData;
         m_spQuaternionData->GetSequenceData(aStartTime, aEndTime, spnewQuaternionData);
-        sequenceInterpolator->SetQuaternionData(spnewQuaternionData);
-        sequenceInterpolator->m_uiLastIdx = 0;
+        pseqInterp->SetQuaternionData(spnewQuaternionData);
+        pseqInterp->m_uiLastIdx = 0;
     }
 
-    return sequenceInterpolator;
+    return pseqInterp;
 }
 }   // namespace ns_NiQuaternionInterpolator_GetSequenceInterpolator

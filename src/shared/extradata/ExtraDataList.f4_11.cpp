@@ -217,19 +217,19 @@ public:
 void ExtraDataList::SetReflectedByRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abValue)
 {
     ScopedMemoryContext context(94);
-    ExtraReflectorRefs* pExtra = static_cast<ExtraReflectorRefs*>(ExtraDataList_GetExtraData(this, kExtraData_ReflectorRefs));
-    if (!pExtra && !abValue)
+    ExtraReflectorRefs* pextra = static_cast<ExtraReflectorRefs*>(ExtraDataList_GetExtraData(this, kExtraData_ReflectorRefs));
+    if (!pextra && !abValue)
         return;
-    uint32_t uiIndex = pExtra ? pExtra->kRefs.Find(ahRef) : (uint32_t)-1;
+    uint32_t uiIndex = pextra ? pextra->kRefs.Find(ahRef) : (uint32_t)-1;
     if (abValue) {
-        if (!pExtra) {
-            pExtra = new ExtraReflectorRefs();
-            AddExtra(pExtra);
+        if (!pextra) {
+            pextra = new ExtraReflectorRefs();
+            AddExtra(pextra);
         }
         if (uiIndex == (uint32_t)-1)
-            pExtra->kRefs.Add(ahRef);
+            pextra->kRefs.Add(ahRef);
     } else if (uiIndex != (uint32_t)-1) {
-        pExtra->kRefs.Remove(uiIndex, 1);
+        pextra->kRefs.Remove(uiIndex, 1);
     }
 }
 }   // namespace ns_ExtraDataList_SetReflectedByRef

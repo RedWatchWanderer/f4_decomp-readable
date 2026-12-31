@@ -449,9 +449,9 @@ public:
 NiPointLight* NiPointLight_CreateObject()
 {
     ContextSave context(0x3b);
-    NiPointLight* result = new NiPointLight();
+    NiPointLight* pkObject = new NiPointLight();
     context.Restore();
-    return result;
+    return pkObject;
 }
 }   // namespace ns_NiPointLight_CreateObject
 

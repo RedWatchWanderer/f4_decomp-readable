@@ -81,21 +81,21 @@ void CombatProjectileAimController::CalculateFireLocation(
         offsetVector.y = *(float*)((uint8_t*)fireNode + 0xa4) - *(const float*)((const uint8_t*)apActor + 0xd4);
         offsetVector.z = *(float*)((uint8_t*)fireNode + 0xa8) - *(const float*)((const uint8_t*)apActor + 0xd8);
 
-        float heading = Actor_GetAimHeading(apActor);
+        float fcurrentHeading = Actor_GetAimHeading(apActor);
         NiPoint3 headingVector;
-        CombatUtilities_CalculateHeadingVector(heading, headingVector);
+        CombatUtilities_CalculateHeadingVector(fcurrentHeading, headingVector);
 
         float dot = headingVector * offsetVector;
 
-        float limit = Actor_GetForwardLength(apActor);
+        float fforwardLength = Actor_GetForwardLength(apActor);
 
-        if (dot < limit)
+        if (dot < fforwardLength)
         {
             arFireLocation = offsetVector;
         }
         else
         {
-            dot = dot - limit;
+            dot = dot - fforwardLength;
             NiPoint3 corrected = offsetVector - headingVector * dot;
             arFireLocation.y = corrected.y;
             arFireLocation.z = corrected.z;
@@ -105,9 +105,9 @@ void CombatProjectileAimController::CalculateFireLocation(
             arFireLocation.z = tanf(aimLooking) * dot + arFireLocation.z;
         }
 
-        float aimHeading = ActorUtils_GetActorAimHeading(&arActorRotation, &arAimAngles);
-        float headingDiff = heading - aimHeading;
-        BSUtilities_RotateVector(&arFireLocation, headingDiff, 2);
+        float faimHeading = ActorUtils_GetActorAimHeading(&arActorRotation, &arAimAngles);
+        float fangleDelta = fcurrentHeading - faimHeading;
+        BSUtilities_RotateVector(&arFireLocation, fangleDelta, 2);
 
         arFireLocation.x = arActorLocation.x + arFireLocation.x;
         arFireLocation.y = arActorLocation.y + arFireLocation.y;

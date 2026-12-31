@@ -145,8 +145,8 @@ void BSMeshCombinerUtility::CopyVertexBuffer(BSGraphics::VertexBuffer* apSrc, BS
 	if (BSGraphics_pCurContext->pUnknown00)
 		bHasContext = true;
 	unsigned int uiTechnique = apShapeIds ? 0 : 1;
-	unsigned int uiGroupSize = 1 << BSMeshCombinerComputeShader_Threads2ExponentS;
-	unsigned int uiGroups = ((arConstantBuffer.VertCount - 1 + uiGroupSize) & ~(uiGroupSize - 1)) >> BSMeshCombinerComputeShader_Threads2ExponentS;
+	unsigned int groupSize = 1 << BSMeshCombinerComputeShader_Threads2ExponentS;
+	unsigned int groupDimX = ((arConstantBuffer.VertCount - 1 + groupSize) & ~(groupSize - 1)) >> BSMeshCombinerComputeShader_Threads2ExponentS;
 
 	// take the renderer lock only when the thread has no context of its own (the game tests the field again)
 	if (!bHasContext && !BSGraphics_pCurContext->pUnknown00)
@@ -158,7 +158,7 @@ void BSMeshCombinerUtility::CopyVertexBuffer(BSGraphics::VertexBuffer* apSrc, BS
 	if (apShapeIds)
 		BSGraphics_gRenderer.CSSetStructuredBufferUAV(1, apShapeIds);
 	BSGraphics_gRenderer.SetComputeConstants((unsigned char*)&arConstantBuffer, sizeof(VBCopyConstantBuffer));
-	BSMeshCombinerComputeShader_pVertexBufferCopyCS->Run(uiTechnique, uiGroups, 1, 1);
+	BSMeshCombinerComputeShader_pVertexBufferCopyCS->Run(uiTechnique, groupDimX, 1, 1);
 
 	BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
 	BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
@@ -237,9 +237,9 @@ void BSMeshCombinerUtility::CopyIndexBuffer(BSGraphics::IndexBuffer* apSrc, BSGr
     if (BSGraphics_pCurContext->pLockedContext)
         bAlreadyLocked = true;
 
-    unsigned int uiGroupMask = (1 << BSMeshCombinerComputeShader_Threads2ExponentS) - 1;
-    unsigned int uiGroups = ((arConstantBuffer.NumThreads + uiGroupMask) & ~uiGroupMask) >> BSMeshCombinerComputeShader_Threads2ExponentS;
-    unsigned int uiTechnique = ((arConstantBuffer.DstStartByte & 3) ? 1 : 0) |
+    unsigned int tmp = (1 << BSMeshCombinerComputeShader_Threads2ExponentS) - 1;
+    unsigned int groupDimX = ((arConstantBuffer.NumThreads + tmp) & ~tmp) >> BSMeshCombinerComputeShader_Threads2ExponentS;
+    unsigned int technique = ((arConstantBuffer.DstStartByte & 3) ? 1 : 0) |
                                ((arConstantBuffer.SrcStartByte & 3) ? 2 : 0) |
                                ((arConstantBuffer.IndexCount & 1) << 2);
 
@@ -249,7 +249,7 @@ void BSMeshCombinerUtility::CopyIndexBuffer(BSGraphics::IndexBuffer* apSrc, BSGr
     BSGraphics_gRenderer.CSSetBufferSR(0, apSrc);
     BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&arConstantBuffer),
                                       sizeof(IBOffsetConstantBuffer));
-    BSMeshCombinerComputeShader_pIndexBufferOffsetCS->Run(uiTechnique, uiGroups, 1, 1);
+    BSMeshCombinerComputeShader_pIndexBufferOffsetCS->Run(technique, groupDimX, 1, 1);
     if (!bAlreadyLocked && !BSGraphics_pCurContext->pLockedContext)
         BSGraphics_gRenderer.BSGraphics_Renderer_Unlock();
 }
@@ -387,12 +387,12 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
     cbDesc.origin.y = arVBufferData.origin->y;
     cbDesc.origin.z = arVBufferData.origin->z;
 
-    BSGraphics::StructuredBuffer* transforms = BSGraphics_gRenderer.CreateStructuredBuffer(
+    BSGraphics::StructuredBuffer* pshapeDataBuffer = BSGraphics_gRenderer.CreateStructuredBuffer(
         80, arVBufferData.transformCount, false, false, arVBufferData.transforms, false, false);
     if (!hasRenderContext && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Lock();
     }
-    BSGraphics_gRenderer.CSSetStructuredBufferSR(0, transforms);
+    BSGraphics_gRenderer.CSSetStructuredBufferSR(0, pshapeDataBuffer);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(1, arVBufferData.vertexTransformIndices);
     BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, arVBufferData.destination);
     BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&cbDesc), sizeof(cbDesc));
@@ -404,7 +404,7 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
     if (!hasRenderContext && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Unlock();
     }
-    BSGraphics_gRenderer.DecRef(transforms);
+    BSGraphics_gRenderer.DecRef(pshapeDataBuffer);
 }
 }   // namespace ns_BSMeshCombinerUtility_ProcessBuffers
 

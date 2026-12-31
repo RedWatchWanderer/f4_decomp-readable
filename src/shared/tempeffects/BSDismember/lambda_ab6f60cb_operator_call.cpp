@@ -433,40 +433,40 @@ public:
 // src: PDB 1.10.155 0x1402b3b00 (the lambda's call operator)
 BSVisit::BSVisitControl lambda_ab6f60cbc39b9cd0dc5a8242edfda9a3::operator()(NiAVObject* apObject) const
 {
-    if (NiNode* pNode = apObject->IsNode())
+    if (NiNode* pnode = apObject->IsNode())
     {
-        if (pNode->GetName().pData == FixedStrings_strLimbNodeName.pData)
+        if (pnode->GetName().pData == FixedStrings_strLimbNodeName.pData)
         {
-            *aRootNode = pNode;
+            *aRootNode = pnode;
             return BSVisit::SkipChildren;
         }
     }
     else
     {
-        BSSubIndexTriShape* pShape = apObject->IsSubIndexTriShape();
+        BSSubIndexTriShape* pshape = apObject->IsSubIndexTriShape();
 
-        if (!apObject->QNoDismember() && pShape)
+        if (!apObject->QNoDismember() && pshape)
         {
-            BSDismembermentLimbExtraData* pLimbData = static_cast<BSDismembermentLimbExtraData*>(pShape->GetExtraData(BSDismembermentLimbExtraData_sTag));
-            BSDismembermentExtraData* pDismemberData = static_cast<BSDismembermentExtraData*>(pShape->GetExtraData(BSDismembermentExtraData_sTag));
+            BSDismembermentLimbExtraData* pextra = static_cast<BSDismembermentLimbExtraData*>(pshape->GetExtraData(BSDismembermentLimbExtraData_sTag));
+            BSDismembermentExtraData* pdismembermentExtra = static_cast<BSDismembermentExtraData*>(pshape->GetExtraData(BSDismembermentExtraData_sTag));
             // Q14: whether any limb of this body part is already severed, read here and tested below, kept for the bytes (the PDB lists no such local)
-            const bool bAnySevered = pDismemberData ? pDismemberData->AnySeveredLimbObjectsForBodyPart(arInput.eLimb) : false;
+            const bool bfoundOldSeveredLimbObjects = pdismembermentExtra ? pdismembermentExtra->AnySeveredLimbObjectsForBodyPart(arInput.eLimb) : false;
 
-            if (pLimbData && pLimbData->iValue == arInput.eLimb)
+            if (pextra && pextra->iValue == arInput.eLimb)
                 return BSVisit::Continue;
-            if (bAnySevered)
+            if (bfoundOldSeveredLimbObjects)
                 return BSVisit::Continue;
-            if (!pShape->spSkinInstance.m_pObject)
+            if (!pshape->spSkinInstance.m_pObject)
                 return BSVisit::Continue;
             // Q14: the shape's segment data, kept for the bytes (the PDB lists no such local)
-            BSGeometrySegmentData* pSegmentData = pShape->GetSegmentData();
-            if (pSegmentData->GetSegmentEmpty(arInput.uiSeg, 0xff))
+            BSGeometrySegmentData* pseg = pshape->GetSegmentData();
+            if (pseg->GetSegmentEmpty(arInput.uiSeg, 0xff))
                 return BSVisit::Continue;
 
-            if (pShape->GetParent()->GetName().pData == FixedStrings_strSkinnedDecalNode.pData)
-                arDecalArray.Add(pShape);
+            if (pshape->GetParent()->GetName().pData == FixedStrings_strSkinnedDecalNode.pData)
+                arDecalArray.Add(pshape);
             else
-                arShapeArray.Add(pShape);
+                arShapeArray.Add(pshape);
         }
     }
 

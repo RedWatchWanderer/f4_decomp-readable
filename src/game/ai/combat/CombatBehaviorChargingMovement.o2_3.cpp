@@ -1228,7 +1228,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw> >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -1237,15 +1237,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1263,12 +1263,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -1453,7 +1453,7 @@ CombatNavmeshSearch::STATE
 CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw >::Search()
 {
     if (eState != STATE_FAILED) {
-        STATE state = STATE_FAILED;
+        STATE eresult = STATE_FAILED;
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
@@ -1462,15 +1462,15 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
-                state = STATE_SUCCESS;
+                eresult = STATE_SUCCESS;
             } else {
-                state = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
-                if (state == STATE_FAILED && pAlternateGoalNode) {
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
-                    state = STATE_SUCCESS;
+                    eresult = STATE_SUCCESS;
                 }
             }
-            if (state == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1488,12 +1488,12 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
                     } else {
-                        state = STATE_FAILED;
+                        eresult = STATE_FAILED;
                     }
                 }
             }
         }
-        eState = state;
+        eState = eresult;
     }
 
     if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
@@ -1533,27 +1533,27 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTa
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;
@@ -1573,27 +1573,27 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(HashTable* tab
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;
@@ -1626,29 +1626,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -1845,29 +1845,29 @@ struct CombatProblematicTargets_TargetArray : BSTArrayHeapAllocator, BSTArrayBas
 // destructor); false when the block could not grow.
 bool CombatProblematicTargets_TargetArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(CombatProblematicTargets::Target) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 8  /* sizeof(CombatProblematicTargets::Target) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(CombatProblematicTargets::Target) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(CombatProblematicTargets::Target) */);
         }
-        if (result) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         BSTArray_ConstructDefaultItems_CombatProblematicTargets(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_SetSize
 
@@ -2186,17 +2186,17 @@ template <>
 bool CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::SetupSearch(
     CombatNavmeshSearch* apSearch)
 {
-    bool result = CombatPathingRequest::SetupSearch(apSearch);
-    if (result)
+    bool bresult = CombatPathingRequest::SetupSearch(apSearch);
+    if (bresult)
     {
-        CombatPathingGoalPolicyCharge* goalPolicy = apSearch->GetGoalPolicy();
-        if (goalPolicy)
-            goalPolicy->CombatPathingGoalPolicyCharge_operator_assign(GoalData);
-        CombatPathingSearchPolicyCharge* searchPolicy = apSearch->GetSearchPolicy();
-        if (searchPolicy)
-            searchPolicy->CombatPathingSearchPolicyCharge_operator_assign(SearchData);
+        CombatPathingGoalPolicyCharge* pgoalPolicy = apSearch->GetGoalPolicy();
+        if (pgoalPolicy)
+            pgoalPolicy->CombatPathingGoalPolicyCharge_operator_assign(GoalData);
+        CombatPathingSearchPolicyCharge* psearchPolicy = apSearch->GetSearchPolicy();
+        if (psearchPolicy)
+            psearchPolicy->CombatPathingSearchPolicyCharge_operator_assign(SearchData);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyCharge
 
@@ -2243,26 +2243,26 @@ public:
 
 bool CombatPathingRequestGeneric::CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyWithdraw(CombatNavmeshSearch* apSearch)
 {
-    bool result = SetupSearch(apSearch);
-    if (result)
+    bool bresult = SetupSearch(apSearch);
+    if (bresult)
     {
-        CombatPathingGoalPolicyWithdraw* goal = apSearch->GetGoalPolicy<CombatPathingGoalPolicyWithdraw>();
-        if (goal)
+        CombatPathingGoalPolicyWithdraw* pgoalPolicy = apSearch->GetGoalPolicy<CombatPathingGoalPolicyWithdraw>();
+        if (pgoalPolicy)
         {
-            goal->a = GoalData.a;
-            goal->pos = GoalData.pos;
-            goal->quad = GoalData.quad;
+            pgoalPolicy->a = GoalData.a;
+            pgoalPolicy->pos = GoalData.pos;
+            pgoalPolicy->quad = GoalData.quad;
         }
-        CombatPathingSearchPolicyWithdraw* search = apSearch->GetSearchPolicy<CombatPathingSearchPolicyWithdraw>();
-        if (search)
+        CombatPathingSearchPolicyWithdraw* psearchPolicy = apSearch->GetSearchPolicy<CombatPathingSearchPolicyWithdraw>();
+        if (psearchPolicy)
         {
-            search->a = SearchData.a;
-            search->b = SearchData.b;
-            search->c = SearchData.c;
-            search->d = SearchData.d;
+            psearchPolicy->a = SearchData.a;
+            psearchPolicy->b = SearchData.b;
+            psearchPolicy->c = SearchData.c;
+            psearchPolicy->d = SearchData.d;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyWithdraw
 
@@ -2621,11 +2621,11 @@ public:
 // src: reasoned name (one instance of a template). Whether the owner has a target or its checker says yes.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(OrCheckOwner* owner)
 {
-    bool result = owner->target != 0;
-    if (!result && owner->checker->Check(owner)) {
-        result = true;
+    bool bresult = owner->target != 0;
+    if (!bresult && owner->checker->Check(owner)) {
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
 
@@ -2660,11 +2660,11 @@ public:
 // src: reasoned name (one instance of a template). Whether the owner has a target or its checker says yes.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(OrCheckOwner* owner)
 {
-    bool result = owner->target != 0;
-    if (!result && owner->checker->Check(owner)) {
-        result = true;
+    bool bresult = owner->target != 0;
+    if (!bresult && owner->checker->Check(owner)) {
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
@@ -2699,11 +2699,11 @@ public:
 // src: reasoned name (one instance of a template). Whether the owner has a target or its checker says yes.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(OrCheckOwner* owner)
 {
-    bool result = owner->target != 0;
-    if (!result && owner->checker->Check(owner)) {
-        result = true;
+    bool bresult = owner->target != 0;
+    if (!bresult && owner->checker->Check(owner)) {
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
@@ -2738,11 +2738,11 @@ public:
 // src: reasoned name (one instance of a template). Whether the owner has a target or its checker says yes.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(OrCheckOwner* owner)
 {
-    bool result = owner->target != 0;
-    if (!result && owner->checker->Check(owner)) {
-        result = true;
+    bool bresult = owner->target != 0;
+    if (!bresult && owner->checker->Check(owner)) {
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
@@ -2888,9 +2888,9 @@ void CombatBehaviorDynamicSelector<ConditionalChildSelector>::Update()
         if (pChildThread->uiStatus == 2) {
             return;
         }
-        unsigned int selected = ConditionalChildSelector::SelectChild(current->pActiveChild, (unsigned int)-1);
-        if (selected != uiCurrentChild) {
-            uiCurrentChild = selected;
+        unsigned int uinewChild = ConditionalChildSelector::SelectChild(current->pActiveChild, (unsigned int)-1);
+        if (uinewChild != uiCurrentChild) {
+            uiCurrentChild = uinewChild;
             pChildThread->Abort();
             CombatBehaviorController_pCurrentThread->uiFlags |= 1u;
         } else {

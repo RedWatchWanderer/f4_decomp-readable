@@ -148,7 +148,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
     uiloopEnd = 0;
     QSrc()->GetLoopPoints(uiloopStart, uiloopEnd);
 
-    unsigned int SampleIndexForDataOffset = QSrc()->GetSampleIndexForDataOffset(arPacket.uiDataOffset);
+    unsigned int uipacketStart = QSrc()->GetSampleIndexForDataOffset(arPacket.uiDataOffset);
     unsigned int uiDataOffset = arPacket.uiDataOffset; // Q14: the packet data offset, kept for the bytes (the PDB lists no such local); 832 B either way, but without it the end-offset addition's operand order differs
     unsigned int EndSampleIndex = QSrc()->GetSampleIndexForDataOffset(arPacket.uiPlaybackBufferUtilization + uiDataOffset);
 
@@ -158,14 +158,14 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
     if (353 == *QSrc()->pFormatTag)
     {
         wmaBuffer.PacketCount = submissionBuffer.AudioBytes / QSrc()->usBlockAlign;
-        unsigned int uiStartPacket = arPacket.uiDataOffset / QSrc()->usBlockAlign;
+        unsigned int uipacketIndex = arPacket.uiDataOffset / QSrc()->usBlockAlign;
         p_wmaBuffer = &wmaBuffer;
-        if (uiStartPacket != 0)
+        if (uipacketIndex != 0)
         {
-            unsigned int* pCumulative = QSrc()->pCumulativeBytes; // Q14: the cumulative packet byte array, kept for the bytes (the PDB lists no such local); 832 B with it, 845 B without
+            unsigned int* pdpdsArray = QSrc()->pCumulativeBytes; // Q14: the cumulative packet byte array, kept for the bytes (the PDB lists no such local); 832 B with it, 845 B without
             memset(arPacket.pDPDSPackets, 0, 0x118);
-            memcpy_s(arPacket.pDPDSPackets, 0x118, pCumulative + uiStartPacket, wmaBuffer.PacketCount * sizeof(unsigned int));
-            unsigned int uiAdjust = pCumulative[uiStartPacket - 1];
+            memcpy_s(arPacket.pDPDSPackets, 0x118, pdpdsArray + uipacketIndex, wmaBuffer.PacketCount * sizeof(unsigned int));
+            unsigned int uiAdjust = pdpdsArray[uipacketIndex - 1];
             for (unsigned int i = 0; i < wmaBuffer.PacketCount; ++i)
                 arPacket.pDPDSPackets[i] -= uiAdjust;
             wmaBuffer.pDecodedPacketCumulativeBytes = arPacket.pDPDSPackets;
@@ -178,26 +178,26 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
 
     if (iSeekSampleOffset != -1)
     {
-        submissionBuffer.PlayBegin = iSeekSampleOffset - SampleIndexForDataOffset;
+        submissionBuffer.PlayBegin = iSeekSampleOffset - uipacketStart;
     }
     else
     {
         if (((uiSoundTypeFlags & 0x800) != 0 || (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0)
-            && SampleIndexForDataOffset < uiloopStart
+            && uipacketStart < uiloopStart
             && EndSampleIndex > uiloopStart
             && spStreamState.pPtr->LoopState != Prologue)
         {
-            submissionBuffer.PlayBegin = uiloopStart - SampleIndexForDataOffset;
+            submissionBuffer.PlayBegin = uiloopStart - uipacketStart;
         }
     }
 
     if (((uiSoundTypeFlags & 0x800) != 0 || (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0)
-        && SampleIndexForDataOffset < uiloopEnd
+        && uipacketStart < uiloopEnd
         && EndSampleIndex >= uiloopEnd
         && iSeekSampleOffset < (int)uiloopEnd
         && ((unsigned char)(uiStateFlags >> 12) & 1) == 0)
     {
-        submissionBuffer.PlayLength = uiloopEnd - submissionBuffer.PlayBegin - SampleIndexForDataOffset;
+        submissionBuffer.PlayLength = uiloopEnd - submissionBuffer.PlayBegin - uipacketStart;
     }
 
     bool bSucceeded;

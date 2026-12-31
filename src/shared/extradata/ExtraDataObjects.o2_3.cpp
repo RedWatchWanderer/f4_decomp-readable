@@ -19,11 +19,11 @@ uint32_t BoolArrayScrap::Add(const bool& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<bool*>(data)[index]) bool(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<bool*>(data)[iindex]) bool(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_ExtraDataObjects
 

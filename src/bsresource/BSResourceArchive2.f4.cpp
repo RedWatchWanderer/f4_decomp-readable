@@ -3339,10 +3339,10 @@ BSResource::ErrorCode BSResource::Archive2::Index::AddDataFromReader(const DataR
    {
     s=arReader.pDataLoader->GetData(arReader.spStream,&ignored,sizeof(ignored));
     e.DataFileIndex=static_cast<unsigned char>(aDataFileIndex);
-    const char* name=arReader.QCurrentString();
-    if(name)
+    const char* pstring=arReader.QCurrentString();
+    if(pstring)
     {
-     e.StringName=name;
+     e.StringName=pstring;
      s=arReader.pStringLoader?arReader.pStringLoader->NextString(arReader.spStream):kUnsupported;
     }
     Tree& tree=Tr;

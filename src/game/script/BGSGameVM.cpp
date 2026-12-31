@@ -741,12 +741,12 @@ void GameVM::ForceFullUpdate( float aTimeInMS )
 	__int64 iDuration = (__int64)( BSPrecisionTimer_fFrequencyMS * aTimeInMS );
 	while ( BSPrecisionTimer::GetTimer() - iStart <= iDuration )
 	{
-		float fRemaining = (float)( iStart + iDuration - BSPrecisionTimer::GetTimer() ) * BSPrecisionTimer_fFrequencyMSRecip;
-		float fUpdate = fRemaining * kfUpdateShare;
-		float fDispatch = fRemaining * kfDispatchShare;
+		float remainingTime = (float)( iStart + iDuration - BSPrecisionTimer::GetTimer() ) * BSPrecisionTimer_fFrequencyMSRecip;
+		float fUpdate = remainingTime * kfUpdateShare;
+		float dispatchTime = remainingTime * kfDispatchShare;
 		Update( fUpdate );
-		DispatchRenderSafeCalls( fDispatch );
-		DispatchPostRenderCalls( fDispatch );
+		DispatchRenderSafeCalls( dispatchTime );
+		DispatchPostRenderCalls( dispatchTime );
 		pImpl->Update( 0.0f );
 	}
 }
@@ -1083,13 +1083,13 @@ struct GameVM
 bool GameVM::IsCompletelyFrozen()
 {
     BSSpinLock* lock = &this->lock;
-    bool result = false;
+    bool bretVal = false;
 
     lock->Lock(0);
 
     if (bFrozen != 0)
     {
-        result = pImpl->unk30();
+        bretVal = pImpl->unk30();
     }
 
     if (lock != 0)
@@ -1108,7 +1108,7 @@ bool GameVM::IsCompletelyFrozen()
         }
     }
 
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameVM_IsCompletelyFrozen
 
@@ -1374,15 +1374,15 @@ uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *
 
   int64_t formByNumericID;
 
-  uint64_t value2;
+  uint64_t hnpcHandle;
 
   formByNumericID = TESForm_GetFormByNumericID((uint64_t)(*arEvt));
 
   if ((formByNumericID != 0) && (*(char *)(formByNumericID + 0x1a) == '-')) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x1a0) + 0x38)))((uint64_t)((int64_t *)(self + 0x1a0)), (uint64_t)(0x2d), (uint64_t)(formByNumericID));
+    hnpcHandle = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x1a0) + 0x38)))((uint64_t)((int64_t *)(self + 0x1a0)), (uint64_t)(0x2d), (uint64_t)(formByNumericID));
 
-    GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),(uint64_t)(value2));
+    GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),(uint64_t)(hnpcHandle));
 
   }
 
@@ -4558,16 +4558,16 @@ public:
 void BaseCallbackAdapter::ReleasePendingResult()
 {
     PapyrusVariable retVal;
-    uint32_t remaining;
+    uint32_t remainingCalls;
     {
         BSAutoLock guard(&lock);
         if (pending)
             --pending;
-        remaining = pending;
-        if (!remaining)
+        remainingCalls = pending;
+        if (!remainingCalls)
             BSScript_Variable_Assign(&retVal, &result);
     }
-    if (!remaining)
+    if (!remainingCalls)
         OnAllResultsReady(&retVal);
     BSScript_Variable_Cleanup(&retVal);
 }
@@ -6190,14 +6190,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -6215,10 +6215,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ErrorLogger
 
@@ -6434,9 +6434,9 @@ void Registry::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFuncto
         acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
-    for (Node* node = head; node; node = node->next)
+    for (Node* pelem = head; pelem; pelem = pelem->next)
     {
-        akFunctor->bSuccess = akFunctor->bSuccess && GameScript_DelayFunctor_Save(node->data, akFunctor->rkStorage);
+        akFunctor->bSuccess = akFunctor->bSuccess && GameScript_DelayFunctor_Save(pelem->data, akFunctor->rkStorage);
         if (!akFunctor->bSuccess)
             break;
     }
@@ -6936,17 +6936,17 @@ struct EntryObject {
 
 int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTable* self, void (*aFunctor)(Entry*, void*), bool abFreeMemory)
 {
-    Entry* entry = self->entries;
-    if (entry != nullptr)
+    Entry* pentry = self->entries;
+    if (pentry != nullptr)
     {
         uint32_t remaining = self->count;
         while (remaining--)
         {
-            if (entry->unk10 != 0)
+            if (pentry->unk10 != 0)
             {
-                aFunctor(entry, &entry->object);
-                EntryObject* object = entry->object;
-                entry->unk10 = 0;
+                aFunctor(pentry, &pentry->object);
+                EntryObject* object = pentry->object;
+                pentry->unk10 = 0;
                 if (object != nullptr)
                 {
                     if (_InterlockedDecrement(&object->refCount) == 0)
@@ -6961,7 +6961,7 @@ int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTabl
                     }
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -7023,20 +7023,20 @@ struct EntryList
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_PackageFragments(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = list->entries;
-    if (entry != 0)
+    Entry* pentry = list->entries;
+    if (pentry != 0)
     {
-        uint32_t remaining = list->count;
-        if (remaining != 0)
+        uint32_t uisize = list->count;
+        if (uisize != 0)
         {
             do
             {
-                --remaining;
-                if (entry->payload != 0)
+                --uisize;
+                if (pentry->payload != 0)
                 {
-                    aFunctor(entry, &entry->holder);
-                    SharedHolder* holder = entry->holder;
-                    entry->payload = 0;
+                    aFunctor(pentry, &pentry->holder);
+                    SharedHolder* holder = pentry->holder;
+                    pentry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
                     {
                         GameScript_FragmentSystem_PackageFragments_dtor(holder);
@@ -7047,8 +7047,8 @@ void BSTScatterTableBase_KillTable_PackageFragments(EntryList* list, EntryCallba
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -7113,16 +7113,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
@@ -7130,8 +7130,8 @@ void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallbac
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7188,16 +7188,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    QuestFragments* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    QuestFragments* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_QuestStageFragments(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
@@ -7205,8 +7205,8 @@ void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallba
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7259,20 +7259,20 @@ struct EntryList
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_SceneFragments(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = list->entries;
-    if (entry != 0)
+    Entry* pentry = list->entries;
+    if (pentry != 0)
     {
-        uint32_t remaining = list->count;
-        if (remaining != 0)
+        uint32_t uisize = list->count;
+        if (uisize != 0)
         {
             do
             {
-                --remaining;
-                if (entry->payload != 0)
+                --uisize;
+                if (pentry->payload != 0)
                 {
-                    aFunctor(entry, &entry->holder);
-                    SharedHolder* holder = entry->holder;
-                    entry->payload = 0;
+                    aFunctor(pentry, &pentry->holder);
+                    SharedHolder* holder = pentry->holder;
+                    pentry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
                     {
                         GameScript_FragmentSystem_SceneFragments_dtor(holder);
@@ -7283,8 +7283,8 @@ void BSTScatterTableBase_KillTable_SceneFragments(EntryList* list, EntryCallback
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -7349,16 +7349,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
@@ -7366,8 +7366,8 @@ void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCal
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7411,17 +7411,17 @@ void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(Container* container, vo
 {
     Slot* slot = container->data;
     if (slot) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (slot->field_10) {
                     aFunctor(slot, &slot->field_08);
                     slot->field_10 = 0;
                     BSFixedString_dtor(slot);
                 }
                 ++slot;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = container->data;
@@ -7530,9 +7530,9 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (entries) {
         Unknown_Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 Unknown_Value* value = &entry->value;
                 aFunctor(entry, value);
@@ -7623,16 +7623,16 @@ struct ScatterTableBase {
 
 // src: PC_PDB_2019 0x14137aec0
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                aFunctor(cur->key, cur->value);
-                cur->~ScatterEntry();
+    ScatterEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->~ScatterEntry();
             }
-            ++cur;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSFree(entries);
@@ -7685,12 +7685,12 @@ void Table::BSTScatterTableBase_KillTable_UserLogDeleteFunctor(void* aFunctor, b
     Entry* entry = entries;
     if (entry)
     {
-        uint32_t n = count;
-        if (n)
+        uint32_t uisize = count;
+        if (uisize)
         {
             do
             {
-                --n;
+                --uisize;
                 if (entry->handle)
                 {
                     if (entry->object)
@@ -7699,7 +7699,7 @@ void Table::BSTScatterTableBase_KillTable_UserLogDeleteFunctor(void* aFunctor, b
                     entry->name.~BSFixedString_dtor_();
                 }
                 ++entry;
-            } while (n != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -11675,19 +11675,19 @@ uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefA
     BGSBaseAlias* typed = 0;
     if (arRefAlias && arRefAlias->GetTypeInfo()->id == BGSRefAlias_CollType) typed = arRefAlias;
     IObjectHandlePolicy* policy = vm->GetObjectHandlePolicy();
-    uint64_t handle = policy->EmptyHandle();
+    uint64_t hobjHandle = policy->EmptyHandle();
     if (typed) {
-        handle = policy->GetHandle(0xA5, arRefAlias);
-        if (handle != policy->EmptyHandle()) {
+        hobjHandle = policy->GetHandle(0xA5, arRefAlias);
+        if (hobjHandle != policy->EmptyHandle()) {
             ScriptArgsFunction builder;
             ::new (&builder) ArgsImpl(this);
             builder.impl = reinterpret_cast<FunctionImpl*>(&builder);
-            vm->DispatchMethodCall(handle, objectName, builder, functionName, callback);
+            vm->DispatchMethodCall(hobjHandle, objectName, builder, functionName, callback);
             if (builder.impl) builder.impl->DeleteThis(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));
         }
     } else {
-        handle = policy->GetHandle(0xA1, arRefAlias);
-        if (handle != policy->EmptyHandle()) vm->DispatchMethodCall(handle, objectName, *arguments, functionName, callback);
+        hobjHandle = policy->GetHandle(0xA1, arRefAlias);
+        if (hobjHandle != policy->EmptyHandle()) vm->DispatchMethodCall(hobjHandle, objectName, *arguments, functionName, callback);
     }
     return BSContainer::Continue;
 }
@@ -14336,13 +14336,13 @@ public:
 template <>
 bool BSTCommonLLMessageQueue<DelayFunctorPtr>::DoTryPop(DelayFunctorPtr& aMessage)
 {
-    BSTFreeListElem<DelayFunctorPtr>* head = pHead;
-    if (head) {
-        aMessage = head->elem;
-        pHead = head->next;
+    BSTFreeListElem<DelayFunctorPtr>* pElem = pHead;
+    if (pElem) {
+        aMessage = pElem->elem;
+        pHead = pElem->next;
         BSTFreeList<DelayFunctorPtr>* freeList = pFreeList;
-        head->elem.~DelayFunctorPtr();
-        freeList->Release(head);
+        pElem->elem.~DelayFunctorPtr();
+        freeList->Release(pElem);
         return true;
     }
     return false;
@@ -16500,11 +16500,11 @@ public:
     {
         long& initBarrier = BSTSingletonImplicit_ScriptFoundCallback_QInstance_initBarrier;
 
-        long state = initBarrier;
-        if (state != 2)
+        long witness = initBarrier;
+        if (witness != 2)
         {
-            state = _InterlockedCompareExchange(&initBarrier, 1, 0);
-            if (state == 1)
+            witness = _InterlockedCompareExchange(&initBarrier, 1, 0);
+            if (witness == 1)
             {
                 unsigned int spin = 0;
                 for (;;)
@@ -16517,7 +16517,7 @@ public:
                     else
                         Sleep(1);
                     const long newState = initBarrier;
-                    state = newState;
+                    witness = newState;
                     if (newState != 1)
                         break;
                 }
@@ -16531,7 +16531,7 @@ public:
             atexit(atexit_BSTSingletonImplicit_instance_ScriptFoundCallback);
         }
 
-        if (state == 0)
+        if (witness == 0)
         {
             _mm_mfence();
             initBarrier = 2;
@@ -16577,7 +16577,7 @@ void BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTa
 void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -16596,24 +16596,24 @@ void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_ErrorLogger
 

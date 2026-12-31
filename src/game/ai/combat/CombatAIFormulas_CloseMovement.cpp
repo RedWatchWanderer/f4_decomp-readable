@@ -357,31 +357,31 @@ float CombatUtilities_CalculateAttackRange(Actor* apTarget, Actor* apActor);
 void CombatAIFormulas::CalcAdvanceRanges(Actor* apActor, Actor* apTarget, CombatRange& arRange)
 {
     float fOffensiveMult = CalcModifiedOffensiveMult(apActor);
-    float fDefensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
+    float fdefensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
     if (CombatUtilities::IsTargetIncapacitated(apTarget))
-        fDefensiveMult *= fCombatAdvanceRadiusStaggerMult.uValue.f;
-    float fMult = fDefensiveMult - fOffensiveMult;
+        fdefensiveMult *= fCombatAdvanceRadiusStaggerMult.uValue.f;
+    float fmultDiff = fdefensiveMult - fOffensiveMult;
 
-    float fMinRange = Interpolate(fMult, fCombatAdvanceInnerRadiusMin.uValue.f,
+    float fMinRange = Interpolate(fmultDiff, fCombatAdvanceInnerRadiusMin.uValue.f,
         fCombatAdvanceInnerRadiusMid.uValue.f, fCombatAdvanceInnerRadiusMax.uValue.f);
-    float fMaxRange = Interpolate(fMult, fCombatAdvanceOuterRadiusMin.uValue.f,
+    float fMaxRange = Interpolate(fmultDiff, fCombatAdvanceOuterRadiusMin.uValue.f,
         fCombatAdvanceOuterRadiusMid.uValue.f, fCombatAdvanceOuterRadiusMax.uValue.f);
     arRange.fMinRange = fMinRange;
     arRange.fMaxRange = fMaxRange;
 
-    if (fMult > 0.0f)
+    if (fmultDiff > 0.0f)
     {
-        float fRangeOffset = 0.0f;
+        float foptimalRange = 0.0f;
         if (apActor->pCombatController)
-            fRangeOffset = apActor->pCombatController->pCombatInventory->fUnknown1B4;
+            foptimalRange = apActor->pCombatController->pCombatInventory->fUnknown1B4;
 
-        float fAttackRange = CombatUtilities_CalculateAttackRange(apTarget, apActor);
+        float ftargetAttackRange = CombatUtilities_CalculateAttackRange(apTarget, apActor);
         AITimeStamp flastAttackedTimestamp = apActor->pCombatController
             ? apActor->pCombatController->pCombatState->kLastAttackedTimestamp
             : AITimeStamp(real_ff7fffff);
 
-        if (fAttackRange > arRange.fMinRange + fRangeOffset
-            || fRangeOffset > arRange.fMinRange + fAttackRange
+        if (ftargetAttackRange > arRange.fMinRange + foptimalRange
+            || foptimalRange > arRange.fMinRange + ftargetAttackRange
             || AITimer_fTimer - flastAttackedTimestamp.fTimeStamp > fCombatAdvanceLastAttackedThreshold.uValue.f)
         {
             arRange = CombatRange(fCombatAdvanceInnerRadiusMid.uValue.f, fCombatAdvanceOuterRadiusMid.uValue.f);
@@ -456,8 +456,8 @@ extern "C" float real_40000000;
 
 extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* apActor)
 {
-    void* obj = Actor_GetCombatStyle(apActor);
-    float xmm6 = CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x80), fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
+    void* pcombatStyle = Actor_GetCombatStyle(apActor);
+    float xmm6 = CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0x80), fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
     float xmm0 = Actor_GetRadius(apActor) * real_40000000;
     if (xmm6 > xmm0) {
         xmm0 = xmm6;
@@ -584,10 +584,10 @@ float BSRandom_Float(float a, float b);
 
 float CombatAIFormulas_CalcFlankDistance()
 {
-    Settings* settings = Actor_GetCombatStyle();
-    float a = CombatAIFormulas_Interpolate(settings->first, fCombatFlankingDistanceMin_uValue_str, fCombatFlankingDistanceMax_uValue_str);
-    float b = CombatAIFormulas_Interpolate(settings->second, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
-    return (BSRandom_Float(-b, b) + real_3f800000) * a;
+    Settings* pcombatStyle = Actor_GetCombatStyle();
+    float a = CombatAIFormulas_Interpolate(pcombatStyle->first, fCombatFlankingDistanceMin_uValue_str, fCombatFlankingDistanceMax_uValue_str);
+    float fvariance = CombatAIFormulas_Interpolate(pcombatStyle->second, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
+    return (BSRandom_Float(-fvariance, fvariance) + real_3f800000) * a;
 }
 }   // namespace ns_CombatAIFormulas_CalcFlankDistance
 
@@ -687,11 +687,11 @@ extern const float real_3f800000;
 // src: PC_PDB_2019 0x14123c540
 float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
 {
-    TESCombatStyle* style = apActor->GetCombatStyle();
-    float base = LerpByFactor(style->fDistractMin, fCombatFlankingDistractDistanceMin_uValue_str, fCombatFlankingDistractDistanceMax_uValue_str);
-    float spread = LerpByFactor(style->fDistractVariance, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
-    base *= BSRandom_Float(-spread, spread) + real_3f800000;
-    return apTarget->GetRadius() + base;
+    TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
+    float fdistance = LerpByFactor(pcombatStyle->fDistractMin, fCombatFlankingDistractDistanceMin_uValue_str, fCombatFlankingDistractDistanceMax_uValue_str);
+    float fvariance = LerpByFactor(pcombatStyle->fDistractVariance, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
+    fdistance *= BSRandom_Float(-fvariance, fvariance) + real_3f800000;
+    return apTarget->GetRadius() + fdistance;
 }
 
 // @f4 0x14123c5e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:240

@@ -527,7 +527,7 @@ namespace PathingRequestClosestGoal
 
 bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arRequest, BSPathingSolution& arSolution) const
 {
-    bool bresult = false;
+    bool bret = false;
     BSTSmartPointer<BSNavmesh> spstartMesh;
     BSTSmartPointer<BSNavmesh> spgoalMesh;
     uint16_t usstartTri = 0xffff;
@@ -538,8 +538,8 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
         && arRequest.Start.GetNavMeshAndTriangle(spstartMesh, usstartTri) && arRequest.Goal.GetNavMeshAndTriangle(spgoalMesh, usgoalTri)) {
         ExpiredNavmeshesAutoReadLock lockNavmeshes;
         BSScrapArray<const BSNavmeshInfo*> allLoadedMeshes(32);
-        bresult = BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshInfos(allLoadedMeshes);
-        if (bresult) {
+        bret = BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshInfos(allLoadedMeshes);
+        if (bret) {
             BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
             BSScrapArray<BSFastNavmeshTriLocation> trianglePath(32);
             BSScrapArray<BSFastNavmeshEdgeHandle> edgePath(32);
@@ -553,10 +553,10 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
             goalNode.Location = arRequest.Goal.Location;
             BSNavmeshSearch triangleSearch;
             BSNavmeshSearchFilters filters(arRequest, allLoadedMeshes, ignoreBadNodes);
-            bresult = triangleSearch.BuildNodePath(startNode, goalNode, trianglePath, edgePath, filters, 0);
-            if (bresult) {
-                bresult = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->PiecewiseSmoothPath(arRequest, arSolution, startNode.Location, goalNode.Location, trianglePath, edgePath);
-                if (bresult) {
+            bret = triangleSearch.BuildNodePath(startNode, goalNode, trianglePath, edgePath, filters, 0);
+            if (bret) {
+                bret = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->PiecewiseSmoothPath(arRequest, arSolution, startNode.Location, goalNode.Location, trianglePath, edgePath);
+                if (bret) {
                     arSolution.VirtualPathingNodes.Add(BSPathingLocation(arRequest.Start));
                     arSolution.VirtualPathingNodes.Add(BSPathingLocation(arRequest.Goal));
                     arSolution.SetLoadedVirtualNodeIndices(0, 1);
@@ -564,7 +564,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
             }
         }
     }
-    return bresult;
+    return bret;
 }
 }   // namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPathToGoal
 
@@ -608,12 +608,12 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingLocation));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSPathingLocation));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSPathingLocation*>(data) + index) BSPathingLocation(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSPathingLocation*>(data) + iindex) BSPathingLocation(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add
 

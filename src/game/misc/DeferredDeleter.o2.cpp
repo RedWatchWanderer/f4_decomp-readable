@@ -2223,7 +2223,7 @@ void BSTObjectArenaHeapAlloc_Deallocate(Object* object, Node* node);
 void BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Object* object, bool abFreeMemory)
 {
     Node* node = object->unknown000;
-    Node* next = node->unknown800;
+    Node* pnext = node->unknown800;
     if (node == object->unknown010)
     {
         object->unknown008 = object;
@@ -2233,19 +2233,19 @@ void BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Ob
     }
     else
     {
-        object->unknown028 = next;
+        object->unknown028 = pnext;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(object, node);
-        object->unknown000 = next;
+        object->unknown000 = pnext;
     }
     else
     {
         Node* previous = object->unknown018;
         node->unknown800 = previous;
         Node* current = object->unknown000;
-        object->unknown000 = next;
+        object->unknown000 = pnext;
         object->unknown018 = current;
     }
 }
@@ -2273,23 +2273,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -2312,22 +2312,22 @@ struct Queue {
 };
 void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage
@@ -2349,22 +2349,22 @@ struct Queue {
 };
 void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(Queue* q, bool abFreeMemory) {
     Block* h = q->head;
-    Block* next = h->next;
+    Block* pnext = h->next;
     if (h == q->tail) {
         q->tailLink = &q->head;
         q->cur = 0;
         q->first = 0;
         q->tail = 0;
     } else {
-        q->first = (char*)next;
+        q->first = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
+        q->head = pnext;
     } else {
         h->next = q->freeList;
         q->freeList = q->head;
-        q->head = next;
+        q->head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc
@@ -2391,23 +2391,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -2435,23 +2435,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -2491,7 +2491,7 @@ struct BSTObjectArena : public BSTObjectArenaHeapAlloc
 void BSTObjectArena::RemoveHeadPage(bool abFreeMemory)
 {
     Page* pHead = this->pHead;
-    Page* pNext = pHead->pNext;
+    Page* pnext = pHead->pNext;
     if (pHead == this->pCurr)
     {
         this->ppTail = (Page**)this;
@@ -2501,18 +2501,18 @@ void BSTObjectArena::RemoveHeadPage(bool abFreeMemory)
     }
     else
     {
-        this->pCurrHeadPos = (char*)pNext;
+        this->pCurrHeadPos = (char*)pnext;
     }
     if (abFreeMemory)
     {
         this->BSTObjectArenaHeapAlloc_Deallocate(pHead);
-        this->pHead = pNext;
+        this->pHead = pnext;
     }
     else
     {
         pHead->pNext = this->pAvail;
         Page* oldHead = this->pHead;
-        this->pHead = pNext;
+        this->pHead = pnext;
         this->pAvail = oldHead;
     }
 }
@@ -2540,23 +2540,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -2584,23 +2584,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }
@@ -2628,23 +2628,23 @@ void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2
 void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 {
     QueuePage2048* page = queue->first;
-    QueuePage2048* next = page->next;
+    QueuePage2048* pnext = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
         queue->readPage = nullptr;
         queue->last = nullptr;
     } else {
-        queue->readPage = next;
+        queue->readPage = pnext;
     }
 
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->first = next;
+        queue->first = pnext;
     } else {
         page->next = queue->recycled;
         QueuePage2048* recycledPage = queue->first;
-        queue->first = next;
+        queue->first = pnext;
         queue->recycled = recycledPage;
     }
 }

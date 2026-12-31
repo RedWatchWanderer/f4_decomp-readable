@@ -412,32 +412,32 @@ inline float RoundUpToWholeFloat(float value)
 // src: PC_PDB_2019 0x14013c160
 void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
 {
-    float health = apRef->spExtraList.pPtr->GetObjectHealth();
-    if (health == -1.0f)
+    float fcurrentHealth = apRef->spExtraList.pPtr->GetObjectHealth();
+    if (fcurrentHealth == -1.0f)
         return;
 
     unsigned char healthPercent = static_cast<unsigned char>(
-        RoundUpToWholeFloat(health * 100.0f / pData->maxHealth));
-    unsigned char terminalPercent = 100;
+        RoundUpToWholeFloat(fcurrentHealth * 100.0f / pData->maxHealth));
+    unsigned char clastStageHealthPercent = 100;
     unsigned int selfDamage = 0;
     TESModel* model = 0;
     for (unsigned int i = 0; i < pData->stageCount; ++i)
     {
-        DestructibleObjectStage* stage = pData->stages[i];
-        if (stage->healthPercent < healthPercent)
+        DestructibleObjectStage* pstage = pData->stages[i];
+        if (pstage->healthPercent < healthPercent)
         {
             if (!selfDamage)
                 break;
-            if (stage->replacementModel)
-                model = stage->replacementModel;
+            if (pstage->replacementModel)
+                model = pstage->replacementModel;
         }
-        terminalPercent = stage->healthPercent;
-        selfDamage = stage->selfDamage;
+        clastStageHealthPercent = pstage->healthPercent;
+        selfDamage = pstage->selfDamage;
     }
 
-    if (terminalPercent < healthPercent)
+    if (clastStageHealthPercent < healthPercent)
     {
-        apRef->spExtraList.pPtr->SetObjectHealth(terminalPercent * 0.01f * pData->maxHealth);
+        apRef->spExtraList.pPtr->SetObjectHealth(clastStageHealthPercent * 0.01f * pData->maxHealth);
         if (model)
         {
             if (static_cast<bool>((apRef->sInGameFormFlags >> 2) & 1))
@@ -516,22 +516,22 @@ public:
 int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 {
     if (apRef) {
-        BGSDestructibleObjectForm* pForm = GetDestructionForm(apRef->data.objectReference);
-        DestructibleObjectData* pData = pForm ? pForm->pData : 0;
-        int iStage = 0;
-        if (pData) {
-            float fHealth = apRef->spExtraList->GetObjectHealth();
-            if (fHealth != -1.0f) {
-                float fPercent = fHealth * 100.0f / pForm->GetMaxHealth(apRef);
+        BGSDestructibleObjectForm* pdestform = GetDestructionForm(apRef->data.objectReference);
+        DestructibleObjectData* pdestdata = pdestform ? pdestform->pData : 0;
+        int i = 0;
+        if (pdestdata) {
+            float fhealth = apRef->spExtraList->GetObjectHealth();
+            if (fhealth != -1.0f) {
+                float fPercent = fhealth * 100.0f / pdestform->GetMaxHealth(apRef);
                 float fCeil = (float)(int)fPercent;
                 if (fCeil - fPercent < 0.0f)
                     fCeil += 1.0f;
                 uint8_t cPercent = (uint8_t)fCeil;
-                for (; iStage < pData->cNumStages; ++iStage) {
-                    if (pData->ppStages[iStage]->cHealthPercentage < cPercent)
-                        return iStage;
+                for (; i < pdestdata->cNumStages; ++i) {
+                    if (pdestdata->ppStages[i]->cHealthPercentage < cPercent)
+                        return i;
                 }
-                return pData->cNumStages;
+                return pdestdata->cNumStages;
             }
             return -1;
         }
@@ -574,12 +574,12 @@ struct DestructibleData {
 
 // src: PC_PDB_2019 0x14013cb10
 bool LocalFn(void* self) {
-    DestructibleData* data = BGSDestructibleObjectForm_GetDestructionForm(self);
-    if (data && data->list) {
-        uint32_t count = data->list->count;
+    DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(self);
+    if (pdestructionForm && pdestructionForm->list) {
+        uint32_t count = pdestructionForm->list->count;
         for (uint32_t i = 0; i < count; ++i) {
-            Explosive* exp = data->list->stages[i]->exp;
-            if (exp && exp->f128 >= fDangerousObjectExplosionRadius_uValue_str && exp->f120 >= fDangerousObjectExplosionDamage_uValue_str) {
+            Explosive* pexplosion = pdestructionForm->list->stages[i]->exp;
+            if (pexplosion && pexplosion->f128 >= fDangerousObjectExplosionRadius_uValue_str && pexplosion->f120 >= fDangerousObjectExplosionDamage_uValue_str) {
                 return true;
             }
         }
@@ -609,17 +609,17 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     uint8_t ** a4 = (uint8_t **)apOutExplosion;
     uint32_t *v1;
     uint8_t *self;
-    float v2;
+    float fcurrentHealth;
     float v3;
 
     v3 = 3.402823466e+38f;
     if ((((a1 != (uint8_t *)0x0) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && (((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != (uint8_t *)0x0 && (v1 = *(uint32_t **)(self + 8), v1 != (uint32_t *)0x0)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0)))) {
-        v2 = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
-        if (v2 == -1.0f) {
-            v2 = (float)*v1;
+        fcurrentHealth = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
+        if (fcurrentHealth == -1.0f) {
+            fcurrentHealth = (float)*v1;
         }
-        if (v2 > 0.0f) {
-            v3 = FloatCeil((v2 * 100.0f) / (float)*v1);
+        if (fcurrentHealth > 0.0f) {
+            v3 = FloatCeil((fcurrentHealth * 100.0f) / (float)*v1);
             v3 = ((BGSDestructibleObjectForm *)(self))->CalculateDangerousExplosionDamage((uint8_t)(int64_t)v3, afRequiredRadius, afRequiredDamage, (BGSExplosion **)(a4)) ;
         }
     }
@@ -692,31 +692,31 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                                                                          BGSExplosion** apOutExplosion,
                                                                          bool* apOutIsObjectBeingDestroyed)
 {
-    float fTime = 0.0f;
+    float fterminalTime = 0.0f;
     uint32_t uiDamagePerSecond = 0;
-    float fHealth = (float)pData->uiHealth * (float)acCurrentHealthPercentage * 0.01f;
+    float fcurrentHealth = (float)pData->uiHealth * (float)acCurrentHealthPercentage * 0.01f;
     for (uint32_t i = 0; i < pData->cNumStages; ++i) {
-        DestructibleObjectStage* pStage = pData->ppStages[i];
-        if (pStage->cHealthPercentage < acCurrentHealthPercentage) {
+        DestructibleObjectStage* pstage = pData->ppStages[i];
+        if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
             if (!uiDamagePerSecond) {
                 break;
             }
-            float fStageHealth = (float)pData->uiHealth * (float)pStage->cHealthPercentage * 0.01f;
-            fTime += (fHealth - fStageHealth) / (float)uiDamagePerSecond;
-            fHealth = fStageHealth;
+            float fnewHealth = (float)pData->uiHealth * (float)pstage->cHealthPercentage * 0.01f;
+            fterminalTime += (fcurrentHealth - fnewHealth) / (float)uiDamagePerSecond;
+            fcurrentHealth = fnewHealth;
             if (apOutIsObjectBeingDestroyed && !*apOutIsObjectBeingDestroyed) {
-                *apOutIsObjectBeingDestroyed = (pStage->cFlags >> 2) & 1;
+                *apOutIsObjectBeingDestroyed = (pstage->cFlags >> 2) & 1;
             }
-            BGSExplosion* pExplosion = pStage->pExplosion;
+            BGSExplosion* pExplosion = pstage->pExplosion;
             if (pExplosion && afRequiredRadius <= pExplosion->Data.fOuterRadius &&
                 afRequiredDamage <= pExplosion->Data.fDamage) {
                 if (apOutExplosion) {
                     *apOutExplosion = pExplosion;
                 }
-                return fTime;
+                return fterminalTime;
             }
         }
-        uiDamagePerSecond = pStage->uiSelfDamagePerSecond;
+        uiDamagePerSecond = pstage->uiSelfDamagePerSecond;
     }
     return -1.0f;
 }
@@ -765,22 +765,22 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* apRef, floa
 {
 	if (!apRef || afHealth == 0.0f)
 		return 0;
-	BGSDestructibleObjectForm* pForm = GetDestructionForm(apRef->pObjectReference);
-	if (!pForm)
+	BGSDestructibleObjectForm* pdestruct = GetDestructionForm(apRef->pObjectReference);
+	if (!pdestruct)
 		return 0;
-	DestructibleObjectData* pData = pForm->pData;
-	if (!pData)
+	DestructibleObjectData* pdata = pdestruct->pData;
+	if (!pdata)
 		return 0;
-	const float fPercent = afHealth * 100.0f / (float)pForm->GetMaxHealth(apRef);
+	const float fPercent = afHealth * 100.0f / (float)pdestruct->GetMaxHealth(apRef);
 	const uint8_t ucPercent = (uint8_t)NiCeil(fPercent);
-	unsigned int uiDamage = 0;
-	for (unsigned int i = 0; i < pData->numStages; ++i) {
-		DestructibleObjectStage* pStage = pData->stagesArray[i];
-		if (pStage->cHealthPercentage < ucPercent)
+	unsigned int uidamagePerSecond = 0;
+	for (unsigned int i = 0; i < pdata->numStages; ++i) {
+		DestructibleObjectStage* pstage = pdata->stagesArray[i];
+		if (pstage->cHealthPercentage < ucPercent)
 			break;
-		uiDamage = pStage->iSelfDamagePerSecond;
+		uidamagePerSecond = pstage->iSelfDamagePerSecond;
 	}
-	return uiDamage;
+	return uidamagePerSecond;
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetSelfDamage
 
@@ -1164,10 +1164,10 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                 tes_2->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
                 if (apRef->Get3D())
                 {
-                    NiAVObject* p3D = apRef->Get3D();
-                    if (p3D)
+                    NiAVObject* pav = apRef->Get3D();
+                    if (pav)
                     {
-                        NiAVObject* pNode = p3D->v004();
+                        NiAVObject* pNode = pav->v004();
                         if (pNode && TestBit(pNode->uiFlags, 14))
                         {
                             NiAVObject* pGeom = pNode->IsFadeNode();

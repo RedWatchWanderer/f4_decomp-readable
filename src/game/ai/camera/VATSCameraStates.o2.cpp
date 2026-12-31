@@ -51,19 +51,19 @@ bool GetBoundValues(const TESObjectREFR& arRefr, NiPoint3& arCenter, float& arMa
 {
     const float unitsPerMeter = 69.99125f;
     const float margin = 30.0f;
-    const Actor* actor = arRefr.cFormType == 0x41 ? static_cast<const Actor*>(&arRefr) : 0;
-    AIProcess* process = actor ? getProcess(*actor) : 0;
-    if (process) {
-        bhkNPCollisionObject* poseBound = AIProcess_GetPoseBound(process);
+    const Actor* pactor = arRefr.cFormType == 0x41 ? static_cast<const Actor*>(&arRefr) : 0;
+    AIProcess* paiProcess = pactor ? getProcess(*pactor) : 0;
+    if (paiProcess) {
+        bhkNPCollisionObject* pposeBound = AIProcess_GetPoseBound(paiProcess);
         hkAabb aabb;
-        if (poseBound && bhkNPCollisionObject_GetAabb(poseBound, aabb)) {
-            hkVector4f extents, center;
+        if (pposeBound && bhkNPCollisionObject_GetAabb(pposeBound, aabb)) {
+            hkVector4f extents, centerHK;
             aabb.getExtents(extents);
-            aabb.getCenter(center);
+            aabb.getCenter(centerHK);
             arMaxExtent = extents.horizontalMax<3>().getReal() * unitsPerMeter + margin;
-            arCenter.x = center.getComponent(0).getReal() * unitsPerMeter;
-            arCenter.y = center.getComponent(1).getReal() * unitsPerMeter;
-            arCenter.z = center.getComponent(2).getReal() * unitsPerMeter;
+            arCenter.x = centerHK.getComponent(0).getReal() * unitsPerMeter;
+            arCenter.y = centerHK.getComponent(1).getReal() * unitsPerMeter;
+            arCenter.z = centerHK.getComponent(2).getReal() * unitsPerMeter;
             return true;
         }
         return false;

@@ -1114,16 +1114,16 @@ struct BSAudioManager {
 // Creates a task for the request and posts its start message.
 bool BSAudioManager::BSAudioManager_GetSoundHandleFromResolution(BSSoundHandle* arHandle, Resolution* arRes, uint32_t auiUsageFlags) {
     uint32_t serial = _InterlockedIncrement(&uiNextID);
-    BSGameSound* task = GetGameSoundFromResolution(arRes, auiUsageFlags, serial);
-    if (task) {
-        SetInitialMapEntry(task->id, arRes->type, &StateMapRWLock, list);
-        BSAudioManager_ComposeMessage(0x16, task->id, 0, task, 0, &NiPoint3_ZERO);
+    BSGameSound* pnewSound = GetGameSoundFromResolution(arRes, auiUsageFlags, serial);
+    if (pnewSound) {
+        SetInitialMapEntry(pnewSound->id, arRes->type, &StateMapRWLock, list);
+        BSAudioManager_ComposeMessage(0x16, pnewSound->id, 0, pnewSound, 0, &NiPoint3_ZERO);
         BSSoundHandle result;
-        result.id = task->id;
+        result.id = pnewSound->id;
         result.generation = 0;
         *arHandle = result;
     }
-    return task != 0;
+    return pnewSound != 0;
 }
 }   // namespace ns_BSAudioManager_GetSoundHandleFromResolution
 
@@ -4358,17 +4358,17 @@ void ApplyResolutionToGameSound(
         signed char variance = arResolution.pPlayback->GetFrequencyVariance();
         apSound->SetFrequency((float)variance * real_3c23d70a + real_3f800000);
 
-        unsigned short attenuation = arResolution.pPlayback->GetStaticAttenuation();
-        unsigned char randomRange = arResolution.pPlayback->GetAttenuationVariance();
-        if (randomRange) {
+        unsigned short usstatAttn = arResolution.pPlayback->GetStaticAttenuation();
+        unsigned char ucstatAttnVar = arResolution.pPlayback->GetAttenuationVariance();
+        if (ucstatAttnVar) {
             unsigned int random = BSRandom::UnsignedInt(
-                (unsigned int)((float)randomRange * real_42c80000));
+                (unsigned int)((float)ucstatAttnVar * real_42c80000));
             unsigned int maximum = 0xffffu;
-            unsigned int value = random + attenuation;
-            attenuation = (unsigned short)((value < maximum) ? value : maximum);
+            unsigned int value = random + usstatAttn;
+            usstatAttn = (unsigned short)((value < maximum) ? value : maximum);
         }
         apSound->ucFreqVariance = arResolution.pPlayback->GetPriority();
-        apSound->usDistanceAttenuation = attenuation;
+        apSound->usDistanceAttenuation = usstatAttn;
         apSound->SetVolume(apSound->fCurrentVolume);
     }
     apSound->SetOutputModel(arResolution.pOutput);
@@ -4391,20 +4391,20 @@ extern "C" void* GetGameSoundFromResolution(Cls* arResolution, uint32_t auiFlags
 {
     void* mgr = tPlatformInstanceS;
     void** vtbl = *reinterpret_cast<void***>(mgr);
-    void* result = reinterpret_cast<void*(*)(void*, void*)>(vtbl[3])(mgr, arResolution);
-    void* rbx = result;
-    if (result != nullptr) {
-        uint32_t r9d = arResolution->flags;
+    void* presult = reinterpret_cast<void*(*)(void*, void*)>(vtbl[3])(mgr, arResolution);
+    void* rbx = presult;
+    if (presult != nullptr) {
+        uint32_t uiflags = arResolution->flags;
         if ((auiFlags & 7) != 0) {
-            r9d &= 0xfffffff8U;
+            uiflags &= 0xfffffff8U;
         }
         if ((auiFlags & 0x3800) != 0) {
-            r9d &= 0xffffc7ffU;
+            uiflags &= 0xffffc7ffU;
         }
-        r9d |= auiFlags;
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x94) = r9d;
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x90) = auiID;
-        ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor(result, arResolution);
+        uiflags |= auiFlags;
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(presult) + 0x94) = uiflags;
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(presult) + 0x90) = auiID;
+        ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor(presult, arResolution);
         return rbx;
     }
     return nullptr;
@@ -6453,7 +6453,7 @@ struct Table {
 // src: PC_PDB_2019 0x141ad6160
 bool Table::ConditionalRemoveAt(Entry* apTable, uint32_t auiHashValue, const uint32_t& arKey, void* arFunctor) {
     (void)arFunctor;
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         uint32_t mask = capacity - 1;
         Entry* cur = &apTable[auiHashValue & mask];
@@ -6462,7 +6462,7 @@ bool Table::ConditionalRemoveAt(Entry* apTable, uint32_t auiHashValue, const uin
             Entry* prev = 0;
             do {
                 if (cur->key == k) {
-                    removed = true;
+                    bresult = true;
                     Entry* next = cur->next;
                     Entry* sentinel_val = sentinel;
                     if (next == sentinel_val) {
@@ -6494,10 +6494,10 @@ bool Table::ConditionalRemoveAt(Entry* apTable, uint32_t auiHashValue, const uin
                     prev = cur;
                     cur = cur->next;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!bresult && cur != sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2
 
@@ -10148,9 +10148,9 @@ void BSTScatterTableBase_KillTable_uint_BSGameSound(PoolOwner* owner, void (*aFu
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -10188,9 +10188,9 @@ void BSTScatterTableBase_KillTable_uint_BSMultisound(PoolOwner* owner, void (*aF
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -10228,9 +10228,9 @@ void BSTScatterTableBase_KillTable_uint_BSSoundInfo(PoolOwner* owner, void (*aFu
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -10273,9 +10273,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_SndCallbackEntry(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -10326,10 +10326,10 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
 {
     Entry* entry = static_cast<Entry*>(self->unk20);
     if (entry != nullptr) {
-        uint32_t count = self->unk04;
-        if (count != 0) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
             do {
-                --count;
+                --uisize;
                 if (entry->unk10 != nullptr) {
                     aFunctor(entry, &entry->unk08);
                     void* ref = entry->unk08;
@@ -10344,7 +10344,7 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
                     }
                 }
                 entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
             void* block = self->unk20;
@@ -10394,10 +10394,10 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
 {
     Entry* entry = static_cast<Entry*>(self->unk20);
     if (entry != nullptr) {
-        uint32_t count = self->unk04;
-        if (count != 0) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
             do {
-                --count;
+                --uisize;
                 if (entry->unk10 != nullptr) {
                     aFunctor(entry, &entry->unk08);
                     void* ref = entry->unk08;
@@ -10412,7 +10412,7 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
                     }
                 }
                 entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
             void* block = self->unk20;
@@ -10487,15 +10487,15 @@ void HashMap::BSTScatterTableBase_KillTable_uint_NiPointer_NiAVObject(void (*aFu
 {
 	if (m_entries)
 	{
-		HashMapEntry* entry = m_entries;
-		for (uint32_t count = m_capacity; count; ++entry)
+		HashMapEntry* pentry = m_entries;
+		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
-			--count;
-			if (entry->m_next)
+			--uisize;
+			if (pentry->m_next)
 			{
-				aFunctor(entry, &entry->m_value);
-				NiAVObject* object = entry->m_value.m_object;
-				entry->m_next = 0;
+				aFunctor(pentry, &pentry->m_value);
+				NiAVObject* object = pentry->m_value.m_object;
+				pentry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
@@ -10557,16 +10557,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
+    Entry* pentry = table->entries;
+    if (pentry) {
         uint32_t remaining = table->count;
         if (remaining != 0) {
             do {
                 --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_BSISoundCategoryUtils(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
@@ -10574,7 +10574,7 @@ void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCall
                         }
                     }
                 }
-                ++entry;
+                ++pentry;
             } while (remaining != 0);
         }
         if (abFreeMemory) {
@@ -10626,13 +10626,13 @@ static inline void ReleaseStorage(TableEntry* entries)
 
 void BSTScatterTableBase_KillTable_BSISoundOutputModel_float(EntryTable* table, EntryVisitor aFunctor, bool abFreeMemory)
 {
-    TableEntry* entry = table->entries;
-    if (entry) {
-        for (uint32_t remaining = table->capacity; remaining; ++entry) {
-            --remaining;
-            if (entry->next) {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
+    TableEntry* pentry = table->entries;
+    if (pentry) {
+        for (uint32_t uisize = table->capacity; uisize; ++pentry) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
             }
         }
         if (abFreeMemory) {
@@ -10661,9 +10661,9 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSISoundOutputModel(PoolOwner* own
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -10706,9 +10706,9 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_NiAVObject_NiPoint3(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
+        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        while (uisize != 0) {
+            --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -10752,19 +10752,19 @@ extern void BSFixedString_dtor(SlotEntry* entry);
 
 void BSTScatterTableBase_KillTable_BSAudio(SlotTable* table, SlotCallback aFunctor, bool abFreeMemory)
 {
-    SlotEntry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    SlotEntry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                remaining--;
-                if (entry->payload != 0) {
-                    aFunctor(entry, entry->field_8);
-                    entry->payload = 0;
-                    BSFixedString_dtor(entry);
+                uisize--;
+                if (pentry->payload != 0) {
+                    aFunctor(pentry, pentry->field_8);
+                    pentry->payload = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                entry++;
-            } while (remaining != 0);
+                pentry++;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             table->count = 0;
@@ -10833,10 +10833,10 @@ void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(FadeTable* table, FadeF
     FadeEntry* pEntry = table->pTable;
     if (pEntry != nullptr)
     {
-        unsigned int i = table->uiSize;
-        for (; i != 0; ++pEntry)
+        unsigned int uisize = table->uiSize;
+        for (; uisize != 0; ++pEntry)
         {
-            --i;
+            --uisize;
             if (pEntry->pNext != nullptr)
             {
                 aFunctor(&pEntry->Key, &pEntry->Value);
@@ -10915,10 +10915,10 @@ void BSTScatterTableBase_KillTable_lambda_081cffc0(Table* table, int aFunctor, b
     Entry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
-            --remaining;
+            --uisize;
             if (entry->next != 0)
             {
                 tPlatformInstanceS->ReleaseGameSound(entry->value);
@@ -10974,11 +10974,11 @@ void BSTScatterTableBase_KillTable_BSMultisound_BSContainer(Container* container
 {
     Entry* entries = container->entries;
     if (entries) {
-        uint32_t remaining = container->count;
-        if (remaining != 0) {
+        uint32_t uisize = container->count;
+        if (uisize != 0) {
             Entry* entry = entries;
             do {
-                --remaining;
+                --uisize;
                 if (entry->flag) {
                     void* data = entry->data;
                     if (data) {
@@ -10990,7 +10990,7 @@ void BSTScatterTableBase_KillTable_BSMultisound_BSContainer(Container* container
                     entry->flag = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* storage = container->entries;
@@ -11044,9 +11044,9 @@ struct BlockMap {
 uint32_t BSTScatterTableBase_KillTable_BSSoundInfo_BSContainer(BlockMap* map, void* aFunctor, bool abFreeMemory) {
     BlockSlot* slots = map->slots;
     if (slots) {
-        uint32_t remaining = map->capacity;
+        uint32_t uisize = map->capacity;
         BlockSlot* slot = slots;
-        while (remaining--) {
+        while (uisize--) {
             if (slot->next) {
                 void* block = slot->block;
                 GetMemoryManager().Deallocate(block, false);
@@ -11132,32 +11132,32 @@ bool BSTScatterTableKernel_SetAt_BSGameSound_NoOpPreviousValueFunctor(HashTable*
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSGameSound(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSGameSound(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -11213,32 +11213,32 @@ bool BSTScatterTableKernel_SetAt_BSMultisound_NoOpPreviousValueFunctor(HashTable
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSMultisound(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSMultisound(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -11294,32 +11294,32 @@ bool BSTScatterTableKernel_SetAt_BSSoundInfo_NoOpPreviousValueFunctor(HashTable*
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSSoundInfo(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSSoundInfo(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(pentry, phead->next, aKey, aValue);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -11936,32 +11936,32 @@ bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunc
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }

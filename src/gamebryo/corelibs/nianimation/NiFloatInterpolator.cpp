@@ -274,9 +274,9 @@ public:
 NiFloatInterpolator* NiFloatInterpolator_CreateObject()
 {
     ContextSave context(0x74);
-    NiFloatInterpolator* obj = new NiFloatInterpolator();
+    NiFloatInterpolator* pkObject = new NiFloatInterpolator();
     context.Restore();
-    return obj;
+    return pkObject;
 }
 }   // namespace ns_NiFloatInterpolator_CreateObject
 
@@ -647,14 +647,14 @@ void NiFloatData_GetSequenceData(NiFloatData_c1e260* data, float aStartTime, flo
 // src: PC_PDB_2019 0x141c1e260
 NiInterpolator* NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) throw()
 {
-    NiFloatInterpolator* interp = static_cast<NiFloatInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
-    if (m_spFloatData && interp) {
+    NiFloatInterpolator* pseqInterp = static_cast<NiFloatInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
+    if (m_spFloatData && pseqInterp) {
         NiPointer_141c1e260<NiFloatData_c1e260> spnewFloatData;
         NiFloatData_GetSequenceData(m_spFloatData.operator->(), aStartTime, aEndTime, &spnewFloatData);
-        interp->m_spFloatData = spnewFloatData;
-        interp->m_uiLastIdx = 0;
+        pseqInterp->m_spFloatData = spnewFloatData;
+        pseqInterp->m_uiLastIdx = 0;
     }
-    return interp;
+    return pseqInterp;
 }
 }   // namespace ns_NiFloatInterpolator_GetSequenceInterpolator
 

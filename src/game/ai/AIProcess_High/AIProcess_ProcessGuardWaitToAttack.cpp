@@ -233,9 +233,9 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
         !TestFlag(*reinterpret_cast<const unsigned *>(warned->m_uFlags), 31) &&
         warned->nLifeState != 3) {
       IAIWorldLocation *immediate = apData->pAttackImmediatelyArea,
-                       *attack = apData->pWarnAndAttackArea, *warn = apData->pWarnOnlyArea;
+                       *pwarnAndAttackArea = apData->pWarnAndAttackArea, *warn = apData->pWarnOnlyArea;
       bool inImmediate = immediate ? immediate->Contains(warned) : false;
-      bool inAttack = inImmediate || (attack && attack->Contains(warned));
+      bool inAttack = inImmediate || (pwarnAndAttackArea && pwarnAndAttackArea->Contains(warned));
       bool inWarn = warn ? warn->Contains(warned) : false;
       bool waiting = apData->bWaitingForWarnAnimToFinish;
       if (!inAttack && !inWarn && !inImmediate) {

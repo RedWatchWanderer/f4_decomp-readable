@@ -2129,8 +2129,8 @@ unsigned Find<const CombatStaticBlackboardMemberBase*, MemberPredicate, BSTArray
     unsigned aiStartIndex, MemberPredicate& arFunctor)
 {
     unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
         const CombatStaticBlackboardMemberBase* const* entries = static_cast<const CombatStaticBlackboardMemberBase* const*>(arArray.data);
         if (arFunctor(entries[i], arValue))
             found = i;
@@ -2432,11 +2432,11 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWaitForMovementRequest(char* object)
 {
-    Context* context = CombatBehaviorController_pCurrentThread;
+    Context* pthread = CombatBehaviorController_pCurrentThread;
     CombatDelegateBase delegate;
-    CombatPtr_ctor_CombatBehaviorThread(&delegate, context, object ? object - 1 : 0);
+    CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest;
-    CombatEventSource_Register(context->manager->target, CombatEventT_CombatMovementRequestEvent_uiEventID, &delegate);
+    CombatEventSource_Register(pthread->manager->target, CombatEventT_CombatMovementRequestEvent_uiEventID, &delegate);
     return object;
 }
 }   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorWaitForMovementRequest
@@ -2717,12 +2717,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(
 // its part; returns the object.
 LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(LayoutData8* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -3054,8 +3054,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(void* obje
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -3841,17 +3841,17 @@ inline bool HasPendingMovement(uint32_t flags)
 
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(CombatBehaviorContext* context)
 {
-    CombatBehaviorContextData* active = CombatBehaviorController_pCurrentThread;
-    if (active->movementState == 2)
+    CombatBehaviorContextData* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->movementState == 2)
     {
-        const uint32_t flags = active->flags;
+        const uint32_t flags = pthread->flags;
         if (HasPendingMovement(flags))
         {
-            const CombatBehaviorContextData* child = active->child;
+            const CombatBehaviorContextData* child = pthread->child;
             if (!child || child->movementState != 2)
             {
-                active->movementState = 0;
-                active->flags = flags & ~8u;
+                pthread->movementState = 0;
+                pthread->flags = flags & ~8u;
             }
         }
     }
@@ -4780,9 +4780,9 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 // the flag.
 void CombatBehaviorAccessors::Finish(bool flag)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(state, flag);
-    CombatBehaviorThread_Ascend(state);
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(pthread, flag);
+    CombatBehaviorThread_Ascend(pthread);
 }
 
 
@@ -5244,15 +5244,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextMovemen
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextMovementRequest & 1)) {
@@ -5260,7 +5260,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextMovementRequest = 2;
     }
@@ -5441,10 +5441,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(Owner*
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest
@@ -5648,12 +5648,12 @@ public:
 template <class T, class E>
 void CombatBehaviorWaitForEventBase<T, E>::Update()
 {
-    CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
-    if (pThread->GetAscendingUpdate()) {
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->GetAscendingUpdate()) {
         const bool bSucc = CombatBehaviorController_pCurrentThread->IsSucceeded(); if ((bSucc && Flags.Get1()) || (!bSucc && Flags.Get0())) {
             CombatBehaviorController_pCurrentThread->SetFailed(false);
             Flags.flags |= 4;
-            pThread->uiFlags |= 1;
+            pthread->uiFlags |= 1;
         } else {
             CombatBehaviorController_pCurrentThread->Ascend();
         }

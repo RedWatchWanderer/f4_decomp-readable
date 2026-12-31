@@ -580,9 +580,9 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
         case kOBTE:
         case kOBLT:
         case kOBML: {
-            void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
-            if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, apFile);
+            void* ptemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
+            if (ptemplate)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case kMODS: {
@@ -751,14 +751,14 @@ int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* out, const cha
 bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemActivated, BSString* arstrResultString)
 {
     if (!TESObjectREFR_GetInaccessible(apItemActivated)) {
-        const char* name1 = BGSLocalizedString_QEmpty(&door->name1)
+        const char* popentext = BGSLocalizedString_QEmpty(&door->name1)
             ? sOpen_uValue_str
             : BGSLocalizedString_QString(&door->name1);
         const char* name2 = BGSLocalizedString_QEmpty(&door->name2)
             ? sClose_uValue_str
             : BGSLocalizedString_QString(&door->name2);
 
-        DoorTeleport* teleport = TESObjectREFR_GetTeleport(apItemActivated);
+        DoorTeleport* ptele = TESObjectREFR_GetTeleport(apItemActivated);
         ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
         REFR_LOCK* lock;
         if (extraLock) {
@@ -768,18 +768,18 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
             lock = TESObjectREFR_GetLock(apItemActivated);
         }
 
-        bool showLock = lock != 0 && (lock->cFlags & 1) != 0
+        bool blocked = lock != 0 && (lock->cFlags & 1) != 0
             && !TESObjectDOOR_CanActorIgnoreLock(apItemActivated, pPlayer_2, true, true);
         int lockLevel = lock ? REFR_LOCK_GetLockLevel(lock, apItemActivated) : 9;
 
-        if (teleport) {
+        if (ptele) {
             if ((door->cFlags & 0x40) == 0) {
                 BGSLocalizedString teleName;
                 BSFixedStringCS_ctor_2(&teleName, ExtraDataList_GetTeleportName(apItemActivated->spExtraList));
                 if (BGSLocalizedString_QLength(&teleName) == 0)
-                    BSFixedStringCS_operator_assign(&teleName, DoorTeleportData_GetTeleportCellMapName(teleport));
+                    BSFixedStringCS_operator_assign(&teleName, DoorTeleportData_GetTeleportCellMapName(ptele));
 
-                if (showLock) {
+                if (blocked) {
                     if (REFR_LOCK_IsInaccessible(lockLevel)) {
                         const char* label = pLockLevelNames[lockLevel]->label;
                         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3,
@@ -795,13 +795,13 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                     }
                 } else {
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2,
-                        BGSLocalizedString_QString((const BSFixedString *)(&teleName)), name1);
+                        BGSLocalizedString_QString((const BSFixedString *)(&teleName)), popentext);
                 }
                 BSFixedStringCS_dtor(&teleName);
             }
         } else {
             uint32_t kind = BGSOpenCloseForm_GetOpenState(apItemActivated);
-            if (showLock) {
+            if (blocked) {
                 if (REFR_LOCK_IsInaccessible(lockLevel)) {
                     const char* label = pLockLevelNames[lockLevel]->label;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_3, TESObjectREFR_GetDisplayFullName(apItemActivated), label);
@@ -816,7 +816,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
             } else {
                 uint32_t adjustedKind = kind - 1;
                 if (adjustedKind > 1) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), name1);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), popentext);
                 } else {
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, &str_s_s_2, TESObjectREFR_GetDisplayFullName(apItemActivated), name2);
                 }
@@ -1075,7 +1075,7 @@ void TESObjectDOOR::HandlePlayerTeleport(
       NotifyQuickContainer(&BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->source, event);
       DoorTeleportData *teleport = spdoorref->GetTeleport();
       if (teleport) {
-        TESObjectCELL *interior = teleport->GetTeleportCell();
+        TESObjectCELL *ptelcell = teleport->GetTeleportCell();
         TESWorldSpace *world = teleport->GetTeleportWorldSpace();
         PLAYER_TARGET_LOC loc;
         loc.bIsValid = true;
@@ -1084,8 +1084,8 @@ void TESObjectDOOR::HandlePlayerTeleport(
         loc.bResetWeather = false;
         loc.pfnArrivalFunc = DoorTeleportPlayerArrivalCallback;
         loc.iArrivalFuncData = reinterpret_cast<__int64>(spdoorref);
-        if (interior && interior->IsInterior()) {
-          loc.pInterior = interior;
+        if (ptelcell && ptelcell->IsInterior()) {
+          loc.pInterior = ptelcell;
           BSTSingletonSDMBase_pinstanceS_ProcessLists->enteringInterior = true;
         } else
           loc.pWorld = world;
@@ -1180,24 +1180,24 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
                                                        float afMoralityMult) const {
     COMMAND_REFUSAL_TYPE eUseItem = CommandAccepted;
     DoorTeleportData* teleport = apItemActivated->GetTeleport();
-    REFR_LOCK* lock = apItemActivated->GetLock();
+    REFR_LOCK* pLock = apItemActivated->GetLock();
     if (apActor->pRace->Data.GetFlag(20)) {
         eUseItem = CannotUseDoor;
-    } else if (lock && (lock->cFlags & 1)) {
+    } else if (pLock && (pLock->cFlags & 1)) {
         if (abOwned && afMoralityMult > real_40000000) {
             apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseOwned, pPlayer_2, 0, false, false, true, false);
             eUseItem = RefuseCrime;
             goto done;
         }
         PACKAGE_OBJECT_TYPE matchId = AnyPackageObject;
-        if (!lock->pKey || apActor->HasObjects(lock->pKey, AnyPackageObject, 1, 0, matchId) ||
-            lock->GetLockLevel(apItemActivated) != KeyRequired) {
+        if (!pLock->pKey || apActor->HasObjects(pLock->pKey, AnyPackageObject, 1, 0, matchId) ||
+            pLock->GetLockLevel(apItemActivated) != KeyRequired) {
             if (apItemActivated->IsAnOwner(apActor, true, true))
                 goto done;
             if (apActor->HasObjects(pLockpick, AnyPackageObject, 1, 0, matchId)) {
                 const ActorValueInfo& lockpicking = *BSTSingletonImplicit<ActorValue>::QInstance().pLOCKPICKING;
                 float skill = apActor->values.GetActorValue(lockpicking);
-                if (skill >= lock->GetLevel(apItemActivated))
+                if (skill >= pLock->GetLevel(apItemActivated))
                     goto done;
             }
         }
@@ -1881,46 +1881,46 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR *apDoor1,
                                             TESObjectREFR *apDoor2) {
   if (!apDoor1 || !apDoor2 || apDoor1 == apDoor2)
     return;
-  TESObjectDOOR *base1 = apDoor1->objectReference,
-                *base2 = apDoor2->objectReference;
-  if (!base1 || !base2 || apDoor1->GetTeleport() || apDoor2->GetTeleport())
+  TESObjectDOOR *pbasedoor1 = apDoor1->objectReference,
+                *pbasedoor2 = apDoor2->objectReference;
+  if (!pbasedoor1 || !pbasedoor2 || apDoor1->GetTeleport() || apDoor2->GetTeleport())
     return;
-  DoorTeleportData *first = apDoor1->AddTeleport(),
-                   *second = apDoor2->AddTeleport();
-  if (!first || !second)
+  DoorTeleportData *ptel1 = apDoor1->AddTeleport(),
+                   *ptel2 = apDoor2->AddTeleport();
+  if (!ptel1 || !ptel2)
     return;
   float distance = fRandomDoorDistance_uValue_str;
   float automatic = fAutoDoorActivateDistance_uValue_str + 100.0f;
   if (distance > automatic)
     automatic = distance;
-  float turn = DEG_TO_RAD_TESObjectDOOR * 180.0f;
+  float f180 = DEG_TO_RAD_TESObjectDOOR * 180.0f;
 
-  first->linkedDoor = apDoor2->GetHandle();
+  ptel1->linkedDoor = apDoor2->GetHandle();
   if (TESObjectREFR *marker = TESObjectREFR_GetRandomTeleportMarker(apDoor2)) {
-    first->SetTeleportPosition(marker->location);
-    first->SetTeleportRotation(marker->angle);
+    ptel1->SetTeleportPosition(marker->location);
+    ptel1->SetTeleportRotation(marker->angle);
   } else {
-    NiPoint3 delta = apDoor2->GetDeltaForAngle(turn);
-    if (base2->cFlags & 2)
+    NiPoint3 delta = apDoor2->GetDeltaForAngle(f180);
+    if (pbasedoor2->cFlags & 2)
       delta *= automatic;
     else
       delta *= distance;
-    first->SetTeleportPosition(apDoor2->location + NiPoint3A(delta));
-    first->SetTeleportRotation(NiPoint3(0, 0, apDoor2->angle.z + turn));
+    ptel1->SetTeleportPosition(apDoor2->location + NiPoint3A(delta));
+    ptel1->SetTeleportRotation(NiPoint3(0, 0, apDoor2->angle.z + f180));
   }
 
-  second->linkedDoor = apDoor1->GetHandle();
+  ptel2->linkedDoor = apDoor1->GetHandle();
   if (TESObjectREFR *marker = TESObjectREFR_GetRandomTeleportMarker(apDoor1)) {
-    second->SetTeleportPosition(marker->location);
-    second->SetTeleportRotation(marker->angle);
+    ptel2->SetTeleportPosition(marker->location);
+    ptel2->SetTeleportRotation(marker->angle);
   } else {
-    NiPoint3 delta = apDoor1->GetDeltaForAngle(turn);
-    if (base1->cFlags & 2)
+    NiPoint3 delta = apDoor1->GetDeltaForAngle(f180);
+    if (pbasedoor1->cFlags & 2)
       delta *= automatic;
     else
       delta *= distance;
-    second->SetTeleportPosition(apDoor1->location + NiPoint3A(delta));
-    second->SetTeleportRotation(NiPoint3(0, 0, apDoor1->angle.z + turn));
+    ptel2->SetTeleportPosition(apDoor1->location + NiPoint3A(delta));
+    ptel2->SetTeleportRotation(NiPoint3(0, 0, apDoor1->angle.z + f180));
   }
 }
 }   // namespace ns_TESObjectDOOR_LinkRandomTeleportDoors
@@ -1962,10 +1962,10 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
     int tmp2;
     if (apDoor != 0)
     {
-        Object* result = TESObjectREFR_GetTeleport(apDoor);
-        if (result != 0)
+        Object* ptel = TESObjectREFR_GetTeleport(apDoor);
+        if (ptel != 0)
         {
-            int value2 = result->m8;
+            int value2 = ptel->m8;
             splinkDoor = 0;
             tmp2 = value2;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkDoor);
@@ -2260,8 +2260,8 @@ static inline NiMatrix3 Multiply(const NiMatrix3& lhs, const NiMatrix3& rhs) {
 // src: PC_PDB_2019 0x14033fa30
 TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arOutDelta,
                                                 const TESObjectREFR& arLinkedDoor) {
-    DoorTeleportData* teleport = TESObjectREFR_GetTeleport(&arLinkedDoor);
-    TESObjectCELL* cell = teleport ? teleport->pTransitionCell : 0;
+    DoorTeleportData* ptel = TESObjectREFR_GetTeleport(&arLinkedDoor);
+    TESObjectCELL* cell = ptel ? ptel->pTransitionCell : 0;
     TESObjectREFR* door = 0;
     if (cell) {
         TESObject* object = reinterpret_cast<TESObject*>(arLinkedDoor.data.pObjectReference);
@@ -2471,8 +2471,8 @@ bool ShouldRefMoveWithTransCell(TESObjectREFR& arRef)
     if (!TESContainer::ContainerCanHoldType((ENUM_FORM_ID)base->formType) || arRef.pBaseForm->formType == 0x22) {
         if (!arRef.Get3D())
             return false;
-        BSXFlags* xflags = BSXFlags::Find(arRef.Get3D());
-        if (!xflags || !xflags->IsFlagSet())
+        BSXFlags* pflags = BSXFlags::Find(arRef.Get3D());
+        if (!pflags || !pflags->IsFlagSet())
             return false;
     }
     return true;
@@ -2607,14 +2607,14 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
 
     NiAVObject* p3D = Methods(&arMoveRef).Get3D(&arMoveRef);
     bool b3D = p3D != 0;
-    Actor* pActor = arMoveRef.cFormType == 0x41 ? static_cast<Actor*>(&arMoveRef) : 0; // 0x41: FORM_TYPE_ACHR
+    Actor* pact = arMoveRef.cFormType == 0x41 ? static_cast<Actor*>(&arMoveRef) : 0; // 0x41: FORM_TYPE_ACHR
     bool bUpdate3D = true;
-    if (pActor)
+    if (pact)
     {
-        Methods(pActor).SetPosition(pActor, newpos, true);
-        Actor_SetRotation(pActor, newrot);
-        Methods(pActor).DetachHavok(pActor, 0);
-        bUpdate3D = Actor_ShouldBeRagdolled(pActor);
+        Methods(pact).SetPosition(pact, newpos, true);
+        Actor_SetRotation(pact, newrot);
+        Methods(pact).DetachHavok(pact, 0);
+        bUpdate3D = Actor_ShouldBeRagdolled(pact);
     }
     else
     {
@@ -2676,18 +2676,18 @@ namespace {
 
 void DetachTransitionCell(TESObjectREFR* arLinkedDoor)
 {
-    DoorTeleportData* teleport = arLinkedDoor->GetTeleport();
-    TESObjectCELL* cell = teleport ? teleport->GetCell() : nullptr;
-    if (!cell)
+    DoorTeleportData* ptel = arLinkedDoor->GetTeleport();
+    TESObjectCELL* pcell = ptel ? ptel->GetCell() : nullptr;
+    if (!pcell)
         return;
 
-    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(cell, arLinkedDoor->filter, true);
+    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(pcell, arLinkedDoor->filter, true);
     if (!first)
         return;
 
     TESObjectREFR* other = static_cast<TESObjectREFR*>(first);
-    DoorTeleportData* target = other->AddTeleport();
-    target->Copy(teleport);
+    DoorTeleportData* pcopytel = other->AddTeleport();
+    pcopytel->Copy(ptel);
     BGSOpenCloseForm::SetOpenState(other, false, true);
 }
 
@@ -4093,21 +4093,21 @@ int TESObjectDOOR_lambda_1c064025_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = TESObjectDOOR_lambda_1c064025_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = TESObjectDOOR_lambda_1c064025_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(item, visitor);
                 }
             }

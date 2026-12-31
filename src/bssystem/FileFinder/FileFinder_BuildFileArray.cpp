@@ -108,13 +108,13 @@ bool FileFinder::BuildFileArray(const char* apSearchFilename, BSTArray<BSFixedSt
     }
     BSSimpleList<const char*>* node = ptemplist;
     unsigned int count = PlatformBuildFileList(apSearchFilename, ssearchPath.c_str(), ptemplist);
-    bool result = count != 0;
-    if (result) {
+    bool badded = count != 0;
+    if (badded) {
         arFiles.Reserve(arFiles.size + count);
         for (; node && node->m_item; node = node->m_pkNext) {
             arFiles.Add(node->m_item);
         }
     }
     DeleteFileNameList(ptemplist);
-    return result;
+    return badded;
 }

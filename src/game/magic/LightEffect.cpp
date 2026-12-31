@@ -235,9 +235,9 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
             }
         }
         if (result) {
-            NiNode* node = result->GetNode();
-            if (node) {
-                node->Attach(*(void**)(this + 0x98), true);
+            NiNode* pnode = result->GetNode();
+            if (pnode) {
+                pnode->Attach(*(void**)(this + 0x98), true);
             }
         }
     }
@@ -273,14 +273,14 @@ struct LightEffect {
 void LightEffect_Update(LightEffect* effect)
 {
     if (effect->spPointLight) {
-        LightManager* manager = BSShaderManager_St;
-        if (manager && !ShadowSceneNode_GetLight_NiLight(manager, effect->spPointLight)) {
-            ShadowSceneNode_AddLight_NiLight(manager, effect->spPointLight, true);
+        LightManager* pnode = BSShaderManager_St;
+        if (pnode && !ShadowSceneNode_GetLight_NiLight(pnode, effect->spPointLight)) {
+            ShadowSceneNode_AddLight_NiLight(pnode, effect->spPointLight, true);
         }
     } else if (effect->pTarget) {
-        LightTargetActor* actor = reinterpret_cast<LightTargetActor*>(MagicTarget_GetTargetAsActor(effect->pTarget));
-        if (actor) {
-            LightEffect_AttachBestLightEffect(actor->unk110);
+        LightTargetActor* ptargetActor = reinterpret_cast<LightTargetActor*>(MagicTarget_GetTargetAsActor(effect->pTarget));
+        if (ptargetActor) {
+            LightEffect_AttachBestLightEffect(ptargetActor->unk110);
         }
     }
 }
@@ -533,14 +533,14 @@ NiAVObject* FindAttachNode(LightEffect* effect, NiAVObject* node);
 
 void LightEffect::AttachLight() {
     MagicTarget* const target = this->target;
-    Actor* const actor = target ? target->GetTargetAsActor() : 0;
+    Actor* const ptargetActor = target ? target->GetTargetAsActor() : 0;
     if (this->spPointLight.ptr) {
         return;
     }
-    if (!actor) {
+    if (!ptargetActor) {
         return;
     }
-    if (reinterpret_cast<TESObjectREFR*>(actor)->HasSpellEffectLight()) {
+    if (reinterpret_cast<TESObjectREFR*>(ptargetActor)->HasSpellEffectLight()) {
         return;
     }
     if (LightEffect_iLightCount > iMagicLightMaxCount_uValue_str) {
@@ -554,14 +554,14 @@ void LightEffect::AttachLight() {
     if (light->lightType != 0x22) {
         return;
     }
-    NiAVObject* const parent = actor->vtable->GetAttachNode(actor);
-    NiAVObject* const node = FindAttachNode(this, parent);
-    if (!node) {
+    NiAVObject* const parent = ptargetActor->vtable->GetAttachNode(ptargetActor);
+    NiAVObject* const pattachNode = FindAttachNode(this, parent);
+    if (!pattachNode) {
         return;
     }
-    NiLight* const newLight = light->GenDynamic(reinterpret_cast<TESObjectREFR*>(actor), node, true, true, false, 0, 0.0f, false);
+    NiLight* const newLight = light->GenDynamic(reinterpret_cast<TESObjectREFR*>(ptargetActor), pattachNode, true, true, false, 0, 0.0f, false);
     this->spPointLight = newLight;
-    AddWeightedReference(reinterpret_cast<Owner*>(actor), reinterpret_cast<RefObject*>(this->spPointLight.ptr));
+    AddWeightedReference(reinterpret_cast<Owner*>(ptargetActor), reinterpret_cast<RefObject*>(this->spPointLight.ptr));
     ++LightEffect_iLightCount;
 }
 }   // namespace ns_LightEffect_AttachLight
@@ -878,8 +878,8 @@ void MagicTarget_Dispel_EffectArchetypes(LocalMagicTarget* self, int archetype, 
 void PlayerCharacter_SetLightTarget(LocalPlayerCharacter* self, LocalActor* actor) throw();
 
 bool CheckLightTarget(CheckTargetArgs& arArgs) {
-    LocalActor* pActor = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
-    if (pActor && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
+    LocalActor* ptarget = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
+    if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
         BSPointerHandle handle = pPlayer_2->lightTarget;
         LocalNiPointer<LocalActor> spcurrentLightTarget;
         {
@@ -890,11 +890,11 @@ bool CheckLightTarget(CheckTargetArgs& arArgs) {
         if (spcurrentLightTarget.m_pObject) {
             MagicTarget_Dispel_EffectArchetypes(&spcurrentLightTarget.m_pObject->magicTarget, 12, arArgs.pCaster);
         }
-        if (spcurrentLightTarget.m_pObject != pActor) {
-            PlayerCharacter_SetLightTarget(pPlayer_2, pActor);
+        if (spcurrentLightTarget.m_pObject != ptarget) {
+            PlayerCharacter_SetLightTarget(pPlayer_2, ptarget);
         }
     }
-    return pActor != 0;
+    return ptarget != 0;
 }
 }   // namespace ns_CheckLightTarget
 
@@ -1286,12 +1286,12 @@ BSContainer::ForEachResult AttachLightHitEffectVisitor::operator()(ReferenceEffe
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (effect.IsAttached()) {
-        NiAVObject* object = effect.GetAttachRoot();
-        NiAVObject* found = object->GetObjectByName(FixedStrings_strAttachLight);
-        if (found)
-            object = found;
-        if (object && object != excludedObject)
-            attachObject = object;
+        NiAVObject* pnode = effect.GetAttachRoot();
+        NiAVObject* pnamedAttachNode = pnode->GetObjectByName(FixedStrings_strAttachLight);
+        if (pnamedAttachNode)
+            pnode = pnamedAttachNode;
+        if (pnode && pnode != excludedObject)
+            attachObject = pnode;
         if (attachObject)
             result = BSContainer::kStop;
     } else {

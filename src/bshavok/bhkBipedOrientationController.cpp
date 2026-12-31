@@ -201,13 +201,13 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
     hkVector4f pos;
     arCharCon.GetPositionImpl(pos, true);
 
-    hkVector4f offset;
-    offset.setSub(arPosC, pos);
-    if (offset.getComponent<2>().getReal() > arCharCon.fHeight * 0.9f)
+    hkVector4f posDelta;
+    posDelta.setSub(arPosC, pos);
+    if (posDelta.getComponent<2>().getReal() > arCharCon.fHeight * 0.9f)
     {
-        hkVector4f direction = arCharCon.OutVelocity;
-        direction.normalize<3>();
-        arImpulse.setMul(direction, afImpulseMag);
+        hkVector4f normal = arCharCon.OutVelocity;
+        normal.normalize<3>();
+        arImpulse.setMul(normal, afImpulseMag);
     }
 }
 }   // namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl

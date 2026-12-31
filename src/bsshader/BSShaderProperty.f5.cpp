@@ -206,8 +206,8 @@ public:
 // src: PC_PDB_2019 0x1427bbd90
 BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeometry* apGeom, unsigned int auiRenderMode)
 {
-    unsigned int technique = DetermineUtilityShaderDecl();
-    if (technique)
+    unsigned int uiutilitytechnique = DetermineUtilityShaderDecl();
+    if (uiutilitytechnique)
     {
         if (!kDebugRenderPassList.pPassList)
             kDebugRenderPassList.Add(0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -221,10 +221,10 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
         }
 
         if (auiRenderMode == 9)
-            technique |= 1u << 18;
+            uiutilitytechnique |= 1u << 18;
         else
-            technique |= 1u << 17;
-        pass->uiPassEnum = technique;
+            uiutilitytechnique |= 1u << 17;
+        pass->uiPassEnum = uiutilitytechnique;
 
         unsigned int state = auiRenderMode << 8;
         if (iLastRenderPassState != (int)state ||
@@ -295,10 +295,10 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
             {
                 if (GetMaterialType() == 2)
                 {
-                    BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)pMaterial;
+                    BSLightingShaderMaterialBase* pmat = (BSLightingShaderMaterialBase*)pMaterial;
                     int area = 0;
 
-                    NiPointer<NiTexture> texture = material->spDiffuseTexture;
+                    NiPointer<NiTexture> texture = pmat->spDiffuseTexture;
                     if (texture)
                     {
                         unsigned int uiw, uih;
@@ -306,7 +306,7 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
                         area = uiw * uih;
                     }
 
-                    texture = material->spNormalTexture;
+                    texture = pmat->spNormalTexture;
                     if (texture)
                     {
                         unsigned int uiw, uih;
@@ -314,7 +314,7 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
                         area = uiw * uih;
                     }
 
-                    texture = material->spRimSoftLightingTexture;
+                    texture = pmat->spRimSoftLightingTexture;
                     if (texture)
                     {
                         unsigned int uiw, uih;
@@ -322,7 +322,7 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
                         area = uiw * uih;
                     }
 
-                    texture = material->spRimSoftLightingTexture;
+                    texture = pmat->spRimSoftLightingTexture;
                     if (texture)
                     {
                         unsigned int uiw, uih;
@@ -330,7 +330,7 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
                         area = uiw * uih;
                     }
 
-                    texture = material->spSmoothnessSpecMaskTexture;
+                    texture = pmat->spSmoothnessSpecMaskTexture;
                     if (texture)
                     {
                         unsigned int uiw, uih;

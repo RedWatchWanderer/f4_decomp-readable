@@ -168,8 +168,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -179,21 +179,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -225,7 +225,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -234,7 +234,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePreferredFunctor, EdgeFilterFunctor>>(
@@ -456,8 +456,8 @@ extern const float BSNavmeshRaycast_fEpsilonSC;
 template <class MatchEdgeFunctor, class TraversalFunctor>
 bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, TraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool success = start->navmesh != NULL;
-    if (success) {
+    bool bres = start->navmesh != NULL;
+    if (bres) {
         NiPoint3 rayStart = start->location;
         NiPoint3 rayEnd = *end;
         BSFastNavmeshEdgeLocation hcurrentEdge = *start;
@@ -467,21 +467,21 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (hcurrentEdge.edge == -1) {
                 break;
             }
-            success = ++steps < 1000;
-            if (!success) {
+            bres = ++steps < 1000;
+            if (!bres) {
                 break;
             }
             EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
-            success = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
-            if (!success) {
+            bres = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, edgeType);
+            if (!bres) {
                 break;
             }
             if (edgeType != EDGE_EXTRA_INFO_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                success = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
-                if (!success) {
+                bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                if (!bres) {
                     break;
                 }
                 float t = 0.5f;
@@ -513,7 +513,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         } while (hcurrentEdge.edge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (success) {
+        if (bres) {
             arOutLocation.edge = -1;
             float z = rayEnd.z;
             hcurrentEdge.navmesh->ComputeTriangleZForLocation(hcurrentEdge.triangle, rayEnd, z);
@@ -522,7 +522,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             arOutLocation.location.z = z;
         }
     }
-    return success;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmootherCountPreferredPercentFunctor<PathTriangleArePreferredFunctor, EdgeFilterFunctor>>(
@@ -977,10 +977,10 @@ template <>
 bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePreferredFunctor, EdgeFilterFunctor>::operator()(
     const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest, EDGE_EXTRA_INFO_TYPE aEdgeType)
 {
-    bool bResult = (*pFilter)(arSource, arDest, aEdgeType);
-    const BSNavmeshTriangle* pTriangle = &arDest.pNavmesh->pTriangles[arDest.usTriangle];
-    if (bResult && pTriangle) {
-        bool bPreferred = FlaggedPreferredTrianglesArePreferredFunctor()(*pTriangle);
+    bool bres = (*pFilter)(arSource, arDest, aEdgeType);
+    const BSNavmeshTriangle* ptri = &arDest.pNavmesh->pTriangles[arDest.usTriangle];
+    if (bres && ptri) {
+        bool bPreferred = FlaggedPreferredTrianglesArePreferredFunctor()(*ptri);
         if (bPreferred != bLastPreferred) {
             float fDX = arSource.Location.x - kLastLocation.x;
             float fDY = arSource.Location.y - kLastLocation.y;
@@ -994,7 +994,7 @@ bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePrefer
             bLastPreferred = bPreferred;
         }
     }
-    return bResult;
+    return bres;
 }
 
 } // namespace
@@ -1055,11 +1055,11 @@ template <>
 bool PathSmootherCountPreferredPercentFunctor<PathTriangleArePreferredFunctor, EdgeFilterFunctor>::operator()(
     const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest, EDGE_EXTRA_INFO_TYPE aEdgeType)
 {
-    bool bResult = (*pFilter)(arSource, arDest, aEdgeType);
+    bool bres = (*pFilter)(arSource, arDest, aEdgeType);
     const BSNavmeshTriangle* pTriangle = &arDest.pNavmesh->pTriangles[arDest.usTriangle];
-    if (bResult && pTriangle) {
-        bool bPreferred = pPreferred->IsPreferred(arDest, *pTriangle);
-        if (bPreferred != bLastPreferred) {
+    if (bres && pTriangle) {
+        bool bnewTriIsPreferred = pPreferred->IsPreferred(arDest, *pTriangle);
+        if (bnewTriIsPreferred != bLastPreferred) {
             float fDX = arSource.Location.x - kLastLocation.x;
             float fDY = arSource.Location.y - kLastLocation.y;
             float fDZ = arSource.Location.z - kLastLocation.z;
@@ -1069,10 +1069,10 @@ bool PathSmootherCountPreferredPercentFunctor<PathTriangleArePreferredFunctor, E
             rLast.y = arSource.Location.y;
             rLast.z = arSource.Location.z;
             fPreferredLength += (bLastPreferred ? fPreferredWeight : 1.0f) * fDistance;
-            bLastPreferred = bPreferred;
+            bLastPreferred = bnewTriIsPreferred;
         }
     }
-    return bResult;
+    return bres;
 }
 
 } // namespace

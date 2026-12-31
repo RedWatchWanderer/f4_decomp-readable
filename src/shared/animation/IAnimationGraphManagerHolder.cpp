@@ -414,9 +414,9 @@ void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
 bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, Holder* aspGraphManagerToLoad)
 {
-    bool flag = true;
-    object.unk40(&flag);
-    if (flag)
+    bool battemptGraphManagerRead = true;
+    object.unk40(&battemptGraphManagerRead);
+    if (battemptGraphManagerRead)
     {
         BSAnimationGraphManager* target = aspGraphManagerToLoad->target;
         if (target)
@@ -429,7 +429,7 @@ bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAni
             BSAnimationGraphManager_dtor(&tempAnimManager);
         }
     }
-    return flag;
+    return battemptGraphManagerRead;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer
 

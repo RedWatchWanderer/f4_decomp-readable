@@ -1194,9 +1194,9 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         unsigned int uiFormID = 0;
         apLoadGameBuffer->LoadFormID(uiFormID);
-        TESForm* pMarker = TESForm_GetFormByNumericID(uiFormID);
-        if (pMarker)
-            SetMapMarkerHelper(playerMarkerLoc, pMarker, hPlayerMapMarker, pPlayerMarkerPath);
+        TESForm* pplayerMarkerSpace = TESForm_GetFormByNumericID(uiFormID);
+        if (pplayerMarkerSpace)
+            SetMapMarkerHelper(playerMarkerLoc, pplayerMarkerSpace, hPlayerMapMarker, pPlayerMarkerPath);
     }
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState->LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadFormID(reinterpret_cast<unsigned int&>(pClosestConversation));
@@ -1230,9 +1230,9 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&sstageIndex, 2, 2);
         apLoadGameBuffer->LoadDataEndian(&cstageitemIndex, 1, 1);
         if (pQuest) {
-            TESQuestStage* pStage = pQuest->GetStage(sstageIndex);
-            if (pStage) {
-                TESQuestStageItem* pItem = pStage->GetStageItem(cstageitemIndex);
+            TESQuestStage* pstage = pQuest->GetStage(sstageIndex);
+            if (pstage) {
+                TESQuestStageItem* pItem = pstage->GetStageItem(cstageitemIndex);
                 if (pItem) {
                     BSSimpleList<TESQuestStageItem*>* pLast = &listQuestLog;
                     while (pLast->m_pkNext)

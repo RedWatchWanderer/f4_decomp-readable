@@ -146,21 +146,21 @@ void BSTerrainEffect::BeginEffect()
         SampleAdjustments(TerrainAdjustmentsA);
         ApplyAdjustments();
         ProcessForwardableRequest(spModel, &updateData);
-        NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(spModel);
-        if (pManager && 0 < pManager->m_usESize) {
-            NiControllerSequence* pSequence = pManager->m_pSequences[0];
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spModel);
+        if (pmanager && 0 < pmanager->m_usESize) {
+            NiControllerSequence* pSequence = pmanager->m_pSequences[0];
             pSequence->m_fOffset = fAge - fCellAppTime;
             pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
         }
         spModel->m_uFlags &= ~8ui64;
         spPhysWorld = pCell->GetHavokWorld();
-        NiNode* pParent = 0;
+        NiNode* pcellEffectNode = 0;
         NiNode* p3D = pCell->Get3D();
         if (p3D && 4 < p3D->m_usESize)
-            pParent = (NiNode*)p3D->m_pChildren[4];
-        if (spPhysWorld && pParent) {
+            pcellEffectNode = (NiNode*)p3D->m_pChildren[4];
+        if (spPhysWorld && pcellEffectNode) {
             TaskQueueInterface_pInstance->QueueHavokAdd(spModel, spPhysWorld, 0, (BIPED_PART)0x20);
-            TaskQueueInterface_pInstance->QueueNodeAttach(spModel, pParent, true, false);
+            TaskQueueInterface_pInstance->QueueNodeAttach(spModel, pcellEffectNode, true, false);
             {
                 InstallPhysHandlerFunctor physInstaller(spPhysWorld, uiPhysGroup);
                 BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(spModel, physInstaller);

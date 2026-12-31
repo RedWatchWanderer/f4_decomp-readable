@@ -39,7 +39,7 @@ class NiStream{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f
 inline void WriteBytes(NiStream&stream,const void*data,unsigned n){NiBinaryStream*writer=stream.writer;writer->written+=writer->Write(data,n);}
 class NiObject{public:virtual void SaveBinary(NiStream&);void*f8;};
 class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{public:unsigned field0,field4,field8;void SaveBinary(NiStream&);};class NiAGDDataBlock{public:unsigned field0,field4;void*data;void*field10;void SaveBinary(NiStream&,NiAGDDataStream*,unsigned,unsigned short);};unsigned m_uiRevID;unsigned short m_usVertexCount;unsigned char m_uiDataStreamCount;bool bIsBSPackedAGD;NiAGDDataStream*m_pkDataStreamEntries;NiAGDDataBlock DataBlock;virtual void SaveBinary(NiStream&);};
-void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned i=0;i<m_uiDataStreamCount;++i)m_pkDataStreamEntries[i].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.data!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
+void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned ui=0;ui<m_uiDataStreamCount;++ui)m_pkDataStreamEntries[ui].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.data!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
 }   // namespace ns_NiAdditionalGeometryData_SaveBinary
 
 // @f4 0x141bd90d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:996
@@ -89,10 +89,10 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* pkObject)
         m_uiDataStreamCount == pOther->m_uiDataStreamCount)
     {
         // Every stream record is compared field by field; any difference ends the comparison.
-        for (uint32_t i = 0; i < m_uiDataStreamCount; i++)
+        for (uint32_t ui = 0; ui < m_uiDataStreamCount; ui++)
         {
-            const NiAGDDataStream* pkTheirs = &pOther->m_pkDataStreamEntries[i];
-            const NiAGDDataStream* pkMine = &m_pkDataStreamEntries[i];
+            const NiAGDDataStream* pkTheirs = &pOther->m_pkDataStreamEntries[ui];
+            const NiAGDDataStream* pkMine = &m_pkDataStreamEntries[ui];
 
             if (pkMine->m_ucUnknown01 != pkTheirs->m_ucUnknown01 ||
                 pkMine->m_ucUnknown02 != pkTheirs->m_ucUnknown02 ||

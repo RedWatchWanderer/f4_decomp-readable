@@ -278,10 +278,10 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
             if (pRef) {
                 Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
                 if (pActor) {
-                    bhkCharacterController* pController = pActor->GetCharController();
-                    if (pController) {
+                    bhkCharacterController* pcon = pActor->GetCharController();
+                    if (pcon) {
                         hkTransformf transf;
-                        pController->GetTransformImpl(transf);
+                        pcon->GetTransformImpl(transf);
                         NiTransform nitrans;
                         using namespace DirectX;
                         _mm_store_ps(&nitrans.m_Rotate.m_pEntry[0].x, XMVectorAndInt(transf.getColumn(0).m_quad, g_XMMask3));
@@ -293,7 +293,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
                         it->kUnknown80.m_Rotate.ToEulerAnglesZXY(euler.z, euler.x, euler.y);
                         pRef->SetAngleOnReferenceZ(euler.z);
                         NiPoint3 location;
-                        pController->GetPosition(location);
+                        pcon->GetPosition(location);
                         pRef->SetLocationOnReference(location);
                         float fZ = location.z;
                         it->fDeltaZ = fZ - it->fLastZ;

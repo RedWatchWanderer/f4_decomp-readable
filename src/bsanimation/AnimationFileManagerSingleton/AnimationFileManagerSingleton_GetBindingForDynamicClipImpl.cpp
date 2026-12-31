@@ -253,17 +253,17 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
     ReadGuard lock;
     MemoryContext memory;
     BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
-    const unsigned index =
+    const unsigned uiindex =
         graph ? GetIndexForLoadedAnimGraph(reinterpret_cast<uint64_t>(graph),
                               graph->bIsInLoad ? arClipGen.m_animationName.cString() : nullptr)
               : ~0u;
 
     hkRefPtr<hkbAnimationBindingWithTriggers> spbindingWithTrigger;
-    if (index != ~0u)
+    if (uiindex != ~0u)
     {
-        GetBindingWithTriggersAtIndex(index, spbindingWithTrigger);
+        GetBindingWithTriggersAtIndex(uiindex, spbindingWithTrigger);
         BSFixedString animationFilename;
-        const IdleHandle& handle = GetIdleHandle(index, animationFilename);
+        const IdleHandle& handle = GetIdleHandle(uiindex, animationFilename);
         if (!spbindingWithTrigger && graph && graph->GetEventMap())
         {
             BShkbHkxDB::hkxDBData* data = handle.GetData();
@@ -291,7 +291,7 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
             if (node)
             {
                 arClipGen.m_animationName = animationFilename.QString();
-                AttachBindingAndTemplate(index, spbindingWithTrigger, *node);
+                AttachBindingAndTemplate(uiindex, spbindingWithTrigger, *node);
             }
         }
     }

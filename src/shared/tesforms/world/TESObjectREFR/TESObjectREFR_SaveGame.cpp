@@ -270,10 +270,10 @@ void TESObjectREFR::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         {
             unsigned char ucversion = apSaveGameBuffer->GetVersion();
             apSaveGameBuffer->SaveData(&ucversion, sizeof(ucversion), 0);
-            unsigned int uiposition = apSaveGameBuffer->StartVariableSizedValue();
+            unsigned int isizePosition = apSaveGameBuffer->StartVariableSizedValue();
             unsigned int uistart = apSaveGameBuffer->GetBufferPosition();
             SaveAnimation(apSaveGameBuffer);
-            apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - uistart, uiposition);
+            apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - uistart, isizePosition);
         }
         else
         {

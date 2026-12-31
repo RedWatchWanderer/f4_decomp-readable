@@ -48,23 +48,23 @@ public:
 // src: PC_PDB_2019 0x1406849c0
 BSVisit::BSVisitControl ExtractWrinkleDataFunctor::operator()(BSGeometry *apGeometry)
 {
-    BSTriShape *pTriShape = apGeometry->IsTriShape();
-    if (pTriShape && (BSGeometry_GetVertexDesc(pTriShape) & 0x802000000000000ull)) {
-        unsigned int uiVerts = pTriShape->usVertices;
-        if (pTriShape->pRendererData && uiCurrWeights + uiVerts <= uiMaxWeights) {
-            uiCurrWeights += uiVerts;
-            TriShapeDataAccess *pAccess = (TriShapeDataAccess *)BSGraphics_Utility_GetTriShapeDataAccess(pTriShape, true);
-            unsigned __int64 desc = pTriShape->vertexDesc;
+    BSTriShape *ptri = apGeometry->IsTriShape();
+    if (ptri && (BSGeometry_GetVertexDesc(ptri) & 0x802000000000000ull)) {
+        unsigned int uinumVerts = ptri->usVertices;
+        if (ptri->pRendererData && uiCurrWeights + uinumVerts <= uiMaxWeights) {
+            uiCurrWeights += uinumVerts;
+            TriShapeDataAccess *pdataaccess = (TriShapeDataAccess *)BSGraphics_Utility_GetTriShapeDataAccess(ptri, true);
+            unsigned __int64 desc = ptri->vertexDesc;
             BSGraphics_Utility_ConvertUByteToFloatStream(pfWeights, 1,
-                pAccess->pVertexData + ((desc >> 22) & 0x3c) + 3,
-                (unsigned int)(desc << 2) & 0x3c, uiVerts, 0.0f, 1.0f, 0);
-            BSGraphics_Renderer_ReleaseTriShapeDataAccess(BSGraphics_gRenderer, pAccess);
-            bool bFound = false;
-            for (unsigned int i = 0; i < uiVerts; ++i) {
+                pdataaccess->pVertexData + ((desc >> 22) & 0x3c) + 3,
+                (unsigned int)(desc << 2) & 0x3c, uinumVerts, 0.0f, 1.0f, 0);
+            BSGraphics_Renderer_ReleaseTriShapeDataAccess(BSGraphics_gRenderer, pdataaccess);
+            bool bfoundNonZero = false;
+            for (unsigned int i = 0; i < uinumVerts; ++i) {
                 if (pfWeights[i] != 0.0f) {
                     uiLastNonZero = i;
-                    bFound = true;
-                } else if (!bFound) {
+                    bfoundNonZero = true;
+                } else if (!bfoundNonZero) {
                     ++uiRLE;
                 }
             }

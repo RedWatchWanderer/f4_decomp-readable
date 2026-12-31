@@ -210,9 +210,9 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         TESQuest* quest = arContext.quest;
         if (quest) {
             if (eLocType == 9) {
-                BGSLocation* loc = quest->GetAliasedLoc(uiAliasID);
-                if (loc)
-                    AllocateFromHandle(result, Handle(loc->worldMarkerHandle));
+                BGSLocation* ploc = quest->GetAliasedLoc(uiAliasID);
+                if (ploc)
+                    AllocateFromHandle(result, Handle(ploc->worldMarkerHandle));
             } else if (eLocType == 8) {
                 AllocateFromHandle(result, quest->GetAliasedRef(uiAliasID));
             } else if (eLocType == 14) {
@@ -491,7 +491,7 @@ public:
 bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const
 {
     MemoryContextScope kScope(0x70);
-    bool bResult = false;
+    bool bresult = false;
     if (apThatRef)
     {
         switch (eLocType)
@@ -554,7 +554,7 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     break;
                 }
                 if (spref)
-                    bResult = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, static_cast<float>(GetRadius()));
+                    bresult = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, static_cast<float>(GetRadius()));
             }
             break;
         case 2:
@@ -568,13 +568,13 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                 {
                 case 2:
                     {
-                        TESObjectREFR& rUser = arContext.rUser;
-                        Actor* pActor = rUser.cFormType == 0x41 ? static_cast<Actor*>(&rUser) : 0;
+                        TESObjectREFR& ruser = arContext.rUser;
+                        Actor* pActor = ruser.cFormType == 0x41 ? static_cast<Actor*>(&ruser) : 0;
                         if (pActor)
                             pActor->RememberPackageStartLocation();
-                        point = rUser.GetPackageStartLocationCoord();
-                        pCell = rUser.GetPackageStartLocationInteriorCell();
-                        pWorld = rUser.GetPackageStartLocationWorld();
+                        point = ruser.GetPackageStartLocationCoord();
+                        pCell = ruser.GetPackageStartLocationInteriorCell();
+                        pWorld = ruser.GetPackageStartLocationWorld();
                     }
                     break;
                 case 3:
@@ -593,19 +593,19 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     break;
                 }
                 if (eLocType == 13 && pCell && pCell->IsInterior())
-                    bResult = apThatRef->pParentCell == pCell;
+                    bresult = apThatRef->pParentCell == pCell;
                 else if (pCell || pWorld)
-                    bResult = BGSAIWorldLocationUtils::IsRefAtLocationPoint(*apThatRef, point, pCell, pWorld, static_cast<float>(GetRadius()));
+                    bresult = BGSAIWorldLocationUtils::IsRefAtLocationPoint(*apThatRef, point, pCell, pWorld, static_cast<float>(GetRadius()));
             }
             break;
         case 1:
             // Q14: the game tests the type again inside this case (cmp 1)
             if (eLocType == 1 && pCell)
-                bResult = pCell->IsInterior() && apThatRef->pParentCell == pCell;
+                bresult = pCell->IsInterior() && apThatRef->pParentCell == pCell;
             break;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_PackageLocation_IsRefAtLocation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -807,9 +807,9 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         if (eLocType == 0)
             hRef = iRefHandle;
         SmartPtr spref(&hRef);
-        TESObjectCELL* cell = spref.p ? spref.p->parentCell : 0;
+        TESObjectCELL* pparentCell = spref.p ? spref.p->parentCell : 0;
         const char* refName = "(none)";
-        const char* cellName = cell ? cell->GetEditorID() : refName;
+        const char* cellName = pparentCell ? pparentCell->GetEditorID() : refName;
         if (spref.p)
             refName = spref.p->GetEditorID();
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());
@@ -851,8 +851,8 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         if (pparentForm && pparentForm->formType == 0x52) {
             TESQuest* quest = static_cast<TESPackage*>(pparentForm)->pQuest;
             if (quest) {
-                BGSBaseAlias* alias = TESQuest_GetAlias_uint(quest, uiAliasID);
-                aliasName = alias ? BSFixedString_QString(alias->NamePtr()) : "<NONE>";
+                BGSBaseAlias* palias = TESQuest_GetAlias_uint(quest, uiAliasID);
+                aliasName = palias ? BSFixedString_QString(palias->NamePtr()) : "<NONE>";
             }
         }
         if (eLocType == 14)

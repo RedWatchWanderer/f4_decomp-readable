@@ -590,11 +590,11 @@ void atexit_atonexit(void* arg);
 // Initializes the global object on first use and returns it.
 char* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance()
 {
-    uint32_t prev = BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
-    if (prev != 2) {
-        prev = static_cast<uint32_t>(_InterlockedCompareExchange(
+    uint32_t witness = BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
+    if (witness != 2) {
+        witness = static_cast<uint32_t>(_InterlockedCompareExchange(
             &BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier, 1, 0));
-        if (prev == 1) {
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 unsigned long ms;
@@ -605,8 +605,8 @@ char* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance()
                     ms = 1;
                 }
                 Sleep(ms);
-                prev = BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
-            } while (prev == 1);
+                witness = BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
+            } while (witness == 1);
         }
     }
     uint32_t flag = BSTSingletonImplicit_local_static_guard_BSCoreMessage;
@@ -615,7 +615,7 @@ char* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance()
         BSCoreMessage_MessageSource_ctor(BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_instance);
         atexit_atonexit(&atexit_BSTSingletonImplicit_instance_BSCoreMessage);
     }
-    if (prev == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier = 2;
     }

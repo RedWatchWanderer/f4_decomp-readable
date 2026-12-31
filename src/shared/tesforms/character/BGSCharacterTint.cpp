@@ -2441,12 +2441,12 @@ void Palette::BGSCharacterTint_Template_Palette_LoadImpl(TESFile* apFile)
     }
     if (TESFile_GetTESChunk(apFile) == kUnknown_ChunkTECT) {
         uint32_t entrySize = apFile->m_currentform_sFormVersion < 0x6e ? 10 : 14;
-        uint32_t count = apFile->m_actualChunkSize / entrySize;
+        uint32_t uicount = apFile->m_actualChunkSize / entrySize;
         Unknown_Buffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, count * sizeof(Unknown_Item), 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uicount * sizeof(Unknown_Item), 8);
         Unknown_Item* items = static_cast<Unknown_Item*>(buffer.data);
-        TESFile_GetChunkDataStructArrayStream(apFile, items, count);
-        for (uint32_t i = 0; i < count; ++i) {
+        TESFile_GetChunkDataStructArrayStream(apFile, items, uicount);
+        for (uint32_t i = 0; i < uicount; ++i) {
             if (items[i].unk0c > 4) {
                 items[i].unk0c = 0;
             }
@@ -3425,14 +3425,14 @@ unsigned int ArrayPartitionRecursive_lambda_4ca0cd41(SortedRange* range, void* i
 void ArrayQuickSortRecursive_lambda_4ca0cd41(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_lambda_4ca0cd41(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_4ca0cd41(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4ca0cd41
@@ -4899,16 +4899,16 @@ struct Map {
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_BGSCharacterTint_Entry(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* e = m->entries;
-    if (e) {
-        uint32_t n = m->cap;
-        while (n) {
-            --n;
-            if (e->next) {
-                aFunctor(&e->key, &e->val);
-                e->next = 0;
+    Entry* pentry = m->entries;
+    if (pentry) {
+        uint32_t uisize = m->cap;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(&pentry->key, &pentry->val);
+                pentry->next = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(m->alloc, m->entries);
@@ -5019,32 +5019,32 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, aKey, aValue, table->chainEnd);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Construct(phead, aKey, aValue, table->chainEnd);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
-                if (freeEntry) {
+                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
+                if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, aKey, aValue, bucket->next);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Construct(pentry, aKey, aValue, phead->next);
+                        phead->next = pentry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, aKey, aValue, table->chainEnd);
+                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                        home->next = pentry;
+                        Construct(phead, aKey, aValue, table->chainEnd);
                     }
                     inserted = true;
                 }
@@ -7250,27 +7250,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;
@@ -7315,20 +7315,20 @@ struct VectorStub
 
 bool VectorStub::BSTArray_SetSize_BGSCharacterTint(unsigned int aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
 
     if (!aiNewSize) {
         if (this->data)
             this->count = 0;
     } else if (aiNewSize == this->count) {
-        ok = true;
+        bres = true;
     } else {
         unsigned count = this->count;
 
         if (aiNewSize > this->capacity) {
-            ok = this->capacity == 0 ? BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24) : BSTArrayHeapAllocator_Reallocate(this, aiNewSize, count, 0, 0, 24);
+            bres = this->capacity == 0 ? BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24) : BSTArrayHeapAllocator_Reallocate(this, aiNewSize, count, 0, 0, 24);
 
-            if (!ok)
+            if (!bres)
                 goto ret;
 
             count = this->count;
@@ -7340,7 +7340,7 @@ bool VectorStub::BSTArray_SetSize_BGSCharacterTint(unsigned int aiNewSize)
 
     this->count = aiNewSize;
 ret:
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSCharacterTint
 

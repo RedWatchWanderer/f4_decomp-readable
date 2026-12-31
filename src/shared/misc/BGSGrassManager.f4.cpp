@@ -769,13 +769,13 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                   if (pshape) {
                     if (!pshape->IsQueued())
                       pshape->BeginQueue(NUM_FLOATS_PER_INSTANCE);
-                    CellGrassData *pdata = arCell.GetGrassData(pshape);
-                    if (!pdata) {
-                      pdata = new CellGrassData;
-                      pdata->SetTriShape(pshape);
-                      pdata->uiGrassTypeKey = uitypekey;
-                      pdata->GrassModelKey = grassName;
-                      Append(*pgrassdata, pdata);
+                    CellGrassData *pcelldata = arCell.GetGrassData(pshape);
+                    if (!pcelldata) {
+                      pcelldata = new CellGrassData;
+                      pcelldata->SetTriShape(pshape);
+                      pcelldata->uiGrassTypeKey = uitypekey;
+                      pcelldata->GrassModelKey = grassName;
+                      Append(*pgrassdata, pcelldata);
                     }
                     CreateGrassParams params;
                     params.iCellX = icellx;
@@ -802,9 +802,9 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                       params.uiMinSlope = slope->GetMinSlope(pgrass);
                       params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
                     }
-                    unsigned uihandle = CreateGrass(params);
-                    if (uihandle)
-                      pshape->UpdateInstance(uihandle, pInstanceData);
+                    unsigned uicount = CreateGrass(params);
+                    if (uicount)
+                      pshape->UpdateInstance(uicount, pInstanceData);
                   }
                 }
               }
@@ -1695,15 +1695,15 @@ ErrorCode BGSGrassManagerDemandGrassModel(const ID &arID, EntryHandle &arHandle)
     cellGrassArgs.flags = (cellGrassArgs.flags & 0xe0) | 0x20;
     atexit(atexit_anonymous_namespace_BGSGrassManagerDemandGrassModel_cellGrassArgs);
   }
-  ErrorCode result;
+  ErrorCode eresult;
   if (IEntryDB::QCanRequestWait()) {
-    result = RequestModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
-    if (result == Busy)
-      result = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, arHandle, false, 7);
+    eresult = RequestModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
+    if (eresult == Busy)
+      eresult = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, arHandle, false, 7);
   } else {
-    result = DemandModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
+    eresult = DemandModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, arID, arHandle);
   }
-  return result;
+  return eresult;
 }
 }   // namespace ns_BGSGrassManagerDemandGrassModel
 

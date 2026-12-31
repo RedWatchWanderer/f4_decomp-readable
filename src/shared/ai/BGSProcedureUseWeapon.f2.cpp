@@ -92,15 +92,15 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
         toDetectedActor.y -= this->ractor->data.Location.y;
         toDetectedActor.z -= this->ractor->data.Location.z;
 
-        float distanceSq = toDetectedActor.x * toDetectedActor.x
+        float fdistSqToBlocker = toDetectedActor.x * toDetectedActor.x
                          + toDetectedActor.y * toDetectedActor.y
                          + toDetectedActor.z * toDetectedActor.z;
 
-        if (distanceSq < *this->fdistSquaredToTarget
+        if (fdistSqToBlocker < *this->fdistSquaredToTarget
             && (toDetectedActor.x != 0.0f || toDetectedActor.y != 0.0f))
         {
-            float zAngleToTarget = NiPoint3_GetZAngleFromVector(&toDetectedActor);
-            float angleDelta = zAngleToTarget - this->ractor->vtable->GetAngleZ(this->ractor);
+            float ftargetangle = NiPoint3_GetZAngleFromVector(&toDetectedActor);
+            float angleDelta = ftargetangle - this->ractor->vtable->GetAngleZ(this->ractor);
 
             if (angleDelta != 0.0f)
             {
@@ -119,7 +119,7 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
 
             float absAngleDelta = angleDelta < 0.0f ? -angleDelta : angleDelta;
             if (absAngleDelta < DEG_TO_RAD_BGSProcedureUseWeapon * fAIAimBlockedToleranceDegrees_uValue_str
-                || (absAngleDelta < DEG_90_BGSProcedureUseWeapon && distanceSq < *this->fhalfCircleRadiusSq))
+                || (absAngleDelta < DEG_90_BGSProcedureUseWeapon && fdistSqToBlocker < *this->fhalfCircleRadiusSq))
             {
                 *this->breadyToFire = false;
                 this->rexecState->eUseWeaponStatus = 7;

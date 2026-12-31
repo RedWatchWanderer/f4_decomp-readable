@@ -188,18 +188,18 @@ DoorLock::DoorLock(TESObjectREFR* apDoorRef)
 {
     pDoorCell = apDoorRef->pParentCell;
 
-    DoorTeleportData* pTeleport = apDoorRef->GetTeleport();
-    if (pTeleport)
-        pTeleportDoorCell = pTeleport->GetTeleportCell();
+    DoorTeleportData* ptel = apDoorRef->GetTeleport();
+    if (ptel)
+        pTeleportDoorCell = ptel->GetTeleportCell();
     else
         pTeleportDoorCell = 0;
 
-    REFR_LOCK* pLock = apDoorRef->GetLock();
-    if (pLock)
+    REFR_LOCK* pDoorLock = apDoorRef->GetLock();
+    if (pDoorLock)
     {
-        LockData.pKey = pLock->pKey;
-        LockData.cBaseLevel = pLock->cBaseLevel;
-        LockData.cFlags = pLock->cFlags;
+        LockData.pKey = pDoorLock->pKey;
+        LockData.cBaseLevel = pDoorLock->cBaseLevel;
+        LockData.cFlags = pDoorLock->cFlags;
     }
     else
     {
@@ -249,16 +249,16 @@ struct Target_14030a420
 void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
 {
     f18 = src->field_b8;
-    void* p = TESObjectREFR_GetTeleport(src);
-    if (p)
-        f20 = DoorTeleportData_GetTeleportCell(p);
+    void* ptel = TESObjectREFR_GetTeleport(src);
+    if (ptel)
+        f20 = DoorTeleportData_GetTeleportCell(ptel);
     else
         f20 = 0;
-    Info_14030a420* q = TESObjectREFR_GetLock(src);
-    if (q) {
-        info.value = q->value;
-        info.kind.b = q->kind.b;
-        info.flag.b = q->flag.b;
+    Info_14030a420* pDoorLock = TESObjectREFR_GetLock(src);
+    if (pDoorLock) {
+        info.value = pDoorLock->value;
+        info.kind.b = pDoorLock->kind.b;
+        info.flag.b = pDoorLock->flag.b;
     } else {
         memset(&info, 0, sizeof(info));
     }
@@ -315,31 +315,31 @@ bool Actor_IsAlarmed(Actor* actor);
 
 bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unused, bool allowUnflagged)
 {
-    bool result = false;
+    bool bretval = false;
     if (actor) {
         if ((flags10 & 1) == 0 && allowUnflagged)
-            result = true;
+            bretval = true;
         else if (actor != pPlayer_2 && DoorLock_IsAnOwner(actor, true))
-            result = true;
+            bretval = true;
         else if (actor->IsFlag30Set() && Actor_IsAlarmed(actor) && level < iLockLevelMaxImpossible_uValue_str)
-            result = true;
+            bretval = true;
         else {
             if (actor != pPlayer_2) {
                 if ((owner == 0 && DoorLock_IsAnOwner(actor, true)) ||
                     ((unk28 == 0 || owner != 0) && actor->group && actor->group->TESObjectCELL_GetOwner() &&
                      actor->group->TESObjectCELL_IsActorCellOwner(actor))) {
                     if (!owner || !owner->TESObjectCELL_GetOwner() || owner->TESObjectCELL_IsActorCellOwner(actor))
-                        result = true;
-                    return result;
+                        bretval = true;
+                    return bretval;
                 }
             }
             if (actor == pPlayer_2 && pPlayer_2->IsFlag12Set()) {
                 if (owner && level != 100 && (!owner->IsFlag0Set() || owner->IsFlag5Set()))
-                    result = true;
+                    bretval = true;
             }
         }
     }
-    return result;
+    return bretval;
 }
 
 // @f4 0x14030aaf0  shared/tesforms/objects/DoorLock.cpp:348
@@ -1119,14 +1119,14 @@ uint32_t BSTArrayBase_AddUninitialized(void* arr, Functor* f, uint32_t cap, uint
 
 uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
 {
-    Form* item = *arItem;
-    if (item != nullptr)
+    Form* pobj = *arItem;
+    if (pobj != nullptr)
     {
-        if (item == self->target)
+        if (pobj == self->target)
         {
             self->flag = 1;
         }
-        else if (item->type == 0x2f)
+        else if (pobj->type == 0x2f)
         {
             Functor functor;
             ((void**)&functor)[0] = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1134,7 +1134,7 @@ uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
             uint32_t idx = BSTArrayBase_AddUninitialized((uint8_t*)self + 0x18, &functor, self->cap, 8);
             Form** slot = (Form**)((uint8_t*)self->data + (uint64_t)idx * 8);
             if (slot != nullptr)
-                *slot = item;
+                *slot = pobj;
         }
     }
     return BSContainer::Continue;

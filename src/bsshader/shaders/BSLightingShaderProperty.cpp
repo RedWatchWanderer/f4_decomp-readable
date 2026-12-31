@@ -279,9 +279,9 @@ void BSLightingShaderProperty::LoadBinary(NiStream& kStream)
 {
     unsigned int uifeature;
     kStream.Load(uifeature);
-    BSLightingShaderMaterialBase* material = BSLightingShaderMaterialBase::CreateOnScrapHeap(uifeature);
+    BSLightingShaderMaterialBase* pmat = BSLightingShaderMaterialBase::CreateOnScrapHeap(uifeature);
     SetMaterial(nullptr, false);
-    pMaterial = material;
+    pMaterial = pmat;
     BSShaderProperty::LoadBinary(kStream);
     kStream.ReadLinkID();
 
@@ -293,7 +293,7 @@ void BSLightingShaderProperty::LoadBinary(NiStream& kStream)
     kStream.Load(fEmitColorScale);
     if (kStream.GetBSVersion() >= 125)
         kStream.LoadFixedString(rootName);
-    material->LoadBinary(kStream);
+    pmat->LoadBinary(kStream);
 }
 }   // namespace ns_BSLightingShaderProperty_LoadBinary
 
@@ -425,12 +425,12 @@ void BSLightingShaderProperty::LinkObject(NiStream& kStream)
     BSShaderProperty_LinkObject(this, kStream);
     BSLightingShaderMaterialBase* pLightingMaterial = static_cast<BSLightingShaderMaterialBase*>(pMaterial);
     pLightingMaterial->spTextureSet = static_cast<BSTextureSet*>(kStream.GetObjectFromLinkID());
-    BSShaderMaterial* pOldMaterial = pMaterial;
+    BSShaderMaterial* pmat = pMaterial;
     pMaterial = 0;
-    SetMaterial(pOldMaterial, false);
-    if (pOldMaterial) {
-        pOldMaterial->Destroy();
-        MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pOldMaterial);
+    SetMaterial(pmat, false);
+    if (pmat) {
+        pmat->Destroy();
+        MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pmat);
     }
     if (!m_kName.QLength() && !GetFlag(0x1000000)) {
         if (!static_cast<BSLightingShaderMaterialBase*>(pMaterial)->spTextureSet) {
@@ -1435,39 +1435,39 @@ struct LightingShaderProperty
 // Visits the material's textures and then the extra ones; stops at the first result <= 0 and returns it.
 int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, TextureVisitor* visitor)
 {
-    int result = 1;
-    ShaderTexture* textures[20];
-    uint32_t count = property->material->GetTextures(textures, 20);
-    for (uint32_t i = 0; i < count; ++i)
+    int ires = 1;
+    ShaderTexture* ptex[20];
+    uint32_t uicount = property->material->GetTextures(ptex, 20);
+    for (uint32_t i = 0; i < uicount; ++i)
     {
-        result = visitor->Visit(textures[i]);
-        if (result <= 0)
-            return result;
+        ires = visitor->Visit(ptex[i]);
+        if (ires <= 0)
+            return ires;
     }
 
-    ExtraTextures* extra = property->extraTextures;
-    if (extra)
+    ExtraTextures* pesd = property->extraTextures;
+    if (pesd)
     {
-        if (extra->first)
+        if (pesd->first)
         {
-            result = visitor->Visit(extra->first);
-            if (result <= 0)
-                return result;
+            ires = visitor->Visit(pesd->first);
+            if (ires <= 0)
+                return ires;
         }
-        if (extra->second)
+        if (pesd->second)
         {
-            result = visitor->Visit(extra->second);
-            if (result <= 0)
-                return result;
+            ires = visitor->Visit(pesd->second);
+            if (ires <= 0)
+                return ires;
         }
-        if (extra->third)
+        if (pesd->third)
         {
-            result = visitor->Visit(extra->third);
-            if (result <= 0)
-                return result;
+            ires = visitor->Visit(pesd->third);
+            if (ires <= 0)
+                return ires;
         }
     }
-    return result;
+    return ires;
 }
 
 // @f4 0x1427cf9c0  bsshader/shaders/BSLightingShaderProperty.cpp:3009

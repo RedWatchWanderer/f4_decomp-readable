@@ -264,24 +264,24 @@ public:
 // src: PC_PDB_2019 0x140dfcc00
 float Actor::GetAttackReach(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const
 {
-    float fReach;
+    float fattackReach;
     if ((QActorState()->uiFlags1 & 0x0E000000) == 0x0C000000)
     {
-        fReach = fCombatBashReach_uValue_str;
+        fattackReach = fCombatBashReach_uValue_str;
     }
     else
     {
         BGSObjectInstanceT<TESObjectWEAP> kWeapon(arWeapon.pObject
             ? arWeapon
             : BGSObjectInstanceT<TESObjectWEAP>((TESForm*)GetUnarmedWeapon(), 0));
-        fReach = CombatFormulas::CalcWeaponReach(kWeapon.pInstanceData
+        fattackReach = CombatFormulas::CalcWeaponReach(kWeapon.pInstanceData
             ? static_cast<TESObjectWEAP_InstanceData*>(kWeapon.pInstanceData)->QReach()
             : kWeapon.QObject()->QReach());
     }
-    fReach *= GetScale();
+    fattackReach *= GetScale();
     if (this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1)
-        fReach *= fVATSMeleeReachMult_uValue_str;
-    return fReach;
+        fattackReach *= fVATSMeleeReachMult_uValue_str;
+    return fattackReach;
 }
 }   // namespace ns_Actor_GetAttackReach
 

@@ -931,31 +931,31 @@ public:
 TESModel* TESObjectARMA_GetFacebonesTESModel(TESObjectARMA* apArma, int32_t aeSex);
 
 TESModel* TESObjectARMA::GetBipedTESModel(TESForm* apObj, TESObjectREFR* apRef) {
-    TESObjectARMA* pArma = dynamic_cast<TESObjectARMA*>(apObj);
-    if (!pArma) {
+    TESObjectARMA* pbipedModel = dynamic_cast<TESObjectARMA*>(apObj);
+    if (!pbipedModel) {
         return 0;
     }
 
     if (!apRef) {
-        return &pArma->bipedModel[0];
+        return &pbipedModel->bipedModel[0];
     }
 
-    TESNPC* pNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
-    int32_t eSex = pNPC ? TESActorBase_GetSex(pNPC) : 0;
+    TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
+    int32_t eSex = pownerNPC ? TESActorBase_GetSex(pownerNPC) : 0;
 
     TESObjectREFR* pActor = (apRef->cFormType == 0x41) ? apRef : 0;
     if (pActor && apRef->IsFacebones()) {
-        TESModel* pModel = TESObjectARMA_GetFacebonesTESModel(pArma, eSex);
+        TESModel* pModel = TESObjectARMA_GetFacebonesTESModel(pbipedModel, eSex);
         if (pModel) {
             return pModel;
         }
     }
 
-    if (eSex == 1 && !BSFixedString_QLength(&pArma->bipedModel[1].cModel)) {
+    if (eSex == 1 && !BSFixedString_QLength(&pbipedModel->bipedModel[1].cModel)) {
         eSex = 0;
     }
 
-    return &pArma->bipedModel[eSex];
+    return &pbipedModel->bipedModel[eSex];
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel_TESForm
 
@@ -1064,7 +1064,7 @@ void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int aSex)
 {
     int slot = aSex;
     int zero = 0;
-    void* result = 0;
+    void* pret = 0;
 
     if (aSex == SEX_FEMALE)
     {
@@ -1074,9 +1074,9 @@ void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int aSex)
 
     int64_t offset = (int64_t)slot << 6;
     if (BSFixedString_QLength(base + 0xd8 + offset))
-        result = base + 0xd0 + offset;
+        pret = base + 0xd0 + offset;
 
-    return result;
+    return pret;
 }
 }   // namespace ns_TESObjectARMA_GetFacebonesTESModel
 
@@ -1197,8 +1197,8 @@ public:
 void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 {
     TESModel* model = &models[aSex];
-    const char* source = model->GetModelName();
-    if (!source || !*source)
+    const char* pmodelName = model->GetModelName();
+    if (!pmodelName || !*pmodelName)
         return;
 
     char faceBonesFile[260] = {0};
@@ -1207,7 +1207,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
     {
         FixedStringBuffer260 fullFaceBonesPath;
         if (faceBonesFile[0] == 0)
-            TESNPC::GetChargenModelName(faceBonesFile, 260, source, false);
+            TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
         FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
         const char* pathText = fullFaceBonesPath.text;
         if (pathText == 0) pathText = "";
@@ -1218,7 +1218,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
     if (exists != false)
     {
         if (!faceBonesFile[0])
-            TESNPC::GetChargenModelName(faceBonesFile, 260, source, false);
+            TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
         swaps[aSex].SetModelName(faceBonesFile);
         model->flags |= 1;
     }
@@ -1365,10 +1365,10 @@ bool TESObjectARMA::ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound) {
   }
   bool imported = false;
   BGSModelMaterialSwap &model = bipedModel[aeSex];
-  const char *name = model.methods->GetModel(&model);
-  if (name && *name) {
+  const char *pmodelName = model.methods->GetModel(&model);
+  if (pmodelName && *pmodelName) {
     BSStaticStringT<260> cpath, cext;
-    FilePathUtilities_SplitExt(name, cpath, cext);
+    FilePathUtilities_SplitExt(pmodelName, cpath, cext);
     BSModelDB::NameContext ctx(cpath.c_str());
     char cbuf[260];
     FormatTextBuffer(cbuf, sizeof(cbuf), "%s.sclp", ctx.pName);
@@ -1421,24 +1421,24 @@ struct TESObjectARMA {
 
 void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
 {
-    for (int i = 0; i < 2; ++i) {
-        int idx = i & 1;
-        uint8_t count = 0;
-        const char* name = slots[idx].GetName();
-        if (name && *name) {
-            size_t len = strlen(name);
-            if (name[len - 6] == '_') {
+    for (int n = 0; n < 2; ++n) {
+        int idx = n & 1;
+        uint8_t cvalue = 0;
+        const char* pfilename = slots[idx].GetName();
+        if (pfilename && *pfilename) {
+            size_t len = strlen(pfilename);
+            if (pfilename[len - 6] == '_') {
                 char psearch[260];
-                FormatTextBuffer(psearch, 260, "%s\\%s", "Meshes", name);
-                size_t n = strlen(psearch);
-                for (count = 0; count <= 9; ++count) {
-                    psearch[n - 5] = (char)('0' + count);
+                FormatTextBuffer(psearch, 260, "%s\\%s", "Meshes", pfilename);
+                size_t isize = strlen(psearch);
+                for (cvalue = 0; cvalue <= 9; ++cvalue) {
+                    psearch[isize - 5] = (char)('0' + cvalue);
                     if (!TESModelDB_ExistsIn(psearch))
                         break;
                 }
             }
         }
-        counts[idx] = count;
+        counts[idx] = cvalue;
     }
 }
 }   // namespace ns_TESObjectARMA_UpdateRangeValues
@@ -1454,10 +1454,10 @@ public:
 
 void* TESObjectARMA::TESObjectARMA_GetTextureCount(int aeSex)
 {
-    void* entry = ((void**)(this + 0x1e0))[aeSex];
-    if (entry != nullptr)
+    void* plist = ((void**)(this + 0x1e0))[aeSex];
+    if (plist != nullptr)
     {
-        return BGSListForm_QSizeOfArray(entry);
+        return BGSListForm_QSizeOfArray(plist);
     }
     return nullptr;
 }
@@ -2186,7 +2186,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 24> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2203,8 +2203,8 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2215,7 +2215,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiPoint3
@@ -2277,29 +2277,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

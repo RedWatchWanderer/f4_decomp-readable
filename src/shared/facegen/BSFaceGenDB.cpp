@@ -889,10 +889,10 @@ public:
 // src: PC_PDB_2019 0x14066bcb0
 void QueuedHandles::AddRequest(TESModelTri *apTESModelTri,
                                const DBTraits::ArgsType &arArgs) throw() {
-  const char *model = apTESModelTri->GetModel();
-  if (!model || !*model)
+  const char *pname = apTESModelTri->GetModel();
+  if (!pname || !*pname)
     return;
-  NameContext ctx(model);
+  NameContext ctx(pname);
   Handle h;
   ErrorCode result =
       Request(ID(ctx.pName), ctx.pName, BSTSingletonSDMBase_pinstanceS_TRI, h, priority, arArgs);
@@ -3078,12 +3078,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_CoordData;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_CoordData && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_CoordData(arFunctor->extra, current);
             result = BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(arFunctor->target, current, arFunctor->extra);
         }
@@ -3140,12 +3140,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_TRI;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_TRI && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BSFaceGenDB(arFunctor->extra, current);
             result = BSFaceGenDB_OutputDataInfoFunctor_operator_call_TRI(arFunctor->target, current, arFunctor->extra);
         }
@@ -3218,11 +3218,11 @@ void BSResource_EntryBucketQueue_Process_CoordData(SlotRing* ring, NodeSink* aFu
     } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* bucket = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3231,20 +3231,20 @@ void BSResource_EntryBucketQueue_Process_CoordData(SlotRing* ring, NodeSink* aFu
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        QueueNode* first = bucket->head;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
+            bucket->head = first->next;
             first->next = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!bucket->head)
+                bucket->tail = &bucket->head;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&bucket->lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_CoordData(aFunctor->target, node, index);
@@ -3354,31 +3354,31 @@ struct RBTree {
 // One step of the delete fixup when the node is its parent's left child; returns true once balanced.
 bool RBTree::BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(TreeNode** arpChild, TreeNode** arpParent)
 {
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(*arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* nearChild = sibling->left;
-    TreeNode* farChild = sibling->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    TreeNode* farChild = ptemp->right;
     bool done = false;
-    if ((!nearChild || nearChild->IsBlack()) && (!farChild || farChild->IsBlack())) {
-        sibling->SetRed();
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!farChild || farChild->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!farChild || farChild->IsBlack()) {
-            nearChild->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(*arpParent);
         done = true;
     }
@@ -3414,30 +3414,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -5842,19 +5842,19 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 BSTSmartPointer& BSTSmartPointer::operator=(const BSTSmartPointer& aRhs)
 {
     BSFaceGenDB::FG::CoordData* pPtr = aRhs.pPtr;
-    BSFaceGenDB::FG::CoordData* pOld = this->pPtr;
+    BSFaceGenDB::FG::CoordData* ptmp = this->pPtr;
 
-    if (pPtr != pOld) {
+    if (pPtr != ptmp) {
         if (pPtr != nullptr)
             _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
         this->pPtr = pPtr;
-        if (pOld != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0) {
+        if (ptmp != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             // Last reference released: destroy the payload, the name, then free the object.
-            FanFgFileDataS_dtor(&pOld->Data);
-            BSFixedString_dtor(&pOld->Name);
+            FanFgFileDataS_dtor(&ptmp->Data);
+            BSFixedString_dtor(&ptmp->Name);
             if (MemoryManager_Instance_uiinitFence != 2u)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pOld, false);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptmp, false);
         }
     }
     return *this;
@@ -7228,30 +7228,30 @@ struct ItemRing
 // Adds an item, waiting while the ring is full.
 void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(ItemRing* ring, QueueItem* apElement)
 {
-    long reserved = ring->reserveIndex;
+    long i = ring->reserveIndex;
     for (;;)
     {
-        long next = reserved + 1;
+        long next = i + 1;
         if (((ring->readIndex ^ next) & 0x3ff) == 0)
         {
             Sleep(0);
-            reserved = ring->reserveIndex;
+            i = ring->reserveIndex;
         }
-        else if (_InterlockedCompareExchange(&ring->reserveIndex, next, reserved) == reserved)
+        else if (_InterlockedCompareExchange(&ring->reserveIndex, next, i) == i)
         {
             break;
         }
         else
         {
-            reserved = ring->reserveIndex;
+            i = ring->reserveIndex;
         }
     }
-    ring->slots[reserved & 0x3ff] = apElement;
+    ring->slots[i & 0x3ff] = apElement;
 
-    long committed = ring->commitIndex;
-    while (ring->slots[committed & 0x3ff] && ring->commitIndex != ring->reserveIndex &&
-           _InterlockedCompareExchange(&ring->commitIndex, committed + 1, committed) == committed)
-        committed = ring->commitIndex;
+    long j = ring->commitIndex;
+    while (ring->slots[j & 0x3ff] && ring->commitIndex != ring->reserveIndex &&
+           _InterlockedCompareExchange(&ring->commitIndex, j + 1, j) == j)
+        j = ring->commitIndex;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_CoordData
 
@@ -7943,11 +7943,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_CoordData(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -8013,11 +8013,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_TRI(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -8955,23 +8955,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_CoordData(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_FG_CoordData(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_CoordData);
+        pentry = BSResource_REntryCache_Acquire_FG_CoordData(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_CoordData);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_CoordData(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_CoordData(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_e1fd40ef(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_e1fd40ef(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_CoordData
 
@@ -9014,29 +9014,29 @@ struct ResourceLoader
 
 bool ResourceLoader::BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& arNameID, Resource*& result, bool abCreateIfNotExist)
 {
-    Resource* resource;
+    Resource* pentry;
     if (abCreateIfNotExist)
     {
-        resource = BSResource_REntryCache_Acquire_TRI_TriData(Cache(), arNameID, BSResource_REntryCache_NoOpFunctor_TRI);
+        pentry = BSResource_REntryCache_Acquire_TRI_TriData(Cache(), arNameID, BSResource_REntryCache_NoOpFunctor_TRI);
     }
     else
     {
         ResourceCache* cache = Cache();
-        resource = BSResource_REntryCache_AcquireIfExist_TRI(cache, arNameID);
-        if (!resource)
+        pentry = BSResource_REntryCache_AcquireIfExist_TRI(cache, arNameID);
+        if (!pentry)
         {
             RegistryReadLock lock;
             BSResource_SDirectory2_GetReader(&lock);
             if (BSResource_SDirectory2_Exists(lock.registry, arNameID))
             {
                 CacheReadContext createStream = { &lock };
-                resource = BSResource_REntryCache_Acquire_lambda_08270107(cache, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_08270107(cache, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(lock.registry);
         }
     }
-    result = resource;
-    return resource != 0;
+    result = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_TRI
 
@@ -9209,7 +9209,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -9219,11 +9219,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -9492,11 +9492,11 @@ bool BSResource_EntryQueue_Pop_CoordData(LockedQueue* queue, QueueNode** arpEntr
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -9539,12 +9539,12 @@ bool BSResource_EntryQueue_Pop_TRI(SpinQueue* q, WaitNode** arpEntry) {
         }
     }
     _mm_mfence();
-    WaitNode* node = q->head;
+    WaitNode* pentry = q->head;
     bool got;
-    if (node != nullptr) {
-        *arpEntry = node;
-        q->head = node->next;
-        node->next = nullptr;
+    if (pentry != nullptr) {
+        *arpEntry = pentry;
+        q->head = pentry->next;
+        pentry->next = nullptr;
         got = true;
         if (q->head == nullptr)
             q->tail = &q->head;

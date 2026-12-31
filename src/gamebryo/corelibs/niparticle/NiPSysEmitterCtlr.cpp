@@ -1272,22 +1272,22 @@ static Table* AsTable(NiInterpolator* object)
 // src: reasoned name
 void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
-    void* result = m_spEmitterActiveInterpolator->Lookup();
-    if (result)
-        return result;
+    void* pkBoolInterp = m_spEmitterActiveInterpolator->Lookup();
+    if (pkBoolInterp)
+        return pkBoolInterp;
 
     NiInterpolator* target = m_spEmitterActiveInterpolator;
     if (target)
     {
-        Table* table = AsTable(target);
-        if (table)
+        Table* pkBlendInterp = AsTable(target);
+        if (pkBlendInterp)
         {
-            unsigned char key = NiBlendInterpolator_GetHighestWeightedIndex(table);
-            if (key != NiBlendInterpolator_INVALID_INDEX)
+            unsigned char ucIndex = NiBlendInterpolator_GetHighestWeightedIndex(pkBlendInterp);
+            if (ucIndex != NiBlendInterpolator_INVALID_INDEX)
             {
-                if (table->m_bKind == 1 && key == table->m_bIndex)
-                    return table->m_pDefault;
-                return *(void**)((char*)table->m_pEntries + ((unsigned __int64)key << 5));
+                if (pkBlendInterp->m_bKind == 1 && ucIndex == pkBlendInterp->m_bIndex)
+                    return pkBlendInterp->m_pDefault;
+                return *(void**)((char*)pkBlendInterp->m_pEntries + ((unsigned __int64)ucIndex << 5));
             }
         }
     }

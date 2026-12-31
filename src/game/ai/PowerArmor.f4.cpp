@@ -1068,15 +1068,15 @@ namespace PowerArmor
 {
     void FireFusionCore(Actor& arWearer)
     {
-        TESObjectWEAP* pWeapon = GetFusionCoreLaunchWeapon();
-        if (!pWeapon)
+        TESObjectWEAP* pcoreLaunchWeapon = GetFusionCoreLaunchWeapon();
+        if (!pcoreLaunchWeapon)
             return;
 
-        TESAmmo* pAmmo = pWeapon->pAmmo;
-        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectWEAP>(pWeapon),
+        TESAmmo* pAmmo = pcoreLaunchWeapon->pAmmo;
+        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon),
                                   0, 1, 0, false, false, false, false, false);
-        TESObjectWEAP::Fire(BGSObjectInstanceT<TESObjectWEAP>(pWeapon), &arWearer,
-                            arWearer.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(pWeapon)),
+        TESObjectWEAP::Fire(BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon), &arWearer,
+                            arWearer.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon)),
                             pAmmo, 0);
 
         const ActorValueInfo& rBattery = *BSTSingletonImplicit<ActorValue>::QInstance().pPowerArmorBattery;
@@ -1084,7 +1084,7 @@ namespace PowerArmor
         arWearer.ValueOwner.ModActorValue(ActorValueOwner::kDamage, rDamageValue,
                                          -arWearer.ValueOwner.GetActorValue(rBattery));
 
-        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectWEAP>(pWeapon),
+        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon),
                                     1, 0, static_cast<unsigned int>(-1), false, false, false, false, 0);
         FusionCoreEjected::NotifyOfFusionCoreEjected();
     }
@@ -1949,8 +1949,8 @@ class TESRace : public TESForm {
 // src: PC_PDB_2019 0x1409cc6a0
 void PowerArmor::HandleKill(Actor& arWearer)
 {
-    const char cState = arWearer.pExtraList->GetPowerArmorState();
-    if (static_cast<unsigned char>(cState - 3) <= 1) {
+    const char armorState = arWearer.pExtraList->GetPowerArmorState();
+    if (static_cast<unsigned char>(armorState - 3) <= 1) {
         arWearer.pExtraList->RemoveByType(EXTRA_DATA_CD);
         arWearer.pExtraList->RemoveByType(EXTRA_DATA_CE);
         ObjectRefHandle harmorFurniture;
@@ -1960,7 +1960,7 @@ void PowerArmor::HandleKill(Actor& arWearer)
         if (sparmorFurniture) {
             sparmorFurniture->VirtualSlot136(nullptr, true);
             sparmorFurniture->VirtualSlot176();
-            if (cState == 3) {
+            if (armorState == 3) {
                 BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
                 pManager->DemoteReference(sparmorFurniture, GetPowerArmorRace(), false);
             }
@@ -3117,26 +3117,26 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
     finder.ppBatteryMod = &pbatteryMod;
     BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_ForEachFormOfType_lambda_9b9aee67(COBJ_ID, finder);
     if (pbatteryMod) {
-        TESObjectARMO* parmor = GetPowerArmorArmorObject(arWearer, false);
+        TESObjectARMO* pframe = GetPowerArmorArmorObject(arWearer, false);
         if (!abAdd) {
             ActorValue& rvalues = BSTSingletonImplicit<ActorValue>::QInstance();
             arWearer.SetActorValue(*rvalues.pPowerArmorBattery, -1.0f);
         }
-        if (parmor) {
+        if (pframe) {
             BGSInventoryItem::CheckStackIDFunctor compareFunc(0);
             BGSInventoryItem::ModifyModDataFunctor recreateFunc(pbatteryMod, 0xff, abAdd, 0, false);
-            arWearer.FindAndWriteStackDataForInventoryItem(parmor, compareFunc, recreateFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
-            arWearer.SetEquipStateLocked(parmor, false);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(parmor, 0), 1, 0, 0xffffffff, false, false, false, false, 0);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(parmor, 0), 0, 1, 0, false, false, false, false, false);
-            arWearer.SetEquipStateLocked(parmor, true);
+            arWearer.FindAndWriteStackDataForInventoryItem(pframe, compareFunc, recreateFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
+            arWearer.SetEquipStateLocked(pframe, false);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(pframe, 0), 1, 0, 0xffffffff, false, false, false, false, 0);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(pframe, 0), 0, 1, 0, false, false, false, false, false);
+            arWearer.SetEquipStateLocked(pframe, true);
             const BSTSmartPointer<BipedAnim>* pref = &arWearer.GetCurrentBiped();
             BipedAnim* pbiped = pref->pObject;
             if (pref->pObject)
                 _InterlockedIncrement(&pref->pObject->iRefCount);
             if (pbiped) {
                 for (unsigned int i = 0; i < 0x2c; i++) {
-                    if (parmor->FillsBipedSlot(i))
+                    if (pframe->FillsBipedSlot(i))
                         pbiped->BipedAnim_RemovePart_BIPED_OBJECT(i, true);
                 }
             }
@@ -3152,7 +3152,7 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
                 }
                 if (pbiped) {
                     for (unsigned int j = 0; j < 0x2c; j++) {
-                        if (parmor->FillsBipedSlot(j))
+                        if (pframe->FillsBipedSlot(j))
                             pbiped->BipedAnim_RemovePart_BIPED_OBJECT(j, true);
                     }
                 }
@@ -5566,11 +5566,11 @@ public:
 BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*)
 {
     bool bPreventsDamage = false;
-    TESObjectREFR* pTarget = arEvent.GetTarget();
-    if (!pTarget || !ExtraDataList_GetPowerArmorRace(pTarget->spExtraList.pPtr) || !arEvent.bUsesHitData)
+    TESObjectREFR* phitref = arEvent.GetTarget();
+    if (!phitref || !ExtraDataList_GetPowerArmorRace(phitref->spExtraList.pPtr) || !arEvent.bUsesHitData)
         return BSEventNotifyControl_Continue;
 
-    PowerArmorActor* pActor = pTarget->cFormType == 0x41 ? static_cast<PowerArmorActor*>(pTarget) : nullptr;
+    PowerArmorActor* pActor = phitref->cFormType == 0x41 ? static_cast<PowerArmorActor*>(phitref) : nullptr;
     if (pActor)
     {
         NiPointer<TESObjectREFR> spsourceRef;
@@ -5578,7 +5578,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSource, spsourceRef);
         Explosion* pExplosion = spsourceRef.m_pObject ? reinterpret_cast<ExplosionCastable*>(spsourceRef.m_pObject)->AsExplosion() : nullptr;
 
-        bPreventsDamage = reinterpret_cast<KeywordFormReader*>(static_cast<IKeywordFormBase*>(pTarget))->HasKeyword(PowerArmor_GetPreventArmorDamageKeyword(), nullptr);
+        bPreventsDamage = reinterpret_cast<KeywordFormReader*>(static_cast<IKeywordFormBase*>(phitref))->HasKeyword(PowerArmor_GetPreventArmorDamageKeyword(), nullptr);
 
         if (pExplosion)
         {
@@ -5605,11 +5605,11 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                                 float fBaseHealth = reinterpret_cast<ActorValueReader*>(static_cast<ActorValueOwner*>(pActor))->GetBaseActorValue(*rActorValues.pHealth);
                                 float fconditionPercent = fDamage / (fBaseHealth * (cHealthPercent * 0.01f)) * 100.0f;
 
-                                TESObjectREFR* pCause = arEvent.GetCause();
+                                TESObjectREFR* pcauseref = arEvent.GetCause();
                                 Actor* pSourceActor = nullptr;
-                                if (pCause)
-                                    pSourceActor = pCause->cFormType == 0x41 ? static_cast<Actor*>(pCause) : nullptr;
-                                BGSObjectInstance causeInstance(pCause, nullptr);
+                                if (pcauseref)
+                                    pSourceActor = pcauseref->cFormType == 0x41 ? static_cast<Actor*>(pcauseref) : nullptr;
+                                BGSObjectInstance causeInstance(pcauseref, nullptr);
                                 BGSObjectInstance unarmedInstance(pSourceActor ? static_cast<PowerArmorActor*>(pSourceActor)->Actor_GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, nullptr));
                                 const BGSObjectInstance* pWeapon = arEvent.kHitData.Weapon.pObject ? &arEvent.kHitData.Weapon : &unarmedInstance;
                                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_4, pActor, &causeInstance, pWeapon, &fconditionPercent);

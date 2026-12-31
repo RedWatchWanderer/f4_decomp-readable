@@ -378,7 +378,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
     const BSScrapArray<AnimationSystemUtils::UtilsClipData>& arClipData, float afDistance, float& arfTime)
 {
     using namespace AnimationSystemUtils;
-    bool found = false;
+    bool bresult = false;
     float distance = afDistance; // Q14: the requested distance, adjusted in place below, kept for the bytes (the PDB lists no such local); the same size either way, but without it (using the parameter directly) twenty instruction rows differ
     if (arClipData.size == 1 && arClipData[0].pClipData && arClipData[0].pAnimData)
     {
@@ -395,7 +395,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
         if (distanceSq <= nextSq)
         {
             int lower = keys.IsZeroBased() ? -1 : 0;
-            for (int i = (int)keys.QSize() - 2; i >= lower && !found; --i)
+            for (int i = (int)keys.QSize() - 2; i >= lower && !bresult; --i)
             {
                 float sq = i >= 0 ? SquaredLength(keys.GetItemData()[i]) * clip.fMotionWeight * clip.fMotionWeight : 0.0f;
                 if (sq <= distanceSq)
@@ -405,7 +405,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
                     float nextTime = BSUtilities_ConvertHalfToFloat(keys.GetTimeData()[i + 1]);
                     float fraction = (distance - previous) / (sqrtf(nextSq) - previous);
                     arfTime = clip.LocalTime(time + (nextTime - time) * fraction);
-                    found = true;
+                    bresult = true;
                 }
                 nextSq = sq;
             }
@@ -443,7 +443,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
                 const UtilsClipData& clip = arClipData[best];
                 const BSTInterpolatorData<NiPoint3>& keys = clip.pAnimData->translations;
                 int lower = keys.IsZeroBased() ? -1 : 0;
-                for (int i = (int)keys.QSize() - 2; i >= lower && !found; --i)
+                for (int i = (int)keys.QSize() - 2; i >= lower && !bresult; --i)
                 {
                     float time = i >= 0 ? clip.LocalTime(BSUtilities_ConvertHalfToFloat(keys.GetTimeData()[i])) : 0.0f;
                     GetTranslationFromClipData(arClipData, time, translation);
@@ -453,7 +453,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
                         float previous = sqrtf(sq);
                         float fraction = (distance - previous) / (sqrtf(nextSq) - previous);
                         arfTime = time + (nextTime - time) * fraction;
-                        found = true;
+                        bresult = true;
                     }
                     nextSq = sq;
                     nextTime = time;
@@ -461,7 +461,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
             }
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationTimeForDistance
 
@@ -726,9 +726,9 @@ bool GetAnimationDataAtTime(
     if (!(arClipData[i].weight > 0) || !arClipData[i].data ||
         !arClipData[i].clip)
       continue;
-    float time = arClipData[i].TimeAt(afTime);
+    float fanimLocalTime = arClipData[i].TimeAt(afTime);
     NiPoint3 niptemp;
-    arClipData[i].data->GetTranslationAtTime(time, niptemp);
+    arClipData[i].data->GetTranslationAtTime(fanimLocalTime, niptemp);
     if (arClipData[i].speed < 0) {
       const NiPoint3 &end = arClipData[i].data->Translation.last();
       niptemp.x -= end.x;
@@ -746,7 +746,7 @@ bool GetAnimationDataAtTime(
     arTranslate.z += niptemp.z;
     translated = true;
     NiQuaternion niqtemp;
-    arClipData[i].data->GetRotationAtTime(time, niqtemp);
+    arClipData[i].data->GetRotationAtTime(fanimLocalTime, niqtemp);
     if (arClipData[i].speed < 0) {
       NiQuaternion endq;
       endq = arClipData[i].data->Rotation.last();

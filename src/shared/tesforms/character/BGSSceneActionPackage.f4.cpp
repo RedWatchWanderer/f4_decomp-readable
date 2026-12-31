@@ -735,9 +735,9 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
         return;
 
     TESPackage* pPackage = PackagesA[iCurrentPackIndex];
-    AIProcess* pProcess = pActor->pCurrentProcess;
-    if (pProcess && pPackage) {
-        if (pPackage == pProcess->GetPackageThatIsRunning()) {
+    AIProcess* pproc = pActor->pCurrentProcess;
+    if (pproc && pPackage) {
+        if (pPackage == pproc->GetPackageThatIsRunning()) {
             // The actor runs the action's package: the action ends when the actor is dead or disabled, or when
             // the package has reached its last procedure step.
             // Q14: written as a nested test with the procedure type in a local and an early return; one condition
@@ -747,11 +747,11 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
             // test; the plain shift and mask compiles to a different test.
             if (!pActor->IsDead(true) && !((uint8_t)(pActor->formFlags >> 11) & 1)) {
                 PACKAGE_PROCEDURE_TYPE eType = pPackage->ePROCEDURE_TYPE;
-                if (Procedure_Action[eType][pProcess->GetProcedureIndexRunning()] != 0x37)
+                if (Procedure_Action[eType][pproc->GetProcedureIndexRunning()] != 0x37)
                     return;
             }
             EndAction(apParentScene);
-        } else if (pActor->GetCurrentScene() == apParentScene && pPackage != pProcess->CurrentPackage.pPackage) {
+        } else if (pActor->GetCurrentScene() == apParentScene && pPackage != pproc->CurrentPackage.pPackage) {
             // The actor is in this scene but runs another package: start the action again.
             // Q14: the completion flag is cleared only when it is set; cleared unconditionally the byte is
             // written back without the test.

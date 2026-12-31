@@ -71,11 +71,11 @@ FR2MatrixVTC<float> FR2MatrixVTC<float>::subMatrix(unsigned int firstRow, unsign
     FR2MatrixVTC<float> retval(numRowsSub, numColsSub);
     if (numRowsSub && numColsSub)
     {
-        for (unsigned int row = 0; row < retval.nrows; ++row)
+        for (unsigned int i = 0; i < retval.nrows; ++i)
         {
-            const float* srcRow = &data[static_cast<size_t>(firstRow + row) * ncols];
+            const float* srcRow = &data[static_cast<size_t>(firstRow + i) * ncols];
             const float* srcCol = &srcRow[firstCol]; // Q14: form the source column offset before the destination stride.
-            memcpy(&retval.data[static_cast<size_t>(row) * retval.ncols], srcCol, sizeof(float) * retval.ncols);
+            memcpy(&retval.data[static_cast<size_t>(i) * retval.ncols], srcCol, sizeof(float) * retval.ncols);
         }
     }
     return retval;

@@ -408,9 +408,9 @@ bool GuideEffect::CreateGuide(TESObjectREFR *apTarget) {
                 spawnData.bMustSpawn = true;
                 spawnData.bPersistent = true;
                 spawnData.ImpactNormal = NiPoint3(0, 0, 1);
-                Hazard *spawned = Hazard_Spawn(spawnData);
-                if (spawned)
-                    BSTArray_Add_GuideEffect(&hazardsA, GetHandle(spawned));
+                Hazard *phazard2 = Hazard_Spawn(spawnData);
+                if (phazard2)
+                    BSTArray_Add_GuideEffect(&hazardsA, GetHandle(phazard2));
             }
             success = true;
         }

@@ -742,8 +742,8 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'H2SC':
-            if (CreatureSounds* sounds = TESNPC_GetOrCreateCreatureSounds(this))
-                CreatureSounds_LoadCreatureSoundV2(sounds, apFile, bskipChunkAdvance);
+            if (CreatureSounds* psounds = TESNPC_GetOrCreateCreatureSounds(this))
+                CreatureSounds_LoadCreatureSoundV2(psounds, apFile, bskipChunkAdvance);
             break;
         case 'KCTV':
         {
@@ -1100,8 +1100,8 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'ETBO': case 'LMBO': case 'TLBO':
-            if (BGSMod::Template::Items* items = GetObjectTemplate())
-                BGSMod_Template_Items_Load(items, apFile);
+            if (BGSMod::Template::Items* ptemplate = GetObjectTemplate())
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         case 'TRHS':
             BGSLocalizedString_LoadChunk(&ShortName, apFile);
@@ -1160,11 +1160,11 @@ bool TESNPC::Load(TESFile* apFile)
         partCount = 0;
     }
     uiNumHeadParts = static_cast<unsigned char>(partCount);
-    const unsigned char count = static_cast<unsigned char>(tempHeadPartsA.size);
-    if (count) {
-        uiNumHeadParts = count;
-        pHeadPartsA = new HeadPartPointer[count];
-        for (unsigned i = 0; i < count; ++i)
+    const unsigned char numparts = static_cast<unsigned char>(tempHeadPartsA.size);
+    if (numparts) {
+        uiNumHeadParts = numparts;
+        pHeadPartsA = new HeadPartPointer[numparts];
+        for (unsigned i = 0; i < numparts; ++i)
             pHeadPartsA[i].pPart = *(static_cast<BGSHeadPart**>(tempHeadPartsA.data) + i);
     }
 

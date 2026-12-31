@@ -1374,10 +1374,10 @@ bool BGSTerrainUpdateManager::RequestTerrainExistence(
   }
   if (BGSTerrainManager_bLoadScreen) {
     apNode->UnloadDataRecurse(BGSTerrainNode::Terrain);
-    for (BGSTerrainNode *node = apNode->pParent;
-         node && node->level() <= apNode->pManager->iMaxLevel;
-         node = node->pParent)
-      node->UnloadData(BGSTerrainNode::Terrain);
+    for (BGSTerrainNode *pparent = apNode->pParent;
+         pparent && pparent->level() <= apNode->pManager->iMaxLevel;
+         pparent = pparent->pParent)
+      pparent->UnloadData(BGSTerrainNode::Terrain);
     BSTSingletonSDMBase_pinstanceS_BGSBtrDB->cache.Flush();
   }
   BGSTerrainNode *parent = apNode->pParent;

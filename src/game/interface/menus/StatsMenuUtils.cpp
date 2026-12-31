@@ -244,9 +244,9 @@ BSContainer::ForEachResult Lambda::StatsMenuUtils_lambda_c70783ff_operator_call(
 {
     if (arspEffect && (unsigned char)(arspEffect->bInactive ^ 1) & 1 && !(unsigned char)arspEffect->QEffectSetting()->bFlag15)
     {
-        Target* pTarget = arspEffect->pTarget;
-        *pbFirst = *pbFirst || (pTarget->GetType() == 7 && pTarget->p1b0 != 0);
-        *pbSecond = *pbSecond || pTarget->GetType() == 10;
+        Target* pmagicItem = arspEffect->pTarget;
+        *pbFirst = *pbFirst || (pmagicItem->GetType() == 7 && pmagicItem->p1b0 != 0);
+        *pbSecond = *pbSecond || pmagicItem->GetType() == 10;
     }
     return (*pbFirst && *pbSecond) ? BSContainer::kStop : BSContainer::kContinue;
 }

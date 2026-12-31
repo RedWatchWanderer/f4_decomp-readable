@@ -91,11 +91,11 @@ static_assert(sizeof(NiFloatInterpolator) == 48, "layout");
 NiObject* NiFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kFloatInterpolator);
-    NiFloatInterpolator* clone = new NiFloatInterpolator;
-    NiKeyBasedInterpolator_CopyMembers(this, clone, kCloning);
-    clone->m_fFloatValue = m_fFloatValue;
-    clone->m_spFloatData = m_spFloatData;
-    clone->m_uiLastIdx = m_uiLastIdx;
-    return clone;
+    NiFloatInterpolator* pkObject = new NiFloatInterpolator;
+    NiKeyBasedInterpolator_CopyMembers(this, pkObject, kCloning);
+    pkObject->m_fFloatValue = m_fFloatValue;
+    pkObject->m_spFloatData = m_spFloatData;
+    pkObject->m_uiLastIdx = m_uiLastIdx;
+    return pkObject;
 }
 }   // namespace ns_NiFloatInterpolator_CreateClone

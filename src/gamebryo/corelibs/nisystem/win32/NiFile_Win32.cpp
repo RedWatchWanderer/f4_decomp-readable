@@ -67,9 +67,9 @@ void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
         return;
     }
     if (aiWhence == 1) {
-        int64_t inBuffer = file->m_uiPos + aiOffset;
-        if (inBuffer >= 0 && inBuffer < file->m_uiBufferReadSize) {
-            file->m_uiPos = inBuffer;
+        int64_t iNewPos = file->m_uiPos + aiOffset;
+        if (iNewPos >= 0 && iNewPos < file->m_uiBufferReadSize) {
+            file->m_uiPos = iNewPos;
             file->m_uiAbsoluteCurrentPos += aiOffset;
             return;
         }
@@ -78,13 +78,13 @@ void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
         }
     }
     NiFile_Flush(file);
-    int64_t newPosition;
-    uint32_t error = BSSystemFile_DoSeek(&file->system, aiOffset, aiWhence, &newPosition);
+    int64_t uifilepos;
+    uint32_t error = BSSystemFile_DoSeek(&file->system, aiOffset, aiWhence, &uifilepos);
     file->system.status = (file->system.status & 0x80000000) | error;
     file->m_bGood = error == 0;
     if (file->m_bGood) {
-        file->m_uiCurrentFilePos = newPosition;
-        file->m_uiAbsoluteCurrentPos = newPosition;
+        file->m_uiCurrentFilePos = uifilepos;
+        file->m_uiAbsoluteCurrentPos = uifilepos;
     }
 }
 }   // namespace ns_NiFile_Seek_int
@@ -132,18 +132,18 @@ uint64_t NiFile::DoRead(void* pBuffer, uint64_t uiBytes)
 {
     if (isOpen) {
         char* out = (char*)pBuffer;
-        uint64_t available = bytesInBuffer - position;
-        uint64_t copied = 0;
-        if (uiBytes > available) {
-            if (available != 0) {
-                memcpy_s(out, available, buffer + position, available);
-                out += available;
-                uiBytes -= available;
-                copied = available;
+        uint64_t uiAvailBufferBytes = bytesInBuffer - position;
+        uint64_t uiRead = 0;
+        if (uiBytes > uiAvailBufferBytes) {
+            if (uiAvailBufferBytes != 0) {
+                memcpy_s(out, uiAvailBufferBytes, buffer + position, uiAvailBufferBytes);
+                out += uiAvailBufferBytes;
+                uiBytes -= uiAvailBufferBytes;
+                uiRead = uiAvailBufferBytes;
             }
             NiFile_Flush(this);
             if (uiBytes > bufferSize)
-                return NiFile_DiskRead(this, out, uiBytes) + copied;
+                return NiFile_DiskRead(this, out, uiBytes) + uiRead;
             uint64_t got = NiFile_DiskRead(this, buffer, bufferSize);
             bytesInBuffer = got;
             if (got < uiBytes)
@@ -151,7 +151,7 @@ uint64_t NiFile::DoRead(void* pBuffer, uint64_t uiBytes)
         }
         memcpy_s(out, uiBytes, buffer + position, uiBytes);
         position += uiBytes;
-        return copied + uiBytes;
+        return uiRead + uiBytes;
     }
     return 0;
 }
@@ -192,16 +192,16 @@ unsigned __int64 NiFile::DoWrite(void const* pBuffer, unsigned __int64 uiBytes)
 {
     if (m_bGood)
     {
-        unsigned __int64 uiWritten = 0;
-        unsigned __int64 uiAvail = m_uiBufferAllocSize - m_uiPos;
-        if (uiBytes > uiAvail)
+        unsigned __int64 uiWrite = 0;
+        unsigned __int64 uiAvailBufferBytes = m_uiBufferAllocSize - m_uiPos;
+        if (uiBytes > uiAvailBufferBytes)
         {
-            if (uiAvail)
+            if (uiAvailBufferBytes)
             {
-                memcpy_s(m_pBuffer + m_uiPos, uiAvail, pBuffer, uiAvail);
-                pBuffer = (char*)pBuffer + uiAvail;
-                uiBytes -= uiAvail;
-                uiWritten = uiAvail;
+                memcpy_s(m_pBuffer + m_uiPos, uiAvailBufferBytes, pBuffer, uiAvailBufferBytes);
+                pBuffer = (char*)pBuffer + uiAvailBufferBytes;
+                uiBytes -= uiAvailBufferBytes;
+                uiWrite = uiAvailBufferBytes;
                 m_uiPos = m_uiBufferAllocSize;
             }
 
@@ -209,12 +209,12 @@ unsigned __int64 NiFile::DoWrite(void const* pBuffer, unsigned __int64 uiBytes)
                 return 0;
 
             if (uiBytes >= m_uiBufferAllocSize)
-                return uiWritten + DiskWrite(pBuffer, uiBytes);
+                return uiWrite + DiskWrite(pBuffer, uiBytes);
         }
 
         memcpy_s(m_pBuffer + m_uiPos, uiBytes, pBuffer, uiBytes);
         m_uiPos += uiBytes;
-        return uiWritten + uiBytes;
+        return uiWrite + uiBytes;
     }
     return 0;
 }

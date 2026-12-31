@@ -128,13 +128,13 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                     const PathTriangle &, float afDistance)
 {
     float cost = afDistance;
-    const AvoidanceAreas *areas = policy.areas();
-    if (areas)
+    const AvoidanceAreas *pavoidNodeArray = policy.areas();
+    if (pavoidNodeArray)
     {
         PathSegment movementSegment(arStartLocation.position, arEndLocation.position);
-        for (unsigned i = 0; i < areas->size; ++i)
+        for (unsigned i = 0; i < pavoidNodeArray->size; ++i)
         {
-            const AvoidanceArea &area = (*areas)[i];
+            const AvoidanceArea &area = (*pavoidNodeArray)[i];
             PathSphere avoidNodeSphere(area.center, area.radius);
             if (area.radius <= 0.0f || !CombatMathUtilities_CheckIntersection_LineSegment_Sphere(movementSegment, avoidNodeSphere))
                 continue;
@@ -184,9 +184,9 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
             float angle = first.dot(last) / (avoidNodeSphere.radius * avoidNodeSphere.radius);
             angle = angle > -1.0f ? (angle < 1.0f ? acosf(angle) : 0.0f) : 3.14159265358979323846f;
             const float arc = avoidNodeSphere.radius * angle;
-            const float clipped =
+            const float fintersectionPercent =
                 (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (fintersectionMults.start > 0.0f ? fintersectionMults.start : 0.0f);
-            const float detour = clipped / (fintersectionMults.end - fintersectionMults.start) * arc - clipped * afDistance;
+            const float detour = fintersectionPercent / (fintersectionMults.end - fintersectionMults.start) * arc - fintersectionPercent * afDistance;
             cost += (detour > 0.0f ? detour : 0.0f) * weight;
         }
     }

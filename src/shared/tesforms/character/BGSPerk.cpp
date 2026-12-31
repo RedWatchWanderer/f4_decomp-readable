@@ -375,10 +375,10 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* apOwner)
 {
     if (a_self->Data.pQuest != nullptr) {
-        unsigned int id = a_self->Data.id;
+        unsigned int itempint = a_self->Data.id;
         TESFile* file = apOwner->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->Data.pQuest = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+        TESForm::AddCompileIndex(itempint, file);
+        a_self->Data.pQuest = RTDynamicCast(TESForm_GetFormByNumericID(itempint), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                TESQuest_RTTI_Type_Descriptor, 0);
         if (a_self->Data.pQuest == nullptr) {
@@ -634,10 +634,10 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* apOwner)
 {
     if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
+        unsigned int itempint = a_self->ref.id;
         TESFile* file = apOwner->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+        TESForm::AddCompileIndex(itempint, file);
+        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(itempint), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                SpellItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
@@ -721,8 +721,8 @@ public:
 // src: PC_PDB_2019 0x14056f940
 bool BGSAbilityPerkEntry::Load(TESFile* apFile)
 {
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_DATA: {
             if (apFile->m_actualChunkSize != 4) {
                 return false;
@@ -1132,9 +1132,9 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
     item.value = *Actor_GetActorHandle(apActor, &tmp);
     item.entry = this;
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
-    BGSEntryPointFunctionData* effect = GetEffect();
-    if (effect)
-        effect->Apply(apActor, this);
+    BGSEntryPointFunctionData* pdata = GetEffect();
+    if (pdata)
+        pdata->Apply(apActor, this);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry
 
@@ -1846,24 +1846,24 @@ bool BGSPerk::BGSPerk_Load(TESFile* apFile)
             break;
         case 0x41544144:
             {
-                uint32_t size = apFile->chunkSize;
-                if (size != 5) {
-                if (size == 3) {
+                uint32_t isize = apFile->chunkSize;
+                if (isize != 5) {
+                if (isize == 3) {
                     Bytes3 value;
                     value.v[0] = 0;
                     value.v[1] = 0;
                     value.v[2] = 1;
-                    TESFile_GetChunkData_uint(apFile, &value, size);
+                    TESFile_GetChunkData_uint(apFile, &value, isize);
                     data.a = value.v[0];
                     data.b = value.v[1];
                     data.c = value.v[2];
-                } else if (size == 4) {
+                } else if (isize == 4) {
                     Bytes4 value;
                     value.v[0] = 0;
                     value.v[1] = 0;
                     value.v[2] = 1;
                     value.v[3] = 1;
-                    TESFile_GetChunkData_uint(apFile, &value, size);
+                    TESFile_GetChunkData_uint(apFile, &value, isize);
                     data.a = value.v[0];
                     data.b = value.v[1];
                     data.c = value.v[2];
@@ -1900,23 +1900,23 @@ bool BGSPerk::BGSPerk_Load(TESFile* apFile)
                     return false;
                 Bytes3 value;
                 TESFile_GetChunkData_uint(apFile, &value, 3);
-                BGSPerkEntry* entry = BGSPerkEntry_CreatePerkEntryOfType(value.v[0], this);
-                if (!entry)
+                BGSPerkEntry* pperkEntry = BGSPerkEntry_CreatePerkEntryOfType(value.v[0], this);
+                if (!pperkEntry)
                     return false;
-                entry->cRank = value.v[1];
-                entry->cPriority = value.v[2];
-                if (!entry->Load(apFile))
+                pperkEntry->cRank = value.v[1];
+                pperkEntry->cPriority = value.v[2];
+                if (!pperkEntry->Load(apFile))
                     return false;
-                BGSPerk_AddPerkEntry(this, entry);
+                BGSPerk_AddPerkEntry(this, pperkEntry);
             }
             break;
         case 0x4554424f:
         case 0x4c4d424f:
         case 0x544c424f:
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         case 0x4c4c5546:
@@ -2530,29 +2530,29 @@ struct BGSPerk
 
 void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aSPECIALValue) const
 {
-    TESConditionItem* item = conditions;
+    TESConditionItem* pcurrCondition = conditions;
     arSPECIALInfo = 0;
     aSPECIALValue = 0;
 
-    if (!item)
+    if (!pcurrCondition)
         return;
 
-    for (; item; item = item->next)
+    for (; pcurrCondition; pcurrCondition = pcurrCondition->next)
     {
         if (arSPECIALInfo)
             break;
 
-        unsigned short type = item->comparisonType;
+        unsigned short type = pcurrCondition->comparisonType;
         if (type == 0x1ee || type == 0x115)
         {
-            arSPECIALInfo = item->value;
+            arSPECIALInfo = pcurrCondition->value;
 
-            unsigned char op = item->comparisonOp;
+            unsigned char op = pcurrCondition->comparisonOp;
             op = (unsigned char)((op >> 5) - 2);
             if (op > 1)
                 aSPECIALValue = 0;
             else
-                aSPECIALValue = (unsigned int)(long long)item->GetComparisonValue();
+                aSPECIALValue = (unsigned int)(long long)pcurrCondition->GetComparisonValue();
         }
     }
 }

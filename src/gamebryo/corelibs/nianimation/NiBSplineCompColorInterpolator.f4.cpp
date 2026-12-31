@@ -58,9 +58,9 @@ static_assert(sizeof(NiBSplineCompColorInterpolator) == 80, "class layout");
 NiObject* NiBSplineCompColorInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(116);
-    NiBSplineCompColorInterpolator* clone = new NiBSplineCompColorInterpolator;
-    CopyMembers(clone,kCloning);
-    clone->m_afCompScalars[0] = m_afCompScalars[0];
-    clone->m_afCompScalars[1] = m_afCompScalars[1];
-    return clone;
+    NiBSplineCompColorInterpolator* pkObject = new NiBSplineCompColorInterpolator;
+    CopyMembers(pkObject,kCloning);
+    pkObject->m_afCompScalars[0] = m_afCompScalars[0];
+    pkObject->m_afCompScalars[1] = m_afCompScalars[1];
+    return pkObject;
 }

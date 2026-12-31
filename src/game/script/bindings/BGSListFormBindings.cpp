@@ -816,11 +816,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_bool_TESForm(Loca
 	bool (*apStub)(IVirtualMachine*, unsigned int, Self*, const Param&), const Param& p1,
 	VirtualMachine* apVM, unsigned int auiStackID, LocalVariable& arRetValue)
 {
-	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSListForm_ExtractFromVariable(&arSelf, apVM));
+	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSListForm_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		LocalVariable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1));
+		LocalVariable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

@@ -98,9 +98,9 @@ SpellList*AIProcess::GetLeveledSpells(Actor* apActor, bool abIncludeDiseases)
 
     if (!pHigh->pLeveledSpellList) {
         for (size_t index = 0;
-             TESLevSpell* leveled = Actor_GetActorBase(apActor)->GetLeveledSpell(index);
+             TESLevSpell* pleveledSpell = Actor_GetActorBase(apActor)->GetLeveledSpell(index);
              index = static_cast<unsigned int>(index + 1)) {
-            SpellList* node = leveled->GetLeveledSpells(apActor);
+            SpellList* node = pleveledSpell->GetLeveledSpells(apActor);
             SpellList* spells = node;
             if (spells) {
                 do {

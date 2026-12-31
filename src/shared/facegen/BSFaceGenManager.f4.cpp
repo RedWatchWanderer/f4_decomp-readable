@@ -247,22 +247,22 @@ public:
 // src: PC_PDB_2019 0x140678e40
 void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
 {
-    BSDynamicTriShape* dynamicShape = apGeom->IsBSDynamicTriShape();
+    BSDynamicTriShape* pdynamicGeom = apGeom->IsBSDynamicTriShape();
     const BSFaceGenBaseMorphExtraData* morph =
         static_cast<const BSFaceGenBaseMorphExtraData*>(apGeom->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
-    if (dynamicShape && morph) {
+    if (pdynamicGeom && morph) {
         CompactingStore::Accessor bvaccess;
-        NiPoint3* positions = morph->AccessBaseVerts(bvaccess);
+        NiPoint3* psrc = morph->AccessBaseVerts(bvaccess);
         const uint64_t eyeDataFlags = 0x4010000000000000ULL;
-        if (dynamicShape->GetVertexDesc() & eyeDataFlags) {
+        if (pdynamicGeom->GetVertexDesc() & eyeDataFlags) {
             const unsigned int vertexCount = apGeom->vertexCount;
             float* eyeData = static_cast<float*>(
                 MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
             memset(eyeData, 0, apGeom->vertexCount * sizeof(float));
-            dynamicShape->UpdateDynamicPositionsEyeData(positions, eyeData, false);
+            pdynamicGeom->UpdateDynamicPositionsEyeData(psrc, eyeData, false);
             MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(eyeData);
         } else {
-            dynamicShape->UpdateDynamicPositions(positions, false);
+            pdynamicGeom->UpdateDynamicPositions(psrc, false);
         }
     }
 }
@@ -393,16 +393,16 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
     BSLightingShaderMaterialBase* pMaterial = static_cast<BSLightingShaderMaterialBase*>(apLightingShaderProp->pMaterial);
     NiPointer<NiTexture> sptex;
 
-    for (unsigned int uiIndex = 0; uiIndex < 8; ++uiIndex)
+    for (unsigned int i = 0; i < 8; ++i)
     {
-        if (auiWhich != static_cast<unsigned int>(-1) && auiWhich != uiIndex)
+        if (auiWhich != static_cast<unsigned int>(-1) && auiWhich != i)
             continue;
 
         bool bTextureCreated = false;
-        TESTexture* pSource = apTexSet->GetTESTexture(static_cast<BGSTextureSet::TexType>(uiIndex));
-        if (pSource)
+        TESTexture* ptex = apTexSet->GetTESTexture(static_cast<BGSTextureSet::TexType>(i));
+        if (ptex)
         {
-            const BSFixedString& rName = pSource->kUnknown08;
+            const BSFixedString& rName = ptex->kUnknown08;
             if (rName.QLength())
             {
                 BSFixedString texname(rName.QString());
@@ -412,7 +412,7 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
                     bTextureCreated = true;
                     sptex->m_kName = texname;
 
-                    switch (uiIndex)
+                    switch (i)
                     {
                     case 0:
                     {
@@ -453,7 +453,7 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
 
         if (!bTextureCreated && abForceDefault)
         {
-            switch (uiIndex)
+            switch (i)
             {
             case 0:
                 if (!pMaterial->spDiffuseTexture)

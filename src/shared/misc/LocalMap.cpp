@@ -629,9 +629,9 @@ extern "C" PointHolder* pPlayer_2;
 int NearestCellSort(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
 {
     PointHolder* holder = pPlayer_2;
-    float d1 = apCell1->GetDistanceFromPoint(holder->m_point);
-    float d2 = apCell2->GetDistanceFromPoint(holder->m_point);
-    return (d2 > d1) ? 1 : -1;
+    float distanceToA = apCell1->GetDistanceFromPoint(holder->m_point);
+    float distanceToB = apCell2->GetDistanceFromPoint(holder->m_point);
+    return (distanceToB > distanceToA) ? 1 : -1;
 }
 }   // namespace ns_NearestCellSort
 
@@ -1007,14 +1007,14 @@ unsigned int ArrayPartitionRecursive_TESObjectCELL(SortedRange* range, void* ite
 void ArrayQuickSortRecursive_TESObjectCELL(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_TESObjectCELL(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_TESObjectCELL(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_TESObjectCELL(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_TESObjectCELL(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESObjectCELL
@@ -1055,23 +1055,23 @@ inline int AccumulateSceneFunctor::operator()(TESObjectCELL* cell)
 
 int BSTObjectArena_ForEach_lambda_596895a1(SceneArena* arena, AccumulateSceneFunctor* aFunctor)
 {
-    SceneBlock* block = arena->currentBlock;
-    unsigned int remaining = arena->remaining;
-    TESObjectCELL** cursor = arena->cursor;
-    TESObjectCELL** end = block->cells + 32;
+    SceneBlock* pcurr = arena->currentBlock;
+    unsigned int uinumObj = arena->remaining;
+    TESObjectCELL** pobj = arena->cursor;
+    TESObjectCELL** pend = pcurr->cells + 32;
     int keepGoing = 1;
 
-    while (remaining != 0) {
-        --remaining;
+    while (uinumObj != 0) {
+        --uinumObj;
         if (keepGoing != 1)
             break;
-        keepGoing = aFunctor->operator()(*cursor);
-        ++cursor;
-        if (cursor >= end) {
-            block = block->next;
-            if (block) {
-                cursor = block->cells;
-                end = block->cells + 32;
+        keepGoing = aFunctor->operator()(*pobj);
+        ++pobj;
+        if (pobj >= pend) {
+            pcurr = pcurr->next;
+            if (pcurr) {
+                pobj = pcurr->cells;
+                pend = pcurr->cells + 32;
             }
         }
     }
@@ -1212,20 +1212,20 @@ uint32_t AccumulateSceneFunctor_operator_call(Visitor* visitor, TESObjectCELL* o
 uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
+    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
     {
-        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
+        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != occupant)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                result = AccumulateSceneFunctor_operator_call(arFunctor, occupant);
+                result = AccumulateSceneFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
@@ -1260,20 +1260,20 @@ uint32_t BuildOverlayFunctor_operator_call(Visitor* visitor, TESObjectCELL* occu
 uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
+    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
     {
-        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
+        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != occupant)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                result = BuildOverlayFunctor_operator_call(arFunctor, occupant);
+                result = BuildOverlayFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
@@ -1325,17 +1325,17 @@ TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(const AccumulateSceneFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
-    if (cell)
-        result = AccumulateSceneFunctor_operator_call(arFunc, cell);
+    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    if (pskyCell)
+        result = AccumulateSceneFunctor_operator_call(arFunc, pskyCell);
     else
     {
         result = GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(pGridCellA, arFunc);
         if (result == BSContainer::kContinue)
         {
-            cell = TES_GetSkyCell(this);
-            if (cell && cell->IsAttached())
-                result = AccumulateSceneFunctor_operator_call(arFunc, cell);
+            pskyCell = TES_GetSkyCell(this);
+            if (pskyCell && pskyCell->IsAttached())
+                result = AccumulateSceneFunctor_operator_call(arFunc, pskyCell);
         }
     }
     return result;
@@ -1386,17 +1386,17 @@ TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_BuildOverlayFunctor(const BuildOverlayFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
-    if (cell)
-        result = BuildOverlayFunctor_operator_call(arFunc, cell);
+    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    if (pskyCell)
+        result = BuildOverlayFunctor_operator_call(arFunc, pskyCell);
     else
     {
         result = GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(pGridCellA, arFunc);
         if (result == BSContainer::kContinue)
         {
-            cell = TES_GetSkyCell(this);
-            if (cell && cell->IsAttached())
-                result = BuildOverlayFunctor_operator_call(arFunc, cell);
+            pskyCell = TES_GetSkyCell(this);
+            if (pskyCell && pskyCell->IsAttached())
+                result = BuildOverlayFunctor_operator_call(arFunc, pskyCell);
         }
     }
     return result;
@@ -1946,13 +1946,13 @@ BSContainer::ForEachResult AccumulateSceneFunctor::operator()(TESObjectCELL& arC
         NiNode* pRoot = arCell.Get3D();
         if (!pRoot)
             continue;
-        NiAVObject* pChild = pRoot->GetAt(uiNode);
-        if (!pChild)
+        NiAVObject* pcellNode = pRoot->GetAt(uiNode);
+        if (!pcellNode)
             continue;
-        bool bAppCulled = pChild->GetAppCulled();
-        pChild->SetAppCulled(false);
-        BSShaderUtil::AccumulateScene(pCuller->pCamera, pChild, *pCuller, false);
-        pChild->SetAppCulled(bAppCulled);
+        bool bprevCulled = pcellNode->GetAppCulled();
+        pcellNode->SetAppCulled(false);
+        BSShaderUtil::AccumulateScene(pCuller->pCamera, pcellNode, *pCuller, false);
+        pcellNode->SetAppCulled(bprevCulled);
     }
     return BSContainer::kContinue;
 }
@@ -2183,11 +2183,11 @@ __forceinline Obj* GetSettings()
 // src: reasoned name
 void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int aeMode)
 {
-    Obj* s = GetSettings();
-    if (s->m_iMode != aeMode)
+    Obj* rshadowState = GetSettings();
+    if (rshadowState->m_iMode != aeMode)
     {
-        s->m_uFlags |= 0x10;
-        s->m_iMode = aeMode;
+        rshadowState->m_uFlags |= 0x10;
+        rshadowState->m_iMode = aeMode;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode
@@ -2358,12 +2358,12 @@ extern RenderContext* BSGraphics_pDefaultContext;
 void BSGraphics_Renderer_DepthStencilStateSetDepthMode(Renderer*, uint32_t aeMode)
 {
     RenderContext* context = BSGraphics_pCurContext;
-    RenderState& state = context ? context->State() : BSGraphics_pDefaultContext->State();
-    if (state.CachedMode() != aeMode)
+    RenderState& rshadowState = context ? context->State() : BSGraphics_pDefaultContext->State();
+    if (rshadowState.CachedMode() != aeMode)
     {
         const uint32_t modeChanged = 4;
-        state.dirtyFlags |= modeChanged;
-        state.CachedMode() = aeMode;
+        rshadowState.dirtyFlags |= modeChanged;
+        rshadowState.CachedMode() = aeMode;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_DepthStencilStateSetDepthMode

@@ -605,8 +605,8 @@ namespace Workshop
             return;
         }
 
-        bhkWorld* pWorld = arContext.pParentCell->GetHavokWorld();
-        if (!pWorld || !pWorld->spWorldNP)
+        bhkWorld* pphysicsWorld = arContext.pParentCell->GetHavokWorld();
+        if (!pphysicsWorld || !pphysicsWorld->spWorldNP)
         {
             return;
         }
@@ -662,8 +662,8 @@ namespace Workshop
         rot.setIdentity();
 
         {
-            bhkAutoWorldMark lock(pWorld, bhkAutoWorldMark::Read);
-            pWorld->spWorldNP->castShape(query, rot, &collector, 0);
+            bhkAutoWorldMark lock(pphysicsWorld, bhkAutoWorldMark::Read);
+            pphysicsWorld->spWorldNP->castShape(query, rot, &collector, 0);
         }
 
         bool bFound = false;
@@ -681,31 +681,31 @@ namespace Workshop
                 {
                     if (hitFilter.GetLayer() != L_TRIGGER)
                     {
-                        TESObjectREFR* pRefr = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
-                        if (aLineOfSight && !pRefr && (hitFilter.GetLayer() == L_TERRAIN || hitFilter.GetLayer() == L_STATIC))
+                        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pphysicsWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
+                        if (aLineOfSight && !pref && (hitFilter.GetLayer() == L_TERRAIN || hitFilter.GetLayer() == L_STATIC))
                         {
                             bBlocked = true;
                         }
-                        else if (pRefr)
+                        else if (pref)
                         {
-                            if (pRefr != TESObjectREFR_pPlayerRefr &&
-                                !TESObjectREFR_IsMarker(pRefr) &&
-                                !pRefr->spExtraList.pPtr->GetPrimitive())
+                            if (pref != TESObjectREFR_pPlayerRefr &&
+                                !TESObjectREFR_IsMarker(pref) &&
+                                !pref->spExtraList.pPtr->GetPrimitive())
                             {
-                                if (pRefr->data.pObjectReference->cFormType == kFormTypeMSTT)
+                                if (pref->data.pObjectReference->cFormType == kFormTypeMSTT)
                                 {
-                                    TESObjectREFR* pLinked = TESObjectREFR_GetLinkedRef(pRefr, 0);
-                                    if (pLinked && pLinked->data.pObjectReference->cFormType == kFormTypeFLOR)
+                                    TESObjectREFR* plinkedRef = TESObjectREFR_GetLinkedRef(pref, 0);
+                                    if (plinkedRef && plinkedRef->data.pObjectReference->cFormType == kFormTypeFLOR)
                                     {
-                                        pRefr = pLinked;
+                                        pref = plinkedRef;
                                     }
                                 }
 
-                                if (!IsInteractionBlocked(*pRefr) && arFunctor.IsValid(*pRefr))
+                                if (!IsInteractionBlocked(*pref) && arFunctor.IsValid(*pref))
                                 {
                                     bFound = true;
                                     ObjectRefHandle hRef;
-                                    arFunctor(*TESObjectREFR_GetHandle(pRefr, &hRef));
+                                    arFunctor(*TESObjectREFR_GetHandle(pref, &hRef));
                                 }
                                 else
                                 {

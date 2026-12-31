@@ -122,11 +122,11 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
                                  setting->uValue.u);
       break;
     case Setting::kUnsigned: {
-      int value = atoi(settingValue);
-      if (value < 0)
+      int itemp = atoi(settingValue);
+      if (itemp < 0)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> Invalid Value", settingName);
       else {
-        setting->uValue.u = value;
+        setting->uValue.u = itemp;
         SettingHandlerMap::SettingUpdated(*setting);
       }
       if (Script_m_bSystemOutput)

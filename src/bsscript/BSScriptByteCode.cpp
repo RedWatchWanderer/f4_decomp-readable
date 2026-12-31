@@ -466,12 +466,12 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
     }
     case 3:
     {
-        int32_t raw = *(int32_t const*)arArgument.cValBuffer;
+        int32_t ival = *(int32_t const*)arArgument.cValBuffer;
         uint32_t zipped;
-        if (raw >= 0)
-            zipped = (uint32_t)raw * 2;
+        if (ival >= 0)
+            zipped = (uint32_t)ival * 2;
         else
-            zipped = 0xffffffffu - (uint32_t)raw * 2;
+            zipped = 0xffffffffu - (uint32_t)ival * 2;
 
         if (zipped < 0x20)
         {
@@ -749,46 +749,46 @@ public:
 
 uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMemberVarBits) const
 {
-    uint32_t uiSize = 4;
+    uint32_t uinumBits = 4;
     switch (type)
     {
     case 1:
     case 2:
     case 8:
-        uiSize = 0x42;
+        uinumBits = 0x42;
         break;
     case 3:
         {
-            int32_t iValue = value;
+            int32_t ival = value;
             uint32_t uiValue;
-            if (iValue >= 0)
-                uiValue = static_cast<uint32_t>(iValue) * 2;
+            if (ival >= 0)
+                uiValue = static_cast<uint32_t>(ival) * 2;
             else
-                uiValue = 0xFFFFFFFE - static_cast<uint32_t>(iValue) * 2;
-            uiSize = 0xA;
+                uiValue = 0xFFFFFFFE - static_cast<uint32_t>(ival) * 2;
+            uinumBits = 0xA;
             if (uiValue >= 0x20)
             {
                 uiValue &= 0xFFFFFFE0;
-                uiSize = 0x13;
+                uinumBits = 0x13;
                 if (uiValue >= 0x2000)
-                    uiSize = 0x26;
+                    uinumBits = 0x26;
             }
         }
         break;
     case 4:
-        uiSize = 0x24;
+        uinumBits = 0x24;
         break;
     case 5:
-        uiSize = 5;
+        uinumBits = 5;
         break;
     case 6:
-        uiSize = auiLocalVarBits + 4;
+        uinumBits = auiLocalVarBits + 4;
         break;
     case 7:
-        uiSize = auiMemberVarBits + 4;
+        uinumBits = auiMemberVarBits + 4;
         break;
     }
-    return uiSize;
+    return uinumBits;
 }
 
 } // namespace ByteCode

@@ -127,12 +127,12 @@ public:
 // src: PC_PDB_2019 0x14071aa30
 TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
   TESObjectREFR *result = 0;
-  PackageLocation *loc = pPackLoc;
-  if (loc && loc->GetLocType() != nearCurrentLocation) {
-    switch (loc->GetLocType()) {
+  PackageLocation *pLoc = pPackLoc;
+  if (pLoc && pLoc->GetLocType() != nearCurrentLocation) {
+    switch (pLoc->GetLocType()) {
     case nearReference:
-      if (loc->GetLocReference())
-        result = loc->GetLocReference();
+      if (pLoc->GetLocReference())
+        result = pLoc->GetLocReference();
       break;
     case linkedReference:
       if (apActor && apActor->GetLinkedRef(0))
@@ -157,26 +157,26 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
     case locationAlias:
     case referenceAlias:
     case collectionAlias: {
-      TESQuest *quest = pOwnerQuest;
+      TESQuest *pquest = pOwnerQuest;
       SmartPtr spref;
-      if (quest) {
-        if (loc->GetLocType() == locationAlias) {
-          BGSLocation *location = quest->GetAliasedLoc(loc->uiAliasID);
-          if (location) {
-            RefHandle marker = location->hWorldLocMarker;
+      if (pquest) {
+        if (pLoc->GetLocType() == locationAlias) {
+          BGSLocation *ploc = pquest->GetAliasedLoc(pLoc->uiAliasID);
+          if (ploc) {
+            RefHandle marker = ploc->hWorldLocMarker;
             ResolveHandle(&marker.handle, spref);
             result = spref.p;
           }
-        } else if (loc->GetLocType() == collectionAlias) {
+        } else if (pLoc->GetLocType() == collectionAlias) {
           ResolveHandle(
-              quest
-                  ->GetAliasCollectionRef(loc->uiAliasID,
-                                          loc->uiRefCollectionIndex)
+              pquest
+                  ->GetAliasCollectionRef(pLoc->uiAliasID,
+                                          pLoc->uiRefCollectionIndex)
                   .Raw(),
               spref);
           result = spref.p;
-        } else if (loc->GetLocType() == referenceAlias) {
-          ResolveHandle(quest->GetAliasedRef(loc->uiAliasID).Raw(),
+        } else if (pLoc->GetLocType() == referenceAlias) {
+          ResolveHandle(pquest->GetAliasedRef(pLoc->uiAliasID).Raw(),
                                   spref);
           result = spref.p;
         }

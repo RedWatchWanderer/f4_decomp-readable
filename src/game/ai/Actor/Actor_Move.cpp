@@ -401,10 +401,10 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 refAngle.x = 0.0f;
             MoveData md(refAngle, deltaMove, afDeltaTime, abDefer);
             if (!bPlayer) {
-                NiAVObject* p3D = AV(self)->Get3D();
+                NiAVObject* p3d = AV(self)->Get3D();
                 BSFadeNode* pFade;
-                if (p3D && p3D->GetBit14() &&
-                    (pFade = reinterpret_cast<NiObject*>(p3D)->IsFadeNode()) != 0)
+                if (p3d && p3d->GetBit14() &&
+                    (pFade = reinterpret_cast<NiObject*>(p3d)->IsFadeNode()) != 0)
                     md.bUpdate = BSFadeNode_ShouldUpdate(pFade, Main_WorldRootCamera(), 0.8f);
                 else
                     md.bUpdate = true;

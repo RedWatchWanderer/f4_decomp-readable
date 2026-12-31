@@ -764,7 +764,7 @@ void NiString::Replace(const char* pcWhatToReplace, const char* pcReplaceWith)
 
     unsigned int uiWhatLength = (unsigned int)strlen(pcWhatToReplace);
     unsigned int uiWithLength = (unsigned int)strlen(pcReplaceWith);
-    unsigned int uiOccurrences = 0;
+    unsigned int uiOccuranceCount = 0;
     unsigned int uiOrigLength = Length();
     unsigned int uiStart = 0;
 
@@ -773,17 +773,17 @@ void NiString::Replace(const char* pcWhatToReplace, const char* pcReplaceWith)
         uiStart = Find(pcWhatToReplace, uiStart);
         if (uiStart != (unsigned int)-1)
         {
-            uiOccurrences++;
+            uiOccuranceCount++;
             uiStart += uiWhatLength;
         }
     }
 
-    if (uiOccurrences > 0)
+    if (uiOccuranceCount > 0)
     {
-        unsigned int uiNewLength = uiOrigLength + uiOccurrences * (uiWithLength - uiWhatLength);
-        if (uiNewLength > uiOrigLength)
+        unsigned int uiSizeNeeded = uiOrigLength + uiOccuranceCount * (uiWithLength - uiWhatLength);
+        if (uiSizeNeeded > uiOrigLength)
         {
-            if (!Resize(uiNewLength - uiOrigLength))
+            if (!Resize(uiSizeNeeded - uiOrigLength))
                 CopyOnWrite();
         }
         else
@@ -792,13 +792,13 @@ void NiString::Replace(const char* pcWhatToReplace, const char* pcReplaceWith)
         }
 
         uiStart = 0;
-        while (uiStart < uiNewLength && uiOccurrences > 0)
+        while (uiStart < uiSizeNeeded && uiOccuranceCount > 0)
         {
             char* pcStart = strstr(m_kHandle + uiStart, pcWhatToReplace);
             char* pcEnd = pcStart + uiWhatLength;
             memmove(pcStart + uiWithLength, pcEnd, strlen(pcEnd) + 1);
             memcpy(pcStart, pcReplaceWith, uiWithLength);
-            uiOccurrences--;
+            uiOccuranceCount--;
             uiStart = (unsigned int)(pcStart - m_kHandle) + uiWithLength;
         }
 

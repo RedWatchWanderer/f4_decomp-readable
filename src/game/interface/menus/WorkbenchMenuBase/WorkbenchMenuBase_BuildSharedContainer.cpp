@@ -214,10 +214,10 @@ void WorkbenchMenuBase::BuildSharedContainer() {
             SharedContainersA.Push(spcont);
         if (linked)
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, linked);
-        BGSLocation *location =
+        BGSLocation *pcurrloc =
             workshop && TESObjectREFR_GetCurrentLocation(workshop) ? BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(workshop), Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
         ScrapArray otherContainersA;
-        Workshop_AddOtherContainers(otherContainersA, location, false);
+        Workshop_AddOtherContainers(otherContainersA, pcurrloc, false);
         BSTArray_AppendTo_TESObjectREFR(&otherContainersA, SharedContainersA);
         RefIterator first(SharedContainersA.begin());
         RefIterator last(SharedContainersA.end());

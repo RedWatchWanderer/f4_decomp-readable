@@ -327,9 +327,9 @@ bool BGSListForm::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBTL:
         case CHUNK_OBML: {
-            BGSMod::Template::Items* pItems = Unk220();
-            if (pItems) {
-                pItems->Load(apFile);
+            BGSMod::Template::Items* ptemplate = Unk220();
+            if (ptemplate) {
+                ptemplate->Load(apFile);
             }
             break;
         }
@@ -420,10 +420,10 @@ void BGSListForm::RemoveAllScriptAddedForms()
 		delete pScriptAddedTempFormA;
 		pScriptAddedTempFormA = 0;
 	}
-	uint32_t uiIndex = ArrayOfForms.size - iScriptAddedFormCount;
+	uint32_t uiremoveIndex = ArrayOfForms.size - iScriptAddedFormCount;
 	while (iScriptAddedFormCount)
 	{
-		ArrayOfForms.RemoveFast(uiIndex);
+		ArrayOfForms.RemoveFast(uiremoveIndex);
 		--iScriptAddedFormCount;
 	}
 }

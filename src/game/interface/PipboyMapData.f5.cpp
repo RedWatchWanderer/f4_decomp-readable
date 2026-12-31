@@ -227,12 +227,12 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent>* __formal)
 {
     (void)__formal;
-    const ActorValueInfo* pPopAV = WorkshopPopulation_DO_pForm;
-    const ActorValueInfo* pHapAV = WorkshopHappiness_DO_pForm;
+    const ActorValueInfo* ppopInfo = WorkshopPopulation_DO_pForm;
+    const ActorValueInfo* phappyInfo = WorkshopHappiness_DO_pForm;
 
     if (rEvent.pOwnerOfValue &&
-        (&rEvent.rActorValue == pPopAV ||
-         &rEvent.rActorValue == pHapAV ||
+        (&rEvent.rActorValue == ppopInfo ||
+         &rEvent.rActorValue == phappyInfo ||
          &rEvent.rActorValue == ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED))
     {
         NiPointer<TESObjectREFR> spworkshopMapMarker =
@@ -266,14 +266,14 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(
                         pOwned->SetValue(fabsf(fVal) > 0.0001f);
                     }
                 }
-                else if (pPopAV && pPop && &rEvent.rActorValue == pPopAV)
+                else if (ppopInfo && pPop && &rEvent.rActorValue == ppopInfo)
                 {
-                    float fVal = rEvent.pOwnerOfValue->GetActorValue(*pPopAV);
+                    float fVal = rEvent.pOwnerOfValue->GetActorValue(*ppopInfo);
                     pPop->SetValue(static_cast<unsigned int>(static_cast<int>(fVal)));
                 }
-                else if (pHapAV && pHap && &rEvent.rActorValue == pHapAV)
+                else if (phappyInfo && pHap && &rEvent.rActorValue == phappyInfo)
                 {
-                    float fVal = rEvent.pOwnerOfValue->GetActorValue(*pHapAV);
+                    float fVal = rEvent.pOwnerOfValue->GetActorValue(*phappyInfo);
                     pHap->SetValue(fVal);
                 }
             }

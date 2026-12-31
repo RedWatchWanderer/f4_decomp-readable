@@ -1184,9 +1184,9 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                     *initData.pMNameToVariableID,
                     *initData.pPossibleStatesA);
                 BSSubBehaviorUtils::CreateID(apHavokProjectDataFilename, *initData.pIdentifier);
-                const AnimationSpeedInformation* pSpeedInformation = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(*initData.pIdentifier);
-                if (pSpeedInformation)
-                    AnimationSpeedInformationUtils::SetupGraphForSpeedInformation(*pBehaviorGraph, *pSpeedInformation);
+                const AnimationSpeedInformation* pspeedInformation = AnimationSpeedInformationSingleton::GetSpeedInformationForSubgraph(*initData.pIdentifier);
+                if (pspeedInformation)
+                    AnimationSpeedInformationUtils::SetupGraphForSpeedInformation(*pBehaviorGraph, *pspeedInformation);
                 if (pSwapData)
                 {
                     BShkbUtils::SetupStateMachineTemplateMap(*sphkbBehaviorGraph.val(), *initData.pStateMachineTemplateMap);

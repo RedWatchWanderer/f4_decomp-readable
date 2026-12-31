@@ -31,54 +31,54 @@ struct ShaderMacro {
 };
 ShaderMacro* BSGrassShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMacros)
 {
-    unsigned count = 0;
+    unsigned uicurrentMacro = 0;
     switch (auiTechniqueID) {
     case 0:
-        apMacros[count].Name = "VERTLIT";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "VERTLIT";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 2:
-        apMacros[count].Name = "SLOPE";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "SLOPE";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 3:
-        apMacros[count].Name = "VERTLIT";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "SLOPE";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "VERTLIT";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "SLOPE";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 4:
-        apMacros[count].Name = "VERTLIT";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "SLOPE";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "BILLBOARD";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "VERTLIT";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "SLOPE";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "BILLBOARD";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 5:
-        apMacros[count].Name = "BILLBOARD";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "BILLBOARD";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 6:
-        apMacros[count].Name = "SLOPE";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "BILLBOARD";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "SLOPE";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "BILLBOARD";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     case 7:
-        apMacros[count].Name = "VERTLIT";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "SLOPE";
-        apMacros[count++].Definition = "";
-        apMacros[count].Name = "BILLBOARD";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "VERTLIT";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "SLOPE";
+        apMacros[uicurrentMacro++].Definition = "";
+        apMacros[uicurrentMacro].Name = "BILLBOARD";
+        apMacros[uicurrentMacro++].Definition = "";
     case 8:
-        apMacros[count].Name = "RENDER_DEPTH";
-        apMacros[count++].Definition = "";
+        apMacros[uicurrentMacro].Name = "RENDER_DEPTH";
+        apMacros[uicurrentMacro++].Definition = "";
         break;
     }
-    apMacros[count].Name = 0;
-    apMacros[count].Definition = 0;
+    apMacros[uicurrentMacro].Name = 0;
+    apMacros[uicurrentMacro].Definition = 0;
     return apMacros;
 }
 

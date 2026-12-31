@@ -542,31 +542,31 @@ public:
 void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext &arContext) const
     throw() {
   BGSProcedurePatrolExecState *state = arContext.pExecState;
-  Actor *actor = arContext.pData->rProcessingActor;
+  Actor *ractor = arContext.pData->rProcessingActor;
   if (!arContext.pData->bLoadIntoFurniture)
     return;
   if (!state->pPatrolData->QHasPatrolPoints())
     StartProcedure(arContext);
   IPackageData *ride =
       BGSProcedureBase_ParameterArray_GetParam_2(&Params, 4, arContext.GetPackageDataList());
-  if ((ride ? ride->bValue : false) && actor->CanUseMount())
-    actor->FindHorsetoRideOnLoad();
+  if ((ride ? ride->bValue : false) && ractor->CanUseMount())
+    ractor->FindHorsetoRideOnLoad();
   state->bStartFlight = false;
   NiPointer<TESObjectREFR> sppatrolDestination(
       state->pPatrolData->GetCurrentReference());
   if (sppatrolDestination.ptr) {
     TESObjectREFR *destination = sppatrolDestination.ptr;
-    TESObjectCELL *cell = actor->pParentCell;
-    AIProcess *process = actor->pCurrentProcess;
-    bool skyCell = Actor_DoesFly(actor) && cell ? cell->TestFlag(13) : false;
-    bool inFurniture = Actor_DoesFly(actor) && process
-                           ? BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(process->GetCurrentFurniture())
+    TESObjectCELL *pcell = ractor->pParentCell;
+    AIProcess *pproc = ractor->pCurrentProcess;
+    bool skyCell = Actor_DoesFly(ractor) && pcell ? pcell->TestFlag(13) : false;
+    bool balreadyOnPerch = Actor_DoesFly(ractor) && pproc
+                           ? BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(pproc->GetCurrentFurniture())
                            : false;
     if ((destination->IsMarker() && destination->TestFlag(13)) ||
-        (skyCell && !inFurniture)) {
+        (skyCell && !balreadyOnPerch)) {
       state->bStartFlight = true;
-      actor->StartFlight(kFlyCruising);
-    } else if (destination->IsFurniture() && !Actor_IsPathing(actor)) {
+      ractor->StartFlight(kFlyCruising);
+    } else if (destination->IsFurniture() && !Actor_IsPathing(ractor)) {
       unsigned marker =
           destination->SetFirstFreeMarkerUsed(arContext.GetActor(), true);
       if (marker != ~0u) {
@@ -638,7 +638,7 @@ void BGSProcedurePatrol_Process(BGSProcedurePatrol* source, BGSProcessContext* a
 {
     BGSProcessParams* inner = arContext->rParams;
     void* selector = inner->PackageData;
-    Actor* worker = inner->rProcessingActor;
+    Actor* ractor = inner->rProcessingActor;
 
     Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->Parameters_ParametersA_pBuffer, 5, selector);
     uint8_t flag;
@@ -647,24 +647,24 @@ void BGSProcedurePatrol_Process(BGSProcedurePatrol* source, BGSProcessContext* a
     else
         flag = 0;
 
-    Other* other = arContext->rExecState;
+    Other* rexecState = arContext->rExecState;
     if (flag == 0) {
-        if (worker->pCurrentProcess == 0)
+        if (ractor->pCurrentProcess == 0)
             return;
-        int kind = Actor_GetProcessLevel(worker);
+        int kind = Actor_GetProcessLevel(ractor);
         if (kind < 0)
             return;
         if (kind > 1) {
             if (kind > 3)
                 return;
-            if (other->flag79 != 0)
+            if (rexecState->flag79 != 0)
                 return;
             BGSProcedurePatrol_ProcessLow(source, arContext);
         } else {
             BGSProcedurePatrol_ProcessHigh(source, arContext);
         }
     } else {
-        if (other->flag79 != 0)
+        if (rexecState->flag79 != 0)
             return;
         BGSProcedurePatrol_ProcessStaticPath(source, arContext);
     }
@@ -845,7 +845,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
     struct TagSave { int value; } savedTag;
     savedTag.value = etMemContextS;
     etMemContextS = 0x4a;
-    float radius = patrolRadius;
+    float fradius = patrolRadius;
     Actor* actor = context.rParams->rProcessingActor;
     PathingRequestPtr* sp = spRequest;
 
@@ -876,7 +876,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
             ((RequestDtor)previous->vtable[0])(previous, 1);
 
         int remaining = _InterlockedDecrement(&fly->refCount);
-        radius = real_7f7fffff;
+        fradius = real_7f7fffff;
         if (remaining == 0)
             ((RequestDtor)fly->vtable[0])((PathingRequest*)fly, 1);
     }
@@ -909,7 +909,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
 
     void* parentCell = arRefrToPathToC->pParentCell;
     void* worldSpace = TESObjectREFR_GetWorldSpace(arRefrToPathToC);
-    Actor_BuildRequest_TESObjectCELL(actor, &local, &arRefrToPathToC->Location, parentCell, worldSpace, radius, nullptr, false);
+    Actor_BuildRequest_TESObjectCELL(actor, &local, &arRefrToPathToC->Location, parentCell, worldSpace, fradius, nullptr, false);
 
     PathingRequest* localRequest = local.pPtr;
     if (localRequest != nullptr && _InterlockedDecrement(&localRequest->refCount) == 0)
@@ -1225,38 +1225,38 @@ protected:
 // src: PC_PDB_2019 0x1406ef080
 void BGSProcedurePatrol::ProcessLow(BGSProcessContext& arContext) const
 {
-    BGSProcedurePatrolExecState& execState = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
-    Actor* actor = arContext.rParams.actor;
-    if (execState.buildQueue)
+    BGSProcedurePatrolExecState& rexecState = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
+    Actor* ractor = arContext.rParams.actor;
+    if (rexecState.buildQueue)
         ClearBuildQueueAndRequests(arContext);
 
-    PatrolActorPackageData* patrolData = execState.patrolData;
-    if (!patrolData)
+    PatrolActorPackageData* pdata = rexecState.patrolData;
+    if (!pdata)
         return arContext.SetNodeFailed();
 
     const BGSProcessParams& params = arContext.rParams;
     BGSPackageDataList* packageData = params.packageData;
-    AIProcess* process = actor->currentProcess;
+    AIProcess* process = ractor->currentProcess;
     const BGSPackageDataBool* option = static_cast<const BGSPackageDataBool*>(
         PackageDataArray_GetAt(const_cast<ParameterArray*>(&parameters), 4, packageData));
     const bool patrolOption = option ? option->value : false;
 
-    float elapsed = process->GetTimeDelta();
+    float ftimeRemaining = process->GetTimeDelta();
     if (!pPlayer_2->IsSleepingorResting() ||
         static_cast<int32_t>((pPlayer_2->sleepTimeSeconds + 3599u) / 3600u) <= 24) {
-        while (elapsed > 0.0f) {
-            switch (patrolData->stage) {
+        while (ftimeRemaining > 0.0f) {
+            switch (pdata->stage) {
             case kAtReference:
-                elapsed = AtRefLow(arContext, patrolOption, elapsed);
+                ftimeRemaining = AtRefLow(arContext, patrolOption, ftimeRemaining);
                 break;
             case kTraveling:
-                elapsed = TravelingToNextRefLow(arContext, patrolOption, elapsed);
+                ftimeRemaining = TravelingToNextRefLow(arContext, patrolOption, ftimeRemaining);
                 break;
             case kInit:
                 InitExecState(arContext);
                 // Fall through to begin travel.
             case kStartTravel:
-                if (!execState.patrolData->QHasPatrolPoints())
+                if (!rexecState.patrolData->QHasPatrolPoints())
                     goto updateFlight;
                 StartTravelToRefLow(arContext, patrolOption);
                 if (arContext.bNodeDone)
@@ -1269,22 +1269,22 @@ void BGSProcedurePatrol::ProcessLow(BGSProcessContext& arContext) const
     }
 
 updateFlight:
-    if (!actor->IsDeleted() && Actor_DoesFly(actor)) {
+    if (!ractor->IsDeleted() && Actor_DoesFly(ractor)) {
         BSPointerHandle<TESObjectREFR> handle;
-        const BSPointerHandle<TESObjectREFR>* destinationHandle = PatrolActorPackageData_GetCurrentReference(execState.patrolData, &handle);
+        const BSPointerHandle<TESObjectREFR>* destinationHandle = PatrolActorPackageData_GetCurrentReference(rexecState.patrolData, &handle);
         NiPointer<TESObjectREFR> sppatrolDestination;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
             *destinationHandle, sppatrolDestination);
         TESObjectREFR* destination = sppatrolDestination.get();
         const bool skyMarker = destination && destination->IsSkyMarker();
-        const uint32_t flyState = (actor->actorState >> 14) & 7;
+        const uint32_t flyState = (ractor->actorState >> 14) & 7;
         const bool flying = flyState != kNotFlying && flyState != kPerching;
 
         if (skyMarker) {
             if (!flying)
-                actor->StartFlight(kCruising);
+                ractor->StartFlight(kCruising);
         } else if (flying) {
-            actor->StopFlight(true);
+            ractor->StopFlight(true);
         }
         if (destination)
             destination->handleRefObject.DecRefCount();

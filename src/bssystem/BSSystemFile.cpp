@@ -67,14 +67,14 @@ bool Dispatch(void* apcMessage, uint32_t aeOperation, uint32_t aiNativeErrorCode
 {
     EnterCriticalSection(ErrorCallbackLock);
 
-    bool handled;
+    bool bResult;
     if (BSSystemFile_spErrorCallback != NULL)
-        handled = BSSystemFile_spErrorCallback(apcMessage, aeOperation, aiNativeErrorCode);
+        bResult = BSSystemFile_spErrorCallback(apcMessage, aeOperation, aiNativeErrorCode);
     else
-        handled = true;
+        bResult = true;
 
     LeaveCriticalSection(ErrorCallbackLock);
-    return handled;
+    return bResult;
 }
 }   // namespace ns_BSSystemFile_InvokeErrorCallback
 

@@ -1940,11 +1940,11 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(
     unsigned aiLastVirtualNodeIndex,
     const BSScrapArray<BSNavmeshEdgeLocation> &aEndEdges,
     BSScrapArray<BSPathingNode> &aEndNodes) {
-  BSNavmeshEdgeLocation newClosestEdge = aEndEdges.data[0];
+  BSNavmeshEdgeLocation closestEdge = aEndEdges.data[0];
   NiPoint3 vert1(NiPoint3_ZERO), vert2(NiPoint3_ZERO);
   BSNavmesh *pmesh = 0;
-  if (BSNavmeshInfo_GetNavMesh(newClosestEdge.meshInfo, pmesh)) {
-    BSNavmesh_GetEdgeVertices_NiPoint3(pmesh, newClosestEdge.triangle, newClosestEdge.edge, &vert1,
+  if (BSNavmeshInfo_GetNavMesh(closestEdge.meshInfo, pmesh)) {
+    BSNavmesh_GetEdgeVertices_NiPoint3(pmesh, closestEdge.triangle, closestEdge.edge, &vert1,
                   &vert2);
     NiPoint3 goalLoc(
         spSolution->node(aiLastVirtualNodeIndex).Location.Location);
@@ -1956,7 +1956,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(
     if (!(dx * dx + dy * dy >= radius * radius) &&
         pointOnEdge.z - goalLoc.z > -64.0f &&
         !(pointOnEdge.z - goalLoc.z >= 180.0f)) {
-      const BSNavmeshTriangle &tri = pmesh->Triangles[newClosestEdge.triangle];
+      const BSNavmeshTriangle &tri = pmesh->Triangles[closestEdge.triangle];
       NiPoint3 center(pmesh->Vertices[tri.Vertices[0]]);
       center += pmesh->Vertices[tri.Vertices[1]];
       center += pmesh->Vertices[tri.Vertices[2]];
@@ -1976,9 +1976,9 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(
         }
         aEndNodes.count.size = 0;
       }
-      BSPathingLocation location(pointOnEdge, newClosestEdge.meshInfo,
-                                 newClosestEdge.triangle);
-      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aEndNodes, location);
+      BSPathingLocation newClosestEdge(pointOnEdge, closestEdge.meshInfo,
+                                 closestEdge.triangle);
+      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aEndNodes, newClosestEdge);
       return true;
     }
   }

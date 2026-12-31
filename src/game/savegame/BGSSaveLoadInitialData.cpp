@@ -337,18 +337,18 @@ static inline int32_t FastFloor(float afVal) {
 }
 
 bool ReferenceInitialData::GetLocationCellAndWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorld) {
-    TESForm* pForm = TESForm_GetFormByNumericID(iLocationID);
-    bool bFound = GetLocationCellOrWorld(pForm, arpCell, arpWorld);
+    TESForm* plocation = TESForm_GetFormByNumericID(iLocationID);
+    bool bresult = GetLocationCellOrWorld(plocation, arpCell, arpWorld);
     if (arpWorld) {
-        int32_t iX = FastFloor(Location.x) >> 12;
-        int32_t iY = FastFloor(Location.y) >> 12;
-        uint32_t uiKey = static_cast<uint16_t>(iY) | (static_cast<int16_t>(iX) << 16);
+        int32_t icellX = FastFloor(Location.x) >> 12;
+        int32_t icellY = FastFloor(Location.y) >> 12;
+        uint32_t uiKey = static_cast<uint16_t>(icellY) | (static_cast<int16_t>(icellX) << 16);
         arpCell = arpWorld->GetCellFromKey(uiKey);
     }
     if (arpCell && (static_cast<uint8_t>(arpCell->iFormFlags >> 13) & 1)) {
         arpWorld = arpCell->IsInteriorCell() ? 0 : arpCell->pWorldSpace;
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_ReferenceInitialData_GetLocationCellAndWorld
 
@@ -1219,11 +1219,11 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
         !savedHavokData.pData) {
       unsigned char ucversion = apSaveGameBuffer->ucVersion;
       apSaveGameBuffer->SaveData(&ucversion, 1);
-      unsigned pos = apSaveGameBuffer->StartVariableSizedValue();
+      unsigned isizePosition = apSaveGameBuffer->StartVariableSizedValue();
       unsigned start = apSaveGameBuffer->uiPosition;
       TESObjectREFR_SaveHavokData(ref, apSaveGameBuffer);
       apSaveGameBuffer->SaveVariableSizedValue(
-          apSaveGameBuffer->uiPosition - start, pos);
+          apSaveGameBuffer->uiPosition - start, isizePosition);
     } else
       savedHavokData.SaveGame(apSaveGameBuffer);
   }

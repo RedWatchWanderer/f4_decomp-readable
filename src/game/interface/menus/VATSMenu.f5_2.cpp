@@ -449,9 +449,9 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
           BSFixedString_operator_shl(&partInit.Name,
                         BGSLocalizedString_QString(reinterpret_cast<const BGSLocalizedString*>(pBodyPart->PartName)));
         float fPercent = 1.0f;
-        ActorValueInfo* pValue = pBodyPart ? pBodyPart->QActorValue() : 0;
-        if (IsConditionValue(pValue) && ptargetActor)
-          fPercent = Actor_GetActorValuePercentage(ptargetActor, *pValue);
+        ActorValueInfo* pinfo = pBodyPart ? pBodyPart->QActorValue() : 0;
+        if (IsConditionValue(pinfo) && ptargetActor)
+          fPercent = Actor_GetActorValuePercentage(ptargetActor, *pinfo);
         partInit.fHealthPercent = fPercent;
         partInit.bCrippled = pBodyPart && ((pBodyPart->eType & 0xfa) || pBodyPart->eType == 4);
         BSTArray_Add_FXPartInfo(&FXPartsA, new FXPartInfo(*this, partInit));

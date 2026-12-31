@@ -214,11 +214,11 @@ bool ShaderReferenceEffect::Update(float afTimeDelta) throw() {
             }
             type = type->base;
           }
-          float mult = actor->GetAlphaMult();
-          if (mult > 1.9f)
-            mult -= 2.0f;
-          if (mult > 0.0f)
-            alpha /= mult;
+          float fmult = actor->GetAlphaMult();
+          if (fmult > 1.9f)
+            fmult -= 2.0f;
+          if (fmult > 0.0f)
+            alpha /= fmult;
           if (alpha > 1.0f)
             alpha = 1.0f;
           else if (alpha < 0.0f)

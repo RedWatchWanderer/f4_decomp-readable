@@ -1238,7 +1238,7 @@ void BSTScatterTableBase_KillTable_BGSObjectVisibilityManager(unsigned char* tab
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 40) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 40) {
             void*& next = *reinterpret_cast<void**>(entry + 32);
             if (next) {
                 aFunctor(entry, entry + 4);
@@ -1300,10 +1300,10 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
-            --remaining;
+            --uisize;
             if (entry->unk80 != 0)
             {
                 uint32_t key = entry->key;
@@ -2549,7 +2549,7 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
     typedef ScatterGrowSlot<uint32_t, 32> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2566,8 +2566,8 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -2578,7 +2578,7 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSObjectVisibilityManager
@@ -2635,7 +2635,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -2656,19 +2656,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_2(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMathUtilities
@@ -2760,28 +2760,28 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            bucket->next = sentinel;
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_2(&existingHash, bucket->key, 0);
-            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(ScatterEntry), bucket, sizeof(ScatterEntry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
         }
         result = true;
@@ -2819,30 +2819,30 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry& apEntry) {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
-        if (!slot->next) {
-            memcpy_s(slot, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-            slot->next = sentinel;
+        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
+            phead->next = sentinel;
             --freeCount;
             inserted = true;
         } else {
-            ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
             uint32_t homeHash;
-            BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+            BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
             ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-            if (slot == home) {
-                memcpy_s(spare, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-                spare->next = slot->next;
-                slot->next = spare;
+            if (phead == home) {
+                memcpy_s(pentry, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
                 ScatterEntry* prev = home;
-                while (prev->next != slot) {
+                while (prev->next != phead) {
                     prev = prev->next;
                 }
-                memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                prev->next = spare;
-                memcpy_s(slot, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-                slot->next = sentinel;
+                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                prev->next = pentry;
+                memcpy_s(phead, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
+                phead->next = sentinel;
             }
             inserted = true;
         }

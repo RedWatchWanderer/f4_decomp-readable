@@ -1627,9 +1627,9 @@ void BGSScene::ForceSceneStart() {
     for (unsigned i = 0; i < actors.size; ++i) {
         NiPointer<TESObjectREFR> spref(pParentQuest->GetAliasedRef(actors[i]));
         if (spref.ptr) {
-            BGSScene* previous = spref.ptr->GetCurrentScene();
-            if (previous) {
-                if (previous->IsPlaying()) previous->m_uFlags.SetBit(Stopping, true);
+            BGSScene* pscene = spref.ptr->GetCurrentScene();
+            if (pscene) {
+                if (pscene->IsPlaying()) pscene->m_uFlags.SetBit(Stopping, true);
                 spref.ptr->SetCurrentScene(0);
             }
         }
@@ -2435,14 +2435,14 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     unsigned int uisize = 0;
     apLoadGameBuffer->LoadDataEndian(&uisize, 4, 4);
-    bool flags = uisize != ActionsA.size;
+    bool bbaddata = uisize != ActionsA.size;
     for (unsigned int i = 0; i < uisize; ++i) {
         unsigned int uiloadtype = 0;
         apLoadGameBuffer->LoadDataEndian(&uiloadtype, 4, 4);
         SCENE_ACTION_TYPE eType = (SCENE_ACTION_TYPE)uiloadtype;
-        if (!flags && i < ActionsA.size)
-            flags = eType != ActionsA[i]->UnknownVirtual40();
-        if (flags) {
+        if (!bbaddata && i < ActionsA.size)
+            bbaddata = eType != ActionsA[i]->UnknownVirtual40();
+        if (bbaddata) {
             BGSSceneAction* pAction = BGSSceneAction::CreateAction(eType);
             pAction->LoadGame(this, apLoadGameBuffer);
             delete pAction;
@@ -2450,7 +2450,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             ActionsA[i]->LoadGame(this, apLoadGameBuffer);
         }
     }
-    if (flags)
+    if (bbaddata)
         iCurrentActivePhase = (unsigned int)-1;
 
     apLoadGameBuffer->LoadDataEndian(&uisize, 4, 4);
@@ -3114,9 +3114,9 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
                     TESTopic* pActionTopic = 0;
                     if (!pActor)
                     {
-                        ExtraSayToTopicInfo* pSayTo = reinterpret_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spRef->spExtraList.pPtr));
-                        if (pSayTo)
-                            pSpeakingTopic = pSayTo->pTopic;
+                        ExtraSayToTopicInfo* psayextra = reinterpret_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spRef->spExtraList.pPtr));
+                        if (psayextra)
+                            pSpeakingTopic = psayextra->pTopic;
                     }
                     else if (pActor->pCurrentProcess)
                     {
@@ -3314,8 +3314,8 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
             Actor* actor = spref.ptr->formType == 0x41 ? static_cast<Actor*>(spref.ptr) : 0;
             if (!actor || actor->AddingToOrRemovingFromScene.TryLock()) {
                 if (bAdd) {
-                    BGSScene* playerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
-                    if (playerScene && playerScene->dialogueScene() &&
+                    BGSScene* pplayerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
+                    if (pplayerScene && pplayerScene->dialogueScene() &&
                         (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.ptr))
                         BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, ACTOR_ACTION_PLAYER_DIALOGUE, false);
                     if (actor && Actor_GetCurrentProcessType(actor) == 0 && actor->Dispatch()->IsInCombat(actor) && !pScene->ignoresAction(spref.ptr))
@@ -3323,10 +3323,10 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
                     if (pScene->flag(0) && !pScene->flag(2)) {
                         if (ExtraDataList_HasExtra(spref.ptr->spExtraList, 100))
                             pScene->uiFlags |= 0x100;
-                        BGSScene* previous = spref.ptr->Dispatch()->GetCurrentScene(spref.ptr);
+                        BGSScene* pcurrent = spref.ptr->Dispatch()->GetCurrentScene(spref.ptr);
                         bool ignore = false;
-                        if (previous && previous->ignoresAction(spref.ptr)) ignore = true;
-                        if (!previous || previous->flag(2) || !previous->flag(0) || previous->flag(4) ||
+                        if (pcurrent && pcurrent->ignoresAction(spref.ptr)) ignore = true;
+                        if (!pcurrent || pcurrent->flag(2) || !pcurrent->flag(0) || pcurrent->flag(4) ||
                             (ignore && !pScene->ignoresAction(spref.ptr))) {
                             spref.ptr->Dispatch()->SetCurrentScene(spref.ptr, pScene);
                             if (actor && actor->pCurrentProcess)
@@ -3825,17 +3825,17 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
         TESObjectREFR* ref = spref;
         if (ref) {
             RefRelease release(ref);
-            BGSScene* group = ref->GetGroup();
-            if (group != request->owner) {
+            BGSScene* pactorscene = ref->GetGroup();
+            if (pactorscene != request->owner) {
                 TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
-                if (group) {
-                    if (!(group->m_uFlags & 1)) {
+                if (pactorscene) {
+                    if (!(pactorscene->m_uFlags & 1)) {
                         ref->SetGroup(0);
-                        group = 0;
+                        pactorscene = 0;
                     } else if (GroupFlag5(request->owner)) {
-                        int index = BGSScene_GetReferencesSceneID(group, ref);
+                        int index = BGSScene_GetReferencesSceneID(pactorscene, ref);
                         if (index != -1)
-                            BGSScene_EvaluateProgressionFlag(group, BGSScene_GetSceneProgressionType(group, index, ACTOR_ACTION_PLAYER_DIALOGUE), 0, ACTOR_ACTION_PLAYER_DIALOGUE);
+                            BGSScene_EvaluateProgressionFlag(pactorscene, BGSScene_GetSceneProgressionType(pactorscene, index, ACTOR_ACTION_PLAYER_DIALOGUE), 0, ACTOR_ACTION_PLAYER_DIALOGUE);
                     }
                 }
                 if (actor && (actor->IsInCombatState(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
@@ -3846,18 +3846,18 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                 }
                 if (!(request->owner->m_uFlags & 1)) {
                     request->result = false;
-                } else if (group) {
-                    int index = BGSScene_GetReferencesSceneID(group, actor);
-                    GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
-                    if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, SAF_OPTIONAL)
-                        || GroupFlag5(group) || !(bool)((group->uiFlags >> 4) & 1)) {
+                } else if (pactorscene) {
+                    int index = BGSScene_GetReferencesSceneID(pactorscene, actor);
+                    GroupMember* member = TESQuest_GetAlias_uint(pactorscene->pParentQuest, index);
+                    if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(pactorscene, index, SAF_OPTIONAL)
+                        || GroupFlag5(pactorscene) || !(bool)((pactorscene->uiFlags >> 4) & 1)) {
                         request->result = false;
                     } else {
                         if (actor) {
                             actor->ClearGroupState();
                             actor->actorFlags2 &= ~0x10;
                         }
-                        group->m_uFlags |= 0x100000;
+                        pactorscene->m_uFlags |= 0x100000;
                         ref->SetGroup(0);
                     }
                 }
@@ -3866,14 +3866,14 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     join = false;
                 } else if (actor && actor == TESObjectREFR_pPlayerRefr) {
                     join = true;
-                } else if (group && (bool)((group->m_uFlags >> 2) & 1)) {
+                } else if (pactorscene && (bool)((pactorscene->m_uFlags >> 2) & 1)) {
                     join = true;
                 } else {
                     join = false;
-                    if (group) {
-                        int index = BGSScene_GetReferencesSceneID(group, ref);
-                        GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
-                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, SAF_OPTIONAL))
+                    if (pactorscene) {
+                        int index = BGSScene_GetReferencesSceneID(pactorscene, ref);
+                        GroupMember* member = TESQuest_GetAlias_uint(pactorscene->pParentQuest, index);
+                        if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(pactorscene, index, SAF_OPTIONAL))
                             join = true;
                     }
                     if (!join) {
@@ -3885,14 +3885,14 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     }
                 }
                 if (join) {
-                    if (actor && actor == TESObjectREFR_pPlayerRefr && group) {
-                        BGSScene* parent = group->pTemplateScene;
-                        bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((group->uiFlags >> 5) & 1);
-                        if (flag5 && GroupFlag6(group, parent)) {
-                            group->m_uFlags |= 0x400004;
+                    if (actor && actor == TESObjectREFR_pPlayerRefr && pactorscene) {
+                        BGSScene* parent = pactorscene->pTemplateScene;
+                        bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((pactorscene->uiFlags >> 5) & 1);
+                        if (flag5 && GroupFlag6(pactorscene, parent)) {
+                            pactorscene->m_uFlags |= 0x400004;
                         } else if (request->owner != PlayerCharacter_QHoloTapeScene(pPlayer_2)
-                                   && group != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
-                            group->m_uFlags |= 0x100000;
+                                   && pactorscene != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
+                            pactorscene->m_uFlags |= 0x100000;
                         }
                         actor->SetGroup(0);
                     }

@@ -582,17 +582,17 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
             uiLightListChanged = pLightData->uiLightListChanged;
     }
 
-    BSShaderProperty::RenderPassArray* pRenderPasses;
+    BSShaderProperty::RenderPassArray* ppasslist;
     if (apGeometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI)
-        pRenderPasses = ((NVFlex::DebrisInstanceGroup*)apGeometry)->GetRenderPasses(apAccumulator->eRenderMode, apAccumulator);
+        ppasslist = ((NVFlex::DebrisInstanceGroup*)apGeometry)->GetRenderPasses(apAccumulator->eRenderMode, apAccumulator);
     else if (apGeometry->GetRTTI() == &BSInstanceGroup_ms_RTTI)
-        pRenderPasses = ((BSInstanceGroup*)apGeometry)->GetRenderPasses(apAccumulator->eRenderMode, apAccumulator);
+        ppasslist = ((BSInstanceGroup*)apGeometry)->GetRenderPasses(apAccumulator->eRenderMode, apAccumulator);
     else
-        pRenderPasses = apShaderProp->GetRenderPasses(apGeometry, apAccumulator->eRenderMode, apAccumulator);
+        ppasslist = apShaderProp->GetRenderPasses(apGeometry, apAccumulator->eRenderMode, apAccumulator);
 
-    if (pRenderPasses && pRenderPasses->pPassList) {
+    if (ppasslist && ppasslist->pPassList) {
         apShaderProp->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
-        for (BSRenderPass* pPass = pRenderPasses->pPassList; pPass; pPass = pPass->pNext) {
+        for (BSRenderPass* pPass = ppasslist->pPassList; pPass; pPass = pPass->pNext) {
             if (pPass->uiNumIndices == 0xffffffff)
                 continue;
             switch (pPass->ucAccumulationHint) {
@@ -724,11 +724,11 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
         }
 
         if (pMultiIndexTriShape) {
-            BSShaderProperty* pAdditionalProperty = pMultiIndexTriShape->spAdditionalShaderProperty;
-            if (pAdditionalProperty) {
-                pAdditionalProperty->GetLightData()->uiLightListChanged = uiLightListChanged;
+            BSShaderProperty* pprop = pMultiIndexTriShape->spAdditionalShaderProperty;
+            if (pprop) {
+                pprop->GetLightData()->uiLightListChanged = uiLightListChanged;
                 BSShaderProperty::RenderPassArray* pAdditionalPasses =
-                    pAdditionalProperty->GetRenderPasses(apGeometry, apAccumulator->eRenderMode, apAccumulator);
+                    pprop->GetRenderPasses(apGeometry, apAccumulator->eRenderMode, apAccumulator);
                 if (pAdditionalPasses) {
                     for (BSRenderPass* pPass = pAdditionalPasses->pPassList; pPass; pPass = pPass->pNext) {
                         pPass->ucAccumulationHint = 12;
@@ -1002,16 +1002,16 @@ bool BSShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiO
 {
     if ((apShaderProp->ulFlags & 0x4000000) > 0)
         return true;
-    RenderPassArray* passes;
+    RenderPassArray* ppasslist;
     if (apGeometry && apGeometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI)
-        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, eRenderMode, this);
+        ppasslist = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, eRenderMode, this);
     else if (apGeometry && apGeometry->GetRTTI() == &BSInstanceGroup_ms_RTTI)
-        passes = BSInstanceGroup_GetRenderPasses(apGeometry, eRenderMode, this);
+        ppasslist = BSInstanceGroup_GetRenderPasses(apGeometry, eRenderMode, this);
     else
-        passes = apShaderProp->GetRenderPasses(apGeometry, eRenderMode, this);
-    if (passes && passes->head) {
+        ppasslist = apShaderProp->GetRenderPasses(apGeometry, eRenderMode, this);
+    if (ppasslist && ppasslist->head) {
         apShaderProp->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
-        for (RenderPass* pass = passes->head; pass; pass = pass->next) {
+        for (RenderPass* pass = ppasslist->head; pass; pass = pass->next) {
             if (pass->technique == 0xb)
                 batchRenderer.BSBatchRenderer_RegisterPassGeometryGroup(pass, 9, false);
             else
@@ -1165,17 +1165,17 @@ extern "C" char BSShaderManager_St_bEffectShaderVATSHighlight;
 
 bool BSShaderAccumulator::RegisterObject_VatsMask(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    bool vats = ((Accum*)apAccumulator)->eRenderMode == 0x23;
-    bool hasProp = apGeometry ? (((void* (*)(void*))(*(void***)apGeometry)[0x1d8/8])(apGeometry) != 0) : false;
-    bool bitSet = ((apShaderProp)->ulFlags & 0x0800000000000000ull) > 0;
+    bool bprepass = ((Accum*)apAccumulator)->eRenderMode == 0x23;
+    bool bhasSegments = apGeometry ? (((void* (*)(void*))(*(void***)apGeometry)[0x1d8/8])(apGeometry) != 0) : false;
+    bool bdrawAll = ((apShaderProp)->ulFlags & 0x0800000000000000ull) > 0;
     if (!BSShaderManager_St_bEffectShaderVATSHighlight && ((int (*)(void*))(*(void***)apShaderProp)[0x1b0/8])(apShaderProp) == 0) return true;
-    if (!hasProp && !bitSet) return true;
-    BSRenderPass* pass = ((BSRenderPass* (*)(void*, void*))(*(void***)apShaderProp)[0x170/8])(apShaderProp, apGeometry);
-    if (!pass || pass->field48 == -1) return true;
-    __int64 idx = vats ? -1 : 0;
+    if (!bhasSegments && !bdrawAll) return true;
+    BSRenderPass* ppass = ((BSRenderPass* (*)(void*, void*))(*(void***)apShaderProp)[0x170/8])(apShaderProp, apGeometry);
+    if (!ppass || ppass->field48 == -1) return true;
+    __int64 idx = bprepass ? -1 : 0;
     void** groups = &((Accum*)apAccumulator)->normalGroup;
     void* group = groups[idx];
-    ((BSBatchRenderer::GeometryGroup*)group)->RegisterPass(pass, false, false);
+    ((BSBatchRenderer::GeometryGroup*)group)->RegisterPass(ppass, false, false);
     return true;
 
 }
@@ -1245,12 +1245,12 @@ bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumu
     }
 
 registerPass:
-    BSRenderPass* pRenderPass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
-    if (pRenderPass == nullptr || pRenderPass->iPass == -1)
+    BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
+    if (ppass == nullptr || ppass->iPass == -1)
     {
         return true;
     }
-    BSBatchRenderer_GeometryGroup_RegisterPass(apAccumulator->pGeometryGroup, pRenderPass, false, false);
+    BSBatchRenderer_GeometryGroup_RegisterPass(apAccumulator->pGeometryGroup, ppass, false, false);
     return true;
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_VatsQuery
@@ -1373,21 +1373,21 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
     if ((flags & 0x200000000ull) > 0)
         return true;
 
-    RenderPassArray* passes;
+    RenderPassArray* ppasslist;
     if (apGeometry && apGeometry->GetType() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
-        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
+        ppasslist = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     } else if (apGeometry && apGeometry->GetType() == &BSInstanceGroup_ms_RTTI) {
-        passes = BSInstanceGroup_GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
+        ppasslist = BSInstanceGroup_GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     } else {
-        passes = apShaderProp->GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
+        ppasslist = apShaderProp->GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     }
 
-    if (!passes || !passes->first)
+    if (!ppasslist || !ppasslist->first)
         return true;
 
     apShaderProp->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
 
-    for (RenderPass* pass = passes->first; pass; pass = pass->next) {
+    for (RenderPass* pass = ppasslist->first; pass; pass = pass->next) {
         if (pass->group == 0xb)
             BSBatchRenderer_RegisterPassGeometryGroup(&apAccumulator->BatchRenderer, pass, GROUP_9, false);
         else
@@ -2404,7 +2404,7 @@ void BSShaderAccumulator::ResetSunOcclusion()
 {
     uint32_t minCount = 0x7fffffff;
     float maxValue = 0.0f;
-    bool allClear = true;
+    bool bfinished = true;
 
     for (int i = 0; i < 3; ++i) {
         SunOcclusionTest& slot = slots[i];
@@ -2413,7 +2413,7 @@ void BSShaderAccumulator::ResetSunOcclusion()
             if (slot.bWaiting) {
                 ++slot.uiFrameCount;
                 bWaitingForSunQueury = 1;
-                allClear = false;
+                bfinished = false;
             }
         }
         float value = slot.fPercentOccluded;
@@ -2427,7 +2427,7 @@ void BSShaderAccumulator::ResetSunOcclusion()
         }
     }
 
-    if (allClear) {
+    if (bfinished) {
         fPercentSunOccludedStored = maxValue;
         bWaitingForSunQueury = 0;
         if (minCount < 10u) {
@@ -2541,13 +2541,13 @@ public:
 // src: PC_PDB_2019 0x14282eef0
 void BSShaderAccumulator::RenderAllBatches()
 {
-    for (unsigned int pass = 0; pass < 13; ++pass)
+    for (unsigned int uishader = 0; uishader < 13; ++uishader)
     {
         BSShaderManager_SetCurrentAccumulator(this);
         BSBatchRenderer* renderer = &BatchRenderer;
-        if (renderer && renderer->passes[pass].firstGroup != 0xFFFF)
+        if (renderer && renderer->passes[uishader].firstGroup != 0xFFFF)
         {
-            renderer->RenderBatches(pass, false, 0xFFFFFFFF);
+            renderer->RenderBatches(uishader, false, 0xFFFFFFFF);
         }
         BSBatchRenderer::EndPass();
     }
@@ -2589,17 +2589,17 @@ struct BSShaderAccumulator {
 // Runs a render pass on the default or slot data, then flushes.
 void BSShaderAccumulator::BSShaderAccumulator_RenderBatches(uint32_t aiShader, bool abAlphaPass, int32_t aeGroup) {
     BSShaderManager_SetCurrentAccumulator(this);
-    GeometryGroup* holder = 0;
-    BSBatchRenderer* data = &BatchRenderer;
+    GeometryGroup* pgeometryGroup = 0;
+    BSBatchRenderer* pbr = &BatchRenderer;
     if (aeGroup > -1) {
-        holder = holders[aeGroup];
-        data = holder->data;
+        pgeometryGroup = holders[aeGroup];
+        pbr = pgeometryGroup->data;
     }
-    if (data && data->slots[aiShader].id != 0xffff) {
-        BSBatchRenderer_RenderBatches(data, aiShader, abAlphaPass, aeGroup);
+    if (pbr && pbr->slots[aiShader].id != 0xffff) {
+        BSBatchRenderer_RenderBatches(pbr, aiShader, abAlphaPass, aeGroup);
     }
-    if (holder && data && data->bAutoClearPasses) {
-        BSBatchRenderer_GeometryGroup_ClearPasses(holder, aiShader);
+    if (pgeometryGroup && pbr && pbr->bAutoClearPasses) {
+        BSBatchRenderer_GeometryGroup_ClearPasses(pgeometryGroup, aiShader);
     }
     BSBatchRenderer_EndPass();
 }
@@ -2650,9 +2650,9 @@ void BSShaderAccumulator::RenderBatchesInOrder(int aiShader, bool abAlphaPass)
 {
     BSShaderManager_SetCurrentAccumulator(this);
 
-    BSBatchRenderer* pRenderer = &BatchRenderer;
-    if (pRenderer && pRenderer->m_entries[(unsigned int)aiShader].m_uiFirst != 0xffff)
-        pRenderer->RenderBatchesInOrder(aiShader, abAlphaPass);
+    BSBatchRenderer* pbr = &BatchRenderer;
+    if (pbr && pbr->m_entries[(unsigned int)aiShader].m_uiFirst != 0xffff)
+        pbr->RenderBatchesInOrder(aiShader, abAlphaPass);
 
     BSBatchRenderer::EndPass();
 }
@@ -2728,17 +2728,17 @@ public:
 void BSShaderAccumulator::RenderGeometryGroup(unsigned int auiGeometryGroup, bool abAlphaPass)
 {
     int index = static_cast<int>(auiGeometryGroup);
-    BSBatchRenderer::GeometryGroup* group = groups[index];
-    if (group)
+    BSBatchRenderer::GeometryGroup* pgroup = groups[index];
+    if (pgroup)
     {
-        if ((group->unknown020 & 1u) > 0u)
+        if ((pgroup->unknown020 & 1u) > 0u)
         {
-            group->Render(abAlphaPass);
+            pgroup->Render(abAlphaPass);
         }
         else
         {
-            for (uint32_t pass = 0; pass < 13; ++pass)
-                RenderBatches(static_cast<int>(pass), abAlphaPass, index);
+            for (uint32_t i = 0; i < 13; ++i)
+                RenderBatches(static_cast<int>(i), abAlphaPass, index);
         }
     }
 }
@@ -2975,13 +2975,13 @@ void BSShaderAccumulator::RenderAlphaGeometry()
         // Draw the sorted alpha geometry back to front from the camera.
         const char* pCamera = *reinterpret_cast<char**>(pThis + 0x10);
         NiPoint3 cameraDir = *reinterpret_cast<const NiPoint3*>(pCamera + 0x70);
-        float fBias = *(pThis + 0x51) ? 1.0f : 0.0f;
+        float fradiusMultiplier = *(pThis + 0x51) ? 1.0f : 0.0f;
 
-        float fDepth = pBatchRenderer->GetNextAlphaDepth(cameraDir, fBias);
+        float fDepth = pBatchRenderer->GetNextAlphaDepth(cameraDir, fradiusMultiplier);
         while (fDepth > -FLT_MAX)
         {
-            pBatchRenderer->RenderNextAlpha(cameraDir, fBias, fDepth);
-            fDepth = pBatchRenderer->GetNextAlphaDepth(cameraDir, fBias);
+            pBatchRenderer->RenderNextAlpha(cameraDir, fradiusMultiplier, fDepth);
+            fDepth = pBatchRenderer->GetNextAlphaDepth(cameraDir, fradiusMultiplier);
         }
     }
     pBatchRenderer->ClearAlphaLists();
@@ -3194,13 +3194,13 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
     Geo* geo = apObj->IsGeometry();
     if (geo)
     {
-        BSEffectShaderProperty* source = (BSEffectShaderProperty*)geo->source138;
+        BSEffectShaderProperty* pprop = (BSEffectShaderProperty*)geo->source138;
         uint32_t passFlags = apAccumulator->eRenderMode;
-        Wrapper* wrapper = source->GetRenderPasses(geo, passFlags, apAccumulator);
-        source->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
+        Wrapper* wrapper = pprop->GetRenderPasses(geo, passFlags, apAccumulator);
+        pprop->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
         if (wrapper)
         {
-            uint64_t flags = source->ulFlags;
+            uint64_t flags = pprop->ulFlags;
             if ((flags & 0x80000000) > 0)
             {
                 if ((flags & 0x100000000) > 0)
@@ -3247,12 +3247,12 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
         Node* node = apObj->unk20();
         if (node)
         {
-            int count = node->count132;
-            for (int index = 0; index < count; ++index)
+            int childCount = node->count132;
+            for (int index = 0; index < childCount; ++index)
             {
-                Node* child = node->children128[index];
-                if (child && !(child->flag108 & 1))
-                    RenderDebugGeo_Recursive(child, apAccumulator);
+                Node* pchild = node->children128[index];
+                if (pchild && !(pchild->flag108 & 1))
+                    RenderDebugGeo_Recursive(pchild, apAccumulator);
             }
         }
     }

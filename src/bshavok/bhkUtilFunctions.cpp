@@ -275,9 +275,9 @@ unsigned int bhkUtilFunctions::GetMaterialForShape(const hknpShape* apShape, uns
             &decoded);
 
         if (decoded.m_userData == 0 && leafShapeCollector.m_shape && leafShapeCollector.m_shape->getType() == 11) {
-            const hknpShape* pChild = static_cast<const hknpDecoratorShape*>(leafShapeCollector.m_shape)->m_childShape;
-            if (pChild)
-                decoded.m_userData = pChild->m_userData;
+            const hknpShape* pchildShape = static_cast<const hknpDecoratorShape*>(leafShapeCollector.m_shape)->m_childShape;
+            if (pchildShape)
+                decoded.m_userData = pchildShape->m_userData;
         }
 
         uiMat = static_cast<unsigned int>(decoded.m_userData);
@@ -705,14 +705,14 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
     }
 
     ShapeArray* fromShapes = from->unk20();
-    ShapeArray* toShapes = apTo->unk20();
+    ShapeArray* ptoNode = apTo->unk20();
 
-    if (fromShapes && toShapes)
+    if (fromShapes && ptoNode)
     {
         for (uint32_t index = 0; fromShapes->count > index; ++index)
         {
             NiAVObject* left = fromShapes->count <= index ? 0 : fromShapes->shapes[index];
-            NiAVObject* right = toShapes->count <= index ? 0 : toShapes->shapes[index];
+            NiAVObject* right = ptoNode->count <= index ? 0 : ptoNode->shapes[index];
             if (left && right)
                 bhkUtilFunctions_MoveCollisionToNewObject(left, right);
         }
@@ -1880,24 +1880,24 @@ namespace bhkUtilFunctions {
 // src: PC_PDB_2019 0x141d8e900
 void MoveFirstCollisionObjectToRoot(NiAVObject& arRootObj, NiAVObject* apRootToProcessFrom)
 {
-    NiNode* pRoot = arRootObj.IsNode();
-    if (pRoot) {
+    NiNode* apRootNode = arRootObj.IsNode();
+    if (apRootNode) {
         if (!apRootToProcessFrom)
             apRootToProcessFrom = &arRootObj;
         NiCollisionObject* pCollisionObject = 0;
         FindFirstCollisionObject functor = { &pCollisionObject };
         BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(apRootToProcessFrom, functor);
-        NiAVObject* pOwner = pCollisionObject ? pCollisionObject->GetSceneGraphObject() : 0;
-        if (pOwner && pCollisionObject->GetSceneGraphObject() != pRoot) {
-            pRoot->m_spCollisionObject = pCollisionObject;
-            if (pRoot->m_spCollisionObject && pRoot->m_spCollisionObject->GetSceneGraphObject() != pRoot)
-                pRoot->m_spCollisionObject->SetSceneGraphObject(pRoot);
-            pOwner->SetCollisionObject(0);
-            pOwner->m_kLocal.rotate = NiMatrix3_IDENTITY;
-            pOwner->m_kLocal.translate = NiPoint3_ZERO;
-            pOwner->SetBit(true, 2);
-            pOwner->SetBit(true, 4);
-            pOwner->SetBit(false, 0x10);
+        NiAVObject* pnodeWithCollision = pCollisionObject ? pCollisionObject->GetSceneGraphObject() : 0;
+        if (pnodeWithCollision && pCollisionObject->GetSceneGraphObject() != apRootNode) {
+            apRootNode->m_spCollisionObject = pCollisionObject;
+            if (apRootNode->m_spCollisionObject && apRootNode->m_spCollisionObject->GetSceneGraphObject() != apRootNode)
+                apRootNode->m_spCollisionObject->SetSceneGraphObject(apRootNode);
+            pnodeWithCollision->SetCollisionObject(0);
+            pnodeWithCollision->m_kLocal.rotate = NiMatrix3_IDENTITY;
+            pnodeWithCollision->m_kLocal.translate = NiPoint3_ZERO;
+            pnodeWithCollision->SetBit(true, 2);
+            pnodeWithCollision->SetBit(true, 4);
+            pnodeWithCollision->SetBit(false, 0x10);
         }
     }
 }
@@ -2134,8 +2134,8 @@ struct Unknown_Queue {
 // src: PC_PDB_2019 0x141d8f670
 bhkNPCollisionObject* FindCollisionObjectBFSRec(NiAVObject* apObject, Unknown_Queue& apQueue, uint32_t auiMaxLevel, uint32_t auiCurLevel)
 {
-    bhkNPCollisionObject* result = bhkNPCollisionObject::GetbhkNPCollisionObject(apObject);
-    if (!result) {
+    bhkNPCollisionObject* pnpcol = bhkNPCollisionObject::GetbhkNPCollisionObject(apObject);
+    if (!pnpcol) {
         if (apObject->IsNode() && auiCurLevel < auiMaxLevel) {
             NiNode* node = static_cast<NiNode*>(apObject);
             for (uint32_t i = 0; i < node->m_children.m_usSize; ++i) {
@@ -2149,13 +2149,13 @@ bhkNPCollisionObject* FindCollisionObjectBFSRec(NiAVObject* apObject, Unknown_Qu
             }
         }
     }
-    if (apQueue.base.size && !result) {
+    if (apQueue.base.size && !pnpcol) {
         uint32_t index = apQueue.base.size - 1;
         Unknown_Level next = apQueue.Data()[index];
         apQueue.base.size = index;
-        result = FindCollisionObjectBFSRec(next.pObject, apQueue, auiMaxLevel, next.uiLevel);
+        pnpcol = FindCollisionObjectBFSRec(next.pObject, apQueue, auiMaxLevel, next.uiLevel);
     }
-    return result;
+    return pnpcol;
 }
 }   // namespace ns_FindCollisionObjectBFSRec
 
@@ -3694,16 +3694,16 @@ struct Map {
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_MaterialData(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* e = m->entries;
-    if (e) {
-        uint32_t n = m->cap;
-        while (n) {
-            --n;
-            if (e->next) {
-                aFunctor(&e->key, &e->val);
-                e->next = 0;
+    Entry* pentry = m->entries;
+    if (pentry) {
+        uint32_t uisize = m->cap;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(&pentry->key, &pentry->val);
+                pentry->next = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(m->alloc, m->entries);
@@ -3839,13 +3839,13 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(NiAVObject* apAVObject, 
     {
         apAVObject->ClearAttached();
 
-        SceneNode* node = apAVObject->AsNode();
-        if (node != NULL)
+        SceneNode* pnode = apAVObject->AsNode();
+        if (pnode != NULL)
         {
-            unsigned int count = node->childCount;
-            for (unsigned int i = 0; i < count && result != 1; ++i)
+            unsigned int icount = pnode->childCount;
+            for (unsigned int i = 0; i < icount && result != 1; ++i)
             {
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(child, visitor);
             }
         }
@@ -7036,28 +7036,28 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
     if (entries) {
-        Entry* bucket = &entries[auiHashValue & (capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-            bucket->next = sentinel;
+        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
-            Entry* home = &entries[existingHash & (capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->next = bucket->next;
-                bucket->next = freeSlot;
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
-                home->next = freeSlot;
-                memcpy_s(bucket, sizeof(Entry), apEntry, sizeof(Entry));
-                bucket->next = sentinel;
+                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+                phead->next = sentinel;
             }
         }
         result = true;

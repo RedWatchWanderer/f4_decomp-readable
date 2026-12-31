@@ -1167,9 +1167,9 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 if (sp3D != nullptr && pObjectReference->cFormType == 0x33)
                 {
-                    NiNode *pQuiver = (NiNode *)BSUtilities_GetObjectByName(sp3D, (BSFixedString *)FixedStrings_strArrowQuiver, true, true);
-                    if (pQuiver != nullptr)
-                        pQuiver->SetAppCulled(true);
+                    NiNode *pquiver = (NiNode *)BSUtilities_GetObjectByName(sp3D, (BSFixedString *)FixedStrings_strArrowQuiver, true, true);
+                    if (pquiver != nullptr)
+                        pquiver->SetAppCulled(true);
                 }
 
                 sp3D->m_kLocal.m_Translate = data.Location;
@@ -1207,15 +1207,15 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 bhkNPCollisionObject_ResetSim(sp3D, true);
 
-                BSFadeNode *pFadeNode = nullptr;
+                BSFadeNode *pfadenode = nullptr;
                 if (sp3D->TestNiFlag(14))
                 {
-                    pFadeNode = sp3D->IsFadeNode();
-                    if (pFadeNode != nullptr)
+                    pfadenode = sp3D->IsFadeNode();
+                    if (pfadenode != nullptr)
                     {
-                        BSFadeNode_CheckFadeRadius(pFadeNode, Main_spWorldRoot->spCamera);
-                        pFadeNode->m_uiUserData = (uint64)this;
-                        TESObjectREFR_CheckAnimsNeedTransformUpdates(this, pFadeNode);
+                        BSFadeNode_CheckFadeRadius(pfadenode, Main_spWorldRoot->spCamera);
+                        pfadenode->m_uiUserData = (uint64)this;
+                        TESObjectREFR_CheckAnimsNeedTransformUpdates(this, pfadenode);
                     }
                 }
 
@@ -1229,7 +1229,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                         TESObjectCELL_SetLowestProcessToMiddleLow(DoorTeleportData_GetTeleportCell(TESObjectREFR_GetTeleport(this)), true);
                 }
 
-                if (pFadeNode != nullptr)
+                if (pfadenode != nullptr)
                 {
                     if (data.pObjectReference == nullptr || !data.pObjectReference->IsMarker())
                     {
@@ -1247,14 +1247,14 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                             args.bPerformProcess = true;
                             args.bCreateFadeNode = false;
                             args.bLoadTextures = true;
-                            BGSObjectInstanceExtra_LoadAndAttach3D(pInstanceExtra, pFadeNode, &args, this, pLoadedData, bForceHiResLOD,
+                            BGSObjectInstanceExtra_LoadAndAttach3D(pInstanceExtra, pfadenode, &args, this, pLoadedData, bForceHiResLOD,
                                           nullptr, bForceHiResLOD);
                         }
                     }
                     TESObjectREFR_AttachEmbeddedWeapons(this, sp3D);
-                    TBO_InstanceData *pInstance = ExtraDataList_GetInstanceData(spExtraList);
-                    if (pInstance != nullptr)
-                        pInstance->AttachObjectData(pFadeNode, this);
+                    TBO_InstanceData *pinstance = ExtraDataList_GetInstanceData(spExtraList);
+                    if (pinstance != nullptr)
+                        pinstance->AttachObjectData(pfadenode, this);
                 }
 
                 TESObjectREFR_InitAnimation(this);
@@ -1291,7 +1291,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 ExtraDataList_RestoreSavedAnimation(spExtraList, this);
 
-                if (pFadeNode != nullptr)
+                if (pfadenode != nullptr)
                 {
                     BGSModelMaterialSwap *pModel = GetTESModel() ? GetTESModel()->GetMaterialSwap() : nullptr;
                     BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(sp3D, pModel, ExtraDataList_GetMaterialSwap(spExtraList), spInstanceData, nullptr);

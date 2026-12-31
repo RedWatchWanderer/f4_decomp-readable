@@ -1263,10 +1263,10 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
             float fDistanceSq = _mm_cvtss_f32(vSq);
 
             // Take the actor's size off: the larger of its two horizontal half extents, squared.
-            const NiPoint3& extent = spref->GetMultiBoundHalfExtent();
+            const NiPoint3& actorboundhe = spref->GetMultiBoundHalfExtent();
             // Q14: both extents are read into locals, y first; comparing the members in place reads x first.
-            float fY = extent.y;
-            float fX = extent.x;
+            float fY = actorboundhe.y;
+            float fX = actorboundhe.x;
             float fRadius = fX > fY ? fX : fY;
             float fDistance = fDistanceSq - fRadius * fRadius;
 

@@ -222,11 +222,11 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
   __declspec(align(16)) NiPoint3A actorTargetVecA;
   Subtract(actorTargetVecA, apActor->data.Location, arTargetLocation);
   NiPoint3 actorTargetVec(actorTargetVecA.x, actorTargetVecA.y, actorTargetVecA.z);
-  float fActorAngle;
+  float factorTargetAngle;
   if (IsVertical(actorTargetVec))
-    fActorAngle = NormalizeAngle(Actor_GetAimHeading(apActor) - DEG_180_CombatPositionMap);
+    factorTargetAngle = NormalizeAngle(Actor_GetAimHeading(apActor) - DEG_180_CombatPositionMap);
   else
-    fActorAngle = actorTargetVec.GetZAngleFromVector();
+    factorTargetAngle = actorTargetVec.GetZAngleFromVector();
   actorTargetVec.Unitize();
   CombatPosition position;
   position.SetActorRadius(apActor);
@@ -264,7 +264,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
             float fPad =
                 fReservedDistance < fInnerDistance - reservedPosition.fRadius ? fWidthAngle : fRadiusAngle;
             float fUnused;
-            float fArc = AngleDifference(fAngle, fActorAngle, fUnused) - fPad;
+            float fArc = AngleDifference(fAngle, factorTargetAngle, fUnused) - fPad;
             if (bRight) {
               if (fArc < arfRightAngle)
                 arfRightAngle = fArc;
@@ -303,8 +303,8 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
               NiPoint3 side = lofVec.UnitCross(NiPoint3::UNIT_Z);
               __declspec(align(16)) NiPoint3A actorVec;
               Subtract(actorVec, pActor->data.Location, reservedPosition.Location);
-              bool bSide = Dot2(actorVec, side) > 0.0f;
-              float fSign = bSide ? 1.0f : -1.0f;
+              bool blofPerpDirection = Dot2(actorVec, side) > 0.0f;
+              float fSign = blofPerpDirection ? 1.0f : -1.0f;
               NiPoint3 offset;
               offset.x = side.x * fHalfWidth * fSign;
               offset.y = side.y * fHalfWidth * fSign;
@@ -312,7 +312,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
               NiPoint3 lofStart = reservedPosition.Location + offset;
               NiPoint3 startTargetVec = arTargetLocation - lofStart;
               bool bTargetSide = CrossXYDot(reservedPositionTargetVec, NiPoint3::UNIT_Z, lofVec) > 0.0f;
-              bool bFar = bTargetSide == bSide;
+              bool bFar = bTargetSide == blofPerpDirection;
               float fCircle = bFar ? fOuterDistance : fInnerDistance;
               float fB = Dot2(startTargetVec, lofVec);
               float fC = startTargetVec.SqrXYLength();
@@ -322,7 +322,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
               float fRoot = sqrtf(fDisc);
               fB *= fInvLengthSq;
               bool bToward = actorTargetVec.x * lofVec.x + actorTargetVec.y * lofVec.y > 0.0f;
-              bool bLeft = bToward != bSide;
+              bool bLeft = bToward != blofPerpDirection;
               if (bToward)
                 fB += fRoot;
               else
@@ -331,7 +331,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
               lofIntersectionVec = lofStart + lofIntersectionVec;
               lofIntersectionVec -= arTargetLocation;
               float fSide;
-              float fArc = AngleDifference(VectorAngle(lofIntersectionVec, fActorAngle), fActorAngle, fSide);
+              float fArc = AngleDifference(VectorAngle(lofIntersectionVec, factorTargetAngle), factorTargetAngle, fSide);
               fArc =
                   (static_cast<int>(bLeft) == static_cast<int>(fSide < 0.0f) ? -1.0f : 1.0f) * fArc - fRadiusAngle;
               if (!bLeft) {

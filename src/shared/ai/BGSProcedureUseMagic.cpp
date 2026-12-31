@@ -217,34 +217,34 @@ void BGSProcedureUseMagic_InitExecState(BGSProcedureUseMagic* procedure, BGSProc
     if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(arContext->rParams->rProcessingActor) + 0x300)) {
         return;
     }
-    UseMagicExecState* state = arContext->rExecState;
-    if (state->target && state->target->IsUsable()) {
+    UseMagicExecState* rexecState = arContext->rExecState;
+    if (rexecState->target && rexecState->target->IsUsable()) {
         return;
     }
-    state->unk10 = 3;
-    state->unk14 = 2;
-    state->unk38 = NULL;
-    state->unk58 = 0;
-    void* package = arContext->rParams->PackageData;
-    UseMagicPackageInt* minimum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 8, package);
-    UseMagicPackageInt* maximum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 9, package);
-    int32_t high = maximum->value;
-    int32_t low = minimum->value;
-    if (low > high) {
-        const int32_t swap = high;
-        high = low;
-        low = swap;
+    rexecState->unk10 = 3;
+    rexecState->unk14 = 2;
+    rexecState->unk38 = NULL;
+    rexecState->unk58 = 0;
+    void* ppackData = arContext->rParams->PackageData;
+    UseMagicPackageInt* minimum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 8, ppackData);
+    UseMagicPackageInt* maximum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 9, ppackData);
+    int32_t ishotsMax = maximum->value;
+    int32_t ishotsMin = minimum->value;
+    if (ishotsMin > ishotsMax) {
+        const int32_t swap = ishotsMax;
+        ishotsMax = ishotsMin;
+        ishotsMin = swap;
     }
-    if (high < 1) {
-        high = 1;
+    if (ishotsMax < 1) {
+        ishotsMax = 1;
     }
-    if (low < 1) {
-        low = 1;
+    if (ishotsMin < 1) {
+        ishotsMin = 1;
     }
-    const int32_t count = BSRandom_Int_2(low, high);
-    state->castCount = static_cast<uint16_t>(count < 1 ? 1 : count);
-    BGSProcedureBase_AllocateLocation(procedure, arContext, 0, &state->target);
-    if (!state->target || !state->target->IsUsable()) {
+    const int32_t ipotentialShotsToFire = BSRandom_Int_2(ishotsMin, ishotsMax);
+    rexecState->castCount = static_cast<uint16_t>(ipotentialShotsToFire < 1 ? 1 : ipotentialShotsToFire);
+    BGSProcedureBase_AllocateLocation(procedure, arContext, 0, &rexecState->target);
+    if (!rexecState->target || !rexecState->target->IsUsable()) {
         BGSProcessContext_SetNodeFailed(arContext);
     }
 }
@@ -330,11 +330,11 @@ extern "C" void BGSProcedureUseMagic_ProcessHigh(void* self, void* arg);
 extern "C" void BGSProcedureUseMagic_Process(void* self, void* arg)
 {
     void* vtable = *reinterpret_cast<void**>(arg);
-    void* obj = *reinterpret_cast<void**>(vtable);
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300) == nullptr) {
+    void* ractor = *reinterpret_cast<void**>(vtable);
+    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ractor) + 0x300) == nullptr) {
         return;
     }
-    int result = Actor_GetProcessLevel(obj);
+    int result = Actor_GetProcessLevel(ractor);
     if (result != 0) {
         uint32_t v = static_cast<uint32_t>(result) - 1;
         if (v <= 2) {
@@ -570,24 +570,24 @@ void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
   Actor *pActor = arContext.pData->pActor;
   if (!pActor->pCurrentProcess)
     return;
-  BGSProcedureUseMagicExecState *pState = arContext.pExecState;
-  IAIWorldLocation *pLocation = pState->pLocation;
-  if (!pLocation || !pLocation->IsValid()) {
+  BGSProcedureUseMagicExecState *rexecState = arContext.pExecState;
+  IAIWorldLocation *plocation = rexecState->pLocation;
+  if (!plocation || !plocation->IsValid()) {
     const_cast<BGSProcedureUseMagic *>(this)->InitExecState(arContext);
-    pLocation = pState->pLocation;
+    plocation = rexecState->pLocation;
   }
-  if (pLocation && pLocation->IsValid()) {
-    if (!pLocation->IsInSameSpaceAs(pActor)) {
-      if (!pState->pTravelExecState) {
+  if (plocation && plocation->IsValid()) {
+    if (!plocation->IsInSameSpaceAs(pActor)) {
+      if (!rexecState->pTravelExecState) {
         IProcedureTreeExecState *state = 0;
         Entry<ExecStateCreator> *it = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
         if (it && it->value)
           state = it->value->Create();
-        pState->pTravelExecState = static_cast<BGSProcedureTravelExecState *>(static_cast<void *>(state));
-        pState->pTravelExecState->Init(pLocation);
+        rexecState->pTravelExecState = static_cast<BGSProcedureTravelExecState *>(static_cast<void *>(state));
+        rexecState->pTravelExecState->Init(plocation);
       }
-      if (pState->pTravelExecState)
-        pState->pTravelExecState->Process(arContext, false);
+      if (rexecState->pTravelExecState)
+        rexecState->pTravelExecState->Process(arContext, false);
     }
   } else {
     arContext.SetNodeFailed();
@@ -821,24 +821,24 @@ void AIProcess_SetProcedureDoesEquip(void* h, int z);
 
 void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_CleanUp(Actor** arContext)
 {
-	Actor* actor = *arContext;
-	Actor_ClearLookAtTarget(actor);
-	Actor_SetLooking(actor, 0.0f);
-	actor->flags &= 0xbfffffff;
+	Actor* ractor = *arContext;
+	Actor_ClearLookAtTarget(ractor);
+	Actor_SetLooking(ractor, 0.0f);
+	ractor->flags &= 0xbfffffff;
 	if (pMagic) {
-		MagicCaster* r = Actor_GetMagicCasterAt(actor, eCastingSource);
+		MagicCaster* r = Actor_GetMagicCasterAt(ractor, eCastingSource);
 		if (r) {
 			MagicCaster_InterruptCast(r, 0);
 			r->SetDualCasting(0);
 		}
 	}
-	void* h = actor->pCurrentProcess;
-	if (h) {
-		AIProcess_ClearProcedureHeadTrackTarget(h, actor, true);
-		AIProcess_SetAlwaysHit(h, 0);
-		AIProcess_SetDoNoDamage(h, 0);
-		AIProcess_SetDetectAlert(h, 0);
-		AIProcess_SetProcedureDoesEquip(h, 0);
+	void* pproc = ractor->pCurrentProcess;
+	if (pproc) {
+		AIProcess_ClearProcedureHeadTrackTarget(pproc, ractor, true);
+		AIProcess_SetAlwaysHit(pproc, 0);
+		AIProcess_SetDoNoDamage(pproc, 0);
+		AIProcess_SetDetectAlert(pproc, 0);
+		AIProcess_SetProcedureDoesEquip(pproc, 0);
 	}
 }
 }   // namespace ns_BGSProcedureUseMagicExecState_CleanUp

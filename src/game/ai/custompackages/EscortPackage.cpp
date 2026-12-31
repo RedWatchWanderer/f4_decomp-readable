@@ -361,14 +361,14 @@ struct EscortActorPackageData {
 // the buffer holds at +0x08 (the null handle when it has none).
 void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    EscortPackageBuffer* buffer = apCustomLoadGameBuffer->pBuffer;
+    EscortPackageBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
     {
         uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         data->pPackage = dynamic_cast<TESPackage*>(static_cast<TESForm*>(TESForm_GetFormByNumericID(formID)));
     }
     data->pPackageData = data->pPackage ? TESPackage_GetEscortPackageData(data->pPackage) : 0;
-    Actor* reference = BGSLoadFormData_GetActor(reinterpret_cast<char*>(buffer) + 0x28);
+    Actor* reference = BGSLoadFormData_GetActor(reinterpret_cast<char*>(apLoadGameBuffer) + 0x28);
     if (reference && !(reference->m_uiRefCount & 0x3FF)) {
         data->hActor = BSUntypedPointerHandle_21_5_hNull;
     } else {

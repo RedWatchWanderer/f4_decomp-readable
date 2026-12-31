@@ -215,11 +215,11 @@ float PlayerActiveEffectData_GetFullDuration(Outer** self)
     float result = 0.0f;
     Outer* outer = *self;
     if (outer) {
-        Inner* inner = outer->inner;
-        if (inner) {
-            if (!(inner->base->flags & 0x600))
-                result = inner->base->value;
-            return (float)EffectItem_GetDuration(inner) + result;
+        Inner* peffectItem = outer->inner;
+        if (peffectItem) {
+            if (!(peffectItem->base->flags & 0x600))
+                result = peffectItem->base->value;
+            return (float)EffectItem_GetDuration(peffectItem) + result;
         }
     }
     return result;
@@ -2117,10 +2117,10 @@ uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_
 {
     const uint32_t capacity = storage.capacityAndMode & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > allocator(&storage);
-    const uint32_t index = count.AddUninitialized(allocator, capacity, sizeof(PlayerActiveEffectData));
-    if (index != uint32_t(-1))
-        new (static_cast<PlayerActiveEffectData*>(storage.Data()) + index) PlayerActiveEffectData(aValue);
-    return index;
+    const uint32_t iindex = count.AddUninitialized(allocator, capacity, sizeof(PlayerActiveEffectData));
+    if (iindex != uint32_t(-1))
+        new (static_cast<PlayerActiveEffectData*>(storage.Data()) + iindex) PlayerActiveEffectData(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add
 
@@ -3289,10 +3289,10 @@ public:
 // src: PC_PDB_2019 0x140a0d3e0
 template <>
 bool BSTOptional<PlayerActiveEffectIcons>::SetValueIfDifferent(const PlayerActiveEffectIcons& arValue) {
-    bool bDifferent = !(*this == arValue);
-    if (bDifferent)
+    bool bisDifferent = !(*this == arValue);
+    if (bisDifferent)
         SetValue(arValue);
-    return bDifferent;
+    return bisDifferent;
 }
 
 // @f4 0x140a0d480  bscore/BSTValueEvent.h:353

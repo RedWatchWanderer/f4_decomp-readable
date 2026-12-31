@@ -819,26 +819,26 @@ bool BSScript::StringAsType(const BSFixedString &asType, IVirtualMachine &arVM,
                             TypeInfo &arTypeInfo) {
   bool success = true;
   BSFixedString selementType(asType);
-  bool array = StringIsArrayType(asType.QString(), selementType);
+  bool bisArray = StringIsArrayType(asType.QString(), selementType);
   if (selementType == sNoneTypeC_BSScriptUtilities)
     arTypeInfo = TypeInfo();
   else if (selementType == sStringTypeC_BSScriptUtilities)
-    arTypeInfo = TypeInfo(array ? TypeInfo::StringArray : TypeInfo::String);
+    arTypeInfo = TypeInfo(bisArray ? TypeInfo::StringArray : TypeInfo::String);
   else if (selementType == sIntTypeC_BSScriptUtilities)
-    arTypeInfo = TypeInfo(array ? TypeInfo::IntegerArray : TypeInfo::Integer);
+    arTypeInfo = TypeInfo(bisArray ? TypeInfo::IntegerArray : TypeInfo::Integer);
   else if (selementType == sFloatTypeC_BSScriptUtilities)
-    arTypeInfo = TypeInfo(array ? TypeInfo::FloatArray : TypeInfo::Float);
+    arTypeInfo = TypeInfo(bisArray ? TypeInfo::FloatArray : TypeInfo::Float);
   else if (selementType == sBoolTypeC_BSScriptUtilities)
-    arTypeInfo = TypeInfo(array ? TypeInfo::BoolArray : TypeInfo::Bool);
+    arTypeInfo = TypeInfo(bisArray ? TypeInfo::BoolArray : TypeInfo::Bool);
   else if (selementType == sVarTypeC_BSScriptUtilities)
-    arTypeInfo = TypeInfo(array ? TypeInfo::VarArray : TypeInfo::Var);
+    arTypeInfo = TypeInfo(bisArray ? TypeInfo::VarArray : TypeInfo::Var);
   else {
     BSFixedString sobjType(selementType);
     if (StringIsStructType(selementType.QString(), sobjType)) {
       BSTSmartPointer<StructTypeInfo> structType;
       if (arVM.vtable->structType(&arVM, selementType, structType) &&
           structType.ptr && structType.ptr->linkState == 3)
-        arTypeInfo = TypeInfo(structType, array);
+        arTypeInfo = TypeInfo(structType, bisArray);
       else {
         arTypeInfo = TypeInfo();
         success = false;
@@ -847,7 +847,7 @@ bool BSScript::StringAsType(const BSFixedString &asType, IVirtualMachine &arVM,
       BSTSmartPointer<ObjectTypeInfo> objType;
       if (arVM.vtable->objectType(&arVM, sobjType, objType) && objType.ptr &&
           objType.ptr->linkState == 3)
-        arTypeInfo = TypeInfo(objType, array);
+        arTypeInfo = TypeInfo(objType, bisArray);
       else {
         arTypeInfo = TypeInfo();
         success = false;
@@ -1359,12 +1359,12 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor a
     ScatterEntry* entry = table;
     if (entry)
     {
-        uint32_t remaining = size;
-        if (remaining)
+        uint32_t uisize = size;
+        if (uisize)
         {
             do
             {
-                --remaining;
+                --uisize;
                 if (entry->next)
                 {
                     aFunctor(entry->key, entry->value);
@@ -1379,7 +1379,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor a
                     entry->key.~BSFixedString();
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -1605,7 +1605,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
   using BSScript::Internal::CachedLambdaErrorMessage;
   bool bSuccess = true;
   BSScrapArray<unsigned int> varIndiciesA(auiCount);
-  for (unsigned int i = 0; bSuccess && i < auiCount; ++i) {
+  for (unsigned int uicurVar = 0; bSuccess && uicurVar < auiCount; ++uicurVar) {
     BSFixedString svarName;
     BSFixedString svarTypeName;
     bSuccess = aStringTable.ReadString(aInput, svarName) &&
@@ -1930,7 +1930,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01(
     const AddTypeClosure &aAddTypeFunctor) {
   bool bResult = true;
   BSScrapArray<uint32_t> varIndiciesA(auiCount);
-  for (unsigned int i = 0; bResult && i < auiCount; ++i) {
+  for (unsigned int uicurVar = 0; bResult && uicurVar < auiCount; ++uicurVar) {
     BSFixedString svarName;
     BSFixedString svarTypeName;
     bResult = aStringTable.ReadString(aInput, svarName) &&

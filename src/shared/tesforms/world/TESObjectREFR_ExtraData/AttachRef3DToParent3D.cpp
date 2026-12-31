@@ -280,20 +280,20 @@ void AttachRef3DToParent3D(TESObjectREFR& arParent, NiNode* apAttachNode,
     }
     apAttachNode->AttachChild(apChild3D, true);
     if (arChild.pParentCell) {
-        BSPortalGraph* graph = TESObjectCELL_GetPortalGraph(arChild.pParentCell);
-        if (graph)
-            BSPortalGraph_DetachQAlwaysRenderChild(graph, apChild3D);
+        BSPortalGraph* pparentPortals = TESObjectCELL_GetPortalGraph(arChild.pParentCell);
+        if (pparentPortals)
+            BSPortalGraph_DetachQAlwaysRenderChild(pparentPortals, apChild3D);
     }
 
     NiPoint3 position = arChild.data.Location;
-    NiPoint3 angle = arChild.data.Angle;
+    NiPoint3 childangle = arChild.data.Angle;
     if (TESObjectREFR_IsMarker(&arChild)) {
         ReferenceDispatch& marker = static_cast<ReferenceDispatch&>(arChild);
-        angle = marker.GetStartingAngle();
+        childangle = marker.GetStartingAngle();
         position = marker.GetStartingLocation();
     }
     NiMatrix3 rot, rotparentinv;
-    rot.FromEulerAnglesXYZ(angle.x, angle.y, angle.z);
+    rot.FromEulerAnglesXYZ(childangle.x, childangle.y, childangle.z);
     NiMatrix3_Inverse_Workshop(&initialtransform.m_Rotate, rotparentinv);
     rot = MultiplyRotation(rotparentinv, rot);
     apChild3D->m_kLocal.m_Rotate = rot;
@@ -302,8 +302,8 @@ void AttachRef3DToParent3D(TESObjectREFR& arParent, NiNode* apAttachNode,
     NiPoint3 offset = (position - initialtransform.m_Translate) * inverseScale;
     apChild3D->m_kLocal.m_Translate = rotparentinv * offset;
     if (HasLoaded3D(arChild)) {
-        bhkNPCollisionObject* collision = bhkUtilFunctions_FindFirstCollisionObject(apChild3D);
-        PhysicsWorldLock lock(collision ? bhkNPCollisionObject_GetWorld(collision) : 0);
+        bhkNPCollisionObject* pchildColObj = bhkUtilFunctions_FindFirstCollisionObject(apChild3D);
+        PhysicsWorldLock lock(pchildColObj ? bhkNPCollisionObject_GetWorld(pchildColObj) : 0);
         TESObjectREFR_ExtraDataNS_AttachToParentPhysics(Parent3D(arParent), apChild3D);
     }
     if (root && apChild3D->TestFlag(12))

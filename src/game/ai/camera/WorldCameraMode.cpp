@@ -221,9 +221,9 @@ void WorldCameraMode::DoImmediateTransition()
 
     PlayerState* player = (PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
     WorldCameraMode_bPreviousUnderwater = player->unkB0;
-    Effect* effect = TESWaterSystem_FindWaterReflectionCubeMap(player, 0);
-    if (effect)
-        effect->flags10 |= 0x1000;
+    Effect* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(player, 0);
+    if (pwaterReflections)
+        pwaterReflections->flags10 |= 0x1000;
 
     BSShaderAccumulator_bSimpleWaterMode = 1;
     ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->currentActor = actor;
@@ -453,33 +453,33 @@ void WorldCameraMode_DoCameraMoveTransition()
 	}
 	LocalType* v0 = tes_2;
 	BSSegmentedTriShape_bDisableSegmentedTriShapes = 1;
-	Type4_98* p982 = v0->p98;
-	if (p982)
+	Type4_98* psky = v0->p98;
+	if (psky)
 	{
 	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48;
-	Sky_StoreCloudTextures(p982);
-	Sky_PerformWeatherStateOp(p982, Sky::WSO_SAVE);
-	Sky_SetMode(p982, Sky::SM_FULL);
+	Sky_StoreCloudTextures(psky);
+	Sky_PerformWeatherStateOp(psky, Sky::WSO_SAVE);
+	Sky_SetMode(psky, Sky::SM_FULL);
 	Result4* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 	unsigned __int64 u7382 = instance->u738;
 	if (u7382)
 	{
-	Sky_ForceWeather(p982, u7382, 1);
+	Sky_ForceWeather(psky, u7382, 1);
 	}
-	Result6* waterReflectionCubeMap = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
-	if (waterReflectionCubeMap)
+	Result6* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
+	if (pwaterReflections)
 	{
-	waterReflectionCubeMap->u10 = waterReflectionCubeMap->u10 | 0x1000;
+	pwaterReflections->u10 = pwaterReflections->u10 | 0x1000;
 	}
-	WorldCameraMode_pPreviousLightingTemplate = p982->u28;
-	p982->u28 = 0;
-	Sky_Update(p982, 0.0f);
+	WorldCameraMode_pPreviousLightingTemplate = psky->u28;
+	psky->u28 = 0;
+	Sky_Update(psky, 0.0f);
 	ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceBaseData);
 	ImageSpaceManager_ResetToBaseData(ImageSpaceManager_pInstance);
 	ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager_pInstance);
 	ImageSpaceManager_SetLUTData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceLUTData);
-	p982->p80->p10->SetAppCulled(1);
-	p982->p80->p18->SetAppCulled(1);
+	psky->p80->p10->SetAppCulled(1);
+	psky->p80->p18->SetAppCulled(1);
 	}
 	AppResourceCaching_Resume();
 }
@@ -795,16 +795,16 @@ public:
 // src: PC_PDB_2019 0x140841230
 TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 {
-    TESWorldSpace* pWorld = pPlayer_2->pMapWorldOverride;
-    if (!pWorld)
-        pWorld = tes_2->GetWorldSpace();
-    while (pWorld && pWorld->GetParentWorldSimple())
-        pWorld = pWorld->GetParentWorldSimple();
-    if (!pWorld)
-        pWorld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
-    if (pWorld && !pWorld->GetTerrainManager(false)->bHasMapData)
-        pWorld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
-    return pWorld;
+    TESWorldSpace* pworld = pPlayer_2->pMapWorldOverride;
+    if (!pworld)
+        pworld = tes_2->GetWorldSpace();
+    while (pworld && pworld->GetParentWorldSimple())
+        pworld = pworld->GetParentWorldSimple();
+    if (!pworld)
+        pworld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
+    if (pworld && !pworld->GetTerrainManager(false)->bHasMapData)
+        pworld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
+    return pworld;
 }
 }   // namespace ns_WorldCameraMode_DetermineMapWorld
 
@@ -959,27 +959,27 @@ inline void CullCellNodes(TESObjectCELL* apCell)
 // src: PC_PDB_2019 0x1408412d0
 void WorldCameraMode::SwitchWorldToLOD()
 {
-    TESWorldSpace* pmapWorld = DetermineMapWorld();
-    for (TESWorldSpace* pworld = pPlayer_2->pWorldSpace;
-         pworld && pworld != pmapWorld && pworld->GetTerrainManager(false);
-         pworld = pworld->GetParentWorldSimple())
+    TESWorldSpace* pworld = DetermineMapWorld();
+    for (TESWorldSpace* pnonMapworld = pPlayer_2->pWorldSpace;
+         pnonMapworld && pnonMapworld != pworld && pnonMapworld->GetTerrainManager(false);
+         pnonMapworld = pnonMapworld->GetParentWorldSimple())
     {
-        BGSTerrainNode* pnode = pworld->GetTerrainManager(false)->pRootNode;
+        BGSTerrainNode* pnode = pnonMapworld->GetTerrainManager(false)->pRootNode;
         if (pnode)
             pnode->Show(false);
     }
 
-    BGSTerrainManager* pcurrent = BGSTerrainManager_pActiveManager;
-    if (pcurrent && pmapWorld && pcurrent != pmapWorld->GetTerrainManager(false))
+    BGSTerrainManager* pactiveManager = BGSTerrainManager_pActiveManager;
+    if (pactiveManager && pworld && pactiveManager != pworld->GetTerrainManager(false))
     {
-        BGSTerrainNode* pnode = pcurrent->pRootNode;
+        BGSTerrainNode* pnode = pactiveManager->pRootNode;
         if (pnode)
             pnode->Show(false);
     }
 
-    if (pmapWorld && pmapWorld->GetTerrainManager(false))
+    if (pworld && pworld->GetTerrainManager(false))
     {
-        BGSTerrainManager* pmanager = pmapWorld->GetTerrainManager(false);
+        BGSTerrainManager* pmanager = pworld->GetTerrainManager(false);
         pmanager->SetMapMode(true);
         BGSTerrainManager::CullState kstate;
         kstate.bCullC = true;
@@ -1017,12 +1017,12 @@ void WorldCameraMode::SwitchWorldToLOD()
     }
     }
 
-    TESObjectCELL* psky2 = tes_2->GetSkyCell();
-    if (psky2)
+    TESObjectCELL* pskyCell = tes_2->GetSkyCell();
+    if (pskyCell)
     {
         MoveMapRefFunctor kmoveFunc;
         kmoveFunc.pData = BGSTerrainManager_spLODLandRoot;
-        TESObjectCELL_ForEachReference_MoveMapRefFunctor(psky2, &kmoveFunc);
+        TESObjectCELL_ForEachReference_MoveMapRefFunctor(pskyCell, &kmoveFunc);
     }
 
     tagRECT kemptyrect;
@@ -1067,27 +1067,27 @@ static inline void CullNode(void* node)
 
 void WorldCameraMode::ReturnWorldToNormal()
 {
-    TESWorldSpace* mapWorld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
-    TESWorldSpace* world = *(TESWorldSpace**)((uint8_t*)pPlayer_2 + 0x8b0);
+    TESWorldSpace* pworld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
+    TESWorldSpace* pnonMapworld = *(TESWorldSpace**)((uint8_t*)pPlayer_2 + 0x8b0);
 
-    while (world != 0 && world != mapWorld &&
-        TESWorldSpace_GetTerrainManager(world, false) != 0)
+    while (pnonMapworld != 0 && pnonMapworld != pworld &&
+        TESWorldSpace_GetTerrainManager(pnonMapworld, false) != 0)
     {
-        BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(world, false);
+        BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(pnonMapworld, false);
         void* terrainNode = *(void**)((uint8_t*)terrainManager + 0x10);
         if (terrainNode != 0)
         {
             BGSTerrainNode_Show(terrainNode, true);
         }
-        world = TESWorldSpace_GetParentWorldSimple(world);
+        pnonMapworld = TESWorldSpace_GetParentWorldSimple(pnonMapworld);
     }
 
-    BGSTerrainManager* mapTerrainManager = (BGSTerrainManager*)BGSTerrainManager_pActiveManager;
-    if (mapTerrainManager != 0 && mapWorld != 0)
+    BGSTerrainManager* pactiveManager = (BGSTerrainManager*)BGSTerrainManager_pActiveManager;
+    if (pactiveManager != 0 && pworld != 0)
     {
-        if (mapTerrainManager != TESWorldSpace_GetTerrainManager(mapWorld, false))
+        if (pactiveManager != TESWorldSpace_GetTerrainManager(pworld, false))
         {
-            void* terrainNode = *(void**)((uint8_t*)mapTerrainManager + 0x10);
+            void* terrainNode = *(void**)((uint8_t*)pactiveManager + 0x10);
             if (terrainNode != 0)
             {
                 BGSTerrainNode_Show(terrainNode, true);
@@ -1171,9 +1171,9 @@ void WorldCameraMode::ReturnWorldToNormal()
         }
     }
 
-    if (mapWorld != 0 && TESWorldSpace_GetTerrainManager(mapWorld, false) != 0)
+    if (pworld != 0 && TESWorldSpace_GetTerrainManager(pworld, false) != 0)
     {
-        BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(mapWorld, false);
+        BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(pworld, false);
         BGSTerrainManager_SetMapMode(terrainManager, false);
         BGSTerrainManager_RestoreCullState(terrainManager);
     }
@@ -1307,20 +1307,20 @@ uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, TESObjectCELL* occu
 uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
+    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
     {
-        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
+        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->cCellState == 8)
+            TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
+            if (pcell && pcell->cCellState == 8)
             {
                 if (apStartCell)
                 {
-                    if (apStartCell != occupant)
+                    if (apStartCell != pcell)
                         continue;
                     apStartCell = 0;
                 }
-                result = CullCellNodeFunctor_operator_call(arFunctor, occupant);
+                result = CullCellNodeFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
@@ -1372,17 +1372,17 @@ TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const CullCellNodeFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
-    if (cell)
-        result = CullCellNodeFunctor_operator_call(arFunc, cell);
+    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    if (pskyCell)
+        result = CullCellNodeFunctor_operator_call(arFunc, pskyCell);
     else
     {
         result = GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(pGridCellA, arFunc);
         if (result == BSContainer::kContinue)
         {
-            cell = TES_GetSkyCell(this);
-            if (cell && cell->IsAttached())
-                result = CullCellNodeFunctor_operator_call(arFunc, cell);
+            pskyCell = TES_GetSkyCell(this);
+            if (pskyCell && pskyCell->IsAttached())
+                result = CullCellNodeFunctor_operator_call(arFunc, pskyCell);
         }
     }
     return result;
@@ -1421,10 +1421,10 @@ extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* arCell)
         uint32_t idx = *table;
         Cls_ctx* ctx = static_cast<Cls_ctx*>(TESObjectCELL_Get3D(arCell));
         if (ctx != nullptr && idx < ctx->unk132) {
-            void* obj = ctx->unk128[idx];
-            if (obj != nullptr) {
-                void** vtbl = *static_cast<void***>(obj);
-                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(obj, *self);
+            void* pcellNode = ctx->unk128[idx];
+            if (pcellNode != nullptr) {
+                void** vtbl = *static_cast<void***>(pcellNode);
+                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(pcellNode, *self);
             }
         }
         ++table;
@@ -1592,9 +1592,9 @@ int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 {
     if (apRef && apRef->data_pObjectReference->IsSet())
     {
-        Inner* inner = apRef->GetInner();
-        inner->link->Notify(inner);
-        self->owner->Attach(inner, true);
+        Inner* p3d = apRef->GetInner();
+        p3d->link->Notify(p3d);
+        self->owner->Attach(p3d, true);
     }
     return BSContainer::Continue;
 }

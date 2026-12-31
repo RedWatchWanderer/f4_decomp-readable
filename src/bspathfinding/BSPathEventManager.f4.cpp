@@ -442,7 +442,7 @@ public:
 // src: PC_PDB_2019 0x142532b80
 unsigned int BSPathEventManager::AddRequest(const BSPathingRequest* apRequest)
 {
-    unsigned int uiID = (unsigned int)-1;
+    unsigned int iret = (unsigned int)-1;
     if (apRequest)
     {
         BSTArray<unsigned int>* pcallbacks = 0;
@@ -452,9 +452,9 @@ unsigned int BSPathEventManager::AddRequest(const BSPathingRequest* apRequest)
             pcallbacks = new BSTArray<unsigned int>(1);
             PathingCallbacks.SetAt(apRequest, pcallbacks);
         }
-        uiID = uiNextUniqueID++;
-        pcallbacks->push_back(uiID);
+        iret = uiNextUniqueID++;
+        pcallbacks->push_back(iret);
     }
-    return uiID;
+    return iret;
 }
 }   // namespace ns_BSPathEventManager_AddRequest

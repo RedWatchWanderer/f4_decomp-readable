@@ -105,8 +105,8 @@ void NiParticlesData::SaveBinary(NiStream& stream)
     uint8_t ucunused = 0;
     stream.output->Write(ucunused);
     stream.output->Write(ucunused);
-    bool hasVertices = true;
-    stream.output->Write(hasVertices);
+    bool bHasVertex = true;
+    stream.output->Write(bHasVertex);
     uint16_t usunused = 0;
     stream.output->Write(usunused);
     uint32_t uiunused = 0;
@@ -133,8 +133,8 @@ void NiParticlesData::SaveBinary(NiStream& stream)
     bool bHasTextureIndices = textureIndices != 0;
     stream.output->Write(bHasTextureIndices);
     stream.output->Write(numSubtextureOffsets);
-    for (uint32_t i = 0; i < numSubtextureOffsets; ++i)
-        NiColorA_SaveBinary(&subtextureOffsets[i], stream);
+    for (uint32_t ui = 0; ui < numSubtextureOffsets; ++ui)
+        NiColorA_SaveBinary(&subtextureOffsets[ui], stream);
     stream.output->Write(aspectRatio);
     stream.output->Write(aspectFlags);
     stream.output->Write(speedToAspect2);

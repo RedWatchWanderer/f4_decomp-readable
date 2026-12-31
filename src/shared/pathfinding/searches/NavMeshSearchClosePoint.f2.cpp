@@ -75,9 +75,9 @@ void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BS
     const bool bPreferHere = pSettings->bPreferredTrisOnly && bMarked;
     const bool bPreferOther = pSettings->NonPreferredTrisOnly && !bMarked;
     const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
-    NiPoint3 kOffset = arTriLocation.kLocation;
-    kOffset -= kTarget;
-    const float fDistance = kOffset.Length();
+    NiPoint3 avoidVector = arTriLocation.kLocation;
+    avoidVector -= kTarget;
+    const float fDistance = avoidVector.Length();
     const float fCost = (fRadius - fDistance) * fScale;
     apNode->fCost = fCost > fRadius ? fRadius : (fCost < 0.0f ? 0.0f : fCost);
 }
@@ -203,8 +203,8 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
         apNode->nodeData.mesh->Triangles[apNode->nodeData.triangle];
     if ((!request.waterOnly && !request.landOnly) ||
         request.waterOnly == tri.isWater()) {
-      float dz = apNode->nodeData.position.z - request.start.Location.z;
-      if ((dz >= 0.0f && dz <= 180.0f) || (dz < 0.0f && -dz <= 64.0f)) {
+      float zdiff = apNode->nodeData.position.z - request.start.Location.z;
+      if ((zdiff >= 0.0f && zdiff <= 180.0f) || (zdiff < 0.0f && -zdiff <= 64.0f)) {
         float maxDist = request.fMaxDistance;
         float minDist = request.fMinDistance < maxDist * .5f
                             ? request.fMinDistance

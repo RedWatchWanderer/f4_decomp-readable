@@ -55,8 +55,8 @@ bool RegisterStreamables(NiMorphData* data, NiStream& stream)
     if (!NiObject_RegisterStreamables(data, stream)) {
         return false;
     }
-    for (uint32_t i = 0; i < data->morphCount; ++i) {
-        stream.RegisterFixedString(data->GetMorph(i)->frameName);
+    for (uint32_t ui = 0; ui < data->morphCount; ++ui) {
+        stream.RegisterFixedString(data->GetMorph(ui)->frameName);
     }
     return true;
 }
@@ -117,8 +117,8 @@ void NiMorphData_SaveBinary(NiMorphData* self, NiStream& stream)
     WriteBytes(&stream, &self->count, 4);
     WriteBytes(&stream, &self->valueCount, 4);
     WriteByte(&stream, self->flag);
-    for (uint32_t i = 0; i < self->count; ++i) {
-        MorphTarget* target = &self->targets[i];
+    for (uint32_t uiI = 0; uiI < self->count; ++uiI) {
+        MorphTarget* target = &self->targets[uiI];
         uint32_t n = self->valueCount;
         NiStream_SaveFixedString(&stream, target->m_uiAbsoluteCurrentPos);
         if (n != 0)
@@ -183,11 +183,11 @@ bool NiMorphData::IsEqual(NiObject* pkObject)
 
     // Each side is bounded by its own target count; an index past either end
     // contributes no target rather than a read outside the array.
-    for (unsigned int i = 0; i < uiNumTargets; i++)
+    for (unsigned int uiI = 0; uiI < uiNumTargets; uiI++)
     {
         MorphTarget* pkThat =
-            (i < uiOtherNumTargets) ? &pkOther->m_aMorphTargets[i] : 0;
-        MorphTarget* pkThis = (i < uiNumTargets) ? &m_aMorphTargets[i] : 0;
+            (uiI < uiOtherNumTargets) ? &pkOther->m_aMorphTargets[uiI] : 0;
+        MorphTarget* pkThis = (uiI < uiNumTargets) ? &m_aMorphTargets[uiI] : 0;
         if (!pkThis->IsEqual(pkThat, uiNumVerts))
             return false;
     }

@@ -646,13 +646,13 @@ namespace BGSAnimationSystemUtils
 // src: PC_PDB_2019 0x140f90cc0
 void BGSAnimationSystemUtils::SaveUnrecoverableSubgraphsForActor(const Actor& arActorC, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    AIProcess* pProcess = arActorC.pCurrentProcess;
+    AIProcess* pprocess = arActorC.pCurrentProcess;
     const TESRace* pRace = arActorC.GetVisualsRace();
     BehaviorRootArena activeButReleasedBehaviorRootA;
     BehaviorRootArena loadedButToBeReplacedBehaviorRootA;
-    if (pRace && pProcess) {
-        pProcess->GetActiveButReleasedRootData(activeButReleasedBehaviorRootA);
-        pProcess->GetLoadedButToBeReplacedRootData(loadedButToBeReplacedBehaviorRootA);
+    if (pRace && pprocess) {
+        pprocess->GetActiveButReleasedRootData(activeButReleasedBehaviorRootA);
+        pprocess->GetLoadedButToBeReplacedRootData(loadedButToBeReplacedBehaviorRootA);
     }
 
     uint32_t numActiveButReleasedSubgraph = activeButReleasedBehaviorRootA.Size;
@@ -1330,13 +1330,13 @@ namespace BGSAnimationSystemUtils
         const IO_TASK_PRIORITY& arePriorityC)
     {
         BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-        bool bLoaded = arSubGraphHandleAC.uiSize == 0;
-        if (!bLoaded)
+        bool bloaded = arSubGraphHandleAC.uiSize == 0;
+        if (!bloaded)
         {
             if (arActorC.GetAnimationGraphManagerImpl(spgraphManager))
-                bLoaded = AnimationSystemUtils::IsAnimationSubGraphLoaded(spgraphManager, arSubGraphHandleAC, arePriorityC);
+                bloaded = AnimationSystemUtils::IsAnimationSubGraphLoaded(spgraphManager, arSubGraphHandleAC, arePriorityC);
         }
-        return bLoaded;
+        return bloaded;
     }
 }
 }   // namespace ns_BGSAnimationSystemUtils_IsAnimationSubGraphLoaded
@@ -2297,7 +2297,7 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
         new (&randomClipStartTimePercentageSC) BSFixedString("fRandomClipStartTimePercentage");
         atexit(atexit_BGSAnimationSystemUtils_InitializeActorInstant_randomClipStartTimePercentageSC);
     }
-    bool bSuccess = true;
+    bool bretVal = true;
     BSTSmartPointer<BSAnimationGraphManager> spmanager;
     if (arActor.GetAnimationGraphManager(spmanager)) {
         IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 2);
@@ -2309,21 +2309,21 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
             IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 0);
             TESActionData actionData(
                 ActionInput::kPriority_2, &arActor, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(), 0, ActionInput::Data());
-            bSuccess = actionData.DoIt();
+            bretVal = actionData.DoIt();
         }
 
         BSAnimationUpdateData updateData(0.0001f);
         arActor.UpdateAnimationGraphManager(updateData);
 
         NiAVObject* p3D = arActor.Get3D();
-        if (abUpdate3d && bSuccess && p3D && (!p3D->IsCulled() || arActor.IsForceUpdate())) {
+        if (abUpdate3d && bretVal && p3D && (!p3D->IsCulled() || arActor.IsForceUpdate())) {
             NiUpdateData niUpdateData(0x303);
             p3D->UpdateSelected(niUpdateData);
         }
 
         IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 0);
     }
-    return bSuccess;
+    return bretVal;
 }
 }   // namespace ns_BGSAnimationSystemUtils_InitializeActorInstant
 
@@ -2386,9 +2386,9 @@ void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 
 // When the actor is not excluded and its current target reports a match, flags the actor.
 void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
-    Process* process = actor.process;
+    Process* pcurrentProcess = actor.process;
     NiPointer<BSAnimationGraphManager> spmanager;
-    if (!Actor_ShouldBeRagdolled(&actor) && process && !AIProcess_GetQueuedModifyInitialAnimationPose(process) && actor.source.GetTarget(spmanager)) {
+    if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetTarget(spmanager)) {
         bool matched = false;
         MatchFlag shouldInitialize = { &matched };
         MatchVisitor myhkbVisitor = { &shouldInitialize };
@@ -2915,9 +2915,9 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
                 ++symbol;
                 if (aiPathIndex == -1) {
                     TESRace *race = (*reinterpret_cast<ActorMethods **>(&arActor))->GetRace(&arActor);
-                    AIProcess *process = arActor.pCurrentProcess;
+                    AIProcess *paiprocess = arActor.pCurrentProcess;
                     BSScrapArray<BGSBehaviorRootData> activeBehaviorRootA;
-                    AIProcess_GetSubGraphRootData(process, true, activeBehaviorRootA, abAllowActiveButReleasedRoots);
+                    AIProcess_GetSubGraphRootData(paiprocess, true, activeBehaviorRootA, abAllowActiveButReleasedRoots);
                     BSFixedString fullGraphName;
                     unsigned index = -1;
                     BGSBehaviorRootData *root = static_cast<BGSBehaviorRootData *>(activeBehaviorRootA.data);

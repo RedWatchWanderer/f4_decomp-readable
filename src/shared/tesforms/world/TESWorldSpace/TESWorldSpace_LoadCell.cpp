@@ -251,9 +251,9 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
         if (bClearPreCalc) {
             pCell->ClearPreCalcedData();
         }
-        BGSLocation* pLoc = pCell->GetLocation();
-        if (pLoc != NULL) {
-            pLoc->LoadLocation();
+        BGSLocation* plocation = pCell->GetLocation();
+        if (plocation != NULL) {
+            plocation->LoadLocation();
         }
         TESObjectCELL* pSkyCell = GetSkyCell();
         if (pSkyCell != NULL) {

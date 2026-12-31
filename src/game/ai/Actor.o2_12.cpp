@@ -92,10 +92,10 @@ public:
 bool Actor::ShouldEscortPlayerToRef(TESObjectREFR &arMarker) {
   bool bresult = false;
   if (IsEscortingPlayer()) {
-    IMovementQueryPathingState *pPath = spMovementController->QueryInterfaceNoThrow(IMovementQueryPathingState_TypeString);
-    if (pPath) {
+    IMovementQueryPathingState *pqueryState = spMovementController->QueryInterfaceNoThrow(IMovementQueryPathingState_TypeString);
+    if (pqueryState) {
       BSTSmartPointer<BSPathingSolution> sppath;
-      pPath->GetPathSolutionNoThrow(sppath);
+      pqueryState->GetPathSolutionNoThrow(sppath);
       if (sppath) {
         BSPathingLocation current = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this);
         BSPathingLocation marker = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arMarker);

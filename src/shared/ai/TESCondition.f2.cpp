@@ -6,17 +6,17 @@
 // @f4 0x14072b050  shared/ai/TESCondition.cpp:601
 bool TESCondition::CheckValue(int aiCondition, float afVal1, float afVal2)
 {
-    bool result = true;
+    bool bresult = true;
 
     switch (aiCondition)
     {
-    case CC_EQUAL: result = afVal1 == afVal2; break;
-    case CC_NOT_EQUAL: result = afVal1 != afVal2; break;
-    case CC_GREATER_THAN: result = afVal1 > afVal2; break;
-    case CC_GREATER_THAN_EQUAL: result = afVal1 >= afVal2; break;
-    case CC_LESS_THAN: result = afVal1 < afVal2; break;
-    case CC_LESS_THAN_EQUAL: result = afVal1 <= afVal2; break;
+    case CC_EQUAL: bresult = afVal1 == afVal2; break;
+    case CC_NOT_EQUAL: bresult = afVal1 != afVal2; break;
+    case CC_GREATER_THAN: bresult = afVal1 > afVal2; break;
+    case CC_GREATER_THAN_EQUAL: bresult = afVal1 >= afVal2; break;
+    case CC_LESS_THAN: bresult = afVal1 < afVal2; break;
+    case CC_LESS_THAN_EQUAL: bresult = afVal1 <= afVal2; break;
     }
 
-    return result;
+    return bresult;
 }

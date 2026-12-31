@@ -275,9 +275,9 @@ void PassengerInteraction::InitHavok()
             if (uiGroup)
                 TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, COL_LAYER_PASSENGER, uiGroup);
         }
-        bhkCharacterController* pController = spactor->GetCharController();
-        if (pController)
-            pController->SetNoSim(true);
+        bhkCharacterController* pcon = spactor->GetCharController();
+        if (pcon)
+            pcon->SetNoSim(true);
     }
 }
 }   // namespace ns_PassengerInteraction_InitHavok
@@ -887,7 +887,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction_SyncWithMount(PassengerInteractio
 // src: PC_PDB_2019 0x1409c60c0
 SyncQueueObj::SYNC_STATUS PassengerInteraction::QueuedSync()
 {
-    SYNC_STATUS eStatus = SYNC_FAILED;
+    SYNC_STATUS eresult = SYNC_FAILED;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(GetActorHandle(), spactor);
     NiPointer<Actor> spmount;
@@ -898,10 +898,10 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::QueuedSync()
             if ((spactor->uiFlags0C & 0xc0000) != 0x80000)
                 EndInteraction(BSTSmartPointer<RefrInteraction>(this), INTERACTION_EXIT_INSTANT);
             else
-                eStatus = PassengerInteraction_SyncWithMount(this, spactor, spmount);
+                eresult = PassengerInteraction_SyncWithMount(this, spactor, spmount);
         }
     }
-    return eStatus;
+    return eresult;
 }
 }   // namespace ns_PassengerInteraction_QueuedSync
 
@@ -1107,17 +1107,17 @@ void PassengerInteraction::FinishLoadGameImpl()
         }
         NiAVObject* p3D = Get3D(spactor, false);
         if (p3D && uiGroup) {
-            bhkNPCollisionObject* pcollision = bhkUtilFunctions::FindFirstCollisionObject(p3D);
-            WorldLock lock(pcollision ? bhkNPCollisionObject_GetWorld(pcollision) : 0);
+            bhkNPCollisionObject* pcolObj = bhkUtilFunctions::FindFirstCollisionObject(p3D);
+            WorldLock lock(pcolObj ? bhkNPCollisionObject_GetWorld(pcolObj) : 0);
             bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_PASSENGER, uiGroup);
         }
-        bhkCharacterController* pcontroller = spactor->GetCharController();
-        if (pcontroller)
-            pcontroller->SetNoSim(true);
+        bhkCharacterController* pcon = spactor->GetCharController();
+        if (pcon)
+            pcon->SetNoSim(true);
         if (spmount) {
-            BGSKeyword* pkeyword = DetermineSeatKeyword(*spactor, *spmount);
-            if (pkeyword)
-                pSeatKeyword = pkeyword;
+            BGSKeyword* pseatKeyword = DetermineSeatKeyword(*spactor, *spmount);
+            if (pseatKeyword)
+                pSeatKeyword = pseatKeyword;
         }
     }
 }
@@ -1356,11 +1356,11 @@ void PassengerInteraction::EndMountState()
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     if (spactor) {
         if (spactor->GetCharController()) {
-            NiAVObject* bodyPart = ActorUtils::GetBodyPart3D(*spactor, BGSBodyPartDefs::Limb0, false, false);
+            NiAVObject* pcom = ActorUtils::GetBodyPart3D(*spactor, BGSBodyPartDefs::Limb0, false, false);
             NiPoint3 pos = spactor->data.position;
-            const NiPoint3& location = bodyPart ? bodyPart->m_kWorld.m_Translate : pos;
-            pos.x = location.x;
-            pos.y = location.y;
+            const NiPoint3& rtPos = pcom ? pcom->m_kWorld.m_Translate : pos;
+            pos.x = rtPos.x;
+            pos.y = rtPos.y;
             spactor->SetLocationOnReference(pos);
             TaskQueueInterface_pInstance->QueueActorMoveCharController(spactor, true);
         }

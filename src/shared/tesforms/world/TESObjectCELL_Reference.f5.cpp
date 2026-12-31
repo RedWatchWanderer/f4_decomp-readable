@@ -1104,24 +1104,24 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
 
     if (GetFormFlag13())
     {
-        bool bVisible = true;
+        bool bshow = true;
         if (apRef->IsFlightAvoidanceArea())
             pLoadedData->FlightAvoidanceRefsA.Add(apRef->GetHandle());
 
         if (!bShowMarkersGame_uValue_str && apRef->IsMarker() && apRef->pObjectReference && apRef->pObjectReference->cFormType != 0x22)
         {
-            bVisible = false;
+            bshow = false;
         }
         else
         {
             if (apRef->GetVisibleDistant())
-                bVisible = tes->IsCoordInLoadedArea(apRef->Location);
+                bshow = tes->IsCoordInLoadedArea(apRef->Location);
             if (BGSLargeRefData::IsLargeRef(apRef) && !apRef->VSlot55())
-                bVisible = bVisible && BGSLargeRefData::ShouldAttachLargeRef(apRef);
+                bshow = bshow && BGSLargeRefData::ShouldAttachLargeRef(apRef);
         }
 
         NiAVObject* p3D = apRef->Get3D();
-        p3D->SetAppCulled(!bVisible);
+        p3D->SetAppCulled(!bshow);
         BSFadeNode* pFade = p3D->IsFadeNode();
         if (pFade)
             pFade->kFlags.Set(0x8000000000000ULL);

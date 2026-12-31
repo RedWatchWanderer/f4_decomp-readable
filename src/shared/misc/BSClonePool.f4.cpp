@@ -625,16 +625,16 @@ struct ScatterTableBase {
 
 // src: PC_PDB_2019 0x1401cafe0
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                aFunctor(cur->key, cur->value);
-                cur->~ScatterEntry();
+    ScatterEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->~ScatterEntry();
             }
-            ++cur;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSFree(entries);

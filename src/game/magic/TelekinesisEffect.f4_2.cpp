@@ -1368,9 +1368,9 @@ bool TelekinesisEffect::CreateSpring()
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTargetRef, spref);
     if ((GetCasterActor() && MagicUtilities::IsValidTelekinesisRef(spref)))
     {
-        NiAVObject* p3D = spref->Get3D();
-        bhkNPCollisionObject* pCollisionObject = p3D ? bhkUtilFunctions::FindFirstCollisionObject(p3D) : 0;
-        hknpBSWorld* pWorld = pCollisionObject ? bhkNPCollisionObject_GetWorld(pCollisionObject) : 0;
+        NiAVObject* pav = spref->Get3D();
+        bhkNPCollisionObject* pcol = pav ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;
+        hknpBSWorld* pWorld = pcol ? bhkNPCollisionObject_GetWorld(pcol) : 0;
 
         hknpAllHitsCollector collector;
         hknpCollisionResult* pInit = collector.m_hits.begin();
@@ -1402,7 +1402,7 @@ bool TelekinesisEffect::CreateSpring()
             query.m_filterData.m_collisionFilterInfo = 0x6002d;
             query.m_filter = pWorld->getCollisionFilter();
             hkTransformf queryTransf;
-            if (pCollisionObject->GetTransform(queryTransf))
+            if (pcol->GetTransform(queryTransf))
                 pWorld->getClosestPoints(query, queryTransf, &collector);
         }
 
@@ -1429,9 +1429,9 @@ bool TelekinesisEffect::CreateSpring()
                 const hkVector4f& position = *hknpBSMouseSpringAction_getWorldPosition(pSpring);
                 HavokToNiPoint(position, location);
             }
-            float fDistance = dir * (location - origin);
-            pPlayer->fGrabDistance = fDistance;
-            dir *= fDistance;
+            float fholdDistance = dir * (location - origin);
+            pPlayer->fGrabDistance = fholdDistance;
+            dir *= fholdDistance;
 
             if (((unsigned char)(uiFlags >> 12) & 1) && pWorld)
             {
@@ -1447,7 +1447,7 @@ bool TelekinesisEffect::CreateSpring()
                         const hknpCollisionResult* pHit = reinterpret_cast<const hknpCollisionResult*>(reinterpret_cast<const hkUint8*>(collector.getHits()) + iOff);
                         TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->m_hitBodyInfo.m_bodyId);
                         if (pRef != spref && MagicUtilities::IsValidTelekinesisRef(pRef)
-                            && pPlayer->CreateMouseSpring(pRef, PlayerCharacter::GRABBING_TELEKINESIS, fDistance, 0, NiPoint3::ZERO))
+                            && pPlayer->CreateMouseSpring(pRef, PlayerCharacter::GRABBING_TELEKINESIS, fholdDistance, 0, NiPoint3::ZERO))
                         {
                             pRef->AddChange(4);
                             pRef->pExtraList->NotifyGuardsAboutActivation(pRef, pPlayer, true);

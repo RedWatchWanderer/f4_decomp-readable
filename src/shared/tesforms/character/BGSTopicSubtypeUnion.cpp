@@ -87,25 +87,25 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
     TESObjectREFR* apTalkTarget,
     bool& arbDispositionFailureOut)
 {
-    TESTopicInfo* result = nullptr;
+    TESTopicInfo* presult = nullptr;
     arbDispositionFailureOut = false;
 
     if (self->eMode == BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC)
     {
-        TESTopic* topic = (TESTopic*)TESForm_GetFormByNumericID(self->uiSpecificTopicID);
-        if (topic)
+        TESTopic* ptopic = (TESTopic*)TESForm_GetFormByNumericID(self->uiSpecificTopicID);
+        if (ptopic)
         {
-            result = TESTopic_GetMatchingInfo_TESTopicInfo(topic, arbDispositionFailureOut, apSpeaker, apTalkTarget, false, nullptr, nullptr, nullptr);
+            presult = TESTopic_GetMatchingInfo_TESTopicInfo(ptopic, arbDispositionFailureOut, apSpeaker, apTalkTarget, false, nullptr, nullptr, nullptr);
         }
     }
     else
     {
         int subtype = self->eGeneralTopicSubtype;
         int type = (subtype < 0x7d) ? pTopicSubtypeData_0_eType[subtype].type : 8;
-        result = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, type, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
+        presult = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, type, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
     }
 
-    return result;
+    return presult;
 }
 }   // namespace ns_BGSTopicSubtypeUnion_GetTopicInfo
 

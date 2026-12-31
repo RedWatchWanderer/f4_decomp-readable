@@ -72,13 +72,13 @@ void InitGodrays()
         NVGodrays_absorption_color = 0;
         NVGodrays_absorption_color_z = 0;
         NVGodrays_override_grid_resolution = 0;
-        int quality = iNVGodraysQuality_uValue_str;
-        if (quality > 3) {
-            quality = 3;
-        } else if (quality < 0) {
-            quality = 0;
+        int quality_level = iNVGodraysQuality_uValue_str;
+        if (quality_level > 3) {
+            quality_level = 3;
+        } else if (quality_level < 0) {
+            quality_level = 0;
         }
-        NVGodrays_quality_settings = &QUALITY_SETTINGS[quality];
+        NVGodrays_quality_settings = &QUALITY_SETTINGS[quality_level];
     }
 }
 }   // namespace ns_NVGodrays_Initialize
@@ -208,19 +208,19 @@ namespace NVGodrays {
 void SetupDepthPass() {
     ID3D11DepthStencilView *pLibDepthTarget;
     GFSDK_GodraysLib_GetInternalDepth(NVGodrays_godrays_ctx, &pLibDepthTarget);
-    DepthEntry &e = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pTexture[BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10)];
-    if (e.views[0][0] != pLibDepthTarget) {
-        IUnknown **p = &e.views[0][0];
+    DepthEntry &pDepthTarget = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pTexture[BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10)];
+    if (pDepthTarget.views[0][0] != pLibDepthTarget) {
+        IUnknown **p = &pDepthTarget.views[0][0];
         for (int i = 0; i < 4; i++, p++) {
             SafeRelease(p[0]);
             SafeRelease(p[4]);
             SafeRelease(p[8]);
             SafeRelease(p[12]);
         }
-        SafeRelease(e.res);
-        SafeRelease(e.a);
-        SafeRelease(e.b);
-        e.views[0][0] = pLibDepthTarget;
+        SafeRelease(pDepthTarget.res);
+        SafeRelease(pDepthTarget.a);
+        SafeRelease(pDepthTarget.b);
+        pDepthTarget.views[0][0] = pLibDepthTarget;
         pLibDepthTarget->AddRef();
     }
     {

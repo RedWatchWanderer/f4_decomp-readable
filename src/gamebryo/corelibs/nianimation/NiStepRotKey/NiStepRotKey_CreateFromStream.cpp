@@ -44,9 +44,9 @@ struct BoneWeight {
 
 // Allocates count bone weights and binds each to owner.
 BoneWeight* NiStepRotKey_CreateFromStream(BoneOwner* stream, uint32_t uiNumKeys) {
-    BoneWeight* weights = new BoneWeight[uiNumKeys];
+    BoneWeight* pkStepRotKeys = new BoneWeight[uiNumKeys];
     for (uint32_t i = 0; i < uiNumKeys; ++i) {
-        weights[i].NiRotKey_LoadBinary(stream);
+        pkStepRotKeys[i].NiRotKey_LoadBinary(stream);
     }
-    return weights;
+    return pkStepRotKeys;
 }

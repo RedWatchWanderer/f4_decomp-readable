@@ -191,8 +191,8 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
 {
     BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 
-    for (unsigned int i = 0; i < 0x200000; ++i) {
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[i];
+    for (unsigned int iindex = 0; iindex < 0x200000; ++iindex) {
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
         if (entry.m_flags & 0x4000000) {
             NiRefObject* pObject = entry.m_pObject;
             pObject->m_refCount &= 0x3ff;
@@ -207,14 +207,14 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
             unsigned int next = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail;
             entry.m_flags &= 0xfbffffff;
             if (next == 0xffffffff) {
-                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = (int)i;
+                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = (int)iindex;
             } else {
                 unsigned long long n = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail;
                 HalfEntry* p = (HalfEntry*)BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries;
-                p[n * 2].m_flags = (p[n * 2].m_flags & 0xffe00000) | (i & 0x1fffff);
+                p[n * 2].m_flags = (p[n * 2].m_flags & 0xffe00000) | (iindex & 0x1fffff);
             }
-            entry.m_flags = (entry.m_flags & 0xffe00000) | (i & 0x1fffff);
-            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = i;
+            entry.m_flags = (entry.m_flags & 0xffe00000) | (iindex & 0x1fffff);
+            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = iindex;
         }
     }
 

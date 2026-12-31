@@ -321,8 +321,8 @@ struct BGSCameraPathManager
 
 void BGSCameraPathManager::BGSCameraPathManager_InitLoadedPaths()
 {
-    const uint32_t length = shots.length;
-    for (uint32_t index = 0; index < length; ++index)
+    const uint32_t isize = shots.length;
+    for (uint32_t index = 0; index < isize; ++index)
     {
         BGSCameraPath* shot = shots.entries[index];
         if (shot && !shot->IsInitialized())
@@ -481,14 +481,14 @@ BGSCameraPath* BGSCameraPathManager::GetCameraPathToPlay(CameraTarget* apActionR
     BGSCameraPath* selected = nullptr;
     if (apActionRef)
     {
-        const uint32_t count = PathArray_m_uiSize;
+        const uint32_t icount = PathArray_m_uiSize;
         bool searching = true;
-        for (uint32_t index = 0; index < count && searching; ++index)
+        for (uint32_t i = 0; i < icount && searching; ++i)
         {
-            BGSCameraPath* path = NiFormArray_GetFormAt(this, index);
-            if (path)
+            BGSCameraPath* ppath = NiFormArray_GetFormAt(this, i);
+            if (ppath)
             {
-                selected = BGSCameraPath_GetCameraPathToPlay(path, apActionRef, apTargetRef);
+                selected = BGSCameraPath_GetCameraPathToPlay(ppath, apActionRef, apTargetRef);
             }
             if (selected)
             {

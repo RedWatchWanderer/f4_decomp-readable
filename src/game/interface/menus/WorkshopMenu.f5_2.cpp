@@ -564,23 +564,23 @@ struct MemoryContext {
 WorkshopMenuGeometry::WorkshopMenuGeometry() {
   MemoryContext context(66);
   spDisplay3DRoot.Set(new NiNode(0));
-  Interface3D::Renderer *renderer =
+  Interface3D::Renderer *p3DRenderer =
       Interface3D_Renderer_Create(strWorkshopMenu3D, UIDP_3D_UNDER_HUD, fWorkshopMenuItem3DCameraFOV_uValue_str, false);
-  if (renderer) {
-    Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, ::Interface3D::BG_LIVE);
-    Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, ::Interface3D::OM_FULL_FRAME);
-    Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, 0, "Materials\\Interface\\HUDGlass.BGEM");
-    Interface3D_Renderer_Offscreen_SetPostEffect(renderer, ::Interface3D::PE_NONE);
-    renderer->UseLongRangeCamera = true;
-    renderer->bPostAA = true;
-    renderer->bUseFullPremultAlpha = true;
-    Interface3D_Renderer_Offscreen_SetDirectionalLight(renderer, fWorkshopDirectionalLightXYAngle_uValue_str, fWorkshopDirectionalLightZAngle_uValue_str,
+  if (p3DRenderer) {
+    Interface3D_Renderer_MainScreen_SetBackgroundMode(p3DRenderer, ::Interface3D::BG_LIVE);
+    Interface3D_Renderer_Offscreen_SetRenderTargetSize(p3DRenderer, ::Interface3D::OM_FULL_FRAME);
+    Interface3D_Renderer_Offscreen_SetDisplayMode(p3DRenderer, 2, 0, "Materials\\Interface\\HUDGlass.BGEM");
+    Interface3D_Renderer_Offscreen_SetPostEffect(p3DRenderer, ::Interface3D::PE_NONE);
+    p3DRenderer->UseLongRangeCamera = true;
+    p3DRenderer->bPostAA = true;
+    p3DRenderer->bUseFullPremultAlpha = true;
+    Interface3D_Renderer_Offscreen_SetDirectionalLight(p3DRenderer, fWorkshopDirectionalLightXYAngle_uValue_str, fWorkshopDirectionalLightZAngle_uValue_str,
                   NiColor(fWorkshopDirectionalLightColorR_uValue_str, fWorkshopDirectionalLightColorG_uValue_str, fWorkshopDirectionalLightColorB_uValue_str),
                   fWorkshopDirectionalLIghtDimmer_uValue_str);
-    Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(renderer, 0, "Materials\\Interface\\ModMenuShadow.BGEM");
-    renderer->iCustomRenderTarget = 37;
-    renderer->iCustomSwapTarget = -1;
-    Interface3D_Renderer_Offscreen_Set3D(renderer, spDisplay3DRoot.p);
+    Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(p3DRenderer, 0, "Materials\\Interface\\ModMenuShadow.BGEM");
+    p3DRenderer->iCustomRenderTarget = 37;
+    p3DRenderer->iCustomSwapTarget = -1;
+    Interface3D_Renderer_Offscreen_Set3D(p3DRenderer, spDisplay3DRoot.p);
     ModelArgs dbArgs;
     float ratio = static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / BSGraphics_gState_uiBackBufferHeight;
     if (!(fabsf(1.6f - ratio) > 0.0001f))
@@ -589,7 +589,7 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     else
       BSModelDB_Demand("Interface/WorkshopMenu/WorkshopMenuGlass.nif", &spdbGlass,
                     &dbArgs);
-    Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, spdbGlass.p->IsFadeNode());
+    Interface3D_Renderer_MainScreen_SetScreenAttached3D(p3DRenderer, spdbGlass.p->IsFadeNode());
     spdbGlass.p->SetTranslate(0, fWorkshopMenuItemGlassPosition_uValue_str, 0);
     NiUpdateData updateData;
     NiAVObject_Update(spdbGlass.p, updateData);

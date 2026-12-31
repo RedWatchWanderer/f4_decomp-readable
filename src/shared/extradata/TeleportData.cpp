@@ -535,16 +535,16 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 	TESObjectREFR* pDoor = spdoor.m_pObject;
 	if (pDoor)
 	{
-		TESObjectCELL* pCell = pDoor->pParentCell;
-		if (!pCell)
+		TESObjectCELL* pcell = pDoor->pParentCell;
+		if (!pcell)
 		{
-			pCell = pDoor->GetParentCell();
+			pcell = pDoor->GetParentCell();
 		}
-		if (pCell)
+		if (pcell)
 		{
-			if ((pCell->cCellFlags & 1) == 0)
+			if ((pcell->cCellFlags & 1) == 0)
 			{
-				pretworld = pCell->pWorldSpace;
+				pretworld = pcell->pWorldSpace;
 			}
 		}
 

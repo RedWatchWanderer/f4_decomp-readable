@@ -162,15 +162,15 @@ extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
 Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out)
 {
-    TESForm* form = TESForm_GetFormByNumericID(request->formId);
-    if (form != 0) {
-        if (form->cFormType == 0xe) {
+    TESForm* pform = TESForm_GetFormByNumericID(request->formId);
+    if (pform != 0) {
+        if (pform->cFormType == 0xe) {
             uint8_t flags = request->flags;
             Dispatcher* dispatcher = pPlayer_2;
             DispatcherVtable* vtbl = dispatcher->vtbl;
-            vtbl->unk6d0(dispatcher, form, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
+            vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
-            GameScript_LogFormError_TESForm(form, str_is_not_a_faction_and_so_the_player_can_t, request->data, request->count, 2);
+            GameScript_LogFormError_TESForm(pform, str_is_not_a_faction_and_so_the_player_can_t, request->data, request->count, 2);
         }
     } else {
         uint32_t id = request->count;
@@ -3214,11 +3214,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 	bool (*apStub)(IVirtualMachine_1413ed170*, unsigned int, Self_1413ed170*, const Param_1413ed170&), const Param_1413ed170& p1,
 	VirtualMachine_1413ed170* apVM, unsigned int auiStackID, Variable_1413ed170& arRetValue)
 {
-	Self_1413ed170* pSelf = reinterpret_cast<Self_1413ed170*>(BSScript_TypeTraits_TESFaction_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413ed170* self = reinterpret_cast<Self_1413ed170*>(BSScript_TypeTraits_TESFaction_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_1413ed170 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ed170*>(apVM), auiStackID, pSelf, p1));
+		Variable_1413ed170 kResult(apStub(reinterpret_cast<IVirtualMachine_1413ed170*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

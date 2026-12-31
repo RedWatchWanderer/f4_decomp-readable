@@ -105,14 +105,14 @@ public:
 // src: PC_PDB_2019 0x14078e040
 bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
   BSNavmesh *mesh = apNode->nodeData.mesh;
-  unsigned short triangle = apNode->nodeData.triangle;
+  unsigned short itriIndex = apNode->nodeData.triangle;
   const NiPoint3 target = rCurrentRequest.goalPosition;
   NiPoint3 targetLoc = target;
   NiPoint3 circumCenter;
-  mesh->GetCircumCenter2D(triangle, circumCenter);
+  mesh->GetCircumCenter2D(itriIndex, circumCenter);
   float distanceSquared = target.DistanceSquared2D(circumCenter);
   const NiPoint3 &v =
-      mesh->Vertices[mesh->Triangles[triangle].Vertices[0]].location;
+      mesh->Vertices[mesh->Triangles[itriIndex].Vertices[0]].location;
   NiPoint3 delta = v;
   delta.x -= circumCenter.x;
   delta.y -= circumCenter.y;
@@ -130,7 +130,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
       }
       if (radius > rCurrentRequest.fRadius) {
         const BSNavmeshVertex *pverts[3];
-        mesh->GetTriangleVertices(triangle, pverts[0], pverts[1], pverts[2]);
+        mesh->GetTriangleVertices(itriIndex, pverts[0], pverts[1], pverts[2]);
         float maxProjection = RightUnitVector.Dot(pverts[0]->location - target);
         float minProjection = maxProjection;
         for (int i = 1; i < 3; ++i) {

@@ -217,7 +217,7 @@ TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
 // src: PC_PDB_2019 0x1404e74a0
 bool ScriptCompileData::GetVariable(SCRIPT_WORD* apCurrentWord)
 {
-    const size_t wordLength = strlen(apCurrentWord->pText);
+    const size_t size = strlen(apCurrentWord->pText);
     if (apCurrentWord->pForm)
     {
         apCurrentWord->uiVariableID = 0;
@@ -231,20 +231,20 @@ bool ScriptCompileData::GetVariable(SCRIPT_WORD* apCurrentWord)
     }
     apCurrentWord->uiVariableID = 0;
 
-    for (const BSSimpleList<ScriptVariable*>* node = &listVariables; node; node = node->m_pkNext)
+    for (const BSSimpleList<ScriptVariable*>* pList = &listVariables; pList; pList = pList->m_pkNext)
     {
-        const ScriptVariable* variable = node->m_item;
-        if (!variable)
+        const ScriptVariable* pVar = pList->m_item;
+        if (!pVar)
             break;
 
-        if (_strnicmp(variable->cName.pString ? variable->cName.pString : "", apCurrentWord->pText, wordLength) == 0)
+        if (_strnicmp(pVar->cName.pString ? pVar->cName.pString : "", apCurrentWord->pText, size) == 0)
         {
-            const char* name = variable->cName.pString ? variable->cName.pString : "";
-            const unsigned char next = static_cast<unsigned char>(name[wordLength]);
-            if (!isalnum(next) && next != '-' && next != '_')
+            const char* name = pVar->cName.pString ? pVar->cName.pString : "";
+            const unsigned char nextchar = static_cast<unsigned char>(name[size]);
+            if (!isalnum(nextchar) && nextchar != '-' && nextchar != '_')
             {
-                apCurrentWord->cVariableType = variable->data.bIsInteger ? 's' : 'f';
-                apCurrentWord->uiVariableID = variable->data.uiID;
+                apCurrentWord->cVariableType = pVar->data.bIsInteger ? 's' : 'f';
+                apCurrentWord->uiVariableID = pVar->data.uiID;
                 return true;
             }
         }
@@ -257,9 +257,9 @@ bool ScriptCompileData::GetVariable(SCRIPT_WORD* apCurrentWord)
             return true;
     }
 
-    const TESForm* form = TESForm_GetFormByEditorID_char(apCurrentWord->pText);
+    const TESForm* ptempform = TESForm_GetFormByEditorID_char(apCurrentWord->pText);
     bool foundGlobal;
-    if (form && form->cFormType == TESForm::kGlobal && GetReferencedObject(apCurrentWord, false, false))
+    if (ptempform && ptempform->cFormType == TESForm::kGlobal && GetReferencedObject(apCurrentWord, false, false))
     {
         apCurrentWord->cVariableType = 'G';
         foundGlobal = true;
@@ -2289,9 +2289,9 @@ bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileDat
         do {
             if (!node->next && !node->item)
                 break;
-            SCRIPT_LINE* item = node->item;
-            apCompileData->uiLastLineNumber = item->uiLineNumber;
-            if (!ScriptCompiler_CompileLine(context, apScript, apCompileData, item))
+            SCRIPT_LINE* pCurrentLine = node->item;
+            apCompileData->uiLastLineNumber = pCurrentLine->uiLineNumber;
+            if (!ScriptCompiler_CompileLine(context, apScript, apCompileData, pCurrentLine))
                 return false;
             node = node->next;
         } while (node);
@@ -2792,25 +2792,25 @@ protected:
 // src: PC_PDB_2019 0x1404ecc00
 bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
 {
-    bool inBlock = false;
-    for (BSSimpleList<ScriptLine*>* node = &apCompileData->lines; node && (node->m_pkNext || node->m_item); node = node->m_pkNext) {
-        ScriptLine* line = node->m_item;
+    bool bInsideBlock = false;
+    for (BSSimpleList<ScriptLine*>* pList = &apCompileData->lines; pList && (pList->m_pkNext || pList->m_item); pList = pList->m_pkNext) {
+        ScriptLine* line = pList->m_item;
         switch (line->statement) {
         case 0x10:
-            if (inBlock) {
+            if (bInsideBlock) {
                 apCompileData->errorLine = line->lineNumber;
                 ScriptError(apCompileData, "Nested begin/end blocks are not allowed.");
                 return false;
             }
-            inBlock = true;
+            bInsideBlock = true;
             break;
         case 0x11:
-            if (!inBlock) {
+            if (!bInsideBlock) {
                 apCompileData->errorLine = line->lineNumber;
                 ScriptError(apCompileData, "End without matching Begin.");
                 return false;
             }
-            inBlock = false;
+            bInsideBlock = false;
             break;
         case 0x12:
         case 0x13:
@@ -2819,7 +2819,7 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
         case 0x1F:
             break;
         default:
-            if (!inBlock) {
+            if (!bInsideBlock) {
                 apCompileData->errorLine = line->lineNumber;
                 ScriptError(apCompileData, str_All_script_commands_must_be_inside_a_beg);
                 return false;
@@ -4066,7 +4066,7 @@ void ListNode::BSSimpleList_SCRIPT_LINE_RemoveAll(void (*apDeallocateFn)(ListNod
 {
     while (next) {
         ListNode* node = next;
-        ListNode* following = node->next;
+        ListNode* pkSave = node->next;
         node->next = 0;
         if (apDeallocateFn) {
             apDeallocateFn(next, apArg);
@@ -4077,7 +4077,7 @@ void ListNode::BSSimpleList_SCRIPT_LINE_RemoveAll(void (*apDeallocateFn)(ListNod
             }
             MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }

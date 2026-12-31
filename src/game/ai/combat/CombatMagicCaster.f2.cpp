@@ -747,7 +747,7 @@ public:
 bool CombatMagicCasterCloak::CheckShouldEquip(
     const CombatController *apCombatController,
     const CombatInventoryItemMagic *apMagicItem) throw() {
-  bool result = false;
+  bool bresult = false;
   if (!apCombatController->IsFleeing()) {
     ActorRef spattacker(apCombatController->Attacker());
     if (CheckCost(apCombatController, apMagicItem) &&
@@ -756,16 +756,16 @@ bool CombatMagicCasterCloak::CheckShouldEquip(
       float range =
           apMagicItem->pEffectItem->GetMagnitude() * scale + fCombatMagicCloakDistanceMin_uValue_str;
       if (range > apCombatController->pCombatInventory->fEffectiveDistanceMin)
-        result = true;
+        bresult = true;
       else if (apMagicItem->fDuration >= fCombatMagicTacticalDuration_uValue_str) {
         ActorRef sptarget(apCombatController->Target());
         if (CombatUtilities::CalculateDesiredAttackRange(
                 sptarget.actor, spattacker.actor) < range)
-          result = true;
+          bresult = true;
       }
     }
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_CombatMagicCasterCloak_CheckShouldEquip
 

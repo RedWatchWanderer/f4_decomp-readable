@@ -136,9 +136,9 @@ public:
 NiObject* BSTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope context(0x3B);
-    BSTriShape* clone = new BSTriShape;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSTriShape* pkObject = new BSTriShape;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSTriShape_CreateClone
 

@@ -1047,9 +1047,9 @@ void PlayerCamera::Set3rdPerson()
     if (!IsInThirdPerson() && BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV() && !pPlayer_2->TryDialogueCamera(true, false)) {
         if (pPlayer_2->IsOnMount())
             hCameraTarget = pPlayer_2->GetMountHandle();
-        ThirdPersonState* pThirdPersonState = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
-        pThirdPersonState->InitTransition(true);
-        SetCameraState(pThirdPersonState);
+        ThirdPersonState* pstate = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
+        pstate->InitTransition(true);
+        SetCameraState(pstate);
     }
 }
 }   // namespace ns_PlayerCamera_Set3rdPerson
@@ -1188,9 +1188,9 @@ void PlayerCamera::Force3rdPerson()
         }
         if (pPlayer_2->IsOnMount())
             hCameraTarget = pPlayer_2->GetMountHandle();
-        ThirdPersonState* pThirdPersonState = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
-        pThirdPersonState->InitTransition(false);
-        SetCameraState(pThirdPersonState);
+        ThirdPersonState* pstate = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
+        pstate->InitTransition(false);
+        SetCameraState(pstate);
     }
 }
 }   // namespace ns_PlayerCamera_Force3rdPerson
@@ -2283,12 +2283,12 @@ void PlayerCamera::StartDialogueMode(bool abIsResume)
         bAllowAutoVanityMode = false;
         NiPoint3 currentCameraPos;
         currentState.get()->GetTranslation(currentCameraPos);
-        DialogueCameraState* dialogueState = static_cast<DialogueCameraState*>(CameraStatesA[kDialogue].get());
+        DialogueCameraState* pstate = static_cast<DialogueCameraState*>(CameraStatesA[kDialogue].get());
         currentCameraPos += NiTransform_PlayerAdjust;
-        dialogueState->SetCameraTranslation(currentCameraPos);
+        pstate->SetCameraTranslation(currentCameraPos);
         BSPrecomputedVisibility_EnableCameraBufferZone(false);
-        dialogueState->SetPlayOpening(!abIsResume);
-        DialogueCameraState_SetEnteredFrom1stP(dialogueState, !IsInThirdPerson());
+        pstate->SetPlayOpening(!abIsResume);
+        DialogueCameraState_SetEnteredFrom1stP(pstate, !IsInThirdPerson());
 
         TESCameraState* state = currentState.get();
         TESCameraState* next = CameraStatesA[kDialogue].get();
@@ -2570,11 +2570,11 @@ void PlayerCamera::ToggleTrailerCameraMode()
 
         Vector3 currCameraPos;
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
-        CameraPose* pose = this->pose;
-        pose->position.x = currCameraPos.x;
-        pose->position.y = currCameraPos.y;
-        pose->position.z = currCameraPos.z;
-        FreeCameraState_SetRotation(pose, &currCameraRot);
+        CameraPose* pstate = this->pose;
+        pstate->position.x = currCameraPos.x;
+        pstate->position.y = currCameraPos.y;
+        pstate->position.z = currCameraPos.z;
+        FreeCameraState_SetRotation(pstate, &currCameraRot);
     }
 }
 }   // namespace ns_PlayerCamera_ToggleTrailerCameraMode
@@ -3017,7 +3017,7 @@ void PlayerCamera_PushState(PlayerCamera*, int);
 void PlayerCamera::StartMountMode(Object2* arspMount)
 {
     int tmp;
-    void* mount;
+    void* pstate;
     if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != m130) && arspMount->m0 != 0)
     {
         int value2;
@@ -3031,7 +3031,7 @@ void PlayerCamera::StartMountMode(Object2* arspMount)
             value2 = tmp;
         }
         (&hCameraTarget_iBits)[0] = value2;
-        mount = m130;
+        pstate = m130;
         if (arspMount->m0 != 0 && (arspMount->m0->m_uiRefCount & 0x3ff) == 0)
         {
             tmp = BSUntypedPointerHandle_21_5_hNull;
@@ -3040,8 +3040,8 @@ void PlayerCamera::StartMountMode(Object2* arspMount)
         {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, arspMount->m0);
         }
-        HorseCameraState_SetMount(mount, &tmp);
-        HorseCameraState_Init(mount);
+        HorseCameraState_SetMount(pstate, &tmp);
+        HorseCameraState_Init(pstate);
         PlayerCamera_PushState(this, CS_MOUNT);
     }
 }
@@ -3657,11 +3657,11 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
   NiPointer<Actor> spOldCollidedActor;
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
       hSavedCollidedActor, spOldCollidedActor);
-  BGSScene *scene = pPlayer_2->GetScene();
-  if (scene && BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState &&
+  BGSScene *pscene = pPlayer_2->GetScene();
+  if (pscene && BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState &&
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState == BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraStatesA[12]) {
-    NiPointer<TESObjectREFR> spspeak(scene->GetLastSpeaker());
-    NiPointer<TESObjectREFR> sptarg(scene->GetLastTarget());
+    NiPointer<TESObjectREFR> spspeak(pscene->GetLastSpeaker());
+    NiPointer<TESObjectREFR> sptarg(pscene->GetLastTarget());
     if ((spspeak.ptr && spspeak.ptr == arCollidedActorP) ||
         (sptarg.ptr && sptarg.ptr == arCollidedActorP))
       arCollidedActorP = 0;
@@ -4274,9 +4274,9 @@ struct ThirdPersonState {
 void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 {
     uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
-    ThirdPersonState* node = slots[index];
-    if (node) {
-        node->ProcessWeaponDrawnChange(abDrawn);
+    ThirdPersonState* pstate = slots[index];
+    if (pstate) {
+        pstate->ProcessWeaponDrawnChange(abDrawn);
     }
 }
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
@@ -4440,20 +4440,20 @@ extern "C" void* TaskQueueInterface_pInstance;
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* rsi = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
+    void* preference3D = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
     uint32_t edi = 0;
     uint32_t ebx = 0xFFFFFFFFU;
-    if (rsi != nullptr) {
-        void* rax = bhkUtilFunctions_FindFirstCollisionObject(rsi);
-        if (rax != nullptr) {
+    if (preference3D != nullptr) {
+        void* pcol = bhkUtilFunctions_FindFirstCollisionObject(preference3D);
+        if (pcol != nullptr) {
             uint32_t out;
-            bhkNPCollisionObject_GetCollisionFilterInfo(rax, &out);
+            bhkNPCollisionObject_GetCollisionFilterInfo(pcol, &out);
             ebx = out;
             edi = ebx & 0x7f;
             ebx >>= 0x10;
         }
         uint32_t eax = CameraCaster_GetCollisionGroup();
-        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rsi, edi, eax);
+        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, preference3D, edi, eax);
     }
     return static_cast<int>(ebx);
 }
@@ -4472,13 +4472,13 @@ struct TESObjectREFR {
 
 extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self, uint32_t auiCollisionGroup)
 {
-    void* rax = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
-    void* rdi = rax;
+    void* preference3D = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
+    void* rdi = preference3D;
     uint32_t ebx = 0;
-    void* r = bhkUtilFunctions_FindFirstCollisionObject(rax);
-    if (r != nullptr) {
+    void* pcol = bhkUtilFunctions_FindFirstCollisionObject(preference3D);
+    if (pcol != nullptr) {
         void* out;
-        uint32_t* p = static_cast<uint32_t*>(bhkNPCollisionObject_GetCollisionFilterInfo(r, &out));
+        uint32_t* p = static_cast<uint32_t*>(bhkNPCollisionObject_GetCollisionFilterInfo(pcol, &out));
         ebx = *p & 0x7f;
     }
     TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, rdi, ebx, auiCollisionGroup);
@@ -4709,19 +4709,19 @@ struct PlayerCamera
 
 TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t aeState)
 {
-    TESCameraState* item = table.items[aeState];
+    TESCameraState* pstate = table.items[aeState];
     TESCameraState** slot = &current;
     table.BSTArray_Add_PlayerCamera_2(slot);
     TESCameraState* old = *slot;
-    if (item != old)
+    if (pstate != old)
     {
-        if (item)
-            _InterlockedIncrement(&item->refCount);
-        *slot = item;
+        if (pstate)
+            _InterlockedIncrement(&pstate->refCount);
+        *slot = pstate;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
-    return item;
+    return pstate;
 }
 }   // namespace ns_PlayerCamera_PushStateQuick
 

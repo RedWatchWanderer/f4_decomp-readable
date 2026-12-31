@@ -160,7 +160,7 @@ public:
 // src: PC_PDB_2019 0x1402c8680
 bool BGSSceneActionStartScene::Load(TESFile *apFile) {
   bool bResult = BGSSceneAction::Load(apFile);
-  STARTSCENEACTIONDATA *pData = 0;
+  STARTSCENEACTIONDATA *pdata = 0;
   bool bMore = true;
   while (bMore && bResult) {
     apFile->NextChunk();
@@ -174,20 +174,20 @@ bool BGSSceneActionStartScene::Load(TESFile *apFile) {
       bResult = apFile->GetChunkData(&iid, 4);
       BGSScene *pScene = reinterpret_cast<BGSScene *>(static_cast<size_t>(iid));
       if (pScene) {
-        pData = new STARTSCENEACTIONDATA;
-        pData->pScene = pScene;
-        ScenesA.Add(pData);
+        pdata = new STARTSCENEACTIONDATA;
+        pdata->pScene = pScene;
+        ScenesA.Add(pdata);
       }
       break;
     }
     case CHUNK_INTT:
     case CHUNK_ACTV:
-      if (pData)
-        bResult = apFile->GetChunkData(&pData->usStartPhase, 2);
+      if (pdata)
+        bResult = apFile->GetChunkData(&pdata->usStartPhase, 2);
       break;
     case CHUNK_CITC:
-      if (pData)
-        pData->StartSceneConditions.LoadCompact(apFile);
+      if (pdata)
+        pdata->StartSceneConditions.LoadCompact(apFile);
       break;
     case CHUNK_HTID:
       bEndSceneSayGreeting = true;

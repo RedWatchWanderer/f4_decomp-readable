@@ -70,10 +70,10 @@ public:
 NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    NiParticleMeshes* clone = new NiParticleMeshes;
-    CopyMembers(clone, kCloning);
+    NiParticleMeshes* pkObject = new NiParticleMeshes;
+    CopyMembers(pkObject, kCloning);
     etMemContextS = context.previousContext;
-    return clone;
+    return pkObject;
 }
 }   // namespace ns_NiParticleMeshes_CreateClone
 
@@ -321,37 +321,37 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
     if (!apData)
         return;
 
-    NiParticleMeshesData* pData = m_spData;
-    pData->UpdateParticles();
-    NiNode* pRenderer = pData->m_pRendererData;
+    NiParticleMeshesData* pkData = m_spData;
+    pkData->UpdateParticles();
+    NiNode* pkParticlesContainer = pkData->m_pRendererData;
 
     float f0z = fAccum0z, f0y = fAccum0y, f0x = fAccum0x;
-    pRenderer->iState0 = iAccum0;
-    pRenderer->fState0x = f0x;
-    pRenderer->fState0y = f0y;
-    pRenderer->fState0z = f0z;
+    pkParticlesContainer->iState0 = iAccum0;
+    pkParticlesContainer->fState0x = f0x;
+    pkParticlesContainer->fState0y = f0y;
+    pkParticlesContainer->fState0z = f0z;
 
     float f1x = fAccum1x, f1y = fAccum1y, f1z = fAccum1z;
-    pRenderer->iState1 = iAccum1;
-    pRenderer->fState1x = f1x;
-    pRenderer->fState1y = f1y;
-    pRenderer->fState1z = f1z;
+    pkParticlesContainer->iState1 = iAccum1;
+    pkParticlesContainer->fState1x = f1x;
+    pkParticlesContainer->fState1y = f1y;
+    pkParticlesContainer->fState1z = f1z;
 
     float f2x = fAccum2x, f2y = fAccum2y, f2z = fAccum2z;
-    pRenderer->iState2 = iAccum2;
-    pRenderer->fState2x = f2x;
-    pRenderer->fState2y = f2y;
-    pRenderer->fState2z = f2z;
+    pkParticlesContainer->iState2 = iAccum2;
+    pkParticlesContainer->fState2x = f2x;
+    pkParticlesContainer->fState2y = f2y;
+    pkParticlesContainer->fState2z = f2z;
 
-    pRenderer->m_kLocal_m_Translate_x = iAccum3;
-    pRenderer->m_kLocal_m_Translate_y = iAccum4;
-    pRenderer->m_kLocal_m_Translate_z = iAccum5;
+    pkParticlesContainer->m_kLocal_m_Translate_x = iAccum3;
+    pkParticlesContainer->m_kLocal_m_Translate_y = iAccum4;
+    pkParticlesContainer->m_kLocal_m_Translate_z = iAccum5;
 
     float fMag = _mm_cvtss_f32(
         _mm_and_ps(_mm_load_ss(&fAccumMagnitude),
                    _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
-    pRenderer->m_kLocal_m_fScale = fMag;
-    pRenderer->UpdateData(apData, 0);
+    pkParticlesContainer->m_kLocal_m_fScale = fMag;
+    pkParticlesContainer->UpdateData(apData, 0);
 }
 }   // namespace ns_NiParticleMeshes_UpdateWorldData
 
@@ -520,11 +520,11 @@ void BSGeometry_SetSelectiveUpdateFlags(Object*, unsigned __int64, unsigned char
 void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 auiArg1, void*, Arg3* apArg3)
 {
 	BSGeometry_SetSelectiveUpdateFlags(apThis, auiArg1, 1);
-	Type2_90* p902 = apThis->p160->p90;
-	unsigned __int64 r1 = p902->V47(auiArg1, 1, apArg3);
+	Type2_90* pkParticlesContainer = apThis->p160->p90;
+	unsigned __int64 r1 = pkParticlesContainer->V47(auiArg1, 1, apArg3);
 	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
-	p902->u108 = p902->u108 & 0xffffffffffffffef;
+	pkParticlesContainer->u108 = pkParticlesContainer->u108 & 0xffffffffffffffef;
 }
 
 // @f4 0x141bd4500  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:32

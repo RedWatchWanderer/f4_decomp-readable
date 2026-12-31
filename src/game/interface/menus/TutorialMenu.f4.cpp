@@ -442,7 +442,7 @@ void TutorialMenu::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     uint32_t uiNumTutorialsShown = 0;
     uint32_t uipage = 0;
     apLoadGameBuffer->LoadDataEndian(&uiNumTutorialsShown, 4, 4);
-    for (uint32_t i = 0; i < uiNumTutorialsShown; ++i)
+    for (uint32_t uiflag = 0; uiflag < uiNumTutorialsShown; ++uiflag)
     {
         apLoadGameBuffer->LoadDataEndian(&uipage, 4, 4);
         SortedInsert(TutorialMenu_TutorialsShownA, (int)uipage);

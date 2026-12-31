@@ -737,13 +737,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -751,18 +751,18 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -791,12 +791,12 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
     int value;
     BSCRC32_GenerateCRC_2(&value, *aKey, 0);
     int parsed = value;
-    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
-    while (!found) {
+    bool bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
+    while (!bresult) {
         BSTScatterTableBase_Rehash_InitActionI(self);
-        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt
 
@@ -887,14 +887,14 @@ enum BSVisitControl
 
 BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject* apAVObject, const TraverseVisitor& visitor)
 {
-    unsigned int visited = 0;
+    unsigned int i = 0;
     BSVisitControl control = VisitContinue;
     if (apAVObject != nullptr)
     {
-        NiCollisionObject* collision = apAVObject->m_spCollisionObject;
-        if (collision != nullptr && collision->IsbhkNPCollisionObject() != nullptr)
+        NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
+        if (pcolObj != nullptr && pcolObj->IsbhkNPCollisionObject() != nullptr)
         {
-            bhkNPCollisionObject* npObject = reinterpret_cast<bhkNPCollisionObject*>(collision);
+            bhkNPCollisionObject* npObject = reinterpret_cast<bhkNPCollisionObject*>(pcolObj);
             hknpBSWorld* world = bhkNPCollisionObject_AccessWorld(npObject);
             if (world != nullptr)
                 visitor(*world, *npObject, nullptr);
@@ -903,8 +903,8 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*
         NiNode* node = apAVObject->IsNode_2();
         if (node != nullptr)
         {
-            unsigned int childCount = node->m_usSize;
-            if (childCount != 0)
+            unsigned int icount = node->m_usSize;
+            if (icount != 0)
             {
                 unsigned __int64 childIndex = 0;
                 do
@@ -913,9 +913,9 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*
                         break;
                     NiAVObject* child = node->m_pChildren[childIndex];
                     control = BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(child, visitor);
-                    ++visited;
+                    ++i;
                     ++childIndex;
-                } while (visited < childCount);
+                } while (i < icount);
             }
         }
     }
@@ -950,21 +950,21 @@ int BGSConveyorBelt_lambda_35216c8d_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(item, visitor);
                 }
             }
@@ -2336,29 +2336,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -2596,15 +2596,15 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
     if (spSurfVel == 0)
         return;
 
-    void* found = arReference->unk460();
-    if (found == 0)
+    void* p3d = arReference->unk460();
+    if (p3d == 0)
         return;
 
     SmartPointer refData;
     refData.ptr = 0;
     refData.unk08 = -1;
 
-    if (BSFlattenedBoneTree_GetBoneByName(found, &Target, &refData))
+    if (BSFlattenedBoneTree_GetBoneByName(p3d, &Target, &refData))
     {
         ConveyorBelt* arg = this;
         BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(refData.ptr, &arg);

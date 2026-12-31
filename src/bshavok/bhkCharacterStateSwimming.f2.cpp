@@ -145,18 +145,18 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
   hknpCharacterMovementUtil::calculateMovement(muInput, arInput.OutVelocity);
   hkVector4f hkpos;
   arInput.GetPosition(hkpos, false);
-  float height = hkpos.getComponent(2).getReal() - arInput.RotCenter(2);
+  float fswimFloatPos = hkpos.getComponent(2).getReal() - arInput.RotCenter(2);
   if (arInput.fSwimFloatHeight >= 0.5f)
-    height += arInput.fActorHeight * 0.5f * arInput.fSwimFloatHeight;
+    fswimFloatPos += arInput.fActorHeight * 0.5f * arInput.fSwimFloatHeight;
   hkVector4f gravity = arInput.GetWorld()->GetGravity();
 
   if (arInput.fSwimFloatHeight < 0.5f) {
-    if (height > arInput.fWaterHeight - 5.0f)
+    if (fswimFloatPos > arInput.fWaterHeight - 5.0f)
       arInput.iFlags |= 1u << 10;
     if (arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING &&
         arInput.TestFlag(10)) {
       arInput.UpdateState();
-    } else if (height < arInput.fWaterHeight - fBS2HkScaleSC_bhkCharacterStateSwimming * 10.0f) {
+    } else if (fswimFloatPos < arInput.fWaterHeight - fBS2HkScaleSC_bhkCharacterStateSwimming * 10.0f) {
       gravity.mul(hkSimdFloat32::fromFloat(arInput.fGravity));
       hkVector4f step;
       step.setAll(-arInput.StepInfo.deltaTime);
@@ -190,7 +190,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
     gravity.mul(step);
     arInput.OutVelocity.add(gravity);
   } else if (arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING &&
-             height - arInput.fWaterHeight >= 0.1f) {
+             fswimFloatPos - arInput.fWaterHeight >= 0.1f) {
     arInput.iFlags |= 1u << 10;
     arInput.UpdateState();
   }

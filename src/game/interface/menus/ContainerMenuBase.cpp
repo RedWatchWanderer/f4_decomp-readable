@@ -2400,13 +2400,13 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR
     if (abSkipIfOriginalContainer != 0) {
         return;
     }
-    void* obj = TESObjectREFR_HasContainer(self);
-    if (obj != nullptr) {
+    void* pcontainer = TESObjectREFR_HasContainer(self);
+    if (pcontainer != nullptr) {
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
         local[1] = arFunctor;
-        TESContainer_ForEachContainerObject_lambda_b3c08ac7(obj, local);
+        TESContainer_ForEachContainerObject_lambda_b3c08ac7(pcontainer, local);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb

@@ -1438,7 +1438,7 @@ extern "C" void TESObjectREFR_ReenableInputForPlayer(void* apPlayer) throw();
 
 void CloseContainer(TESObjectREFR* arContainer) // src: PC_PDB_2019 0x140a934b0
 {
-    TESFurniture* pObjectReference =
+    TESFurniture* pfurn =
         TESObjectREFR_IsFurniture(arContainer) ? arContainer->pObjectReference : nullptr;
     ExtraDataList* pPtr;
     unsigned int handle;
@@ -1456,10 +1456,10 @@ void CloseContainer(TESObjectREFR* arContainer) // src: PC_PDB_2019 0x140a934b0
             return;
         }
     }
-    else if (pObjectReference != nullptr)
+    else if (pfurn != nullptr)
     {
-        if (pObjectReference->keywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)
-            || (TESFurniture_IsWorkbench(pObjectReference, nullptr) && pObjectReference->cType == 8))
+        if (pfurn->keywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)
+            || (TESFurniture_IsWorkbench(pfurn, nullptr) && pfurn->cType == 8))
         {
             TESObjectREFR_ReenableInputForPlayer((void*)pPlayer_2);
         }
@@ -1578,10 +1578,10 @@ BSPointerHandle Getter::HUDQuickContainerDataModel_lambda_4b60d288_operator_call
     Reference* ref = spcontainer;
     if (ref->info->cFormType == 0x2a)
     {
-        TESObjectREFR* part = Workshop_GetWorkshop(ref);
-        if (part && !TESObjectREFR_IsActivationBlocked(part) && ref->info && TESFurniture_IsWorkbench(ref->info, 0))
+        TESObjectREFR* pworkshop = Workshop_GetWorkshop(ref);
+        if (pworkshop && !TESObjectREFR_IsActivationBlocked(pworkshop) && ref->info && TESFurniture_IsWorkbench(ref->info, 0))
         {
-            result = part->TESObjectREFR_GetHandle();
+            result = pworkshop->TESObjectREFR_GetHandle();
         }
     }
     RefBase* r = &ref->ref;
@@ -6792,8 +6792,8 @@ struct InventoryUserUIInterfaceEntry
 
 void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) const
 {
-    const BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hInvHandle);
-    if (item) {
+    const BGSInventoryItem* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hInvHandle);
+    if (apItem) {
         uint32_t uiourStackID = 0;
         uint32_t uiitemStackID = 0;
         lambda_9e6bff8b1a74fabc665ec2088b6c2eac functor;
@@ -6801,7 +6801,7 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) con
         functor.itemStackID = &uiourStackID;
         functor.ourStackID = &uiitemStackID;
         functor.functor = arFunctor;
-        BGSInventoryItem_ForEachStack_lambda_49a499ea(item, functor);
+        BGSInventoryItem_ForEachStack_lambda_49a499ea(apItem, functor);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b0f377e1
@@ -6841,8 +6841,8 @@ struct InventoryUserUIInterfaceEntry
 // src: PC_PDB_2019 0x140a98700
 void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) const
 {
-    const BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hInvHandle);
-    if (item) {
+    const BGSInventoryItem* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hInvHandle);
+    if (apItem) {
         uint32_t uiourStackID = 0;
         uint32_t uiitemStackID = 0;
         lambda_9e6bff8b1a74fabc665ec2088b6c2eac functor;
@@ -6850,7 +6850,7 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) con
         functor.itemStackID = &uiourStackID;
         functor.ourStackID = &uiitemStackID;
         functor.functor = arFunctor;
-        BGSInventoryItem_ForEachStack_lambda_9e6bff8b(item, functor);
+        BGSInventoryItem_ForEachStack_lambda_9e6bff8b(apItem, functor);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c4ac2de4

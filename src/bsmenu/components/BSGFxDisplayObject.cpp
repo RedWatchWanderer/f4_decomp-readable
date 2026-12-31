@@ -652,14 +652,14 @@ struct BSGFxDisplayObject {
 
 extern "C" float BSGFxDisplayObject_GetBlendedAlpha(const BSGFxDisplayObject* self)
 {
-    float result = real_3f800000;
-    Node* node = self->mValue->unk60;
-    while (node != nullptr) {
-        float* value = Scaleform_GFx_DisplayObjectBase_GetCxform(node);
-        node = node->unk38;
-        result *= value[3];
+    float alpha = real_3f800000;
+    Node* pdisplayObject = self->mValue->unk60;
+    while (pdisplayObject != nullptr) {
+        float* value = Scaleform_GFx_DisplayObjectBase_GetCxform(pdisplayObject);
+        pdisplayObject = pdisplayObject->unk38;
+        alpha *= value[3];
     }
-    return result;
+    return alpha;
 }
 }   // namespace ns_BSGFxDisplayObject_GetBlendedAlpha
 

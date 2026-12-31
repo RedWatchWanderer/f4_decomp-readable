@@ -169,10 +169,10 @@ RefObject* NiStream_GetObjectFromLinkID(void* obj);
 void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
     NiCollisionObject_LinkObject(owner);
 
-    FlagValue* fv = owner->flagValue;
-    if (fv) {
-        uint64_t flags = fv->flags;
-        fv->flags = (flags & ~0x10ull) | 6ull;
+    FlagValue* apObject = owner->flagValue;
+    if (apObject) {
+        uint64_t flags = apObject->flags;
+        apObject->flags = (flags & ~0x10ull) | 6ull;
     }
 
     if (counted->count < 0x78u) {

@@ -548,25 +548,25 @@ public:
 };
 
 bool TESActorBase::ShouldRunInitDefaultWorn(TESObjectREFR* apRef) {
-    bool bResult = true;
-    Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
-    if (pActor && ((unsigned char)(pActor->uiMoreFlags >> 12) & 1)) {
-        bResult = false;
+    bool brunInitDefaultWorn = true;
+    Actor* pactor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
+    if (pactor && ((unsigned char)(pactor->uiMoreFlags >> 12) & 1)) {
+        brunInitDefaultWorn = false;
     } else if ((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) {
         if (((unsigned char)(apRef->iFormFlags >> 21) & 1) &&
             pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x8000020))) {
-            bResult = false;
+            brunInitDefaultWorn = false;
         }
-    } else if (pActor &&
-               ((unsigned char)(pActor->m_uFlags.m_uFlags >> 26) & 1) &&
+    } else if (pactor &&
+               ((unsigned char)(pactor->m_uFlags.m_uFlags >> 26) & 1) &&
                pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x8000020))) {
-        bResult = false;
+        brunInitDefaultWorn = false;
     } else if (apRef->IsDead(true)) {
         if (pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x400))) {
-            bResult = false;
+            brunInitDefaultWorn = false;
         }
     }
-    return bResult;
+    return brunInitDefaultWorn;
 }
 }   // namespace ns_TESActorBase_ShouldRunInitDefaultWorn
 
@@ -699,11 +699,11 @@ void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
     TESSpellList_LoadGame(form->componentE8, file);
     TESAIForm_LoadGame(form->componentF8, file);
     if (file->HasExtraData()) {
-        char buffer[0x110];
-        BGSLoadGameBuffer_LoadStringA_char(file, buffer);
+        char pfullname[0x110];
+        BGSLoadGameBuffer_LoadStringA_char(file, pfullname);
         uint32_t savedContext = etMemContextS;
         etMemContextS = 0x62;
-        BGSLocalizedString_SetString(form->extraData128, buffer);
+        BGSLocalizedString_SetString(form->extraData128, pfullname);
         etMemContextS = savedContext;
     }
 }

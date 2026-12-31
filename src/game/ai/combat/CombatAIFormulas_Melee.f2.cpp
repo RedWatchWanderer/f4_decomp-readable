@@ -103,8 +103,8 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
   float fChance = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(apActor), fCombatAttackChanceMin.uValue.f,
                                 fCombatAttackChanceMax.uValue.f);
   if (CombatUtilities_IsTargetIncapacitated(apTarget)) {
-    TESCombatStyle *pStyle = apActor->GetCombatStyle();
-    fChance *= Max(pStyle->fMeleeAttackIncapacitatedMult, pStyle->fMeleeAttackIncapacitatedMultMin);
+    TESCombatStyle *pcombatStyle = apActor->GetCombatStyle();
+    fChance *= Max(pcombatStyle->fMeleeAttackIncapacitatedMult, pcombatStyle->fMeleeAttackIncapacitatedMultMin);
   } else if (apActor->GetBlocking()) {
     unsigned eState = apTarget->GetMeleeAttackState();
     if (eState - 1 <= 1)
@@ -121,10 +121,10 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
   fChance *= GetCrippledMult(apActor);
   if (apActor->pCombatController) {
     AITimeStamp lastAttack = apActor->pCombatController->pCombatState->LastAttackTimeStamp;
-    float fAge = lastAttack.GetAge();
+    float flastAttackTime = lastAttack.GetAge();
     float fBonusTime = fCombatAttackChanceLastAttackBonusTime.uValue.f;
-    fAge = fAge < fBonusTime ? fAge : fBonusTime;
-    fChance *= CombatAIFormulas_Interpolate_2(fAge, 0.0f, fBonusTime, real_3f800000, fCombatAttackChanceLastAttackBonus.uValue.f);
+    flastAttackTime = flastAttackTime < fBonusTime ? flastAttackTime : fBonusTime;
+    fChance *= CombatAIFormulas_Interpolate_2(flastAttackTime, 0.0f, fBonusTime, real_3f800000, fCombatAttackChanceLastAttackBonus.uValue.f);
   }
   return fChance;
 }
@@ -187,14 +187,14 @@ struct CombatAIFormulas
 // src: PC_PDB_2019 0x14123e370
 float CombatAIFormulas::CalcBlockAttackChance(Actor* apActor)
 {
-    float fChance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatBlockAttackChanceMin_uValue_str, fCombatBlockAttackChanceMax_uValue_str);
+    float fchance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatBlockAttackChanceMin_uValue_str, fCombatBlockAttackChanceMax_uValue_str);
     if (apActor->pCombatController)
     {
         float fElapsed = TimeSince(apActor->pCombatController->pCombatState->stamp);
         if (fElapsed < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
-            fChance *= apActor->GetCombatStyle()->fMult;
+            fchance *= apActor->GetCombatStyle()->fMult;
     }
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatAIFormulas_CalcBlockAttackChance
 
@@ -256,7 +256,7 @@ struct BlockChanceCombatStyle
 float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 {
     float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
-    float blockChance = CombatAIFormulas_Interpolate(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
+    float fchance = CombatAIFormulas_Interpolate(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
     BlockChanceShield currentShield;
     BlockChanceShield* shield = Actor_GetCurrentShield(apActor, &currentShield);
     ShieldInstanceData* instanceData = currentShield.spInstanceData.pPtr;
@@ -269,7 +269,7 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 
     if (noShield)
     {
-        blockChance *= fCombatBlockChanceWeaponMult_uValue_str;
+        fchance *= fCombatBlockChanceWeaponMult_uValue_str;
     }
 
     CombatController* combatController = apActor->pCombatController;
@@ -279,11 +279,11 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
         float timeSinceIncapacitated = AITimer_fTimer - lastIncapacitatedTimeStamp.fTimeStamp;
         if (timeSinceIncapacitated < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
         {
-            return blockChance * Actor_GetCombatStyle(apActor)->MeleeData.fBlockWhenIncapacitatedMult;
+            return fchance * Actor_GetCombatStyle(apActor)->MeleeData.fBlockWhenIncapacitatedMult;
         }
     }
 
-    return blockChance;
+    return fchance;
 }
 
 // @f4 0x14123e780  game/ai/combat/CombatAIFormulas_Melee.cpp:327
@@ -327,13 +327,13 @@ struct Actor
 
 float Actor::CombatAIFormulas_CalcParryChance()
 {
-    float factor = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(), fCombatParryChanceMin_uValue_str, fCombatParryChanceMax_uValue_str);
+    float fchance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(), fCombatParryChanceMin_uValue_str, fCombatParryChanceMax_uValue_str);
     if (pCombatController)
     {
         AITimeStamp stamp = pCombatController->state->lastHit;
         if (AITimer_fTimer - stamp.fTimeStamp < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
-            factor *= Actor_GetCombatStyle()->scale;
+            fchance *= Actor_GetCombatStyle()->scale;
     }
-    return factor;
+    return fchance;
 }
 }   // namespace ns_CombatAIFormulas_CalcParryChance

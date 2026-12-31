@@ -459,10 +459,10 @@ namespace
 
         const Tangent scaled = { tangent };
         pNodes->Add<BSPathingLocation, NiPoint3>(BSPathingLocation(newNodeLocation), scaled);
-        const bool result = (*pModify)(pNodes->Last());
-        if (!result)
+        const bool bret = (*pModify)(pNodes->Last());
+        if (!bret)
             pNodes->RemoveLast();
-        return result;
+        return bret;
     }
 }
 }   // namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call

@@ -539,11 +539,11 @@ void SortableArray::ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortCon
 {
     if (aiLowIndex < aiHighIndex)
     {
-        uint32_t pivot = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(this, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot != 0)
-            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, aiLowIndex, pivot - 1);
-        if (pivot < size - 1)
-            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, pivot + 1, aiHighIndex);
+        uint32_t pivotPosition = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(this, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0)
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, aiLowIndex, pivotPosition - 1);
+        if (pivotPosition < size - 1)
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(arFunctor, pivotPosition + 1, aiHighIndex);
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation
@@ -941,17 +941,17 @@ uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, 0x18);
-    ObstacleTaskNavMeshOperation* dest = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)index * 0x18);
-    if (dest) {
-        dest->spObstacle = amValue->spObstacle;
+    ObstacleTaskNavMeshOperation* ploc = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)index * 0x18);
+    if (ploc) {
+        ploc->spObstacle = amValue->spObstacle;
         RefCounted* p = amValue->spObstacle;
         if (p) {
             _InterlockedIncrement((long*)&p->refCount);
         }
-        dest->spObstacle = p;
-        dest->eType = amValue->eType;
-        dest->eResult = amValue->eResult;
-        dest->spNavMesh = amValue->spNavMesh;
+        ploc->spObstacle = p;
+        ploc->eType = amValue->eType;
+        ploc->eResult = amValue->eResult;
+        ploc->spNavMesh = amValue->spNavMesh;
         RefCounted* q = amValue->spNavMesh;
         if (q) {
             _InterlockedIncrement((long*)&q->refCount);

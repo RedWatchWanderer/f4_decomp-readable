@@ -140,21 +140,21 @@ template<> bool NativeFunction6<BGSMessage, void, const BSFixedString&, float, f
     Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID,
     Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    const unsigned int page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    const unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
     const BSFixedString& p1 = arStackFrame.uiSize > 0
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, page).AsStringReference()
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, uipageHint).AsStringReference()
         : BSFixedString::QEmptyString();
     const float p2 = arStackFrame.uiSize > 1
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, page).AsFloat() : 0.0f;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uipageHint).AsFloat() : 0.0f;
     const float p3 = arStackFrame.uiSize > 2
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, page).AsFloat() : 0.0f;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, uipageHint).AsFloat() : 0.0f;
     const int p4 = arStackFrame.uiSize > 3
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, page).AsInt() : 0;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, uipageHint).AsInt() : 0;
     const BSFixedString& p5 = arStackFrame.uiSize > 4
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, page).AsStringReference()
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, uipageHint).AsStringReference()
         : BSFixedString::QEmptyString();
     const int p6 = arStackFrame.uiSize > 5
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 5, page).AsInt() : 0;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 5, uipageHint).AsInt() : 0;
 
     typedef StubHandler<void, const BSFixedString&, float, float, int, const BSFixedString&, int,
                         0, DummyStruct> Handler;

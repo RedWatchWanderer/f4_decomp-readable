@@ -510,16 +510,16 @@ bool CheckIntersection<SweptShape<SweptShape<Point> >, Point>(const SweptShape<S
   simplex.Push(support1 - support2);
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20) break;
+    if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
     if (!(simplex.Back().dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -9199,9 +9199,9 @@ bool CheckIntersection<Point, Point>(const Point &arShape1,
   simplex.Push(support1 - support2);
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
@@ -9209,7 +9209,7 @@ bool CheckIntersection<Point, Point>(const Point &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }

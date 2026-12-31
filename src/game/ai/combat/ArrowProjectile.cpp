@@ -186,8 +186,8 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
     if (shooter && shooter == TESObjectREFR_pPlayerRefr) {
         void* ammo = arLaunchData.pFromAmmo;
         if (ammo && ammo == AmmoSyringer_DO_pForm) {
-            TESBoundObject* obj = Projectile_HandleAmmoRefLaunch(this, arLaunchData);
-            pPoison = (obj && obj->formType == 0x30) ? (AlchemyItem*)obj : nullptr;
+            TESBoundObject* premovedObj = Projectile_HandleAmmoRefLaunch(this, arLaunchData);
+            pPoison = (premovedObj && premovedObj->formType == 0x30) ? (AlchemyItem*)premovedObj : nullptr;
         } else {
             pPoison = arLaunchData.pPoison;
         }
@@ -529,13 +529,13 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32
 extern "C" void ArrowProjectile_SaveGame(ArrowProjectile* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     MissileProjectile_SaveGame(self);
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);
-    if (p != nullptr) {
-        if (TESForm_IsCreated(p)) {
-            p = nullptr;
+    void* ppoisonToSave = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);
+    if (ppoisonToSave != nullptr) {
+        if (TESForm_IsCreated(ppoisonToSave)) {
+            ppoisonToSave = nullptr;
         }
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, p, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ppoisonToSave, 0);
 }
 }   // namespace ns_ArrowProjectile_SaveGame
 
@@ -746,10 +746,10 @@ protected:
 void ArrowProjectile::Handle3DLoaded()
 {
     MissileProjectile::Handle3DLoaded();
-    NiAVObject* p3D = Get3D();
-    if (p3D)
+    NiAVObject* pobj = Get3D();
+    if (pobj)
     {
-        NiAVObject* pObj = BSUtilities::GetObjectByName(p3D, FixedStrings_strArrowQuiver, true, true);
+        NiAVObject* pObj = BSUtilities::GetObjectByName(pobj, FixedStrings_strArrowQuiver, true, true);
         if (pObj)
             pObj->SetAppCulled(true);
     }

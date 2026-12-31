@@ -749,36 +749,36 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
     unsigned int uiAmmoCount = 0;
     if (arWeapon.pObject)
     {
-    TESBoundObject* pAmmo = static_cast<TESBoundObject*>(arWeapon.pObject);
-    if ((unsigned char)(static_cast<TESObjectWEAP*>(pAmmo)->WeaponData_eType - 10) > 1)
-        pAmmo = GetCurrentAmmo(aEquipIndex);
-    if (pAmmo)
+    TESBoundObject* pammo = static_cast<TESBoundObject*>(arWeapon.pObject);
+    if ((unsigned char)(static_cast<TESObjectWEAP*>(pammo)->WeaponData_eType - 10) > 1)
+        pammo = GetCurrentAmmo(aEquipIndex);
+    if (pammo)
     {
 
     typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> FurnitureManager;
     BSPointerHandleSmartPointer<FurnitureManager> spfurniture(pCurrentProcess ? pCurrentProcess->GetOccupiedFurniture() : BSUntypedPointerHandle<21, 5>::hNull);
 
-    bool bCantUseFurniture = (arWeapon.spInstanceData.pPtr ? arWeapon.spInstanceData.pPtr->unknown130 : static_cast<TESObjectWEAP*>(arWeapon.pObject)->WeaponData_usAmmoCapacity) != 0 && (!spfurniture || bCombatFurnitureShouldReload_uValue_str != 0 || !TESFurniture::CanUseForCombat(*spfurniture));
+    bool buseClip = (arWeapon.spInstanceData.pPtr ? arWeapon.spInstanceData.pPtr->unknown130 : static_cast<TESObjectWEAP*>(arWeapon.pObject)->WeaponData_usAmmoCapacity) != 0 && (!spfurniture || bCombatFurnitureShouldReload_uValue_str != 0 || !TESFurniture::CanUseForCombat(*spfurniture));
 
-    bool bShouldUseAmmo = ShouldUseAmmo(arWeapon);
+    bool buseAmmo = ShouldUseAmmo(arWeapon);
 
-    uiAmmoCount = GetInventoryObjectCount(pAmmo);
+    uiAmmoCount = GetInventoryObjectCount(pammo);
     unsigned int uiCurrentCount = GetCurrentAmmoCount(aEquipIndex);
-    unsigned int uiSelectedCount = bCantUseFurniture ? uiCurrentCount : uiAmmoCount;
+    unsigned int uiSelectedCount = buseClip ? uiCurrentCount : uiAmmoCount;
 
     bool bFlag3 = GetWeaponFlag(arWeapon, 3);
     if (bFlag3)
     {
         uiAmmoCount = 0;
     }
-    else if (bCantUseFurniture || bShouldUseAmmo)
+    else if (buseClip || buseAmmo)
     {
         uiAmmoCount = (int)uiSelectedCount - (int)auiShotCount;
         if ((int)uiAmmoCount < 0)
             uiAmmoCount = 0;
     }
 
-    if (pAmmo != arWeapon.pObject)
+    if (pammo != arWeapon.pObject)
         pCurrentProcess->SetCurrentAmmoCount(aEquipIndex, uiCurrentCount < uiAmmoCount ? uiCurrentCount : uiAmmoCount);
 
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spBipedFalse = GetBiped(false);
@@ -812,38 +812,38 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
     }
 
     unsigned int uiUsedCount = uiSelectedCount - uiAmmoCount;
-    if (bShouldUseAmmo && (int)uiUsedCount > 0)
+    if (buseAmmo && (int)uiUsedCount > 0)
     {
-        float fAmmoHealth = pAmmo->cFormType == 0x2c ? (float)static_cast<TESAmmo*>(pAmmo)->data_uiHealth : 0.0f;   // kFormType
+        float fAmmoHealth = pammo->cFormType == 0x2c ? (float)static_cast<TESAmmo*>(pammo)->data_uiHealth : 0.0f;   // kFormType
         if (fAmmoHealth > 0.0f)
         {
-            const BGSInventoryItem* pInventoryItem = GetInventoryItem(pAmmo);
-            if (pInventoryItem)
+            const BGSInventoryItem* pammoInvItem = GetInventoryItem(pammo);
+            if (pammoInvItem)
             {
-                BGSInventoryItem::GetEquippedStackFunctor equippedStackFunc(pAmmo);
-                pInventoryItem->ForEachStack(equippedStackFunc);
+                BGSInventoryItem::GetEquippedStackFunctor equippedStackFunc(pammo);
+                pammoInvItem->ForEachStack(equippedStackFunc);
                 BGSInventoryItem::Stack* pEquippedStack = equippedStackFunc.pFoundStack;
                 if (pEquippedStack)
                 {
                     float fammoHealthMult = 1.0f;
-                    BGSObjectInstance ammoInstance(pAmmo, 0);
+                    BGSObjectInstance ammoInstance(pammo, 0);
                     BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x7d), this, &ammoInstance, &fammoHealthMult);
-                    float fHealth = pEquippedStack->spExtraData->GetHealthPerc();
-                    if (fHealth < 0.0f)
-                        fHealth = 1.0f;
+                    float fprevAmmoHealth = pEquippedStack->spExtraData->GetHealthPerc();
+                    if (fprevAmmoHealth < 0.0f)
+                        fprevAmmoHealth = 1.0f;
                     float fHealthPerAmmo = 1.0f / (fammoHealthMult * fAmmoHealth);
-                    float fNewHealth = fHealth - (float)(uiCurrentCount - uiAmmoCount) * fHealthPerAmmo;
+                    float fNewHealth = fprevAmmoHealth - (float)(uiCurrentCount - uiAmmoCount) * fHealthPerAmmo;
                     if (fNewHealth > fHealthPerAmmo)
                     {
                         BGSInventoryItem::FindEquippedStackFunctor equippedFunc;
                         BGSInventoryItem::SetHealthFunctor setHealthFunc(fNewHealth);
-                        FindAndWriteStackDataForInventoryItem(pAmmo, equippedFunc, setHealthFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
+                        FindAndWriteStackDataForInventoryItem(pammo, equippedFunc, setHealthFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
                     }
                     else
                     {
-                        TESObjectREFR::RemoveItemData data(pAmmo, 1, static_cast<ITEM_REMOVE_REASON>(0), equippedStackFunc.uiStackCount, 0, 0, 0);
+                        TESObjectREFR::RemoveItemData data(pammo, 1, static_cast<ITEM_REMOVE_REASON>(0), equippedStackFunc.uiStackCount, 0, 0, 0);
                         RemoveItem(data);
-                        if (this == pPlayerRefr && PowerArmor::IsPowerArmorBattery(pAmmo))
+                        if (this == pPlayerRefr && PowerArmor::IsPowerArmorBattery(pammo))
                             FusionCoreConsumed::NotifyOfFusionCoreConsumed();
                     }
                 }
@@ -851,7 +851,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
         }
         else
         {
-            TESObjectREFR::RemoveItemData data(pAmmo, (int)uiUsedCount, static_cast<ITEM_REMOVE_REASON>(0), 0xffffffffu, 0, 0, 0);
+            TESObjectREFR::RemoveItemData data(pammo, (int)uiUsedCount, static_cast<ITEM_REMOVE_REASON>(0), 0xffffffffu, 0, 0, 0);
             RemoveItem(data);
         }
     }
@@ -1852,10 +1852,10 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
             } else if (this == TESObjectREFR_pPlayerRefr) {
                 BGSSynchronizedAnimationManager *pSyncManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (!pSyncManager->IsReferenceInSynchronizedScene(pPlayer_2->GetHandle())) {
-                    ImageSpaceModifierInstanceForm *pInstance =
+                    ImageSpaceModifierInstanceForm *pimod =
                         ImageSpaceModifierInstanceForm::Trigger(CombatGunButtImageSpaceModifier_DO_pForm, real_3f800000, 0);
-                    if (pInstance)
-                        pInstance->uiFlags |= 8;
+                    if (pimod)
+                        pimod->uiFlags |= 8;
                 }
             }
         }

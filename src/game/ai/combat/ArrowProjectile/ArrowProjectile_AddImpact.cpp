@@ -182,19 +182,19 @@ static __forceinline Actor *AsActor(TESObjectREFR *ref) throw() {
 unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
   unsigned index = MissileProjectile::AddImpact(arCData);
   if (index != ~0u) {
-    ImpactData &impact = ImpactsA[index];
+    ImpactData &rimpact = ImpactsA[index];
     Actor *target = AsActor(arCData.pCollidee);
     if (target) {
-      impact.FindClosestBone();
-      bhkNPCollisionObject *collision =
-          impact.spClosestBone
-              ? bhkUtilFunctions::FindFirstCollisionObject(impact.spClosestBone)
+      rimpact.FindClosestBone();
+      bhkNPCollisionObject *pcol =
+          rimpact.spClosestBone
+              ? bhkUtilFunctions::FindFirstCollisionObject(rimpact.spClosestBone)
               : 0;
-      if (collision && collision->GetBodyId().m_value != 0x7fffffff) {
-        if (const hknpBody *body = collision->GetBody()) {
-          impact.pMaterialType = BGSMaterialType::GetMaterialFromID(
+      if (pcol && pcol->GetBodyId().m_value != 0x7fffffff) {
+        if (const hknpBody *body = pcol->GetBody()) {
+          rimpact.pMaterialType = BGSMaterialType::GetMaterialFromID(
               bhkUtilFunctions::GetMaterialForShape(body->m_shape, ~0u));
-          impact.eCollisionLayer = body->m_collisionFilterInfo & 127;
+          rimpact.eCollisionLayer = body->m_collisionFilterInfo & 127;
           if ((body->m_collisionFilterInfo & 0x1f00) == 0x1200) {
             uiFlags |= 0x8000000;
             float fbounceChance = 0.0f;
@@ -202,7 +202,7 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
             float roll = BSRandom_Float(0, 100.0f);
             if (roll < (fbounceChance < 100.0f ? fbounceChance : 100.0f)) {
               eImpactResult = 2;
-              impact.eResultOverride = IR_BOUNCE;
+              rimpact.eResultOverride = IR_BOUNCE;
             }
           }
         }
@@ -218,9 +218,9 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
         TaskQueueInterface_QueueAttackedBy(TaskQueueInterface_pInstance, *target, *AsActor(spshooter), 0, 0);
       TESObjectREFR_QuickRelease_MagicItem(spshooter, pPoison, arCData.pCollidee, 0);
     }
-    if (!impact.eResultOverride && eImpactResult <= 2)
+    if (!rimpact.eResultOverride && eImpactResult <= 2)
       eImpactResult =
-          impact.pMaterialType ? (impact.pMaterialType->HasFlag(1) ? 4 : 2) : 1;
+          rimpact.pMaterialType ? (rimpact.pMaterialType->HasFlag(1) ? 4 : 2) : 1;
     if (!target && Main_iSceneIsComplex)
       eImpactResult = 1;
   }

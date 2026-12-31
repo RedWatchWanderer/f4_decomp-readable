@@ -203,12 +203,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(Variable_14
 	Return_1413b6ac0* (*apStub)(IVirtualMachine_1413b6ac0*, unsigned int, Self_1413b6ac0*), VirtualMachine_1413b6ac0* apVM,
 	unsigned int auiStackID, Variable_1413b6ac0& arRetValue)
 {
-	Self_1413b6ac0* pSelf = reinterpret_cast<Self_1413b6ac0*>(BSScript_TypeTraits_BGSScene_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1413b6ac0* self = reinterpret_cast<Self_1413b6ac0*>(BSScript_TypeTraits_BGSScene_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1413b6ac0 kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

@@ -559,15 +559,15 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
             pMoviePlayer->PauseMusic();
         }
-        BSSysInfoSystemUtility::LANGUAGE language = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
+        BSSysInfoSystemUtility::LANGUAGE languageC = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
         BSStringT<char, 260, FixedLengthMemoryManagementPol> suffix;
         suffix.Set("_", 0);
-        suffix += BSSysInfoSystemUtility::GetLanguageSuffix(language);
+        suffix += BSSysInfoSystemUtility::GetLanguageSuffix(languageC);
         BSSystemUtility::QInstance();
         BSSysInfoSystemUtility::QInstance();
         const char* suffixText = suffix.c_str();
         Movie::PlaybackSettings settings = Movie::PlaybackSettings::Create(const_cast<char*>(MenuInitData.movieName.QString()), 4,
-            const_cast<char*>(suffixText), BSSysInfoSystemUtility::GetEFIGSLanguage(language));
+            const_cast<char*>(suffixText), BSSysInfoSystemUtility::GetEFIGSLanguage(languageC));
         if (static_cast<bool>((MenuInitData.flags >> 1) & 1)) {
             settings.bSkippable = 1;
         } else {

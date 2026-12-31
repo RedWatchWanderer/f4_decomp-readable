@@ -212,12 +212,12 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen()
         }
         if (result)
         {
-            uint32_t bytes = Min(RiffData.uiDataSize, AsyncBuffer.uiDataSize - RiffData.uiDataOffset);
-            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pData + RiffData.uiDataOffset, bytes);
-            LeadBuff.uiBytes = bytes;
+            uint32_t uiusableSize = Min(RiffData.uiDataSize, AsyncBuffer.uiDataSize - RiffData.uiDataOffset);
+            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pData + RiffData.uiDataOffset, uiusableSize);
+            LeadBuff.uiBytes = uiusableSize;
             bool bAlign = bAlignToBlock;
             if (bAlign)
-                LeadBuff.uiBytes = bytes - bytes % (XA2Format.usBlockAlign * 3);
+                LeadBuff.uiBytes = uiusableSize - uiusableSize % (XA2Format.usBlockAlign * 3);
             LeadBuff.pData = AsyncBuffer.pBuffer;
         }
     }

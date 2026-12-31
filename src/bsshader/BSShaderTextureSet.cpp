@@ -339,8 +339,8 @@ extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, 
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void* (*Fn_148)(BSTextureSet*, void*);
     void* rax = reinterpret_cast<Fn_148>(vtbl[0x148 / 8])(self, aiType);
-    bool bl = rax != nullptr;
-    if (bl) {
+    bool bresult = rax != nullptr;
+    if (bresult) {
         uint8_t buf[0x120];
         BSTextureDB_NameContext_ctor(buf + 0x10, rax);
         void* rdx = *reinterpret_cast<void**>(buf + 0x118);
@@ -356,7 +356,7 @@ extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, 
         arResult->uiExt = static_cast<uint32_t>(rdx2);
         BSTextureDB_NameContext_dtor(buf + 0x10);
     }
-    return bl;
+    return bresult;
 }
 }   // namespace ns_BSTextureSet_GetTextureFileID
 
@@ -375,13 +375,13 @@ struct BSTextureSet {
 
 extern "C" bool BSTextureSet_CompareTextureNames(BSTextureSet* apLhs, BSTextureSet* apRhs, uint32_t aeType)
 {
-    const char* a = apLhs->vtable->get(apLhs, aeType);
-    const char* b = apRhs->vtable->get(apRhs, aeType);
-    if (a != b) {
-        if (a == nullptr || b == nullptr) {
+    const char* pstr1 = apLhs->vtable->get(apLhs, aeType);
+    const char* pstr2 = apRhs->vtable->get(apRhs, aeType);
+    if (pstr1 != pstr2) {
+        if (pstr1 == nullptr || pstr2 == nullptr) {
             return false;
         }
-        if (_stricmp(a, b) != 0) {
+        if (_stricmp(pstr1, pstr2) != 0) {
             return false;
         }
     }
@@ -635,9 +635,9 @@ extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObjec
 // src: PC_PDB_2019 0x1427bd2f0
 void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, NiPointer<NiTexture>& aspTexture, bool abSRGB) const
 {
-    const char* pcName = GetTextureFilename(aiType);
-    if (pcName && *pcName) {
-        BSShaderManager::GetTexture(pcName, true, aspTexture, aiType == BSShaderProperty::TEXTYPE_ENV, abSRGB, bAllowDegrade);
+    const char* pcfilename = GetTextureFilename(aiType);
+    if (pcfilename && *pcfilename) {
+        BSShaderManager::GetTexture(pcfilename, true, aspTexture, aiType == BSShaderProperty::TEXTYPE_ENV, abSRGB, bAllowDegrade);
         return;
     }
     aspTexture = abSRGB ? BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject : BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;

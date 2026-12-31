@@ -355,29 +355,29 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESDataHandler::C
     Explosion* pExplosion = 0;  // Q14: spawned explosion, kept for the bytes (the PDB lists no such local)
     if (apObject && apObject->cFormType == 0x5a)
     {
-        TESObjectCELL* pCell;  // Q14: target cell, kept for the bytes (the PDB lists no such local)
+        TESObjectCELL* pnewparent;  // Q14: target cell, kept for the bytes (the PDB lists no such local)
         if (apWorld)
         {
             short sCellX = static_cast<short>(WorldToCellCoord(aLocation.x));  // Q14: cell column, kept for the bytes (the PDB lists no such local)
             short sCellY = static_cast<short>(WorldToCellCoord(aLocation.y));  // Q14: cell row, kept for the bytes (the PDB lists no such local)
-            pCell = apWorld->GetCellFromKey((static_cast<short>(sCellX) << 16) | static_cast<unsigned short>(sCellY));
-            if (!pCell || !tes_2->IsCellLoaded(pCell, false))
+            pnewparent = apWorld->GetCellFromKey((static_cast<short>(sCellX) << 16) | static_cast<unsigned short>(sCellY));
+            if (!pnewparent || !tes_2->IsCellLoaded(pnewparent, false))
             {
                 if (apWorld == pPlayer_2->GetWorldSpace())
-                    pCell = apWorld->GetSkyCell();
+                    pnewparent = apWorld->GetSkyCell();
             }
         }
         else
         {
-            pCell = apInterior;
+            pnewparent = apInterior;
         }
-        if (pCell && tes_2->IsCellLoaded(pCell, false))
+        if (pnewparent && tes_2->IsCellLoaded(pnewparent, false))
         {
             NiMatrix3 rot;
             rot.FromEulerAnglesZYX(aDirection.z, aDirection.y, aDirection.x);
             SpawnExplosionData data;
             data.pExplosionBase = static_cast<BGSExplosion*>(apObject);
-            data.pCell = pCell;
+            data.pCell = pnewparent;
             data.Origin = aLocation;
             data.Rotation = rot;
             pExplosion = Explosion::SpawnExplosion(data);

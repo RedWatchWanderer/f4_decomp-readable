@@ -2863,9 +2863,9 @@ extern "C" void* CreationClub_GetAsyncRequestByID(void* key);
 void CreationClub_StandardBnetCallbackFn(uint32_t aeResult, void* aRequestID)
 {
     BSReadWriteLock_LockForRead(&CreationClub_AsyncLogLock);
-    RegisteredObject* object = (RegisteredObject*)CreationClub_GetAsyncRequestByID(aRequestID);
-    if (object != NULL)
-        object->id = aeResult;
+    RegisteredObject* prequest = (RegisteredObject*)CreationClub_GetAsyncRequestByID(aRequestID);
+    if (prequest != NULL)
+        prequest->id = aeResult;
     BSReadWriteLock_UnlockRead(&CreationClub_AsyncLogLock);
 }
 }   // namespace ns_CreationClub_StandardBnetCallbackFn
@@ -4448,11 +4448,11 @@ void CreationClub_OnDisplayImage(Value* arDataObj)
         else
             name = imageNameVal.data.string;
 
-        DownloadedTextureData* entry = CreationClub_GetDownloadedTexture(name);
-        if (entry != 0)
+        DownloadedTextureData* puseTex = CreationClub_GetDownloadedTexture(name);
+        if (puseTex != 0)
         {
-            entry->unk18 = 0;
-            entry->id = CreationClub_DownloadedTextureData_AgeCounter_S;
+            puseTex->unk18 = 0;
+            puseTex->id = CreationClub_DownloadedTextureData_AgeCounter_S;
             ++CreationClub_DownloadedTextureData_AgeCounter_S;
         }
     }
@@ -4670,9 +4670,9 @@ void Value::CreationClub_UninstallCreation_NoUpdate() {
         ScrapArray pluginFiles;
         CreationClubPluginUtility_GetPluginFilesFromManifest(&manifestFile, &pluginFiles);
         for (BSFixedString* it = pluginFiles.begin(); it != pluginFiles.end(); ++it) {
-            void* found = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(it));
-            if (found) {
-                TESFile_SetChecked(found, 0);
+            void* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSFixedString_QString(it));
+            if (pfile) {
+                TESFile_SetChecked(pfile, 0);
             }
         }
         GFxValue undefVal;
@@ -4796,13 +4796,13 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
 void CreationClub_AddCreationDataToPluginArray(const char* astrPluginName, Value* arModDataObj)
 {
-    unsigned int count;
+    unsigned int pluginArraySize;
     if ((CreationClub_LibraryPluginArray.Type & 0x8f) == 9)
-        count = Scaleform_GFx_Value_ObjectInterface_GetArraySize(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data);
+        pluginArraySize = Scaleform_GFx_Value_ObjectInterface_GetArraySize(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data);
     else
-        count = 0;
+        pluginArraySize = 0;
 
-    for (unsigned int i = 0; i < count; ++i) {
+    for (unsigned int i = 0; i < pluginArraySize; ++i) {
         Value pluginObj;
         Value currentText;
         Value tempVal;
@@ -5208,22 +5208,22 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pixels, false);
 
-    NiTexture* texture;
+    NiTexture* pthumbNiTexture;
     {
         FixedStringStorage name;
         const char* textureName = request->name ? request->name : str_empty;
-        texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
+        pthumbNiTexture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, textureName), nullptr, false);
         BSFixedString_dtor(&name);
     }
 
     const int rgbaComponents = 4;
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
-        texture->pRendererTexture =
+        pthumbNiTexture->pRendererTexture =
             BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, imageBuffer, false, false, BSGraphics::USAGE_DEFAULT, rgba8UnormFormat, false);
     }
 
-    BSScaleformExternalTexture_SetTexture(apDestData, texture);
+    BSScaleformExternalTexture_SetTexture(apDestData, pthumbNiTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apDestData);
 
     void* encodedData = request->data;
@@ -10383,14 +10383,14 @@ uint32_t BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMen
 {
     HeapAllocatorFunctor functor(aArray);
     uint32_t capacity = aArray->allocator.capacity;
-    uint32_t index = aArray->base.AddUninitialized(
+    uint32_t iindex = aArray->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, 0x18);
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != 0xFFFFFFFF)
+    if (iindex != 0xFFFFFFFF)
     {
-        BNetImage* slot = static_cast<BNetImage*>(aArray->allocator.data) + index;
+        BNetImage* slot = static_cast<BNetImage*>(aArray->allocator.data) + iindex;
         if (slot != nullptr)
         {
             slot->sImageURL = nullptr;
@@ -10402,7 +10402,7 @@ uint32_t BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMen
             slot->uiImageSize = aValue->uiImageSize;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMenu
 
@@ -10450,15 +10450,15 @@ uint32_t BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add(Array* a_
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x40);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x40);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(idx) << 6);
+    if (iindex != 0xFFFFFFFF) {
+        uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(iindex) << 6);
         if (elem) {
             BSPlatform_BSLegalDocument_ctor_2(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add_CreationClubMenu
 
@@ -11423,7 +11423,7 @@ private:
 template <>
 bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         BSPlatform::BSCreation* items = static_cast<BSPlatform::BSCreation*>(data);
@@ -11443,15 +11443,15 @@ bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::SetSize(unsigned i
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else if (aiNewSize > capacity)
     {
         if (capacity == 0)
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSCreation));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSCreation));
         else
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSCreation));
-        if (bResult)
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSCreation));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -11462,9 +11462,9 @@ bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::SetSize(unsigned i
     {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetSize
 
@@ -11510,7 +11510,7 @@ typedef BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> BSLegalDocu
 template <>
 bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		BSPlatform::BSLegalDocument* pItems = static_cast<BSPlatform::BSLegalDocument*>(data);
 		if (pItems) {
@@ -11521,14 +11521,14 @@ bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSLegalDocument));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BSLegalDocument));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSLegalDocument));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BSLegalDocument));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -11536,10 +11536,10 @@ bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetSize
 

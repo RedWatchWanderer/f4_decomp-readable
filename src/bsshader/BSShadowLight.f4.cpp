@@ -280,7 +280,7 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_DestructItems(Sh
 template <>
 bool ShadowMapDataArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		// Zero path inlines element destruction (same release order as Clear); does not free the block.
 		BSShadowLight::ShadowMapData* pItems = static_cast<BSShadowLight::ShadowMapData*>(data);
@@ -292,14 +292,14 @@ bool ShadowMapDataArray::SetSize(uint32_t aiNewSize)
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSShadowLight::ShadowMapData));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSShadowLight::ShadowMapData));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSShadowLight::ShadowMapData));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSShadowLight::ShadowMapData));
 		}
-		if (bResult) {
+		if (bres) {
 			BSTArray_ConstructDefaultItems_BSShadowLight(this, size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -307,9 +307,9 @@ bool ShadowMapDataArray::SetSize(uint32_t aiNewSize)
 	} else {
 		BSTArray_ConstructDefaultItems_BSShadowLight(this, size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_SetSize

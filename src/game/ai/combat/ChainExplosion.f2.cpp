@@ -49,8 +49,8 @@ void ChainExplosion_Update(ChainExplosion* thisPtr, float afDelta)
     ChainExplosion_FindNextTarget(thisPtr);
 
 L_process:
-    bool failed = !ChainExplosion_ProcessTarget(thisPtr, afDelta);
-    if ((&failed)[0])
+    bool bkill = !ChainExplosion_ProcessTarget(thisPtr, afDelta);
+    if ((&bkill)[0])
     {
 L_kill:
         Explosion_Kill(thisPtr);

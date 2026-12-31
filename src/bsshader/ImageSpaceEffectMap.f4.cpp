@@ -134,10 +134,10 @@ void ImageSpaceEffectMap::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
 {
     SetEffectCount(1);
     Textures.SetSize(2);
-    ImageSpaceShaderParam* pParam = new ImageSpaceShaderParam();
-    BSImagespaceShader* pShader = static_cast<BSImagespaceShader*>(apManager->pEffectList.GetAt(83));
-    pParam->ResizeConstantGroup(pShader->iVertexConstantCount - 1, pShader->iPixelConstantCount);
-    EffectParamList.SetAt(0, pParam);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    BSImagespaceShader* pshader = static_cast<BSImagespaceShader*>(apManager->pEffectList.GetAt(83));
+    pparam->ResizeConstantGroup(pshader->iVertexConstantCount - 1, pshader->iPixelConstantCount);
+    EffectParamList.SetAt(0, pparam);
     SetEffectInputs(0, 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    SetEffect(0, pShader, pParam, 0);
+    SetEffect(0, pshader, pparam, 0);
 }

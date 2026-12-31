@@ -923,8 +923,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     BSTArrayBase_ctor(&pluginFiles.kBase);
                     CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
                     for (BSFixedString& pluginFile : pluginFiles) {
-                        TESFile* plugin = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginFile.QString());
-                        if (plugin && plugin->GetChecked()) {
+                        TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginFile.QString());
+                        if (pfile && pfile->GetChecked()) {
                             newModObj.SetMember("installed", Scaleform::GFx::Value(true));
                         }
                     }

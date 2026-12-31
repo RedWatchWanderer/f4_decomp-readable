@@ -29,8 +29,8 @@ extern "C" float CombatAIFormulas_Approach(float from, float to, float t);
 // CombatAIFormulas::CalcRangedModifiedOffensiveMult  // src: PDB 1.10.155
 float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
 {
-    float result = CombatAIFormulas_CalcModifiedOffensiveMult(arActor);
-    if (result < fCombatRangedTargetCloseOffsensiveMult_uValue_str)
+    float fmodifiedOffensiveMult = CombatAIFormulas_CalcModifiedOffensiveMult(arActor);
+    if (fmodifiedOffensiveMult < fCombatRangedTargetCloseOffsensiveMult_uValue_str)
     {
         float effectiveMin;
         if (arActor->pCombatController != nullptr)
@@ -38,10 +38,10 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
         else
             effectiveMin = real_7f7fffff;
 
-        float closeFactor = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, real_3f800000, 0.0f);
-        return CombatAIFormulas_Approach(result, fCombatRangedTargetCloseOffsensiveMult_uValue_str, closeFactor);
+        float fdistancePercent = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, real_3f800000, 0.0f);
+        return CombatAIFormulas_Approach(fmodifiedOffensiveMult, fCombatRangedTargetCloseOffsensiveMult_uValue_str, fdistancePercent);
     }
-    return result;
+    return fmodifiedOffensiveMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult
 

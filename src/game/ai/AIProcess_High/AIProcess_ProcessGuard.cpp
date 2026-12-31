@@ -487,11 +487,11 @@ extern float fWarningTimer_uValue_str; // fWarningTimer setting value (src: PDB 
 // src: PC_PDB_2019 0x140e47d80 (function name, parameter and local names)
 void AIProcess::ProcessGuard(Actor* apActor)
 {
-    GuardActorPackageData* pGuardData = static_cast<GuardActorPackageData*>(CurrentPackage.pData); // the guard package data pointer
+    GuardActorPackageData* pdata = static_cast<GuardActorPackageData*>(CurrentPackage.pData); // the guard package data pointer
     if (GetRunOncePackage() && GetRunOncePackage()->PackData.cPackType == PTYPE_GUARD)
-        pGuardData = static_cast<GuardActorPackageData*>(GetRunOncePackageInstanceData());
+        pdata = static_cast<GuardActorPackageData*>(GetRunOncePackageInstanceData());
 
-    if (!pGuardData)
+    if (!pdata)
     {
         SetProcedureIndexRunning(-1);
     }
@@ -520,24 +520,24 @@ void AIProcess::ProcessGuard(Actor* apActor)
 
         if (!IsRunningRunOnce() && apActor->IsInSittingSleepingState(false))
         {
-            pGuardData->eState = GuardActorPackageData::GUARD_STATE_INIT;
+            pdata->eState = GuardActorPackageData::GUARD_STATE_INIT;
             apActor->InitiateGetUpPackage();
             return;
         }
 
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spAlreadyWarnedActor(pGuardData->GetWarnedActor());
-        GuardUtils::FindActorToWarn functor(*apActor, pCurrentPackage->pOwnerQuest, pTarget, pGuardData->pSuspiciousOf, spAlreadyWarnedActor, pGuardData->pWarnOnlyArea, pGuardData->pWarnAndAttackArea, pGuardData->pAttackImmediatelyArea);
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spAlreadyWarnedActor(pdata->GetWarnedActor());
+        GuardUtils::FindActorToWarn functor(*apActor, pCurrentPackage->pOwnerQuest, pTarget, pdata->pSuspiciousOf, spAlreadyWarnedActor, pdata->pWarnOnlyArea, pdata->pWarnAndAttackArea, pdata->pAttackImmediatelyArea);
         ForEachActorKnowledge(functor);
-        if (functor.pActorToWarn) pGuardData->SetWarnedActor(functor.pActorToWarn->GetActorHandle());
+        if (functor.pActorToWarn) pdata->SetWarnedActor(functor.pActorToWarn->GetActorHandle());
 
         bool bWithinRadius = true; // whether the actor is within the guard radius
         float fRadius = 0.0f; // the guard radius
         if (!apActor->IsImmobile())
         {
-            if (pGuardData->pWarnFromLoc)
+            if (pdata->pWarnFromLoc)
             {
-                bWithinRadius = pGuardData->pWarnFromLoc->IsRefAt(apActor);
-                fRadius = pGuardData->pWarnFromLoc->GetRadius();
+                bWithinRadius = pdata->pWarnFromLoc->IsRefAt(apActor);
+                fRadius = pdata->pWarnFromLoc->GetRadius();
             }
             else if (pCurrentPackage->pPackLoc)
             {
@@ -552,46 +552,46 @@ void AIProcess::ProcessGuard(Actor* apActor)
 
             if (pHigh)
             {
-                if (pGuardData->eState != GuardActorPackageData::GUARD_STATE_INIT &&
+                if (pdata->eState != GuardActorPackageData::GUARD_STATE_INIT &&
                     ((apActor->IsPathingComplete() && !bWithinRadius) || apActor->DidPathingFail()))
-                    ProcessGuardStartTravelToLocation(apActor, pGuardData);
+                    ProcessGuardStartTravelToLocation(apActor, pdata);
                 SetActorsAnimation(apActor, CalculateMoveMode(apActor, 0.0f, fRadius, fRadius * 2.0f, false, false), true);
             }
             else if ((apActor->IsPathingComplete() && !bWithinRadius) || apActor->DidPathingFail())
             {
-                ProcessGuardStartTravelToLocation(apActor, pGuardData);
+                ProcessGuardStartTravelToLocation(apActor, pdata);
             }
         }
 
         if (pHigh)
         {
-            switch (pGuardData->eState)
+            switch (pdata->eState)
             {
             case GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK:
-                ProcessGuardWaitToAttack(apActor, pGuardData);
+                ProcessGuardWaitToAttack(apActor, pdata);
                 break;
             case GuardActorPackageData::GUARD_STATE_INIT:
-                ProcessGuardStartTravelToLocation(apActor, pGuardData);
-                pGuardData->iWarningCount = 0;
-                pGuardData->fGuardTimer = 0.0f;
-                pGuardData->IncWarningTimer(fWarningTimer_uValue_str - 0.1f);
+                ProcessGuardStartTravelToLocation(apActor, pdata);
+                pdata->iWarningCount = 0;
+                pdata->fGuardTimer = 0.0f;
+                pdata->IncWarningTimer(fWarningTimer_uValue_str - 0.1f);
                 break;
             }
         }
 
         if (GetRunOncePackage() && GetRunOncePackage()->PackData.cPackType == PTYPE_GUARD)
         {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spwarned(pGuardData->GetWarnedActor());
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spwarned(pdata->GetWarnedActor());
             if (!spwarned)
             {
                 apActor->EndInterruptPackage(false);
             }
             else
             {
-                DetectionState* pDetectionState = apActor->RequestDetectionState(spwarned, DETECTION_PRIORITY_NORMAL); // the requested detection state
+                DetectionState* pstate = apActor->RequestDetectionState(spwarned, DETECTION_PRIORITY_NORMAL); // the requested detection state
                 AITimeStamp tLastDetected; // Q14: the last detected time copy, kept for the bytes (the PDB lists no such local); 1351 B with it (exact), 1345 B without it with 383 bytes differing
-                if (pDetectionState) tLastDetected = pDetectionState->fLastDetectedTimeStamp;
-                if (pDetectionState && AITimer_fTimer - tLastDetected.fTimeStamp > fWarningTimer_uValue_str)
+                if (pstate) tLastDetected = pstate->fLastDetectedTimeStamp;
+                if (pstate && AITimer_fTimer - tLastDetected.fTimeStamp > fWarningTimer_uValue_str)
                     apActor->EndInterruptPackage(false);
             }
         }

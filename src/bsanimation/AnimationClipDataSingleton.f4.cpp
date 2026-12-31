@@ -864,12 +864,12 @@ bool AnimationClipDataSingleton::GetClipInformation(const SubgraphIdentifier& ar
 
                 if (nameToQuery.QLength())
                 {
-                    BoundAnimationData* pAnimData;
-                    if (mAnimationOffsetData.GetAt(nameToQuery, pAnimData) && pAnimData)
+                    BoundAnimationData* pboundData;
+                    if (mAnimationOffsetData.GetAt(nameToQuery, pboundData) && pboundData)
                     {
                         bResult = true;
                         arAnimClipData.pClipData = pClipData;
-                        arAnimClipData.pAnimData = pAnimData;
+                        arAnimClipData.pAnimData = pboundData;
                     }
                 }
             }
@@ -1567,10 +1567,10 @@ BoundAnimationData* BoundAnimationData::Create(
 {
     uint32_t uiEventCount = arEventAC.size;
     uint32_t uiAllocSize = uiEventCount * sizeof(Event) + sizeof(BoundAnimationData);
-    void* pMem = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
+    void* pbuffer = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
     BoundAnimationData* pResult = 0;
-    if (pMem) {
-        pResult = new (pMem) BoundAnimationData(
+    if (pbuffer) {
+        pResult = new (pbuffer) BoundAnimationData(
             arAnimationFilepathC,
             aDurationC,
             arTranslationDataAC,

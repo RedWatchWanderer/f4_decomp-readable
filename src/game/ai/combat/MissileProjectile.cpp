@@ -477,14 +477,14 @@ struct Reference
 // Updates the reference's 3D when it derives from the wanted class.
 void Reference::MissileProjectile_Process3D()
 {
-    LocalNiObject* object = Get3D();
-    if (object)
+    LocalNiObject* pav = Get3D();
+    if (pav)
     {
-        for (const LocalNiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->parent)
+        for (const LocalNiRTTI* rtti = pav->GetRTTI(); rtti; rtti = rtti->parent)
         {
             if (rtti == &NiNode_ms_RTTI)
             {
-                object->Update(0);
+                pav->Update(0);
                 return;
             }
         }
@@ -542,11 +542,11 @@ static_assert(sizeof(MissileProjectile) == 0x2C0, "MissileProjectile size");
 // src: PC_PDB_2019 0x140fc4320
 void MissileProjectile::InitHavok()
 {
-	NiAVObject* pNode = ((NiAVObject* (*)(MissileProjectile*))(*(void***)this)[0x460 / 8])(this);
-	if (pNode && !spModelCollision.m_pObject)
+	NiAVObject* p3D = ((NiAVObject* (*)(MissileProjectile*))(*(void***)this)[0x460 / 8])(this);
+	if (p3D && !spModelCollision.m_pObject)
 	{
 		bhkNPCollisionObject* pCollision =
-			bhkUtilFunctions::FindFirstCollisionObject(pNode);
+			bhkUtilFunctions::FindFirstCollisionObject(p3D);
 
 		bhkNPCollisionObject* pOld = spModelCollision.m_pObject;
 		if (pOld != pCollision)
@@ -1404,21 +1404,21 @@ int MissileProjectile_lambda_818033a2_operator_call(Context* context, Node* node
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = MissileProjectile_lambda_818033a2_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = MissileProjectile_lambda_818033a2_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(item, visitor);
                 }
             }

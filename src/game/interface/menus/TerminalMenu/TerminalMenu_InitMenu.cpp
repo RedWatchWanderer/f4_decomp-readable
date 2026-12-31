@@ -217,9 +217,9 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
     BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hCharScrollLoop, *form, 0, 0, 0);
   }
   BSSoundHandle_IsValid(&hCharScrollLoop);
-  if (RefHandleUIData *ref =
+  if (RefHandleUIData *prefHandleData =
           dynamic_cast<RefHandleUIData *>(apShowMessageData)) {
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ref->handle, TerminalMenuUtils_spTerminalRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(prefHandleData->handle, TerminalMenuUtils_spTerminalRef);
   } else if (TESFormUIData *data =
                  dynamic_cast<TESFormUIData *>(apShowMessageData)) {
     if (data->form && data->form->cFormType == 0x37)
@@ -241,30 +241,30 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
   } else
     SetHolotape(0);
   rendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager);
-  Renderer *renderer = Interface3D_Renderer_GetByName(rendererName);
-  if (!renderer) {
-    renderer = Interface3D_Renderer_Create(rendererName, UIDP_STANDARD, 0, false);
-    if (renderer) {
-      Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_PIPBOY);
-      Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_PIPBOY);
-      Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
+  Renderer *prenderer = Interface3D_Renderer_GetByName(rendererName);
+  if (!prenderer) {
+    prenderer = Interface3D_Renderer_Create(rendererName, UIDP_STANDARD, 0, false);
+    if (prenderer) {
+      Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer, Interface3D::OM_PIPBOY);
+      Interface3D_Renderer_Offscreen_SetPostEffect(prenderer, Interface3D::PE_PIPBOY);
+      Interface3D_Renderer_MainScreen_SetBackgroundMode(prenderer, Interface3D::BG_LIVE);
     }
   }
-  if (renderer) {
+  if (prenderer) {
     if (TerminalMenuUtils_spTerminalRef) {
       NiAVObject *pscreen = 0;
       ScreenSearch search = {this, pscreen};
       BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(Get3D(TerminalMenuUtils_spTerminalRef.get()), search);
-      Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 1, "Screen:0", 0);
-      Interface3D_Renderer_MainScreen_SetWorldAttached3D(renderer, pscreen);
+      Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer, 1, "Screen:0", 0);
+      Interface3D_Renderer_MainScreen_SetWorldAttached3D(prenderer, pscreen);
       TerminalMenuUtils_RenderArea.Set(
           Keywords(TerminalMenuUtils_spTerminalRef.get()).HasKeyword(IsCircularTerminal_DO_pForm, 0));
-      Interface3D_Renderer_Enable(renderer, false);
+      Interface3D_Renderer_Enable(prenderer, false);
     } else {
       TerminalMenuUtils_RenderArea.Set(PowerArmor_QActorInPowerArmor(*pPlayer_2));
       BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_UPDATE, InterfaceStrings_QTerminalRenderOverride(), true);
     }
-    Interface3D_Renderer_SetViewport(renderer, *movie, TerminalMenuUtils_RenderArea);
+    Interface3D_Renderer_SetViewport(prenderer, *movie, TerminalMenuUtils_RenderArea);
   }
   AutoLoadHolotape =
       TerminalMenuUtils_spTerminalRef &&

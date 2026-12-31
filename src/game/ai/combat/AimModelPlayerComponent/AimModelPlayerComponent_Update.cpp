@@ -405,8 +405,8 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
     __declspec(align(16)) NiPoint3A targetAimVec;
     hkAabb aabb;
     AIProcess *pprocess = spSnapTarget->pCurrentProcess;
-    bhkNPCollisionObject *pbound = pprocess ? AIProcess_GetPoseBound(pprocess) : 0;
-    if (pbound && pbound->GetAabb(aabb)) {
+    bhkNPCollisionObject *pposeBound = pprocess ? AIProcess_GetPoseBound(pprocess) : 0;
+    if (pposeBound && pposeBound->GetAabb(aabb)) {
       hkVector4f halfExtents;
       halfExtents.setSub(aabb.m_max, aabb.m_min);
       halfExtents.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

@@ -219,16 +219,16 @@ float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
 bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& arGamebryoSequenceGeneratorC, float* arfSequenceLength)
 {
-    NiControllerSequence* entity = arGamebryoSequenceGeneratorC.m_userData;
-    if (entity != NULL) {
+    NiControllerSequence* psequence = arGamebryoSequenceGeneratorC.m_userData;
+    if (psequence != NULL) {
         float alpha = GetFadeAlpha(&arGamebryoSequenceGeneratorC);
-        entity->m_fSeqWeight = alpha;
+        psequence->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
-            entity->m_fSeqWeight = 0.0f;
+            psequence->m_fSeqWeight = 0.0f;
 
-        NiControllerSequence_Update(entity, arGamebryoSequenceGeneratorC.m_fTime, true);
+        NiControllerSequence_Update(psequence, arGamebryoSequenceGeneratorC.m_fTime, true);
 
-        *arfSequenceLength = (entity->m_fEndKeyTime - entity->m_fBeginKeyTime) / entity->m_fFrequency;
+        *arfSequenceLength = (psequence->m_fEndKeyTime - psequence->m_fBeginKeyTime) / psequence->m_fFrequency;
         return true;
     }
 

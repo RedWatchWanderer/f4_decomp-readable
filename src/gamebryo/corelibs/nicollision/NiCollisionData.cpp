@@ -480,8 +480,8 @@ extern "C" void NiCollisionData_Initialize(NiCollisionData* self, Param* pkData)
     fn(self, arg);
     self->m_ePropagationMode = pkData->unk08;
     if (pkData->unk10 > 0) {
-        void* p = NiBoundingVolume_CreateFromStream(pkData->unk18);
-        NiCollisionData_SetModelSpaceABV(self, p);
+        void* pkBV = NiBoundingVolume_CreateFromStream(pkData->unk18);
+        NiCollisionData_SetModelSpaceABV(self, pkBV);
     }
 }
 }   // namespace ns_NiCollisionData_Initialize

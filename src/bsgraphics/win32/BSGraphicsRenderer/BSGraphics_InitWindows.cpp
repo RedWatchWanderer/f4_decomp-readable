@@ -91,10 +91,10 @@ void InitWindows(const RendererInitOSData &aOSData) {
         width = GetSystemMetrics(SM_CXSCREEN);
         height = GetSystemMetrics(SM_CYSCREEN);
     }
-    DWORD style = BSGraphics_pData->bFullScreen ? WS_POPUP : (BSGraphics_pData->bBorderlessWindow ? WS_POPUP : WS_CAPTION);
+    DWORD dwstyle = BSGraphics_pData->bFullScreen ? WS_POPUP : (BSGraphics_pData->bBorderlessWindow ? WS_POPUP : WS_CAPTION);
     RECT rc;
     SetRect(&rc, 0, 0, width, height);
-    AdjustWindowRect(&rc, style, 0);
+    AdjustWindowRect(&rc, dwstyle, 0);
     BSGraphics_pData->RenderWindowA[0].uiWindowWidth = rc.right - rc.left;
     BSGraphics_pData->RenderWindowA[0].uiWindowHeight = rc.bottom - rc.top;
     if (aOSData.hWnd) {
@@ -107,7 +107,7 @@ void InitWindows(const RendererInitOSData &aOSData) {
         int x = BSGraphics_pData->RenderWindowA[0].iWindowX;
         const char *name = aOSData.pClassName;
         BSGraphics_pData->RenderWindowA[0].hWnd = CreateWindowExA(
-            0, name, name, style, x, y, windowWidth, windowHeight, 0, 0, instance, 0);
+            0, name, name, dwstyle, x, y, windowWidth, windowHeight, 0, 0, instance, 0);
     }
     ShowWindow(BSGraphics_pData->RenderWindowA[0].hWnd, SW_SHOW);
     SetForegroundWindow(BSGraphics_pData->RenderWindowA[0].hWnd);

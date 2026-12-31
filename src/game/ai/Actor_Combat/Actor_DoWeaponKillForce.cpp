@@ -162,9 +162,9 @@ extern const float fBS2HkScaleSC_Actor_Combat;   // fBS2HkScaleSC
 // src: PC_PDB_2019 0x140e074f0
 void Actor::DoWeaponKillForce(Actor* apAggressor, float afDamage, float afForceMultiplier, NiPoint3 const& arHitDirection, NiPoint3 const& arHitLocation, bool abRanged, HitData const* apHitData)
 {
-    NiAVObject* pRoot = GetRoot3D();
+    NiAVObject* p3d = GetRoot3D();
     bool bAllowDeathForce = pCurrentProcess ? pCurrentProcess->GetAllowDeathForce() : true;
-    if (pRoot && bAllowDeathForce) {
+    if (p3d && bAllowDeathForce) {
         NiPoint3 hitPoint;
         if (!abRanged && apAggressor) {
             NiPoint3 dir = -arHitDirection;
@@ -203,13 +203,13 @@ void Actor::DoWeaponKillForce(Actor* apAggressor, float afDamage, float afForceM
         float fForce = CombatFormulas::GetDeathForce(afDamage, abRanged) * afForceMultiplier * fMassFactor;
 
         NiUpdateData UpdateData = { 0.0f, nullptr, 2, 0, 0 };
-        pRoot->UpdateSelected(UpdateData);
+        p3d->UpdateSelected(UpdateData);
 
         hkVector4f loc;
         loc(0) = hitPoint.x * fBS2HkScaleSC_Actor_Combat;
         loc(1) = hitPoint.y * fBS2HkScaleSC_Actor_Combat;
         loc(2) = hitPoint.z * fBS2HkScaleSC_Actor_Combat;
         loc(3) = 0.0f;
-        TESHavokUtilities::AddExplosionImpulse(pRoot, loc, fForce, apHitData);
+        TESHavokUtilities::AddExplosionImpulse(p3d, loc, fForce, apHitData);
     }
 }

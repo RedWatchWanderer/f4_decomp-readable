@@ -18232,12 +18232,12 @@ public:
 void Renderer::ApplyConstantGroupPS(ConstantGroup* apConstantGroup, ConstantGroupLevel aeLevel)
 {
     CheckCurrentThread();
-    RendererShadowState& rState = GetRendererShadowState();
-    if (aeLevel >= CONSTANT_GROUP_LEVEL_COUNT || apConstantGroup->pBuffer != rState.pPixelConstantBuffer[aeLevel])
+    RendererShadowState& rshadowState = GetRendererShadowState();
+    if (aeLevel >= CONSTANT_GROUP_LEVEL_COUNT || apConstantGroup->pBuffer != rshadowState.pPixelConstantBuffer[aeLevel])
     {
         BSGraphics_pContext->PSSetConstantBuffers(aeLevel, 1, &apConstantGroup->pBuffer);
         if (aeLevel < CONSTANT_GROUP_LEVEL_COUNT)
-            rState.pPixelConstantBuffer[aeLevel] = apConstantGroup->pBuffer;
+            rshadowState.pPixelConstantBuffer[aeLevel] = apConstantGroup->pBuffer;
     }
 }
 }
@@ -18337,18 +18337,18 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
     ConstantGroupLevel aeLevel)
 {
     CheckCurrentThread();
-    RendererShadowState* pState = GetCurrentShadowState();
-    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupVS->pBuffer != pState->VSConstantBuffers[aeLevel])
+    RendererShadowState* rshadowState = GetCurrentShadowState();
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupVS->pBuffer != rshadowState->VSConstantBuffers[aeLevel])
     {
         BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroupVS->pBuffer);
         if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
-            pState->VSConstantBuffers[aeLevel] = apConstantGroupVS->pBuffer;
+            rshadowState->VSConstantBuffers[aeLevel] = apConstantGroupVS->pBuffer;
     }
-    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupPS->pBuffer != pState->PSConstantBuffers[aeLevel])
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupPS->pBuffer != rshadowState->PSConstantBuffers[aeLevel])
     {
         BSGraphics_pContext->PSSetConstantBuffers(aeLevel, 1, &apConstantGroupPS->pBuffer);
         if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
-            pState->PSConstantBuffers[aeLevel] = apConstantGroupPS->pBuffer;
+            rshadowState->PSConstantBuffers[aeLevel] = apConstantGroupPS->pBuffer;
     }
 }
 
@@ -18386,12 +18386,12 @@ extern Context* BSGraphics_pDefaultContext;
 
 void BSGraphics_Renderer_ClearTextureStencil(void* unused, uint32_t auiStage)
 {
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.values[auiStage] != 0) {
-        s.values[auiStage] = 0;
-        s.clean = 0;
-        s.dirty |= 1 << auiStage;
-        s.flags |= 1;
+    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    if (rshadowState.values[auiStage] != 0) {
+        rshadowState.values[auiStage] = 0;
+        rshadowState.clean = 0;
+        rshadowState.dirty |= 1 << auiStage;
+        rshadowState.flags |= 1;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_ClearTextureStencil

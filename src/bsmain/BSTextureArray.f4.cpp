@@ -455,18 +455,18 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
     if (stream.eLastError == BSResource::Success) {
       if (!pRendererTexture) {
         BSGraphics_gRenderer.SetTextureLoadLevel(0);
-        BSGraphics::Texture *source = BSGraphics_gRenderer.CreateTextureFromStream(
+        BSGraphics::Texture *pfirstTex = BSGraphics_gRenderer.CreateTextureFromStream(
             &stream, true, m_bIsSRGB, true);
-        if (source) {
+        if (pfirstTex) {
           BSGraphics::Texture *array =
               uiMipCount != ~0u
-                  ? BSGraphics_gRenderer.CreateTextureArrayEmpty(source, uiSliceCount,
+                  ? BSGraphics_gRenderer.CreateTextureArrayEmpty(pfirstTex, uiSliceCount,
                                                           uiMipCount)
-                  : BSGraphics_gRenderer.CreateTextureArrayEmpty(source, uiSliceCount);
+                  : BSGraphics_gRenderer.CreateTextureArrayEmpty(pfirstTex, uiSliceCount);
           if (array) {
             pRendererTexture = array;
-            BSGraphics_gRenderer.AddTextureToArray(source, array, arToLoad.uiIndex);
-            BSGraphics_gRenderer.DecRef(source);
+            BSGraphics_gRenderer.AddTextureToArray(pfirstTex, array, arToLoad.uiIndex);
+            BSGraphics_gRenderer.DecRef(pfirstTex);
             arToLoad.bSuccess = looseLoaded = true;
           }
         }

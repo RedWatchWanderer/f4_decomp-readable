@@ -272,7 +272,7 @@ void BSFaceGenMorphDataHead::ApplyMorphs(unsigned int auiNumMorphs, unsigned int
 {
     FffTriMorphS* morphsA[MAX_MORPHS];
     float morphvaluesA[MAX_MORPHS];
-    FffTriMorphS** pMorph = morphsA;
+    FffTriMorphS** pcurrMorph = morphsA;
     float* pValue = morphvaluesA;
     MemoryManager::AutoScrapBuffer wbuffer(auiNumMorphs * sizeof(WrinkleWeightData*), sizeof(WrinkleWeightData*));
     WrinkleWeightData** pWrinkleWeights = static_cast<WrinkleWeightData**>(wbuffer.pPtr);
@@ -300,7 +300,7 @@ void BSFaceGenMorphDataHead::ApplyMorphs(unsigned int auiNumMorphs, unsigned int
         }
         if (pFound)
         {
-            *pMorph++ = const_cast<FffTriMorphS*>(pFound);
+            *pcurrMorph++ = const_cast<FffTriMorphS*>(pFound);
             *pValue++ = apModifierValues[i];
         }
         if (pWrinkleWeightData && pWrinkleWeightData[apMorphIndices[i]])
@@ -309,7 +309,7 @@ void BSFaceGenMorphDataHead::ApplyMorphs(unsigned int auiNumMorphs, unsigned int
             *pWrinkle++ = 0;
     }
 
-    unsigned int uiNumFound = static_cast<unsigned int>(pMorph - morphsA);
+    unsigned int uiNumFound = static_cast<unsigned int>(pcurrMorph - morphsA);
     if (uiNumFound)
         BSFaceGenMorph::ApplyMorphs(uiNumFound, morphsA, pWrinkleWeights, morphvaluesA, apGeom);
 }
@@ -400,17 +400,17 @@ void BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_GetDiffMorphNames(void* arMo
 {
     TableLock maccess;
     CompactingStore_Accessor_ctor(&maccess);
-    uint32_t count = rTri->count;
-    if (count > 0xB0)
-        count = 0xB0;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t uisize = rTri->count;
+    if (uisize > 0xB0)
+        uisize = 0xB0;
+    for (uint32_t i = 0; i < uisize; ++i)
     {
-        const void* name = FffTriFileDataS_GetDiffMorph(rTri, &maccess, i);
-        if (name)
+        const void* pm = FffTriFileDataS_GetDiffMorph(rTri, &maccess, i);
+        if (pm)
         {
             void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(arMorphNamesA);
             if (slot)
-                BSFixedString_ctor_2(slot, name);
+                BSFixedString_ctor_2(slot, pm);
         }
     }
     CompactingStore_Accessor_dtor(&maccess);
@@ -719,16 +719,16 @@ protected:
 BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) throw() : NiExtraData(BSFaceGenBaseMorphExtraData_sTag)
 {
     MemoryContextScope scope(0x50);
-    BSDynamicTriShape* pDynamicShape = apMesh->IsDynamicTriShape();
-    if (pDynamicShape) {
-        iVertsCount = iVertsModelCount = pDynamicShape->usNumVertices;
+    BSDynamicTriShape* pdtri = apMesh->IsDynamicTriShape();
+    if (pdtri) {
+        iVertsCount = iVertsModelCount = pdtri->usNumVertices;
         AllocateBaseVerts();
         CompactingStore::Accessor maccess;
         NiPoint3* pDest = pBaseVerts;
-        const unsigned short* pSource = BSDynamicTriShape_LockDynamicDataForRead(pDynamicShape);
-        BSGraphics::Utility::ConvertHALFToNiPoint3Stream(pSource, pDest, iVertsCount,
-            (unsigned int)(pDynamicShape->uiVertexDesc >> 2) & 0x3c);
-        pDynamicShape->UnlockDynamicData();
+        const unsigned short* ppositions = BSDynamicTriShape_LockDynamicDataForRead(pdtri);
+        BSGraphics::Utility::ConvertHALFToNiPoint3Stream(ppositions, pDest, iVertsCount,
+            (unsigned int)(pdtri->uiVertexDesc >> 2) & 0x3c);
+        pdtri->UnlockDynamicData();
     } else {
         pBaseVerts = 0;
         iVertsCount = 0;
@@ -805,12 +805,12 @@ extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(BSFaceGenBaseMo
     if (apGeom == nullptr) {
         return;
     }
-    void* rdi = BSDynamicTriShape_LockDynamicDataForRead(apGeom);
+    void* ppositions = BSDynamicTriShape_LockDynamicDataForRead(apGeom);
     uint64_t ebx = apGeom->unk150;
     uint8_t maccess[0x10];
     ebx = (ebx >> 2) & 0x3c;
     CompactingStore_Accessor_ctor(maccess);
-    BSGraphics_Utility_ConvertHALFToNiPoint3Stream(rdi, self->pBaseVerts, self->iVertsModelCount, static_cast<uint32_t>(ebx));
+    BSGraphics_Utility_ConvertHALFToNiPoint3Stream(ppositions, self->pBaseVerts, self->iVertsModelCount, static_cast<uint32_t>(ebx));
     BSDynamicTriShape_UnlockDynamicData(apGeom);
     CompactingStore_Accessor_dtor(maccess);
 }
@@ -890,11 +890,11 @@ int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* a
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = ExtractWrinkleDataFunctor_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = ExtractWrinkleDataFunctor_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -1226,9 +1226,9 @@ public:
 template <>
 uint32_t BSTArray<uint8_t, BSTSmallArrayHeapAllocator<4>>::Add(uint8_t&& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>> func(this);
-    uint32_t idx = AddUninitialized(func, GetCapacity(), sizeof(uint8_t));
-    ::new (static_cast<uint8_t*>(GetData()) + idx) uint8_t(amValue);
-    return idx;
+    uint32_t iindex = AddUninitialized(func, GetCapacity(), sizeof(uint8_t));
+    ::new (static_cast<uint8_t*>(GetData()) + iindex) uint8_t(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Add
 

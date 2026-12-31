@@ -39,12 +39,12 @@ public:
 // src: RTTI
 bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& aBound) {
     float sphereDistance = (aBound.center - sphere.center).Length();
-    float planeDistance = plane.Distance(aBound.center);
+    float fplanedist = plane.Distance(aBound.center);
     if (sphereDistance - aBound.radius - sphere.radius < 0.0f) {
-        if (planeDistance - aBound.radius < 0.0f)
+        if (fplanedist - aBound.radius < 0.0f)
             return true;
-        int side = planeDistance < 0.0f ? 2 : (planeDistance > 0.0f ? 1 : 0);
-        if (spBackAccumulator_m_pObject || side == 1)
+        int iboundside = fplanedist < 0.0f ? 2 : (fplanedist > 0.0f ? 1 : 0);
+        if (spBackAccumulator_m_pObject || iboundside == 1)
             return true;
     }
     return false;
@@ -96,16 +96,16 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
     NiPoint3 kDiff = arBound.m_kCenter - kCameraBound.m_kCenter;
     float fBoundDist = kDiff.Length() - arBound.m_fRadius - kCameraBound.m_fRadius;
     // signed distance of the bound's centre from the camera plane
-    float fPlaneDist = arBound.m_kCenter.x * kCameraPlane.m_kNormal.x + arBound.m_kCenter.y * kCameraPlane.m_kNormal.y + arBound.m_kCenter.z * kCameraPlane.m_kNormal.z - kCameraPlane.m_fConstant;
+    float fplanedist = arBound.m_kCenter.x * kCameraPlane.m_kNormal.x + arBound.m_kCenter.y * kCameraPlane.m_kNormal.y + arBound.m_kCenter.z * kCameraPlane.m_kNormal.z - kCameraPlane.m_fConstant;
     if (fBoundDist < 0.0f) {
-        if (fPlaneDist - arBound.m_fRadius < 0.0f) {
+        if (fplanedist - arBound.m_fRadius < 0.0f) {
             // the bound reaches across the plane: both accumulators, or the only one there is
             uiResult = spBackAccumulator.m_pObject ? 3 : 1;
         } else {
             // the bound lies entirely on one side of the plane: 1 in front of it, 0 on it, 2 behind it
-            int iSide = (fPlaneDist < 0.0f) ? 2 : ((fPlaneDist > 0.0f) ? 1 : 0);
+            int iboundside = (fplanedist < 0.0f) ? 2 : ((fplanedist > 0.0f) ? 1 : 0);
             // the main accumulator takes what is in front of the plane, the back accumulator what is not
-            uiResult = iSide == 1 ? 1 : 2;
+            uiResult = iboundside == 1 ? 1 : 2;
             if (!spBackAccumulator.m_pObject && uiResult == 2)
                 uiResult = 0;
         }

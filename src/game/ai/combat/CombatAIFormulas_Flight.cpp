@@ -105,10 +105,10 @@ extern "C" float fCombatHoverTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcHoverTime()
 {
-    void* obj = Actor_GetCombatStyle();
-    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xCC);
-    float v = CombatAIFormulas_Interpolate(t, fCombatHoverTimeMin_uValue_str, fCombatHoverTimeMax_uValue_str);
-    return BSRandom_Float(fCombatHoverTimeMin_uValue_str, v);
+    void* pcombatStyle = Actor_GetCombatStyle();
+    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xCC);
+    float fmaxtime = CombatAIFormulas_Interpolate(t, fCombatHoverTimeMin_uValue_str, fCombatHoverTimeMax_uValue_str);
+    return BSRandom_Float(fCombatHoverTimeMin_uValue_str, fmaxtime);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverTime
 
@@ -122,10 +122,10 @@ extern "C" float fCombatHoverStrafeTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcHoverStrafeTime()
 {
-    void* obj = Actor_GetCombatStyle();
-    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xCC);
-    float v = CombatAIFormulas_Interpolate(t, fCombatHoverStrafeTimeMin_uValue_str, fCombatHoverStrafeTimeMax_uValue_str);
-    return BSRandom_Float(fCombatHoverStrafeTimeMin_uValue_str, v);
+    void* pcombatStyle = Actor_GetCombatStyle();
+    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xCC);
+    float fmaxtime = CombatAIFormulas_Interpolate(t, fCombatHoverStrafeTimeMin_uValue_str, fCombatHoverStrafeTimeMax_uValue_str);
+    return BSRandom_Float(fCombatHoverStrafeTimeMin_uValue_str, fmaxtime);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverStrafeTime
 
@@ -152,10 +152,10 @@ extern "C" float fCombatGroundAttackTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 {
-    void* obj = Actor_GetCombatStyle();
-    float xmm0 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xd0);
-    float result = CombatAIFormulas_Interpolate(xmm0, fCombatGroundAttackTimeMin_uValue_str, fCombatGroundAttackTimeMax_uValue_str);
-    return BSRandom_Float(fCombatGroundAttackTimeMin_uValue_str, result);
+    void* pcombatStyle = Actor_GetCombatStyle();
+    float xmm0 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xd0);
+    float fmaxtime = CombatAIFormulas_Interpolate(xmm0, fCombatGroundAttackTimeMin_uValue_str, fCombatGroundAttackTimeMax_uValue_str);
+    return BSRandom_Float(fCombatGroundAttackTimeMin_uValue_str, fmaxtime);
 }
 }   // namespace ns_CombatAIFormulas_CalcGroundAttackTime
 
@@ -193,8 +193,8 @@ float BSRandom_Float(float a, float b);
 
 float CombatAIFormulas_CalcPerchAttackTime()
 {
-    Settings* settings = Actor_GetCombatStyle();
-    return BSRandom_Float(fCombatPerchAttackTimeMin_uValue_str, LerpByFactor(settings->unkD8, fCombatPerchAttackTimeMin_uValue_str, fCombatPerchAttackTimeMax_uValue_str));
+    Settings* pcombatStyle = Actor_GetCombatStyle();
+    return BSRandom_Float(fCombatPerchAttackTimeMin_uValue_str, LerpByFactor(pcombatStyle->unkD8, fCombatPerchAttackTimeMin_uValue_str, fCombatPerchAttackTimeMax_uValue_str));
 }
 }   // namespace ns_CombatAIFormulas_CalcPerchAttackTime
 

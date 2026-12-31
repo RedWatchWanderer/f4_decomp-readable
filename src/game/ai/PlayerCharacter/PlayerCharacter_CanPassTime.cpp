@@ -614,9 +614,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // src: PC_PDB_2019 0x140e9c1e0
 bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMessage, bool aAllowWaitWhileJumping)
 {
-    TESFurniture* pFurniture = 0;
+    TESFurniture* pfurn = 0;
     bool bCanPassTime;
-    if (apBedRef && apBedRef->IsFurniture() && (pFurniture = static_cast<TESFurniture*>(apBedRef->data.pObjectReference), apBedRef->HasKeyword(CantWaitKeyword_DO_pForm, 0)))
+    if (apBedRef && apBedRef->IsFurniture() && (pfurn = static_cast<TESFurniture*>(apBedRef->data.pObjectReference), apBedRef->HasKeyword(CantWaitKeyword_DO_pForm, 0)))
     {
         bCanPassTime = false;
     }
@@ -681,9 +681,9 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepDefault_uValue_str : sNoWaitDefault_uValue_str, "UIMenuCancel", true, true);
     }
 
-    else if (!pFurniture)
+    else if (!pfurn)
         bCanPassTime = true;
-    else if (!pFurniture->CanSitOn() && !pFurniture->CanSleepOn())
+    else if (!pfurn->CanSitOn() && !pfurn->CanSleepOn())
         ;
     else if ((pProcess = pPlayer_2->pCurrentProcess) && pProcess->GetOccupiedFurniture() == apBedRef->GetHandle())
         bCanPassTime = true;
@@ -693,10 +693,10 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
         bCanPassTime = true;
     else
     {
-        BGSLocation* pLocation = GetCurrentLocation();
-        if (pLocation)
+        BGSLocation* plocation = GetCurrentLocation();
+        if (plocation)
         {
-            bCanPassTime = pLocation->bCleared;
+            bCanPassTime = plocation->bCleared;
         }
         else
         {

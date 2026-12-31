@@ -368,29 +368,29 @@ void BGSScene::RunScene() throw() {
     }
   } else {
     if (!pPlayer_2->GetCurrentScene() && QAllowDialogueCamera()) {
-      BGSScene *other = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer_2);
-      if (!other)
+      BGSScene *pscene = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer_2);
+      if (!pscene)
         pPlayer_2->pAllowDialogueCameraScene = this;
-      else if (other != this) {
+      else if (pscene != this) {
         PlayerCharacter *player = pPlayer_2;
         float previous =
-            TESObjectREFR_GetDistanceFromPoint(player, other->FindSceneCenterPoint(false));
+            TESObjectREFR_GetDistanceFromPoint(player, pscene->FindSceneCenterPoint(false));
         float current = TESObjectREFR_GetDistanceFromPoint(player, FindSceneCenterPoint(false));
         if (previous > current)
           pPlayer_2->pAllowDialogueCameraScene = this;
       }
     }
-    BGSScenePhase *phase = PhasesA[iCurrentActivePhase];
-    if (phase) {
-      if (!phase->bActive) {
-        if ((!phase->IsOptional() && flag(9)) ||
-            (phase->IsOptional() && !flag(9)) ||
-            (!phase->StartPhase(this, iCurrentActivePhase) &&
-             !phase->bScriptEndRun))
+    BGSScenePhase *pphase = PhasesA[iCurrentActivePhase];
+    if (pphase) {
+      if (!pphase->bActive) {
+        if ((!pphase->IsOptional() && flag(9)) ||
+            (pphase->IsOptional() && !flag(9)) ||
+            (!pphase->StartPhase(this, iCurrentActivePhase) &&
+             !pphase->bScriptEndRun))
           ++iCurrentActivePhase;
       } else {
         UpdateCurrentPhaseActions();
-        if (phase->EndPhase(this, iCurrentActivePhase, flag(1))) {
+        if (pphase->EndPhase(this, iCurrentActivePhase, flag(1))) {
           if (IsPlayerDialogue())
             MenuTopicManager_ComputeCenterPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
           ++iCurrentActivePhase;

@@ -305,8 +305,8 @@ EquippedWeaponData::EquippedWeaponData(Actor* apActor, const BGSObjectInstanceT<
       pAttackSoundData(0), bReverbSoundIsTail(false)
 {
     TESObjectWEAP::InstanceData* pData = arWeapon.GetInstanceData();
-    BGSAimModel* pAimModelForm = pData ? pData->pAimModel : arWeapon.GetObject()->weaponData.pAimModel;
-    pAimModel = pAimModelForm ? new AimModel(*apActor, pAimModelForm->AimModelData) : 0;
+    BGSAimModel* pweaponAimModel = pData ? pData->pAimModel : arWeapon.GetObject()->weaponData.pAimModel;
+    pAimModel = pweaponAimModel ? new AimModel(*apActor, pweaponAimModel->AimModelData) : 0;
     PreloadWeapon(apActor, arWeapon);
     SetupFireSounds(*apActor, arWeapon);
     uint8_t eType = arWeapon.GetObject()->weaponData.eType;
@@ -546,8 +546,8 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                     pInst = rEntry.spExtra->GetInstanceData();
                 else
                     pInst = 0;
-                int iValue = TESValueForm::GetFormValue(pObj, pInst);
-                if (!IsDead(spref, false) && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= iValue) {
+                int ivalue = TESValueForm::GetFormValue(pObj, pInst);
+                if (!IsDead(spref, false) && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= ivalue) {
                     Actor* pSeller = AsActor(spref);
                     if (!pSeller) {
                         TESNPC* pNPC = dynamic_cast<TESNPC*>(TESObjectREFR_GetOwner(spref));
@@ -558,7 +558,7 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                         }
                     }
                     if (pSeller && bAllowBuy && Actor_CalculateSellsBuysObject(pSeller, pObj, false, false, false, false)
-                        && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= iValue) {
+                        && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= ivalue) {
                         if (!IsPlayerTeammate(arResults.pActor)) {
                             rEntry.eType = ACQUIRE_TYPE_BUY_NPC;
                             rEntry.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
@@ -809,16 +809,16 @@ inline Actor* AsActor(TESForm* apForm)
 
 void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
-    if (pPackage != nullptr)
+    TESPackage* pPack = GetPackageThatIsRunning();
+    if (pPack != nullptr)
     {
-        int iTargetCount = 1;
-        if (pPackage->pPackTarg != nullptr)
-            iTargetCount = pPackage->GetInitialTargetCount();
-        PackageTarget* pPackTarg = pPackage->pPackTarg;
+        int ainumb = 1;
+        if (pPack->pPackTarg != nullptr)
+            ainumb = pPack->GetInitialTargetCount();
+        PackageTarget* pPackTarg = pPack->pPackTarg;
         NiPointer<TESObjectREFR> sptarget;
         ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
-        if (pPackage->PackData.cPackType == 0 && pPackTarg != nullptr
+        if (pPack->PackData.cPackType == 0 && pPackTarg != nullptr
             && pPackTarg->GetTargObjectType() == PACKAGE_OBJECT_WORN_ITEMS)
         {
             ProcessActivate_MiddleHigh(apActor, true);
@@ -839,20 +839,20 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             }
             return;
         }
-        if (CheckIfHasObject_LowOrMiddleHigh(apActor, iTargetCount))
+        if (CheckIfHasObject_LowOrMiddleHigh(apActor, ainumb))
         {
             MiddleHighProcessData* pMiddleHigh = this->pMiddleHigh;
             if (pMiddleHigh != nullptr && pMiddleHigh->RunOncePackage.pPackage != nullptr)
             {
-                if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
+                if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, 2);
                 else
                     AddToProcedureIndexRunning(apActor, 1);
             }
-            else if (pPackage->IsActorAtLocation(apActor, false, real_bf800000, false)
-                || pPackage->PackData.cPackType == 2)
+            else if (pPack->IsActorAtLocation(apActor, false, real_bf800000, false)
+                || pPack->PackData.cPackType == 2)
             {
-                if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
+                if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, 2);
                 else
                     AddToProcedureIndexRunning(apActor, 1);
@@ -891,7 +891,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             }
             else
             {
-                PackageTarget* pTarget = pPackage->pPackTarg;
+                PackageTarget* pTarget = pPack->pPackTarg;
                 ObjectRefHandle result;
                 const ObjectRefHandle& hPackTarget = *pTarget->GetTargReference(&result);
                 NiPointer<TESObjectREFR> sppacktarget;
@@ -908,20 +908,20 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             }
             if (apActor->GetCurrentProcessType() != 1 || apActor->GetDesiredProcessLevel() != 1)
                 return;
-            if (CheckIfHasObject_LowOrMiddleHigh(apActor, iTargetCount))
+            if (CheckIfHasObject_LowOrMiddleHigh(apActor, ainumb))
             {
                 MiddleHighProcessData* pMiddleHigh = this->pMiddleHigh;
                 if (pMiddleHigh != nullptr && pMiddleHigh->RunOncePackage.pPackage != nullptr)
                 {
-                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
+                    if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                         AddToProcedureIndexRunning(apActor, 2);
                     else
                         AddToProcedureIndexRunning(apActor, 1);
                 }
-                else if (pPackage->IsActorAtLocation(apActor, false, real_bf800000, false)
-                    || pPackage->PackData.cPackType == 2)
+                else if (pPack->IsActorAtLocation(apActor, false, real_bf800000, false)
+                    || pPack->PackData.cPackType == 2)
                 {
-                    if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
+                    if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                         AddToProcedureIndexRunning(apActor, 2);
                     else
                         AddToProcedureIndexRunning(apActor, 1);

@@ -219,7 +219,7 @@ float GetTotalBuoyancy(const hknpBody& arBody)
 {
     float buoyancy = 0.0f;
     if (arBody.m_shape->m_flags & hknpShape::IS_COMPOSITE) {
-        int count = 0;
+        int icount = 0;
         for (hknpShapeKeyIterator<64> it(*arBody.m_shape, hknpShape::GetShapeKeysConfig());
              it.isValid(); it.next()) {
             const unsigned int materialId = bhkUtilFunctions::GetMaterialForShape(arBody.m_shape, it.getKey());
@@ -228,10 +228,10 @@ float GetTotalBuoyancy(const hknpBody& arBody)
             if (material)
                 shapeBuoyancy = material->fBuoyancy;
             buoyancy += shapeBuoyancy;
-            ++count;
+            ++icount;
         }
-        if (count > 0)
-            buoyancy /= static_cast<float>(count);
+        if (icount > 0)
+            buoyancy /= static_cast<float>(icount);
     } else {
         const unsigned int materialId = bhkUtilFunctions::GetMaterialForShape(arBody.m_shape, ~0u);
         buoyancy = 0.0f;
@@ -281,8 +281,8 @@ Result0* BGSMaterialType_GetMaterialFromID();
 
 float TESHavokUtilities_GetMaterialBuoyancy()
 {
-	Result0* materialFromID = BGSMaterialType_GetMaterialFromID();
-	Result0* v0 = materialFromID;
+	Result0* pmat = BGSMaterialType_GetMaterialFromID();
+	Result0* v0 = pmat;
 	if (v0)
 	{
 	return v0->f78;
@@ -400,31 +400,31 @@ bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* object);
 namespace TESHavokUtilities {
 // src: PC_PDB_2019 0x14063bbe0
 bool NotifyReferenceOfDynamicMovement(const TESObjectREFR& arRefr, bool aEnable) {
-    bool updated = false;
-    NiAVObject* object = arRefr.Get3D();
-    bhkNPCollisionObjectBase* collision = nullptr;
+    bool bnotificationChanged = false;
+    NiAVObject* p3d = arRefr.Get3D();
+    bhkNPCollisionObjectBase* pcolObj = nullptr;
     if (arRefr.AsActor()) {
-        collision = bhkUtilFunctions::FindFirstCollisionObject(object);
-    } else if (object && object->collisionObject) {
-        collision = bhkNPCollisionObject::GetbhkNPCollisionObject(object);
-        if (!collision) {
-            NiCollisionObject* attached = object->collisionObject;
+        pcolObj = bhkUtilFunctions::FindFirstCollisionObject(p3d);
+    } else if (p3d && p3d->collisionObject) {
+        pcolObj = bhkNPCollisionObject::GetbhkNPCollisionObject(p3d);
+        if (!pcolObj) {
+            NiCollisionObject* attached = p3d->collisionObject;
             if (attached) {
                 const NiRTTI* type = attached->GetRTTI();
                 if (type && type->DerivesFrom(bhkNPCollisionProxyObject_ms_RTTI)) {
-                    collision = static_cast<bhkNPCollisionProxyObject*>(object->collisionObject);
+                    pcolObj = static_cast<bhkNPCollisionProxyObject*>(p3d->collisionObject);
                 }
             }
         }
     }
-    if (collision && collision->IsDynamicMoving() != aEnable) {
-        updated = true;
-        collision->SetDynamicMoving(aEnable);
+    if (pcolObj && pcolObj->IsDynamicMoving() != aEnable) {
+        bnotificationChanged = true;
+        pcolObj->SetDynamicMoving(aEnable);
         if (aEnable) {
-            collision->MarkMovementChanged();
+            pcolObj->MarkMovementChanged();
         }
     }
-    return updated;
+    return bnotificationChanged;
 }
 }
 }   // namespace ns_TESHavokUtilities_NotifyReferenceOfDynamicMovement
@@ -758,14 +758,14 @@ namespace TESHavokUtilities
 bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D)
 {
     enum { FORM_TYPE_ACTOR = 0x41 };
-    bool bRagDoll = false;
-    const Actor* pActor = 0;
+    bool bretval = false;
+    const Actor* pactor = 0;
     if (apRef)
-        pActor = apRef->cFormType == FORM_TYPE_ACTOR ? static_cast<const Actor*>(apRef) : 0;
-    if (pActor)
+        pactor = apRef->cFormType == FORM_TYPE_ACTOR ? static_cast<const Actor*>(apRef) : 0;
+    if (pactor)
     {
-        if (apRef->IsDead(false) || pActor->IsKnockedOut())
-            bRagDoll = true;
+        if (apRef->IsDead(false) || pactor->IsKnockedOut())
+            bretval = true;
     }
     else
     {
@@ -773,9 +773,9 @@ bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D)
         const int ragDollMask = 0x48;
         const int ragDollFlags = pFlags ? (pFlags->m_iValue & ragDollMask) : 0;
         if (ragDollFlags == ragDollMask)
-            bRagDoll = true;
+            bretval = true;
     }
-    return bRagDoll;
+    return bretval;
 }
 }
 }   // namespace ns_TESHavokUtilities_Should3DRagDoll
@@ -3008,8 +3008,8 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
 
         Node* node = apAVObject->AsNode();
         if (node) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -3048,21 +3048,21 @@ int TEShavokUtilities_lambda_4e443c26_operator_call(Context* context, Node* node
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = TEShavokUtilities_lambda_4e443c26_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = TEShavokUtilities_lambda_4e443c26_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(item, visitor);
                 }
             }
@@ -3099,21 +3099,21 @@ int TEShavokUtilities_lambda_622235e1_operator_call(Context* context, Node* node
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = TEShavokUtilities_lambda_622235e1_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = TEShavokUtilities_lambda_622235e1_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(item, visitor);
                 }
             }
@@ -3186,14 +3186,14 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        NiCollisionObject* col = apAVObject->colObj;
-        if (col && col->Check()) {
-            res = visitor(col);
+        NiCollisionObject* pcolObj = apAVObject->colObj;
+        if (pcolObj && pcolObj->Check()) {
+            res = visitor(pcolObj);
         }
         NiNode* node = apAVObject->IsNode();
         if (node) {
-            uint32_t count = node->childrenCount;
-            for (uint32_t i = 0; i < count && res != 1; ++i) {
+            uint32_t icount = node->childrenCount;
+            for (uint32_t i = 0; i < icount && res != 1; ++i) {
                 NiAVObject* child = node->children[i];
                 res = Traverse(child, visitor);
             }

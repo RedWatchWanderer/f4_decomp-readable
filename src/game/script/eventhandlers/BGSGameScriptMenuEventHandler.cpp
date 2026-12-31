@@ -2020,9 +2020,9 @@ namespace GameScript
         // src: PC_PDB_2019 0x141338b00
         bool LoadListeners(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, BSTArray<BSTSmartPointer<BSScript::Object>, BSTArrayHeapAllocator>& arListenerArray, bool& arDataValid) throw()
         {
-            uint32_t uiCount = 0;
-            bool bResult = aStorage.ReadValue(uiCount) == BSStorageDefs::kSuccess;
-            for (uint32_t i = 0; i < uiCount && bResult; ++i)
+            uint32_t count = 0;
+            bool bResult = aStorage.ReadValue(count) == BSStorageDefs::kSuccess;
+            for (uint32_t i = 0; i < count && bResult; ++i)
             {
                 uint64_t hObject;
                 if (aStorage.Read(sizeof(hObject), &hObject) == BSStorageDefs::kSuccess)
@@ -3059,14 +3059,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove keyed by a pooled handle: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterTableKey* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -3084,10 +3084,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList
 
@@ -4057,11 +4057,11 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptMenuEventHandler(ChainTable* table
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptMenuEventHandler
 
@@ -4115,10 +4115,10 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
 {
     TableEntry* entries = table->entries;
     if (entries) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entries->flag != 0) {
                     aFunctor(entries, &entries->value);
                     EventRegistrationObjectList* value = entries->value;
@@ -4132,7 +4132,7 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
                     entries->name.~BSFixedString();
                 }
                 ++entries;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -6361,7 +6361,7 @@ void BSTScatterTableKernel_SetAt_BGSGameScriptMenuEventHandler_2(ScatterTable* t
 void BSTScatterTableBase_Rehash_EventRegistrationObjectList(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
+	ScatterEntry* poldTable = table->entries;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6380,24 +6380,24 @@ void BSTScatterTableBase_Rehash_EventRegistrationObjectList(ScatterTable* table)
 			++slot;
 		}
 	}
-	if (!oldEntries)
+	if (!poldTable)
 		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
+	ScatterEntry* pentry = poldTable;
+	uint32_t uioldsize = oldCapacity;
+	while (uioldsize)
 	{
-		--remaining;
-		if (entry->next)
+		--uioldsize;
+		if (pentry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BGSGameScriptMenuEventHandler_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+			BSTScatterTableKernel_SetAt_BGSGameScriptMenuEventHandler_2(table, table->entries, hash, pentry);
 		}
-		++entry;
+		++pentry;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_EventRegistrationObjectList
 
@@ -6651,11 +6651,11 @@ Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_EventRegistrationObjectL
                 // Last link of its chain: unlink it from its predecessor and free the slot itself.
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                Entry* prev = &entries[hash & (capacity - 1)];
-                if (prev != entry) {
-                    while (prev->next != entry)
-                        prev = prev->next;
-                    prev->next = sentinel;
+                Entry* pprev = &entries[hash & (capacity - 1)];
+                if (pprev != entry) {
+                    while (pprev->next != entry)
+                        pprev = pprev->next;
+                    pprev->next = sentinel;
                 }
                 removed = entry;
                 ++entry;
@@ -6785,27 +6785,27 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptMenuEventHandler_2(HashTable* tabl
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_EventRegistrationObjectList(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_EventRegistrationObjectList(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

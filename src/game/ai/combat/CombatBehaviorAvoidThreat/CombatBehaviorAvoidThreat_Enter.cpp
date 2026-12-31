@@ -399,8 +399,8 @@ void CombatBehaviorAvoidThreat::Enter() {
       const float extra = fCombatAvoidThreatStraightPathBufferDistance_uValue_str;
       float total = Actor_GetRadius(spattacker.actor) + clearance + extra;
       NiPoint3 endLocation = ToPoint(Add(spattacker.actor->data.Location, SimdPoint(diff * total)));
-      float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, CombatPath::kAvoidThreat);
-      if (CombatUtilities_CheckStraightPath(spattacker.actor, spattacker.actor->data.Location, endLocation, speed,
+      float fspeed = CombatPath_CalculateSpeed_Actor(spattacker.actor, CombatPath::kAvoidThreat);
+      if (CombatUtilities_CheckStraightPath(spattacker.actor, spattacker.actor->data.Location, endLocation, fspeed,
                         clearance) &&
           SaferDestination(spattacker.actor, endLocation, context->pThreat, fThreatScore,
                            fCombatAvoidThreatThreatScorePercentage_uValue_str)) {

@@ -239,11 +239,11 @@ void CombatBehaviorLand::Enter() {
     CombatController *c = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorRef spattacker(
         ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
-    bool injured = Actor_GetInjured(spattacker.actor);
+    bool binjured = Actor_GetInjured(spattacker.actor);
     const NiPoint3 &position =
-        injured ? pPlayer_2->location : spattacker.actor->location;
+        binjured ? pPlayer_2->location : spattacker.actor->location;
     TESObjectREFR *marker = 0;
-    if (fDistance != FLT_MAX && injured) {
+    if (fDistance != FLT_MAX && binjured) {
       TESObjectREFR *pclosestLandMarker = 0;
       TESObjectREFR *pclosestCrashMarker = 0;
       Actor_FindClosestLandingZones(spattacker.actor, position, pclosestLandMarker,
@@ -258,7 +258,7 @@ void CombatBehaviorLand::Enter() {
         marker = pclosestLandMarker;
     } else {
       TESObjectREFR *closest =
-          Actor_FindClosestLandingZone(spattacker.actor, position, true, injured);
+          Actor_FindClosestLandingZone(spattacker.actor, position, true, binjured);
       if (closest &&
           distanceSquared2D(closest, position) < fDistance * fDistance)
         marker = closest;

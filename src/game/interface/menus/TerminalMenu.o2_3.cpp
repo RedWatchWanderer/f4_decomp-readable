@@ -128,29 +128,29 @@ public:
 // src: PC_PDB_2019 0x140bca870
 bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
   UI *pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-  bool bHandled = false;
+  bool bhandled = false;
   if (pUI->GetMenuOpen(InterfaceStrings::QMessageBoxMenu())) {
     if (arEventName == QCancel()) {
       UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
       pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_HIDE);
-      bHandled = true;
+      bhandled = true;
     }
   } else if (arEventName == QCancel()) {
     if (bActive) {
       if (eMode == MODE_4) {
         menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
         SetMode(MODE_3);
-        bHandled = true;
+        bhandled = true;
       } else if (stack.size == 0) {
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_HIDE);
-        bHandled = true;
+        bhandled = true;
       } else if (eMode == MODE_3) {
         TerminalMenuUtils_pTerminalObj = stack.back();
         --stack.size;
         UpdateBackButtonText();
         PopulateList();
-        bHandled = true;
+        bhandled = true;
       }
     }
   } else if (eMode != MODE_7) {
@@ -158,12 +158,12 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
       if (eMode == MODE_1) {
         if (IsTextAnimating()) {
           menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
-          bHandled = true;
+          bhandled = true;
         } else if (eMode == MODE_1) {
           if ((HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
             HackingGame::MakeSelection();
             UIUtils::PlayMenuSound("UITerminalCharEnter");
-            bHandled = true;
+            bhandled = true;
           }
         }
       } else if (eMode == MODE_2 || eMode == MODE_4) {
@@ -173,16 +173,16 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
           SetMode(MODE_3);
         else
           menuObj.Invoke("DisplayTextNextPage", 0, 0, 0);
-        bHandled = true;
+        bhandled = true;
       } else if (eMode == MODE_5) {
         SetMode(MODE_3);
-        bHandled = true;
+        bhandled = true;
       }
     } else if (arEventName == UserEvents::QXButton()) {
       if (TerminalMenuUtils_bHolotapeButtonVisible && TerminalMenuUtils_bHolotapeButtonEnabled)
-        bHandled = OnHolotapeActivate();
+        bhandled = OnHolotapeActivate();
     }
   }
-  return bHandled;
+  return bhandled;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

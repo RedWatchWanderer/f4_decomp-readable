@@ -284,8 +284,8 @@ protected:
 // src: PC_PDB_2019 0x140a0de60
 bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 {
-    bool r = HUDMeter::ProcessHUDMessage(arHUDDataBase);
-    if (!r && arHUDDataBase.eClassType == HUD_DATA)
+    bool bretVal = HUDMeter::ProcessHUDMessage(arHUDDataBase);
+    if (!bretVal && arHUDDataBase.eClassType == HUD_DATA)
     {
         FormLike* f = GetForm();
         unsigned int val = arHUDDataBase.m_value;
@@ -298,16 +298,16 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
             else if (arHUDDataBase.MessageType == HUDCRC32_HDT_FLASH_METER)
             {
                 BeginFlashingMeterBar();
-                r = true;
+                bretVal = true;
             }
             else if (arHUDDataBase.MessageType == HUDCRC32_HDT_REFRESH_METERS)
             {
                 SetFlag(true);
-                r = false;
+                bretVal = false;
             }
         }
     }
-    return r;
+    return bretVal;
 }
 }   // namespace ns_HUDActorValueMeterBase_ProcessHUDMessage
 

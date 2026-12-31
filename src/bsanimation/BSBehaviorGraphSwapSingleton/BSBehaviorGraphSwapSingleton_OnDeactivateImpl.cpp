@@ -66,17 +66,17 @@ void hkbStateMachine_removeState(hkbStateMachine* pStateMachine, int iStateID);
 // src: PC_PDB_2019 0x1416f4580
 void BSBehaviorGraphSwapSingleton::OnDeactivateImpl(const hkbContext& arContext, BSBehaviorGraphSwapGenerator& arSwapGenerator)
 {
-    hkbBehaviorGraph* pRootBehavior = arContext.m_rootBehavior;
-    if (pRootBehavior == nullptr)
-        pRootBehavior = arContext.m_character->m_behaviorGraph.val();
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior;
+    if (prootBehavior == nullptr)
+        prootBehavior = arContext.m_character->m_behaviorGraph.val();
 
-    BShkbAnimationGraph* pGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(&arContext);
-    if (pRootBehavior != nullptr)
+    BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(&arContext);
+    if (prootBehavior != nullptr)
     {
-        if (pGraph == nullptr)
+        if (panimationGraph == nullptr)
             return;
 
-        BShkbAnimationGraphSwapData* pSwapData = pGraph->pSwapData;
+        BShkbAnimationGraphSwapData* pSwapData = panimationGraph->pSwapData;
         if (pSwapData != nullptr)
         {
             BSAutoLock<BSSpinLock> kLock(*pSwapData->rInstanceDataLock);
@@ -90,7 +90,7 @@ void BSBehaviorGraphSwapSingleton::OnDeactivateImpl(const hkbContext& arContext,
                 {
                     if (!static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].IsInUse() ||
                         !static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].bWaitingForRemove ||
-                        !TryRemoveBehaviorGraphSwap(pGraph, pSwapData, uiIndex))
+                        !TryRemoveBehaviorGraphSwap(panimationGraph, pSwapData, uiIndex))
                     {
                         ++uiIndex;
                         continue;
@@ -104,6 +104,6 @@ void BSBehaviorGraphSwapSingleton::OnDeactivateImpl(const hkbContext& arContext,
         }
     }
 
-    if (pGraph != nullptr)
-        pGraph->bQueuedRelinkGlobalTransitions = true;
+    if (panimationGraph != nullptr)
+        panimationGraph->bQueuedRelinkGlobalTransitions = true;
 }

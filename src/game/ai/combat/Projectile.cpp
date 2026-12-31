@@ -240,7 +240,7 @@ struct ImpactCreation {
 Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollisionResult const& arResult, bool abSpellCast)
 {
     int bTriggerHit = 0;
-    bhkWorld* pWorld;
+    bhkWorld* pphysicsWorld;
 
     pCollidee = apCollidee;
     CollisionFilter = 0;
@@ -249,9 +249,9 @@ Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollis
     ContactNormal.v = arResult.m_normal.v;
 
     if (apCollidee != nullptr && apCollidee->pParentCell != nullptr) {
-        pWorld = apCollidee->pParentCell->GetHavokWorld();
-        if (pWorld != nullptr) {
-            hknpWorld* pInternalWorld = pWorld->m_pWorld;
+        pphysicsWorld = apCollidee->pParentCell->GetHavokWorld();
+        if (pphysicsWorld != nullptr) {
+            hknpWorld* pInternalWorld = pphysicsWorld->m_pWorld;
             if (pInternalWorld != nullptr) {
                 hknpThreadSafetyCheck& check = pInternalWorld->m_threadSafetyCheck;
                 check.acquireReadAccess();
@@ -263,18 +263,18 @@ Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollis
             }
         }
     } else {
-        pWorld = nullptr;
+        pphysicsWorld = nullptr;
     }
 
     bTrigger = bTriggerHit;
 
-    if (pWorld != nullptr) {
+    if (pphysicsWorld != nullptr) {
         if (arResult.m_queryType == hknpCollisionQueryType::RAY_CAST)
             bBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(
-                reinterpret_cast<hknpRayCastQueryResult const&>(arResult), *pWorld);
+                reinterpret_cast<hknpRayCastQueryResult const&>(arResult), *pphysicsWorld);
         else if (arResult.m_queryType == hknpCollisionQueryType::SHAPE_CAST)
             bBackface = bhkUtilFunctions::IsShapecastResultBackfaceHit(
-                reinterpret_cast<hknpShapeCastQueryResult const&>(arResult), *pWorld);
+                reinterpret_cast<hknpShapeCastQueryResult const&>(arResult), *pphysicsWorld);
     }
 
     CollisionFilter = arResult.m_hitBodyInfo.m_collisionFilter;
@@ -636,11 +636,11 @@ WobbleControl* WobbleControl::Projectile_WobbleControl_ctor(TESObjectREFR* apPro
     reference.value = 0;
     pad34 = 0;
     reference = ReferenceHandle(apProjectile);
-    TrackedPoints* tracked = apProjectile->GetTrackedPoints();
-    if (tracked)
+    TrackedPoints* p3d = apProjectile->GetTrackedPoints();
+    if (p3d)
     {
         for (int i = 0; i < 3; ++i)
-            points[i] = tracked->points[i];
+            points[i] = p3d->points[i];
     }
     return this;
 }
@@ -2648,7 +2648,7 @@ public:
 float Projectile::GetTotalDamage() const
 {
     TBO_InstanceData* instanceData = WeaponSource.instanceData;
-    float total = fDamage;
+    float ftotalDamage = fDamage;
     if (!instanceData) {
         TESObjectWEAP* weapon = WeaponSource.weapon;
         if (weapon) {
@@ -2661,11 +2661,11 @@ float Projectile::GetTotalDamage() const
             LocalBSTArray<DamageTypeEntry>::Iterator it = damageTypes->begin();
             LocalBSTArray<DamageTypeEntry>::Iterator end = damageTypes->end();
             for (; it != end; ++it) {
-                total += (float)it->amount;
+                ftotalDamage += (float)it->amount;
             }
         }
     }
-    return total * fPower;
+    return ftotalDamage * fPower;
 }
 }   // namespace ns_Projectile_GetTotalDamage
 
@@ -3577,13 +3577,13 @@ void Projectile::TurnOffParticles(bool abDetach)
     NiNode* outer = unk460();
     if (outer)
     {
-        NiNode* inner = outer->unk20();
-        if (inner && TESObjectREFR_HasAddonFlags(inner))
+        NiNode* pnode = outer->unk20();
+        if (pnode && TESObjectREFR_HasAddonFlags(pnode))
         {
             if (abDetach)
-                TESObjectREFR_DetachAddonNodes(inner);
+                TESObjectREFR_DetachAddonNodes(pnode);
             else
-                TESObjectREFR_RemoveMasterParticleAddonNodes(inner);
+                TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
         }
     }
 }
@@ -4389,11 +4389,11 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
             if (aeDamagedLimb == BGSBodyPartDefs::LIMB_NONE)
             {
                 NiPoint3 loc(arHitLocation.x, arHitLocation.y, arHitLocation.z);
-                NiNode* pBone = apClosestBone;
-                if (!pBone)
-                    pBone = pActor->GetClosestBone(loc, MovementDirection);
-                if (pBone)
-                    pMaterial = pActor->GetBloodImpactMaterial(pActor->GetDamageLocation(pBone));
+                NiNode* pclosestBone = apClosestBone;
+                if (!pclosestBone)
+                    pclosestBone = pActor->GetClosestBone(loc, MovementDirection);
+                if (pclosestBone)
+                    pMaterial = pActor->GetBloodImpactMaterial(pActor->GetDamageLocation(pclosestBone));
             }
             else
             {
@@ -5086,7 +5086,7 @@ typedef void* (*PtrFn)(void*);
 // src: PC_PDB_2019 0x140fd2ff0 (Game/Ai/Combat/Projectile.cpp)
 void Projectile::Do3DLoaded()
 {
-    bool special = ((static_cast<uint8_t>(pSaveLoadGame->flags360 >> 1) & 1) != 0)
+    bool bloadingSaveGame = ((static_cast<uint8_t>(pSaveLoadGame->flags360 >> 1) & 1) != 0)
                 || ((static_cast<uint8_t>(this->flags10 >> 0x15) & 1) != 0);
 
     if (this->object238.pObject == 0)
@@ -5111,15 +5111,15 @@ void Projectile::Do3DLoaded()
     Projectile_Init3D(this);
 
     reinterpret_cast<VoidFn>(this->vtable[0x428 / 8])(this);
-    NiAVObject* model = static_cast<NiAVObject*>(
+    NiAVObject* p3D = static_cast<NiAVObject*>(
         reinterpret_cast<PtrFn>(this->vtable[0x460 / 8])(this));
 
-    if (model)
+    if (p3D)
     {
-        if ((static_cast<uint8_t>(model->flags108 >> 0xe) & 1) != 0)
+        if ((static_cast<uint8_t>(p3D->flags108 >> 0xe) & 1) != 0)
         {
             NiAVObject* effect = static_cast<NiAVObject*>(
-                reinterpret_cast<PtrFn>(model->vtable[0x30 / 8])(model));
+                reinterpret_cast<PtrFn>(p3D->vtable[0x30 / 8])(p3D));
             if (effect)
             {
                 effect->float1b4 = 1.0f;
@@ -5134,17 +5134,17 @@ void Projectile::Do3DLoaded()
 
     if (!Bit64(this->flags260, 1))
     {
-        TES_AttachModel(tes_2, this, this->queuedReference, 0, false, model);
+        TES_AttachModel(tes_2, this, this->queuedReference, 0, false, p3D);
         reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
         reinterpret_cast<VoidFn>(this->vtable[0x668 / 8])(this);
     }
 
     float zero = 0.0f;
 
-    if (model)
+    if (p3D)
     {
-        MagicCaster* caster = Projectile_DetermineMagicCaster(this);
-        if (caster)
+        MagicCaster* pcaster = Projectile_DetermineMagicCaster(this);
+        if (pcaster)
         {
             uint64_t casterFlags = this->flags260;
             uint8_t bit28 = static_cast<uint8_t>(casterFlags >> 0x1c);
@@ -5153,11 +5153,11 @@ void Projectile::Do3DLoaded()
             {
                 if (!reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
                 {
-                    CasterObject* casterObject = static_cast<CasterObject*>(
-                        reinterpret_cast<PtrFn>(caster->vtable[0x78 / 8])(caster));
-                    if (casterObject)
+                    CasterObject* pnode = static_cast<CasterObject*>(
+                        reinterpret_cast<PtrFn>(pcaster->vtable[0x78 / 8])(pcaster));
+                    if (pnode)
                     {
-                        NiPoint3* point = &casterObject->positionA0;
+                        NiPoint3* point = &pnode->positionA0;
                         float dx = point->x - this->positionX;
                         float dy = point->y - this->positionY;
                         float dz = point->z - this->positionZ;
@@ -5165,7 +5165,7 @@ void Projectile::Do3DLoaded()
                         if (distanceSquared > zero)
                         {
                             TESObjectREFR_SetLocationOnReference(this, *point);
-                            Projectile_Sync3DWithReference(this, true, 0, model);
+                            Projectile_Sync3DWithReference(this, true, 0, p3D);
                         }
                     }
                 }
@@ -5177,17 +5177,17 @@ void Projectile::Do3DLoaded()
         UpdateData.pCamera = 0;
         UpdateData.unk10 = 0x201;
         UpdateData.FadeNodeDepth = 0;
-        NiAVObject_UpdateSelected(model, UpdateData);
+        NiAVObject_UpdateSelected(p3D, UpdateData);
     }
 
-    if (!special)
+    if (!bloadingSaveGame)
         Projectile_SpawnMuzzleFlash(this);
 
     TESForm* form = this->form;
     if (!Bit2(form->flagsC0) || form->floatE0 <= zero )
         this->fExplosionTimer = form->unkE4;
 
-    if (!special)
+    if (!bloadingSaveGame)
     {
         Projectile_TestProjectileInTriggerZone(this);
         if (this->hShooter_iBits == hPlayer_2 && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
@@ -5197,8 +5197,8 @@ void Projectile::Do3DLoaded()
             reinterpret_cast<VoidFn>(this->vtable[0x6d8 / 8])(this);
     }
 
-    void* child = this->form->unkF0;
-    if (child)
+    void* psound = this->form->unkF0;
+    if (psound)
     {
         if (reinterpret_cast<BoolFn>(this->vtable[0x630 / 8])(this)
          || reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
@@ -5207,13 +5207,13 @@ void Projectile::Do3DLoaded()
              || !reinterpret_cast<BoolFn>(this->vtable[0x6a8 / 8])(this))
             {
                 float value = zero;
-                if (model)
+                if (p3D)
                 {
                     void* context = BSAudioManager_QInstance();
-                    value = BSAudioManager_GetListenerDistance(context, &model->positionA0);
+                    value = BSAudioManager_GetListenerDistance(context, &p3D->positionA0);
                 }
-                SetupActiveSound(&this->unk1b0, child, value);
-                BSSoundHandle_SetObjectToFollow(&this->unk1b0, model);
+                SetupActiveSound(&this->unk1b0, psound, value);
+                BSSoundHandle_SetObjectToFollow(&this->unk1b0, p3D);
                 BSSoundHandle_Play(&this->unk1b0);
             }
         }
@@ -5590,9 +5590,9 @@ inline unsigned char GetWeaponProjectileCount(const TESObjectWEAP::InstanceData*
 // src: PC_PDB_2019 0x140fd33f0
 void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 {
-    Actor* actor = 0;
+    Actor* pactor = 0;
     if (arData.pShooter && arData.pShooter->cFormType == TESForm::kActorReference) {
-        actor = static_cast<Actor*>(arData.pShooter);
+        pactor = static_cast<Actor*>(arData.pShooter);
     }
     SetLocationOnReference(arData.Origin);
     SetAngleOnReferenceZ(arData.fZAngle);
@@ -5609,10 +5609,10 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         WeaponSource = arData.FromWeapon;
         pAmmoSource = arData.pFromAmmo;
         EquipIndex = arData.EquipIndex;
-        float condition = actor ? actor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
+        float condition = pactor ? pactor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
         TESObjectWEAP::InstanceData* instance = WeaponSource.pInstanceData ? WeaponSource.pInstanceData
             : WeaponSource.pObject ? WeaponSource.pObject->GetBaseInstanceData() : 0;
-        float damage = CombatFormulas::CalcWeaponDamage(actor, instance, arData.pFromAmmo, condition, 1.0f);
+        float damage = CombatFormulas::CalcWeaponDamage(pactor, instance, arData.pFromAmmo, condition, 1.0f);
         // Q14: Take the ranged-data view before storing the damage.
         WeaponDataView weapon(WeaponSource);
         fDamage = damage;
@@ -5622,7 +5622,7 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         }
     }
     kFollowOffset.MakeIdentity();
-    if (actor && actor->IsInCombat() && actor != TESObjectREFR_pPlayerRefr) {
+    if (pactor && pactor->IsInCombat() && pactor != TESObjectREFR_pPlayerRefr) {
         uiFlags |= kNonPlayerCombatShooter;
     }
     if (arData.bUseOrigin) {
@@ -5800,22 +5800,22 @@ void Projectile::AddInitialVelocity()
     if (!TestFlag(3) && TestFlag(2)
         && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
     {
-        NiAVObject* obj = ((FnGet3D)vftable[0x460 / 8])(this);
-        if (obj != nullptr)
+        NiAVObject* p3d = ((FnGet3D)vftable[0x460 / 8])(this);
+        if (p3d != nullptr)
         {
-            bhkWorld_Enable(obj, false, true, true);
+            bhkWorld_Enable(p3d, false, true, true);
 
             NiUpdateData UpdateData;
             memset(&UpdateData.pCamera, 0, 20);
             UpdateData.fTime = 0.0f;
-            ((FnUpdateWorld)obj->vftable[0x1a0 / 8])(obj, &UpdateData);
+            ((FnUpdateWorld)p3d->vftable[0x1a0 / 8])(p3d, &UpdateData);
 
-            bhkWorld_Enable(obj, true, true, true);
+            bhkWorld_Enable(p3d, true, true, true);
 
             NiPoint3 velocity;
-            float y = obj->worldAxis.y;
-            velocity.x = obj->worldAxis.x;
-            float z = obj->worldAxis.z;
+            float y = p3d->worldAxis.y;
+            velocity.x = p3d->worldAxis.x;
+            float z = p3d->worldAxis.z;
             velocity.y = y;
             velocity.z = z;
 
@@ -5824,7 +5824,7 @@ void Projectile::AddInitialVelocity()
             velocity.y = velocity.y * speed;
             velocity.z = velocity.z * speed;
 
-            bhkUtilFunctions_AddVelocity_NiPoint3(obj, velocity, true);
+            bhkUtilFunctions_AddVelocity_NiPoint3(p3d, velocity, true);
             ((FnAddChange)vftable[0x68 / 8])(this, 4);
         }
     }
@@ -6143,15 +6143,15 @@ private:
 // src: PC_PDB_2019 0x140fd76b0
 bool Projectile::GetProjectileArtReady()
 {
-    bool bReady = (!spProjectileDBFiles && bArtRequested) || Get3D();
-    if (!bReady)
+    bool bresult = (!spProjectileDBFiles && bArtRequested) || Get3D();
+    if (!bresult)
     {
         if (!bArtRequested)
             RequestArt();
         else if (spProjectileDBFiles && bAnimationsLoaded && Load3D(false))
-            bReady = true;
+            bresult = true;
     }
-    return bReady;
+    return bresult;
 }
 }   // namespace ns_Projectile_GetProjectileArtReady
 
@@ -8848,7 +8848,7 @@ struct DecalLambda {
 int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNode) throw()
 {
     int iResult = 0;
-    bool bDynamic = false;
+    bool isCurrentNodeDynamic = false;
     *self->ppCollision = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
     if (*self->ppCollision) {
         bool bHasGeometry;
@@ -8864,16 +8864,16 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
 
         if (bHasGeometry) {
             if ((*self->ppCollision)->IsBodyStatic() && !*self->pbKeepStatic)
-                bDynamic = false;
+                isCurrentNodeDynamic = false;
             else
-                bDynamic = true;
+                isCurrentNodeDynamic = true;
 
-            if (!*self->pbDoneDynamic && bDynamic) {
+            if (!*self->pbDoneDynamic && isCurrentNodeDynamic) {
                 self->pData->spNode = apNode;
                 self->pData->bFlag = true;
                 BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
                 *self->pbDoneDynamic = true;
-            } else if (!*self->pbDoneStatic && !bDynamic) {
+            } else if (!*self->pbDoneStatic && !isCurrentNodeDynamic) {
                 *self->pbDoneStatic = true;
                 self->pData->spNode.Reset();
                 self->pData->bFlag = false;
@@ -8887,7 +8887,7 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
             iResult = 1;
         else if (*self->pbDoneDynamic) {
             bool bDoneDynamic = *self->pbDoneDynamic;
-            if (bDoneDynamic && bDynamic)
+            if (bDoneDynamic && isCurrentNodeDynamic)
                 iResult = 2;
         }
     }
@@ -10327,15 +10327,15 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* apAVObject,
             Node* node = apAVObject->unk20();
             if (node != 0)
             {
-                uint32_t count = node->count;
-                uint32_t index = 0;
-                while (index < count)
+                uint32_t icount = node->count;
+                uint32_t i = 0;
+                while (i < icount)
                 {
                     if (result == 1)
                         break;
-                    NiAVObject* child = node->children[index];
+                    NiAVObject* child = node->children[i];
                     result = BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(child, visitor);
-                    ++index;
+                    ++i;
                 }
             }
         }
@@ -10371,21 +10371,21 @@ int Projectile_lambda_198dabe5_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = Projectile_lambda_198dabe5_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, visitor);
                 }
             }
@@ -10422,21 +10422,21 @@ int Projectile_lambda_3951ba7e_operator_call(Context* context, Node* node);
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = Projectile_lambda_3951ba7e_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, visitor);
                 }
             }
@@ -10511,15 +10511,15 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        NiCollisionObject* col = apAVObject->colObj;
-        if (col && col->Check()) {
-            res = visitor(col);
+        NiCollisionObject* pcolObj = apAVObject->colObj;
+        if (pcolObj && pcolObj->Check()) {
+            res = visitor(pcolObj);
         }
-        NiNode* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t count = node->childrenCount;
-            for (uint32_t i = 0; i < count && res != 1; ++i) {
-                NiAVObject* child = node->children[i];
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->childrenCount;
+            for (uint32_t i = 0; i < icount && res != 1; ++i) {
+                NiAVObject* child = pnode->children[i];
                 res = Traverse(child, visitor);
             }
         }
@@ -10576,22 +10576,22 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* node = ap3D->IsNode();
-        if (node)
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode)
         {
-            result = Projectile_lambda_cbc23d4a_operator_call(visitor, node);
+            result = Projectile_lambda_cbc23d4a_operator_call(visitor, pnode);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
+                uint32_t icount = pnode->children._freeIdx;
+                for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(child, visitor);
+                    NiAVObject* pthing = pnode->children._data[i];
+                    if (pthing)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(pthing, visitor);
                 }
             }
         }

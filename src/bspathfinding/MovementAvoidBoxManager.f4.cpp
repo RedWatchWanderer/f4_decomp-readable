@@ -373,11 +373,11 @@ private:
 template <>
 unsigned int BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Add(const MovementAvoidBoxOperation& aValue)
 {
-    unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
+    unsigned int iindex = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
                                           sizeof(MovementAvoidBoxOperation));
-    if (index != 0xFFFFFFFF)
-        ConstructItems<const MovementAvoidBoxOperation&>(index, 1, aValue);
-    return index;
+    if (iindex != 0xFFFFFFFF)
+        ConstructItems<const MovementAvoidBoxOperation&>(iindex, 1, aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

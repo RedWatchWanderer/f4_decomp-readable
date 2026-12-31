@@ -3020,11 +3020,11 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_TESGlobal(Variable_1
 	bool (*apStub)(IVirtualMachine_14144c600*, unsigned int, Self_14144c600*, const Param_14144c600&), const Param_14144c600& p1,
 	VirtualMachine_14144c600* apVM, unsigned int auiStackID, Variable_14144c600& arRetValue)
 {
-	Self_14144c600* pSelf = reinterpret_cast<Self_14144c600*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_14144c600* self = reinterpret_cast<Self_14144c600*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		Variable_14144c600 kResult(apStub(reinterpret_cast<IVirtualMachine_14144c600*>(apVM), auiStackID, pSelf, p1));
+		Variable_14144c600 kResult(apStub(reinterpret_cast<IVirtualMachine_14144c600*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

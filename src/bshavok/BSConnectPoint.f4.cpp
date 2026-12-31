@@ -564,11 +564,11 @@ NiNode* BSConnectPoint::FindOrCreateNode(NiNode* apRoot, const BSFixedString& ar
     NiNode* pRet = 0;
     if (apRoot)
     {
-        const Parents* pcpa = static_cast<const Parents*>(apRoot->GetExtraData(BSConnectPoint_Parents_TagS));
-        if (pcpa)
+        const Parents* pcpas = static_cast<const Parents*>(apRoot->GetExtraData(BSConnectPoint_Parents_TagS));
+        if (pcpas)
         {
             ConnectPointName searchName(arName, apSuffix);
-            BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> spParent = pcpa->FindMatch(searchName);
+            BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> spParent = pcpas->FindMatch(searchName);
             if (spParent)
                 pRet = spParent->FindOrCreateNode(apRoot, apSuffix, apAltSearchRoot, aAttachFunc);
         }
@@ -589,14 +589,14 @@ bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFi
         const char* path = base.QString();
         const char* bar = strrchr(path, '|');
         if (bar && bar[1] == '0') {
-            const size_t prefixLen = static_cast<size_t>(bar - path) + 1;
+            const size_t len = static_cast<size_t>(bar - path) + 1;
             const size_t nameLen = strlen(name);
-            ok = prefixLen + 1 + nameLen < 0x100;
+            ok = len + 1 + nameLen < 0x100;
             if (ok) {
-                char buffer[0x100];
-                strncpy_s(buffer, prefixLen + 1, path, prefixLen);
-                strncpy_s(buffer + prefixLen, nameLen + 1, name, nameLen);
-                result = BSFixedString(buffer);
+                char newNameA[0x100];
+                strncpy_s(newNameA, len + 1, path, len);
+                strncpy_s(newNameA + len, nameLen + 1, name, nameLen);
+                result = BSFixedString(newNameA);
             }
         } else {
             ok = false;
@@ -1186,9 +1186,9 @@ template <>
 BSContainer::ForEachResult NiNode::ForEachChild<SurvivingChildMover>(const SurvivingChildMover& aFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.GetSize(); ++i)
+    for (unsigned int uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
-        NiAVObject* child = m_kChildren.GetAt(i);
+        NiAVObject* child = m_kChildren.GetAt(uicurChild);
         if (child)
             result = aFunctor(child);
     }

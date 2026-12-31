@@ -339,12 +339,12 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
     unsigned short n = usA + usAdjacentCount;
     if (auiIndex < n) {
         unsigned short newCount = n - 1;
-        unsigned int* newArr = 0;
+        unsigned int* pnewArray = 0;
         if (newCount) {
-            newArr = new unsigned int[newCount];
-            memcpy_s(newArr, (unsigned short)(auiIndex * 4), pAdjacentMeshesA, (unsigned short)(auiIndex * 4));
+            pnewArray = new unsigned int[newCount];
+            memcpy_s(pnewArray, (unsigned short)(auiIndex * 4), pAdjacentMeshesA, (unsigned short)(auiIndex * 4));
             if (auiIndex < newCount)
-                memcpy_s(newArr + auiIndex, (unsigned short)((newCount - auiIndex) * 4), pAdjacentMeshesA + auiIndex + 1, (unsigned short)((newCount - auiIndex) * 4));
+                memcpy_s(pnewArray + auiIndex, (unsigned short)((newCount - auiIndex) * 4), pAdjacentMeshesA + auiIndex + 1, (unsigned short)((newCount - auiIndex) * 4));
         }
         if (auiIndex < usB)
             --usB;
@@ -352,7 +352,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemAccess::Update();
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(old, false);
-        pAdjacentMeshesA = newArr;
+        pAdjacentMeshesA = pnewArray;
         usAdjacentCount = newCount;
     }
 }
@@ -364,9 +364,9 @@ int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 struct FormEntry { uint32_t formID; };
 
 void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* out, uint32_t size) {
-    char name[0x104];
-    FormatTextBuffer(name, sizeof(name), "<Unknown Cell>");
-    FormatTextBuffer(out, size, "0x%08x (%s)", form->formID, name);
+    char cellNameBuffer[0x104];
+    FormatTextBuffer(cellNameBuffer, sizeof(cellNameBuffer), "<Unknown Cell>");
+    FormatTextBuffer(out, size, "0x%08x (%s)", form->formID, cellNameBuffer);
 }
 
 // @f4 0x14250f0d0  bspathfinding/BSNavmeshInfo.cpp:314
@@ -600,17 +600,17 @@ struct Cls_arg {
 
 extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSPathingStreamRead* self, Cls_arg* arRetArray)
 {
-    uint32_t count;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &count);
-    BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, count);
+    uint32_t isize;
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
+    BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, isize);
     uint32_t i = 0;
-    if (count > 0) {
+    if (isize > 0) {
         do {
             uint32_t* elem = arRetArray->data + i;
             void** vtbl = self->vtable;
             reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[12])(self, elem);
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return true;
 }
@@ -643,9 +643,9 @@ struct Stream_140250f390 {
 
 bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(Stream_140250f390* stream, Source_140250f390* source)
 {
-    uint32_t count = source->count;
-    stream->unk20(count);
-    for (uint32_t i = 0; i < count; i++)
+    uint32_t isize = source->count;
+    stream->unk20(isize);
+    for (uint32_t i = 0; i < isize; i++)
     {
         stream->unk58(source->values[i]);
     }
@@ -1053,17 +1053,17 @@ struct Cls_arg {
 
 extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, Cls_arg* arRetVal)
 {
-    uint32_t count;
+    uint32_t isize;
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtbl[4])(self, &count);
-    BSTArray_SetSize_BSPathingDoor(arRetVal, count);
+    reinterpret_cast<void(*)(void*, uint32_t*)>(vtbl[4])(self, &isize);
+    BSTArray_SetSize_BSPathingDoor(arRetVal, isize);
     uint32_t i = 0;
-    if (count > 0) {
+    if (isize > 0) {
         do {
             void** data = arRetVal->data;
             BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return true;
 }

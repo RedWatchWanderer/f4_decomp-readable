@@ -334,14 +334,14 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
   TESObjectCELL_GetDataXandY(&arCell, icellx, icelly);
   const int grassX = icellx / 12, grassY = icelly / 12;
   GrassArray<CellGrassData *> *records = ExtraDataList_GetGrassHandleArray(arCell.extraList, true);
-  bool loaded = false;
+  bool bret = false;
   char pfilename[260];
   TESWorldSpace *world = arCell.world();
   BSsprintf_char_uint64(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid",
                 world->methods->editorID(world), icellx, icelly);
   BSIStream is(pfilename, 0, false);
   if (is.traits.bValid) {
-    loaded = true;
+    bret = true;
     unsigned uinumdata;
     is.traits.Read(&uinumdata, sizeof(uinumdata));
     records->reserve(records->size + uinumdata);
@@ -364,30 +364,30 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
       BSInstanceTriShape *shape =
           BGSGrassManager_LoadGrassType(this, &gp, grassX, grassY, uitypekey, grassName);
       if (shape) {
-        CellGrassData *record = TESObjectCELL_GetGrassData(&arCell, shape);
-        if (!record) {
+        CellGrassData *pcelldata = TESObjectCELL_GetGrassData(&arCell, shape);
+        if (!pcelldata) {
           if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          record = new (
+          pcelldata = new (
               MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
                             sizeof(CellGrassData), 0, false)) CellGrassData;
-          record->pTriShape = shape;
-          record->uiGrassTypeKey = uitypekey;
-          record->GrassModelKey = grassName;
-          records->push_back(record);
+          pcelldata->pTriShape = shape;
+          pcelldata->uiGrassTypeKey = uitypekey;
+          pcelldata->GrassModelKey = grassName;
+          records->push_back(pcelldata);
         }
         for (unsigned group = 0; group < uinumgroups; ++group) {
           if (BSMultiStreamInstanceTriShape_bQueuedGroupAttach)
-            BSMultiStreamInstanceTriShape_AddGroupQueued(shape, &is, &record->HandleA);
+            BSMultiStreamInstanceTriShape_AddGroupQueued(shape, &is, &pcelldata->HandleA);
           else
-            record->HandleA.appendGroup(BSMultiStreamInstanceTriShape_AddGroup(shape, &is));
+            pcelldata->HandleA.appendGroup(BSMultiStreamInstanceTriShape_AddGroup(shape, &is));
         }
       } else {
         i = uinumdata;
       }
     }
   }
-  return loaded;
+  return bret;
 }
 }   // namespace ns_BGSGrassManager_AddCellGrassFromFile
 
@@ -613,9 +613,9 @@ void BGSGrassManager::UpdateGrassRadius() {
     fGrassRadius = fGrassStartFadeDistance_uValue_str + fGrassFadeRange_uValue_str;
     float limit = (float)(int64_t)(uint32_t)(uGridsToLoad_uValue_str << 12);
     if (fGrassRadius > limit) fGrassRadius = limit;
-    float nearFade = fGrassStartFadeDistance_uValue_str;
-    if (nearFade > fGrassRadius) nearFade = fGrassRadius;
-    BSGrassShaderProperty::SetFadeParameters(0.0f, 0.0f, nearFade, fGrassRadius);
+    float ffadedist = fGrassStartFadeDistance_uValue_str;
+    if (ffadedist > fGrassRadius) ffadedist = fGrassRadius;
+    BSGrassShaderProperty::SetFadeParameters(0.0f, 0.0f, ffadedist, fGrassRadius);
 }
 
 // @f4 0x140191dc0  shared/misc/BGSGrassManager.cpp:1196
@@ -1387,7 +1387,7 @@ void BSTScatterTableBase_KillTable_BGSGrassManager(unsigned char* table, void (*
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -1453,9 +1453,9 @@ void BSTScatterTableBase_KillTable_BGSGrassManager_2(NameMap* a_map, EntryVisito
 {
     NameEntry* entry = a_map->entries;
     if (entry) {
-        unsigned int remaining = a_map->capacity;
-        while (remaining) {
-            --remaining;
+        unsigned int uisize = a_map->capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->key);
                 entry->next = 0;
@@ -1497,7 +1497,7 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
     if (entries) {
         unsigned char* entry = entries;
-        for (uint32_t remaining = counts.capacity; remaining--; entry += 24) {
+        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
                 aFunctor(entry, entry + 8);
@@ -1558,10 +1558,10 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        uint32_t uisize = table->count;
+        while (uisize != 0)
         {
-            --remaining;
+            --uisize;
             if (entry->next != 0)
             {
                 if (entry->value != 0)
@@ -4591,23 +4591,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_NiNode);
+        pentry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_NiNode);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_NiNode(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_NiNode(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB
 
@@ -4785,15 +4785,15 @@ bool queryEntries(QueryOwner* self, uint32_t aPriority, bool abSkipIfBusy)
 
     BSFixedString_ctor(&query.guard);
 
-    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
-    bool found = entry != 0;
+    void* pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
+    bool found = pentry != 0;
     if (found) {
-        if (!BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, &query, abSkipIfBusy)) {
-            entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
-            while (entry) {
-                if (BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, &query, abSkipIfBusy))
+        if (!BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, pentry, &query, abSkipIfBusy)) {
+            pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
+            while (pentry) {
+                if (BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, pentry, &query, abSkipIfBusy))
                     break;
-                entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
+                pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, aPriority, &query);
             }
         }
     }
@@ -5076,7 +5076,7 @@ void BSTScatterTableBase_Rehash_GrassType(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5093,8 +5093,8 @@ void BSTScatterTableBase_Rehash_GrassType(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -5105,7 +5105,7 @@ void BSTScatterTableBase_Rehash_GrassType(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_GrassType
@@ -5700,27 +5700,27 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(H
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_GrassType(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_GrassType(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

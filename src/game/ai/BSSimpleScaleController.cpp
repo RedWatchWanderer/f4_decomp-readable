@@ -88,11 +88,11 @@ BSSimpleScaleController::BSSimpleScaleController() throw()
 
 BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* kCloning)
 {
-    BSSimpleScaleController* clone = new BSSimpleScaleController();
-    clone->value48 = value48;
-    clone->value4c = value4c;
-    NiTimeController_CopyMembers(this, clone, kCloning);
-    return clone;
+    BSSimpleScaleController* pkClone = new BSSimpleScaleController();
+    pkClone->value48 = value48;
+    pkClone->value4c = value4c;
+    NiTimeController_CopyMembers(this, pkClone, kCloning);
+    return pkClone;
 }
 }   // namespace ns_BSSimpleScaleController_CreateClone
 

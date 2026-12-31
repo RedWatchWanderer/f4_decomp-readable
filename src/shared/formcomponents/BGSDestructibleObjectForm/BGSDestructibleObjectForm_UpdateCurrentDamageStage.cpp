@@ -29,26 +29,26 @@ bool BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR *apRef,
                                                          bool abForceUpdate) {
   if (!Get3D(apRef))
     return false;
-  float fHealth = apRef->spExtraList.pPtr->GetObjectHealth();
-  unsigned uiStage;
-  if (fHealth == -1.0f) {
-    uiStage = 0;
+  float fcurrentHealth = apRef->spExtraList.pPtr->GetObjectHealth();
+  unsigned uimodelDamageStage;
+  if (fcurrentHealth == -1.0f) {
+    uimodelDamageStage = 0;
   } else {
-    uiStage = 0;
-    fHealth = fHealth * 100.0f / pData->iHealth;
+    uimodelDamageStage = 0;
+    fcurrentHealth = fcurrentHealth * 100.0f / pData->iHealth;
     unsigned char ucPercent =
-        static_cast<unsigned char>(static_cast<unsigned>(Ceiling(fHealth)));
+        static_cast<unsigned char>(static_cast<unsigned>(Ceiling(fcurrentHealth)));
     for (unsigned i = 0; i < pData->cNumStages; ++i) {
-      DestructibleObjectStage *pStage =
+      DestructibleObjectStage *pstage =
           (pData && i < pData->cNumStages) ? pData->pStagesArray[i] : 0;
-      if (pStage->cHealthPercentage < ucPercent)
+      if (pstage->cHealthPercentage < ucPercent)
         break;
-      if (pStage->cModelDamageStage)
-        uiStage = pStage->cModelDamageStage;
+      if (pstage->cModelDamageStage)
+        uimodelDamageStage = pstage->cModelDamageStage;
     }
   }
-  if (uiStage || abForceUpdate) {
-    UpdateDamageStageNodes(Get3D(apRef), uiStage);
+  if (uimodelDamageStage || abForceUpdate) {
+    UpdateDamageStageNodes(Get3D(apRef), uimodelDamageStage);
     return true;
   }
   return false;

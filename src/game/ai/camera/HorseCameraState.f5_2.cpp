@@ -140,13 +140,13 @@ void HorseCameraState::UpdateRotation()
         return;
     float fHeading = GetHeading(spmount);
     if (Actor_GetDesiredSpeed(spmount) != 0.0f && Actor_QSupportsMountDirectControl(spmount)) {
-        float fDelta = fLastHorseHeading - fHeading;
-        if (fDelta > kPi)
-            fDelta = fmodf(fDelta - -kPi, kTwoPi) - kPi;
-        else if (fDelta < -kPi)
-            fDelta = fmodf(fDelta - -kPi, kTwoPi) + kPi;
-        fHeadingOffset += fDelta;
-        if (fabsf(fHeadingOffset) > fHorseMaxAngleRadsC && fDelta == 0.0f) {
+        float fdeltaHeading = fLastHorseHeading - fHeading;
+        if (fdeltaHeading > kPi)
+            fdeltaHeading = fmodf(fdeltaHeading - -kPi, kTwoPi) - kPi;
+        else if (fdeltaHeading < -kPi)
+            fdeltaHeading = fmodf(fdeltaHeading - -kPi, kTwoPi) + kPi;
+        fHeadingOffset += fdeltaHeading;
+        if (fabsf(fHeadingOffset) > fHorseMaxAngleRadsC && fdeltaHeading == 0.0f) {
             const float fMinAngle = -fHorseMaxAngleRadsC;
             if (fHeadingOffset > fHorseMaxAngleRadsC)
                 fHeadingOffset = fHorseMaxAngleRadsC;

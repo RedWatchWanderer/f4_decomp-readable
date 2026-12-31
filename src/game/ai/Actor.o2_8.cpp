@@ -76,10 +76,10 @@ bool Actor::IsFalling()
     bool bResult = false;
     if (pCurrentProcess)
     {
-        bhkCharacterController* pController = pCurrentProcess->GetCharController();
-        if (pController && pController->kContext.getState() == hknpCharacterState::HK_CHARACTER_IN_AIR)
+        bhkCharacterController* pcon = pCurrentProcess->GetCharController();
+        if (pcon && pcon->kContext.getState() == hknpCharacterState::HK_CHARACTER_IN_AIR)
         {
-            const hkSimdFloat32 fVelZ = pController->kVelocity.getComponent(2);
+            const hkSimdFloat32 fVelZ = pcon->kVelocity.getComponent(2);
             const hkSimdFloat32* pVelZ = &fVelZ;
             bResult = (pVelZ->getReal() * fHk2BSScaleSC_Actor) < -bhkCharacterController_fJumpFallVelocityMin;
         }

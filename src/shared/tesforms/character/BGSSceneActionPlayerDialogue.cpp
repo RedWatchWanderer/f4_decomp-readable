@@ -169,22 +169,22 @@ bool BGSSceneActionPlayerDialogue::Load(TESFile* apFile)
     bool done = false;
     while (!done && result) {
         apFile->NextChunk();
-        bool handled = false;
+        bool bhandled = false;
         const ChunkID chunk = apFile->TESFile_GetTESChunk();
-        for (uint32_t i = 0; !handled && i < 4; ++i) {
+        for (uint32_t i = 0; !bhandled && i < 4; ++i) {
             if (chunk == pNPCResponseTopicChunksA[i]) {
                 uint32_t uiid = 0;
                 apFile->TESFile_GetChunkData_uint(&uiid, 4);
                 m_playerTopics[i] = (TESTopic*)(uintptr_t)uiid;
-                handled = true;
+                bhandled = true;
             } else if (chunk == pNPCResponseSubtypeChunksA[i]) {
                 uint32_t uiid = 0;
                 apFile->TESFile_GetChunkData_uint(&uiid, 4);
                 m_sharedTopics[i] = (TESTopic*)(uintptr_t)uiid;
-                handled = true;
+                bhandled = true;
             }
         }
-        if (!handled && !BGSSceneActionConversationBase_LoadChunk(apFile)) {
+        if (!bhandled && !BGSSceneActionConversationBase_LoadChunk(apFile)) {
             switch (chunk) {
             case CHUNK_DTID:
                 if (apFile->m_formVersion < 0x42) {
@@ -634,18 +634,18 @@ public:
 void BGSSceneActionPlayerDialogue::DisplaySpeechChallenge(BGSScene *apParentScene) {
   TESQuest *pquest = apParentScene->pParentQuest;
   BSPointerHandleSmartPointer<TESObjectREFR> spref(pquest->GetAliasedRef(iActorID));
-  for (unsigned char i = 0; i < 4; ++i) {
+  for (unsigned char bytype = 0; bytype < 4; ++bytype) {
     TESTopicInfo *pinfo;
     TESTopicInfo *presponse;
     if (spref == TESObjectREFR_pPlayerRefr) {
       BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
-      pinfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
-      presponse = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
+      pinfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
+      presponse = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
     } else {
-      pinfo = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
-      presponse = GetCurrentTopicInfo(apParentScene, pPlayer_2, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
+      pinfo = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
+      presponse = GetCurrentTopicInfo(apParentScene, pPlayer_2, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
     }
-    EvaluateSpeechChallengeText(pinfo, i, presponse, pquest);
+    EvaluateSpeechChallengeText(pinfo, bytype, presponse, pquest);
   }
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_DisplaySpeechChallenge

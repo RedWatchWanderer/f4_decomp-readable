@@ -421,11 +421,11 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
         struct PlayWrap { TESObjectREFR* p; } pw = { pPlayer_2 };
         const NiPoint3& sprobotTemp = spworkbenchRef.m_pObject ? spworkbenchRef.m_pObject->data.Location : pw.p->data.Location;
 
-        float angle = pw.p->data.Angle.z + 3.14159274f;
-        if (angle > 3.14159274f)
-            angle = fmodf(angle - -3.14159274f, 6.28318548f) - 3.14159274f;
-        else if (!(angle >= -3.14159274f))
-            angle = fmodf(angle - -3.14159274f, 6.28318548f) + 3.14159274f;
+        float robotHeading = pw.p->data.Angle.z + 3.14159274f;
+        if (robotHeading > 3.14159274f)
+            robotHeading = fmodf(robotHeading - -3.14159274f, 6.28318548f) - 3.14159274f;
+        else if (!(robotHeading >= -3.14159274f))
+            robotHeading = fmodf(robotHeading - -3.14159274f, 6.28318548f) + 3.14159274f;
 
         bool robotRefData = true;
         if ((unsigned int)button < robotCount) {
@@ -440,7 +440,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
         } else if (button == robotCount) {
             void* robotBase = RobotModMenuBaseBot_pForm;
             if (robotBase) {
-                NEW_REFR_DATA robotData(TESObjectREFR_GetWorldSpace(pw.p), pw.p->pParentCell, sprobotTemp, angle, robotBase);
+                NEW_REFR_DATA robotData(TESObjectREFR_GetWorldSpace(pw.p), pw.p->pParentCell, sprobotTemp, robotHeading, robotBase);
                 RefHandle hrobotTemp;
                 hrobotTemp = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(robotData);
                 NiPointer<TESObjectREFR> sprobotTemp2;
@@ -456,9 +456,9 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
 
         Actor* hrobotRef = hrobot.m_pObject;
         if (hrobotRef) {
-            TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface_pInstance, hrobotRef, hrobotRef->pParentCell, sprobotTemp, angle, false, true);
+            TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface_pInstance, hrobotRef, hrobotRef->pParentCell, sprobotTemp, robotHeading, false, true);
             NiMatrix3 rotMat = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } } };
-            NiMatrix3_FromEulerAnglesXYZ(&rotMat, 0.0f, 0.0f, angle);
+            NiMatrix3_FromEulerAnglesXYZ(&rotMat, 0.0f, 0.0f, robotHeading);
             TESObjectREFR_SetOrientation(hrobotRef, rotMat);
             void* mem = MemoryManager::Instance().Allocate(0x28, 0, false);
             WorkbenchMenuBase::InitParams* params = mem ? new (mem) WorkbenchMenuBase::InitParams() : 0;

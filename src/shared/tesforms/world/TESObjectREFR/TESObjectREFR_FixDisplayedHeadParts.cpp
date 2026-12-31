@@ -363,12 +363,12 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (!pFaceGeometry) {
     bool bFaceNodeReady = false;
     Actor *pActor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
-    AIProcess *pProcess = pActor ? GetCurrentProcess(pActor) : 0;
-    if (pProcess) {
-      BSFaceGenNiNode *pSkinnedNode = AIProcess_GetFaceSkinnedNode(pProcess);
-      if (pSkinnedNode)
-        pFaceGeometry = pSkinnedNode->GetObjectByName(FixedStrings_strRaceHeadSkinned);
-      bFaceNodeReady = !(AIProcess_GetAll3DUpdateFlags(pProcess) & 0xc) && !AIProcess_QUpdateEditorDeadActorModel(pProcess);
+    AIProcess *pprocess = pActor ? GetCurrentProcess(pActor) : 0;
+    if (pprocess) {
+      BSFaceGenNiNode *presult = AIProcess_GetFaceSkinnedNode(pprocess);
+      if (presult)
+        pFaceGeometry = presult->GetObjectByName(FixedStrings_strRaceHeadSkinned);
+      bFaceNodeReady = !(AIProcess_GetAll3DUpdateFlags(pprocess) & 0xc) && !AIProcess_QUpdateEditorDeadActorModel(pprocess);
     }
     if (!pFaceGeometry) {
       if (!pRace->QFaceGenHead() || bFaceNodeReady)
@@ -408,14 +408,14 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (pHair) {
     NiAVObject *pHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pHair->FormEditorID, true, true);
     unsigned int uiHairObject = pRace->Data.eHairObject;
-    bool bHideHair = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiHairObject))) != 0;
-    HeadPart::HideShowHair(pHairObject, uiHairObject, bHideHair);
-    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uiHairObject, bHideHair);
+    bool bhideHair = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiHairObject))) != 0;
+    HeadPart::HideShowHair(pHairObject, uiHairObject, bhideHair);
+    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uiHairObject, bhideHair);
     ForEach(pHair->ExtraParts, doHideHairPart);
     unsigned int uiHairSidesObject = uiHairObject + 1;
-    bool bHideHairSides = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiHairSidesObject))) != 0;
-    HeadPart::HideShowHair(pHairObject, uiHairSidesObject, bHideHairSides);
-    HeadPart::HideHeadPartFunctor doHideHairSidesPart(pFaceGeometry, uiHairSidesObject, bHideHairSides);
+    bool bhideHairSides = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiHairSidesObject))) != 0;
+    HeadPart::HideShowHair(pHairObject, uiHairSidesObject, bhideHairSides);
+    HeadPart::HideHeadPartFunctor doHideHairSidesPart(pFaceGeometry, uiHairSidesObject, bhideHairSides);
     ForEach(pHair->ExtraParts, doHideHairSidesPart);
   }
   BGSHeadPart *pFacialHair = pNPC->GetHeadPart(BGSHeadPart::kFacialHair);
@@ -424,9 +424,9 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (pFacialHair) {
     NiAVObject *pFacialHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->FormEditorID, true, true);
     unsigned int uiBeardObject = pRace->Data.eBeardObject;
-    bool bHideBeard = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiBeardObject))) != 0;
-    HeadPart::HideShowHair(pFacialHairObject, uiBeardObject, bHideBeard);
-    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uiBeardObject, bHideBeard);
+    bool bhideBeard = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiBeardObject))) != 0;
+    HeadPart::HideShowHair(pFacialHairObject, uiBeardObject, bhideBeard);
+    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uiBeardObject, bhideBeard);
     ForEach(pFacialHair->ExtraParts, doHideHairPart);
   }
   BGSHeadPart *pHeadRear = pNPC->GetHeadPart(BGSHeadPart::kHeadRear);

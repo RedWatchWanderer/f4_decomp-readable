@@ -62,9 +62,9 @@ static_assert(sizeof(NiBSplineCompPoint3Interpolator) == 72, "class layout");
 NiObject* NiBSplineCompPoint3Interpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(116);
-    NiBSplineCompPoint3Interpolator* clone = new NiBSplineCompPoint3Interpolator;
-    CopyMembers(clone,kCloning);
-    clone->m_afCompScalars[0] = m_afCompScalars[0];
-    clone->m_afCompScalars[1] = m_afCompScalars[1];
-    return clone;
+    NiBSplineCompPoint3Interpolator* pkObject = new NiBSplineCompPoint3Interpolator;
+    CopyMembers(pkObject,kCloning);
+    pkObject->m_afCompScalars[0] = m_afCompScalars[0];
+    pkObject->m_afCompScalars[1] = m_afCompScalars[1];
+    return pkObject;
 }

@@ -201,13 +201,13 @@ float PlayerRadiationDamageData::GetDamageAmount() const
 {
     float fDamage = 0.0f;
     if (spEffect) {
-        EffectSetting* pSetting = spEffect->QEffectSetting();
+        EffectSetting* reffectSetting = spEffect->QEffectSetting();
         float fMagnitude = spEffect->GetMagnitude();
-        if (IsRadiationValue(pSetting->pPrimaryAV)) {
+        if (IsRadiationValue(reffectSetting->pPrimaryAV)) {
             fDamage = fMagnitude;
         }
-        if (IsRadiationValue(pSetting->pSecondaryAV)) {
-            fDamage += pSetting->GetSecondaryAVWeight() * fMagnitude;
+        if (IsRadiationValue(reffectSetting->pSecondaryAV)) {
+            fDamage += reffectSetting->GetSecondaryAVWeight() * fMagnitude;
         }
     }
     return fDamage;
@@ -540,14 +540,14 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
     if (setting == nullptr)
         return;
 
-    size_t bufferSize = strlen(setting) + 1;
-    if (bufferSize <= 1u)
+    size_t bufSize = strlen(setting) + 1;
+    if (bufSize <= 1u)
         return;
 
     AutoScrapBuffer buf;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&buf, bufferSize, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&buf, bufSize, 8);
     char* text = (char*)buf.pPtr;
-    strcpy_s(text, bufferSize, setting);
+    strcpy_s(text, bufSize, setting);
 
     char* ptokContext = nullptr;
     char* token = strtok_s(text, (const char*)str_empty_14, &ptokContext);
@@ -1437,14 +1437,14 @@ uint32_t ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* a
 void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* arArray, SortCompareA* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104

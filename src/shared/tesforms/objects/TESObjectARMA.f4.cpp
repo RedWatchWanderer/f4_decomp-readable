@@ -617,9 +617,9 @@ bool TESObjectARMA::Load(TESFile* apFile)
         case OBTE_ID:
         case OBML_ID:
         case OBLT_ID: {
-            BGSMod::Template::Items* pItems = GetObjectTemplate();
-            if (pItems)
-                pItems->Load(apFile);
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
+            if (ptemplate)
+                ptemplate->Load(apFile);
         } break;
         case VMAD_ID:
             LoadVMData(apFile);

@@ -256,8 +256,8 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
     // One exit: the result stays false unless the weapon, its ammunition and the process all exist.
     bool loaded = false;
     if (arWeapon.GetObject() && arWeapon.GetAmmo()) {
-        AIProcess* process = pCurrentProcess;
-        if (process) {
+        AIProcess* pprocess = pCurrentProcess;
+        if (pprocess) {
             TESAmmo* ammo = Actor_GetCurrentAmmo_(this, aEquipIndex);
             if (!ammo && Actor_EquipAmmo_(this, aEquipIndex))
                 ammo = arWeapon.GetAmmo();
@@ -266,12 +266,12 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
             float fmaxAmmoHealth = 0.0f;
             bool charged = ammo && ammo->charge > 0;
             if (charged) {
-                if (const BGSInventoryItem* item = TESObjectREFR_GetInventoryItem_(this, ammo)) {
+                if (const BGSInventoryItem* pinvItem = TESObjectREFR_GetInventoryItem_(this, ammo)) {
                     unsigned int uimaxHealthStackID = 0;
                     unsigned int uicurrentStackID = 0;
                     unsigned int uiequippedStackID = ~0u;
                     AmmoStackVisitor visitor = {fmaxAmmoHealth, uimaxHealthStackID, uicurrentStackID, uiequippedStackID};
-                    BGSInventoryItem_ForEachStack_lambda_1460b8cc_(item, visitor);
+                    BGSInventoryItem_ForEachStack_lambda_1460b8cc_(pinvItem, visitor);
                     if (uiequippedStackID != uimaxHealthStackID) {
                         // Q14: Release each instance before constructing the next one.
                         {
@@ -305,13 +305,13 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
             }
 
             if (arWeapon.IsSingleReload()) {
-                const unsigned int next = AIProcess_GetCurrentAmmoCount_(process, aEquipIndex) + 1;
+                const unsigned int next = AIProcess_GetCurrentAmmoCount_(pprocess, aEquipIndex) + 1;
                 count = next < count ? next : count;
                 count = capacity < count ? capacity : count;
             } else {
                 count = capacity < count ? capacity : count;
             }
-            AIProcess_SetCurrentAmmoCount_(process, aEquipIndex, count);
+            AIProcess_SetCurrentAmmoCount_(pprocess, aEquipIndex, count);
             loaded = count != 0;
 
             // Publish the loaded count to the third- and first-person weapon graphs.
@@ -331,7 +331,7 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
                     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, empty, 1, 0, ~0u,
                                                  false, false, true, false, 0);
                 }
-                AIProcess_SetCurrentAmmo_(process, aEquipIndex, 0);
+                AIProcess_SetCurrentAmmo_(pprocess, aEquipIndex, 0);
                 if (pCombatController)
                     pCombatController->Disarmed(0);
             }
@@ -432,20 +432,20 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
   else {
     BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
     if (weapon.pObject) {
-      TESAmmo *pAmmo = weapon.spInstanceData
+      TESAmmo *pammo = weapon.spInstanceData
                            ? static_cast<TESObjectWEAP::InstanceData *>(weapon.spInstanceData)->pAmmo
                            : weapon.GetObject()->weaponData.pAmmo;
-      if (pAmmo) {
+      if (pammo) {
         unsigned int uiequipStackID = 0;
-        if (pAmmo->data.health > 0) {
-          const BGSInventoryItem *pItem = GetInventoryItem(reinterpret_cast<TESBoundObject *>(pAmmo));
-          if (pItem) {
+        if (pammo->data.health > 0) {
+          const BGSInventoryItem *pinvItem = GetInventoryItem(reinterpret_cast<TESBoundObject *>(pammo));
+          if (pinvItem) {
             unsigned int uiiterStackID = 0;
             float fmaxHealth = 0.0f;
-            BGSInventoryItem_ForEachStack_lambda_f6564e63(pItem, FindMaxHealthStack(fmaxHealth, uiequipStackID, uiiterStackID));
+            BGSInventoryItem_ForEachStack_lambda_f6564e63(pinvItem, FindMaxHealthStack(fmaxHealth, uiequipStackID, uiiterStackID));
           }
         }
-        BGSObjectInstance ammo(reinterpret_cast<TESForm *>(pAmmo), 0);
+        BGSObjectInstance ammo(reinterpret_cast<TESForm *>(pammo), 0);
         ActorEquipManager *pManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         bEquipped = pManager->EquipObject(this, ammo, uiequipStackID, 1, GetEquipSlot(aEquipIndex), false, false,
                                           true, false, false);
@@ -1061,14 +1061,14 @@ void Actor::UpdateCombat()
         return;
 
     CombatController* controller = combatController;
-    bool stopCombat = true;
+    bool bstopCombat = true;
     if (!GetDispatch().isDead(this, true) && currentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
         if (controller) {
             AutoMemContext context(kCombatUpdateContext);
             controller->CacheActorHandles();
             controller->UpdateTarget();
-            stopCombat = controller->ShouldStopCombat();
-            if (!stopCombat && (lifeState & kLifeStateMask) != kRestrained &&
+            bstopCombat = controller->ShouldStopCombat();
+            if (!bstopCombat && (lifeState & kLifeStateMask) != kRestrained &&
                 (controller->targetHandle != hPlayer_2 || !pPlayer_2->IsIgnoringCombat())) {
                 if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->paused &&
                     !currentProcess->IsInCombatFurniture()) {
@@ -1083,7 +1083,7 @@ void Actor::UpdateCombat()
         }
     }
 
-    if (stopCombat && controller)
+    if (bstopCombat && controller)
         TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
     UpdateCombatData();
 }
@@ -1585,8 +1585,8 @@ void Actor::StopCombat()
         if (spself) {
             NotifyCombatStateChanged(ACTOR_COMBAT_STATE_NONE);
             PerformAction(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pActionIdle, 0);
-            TESPackage* pPackage = GetCurrentPackage();
-            if (pPackage && TESPackage_QInterruptOverrideType(pPackage) == 4)
+            TESPackage* ppackage = GetCurrentPackage();
+            if (ppackage && TESPackage_QInterruptOverrideType(ppackage) == 4)
                 EvaluatePackage(false, false);
         }
         if (pCurrentProcess)
@@ -1598,9 +1598,9 @@ void Actor::StopCombat()
         pCurrentProcess->ClearCombatHeadTrackTarget(this);
         SetFaceToArchetypeExpression();
     }
-    bhkCharacterController* pController = GetCharController();
-    if (pController && !pController->GetFlag28())
-        pController->ClearFlag14();
+    bhkCharacterController* pcon = GetCharController();
+    if (pcon && !pcon->GetFlag28())
+        pcon->ClearFlag14();
 }
 }   // namespace ns_Actor_StopCombat
 
@@ -1662,8 +1662,8 @@ private:
 
 // src: PC_PDB_2019 0x140dff9a0
 BGSObjectInstance Actor::GetEquippedItem(BGSEquipIndex aEquipIndex) const {
-    EquippedItem equipped;
-    return pCurrentProcess && pCurrentProcess->GetEquippedItem(aEquipIndex, equipped) ? equipped.item : BGSObjectInstance();
+    EquippedItem item;
+    return pCurrentProcess && pCurrentProcess->GetEquippedItem(aEquipIndex, item) ? item.item : BGSObjectInstance();
 }
 }   // namespace ns_Actor_GetEquippedItem
 
@@ -3485,11 +3485,11 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
     return;
   MagicTarget_Dispel_EffectArchetypes(this, EffectArchetypes::CALM, 0);
   bool bIgnoreCombat = (uiFlags >> 14) & 1;
-  CombatController *pController = pCombatController;
-  bool bMinor = false;
-  AIProcess *pProcess = pCurrentProcess;
+  CombatController *pcombat = pCombatController;
+  bool bminorcrime = false;
+  AIProcess *pprocess = pCurrentProcess;
   if (arWeapon.pObject && arWeapon.GetFlag(4))
-    bMinor = true;
+    bminorcrime = true;
   bool bAttack;
   CombatGroup *pGroup;
   if (!AIProcess_GetIsAggressor(apAttacker->pCurrentProcess) &&
@@ -3497,11 +3497,11 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
     bAttack = false;
   else
     bAttack = true;
-  if (!pController || !CombatController_IsActoraCombatTarget(pController, apAttacker)) {
+  if (!pcombat || !CombatController_IsActoraCombatTarget(pcombat, apAttacker)) {
     if (apAttacker == TESObjectREFR_pPlayerRefr ||
         (this != TESObjectREFR_pPlayerRefr && apAttacker->IsPlayerTeammate() &&
          !Actor_IsAngryWithPlayer(apAttacker))) {
-      if (!pController || !CombatController_IsActoraCombatTarget(pController, apAttacker)) {
+      if (!pcombat || !CombatController_IsActoraCombatTarget(pcombat, apAttacker)) {
         int iReaction = Actor_GetFactionFightReaction(this, (Actor *)pPlayer_2);
         if (iReaction == 2 || iReaction == 3 ||
             GetCommandingActor() == hPlayer_2 ||
@@ -3510,9 +3510,9 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
           if (GetFormFlag(20))
             iAllowed = 1000;
           else if (iReaction == 3)
-            iAllowed = pController ? iFriendHitCombatAllowed_uValue_str : iFriendHitNonCombatAllowed_uValue_str;
+            iAllowed = pcombat ? iFriendHitCombatAllowed_uValue_str : iFriendHitNonCombatAllowed_uValue_str;
           else
-            iAllowed = pController ? iAllyHitCombatAllowed_uValue_str : iAllyHitNonCombatAllowed_uValue_str;
+            iAllowed = pcombat ? iAllyHitCombatAllowed_uValue_str : iAllyHitNonCombatAllowed_uValue_str;
           if (iAllowed > 0) {
             if (iAllowed >= 1000)
               ExtraDataList_RemoveFriendHitsExtra(spExtraList);
@@ -3542,7 +3542,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
             bAttack = true;
           }
         } else if (bAttack) {
-          Actor_AttackAlarm(this, apAttacker, bMinor);
+          Actor_AttackAlarm(this, apAttacker, bminorcrime);
           bAlarmSent = true;
         }
       }
@@ -3553,21 +3553,21 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
       Actor_StopInteractingQuick(this, false, true, true);
     if (bAttack) {
       if (apAttacker != (Actor *)pPlayer_2 && GetActorFlag(30) &&
-          !pController && apAttacker->pRace) {
+          !pcombat && apAttacker->pRace) {
         if (!bAlarmSent)
-          Actor_AttackAlarm(this, apAttacker, bMinor);
+          Actor_AttackAlarm(this, apAttacker, bminorcrime);
         return;
       }
       if (Actor_CanAttackActor(this, apAttacker) || Actor_GetCommandState(apAttacker)) {
         if (this != (Actor *)pPlayer_2) {
-          if (!pController && !apAttacker->GetActorFlag(30)) {
+          if (!pcombat && !apAttacker->GetActorFlag(30)) {
             if (!IsInCombat() && !Actor_IsFleeing(this) && !bAlarmSent)
-              Actor_AttackAlarm(this, apAttacker, bMinor);
+              Actor_AttackAlarm(this, apAttacker, bminorcrime);
             else
               bAttack = true;
           }
           if (!bIgnoreCombat) {
-            AIProcess_EnterCombat(pProcess, this, apAttacker, 0);
+            AIProcess_EnterCombat(pprocess, this, apAttacker, 0);
             if (apAttacker == TESObjectREFR_pPlayerRefr && pRace->GetFlag(1) &&
                 !IsInCombat() && Actor_IsFleeing(this))
               PlayerCharacter_AddActorToPlayerCombatList(pPlayer_2, this);
@@ -3585,7 +3585,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
   }
   if (!bAlarmSent && bAttack && !IsInCombat() &&
       apAttacker != (Actor *)pPlayer_2)
-    Actor_AttackAlarm(this, apAttacker, bMinor);
+    Actor_AttackAlarm(this, apAttacker, bminorcrime);
   if (!bIgnoreCombat && pCombatController)
     CombatController_TakeHit(pCombatController, apAttacker, apEffectItem);
 }
@@ -3998,10 +3998,10 @@ BSContainer::ForEachResult Lambda::operator()(BGSInventoryItem::Stack* apStack) 
         BSAutoReadLock lock(&pExtra->kLock);
         pHealth = pExtra->kExtraData.GetExtraData(0x25);
     }
-    float fHealth = pHealth ? pHealth->fValue : 1.0f;
-    if (fHealth > *pfBestHealth)
+    float fstackHealth = pHealth ? pHealth->fValue : 1.0f;
+    if (fstackHealth > *pfBestHealth)
     {
-        *pfBestHealth = fHealth;
+        *pfBestHealth = fstackHealth;
         *puiBestIndex = *puiIndex;
     }
     if (apStack->usFlags & 7)
@@ -4882,10 +4882,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b134410d9b3c3bc9223>(const lambda_f6564e63f8297b134410d9b3c3bc9223& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const Stack* stack = spStackData.ptr;
-    while (result == BSContainer::kContinue && stack) {
-        result = arFunctor(*stack);
-        stack = stack->spNextStack.ptr;
+    const Stack* pstack = spStackData.ptr;
+    while (result == BSContainer::kContinue && pstack) {
+        result = arFunctor(*pstack);
+        pstack = pstack->spNextStack.ptr;
     }
     return result;
 }
@@ -5002,12 +5002,12 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const Stack* stack = stacks;
+    const Stack* pstack = stacks;
     do {
-        if (!stack)
+        if (!pstack)
             break;
-        result = arFunctor(*stack);
-        stack = stack->GetNext();
+        result = arFunctor(*pstack);
+        pstack = pstack->GetNext();
     } while (result == BSContainer::kContinue);
     return result;
 }

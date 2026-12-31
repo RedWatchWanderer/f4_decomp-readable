@@ -310,8 +310,8 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
 
             for (FixedString& plugin : pluginFiles) {
                 const char* name = static_cast<const char*>(BSFixedString_QString(&plugin));
-                void* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
-                if (file && TESFile_GetChecked(file))
+                void* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
+                if (pfile && TESFile_GetChecked(pfile))
                     SetTrue(newObject, "installed");
             }
         }

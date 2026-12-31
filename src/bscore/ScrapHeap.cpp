@@ -971,31 +971,31 @@ static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
 
 // src: reasoned name (intrusive red-black tree delete fixup, left case)
 bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* w = arpParent->right;
-    if (w->IsRed()) {
-        w->parentAndColor |= 1;
+    TaggedRBNode* ptemp = arpParent->right;
+    if (ptemp->IsRed()) {
+        ptemp->parentAndColor |= 1;
         arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        w = arpParent->right;
+        ptemp = arpParent->right;
     }
-    TaggedRBNode* wl = w->left;
-    TaggedRBNode* wr = w->right;
+    TaggedRBNode* ptempChild0 = ptemp->left;
+    TaggedRBNode* wr = ptemp->right;
     bool done = false;
-    if ((wl == 0 || wl->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        w->parentAndColor &= ~static_cast<uintptr_t>(1);
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            wl->parentAndColor |= 1;
-            w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, w);
-            w = arpParent->right;
+            ptempChild0->parentAndColor |= 1;
+            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, ptemp);
+            ptemp = arpParent->right;
         }
-        w->SetBlackMasked(arpParent->IsBlack());
+        ptemp->SetBlackMasked(arpParent->IsBlack());
         arpParent->parentAndColor |= 1;
-        if (w->right != 0) {
-            w->right->parentAndColor |= 1;
+        if (ptemp->right != 0) {
+            ptemp->right->parentAndColor |= 1;
         }
         BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, arpParent);
         done = true;
@@ -1072,31 +1072,31 @@ static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
 
 // src: reasoned name (intrusive red-black tree delete fixup, right case)
 bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* w = arpParent->left;
-    if (w->IsRed()) {
-        w->parentAndColor |= 1;
+    TaggedRBNode* ptemp = arpParent->left;
+    if (ptemp->IsRed()) {
+        ptemp->parentAndColor |= 1;
         arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        w = arpParent->left;
+        ptemp = arpParent->left;
     }
-    TaggedRBNode* wl = w->right;
-    TaggedRBNode* wr = w->left;
+    TaggedRBNode* ptempChild0 = ptemp->right;
+    TaggedRBNode* wr = ptemp->left;
     bool done = false;
-    if ((wl == 0 || wl->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        w->parentAndColor &= ~static_cast<uintptr_t>(1);
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            wl->parentAndColor |= 1;
-            w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, w);
-            w = arpParent->left;
+            ptempChild0->parentAndColor |= 1;
+            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, ptemp);
+            ptemp = arpParent->left;
         }
-        w->SetBlackMasked(arpParent->IsBlack());
+        ptemp->SetBlackMasked(arpParent->IsBlack());
         arpParent->parentAndColor |= 1;
-        if (w->left != 0) {
-            w->left->parentAndColor |= 1;
+        if (ptemp->left != 0) {
+            ptemp->left->parentAndColor |= 1;
         }
         BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, arpParent);
         done = true;

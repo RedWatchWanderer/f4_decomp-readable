@@ -208,9 +208,9 @@ void BSTransCon::UpdateAllButTarget(float afTime,
   if (!active() || !m_usNumInterps)
     return;
   NiQuatTransform kTransform;
-  int last = m_usNumInterps - 1;
+  int isize = m_usNumInterps - 1;
   int i = 0;
-  for (; i < last; ++i) {
+  for (; i < isize; ++i) {
     NiAVObject *target = m_ppkTargets[i];
     if (!target)
       continue;

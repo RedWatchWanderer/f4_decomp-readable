@@ -3387,12 +3387,12 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16 >>::Add(const BSF
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSFixedString*>(GetData()) + iindex) BSFixedString(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Add
 
@@ -3445,11 +3445,11 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64 >>::Add(const BSF
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + index) BSFixedString(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSFixedString*>(GetData()) + iindex) BSFixedString(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Add

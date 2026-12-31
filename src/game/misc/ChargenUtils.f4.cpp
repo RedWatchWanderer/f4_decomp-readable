@@ -905,13 +905,13 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
             for (ConstIterator<BGSCharacterTint::Template::Entry*> it = rentries.cbegin(), last = rentries.cend(); it != last; ++it) {
                 BGSCharacterTint::Template::Entry* const pentry = *it;
                 BGSCharacterTint::EntrySlot eslot = pentry->eSlot;
-                bool bvalid = BGSCharacterTint::GetEntryType(eslot) != BGSCharacterTint::kTypeNone;
-                if (bvalid && aMode > kEditFace) {
-                    bvalid = false;
+                bool valid = BGSCharacterTint::GetEntryType(eslot) != BGSCharacterTint::kTypeNone;
+                if (valid && aMode > kEditFace) {
+                    valid = false;
                     if (pentry->IsFaceExtra())
-                        bvalid = aMode == kEditBody;
+                        valid = aMode == kEditBody;
                 }
-                if (!bvalid)
+                if (!valid)
                     continue;
                 if (eslot == BGSCharacterTint::kSlotSkinTone) {
                     pSkinToneCustomizationPalette = static_cast<BGSCharacterTint::Template::Palette*>(pentry);
@@ -928,18 +928,18 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
                             FaceExtraEntriesA.Add(pentriesA);
                         }
                     }
-                    BGSCharacterTint::Template::Entry* const pclone = BGSCharacterTint::Template::Entry::Clone(*pentry, nullptr);
+                    BGSCharacterTint::Template::Entry* const pnewTemplate = BGSCharacterTint::Template::Entry::Clone(*pentry, nullptr);
                     bool bkeep = true;
-                    eslot = pclone->eSlot;
+                    eslot = pnewTemplate->eSlot;
                     if (BGSCharacterTint::GetEntryType(eslot) == BGSCharacterTint::kTypePalette) {
-                        BGSCharacterTint::Template::Palette& rpalette = *static_cast<BGSCharacterTint::Template::Palette*>(pclone);
+                        BGSCharacterTint::Template::Palette& rpalette = *static_cast<BGSCharacterTint::Template::Palette*>(pnewTemplate);
                         rpalette.RemoveNullColorValues();
                         bkeep = rpalette.ColorsA.size != 0;
                         if (!bkeep)
                             delete &rpalette;
                     }
                     if (bkeep)
-                        pentriesA->Add(pclone);
+                        pentriesA->Add(pnewTemplate);
                 }
             }
         }

@@ -513,9 +513,9 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                     } else {
                         if (sptarget->IsFurniture()) {
                             if (pActor->GetProcessLevel() <= 1) {
-                                unsigned int uiMarker = sptarget->SetFirstFreeMarkerUsed(*pActor, true);
-                                if (uiMarker != 0xffffffff)
-                                    pActor->unk668(sptarget, uiMarker);
+                                unsigned int iindex = sptarget->SetFirstFreeMarkerUsed(*pActor, true);
+                                if (iindex != 0xffffffff)
+                                    pActor->unk668(sptarget, iindex);
                             } else if (!PowerArmor::QActorInPowerArmor(*pActor) && !sptarget->IsDisabled()) {
                                 BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
                                 if ((sptarget)->HasKeyword(pKeyword, 0))
@@ -855,10 +855,10 @@ private:
 void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BGSProcessContext& arContext)
 {
     ScopedMemoryContext memoryContext(0x70);
-    const bool needsMoreActivations = remainingCount > 0;
+    const bool bneedFurtherTargets = remainingCount > 0;
     Actor& actor = arContext.rParams.rActor;
     AIProcess* process = actor.GetCurrentProcess();
-    if (needsMoreActivations && pTarget->HasNext()) {
+    if (bneedFurtherTargets && pTarget->HasNext()) {
         TESQuest* quest = arContext.rParams.pQuest;
         AITargetContext targContext = { actor, quest };
         pTarget->Next();
@@ -869,7 +869,7 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
         bActivationPending = false;
         process->ClearActionHeadTrackTarget(&actor, true);
         process->SetTarget(&actor, BSUntypedPointerHandle_21_5_hNull);
-        if (needsMoreActivations)
+        if (bneedFurtherTargets)
             arContext.SetNodeFailed();
         else
             arContext.SetNodeSucceeded();

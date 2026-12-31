@@ -1446,16 +1446,16 @@ public:
 // src: PC_PDB_2019 0x140b958d0
 void PipboyMenu::RefreshCursor()
 {
-    bool bShowCursor = false;
+    bool shouldEnableCursor = false;
     if (CurrPage == 3 && !ShowingModalMessage)
-        bShowCursor = true;
+        shouldEnableCursor = true;
     if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
-        bShowCursor = true;
+        shouldEnableCursor = true;
 
-    if (bShowCursor != PipboyCursorEnabled)
+    if (shouldEnableCursor != PipboyCursorEnabled)
     {
-        PipboyCursorEnabled = bShowCursor;
-        if (bShowCursor)
+        PipboyCursorEnabled = shouldEnableCursor;
+        if (shouldEnableCursor)
         {
             if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
                 BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContextPipboy);
@@ -2361,10 +2361,10 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
     if (spref != 0)
     {
         Object3* value2 = (Object3*)spref;
-        void* result2 = TESObjectREFR_GetMapMarkerData(spref);
-        if (result2 != 0)
+        void* pdata = TESObjectREFR_GetMapMarkerData(spref);
+        if (pdata != 0)
         {
-            TravelMarkerStateChange_NotifyOfChange(aMapMarker, result2, apArg1->m0->m0, 0);
+            TravelMarkerStateChange_NotifyOfChange(aMapMarker, pdata, apArg1->m0->m0, 0);
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
         long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);

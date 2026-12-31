@@ -367,13 +367,13 @@ void PlayerCharacter::StartGrabObject()
 
     NiAVObject* pCollisionObject = TESObjectREFR::FindReferenceFor3D(currentGrabData.pAVObject) == pPickRef ? currentGrabData.pAVObject : currentGrabData.pShapeCastAVObject; // chosen by the reference test and read again after later calls; without this local the extent is 509 B instead of 496 B
 
-    NiAVObject* pRootCollisionObject = bhkUtilFunctions::FindRootCollisionObject(pCollisionObject, pPickRef->Get3D()); // read again after later calls; without this local the extent is 528 B instead of 496 B
-    if (pRootCollisionObject)
+    NiAVObject* pav = bhkUtilFunctions::FindRootCollisionObject(pCollisionObject, pPickRef->Get3D()); // read again after later calls; without this local the extent is 528 B instead of 496 B
+    if (pav)
     {
-        bhkNPCollisionObject* pFirstCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(pRootCollisionObject); // Q14: the first collision object, kept for the bytes (the PDB lists no such local); 496 B with it, 504 B without
-        if (pFirstCollisionObject && pFirstCollisionObject->GetBodyId().m_value != 0x7fffffff)
+        bhkNPCollisionObject* pcol = bhkUtilFunctions::FindFirstCollisionObject(pav); // Q14: the first collision object, kept for the bytes (the PDB lists no such local); 496 B with it, 504 B without
+        if (pcol && pcol->GetBodyId().m_value != 0x7fffffff)
         {
-            if (fGrabMaxWeightWalking_uValue_str >= TESHavokUtilities::GetSceneGraphMass(pRootCollisionObject))
+            if (fGrabMaxWeightWalking_uValue_str >= TESHavokUtilities::GetSceneGraphMass(pav))
             {
                 CreateMouseSpring(pPickRef, GRAB_NORMAL, 1000.0f, pCollisionObject, currentGrabData.PickContactPoint);
                 if (GrabSpringA.size != 0)

@@ -426,26 +426,26 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
   bool success;
   if (query->canSample() && query->path && query->path->count) {
     PathFollowerStandard *follower = static_cast<PathFollowerStandard *>(query);
-    float speed = follower->agent->methods->movementSpeed(follower->agent);
-    if ((speed >= 5.f || aSpeedToTestFor >= 5.f) && aMaxTurnSpeedC > 0.f &&
+    float currentSpeed = follower->agent->methods->movementSpeed(follower->agent);
+    if ((currentSpeed >= 5.f || aSpeedToTestFor >= 5.f) && aMaxTurnSpeedC > 0.f &&
         aMaxDecelerationC > 0.f) {
       success = true;
 
       float unusedTime = 0, distance = 0;
-      MovementUtils_ComputeTimeAndDistanceToStop(speed, aMaxDecelerationC, &unusedTime, &distance);
+      MovementUtils_ComputeTimeAndDistanceToStop(currentSpeed, aMaxDecelerationC, &unusedTime, &distance);
       float minimum = follower->agent->methods->pathingRadius(follower->agent);
       minimum = minimum > 10.f ? minimum : 10.f;
       if (!(distance > minimum))
         distance = minimum;
       if (distance > aDistanceToGoalC)
         distance = aDistanceToGoalC;
-      unsigned samples = static_cast<unsigned>(distance / minimum);
-      samples = samples < 5 ? samples : 5u;
+      unsigned numSteps = static_cast<unsigned>(distance / minimum);
+      numSteps = numSteps < 5 ? numSteps : 5u;
       *arOutSpeed = FLT_MAX;
-      float step = distance / samples;
-      float turnStep = step / speed * aRotationAccelerationC;
+      float step = distance / numSteps;
+      float rotationSpeedChangePerStep = step / currentSpeed * aRotationAccelerationC;
       float parameter = query->parameter;
-      for (unsigned i = 0; i < samples && success; ++i) {
+      for (unsigned ui = 0; ui < numSteps && success; ++ui) {
         float forwardParameter = parameter;
         FollowVector pointUnused, currentTangent;
         success = query->path->BSPathingSolution_FindPointOnPath(parameter, step, true, &forwardParameter,
@@ -460,10 +460,10 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
           *arOutSpeed = value < previous ? value : previous;
           parameter = forwardParameter;
           if (aYawRotationSpeedC >= 0.f) {
-            aYawRotationSpeedC -= turnStep;
+            aYawRotationSpeedC -= rotationSpeedChangePerStep;
             aYawRotationSpeedC = aYawRotationSpeedC > 0.f ? aYawRotationSpeedC : 0.f;
           } else {
-            aYawRotationSpeedC += turnStep;
+            aYawRotationSpeedC += rotationSpeedChangePerStep;
             aYawRotationSpeedC = aYawRotationSpeedC < 0.f ? aYawRotationSpeedC : 0.f;
           }
         }
@@ -1054,13 +1054,13 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
                 NiPoint3 faceTargetAngleWS;
                 BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(target, actorTransform.m_Translate, NiPoint3::ZERO,
                               actorTransform.m_Translate, NiPoint3::ZERO, faceTargetAngleWS, false);
-                float delta = spStoredIdle->StrafingZAngle - faceTargetAngleWS.z;
+                float strafingAngleDiff = spStoredIdle->StrafingZAngle - faceTargetAngleWS.z;
                 const float pi = 3.14159265f;
-                if (delta > pi)
-                    delta = fmodf(delta - (-pi), 2 * pi) - pi;
-                else if (delta < -pi)
-                    delta = fmodf(delta - (-pi), 2 * pi) + pi;
-                if (fabsf(delta) < MaxAllowableStrafingAngleErrorSC) {
+                if (strafingAngleDiff > pi)
+                    strafingAngleDiff = fmodf(strafingAngleDiff - (-pi), 2 * pi) - pi;
+                else if (strafingAngleDiff < -pi)
+                    strafingAngleDiff = fmodf(strafingAngleDiff - (-pi), 2 * pi) + pi;
+                if (fabsf(strafingAngleDiff) < MaxAllowableStrafingAngleErrorSC) {
                     spStoredIdle->StrafingZAngle = faceTargetAngleWS.z;
                     valid = true;
                 }
@@ -1207,9 +1207,9 @@ void MovementAgentPathFollowerStandard::StartRotateTowardsPathState(const PathFo
     PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(
         *solution, pathStart - arUpdateData.position, request->GetActorRadius(), currentParameter, pathStart, pathDirection);
 
-    const float tolerance = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
+    const float frotateTowardsPathThresholdC = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
     const float angle = pathDirection.x == 0.0f && pathDirection.y == 0.0f ? arUpdateData.yaw : pathDirection.GetZAngleFromVector();
-    const BSPathingFaceTarget faceTarget(angle, tolerance, tolerance);
+    const BSPathingFaceTarget faceTarget(angle, frotateTowardsPathThresholdC, frotateTowardsPathThresholdC);
     turnToAngle.Init(faceTarget);
     activeState = &turnToAngle;
     state = kRotatingTowardsPath;
@@ -1274,7 +1274,7 @@ uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const Pat
     pathDirection.z = NiPoint3_ZERO_z;
     PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(arUpdateData, pathDirection);
 
-    float turnSpeed = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
+    float frotateTowardsPathThresholdC = DEG_TO_RAD_MovementAgentPathFollowerStandard * fRotateTowardsPathThreshold_uValue_str;
     float angle = (pathDirection.x == 0.0f && pathDirection.y == 0.0f) ? arUpdateData.angle : pathDirection.GetZAngleFromVector();
 
     BSPathingFaceTarget faceTarget;
@@ -1283,8 +1283,8 @@ uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const Pat
     faceTarget.location.y = NiPoint3_INFINITY_POINT3_y;
     faceTarget.location.z = NiPoint3_INFINITY_POINT3_z;
     faceTarget.angle = angle;
-    faceTarget.minSpeed = turnSpeed;
-    faceTarget.maxSpeed = turnSpeed;
+    faceTarget.minSpeed = frotateTowardsPathThresholdC;
+    faceTarget.maxSpeed = frotateTowardsPathThresholdC;
 
     PathFollowerStateTurnToAngle* turnState = &turnToAngle;
     turnState->Init(faceTarget);
@@ -1465,7 +1465,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
       IdleResultMovementData idleData;
       MovementCorrection correction;
       IMovementParameters *parameters = spRequest->spDefaultParameters;
-      float distance = fLastParameter < fNextActionParameter
+      float fdistanceToGoal = fLastParameter < fNextActionParameter
                            ? spPath->ComputeDistanceBetweenParameters(
                                  fLastParameter, fNextActionParameter)
                            : 0.0f;
@@ -1485,7 +1485,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
       bool picked = MovementSelectIdleUtils::PickPathStartIdle(
           *state, *select, *this, speed,
           motion.DenormalizeAcceleration(parameters->GetDeceleration()),
-          distance, fNextActionSpeed, correct, idleData, correction, required);
+          fdistanceToGoal, fNextActionSpeed, correct, idleData, correction, required);
       if (picked) {
         void *storage =
             MemoryManager::Instance().Allocate(sizeof(PathIdleData), 0, false);
@@ -1708,14 +1708,14 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
         fdistFromLastNodeToPointOnRadius > 0.0f) {
       NiPoint3 ignorePoint3(NiPoint3_ZERO);
       fdistFromLastNodeToPointOnRadius -= 1.0f;
-      float fhalfHeight = 0.0f;
+      float fzdelta = 0.0f;
       if (!(spPath->GetLastNode()->ucFlags & 0x10))
-        fhalfHeight = spRequest->fGoalHalfHeight;
-      if (!spPath->FindPointOnPathOnCylinder(goalLocation, fdistFromLastNodeToPointOnRadius, fhalfHeight,
+        fzdelta = spRequest->fGoalHalfHeight;
+      if (!spPath->FindPointOnPathOnCylinder(goalLocation, fdistFromLastNodeToPointOnRadius, fzdelta,
                                              flastParameter, false, fpointOnRadiusParameter,
                                              ignorePoint3, 1.0f)) {
         if (BSNavmeshMath::SqrLengthFromVerticalSegment(spPath->GetFirstNode()->Location, goalLocation,
-                                                        fhalfHeight) <
+                                                        fzdelta) <
             fdistFromLastNodeToPointOnRadius * fdistFromLastNodeToPointOnRadius)
           fpointOnRadiusParameter = 0.0f;
         else

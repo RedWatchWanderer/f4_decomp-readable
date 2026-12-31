@@ -2459,12 +2459,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext();  // the
 // its part; returns the object.
 LayoutData18* CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(LayoutData18* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -2635,8 +2635,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorEquipContext(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(object);
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -3476,10 +3476,10 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 // src: PC_PDB_2019 0x1410de670
 template <> void CombatBehaviorContext<CombatBehaviorEquipContext>::Abort() {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->state() == CombatBehaviorThread::Aborted && thread->flags().abortDuringUpdate() && (!thread->parent() || thread->parent()->state() != CombatBehaviorThread::Aborted)) {
-            thread->state() = CombatBehaviorThread::Normal;
-            thread->flags().clearAbort();
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
+            pthread->state() = CombatBehaviorThread::Normal;
+            pthread->flags().clearAbort();
         }
     Fail();
 }
@@ -3706,9 +3706,9 @@ void CombatBehaviorThread_Ascend(ThreadContext* context);
 void CombatBehaviorChildSelector_ValueChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorController_pCurrentThread->nameTable;
-    int index = ValueChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (index != -1) {
-        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, index);
+    int uichildIndex = ValueChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != -1) {
+        CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
     CombatBehaviorThread_SetFailed(CombatBehaviorController_pCurrentThread, true);
@@ -5238,15 +5238,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorEquipContext;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorEquipContext & 1)) {
@@ -5254,7 +5254,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorEquipContext.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorEquipContext);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorEquipContext = 2;
     }

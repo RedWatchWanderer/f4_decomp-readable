@@ -109,8 +109,8 @@ NiObject* NiSpotLight::CreateClone(NiCloningProcess& kCloning) {
     static_assert(sizeof(NiPointLight) == 0x190, "NiPointLight layout");
     static_assert(sizeof(NiSpotLight) == 0x1B0, "NiSpotLight layout");
     AutoMemContext context(kLightContext);
-    NiSpotLight* clone = new NiSpotLight;
-    CopyMembers(clone, kCloning);
-    return clone;
+    NiSpotLight* pkObject = new NiSpotLight;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiSpotLight_CreateClone

@@ -137,37 +137,37 @@ extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 // src: PC_PDB_2019 0x141dca960
 void bhkCharRigidBodyController::InitPhysicsSystemImpl(const bhkCharacterControllerCinfo& arInfo) throw() {
   const bhkCharRigidBodyControllerCinfo& info = static_cast<const bhkCharRigidBodyControllerCinfo&>(arInfo);
-  hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
-  hknpBodyCinfo& body = data->m_bodyCinfos.expandOne();
+  hknpPhysicsSystemData* pdata = new hknpPhysicsSystemData();
+  hknpBodyCinfo& body = pdata->m_bodyCinfos.expandOne();
   body.m_shape = GetShape();
-  body.m_materialId = hknpMaterialId(data->m_materials.getSize());
+  body.m_materialId = hknpMaterialId(pdata->m_materials.getSize());
   body.m_collisionFilterInfo = info.iColFilter;
   body.m_flags.orWith(CHARACTER_BODY_FLAG);
   body.m_reservedBodyId = 0x7fffffff;
   body.m_qualityId = hknpBodyQualityId(16);
   body.m_position = info.position;
   body.m_orientation = info.orientation;
-  body.m_motionId = hknpMotionId(data->m_motionCinfos.getSize());
-  hknpMaterial& mat = data->m_materials.expandOne();
-  mat.m_dynamicFriction.set<true>(info.dynamicFriction);
-  mat.m_staticFriction.set<true>(info.staticFriction);
-  mat.m_frictionCombinePolicy = 1;
-  mat.m_restitution.set<true>(0.0f);
-  mat.m_weldingTolerance.set<true>(info.weldingTolerance);
-  mat.m_massChangerCategory = 2;
-  mat.m_massChangerHeavyObjectFactor.setOne();
-  hknpMotionCinfo& motion = data->m_motionCinfos.expandOne();
-  motion.initializeWithMass(&body, 1, info.mass);
-  motion.m_inverseInertiaLocal.setZero();
-  motion.m_motionPropertiesId = hknpMotionPropertiesId(0xffff);
+  body.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
+  hknpMaterial& material = pdata->m_materials.expandOne();
+  material.m_dynamicFriction.set<true>(info.dynamicFriction);
+  material.m_staticFriction.set<true>(info.staticFriction);
+  material.m_frictionCombinePolicy = 1;
+  material.m_restitution.set<true>(0.0f);
+  material.m_weldingTolerance.set<true>(info.weldingTolerance);
+  material.m_massChangerCategory = 2;
+  material.m_massChangerHeavyObjectFactor.setOne();
+  hknpMotionCinfo& motionCinfo = pdata->m_motionCinfos.expandOne();
+  motionCinfo.initializeWithMass(&body, 1, info.mass);
+  motionCinfo.m_inverseInertiaLocal.setZero();
+  motionCinfo.m_motionPropertiesId = hknpMotionPropertiesId(0xffff);
   if (info.bImmobile) {
-    motion.m_motionPropertiesId = hknpMotionPropertiesId(0);
-    hknpMotionProperties& prop = data->m_motionProperties.expandOne();
+    motionCinfo.m_motionPropertiesId = hknpMotionPropertiesId(0);
+    hknpMotionProperties& prop = pdata->m_motionProperties.expandOne();
     prop.setPreset(0, 9.81f, 1.0f);
     prop.m_flags = 0;
   }
-  data->m_referencedObjects.pushBack(body.m_shape);
-  bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
+  pdata->m_referencedObjects.pushBack(body.m_shape);
+  bhkPhysicsSystem* system = new bhkPhysicsSystem(*pdata);
   bhkPhysicsSystem* previous = spSystem;
   if (previous != system) {
     if (system) _InterlockedIncrement(&system->refCount);
@@ -175,7 +175,7 @@ void bhkCharRigidBodyController::InitPhysicsSystemImpl(const bhkCharacterControl
     if (previous && !_InterlockedDecrement(&previous->refCount)) previous->DeleteThis();
   }
   spSystem->ActivateOnAdd = true;
-  data->removeReference();
+  pdata->removeReference();
   uiSystemBodyIdx = 0;
   if (info.pWorld) spSystem->CreateInstance(*info.pWorld, g_vectorfConstants_29_m128_f32_0);
 }

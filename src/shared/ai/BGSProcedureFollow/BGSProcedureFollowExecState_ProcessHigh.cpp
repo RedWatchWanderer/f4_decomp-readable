@@ -1366,8 +1366,8 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     // the warning is over when the target is no longer with the actor in a cell of the warning kind
     if (bWarnToLeave)
     {
-        const TESObjectCELL* pTargetCell = sptarget->GetParentCell();
-        if (!pTargetCell || !pTargetCell->IsWarnToLeave() || pActor->GetParentCell() != pTargetCell)
+        const TESObjectCELL* ptargetCell = sptarget->GetParentCell();
+        if (!ptargetCell || !ptargetCell->IsWarnToLeave() || pActor->GetParentCell() != ptargetCell)
         {
             arContext.SetNodeSucceeded();
             return;
@@ -1401,7 +1401,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
 
     // a package that only needs a line of sight: stop when there is one, move when there is none and no path is on its way
     bool bContinue = true;
-    bool bMoveForLOS = false;
+    bool bmustMove = false;
     if (bOnlyNeedLOS)
     {
         pProcess->SetActionHeadTrackTarget(pActor, sptarget);
@@ -1424,7 +1424,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                         bContinue = false;
                     }
                     else if (!pActor->IsPathing() && !pActor->IsWaitingOnPath())
-                        bMoveForLOS = true;
+                        bmustMove = true;
                 }
                 else
                     bContinue = false;
@@ -1574,7 +1574,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         float distanceToGoal = FLT_MAX;
         BSPathingSolutionPtr spcurrentPath;
         bool bAheadOfLeader = false;
-        if ((bWalkWithLeader || fDistanceSq > fMoveRadius * fMoveRadius || pMover->GetMoving()) && (bMoveForLOS || bNeedNewPath || bUpdateFreePath))
+        if ((bWalkWithLeader || fDistanceSq > fMoveRadius * fMoveRadius || pMover->GetMoving()) && (bmustMove || bNeedNewPath || bUpdateFreePath))
         {
             // a long pursuit without a line of sight fails after 30 seconds
             if (bNeedLOS)
@@ -1602,8 +1602,8 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             {
                 NiPoint3A myGoal(sptarget->GetLocation());
                 NiPoint3A theirGoal(targetloc);
-                TESObjectCELL* pTargetCell = sptarget->GetParentCell();
-                TESWorldSpace* pTargetWorld = sptarget->GetWorldSpace();
+                TESObjectCELL* ptargetCell = sptarget->GetParentCell();
+                TESWorldSpace* ptargetWorld = sptarget->GetWorldSpace();
                 float fmyGoalRadius = fRadiusMin;
                 const bool bTargetMoving = pTargetMover && pTargetMover->kState.CurrentlyMoving();
 
@@ -1757,10 +1757,10 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             {
                                 if ((!bSpliceNextPath || !bAtPathSpeed) && pTargetMover && bAtPathSpeed)
                                     CalculateAnticipatedTargetLocation(*pTargetMover, distanceToGoal / fCurrentSpeed, fRadiusMin, anticipatedLocation);
-                                BSPathingLocation targetPathingLoc(Pathing::QInstance()->MakePathingLocation(targetloc, pTargetCell, pTargetWorld));
+                                BSPathingLocation targetPathingLoc(Pathing::QInstance()->MakePathingLocation(targetloc, ptargetCell, ptargetWorld));
                                 BSPathingLocation anticipatedPathingLocation(anticipatedLocation, targetPathingLoc);
                                 const bool bFaceGoal = bEndOfPathTracksTargetWhenTargetNotFollowingPathS.uValue.b || bTargetMoving;
-                                BuildPathRequest(*pActor, pTargetMover, anticipatedPathingLocation.GetLocation(), meToTarget, pTargetCell, pTargetWorld,
+                                BuildPathRequest(*pActor, pTargetMover, anticipatedPathingLocation.GetLocation(), meToTarget, ptargetCell, ptargetWorld,
                                     fMeToThemSq <= fRadiusMaxSq ? pActor->GetPathingRadius() : fRadiusMin, bFaceGoal, !bTargetMoving, false, spTargetNotFollowingPathRequest);
                                 spTargetNotFollowingPathRequest->SetKeepStartHeading(true);
                                 if (bTargetMoving)
@@ -1857,7 +1857,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             AutoMemContext memContext(MC_PATHING);
                             ClearTargetNotFollowingPathData();
                             PathingRequestPtr sppathRequest;
-                            BuildPathRequest(*pActor, pTargetMover, theirGoal, meToTarget, pTargetCell, pTargetWorld,
+                            BuildPathRequest(*pActor, pTargetMover, theirGoal, meToTarget, ptargetCell, ptargetWorld,
                                 TargetNotFollowingPath ? pActor->GetPathingRadius() : fRadiusMin, true,
                                 !TargetNotFollowingPath && (!bTargetMoving || fDistanceSq <= fRadiusMaxSq), pActor->kState.CurrentlyMoving(), sppathRequest);
                             sppathRequest->SetMaintainSpeedAtGoal(fRadiusMaxSq >= fMeToThemSq);
@@ -1882,7 +1882,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                     fDelayUntilMove = FLT_MAX;
                 }
             }
-            else if (bMoveForLOS || bNeedNewPath)
+            else if (bmustMove || bNeedNewPath)
             {
                 // not beside a leader: a path to the target itself
                 if (!BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse) && BGSAIOperationsMeter::QInstance()->CheckAndLogPermissionForPathing())
@@ -1998,7 +1998,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         }
 
         // inside the smaller radius: stop
-        if (!bMoveForLOS && !bWalkWithLeader && fDistanceSq < fRadius * fRadius && !pActor->IsPathingComplete() && pActor->GetMoving())
+        if (!bmustMove && !bWalkWithLeader && fDistanceSq < fRadius * fRadius && !pActor->IsPathingComplete() && pActor->GetMoving())
             pActor->StopMoving(1.0f);
 
         // tell the target to leave, in one update of five

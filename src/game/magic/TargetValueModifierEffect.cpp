@@ -254,15 +254,15 @@ unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
-	Result0* targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	if (targetAsActor)
+	Result0* ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	if (ptargetActor)
 	{
 	unsigned char checkTarget = ValueModifierEffect_CheckTarget(arArgs);
 	if ((unsigned char)checkTarget)
 	{
-	if ((targetAsActor->u130 & 0x1e0000) != 0x20000)
+	if ((ptargetActor->u130 & 0x1e0000) != 0x20000)
 	{
-	unsigned short level = Actor_GetLevel(targetAsActor);
+	unsigned short level = Actor_GetLevel(ptargetActor);
 	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
 	if ((unsigned char)checkTargetLevelMagnitude)
 	{
@@ -428,13 +428,13 @@ extern "C" void BanishEffect_Start(BanishEffect* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* obj = *reinterpret_cast<void**>(p + 0x58);
-    void* result;
+    void* ptargetActor;
     if (obj != nullptr) {
-        result = MagicTarget_GetTargetAsActor(obj);
+        ptargetActor = MagicTarget_GetTargetAsActor(obj);
     } else {
-        result = nullptr;
+        ptargetActor = nullptr;
     }
-    void* found = Actor_CheckSummonedActor(result, 1);
+    void* found = Actor_CheckSummonedActor(ptargetActor, 1);
     if (found != nullptr) {
         *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
         return;
@@ -748,15 +748,15 @@ void TargetValueModifierEffect_Start(CalmEffect* effect);                       
 void CalmEffect_Start(CalmEffect* effect)
 {
     if (effect->pTarget) {
-        Actor* actor = MagicTarget_GetTargetAsActor(effect->pTarget);
-        if (actor) {
-            if (actor->pCombatController) {
-                actor->StopCombat();
-                CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager, actor);
-            } else if (actor->pCurrentProcess && Actor_IsFleeing(actor)) {
-                TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
-                if (package && package->PackData_cPackType == 0x16) {
-                    Actor_EndInterruptPackage(actor, 0);
+        Actor* ptargetActor = MagicTarget_GetTargetAsActor(effect->pTarget);
+        if (ptargetActor) {
+            if (ptargetActor->pCombatController) {
+                ptargetActor->StopCombat();
+                CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager, ptargetActor);
+            } else if (ptargetActor->pCurrentProcess && Actor_IsFleeing(ptargetActor)) {
+                TESPackage* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ptargetActor->pCurrentProcess);
+                if (ppack && ppack->PackData_cPackType == 0x16) {
+                    Actor_EndInterruptPackage(ptargetActor, 0);
                 }
             }
         }
@@ -783,10 +783,10 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
 {
     void* p = self->pTarget;
     if (p != nullptr) {
-        void* r = MagicTarget_GetTargetAsActor(p);
-        if (r != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x328) != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(r);
-            reinterpret_cast<void(*)(void*)>(vtbl[0x100])(r);
+        void* ptargetActor = MagicTarget_GetTargetAsActor(p);
+        if (ptargetActor != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptargetActor) + 0x328) != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(ptargetActor);
+            reinterpret_cast<void(*)(void*)>(vtbl[0x100])(ptargetActor);
         }
     }
     TargetValueModifierEffect_Start(self);

@@ -471,19 +471,19 @@ bool ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs
         EntryPayload** pa = DismemberedLimbs_pBuffer;
         for (; i < count; ++i) {
             EntryPayload* a = pa[i];
-            EntryPayload* b = pb[i];
+            EntryPayload* pdismemberedLimb2 = pb[i];
 
-            if (a->tag24 != b->tag24)
+            if (a->tag24 != pdismemberedLimb2->tag24)
                 return false;
-            if (a->tag25 != b->tag25)
+            if (a->tag25 != pdismemberedLimb2->tag25)
                 return false;
-            if (a->tag26 != b->tag26)
+            if (a->tag26 != pdismemberedLimb2->tag26)
                 return false;
-            if (a->tag27 != b->tag27)
+            if (a->tag27 != pdismemberedLimb2->tag27)
                 return false;
-            if (a->key18 != b->key18)
+            if (a->key18 != pdismemberedLimb2->key18)
                 return false;
-            if (!CompareArrays_BGSObjectInstance(a, b))
+            if (!CompareArrays_BGSObjectInstance(a, pdismemberedLimb2))
                 return false;
         }
     }
@@ -1115,20 +1115,20 @@ extern uint8_t iLockLevelMaxImpossible_uValue_str;
 
 uint8_t REFR_LOCK_EnumToNumericValue(int value)
 {
-    uint8_t result = 0;
+    uint8_t ucretval = 0;
     switch (value)
     {
-    case 0: result = iLockLevelMaxEasy_uValue_str; break;
-    case 1: result = iLockLevelMaxAverage_uValue_str; break;
-    case 2: result = iLockLevelMaxHard_uValue_str; break;
-    case 3: result = iLockLevelMaxVeryHard_uValue_str; break;
-    case 4: result = iLockLevelMaxImpossible_uValue_str; break;
-    case 5: result = iLockLevelMaxInaccessible_uValue_str; break;
-    case 7: result = iLockLevelMaxBarred_uValue_str; break;
-    case 8: result = iLockLevelMaxChained_uValue_str; break;
-    case 6: result = iLockLevelMaxTerminal_uValue_str; break;
+    case 0: ucretval = iLockLevelMaxEasy_uValue_str; break;
+    case 1: ucretval = iLockLevelMaxAverage_uValue_str; break;
+    case 2: ucretval = iLockLevelMaxHard_uValue_str; break;
+    case 3: ucretval = iLockLevelMaxVeryHard_uValue_str; break;
+    case 4: ucretval = iLockLevelMaxImpossible_uValue_str; break;
+    case 5: ucretval = iLockLevelMaxInaccessible_uValue_str; break;
+    case 7: ucretval = iLockLevelMaxBarred_uValue_str; break;
+    case 8: ucretval = iLockLevelMaxChained_uValue_str; break;
+    case 6: ucretval = iLockLevelMaxTerminal_uValue_str; break;
     }
-    return result;
+    return ucretval;
 }
 
 // @f4 0x1400b7fe0  shared/extradata/ExtraDataObjects.cpp:622
@@ -8132,19 +8132,19 @@ void AIProcess_NotifyGuardAboutActivation(ActorState* state, Actor* actor, TESOb
 
 void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, TESObjectREFR* apActionRef) const
 {
-    for (uint32_t index = 0; index < Guards_iSize; ++index)
+    for (uint32_t i = 0; i < Guards_iSize; ++i)
     {
-        const PendingActorUpdate& update = storage.entries[index];
+        const PendingActorUpdate& update = storage.entries[i];
         if (update.timestamp - appTimer_uiLastTime < 500 || update.forceUpdate)
         {
             TESObjectREFR* form = TESForm_GetFormByNumericID(update.formId);
             if (form)
             {
-                TESObjectREFR* reference = form->vtable->AsReference(form);
-                if (reference)
+                TESObjectREFR* pref = form->vtable->AsReference(form);
+                if (pref)
                 {
                     const uint8_t actorFormType = 0x41;
-                    Actor* actor = reference->cFormType == actorFormType ? static_cast<Actor*>(reference) : 0;
+                    Actor* actor = pref->cFormType == actorFormType ? static_cast<Actor*>(pref) : 0;
                     if (actor && actor->state)
                     {
                         AIProcess_NotifyGuardAboutActivation(actor->state, actor, apActionRef, apObject, update.forceUpdate);
@@ -9131,7 +9131,7 @@ public:
 
 // src: PC_PDB_2019 0x1400bf500
 TESPackage* ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor* apActor) {
-    TESNPC* pNPC = apActor->GetNPC();
+    TESNPC* pnpc = apActor->GetNPC();
     TESPackage* pResult = 0;
 
     AutoReadLock lock;
@@ -9141,7 +9141,7 @@ TESPackage* ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor*
     for (BGSRefAliasInstanceData* pIt = pAliasArrayA.begin(); pIt != pEnd && !pResult; ++pIt) {
         if (BGSRefAlias_AllOverridePacksMap.GetValue(pIt->pAlias)) {
             SpectatorOverrideData* pData = BGSRefAlias_AllOverridePacksMap.GetValue(pIt->pAlias);
-            pResult = pNPC->ComputePackage(apActor, pData->pPackageList);
+            pResult = pnpc->ComputePackage(apActor, pData->pPackageList);
         }
     }
 
@@ -9248,14 +9248,14 @@ public:
 
 // src: PC_PDB_2019 0x1400bf690
 TESPackage *ExtraAliasInstanceArray::FindCorpseOverrideInteruptPackage(Actor *apActor) {
-  TESNPC *pNPC = apActor->GetNPC();
+  TESNPC *pnpc = apActor->GetNPC();
   TESPackage *pPackage = 0;
   BSAutoReadLock lock(&AliasArrayLock);
   BGSRefAliasInstanceData *pEnd = pAliasArrayA.end();
   for (BGSRefAliasInstanceData *pInst = pAliasArrayA.begin(); pInst != pEnd && !pPackage; ++pInst) {
     BGSRefAliasInstanceData &rInst = *pInst;
     if (BGSRefAlias_AllOverridePacksMap_at_8.get(rInst.pAlias))
-      pPackage = pNPC->ComputePackage(apActor, BGSRefAlias_AllOverridePacksMap_at_8.get(rInst.pAlias)->pCorpseOverrideList);
+      pPackage = pnpc->ComputePackage(apActor, BGSRefAlias_AllOverridePacksMap_at_8.get(rInst.pAlias)->pCorpseOverrideList);
   }
   return pPackage;
 }
@@ -9348,7 +9348,7 @@ public:
 
 // src: PC_PDB_2019 0x1400bf820
 TESPackage *ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor *apActor) {
-    TESNPC *npc = apActor->GetNPC();
+    TESNPC *pnpc = apActor->GetNPC();
     TESPackage *package = 0;
     BSAutoReadLock lock(&AliasArrayLock);
     BGSRefAliasInstanceData *e = end();
@@ -9356,7 +9356,7 @@ TESPackage *ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor 
         if (package)
             break;
         if (BGSRefAlias_AllOverridePacksMap_at_8.get(it->pAlias))
-            package = npc->ComputePackage(apActor, BGSRefAlias_AllOverridePacksMap_at_8.get(it->pAlias)->pGuardWarnOverrideList);
+            package = pnpc->ComputePackage(apActor, BGSRefAlias_AllOverridePacksMap_at_8.get(it->pAlias)->pGuardWarnOverrideList);
     }
     return package;
 }
@@ -9465,7 +9465,7 @@ struct ExtraAliasInstanceArray
 
 EventTarget* ExtraAliasInstanceArray::ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage(EventSource* apActor)
 {
-    void* context = Actor_GetNPC(apActor);
+    void* pnpc = Actor_GetNPC(apActor);
     ReadLockScope scope = { &lock };
     EventTarget* result = 0;
     scope.lock->LockForRead();
@@ -9478,7 +9478,7 @@ EventTarget* ExtraAliasInstanceArray::ExtraAliasInstanceArray_FindEnterCombatOve
         HandlerIterator it = BGSRefAlias_AllOverridePacksMap.Find(registration.key);
         if (it.entry && it.entry->value)
         {
-            result = TESNPC_ComputePackage(context, apActor, BGSRefAlias_AllOverridePacksMap.GetValue(registration.key)->handler);
+            result = TESNPC_ComputePackage(pnpc, apActor, BGSRefAlias_AllOverridePacksMap.GetValue(registration.key)->handler);
         }
     }
     if (scope.lock)
@@ -10463,9 +10463,9 @@ void ExtraTextDisplayData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         apSaveGameBuffer->SaveString(DisplayName.QString(), 0);
     }
 
-    unsigned int uiCount = pTextPairA ? pTextPairA->QSize() : 0; // Q14: the text-pair count, kept for the bytes (the PDB lists no such local)
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
-    if (uiCount)
+    unsigned int uisize = pTextPairA ? pTextPairA->QSize() : 0; // Q14: the text-pair count, kept for the bytes (the PDB lists no such local)
+    apSaveGameBuffer->SaveVariableSizedValue(uisize);
+    if (uisize)
     {
         for (const BSTTuple<BSFixedString, TESForm*>& Item : *pTextPairA)
         {
@@ -11439,15 +11439,15 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     apSaveGameBuffer->SaveFormID(pSource, 0);
     if (pSource) {
         uint16_t usindex;
-        bool bvalid = false;
+        bool bdataOK = false;
         if (spArrow3D.m_pObject) {
             NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetReference());
-            bvalid = GetArrowIndex(proot3D, usindex);
+            bdataOK = GetArrowIndex(proot3D, usindex);
         }
-        if (!bvalid)
+        if (!bdataOK)
             usindex = 0xffff;
         apSaveGameBuffer->Write(usindex);
-        if (bvalid) {
+        if (bdataOK) {
             const uint64_t ielapsed = GetTickCount64() - uiTimeStamp;
             apSaveGameBuffer->Write(ielapsed);
             apSaveGameBuffer->Write(spArrow3D->m_kLocal.m_Translate);
@@ -13003,7 +13003,7 @@ void ExtraScriptedAnimDependence::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&uinumDependent, 4, 4);
     DependentManagerA.SetAllocSize(uinumDependent);
     uicount = 0;
-    for (uint32_t i = 0; i < uinumDependent; ++i) {
+    for (uint32_t ui = 0; ui < uinumDependent; ++ui) {
         uint32_t formID = 0;
         apLoadGameBuffer->LoadFormID(formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(formID));
@@ -14270,7 +14270,7 @@ void PowerArmor_LoadGame(Actor* actor);
 
 void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor* actor = BGSLoadFormData_GetActor(&apLoadGameBuffer->formState);
+    Actor* pwearer = BGSLoadFormData_GetActor(&apLoadGameBuffer->formState);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hArmorFurniture);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cState, 1, 1);
     if (apLoadGameBuffer->GetVersion() >= 0x10 && apLoadGameBuffer->GetVersion() < 0x3d)
@@ -14279,9 +14279,9 @@ void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bignore, 1, 1);
     }
     bAllowExit = true;
-    if (actor && cState == 2)
+    if (pwearer && cState == 2)
     {
-        PowerArmor_LoadGame(actor);
+        PowerArmor_LoadGame(pwearer);
     }
 }
 }   // namespace ns_ExtraPowerArmor_LoadGame
@@ -15955,9 +15955,9 @@ public:
 // Reads the health of each body part from a save game.  src: PC_PDB_2019 0x1400c71e0
 void ExtraObjectBreakable::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-    BodyHealthA.SetSize(uiCount);
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    uint32_t saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    BodyHealthA.SetSize(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         apLoadGameBuffer->LoadDataEndian(&BodyHealthA[i], 4, 4);
     }
 }
@@ -16113,9 +16113,9 @@ extern void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void*, void*);
 
 void ExtraObjectBreakable_FinishLoadGame(ExtraObjectBreakable* self, TESObjectREFR& arRefr)
 {
-    void* q = arRefr.f140();
-    if (q)
-        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, q);
+    void* p3d = arRefr.f140();
+    if (p3d)
+        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, p3d);
 }
 }   // namespace ns_ExtraObjectBreakable_FinishLoadGame
 
@@ -16406,9 +16406,9 @@ public:
 // src: PC_PDB_2019 0x1400c72a0
 void ExtraObjectBreakable::Revert(TESObjectREFR &arRefr) throw() {
   BodyHealthA.clear();
-  NiAVObject *p3d = arRefr.Get3D();
-  if (p3d) {
-    NiAVObject *root = p3d->GetObjectByName(DestructionNodeNameSC);
+  NiAVObject *prefr3d = arRefr.Get3D();
+  if (prefr3d) {
+    NiAVObject *root = prefr3d->GetObjectByName(DestructionNodeNameSC);
     hkLocalArray<hknpBodyId> bodyA(BodyHealthA.size);
     hknpBSWorld *pphysicsWorld = 0;
     BSVisit_TraverseScenegraphNPCollision_lambda_e8289b39(root, CollectBodies(pphysicsWorld, bodyA));
@@ -16478,17 +16478,17 @@ bool ValidateAndProcessEntries(void* self, void* owner)
 {
     typedef void* (*GetEntrySource)(void*, const void*);
     GetEntrySource* slots = *static_cast<GetEntrySource**>(owner);
-    bool valid = true;
+    bool bvalidBreakableData = true;
     void* source = slots[46](owner, &DestructionNodeNameSC);
 
-    void* context[2] = { self, &valid };
+    void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(source, context);
 
-    if (valid && *reinterpret_cast<const uint32_t*>(
+    if (bvalidBreakableData && *reinterpret_cast<const uint32_t*>(
                      static_cast<const uint8_t*>(self) + 0x28) != 0) {
-        valid = true;
+        bvalidBreakableData = true;
         ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, owner);
-        return valid;
+        return bvalidBreakableData;
     }
 
     return false;
@@ -16592,9 +16592,9 @@ public:
 // src: PC_PDB_2019 0x1400c8140
 void ExtraIgnoredAttractKeywords::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    uint32_t count = &IgnoredKeywordsA ? IgnoredKeywordsA.GetSize() : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t saveGameArrayCount = &IgnoredKeywordsA ? IgnoredKeywordsA.GetSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         apSaveGameBuffer->SaveFormID(IgnoredKeywordsA[i], 0);
 }
 }   // namespace ns_ExtraIgnoredAttractKeywords_SaveGame

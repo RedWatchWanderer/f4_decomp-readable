@@ -92,9 +92,9 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
   if (!arg2) {
     apVM->PostError("Cannot place a None object", auiStackID);
   } else {
-    NiAVObject *root = SceneMethods::get3D(apSelf);
-    if (root) {
-      NiAVObject *ptemp = BSUtilities_GetObjectByName(root, arg1, true, true);
+    NiAVObject *ptarget3D = SceneMethods::get3D(apSelf);
+    if (ptarget3D) {
+      NiAVObject *ptemp = BSUtilities_GetObjectByName(ptarget3D, arg1, true, true);
       if (ptemp) {
         NiPoint3 placepos, placerot;
         NiTransform trans(ptemp->m_world);
@@ -110,9 +110,9 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
         }
       } else {
         char message[260];
-        const char *name = BSFixedString_QString(&arg1);
+        const char *pnodename = BSFixedString_QString(&arg1);
         BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
-                      name ? name : "<UNKNOWN>");
+                      pnodename ? pnodename : "<UNKNOWN>");
         GameScript_LogFormError_TESForm(apSelf, message, apVM, auiStackID, 2);
       }
     } else

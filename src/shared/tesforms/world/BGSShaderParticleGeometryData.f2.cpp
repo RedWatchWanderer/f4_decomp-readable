@@ -64,36 +64,36 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry *apGeometry,
                                                         float afWindMagnitude, float afWindAngle) {
     if (!apGeometry || !apCamera)
         return;
-    BSEffectShaderProperty *property = static_cast<BSEffectShaderProperty *>(apGeometry->spProperties[1]);
-    BSParticleShaderCubeEmitter *emitter = property->pEnvCubeEmitter;
-    NiPoint3 velocity = emitter->kGravityVelocity + emitter->kWindVelocity;
-    emitter->kFrameVelocityVector = velocity * real_3d88888d;
-    NiPoint3 position = emitter->kOffsetVector + velocity * afTime;
-    float initialRotation = emitter->fRotation;
-    float spin = emitter->fRotationVelocity;
-    position.x = fmodf(position.x + afCubeSize, afCubeSize);
-    position.y = fmodf(position.y + afCubeSize, afCubeSize);
-    position.z = fmodf(position.z + afCubeSize, afCubeSize);
+    BSEffectShaderProperty *pprop = static_cast<BSEffectShaderProperty *>(apGeometry->spProperties[1]);
+    BSParticleShaderCubeEmitter *pemitter = pprop->pEnvCubeEmitter;
+    NiPoint3 kframevelocity = pemitter->kGravityVelocity + pemitter->kWindVelocity;
+    pemitter->kFrameVelocityVector = kframevelocity * real_3d88888d;
+    NiPoint3 koffset = pemitter->kOffsetVector + kframevelocity * afTime;
+    float initialRotation = pemitter->fRotation;
+    float spin = pemitter->fRotationVelocity;
+    koffset.x = fmodf(koffset.x + afCubeSize, afCubeSize);
+    koffset.y = fmodf(koffset.y + afCubeSize, afCubeSize);
+    koffset.z = fmodf(koffset.z + afCubeSize, afCubeSize);
     float turnPeriod = DEG_TO_RAD_BGSShaderParticleGeometryData * 360.0f;
-    emitter->kOffsetVector = position;
-    emitter->fRotation = fmodf(initialRotation + spin * afTime, turnPeriod);
+    pemitter->kOffsetVector = koffset;
+    pemitter->fRotation = fmodf(initialRotation + spin * afTime, turnPeriod);
     if (afWindAngle != -1.0f && afWindMagnitude != -1.0f) {
         float z = NiPoint3::ZERO.z;
         float y = sinf_2(afWindAngle);
         float x = cosf_2(afWindAngle);
-        emitter->kWindVelocity = NiPoint3(x, y, z) * afWindMagnitude;
+        pemitter->kWindVelocity = NiPoint3(x, y, z) * afWindMagnitude;
     }
     const NiPoint3 &origin = apCamera->m_kWorld.m_Translate;
-    NiPoint3 relative;
-    relative.x = fmodf(position.x - origin.x, afCubeSize);
-    relative.y = fmodf(position.y - origin.y, afCubeSize);
-    relative.z = fmodf(position.z - origin.z, afCubeSize);
-    emitter->kCompositeOffsetVector = relative;
+    NiPoint3 kcompoffset;
+    kcompoffset.x = fmodf(koffset.x - origin.x, afCubeSize);
+    kcompoffset.y = fmodf(koffset.y - origin.y, afCubeSize);
+    kcompoffset.z = fmodf(koffset.z - origin.z, afCubeSize);
+    pemitter->kCompositeOffsetVector = kcompoffset;
     const NiPoint4 &axis = apCamera->m_kWorld.m_Rotate.m_pEntry[0];
-    emitter->kCameraOffsetVector = NiPoint3(axis.v.x, axis.v.y, axis.v.z) * afCubeSize * 0.5f;
-    if (ceilf(afDensity) != ceilf(emitter->fDensity))
-        property->ClearRenderPasses();
-    emitter->fDensity = afDensity < 40.0f ? afDensity : 40.0f;
+    pemitter->kCameraOffsetVector = NiPoint3(axis.v.x, axis.v.y, axis.v.z) * afCubeSize * 0.5f;
+    if (ceilf(afDensity) != ceilf(pemitter->fDensity))
+        pprop->ClearRenderPasses();
+    pemitter->fDensity = afDensity < 40.0f ? afDensity : 40.0f;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

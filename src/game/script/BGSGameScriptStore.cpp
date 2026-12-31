@@ -312,15 +312,15 @@ BSStorageDefs::ErrorCode GameScript::Store::Read(size_t auiNumBytes, uint8_t *au
         memset_2(aucBytes, 0, auiNumBytes);
         BSStorageDefs::ErrorCode error = (BSStorageDefs::ErrorCode)(this->GetIsEOS() != 0);
         if (error == BSStorageDefs::NONE) {
-            size_t bytesReadTotal = 0;
+            size_t ulbufferPos = 0;
             do {
                 BSResource::Stream* stream = this->spStream;
                 uint64_t ulbytesRead = 0;
-                if ((stream->uiFlags & 1) != 0 || stream->DoRead(&aucBytes[bytesReadTotal], auiNumBytes, &ulbytesRead) != 0) {
+                if ((stream->uiFlags & 1) != 0 || stream->DoRead(&aucBytes[ulbufferPos], auiNumBytes, &ulbytesRead) != 0) {
                     this->bGood = false;
                 }
                 this->ulCurPos += ulbytesRead;
-                bytesReadTotal += ulbytesRead;
+                ulbufferPos += ulbytesRead;
                 auiNumBytes -= ulbytesRead;
             } while (auiNumBytes != 0 && !this->GetIsEOS());
 

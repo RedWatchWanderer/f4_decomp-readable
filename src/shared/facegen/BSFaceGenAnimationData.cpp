@@ -808,28 +808,28 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
     float afDeltaTime, const FaceEmotionalIdles::InstanceData &arEmotionalData) {
   if (!arData.hLip.IsReady())
     return Unavailable;
-  LipSynchAnim *lip = arData.hLip.entry->Data;
-  float duration = lip ? lip->Duration() : 0.0f;
-  float time = 0.0f, offset = 0.0f;
+  LipSynchAnim *pdata = arData.hLip.entry->Data;
+  float duration = pdata ? pdata->Duration() : 0.0f;
+  float ftotalTime = 0.0f, offset = 0.0f;
   if (!BSSoundHandle_IsValid(&arData.hSound)) {
-    time = arData.fCurrentTime + afDeltaTime;
+    ftotalTime = arData.fCurrentTime + afDeltaTime;
   } else if (arData.hSound.IsPlaying()) {
-    offset = lip && lip->IsOldVersion() ? fSpeechDelay_uValue_str : 0.0f;
-    time = arData.hSound.GetPlaybackPosition() * 0.001f + offset;
-    if (arData.fCurrentTime >= time)
-      time = arData.fCurrentTime + afDeltaTime;
+    offset = pdata && pdata->IsOldVersion() ? fSpeechDelay_uValue_str : 0.0f;
+    ftotalTime = arData.hSound.GetPlaybackPosition() * 0.001f + offset;
+    if (arData.fCurrentTime >= ftotalTime)
+      ftotalTime = arData.fCurrentTime + afDeltaTime;
   }
-  float blendIn = lip && lip->IsOldVersion() ? fBlendInTimeAtStartOfLineGenerated_uValue_str : arData.fBlendInTime;
+  float blendIn = pdata && pdata->IsOldVersion() ? fBlendInTimeAtStartOfLineGenerated_uValue_str : arData.fBlendInTime;
   UpdateFromLipResult result;
-  if (lip && !(time >= duration - 1.0f / 30.0f)) {
-    if (time > lip->Duration() - arData.fBlendOutTime &&
-        lip->Duration() > arData.fBlendOutTime + blendIn) {
-      lip->GetPhonemesForTime(time, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
-      float elapsed = time - (lip->Duration() - arData.fBlendOutTime);
+  if (pdata && !(ftotalTime >= duration - 1.0f / 30.0f)) {
+    if (ftotalTime > pdata->Duration() - arData.fBlendOutTime &&
+        pdata->Duration() > arData.fBlendOutTime + blendIn) {
+      pdata->GetPhonemesForTime(ftotalTime, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
+      float elapsed = ftotalTime - (pdata->Duration() - arData.fBlendOutTime);
       bool active = BlendOutLipFile(arData.fBlendOutTime, elapsed, arData.pSpeechChannelData, arData.uiNumChannels);
       if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
         float stateData[54];
-        if (!lip->IsOldVersion() && arEmotionalData.uiInstanceHandle != ~0u &&
+        if (!pdata->IsOldVersion() && arEmotionalData.uiInstanceHandle != ~0u &&
             FaceEmotionalIdles::GetValuesForState(FaceEmotionalIdles::GetCurrentExpression(arEmotionalData), stateData))
           memcpy_s(arData.pEmotionalData, sizeof(stateData), stateData, sizeof(stateData));
         float weight = elapsed / arData.fBlendOutTime;
@@ -838,14 +838,14 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
       }
       result = static_cast<unsigned char>(active) ? Playing : Finished;
     } else {
-      unsigned active = lip->GetPhonemesForTime(time, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
-      if (!(time >= blendIn + offset) && lip->Duration() > blendIn + arData.fBlendOutTime) {
-        float elapsed = time - offset;
+      unsigned active = pdata->GetPhonemesForTime(ftotalTime, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
+      if (!(ftotalTime >= blendIn + offset) && pdata->Duration() > blendIn + arData.fBlendOutTime) {
+        float elapsed = ftotalTime - offset;
         float weight = elapsed / blendIn;
         float lips = elapsed / fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
         if (lips > 1.0f) lips = 1.0f;
         else if (!(lips >= 0.0f)) lips = 0.0f;
-        BlendInLipFile_float_uint(weight, lips, arData.pSpeechChannelData, arData.uiNumChannels, lip->IsOldVersion());
+        BlendInLipFile_float_uint(weight, lips, arData.pSpeechChannelData, arData.uiNumChannels, pdata->IsOldVersion());
         if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
           float emotional = 1.0f - weight;
           for (unsigned i = 0; i < arData.uiNumChannels; ++i)
@@ -857,9 +857,9 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
     }
   } else {
     memset(arData.pSpeechChannelData, 0, arData.uiNumChannels * sizeof(float));
-    result = time - afDeltaTime > duration ? Finished : Playing;
+    result = ftotalTime - afDeltaTime > duration ? Finished : Playing;
   }
-  arData.fCurrentTime = time;
+  arData.fCurrentTime = ftotalTime;
   return result;
 }
 }

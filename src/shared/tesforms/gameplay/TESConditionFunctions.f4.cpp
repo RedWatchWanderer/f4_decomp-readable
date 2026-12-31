@@ -797,7 +797,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
         BSScopedHandleRef<TESObjectREFR> sptarget(spref);
         if (sptarget) {
             // The height is measured against the player's position.
-            NiAVObject* p3D = sptarget->Get3D();
+            NiAVObject* ptarget3d = sptarget->Get3D();
             float fHeight;
             // The line-of-sight point is used only for an actor with a targeted limb.
             Actor* pActor = 0;
@@ -807,9 +807,9 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
                 // A limb is targeted: take the height of the line-of-sight point the player has on the actor.
                 ACTOR_LOS_LOCATION eLocation = pPlayer_2->RequestLOSLocation(pActor, DETECTION_PRIORITY_3);
                 fHeight = pActor->CalculateLOSLocation(eLocation).z;
-            } else if (p3D) {
+            } else if (ptarget3d) {
                 // Otherwise the centre of the bound of its 3D, or its position when it has no 3D.
-                fHeight = p3D->kWorldBound.m_kCenter.z;
+                fHeight = ptarget3d->kWorldBound.m_kCenter.z;
             } else {
                 fHeight = sptarget->location.z;
             }
@@ -1030,18 +1030,18 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arData,
     *(uint32_t*)&afReturnValue = 0;
     TESObjectREFR* pRef = arData.pSubject;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
-    AIProcess* pProcess = pActor ? pActor->GetProcess() : 0;
-    const unsigned int uiMarker = pProcess ? AIProcess_GetFurnitureMarkerID(pProcess) : (unsigned int)-1;
-    ObjectRefHandle hFurniture = pProcess ? pProcess->GetCurrentFurniture() : ObjectRefHandle();
+    AIProcess* pcurrentProcess = pActor ? pActor->GetProcess() : 0;
+    const unsigned int currentMarker = pcurrentProcess ? AIProcess_GetFurnitureMarkerID(pcurrentProcess) : (unsigned int)-1;
+    ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
     TESObjectREFR* pFurnitureRef = kFurniture.spRef.pObject;
     TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
     if (pFurniture)
     {
-        const BSFurnitureMarker* pMarker = pFurniture->GetMarker(uiMarker);
-        if (pMarker)
+        const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
+        if (pmarker)
         {
-            afReturnValue = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pmarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }
@@ -1172,18 +1172,18 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arData, 
     *(uint32_t*)&afReturnValue = 0;
     TESObjectREFR* pRef = arData.pSubject;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
-    AIProcess* pProcess = pActor ? pActor->GetProcess() : 0;
-    const unsigned int uiMarker = pProcess ? AIProcess_GetOccupiedFurnitureMarkerID(pProcess) : (unsigned int)-1;
-    ObjectRefHandle hFurniture = pProcess ? pProcess->GetCurrentFurniture() : ObjectRefHandle();
+    AIProcess* pcurrentProcess = pActor ? pActor->GetProcess() : 0;
+    const unsigned int currentMarker = pcurrentProcess ? AIProcess_GetOccupiedFurnitureMarkerID(pcurrentProcess) : (unsigned int)-1;
+    ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
     TESObjectREFR* pFurnitureRef = kFurniture.spRef.pObject;
     TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
     if (pFurniture)
     {
-        const BSFurnitureMarker* pMarker = pFurniture->GetMarker(uiMarker);
-        if (pMarker)
+        const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
+        if (pmarker)
         {
-            afReturnValue = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pmarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }

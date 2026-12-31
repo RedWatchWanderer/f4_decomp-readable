@@ -305,14 +305,14 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
     float fsizez = 1.0f / uilevelsz;
     BSMultiBoundAABB kaabb;
     kaabb.HalfExtents = NiPoint3(fsizexy * 2048.0f, fsizexy * 2048.0f, fsizez * 2048.0f);
-    for (unsigned int i = 0; i < uilevelsxy; ++i) {
+    for (unsigned int uiqx = 0; uiqx < uilevelsxy; ++uiqx) {
       for (unsigned int j = 0; j < uilevelsxy; ++j) {
         for (unsigned int k = 0; k < uilevelsz; ++k) {
-          NiPoint3 center((fsizexy * 2.0f * i + fsizexy) * 2048.0f, (fsizexy * 2.0f * j + fsizexy) * 2048.0f,
+          NiPoint3 center((fsizexy * 2.0f * uiqx + fsizexy) * 2048.0f, (fsizexy * 2.0f * j + fsizexy) * 2048.0f,
                           (fsizez * 2.0f * k + fsizez) * 2048.0f);
           kaabb.SetCenter(center);
           if (kaabb.CheckBound(kbound))
-            ktempquad[k] |= 1 << (i * (uilevelsxy + 1) + j);
+            ktempquad[k] |= 1 << (uiqx * (uilevelsxy + 1) + j);
         }
       }
     }
@@ -328,9 +328,9 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
       if (pparent == GetNode(3) || pparent == CombinedObjectNode()) {
         uikey = 0;
       } else {
-        TESObjectREFR *pref;
-        if (arNodeToPortalGraphRefMap.GetAt(pparent, pref) && pref)
-          uikey = pref->iFormID;
+        TESObjectREFR *pparentref;
+        if (arNodeToPortalGraphRefMap.GetAt(pparent, pparentref) && pparentref)
+          uikey = pparentref->iFormID;
       }
     }
     bool bnoparent = uikey == 0xffffffff;

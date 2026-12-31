@@ -1261,9 +1261,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_NiAVObject_BST
 {
     BSTScatterTableEntry* pEntry = pTable;
     if (pEntry) {
-        uint32_t uiCount = uiSize;
-        while (uiCount) {
-            --uiCount;
+        uint32_t uisize = uiSize;
+        while (uisize) {
+            --uisize;
             if (pEntry->pNext) {
                 aFunctor(pEntry->key, pEntry->value);
                 NiAVObject* pObject = pEntry->key.m_pObject;
@@ -1328,17 +1328,17 @@ inline void FreeEntries(StringEntry* entries)
 
 void StringTable::BSTScatterTableBase_KillTable_BSAttachTechniques(ReleaseEntry aFunctor, bool abFreeMemory)
 {
-    StringEntry* entry = entries;
-    if (entry)
+    StringEntry* pentry = entries;
+    if (pentry)
     {
-        for (uint32_t remaining = capacity; remaining; ++entry)
+        for (uint32_t uisize = capacity; uisize; ++pentry)
         {
-            --remaining;
-            if (entry->next)
+            --uisize;
+            if (pentry->next)
             {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                BSFixedString_dtor(&entry->key);
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                BSFixedString_dtor(&pentry->key);
             }
         }
 
@@ -1473,13 +1473,13 @@ bool BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTable
     unsigned int hashRaw;
     BSCRC32_GenerateCRC_uint64(&hashRaw, *aKey, 0);
     unsigned int hash = hashRaw;
-    bool ok = BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue);
-    while (!ok)
+    bool bresult = BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue);
+    while (!bresult)
     {
         BSTScatterTableBase_Rehash_NiAVObject_BSTArray(map);
-        ok = BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue);
     }
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableKernel
 
@@ -1492,7 +1492,7 @@ int BGSAttachTechniques_lambda_588fdbb5_operator_call(TraversalVisitor* visitor,
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BGSAttachTechniques_lambda_588fdbb5_operator_call(visitor, apAVObject);
@@ -1501,9 +1501,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObjec
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
                 }
             }
@@ -1522,7 +1522,7 @@ int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(TraversalVisitor* vis
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = BGSParticleArrayAttach_AttachNodeVisitor_operator_call(visitor, apAVObject);
@@ -1531,9 +1531,9 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObj
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
                 }
             }
@@ -1551,7 +1551,7 @@ int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visito
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
@@ -1560,9 +1560,9 @@ int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, Trav
         } else {
             TraversalChildren* group = node->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
                 }
             }
@@ -3326,9 +3326,9 @@ void* BGSNamedNodeAttach_GetNodeFromSuffix(RefAttachTechniqueInput* arData)
 {
     if (BSFixedString_QLength(&arData->TechniqueSuffix) != 0) {
         bool flag = true;
-        Object* object = (Object*)BSUtilities_GetObjectByName(arData->spRoot, &arData->TechniqueSuffix, flag, flag);
-        if (object != NULL)
-            return object->vtable->acquire(object);
+        Object* pobject = (Object*)BSUtilities_GetObjectByName(arData->spRoot, &arData->TechniqueSuffix, flag, flag);
+        if (pobject != NULL)
+            return pobject->vtable->acquire(pobject);
         return arData->spRoot;
     }
 
@@ -3510,16 +3510,16 @@ public:
 bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput& arData)
 {
     NiAVObject* pObject = arData.object;
-    NiNode* pParent = pObject ? pObject->GetNiNode() : nullptr;
-    bool bValid = pParent != nullptr;
-    if (pParent)
+    NiNode* pattachNode = pObject ? pObject->GetNiNode() : nullptr;
+    bool bValid = pattachNode != nullptr;
+    if (pattachNode)
     {
-        NiIntegerExtraData* pExtra = (NiIntegerExtraData*)pParent->GetExtraData(attachTag);
+        NiIntegerExtraData* pExtra = (NiIntegerExtraData*)pattachNode->GetExtraData(attachTag);
         if (pExtra->value != 1)
             bValid = false;
-        for (uint32_t i = 0; bValid && i < pParent->childCount; ++i)
+        for (uint32_t i = 0; bValid && i < pattachNode->childCount; ++i)
         {
-            NiAVObject* pChild = pParent->children[i];
+            NiAVObject* pChild = pattachNode->children[i];
             if (pChild)
             {
                 if (!pChild->GetExtraData(attachTag))
@@ -3951,7 +3951,7 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3968,8 +3968,8 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -3980,7 +3980,7 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSTArray
@@ -4136,27 +4136,27 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_BSTScatterTableHe
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

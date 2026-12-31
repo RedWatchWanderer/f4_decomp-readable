@@ -549,11 +549,11 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
         bhkWorld* pWorld = apColObj->spSystem->accessBhkWorld();
         if (pWorld)
         {
-            hknpBSWorld* pNPWorld = pWorld->pWorld;
-            if (pNPWorld)
+            hknpBSWorld* phkWorld = pWorld->pWorld;
+            if (phkWorld)
             {
-                const hknpBody& body = pNPWorld->getBody(apColObj->GetBodyId());
-                const hknpMotion& motion = pNPWorld->getMotion(body.m_motionId);
+                const hknpBody& body = phkWorld->getBody(apColObj->GetBodyId());
+                const hknpMotion& motion = phkWorld->getMotion(body.m_motionId);
                 if (motion.m_firstAttachedBodyId == body.m_id)
                 {
                     hkVector4f vel = motion.m_centerOfMass;
@@ -562,7 +562,7 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
                     vel.mul(hkSimdFloat32(fMult));
                     vel.add(motion.m_linearVelocity);
                     kWriteMark = bhkAutoWorldMark(pWorld, bhkAutoWorldMark::kWrite);
-                    pNPWorld->setBodyLinearVelocity(apColObj->GetBodyId(), vel);
+                    phkWorld->setBodyLinearVelocity(apColObj->GetBodyId(), vel);
                 }
             }
         }

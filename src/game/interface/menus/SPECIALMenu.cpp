@@ -940,11 +940,11 @@ void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
 void SPECIALMenu::PlayPerkSound(void* apArg2)
 {
-    Object2* result = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
+    Object2* psndDesc = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
     BSSoundHandle_Stop(&m108);
-    if (result != 0)
+    if (psndDesc != 0)
     {
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &m108, &result->m20, 0.0f, 0x10u, 0);
+        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &m108, &psndDesc->m20, 0.0f, 0x10u, 0);
         BSSoundHandle_Play(&m108);
     }
 }
@@ -987,12 +987,12 @@ void LoadValidChars() {
     char key[sizeof(str_validNameChars)];
     memcpy(key, str_validNameChars, sizeof(key));
     if (!pValidChars[0] && *sValidNameCharsFile_uValue_str) {
-        BSResourceNiBinaryStream stream;
-        stream.BSResourceNiBinaryStream_ctor_char(sValidNameCharsFile_uValue_str, 0, 0, false);
-        if (stream.valid()) {
+        BSResourceNiBinaryStream fontConfigFile;
+        fontConfigFile.BSResourceNiBinaryStream_ctor_char(sValidNameCharsFile_uValue_str, 0, 0, false);
+        if (fontConfigFile.valid()) {
             char line[1024];
             bool found = false;
-            while (!found && stream.GetLine(line, sizeof(line), '\n')) {
+            while (!found && fontConfigFile.GetLine(line, sizeof(line), '\n')) {
                 char* keyAt = findNameKey(line, key);
                 if (!keyAt) continue;
                 keyAt += sizeof(key) - 1;
@@ -1002,7 +1002,7 @@ void LoadValidChars() {
                 }
             }
         }
-        stream.BSResourceNiBinaryStream_dtor();
+        fontConfigFile.BSResourceNiBinaryStream_dtor();
     }
 }
 

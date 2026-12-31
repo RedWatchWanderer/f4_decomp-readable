@@ -319,12 +319,12 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
     PipboyObject *quest = GetQuest(key);
     if (QuestMenuUtils::IsValidForJournal(*arEvent.pQuestObjective)) {
       if (quest) {
-        PipboyObject *obj = GetObjective(arEvent.pQuestObjective, quest);
-        if (!obj)
+        PipboyObject *objectiveData = GetObjective(arEvent.pQuestObjective, quest);
+        if (!objectiveData)
           AddObjectiveToQuest(*arEvent.pQuestObjective,
                               PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(quest, PipboyQuestData_ObjectiveArrayKeySC));
         else
-          UpdateObjective(*arEvent.pQuestObjective, *obj);
+          UpdateObjective(*arEvent.pQuestObjective, *objectiveData);
       } else if (arEvent.pQuestObjective->IsMisc())
         GenerateMiscQuest();
       else
@@ -849,15 +849,15 @@ inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
 
 void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestObjective* entry)
 {
-    void* found = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
-    if (!found)
+    void* questData = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
+    if (!questData)
         return;
-    PipboyArray* list = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(found, &PipboyQuestData_ObjectiveArrayKeySC);
+    PipboyArray* objectiveArray = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, &PipboyQuestData_ObjectiveArrayKeySC);
     int32_t count;
     bool hasCount = GetCount(entry, count);
-    for (uint32_t i = 0; i < PipboyArray_GetSize(list); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize(objectiveArray); ++i)
     {
-        void* child = list->Elements_pBuffer[i];
+        void* child = objectiveArray->Elements_pBuffer[i];
         if (hasCount)
         {
             PipboyIntValue* value = (PipboyIntValue*)Allocate(0x20);
@@ -1423,14 +1423,14 @@ PipboyObject* CreatePipboyArrayObject(PipboyArray* parent, uint32_t aiIndex, boo
 
     const size_t objectSize = 0x98;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
-    PipboyObject* object = storage ? PipboyObject_ctor(storage, parent) : nullptr;
+    PipboyObject* pelement = storage ? PipboyObject_ctor(storage, parent) : nullptr;
     if (abReplace) {
-        PipboyArray_SetElement(parent, aiIndex, object);
+        PipboyArray_SetElement(parent, aiIndex, pelement);
     } else {
-        PipboyArray_InsertElement(parent, object, aiIndex);
+        PipboyArray_InsertElement(parent, pelement, aiIndex);
     }
 
-    return object;
+    return pelement;
 }
 }   // namespace ns_PipboyArray_CreateElementAt_PipboyObject
 
@@ -2222,10 +2222,10 @@ public:
 uint32_t ScrapArray::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add(const Entry& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != 0xffffffff)
-        new (&data[index]) Entry(aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (iindex != 0xffffffff)
+        new (&data[iindex]) Entry(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add
 
@@ -2854,9 +2854,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQ
 
 void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2875,23 +2875,23 @@ void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTable
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC(&hash, e->key, sizeof(e->key), 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC(&hash, pentry->key, sizeof(pentry->key), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
@@ -3190,10 +3190,10 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQ
 {
     if (entries) {
         uint32_t mask = table->capacity - 1;
-        HashEntry* bucket = &entries[size_t(auiHashValue) & mask];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & mask];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             return true;
         }
@@ -3209,19 +3209,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQ
             table->freeCount = count - 1;
         }
         uint32_t residentHash;
-        BSCRC32_GenerateCRC(&residentHash, bucket, 0x10, 0);
-        HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-        if (bucket == home) {
+        BSCRC32_GenerateCRC(&residentHash, phead, 0x10, 0);
+        HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+        if (phead == pcoll) {
             memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-            freeEntry->next = bucket->next;
-            bucket->next = freeEntry;
+            freeEntry->next = phead->next;
+            phead->next = freeEntry;
         } else {
-            while (home->next != bucket)
-                home = home->next;
-            memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-            home->next = freeEntry;
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+            while (pcoll->next != phead)
+                pcoll = pcoll->next;
+            memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+            pcoll->next = freeEntry;
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
         }
         return true;
     }

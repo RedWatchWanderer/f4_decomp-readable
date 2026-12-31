@@ -13,12 +13,12 @@ int64_t CalculateFileSize(uint8_t *aFile)
     uint32_t v1;
     char *v2;
     uint32_t EVar3;
-    int64_t v4;
+    int64_t retVal;
     uint64_t fileSize;
     uint32_t s18 [4];
 
     v1 = ((::BSFixedString *)(aFile + 8))->QLength();
-    v4 = (uint64_t)v1 + 10;
+    retVal = (uint64_t)v1 + 10;
     fileSize = 0;
     v2 = ((char *)(((::BSFixedString *)(aFile))->QString()));
     BSSystemFile_ctor_char((uint8_t *)s18,v2,BSSystemFile::AM_RDONLY,BSSystemFile::OM_NONE,false,0,false);
@@ -32,7 +32,7 @@ int64_t CalculateFileSize(uint8_t *aFile)
     }
     BSSystemFile_dtor((uint8_t *)s18);
     if (EVar3 == 0) {
-        v4 = v4 + fileSize;
+        retVal = retVal + fileSize;
     }
-    return v4;
+    return retVal;
 }

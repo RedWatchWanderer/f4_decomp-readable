@@ -332,17 +332,17 @@ typedef void (*Callback)(Object*, void** value);
 
 void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback aFunctor, bool abFreeMemory)
 {
-    Object* entry = table->entries;
-    if (entry != nullptr)
+    Object* pentry = table->entries;
+    if (pentry != nullptr)
     {
-        uint32_t remaining = table->count;
-        while (remaining--)
+        uint32_t uisize = table->count;
+        while (uisize--)
         {
-            if (entry->unk18 != 0)
+            if (pentry->unk18 != 0)
             {
-                aFunctor(entry, &entry->value);
-                void* object = entry->value;
-                entry->unk18 = 0;
+                aFunctor(pentry, &pentry->value);
+                void* object = pentry->value;
+                pentry->unk18 = 0;
                 if (object != nullptr && _InterlockedDecrement((long*)object) == 0)
                 {
                     bhkThreadMemoryRouter_dtor((RefCountedBlock*)object);
@@ -351,7 +351,7 @@ void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback aFunctor, boo
                     MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, object, 0);
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -493,17 +493,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 {
     unsigned int slot;
     unsigned int index;
-    unsigned char result;
+    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->entryList_1018, index, item, arg3, arg4);
-    while (result == 0)
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->entryList_1018, index, item, arg3, arg4);
+    while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSThread(self);
-        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->entryList_1018, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->entryList_1018, index, item, arg3, arg4);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x141dbb8c0
@@ -1376,29 +1376,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }

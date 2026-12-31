@@ -106,10 +106,10 @@ extern const void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
 int32_t GlobalFunc_lambda_f103ab6d_operator_call(ValueOutput* output, const ValueRequest& request)
 {
-    SourceObject* source = request.source;
-    if (source && source->vtable->HasValue(source))
+    SourceObject* pshaderprop = request.source;
+    if (pshaderprop && pshaderprop->vtable->HasValue(pshaderprop))
     {
-        const SourceData* data = source->data;
+        const SourceData* data = pshaderprop->data;
         if (data && data->type == BSGraphics_gState_pDefaultTextureWhite_m_pObject)
         {
             Vector4* value = output->value;

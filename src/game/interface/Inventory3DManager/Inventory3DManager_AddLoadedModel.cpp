@@ -166,14 +166,14 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
 
   NiUpdateData updateData;
   spItemModel->Update(updateData);
-  BGSPreviewTransform *pPreview = apModelObj->GetPreviewTransform();
-  BGSTransform *pTransform = pPreview ? pPreview->pTransform : 0;
+  BGSPreviewTransform *ppreviewTransform = apModelObj->GetPreviewTransform();
+  BGSTransform *ptransform = ppreviewTransform ? ppreviewTransform->pTransform : 0;
   LoadedInventoryModel *pLast = 0;
   // Both zoom limits check the transform and its data address independently.
-  MinZoomModifier = (pTransform && pTransform->GetData()) ? pTransform->Data.MinZoom : -1.0f;
-  MaxZoomModifier = (pTransform && pTransform->GetData()) ? pTransform->Data.MaxZoom : 1.0f;
-  if (pTransform && !bUseStoredModelPosition) {
-    pTransform->ApplyTo3D(spItemModel);
+  MinZoomModifier = (ptransform && ptransform->GetData()) ? ptransform->Data.MinZoom : -1.0f;
+  MaxZoomModifier = (ptransform && ptransform->GetData()) ? ptransform->Data.MaxZoom : 1.0f;
+  if (ptransform && !bUseStoredModelPosition) {
+    ptransform->ApplyTo3D(spItemModel);
     float s = ModelScale;
     spItemModel->m_kLocal.m_fScale = s < 0.0f ? -s : s;
     spItemModel->Update(updateData);
@@ -211,8 +211,8 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
   bound.center = NiPoint3::ZERO;
   bound.radius = 0.0f;
   nsInventory3DManager::CalcWorldBound(spItemModel, bound);
-  Renderer *pRenderer = Renderer::GetByName(str3DRendererName);
-  NiCamera *pCamera = pRenderer->camera;
+  Renderer *p3DRenderer = Renderer::GetByName(str3DRendererName);
+  NiCamera *pCamera = p3DRenderer->camera;
   float fRadius;
 
   if (index == notFound) {
@@ -236,28 +236,28 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
     pLast = &static_cast<LoadedInventoryModel *>(models.data)[models.size - 1];
   Inventory3DManager_UpdateModelTransform(this, pLast, fRadius);
   Main_ForceUpgradeTextures(spItemModel, false, false);
-  pRenderer->Offscreen_Set3D(spItemModel);
+  p3DRenderer->Offscreen_Set3D(spItemModel);
 
   if (!AddedLightsToScene) {
     // The red component of each specular color carries the light radius.
     {
       const NiPoint3 position =
           NiPoint3(fInventoryMenuLightX.Float(), fInventoryMenuLightY.Float(), fInventoryMenuLightZ.Float());
-      pRenderer->Offscreen_AddLight(
+      p3DRenderer->Offscreen_AddLight(
           position, NiColor(fInventoryLightDiffuseColorR.Float(), fInventoryLightDiffuseColorG.Float(), fInventoryLightDiffuseColorB.Float()),
           NiColor(fInventoryLightRadius.Float(), 0.0f, 0.0f), fInventoryLightDimmerValue.Float());
     }
     {
       const NiPoint3 position =
           NiPoint3(fInventoryMenuLight2X.Float(), fInventoryMenuLight2Y.Float(), fInventoryMenuLight2Z.Float());
-      pRenderer->Offscreen_AddLight(
+      p3DRenderer->Offscreen_AddLight(
           position, NiColor(fInventoryLight2DiffuseColorR.Float(), fInventoryLight2DiffuseColorG.Float(), fInventoryLight2DiffuseColorB.Float()),
           NiColor(fInventoryLight2Radius.Float(), 0.0f, 0.0f), fInventoryLight2DimmerValue.Float());
     }
     {
       const NiPoint3 position =
           NiPoint3(fInventoryMenuLight3X.Float(), fInventoryMenuLight3Y.Float(), fInventoryMenuLight3Z.Float());
-      pRenderer->Offscreen_AddLight(
+      p3DRenderer->Offscreen_AddLight(
           position, NiColor(fInventoryLight3DiffuseColorR.Float(), fInventoryLight3DiffuseColorG.Float(), fInventoryLight3DiffuseColorB.Float()),
           NiColor(fInventoryLight3Radius.Float(), 0.0f, 0.0f), fInventoryLight3DimmerValue.Float());
     }

@@ -1500,7 +1500,7 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
     return;
   TESFurniture *pFurniture =
       bFurniture ? static_cast<TESFurniture *>(apFurnitureREFR->objectReference) : 0;
-  FurnitureCameraState *pFurnitureState =
+  FurnitureCameraState *pstate =
       reinterpret_cast<FurnitureCameraState *>(CameraStatesA[9].ptr);
   if (bFurniture && pFurniture->IsWorkbench(apFurnitureREFR)) {
     TESCameraState *pWorkbenchState = CameraStatesA[8].ptr;
@@ -1510,7 +1510,7 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
       TempReturnStatesA.BSTArray_Add_PlayerCamera_2(currentState);
       SetState(pWorkbenchState);
     }
-    pFurnitureState->bPathTo = true;
+    pstate->bPathTo = true;
     bAllowAutoVanityMode = false;
   } else {
     if (TESFurniture_IsFirstOnly(*apFurnitureREFR)) {
@@ -1520,10 +1520,10 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
         PushState(CS_FIRSTPERSON);
     } else {
       pPlayer_2->Show1stPerson(false);
-      pFurnitureState->bPathTo = TESFurniture_IsThirdOnly(*apFurnitureREFR);
+      pstate->bPathTo = TESFurniture_IsThirdOnly(*apFurnitureREFR);
       PushState(CS_FURNITURE);
     }
-    pFurnitureState->SetFurniture(apFurnitureREFR);
+    pstate->SetFurniture(apFurnitureREFR);
   }
   SendHUDMessage_PushHudMode(HUDMode_QFurnitureEnterExit());
 }
@@ -2193,14 +2193,14 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
         if (!abApplyOffsets)
         {
             ThirdPersonState* pThirdPerson = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[7]));
-            PlayerCameraTransitionState* pTransition = static_cast<PlayerCameraTransitionState*>(static_cast<TESCameraState*>(CameraStatesA[5]));
+            PlayerCameraTransitionState* ptransitionState = static_cast<PlayerCameraTransitionState*>(static_cast<TESCameraState*>(CameraStatesA[5]));
             pThirdPerson->SetAnimatedBone(pBone, false);
             if (spCurrentState != pThirdPerson)
             {
                 BSTSmartPointer<TESCameraState> spanimatedState(pThirdPerson);
-                pTransition->SetTargets(spCurrentState, spanimatedState, iAnimatedTransitionMillis_G_uValue_str, PlayerCameraTransitionState::kLinear);
-                pTransition->bUpdateStartState = false;
-                pTransition->bUpdateEndState = true;
+                ptransitionState->SetTargets(spCurrentState, spanimatedState, iAnimatedTransitionMillis_G_uValue_str, PlayerCameraTransitionState::kLinear);
+                ptransitionState->bUpdateStartState = false;
+                ptransitionState->bUpdateEndState = true;
                 pThirdPerson->Begin();
                 PushState(kCameraState_Animated);
             }
@@ -2214,14 +2214,14 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
         NiPointer<Actor> spcameraTarget;
         if (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCameraTarget, spcameraTarget))
         {
-            AIProcess* pProcess = spcameraTarget->pCurrentProcess;
-            if (pProcess)
+            AIProcess* pprocess = spcameraTarget->pCurrentProcess;
+            if (pprocess)
             {
-                NiPointer<TESObjectREFR> spfurniture = LookupRefByHandle(pProcess->GetCurrentFurniture());
+                NiPointer<TESObjectREFR> spfurniture = LookupRefByHandle(pprocess->GetCurrentFurniture());
                 if (spfurniture)
                 {
                     uiFurnitureCollisionGroup = SetReferenceCollisionGroupToCamera(*spfurniture);
-                    hCollisionIgnoredReference = pProcess->GetCurrentFurniture();
+                    hCollisionIgnoredReference = pprocess->GetCurrentFurniture();
                 }
             }
         }
@@ -3492,11 +3492,11 @@ public:
 bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
 {
     TrackedObject* spactor = 0;
-    uint8_t flag = 0;
+    uint8_t badjust1st = 0;
     bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
     ObjectRef held(spactor);
     bool result;
-    if (found && held.ptr->query.Query(0x10, &flag) && flag)
+    if (found && held.ptr->query.Query(0x10, &badjust1st) && badjust1st)
         result = true;
     else
         result = false;

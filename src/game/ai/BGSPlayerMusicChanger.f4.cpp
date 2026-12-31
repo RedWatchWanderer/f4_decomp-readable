@@ -210,9 +210,9 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
     if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0 && pPlayer && pPlayer == spactor) {
-        TESForm* pForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
-        if (pForm && pForm->formType == 0x3f) {
-            BGSMusicType* pMusic = static_cast<TESObjectCELL*>(pForm)->GetMusicType();
+        TESForm* pcellForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
+        if (pcellForm && pcellForm->formType == 0x3f) {
+            BGSMusicType* pMusic = static_cast<TESObjectCELL*>(pcellForm)->GetMusicType();
             if (pMusic != pLastCellMusic) {
                 if (pLastCellMusic) {
                     BSMusicEvent::ProcessEvent(BSMusicEvent(pLastCellMusic, BSMusicEvent::MUSIC_MESSAGE_TYPE_1, ""));

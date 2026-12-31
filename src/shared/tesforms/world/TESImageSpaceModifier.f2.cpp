@@ -99,9 +99,9 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     Effects kmodData;
     SampleTint(tint, afAge, weight, colval, kbaseData[0].tint);
     SampleTint(fade, afAge, weight, colval, kmodData.fade);
-    float blur, fdoubleval, fradialblurstr, fradialblurrampup, fradialblurstart, fradialblurrampdown, fradialblurdownstart;
+    float fblurval, fdoubleval, fradialblurstr, fradialblurrampup, fradialblurstart, fradialblurrampdown, fradialblurdownstart;
     float fdofstrength, fdofdistance, fdofrange, fdofvignetteradius, fdofvignettestrength, fmbstr;
-    NiFloatInterpolator::Sample(this->blur, afAge, blur);
+    NiFloatInterpolator::Sample(this->blur, afAge, fblurval);
     NiFloatInterpolator::Sample(this->doubleVision, afAge, fdoubleval);
     NiFloatInterpolator::Sample(this->radialStrength, afAge, fradialblurstr);
     NiFloatInterpolator::Sample(this->rampUp, afAge, fradialblurrampup);
@@ -114,10 +114,10 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     NiFloatInterpolator::Sample(this->focusDistance, afAge, fdofvignetteradius);
     NiFloatInterpolator::Sample(this->focusRange, afAge, fdofvignettestrength);
     NiFloatInterpolator::Sample(this->focusRadius, afAge, fmbstr);
-    blur *= weight;
-    if (blur > 7.0f) blur = 7.0f;
-    else if (blur < 0.0f) blur = 0.0f;
-    kmodData.blur = blur;
+    fblurval *= weight;
+    if (fblurval > 7.0f) fblurval = 7.0f;
+    else if (fblurval < 0.0f) fblurval = 0.0f;
+    kmodData.blur = fblurval;
     kmodData.doubleVision = fdoubleval * weight;
     Point kcenter = this->center;
     if (useTarget && apTarget) {

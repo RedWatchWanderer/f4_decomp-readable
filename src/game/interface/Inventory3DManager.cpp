@@ -1030,16 +1030,16 @@ public:
 // src: PC_PDB_2019 0x14128a810
 void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& arEntry)
 {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
-    if (item) {
+    const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
+    if (apItem) {
         short count = 0;
         const ExtraDataList* pextra = nullptr;
         CollectStackData collectStack = {pextra, count};
         arEntry.ForEachSelectedStack(collectStack);
         const unsigned int stackIndex = arEntry.usStackIndexA[0];
-        TESForm* form = item->pObject;
+        TESForm* form = apItem->pObject;
         const unsigned int itemCount = count;
-        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(GetIndexedStackNodeValue(item, stackIndex));
+        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(GetIndexedStackNodeValue(apItem, stackIndex));
         LoadInventoryItem(form, stackExtra, itemCount);
     }
 }
@@ -1186,8 +1186,8 @@ void Inventory3DManager::Pan(const NiPoint2& arDelta)
 {
     if (LoadedModelsA.empty())
         return;
-    LoadedInventoryModel& model = LoadedModelsA.back();
-    NiAVObject* pObject = model.pObject;
+    LoadedInventoryModel& rmodel = LoadedModelsA.back();
+    NiAVObject* pObject = rmodel.pObject;
     if (!pObject)
         return;
     NiBound bound;
@@ -1196,22 +1196,22 @@ void Inventory3DManager::Pan(const NiPoint2& arDelta)
     nsInventory3DManager::CalcWorldBound(pObject, bound);
 
     // Move the item by the stick, scaled by its size; the height does not change.
-    NiAVObject* p = model.pObject;
+    NiAVObject* p = rmodel.pObject;
     float fX = bound.radius * arDelta.x + p->m_kLocalTranslate.x;
     float fZ = bound.radius * arDelta.y + p->m_kLocalTranslate.z;
     NiPoint3 kPos(fX, p->m_kLocalTranslate.y, fZ);
 
     // Keep the item inside the area it may occupy.
-    kPos.x = Max(kPos.x, model.PanMinima_x - (bound.center.x - model.pObject->m_kLocalTranslate.x));
-    kPos.x = Min(kPos.x, model.PanMaxima_x - (bound.center.x - model.pObject->m_kLocalTranslate.x));
-    kPos.z = Max(kPos.z, model.PanMinima_y);
-    kPos.z = Min(kPos.z, model.PanMaxima_y);
+    kPos.x = Max(kPos.x, rmodel.PanMinima_x - (bound.center.x - rmodel.pObject->m_kLocalTranslate.x));
+    kPos.x = Min(kPos.x, rmodel.PanMaxima_x - (bound.center.x - rmodel.pObject->m_kLocalTranslate.x));
+    kPos.z = Max(kPos.z, rmodel.PanMinima_y);
+    kPos.z = Min(kPos.z, rmodel.PanMaxima_y);
 
-    NiPoint3& kT = model.pObject->m_kLocalTranslate;
+    NiPoint3& kT = rmodel.pObject->m_kLocalTranslate;
     kT.z = kPos.z;
     kT.x = kPos.x;
     kT.y = kPos.y;
-    model.pObject->Update(NiUpdateData());
+    rmodel.pObject->Update(NiUpdateData());
 }
 }   // namespace ns_Inventory3DManager_Pan
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2295,10 +2295,10 @@ struct Inventory3DManager {
 
 extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* self)
 {
-    void* p = Interface3D_Renderer_GetByName(&self->unk0c0[0]);
-    if (p != nullptr) {
-        Interface3D_Renderer_Offscreen_Clear3D(p);
-        Interface3D_Renderer_Offscreen_ClearLights(p);
+    void* p3DRenderer = Interface3D_Renderer_GetByName(&self->unk0c0[0]);
+    if (p3DRenderer != nullptr) {
+        Interface3D_Renderer_Offscreen_Clear3D(p3DRenderer);
+        Interface3D_Renderer_Offscreen_ClearLights(p3DRenderer);
         void* q = self->pTempRef;
         self->AddedLightsToScene = 0;
         if (q != nullptr) {
@@ -2393,9 +2393,9 @@ class Inventory3DManager {
 TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
   unsigned type = apItemBase->cFormType;
   if (type == 0x19 || type == 0x7b || type == 0x15) {
-    BGSMenuDisplayObject* obj = BGSMenuDisplayObject::GetFormAsMenuDisplayObject(apItemBase);
-    if (obj)
-      return obj->GetBoundObject();
+    BGSMenuDisplayObject* pdispObj = BGSMenuDisplayObject::GetFormAsMenuDisplayObject(apItemBase);
+    if (pdispObj)
+      return pdispObj->GetBoundObject();
     return 0;
   }
   if (type == 0x2b)
@@ -2433,12 +2433,12 @@ struct Inventory3DManager {
 
 extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager* self)
 {
-    uint32_t i = 0;
+    uint32_t uiindex = 0;
     if (self->LoadedModelsA_iSize > 0) {
         do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(i) * 0xA0));
-            ++i;
-        } while (i < self->LoadedModelsA_iSize);
+            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(uiindex) * 0xA0));
+            ++uiindex;
+        } while (uiindex < self->LoadedModelsA_iSize);
     }
 }
 }   // namespace ns_Inventory3DManager_UpdateItemTransition
@@ -4004,14 +4004,14 @@ struct ScatterTable
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
                 if (entry->key == *arKey) {
-                    removed = true;
+                    bresult = true;
                     ScatterTableEntry* next = entry->next;
                     if (next == table->sentinel) {
                         if (previous)
@@ -4029,10 +4029,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!bresult && entry != table->sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy
 
@@ -5082,16 +5082,16 @@ void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*
 {
     Entry* entry = table->entries;
     if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entry->payload) {
                     aFunctor(entry, entry);
                     entry->payload = 0;
                 }
                 ++entry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -5147,22 +5147,22 @@ void ScrapHeap_Deallocate(void* allocator, void* block);
 void BSTScatterTableBase_KillTable_NiAVObject_NiNode(Container* self, void (*aFunctor)(Element*, uint64_t*),
                    bool abFreeMemory)
 {
-    Element* element = self->data;
-    if (element) {
+    Element* pentry = self->data;
+    if (pentry) {
         uint32_t remaining = self->count;
         while (remaining != 0) {
             --remaining;
-            if (element->extra) {
-                aFunctor(element, &element->value);
-                Payload* payload = element->object;
-                element->extra = NULL;
+            if (pentry->extra) {
+                aFunctor(pentry, &pentry->value);
+                Payload* payload = pentry->object;
+                pentry->extra = NULL;
                 if (payload) {
                     long remaining = _InterlockedDecrement(&payload->refCount);
                     if (remaining == 0)
                         payload->vtbl->release(payload);
                 }
             }
-            ++element;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -5885,7 +5885,7 @@ int Inventory3DManager_lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
         result = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
@@ -5894,9 +5894,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, Tra
         } else {
             TraversalChildren* group = node->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(child, visitor);
                 }
             }
@@ -5914,7 +5914,7 @@ int Inventory3DManager_lambda_e8e2c18f_operator_call(TraversalVisitor* visitor, 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
         result = Inventory3DManager_lambda_e8e2c18f_operator_call(visitor, apAVObject);
@@ -5923,9 +5923,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* apAVObjec
         } else {
             TraversalChildren* group = apAVObject->GetChildren();
             if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+                unsigned int icount = group->childCount;
+                for (; i < icount && result != 1; ++i) {
+                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(child, visitor);
                 }
             }
@@ -5969,11 +5969,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = Inventory3DManager_lambda_cf545824_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = Inventory3DManager_lambda_cf545824_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];
@@ -7859,11 +7859,11 @@ struct Owner
 
 void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor(entry);
-        ++entry;
+        BSFixedString_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems
@@ -8163,8 +8163,8 @@ struct ScatterTable
 // end(): an iterator positioned one past the last bucket.
 ScatterIterator ScatterTable::BSTScatterTableBase_EndImpl_NiAVObject()
 {
-    ScatterEntry* last = entries ? entries + capacity : 0;
-    return ScatterIterator(last, last);
+    ScatterEntry* pend = entries ? entries + capacity : 0;
+    return ScatterIterator(pend, pend);
 }
 }   // namespace ns_BSTScatterTableBase_EndImpl_NiAVObject
 
@@ -8857,9 +8857,9 @@ void BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScat
 
 void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8878,23 +8878,23 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_Inventory3DManager* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_Inventory3DManager* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager
@@ -9139,29 +9139,29 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
 {
     if (entries) {
-    SetEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (!phead->next) {
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
+        freeEntry->next = phead->next;
+        phead->next = freeEntry;
     } else {
-        while (home->next != bucket) {
-            home = home->next;
+        while (pcoll->next != phead) {
+            pcoll = pcoll->next;
         }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-        bucket->next = table->chainEnd;
+        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+        pcoll->next = freeEntry;
+        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+        phead->next = table->chainEnd;
     }
     return true;
     }
@@ -9188,29 +9188,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inve
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

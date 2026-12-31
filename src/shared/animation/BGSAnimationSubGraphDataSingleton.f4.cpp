@@ -1040,9 +1040,9 @@ extern void SubGraphData_operator_assign(void* a4, void* p);
 bool LocalFn(Obj0030bf0* self, uint32_t auiRaceFormID, void* arIdentifier, void* arSubgraphData) {
     bool ok = false;
     ScopedReadLock guard(&self->lock50);
-    void* p = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, auiRaceFormID, arIdentifier);
-    if (p) {
-        SubGraphData_operator_assign(arSubgraphData, p);
+    void* pgraphData = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, auiRaceFormID, arIdentifier);
+    if (pgraphData) {
+        SubGraphData_operator_assign(arSubgraphData, pgraphData);
         ok = true;
     }
     return ok;

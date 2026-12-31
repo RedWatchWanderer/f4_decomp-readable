@@ -55,8 +55,8 @@ extern uint32_t BSGraphics_gState_uiScreenHeight;
 void Main::Run_WindowsMessageLoop() {
     MSG msg;
     memset(&msg, 0, sizeof(msg));
-    HWND hWnd = appMain->hWnd;
-    bool bClipCursor = !BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && GetActiveWindow() == hWnd && !bBackgroundMouse_G_uValue_str &&
+    HWND hgameWindow = appMain->hWnd;
+    bool bshouldClipCursor = !BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && GetActiveWindow() == hgameWindow && !bBackgroundMouse_G_uValue_str &&
                        (BSTSingletonSDMBase_pinstanceS_MenuCursor->uiShowCount <= 0 || BSTSingletonSDMBase_pinstanceS_MenuCursor->HasCursorConstraints());
     RECT rcOldClip;
     if (!bBackgroundMouse_G_uValue_str) {
@@ -67,13 +67,13 @@ void Main::Run_WindowsMessageLoop() {
             POINT kPoint;
             kPoint.x = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorX;
             kPoint.y = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorY;
-            ClientToScreen(hWnd, &kPoint);
+            ClientToScreen(hgameWindow, &kPoint);
             SetCursorPos(kPoint.x, kPoint.y);
         }
-        if (bClipCursor) {
+        if (bshouldClipCursor) {
             GetClipCursor(&rcOldClip);
             RECT rcClip;
-            GetWindowRect(hWnd, &rcClip);
+            GetWindowRect(hgameWindow, &rcClip);
             MenuCursor* pMenuCursor = BSTSingletonSDMBase_pinstanceS_MenuCursor;
             if (pMenuCursor->uiShowCount <= 0) {
                 float fWidth = (float)BSGraphics_gState_uiScreenWidth;
@@ -102,7 +102,7 @@ void Main::Run_WindowsMessageLoop() {
         TranslateMessage(&msg);
         DispatchMessageA(&msg);
     }
-    if (bClipCursor) {
+    if (bshouldClipCursor) {
         ClipCursor(&rcOldClip);
     }
 }
@@ -198,7 +198,7 @@ void Main::OnIdle_UpdateSky() const {
   if ((bInMenuMode && !bInDialog) || bFreezeTime || !tes_2 ||
       !tes_2->pSky)
     return;
-  SunEffect *effect = ImageSpaceManager_pInstance->effects->sunEffect;
+  SunEffect *psunbeams = ImageSpaceManager_pInstance->effects->sunEffect;
   if (ImageSpaceEffectSunbeams_bEnabled && !tes_2->pInteriorCell &&
       tes_2->pSky->pSun) {
     NiPoint3 sunpos =
@@ -213,7 +213,7 @@ void Main::OnIdle_UpdateSky() const {
       }
       ImageSpaceEffectSunbeams_SunPos = tpos;
       ImageSpaceEffectSunbeams_GlareColor = tes_2->pSky->SkyColor[15];
-      effect->enabled = true;
+      psunbeams->enabled = true;
     } else {
       if (ImageSpaceEffectSunbeams_fIntensity > 0) {
         ImageSpaceEffectSunbeams_fIntensity -= 0.05f;
@@ -221,9 +221,9 @@ void Main::OnIdle_UpdateSky() const {
           ImageSpaceEffectSunbeams_fIntensity = 0;
       }
       if (ImageSpaceEffectSunbeams_fIntensity == 0)
-        effect->enabled = false;
+        psunbeams->enabled = false;
       else
-        effect->enabled = true;
+        psunbeams->enabled = true;
     }
   }
   tes_2->pSky->Update(Main_fFrameAnimTime);

@@ -170,11 +170,11 @@ void ProcessLists::AlertActorsToDoorOpen(TESObjectREFR* apDoor)
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
         if (spactor) {
-            ActorMover* mover = spactor->GetCurrentActorMover();
-            if (mover) {
+            ActorMover* pmover = spactor->GetCurrentActorMover();
+            if (pmover) {
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hdoor;
                 BSPathingLocation loc;
-                mover->GetNextTeleportDoorOnLoadedPath(hdoor, loc);
+                pmover->GetNextTeleportDoorOnLoadedPath(hdoor, loc);
                 NiPointer<TESObjectREFR> spdoor;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hdoor, spdoor);
                 if (spdoor == apDoor) {

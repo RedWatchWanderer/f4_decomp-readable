@@ -414,60 +414,60 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, cons
     return;
 
   void **getVtable = *(void ***)&arData;
-  BGSKeywordForm *keywords = ((GetKeywordDataFn)getVtable[1])(&arData, arMod, apObj, acRank);
-  if (keywords == nullptr)
+  BGSKeywordForm *pkeywords = ((GetKeywordDataFn)getVtable[1])(&arData, arMod, apObj, acRank);
+  if (pkeywords == nullptr)
   {
     if (arMod->eOp == 1)
       return;
     void **createVtable = *(void ***)&arData;
     ((InstanceFn)createVtable[3])(&arData);
     void **getVtable2 = *(void ***)&arData;
-    keywords = ((GetKeywordData1Fn)getVtable2[1])(&arData);
+    pkeywords = ((GetKeywordData1Fn)getVtable2[1])(&arData);
 
     TESForm *source = BGSKeywordForm_GetFormAsKeywordFormConst(apObj);
     if (source != nullptr)
     {
-      void **formVtable = *(void ***)keywords;
-      ((CopyComponentFn)formVtable[6])(keywords, source);
+      void **formVtable = *(void ***)pkeywords;
+      ((CopyComponentFn)formVtable[6])(pkeywords, source);
       if (apObj->cFormType == 45)
       {
-        KeywordContainer *container = apObj->keywordData;
-        if (container != nullptr)
+        KeywordContainer *prace = apObj->keywordData;
+        if (prace != nullptr)
         {
-          for (unsigned int i = 0; i < container->keywordForm.uiNumKeywords; ++i)
+          for (unsigned int i = 0; i < prace->keywordForm.uiNumKeywords; ++i)
           {
-            BGSKeyword *keyword = container->keywordForm.pKeywordsA[i];
+            BGSKeyword *keyword = prace->keywordForm.pKeywordsA[i];
             if (keyword != nullptr)
-              BGSKeywordForm_AddKeyword(keywords, keyword);
+              BGSKeywordForm_AddKeyword(pkeywords, keyword);
           }
-          BGSKeywordForm *keywordForm = &container->keywordForm;
+          BGSKeywordForm *keywordForm = &prace->keywordForm;
           void **keywordVtable = *(void ***)keywordForm;
           BGSKeyword *defaultKeyword = ((GetDefaultKeywordFn)keywordVtable[7])(keywordForm);
           if (defaultKeyword != nullptr)
-            BGSKeywordForm_AddKeyword(keywords, defaultKeyword);
+            BGSKeywordForm_AddKeyword(pkeywords, defaultKeyword);
         }
       }
     }
   }
 
-  if (keywords == nullptr)
+  if (pkeywords == nullptr)
     return;
 
   int op = static_cast<int>(arMod->eOp);
   switch (op)
   {
   case 0:
-    BGSKeywordForm_ClearAllKeywords(keywords);
+    BGSKeywordForm_ClearAllKeywords(pkeywords);
     // fall through
   case 2:
-    BGSKeywordForm_AddKeyword(keywords, pform);
+    BGSKeywordForm_AddKeyword(pkeywords, pform);
     break;
   case 1:
-    BGSKeywordForm_RemoveKeyword(keywords, pform);
+    BGSKeywordForm_RemoveKeyword(pkeywords, pform);
     break;
   }
 
-  if (keywords->uiNumKeywords == 0)
+  if (pkeywords->uiNumKeywords == 0)
   {
     void **deleteVtable = *(void ***)&arData;
     ((InstanceFn)deleteVtable[2])(&arData);

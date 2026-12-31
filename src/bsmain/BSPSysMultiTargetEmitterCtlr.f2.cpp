@@ -252,11 +252,11 @@ void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& UpdateData) {
     fScaledTime = fWeightedLastTime + fPhase;
     fLastTime = UpdateData.fTime;
 
-    float fHi = fHiKeyTime;
-    if (fHi != 0.0f) {
-        fScaledTime = fmodf(fScaledTime, fHi);
+    float fSpan = fHiKeyTime;
+    if (fSpan != 0.0f) {
+        fScaledTime = fmodf(fScaledTime, fSpan);
         if (fScaledTime < 0.0f) {
-            fScaledTime += fHi;
+            fScaledTime += fSpan;
         }
     } else {
         fScaledTime = 0.0f;
@@ -273,18 +273,18 @@ void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& UpdateData) {
 
     NiFloatInterpolator* pInterp = GetBirthRateInterpolator();
     float fTargetTime = pTarget->fLastTime;
-    float fDelta;
-    bool bLooped = false;
+    float fScaledDeltaTime;
+    bool blooped = false;
     if (fScaledTime > fLastScaledTime) {
-        fDelta = fScaledTime - fLastScaledTime;
+        fScaledDeltaTime = fScaledTime - fLastScaledTime;
     } else {
-        bLooped = true;
-        fDelta = (fHiKeyTime - fLastScaledTime) + fScaledTime;
+        blooped = true;
+        fScaledDeltaTime = (fHiKeyTime - fLastScaledTime) + fScaledTime;
     }
 
     float fBirthRate;
     if (pInterp && pInterp->Update(0.0f, pTarget, fBirthRate)) {
-        EmitParticles(fTargetTime + fDelta, bLooped ? fHiKeyTime : fScaledTime, fLastScaledTime, 0.0f, fHiKeyTime, fBirthRate);
+        EmitParticles(fTargetTime + fScaledDeltaTime, blooped ? fHiKeyTime : fScaledTime, fLastScaledTime, 0.0f, fHiKeyTime, fBirthRate);
     }
 
     fLastScaledTime = fScaledTime;

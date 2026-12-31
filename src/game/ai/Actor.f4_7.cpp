@@ -861,14 +861,14 @@ BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(c
             // Q14: the index is read into a local before the biped call (the game loads it there; written in the
             // argument list it is read after the call)
             const BGSEquipIndex equipIndex = arEquippedItem.equipIndex;
-            NiNode* pBone = pThis->pCurrentProcess->GetWeaponBone(*pThis, pThis->GetBiped(false), equipIndex);
-            NiPoint3 point(pBone ? pBone->kWorldTranslate : pThis->kLocation);
+            NiNode* pnode = pThis->pCurrentProcess->GetWeaponBone(*pThis, pThis->GetBiped(false), equipIndex);
+            NiPoint3 point(pnode ? pnode->kWorldTranslate : pThis->kLocation);
             NiPoint3 rotate(NiPoint3_ZERO);
             NiPointer<NiAVObject> spAddOn3D;
-            if (pBone) {
-                pBone->kWorldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
-                if (pBone->GetArrayCount() > 0)
-                    spAddOn3D = pBone->GetAt(0);
+            if (pnode) {
+                pnode->kWorldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
+                if (pnode->GetArrayCount() > 0)
+                    spAddOn3D = pnode->GetAt(0);
             }
             NiPointer<TESObjectREFR> spdropref = pThis->DropObject(arEquippedItem.item, 0, 1, &point, &rotate).get();
             if (spdropref) {

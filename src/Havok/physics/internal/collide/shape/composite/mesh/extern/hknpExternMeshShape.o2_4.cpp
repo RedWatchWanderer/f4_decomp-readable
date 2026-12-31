@@ -464,12 +464,12 @@ namespace hkcdSimdTreeUtils
 		const unsigned int* stack,
 		unsigned int* __restrict top)
 	{
-		size_t count = (size_t)(top - stack);
-		if (count != 0)
+		size_t stackSize = (size_t)(top - stack);
+		if (stackSize != 0)
 		{
 			do
 			{
-				if (count >= 2)
+				if (stackSize >= 2)
 				{
 					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
 					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
@@ -482,9 +482,9 @@ namespace hkcdSimdTreeUtils
 					--top;
 					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, &nodes[*top], query, top);
 				}
-				count = (size_t)(top - stack);
+				stackSize = (size_t)(top - stack);
 			}
-			while (count != 0);
+			while (stackSize != 0);
 		}
 	}
 }
@@ -948,8 +948,8 @@ namespace hkcdSimdTreeUtils
 		hkVector4fComparison overlaps = overlaps_aabb_1v4(aabbT, *node);
 		hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
 		hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
-		hkIntVector internalData; int numInternals = CompactAndCount_GenericSimd::compactAndCount(validInternals, dataValues, &internalData);
-		internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInternals;
+		hkIntVector internalData; int numInterals = CompactAndCount_GenericSimd::compactAndCount(validInternals, dataValues, &internalData);
+		internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInterals;
 		hkIntVector leavesData; int numLeaves = CompactAndCount_GenericSimd::compactAndCount(validLeaves, dataValues, &leavesData);
 		query.processSimdTreeLeaves(leavesData, numLeaves);
 	}

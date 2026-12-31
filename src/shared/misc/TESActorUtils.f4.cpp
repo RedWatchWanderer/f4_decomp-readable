@@ -39,15 +39,15 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAV
 {
 	void* result = 0;
 	if (*a_index < 0x1A) {
-		BSFixedString name;
-		name.BSFixedString_ctor();
+		BSFixedString nameToFind;
+		nameToFind.BSFixedString_ctor();
 		if (apPartData) {
-			NameEntry* entry = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
-			if (entry)
-				name.BSFixedString_operator_assign(abTarget ? entry->shortName : entry->name);
+			NameEntry* ppart = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
+			if (ppart)
+				nameToFind.BSFixedString_operator_assign(abTarget ? ppart->shortName : ppart->name);
 		}
-		if (name.QLength())
-			result = arRoot.BSUtilities_GetObjectByName(name, true, true);
+		if (nameToFind.QLength())
+			result = arRoot.BSUtilities_GetObjectByName(nameToFind, true, true);
 	}
 	return result;
 }

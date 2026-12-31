@@ -219,7 +219,7 @@ TESWorldSpace* TESObjectREFR_GetWorldSpace(const TESObjectREFR* apReference);
 bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext, const TESObjectREFR& arReferenceC) const
 {
     BGSProcedurePatrolExecState* pExecState = static_cast<BGSProcedurePatrolExecState*>(arContext.rExecState);
-    Actor* pActor = arContext.rParams->rProcessingActor;
+    Actor* ractorC = arContext.rParams->rProcessingActor;
     TESBoundObject* pObjectReference = arReferenceC.data.pObjectReference;
 
     bool bPathThrough = pObjectReference != nullptr
@@ -227,7 +227,7 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
             || pObjectReference->IsHeadingMarker()
             || pObjectReference == pXMarker);
 
-    if (pActor->nFlyState != FLY_STATE_NONE && pActor->nFlyState != FLY_STATE_PERCHING)
+    if (ractorC->nFlyState != FLY_STATE_NONE && ractorC->nFlyState != FLY_STATE_PERCHING)
     {
         bPathThrough = TESObjectREFR_IsMarker(&arReferenceC) && ((unsigned __int8)(arReferenceC.iFormFlags >> 13) & 1) != 0;
     }
@@ -250,13 +250,13 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
 
         if (bPathThrough)
         {
-            AIProcess* pCurrentProcess = pActor->pCurrentProcess;
+            AIProcess* pCurrentProcess = ractorC->pCurrentProcess;
             if (pCurrentProcess != nullptr)
             {
-                TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
-                if (pPackage != nullptr)
+                TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+                if (ppack != nullptr)
                 {
-                    BGSIdleCollection* pIdleCollection = pPackage->pIdleCollection;
+                    BGSIdleCollection* pIdleCollection = ppack->pIdleCollection;
                     if (pIdleCollection != nullptr && pIdleCollection->cIdleCount > 0)
                         bPathThrough = false;
                 }
@@ -266,16 +266,16 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
             {
                 if (pExecState->pPatrolData->References.size <= 2)
                 {
-                    TESObjectCELL* pParentCell = arReferenceC.pParentCell;
-                    TESObjectCELL* pActorCell = pActor->pParentCell;
-                    if (pParentCell == nullptr || (pParentCell->sCellFlags & 1) == 0)
-                        pParentCell = nullptr;
+                    TESObjectCELL* pactorInteriorCell = arReferenceC.pParentCell;
+                    TESObjectCELL* pnextPointInteriorCell = ractorC->pParentCell;
+                    if (pactorInteriorCell == nullptr || (pactorInteriorCell->sCellFlags & 1) == 0)
+                        pactorInteriorCell = nullptr;
 
                     bool bSameSpace;
-                    if (!(pActorCell != nullptr && (pActorCell->sCellFlags & 1) != 0 || (pActorCell = nullptr, pParentCell != nullptr)))
-                        bSameSpace = TESObjectREFR_GetWorldSpace(pActor) == TESObjectREFR_GetWorldSpace(&arReferenceC);
+                    if (!(pnextPointInteriorCell != nullptr && (pnextPointInteriorCell->sCellFlags & 1) != 0 || (pnextPointInteriorCell = nullptr, pactorInteriorCell != nullptr)))
+                        bSameSpace = TESObjectREFR_GetWorldSpace(ractorC) == TESObjectREFR_GetWorldSpace(&arReferenceC);
                     else
-                        bSameSpace = pActorCell == pParentCell;
+                        bSameSpace = pnextPointInteriorCell == pactorInteriorCell;
 
                     if (bSameSpace)
                     {
@@ -284,8 +284,8 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
                         // Q14: the widened radius taken on both sides, written as a doubled sum: the game copies the radius,
                         // adds the hysteresis and scales the copy by 2; (fRadius + fHysteresis) * 2.0f keeps the radius in place
                         const float fWidth = (fRadius + fHysteresis) + (fRadius + fHysteresis);
-                        if (fabsf(pActor->data.Location.x - arReferenceC.data.Location.x) < fWidth
-                            && fWidth > fabsf(pActor->data.Location.y - arReferenceC.data.Location.y))
+                        if (fabsf(ractorC->data.Location.x - arReferenceC.data.Location.x) < fWidth
+                            && fWidth > fabsf(ractorC->data.Location.y - arReferenceC.data.Location.y))
                         {
                             bPathThrough = false;
                         }

@@ -620,77 +620,77 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
             iDetectionLevel = apCombatTarget->sDetectionLevel;
         }
 
-        bool bCurrentTarget = (apCombatTarget->hActor == pCombatController->hTarget);
-        bool bCurrentFocusedTarget = bCurrentTarget && arData.bAttackerFocused;
+        bool bcurrentTarget = (apCombatTarget->hActor == pCombatController->hTarget);
+        bool bCurrentFocusedTarget = bcurrentTarget && arData.bAttackerFocused;
 
-        bool bAcquiring = bCurrentTarget
+        bool bAcquiring = bcurrentTarget
             && AITimer_fTimer - MaxFloat(apCombatTarget->fLastKnownTimeStamp.fTimeStamp, apCombatTarget->fLastAttackTimeStamp.fTimeStamp) < fCombatTargetSelectorLastSuspectedTimeLimit.uValue.f
             && CheckAcquiringTargetDetection(*apAttacker);
 
         if (iDetectionLevel > 0
-            || (bCurrentTarget && apCombatTarget->IsFlagSet20())
+            || (bcurrentTarget && apCombatTarget->IsFlagSet20())
             || bAcquiring
             || (apCombatTarget->IsFlagSet20() && apCombatTarget->GetLastAttackTimeStamp().GetElapsedTime() < fCombatTargetSelectorLastAttackTimeLimit.uValue.f)
             || (apCombatTarget->GetLastKnownTimeStamp().GetElapsedTime() < fCombatTargetSelectorLastKnownTimeLimit.uValue.f && apAttacker->Request360LOS(pTarget, DETECTION_PRIORITY_3)))
         {
-            DetectionState* pDetectionState = apAttacker->GetDetectionState(pTarget);
-            bool bLOS = false;
-            if (pDetectionState && pDetectionState->GetLastDetectedTimeStamp().GetElapsedTime() <= fCombatTargetSelectorDetectionTimeLimit.uValue.f) {
-                bLOS = bAcquiring
-                    || pDetectionState->GetLastLOSTimeStamp().GetElapsedTime() < fCombatTargetSelectorRecentLOSTimeLimit.uValue.f
-                    || (bCurrentTarget && pCombatController->GetCombatState()->CheckTargetEngaged());
-                fScore = bLOS ? fCombatTargetSelectorScore360LOS.uValue.f : 0.0f;
+            DetectionState* pdetectionState = apAttacker->GetDetectionState(pTarget);
+            bool b360LOS = false;
+            if (pdetectionState && pdetectionState->GetLastDetectedTimeStamp().GetElapsedTime() <= fCombatTargetSelectorDetectionTimeLimit.uValue.f) {
+                b360LOS = bAcquiring
+                    || pdetectionState->GetLastLOSTimeStamp().GetElapsedTime() < fCombatTargetSelectorRecentLOSTimeLimit.uValue.f
+                    || (bcurrentTarget && pCombatController->GetCombatState()->CheckTargetEngaged());
+                fScore = b360LOS ? fCombatTargetSelectorScore360LOS.uValue.f : 0.0f;
             }
 
-            fScore += bCurrentTarget ? fCombatTargetSelectorScoreCurrentTarget.uValue.f : 0.0f;
+            fScore += bcurrentTarget ? fCombatTargetSelectorScoreCurrentTarget.uValue.f : 0.0f;
 
             bool bTargetUsingMelee = CombatUtilities::IsActorUsingMelee(pTarget);
             fScore += (arData.bAttackerUsingMelee == bTargetUsingMelee) ? fCombatTargetSelectorScoreWeaponType.uValue.f : 0.0f;
 
             BGSWorldLocation targetWorldLoc = pTarget->GetWorldLocation();
-            bool bOtherSpace = (targetWorldLoc.pSpace != arData.AttackerWorldLocation.pSpace);
+            bool bspaceDifferent = (targetWorldLoc.pSpace != arData.AttackerWorldLocation.pSpace);
 
-            float fDistance;
-            if (bOtherSpace) {
-                fDistance = bCurrentTarget ? 0.0f : fCombatTargetSelectorDistanceMax.uValue.f;
+            float ftargetDistance;
+            if (bspaceDifferent) {
+                ftargetDistance = bcurrentTarget ? 0.0f : fCombatTargetSelectorDistanceMax.uValue.f;
             } else {
-                fDistance = arData.AttackerWorldLocation.GetModifiedDistance(targetWorldLoc, NiPoint3(1.0f, 1.0f, fCombatTargetSelectorDistanceHeightMult.uValue.f));
+                ftargetDistance = arData.AttackerWorldLocation.GetModifiedDistance(targetWorldLoc, NiPoint3(1.0f, 1.0f, fCombatTargetSelectorDistanceHeightMult.uValue.f));
             }
 
-            bool bClose = (fDistance < fCombatTargetSelectorTargetCloseDistance.uValue.f);
-            fScore += CombatAIFormulas::Interpolate(fDistance, 0.0f, arData.fOptimalRange, fCombatTargetSelectorDistanceMax.uValue.f,
+            bool bClose = (ftargetDistance < fCombatTargetSelectorTargetCloseDistance.uValue.f);
+            fScore += CombatAIFormulas::Interpolate(ftargetDistance, 0.0f, arData.fOptimalRange, fCombatTargetSelectorDistanceMax.uValue.f,
                 fCombatTargetSelectorScoreDistanceMin.uValue.f, fCombatTargetSelectorScoreDistanceMax.uValue.f, 0.0f);
             fScore += bClose ? fCombatTargetSelectorScoreTargetClose.uValue.f : 0.0f;
 
             bool bEngaged = (apCombatTarget->fLastAttackTimeStamp.fTimeStamp != -FLT_MAX) && CombatUtilities::IsActorEngagingTarget(pTarget, apAttacker);
             fScore += bEngaged ? fCombatTargetSelectorScoreTargetEngaged.uValue.f : 0.0f;
 
-            bool bCloseAndEngaged = bEngaged && bClose;
-            bool bFacing = bLOS
-                && (bCloseAndEngaged || apAttacker->IsPointInAimCone(targetWorldLoc.Point, DEG_1_CombatTargetSelector * fCombatTargetSelectorTargetDirectionCone.uValue.f));
+            bool btargetEngagedClose = bEngaged && bClose;
+            bool bFacing = b360LOS
+                && (btargetEngagedClose || apAttacker->IsPointInAimCone(targetWorldLoc.Point, DEG_1_CombatTargetSelector * fCombatTargetSelectorTargetDirectionCone.uValue.f));
             fScore += bFacing ? fCombatTargetSelectorScoreTargetDirection.uValue.f : 0.0f;
 
-            fScore += ((unsigned int)apCombatTarget->usAttackerCount > (bCurrentTarget ? 1u : 0u)) ? fCombatTargetSelectorScoreTargetSharedBonus.uValue.f : 0.0f;
-            fScore += (!bCloseAndEngaged && !bCurrentFocusedTarget && apCombatTarget->usAttackerCount > iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u)
+            fScore += ((unsigned int)apCombatTarget->usAttackerCount > (bcurrentTarget ? 1u : 0u)) ? fCombatTargetSelectorScoreTargetSharedBonus.uValue.f : 0.0f;
+            fScore += (!btargetEngagedClose && !bCurrentFocusedTarget && apCombatTarget->usAttackerCount > iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u)
                 ? (float)(unsigned int)(apCombatTarget->usAttackerCount - iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u) * fCombatTargetSelectorScoreTargetSharedPenalty.uValue.f
                 : 0.0f;
 
-            CombatGroup* pCombatGroup = pCombatController->pCombatGroup;
+            CombatGroup* pcombatGroup = pCombatController->pCombatGroup;
             if (!bTargetUsingMelee
-                && bLOS
+                && b360LOS
                 && apCombatTarget->usAttackerCount == 0
                 && arData.uiCurrentTargetAttackerCount > 1u
                 && apCombatTarget->GetLastAttackTimeStamp().GetElapsedTime() < fCombatTargetSelectorTargetBehindLastAttackTime.uValue.f
                 && pTarget->IsPointInAimCone(arData.AttackerWorldLocation.Point, DEG_45_CombatTargetSelector)
-                && !pCombatGroup->IsPointInMemberAimCone(targetWorldLoc.Point, DEG_90_CombatTargetSelector))
+                && !pcombatGroup->IsPointInMemberAimCone(targetWorldLoc.Point, DEG_90_CombatTargetSelector))
             {
                 fScore += fCombatTargetSelectorScoreTargetBehind.uValue.f;
             }
 
-            float fMemberHealth = pCombatGroup->GetMemberTotalHealth();
+            float fMemberHealth = pcombatGroup->GetMemberTotalHealth();
             float fMultMax = fCombatTargetSelectorThreatPercentMemberHealthMultMax.uValue.f;
             float fMultMin = fCombatTargetSelectorThreatPercentMemberHealthMultMin.uValue.f;
-            float fTargetDPS = pCombatGroup->GetTargetWeightedDPS();
+            float fTargetDPS = pcombatGroup->GetTargetWeightedDPS();
             float fMax = fMultMax * fMemberHealth;
             float fMin = fMultMin * fMemberHealth;
             float fThreatBase = (fTargetDPS > fMax) ? fMax : ((fTargetDPS < fMin) ? fMin : fTargetDPS);
@@ -700,7 +700,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
                 fThreatDistance = 0.0f;
             } else {
                 float fEngagedOffset = bEngaged ? fCombatTargetSelectorThreatEngagedDistanceOffset.uValue.f : 0.0f;
-                fThreatDistance = fDistance - CombatUtilities_CalculateAttackRange(pTarget, apAttacker) - fEngagedOffset;
+                fThreatDistance = ftargetDistance - CombatUtilities_CalculateAttackRange(pTarget, apAttacker) - fEngagedOffset;
             }
 
             // Q14: the ratio is declared (with a zero) ahead of the distance multiplier only for the bytes: VS2012 orders the
@@ -709,16 +709,16 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
             float fDistanceMult = CombatAIFormulas::Interpolate(fThreatDistance, fCombatTargetSelectorThreatDistanceMin.uValue.f, fCombatTargetSelectorThreatDistanceMax.uValue.f,
                 fCombatTargetSelectorThreatDistanceMultMin.uValue.f, fCombatTargetSelectorThreatDistanceMultMax.uValue.f);
             fThreatRatio = MinFloat(apCombatTarget->fThreatValue / fThreatBase, fCombatTargetSelectorThreatPercent5.uValue.f);
-            float fThreat = fDistanceMult * fThreatRatio;
-            if (fThreat < fCombatTargetSelectorThreatPercent3.uValue.f) {
-                fScore += CombatAIFormulas::Interpolate(fThreat, fCombatTargetSelectorThreatPercent1.uValue.f, fCombatTargetSelectorThreatPercent2.uValue.f, fCombatTargetSelectorThreatPercent3.uValue.f,
+            float fthreatPercentModified = fDistanceMult * fThreatRatio;
+            if (fthreatPercentModified < fCombatTargetSelectorThreatPercent3.uValue.f) {
+                fScore += CombatAIFormulas::Interpolate(fthreatPercentModified, fCombatTargetSelectorThreatPercent1.uValue.f, fCombatTargetSelectorThreatPercent2.uValue.f, fCombatTargetSelectorThreatPercent3.uValue.f,
                     fCombatTargetSelectorScoreThreatPercent1.uValue.f, fCombatTargetSelectorScoreThreatPercent2.uValue.f, fCombatTargetSelectorScoreThreatPercent3.uValue.f);
             } else {
-                fScore += CombatAIFormulas::Interpolate(fThreat, fCombatTargetSelectorThreatPercent3.uValue.f, fCombatTargetSelectorThreatPercent4.uValue.f, fCombatTargetSelectorThreatPercent5.uValue.f,
+                fScore += CombatAIFormulas::Interpolate(fthreatPercentModified, fCombatTargetSelectorThreatPercent3.uValue.f, fCombatTargetSelectorThreatPercent4.uValue.f, fCombatTargetSelectorThreatPercent5.uValue.f,
                     fCombatTargetSelectorScoreThreatPercent3.uValue.f, fCombatTargetSelectorScoreThreatPercent4.uValue.f, fCombatTargetSelectorScoreThreatPercent5.uValue.f);
             }
 
-            if (arData.bAttackerFocused && !bCurrentTarget && apCombatTarget->GetLastAttackTimeStamp().GetElapsedTime() > fCombatTargetSelectorFocusTargetLastAttackTime.uValue.f) {
+            if (arData.bAttackerFocused && !bcurrentTarget && apCombatTarget->GetLastAttackTimeStamp().GetElapsedTime() > fCombatTargetSelectorFocusTargetLastAttackTime.uValue.f) {
                 if (!apAttacker->IsPointInAimCone(targetWorldLoc.Point, DEG_45_CombatTargetSelector)) {
                     fScore += fCombatTargetSelectorScoreFocusTarget.uValue.f;
                 } else {
@@ -729,7 +729,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
                 }
             }
 
-            if (arData.fAttackerMaximumOffensiveRange < fCombatRangedDistance.uValue.f || bOtherSpace) {
+            if (arData.fAttackerMaximumOffensiveRange < fCombatRangedDistance.uValue.f || bspaceDifferent) {
                 float fExtents = CombatUtilities::GetAttackerTargetExtents(apAttacker, pTarget);
                 CombatArea* pCombatArea = pCombatController->pActiveCombatArea;
                 if ((pCombatArea && pCombatArea->GetObjectType() != CombatAreaStandard::GetClassType()
@@ -750,7 +750,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
                 }
             }
 
-            if (bOtherSpace && !CombatUtilities::CanActorExistInSpace(apAttacker, targetWorldLoc)) {
+            if (bspaceDifferent && !CombatUtilities::CanActorExistInSpace(apAttacker, targetWorldLoc)) {
                 fScore += fCombatTargetSelectorScoreTargetSpaceInvalid.uValue.f;
             }
 

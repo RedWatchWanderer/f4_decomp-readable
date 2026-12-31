@@ -523,15 +523,15 @@ void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& a
 {
     if (arContext.pParams->pOwner->pCurrentProcess)
     {
-        BGSProcedureDialogueActivateExecState* pState = arContext.pExecState;
-        if (pState->hActorToSpeakTo.IsValid())
+        BGSProcedureDialogueActivateExecState* rexecState = arContext.pExecState;
+        if (rexecState->hActorToSpeakTo.IsValid())
         {
-            BGSProcedureDialogueActivateExecState_Process(pState, arContext);
+            BGSProcedureDialogueActivateExecState_Process(rexecState, arContext);
             return;
         }
         Prepare(arContext);
-        if (pState->hActorToSpeakTo.IsValid())
-            BGSProcedureDialogueActivateExecState_Process(pState, arContext);
+        if (rexecState->hActorToSpeakTo.IsValid())
+            BGSProcedureDialogueActivateExecState_Process(rexecState, arContext);
     }
 }
 }   // namespace ns_BGSProcedureForceGreet_Process

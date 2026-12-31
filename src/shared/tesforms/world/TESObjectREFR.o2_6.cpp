@@ -74,10 +74,10 @@ void TESObjectREFR::GetLinearVelocity(NiPoint3& arVelocity) const
     arVelocity.y = NiPoint3_ZERO.y;
     arVelocity.z = NiPoint3_ZERO.z;
 
-    if (NiAVObject* object = Get3D()) {
+    if (NiAVObject* p3D = Get3D()) {
         hkVector4f linVel = hkVector4f::getConstant<HK_QUADREAL_0>();
-        bhkNPCollisionObject* collision = bhkUtilFunctions::FindFirstCollisionObject(object);
-        if (collision && collision->GetLinearVelocity(linVel)) {
+        bhkNPCollisionObject* pcollisionObject = bhkUtilFunctions::FindFirstCollisionObject(p3D);
+        if (pcollisionObject && pcollisionObject->GetLinearVelocity(linVel)) {
             // Q14: Use the shared SIMD scale for each component conversion.
             const __m128 scale = _mm_set_ss(1.0f / 0.0142875f);
             _mm_store_ss(&arVelocity.x, _mm_mul_ss(linVel.getComponent(0).m_real, scale));

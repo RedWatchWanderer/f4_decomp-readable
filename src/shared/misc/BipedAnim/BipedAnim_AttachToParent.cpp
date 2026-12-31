@@ -524,18 +524,18 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     }
   }
 
-  NiAVObject *pAttach = BSUtilities_GetObjectByName(apNode, FixedStrings_strBackpack, true, true);
-  if (pAttach) {
+  NiAVObject *pbackpackObj = BSUtilities_GetObjectByName(apNode, FixedStrings_strBackpack, true, true);
+  if (pbackpackObj) {
     if (apSkeleton == pPlayer_2->Get3D(true)) {
-      pAttach->SetAppCulled(true);
+      pbackpackObj->SetAppCulled(true);
     } else {
-      pAttach->fLocalScale = fabsf(fScale);
-      NiExtraData *pTarget = pAttach->GetExtraData(BSFixedString("UPB"));
+      pbackpackObj->fLocalScale = fabsf(fScale);
+      NiExtraData *pTarget = pbackpackObj->GetExtraData(BSFixedString("UPB"));
       if (pTarget) {
         NiAVObject *pTargetNode =
             BSUtilities_GetObjectByName(apSkeleton, static_cast<NiStringExtraData *>(pTarget)->value, true, true);
         if (pTargetNode)
-          static_cast<NiNode *>(pTargetNode)->AttachChild(pAttach, true);
+          static_cast<NiNode *>(pTargetNode)->AttachChild(pbackpackObj, true);
       }
     }
   }

@@ -434,16 +434,16 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPe
     bool bLOS = false;
     if (apTargetRef) {
         NiAVObject* pCameraNode = Main_spWorldRoot->GetAtChecked(0);
-        NiCamera* pCamera = Main_spWorldRoot->pCamera;
+        NiCamera* pcam = Main_spWorldRoot->pCamera;
 
-        NiNode* pTargetNode = apTargetRef->Get3D() ? apTargetRef->Get3D()->IsNode() : 0;
-        if (pTargetNode) {
-            arbPickPerformed = NodeInFrustum(pTargetNode, pCamera);
+        NiNode* ptargetNode = apTargetRef->Get3D() ? apTargetRef->Get3D()->IsNode() : 0;
+        if (ptargetNode) {
+            arbPickPerformed = NodeInFrustum(ptargetNode, pcam);
         } else if (apTargetRef->IsMarker()) {
             NiBound kBound;
             kBound.m_kCenter = apTargetRef->data.Location;
             kBound.m_fRadius = 1.0f;
-            arbPickPerformed = BoundInFrustum(kBound, pCamera);
+            arbPickPerformed = BoundInFrustum(kBound, pcam);
         }
 
         if (arbPickPerformed) {

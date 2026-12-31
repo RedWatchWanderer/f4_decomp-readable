@@ -502,9 +502,9 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spinventory);
         if (spinventory) {
             unsigned inventoryID = spinventory->iFormID;
-            unsigned playerID = pPlayer_2->iFormID;
+            unsigned playerFormID = pPlayer_2->iFormID;
             if (arEvent.uiOldContainerFormID == inventoryID || arEvent.uiNewContainerFormID == inventoryID ||
-                arEvent.uiOldContainerFormID == playerID || arEvent.uiNewContainerFormID == playerID)
+                arEvent.uiOldContainerFormID == playerFormID || arEvent.uiNewContainerFormID == playerFormID)
                 InvInterface.QueueListUpdate();
         }
     }
@@ -1213,9 +1213,9 @@ void HUDQuickContainerDataModel::NavigateDown()
 		int visible = (TopItemIndex + 4 >= last) + 4;
 		if (TotalItemCount < visible)
 			visible = TotalItemCount;
-		int top = selected - visible + 1;
-		if (TopItemIndex < top)
-			TopItemIndex = top;
+		int newTop = selected - visible + 1;
+		if (TopItemIndex < newTop)
+			TopItemIndex = newTop;
 		UpdateEvent ev;
 		ev.a = true;
 		ev.b = true;
@@ -3149,12 +3149,12 @@ uint32_t BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120 >>::A
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(InventoryItemDisplayData));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(InventoryItemDisplayData));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<InventoryItemDisplayData*>(GetData()) + index) InventoryItemDisplayData(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<InventoryItemDisplayData*>(GetData()) + iindex) InventoryItemDisplayData(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add_HUDQuickContainerDataModel_2
 

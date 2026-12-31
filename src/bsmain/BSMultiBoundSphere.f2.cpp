@@ -33,12 +33,12 @@ bool BSMultiBoundShape_IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* o
 // part is equal and the centre and radius match.
 bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* apObject)
 {
-    bool equal = BSMultiBoundShape_IsEqual(sphere, apObject);
-    if (equal) {
-        equal = SamePoint(sphere->center, apObject->center);
-        equal &= sphere->radius == apObject->radius;
+    bool bres = BSMultiBoundShape_IsEqual(sphere, apObject);
+    if (bres) {
+        bres = SamePoint(sphere->center, apObject->center);
+        bres &= sphere->radius == apObject->radius;
     }
-    return equal;
+    return bres;
 }
 }   // namespace ns_BSMultiBoundSphere_IsEqual
 
@@ -127,8 +127,8 @@ struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,fie
 struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
 int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBound){
  int type=aTargetBound->GetShape()->GetShapeType();
- if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
- else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>squared)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
  else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
  return BSMultiBoundShape::BS_INTERSECT_NONE;
 }

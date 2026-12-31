@@ -204,8 +204,8 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
     if (bFormFlag005)
         goto Done;
 
-    float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arActor, arAlternateTarget.data.Location);
-    if (fDistanceSquared >= arRange.fMinRange * arRange.fMinRange && fDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange)
+    float factorDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arActor, arAlternateTarget.data.Location);
+    if (factorDistanceSquared >= arRange.fMinRange * arRange.fMinRange && factorDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange)
     {
         BGSDestructibleObjectForm* pDestructionForm = BGSDestructibleObjectForm::GetDestructionForm(arAlternateTarget.data.pObjectReference);
         if (pDestructionForm->pData != 0 && (pDestructionForm->pData->cFlags & 0x80) > 0)
@@ -256,19 +256,19 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
     bool bActorInGameFlag = ((arActor.sInGameFormFlags >> 5) & 1) != 0; // Q14: the actor in-game flag bit, kept for the bytes (the PDB lists no such local)
     bool bAlternateInGameFlag = ((arAlternateTarget.sInGameFormFlags >> 5) & 1) != 0; // Q14: the alternate target in-game flag bit, kept for the bytes (the PDB lists no such local)
     if (bActorInGameFlag && bAlternateInGameFlag &&
-        fDistanceSquared < fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float() &&
+        factorDistanceSquared < fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float() &&
         arActor.pCombatController != 0 &&
         arActor.pCombatController->pCombatGroup->MemberArray_iSize >= static_cast<uint32_t>(iCombatAlternateTargetAttractionMinGroupCount.uValue.i) &&
-        fDistanceSquared >= arRange.fMinRange * arRange.fMinRange &&
-        fDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange &&
+        factorDistanceSquared >= arRange.fMinRange * arRange.fMinRange &&
+        factorDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange &&
         arActor.CanAimAtPoint(arAlternateTarget.data.Location, DEG_45_CombatTacticalUtilities))
     {
-        const BGSKeyword* pKeyword = arActor.CheckKeywordAttraction(arAlternateTarget);
-        if (pKeyword != 0)
+        const BGSKeyword* pattractionKeyword = arActor.CheckKeywordAttraction(arAlternateTarget);
+        if (pattractionKeyword != 0)
         {
-            BGSAttractionRule* pRule = BGSKeyword::GetAttractionRuleForKeyword(pKeyword);
-            if (pRule != 0 && pRule->Data_bCombatTarget != 0 && arAlternateTarget.IsAnOwner(&arTarget, true, true))
-                fResult = 1.0f - fDistanceSquared / (fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float());
+            BGSAttractionRule* pattractionRule = BGSKeyword::GetAttractionRuleForKeyword(pattractionKeyword);
+            if (pattractionRule != 0 && pattractionRule->Data_bCombatTarget != 0 && arAlternateTarget.IsAnOwner(&arTarget, true, true))
+                fResult = 1.0f - factorDistanceSquared / (fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float());
         }
     }
 Done:
@@ -542,13 +542,13 @@ public:
 BSContainer::ForEachResult lambda_be87cff8af2b271e3c28f2b28210baab::operator()(Actor* apMember) const
 {
     CombatController* pCombatController = apMember->pCombatController;  // Q14: taken before the distance, kept for the bytes (the PDB lists no such local); 492 B with it (exact), 492 B without it, 23 bytes differ
-    float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arActor, apMember);
-    if (pCombatController && fDistanceSquared < fmaxDistanceSquared)
+    float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(&arActor, apMember);
+    if (pCombatController && fdistanceSquared < fmaxDistanceSquared)
     {
         BSAutoLock<BSSpinLock> guard(pCombatController->Lock);
         if (CombatTacticalUtilities::CheckPartner(arActor, *apMember, aFlags))
         {
-            float fScore = fmaxDistanceSquared / fDistanceSquared;
+            float fScore = fmaxDistanceSquared / fdistanceSquared;
             fScore *= CombatCoverActorUtilities::IsActorUsingCover(*apMember) ? fCombatFindPartnerUsingCoverScoreMult_uValue_str : 1.0f;
             float fWeight = 1.0f;
             if (apMember->IsPathing())

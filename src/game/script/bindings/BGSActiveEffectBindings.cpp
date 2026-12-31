@@ -173,9 +173,9 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 void IVirtualMachine::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
-	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-	if (entry) {
-		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA3, apSelf));
+	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+	if (pprofiler) {
+		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->Query(0xA3, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -240,11 +240,11 @@ extern "C" void BSFixedString_dtor(void* apString);
 // that it is disabled.  src: reasoned name
 void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, uint32_t auiStackID, void* apSelf)
 {
-    void* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 
-    if (profiler) {
+    if (pprofiler) {
         ScriptValueHost* host = apVM->vtable->GetValueHost(apVM);
-        GameScript_Profiler_UnregisterObjectForProfile(profiler, host->vtable->GetValue(host, 0xa3, apSelf));
+        GameScript_Profiler_UnregisterObjectForProfile(pprofiler, host->vtable->GetValue(host, 0xa3, apSelf));
     } else {
         CachedErrorMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
@@ -1227,11 +1227,11 @@ namespace BSScript
 		Actor* (*apStub)(IVirtualMachine*, unsigned int, ActiveEffect*), Internal::VirtualMachine* apVM,
 		unsigned int auiStackID, LocalVariable& arRetValue)
 	{
-		ActiveEffect* pSelf = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
+		ActiveEffect* self = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 		bool bSuccess = false;
-		if (pSelf) {
+		if (self) {
 			bSuccess = true;
-			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM));
+			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM));
 			arRetValue = std::move(kResult);
 		}
 		return bSuccess;

@@ -217,17 +217,17 @@ const char* TESNPC::GetMorphNameForSlider(unsigned int auiSliderID, float afVal)
 {
     if (m_morphSliderTable)
     {
-        MorphSlider* slider = static_cast<MorphSlider*>(ScatterTableFindValue(m_morphSliderTable, auiSliderID));
-        if (slider)
+        MorphSlider* pslider = static_cast<MorphSlider*>(ScatterTableFindValue(m_morphSliderTable, auiSliderID));
+        if (pslider)
         {
-            const char*name = !(afVal < 0.0f) ? slider->positiveName.QString() : slider->negativeName.QString();
+            const char*name = !(afVal < 0.0f) ? pslider->positiveName.QString() : pslider->negativeName.QString();
             if (name && name[0])
                 return name;
 
             if (afVal < 0.0f)
-                return slider->positiveName.QString();
+                return pslider->positiveName.QString();
             else
-                return slider->negativeName.QString();
+                return pslider->negativeName.QString();
         }
         else
         {
@@ -605,7 +605,7 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
     }
     else
     {
-        unsigned int uiSeed = arRef.iFormID;
+        unsigned int randSeed = arRef.iFormID;
         float fTotal = 0.0f;
         if (MorphWeight.x == MorphWeight.y && MorphWeight.x == MorphWeight.z)
         {
@@ -627,8 +627,8 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
                 p2_TESNPC.x = 0.5f;
                 p2_TESNPC.y = 0.8660254f;
             }
-            NiPoint2 pt = p1_TESNPC * BSRandom::Float0To1Seed(uiSeed);
-            pt += p2_TESNPC * BSRandom::Float0To1Seed(uiSeed + 1);
+            NiPoint2 pt = p1_TESNPC * BSRandom::Float0To1Seed(randSeed);
+            pt += p2_TESNPC * BSRandom::Float0To1Seed(randSeed + 1);
 
             if ((S39_TESNPC & 8) == 0)
             {
@@ -698,13 +698,13 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
                 if (MorphWeight.y != FLT_MAX && MorphWeight.z != FLT_MAX)
                     arkWeight.x = 1.0f - fTotal;
                 else
-                    arkWeight.x = BSRandom::Float0To1Seed(uiSeed++) * (1.0f - fTotal);
+                    arkWeight.x = BSRandom::Float0To1Seed(randSeed++) * (1.0f - fTotal);
                 fTotal += arkWeight.x;
             }
             if (MorphWeight.y == FLT_MAX)
             {
                 if (MorphWeight.z == FLT_MAX)
-                    arkWeight.y = BSRandom::Float0To1Seed(uiSeed) * (1.0f - fTotal);
+                    arkWeight.y = BSRandom::Float0To1Seed(randSeed) * (1.0f - fTotal);
                 else
                     arkWeight.y = 1.0f - fTotal;
                 fTotal += arkWeight.y;
@@ -782,12 +782,12 @@ inline bool C9F0Became(const BGSLoadFormBuffer* changes, int bit)
 void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESActorBase_Revert(object, apLoadGameBuffer);
-    uint8_t changed = 0;
+    uint8_t cresetFlags = 0;
     if (C9F0Became(apLoadGameBuffer, 25) && object->pOriginalRace) {
         object->pFormRace = object->pOriginalRace;
         object->pOriginalRace = NULL;
         TESNPC_SetAlternateHeadPartList(object, NULL, NULL);
-        changed = 0x3B;
+        cresetFlags = 0x3B;
         BGSAttackDataForm_SetAttackDataMap(object->part178, object->pFormRace->spAttackDataMap);
     }
     if (0.0f == object->fHeight) {
@@ -805,16 +805,16 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
             MemoryManager_Instance_cbuffer.Deallocate(cache, false);
             object->pHeadRelatedData = NULL;
         }
-        changed |= 8;
+        cresetFlags |= 8;
         TESNPC_ResetMorphSliderValues(object);
         TESNPC_ClearHeadParts(object);
     }
     if (C9F0Became(apLoadGameBuffer, 24)) {
         TESActorBaseData_SetFlagBit(object->part68, 1, (~object->unk70) & 1, true);
-        changed |= 0x3B;
+        cresetFlags |= 0x3B;
     }
-    if (changed) {
-        TESActorBase_Reset3DForLoadedActors(object, changed);
+    if (cresetFlags) {
+        TESActorBase_Reset3DForLoadedActors(object, cresetFlags);
     }
     if (apLoadGameBuffer->iChangeFlags & 0x1004800) {
         TESNPC* sent = object;
@@ -906,16 +906,16 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 
 	if (afValue == 0.0f)
 	{
-		bool bAllZero = true;
+		bool ballDefault = true;
 		if (pBodyMorphRegionsA)
 		{
-			for (uint32_t i = 0; bAllZero && i < BGSCharacterMorph::BMR_COUNT; ++i)
+			for (uint32_t i = 0; ballDefault && i < BGSCharacterMorph::BMR_COUNT; ++i)
 			{
 				if (i != aeRegion && (*pBodyMorphRegionsA)[i] != 0.0f)
-					bAllZero = false;
+					ballDefault = false;
 			}
 		}
-		if (bAllZero)
+		if (ballDefault)
 		{
 			BSTArray<float, BSTArrayHeapAllocator>* pArray = pBodyMorphRegionsA;
 			if (pArray)

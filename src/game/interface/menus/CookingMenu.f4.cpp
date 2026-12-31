@@ -204,11 +204,11 @@ protected:
 void CookingMenu::BuildConfirmed(bool)
 {
     PlayerCharacter::ScopedInventoryChangeMessageContext suppressDropSounds(false, true);
-    const BGSConstructibleObject* recipe = ModChoiceArray[uiModChoiceIndex].recipe;
-    if (recipe) {
-        TESForm* item = recipe->pCreatedItem;
+    const BGSConstructibleObject* pcobj = ModChoiceArray[uiModChoiceIndex].recipe;
+    if (pcobj) {
+        TESForm* item = pcobj->pCreatedItem;
         TESBoundObject* bound = item && item->IsBoundObject() ? static_cast<TESBoundObject*>(item) : 0;
-        TESObjectREFR_AddInventoryItem(pPlayer_2, bound, ExtraListPtr(), recipe->Data.numConstructed, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(pPlayer_2, bound, ExtraListPtr(), pcobj->Data.numConstructed, 0, 0, 0);
 
         Scaleform::GFx::Value autoBuild;
         MenuObj.GetMember("autoBuild", &autoBuild);
@@ -217,7 +217,7 @@ void CookingMenu::BuildConfirmed(bool)
         const BGSSoundDescriptorForm* sound = bench && keyword && bench->HasKeyword(keyword)
             ? CookingMenuCraftingLoopSound_DO_pForm : ChemlabMenuCraftingLoopSound_DO_pForm;
         ConsumeSelectedItems(autoBuild.mValue.BValue, sound);
-        RewardExperienceForBuildingConstructibleObject(recipe, fCookingExpBase_uValue_str, fCookingExpMult_uValue_str, fCookingExpMax_uValue_str);
+        RewardExperienceForBuildingConstructibleObject(pcobj, fCookingExpBase_uValue_str, fCookingExpMult_uValue_str, fCookingExpMax_uValue_str);
         bQueueItemHighlight = true;
         methods->UpdateModChoiceList(this);
         UpdateRequiredPartsList();
@@ -232,7 +232,7 @@ void CookingMenu::BuildConfirmed(bool)
         }
         TESFurniture* furniture = spWorkbenchRef && spWorkbenchRef->GetObjectReference()->cFormType == 0x2a
             ? static_cast<TESFurniture*>(spWorkbenchRef->GetObjectReference()) : 0;
-        if (furniture != 0) ItemCrafted_NotifyOfItemCrafted(furniture, recipe);
+        if (furniture != 0) ItemCrafted_NotifyOfItemCrafted(furniture, pcobj);
     }
 }
 }   // namespace ns_CookingMenu_BuildConfirmed
@@ -1581,10 +1581,10 @@ int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceDa
     tmpObj.SetMember("text", str);
     tmpObj.SetMember("noScroll", Value(true));
 
-    TESDescription* source = dynamic_cast<TESDescription*>(arObj->form);
+    TESDescription* pdesc = dynamic_cast<TESDescription*>(arObj->form);
     StringBuffer cdescription;
-    if (source)
-        source->Get((BSString*)&cdescription, 0);
+    if (pdesc)
+        pdesc->Get((BSString*)&cdescription, 0);
     tmpObj.SetMember("description", Value(cdescription.c_str()));
 
     const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(arObj->requirement, context->menu->requirementContext, 0, 0)
@@ -1714,11 +1714,11 @@ struct AddKeywordLambda
 
 BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arTuple) const
 {
-    BGSKeyword* pKeyword = arTuple.pKeyword;
+    BGSKeyword* pkeyword = arTuple.pKeyword;
     Scaleform::GFx::Value tmpObj;
     pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
-    tmpObj.SetMember(str_text, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
-    tmpObj.SetMember(str_slotName, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
+    tmpObj.SetMember(str_text, Scaleform::GFx::Value(pkeyword->GetDisplayName()));
+    tmpObj.SetMember(str_slotName, Scaleform::GFx::Value(pkeyword->GetDisplayName()));
     tmpObj.SetMember(str_enabled, Scaleform::GFx::Value(true));
     pArray->PushBack(tmpObj);
     return BSContainer::kContinue;

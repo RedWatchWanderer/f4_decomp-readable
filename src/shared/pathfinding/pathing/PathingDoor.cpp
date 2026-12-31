@@ -377,8 +377,8 @@ public:
 
 // src: PC_PDB_2019 0x140778020
 bool PathingDoor::GetOtherSideDoorLoc(BSPathingLocation &arRetLocation) const {
-  bool bvalid = !OtherSideDoorLoc.IsUnused();
-  if (!bvalid) {
+  bool bret = !OtherSideDoorLoc.IsUnused();
+  if (!bret) {
     PathingDoor *self = const_cast<PathingDoor *>(this);
     if (hDoor.uiHandle == BSUntypedPointerHandle_21_5_hNull) {
       TESForm *pform = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
@@ -386,18 +386,18 @@ bool PathingDoor::GetOtherSideDoorLoc(BSPathingLocation &arRetLocation) const {
     }
     BSPointerHandleSmartPointer<TESObjectREFR> spdoor(hDoor);
     if (spdoor) {
-      DoorTeleportData *pteleport = TESObjectREFR_GetTeleport(spdoor);
-      BSPointerHandleSmartPointer<TESObjectREFR> spotherDoor(pteleport ? pteleport->linkedDoor : BSPointerHandle<TESObjectREFR>());
+      DoorTeleportData *pteleportData = TESObjectREFR_GetTeleport(spdoor);
+      BSPointerHandleSmartPointer<TESObjectREFR> spotherDoor(pteleportData ? pteleportData->linkedDoor : BSPointerHandle<TESObjectREFR>());
       if (spotherDoor) {
         TESObjectCELL *pcell = spotherDoor->parentCell;
         Pathing *ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         self->OtherSideDoorLoc = ppathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(spotherDoor), pcell, TESObjectREFR_GetWorldSpace(spotherDoor));
-        bvalid = true;
+        bret = true;
       }
     }
   }
   arRetLocation = OtherSideDoorLoc;
-  return bvalid;
+  return bret;
 }
 }   // namespace ns_PathingDoor_GetOtherSideDoorLoc
 
@@ -579,12 +579,12 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
     TESObjectREFR* door = spdoor.object;
     if (door != nullptr)
     {
-        DoorTeleportData* teleport = TESObjectREFR_GetTeleport(door);
+        DoorTeleportData* pteleportData = TESObjectREFR_GetTeleport(door);
         unsigned int* nextBits;
         unsigned int nextHandle;
-        if (teleport != nullptr)
+        if (pteleportData != nullptr)
         {
-            nextHandle = teleport->nextDoor;
+            nextHandle = pteleportData->nextDoor;
             nextBits = &nextHandle;
         }
         else
@@ -785,8 +785,8 @@ float PathingDoor::GetApproachDistance() const
     Refr* refr = spdoor.ptr;
     if (refr)
     {
-        BaseForm* base = refr->baseForm;
-        if (base && (base->flags & 2))
+        BaseForm* pdoor = refr->baseForm;
+        if (pdoor && (pdoor->flags & 2))
             result = fDistanceFadeActorAutoLoadDoor_uValue_str;
         NiRefObject* o = &refr->handleRefObject;
         if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
@@ -1025,11 +1025,11 @@ public:
 BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
 {
     if (hDoor == BSUntypedPointerHandle_21_5_hNull) {
-        TESForm* pForm = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
-        TESObjectREFR* pDoor = 0;
-        if (pForm)
-            pDoor = pForm->formType == 0x40 ? static_cast<TESObjectREFR*>(pForm) : 0;
-        hDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pDoor);
+        TESForm* pform = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
+        TESObjectREFR* pdoor = 0;
+        if (pform)
+            pdoor = pform->formType == 0x40 ? static_cast<TESObjectREFR*>(pform) : 0;
+        hDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pdoor);
     }
     return hDoor;
 }
@@ -1223,13 +1223,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, aKey, aValue);
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, aKey, aValue);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, bucket, aKey);
+            HashEntry* found = Find(table, phead, aKey);
             if (found) {
                 found->value = *aValue;
                 inserted = true;
@@ -1237,18 +1237,18 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, aKey, aValue);
-                        bucket->next = freeEntry;
+                    if (phead == home) {
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
+                        while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                         home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, aKey, aValue);
+                        Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1285,14 +1285,14 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
     unsigned int crc;
     BSCRC32_GenerateCRC_2(&crc, *aKey, 0);
     unsigned int hash = crc;
-    bool inserted;
-    for (inserted = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(this_, this_->pTable, hash, aKey, aValue, arPreviousValue);
-         !inserted;
-         inserted = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(this_, this_->pTable, hash, aKey, aValue, arPreviousValue))
+    bool bresult;
+    for (bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(this_, this_->pTable, hash, aKey, aValue, arPreviousValue);
+         !bresult;
+         bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(this_, this_->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_BSPathingDoor(this_);
     }
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor
 
@@ -1747,11 +1747,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingDoor;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_BSPathingDoor;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSPathingDoor, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSPathingDoor, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -1765,8 +1765,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingDoor;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_BSPathingDoor;
+            } while (witness == 1);
         }
     }
 
@@ -1777,7 +1777,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_BSPathingDoor);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_BSPathingDoor = 2;
@@ -1871,29 +1871,29 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

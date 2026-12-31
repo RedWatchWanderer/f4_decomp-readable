@@ -1558,10 +1558,10 @@ public:
 // src: PC_PDB_2019 0x140d23a30
 void EnhanceWeaponEffect::ClearTargetImpl()
 {
-    Actor* actor = GetTargetActor();
-    AIProcess* process = actor ? actor->GetCurrentProcess() : 0;
-    if (process)
-        process->AIProcess_UnregisterActorInventoryEventSink(this);
+    Actor* pactor = GetTargetActor();
+    AIProcess* pprocess = pactor ? pactor->GetCurrentProcess() : 0;
+    if (pprocess)
+        pprocess->AIProcess_UnregisterActorInventoryEventSink(this);
     ValueModifierEffect::ClearTargetImpl();
 }
 }   // namespace ns_EnhanceWeaponEffect_ClearTargetImpl
@@ -1747,11 +1747,11 @@ public:
 // src: PC_PDB_2019 0x140d23b10
 void EnhanceWeaponEffect::Finish()
 {
-    Actor* pActor = pTarget ? pTarget->GetTargetAsActor() : 0;
-    AIProcess* pProcess = pActor ? pActor->pCurrentProcess : 0;
+    Actor* pactor = pTarget ? pTarget->GetTargetAsActor() : 0;
+    AIProcess* pprocess = pactor ? pactor->pCurrentProcess : 0;
     TESForm* pForm = 0;
-    if (pProcess)
-        AIProcess_UnregisterActorInventoryEventSink(pProcess, this);
+    if (pprocess)
+        AIProcess_UnregisterActorInventoryEventSink(pprocess, this);
 
     if (QEffectSetting()->pAssociatedForm)
     {
@@ -1904,11 +1904,11 @@ void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
 
 int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& apEvent, void* apSource)
 {
-    Object6* actor;
+    Object6* pactor;
     Object4* sink;
-    void* spell;
+    void* psecondaryActorValue;
     Object3* instance;
-    bool sameActorValue;
+    bool bleft;
     uint64_t equipSlot;
     Object5* equipIndex;
     uint32_t equipIndexValue;
@@ -1916,20 +1916,20 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     Object5* equipIndex2;
     uint32_t equipIndexValue2;
 
-    actor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
+    pactor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
     uint8_t* base = (uint8_t*)apThis;
     sink = (Object4*)(base - 0xb8);
     void* vtable = *(void**)sink;
-    spell = ((void* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
+    psecondaryActorValue = ((void* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
     instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
     if ((*(void**)(base - 0x20) == instance->m130) ||
-        ((spell != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), spell == instance->m130))))
+        ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->m130))))
     {
-        sameActorValue = true;
+        bleft = true;
     }
     else
     {
-        sameActorValue = false;
+        bleft = false;
     }
 
     if (apEvent.eEvent)
@@ -1938,22 +1938,22 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
         {
             return Continue;
         }
-        if ((0 != actor) && (actor->m300 != 0))
+        if ((0 != pactor) && (pactor->m300 != 0))
         {
             uint32_t source0 = 0;
-            uint32_t source1 = sameActorValue == 0 ? 1 : 0;
-            Actor_SetSelectedSpell((int64_t)actor, source1, source0);
-            equipSlot = Actor_GetMagicEquipSlot((uint64_t)actor, source1);
-            equipIndex = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)actor, (uint64_t)&equipIndexValue, equipSlot);
-            Actor_SetCurrentWeaponEnchantment((int64_t)actor, 0, equipIndex->m0);
+            uint32_t source1 = bleft == 0 ? 1 : 0;
+            Actor_SetSelectedSpell((int64_t)pactor, source1, source0);
+            equipSlot = Actor_GetMagicEquipSlot((uint64_t)pactor, source1);
+            equipIndex = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)pactor, (uint64_t)&equipIndexValue, equipSlot);
+            Actor_SetCurrentWeaponEnchantment((int64_t)pactor, 0, equipIndex->m0);
 
-            if (spell != 0)
+            if (psecondaryActorValue != 0)
             {
-                uint32_t source2 = sameActorValue != 0 ? 1 : 0;
-                Actor_SetSelectedSpell((int64_t)actor, source2, 0);
-                equipSlot2 = Actor_GetMagicEquipSlot((uint64_t)actor, source2);
-                equipIndex2 = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)actor, (uint64_t)&equipIndexValue2, equipSlot2);
-                Actor_SetCurrentWeaponEnchantment((int64_t)actor, 0, equipIndex2->m0);
+                uint32_t source2 = bleft != 0 ? 1 : 0;
+                Actor_SetSelectedSpell((int64_t)pactor, source2, 0);
+                equipSlot2 = Actor_GetMagicEquipSlot((uint64_t)pactor, source2);
+                equipIndex2 = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)pactor, (uint64_t)&equipIndexValue2, equipSlot2);
+                Actor_SetCurrentWeaponEnchantment((int64_t)pactor, 0, equipIndex2->m0);
             }
         }
     }
@@ -2029,10 +2029,10 @@ public:
 void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect::Revert(apLoadGameBuffer);
-    Actor* actor = GetTargetActor();
-    AIProcess* process = actor ? actor->GetCurrentProcess() : 0;
-    if (process)
-        process->AIProcess_UnregisterActorInventoryEventSink(this);
+    Actor* pactor = GetTargetActor();
+    AIProcess* pprocess = pactor ? pactor->GetCurrentProcess() : 0;
+    if (pprocess)
+        pprocess->AIProcess_UnregisterActorInventoryEventSink(this);
 }
 }   // namespace ns_EnhanceWeaponEffect_Revert
 

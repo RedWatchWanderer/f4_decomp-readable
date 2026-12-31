@@ -8,48 +8,48 @@
 // @f4 0x140603bd0  shared/tesforms/character/TESRace.cpp:3286
 float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x220);
+    const float fret = *reinterpret_cast<const float*>(self + 0x220);
     if (!(apBodyPart == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0xc8);
-        if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
-            return value131;
+        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0xc8);
+        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+            return fbodyDataRet;
         } else {
-            return value1;
+            return fret;
         }
     } else {
-        return value1;
+        return fret;
     }
 }
 
 // @f4 0x140603cf0  shared/tesforms/character/TESRace.cpp:3391
 float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x240);
+    const float fret = *reinterpret_cast<const float*>(self + 0x240);
     if (!(apBodyPart == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0xb0);
-        if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
-            return value131;
+        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0xb0);
+        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+            return fbodyDataRet;
         } else {
-            return value1;
+            return fret;
         }
     } else {
-        return value1;
+        return fret;
     }
 }
 
 // @f4 0x140603e10  shared/tesforms/character/TESRace.cpp:3493
 float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x260);
+    const float fret = *reinterpret_cast<const float*>(self + 0x260);
     if (!(apBodyPart == 0)) {
-        const float value131 = *reinterpret_cast<const float*>(apBodyPart + 0x98);
-        if (!(value131 == _mm_cvtss_f32(_mm_setzero_ps()))) {
-            return value131;
+        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0x98);
+        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+            return fbodyDataRet;
         } else {
-            return value1;
+            return fret;
         }
     } else {
-        return value1;
+        return fret;
     }
 }
 

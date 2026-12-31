@@ -47,10 +47,10 @@ TESRegionList::TESRegionList(bool abOwnsRegionMemory)
         if (TESRegionList_iOwnLists == 0) {
             Deletable** s = &TESRegionList_pCachedData[0].b;
             for (long long n = 8; n != 0; --n, s += 2) {
-                Deletable* p = s[-1];
-                if (p) { s[-1] = 0; p->Destroy(1); }
-                Deletable* q = s[0];
-                if (q) { s[0] = 0; q->Destroy(1); }
+                Deletable* pdataDelete = s[-1];
+                if (pdataDelete) { s[-1] = 0; pdataDelete->Destroy(1); }
+                Deletable* plistDelete = s[0];
+                if (plistDelete) { s[0] = 0; plistDelete->Destroy(1); }
             }
         }
         ++TESRegionList_iOwnLists;
@@ -950,7 +950,7 @@ void BSSimpleList_TESRegion_RemoveAll(ListNode* head, NodeDisposer apDeallocateF
 {
     while (head->next)
     {
-        ListNode* following = head->next->next;
+        ListNode* pkSave = head->next->next;
         head->next->next = 0;
         if (apDeallocateFn)
         {
@@ -961,7 +961,7 @@ void BSSimpleList_TESRegion_RemoveAll(ListNode* head, NodeDisposer apDeallocateF
             BSSimpleList_TESRegion_RemoveAll(node, 0, 0);
             FreeListNode(node);
         }
-        head->next = following;
+        head->next = pkSave;
     }
     head->item = 0;
 }

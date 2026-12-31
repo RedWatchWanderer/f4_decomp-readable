@@ -660,22 +660,22 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     }
                     if (pstack->pExtra->GetRemoveEnchantmentOnUnequip())
                         BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->pExtra);
-                    EnchantmentItem* penchantment = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->pExtra);
-                    MagicSystem::CastingSource eSource = GetMagicCastingSource(equipIndex);
-                    long long ispellSlot = eSource;   // the selected-spell slot of that casting source
+                    EnchantmentItem* pench = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->pExtra);
+                    MagicSystem::CastingSource ecaster = GetMagicCastingSource(equipIndex);
+                    long long ispellSlot = ecaster;   // the selected-spell slot of that casting source
                     if (RefreshItemCharge(static_cast<TESBoundObject*>(weapon.pObject)))
                     {
                         if (pCombatController)
                             pCombatController->SetInventoryDirty(true);
-                        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(penchantment, eSource);
+                        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(pench, ecaster);
                         if (presource)
                         {
                             SetActorValue(*presource, 0.0f);
                             DeleteModifiers(*presource);
                         }
                     }
-                    if (pSelectedSpell[ispellSlot] == penchantment)
-                        SetSelectedSpell(eSource, 0);
+                    if (pSelectedSpell[ispellSlot] == pench)
+                        SetSelectedSpell(ecaster, 0);
                     if (pammo)
                     {
                         if (!pCurrentProcess || pCurrentProcess->ForEachEquippedWeapon(EquippedAmmoFunctor(pammo)) != BSContainer::Stop)

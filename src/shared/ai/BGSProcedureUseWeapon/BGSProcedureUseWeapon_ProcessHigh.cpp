@@ -1242,28 +1242,28 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   BGSPackageDataBool *pcheckDistance = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 8, data));
   BGSPackageDataInt *pvolleys = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 11, data));
   BGSPackageDataBool *pallowCombat = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 14, data));
-  BGSPackageDataBool *pholdFire = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 15, data));
-  BGSPackageDataBool *pcheckClip = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 16, data));
-  BGSPackageDataInt *paimLocation = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 19, data));
+  BGSPackageDataBool *pnoFiring = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 15, data));
+  BGSPackageDataBool *pstationary = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 16, data));
+  BGSPackageDataInt *pbodyLocation = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 19, data));
   bool brandomShots = prandomShots->bData;
   bool bdoNoDamage = pdoNoDamage->bData;
   bool bcheckDistance = pcheckDistance->bData;
-  int inumVolleys = pvolleys->iData;
+  int ivolleyCount = pvolleys->iData;
   bool ballowCombat = pallowCombat ? pallowCombat->bData : false;
-  bool bholdFire = pholdFire ? pholdFire->bData : false;
+  bool bholdFire = pnoFiring ? pnoFiring->bData : false;
   float fpowerAttackChance = GetFloatParam(arContext, 18, 0.0f);
   bool bunlimitedVolleys = false;
-  bool bcheckClip = pcheckClip ? pcheckClip->bData : false;
-  if (paimLocation)
-    eaimLocation = paimLocation->iData;
+  bool bcheckClip = pstationary ? pstationary->bData : false;
+  if (pbodyLocation)
+    eaimLocation = pbodyLocation->iData;
   if (fpowerAttackChance > 100.0f)
     fpowerAttackChance = 100.0f;
   else if (fpowerAttackChance < 0.0f)
     fpowerAttackChance = 0.0f;
   // Q14: Record unlimited volleys before normalizing the count.
-  if (inumVolleys <= 0) {
+  if (ivolleyCount <= 0) {
     bunlimitedVolleys = true;
-    inumVolleys = 1;
+    ivolleyCount = 1;
   }
   AIProcess_SetDoNoDamage(pproc, bdoNoDamage);
   AIProcess_SetPreventCombat(pproc, !ballowCombat);
@@ -1280,8 +1280,8 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         imaxShots = iminShots;
         iminShots = itemp;
       }
-      int ishots = BSRandom_Int_2(iminShots < 1 ? 1 : iminShots, imaxShots < 1 ? 1 : imaxShots);
-      pexecState->sShotsToFire = ishots > 0 ? ishots : pexecState->sShotsToFire;
+      int ipotentialShotsToFire = BSRandom_Int_2(iminShots < 1 ? 1 : iminShots, imaxShots < 1 ? 1 : imaxShots);
+      pexecState->sShotsToFire = ipotentialShotsToFire > 0 ? ipotentialShotsToFire : pexecState->sShotsToFire;
     }
   }
   if (pexecState->sShotsToFire > 0 && pexecState->sShotsFired >= pexecState->sShotsToFire) {
@@ -1290,7 +1290,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     pexecState->sShotsFired = 0;
     if (currentWeapon.pObject &&
         (currentWeapon.GetObject()->WeaponData.eType == 10 || currentWeapon.GetObject()->WeaponData.eType == 11) &&
-        !bunlimitedVolleys && pexecState->sVolleysFired >= inumVolleys) {
+        !bunlimitedVolleys && pexecState->sVolleysFired >= ivolleyCount) {
       DrawWeaponMagicHands(actor, false);
       if (ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0))
         pexecState->fUseItemTimer = 0.0f;
@@ -1340,7 +1340,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   }
   bool breadyToFire = pexecState->fUseItemTimer <= 0.0f;
   if (breadyToFire) {
-    if (!bunlimitedVolleys && pexecState->sVolleysFired >= inumVolleys) {
+    if (!bunlimitedVolleys && pexecState->sVolleysFired >= ivolleyCount) {
       arContext.SetNodeSucceeded();
       return;
     }
@@ -1492,9 +1492,9 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     {
       if (ptargetActor) {
         ATTACK_STATE_ENUM etargetAttackState = Actor_GetAttackState(ptargetActor, weaponEquipIndex);
-        float fblockChance = GetFloatParam(arContext, 17, 0.0f);
-        if (fblockChance > 0.0f && (etargetAttackState == 3 || etargetAttackState == 5) &&
-            BSRandom_Float0To1() * 100.0f <= fblockChance) {
+        float fblockPercent = GetFloatParam(arContext, 17, 0.0f);
+        if (fblockPercent > 0.0f && (etargetAttackState == 3 || etargetAttackState == 5) &&
+            BSRandom_Float0To1() * 100.0f <= fblockPercent) {
           pexecState->fUseItemTimer = 1.2f;
           pexecState->eUseWeaponStatus = 12;
           return;

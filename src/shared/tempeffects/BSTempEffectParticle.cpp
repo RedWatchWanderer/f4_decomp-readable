@@ -761,9 +761,9 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
     if (effect->node->parent)
         effect->node->parent->Detach(effect->node);
 
-    ParticleSystem* particles = effect->node->AsParticleSystem();
-    if (particles)
-        TESObjectREFR_RemoveMasterParticleAddonNodes(particles);
+    ParticleSystem* pnode = effect->node->AsParticleSystem();
+    if (pnode)
+        TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
 }
 
 // @f4 0x140734e70  shared/tempeffects/BSTempEffectParticle.cpp:444
@@ -904,7 +904,7 @@ bool BSTempEffectParticle::Update(float afTimeDelta)
 {
     if (CheckAttachParticleObject())
     {
-        bool bResult = BSTempEffect::Update(afTimeDelta);
+        bool bresult = BSTempEffect::Update(afTimeDelta);
 
         if (spFollowObject && spFollowObject->m_uiRefCount == 1)
             spFollowObject = 0;
@@ -920,7 +920,7 @@ bool BSTempEffectParticle::Update(float afTimeDelta)
             spParticleObject->Update(updateData);
         }
 
-        return bResult;
+        return bresult;
     }
     return true;
 }
@@ -1663,10 +1663,10 @@ void ResetGravityRecursive(NiAVObject* apObject, BSTScrapSet<NiAVObject*>& arSet
             NiPSysModifier* modifier = particles->GetModifierAt(i);
             if (modifier)
             {
-                NiPSysGravityModifier* gravity = modifier->IsKindOf(&NiPSysGravityModifier_ms_RTTI) ?
+                NiPSysGravityModifier* pgrav = modifier->IsKindOf(&NiPSysGravityModifier_ms_RTTI) ?
                     static_cast<NiPSysGravityModifier*>(modifier) : 0;
-                if (gravity)
-                    arSet.SetAt(gravity->GetGravityObject());
+                if (pgrav)
+                    arSet.SetAt(pgrav->GetGravityObject());
             }
         }
     }
@@ -1835,25 +1835,25 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node
 // Recursively releases a node and its children, either freeing or recycling it.
 void BSTBTreePolicy_ClearNode_NiAVObject(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* node = *appNode;
-    if (node != 0) {
-        unsigned int count = node->count;
-        if (count != 0) {
-            TreeNode** child = node->children;
+    TreeNode* pnode = *appNode;
+    if (pnode != 0) {
+        unsigned int uientry = pnode->count;
+        if (uientry != 0) {
+            TreeNode** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_NiAVObject(owner, child, arFunctor, abFreeMemory);
-                ++child;
-                --count;
-            } while (count != 0);
-            BSTBTreePolicy_ClearNode_NiAVObject(owner, child, arFunctor, abFreeMemory);
+                BSTBTreePolicy_ClearNode_NiAVObject(owner, ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
+                --uientry;
+            } while (uientry != 0);
+            BSTBTreePolicy_ClearNode_NiAVObject(owner, ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(owner, node);
+            BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
             owner->total -= 6;
         } else {
-            node->children[0] = owner->free_list;
-            node->count = 0;
-            owner->free_list = node;
+            pnode->children[0] = owner->free_list;
+            pnode->count = 0;
+            owner->free_list = pnode;
         }
     }
     *appNode = 0;
@@ -2164,25 +2164,25 @@ struct Node
 
 int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** arFunctor)
 {
-    uint32_t n = count;
+    uint32_t uientry = count;
     int result;
-    if (n != 0)
+    if (uientry != 0)
     {
     void** k = keys;
-    Node** c = children;
+    Node** ppcurr = children;
     do
     {
-        if (*c)
+        if (*ppcurr)
         {
-            result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
+            result = (*ppcurr)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
             if (result != 1) return result;
         }
         result = BSTempEffectParticle_lambda_1b931a86_operator_call(*arFunctor, *k);
         if (result != 1) return result;
-        ++c; ++k;
-    } while (--n);
-    if (*c)
-        result = (*c)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
+        ++ppcurr; ++k;
+    } while (--uientry);
+    if (*ppcurr)
+        result = (*ppcurr)->BSTBTreePolicy_IterateNode_NiAVObject(arFunctor);
     return result;
     }
     return BSContainer::Continue;

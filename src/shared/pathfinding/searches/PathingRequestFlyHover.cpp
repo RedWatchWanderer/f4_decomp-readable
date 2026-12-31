@@ -1265,12 +1265,12 @@ extern "C" void BSPathingGoal_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 // Rebuilds every entry from the source.  src: reasoned name
 bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* pSource, EntryArray* arRetVal)
 {
-    uint32_t uiCount;
-    pSource->GetCount(&uiCount);
+    uint32_t isize;
+    pSource->GetCount(&isize);
 
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(arRetVal, uiCount);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
-    for (uint32_t i = 0; i < uiCount; ++i)
+    for (uint32_t i = 0; i < isize; ++i)
         BSPathingGoal_Read(&arRetVal->m_pData[i], pSource);
 
     return true;
@@ -1361,7 +1361,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -1372,14 +1372,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -1387,10 +1387,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::SetSize(uint32_t);

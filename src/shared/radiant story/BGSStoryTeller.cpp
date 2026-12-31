@@ -860,13 +860,13 @@ struct Value2
 unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& aQuest)
 {
 	unsigned int u142 = aQuest.iFormID;
-	Value2* hv0;
-	bool r0 = Get(QuestStageWaitMap, u142, hv0);
+	Value2* pitemarray;
+	bool r0 = Get(QuestStageWaitMap, u142, pitemarray);
 	if (r0)
 	{
-	if (hv0)
+	if (pitemarray)
 	{
-	if (hv0->u10)
+	if (pitemarray->u10)
 	{
 	return 1;
 	}

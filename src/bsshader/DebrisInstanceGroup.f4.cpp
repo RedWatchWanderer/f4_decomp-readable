@@ -154,10 +154,10 @@ DebrisInstanceGroup::DebrisInstanceGroup(BSGeometry *geom) {
   ucType = 14;
   NiCloningProcess cloningProcess;
   m_geometry = static_cast<BSGeometry *>(geom->Clone(cloningProcess));
-  BSShaderProperty *property = m_geometry->spShaderProperty;
-  spShaderProperty = property;
-  if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
-    property->usInstanced = 1;
+  BSShaderProperty *prop = m_geometry->spShaderProperty;
+  spShaderProperty = prop;
+  if (prop && prop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+    prop->usInstanced = 1;
 }
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_ctor

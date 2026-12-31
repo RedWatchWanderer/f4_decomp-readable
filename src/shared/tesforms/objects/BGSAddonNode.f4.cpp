@@ -172,8 +172,8 @@ bool __fastcall Form::Load(File* file) {
         case 0x4554424f:
         case 0x4c4d424f:
         case 0x544c424f: {
-            void* o = Call220();
-            if (o) BGSMod_Template_Items_Load(o, file);
+            void* ptemplate = Call220();
+            if (ptemplate) BGSMod_Template_Items_Load(ptemplate, file);
             break;
         }
         case 0x4e525450:
@@ -334,10 +334,10 @@ public:
 void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* apValueNode)
 {
   QueueGuard guard(MasterParticleLock);
-  BSMasterParticleSystem* pMPS = BSParticleSystemManager_GetMasterParticleSystem(BSParticleSystemManager_spInstance, iIndex);
-  if (pMPS) {
+  BSMasterParticleSystem* pretMPS = BSParticleSystemManager_GetMasterParticleSystem(BSParticleSystemManager_spInstance, iIndex);
+  if (pretMPS) {
     if (apValueNode)
-      BSValueNode_ReserveAssociatedObject(apValueNode, pMPS);
+      BSValueNode_ReserveAssociatedObject(apValueNode, pretMPS);
   } else {
     ModelHandleType handle = {0};
     ArgsType args;

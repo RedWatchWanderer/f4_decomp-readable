@@ -215,15 +215,15 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     if (!abStringOnly) {
         if (abIsMessageBox) {
             ScriptToken buttonWords[10];
-            int buttons = 0;
+            int iButtonCount = 0;
             do {
-                size = ScriptCompiler_GetNextWord(apCompileData, &buttonWords[buttons], apScriptLine->line, apScriptLine->offset, false, false);
+                size = ScriptCompiler_GetNextWord(apCompileData, &buttonWords[iButtonCount], apScriptLine->line, apScriptLine->offset, false, false);
                 if (size > 0)
-                    buttons++;
-            } while (size > 0 && buttons < 10);
-            *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = static_cast<unsigned short>(buttons);
+                    iButtonCount++;
+            } while (size > 0 && iButtonCount < 10);
+            *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = static_cast<unsigned short>(iButtonCount);
             apScriptLine->outputSize += 2;
-            for (int j = 0; j < buttons; j++) {
+            for (int j = 0; j < iButtonCount; j++) {
                 *reinterpret_cast<unsigned short *>(&apScriptLine->output[apScriptLine->outputSize]) = 1;
                 apScriptLine->outputSize += 2;
                 size = static_cast<int>(strlen(buttonWords[j].text));
@@ -429,21 +429,21 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
       *reinterpret_cast<unsigned int *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = 0x55555555;
       ibeginEndJumpOffset = apScriptLine->uiOutputSize + apCompileData->uiOutputOffset;
       apScriptLine->uiOutputSize += 4;
-      SCRIPT_FUNCTION *pBlock = &scriptBlocks[i];
-      if (pBlock) {
-        if (pBlock->bReferenceFunction && apCompileData->bIsQuestScript) {
+      SCRIPT_FUNCTION *pFunctionDef = &scriptBlocks[i];
+      if (pFunctionDef) {
+        if (pFunctionDef->bReferenceFunction && apCompileData->bIsQuestScript) {
           ScriptError(apCompileData, "Invalid block type for quest script.");
           return false;
         }
-        SCRIPT_PARAMETER *pParameters = pBlock->pParameters;
-        if (pParameters) {
-          SCRIPT_COMPILE_FUNCTION pCompileFunction = pBlock->pCompileFunction;
-          unsigned short usParamCount = pBlock->usParamCount;
+        SCRIPT_PARAMETER *pParameterDef = pFunctionDef->pParameters;
+        if (pParameterDef) {
+          SCRIPT_COMPILE_FUNCTION pCompileFunction = pFunctionDef->pCompileFunction;
+          unsigned short usParamCount = pFunctionDef->usParamCount;
           SCRIPT_LINE tempLine;
           strcpy_s(tempLine.pLine, 512, apScriptLine->pLine + apScriptLine->uiOffset);
           tempLine.uiLineNumber = apScriptLine->uiLineNumber;
           tempLine.uiOutputSize = 0;
-          if (!pCompileFunction(usParamCount, pParameters, &tempLine, apCompileData))
+          if (!pCompileFunction(usParamCount, pParameterDef, &tempLine, apCompileData))
             return false;
           memcpy(&apScriptLine->pOutput[apScriptLine->uiOutputSize], tempLine.pOutput, tempLine.uiOutputSize);
           apScriptLine->uiOutputSize += tempLine.uiOutputSize;

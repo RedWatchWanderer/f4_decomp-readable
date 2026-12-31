@@ -53,16 +53,16 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
     if (this_->pHigh == nullptr)
         return;
 
-    AvoidAreaStruct* pArea = static_cast<AvoidAreaStruct*>(MemoryManager::Instance().Allocate(sizeof(AvoidAreaStruct), 0, false));
-    if (pArea != nullptr)
+    AvoidAreaStruct* pavoidstruct = static_cast<AvoidAreaStruct*>(MemoryManager::Instance().Allocate(sizeof(AvoidAreaStruct), 0, false));
+    if (pavoidstruct != nullptr)
     {
-        pArea->fTimeToExpire = FLT_MAX;
-        pArea->pRef = nullptr;
-        pArea->pNext = nullptr;
+        pavoidstruct->fTimeToExpire = FLT_MAX;
+        pavoidstruct->pRef = nullptr;
+        pavoidstruct->pNext = nullptr;
     }
     else
     {
-        pArea = nullptr;
+        pavoidstruct = nullptr;
     }
 
     BSPathingAvoidNode kData;
@@ -71,14 +71,14 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
     kData.fCost = 50.0f;
     kData.eType = 0.0f;
 
-    pArea->kData = kData;
-    pArea->pRef = apRef;
-    pArea->fTimeToExpire = afTimeToExpire;
+    pavoidstruct->kData = kData;
+    pavoidstruct->pRef = apRef;
+    pavoidstruct->fTimeToExpire = afTimeToExpire;
 
     TESObjectREFR_SetTargeted(apRef, true);
 
-    pArea->pNext = this_->pHigh->pAvoidAreas;
-    this_->pHigh->pAvoidAreas = pArea;
+    pavoidstruct->pNext = this_->pHigh->pAvoidAreas;
+    this_->pHigh->pAvoidAreas = pavoidstruct;
 
     float fExpire = 0.0f;
     if (afTimeToExpire != FLT_MAX && !Actor_IsPathing(apActor))

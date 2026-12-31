@@ -115,8 +115,8 @@ public:
 NiObject* NiLookAtController::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
-    NiLookAtController* pkClone = new NiLookAtController;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    NiLookAtController* pkObject = new NiLookAtController;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiLookAtController_CreateClone

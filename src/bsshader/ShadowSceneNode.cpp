@@ -475,15 +475,15 @@ class ShadowSceneNode {public:
 // src: PC_PDB_2019 0x14280fc30
 unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float afDefaultRadius)
 {
-	unsigned int count = 0;
+	unsigned int itotal = 0;
 	float zero = 0.0f;
 	for (unsigned int i = 0; i < apNode->usEndIndex; i++) {
 		NiAVObject* child = apNode->pChildData[i];
 		if (!child)
 			continue;
-		NiNode* node = child->IsNode();
-		if (node) {
-			count += AddAllLightsFromNode_Recurse(node, afDefaultRadius);
+		NiNode* pnode = child->IsNode();
+		if (pnode) {
+			itotal += AddAllLightsFromNode_Recurse(pnode, afDefaultRadius);
 			continue;
 		}
 		NiLight* light = child->IsLight();
@@ -497,9 +497,9 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float
 		if (pointLight) {
 			pointLight->kRadius = NiPoint3(afDefaultRadius, 0.0f, 0.0f);
 		}
-		count++;
+		itotal++;
 	}
-	return count;
+	return itotal;
 }
 }   // namespace ns_ShadowSceneNode_AddAllLightsFromNode_Recurse
 
@@ -2160,21 +2160,21 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
         BSPortalGraphEntry_AddVisibilityToMap(entry, apPortal->spSharedGeometry, shared);
     }
 
-    BSMultiBoundRoom* room0 = apPortal->pMultiBoundRoom[0];
+    BSMultiBoundRoom* pleft = apPortal->pMultiBoundRoom[0];
     BSMultiBoundRoom* room1 = apPortal->pMultiBoundRoom[1];
-    BSCompoundFrustum* frustum0 = room0 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room0) : &entry->defaultFrustum;
+    BSCompoundFrustum* frustum0 = pleft ? BSPortalGraphEntry_GetVisibilityFromMap(entry, pleft) : &entry->defaultFrustum;
     BSCompoundFrustum* frustum1 = room1 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room1) : &entry->defaultFrustum;
 
-    bool b0 = room0 ? (frustum0 != nullptr) : entry->bDefaultFlag;
+    bool b0 = pleft ? (frustum0 != nullptr) : entry->bDefaultFlag;
     bool b1 = room1 ? (frustum1 != nullptr) : entry->bDefaultFlag;
-    bool bValid0 = room0 ? (b0 && frustum0->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
-    bool bValid1 = room1 ? (b1 && frustum1->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
+    bool bValid0 = pleft ? (b0 && frustum0->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
+    bool brightcf = room1 ? (b1 && frustum1->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
 
     BSCompoundFrustum_SetCamera(shared, camera);
 
     if ((!b0 || frustum0->iFreeOp != 0) && (!b1 || frustum1->iFreeOp != 0)) {
         if (bValid0) {
-            if (!bValid1) {
+            if (!brightcf) {
                 BSCompoundFrustum_AddCompoundFrustum(shared, frustum0);
             } else {
                 BSCompoundFrustum_StartGroupUnion(shared);
@@ -2182,7 +2182,7 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
                 BSCompoundFrustum_AddCompoundFrustum(shared, frustum1);
                 BSCompoundFrustum_EndGroup(shared);
             }
-        } else if (bValid1) {
+        } else if (brightcf) {
             BSCompoundFrustum_AddCompoundFrustum(shared, frustum1);
         }
         BSCompoundFrustum_RemoveEmptyGroups(shared);
@@ -2304,9 +2304,9 @@ void ShadowSceneNode::UpdateMultiboundVisibility(BSMultiBoundShape* apMultibound
     else if (eResult == 0)
     {
         unsigned int uiActivePlanes = akCuller.m_uiActivePlanes;
-        bool bVisible = apMultiboundShape->WithinFrustum(&akCuller.m_kFrustum);
-        eResult = bVisible ? 1 : 2;
-        if (bVisible && pBSPortalGraph)
+        bool bshapewithinfrustum = apMultiboundShape->WithinFrustum(&akCuller.m_kFrustum);
+        eResult = bshapewithinfrustum ? 1 : 2;
+        if (bshapewithinfrustum && pBSPortalGraph)
         {
             eResult = 1;
             NiTListItem<BSOcclusionShape*>* kPos = pBSPortalGraph->kOccluders.GetHeadPos();
@@ -2732,24 +2732,24 @@ public:
 // src: PC_PDB_2019 0x1428138a0
 void ShadowSceneNode::FindAndCullLightRecurse(NiNode* apNode, bool abCull, bool abRemove)
 {
-    uint32_t count = apNode->m_usSize;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t uichildren = apNode->m_usSize;
+    for (uint32_t i = 0; i < uichildren; ++i)
     {
-        NiAVObject* child = apNode->m_pData[i];
-        if (child)
+        NiAVObject* pavobj = apNode->m_pData[i];
+        if (pavobj)
         {
-            NiLight* light = child->GetAsNiLight();
-            if (light)
+            NiLight* pchlight = pavobj->GetAsNiLight();
+            if (pchlight)
             {
-                light->SetCulled(abCull);
+                pchlight->SetCulled(abCull);
                 if (abRemove)
-                    RemoveLight(light);
+                    RemoveLight(pchlight);
             }
             else
             {
-                NiNode* node = child->GetAsNiNode();
-                if (node)
-                    FindAndCullLightRecurse(node, abCull, abRemove);
+                NiNode* pchnode = pavobj->GetAsNiNode();
+                if (pchnode)
+                    FindAndCullLightRecurse(pchnode, abCull, abRemove);
             }
         }
     }
@@ -2851,9 +2851,9 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
                     Axis3(source[1].x, source[1].y, source[1].z),
                     Axis3(source[2].x, source[2].y, source[2].z));
   }
-  unsigned threshold = iTiledLightingMinLights_uValue_str;
+  unsigned uiminlightsfortiled = iTiledLightingMinLights_uValue_str;
   bool primary = &items == &lLightList && !cSceneGraphIndex;
-  baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= threshold && primary;
+  baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= uiminlightsfortiled && primary;
   unsigned uicurlights = 0, uimaxlights = 625;
   RenderContext context = {this,       &apCullingProcess,    &uivisible,      &baddtiled,
                            &uicurlights, &uimaxlights, &kposadjust, viewmatrix.rows};
@@ -2871,7 +2871,7 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
     }
   }
   if (primary)
-    DrawWorld_SetDoTiledLighting(baddtiled && uicurlights >= threshold);
+    DrawWorld_SetDoTiledLighting(baddtiled && uicurlights >= uiminlightsfortiled);
   return uivisible;
 }
 }   // namespace ns_ShadowSceneNode_UpdateLightList
@@ -3015,14 +3015,14 @@ unsigned UpdateLightListVisitor::operator()(BSLight *const &pscenelight,
         if (tiled && numTiled < maxTiled &&
             !pscenelight->methods->GetIsShadowLight(pscenelight) &&
             pscenelight->kShape == 2 && !pscenelight->spGoboTexture) {
-          NiPointLight *light =
+          NiPointLight *pptlight =
               static_cast<NiPointLight *>(pscenelight->spLight);
-          NiPoint3 katt(light->m_fAtten0, light->m_fAtten1, light->m_fAtten2);
-          NiPoint3 pos = view.project(_mm_sub_ps(light->worldPosition, eye));
+          NiPoint3 katt(pptlight->m_fAtten0, pptlight->m_fAtten1, pptlight->m_fAtten2);
+          NiPoint3 pos = view.project(_mm_sub_ps(pptlight->worldPosition, eye));
 
-          BSDFTiledLighting_AddLight(0, pos, light->m_kSpec.r,
-                        light->GetDiffuseColor().Linearize() *
-                            pscenelight->GetLODDimmer() * light->GetDimmer(),
+          BSDFTiledLighting_AddLight(0, pos, pptlight->m_kSpec.r,
+                        pptlight->GetDiffuseColor().Linearize() *
+                            pscenelight->GetLODDimmer() * pptlight->GetDimmer(),
                         katt, pscenelight->GetIgnoreRoughness(),
                         pscenelight->GetIgnoreRim(),
                         pscenelight->GetAttenuationOnly(),

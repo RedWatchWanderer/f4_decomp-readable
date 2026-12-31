@@ -911,18 +911,18 @@ extern NiPointer<PlayerCharacter> pPlayer_2;
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::DropObject(const BGSObjectInstance& arObject,
     BSTSmallArray<unsigned int, 4>* apStackDataA, int aiNumber, const NiPoint3* apPoint, const NiPoint3* apRotate)
 {
-    TESObjectCELL* pCell = pParentCell; // read again after the loot-bag calls; without it the cell is reloaded at each use
-    if (TESObjectCELL::CheckNeedLootBag() && pCell)
+    TESObjectCELL* pparentcell = pParentCell; // read again after the loot-bag calls; without it the cell is reloaded at each use
+    if (TESObjectCELL::CheckNeedLootBag() && pparentcell)
     {
-        TESObjectREFR* pLootBag = pCell->GetLootBag();
-        if (!pLootBag)
-            pLootBag = pCell->CreateLootBagAtRef(this);
+        TESObjectREFR* plootbag = pparentcell->GetLootBag();
+        if (!plootbag)
+            plootbag = pparentcell->CreateLootBagAtRef(this);
 
 
-        if (pLootBag)
+        if (plootbag)
         {
             TESObjectREFR::RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber,
-                                               IRR_STORE_IN_CONTAINER, 0xffffffff, pLootBag, 0, 0);
+                                               IRR_STORE_IN_CONTAINER, 0xffffffff, plootbag, 0, 0);
             if (apStackDataA)
                 apStackDataA->CopyTo(data.StackDataA);
             RemoveItem(data);
@@ -952,9 +952,9 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
         TESAmmo* pAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
         if (pAmmo && pAmmo == arObject.pObject &&  pAmmo->data.uiHealth == 0 )
         {
-            unsigned int uiCount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
+            unsigned int uiinventoryCount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
             unsigned int uiAmmoCount = GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
-            SetCurrentAmmoCount(BGSEquipIndex_DEFAULT, uiAmmoCount < uiCount ? uiAmmoCount : uiCount);
+            SetCurrentAmmoCount(BGSEquipIndex_DEFAULT, uiAmmoCount < uiinventoryCount ? uiAmmoCount : uiinventoryCount);
             AdjustArrowsInQuiver(GetBiped(false), BGSEquipIndex_DEFAULT, 0);
         }
         else if ( pCurrentAmmo && !pAmmo )

@@ -601,16 +601,16 @@ void RobotModMenu::BaseBotBuildConfirmed()
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(pInstanceData, &visitorRef);
 
     ScrapArray<FormValuePair> totalConsumedItems;
-    WorkbenchRecipeData* pData = RobotWorkBench_DefaultBotRecipe_pForm;
-    if (pData) {
-        GenerateBestRecipe(pData->pRecipe, Filter, &totalConsumedItems);
-        nsWorkbenchUtils::GiveSpareChangeToPlayer(pData->pRecipe, totalConsumedItems,
+    WorkbenchRecipeData* pbaseBotRecipe = RobotWorkBench_DefaultBotRecipe_pForm;
+    if (pbaseBotRecipe) {
+        GenerateBestRecipe(pbaseBotRecipe->pRecipe, Filter, &totalConsumedItems);
+        nsWorkbenchUtils::GiveSpareChangeToPlayer(pbaseBotRecipe->pRecipe, totalConsumedItems,
                                                   pContainer ? pContainer : pPlayer_2, false);
     }
     for (FormValuePair item : totalConsumedItems)
         RemoveItemFromWorkshopContainers((TESBoundObject*)item.GetForm(), item.GetValue());
-    if (pData && pData->pRecipe) {
-        for (FormValuePair& component : *pData->pRecipe)
+    if (pbaseBotRecipe && pbaseBotRecipe->pRecipe) {
+        for (FormValuePair& component : *pbaseBotRecipe->pRecipe)
             QueueCraftingComponent(component.pForm);
     }
 

@@ -452,7 +452,7 @@ void BSScaleformManager::ParseFontConfig()
     BSStreamParser<char> parser(new BSResourceStreamParser(sFontConfigFile_uValue_str));
     if (parser.BeginParse()) {
         BSString token;
-        Scaleform::Ptr<Scaleform::GFx::FontLib> spfontLib = pLoader->GetFontLib();
+        Scaleform::Ptr<Scaleform::GFx::FontLib> fontLib = pLoader->GetFontLib();
         Scaleform::Ptr<Scaleform::GFx::FontMap> spfontMap = pLoader->GetFontMap();
         while (parser.GetToken(token, " \n\r")) {
             if (*token == '[')
@@ -465,7 +465,7 @@ void BSScaleformManager::ParseFontConfig()
                     if (pmovieDef) {
                         Scaleform::Ptr<Scaleform::GFx::MovieDef> spmovieDef = pmovieDef;
                         pmovieDef->Release();
-                        spfontLib->AddFontsFrom(spmovieDef, true);
+                        fontLib->AddFontsFrom(spmovieDef, true);
                         SetupTextManager(spmovieDef);
                     }
                 }

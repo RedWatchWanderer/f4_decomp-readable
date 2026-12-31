@@ -549,21 +549,21 @@ public:
 
 void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* e = entries;
-    if (e) {
-        uint32_t i = count;
-        if (i) {
+    Entry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = count;
+        if (uisize) {
             do {
-                --i;
-                if (e->data != 0) {
-                    aFunctor(e, &e->shared);
-                    NiRefObject* s = e->shared;
-                    e->data = 0;
+                --uisize;
+                if (pentry->data != 0) {
+                    aFunctor(pentry, &pentry->shared);
+                    NiRefObject* s = pentry->shared;
+                    pentry->data = 0;
                     if (s && AtomicDecrement(&s->refCount) == 0)
                         s->DeleteThis();
                 }
-                ++e;
-            } while (i != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             Entry* block = entries;
@@ -624,14 +624,14 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     int64_t *v2;
     uint8_t *v3;
     int64_t *v4;
-    int v5;
+    int uisize;
 
     if (*(int64_t *)(self + 0x20) != 0) {
-        v5 = *(int *)(self + 4);
-        if (v5 != 0) {
+        uisize = *(int *)(self + 4);
+        if (uisize != 0) {
             v4 = (int64_t *)(*(int64_t *)(self + 0x20) + 8);
             do {
-                v5 = v5 + -1;
+                uisize = uisize + -1;
                 if (v4[1] != 0) {
                     if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData != (uint8_t *)0x0) {
                         ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)((uint8_t *)*v4));
@@ -645,7 +645,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
                     }
                 }
                 v4 = v4 + 3;
-            } while (v5 != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != '\0') {
             v3 = *(uint8_t **)(self + 0x20);
@@ -1347,7 +1347,7 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
+    Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1364,8 +1364,8 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
             slot->next = 0;
         }
     }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
+    if (poldTable) {
+        Slot* slot = poldTable;
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
@@ -1376,7 +1376,7 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DebrisNode
@@ -1392,27 +1392,27 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_D
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisNode(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DebrisNode(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
+            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
         }
         inserted = true;

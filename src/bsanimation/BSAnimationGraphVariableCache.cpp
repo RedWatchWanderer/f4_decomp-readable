@@ -472,9 +472,9 @@ unsigned int Find_AnimVariableCacheInfo(
     unsigned int aiStartIndex,
     bool (&arFunctor)(const AnimVariableCacheInfo&, const char*))
 {
-    unsigned int iSize = arArray.size;
+    unsigned int isize = arArray.size;
     unsigned int found = 0xFFFFFFFF;
-    for (unsigned int i = aiStartIndex; i < iSize; ++i)
+    for (unsigned int i = aiStartIndex; i < isize; ++i)
     {
         if (found != 0xFFFFFFFF)
             break;
@@ -857,11 +857,11 @@ struct Owner
 
 void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->entries[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor((OwnedObject*)entry);
-        ++entry;
+        BSFixedString_dtor((OwnedObject*)ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems

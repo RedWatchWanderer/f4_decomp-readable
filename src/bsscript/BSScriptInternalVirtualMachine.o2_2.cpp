@@ -340,11 +340,11 @@ struct Node {
 bool Node::BSScript_Internal_SuspendedStack_WriteStack(BSStorage& arkStorage, void* akSaveLoadInterface)
 {
     int32_t error = arkStorage.Write<uint32_t>(header->id);
-    uint8_t hasChild = child != 0;
+    uint8_t bhasQuery = child != 0;
     if (error == 0) {
-        error = arkStorage.Write<bool>(hasChild != 0);
+        error = arkStorage.Write<bool>(bhasQuery != 0);
         if (error == 0) {
-            if (hasChild) {
+            if (bhasQuery) {
                 return child->BSScript_Internal_IFuncCallQuery_WriteQuery(&arkStorage, akSaveLoadInterface);
             }
             return true;
@@ -4162,9 +4162,9 @@ extern "C" void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear(Tagge
 // Releases every tagged object the array holds, then frees the array itself.
 void BSScript_Internal_VirtualMachine_CleanUpScriptList(void* unused, TaggedArray* akList)
 {
-    for (unsigned int i = 0; i < akList->m_size; ++i)
+    for (unsigned int uicurScript = 0; uicurScript < akList->m_size; ++uicurScript)
     {
-        unsigned long long item = (unsigned long long)akList->At(i) & ~1ULL;
+        unsigned long long item = (unsigned long long)akList->At(uicurScript) & ~1ULL;
         if (item)
             BSScript_Object_ClearRefVariables((void*)item);
     }
@@ -5014,20 +5014,20 @@ struct lambda_7749ac3992c77a9bda53d67a638dc77c
 // src: PC_PDB_2019 0x142749f90
 bool BSScript::Internal::VirtualMachine::SavePendingLatentReturns(BSStorage& arStorage) const
 {
-    unsigned int retVal = 0;
+    unsigned int nonNullReturns = 0;
     for (BSTArray<std::unique_ptr<PendingLatentReturn> >::const_iterator it = PendingLatentReturns.begin(), itEnd = PendingLatentReturns.end(); it != itEnd; ++it)
     {
         if (*it)
-            ++retVal;
+            ++nonNullReturns;
     }
 
-    bool bSuccess = arStorage.Write(retVal) == BSStorageDefs::kSuccess;
-    if (bSuccess && retVal)
+    bool retVal = arStorage.Write(nonNullReturns) == BSStorageDefs::kSuccess;
+    if (retVal && nonNullReturns)
     {
-        const lambda_7749ac3992c77a9bda53d67a638dc77c kSave = { bSuccess, arStorage, this };
+        const lambda_7749ac3992c77a9bda53d67a638dc77c kSave = { retVal, arStorage, this };
         PendingLatentReturns.ForEach(kSave);
     }
-    return bSuccess;
+    return retVal;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SavePendingLatentReturns
 
@@ -6847,22 +6847,22 @@ void BSTSmallSharedArray_Add_Internal(Array* array, uint64_t* arItemInitializer)
         return;
     }
 
-    uint32_t newCount = count + 1;
-    array->count = newCount;
+    uint32_t uinewSize = count + 1;
+    array->count = uinewSize;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    uint64_t* newItems = (uint64_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)newCount * 8, 0, false);
+    uint64_t* newItems = (uint64_t*)MemoryManager_Instance_cbuffer.Allocate((uint64_t)uinewSize * 8, 0, false);
     uint64_t** slot = &self->items;
 
     if (count == 1)
     {
-        memcpy_s(newItems, (uint64_t)newCount * 8, &self->inlineValue, count + 7);
+        memcpy_s(newItems, (uint64_t)uinewSize * 8, &self->inlineValue, count + 7);
     }
     else
     {
-        memcpy_s(newItems, (uint64_t)newCount * 8, *slot, (uint64_t)count * 8);
+        memcpy_s(newItems, (uint64_t)uinewSize * 8, *slot, (uint64_t)count * 8);
         uint64_t* oldItems = *slot;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7360,7 +7360,7 @@ struct ScatterTable {
 
 // src: PC_PDB_2019 0x14274f210
 bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
-    bool removed = false;
+    bool bresult = false;
     if (apTable) {
         ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
@@ -7368,7 +7368,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
             do {
                 if (cur->key == *arKey) {
                     ScatterEntry* next = cur->next;
-                    removed = true;
+                    bresult = true;
                     if (next == sentinel) {
                         if (prev) {
                             prev->next = sentinel;
@@ -7384,10 +7384,10 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
                     prev = cur;
                     cur = cur->next;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!bresult && cur != sentinel);
         }
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine_2
 
@@ -11796,11 +11796,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_BSScript_EventRelay(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine
 
@@ -11823,11 +11823,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2
 
@@ -11935,11 +11935,11 @@ bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2(ChainTable* ta
             } while (node != 0 && node != table->end_marker);
         }
     }
-    bool ok = found != 0;
-    if (ok) {
+    bool result = found != 0;
+    if (result) {
         BSTSmartPointer_operator_assign_ScriptNode(aValue, &found->value);
     }
-    return ok;
+    return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2
 
@@ -12351,20 +12351,20 @@ struct EntryList
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = list->entries;
-    if (entry != 0)
+    Entry* pentry = list->entries;
+    if (pentry != 0)
     {
-        uint32_t remaining = list->count;
-        if (remaining != 0)
+        uint32_t uisize = list->count;
+        if (uisize != 0)
         {
             do
             {
-                --remaining;
-                if (entry->payload != 0)
+                --uisize;
+                if (pentry->payload != 0)
                 {
-                    aFunctor(entry, &entry->holder);
-                    SharedHolder* holder = entry->holder;
-                    entry->payload = 0;
+                    aFunctor(pentry, &pentry->holder);
+                    SharedHolder* holder = pentry->holder;
+                    pentry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
                     {
                         BSScript_Stack_dtor(holder);
@@ -12375,8 +12375,8 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(EntryList* lis
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -12430,16 +12430,16 @@ struct Entry {
 
 extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScrapAllocator(Cls* self, void (*aFunctor)(void*, void**), uint8_t abFreeMemory)
 {
-    Entry* entry = static_cast<Entry*>(self->unk20);
-    if (entry != nullptr) {
-        uint32_t count = self->unk04;
-        if (count != 0) {
+    Entry* pentry = static_cast<Entry*>(self->unk20);
+    if (pentry != nullptr) {
+        uint32_t uisize = self->unk04;
+        if (uisize != 0) {
             do {
-                --count;
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* ptr = entry->unk08;
-                    entry->unk10 = nullptr;
+                --uisize;
+                if (pentry->unk10 != nullptr) {
+                    aFunctor(pentry, &pentry->unk08);
+                    void* ptr = pentry->unk08;
+                    pentry->unk10 = nullptr;
                     if (ptr != nullptr) {
                         if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
                             BSScript_Stack_dtor(ptr);
@@ -12450,8 +12450,8 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
                         }
                     }
                 }
-                entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
-            } while (count != 0);
+                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->unk18, self->unk20);
@@ -12533,10 +12533,10 @@ void NameTable::BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_ObjectTyp
     TableEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        uint32_t uisize = capacity;
+        while (uisize)
         {
-            --remaining;
+            --uisize;
             if (entry->next)
                 entry->Clear(aFunctor);
             ++entry;
@@ -12588,10 +12588,10 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
 {
     Entry* entry = static_cast<Entry*>(self->data);
     if (entry != nullptr) {
-        uint32_t count = self->count;
-        if (count != 0) {
+        uint32_t uisize = self->count;
+        if (uisize != 0) {
             do {
-                --count;
+                --uisize;
                 if (entry->unk10 != nullptr) {
                     aFunctor(entry, &entry->ptr);
                     Entry* p = static_cast<Entry*>(entry->ptr);
@@ -12608,7 +12608,7 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
                     BSFixedString_dtor(entry);
                 }
                 entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
             void* block = self->data;
@@ -12692,9 +12692,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_StructTypeInfo(HashT
 {
     HashEntry* entry = table->entries;
     if (entry) {
-        uint32_t count = table->capacity;
-        while (count) {
-            --count;
+        uint32_t uisize = table->capacity;
+        while (uisize) {
+            --uisize;
             if (entry->next) {
                 aFunctor(entry, &entry->value);
                 RefCountedObject* object = entry->value.object;
@@ -12770,10 +12770,10 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback a
 {
     TableEntry* entries = table->entries;
     if (entries) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (entries->flag != 0) {
                     aFunctor(entries, &entries->value);
                     TargetList* value = entries->value;
@@ -12787,7 +12787,7 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback a
                     entries->name.~BSFixedString();
                 }
                 ++entries;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -12816,9 +12816,9 @@ void BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine(PoolOwner* own
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -12887,21 +12887,21 @@ struct ObjectTable {
 // Passes every used entry to the visitor, releases its object and empties the table, optionally freeing the storage.
 void ObjectTable::BSTScatterTableBase_KillTable_VirtualMachine(EntryVisitor aFunctor, bool abFreeMemory)
 {
-    ObjectEntry* entry = entries;
-    if (entry) {
-        uint32_t remaining = capacity;
-        while (remaining) {
-            --remaining;
-            if (entry->next) {
-                aFunctor(entry, &entry->value);
-                Array* object = entry->value;
-                entry->next = 0;
+    ObjectEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry, &pentry->value);
+                Array* object = pentry->value;
+                pentry->next = 0;
                 if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
                     BSScript_Array_dtor(object);
                     HeapFree(object);
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(entries);
@@ -12976,16 +12976,16 @@ struct ScatterTableBase {
 
 // src: PC_PDB_2019 0x142753850
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* cur = entries;
-    if (cur) {
-        uint32_t rem = capacity;
-        while (rem) {
-            --rem;
-            if (cur->next) {
-                aFunctor(cur->key, cur->value);
-                cur->~ScatterEntry();
+    ScatterEntry* pentry = entries;
+    if (pentry) {
+        uint32_t uisize = capacity;
+        while (uisize) {
+            --uisize;
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->~ScatterEntry();
             }
-            ++cur;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSFree(entries);
@@ -13042,16 +13042,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_Internal_EventRelay(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    Entry* pentry = table->entries;
+    if (pentry) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
-                if (entry->active) {
-                    aFunctor(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
-                    entry->active = 0;
+                --uisize;
+                if (pentry->active) {
+                    aFunctor(pentry, &pentry->shared);
+                    SharedBlock* shared = pentry->shared;
+                    pentry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
                             BSTScatterTableBase_KillTable_TargetList(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
@@ -13059,8 +13059,8 @@ void BSTScatterTableBase_KillTable_Internal_EventRelay(EntryTable* table, EntryC
                         }
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -13118,18 +13118,18 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void __fastcall BSTScatterTableBase_KillTable_uint64_Object(ScriptObjectTable *table, ScriptObjectFunctor aFunctor, bool abFreeMemory)
 {
-    ScriptObjectEntry *pTable = table->pTable;
-    if (pTable != nullptr)
+    ScriptObjectEntry *pentry = table->pTable;
+    if (pentry != nullptr)
     {
-        unsigned int i = table->uiSize;
-        for (; i != 0; ++pTable)
+        unsigned int uisize = table->uiSize;
+        for (; uisize != 0; ++pentry)
         {
-            --i;
-            if (pTable->pNext != nullptr)
+            --uisize;
+            if (pentry->pNext != nullptr)
             {
-                aFunctor(&pTable->Key, &pTable->Value);
-                void *pPtr = pTable->Value.pPtr;
-                pTable->pNext = nullptr;
+                aFunctor(&pentry->Key, &pentry->Value);
+                void *pPtr = pentry->Value.pPtr;
+                pentry->pNext = nullptr;
                 if (pPtr != nullptr && BSScript_Object_DecRef(pPtr) == 0)
                 {
                     BSScript_Object_dtor(pPtr);
@@ -13197,20 +13197,20 @@ struct EntryList
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_Struct(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* entry = list->entries;
-    if (entry != 0)
+    Entry* pentry = list->entries;
+    if (pentry != 0)
     {
-        uint32_t remaining = list->count;
-        if (remaining != 0)
+        uint32_t uisize = list->count;
+        if (uisize != 0)
         {
             do
             {
-                --remaining;
-                if (entry->payload != 0)
+                --uisize;
+                if (pentry->payload != 0)
                 {
-                    aFunctor(entry, &entry->holder);
-                    SharedHolder* holder = entry->holder;
-                    entry->payload = 0;
+                    aFunctor(pentry, &pentry->holder);
+                    SharedHolder* holder = pentry->holder;
+                    pentry->payload = 0;
                     if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
                     {
                         BSScript_Struct_dtor(holder);
@@ -13221,8 +13221,8 @@ void BSTScatterTableBase_KillTable_Struct(EntryList* list, EntryCallback aFuncto
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                     }
                 }
-                ++entry;
-            } while (remaining != 0);
+                ++pentry;
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -17427,40 +17427,40 @@ void RemoveEntry(TimedEntryArray* entries, uint32_t index)
 bool BSScript_Internal_ProcessCleanup_Array(float afTimeBudget, TimedEntryArray* arElementsA, uint32_t* aruiNextToClean)
 {
     int64_t start = BSPrecisionTimer_GetTimer();
-    bool empty = arElementsA->base.size == 0;
-    bool removed = false;
+    bool bdone = arElementsA->base.size == 0;
+    bool bdidWork = false;
     int64_t budget = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * afTimeBudget);
     if (*aruiNextToClean >= arElementsA->base.size) {
         *aruiNextToClean = arElementsA->base.size - 1;
     }
-    uint32_t index = *aruiNextToClean;
-    if (!empty) {
+    uint32_t uicurrentElement = *aruiNextToClean;
+    if (!bdone) {
         do {
-            size_t slot = index;
+            size_t slot = uicurrentElement;
             void** items = static_cast<void**>(arElementsA->allocator.data);
             if (!items[slot] || static_cast<TimedEntry*>(items[slot])->refCount == 1) {
-                removed = true;
-                RemoveEntry(arElementsA, index);
-                empty = arElementsA->base.size == 0;
-                if (!empty && *aruiNextToClean >= arElementsA->base.size) {
+                bdidWork = true;
+                RemoveEntry(arElementsA, uicurrentElement);
+                bdone = arElementsA->base.size == 0;
+                if (!bdone && *aruiNextToClean >= arElementsA->base.size) {
                     *aruiNextToClean = arElementsA->base.size - 1;
                 }
             } else {
-                ++index;
+                ++uicurrentElement;
             }
-            if (index >= arElementsA->base.size) {
-                index = 0;
+            if (uicurrentElement >= arElementsA->base.size) {
+                uicurrentElement = 0;
             }
-            if (index == *aruiNextToClean) {
+            if (uicurrentElement == *aruiNextToClean) {
                 break;
             }
             if (afTimeBudget > 0.0f && BSPrecisionTimer_GetTimer() - start > budget) {
                 break;
             }
-        } while (!empty);
+        } while (!bdone);
     }
-    *aruiNextToClean = index;
-    return removed;
+    *aruiNextToClean = uicurrentElement;
+    return bdidWork;
 }
 }   // namespace ns_BSScript_Internal_ProcessCleanup_Array
 
@@ -17576,49 +17576,49 @@ bool BSScript_Internal_ProcessCleanup_Object(
     typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
     BSPrecisionTimer kTimer(afTimeBudget);
-    bool bEmpty = (arElementsA.base.size == 0);
-    bool bCleaned = false;
+    bool bdone = (arElementsA.base.size == 0);
+    bool bdidWork = false;
 
     if (aruiNextToClean >= arElementsA.base.size) {
         aruiNextToClean = arElementsA.base.size - 1;
     }
 
-    unsigned int uiCurrent = aruiNextToClean;
-    while (!bEmpty) {
+    unsigned int uicurrentElement = aruiNextToClean;
+    while (!bdone) {
         ObjectPtr* pData = static_cast<ObjectPtr*>(arElementsA.allocator.data);
-        if (aCleanupFunctor(pData[uiCurrent])) {
-            bCleaned = true;
+        if (aCleanupFunctor(pData[uicurrentElement])) {
+            bdidWork = true;
 
             uint32_t uiMoveCount = 1;
-            uint32_t uiTail = arElementsA.base.size - uiCurrent - 1;
+            uint32_t uiTail = arElementsA.base.size - uicurrentElement - 1;
             if (uiTail < uiMoveCount) {
                 uiMoveCount = uiTail;
             }
 
-            static_cast<ObjectPtr*>(arElementsA.allocator.data)[uiCurrent].~ObjectPtr();
+            static_cast<ObjectPtr*>(arElementsA.allocator.data)[uicurrentElement].~ObjectPtr();
             arElementsA.base.MoveItems(
                 arElementsA.allocator.data,
-                uiCurrent,
+                uicurrentElement,
                 arElementsA.base.size - uiMoveCount,
                 uiMoveCount,
                 sizeof(ObjectPtr));
             --arElementsA.base.size;
 
-            bEmpty = (arElementsA.base.size == 0);
-            if (!bEmpty) {
+            bdone = (arElementsA.base.size == 0);
+            if (!bdone) {
                 if (aruiNextToClean >= arElementsA.base.size) {
                     aruiNextToClean = arElementsA.base.size - 1;
                 }
             }
         } else {
-            ++uiCurrent;
+            ++uicurrentElement;
         }
 
-        if (uiCurrent >= arElementsA.base.size) {
-            uiCurrent = 0;
+        if (uicurrentElement >= arElementsA.base.size) {
+            uicurrentElement = 0;
         }
 
-        if (uiCurrent == aruiNextToClean) {
+        if (uicurrentElement == aruiNextToClean) {
             break;
         }
 
@@ -17627,8 +17627,8 @@ bool BSScript_Internal_ProcessCleanup_Object(
         }
     }
 
-    aruiNextToClean = uiCurrent;
-    return bCleaned;
+    aruiNextToClean = uicurrentElement;
+    return bdidWork;
 }
 }   // namespace ns_BSScript_Internal_ProcessCleanup_Object
 
@@ -17673,40 +17673,40 @@ void RemoveEntry(TimedEntryArray* entries, uint32_t index)
 bool BSScript_Internal_ProcessCleanup_Struct(float afTimeBudget, TimedEntryArray* arElementsA, uint32_t* aruiNextToClean)
 {
     int64_t start = BSPrecisionTimer_GetTimer();
-    bool empty = arElementsA->base.size == 0;
-    bool removed = false;
+    bool bdone = arElementsA->base.size == 0;
+    bool bdidWork = false;
     int64_t budget = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * afTimeBudget);
     if (*aruiNextToClean >= arElementsA->base.size) {
         *aruiNextToClean = arElementsA->base.size - 1;
     }
-    uint32_t index = *aruiNextToClean;
-    if (!empty) {
+    uint32_t uicurrentElement = *aruiNextToClean;
+    if (!bdone) {
         do {
-            size_t slot = index;
+            size_t slot = uicurrentElement;
             void** items = static_cast<void**>(arElementsA->allocator.data);
             if (!items[slot] || static_cast<TimedEntry*>(items[slot])->refCount == 1) {
-                removed = true;
-                RemoveEntry(arElementsA, index);
-                empty = arElementsA->base.size == 0;
-                if (!empty && *aruiNextToClean >= arElementsA->base.size) {
+                bdidWork = true;
+                RemoveEntry(arElementsA, uicurrentElement);
+                bdone = arElementsA->base.size == 0;
+                if (!bdone && *aruiNextToClean >= arElementsA->base.size) {
                     *aruiNextToClean = arElementsA->base.size - 1;
                 }
             } else {
-                ++index;
+                ++uicurrentElement;
             }
-            if (index >= arElementsA->base.size) {
-                index = 0;
+            if (uicurrentElement >= arElementsA->base.size) {
+                uicurrentElement = 0;
             }
-            if (index == *aruiNextToClean) {
+            if (uicurrentElement == *aruiNextToClean) {
                 break;
             }
             if (afTimeBudget > 0.0f && BSPrecisionTimer_GetTimer() - start > budget) {
                 break;
             }
-        } while (!empty);
+        } while (!bdone);
     }
-    *aruiNextToClean = index;
-    return removed;
+    *aruiNextToClean = uicurrentElement;
+    return bdidWork;
 }
 }   // namespace ns_BSScript_Internal_ProcessCleanup_Struct
 
@@ -18378,16 +18378,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         new (freeEntry) ScatterEntry(entry->next, *aKey, *aValue);
                         entry->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != entry) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        pcoll->next = freeEntry;
                         new (entry) ScatterEntry(sentinel, *aKey, *aValue);
                     }
                     result = true;
@@ -18803,16 +18803,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         new (freeEntry) ScatterEntry(entry->next, *aKey, *aValue);
                         entry->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != entry) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        pcoll->next = freeEntry;
                         new (entry) ScatterEntry(sentinel, *aKey, *aValue);
                     }
                     result = true;

@@ -72,15 +72,15 @@ NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
     if (needInit)
         MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    BSPistonController* pkClone = (BSPistonController*)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
-    if (pkClone)
-        ::new (pkClone) BSPistonController;
+    BSPistonController* pobj = (BSPistonController*)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+    if (pobj)
+        ::new (pobj) BSPistonController;
     else
-        pkClone = 0;
+        pobj = 0;
 
-    CopyMembers(pkClone, arCloneData);
+    CopyMembers(pobj, arCloneData);
     etMemContextS = c.saved;
-    return pkClone;
+    return pobj;
 }
 }   // namespace ns_BSPistonController_CreateClone
 

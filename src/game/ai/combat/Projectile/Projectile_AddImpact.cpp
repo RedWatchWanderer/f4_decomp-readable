@@ -1212,8 +1212,8 @@ unsigned int Projectile::AddImpact(const Projectile::ImpactCreation& arCData)
             {
                 if (rImpact.spColObj)
                 {
-                    NiAVObject* pSceneObject = rImpact.spColObj->m_pkSceneObject;
-                    rImpact.eDamageLimb = pActor->GetDamageLocation(pSceneObject ? pSceneObject->IsNode() : 0);
+                    NiAVObject* phitAVObject = rImpact.spColObj->m_pkSceneObject;
+                    rImpact.eDamageLimb = pActor->GetDamageLocation(phitAVObject ? phitAVObject->IsNode() : 0);
                 }
             }
         }
@@ -1239,11 +1239,11 @@ unsigned int Projectile::AddImpact(const Projectile::ImpactCreation& arCData)
 
     if (pImpactDataSet && rImpact.pMaterialType)
     {
-        BGSImpactData* pImpactData = pImpactDataSet->GetImpactData(rImpact.pMaterialType);
-        if (pImpactData)
+        BGSImpactData* pimpactData = pImpactDataSet->GetImpactData(rImpact.pMaterialType);
+        if (pimpactData)
         {
-            rImpact.eResultOverride = static_cast<ImpactResult>(pImpactData->Data.cResultOverride);
-            rImpact.fDecalSize = BSRandom::Float(pImpactData->DData.Data.fDecalMinWidth, pImpactData->DData.Data.fDecalMaxWidth);
+            rImpact.eResultOverride = static_cast<ImpactResult>(pimpactData->Data.cResultOverride);
+            rImpact.fDecalSize = BSRandom::Float(pimpactData->DData.Data.fDecalMinWidth, pimpactData->DData.Data.fDecalMaxWidth);
         }
     }
 

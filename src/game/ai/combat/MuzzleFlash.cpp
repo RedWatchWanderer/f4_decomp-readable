@@ -372,21 +372,21 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     }
     MuzzleFlash_Position3D(this, apParentRef, 1);
     spAVObject->SetAppCulled((bEnabled == 0));
-    unsigned char value4;
+    unsigned char badjust1stPerson;
     if (apParentRef != 0 && apParentRef == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
     {
-        value4 = 1;
+        badjust1stPerson = 1;
     }
     else
     {
-        value4 = 0;
+        badjust1stPerson = 0;
     }
     if (bEnabled != 0)
     {
         if (bMPSEnabled == 0)
         {
             void* result4 = spAVObject->vf4();
-            TESObjectREFR_AddMasterParticleAddonNodes(result4, value4);
+            TESObjectREFR_AddMasterParticleAddonNodes(result4, badjust1stPerson);
             bMPSEnabled = 1;
         }
     }
@@ -398,7 +398,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     }
     if (bUpdateLight != 0)
     {
-        MuzzleFlash_UpdateLight(this, value4);
+        MuzzleFlash_UpdateLight(this, badjust1stPerson);
     }
     float value11 = afDelta;
     Object3* settings = (Object3*)BSTSingletonSDMBase_pinstanceS_VATS;

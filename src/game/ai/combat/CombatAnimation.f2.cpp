@@ -353,8 +353,8 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
     animData.fCorrectionDuration = fTime;
     animData.fDuration = fTime;
     correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
-    IMovementSetTweener* pSetCorrection = ActionData.pSource->QMovementControllerNPC()->QueryInterface(&IMovementSetTweener_TypeString);
-    if (pSetCorrection && pSetCorrection->SetCorrection(correction))
+    IMovementSetTweener* psetTweener = ActionData.pSource->QMovementControllerNPC()->QueryInterface(&IMovementSetTweener_TypeString);
+    if (psetTweener && psetTweener->SetCorrection(correction))
     {
         bResult = ActionData.Process();
         if (!bResult)

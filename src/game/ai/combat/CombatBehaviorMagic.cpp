@@ -537,12 +537,12 @@ bool CombatBehaviorContextMagic::CheckDetection() const
     bool bDetected = true;
     const CombatTargetPtrProxy kTarget = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
     CombatTargetPtr sptarget(kTarget);
-    CombatController* pController = CombatBehaviorController_pCurrentThread->pContext->pCombatController;
+    CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pContext->pCombatController;
     if (sptarget.pActor)
     {
-        const unsigned int uiTarget = pController->hTarget.kHandle.uiBits;
+        const unsigned int uiTarget = pcombatController->hTarget.kHandle.uiBits;
         if (sptarget->GetHandle().kHandle.uiBits == uiTarget)
-            bDetected = pController->pCombatState->bTargetDetected;
+            bDetected = pcombatController->pCombatState->bTargetDetected;
     }
     return bDetected;
 }
@@ -672,7 +672,7 @@ public:
 // src: PC_PDB_2019 0x14115f4b0
 bool CombatBehaviorContextMagic::CheckAim(float afMaxAngle) const throw()
 {
-    bool result = true;
+    bool bresult = true;
     if (m_spAimController)
     {
         TargetResult target;
@@ -684,11 +684,11 @@ bool CombatBehaviorContextMagic::CheckAim(float afMaxAngle) const throw()
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(target.m_handle, sptarget);
 
         Actor* pTarget = sptarget.m_pObject;
-        result = m_spAimController->CheckAim(afMaxAngle);
+        bresult = m_spAimController->CheckAim(afMaxAngle);
         if (pTarget)
             releaseActor(pTarget);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckAim
 
@@ -1293,13 +1293,13 @@ void CombatBehaviorCastConcentrationSpell::Enter()
     TlsHolder* holder = CombatBehaviorController_pCurrentThread;
     EntryContainer* container = holder->m_pContainer;
     Entry* pEntries = (container->m_uiFlags & 0x80000000) ? (Entry*)&container->m_pInline : (Entry*)container->m_pInline;
-    CombatBehaviorContextMagic* object = (CombatBehaviorContextMagic*)(holder->m_pContainer->m_pBase + pEntries[holder->m_uiIndex].m_uiOffset);
+    CombatBehaviorContextMagic* pcontext = (CombatBehaviorContextMagic*)(holder->m_pContainer->m_pBase + pEntries[holder->m_uiIndex].m_uiOffset);
 
-    if ((object->spAimController == 0 || CombatProjectileAimController_CheckRange(object->spAimController))
-        && CombatBehaviorContextMagic_CheckStartCast(object)
-        && CombatBehaviorContextMagic_CheckDetection(object)
-        && CombatBehaviorContextMagic_CheckAim(object, fCombatMagicProjectileFiringArc_uValue_str)
-        && CombatBehaviorContextMagic_CastSpell(object, bDualCast))
+    if ((pcontext->spAimController == 0 || CombatProjectileAimController_CheckRange(pcontext->spAimController))
+        && CombatBehaviorContextMagic_CheckStartCast(pcontext)
+        && CombatBehaviorContextMagic_CheckDetection(pcontext)
+        && CombatBehaviorContextMagic_CheckAim(pcontext, fCombatMagicProjectileFiringArc_uValue_str)
+        && CombatBehaviorContextMagic_CastSpell(pcontext, bDualCast))
     {
         CheckCastTimer_fStartTime = AITimer_fTimer;
         CheckCastTimer_fTargetTime = 1.0f;
@@ -3490,12 +3490,12 @@ DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();  // the
 // its part; returns the object.
 LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(LayoutData20* object)
 {
-    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    if (memberArray->count) {
+        memset(object->block, 0, memberArray->size);
+        for (uint32_t i = 0; i < memberArray->count; ++i) {
+            LayoutField* pmember = memberArray->fields[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -3617,8 +3617,8 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMagic(CombatStaticBlackboa
     CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_List* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(owner);
     if (list->size) {
         for (uint32_t i = 0; i < list->size; ++i) {
-            CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member* member = list->data[i];
-            member->Visit((char*)owner + member->offset);
+            CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member* pmember = list->data[i];
+            pmember->Visit((char*)owner + pmember->offset);
         }
     }
 }
@@ -4087,10 +4087,10 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextMagic_Abort()
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    if (state->mode == 2 && state->IsPending() && (!state->parent || state->parent->mode != 2)) {
-        state->mode = 0;
-        state->flags &= ~8u;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->mode == 2 && pthread->IsPending() && (!pthread->parent || pthread->parent->mode != 2)) {
+        pthread->mode = 0;
+        pthread->flags &= ~8u;
     }
     CombatBehaviorContext_CombatBehaviorContextMagic_Fail();
 }
@@ -5599,15 +5599,15 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextMagic;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic, 1, 0);
-        if (state == 1) {
+    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
+    if (witness != 2) {
+        witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic, 1, 0);
+        if (witness == 1) {
             uint32_t spins = 0;
             do {
                 Sleep(spins < 10000 ? (++spins, 0) : 1);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
+            } while (witness == 1);
         }
     }
     if (!(BSTSingletonImplicit_local_static_guard_CombatBehaviorContextMagic & 1)) {
@@ -5615,7 +5615,7 @@ SingletonArray* GetSingletonArray()
         BSTSingletonImplicit_instance_CombatBehaviorContextMagic.SingletonArray::SingletonArray();
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMagic);
     }
-    if (state == 0) {
+    if (witness == 0) {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic = 2;
     }
@@ -5790,10 +5790,10 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, BG
     for (uint32_t index = 0; index < list->base.size; ++index) {
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+        uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t start = apSaveGameBuffer->iBufferPosition;
         entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic

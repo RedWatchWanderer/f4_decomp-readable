@@ -1333,8 +1333,8 @@ CombatTargetSelectorData::CombatTargetSelectorData(Actor* apAttacker, CombatCont
         + fCombatTargetSelectorOptimalRangeOffset.uValue.f;
     bAttackerUsingMelee = CombatUtilities::IsActorUsingMelee(apAttacker);
     bAttackerCanMove = apAttacker->CanMove();
-    CombatTarget* pTarget = apCombatController->pCombatGroup->GetCombatTargetForActor(apCombatController->hTarget);
-    uiCurrentTargetAttackerCount = pTarget ? pTarget->usAttackerCount : 0;
+    CombatTarget* pcombatTarget = apCombatController->pCombatGroup->GetCombatTargetForActor(apCombatController->hTarget);
+    uiCurrentTargetAttackerCount = pcombatTarget ? pcombatTarget->usAttackerCount : 0;
 
     CombatHandlePtr<Actor> sptarget(apCombatController->GetTarget());
     bAttackerFocused = sptarget && sptarget != TESObjectREFR_pPlayerRefr && IsHighEnoughLevel(sptarget)

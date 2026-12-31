@@ -367,7 +367,7 @@ struct BSCreationClubManager {
 
 // Submits the GetAuthoredCreationsListAsync request and registers its completion callback.
 uint64_t BSCreationClubManager::GetAuthoredCreationsListAsync(LocalFn aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
+    uint64_t uirequestId = (uint64_t)-1;
     if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true)) {
         BSSearchParams searchParams;
         int32_t iMax = (pParent->bEditor ? uiEditorNumSearchResults : uiDefaultNumSearchResults).iValue;
@@ -396,14 +396,14 @@ uint64_t BSCreationClubManager::GetAuthoredCreationsListAsync(LocalFn aCallback)
             pAccountManager->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetAuthoredCreationsList));
-        uiReqId = asyncProxy.uiRequestId;
-        if (uiReqId != (uint64_t)-1) {
+        uirequestId = asyncProxy.uiRequestId;
+        if (uirequestId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListAuthoredContent);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListAuthoredContent);
         }
     }
-    return uiReqId;
+    return uirequestId;
 }
 
 } // namespace BSPlatform
@@ -561,11 +561,11 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
-    if (pTypedRequest) {
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
       if (result == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
@@ -575,8 +575,8 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
             creationsList.Add(BSCreation(*it));
         }
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, creationsList);
+      if (prequest->callback)
+        prequest->callback(result, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -722,10 +722,10 @@ void BSCreationClubManager::OnGetFeaturedCreationsList(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
@@ -887,10 +887,10 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
@@ -1243,10 +1243,10 @@ void BSCreationClubManager::OnGetCreationsListFromVccsEntitlements(uint64_t aOpe
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
@@ -1371,9 +1371,9 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
     uint64_t aOperationId, bnet::UniquePtr<bnet::VCCS::Catalog::Item> &&aupResult,
     bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo &arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-  if (BSAsyncRequestBase *base = pParent->GetRequest(aOperationId)) {
+  if (BSAsyncRequestBase *prequestBase = pParent->GetRequest(aOperationId)) {
     if (BSAsyncRequest<EntitlementCallback> *request =
-            dynamic_cast<BSAsyncRequest<EntitlementCallback> *>(base)) {
+            dynamic_cast<BSAsyncRequest<EntitlementCallback> *>(prequestBase)) {
       BNetResult result = GetBNetResult(aeErrorCode);
       EntitlementIds entitlementIdList;
       if (result == BNET_RESULT_OK && aupResult.pObject) {
@@ -1744,10 +1744,10 @@ void BSCreationClubManager::OnGetAuthoredCreationsList(uint64_t aOperationId,
                                                        bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
   BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
 
-  BSAsyncRequestBase* pRequest = pParent->GetRequest(aOperationId);
-  if (pRequest) {
+  BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
+  if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pRequest);
+    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (pTypedRequest) {
       BNetResult result = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;

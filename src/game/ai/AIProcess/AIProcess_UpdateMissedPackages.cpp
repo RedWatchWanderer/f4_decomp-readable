@@ -437,7 +437,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
         Actor_GetMissedPacks(apActor, missedPacksA);
         TESObjectCELL* cell = NULL;
         TESWorldSpace* world = NULL;
-        bool badPosition = false;
+        bool bZMaxFlag = false;
         QuickSort(missedPacksA, TESPackage_ComparePackageSchedules);
 
         const unsigned int count = missedPacksA.size;
@@ -464,21 +464,21 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         cell = TESPackage_GetLocationCell(pack, apActor);
                         world = pack->GetLocationWorld(apActor);
                         if (pack->pLocation && pack->pLocation->GetAsInteriorCell(*apActor))
-                            badPosition = true;
+                            bZMaxFlag = true;
                         else
-                            badPosition = false;
+                            bZMaxFlag = false;
                         break;
                     case kActivate:
                         if (!pack->pTarget) {
                             TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
                             cell = TESPackage_GetLocationCell(pack, apActor);
                             world = pack->GetLocationWorld(apActor);
-                            badPosition = false;
+                            bZMaxFlag = false;
                         } else {
                             BSPointerHandleSmartPointer<RefHandles> spref(pack->pTarget->GetTargReference());
                             if (spref && !TestFormFlag(spref, 5)) {
                                 TESObjectREFR_SetLocationOnReference(apActor, spref->data.Location);
-                                badPosition = true;
+                                bZMaxFlag = true;
                                 if (!AsActor(spref) && !TestFormFlag(spref, 11) && !TestFormFlag(spref, 5))
                                     TESObjectREFR_ActivateRef(spref, apActor, NULL, 1, false, false, false);
                                 cell = spref->pParentCell;
@@ -487,7 +487,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                                 TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
                                 cell = TESPackage_GetLocationCell(pack, apActor);
                                 world = pack->GetLocationWorld(apActor);
-                                badPosition = false;
+                                bZMaxFlag = false;
                             }
                         }
                         break;
@@ -497,9 +497,9 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         cell = TESPackage_GetLocationCell(pack, apActor);
                         world = pack->GetLocationWorld(apActor);
                         if (pack->pLocation && pack->pLocation->GetLocReference())
-                            badPosition = true;
+                            bZMaxFlag = true;
                         else
-                            badPosition = false;
+                            bZMaxFlag = false;
                         break;
                     case kFollow:
                         if (pack->pTarget && (pack->pTarget->GetTargReference().iBits || PackageTarget_GetTargObject(pack->pTarget)
@@ -509,7 +509,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                                 TESObjectREFR_SetLocationOnReference(apActor, spref->data.Location);
                                 cell = spref->pParentCell;
                                 world = TESObjectREFR_GetWorldSpace(spref);
-                                badPosition = false;
+                                bZMaxFlag = false;
                             }
                         }
                         break;
@@ -527,7 +527,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                             TESObjectREFR_SetLocationOnReference(apActor, location->GetLocation());
                             cell = location->GetCell();
                             world = location->GetWorldSpace();
-                            badPosition = false;
+                            bZMaxFlag = false;
                         } else if (handle) {
                             ActorPackageData* packageData = GetActorPackageThatIsRunning()->pData;
                             AIWorldLocationContext locContext;
@@ -538,7 +538,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                             TESObjectREFR_SetLocationOnReference(apActor, location->GetLocation());
                             cell = location->GetCell();
                             world = location->GetWorldSpace();
-                            badPosition = false;
+                            bZMaxFlag = false;
                             delete location;
                         }
                         break;
@@ -560,7 +560,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                 }
         }
         if (cell || world) {
-            if (badPosition)
+            if (bZMaxFlag)
                 apActor->spExtraList.pPtr->AddBadPositionExtra();
             ActorPackage_Clear(&CurrentPackage, *apActor);
             ClearCurrentDataforProcess(apActor);

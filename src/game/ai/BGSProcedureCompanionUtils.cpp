@@ -259,10 +259,10 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
     const float distance = pathDistance;
     if (apDistanceToGoal) *apDistanceToGoal = distance;
     NiPoint3A subjectLocation(aActor.GetLocationOnActor());
-    float directDistance = subjectLocation.Distance(aGoalPoint);
-    if (!(directDistance > real_41200000)) directDistance = real_41200000;
-    if (apDirectDistanceToGoal) *apDirectDistanceToGoal = directDistance;
-    return distance > 0.0f ? distance / directDistance : 0.0f;
+    float straightLineDistToGoal = subjectLocation.Distance(aGoalPoint);
+    if (!(straightLineDistToGoal > real_41200000)) straightLineDistToGoal = real_41200000;
+    if (apDirectDistanceToGoal) *apDirectDistanceToGoal = straightLineDistToGoal;
+    return distance > 0.0f ? distance / straightLineDistToGoal : 0.0f;
 }
 }   // namespace ns_CompanionWarpUtil_CalculatePathToStraightLineRatio
 
@@ -303,19 +303,19 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWar
 {
     if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
         if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
-            void* rax = TESObjectREFR_GetWorldSpace(aWarpToTarget);
-            void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aWarpToTarget) + 0xb8);
+            void* pworldspace = TESObjectREFR_GetWorldSpace(aWarpToTarget);
+            void* pparentcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aWarpToTarget) + 0xb8);
             bool ok = false;
-            if (rax != nullptr) {
-                if (TESWorldSpace_PlayerFollowersCantWarpHere(rax)) {
+            if (pworldspace != nullptr) {
+                if (TESWorldSpace_PlayerFollowersCantWarpHere(pworldspace)) {
                     ok = true;
                 }
             }
             if (!ok) {
-                if (rdi == nullptr) {
+                if (pparentcell == nullptr) {
                     return true;
                 }
-                if (!TESObjectCELL_PlayerFollowersCantWarpHere(rdi)) {
+                if (!TESObjectCELL_PlayerFollowersCantWarpHere(pparentcell)) {
                     return true;
                 }
             }
@@ -605,17 +605,17 @@ struct ProcessLists {
 
 extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor(ProcessLists* self, void* arg)
 {
-    uint32_t i = 0;
+    uint32_t j = 0;
     bool ok = true;
     if (self->HighActorHandleArray_iSize > 0) {
         do {
             if (!ok) {
                 break;
             }
-            uint32_t value = self->HighActorHandleArray_pBuffer[i];
+            uint32_t value = self->HighActorHandleArray_pBuffer[j];
             ok = Pathing_AddAvoidNodesForActorFunctor_operator_call(arg, &value);
-            ++i;
-        } while (i < self->HighActorHandleArray_iSize);
+            ++j;
+        } while (j < self->HighActorHandleArray_iSize);
     }
 }
 

@@ -244,12 +244,12 @@ extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self
     __m128 value = *reinterpret_cast<__m128*>(base + offset * 8);
     *out = value;
 
-    uint32_t count = *reinterpret_cast<uint32_t*>(base + static_cast<uint64_t>(index) * 4 + 0xD0);
-    if (count > 1) {
-        __m128 scale = _mm_set1_ps(real_3f800000 / static_cast<float>(count));
+    uint32_t uicount = *reinterpret_cast<uint32_t*>(base + static_cast<uint64_t>(index) * 4 + 0xD0);
+    if (uicount > 1) {
+        __m128 scale = _mm_set1_ps(real_3f800000 / static_cast<float>(uicount));
         *out = _mm_mul_ps(scale, value);
     }
-    return count != 0;
+    return uicount != 0;
 }
 
 // @f4 0x141e17b00  bshavok/bhkQuadOrientationController.cpp:70

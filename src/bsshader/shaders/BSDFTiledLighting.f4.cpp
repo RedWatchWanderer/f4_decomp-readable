@@ -79,11 +79,11 @@ void BSDFTiledLighting::InitSDM(BSIStream *apStream) {
   BSDFTiledLighting_pDFTLCS = new BSComputeShader("DFTiledLighting");
   BSDFTiledLighting_pDFTLCS->LoadTechniquesFromStream(apStream);
   if (bComputeShaderDeferredTiledLighting.uValue.b) {
-    unsigned int uiTileCount = BSDFTiledLighting_uiThreads * BSDFTiledLighting_uiThreads_1;
+    unsigned int uinumtiles = BSDFTiledLighting_uiThreads * BSDFTiledLighting_uiThreads_1;
     BSDFTiledLighting_pSBLightData = BSGraphics_gRenderer.CreateStructuredBuffer(0x30, 625, false, false, 0, false, true);
     BSDFTiledLighting_pSBLightData_1 = BSGraphics_gRenderer.CreateStructuredBuffer(0x30, 625, false, false, 0, false, true);
-    BSDFTiledLighting_pSBLightIndices = BSGraphics_gRenderer.CreateStructuredBuffer(0x200, uiTileCount, true, false, 0, false, false);
-    BSDFTiledLighting_pSBDepthBound = BSGraphics_gRenderer.CreateStructuredBuffer(8, uiTileCount, true, false, 0, false, false);
+    BSDFTiledLighting_pSBLightIndices = BSGraphics_gRenderer.CreateStructuredBuffer(0x200, uinumtiles, true, false, 0, false, false);
+    BSDFTiledLighting_pSBDepthBound = BSGraphics_gRenderer.CreateStructuredBuffer(8, uinumtiles, true, false, 0, false, false);
     BSDFTiledLighting_uiNumLights = 0;
     memset(BSDFTiledLighting_pLightDataList, 0, sizeof(BSDFTiledLighting_pLightDataList));
     BSDFTiledLighting_uiBuffer = 0;

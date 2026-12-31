@@ -279,8 +279,8 @@ bool NiPSysAirFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *a
         if (fDelta != 0.0f) {
             NiPoint3 kPoint = apVerts[i];
             NiPoint3 kVec = kPoint - kAirToPSys.translation;
-            float fSqrDist = kVec.Dot(kVec);
-            if (m_bUseMaxDistance && fSqrDist > m_fMaxDistanceSqr)
+            float fDistanceSqr = kVec.Dot(kVec);
+            if (m_bUseMaxDistance && fDistanceSqr > m_fMaxDistanceSqr)
                 continue;
             NiPoint3 kDir = kAirVelocity;
             if (m_bEnableSpread) {
@@ -296,7 +296,7 @@ bool NiPSysAirFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *a
             if (fAlong < 0.0f) {
                 float fScale = fDelta;
                 if (m_bUseMaxDistance && m_fAttenuation != 0.0f)
-                    fScale *= powf(1.0f - sqrtf(fSqrDist) / m_fMaxDistance, m_fAttenuation);
+                    fScale *= powf(1.0f - sqrtf(fDistanceSqr) / m_fMaxDistance, m_fAttenuation);
                 fScale *= m_fAirFriction;
                 kVelocity += kDir * fScale;
                 kParticle.m_kVelocity = kVelocity;

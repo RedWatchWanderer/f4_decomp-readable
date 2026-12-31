@@ -551,7 +551,7 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
       float nearScore = 1.0f - ClampUnit((fRangingComfortZoneStartSC_uValue_str - distance) * scale);
       float farScore = 1.0f - ClampUnit((distance - fRangingComfortZoneEndSC_uValue_str) * scale);
 
-      bool clear;
+      bool bleaderHasLOS;
       {
         NiPoint3 pickStart;
         pickStart.x = leaderPos.x;
@@ -562,14 +562,14 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
         pickEnd.y = targetPos.y;
         pickEnd.z = targetPos.z + methods(apActor)->getCurrentEyeLevel(apActor);
         CFilter filter;
-        clear =
+        bleaderHasLOS =
             TestLOS(pickStart, pickEnd, *Actor_GetCollisionFilter(leader, &filter));
       }
-      bool visible;
+      bool btargetIsInCameraFrustum;
       {
         NiCamera *camera = Main_spWorldRoot->spCamera;
         NiBound bound(arWaypoint.Position, 1.0f);
-        visible = BoundInFrustum_NiBound_NiCamera(bound, camera);
+        btargetIsInCameraFrustum = BoundInFrustum_NiBound_NiCamera(bound, camera);
       }
 
       bool sameSide = false;
@@ -606,9 +606,9 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
       score += farScore * fRangingComfortZoneFarHScaleSC_uValue_str;
       if (current)
         score += fRangingStickyHScaleSC_uValue_str;
-      if (clear)
+      if (bleaderHasLOS)
         score += fRangingLeaderLOSHScaleSC_uValue_str;
-      if (visible)
+      if (btargetIsInCameraFrustum)
         score += fRangingTargetInCameraFrustumHScaleSC_uValue_str;
       if (sameSide)
         score += fRangingTargetDirDoesNotCrossLeaderHScaleSC_uValue_str;
@@ -782,34 +782,34 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
           ? true
           : false;
   RangeProfile profile = kind ? SneakRangingSettingsSC : NormalRangingSettingsSC;
-  float current = arActor->state.IMovementState_NormalizeSpeed(arActor->state.readSpeed());
+  float fcurrentActorSpeed = arActor->state.IMovementState_NormalizeSpeed(arActor->state.readSpeed());
   float target = arActor->state.IMovementState_NormalizeSpeed(arLeader->state.readSpeed());
-  float desired;
+  float ftargetSpeed;
   if (afDistanceToRangeTarget > profile.middleDistance) {
     float lowerBound =
         target > 0 ? larger(target, profile.farMinimum) : profile.farMinimum;
     float upperBound = larger(target, lowerBound);
     float t = clampFraction((afDistanceToRangeTarget - profile.middleDistance) /
                             (profile.farDistance - profile.nearDistance));
-    desired = interpolate(upperBound, profile.farMaximum, t);
+    ftargetSpeed = interpolate(upperBound, profile.farMaximum, t);
   } else {
     RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-    RangeOverride *adjust = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
-    float start =
+    RangeOverride *pfollowerInfo = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
+    float fminSpeed =
         target > 0.0f
             ? (target > profile.nearMinimum ? target : profile.nearMinimum)
             : 1.0f;
     float end =
-        (adjust && (adjust->offset != 0.0f || adjust->scale != 1.0f) ? 3.0f
+        (pfollowerInfo && (pfollowerInfo->offset != 0.0f || pfollowerInfo->scale != 1.0f) ? 3.0f
                                                                      : 1.0f) *
         target;
-    end = larger(end, start);
+    end = larger(end, fminSpeed);
     float t = clampFraction((afDistanceToRangeTarget - profile.nearDistance) /
                             (profile.farDistance - profile.nearDistance));
-    desired = interpolate(start, end, t);
+    ftargetSpeed = interpolate(fminSpeed, end, t);
   }
-  float result = current + ((desired - current) * profile.response -
-                            profile.damping * current) *
+  float result = fcurrentActorSpeed + ((ftargetSpeed - fcurrentActorSpeed) * profile.response -
+                            profile.damping * fcurrentActorSpeed) *
                                aDeltaTime;
   float bounded = 0.0f;
   if (result >= 0.0f)
@@ -819,12 +819,12 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
     result = smaller(result, profile.maximum);
   } else if ((arActor->flags & 1)) {
     if (!aActorWasVisible) {
-      result = desired;
+      result = ftargetSpeed;
     } else {
       result = smaller(result, profile.maximum);
     }
   } else {
-    result = larger(desired, profile.playerMinimum);
+    result = larger(ftargetSpeed, profile.playerMinimum);
   }
   return result > 1.0f ? result : 1.0f;
 }

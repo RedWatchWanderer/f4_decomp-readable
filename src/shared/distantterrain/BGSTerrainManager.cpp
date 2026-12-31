@@ -1036,22 +1036,22 @@ extern void* TESWorldSpace_GetParentWorld(void* object, unsigned int mode);
 // src: reasoned name; selects an object's cached or fallback reference and follows its mode-1 reference.
 void* ResolveEffectiveObjectReference(void* apCurrentCell)
 {
-    void* selected;
+    void* pworld;
     if (!*reinterpret_cast<void**>(static_cast<char*>(tes_2) + 0x58)) {
-        selected = TES_GetWorldSpace(tes_2);
+        pworld = TES_GetWorldSpace(tes_2);
     } else if (apCurrentCell) {
         char* state = static_cast<char*>(apCurrentCell);
-        selected = 0;
+        pworld = 0;
         if (!(state[0x40] & 1))
-            selected = *reinterpret_cast<void**>(state + 0xc8);
-        if (!selected)
-            selected = ExtraDataList_GetInteriorLODWorldSpace(*reinterpret_cast<void**>(state + 0x48));
+            pworld = *reinterpret_cast<void**>(state + 0xc8);
+        if (!pworld)
+            pworld = ExtraDataList_GetInteriorLODWorldSpace(*reinterpret_cast<void**>(state + 0x48));
     } else {
         return 0;
     }
-    if (selected && TESWorldSpace_GetParentWorld(selected, 1))
-        return TESWorldSpace_GetParentWorld(selected, 1);
-    return selected;
+    if (pworld && TESWorldSpace_GetParentWorld(pworld, 1))
+        return TESWorldSpace_GetParentWorld(pworld, 1);
+    return pworld;
 }
 }   // namespace ns_BGSTerrainManager_GetLODWorld
 
@@ -1209,10 +1209,10 @@ extern void ShadowSceneNode_SetLocalSunLight(ShadowSceneNode *self, NiDirectiona
 // src: PC_PDB_2019 0x1407c2e90
 void BGSTerrainManager::SetClipVolume(BGSPrimitive *apVolume, const NiPoint3 &aCenter) {
     if (apVolume) {
-        TESObjectCELL *cell = TES_GetCurrentCell(tes_2);
+        TESObjectCELL *pcell = TES_GetCurrentCell(tes_2);
         BSShaderUtil_ClearRenderPasses(BGSTerrainManager_spLODRoot);
         NiMatrix3 rot;
-        XMStoreFloat3x4A(&rot, XMMatrixRotationZ(TESObjectCELL_GetNorthRotation(cell)));
+        XMStoreFloat3x4A(&rot, XMMatrixRotationZ(TESObjectCELL_GetNorthRotation(pcell)));
         NiPoint3 offset;
         TES *tes = tes_2;
         if (tes->interiorCell) {
@@ -1561,11 +1561,11 @@ struct BGSTerrainManager {
 // The point from the owner's source when there is a holder, else the fallback point turned around.
 NiPoint3 BGSTerrainManager::BGSTerrainManager_GetActiveOffset() const
 {
-    Owner* owner = tes_2;
-    if (owner->holder) {
-        return owner->holder->source->ExtraDataList_GetInteriorLODWorldSpaceOffset();
+    Owner* tes = tes_2;
+    if (tes->holder) {
+        return tes->holder->source->ExtraDataList_GetInteriorLODWorldSpaceOffset();
     }
-    NiPoint3 point = owner->TES_GetWorldSpace()->point;
+    NiPoint3 point = tes->TES_GetWorldSpace()->point;
     return -point;
 }
 }   // namespace ns_BGSTerrainManager_GetActiveOffset

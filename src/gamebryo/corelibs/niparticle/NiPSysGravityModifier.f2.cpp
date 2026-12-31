@@ -471,9 +471,9 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
                         float fDist = kDiff.UnitizeGetLength();
                         float fDecay = expf(-m_fDecay * fDist);
                         // In this case distance sets the falloff, but the force follows the gravity axis.
-                        NiPoint3 kForce = kDir * (fDecay * fStrength);
+                        NiPoint3 scratch = kDir * (fDecay * fStrength);
                         float fDelta = pkInfo->elapsed(fTime);
-                        kTurb += kForce;
+                        kTurb += scratch;
                         kTurb *= fDelta;
                         pkInfo->m_kVelocity = kTurb + pkInfo->m_kVelocity;
                     }

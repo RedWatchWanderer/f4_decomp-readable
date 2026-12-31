@@ -2261,20 +2261,20 @@ InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, InventoryForm* f
 uint32_t BSTArray_Add_BGSInventoryList(InventoryArray* inventory, InventoryForm* aP0, Stack* aP1)
 {
     InventoryAllocation allocation = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &inventory->storage};
-    uint32_t index = BSTArrayBase_AddUninitialized(&inventory->size, &allocation,
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&inventory->size, &allocation,
                                   inventory->storage.capacity, sizeof(InventoryItem));
     allocation.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != uint32_t(-1))
+    if (iindex != uint32_t(-1))
     {
         Stack copy;
         Stack* copiedStack = BGSInventoryItem_Stack_ctor(&copy, aP1);
-        InventoryItem* item = inventory->storage.entries + index;
+        InventoryItem* item = inventory->storage.entries + iindex;
         if (item)
             BGSInventoryItem_ctor_Stack(item, aP0, copiedStack);
         BGSInventoryItem_Stack_dtor(copiedStack);
     }
     BGSInventoryItem_Stack_dtor(aP1);
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInventoryList
 
@@ -4353,10 +4353,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_ed0f6f7e<StackCountEd0f6f7e>(StackCountEd0f6f7e& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    Stack* pstack = stacks;
+    while (result == BSContainer::kContinue && pstack) {
+        result = functor(*pstack);
+        pstack = pstack->nextStack;
     }
     return result;
 }

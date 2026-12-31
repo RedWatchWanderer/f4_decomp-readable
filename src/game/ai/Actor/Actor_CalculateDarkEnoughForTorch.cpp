@@ -76,17 +76,17 @@ bool CalculateDarkEnoughForTorch(Actor* actor) {
     bool keepTorch = false;
     float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     const ActorValueInfo& nightEye = *ActorValue::QInstance().pNIGHT_EYE_BONUS;
-    float bonus = actor->GetActorValue(nightEye) > 0.0f ? fDetectionNightEyeBonus_uValue_str : 0.0f;
+    float fvalnightvision = actor->GetActorValue(nightEye) > 0.0f ? fDetectionNightEyeBonus_uValue_str : 0.0f;
     if (actor->pParentCell && actor->pParentCell->HasFlag(0)) {
         if (!actor->pParentCell->HasFlag(5) && !actor->pParentCell->GetOwner()) {
-            float light = AIProcess_GetActorLightLevel(actor->pCurrentProcess);
-            if (light > 100.0f) light = 100.0f;
-            light -= bonus;
-            if (light >= fTorchLightLevelInterior_uValue_str) {
+            float flight = AIProcess_GetActorLightLevel(actor->pCurrentProcess);
+            if (flight > 100.0f) flight = 100.0f;
+            flight -= fvalnightvision;
+            if (flight >= fTorchLightLevelInterior_uValue_str) {
                 BSScrapArray<EquippedItem> torchArray;
                 TorchCollector collector = {torchArray};
                 AIProcess_ForEachEquippedItem_lambda_5a7c05b1(actor->pCurrentProcess, 0x22, &collector);
-                if (torchArray.size && !(light >= fTorchLightLevelInterior_uValue_str + 2.0 * fTorchLightLevelInterior_uValue_str)) {
+                if (torchArray.size && !(flight >= fTorchLightLevelInterior_uValue_str + 2.0 * fTorchLightLevelInterior_uValue_str)) {
                     dark = true;
                     keepTorch = true;
                 }
@@ -97,10 +97,10 @@ bool CalculateDarkEnoughForTorch(Actor* actor) {
     } else {
         SkyColor color = tes_2->pSky->ambient;
         if (hour > 20.0f || !(hour >= 6.0f)) {
-            if (!(color.red + color.green + color.blue - bonus >= fTorchLightLevelNight_uValue_str))
+            if (!(color.red + color.green + color.blue - fvalnightvision >= fTorchLightLevelNight_uValue_str))
                 dark = true;
         } else {
-            if (!(color.red + color.green + color.blue - bonus >= fTorchLightLevelMorning_uValue_str))
+            if (!(color.red + color.green + color.blue - fvalnightvision >= fTorchLightLevelMorning_uValue_str))
                 dark = true;
         }
     }

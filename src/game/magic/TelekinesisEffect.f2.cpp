@@ -64,11 +64,11 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, 
         return true;
     }
     void** vtbl = *reinterpret_cast<void***>(apCaster);
-    void* rax = reinterpret_cast<void*(*)(Cls*)>(vtbl[0xd])(apCaster);
-    if (rax == nullptr) {
+    void* pcasterActor = reinterpret_cast<void*(*)(Cls*)>(vtbl[0xd])(apCaster);
+    if (pcasterActor == nullptr) {
         return false;
     }
-    if (rax == TESObjectREFR_pPlayerRefr) {
+    if (pcasterActor == TESObjectREFR_pPlayerRefr) {
         void* p = pPlayer_2;
         if (*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p) + 0xb48) == 0) {
             return true;

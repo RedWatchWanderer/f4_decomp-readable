@@ -2599,14 +2599,14 @@ void Update(unsigned __int64 auiTime) {
       }
     } else if (HackingGame_ucFlags & 2) {
       unsigned previous = HackingGame_uiCurWordIndex;
-      int mainIndex, runover = -1;
-      const char *response;
+      int iselectionIndexMain, runover = -1;
+      const char *presponseText;
       HackingGame_UpdateSelectionData();
       if (HackingGame_uiCurWordIndex >= HackingGame_GameWordMap_iSize || previous != HackingGame_uiCurWordIndex) {
         if (HackingGame_uiCurWordIndex < HackingGame_GameWordMap_iSize) {
           const HackWord &selected = HackingGame_GameWordMap[HackingGame_uiCurWordIndex];
-          mainIndex = HackingGame_ConvertCharIndex(selected.pos);
-          response = BSFixedStringCS_QString(&selected.text);
+          iselectionIndexMain = HackingGame_ConvertCharIndex(selected.pos);
+          presponseText = BSFixedStringCS_QString(&selected.text);
           const HackWord &current = HackingGame_GameWordMap[HackingGame_uiCurWordIndex];
           unsigned next = (current.pos / 12 + 1) * 12;
           if (next - current.pos >= HackingGame_uiWordSize) {
@@ -2631,22 +2631,22 @@ void Update(unsigned __int64 auiTime) {
           UIUtils_PlayMenuSound_char("UITerminalCharMultiple");
         } else {
           unsigned start = HackingGame_uiCurIndex;
-          mainIndex = HackingGame_ConvertCharIndex(start);
+          iselectionIndexMain = HackingGame_ConvertCharIndex(start);
           if (HackingGame_uiBonusEndIndex < 384) {
             memset(cselectionMain, 0, sizeof cselectionMain);
             memcpy_s(cselectionMain, sizeof cselectionMain,
-                     &HackingGame_strGameBoard.c_str()[mainIndex],
+                     &HackingGame_strGameBoard.c_str()[iselectionIndexMain],
                      HackingGame_uiBonusEndIndex - start + 1);
             UIUtils_PlayMenuSound_char("UITerminalCharMultiple");
           } else {
-            cselectionMain[0] = HackingGame_strGameBoard[mainIndex];
+            cselectionMain[0] = HackingGame_strGameBoard[iselectionIndexMain];
             cselectionMain[1] = 0;
             UIUtils_PlayMenuSound_char("UITerminalCharSingle");
           }
-          response = cselectionMain;
+          presponseText = cselectionMain;
         }
-        HackingGame_SetHighlight(mainIndex, cselectionMain, runover, cselectionRunover);
-        TerminalMenu_SetResponseText(HackingGame_pmenu, response, 5000);
+        HackingGame_SetHighlight(iselectionIndexMain, cselectionMain, runover, cselectionRunover);
+        TerminalMenu_SetResponseText(HackingGame_pmenu, presponseText, 5000);
       }
       HackingGame_ucFlags &= ~2;
     }
@@ -3630,19 +3630,19 @@ struct ExtraDataList
 
 void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arFunc)
 {
-    HoldNode* node;
+    HoldNode* pextra;
     {
         HoldGuard guard(reinterpret_cast<HoldLock*>(&lock));
-        node = BaseExtraList_GetExtraData(&pool, 0x50);
+        pextra = BaseExtraList_GetExtraData(&pool, 0x50);
     }
-    if (node)
+    if (pextra)
     {
         uint8_t flag = 1;
         HoldArgs args;
         args.owner = arFunc;
-        args.node = node;
+        args.node = pextra;
         args.flag = &flag;
-        BSTArray_ForEach_lambda_9adff059(&node->body, &args);
+        BSTArray_ForEach_lambda_9adff059(&pextra->body, &args);
     }
 }
 }   // namespace ns_ExtraDataList_ForEachLinkedRef_lambda_8a3e806b

@@ -978,14 +978,14 @@ public:
 
 void TESCombatStyle::InitializeData() {
     if (BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->HasDefaultStyle()) {
-        TESCombatStyle* def = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->defaultStyle;
-        if (def) {
-            data20 = def->data20;
-            data7C = def->data7C;
-            dataA8 = def->dataA8;
-            LongRangeData_fRangeMult = def->LongRangeData_fRangeMult;
-            CoverData_fCoverSearchDistanceMult = def->CoverData_fCoverSearchDistanceMult;
-            dataC0 = def->dataC0;
+        TESCombatStyle* pdefaultCombatStyle = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->defaultStyle;
+        if (pdefaultCombatStyle) {
+            data20 = pdefaultCombatStyle->data20;
+            data7C = pdefaultCombatStyle->data7C;
+            dataA8 = pdefaultCombatStyle->dataA8;
+            LongRangeData_fRangeMult = pdefaultCombatStyle->LongRangeData_fRangeMult;
+            CoverData_fCoverSearchDistanceMult = pdefaultCombatStyle->CoverData_fCoverSearchDistanceMult;
+            dataC0 = pdefaultCombatStyle->dataC0;
         }
     }
 }

@@ -650,22 +650,22 @@ void BGSSceneActionNPCResponseDialogue::EndAction(BGSScene *apParentScene) {
     Actor *actor = spref.ptr->AsActor();
     if (!actor) {
       if (bActionComplete) {
-        ExtraSayToTopicInfo *extra = ExtraDataList_GetSayToExtra(spref.ptr->spExtraList);
-        if (extra) {
-          extra->bVoicePaused = true;
+        ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref.ptr->spExtraList);
+        if (psayextra) {
+          psayextra->bVoicePaused = true;
           spref.ptr->methods()->UpdateSayTo(spref.ptr, false);
         }
       }
     } else if (actor->pCurrentProcess) {
-      DialogueItem *greet = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
-      if (greet) {
-        DialogueResponse *response = greet->GetCurrentResponse();
-        if (response && response->bUseEmotionAnim)
+      DialogueItem *pitem = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
+      if (pitem) {
+        DialogueResponse *presponse = pitem->GetCurrentResponse();
+        if (presponse && presponse->bUseEmotionAnim)
           actor->methods()->StopCurrentDialogue(actor, false);
-        else if (greet->QOnLastResponse()) {
-          TESTopicInfo *info = greet->pTopicInfo;
+        else if (pitem->QOnLastResponse()) {
+          TESTopicInfo *info = pitem->pTopicInfo;
           if (info == GetCurrentTopicInfo(apParentScene))
-            greet->NextResponse();
+            pitem->NextResponse();
         }
       }
       if (TestFlag(12)) {
@@ -970,9 +970,9 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
       if (!TestFlag(14)) {
         bool canStart = true;
         if (actor->IsTalking() && actor->pCurrentProcess) {
-          DialogueItem *greet = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
-          if (greet) {
-            unsigned short subtype = greet->pTopic->subtype;
+          DialogueItem *pitem = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
+          if (pitem) {
+            unsigned short subtype = pitem->pTopic->subtype;
             if (subtype == 0x58 || subtype == 0x11 || subtype == 0x76)
               return;
           }
@@ -1017,18 +1017,18 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
         }
         if (!canStart)
           return;
-        AIProcess *process = actor->pCurrentProcess;
+        AIProcess *pprocess = actor->pCurrentProcess;
         if (!actor->IsTalking()) {
           if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, actor))
             return;
           if (PlayerCharacter_GetChallengeTestInfo(pPlayer_2) &&
               !TESTopicInfo_GetSuccessLevel(PlayerCharacter_GetChallengeTestInfo(pPlayer_2)))
             SendHUDMessage_ShowHUDMessage(sSpeechChallengeFailed_uValue_str, 0, true, true);
-          TESTopicInfo *info = BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo(this, apParentScene);
-          if (info) {
-            pCurrentTopic = info->pTopic;
+          TESTopicInfo *pinfo = BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo(this, apParentScene);
+          if (pinfo) {
+            pCurrentTopic = pinfo->pTopic;
             iFlags |= 1u << 14;
-            if (process && AIProcess_ProcessGreet_TESTopic(process, actor, info->pTopic, info,
+            if (pprocess && AIProcess_ProcessGreet_TESTopic(pprocess, actor, pinfo->pTopic, pinfo,
                                          false, false, false, false)) {
               MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
               MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);

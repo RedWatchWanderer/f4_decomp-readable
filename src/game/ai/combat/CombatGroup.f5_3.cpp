@@ -257,7 +257,7 @@ bool CombatGroup::FindSearchLocation(Actor* apMember, unsigned int auiMinPriorit
     {
         CombatController* pCombatController = apMember->pCombatController;
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hmember = apMember->GetActorHandle();
-        const float fRadius = apMember->GetRadius();
+        const float fmemberRadius = apMember->GetRadius();
         const float fSpeed = CombatPath::CalculateSpeed(apMember, CombatPath::SPEED_RUN);
         float fBestScore = pCombatSearchLocationPriorityScoreArray[auiMinPriority]->uValue.f;
         unsigned int uiBestIndex = -1;
@@ -265,21 +265,21 @@ bool CombatGroup::FindSearchLocation(Actor* apMember, unsigned int auiMinPriorit
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
         for (unsigned int uiIndex = 0; uiIndex < SearchLocations.QSize(); ++uiIndex)
         {
-            const CombatSearchLocation& rSearchLocation = SearchLocations[uiIndex];
-            if (!rSearchLocation.QValid())
+            const CombatSearchLocation& searchLoc = SearchLocations[uiIndex];
+            if (!searchLoc.QValid())
                 continue;
 
-            const float fScore = rSearchLocation.GetScore();
+            const float fScore = searchLoc.GetScore();
             if (fScore < fBestScore)
                 continue;
-            if (rSearchLocation.QTimeStamp() < afMinTime || rSearchLocation.QTimeStamp() >= afMaxTime)
+            if (searchLoc.QTimeStamp() < afMinTime || searchLoc.QTimeStamp() >= afMaxTime)
                 continue;
 
-            if (pCombatController && !pCombatController->CheckMovement(rSearchLocation.WorldLoc, rSearchLocation.fRadius))
+            if (pCombatController && !pCombatController->CheckMovement(searchLoc.WorldLoc, searchLoc.fRadius))
                 continue;
 
-            const float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apMember, rSearchLocation.WorldLoc.Point);  // Q14: the squared distance to the candidate location, kept for the bytes (695 B with it, 689 B with the distance call inlined into the threat check; the PDB lists no such local)
-            if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(hmember, rSearchLocation.WorldLoc.Point, fRadius,
+            const float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apMember, searchLoc.WorldLoc.Point);  // Q14: the squared distance to the candidate location, kept for the bytes (695 B with it, 689 B with the distance call inlined into the threat check; the PDB lists no such local)
+            if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(hmember, searchLoc.WorldLoc.Point, fmemberRadius,
                                                        sqrtf(fDistanceSquared) / fSpeed))
                 continue;
 

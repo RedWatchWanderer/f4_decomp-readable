@@ -111,12 +111,12 @@ void ImageSpaceEffectRefraction::Setup(ImageSpaceManager* apManager, ImageSpaceE
 {
     SetEffectCount(1);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 3);
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    ImageSpaceShader* shader = ImageSpaceShader::FromEffect(apManager->GetEffect(80));
-    param->ResizeConstantGroup(shader->iConstantGroups - 1, shader->iConstantCount);
-    kEffectParams.SetAt(0, param);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
+    ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(80));
+    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    kEffectParams.SetAt(0, pparam);
     SetEffectInputs(0, 1, 2, static_cast<BSGraphics::TextureFilterMode>(1), static_cast<BSGraphics::TextureFilterMode>(0));
-    SetEffect(0, shader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(param), 0);
+    SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
     ImageSpaceTexture_SetTextureRenderTarget(kRefractionData, 14);
     ImageSpaceEffectRefraction_bActive = false;
 }

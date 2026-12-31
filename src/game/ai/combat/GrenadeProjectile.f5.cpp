@@ -149,9 +149,9 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
 {
     bCollisionGroupReset = false;
     cFormType = 0x44;
-    MagicCaster* pCaster = DetermineMagicCaster();   // the caster the shot came from, a call result used twice (the PDB lists no such local)
+    MagicCaster* pcaster = DetermineMagicCaster();   // the caster the shot came from, a call result used twice (the PDB lists no such local)
     BGSProjectile* pProjectileBase = GetProjectileBase();   // the projectile form, a call result used for the flag test and the proximity (the PDB lists no such local)
-    if (pProjectileBase->IsFlagSet(BGSProjectile::EXPLOSION_ALT_TRIGGER) && pProjectileBase->Data.explosionProximity > 0.0f && pCaster) {
+    if (pProjectileBase->IsFlagSet(BGSProjectile::EXPLOSION_ALT_TRIGGER) && pProjectileBase->Data.explosionProximity > 0.0f && pcaster) {
         NiPoint3 refAngle = NiPoint3::ZERO;
         NiMatrix3 rot;
         NiPoint3 pickOrigin;
@@ -163,7 +163,7 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
             if (fabsf(up.z) < SQRT_2_OVER_2) {
                 axis = NiPoint3::UNIT_Z;
             } else {
-                pCaster->GetDefaultProjectileOrigin(pickOrigin, 0);
+                pcaster->GetDefaultProjectileOrigin(pickOrigin, 0);
                 axis = arLaunchData.Origin - pickOrigin;
                 if (up.z < 0.0f)
                     fSign = -1.0f;

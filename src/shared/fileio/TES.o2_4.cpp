@@ -460,15 +460,15 @@ BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
         short minY = CellCoordinate(world->MinimumCoords.y);
         short maxX = CellCoordinate(world->MaximumCoords.x);
         short maxY = CellCoordinate(world->MaximumCoords.y);
-        const char* name = world->names->GetFullName(world);
-        if (name && *name) world->methods->GetFormEditorID(world);
-        short step = uGridsToLoad_uValue_str;
-        for (short x = minX; x < maxX; x += step) {
-            for (short y = minY; y < maxY; y += step) {
+        const char* pworldSpaceName = world->names->GetFullName(world);
+        if (pworldSpaceName && *pworldSpaceName) world->methods->GetFormEditorID(world);
+        short usgridsToLoad = uGridsToLoad_uValue_str;
+        for (short x = minX; x < maxX; x += usgridsToLoad) {
+            for (short y = minY; y < maxY; y += usgridsToLoad) {
                 unsigned key = (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y);
-                TESObjectCELL* cell = TESWorldSpace_GetCellFromKey(world, key);
-                if (!cell) cell = TESWorldSpace_LoadCell(world, x, y);
-                if (cell) TES_TestCell(tes_2, cell, testFlags, testStartTime);
+                TESObjectCELL* pcell = TESWorldSpace_GetCellFromKey(world, key);
+                if (!pcell) pcell = TESWorldSpace_LoadCell(world, x, y);
+                if (pcell) TES_TestCell(tes_2, pcell, testFlags, testStartTime);
             }
         }
     }

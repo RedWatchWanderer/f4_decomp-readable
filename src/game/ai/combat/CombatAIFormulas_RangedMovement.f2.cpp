@@ -35,9 +35,9 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
 {
     CombatAIFormulas_CalcActiveOptimalRanges(apActor, arTargetLocation, arOptimalRange);
     float rangeDifference = arOptimalRange.fMaxRange - arOptimalRange.fMinRange;
-    float offensiveMultOffset = CombatAIFormulas_CalcOffensiveMultOffset(apActor);
-    float minRangeOffsetMult = CombatAIFormulas_Interpolate_3(offensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
-    float maxRangeOffsetMult = CombatAIFormulas_Interpolate_3(offensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
+    float foffensiveMultOffset = CombatAIFormulas_CalcOffensiveMultOffset(apActor);
+    float minRangeOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
+    float maxRangeOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
     float maxRangeOffsetMin = fCombatOptimalMaxRangeOffsetMin_uValue_str;
     float minRange = arOptimalRange.fMinRange;
     float maxRange = arOptimalRange.fMaxRange;
@@ -242,15 +242,15 @@ public:
 void Actor::CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* arTargetLocation, CombatRange* arOptimalRange)
 {
     if (pCombatController) {
-        CombatInventory* data = pCombatController->pCombatInventory;
+        CombatInventory* pinventory = pCombatController->pCombatInventory;
         float low = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
-        low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->fActorExtents, data->fActorCollisionExtents));
-        float top = Unknown_Max(data->fMaxRange - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->fActorCollisionExtents);
+        low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + pinventory->fActorExtents, pinventory->fActorCollisionExtents));
+        float top = Unknown_Max(pinventory->fMaxRange - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, pinventory->fActorCollisionExtents);
         low = Unknown_Max(low, (arTargetLocation->z - data_Location_z) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);
         low = Unknown_Min(low, top);
-        float high = Unknown_Min(fCombatOptimalActiveMaxRangeOffset_uValue_str + data->fOptimalMaxRange, fCombatOptimalActiveMaxRangeMax_uValue_str);
+        float high = Unknown_Min(fCombatOptimalActiveMaxRangeOffset_uValue_str + pinventory->fOptimalMaxRange, fCombatOptimalActiveMaxRangeMax_uValue_str);
         arOptimalRange->fMaxRange = high;
-        float value = Unknown_Max(data->fOptimalMinRange - fCombatOptimalActiveMinRangeOffset_uValue_str - low, 0.0f) * fCombatOptimalActiveMinRangeMult_uValue_str + low;
+        float value = Unknown_Max(pinventory->fOptimalMinRange - fCombatOptimalActiveMinRangeOffset_uValue_str - low, 0.0f) * fCombatOptimalActiveMinRangeMult_uValue_str + low;
         value = Unknown_Min(value, high);
         arOptimalRange->fMinRange = value;
         high = Unknown_Min(high, GetLimit());

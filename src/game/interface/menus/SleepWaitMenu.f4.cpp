@@ -919,8 +919,8 @@ void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> ahFur
         if (pPlayer_2->CanPassTime(0, true, false)) {
             ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu())) {
-                SleepWaitRequest* request = new SleepWaitRequest(ahFurnitureRef, abSleeping);
-                BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QSleepWaitMenu(), kShow, request);
+                SleepWaitRequest* pparams = new SleepWaitRequest(ahFurnitureRef, abSleeping);
+                BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QSleepWaitMenu(), kShow, pparams);
             }
         }
     } else {

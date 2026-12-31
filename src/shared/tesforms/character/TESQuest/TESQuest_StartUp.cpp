@@ -602,11 +602,11 @@ void TESQuest::StartUp()
                             }
                             else if (!spref->GetLinkedRef(0))
                             {
-                                BGSLocation* pLocation = spref->spExtraList.pPtr->GetLocation();
-                                if (pLocation)
+                                BGSLocation* prefloc = spref->spExtraList.pPtr->GetLocation();
+                                if (prefloc)
                                 {
                                     if (addedrefs.AddElementUnique(spref->GetFormID()))
-                                        spPromoteTask->AddReference(spref->GetFormID(), pLocation);
+                                        spPromoteTask->AddReference(spref->GetFormID(), prefloc);
                                 }
                                 else
                                 {

@@ -641,16 +641,16 @@ public:
 
 uint32_t Cls::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 aFunctor, uint8_t abFreeMemory)
 {
-    Elem119* e = (Elem119*)f20;
-    if (e) {
-        uint32_t i = f04;
-        while (i != 0) {
-            --i;
-            if (e->f08 != 0) {
-                aFunctor(e, (char*)e + 2);
-                e->f08 = 0;
+    Elem119* pentry = (Elem119*)f20;
+    if (pentry) {
+        uint32_t uisize = f04;
+        while (uisize != 0) {
+            --uisize;
+            if (pentry->f08 != 0) {
+                aFunctor(pentry, (char*)pentry + 2);
+                pentry->f08 = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(f18, f20);

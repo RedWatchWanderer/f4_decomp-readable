@@ -161,10 +161,10 @@ public:
     static bool IsSuppressing(Actor*);
 };
 bool CombatTacticalUtilities::IsSuppressing(Actor* actor) {
-    CombatSuppressiveFireBehavior* behavior = 0;
+    CombatSuppressiveFireBehavior* psuppressiveFireBehavior = 0;
     return actor->combatController &&
-        actor->combatController->blackboard->Get(CombatSuppressiveFireBehaviorKey, behavior) &&
-        behavior && behavior->first && behavior->participants >= (behavior->first == behavior->second ? 1u : 2u);
+        actor->combatController->blackboard->Get(CombatSuppressiveFireBehaviorKey, psuppressiveFireBehavior) &&
+        psuppressiveFireBehavior && psuppressiveFireBehavior->first && psuppressiveFireBehavior->participants >= (psuppressiveFireBehavior->first == psuppressiveFireBehavior->second ? 1u : 2u);
 }
 }   // namespace ns_CombatTacticalUtilities_IsSuppressing
 
@@ -193,10 +193,10 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
 bool CombatTacticalUtilities_CanRequestSuppressiveFire(Actor* apActor)
 {
-    CombatController* middle = apActor->pCombatController;
-    return middle != nullptr &&
-           (middle->pCombatGroup->MemberArray_iSize > 1 ||
-            (middle->uiRegisteredEvents & (1 << CombatEventT_CombatSuppressiveFireRequest_uiEventID)) > 0);
+    CombatController* pcombatController = apActor->pCombatController;
+    return pcombatController != nullptr &&
+           (pcombatController->pCombatGroup->MemberArray_iSize > 1 ||
+            (pcombatController->uiRegisteredEvents & (1 << CombatEventT_CombatSuppressiveFireRequest_uiEventID)) > 0);
 }
 }   // namespace ns_CombatTacticalUtilities_CanRequestSuppressiveFire
 
@@ -462,17 +462,17 @@ bool CombatUtilities_IsActorUsingRanged(Actor* object);
 
 bool CombatTacticalUtilities_CheckPartner(Checker* self, Actor& object, Options flags)
 {
-    bool result = true;
-    if (result && flags.Has1())
+    bool bresult = true;
+    if (bresult && flags.Has1())
     {
         if (object.pCombatController->pCombatState->bTarget360LOS != 0)
-            result = false;
+            bresult = false;
     }
     if ((!flags.Has2() || CombatUtilities_IsActorUsingRanged(&object)) && (!flags.Has3() || CombatUtilities_IsActorUsingMelee(&object)) && (!flags.Test() || CombatTacticalUtilities_CheckPartnerMovement(self, &object)))
     {
         if (CombatController_IsFleeing(object.pCombatController))
-            result = false;
-        return result;
+            bresult = false;
+        return bresult;
     }
     return false;
 }
@@ -1046,14 +1046,14 @@ uint32_t ArrayPartitionRecursive_CombatController(SortedArray10* array, SortComp
 void ArrayQuickSortRecursive_CombatController(SortedArray10* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        uint32_t pivot = ArrayPartitionRecursive_CombatController(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_CombatController(arArray, arFunctor, aiLowIndex, pivot - 1);
+        uint32_t pivotPosition = ArrayPartitionRecursive_CombatController(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition > 0) {
+            ArrayQuickSortRecursive_CombatController(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivot >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = pivot + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_CombatController

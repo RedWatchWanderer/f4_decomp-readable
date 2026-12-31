@@ -130,12 +130,12 @@ bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsig
                                           TESObjectREFR *apSelf, FormOrInventoryObj arg1, int arg2,
                                           bool arg3, TESObjectREFR *arg4) {
     TESForm *form = arg1.GetForm();
-    TESObjectREFR *container = arg1.GetContainer();
+    TESObjectREFR *pcontainer = arg1.GetContainer();
     bool result = true;
     bool returnNone = true;
-    if (!form && !container) {
+    if (!form && !pcontainer) {
         BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, str_Cannot_remove_None_from_a_container, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
-    } else if (!container || container == apSelf) {
+    } else if (!pcontainer || pcontainer == apSelf) {
         RemoveItemFunctor *functor = new RemoveItemFunctor(
             apVM, auiStackID, static_cast<InventoryReference *>(apSelf)->TESObjectREFR_GetHandle(),
             arg1.GetUniqueID(), FormID(form),

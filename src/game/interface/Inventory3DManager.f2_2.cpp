@@ -343,14 +343,14 @@ struct XOffsetEval {
 float BinarySearch_lambda_971a2f08(float aMin, float aMax, float aGranularity, const XOffsetEval& arEval)
 {
     while (aMax - aMin > aGranularity) {
-        const float fMid = (aMin + aMax) * 0.5f;
-        const int iResult = arEval(fMid);
+        const float mid = (aMin + aMax) * 0.5f;
+        const int iResult = arEval(mid);
         if (iResult < 0)
-            aMin = fMid;
+            aMin = mid;
         else if (iResult > 0)
-            aMax = fMid;
+            aMax = mid;
         else
-            aMin = aMax = fMid;
+            aMin = aMax = mid;
     }
     return (aMin + aMax) * 0.5f;
 }

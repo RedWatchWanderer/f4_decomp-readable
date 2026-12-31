@@ -64,43 +64,43 @@ bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, un
 
 RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
                           unsigned aiFlagsNotSet, bool abSortByEffectName) {
-  RecordList *result = new RecordList;
-  for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->next) {
-    EffectSetting *entry = source->item;
-    if (!entry)
+  RecordList *presult = new RecordList;
+  for (RecordList *pnode = &EffectSettingCollection_Instance; pnode; pnode = pnode->next) {
+    EffectSetting *peffect = pnode->item;
+    if (!peffect)
       break;
-    if (apFilter && !EffectSetting_FilterCompare(entry, apFilter, abAnyFlags, aiFlagsNotSet))
+    if (apFilter && !EffectSetting_FilterCompare(peffect, apFilter, abAnyFlags, aiFlagsNotSet))
       continue;
     if (abSortByEffectName) {
       bool inserted = false;
-      RecordList *node = result;
+      RecordList *node = presult;
       RecordList *previous = 0;
       while (node && !inserted) {
         if (!node->item) {
-          node->item = entry;
+          node->item = peffect;
           inserted = true;
-        } else if (strcmp(entry->displayName.name(),
+        } else if (strcmp(peffect->displayName.name(),
                           node->item->displayName.name()) <= 0) {
           if (!previous) {
-            result->addHead(entry);
+            presult->addHead(peffect);
           } else {
-            RecordList *added = new RecordList(entry);
+            RecordList *added = new RecordList(peffect);
             previous->next = added;
             added->next = node;
           }
           inserted = true;
         } else if (!node->next) {
-          node->next = new RecordList(entry);
+          node->next = new RecordList(peffect);
           inserted = true;
         }
         previous = node;
         node = node->next;
       }
     } else {
-      result->addHead(entry);
+      presult->addHead(peffect);
     }
   }
-  return result;
+  return presult;
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSettings_uint
 
@@ -171,10 +171,10 @@ static __forceinline int CompareNames(EffectSetting& left, EffectSetting& right)
 // src: PC_PDB_2019 0x140072420
 BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpleList<EffectSetting*> const& aExclusionList, bool abSortByEffectName)
 {
-    EffectSettingList* result = new EffectSettingList;
+    EffectSettingList* presult = new EffectSettingList;
 
-    for (EffectSettingList* node = &EffectSettingCollection_Instance; node; node = node->GetNext()) {
-        EffectSetting* setting = node->m_item;
+    for (EffectSettingList* pnode = &EffectSettingCollection_Instance; pnode; pnode = pnode->GetNext()) {
+        EffectSetting* setting = pnode->m_item;
         if (!setting)
             break;
 
@@ -183,7 +183,7 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
 
         if (abSortByEffectName) {
             bool added = false;
-            EffectSettingList* current = result;
+            EffectSettingList* current = presult;
             EffectSettingList* previous = 0;
             for (; current && !added; current = current->GetNext()) {
                 if (!current->m_item) {
@@ -191,7 +191,7 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
                     added = true;
                 } else if (CompareNames(*setting, *current->m_item) <= 0) {
                     if (!previous) {
-                        result->AddHead(setting);
+                        presult->AddHead(setting);
                     } else {
                         EffectSettingList* inserted = new EffectSettingList(setting);
                         previous->m_pkNext = inserted;
@@ -205,11 +205,11 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
                 previous = current;
             }
         } else {
-            result->AddHead(setting);
+            presult->AddHead(setting);
         }
     }
 
-    return result;
+    return presult;
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList
 
@@ -273,9 +273,9 @@ extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name)
 
 bool EffectSettingCollection_IsEffectDisabled(const char* apEffectID)
 {
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(apEffectID);
-    if (setting)
-        return setting->IsNamedStateEnabled();
+    EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(apEffectID);
+    if (peffect)
+        return peffect->IsNamedStateEnabled();
     return false;
 }
 }   // namespace ns_EffectSettingCollection_IsEffectDisabled
@@ -287,9 +287,9 @@ extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name)
 
 void EffectSettingCollection_DisableEffect(const char* apEffectID)
 {
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(apEffectID);
-    if (setting)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) |= 0x1000000;
+    EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(apEffectID);
+    if (peffect)
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(peffect) + 0x70) |= 0x1000000;
 }
 }   // namespace ns_EffectSettingCollection_DisableEffect
 
@@ -299,9 +299,9 @@ extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name)
 
 void EffectSettingCollection_EnableEffect(const char* name)
 {
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
-    if (setting)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) &= ~0x1000000u;
+    EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(name);
+    if (peffect)
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(peffect) + 0x70) &= ~0x1000000u;
 }
 
 // @f4 0x140072810  shared/magic/EffectSettingCollection.cpp:198

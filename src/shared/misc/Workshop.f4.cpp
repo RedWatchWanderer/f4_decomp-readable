@@ -310,8 +310,8 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
 {
     arScrapped = 0;
     arStored = 0;
-    bool bworkshopMode = Workshop_bEnabled;
-    if (!bworkshopMode)
+    bool wasActive = Workshop_bEnabled;
+    if (!wasActive)
     {
         TESObjectREFR* pworkshop = FindNearestValidWorkshop(*pPlayer_2);
         if (pworkshop)
@@ -366,7 +366,7 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
                 TESObjectCELL_ForEachReference_lambda_0d86108d(psky, functor);
         }
     }
-    if (!bworkshopMode)
+    if (!wasActive)
         Workshop_hCurrentWorkshop = BSPointerHandle<TESObjectREFR>();
 }
 }   // namespace ns_Workshop_ScrapAll
@@ -721,8 +721,8 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
 {
     arDrawCount = 0;
     arTriangleCount = 0;
-    const bool bForcedOff = Workshop_bEnabled;
-    if (!bForcedOff) {
+    const bool wasActive = Workshop_bEnabled;
+    if (!wasActive) {
         TESObjectREFR* pWorkshop = FindNearestValidWorkshop(*pPlayer_2);
         if (pWorkshop) {
             const bool bBlocked = !Workshop_bEnabled && pWorkshop->IsActivationBlocked() && !PlayerCharacter::IsGodMode();
@@ -742,7 +742,7 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
         LoadedCountsFunctor kFunctor = {&spworkshop, &arDrawCount, &arTriangleCount};
         BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(Main_pObjectLOD, kFunctor);
     }
-    if (!bForcedOff) {
+    if (!wasActive) {
         Workshop_hCurrentWorkshop = BSUntypedPointerHandle_21_5_hNull;
     }
 }
@@ -861,8 +861,8 @@ Workshop::AssignmentCategory Workshop::GetAssignmentCategoryForActor(TESObjectRE
     AssignmentCategory category = kAssignmentNone;
     if (Workshop_WorkshopResourceProvisionerAVObject_pForm && arActor.GetValue(*Workshop_WorkshopResourceProvisionerAVObject_pForm) > 0.0f) {
         category = kAssignmentArtillery;
-    } else if (TESObjectREFR* pLinkedRef = arActor.spExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true)) {
-        if (WorkshopExtraData* pWorkshopExtra = static_cast<WorkshopExtraData*>(pLinkedRef->spExtraList->GetByType(0x51))) {
+    } else if (TESObjectREFR* pworkbench = arActor.spExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true)) {
+        if (WorkshopExtraData* pWorkshopExtra = static_cast<WorkshopExtraData*>(pworkbench->spExtraList->GetByType(0x51))) {
             AssignmentCategoryFinder finder = { &arActor, &category };
             BSTArray_ForEach_lambda_a51ed7bf(&pWorkshopExtra->kWorkshopData, &finder);
         }
@@ -1240,15 +1240,15 @@ extern bool Workshop_ExtraData_IsPowered(void* e, TESObjectREFR* self);
 
 // src: PC_PDB_2019 0x1401f2f60
 bool LocalFn(TESObjectREFR* arRefr) {
-    TESObjectREFR* other = ExtraDataList_GetLinkedRef(arRefr->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
-    if (other) {
-        ExtraDataList* inner = other->spExtraList;
-        void* e;
+    TESObjectREFR* pworkshop = ExtraDataList_GetLinkedRef(arRefr->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
+    if (pworkshop) {
+        ExtraDataList* inner = pworkshop->spExtraList;
+        void* pworkshopExtra;
         {
             ScopedReadLock guard(&inner->lock20);
-            e = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
+            pworkshopExtra = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
         }
-        if (e && Workshop_ExtraData_IsPowered(e, arRefr)) {
+        if (pworkshopExtra && Workshop_ExtraData_IsPowered(pworkshopExtra, arRefr)) {
             return true;
         }
     }
@@ -1594,12 +1594,12 @@ inline ExtraData* GetWorkshopExtraData(TESObjectREFR& workshop) {
 bool HaveSharedPowerGrid(TESObjectREFR& arRefr1, TESObjectREFR& arRefr2) {
     TESObjectREFR* workshop = GetWorkshop(arRefr1);
     ExtraData* firstExtra = workshop ? GetWorkshopExtraData(*workshop) : nullptr;
-    PowerUtils::PowerGrid* firstGrid = firstExtra ? firstExtra->GetPowerGrid(arRefr1) : nullptr;
-    TESObjectREFR* otherWorkshop = firstGrid ? GetWorkshop(arRefr2) : nullptr;
-    ExtraData* secondExtra = otherWorkshop && otherWorkshop != workshop
-        ? GetWorkshopExtraData(*otherWorkshop) : firstExtra;
+    PowerUtils::PowerGrid* pgrid1 = firstExtra ? firstExtra->GetPowerGrid(arRefr1) : nullptr;
+    TESObjectREFR* pworkshop2 = pgrid1 ? GetWorkshop(arRefr2) : nullptr;
+    ExtraData* secondExtra = pworkshop2 && pworkshop2 != workshop
+        ? GetWorkshopExtraData(*pworkshop2) : firstExtra;
     PowerUtils::PowerGrid* secondGrid = secondExtra ? secondExtra->GetPowerGrid(arRefr2) : nullptr;
-    return firstGrid && firstGrid == secondGrid;
+    return pgrid1 && pgrid1 == secondGrid;
 }
 }
 }   // namespace ns_Workshop_HaveSharedPowerGrid
@@ -1871,9 +1871,9 @@ bool IsLocationWithinBuildableArea(const TESObjectREFR& arWorkshop, const NiPoin
 
     NiPoint3 center = arWorkshop.position;
     float radius = Workshop_fItemPlacementRadius_uValue_str;
-    if (const BGSLocation* area = FindLocation()) {
-        radius = area->worldLocationRadius;
-        const ObjectRefHandle markerHandle = area->worldLocationMarker;
+    if (const BGSLocation* plocation = FindLocation()) {
+        radius = plocation->worldLocationRadius;
+        const ObjectRefHandle markerHandle = plocation->worldLocationMarker;
         NiPointer<TESObjectREFR> spmarker;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(markerHandle, spmarker);
         if (spmarker.get())
@@ -2958,15 +2958,15 @@ extern void* Workshop_ExtraData_GetPowerGrid(void* e, TESObjectREFR* self);
 
 // src: PC_PDB_2019 0x1401fb7d0
 bool LocalFn(TESObjectREFR* arRefr) {
-    TESObjectREFR* other = ExtraDataList_GetLinkedRef(arRefr->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
-    if (other) {
-        ExtraDataList* inner = other->spExtraList;
-        void* e;
+    TESObjectREFR* pworkshop = ExtraDataList_GetLinkedRef(arRefr->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
+    if (pworkshop) {
+        ExtraDataList* inner = pworkshop->spExtraList;
+        void* pextra;
         {
             ScopedReadLock guard(&inner->lock20);
-            e = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
+            pextra = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
         }
-        if (e && Workshop_ExtraData_GetPowerGrid(e, arRefr)) {
+        if (pextra && Workshop_ExtraData_GetPowerGrid(pextra, arRefr)) {
             return true;
         }
     }
@@ -3925,7 +3925,7 @@ bool UpdateSpline(const Workshop::ContextData* apContext, TESObjectREFR& arSplin
 // Updates a spline from the two references its power links connect.
 bool SplineUtils::UpdateSpline(const Workshop::ContextData* apContext, TESObjectREFR& arSpline)
 {
-    bool bUpdated = false;
+    bool result = false;
     BSPointerHandle<TESObjectREFR> hendpoint2 = BSUntypedPointerHandle_21_5_hNull;
     BSPointerHandle<TESObjectREFR> hendpoint1 = BSUntypedPointerHandle_21_5_hNull;
     unsigned int linkType1 = 0;
@@ -3937,8 +3937,8 @@ bool SplineUtils::UpdateSpline(const Workshop::ContextData* apContext, TESObject
     NiPointer<TESObjectREFR> spendPoint2;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hendpoint2, spendPoint2);
     if (spendPoint1 && spendPoint2)
-        bUpdated = UpdateSpline(apContext, arSpline, *spendPoint1, linkType1, *spendPoint2, linkType2);
-    return bUpdated;
+        result = UpdateSpline(apContext, arSpline, *spendPoint1, linkType1, *spendPoint2, linkType2);
+    return result;
 }
 }   // namespace ns_SplineUtils_UpdateSpline_Workshop
 
@@ -5008,9 +5008,9 @@ void ScrapReference(const ContextData &arContext, RefrPtr &arspScrapRef,
          arspScrapRef.p->baseObject->cFormType == 0x1f) &&
         TESObjectREFR_GetInventoryCount(arspScrapRef.p, true, false)) {
       TESObjectREFR *item = arspScrapRef.p;
-      Actor *ash = Workshop_GetAshpileActor(item);
-      if (ash)
-        item = ash;
+      Actor *pscrapActor = Workshop_GetAshpileActor(item);
+      if (pscrapActor)
+        item = pscrapActor;
       BSSimpleList<Handle> *list = ExtraDataList_GetDroppedItemList(item->spExtraList);
       if (list) {
         auto node = list;
@@ -7336,16 +7336,16 @@ namespace Workshop
 // src: PC_PDB_2019 0x140213170
 bool Workshop::CanScrapPlacementRef(bool aExcludeSelectableItems)
 {
-    bool bResult = false;
+    bool canScrap = false;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hPlacementItem, spref);
     if (spref)
     {
         NiPointer<TESObjectREFR> spworkshop;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
-        bResult = CanScrapPlacementRef(spworkshop, spref, aExcludeSelectableItems);
+        canScrap = CanScrapPlacementRef(spworkshop, spref, aExcludeSelectableItems);
     }
-    return bResult;
+    return canScrap;
 }
 }   // namespace ns_Workshop_CanScrapPlacementRef
 
@@ -12940,10 +12940,10 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const TESDestructi
     if (spRef) {
         TESObjectREFR* pWorkshop = spRef->pExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
         if (pWorkshop) {
-            bool bNeedsRepair = ItemNeedsRepair(spRef);
-            bool bDestroyed = arEvt.uiEndingStage == 0 && arEvt.uiStartingStage > 0;
-            if (bNeedsRepair || bDestroyed) {
-                TaskQueueInterface_pInstance->QueueProcessWorkshopDestructionEvent(*pWorkshop, *spRef, bNeedsRepair, bDestroyed);
+            bool bdestroyed = ItemNeedsRepair(spRef);
+            bool brepaired = arEvt.uiEndingStage == 0 && arEvt.uiStartingStage > 0;
+            if (bdestroyed || brepaired) {
+                TaskQueueInterface_pInstance->QueueProcessWorkshopDestructionEvent(*pWorkshop, *spRef, bdestroyed, brepaired);
             }
         }
     }

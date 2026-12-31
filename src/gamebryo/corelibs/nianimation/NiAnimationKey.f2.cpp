@@ -79,31 +79,31 @@ void NiAnimationKey::GuaranteeKeyAtStartAndEnd(KeyContent eContent, KeyType eTyp
     if (eType == EULERKEY)
     {
         // Euler keys hold three float key arrays; fix each one up.
-        NiEulerRotKey* pkEuler = (NiEulerRotKey*)pkKeys;
+        NiEulerRotKey* pkERKey = (NiEulerRotKey*)pkKeys;
         for (unsigned int i = 0; i < 3; i++)
         {
-            NiAnimationKey* pkERKeys = pkEuler->m_apkKeys[i];
-            unsigned int uiNumERKeys = pkEuler->m_uiNumKeys[i];
-            KeyType eERType = pkEuler->m_eType[i];
+            NiAnimationKey* pkERKeys = pkERKey->m_apkKeys[i];
+            unsigned int uiNumERKeys = pkERKey->m_uiNumKeys[i];
+            KeyType eERType = pkERKey->m_eType[i];
             if (uiNumERKeys)
             {
                 GuaranteeKeyAtStartAndEnd(FLOATKEY, eERType, pkERKeys, uiNumERKeys, fStartTime, fEndTime);
             }
-            pkEuler->m_apkKeys[i] = (NiFloatKey*)pkERKeys;
-            pkEuler->m_uiNumKeys[i] = uiNumERKeys;
-            pkEuler->m_eType[i] = eERType;
-            pkEuler->m_uiLastIdx[i] = 0;
-            pkEuler->m_ucSizes[i] = NiAnimationKey_ms_keysizes[FLOATKEY * NUMKEYTYPES + eERType];
+            pkERKey->m_apkKeys[i] = (NiFloatKey*)pkERKeys;
+            pkERKey->m_uiNumKeys[i] = uiNumERKeys;
+            pkERKey->m_eType[i] = eERType;
+            pkERKey->m_uiLastIdx[i] = 0;
+            pkERKey->m_ucSizes[i] = NiAnimationKey_ms_keysizes[FLOATKEY * NUMKEYTYPES + eERType];
         }
         return;
     }
 
-    InsertFunction pfnInsert = NiAnimationKey_ms_inserts[eContent * NUMKEYTYPES + eType];
+    InsertFunction fnInsert = NiAnimationKey_ms_inserts[eContent * NUMKEYTYPES + eType];
     if (uiNumKeys == 1 && pkKeys->m_fTime == fStartTime)
         return;
 
-    pfnInsert(fStartTime, pkKeys, uiNumKeys);
-    pfnInsert(fEndTime, pkKeys, uiNumKeys);
+    fnInsert(fStartTime, pkKeys, uiNumKeys);
+    fnInsert(fEndTime, pkKeys, uiNumKeys);
 }
 
 // @f4 0x142af1150  gamebryo/corelibs/nimain/NiQuaternion.inl:220

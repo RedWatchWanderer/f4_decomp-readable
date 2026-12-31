@@ -205,7 +205,7 @@ struct EntryRef
 bool PlayerControls::QAllowChangePOV() const
 {
     EntryRef entry;
-    uint8_t flag = 0;
+    uint8_t bblockChange = 0;
     if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x20))
         return false;
     if (!BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 8))
@@ -213,7 +213,7 @@ bool PlayerControls::QAllowChangePOV() const
     if (PlayerCamera_GetCameraTarget(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &entry.ptr)) {
         if (!(((entry.ptr->flags >> 14) & 0xf) - 6 & 0xfffffffd))
             return false;
-        if (entry.ptr->GetFlag(0x12, &flag) && flag)
+        if (entry.ptr->GetFlag(0x12, &bblockChange) && bblockChange)
             return false;
     }
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->limit > 0)
@@ -481,11 +481,11 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
   for (unsigned i = 0; i < ActionInterestedActorA.size; ++i) {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(static_cast<ActorHandle *>(ActionInterestedActorA.data)[i], spactor);
-    const bool ready =
+    const bool brunAttackAction =
         !spactor || !spactor->pCurrentProcess || !AIProcess_CurrentlyLoadingWeaponSet(spactor->pCurrentProcess);
     TESActionData actionData(aePriority, spactor, form, target, 0.0f);
-    bool acted = (!needsWeapon || ready) && actionData.DoIt();
-    if (!acted && target && ready) {
+    bool acted = (!needsWeapon || brunAttackAction) && actionData.DoIt();
+    if (!acted && target && brunAttackAction) {
       actionData.ClearAnimEvent();
       actionData.uiFlags &= ~3u;
       actionData.SetTargetRef(0);
@@ -503,13 +503,13 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
                       BGSObjectInstanceT<TESObjectWEAP>(0, 0));
         EquippedWeapon equipped(spControllingActor, weaponEquipIndex);
         const auto &weapon = equipped.get();
-        if (firing && ready && weapon.object() && weapon.object()->WeaponData.eType == 9 &&
+        if (firing && brunAttackAction && weapon.object() && weapon.object()->WeaponData.eType == 9 &&
             !(weapon.instanceData() ? weapon.instanceData()->isAutomatic()
                                     : weapon.object()->WeaponData.isAutomatic())) {
           TESAmmo *ammo = Actor_GetCurrentAmmo(spControllingActor, weaponEquipIndex);
-          unsigned count = Actor_GetCurrentAmmoCount(spControllingActor, weaponEquipIndex);
+          unsigned uicurrentAmmoCount = Actor_GetCurrentAmmoCount(spControllingActor, weaponEquipIndex);
           if (ammo) {
-            if (!count)
+            if (!uicurrentAmmoCount)
               DoAction(Reload, ActionInput::Normal);
           } else {
             DoAction(FireEmpty, ActionInput::Normal);
@@ -1356,8 +1356,8 @@ extern float fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;         // spe
 // src: PC_PDB_2019 0x140f44b50
 void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControlsMovementData& arNormalizedOutputData)
 {
-    TESForm* pForm = TESForm_GetFormByNumericID(aeNumericID);
-    Actor* pActor = pForm ? (pForm->cFormType == 0x41 ? static_cast<Actor*>(pForm) : 0) : 0;
+    TESForm* pcontrolledActor = TESForm_GetFormByNumericID(aeNumericID);
+    Actor* pActor = pcontrolledActor ? (pcontrolledActor->cFormType == 0x41 ? static_cast<Actor*>(pcontrolledActor) : 0) : 0;
     if (pActor)
     {
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && Actor_UseScreenSpaceMovement(pActor))
@@ -1387,10 +1387,10 @@ void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControl
         }
 
         // Crippled legs slow the actor down.
-        unsigned char eMobilityCrippled = Actor_GetMobilityCrippled(pActor);
-        if (eMobilityCrippled)
+        unsigned char ccrippled = Actor_GetMobilityCrippled(pActor);
+        if (ccrippled)
         {
-            float fSpeedMultiplier = eMobilityCrippled == 1 ? fPlayerMobilityOneLegCrippledSpeedMult_uValue_str : fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;
+            float fSpeedMultiplier = ccrippled == 1 ? fPlayerMobilityOneLegCrippledSpeedMult_uValue_str : fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;
             arNormalizedOutputData.fMovementSpeed *= fSpeedMultiplier;
         }
     }

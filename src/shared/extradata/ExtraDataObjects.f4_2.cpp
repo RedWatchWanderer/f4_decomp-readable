@@ -670,10 +670,10 @@ void ExtraActivateRef::Copy(BSExtraData* apCopy) {
         ExtraActivateRef* pCopy = static_cast<ExtraActivateRef*>(apCopy);
         FreeActivateList(&ParentList);
 
-        BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &pCopy->ParentList;
-        while (pNode && !IsActivateListEmpty(pNode)) {
-            REF_ACTIVATE_DATA* pSrc = pNode->m_item;
-            pNode = pNode->m_pkNext;
+        BSSimpleList<REF_ACTIVATE_DATA*>* plist = &pCopy->ParentList;
+        while (plist && !IsActivateListEmpty(plist)) {
+            REF_ACTIVATE_DATA* pSrc = plist->m_item;
+            plist = plist->m_pkNext;
             REF_ACTIVATE_DATA* pNew = new REF_ACTIVATE_DATA();
             *pNew = *pSrc;
             AddHeadActivateList(ParentList, pNew);
@@ -1421,18 +1421,18 @@ bool ExtraAnimGraphPreload::LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurn
     Unknown_ContextScope scope(0x73);
     BSScrapArray<BSStaticStringT<260> > projectToLoadA;
     projectToLoadA.InitialReserve(2);
-    const char* pProjectName;
+    const char* pfilename;
     if (pRace) {
-        pProjectName = pRace->GetBehaviorGraphProject(arActor.GetAnimationSex());
-        if (pProjectName && *pProjectName) {
-            projectToLoadA.Add(pProjectName);
+        pfilename = pRace->GetBehaviorGraphProject(arActor.GetAnimationSex());
+        if (pfilename && *pfilename) {
+            projectToLoadA.Add(pfilename);
         }
     } else {
-        pProjectName = str_empty;
+        pfilename = str_empty;
     }
     if (&arActor == TESObjectREFR_pPlayerRefr) {
         BSFixedString firstPersonGraphName;
-        AnimationSystemUtils::GetPotentialFirstPersonProject(pProjectName, firstPersonGraphName);
+        AnimationSystemUtils::GetPotentialFirstPersonProject(pfilename, firstPersonGraphName);
         projectToLoadA.Add<const BSFixedString&>(firstPersonGraphName);
     }
     hActor = arActor.GetActorHandle();

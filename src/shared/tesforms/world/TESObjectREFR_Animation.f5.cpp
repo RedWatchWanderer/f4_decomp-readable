@@ -410,8 +410,8 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
                             pkObject->m_uFlags |= 0x2000000000000ULL;
 
                         BSSoundHandle soundHand;
-                        float fDistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->kWorldPosition);
-                        BSAudioManager_QInstance()->GetSoundHandle(soundHand, *pkDescriptor, fDistance, 0x10, nullptr);
+                        float fdistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->kWorldPosition);
+                        BSAudioManager_QInstance()->GetSoundHandle(soundHand, *pkDescriptor, fdistance, 0x10, nullptr);
                         soundHand.SetObjectToFollow(pkFoundObject);
                         soundHand.Play();
                     }

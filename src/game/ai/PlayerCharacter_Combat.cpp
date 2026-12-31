@@ -571,14 +571,14 @@ struct PlayerCharacter {
 
 extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, Actor* apActor)
 {
-    bool created = (self->pCombatGroup == nullptr);
-    if (created) {
+    bool bcreateCombatGroup = (self->pCombatGroup == nullptr);
+    if (bcreateCombatGroup) {
         void* obj = CombatManager_CreateCombatGroup(BSTSingletonSDMBase_pinstanceS_CombatManager);
         self->pCombatGroup = obj;
         CombatGroup_AddMember(obj, self);
     }
     CombatGroup_AddTarget(self->pCombatGroup, apActor);
-    if (created) {
+    if (bcreateCombatGroup) {
         Actor_NotifyCombatStateChanged(self, ACTOR_COMBAT_STATE_COMBAT);
     }
 }
@@ -878,9 +878,9 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
             bool peekUp = player->CoverData.ePeekState == PlayerCoverData::PEEK_UP;
             float newTimer = peekTimer + afDelta;
             player->CoverData.fPeekTimer = newTimer;
-            NiPoint3* source = &player->CoverData.PeekLocation;
+            NiPoint3* moveLocation = &player->CoverData.PeekLocation;
             if (peekUp)
-                source = &player->CoverData.CoverLocation;
+                moveLocation = &player->CoverData.CoverLocation;
 
             float ratio = newTimer / fPlayerCoverPeekTime_uValue_str;
             if (ratio >= 1.0f)
@@ -888,9 +888,9 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
             __m128 scale = _mm_set1_ps(ratio);
 
             __declspec(align(16)) NiPoint3 vec;
-            vec.x = source->x - player->Location.x;
-            vec.y = source->y - player->Location.y;
-            vec.z = source->z - player->Location.z;
+            vec.x = moveLocation->x - player->Location.x;
+            vec.y = moveLocation->y - player->Location.y;
+            vec.z = moveLocation->z - player->Location.z;
             __m128 v = _mm_mul_ps(_mm_load_ps(&vec.x), scale);
             _mm_store_ss(&vec.x, v);
             _mm_store_ss(&vec.y, _mm_shuffle_ps(v, v, 0x55));
@@ -2114,7 +2114,7 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
     WeaponInstance weapon =
         abProjectileLOS ? WeaponInstance(pPlayer_2, BGSEquipIndex_DEFAULT)
                         : WeaponInstance(nullptr, nullptr);
-    BGSProjectile* projectile =
+    BGSProjectile* pprojectile =
         weapon.GetObject() ? weapon.GetObject()->GetProjectile(
                                  static_cast<const TESObjectWEAP::InstanceData*>(weapon.instanceData))
                            : nullptr;
@@ -2122,13 +2122,13 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
     TESObjectREFR* phitRef = nullptr;
     float result = 1.0f;
     float fhitFraction = result;
-    bool clearLOS;
+    bool bresult;
     if (abProjectileLOS) {
-        clearLOS = CombatUtilities::CalculateProjectileLOS(pPlayer_2, projectile, FLT_MAX,
+        bresult = CombatUtilities::CalculateProjectileLOS(pPlayer_2, pprojectile, FLT_MAX,
                                                            arLocation, arLocation + arVector,
                                                            nullptr, &phitRef, &fhitFraction);
     } else {
-        clearLOS = CombatUtilities::CalculateMovementLOS(*pPlayer_2, arLocation,
+        bresult = CombatUtilities::CalculateMovementLOS(*pPlayer_2, arLocation,
                                                          arLocation + arVector, nullptr, &phitRef,
                                                          &fhitFraction);
     }
@@ -2137,7 +2137,7 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
     if (phitRef && phitRef->formType == kActorReference) {
         hitActor = static_cast<Actor*>(phitRef);
     }
-    if (clearLOS || !hitActor || (!hitActor->IsDead(false) && !hitActor->GetHostileToActor(pPlayer_2))) {
+    if (bresult || !hitActor || (!hitActor->IsDead(false) && !hitActor->GetHostileToActor(pPlayer_2))) {
         result = fhitFraction;
     }
     return result;
@@ -3064,8 +3064,8 @@ bool PlayerMagnetismUtil_ActorTargetFinder_operator_call(void* destination, uint
 void ProcessLists::ForHighProcessArray(void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
-        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
+    for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
+        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x140f00b10
@@ -3207,13 +3207,13 @@ struct Obj {
 };
 
 uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* aValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         Functor f(this);
-        idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x28);
+        iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x28);
     }
-    if (idx != 0xFFFFFFFF) {
-        EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(idx) * 0x28);
+    if (iindex != 0xFFFFFFFF) {
+        EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(iindex) * 0x28);
         if (dst) {
             BGSObjectInstance_ctor(dst, aValue);
             dst->pEquipSlot = aValue->pEquipSlot;
@@ -3226,7 +3226,7 @@ uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem
             dst->spData = p;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_Add
 

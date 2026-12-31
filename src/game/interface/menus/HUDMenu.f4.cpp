@@ -1151,9 +1151,9 @@ void HUDMenu::InitializeHUD()
     if (pPlayer_2->m_dfc & 1)
         HUDModesA.Add(HUDMode::QInsideMemory());
 
-    const HUDModeType& charGenMode = nsHUDModes::GetCharGenHUDMode(pPlayer_2->m_df8);
-    if (charGenMode != HUDMode::QInvalid())
-        HUDModesA.Add(charGenMode);
+    const HUDModeType& charGenHUDMode = nsHUDModes::GetCharGenHUDMode(pPlayer_2->m_df8);
+    if (charGenHUDMode != HUDMode::QInvalid())
+        HUDModesA.Add(charGenHUDMode);
 
     OnHUDModeChanged();
 

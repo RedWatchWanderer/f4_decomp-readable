@@ -619,20 +619,20 @@ public:
 // src: PC_PDB_2019 0x140dfcb30
 TESCombatStyle* Actor::GetCombatStyle() const
 {
-    TESCombatStyle* pStyle = spExtraList->GetCombatStyle();
-    if (pStyle)
-        return pStyle;
+    TESCombatStyle* pcombatStyle = spExtraList->GetCombatStyle();
+    if (pcombatStyle)
+        return pcombatStyle;
     if (PowerArmor::QActorInPowerArmor(*this))
     {
-        pStyle = PowerArmor::GetCombatStyle();
-        if (pStyle)
-            return pStyle;
+        pcombatStyle = PowerArmor::GetCombatStyle();
+        if (pcombatStyle)
+            return pcombatStyle;
     }
     if (pCurrentProcess && pCurrentProcess->CurrentPackage_pPackage)
     {
-        pStyle = pCurrentProcess->CurrentPackage_pPackage->pCombatStyle;
-        if (pStyle)
-            return pStyle;
+        pcombatStyle = pCurrentProcess->CurrentPackage_pPackage->pCombatStyle;
+        if (pcombatStyle)
+            return pcombatStyle;
     }
     return GetActorBase()->GetCombatStyle();
 }
@@ -771,19 +771,19 @@ public:
 // src: PC_PDB_2019 0x140dfcd80
 void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipIndex aEquipIndex) {
   NiNode *pQuiverBone = pCurrentProcess->GetQuiverBone(aspBiped);
-  NiNode *pWeaponBone = pCurrentProcess->GetWeaponBone(*this, aspBiped, aEquipIndex);
-  TESAmmo *pAmmo = Actor_GetCurrentAmmo(this, aEquipIndex);
-  if (pQuiverBone && pWeaponBone && pAmmo && pAmmo->GetPlayable() && pAmmo->ShortDesc.QLength()) {
+  NiNode *pweapBone = pCurrentProcess->GetWeaponBone(*this, aspBiped, aEquipIndex);
+  TESAmmo *pammo = Actor_GetCurrentAmmo(this, aEquipIndex);
+  if (pQuiverBone && pweapBone && pammo && pammo->GetPlayable() && pammo->ShortDesc.QLength()) {
     NiAVObject *pArrow = pQuiverBone->GetObjectByName(FixedStrings_strArrow0);
     if (pArrow) {
-      TaskQueueInterface_pInstance->QueueNodeAttach(static_cast<NiAVObject *>(pArrow->Clone()), pWeaponBone, true, false);
-      if (this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pAmmo->cFlags & 4)) {
-        unsigned int uiCount = GetInventoryObjectCount(pAmmo);
-        if (uiCount != 1) {
-          if ((int)uiCount > iMaxArrowsInQuiver_uValue_str)
+      TaskQueueInterface_pInstance->QueueNodeAttach(static_cast<NiAVObject *>(pArrow->Clone()), pweapBone, true, false);
+      if (this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
+        unsigned int icount = GetInventoryObjectCount(pammo);
+        if (icount != 1) {
+          if ((int)icount > iMaxArrowsInQuiver_uValue_str)
             return;
           BSString arrowName;
-          FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), uiCount - 1);
+          FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);
           char *pText = arrowName.pString;
           pArrow = pQuiverBone->GetObjectByName(BSFixedString(pText ? pText : ""));
           if (pText)
@@ -919,16 +919,16 @@ public:
 // src: PC_PDB_2019 0x140dfcf70
 void Actor::DetachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipIndex aEquipIndex) {
   NiNode *pQuiverBone = pCurrentProcess->GetQuiverBone(aspBiped);
-  TESAmmo *pAmmo = Actor_GetCurrentAmmo(this, aEquipIndex);
-  if (pQuiverBone && pAmmo) {
+  TESAmmo *pammo = Actor_GetCurrentAmmo(this, aEquipIndex);
+  if (pQuiverBone && pammo) {
     NiAVObject *pArrow = pQuiverBone->GetObjectByName(FixedStrings_strArrow0);
-    if (pArrow && this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pAmmo->cFlags & 4)) {
-      unsigned int uiCount = GetInventoryObjectCount(pAmmo);
-      if (uiCount != 1) {
-        if ((int)uiCount > iMaxArrowsInQuiver_uValue_str)
+    if (pArrow && this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
+      unsigned int icount = GetInventoryObjectCount(pammo);
+      if (icount != 1) {
+        if ((int)icount > iMaxArrowsInQuiver_uValue_str)
           goto weapon;
         BSString arrowName;
-        FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), uiCount - 1);
+        FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);
         char *pText = arrowName.pString;
         pArrow = pQuiverBone->GetObjectByName(BSFixedString(pText ? pText : ""));
         if (pText)
@@ -939,9 +939,9 @@ void Actor::DetachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
     }
   }
 weapon:
-  NiNode *pWeaponBone = pCurrentProcess->GetWeaponBone(*this, aspBiped, aEquipIndex);
-  if (pWeaponBone && pWeaponBone->GetChildCount())
-    TaskQueueInterface_pInstance->QueueNodeRemoveAllChildren(pWeaponBone);
+  NiNode *pweapon = pCurrentProcess->GetWeaponBone(*this, aspBiped, aEquipIndex);
+  if (pweapon && pweapon->GetChildCount())
+    TaskQueueInterface_pInstance->QueueNodeRemoveAllChildren(pweapon);
 }
 }   // namespace ns_Actor_DetachArrow
 
@@ -1042,10 +1042,10 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 // Shows the base part of an entry's model and the numbered parts below the entry's count, hiding the rest.
 void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* aspBiped, int aEquipIndex, NiNode* apQuiverBone)
 {
-    ModelEntry* entry = Actor_GetCurrentAmmo(owner, aEquipIndex);
-    if (!entry || (*((uint8_t*)entry + 0x16c) & 4) == 0)
+    ModelEntry* pcurrentAmmo = Actor_GetCurrentAmmo(owner, aEquipIndex);
+    if (!pcurrentAmmo || (*((uint8_t*)pcurrentAmmo + 0x16c) & 4) == 0)
         return;
-    int count = TESObjectREFR_GetInventoryObjectCount(owner, entry);
+    int count = TESObjectREFR_GetInventoryObjectCount(owner, pcurrentAmmo);
     NiNode* root = apQuiverBone ? apQuiverBone : BSUtilities_GetObjectByName(aspBiped->root->GetResources(), &FixedStrings_strArrowQuiver, true, true);
     if (!root)
         return;
@@ -1477,10 +1477,10 @@ unsigned int Actor::GetCombatState()
 	unsigned char r0 = IsInCombat();
 	if ((unsigned char)r0)
 	{
-	Result1* r1 = GetCombatGroup();
-	if (r1)
+	Result1* pcombatGroup = GetCombatGroup();
+	if (pcombatGroup)
 	{
-	if (r1->u98 > 0)
+	if (pcombatGroup->u98 > 0)
 	{
 	return ACTOR_COMBAT_STATE_SEARCHING;
 	}
@@ -1818,9 +1818,9 @@ void Actor::Actor_ResetDamagePerSecond(Actor* apTarget)
     if (!process)
         return;
     if (apTarget) {
-        ActorKnowledge* knowledge = GetActorKnowledge(apTarget);
-        if (knowledge)
-            knowledge->fDamagePerSecond = -3.402823466e38f;
+        ActorKnowledge* pactorKnowledge = GetActorKnowledge(apTarget);
+        if (pactorKnowledge)
+            pactorKnowledge->fDamagePerSecond = -3.402823466e38f;
         return;
     }
     if (process->middleHigh) {
@@ -2470,9 +2470,9 @@ extern "C" void* Actor_GetCurrentShield(Cls* self, void* dst)
     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa2])(self);
     void* ptr = *reinterpret_cast<void**>(r);
     if (ptr != nullptr) {
-        void* obj = BipedAnim_GetShieldObject(ptr);
-        if (obj != nullptr) {
-            Pair* p = reinterpret_cast<Pair*>(obj);
+        void* pobject = BipedAnim_GetShieldObject(ptr);
+        if (pobject != nullptr) {
+            Pair* p = reinterpret_cast<Pair*>(pobject);
             Pair tmp;
             BGSObjectInstance_ctor_TESForm(&tmp, p->first, p->second);
             BGSObjectInstance_operator_assign(dst, &tmp);
@@ -3337,8 +3337,8 @@ bool Actor::IsPowerAttacking()
         if (pCurrentProcess != 0)
         {
             auto t1 = pCurrentProcess;
-            Object2* result = AIProcess_GetAttackData(t1);
-            value2 = result;
+            Object2* spattackData = AIProcess_GetAttackData(t1);
+            value2 = spattackData;
         }
         else
         {
@@ -3848,10 +3848,10 @@ struct Actor
 
 bool Actor::Actor_CanBash()
 {
-    bool result = false;
+    bool bresult = false;
     if (state == 0 && Actor_IsAttackReady() && !IsBlocked())
-        result = true;
-    return result;
+        bresult = true;
+    return bresult;
 }
 }   // namespace ns_Actor_CanBash
 
@@ -3875,13 +3875,13 @@ public:
 // src: PC_PDB_2019 0x140e01060
 bool Actor::CanParry() const
 {
-    bool canParry = false;
+    bool bresult = false;
     const unsigned state = MeleeState();
     if (!IsMeleeAttacking() || (state != 1 && state != 2)) {
         if (!IsStaggered())
-            canParry = true;
+            bresult = true;
     }
-    return canParry;
+    return bresult;
 }
 }   // namespace ns_Actor_CanParry
 
@@ -5004,13 +5004,13 @@ public:
 
 void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
 {
-    bool isDisease = spell.GetType() == 1;
-    bool apply = true;
-    if (isDisease) {
+    bool bdisease = spell.GetType() == 1;
+    bool bapply = true;
+    if (bdisease) {
         float roll = BSRandom_Float(0.0f, real_42c80000);
-        apply = MagicFormulas_CalcDiseaseTransferChance(100) > roll;
+        bapply = MagicFormulas_CalcDiseaseTransferChance(100) > roll;
     }
-    if (!apply) {
+    if (!bapply) {
         return;
     }
     QuickReleaseParameters p;
@@ -5020,7 +5020,7 @@ void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
     p.pSuccessCallback = 0;
     p.SuccessCallbackPayload = 0;
     p.LoadCast = 0;
-    if (isDisease && target) {
+    if (bdisease && target) {
         if (target == TESObjectREFR_pPlayerRefr) {
             p.pSuccessCallback = CombatSpellApplySuccessCallback;
         }
@@ -5039,14 +5039,14 @@ struct Actor {
 extern "C" bool Actor_IsAttackReady(Actor* self)
 {
     void** obj = &self->vtable;
-    uint8_t a = 0;
+    uint8_t battackReady = 0;
     uint8_t bdisableAttackReady = 0;
     void* vt = *obj;
     typedef void (*Fn)(void*, int, uint8_t*);
-    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1a, &a);
+    reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1a, &battackReady);
     vt = *obj;
     reinterpret_cast<Fn>((reinterpret_cast<void**>(vt))[0x11])(obj, 0x1b, &bdisableAttackReady);
-    if (a != 0 && bdisableAttackReady == 0) {
+    if (battackReady != 0 && bdisableAttackReady == 0) {
         return true;
     }
     return false;
@@ -5502,8 +5502,8 @@ float Actor::GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const Acto
     LocalAIProcess* process = pCurrentProcess;
     if (process && AIProcess_GetEquippedWeapon(process, aEquipIndex, equippedWeapon)) {
         unsigned int key = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance.ucStance, arStance.ucStanceModifier);
-        const FireLocationData* d = EquippedWeaponData_GetFireLocationData(equippedWeapon.data, key);
-        result = d ? d->z : 0.0f;
+        const FireLocationData* pfireLocationData = EquippedWeaponData_GetFireLocationData(equippedWeapon.data, key);
+        result = pfireLocationData ? pfireLocationData->z : 0.0f;
     }
     return result;
 }
@@ -6698,14 +6698,14 @@ extern void* NoLiveDismemberKeyword_pForm;
 void* ExtraDataList_GetInstanceData(void* p);
 
 uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
-    uint8_t result = 1;
-    void* g = NoLiveDismemberKeyword_pForm;
-    if (g) {
+    uint8_t bres = 1;
+    void* pnoLiveDismemberKW = NoLiveDismemberKeyword_pForm;
+    if (pnoLiveDismemberKW) {
         void* f = inner->field100;
         void* r = ExtraDataList_GetInstanceData(f);
-        if (inner->iface.GetFormComponentType(g, r)) result = 0;
+        if (inner->iface.GetFormComponentType(pnoLiveDismemberKW, r)) bres = 0;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_Actor_Combat_lambda_41f4d82f_operator_call
 
@@ -7037,15 +7037,15 @@ struct Actor_Combat_lambda_f6564e63_operator_call_FindBest
 int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda_f6564e63_operator_call(Actor_Combat_lambda_f6564e63_operator_call_Item* arStack)
 {
     Actor_Combat_lambda_f6564e63_operator_call_Data*  data = arStack->extra;
-    Actor_Combat_lambda_f6564e63_operator_call_Extra* found;
+    Actor_Combat_lambda_f6564e63_operator_call_Extra* pextraHealth;
     {
         ReadLocker locker(&data->lock);
-        found = data->list.BaseExtraList_GetExtraData(0x25);
+        pextraHealth = data->list.BaseExtraList_GetExtraData(0x25);
     }
-    float value = found ? found->value : real_3f800000;
-    if (value > *best)
+    float fstackhealth = pextraHealth ? pextraHealth->value : real_3f800000;
+    if (fstackhealth > *best)
     {
-        *best = value;
+        *best = fstackhealth;
         *bestIndex = *index;
     }
     ++*index;
@@ -11840,11 +11840,11 @@ struct BSFlattenedBoneTree
 void* BSFlattenedBoneTree::GetBoneWorldTranslate(int aiBone)
 {
     int64_t offset = (int64_t)aiBone * 5 * 32;
-    FlattenedBone* entry = (FlattenedBone*)((uint8_t*)pBoneA + offset);
-    void* ptr = entry->spGBNode;
+    FlattenedBone* rbone = (FlattenedBone*)((uint8_t*)pBoneA + offset);
+    void* ptr = rbone->spGBNode;
     if (ptr != 0)
         return (uint8_t*)ptr + 0xa0;
-    return (uint8_t*)entry + 0x70;
+    return (uint8_t*)rbone + 0x70;
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneWorldTranslate
 
@@ -12976,15 +12976,15 @@ void hknpBSIgnorePoseBoundForActorsInFurnitureCollector::addHit(const hknpCollis
     if ((hit.m_hitBodyInfo.m_shapeCollisionFilterInfo & 0x7f) == 8)
     {
         const hknpBody& body = m_world->getBody(hit.m_hitBodyInfo.m_bodyId);
-        TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*m_world, body.m_id);
-        if (pRef)
+        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*m_world, body.m_id);
+        if (prefr)
         {
-            Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-            if (pActor)
+            Actor* pactor = prefr->cFormType == 0x41 ? static_cast<Actor*>(prefr) : 0;
+            if (pactor)
             {
-                bhkNPCollisionObject* pPoseBound = pActor->pCurrentProcess ? pActor->pCurrentProcess->GetPoseBound() : 0;
-                bhkNPCollisionObject* pHitObject = bhkNPCollisionObject::Getbhk(body);
-                if (pHitObject && pHitObject == pPoseBound && pActor->GetSitSleepState() != SIT_SLEEP_STATE_NORMAL)
+                bhkNPCollisionObject* pposeBoundColObj = pactor->pCurrentProcess ? pactor->pCurrentProcess->GetPoseBound() : 0;
+                bhkNPCollisionObject* phitColObj = bhkNPCollisionObject::Getbhk(body);
+                if (phitColObj && phitColObj == pposeBoundColObj && pactor->GetSitSleepState() != SIT_SLEEP_STATE_NORMAL)
                     return;
             }
         }

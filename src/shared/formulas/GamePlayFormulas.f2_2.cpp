@@ -77,21 +77,21 @@ public:
 float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, Actor* apArmor, void* apData)
 {
 	float minimum;
-	float range;
+	float fhealthRange;
 	if (ExtraHealth_HealthPrefixData && ExtraHealth_HealthPrefixData_5_pHealthGS) {
 		minimum = ExtraHealth_HealthPrefixData->value;
-		range = ExtraHealth_HealthPrefixData_5_pHealthGS->value - minimum;
-		if (range == 0.0f)
-			range = real_3f800000;
+		fhealthRange = ExtraHealth_HealthPrefixData_5_pHealthGS->value - minimum;
+		if (fhealthRange == 0.0f)
+			fhealthRange = real_3f800000;
 	} else {
 		minimum = real_3f800000;
-		range = real_3f800000;
+		fhealthRange = real_3f800000;
 	}
-	float result = (afItemHealth - minimum) / range * (fSmithingArmorMax_uValue_str - real_3f800000) + real_3f800000;
+	float fbonus = (afItemHealth - minimum) / fhealthRange * (fSmithingArmorMax_uValue_str - real_3f800000) + real_3f800000;
 	void* keyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().keyword;
 	if (keyword && apArmor && apArmor->keywords.HasKeyword(keyword, apData))
-		result *= real_40000000;
-	return result > 0.0f ? result : 0.0f;
+		fbonus *= real_40000000;
+	return fbonus > 0.0f ? fbonus : 0.0f;
 }
 }   // namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus
 

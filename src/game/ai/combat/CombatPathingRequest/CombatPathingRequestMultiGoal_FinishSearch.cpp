@@ -278,12 +278,12 @@ bool CombatPathingRequestMultiGoal::FinishSearch(CombatNavmeshSearch* apSearch)
 
         BSFastNavmeshEdgeHandle matchingEdge;
         BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>& linkArray = apSearch->LinkArray; // Q14: reference to the search's link array, kept for the bytes (the PDB lists no such local); 412 B with it (exact), 405 B without
-        for (unsigned int uiIndex = 0; uiIndex < linkArray.size; ++uiIndex)
+        for (unsigned int i = 0; i < linkArray.size; ++i)
         {
-            if (linkArray[uiIndex].usTriangle != 0xffff)
+            if (linkArray[i].usTriangle != 0xffff)
             {
-                if (BSNavmesh::GetMatchingEdge(linkArray[uiIndex], matchingEdge))
-                    linkArray[uiIndex] = matchingEdge;
+                if (BSNavmesh::GetMatchingEdge(linkArray[i], matchingEdge))
+                    linkArray[i] = matchingEdge;
             }
         }
 

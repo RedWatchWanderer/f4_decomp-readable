@@ -248,10 +248,10 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
   bool success = false;
   NiUpdateData UpdateData;
   if (arNodeForAnim.m_spControllers) {
-    NiControllerManager *manager =
+    NiControllerManager *pmanager =
         NiControllerManager::GetNiControllerManager(&arNodeForAnim);
-    if (manager) {
-      bool handled = false;
+    if (pmanager) {
+      bool bdooranimset = false;
       success = true;
       if (BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference) &&
           !GetBit(pSaveLoadGame->iGlobalFlags, 1)) {
@@ -261,29 +261,29 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
         bool snapInitial = Get3D() && GetBit(sInGameFormFlags, 2) &&
                            spExtraList.pPtr->HasExtra(0xad);
         if (snapInitial) {
-          handled = BGSOpenCloseForm::SetOpenState(this, originalOpen, true);
+          bdooranimset = BGSOpenCloseForm::SetOpenState(this, originalOpen, true);
           TESObjectREFR_StoreRefAttachNodeInitialPosition(this);
         }
         if (!snapInitial || open != originalOpen)
-          handled = BGSOpenCloseForm::SetOpenState(this, open, true);
+          bdooranimset = BGSOpenCloseForm::SetOpenState(this, open, true);
       }
       NiControllerSequence *idle =
-          manager->GetSequenceByName(BSFixedString(animGroupInfo));
-      NiControllerSequence *special =
-          manager->GetSequenceByName(BSFixedString(animGroupInfo_2_pName));
-      if (!idle && !special) {
-        if (!handled) {
-          manager->m_uFlags |= 8;
-          manager->DeactivateAll(0);
+          pmanager->GetSequenceByName(BSFixedString(animGroupInfo));
+      NiControllerSequence *pdefaultSeq2 =
+          pmanager->GetSequenceByName(BSFixedString(animGroupInfo_2_pName));
+      if (!idle && !pdefaultSeq2) {
+        if (!bdooranimset) {
+          pmanager->m_uFlags |= 8;
+          pmanager->DeactivateAll(0);
           NiControllerSequence *first =
-              manager->m_kSequenceArray.m_pBase[0];
+              pmanager->m_kSequenceArray.m_pBase[0];
           first->Activate(0, false, 1, 0, 0, false);
           first->m_fOffset = -FLT_MAX;
           UpdateData.Set(first->m_fBeginKeyTime, 1);
           arNodeForAnim.Update(UpdateData);
         }
-        manager->DeactivateAll(0);
-        manager->m_uFlags &= ~8;
+        pmanager->DeactivateAll(0);
+        pmanager->m_uFlags &= ~8;
         if (IsAnimated())
           TESObjectCELL::QueueAnimatedRefOperation(this, false);
       } else {
@@ -293,10 +293,10 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
           idle->m_fOffset = -FLT_MAX;
           time = idle->m_fBeginKeyTime;
         }
-        if (special) {
-          special->Activate(0, false, 1, 0, 0, false);
-          special->m_fOffset = -FLT_MAX;
-          time = special->m_fBeginKeyTime;
+        if (pdefaultSeq2) {
+          pdefaultSeq2->Activate(0, false, 1, 0, 0, false);
+          pdefaultSeq2->m_fOffset = -FLT_MAX;
+          time = pdefaultSeq2->m_fBeginKeyTime;
         }
         if (GetRandomAnim())
           time += (BSRandom::UnsignedInt(~0u) % 1000) * 0.01f;

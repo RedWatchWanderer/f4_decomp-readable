@@ -605,12 +605,12 @@ namespace BSGraphics
             NiPointer<BSGeometrySegmentData> spsegments = apTriShape->GetSegmentData();
             if ((static_cast<TriShape*>(apTriShape->pRendererData)->uiVertexDesc & (1ULL << 44)) == 0)
             {
-                unsigned __int64 uidesc = apTriShape->GetVertexDesc();
+                unsigned __int64 uivertexdesc = apTriShape->GetVertexDesc();
                 unsigned int uivertstride = (apTriShape->uiVertexDesc << 2) & 0x3C;
                 unsigned int uiposstride = (apTriShape->uiVertexDesc >> 2) & 0x3C;
-                unsigned int uivertdatasize = apTriShape->VertexCount * uivertstride;
+                unsigned int uistaticsize = apTriShape->VertexCount * uivertstride;
                 unsigned int uiposdatasize = apTriShape->VertexCount * 8;
-                unsigned int uitotalsize = uivertdatasize + uiposdatasize;
+                unsigned int uitotalsize = uistaticsize + uiposdatasize;
 
                 void* pvertices = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uitotalsize * 2, 8);
 
@@ -618,24 +618,24 @@ namespace BSGraphics
                     ? BSGraphics_gRenderer.GetTriShapeDataAccess(static_cast<TriShape*>(apTriShape->pRendererData), true)
                     : BSGraphics_gRenderer.GetDynamicTriShapeStaticDataAccess(static_cast<DynamicTriShape*>(apTriShape->pRendererData), true);
 
-                uidesc &= 0xbfbfffffffffffffULL;
-                uidesc |= 1ULL << 44;
-                uidesc = ((static_cast<unsigned __int64>(static_cast<unsigned int>((uidesc << 2) & 0x3C) + 8) >> 2) & 0x3fffffffffffff0fULL) | (uidesc & 0xffffffffffffff00ULL);
+                uivertexdesc &= 0xbfbfffffffffffffULL;
+                uivertexdesc |= 1ULL << 44;
+                uivertexdesc = ((static_cast<unsigned __int64>(static_cast<unsigned int>((uivertexdesc << 2) & 0x3C) + 8) >> 2) & 0x3fffffffffffff0fULL) | (uivertexdesc & 0xffffffffffffff00ULL);
                 for (unsigned int i = 0; i < 9; ++i)
                 {
-                    unsigned int uioffset = static_cast<unsigned int>(uidesc >> (6 + i * 4)) & 0x3C;
-                    if (uidesc & ((1ULL << (45 + i)) | (1ULL << (55 + i))))
+                    unsigned int uioffset = static_cast<unsigned int>(uivertexdesc >> (6 + i * 4)) & 0x3C;
+                    if (uivertexdesc & ((1ULL << (45 + i)) | (1ULL << (55 + i))))
                     {
-                        uidesc = (static_cast<unsigned __int64>(uioffset + 8) << (6 + i * 4)) | (uidesc & ~(0xFULL << (8 + i * 4)));
+                        uivertexdesc = (static_cast<unsigned __int64>(uioffset + 8) << (6 + i * 4)) | (uivertexdesc & ~(0xFULL << (8 + i * 4)));
                     }
                 }
                 if (!spsegments)
                 {
-                    pgeom = new BSTriShape(0, uidesc, apTriShape->GetVertexCount(), apTriShape->GetTriangleCount());
+                    pgeom = new BSTriShape(0, uivertexdesc, apTriShape->GetVertexCount(), apTriShape->GetTriangleCount());
                 }
                 else
                 {
-                    BSSubIndexTriShape* psubindex = new BSSubIndexTriShape(0, uidesc, apTriShape->GetVertexCount(), apTriShape->GetTriangleCount(), 0);
+                    BSSubIndexTriShape* psubindex = new BSSubIndexTriShape(0, uivertexdesc, apTriShape->GetVertexCount(), apTriShape->GetTriangleCount(), 0);
                     psubindex->SetSegmentData(spsegments);
                     pgeom = psubindex;
                 }
@@ -655,7 +655,7 @@ namespace BSGraphics
                 apTriShape->UnlockDynamicData();
                 BSGraphics_gRenderer.ReleaseTriShapeDataAccess(ptridata);
 
-                VertexBuffer* pvertexbuffer = BSGraphics_gRenderer.CreateVertexBuffer(uitotalsize, pvertices, 0, uidesc);
+                VertexBuffer* pvertexbuffer = BSGraphics_gRenderer.CreateVertexBuffer(uitotalsize, pvertices, 0, uivertexdesc);
                 MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pvertices);
 
                 pgeom->SetSkinInstance(apTriShape->spSkinInstance);
@@ -677,11 +677,11 @@ namespace BSGraphics
 
                 apTriShape->ForEachExtraData([&pgeom](NiExtraData* pkextra) -> BSContainer::ForEachResult { pgeom->AddExtraData(pkextra); return BSContainer::Continue; });
 
-                void* prendererdata = apTriShape->pRendererData;
-                pgeom->SetRendererData(prendererdata);
+                void* prendererData = apTriShape->pRendererData;
+                pgeom->SetRendererData(prendererData);
                 apTriShape->SetRendererData(0);
-                pgeom->SetVertexDesc(uidesc);
-                BSGraphics_gRenderer.SetVertexBuffer(static_cast<TriShape*>(prendererdata), pvertexbuffer);
+                pgeom->SetVertexDesc(uivertexdesc);
+                BSGraphics_gRenderer.SetVertexBuffer(static_cast<TriShape*>(prendererData), pvertexbuffer);
                 IRendererResourceManager_pInstance->DecRefVertexBuffer(pvertexbuffer);
             }
             return pgeom;

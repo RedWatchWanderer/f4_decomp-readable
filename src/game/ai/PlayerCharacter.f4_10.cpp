@@ -204,17 +204,17 @@ void PlayMenuSound(const char *);
 
 // src: PC_PDB_2019 0x140eb3980
 void PlayerCharacter::UpdatePickRef() {
-  ViewCaster *caster = BSTSingletonSDMBase_pinstanceS_ViewCaster;
-  ViewCasterData previousData = caster->GetViewCasterData();
-  bhkWorld *world = pParentCell ? pParentCell->GetHavokWorld() : 0;
+  ViewCaster *rcaster = BSTSingletonSDMBase_pinstanceS_ViewCaster;
+  ViewCasterData previousData = rcaster->GetViewCasterData();
+  bhkWorld *pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
   NiPointer<TESObjectREFR> spprevPickRef;
   RefrHandles::GetSmartPointer(previousData.hActivatePickRef, spprevPickRef);
   bool wasClose = spprevPickRef.m_pObject
                       ? ObjectCloseEnoughToPickUp(spprevPickRef.m_pObject)
                       : false;
   if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->CanActivateObjects()) {
-    caster->ResetViewCaster();
-  } else if (world) {
+    rcaster->ResetViewCaster();
+  } else if (pworld) {
     NiCamera *camera = Main_spWorldRoot->spCamera;
     NiPoint3 origin;
     origin.x = camera->position.x;
@@ -227,9 +227,9 @@ void PlayerCharacter::UpdatePickRef() {
     unsigned group = (pLoadedData ? pLoadedData->UsesCollisionGroup() : false)
                          ? GetCollisionFilter().uiFilter >> 16
                          : 6;
-    caster->UpdatePickRef(world, origin, dir, group);
+    rcaster->UpdatePickRef(pworld, origin, dir, group);
   }
-  ViewCasterData newData = caster->GetViewCasterData();
+  ViewCasterData newData = rcaster->GetViewCasterData();
   NiPointer<TESObjectREFR> sppickRef;
   RefrHandles::GetSmartPointer(newData.hActivatePickRef, sppickRef);
   TESObjectREFR *picked = sppickRef.m_pObject;
@@ -238,8 +238,8 @@ void PlayerCharacter::UpdatePickRef() {
     case Activator:
     case Container:
     case Door: {
-      REFR_LOCK *lock = picked->GetLock();
-      if (lock && (lock->cFlags & 1) &&
+      REFR_LOCK *plock = picked->GetLock();
+      if (plock && (plock->cFlags & 1) &&
           !picked->IsAnOwner(pPlayer_2, true, false))
         AddPlayerAction(PickLock, picked);
       break;

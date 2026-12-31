@@ -264,13 +264,13 @@ void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(HeapArray
     uint32_t root = auiStart;
     uint32_t index = auiStart;
     uint32_t child = index * 2 + 1;
-    uint16_t rootValue = arArray->elements[root];
+    uint16_t start = arArray->elements[root];
     while (child < auiEnd)
     {
         uint32_t rightChild = child + 1;
         if (rightChild < auiEnd && arFunctor(arArray->elements[child], arArray->elements[rightChild]))
             child = rightChild;
-        if (!arFunctor(arArray->elements[child], rootValue))
+        if (!arFunctor(arArray->elements[child], start))
         {
             arArray->elements[root] = arArray->elements[child];
             root = child;
@@ -281,7 +281,7 @@ void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(HeapArray
             break;
         }
     }
-    arArray->elements[root] = rootValue;
+    arArray->elements[root] = start;
 }
 }   // namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
@@ -313,18 +313,18 @@ void ArrayBuildHeap(BSTArray<T, Allocator>& arArray, unsigned int auiStart, unsi
 {
     unsigned int uiRoot = auiStart;
     unsigned int uiChild = auiStart * 2 + 1;
-    T tValue = arArray[auiStart];
+    T start = arArray[auiStart];
     while (uiChild < auiEnd)
     {
         if (uiChild + 1 < auiEnd && arFunctor(arArray[uiChild], arArray[uiChild + 1]) < 0)
             ++uiChild;
-        if (arFunctor(arArray[uiChild], tValue) < 0)
+        if (arFunctor(arArray[uiChild], start) < 0)
             break;
         arArray[uiRoot] = arArray[uiChild];
         uiRoot = uiChild;
         uiChild = uiChild * 2 + 1;
     }
-    arArray[uiRoot] = tValue;
+    arArray[uiRoot] = start;
 }
 
 template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator>&, unsigned int, unsigned int, const ArrayQuickSortFunctor<unsigned short>&);
@@ -803,9 +803,9 @@ struct Source {
 
 bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
 {
-    uint32_t count = source->count;
-    stream->vtbl->unk20(stream, count);
-    for (uint32_t i = 0; i < count; i++)
+    uint32_t isize = source->count;
+    stream->vtbl->unk20(stream, isize);
+    for (uint32_t i = 0; i < isize; i++)
         stream->vtbl->unk30(stream, source->values[i]);
     return true;
 }

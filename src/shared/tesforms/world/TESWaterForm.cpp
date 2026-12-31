@@ -854,9 +854,9 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         case kOBTE:
         case kOBLT:
         case kOBML: {
-            void* objectTemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
-            if (objectTemplate)
-                BGSMod_Template_Items_Load(objectTemplate, apFile);
+            void* ptemplate = reinterpret_cast<GetObjectTemplate>(ObjectForm::dispatch[68])(this);
+            if (ptemplate)
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case kSTCP:
@@ -1126,9 +1126,9 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
     imageSpace.Resolve(this, uitempInt);
     if (!imageSpace.form)
     {
-        TESForm* fallback = TESForm_GetFormByNumericID(0x167);
-        if (fallback && fallback->formType == 0x5c)
-            imageSpace.form = static_cast<TESImageSpace*>(fallback);
+        TESForm* pform = TESForm_GetFormByNumericID(0x167);
+        if (pform && pform->formType == 0x5c)
+            imageSpace.form = static_cast<TESImageSpace*>(pform);
     }
 
     FormLink<TESWaterForm>* variation = variations;

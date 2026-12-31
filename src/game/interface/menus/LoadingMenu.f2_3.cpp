@@ -51,20 +51,20 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingEval
 {
     while (aMax - aMin > aGranularity)
     {
-        float fMid = (aMin + aMax) * 0.5f;
-        int iCmp = arEval(fMid);
+        float mid = (aMin + aMax) * 0.5f;
+        int iCmp = arEval(mid);
         if (iCmp < 0)
         {
-            aMin = fMid;
+            aMin = mid;
         }
         else if (iCmp > 0)
         {
-            aMax = fMid;
+            aMax = mid;
         }
         else
         {
-            aMax = fMid;
-            aMin = fMid;
+            aMax = mid;
+            aMin = mid;
         }
     }
     return (aMin + aMax) * 0.5f;

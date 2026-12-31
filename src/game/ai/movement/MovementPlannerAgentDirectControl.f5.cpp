@@ -47,23 +47,23 @@ bool MovementPlannerAgentDirectControl::CanIgnoreFaceTarget() const
 {
     BSAutoLock<BSReadWriteLock, BSReadLockPolicy> guard(*const_cast<BSReadWriteLock*>(&this->lock));
 
-    bool ignore = true;
+    bool bcanIgnore = true;
     if (this->faceTarget.HasFaceTarget()) {
-        ignore = !this->movementState()->CanStrafe();
-        if (ignore && this->movementState()->CanMoveBackwards()) {
+        bcanIgnore = !this->movementState()->CanStrafe();
+        if (bcanIgnore && this->movementState()->CanMoveBackwards()) {
             NiPoint3 targetAngle;
             const float maxAngle = DEG_TO_RAD_MovementPlannerAgentDirectControl * fBackPedalAngle_uValue_str;
             this->faceTarget.ComputeTargetAngle(*this->movementState(), targetAngle);
 
-            float delta = targetAngle.z - this->faceTargetAngle;
-            if (delta > real_40490fdb) {
-                delta = fmodf(delta - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-            } else if (delta < real_c0490fdb) {
-                delta = fmodf(delta - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+            float targetAndAngleDifference = targetAngle.z - this->faceTargetAngle;
+            if (targetAndAngleDifference > real_40490fdb) {
+                targetAndAngleDifference = fmodf(targetAndAngleDifference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
+            } else if (targetAndAngleDifference < real_c0490fdb) {
+                targetAndAngleDifference = fmodf(targetAndAngleDifference - real_c0490fdb, real_40c90fdb) + real_40490fdb;
             }
-            ignore = maxAngle > fabsf(delta);
+            bcanIgnore = maxAngle > fabsf(targetAndAngleDifference);
         }
     }
 
-    return ignore;
+    return bcanIgnore;
 }

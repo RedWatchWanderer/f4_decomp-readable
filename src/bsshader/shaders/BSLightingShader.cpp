@@ -335,12 +335,12 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
     if ((technique & 0x3f00) == 0x1200 && !BSShaderManager_bLODLandscapeNoise)
         technique = (technique & 0xffffc9ff) | 0x900;
     uint32_t kind = (technique >> 8) & 0x3f;
-    uint32_t vertexShader = BSLightingShaderMacros_GetVertexShaderID(technique);
-    uint32_t pixelShader = BSLightingShaderMacros_GetPixelShaderID(technique);
-    bool ready = BSShader_BeginTechnique(pass, vertexShader, 0, 0, pixelShader);
+    uint32_t uivsid = BSLightingShaderMacros_GetVertexShaderID(technique);
+    uint32_t uipsid = BSLightingShaderMacros_GetPixelShaderID(technique);
+    bool ready = BSShader_BeginTechnique(pass, uivsid, 0, 0, uipsid);
     if (ready) {
         pass->uiCurrentTechniqueID = technique;
-        ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ConstantGroup* pperTechniqueVS = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         WITH_STATE(SetFilterMode(0, 3))
         WITH_STATE(SetFilterMode(1, 3))
@@ -383,7 +383,7 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
         case 18:
             BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
-            BSLightingShader_TechniqueSetupConstantHighDetailRange(vertexGroup);
+            BSLightingShader_TechniqueSetupConstantHighDetailRange(pperTechniqueVS);
             break;
         }
         if ((technique & 0xa0) && kind != 12) {
@@ -393,15 +393,15 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
             memcpy_s(target, 16, BSShaderManager_St_MenuScreenBlendParams_r, 16);
         }
         BSGraphics_CheckCurrentThread();
-        if (vertexGroup->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, vertexGroup->buffer, 0);
+        if (pperTechniqueVS->buffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pperTechniqueVS->buffer, 0);
         if (pixelGroup->buffer)
             BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pixelGroup->buffer, 0);
         BSGraphics_CheckCurrentThread();
         RenderState& state = *(BSGraphics_pCurContext ? &BSGraphics_pCurContext->state : &BSGraphics_pDefaultContext->state);
-        if (vertexGroup->buffer != state.vertexBuffers[0]) {
-            BSGraphics_pContext->ops->vertexBuffer(BSGraphics_pContext, 0, 1, vertexGroup);
-            state.vertexBuffers[0] = vertexGroup->buffer;
+        if (pperTechniqueVS->buffer != state.vertexBuffers[0]) {
+            BSGraphics_pContext->ops->vertexBuffer(BSGraphics_pContext, 0, 1, pperTechniqueVS);
+            state.vertexBuffers[0] = pperTechniqueVS->buffer;
         }
         if (pixelGroup->buffer != state.pixelBuffers[0]) {
             BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, pixelGroup);
@@ -907,12 +907,12 @@ struct BSLightingShader {
 
 void BSLightingShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
-    LightingMaterial* material = apCurrentPass->Material();
-    if (!((material->Flags() & 0x100000000ull) > 0) && apCurrentPass->Mode() != 3)
+    LightingMaterial* pprop = apCurrentPass->Material();
+    if (!((pprop->Flags() & 0x100000000ull) > 0) && apCurrentPass->Mode() != 3)
         StateOf(BSGraphics_pCurContext).SetBlendMode(3);
-    if (!((material->Flags() & 0x80000000ull) > 0))
+    if (!((pprop->Flags() & 0x80000000ull) > 0))
         StateOf(BSGraphics_pCurContext).SetBlendMode(3);
-    if ((material->Flags() & 0x1000000000ull) > 0) {
+    if ((pprop->Flags() & 0x1000000000ull) > 0) {
         RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
         if (state.ModeBc() != 1) {
             state.Dirty() |= 8;
@@ -1450,10 +1450,10 @@ extern LightVector BSShaderManager_St_ForwardLightOffset_x;
 
 void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeometryPS, BSRenderPass* apPass, const XMMATRIX &aInvworld,
                    int aiNumPointLights, int, float afWorldScale, int aeSpace) {
-    LightConstant *colors = apPerGeometryPS->slot(BSShader_pCurrentPixelShader->color);
-    LightConstant *positions = apPerGeometryPS->slot(BSShader_pCurrentPixelShader->position);
+    LightConstant *ppointlightcolor = apPerGeometryPS->slot(BSShader_pCurrentPixelShader->color);
+    LightConstant *ppointlightpos = apPerGeometryPS->slot(BSShader_pCurrentPixelShader->position);
     const int limit = aiNumPointLights < 6 ? aiNumPointLights : 6;
-    colors[0].w = float(aiNumPointLights);
+    ppointlightcolor[0].w = float(aiNumPointLights);
     for (int i = 0; i < limit; ++i) {
         const BSLight *light = apPass->ppSceneLights[i + 1];
         const NiLight *shape = light->shape;
@@ -1463,23 +1463,23 @@ void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeome
         linear.x *= intensity;
         linear.y *= intensity;
         linear.z *= intensity;
-        colors[i].xyz.x = linear.x;
-        colors[i].xyz.y = linear.y;
-        colors[i].xyz.z = linear.z;
+        ppointlightcolor[i].xyz.x = linear.x;
+        ppointlightcolor[i].xyz.y = linear.y;
+        ppointlightcolor[i].xyz.z = linear.z;
         LightVector pos = shape->position - BSShaderManager_St_ForwardLightOffset_x;
         if (aeSpace == 1) {
             __m128 projected = aInvworld.project(pos);
-            XMMATRIX::store(positions[i].xyz, projected);
-            positions[i].w = shape->radius / afWorldScale;
+            XMMATRIX::store(ppointlightpos[i].xyz, projected);
+            ppointlightpos[i].w = shape->radius / afWorldScale;
         } else {
             const LightVector &eye = BSGraphics_Renderer_QPosAdjust(&BSGraphics_gRenderer);
             pos.x -= eye.x;
             pos.y -= eye.y;
             pos.z -= eye.z;
-            positions[i].xyz.x = pos.x;
-            positions[i].xyz.y = pos.y;
-            positions[i].xyz.z = pos.z;
-            positions[i].w = shape->radius;
+            ppointlightpos[i].xyz.x = pos.x;
+            ppointlightpos[i].xyz.y = pos.y;
+            ppointlightpos[i].xyz.z = pos.z;
+            ppointlightpos[i].w = shape->radius;
         }
     }
 }

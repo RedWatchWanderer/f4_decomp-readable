@@ -353,10 +353,10 @@ namespace BSModelDB {
 // src: PC_PDB_2019 0x141c8e250
 bool BSModelDB::FindModel(const char* apNameText, NiPointer<NiNode>& arResult) {
     ModelHandle handle;
-    bool bFound = GetCached(apNameText, handle);
-    if (bFound)
+    bool bresult = GetCached(apNameText, handle);
+    if (bresult)
         arResult = handle.pEntry->data;
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_BSModelDB_FindModel
 
@@ -1015,10 +1015,10 @@ namespace BSResource {
 // src: PC_PDB_2019 0x141c90f60
 void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
   ThisTraits::CArgs cargs;
-  ThisEntry* pEntry;
-  while ((pEntry = EStreamer.PopBestRequest(cargs)) != 0) {
-    if (TryFailEntryAction((EntryBase*)pEntry) == TFA_REQUEUE)
-      ReleaseQueue.Push(pEntry);
+  ThisEntry* pentry;
+  while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
+    if (TryFailEntryAction((EntryBase*)pentry) == TFA_REQUEUE)
+      ReleaseQueue.Push(pentry);
   }
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB

@@ -344,20 +344,20 @@ void ActiveTriggers::ContactEvent(const hknpEventHandlerInput& arInput, const hk
     const hknpBodyId* pBodyIds = triggerEvent.m_bodyIds;
 
     // The trap is the reference that owns the trigger body.
-    TESObjectREFR* pTrap = TESHavokUtilities::FindBodyIdRef(*static_cast<const hknpBSWorld*>(arInput.m_world),
+    TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*static_cast<const hknpBSWorld*>(arInput.m_world),
         pBodyIds[arInput.m_bodiesAreReversed]);
-    if (pTrap) {
+    if (prefr) {
         // Q14: the holder looks the trap up in its constructor; a default holder handed to GetSmartPointer
         // clears the pointer before the handle is fetched instead of after.
-        BSScopedHandleRef<TESObjectREFR> sptriggeredTrap(pTrap->GetHandle());
+        BSScopedHandleRef<TESObjectREFR> sptriggeredTrap(prefr->GetHandle());
 
         // The other body entered or left the trigger; tell the trap about it if that body still exists.
-        hknpBodyId otherBodyId = pBodyIds[1 - arInput.m_bodiesAreReversed];
-        if (otherBodyId.isValid() && arInput.m_world->isBodyInUse(otherBodyId)) {
+        hknpBodyId otherId = pBodyIds[1 - arInput.m_bodiesAreReversed];
+        if (otherId.isValid() && arInput.m_world->isBodyInUse(otherId)) {
             if (triggerEvent.m_type == hknpTriggerEvent::ENTERED)
-                BodyInTrigger(arInput.m_world->readBody(otherBodyId), sptriggeredTrap);
+                BodyInTrigger(arInput.m_world->readBody(otherId), sptriggeredTrap);
             else if (triggerEvent.m_type == hknpTriggerEvent::EXITED)
-                BodyLeftTrigger(arInput.m_world->readBody(otherBodyId), sptriggeredTrap);
+                BodyLeftTrigger(arInput.m_world->readBody(otherId), sptriggeredTrap);
         }
     }
 }
@@ -1196,16 +1196,16 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
     // Q14: the result is declared first, before the world and the two references; declared after the two
     // references the actor test reads the call result register instead of the saved target, and set straight
     // from the removal (no false preset) the function keeps one saved register less.
-    bool bRemoved = false;
+    bool bres = false;
 
     // The trap owns the hit body; the target is the body that touched it.
     const hknpBSWorld& rWorld = *m_pWorld->m_pWorld;
-    TESObjectREFR* pTrap = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_hitBodyInfo.m_bodyId);
+    TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_hitBodyInfo.m_bodyId);
     TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_queryBodyInfo.m_bodyId);
-    if (pTrap && pTarget && pTarget->AsActor()) {
+    if (ptrapRef && pTarget && pTarget->AsActor()) {
         // The actor is no longer in the trap's zone.
-        bRemoved = RemoveTargetFromZone(arCollision.m_hitBodyInfo.m_bodyId, pTarget->GetHandle()) != 0;
-        if (bRemoved) {
+        bres = RemoveTargetFromZone(arCollision.m_hitBodyInfo.m_bodyId, pTarget->GetHandle()) != 0;
+        if (bres) {
             // Q14: hkVector4f is only declared in this unit, so the two vectors, which the stop event does not
             // use, are SSE values of the same size and alignment handed over as hkVector4f references; two
             // hkVector4f locals give the same code.
@@ -1214,13 +1214,13 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
 
             // Tell the scripts that the trap stopped hitting the actor.
             BSScopedHandleRef<TESObjectREFR> sptarget(pTarget->GetHandle());
-            BSScopedHandleRef<TESObjectREFR> sptrap(pTrap->GetHandle());
+            BSScopedHandleRef<TESObjectREFR> sptrap(ptrapRef->GetHandle());
             TESObjectREFR_Events::SendTrapHit(TESTrapHitEvent::TRAP_HIT_STOP, sptrap, sptarget,
                 reinterpret_cast<const hkVector4f&>(kVelocity), reinterpret_cast<const hkVector4f&>(kPosition), 0,
                 false, hknpMotionPropertiesId::INVALID);
         }
     }
-    return bRemoved;
+    return bres;
 }
 }   // namespace ns_TESTrapListener_contactPointRemovedCallback
 

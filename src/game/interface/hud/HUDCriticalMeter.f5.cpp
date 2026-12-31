@@ -153,13 +153,13 @@ protected:
 
 void HUDCriticalMeter::SetPercent(bool abForce)
 {
-    float oldPercent = fOldPercent;
+    float fprevPercent = fOldPercent;
     HUDMeter::SetPercent(abForce);
-    if (oldPercent != fOldPercent || abForce)
+    if (fprevPercent != fOldPercent || abForce)
     {
-        if (oldPercent < 100.0f && fOldPercent >= 100.0f)
+        if (fprevPercent < 100.0f && fOldPercent >= 100.0f)
             SetMeterFlashing(true);
-        else if (oldPercent >= 100.0f && fOldPercent < 100.0f)
+        else if (fprevPercent >= 100.0f && fOldPercent < 100.0f)
             SetMeterFlashing(false);
         CritMeterStars_mc.InvokeT("SetCritStars", pPlayer->uiVATSCriticalCount, pPlayer->uiMaxVATSCriticalCount);
     }

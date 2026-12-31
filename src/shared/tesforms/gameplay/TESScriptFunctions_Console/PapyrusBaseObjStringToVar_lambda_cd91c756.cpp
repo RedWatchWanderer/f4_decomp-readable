@@ -127,11 +127,11 @@ bool PapyrusBaseObjStringToVar(
     const PapyrusBaseObjErrorFunctor& aErrorFunctor)
 {
     unsigned __int64 handle;
-    bool bSuccess = false;
+    bool success = false;
     if (CalculateBaseObjHandle(apString, apScript, apScriptLocals, arVM.GetObjectHandlePolicy(), handle))
     {
-        bSuccess = GameScript::CreateVarFromValue(handle, aspTargetType, arVM, arVar);
-        if (!bSuccess)
+        success = GameScript::CreateVarFromValue(handle, aspTargetType, arVM, arVar);
+        if (!success)
         {
             BSStringT<char, 256, FixedLengthMemoryManagementPol> errorBuffer;
             errorBuffer.SPrintF("%s is not the right type", apString);
@@ -144,5 +144,5 @@ bool PapyrusBaseObjStringToVar(
         errorBuffer.SPrintF("%s is not a known form or alias", apString);
         aErrorFunctor(errorBuffer.c_str());
     }
-    return bSuccess;
+    return success;
 }

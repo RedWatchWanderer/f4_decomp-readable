@@ -129,13 +129,13 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, sptalkactor);
 
     Actor* pTalkActor = sptalkactor.m_pObject;
-    Actor* pStartActor = this->pStartActor;
-    BSContainer::ForEachResult result = BSContainer::kStop;
+    Actor* pstartactor = this->pStartActor;
+    BSContainer::ForEachResult eresult = BSContainer::kStop;
     if (pTalkActor == nullptr)
-        return result;
-    if (pStartActor != nullptr)
+        return eresult;
+    if (pstartactor != nullptr)
     {
-        AIProcess* pStartProcess = pStartActor->pCurrentProcess;
+        AIProcess* pstartprocess = pstartactor->pCurrentProcess;
         AIProcess* pTalkProcess = pTalkActor->pCurrentProcess;
         if (((ActorVtableHead*)pTalkActor)->vtable->GetCurrentScene(pTalkActor) == nullptr)
         {
@@ -144,65 +144,65 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
             {
                 unsigned int iFormFlags = pTalkActor->iFormFlags;
                 if (!TestFlag<11>(iFormFlags) && !TestFlag<5>(iFormFlags) &&
-                    pTalkActor != pStartActor && pTalkActor != pPlayer_2 &&
-                    AIProcess_ComputeCanInitiateDialogueWithNPC(pTalkProcess, pTalkActor, pStartActor, false) &&
-                    AIProcess_ComputeCanInitiateDialogueWithNPC(pStartProcess, pStartActor, pTalkActor, false))
+                    pTalkActor != pstartactor && pTalkActor != pPlayer_2 &&
+                    AIProcess_ComputeCanInitiateDialogueWithNPC(pTalkProcess, pTalkActor, pstartactor, false) &&
+                    AIProcess_ComputeCanInitiateDialogueWithNPC(pstartprocess, pstartactor, pTalkActor, false))
                 {
-                    const IAIWorldLocation* pSandBox =
-                        pStartProcess->pHigh != nullptr ? pStartProcess->pHigh->pSandBoxLocation : nullptr;
+                    const IAIWorldLocation* psandloc =
+                        pstartprocess->pHigh != nullptr ? pstartprocess->pHigh->pSandBoxLocation : nullptr;
                     float fRadius = fAISocialRadiusToTriggerConversation_uValue_str;
-                    if ((pStartActor->pParentCell->sCellFlags & 1) != 0)
+                    if ((pstartactor->pParentCell->sCellFlags & 1) != 0)
                         fRadius = fAISocialRadiusToTriggerConversationInterior_uValue_str;
-                    if (pSandBox != nullptr)
+                    if (psandloc != nullptr)
                     {
-                        if (!pSandBox->vtable->Contains(pSandBox, pTalkActor))
+                        if (!psandloc->vtable->Contains(psandloc, pTalkActor))
                             goto Done;
                     }
-                    else if (TESObjectREFR_GetDistanceSqFromReference(pTalkActor, pStartActor, false, false, true) > fRadius * fRadius)
+                    else if (TESObjectREFR_GetDistanceSqFromReference(pTalkActor, pstartactor, false, false, true) > fRadius * fRadius)
                     {
                         goto Done;
                     }
-                    if (pStartProcess->pHigh != nullptr && pStartProcess->pHigh->fClearTalkToListTimer > 0.0f)
+                    if (pstartprocess->pHigh != nullptr && pstartprocess->pHigh->fClearTalkToListTimer > 0.0f)
                     {
-                        pStartProcess->pHigh->fClearTalkToListTimer =
-                            pStartProcess->pHigh->fClearTalkToListTimer - appTimer_fDelta;
+                        pstartprocess->pHigh->fClearTalkToListTimer =
+                            pstartprocess->pHigh->fClearTalkToListTimer - appTimer_fDelta;
                     }
                     else
                     {
-                        AIProcess_ClearSpokenList(pStartProcess);
-                        if (pStartProcess->pHigh != nullptr)
-                            pStartProcess->pHigh->fClearTalkToListTimer = fAItalktosameNPCtimer_uValue_str;
+                        AIProcess_ClearSpokenList(pstartprocess);
+                        if (pstartprocess->pHigh != nullptr)
+                            pstartprocess->pHigh->fClearTalkToListTimer = fAItalktosameNPCtimer_uValue_str;
                     }
-                    if (!AIProcess_IsActorInSpokenList(pStartProcess, pTalkActor))
+                    if (!AIProcess_IsActorInSpokenList(pstartprocess, pTalkActor))
                     {
-                        BGSLocation* pLocation = TESObjectREFR_GetCurrentLocation(pStartActor);
-                        BGSDialogueEvent_ctor(&actordialogueevent, pLocation, pStartActor, pTalkActor);
+                        BGSLocation* pLocation = TESObjectREFR_GetCurrentLocation(pstartactor);
+                        BGSDialogueEvent_ctor(&actordialogueevent, pLocation, pstartactor, pTalkActor);
                         if (eventProcessor_bRegistered == 0)
                         {
                             TESObjectREFR_Events_RegisterForEventProcessed(eventProcessor);
                             eventProcessor_bRegistered = 1;
                         }
                         void* pManager = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-                        unsigned int uiEventID = BGSStoryEventManager_AddEvent(pManager, BGSDialogueEvent_uiIndex, &actordialogueevent);
+                        unsigned int idi = BGSStoryEventManager_AddEvent(pManager, BGSDialogueEvent_uiIndex, &actordialogueevent);
                         if (pTalkProcess->pHigh != nullptr)
-                            pTalkProcess->pHigh->uiRandomEventID = uiEventID;
-                        if (pStartProcess->pHigh != nullptr)
-                            pStartProcess->pHigh->uiRandomEventID = uiEventID;
-                        pStartActor->uiFlags |= 0x10;
-                        if (pStartProcess->pHigh != nullptr)
-                            pStartProcess->pHigh->bStartedDialogue = true;
+                            pTalkProcess->pHigh->uiRandomEventID = idi;
+                        if (pstartprocess->pHigh != nullptr)
+                            pstartprocess->pHigh->uiRandomEventID = idi;
+                        pstartactor->uiFlags |= 0x10;
+                        if (pstartprocess->pHigh != nullptr)
+                            pstartprocess->pHigh->bStartedDialogue = true;
                         pTalkActor->uiFlags |= 0x10;
                         if (pTalkProcess->pHigh != nullptr)
                             pTalkProcess->pHigh->bStartedDialogue = false;
                         hDialogTarget = ahActor;
-                        if (pStartProcess->pHigh != nullptr)
-                            pStartProcess->pHigh->hDialogTarget = hDialogTarget;
+                        if (pstartprocess->pHigh != nullptr)
+                            pstartprocess->pHigh->hDialogTarget = hDialogTarget;
                         BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hStartHandle;
                         BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* pActorHandle =
                             Actor_GetActorHandle(this->pStartActor, &hStartHandle);
                         if (pTalkProcess->pHigh != nullptr)
                             pTalkProcess->pHigh->hDialogTarget.iBits = pActorHandle->iBits;
-                        result = BSContainer::kContinue;
+                        eresult = BSContainer::kContinue;
                     }
                 }
             }
@@ -210,5 +210,5 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
     }
 Done:
     pTalkActor->DecRefCount();
-    return result;
+    return eresult;
 }

@@ -89,20 +89,20 @@ private:
 // src: PC_PDB_2019 0x1409fa080
 const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
 {
-    TESForm* area;
+    TESForm* pmarkerSpace;
     if (localMap) {
         if (pPlayer_2->GetWorldspace())
-            area = pPlayer_2->GetWorldspace();
+            pmarkerSpace = pPlayer_2->GetWorldspace();
         else
-            area = pPlayer_2->parentCell;
+            pmarkerSpace = pPlayer_2->parentCell;
     } else {
-        area = WorldCameraMode::DetermineMapWorld();
+        pmarkerSpace = WorldCameraMode::DetermineMapWorld();
     }
-    if (area) {
+    if (pmarkerSpace) {
         NiPoint3 markerMapCoord = { x, y, 0.0f };
-        if (!localMap && !(static_cast<TESWorldSpace*>(area)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
-            static_cast<TESWorldSpace*>(area)->AdjustMapMarkerCoord(markerMapCoord, true);
-        pPlayer_2->SetPlayerMapMarker(markerMapCoord, area);
+        if (!localMap && !(static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
+            static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
+        pPlayer_2->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
     void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PipboyCommandResult), 0, false);
     return storage ? new (storage) PipboyCommandResult(commandID, true, false) : nullptr;

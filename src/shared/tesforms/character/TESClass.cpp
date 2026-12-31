@@ -796,16 +796,16 @@ void BGSPropertySheet_SetPropertyValue(void*, void*, float);
 
 void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
 {
-    for (TESForm* form : pFormArrayA[aeType])
+    for (TESForm* pform : pFormArrayA[aeType])
     {
-        if (form != 0)
+        if (pform != 0)
         {
             int type = *arFunc.m0;
-            if (type == 0xa || form->m170 == type)
+            if (type == 0xa || pform->m170 == type)
             {
-                if ((((uint8_t)(form->m16c >> 1) & 1)) == 0)
+                if ((((uint8_t)(pform->m16c >> 1) & 1)) == 0)
                 {
-                    BGSPropertySheet_SetPropertyValue(&(*arFunc.m8)->m58, form, 0.0f);
+                    BGSPropertySheet_SetPropertyValue(&(*arFunc.m8)->m58, pform, 0.0f);
                 }
             }
         }

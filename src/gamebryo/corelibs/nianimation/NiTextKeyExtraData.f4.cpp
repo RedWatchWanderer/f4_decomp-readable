@@ -296,11 +296,11 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
     uint32_t uiCount;
     stream.input->Read(&uiCount, sizeof(uiCount));
     if (uiCount) {
-        NiTextKey* loaded = new NiTextKey[uiCount];
+        NiTextKey* pTextKeys = new NiTextKey[uiCount];
         for (uint32_t i = 0; i < uiCount; ++i) {
-            loaded[i].LoadBinary(stream);
+            pTextKeys[i].LoadBinary(stream);
         }
-        keys = loaded;
+        keys = pTextKeys;
         numKeys = uiCount;
     }
 }

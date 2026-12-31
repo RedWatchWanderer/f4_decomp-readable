@@ -114,15 +114,15 @@ bool GameVM::LoadDelayFunctorQueue(
     BSScrapArray<unsigned> &arFailedLatents, bool &arDataValid) {
   __declspec(align(8)) unsigned uiCount;
   const int iError = aStorage.Read(4, (unsigned char *)&uiCount);
-  unsigned uiNum = iError == 0 ? uiCount : 0;
-  bool bResult = iError == 0;
+  unsigned functorCount = iError == 0 ? uiCount : 0;
+  bool retVal = iError == 0;
   BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> spfunctor;
-  for (unsigned i = 0; i < uiNum; ++i) {
-    if (!bResult)
+  for (unsigned i = 0; i < functorCount; ++i) {
+    if (!retVal)
       break;
     bool functorValid = true;
-    bResult = GameScript::DelayFunctor::LoadAndCreate(aStorage, aLoadedVersion, spfunctor, functorValid);
-    if (bResult && functorValid) {
+    retVal = GameScript::DelayFunctor::LoadAndCreate(aStorage, aLoadedVersion, spfunctor, functorValid);
+    if (retVal && functorValid) {
       apQueue->Push(spfunctor);
     } else {
       arDataValid = arDataValid && functorValid;
@@ -136,5 +136,5 @@ bool GameVM::LoadDelayFunctorQueue(
       }
     }
   }
-  return bResult;
+  return retVal;
 }

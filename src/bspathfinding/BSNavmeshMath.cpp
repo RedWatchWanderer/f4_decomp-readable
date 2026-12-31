@@ -1409,28 +1409,28 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
     start *= scale;
     end *= scale;
     PlanePoint delta = end - start;
-    bool swapAxes = fabsf(delta.x) < fabsf(delta.y);
-    if (swapAxes) {
+    bool bflipXY = fabsf(delta.x) < fabsf(delta.y);
+    if (bflipXY) {
       swapCoordinates(delta.x, delta.y);
       swapCoordinates(start.x, start.y);
     }
     const float invDx = 1.0f / delta.x;
     const float slope = delta.y * invDx;
     const float intercept = start.y - slope * start.x;
-    const float norm = 1.0f + slope * slope;
+    const float fb = 1.0f + slope * slope;
     const float intercept2 = intercept * intercept;
-    const float discriminant = norm - intercept2;
+    const float discriminant = fb - intercept2;
     if (discriminant >= -0.001f) {
       found = true;
       if (discriminant < 0.001f) {
-        const float invNorm = 1.0f / norm;
+        const float invNorm = 1.0f / fb;
         hit.type = 3;
         PlanePoint point(-(intercept * slope), intercept);
         point *= invNorm;
         hit.first.point = point;
         hit.first.fraction = (hit.first.point.x - start.x) * invDx;
       } else {
-        const float invNorm = 1.0f / norm;
+        const float invNorm = 1.0f / fb;
         float root = sqrtf(discriminant);
         float xPlus = (root - intercept * slope) * invNorm;
         float xMinus = (-(intercept * slope) - root) * invNorm;
@@ -1452,7 +1452,7 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
         hit.second.fraction = (xMinus - start.x) * invDx;
       }
     }
-    if (swapAxes) {
+    if (bflipXY) {
       swapCoordinates(hit.first.point.x, hit.first.point.y);
       swapCoordinates(hit.second.point.x, hit.second.point.y);
     }

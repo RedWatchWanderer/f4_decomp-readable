@@ -1318,19 +1318,19 @@ void Actor::StopInteractingQuick(bool abInstant, bool abMoveActor, bool abUpdate
     {
         if (abInstant && abMoveActor)
         {
-            unsigned int uiMarkerIndex = pCurrentProcess ? pCurrentProcess->GetOccupiedFurnitureMarkerID() : 0xffffffff;
+            unsigned int markerIndex = pCurrentProcess ? pCurrentProcess->GetOccupiedFurnitureMarkerID() : 0xffffffff;
             if (GetVisualsRace())
             {
                 bool bForPlayer = this == TESObjectREFR_pPlayerRefr;
                 SEX eSex = GetSex();
                 NiPoint3 exitPosition;
-                if (InteractionUtils::GetNearestUnobstructedFurnitureExitPosition(*this, *GetVisualsRace(), eSex, bForPlayer, *sptarget, uiMarkerIndex, exitPosition))
+                if (InteractionUtils::GetNearestUnobstructedFurnitureExitPosition(*this, *GetVisualsRace(), eSex, bForPlayer, *sptarget, markerIndex, exitPosition))
                     SetPosition(exitPosition, true);
             }
         }
 
-        SIT_SLEEP_STATE eSitSleepState = GetSitSleepState();
-        if (abInstant || (eSitSleepState != SIT_SLEEP_NORMAL && eSitSleepState != SIT_SLEEP_WANT_TO_STAND && eSitSleepState != SIT_SLEEP_WANT_TO_WAKE))
+        SIT_SLEEP_STATE ewantToExit = GetSitSleepState();
+        if (abInstant || (ewantToExit != SIT_SLEEP_NORMAL && ewantToExit != SIT_SLEEP_WANT_TO_STAND && ewantToExit != SIT_SLEEP_WANT_TO_WAKE))
         {
             if (this == TESObjectREFR_pPlayerRefr)
             {
@@ -1368,22 +1368,22 @@ void Actor::StopInteractingQuick(bool abInstant, bool abMoveActor, bool abUpdate
             }
             else
             {
-                switch (eSitSleepState)
+                switch (ewantToExit)
                 {
                 case SIT_SLEEP_WANT_TO_SIT:
                 case SIT_SLEEP_WAITING_FOR_SIT_ANIM:
                 case SIT_SLEEP_IS_SITTING:
                 case SIT_SLEEP_WANT_TO_STAND:
-                    eSitSleepState = SIT_SLEEP_WANT_TO_STAND;
+                    ewantToExit = SIT_SLEEP_WANT_TO_STAND;
                     break;
                 case SIT_SLEEP_WANT_TO_SLEEP:
                 case SIT_SLEEP_WAITING_FOR_SLEEP_ANIM:
                 case SIT_SLEEP_IS_SLEEPING:
                 case SIT_SLEEP_WANT_TO_WAKE:
-                    eSitSleepState = SIT_SLEEP_WANT_TO_WAKE;
+                    ewantToExit = SIT_SLEEP_WANT_TO_WAKE;
                     break;
                 }
-                pCurrentProcess->SetSitSleepState(this, eSitSleepState);
+                pCurrentProcess->SetSitSleepState(this, ewantToExit);
                 BGSAction* pExitAction = static_cast<BGSAction*>(BGSDefaultObjectManager::QInstance().QDefaultObject(DO_ACTION_INTERACTION_EXIT_QUICK));  // Q14: kept for the bytes (the PDB lists no such local); 1271 B with it (exact), 1271 B without it, not exact (the construction's region differs)
                 TESActionData actionData(ActionInput::AP_TRY, this, pExitAction, sptarget, 0.0f);
                 if (!actionData.DoIt())
@@ -1396,9 +1396,9 @@ void Actor::StopInteractingQuick(bool abInstant, bool abMoveActor, bool abUpdate
             }
         }
 
-        if (this == TESObjectREFR_pPlayerRefr && eSitSleepState != SIT_SLEEP_NORMAL)
+        if (this == TESObjectREFR_pPlayerRefr && ewantToExit != SIT_SLEEP_NORMAL)
             SitWaitMenu::OnExitFurniture();
-        if (abInstant || eSitSleepState == SIT_SLEEP_NORMAL)
+        if (abInstant || ewantToExit == SIT_SLEEP_NORMAL)
             pCurrentProcess->ClearFurniture(*this, SIT_SLEEP_COUNT);
     }
     else
@@ -2163,9 +2163,9 @@ bool Actor::Mount(Actor* mount, bool abQuick)
                 GetInteraction(interaction);
             success = RefrInteraction::BeginInteraction(this, interaction, abQuick);
             if (abQuick && mount->HasFlyingState()) {
-                TESWorldSpace* world = GetWorldspace();
-                if (world)
-                    world->AddToSky(this);
+                TESWorldSpace* pworld = GetWorldspace();
+                if (pworld)
+                    pworld->AddToSky(this);
             }
         }
     }
@@ -2279,17 +2279,17 @@ public:
 bool Actor::Dismount(INTERACTION_EXIT aeExitType)
 {
     MemoryContext kContext(0x65);
-    bool bDismounted = false;
+    bool bdismounting = false;
     if (IsOnMount()) {
         if (this == TESObjectREFR_pPlayerRefr && GetMountHandle() == BSTSingletonSDMBase_pinstanceS_PlayerCamera->hCameraTarget) {
             BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetCameraTarget(this);
         }
         BSTSmartPointer<RefrInteraction> spinteraction;
         if (GetInteraction(spinteraction)) {
-            bDismounted = RefrInteraction::EndInteraction(spinteraction, aeExitType);
+            bdismounting = RefrInteraction::EndInteraction(spinteraction, aeExitType);
         }
     }
-    return bDismounted;
+    return bdismounting;
 }
 }   // namespace ns_Actor_Dismount
 
@@ -2549,10 +2549,10 @@ void Actor::HandleFailedInteractionPackage()
 {
     if (QCurrentProcess())
     {
-        TESPackage* pPackage = QCurrentProcess()->GetRunOncePackage();
-        if (pPackage && (pPackage->QPackageType() == 0x29 || pPackage->QPackageType() == 0x2a))
+        TESPackage* prunOnce = QCurrentProcess()->GetRunOncePackage();
+        if (prunOnce && (prunOnce->QPackageType() == 0x29 || prunOnce->QPackageType() == 0x2a))
         {
-            PackageTarget* pTarget = pPackage->QTarget();
+            PackageTarget* pTarget = prunOnce->QTarget();
             AITargetContext context(this);
             const BSPointerHandle<TESObjectREFR> hTarget = pTarget ? BSPointerHandle<TESObjectREFR>(pTarget->GetRef(context))
                                                                    : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
@@ -2697,10 +2697,10 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
     if (arMount.HasKeyword(pPassengerKeyword, 0)) {
         void* pMemory = MemoryManagerAllocate(sizeof(PassengerInteraction));
         PassengerInteraction* pPassenger = pMemory ? PassengerInteraction_ctor(pMemory, this, &arMount) : 0;
-        BGSKeyword* pSeat = PassengerInteraction::DetermineSeatKeyword(*this, arMount);
-        if (!pSeat)
-            pSeat = PassengerInteraction::GetFirstUnoccupiedSeatKeyword(arMount);
-        pPassenger->pSeatKeyword = pSeat;
+        BGSKeyword* pseatKeyword = PassengerInteraction::DetermineSeatKeyword(*this, arMount);
+        if (!pseatKeyword)
+            pseatKeyword = PassengerInteraction::GetFirstUnoccupiedSeatKeyword(arMount);
+        pPassenger->pSeatKeyword = pseatKeyword;
         arspInteractionOut = pPassenger;
     } else {
         arspInteractionOut = new MountInteraction(*this, arMount);

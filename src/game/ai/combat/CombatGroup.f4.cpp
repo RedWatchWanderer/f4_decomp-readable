@@ -818,11 +818,11 @@ public:
 // src: PC_PDB_2019 0x141025150
 CombatCluster* CombatCluster::Clone() const
 {
-    CombatCluster* pClone = new CombatCluster;
-    MemberArray.CopyTo(pClone->MemberArray);
-    pClone->Box = Box;
-    pClone->fHeading = fHeading;
-    return pClone;
+    CombatCluster* pclone = new CombatCluster;
+    MemberArray.CopyTo(pclone->MemberArray);
+    pclone->Box = Box;
+    pclone->fHeading = fHeading;
+    return pclone;
 }
 }   // namespace ns_CombatCluster_Clone
 
@@ -1351,9 +1351,9 @@ bool CombatGroup::CopyTarget(const CombatTarget& arCombatTarget)
 
     if (Actor* pActor = sptarget.get()) {
         if (AddTarget(pActor)) {
-            CombatTarget* pTarget = GetCombatTargetForActor(pActor->GetActorHandle());
-            if (pTarget)
-                pTarget->Merge(arCombatTarget);
+            CombatTarget* pnewCombatTarget = GetCombatTargetForActor(pActor->GetActorHandle());
+            if (pnewCombatTarget)
+                pnewCombatTarget->Merge(arCombatTarget);
 
             bResult = true;
         }
@@ -1663,10 +1663,10 @@ public:
 bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
 {
     BSAutoReadAndWriteLock readAndWriteLock(Lock);
-    uint32_t uiCount = MemberArray.size;
+    uint32_t uimemberCount = MemberArray.size;
     Actor* pSplitActor = 0;
     int iSplitIndex = -1;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < uimemberCount; ++i) {
         if (pSplitActor)
             break;
         CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
@@ -1677,17 +1677,17 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
         iSplitIndex = pSplitActor ? i : -1;
     }
 
-    if (pSplitActor && uiCount > 1) {
+    if (pSplitActor && uimemberCount > 1) {
         lambda_22b9f7265fb9ea6b6276507ee0e33a30 kCanAttack = { arTarget };
         if (CombatGroup_ForEachMemberT_lambda_22b9f726(this, kCanAttack, 0) == 0) {
             SplitMemberArena splitCombatMemberArena;
             splitCombatMemberArena.Add(pSplitActor, &MemberArray[iSplitIndex]);
-            for (uint32_t i = iSplitIndex + 1; i < uiCount; ++i) {
+            for (uint32_t i = iSplitIndex + 1; i < uimemberCount; ++i) {
                 CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
                 if (spmember && !spmember->CanAttackActor(&arTarget))
                     splitCombatMemberArena.Add(spmember.sp, &MemberArray[i]);
             }
-            if (splitCombatMemberArena.Size < uiCount) {
+            if (splitCombatMemberArena.Size < uimemberCount) {
                 BSReadWriteLock_StartWriteLock(readAndWriteLock.pLock);
                 SplitGroup(splitCombatMemberArena);
                 return true;

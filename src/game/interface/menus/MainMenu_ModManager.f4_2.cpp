@@ -246,10 +246,10 @@ void ModManager::PopulateModData()
     else
         ModManager_ShowSpinnerText("$LoadingModsIntro");
 
-    for (uint32_t i = 0; i < 19; ++i) {
+    for (uint32_t customCatIdx = 0; customCatIdx < 19; ++customCatIdx) {
         Scaleform_GFx_Movie_CreateObject(ModManager_ManagerObj.GetMovie(), &newObject, 0, 0, 0);
         newObject.SetMember("loaded", Value(false));
-        switch (i) {
+        switch (customCatIdx) {
         case 1:
             newObject.SetMember("loaded", Value(true));
             break;
@@ -327,7 +327,7 @@ void ModManager::PopulateModData()
             newObject.SetMember("text", Value("$Latest"));
             break;
         }
-        switch (i) {
+        switch (customCatIdx) {
         case 9:
         case 13:
         case 17:
@@ -375,8 +375,8 @@ void ModManager::PopulateModData()
     if (requestId != static_cast<unsigned __int64>(-1))
         AddAsyncRequest_NoCreate(new AsyncModRequest(requestId, 0x17, 0x145));
     ModManager_RefreshDownloadedModsInfo();
-    for (uint32_t i = 0; !minimalMode.GetBool() && i < 19; ++i)
-        ModManager_StartCategoryRefresh(i);
+    for (uint32_t customCatIdx = 0; !minimalMode.GetBool() && customCatIdx < 19; ++customCatIdx)
+        ModManager_StartCategoryRefresh(customCatIdx);
     ModManager_ModDataInitState = 1;
 }
 }   // namespace ns_ModManager_PopulateModData
@@ -657,9 +657,9 @@ void ModManager::UninstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
         BSScrapArray<BSFixedString> pluginFiles;
         ModManagerPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
         for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); it != pluginFiles.end(); ++it) {
-            TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString());
-            if (file) {
-                file->SetChecked(false);
+            TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString());
+            if (pfile) {
+                pfile->SetChecked(false);
             }
         }
         Scaleform::GFx::Value undefVal;
@@ -809,8 +809,8 @@ void ModManager::SetLoadedPlugins(bool abRefreshData)
     Scaleform::GFx::Value pluginDataEntry;
     Scaleform::GFx::Value pluginNameVal;
     BSTArray<TESFile*, BSTArrayHeapAllocator> modfileA;
-    uint32_t count = ModManager_LibraryPluginArray.GetArraySize();
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t pluginArraySize = ModManager_LibraryPluginArray.GetArraySize();
+    for (uint32_t i = 0; i < pluginArraySize; ++i) {
         ModManager_LibraryPluginArray.GetElement(i, &pluginDataEntry);
         pluginDataEntry.GetMember("filename", &pluginNameVal);
         TESFile* modfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString());
@@ -1590,35 +1590,35 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
 {
     using Scaleform::GFx::Value;
 
-    const char* apFileName = strrchr(apFilePath, '/') + 1;
-    const char* ext = strrchr(apFilePath, '.');
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
+    const char* pext = strrchr(apFilePath, '.');
     Value newTitleObj;
     Value newTextObj;
     DLCNameArray unreleasedDLCNames;
     unreleasedDLCNames.Add("DLCNukaWorld.esm");
     unreleasedDLCNames.Add("DLCworkshop02.esm");
     unreleasedDLCNames.Add("DLCworkshop03.esm");
-    bool isPlugin = ext && *ext &&
-        (_stricmp(ext, ".ESM") == 0 || _stricmp(ext, ".ESP") == 0 || _stricmp(ext, ".ESL") == 0) &&
-        !BSstristr_BGSModelMaterialSwap(apFileName, pBaseESMName) && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(apFileName) &&
-        unreleasedDLCNames.Find(BSFixedString(apFileName)) == 0xffffffff;
+    bool isPlugin = pext && *pext &&
+        (_stricmp(pext, ".ESM") == 0 || _stricmp(pext, ".ESP") == 0 || _stricmp(pext, ".ESL") == 0) &&
+        !BSstristr_BGSModelMaterialSwap(pfilename, pBaseESMName) && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(pfilename) &&
+        unreleasedDLCNames.Find(BSFixedString(pfilename)) == 0xffffffff;
     if (isPlugin) {
-        TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(apFileName);
+        TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
         Scaleform_GFx_Movie_CreateObject(ModManager_LibraryPluginArray.GetMovie(), &newTitleObj, 0, 0, 0);
-        CreateManagedString(*ModManager_LibraryPluginArray.GetMovie(), &newTextObj, apFileName);
+        CreateManagedString(*ModManager_LibraryPluginArray.GetMovie(), &newTextObj, pfilename);
         newTitleObj.SetMember("text", newTextObj);
         newTitleObj.SetMember("filename", newTextObj);
-        newTitleObj.SetMember("fileSizeDisplay", Value(static_cast<double>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(apFileName))));
-        if (ModManager_IsPluginBlacklisted(apFileName))
+        newTitleObj.SetMember("fileSizeDisplay", Value(static_cast<double>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(pfilename))));
+        if (ModManager_IsPluginBlacklisted(pfilename))
             newTitleObj.SetMember("blacklisted", Value(true));
-        if (ModManager_CanInstallPlugin(file)) {
-            newTitleObj.SetMember("checked", Value(file->GetChecked()));
+        if (ModManager_CanInstallPlugin(pfile)) {
+            newTitleObj.SetMember("checked", Value(pfile->GetChecked()));
             uint32_t index = 0;
             bool found = false;
             TESDataHandler::FileNode* node = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileList;
             while (!found) {
                 if (!node) break;
-                if (node->item == file)
+                if (node->item == pfile)
                     found = true;
                 else
                     ++index;
@@ -1802,11 +1802,11 @@ uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, c
 {
     Scaleform::GFx::Value modDataObj;
     const char* fileName = strrchr(apFilePath, '/') + 1;
-    const char* dash = strrchr(apFilePath, '-');
-    const char* extension = strrchr(apFilePath, '.');
+    const char* pdash = strrchr(apFilePath, '-');
+    const char* pext = strrchr(apFilePath, '.');
     memset(scan->modName, 0, 260);
-    if (dash && extension && !_stricmp(extension, ".manifest")) {
-        size_t length = dash - fileName;
+    if (pdash && pext && !_stricmp(pext, ".manifest")) {
+        size_t length = pdash - fileName;
         strncpy_s(scan->modName, length + 1, fileName, length);
         if (ModManager_ModsDataMap.GetMember(scan->modName, &modDataObj) ||
             ModManager_BlacklistedMods.GetMember(scan->modName, &modDataObj)) {

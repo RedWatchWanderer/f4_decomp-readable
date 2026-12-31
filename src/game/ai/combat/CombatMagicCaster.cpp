@@ -254,23 +254,23 @@ protected:
 
 // src: PC_PDB_2019 0x141053d70
 BSContainer::ForEachResult CombatMagicItemData::operator()(EffectItem *apEffect) {
-  EffectSetting *pEffectSetting = apEffect->pEffectSetting;
-  bool bValueModifier = EffectArchetypes::IsFlagSet(pEffectSetting->data.eArchetype, 2);
-  ActorValueInfo *pPrimaryAV = bValueModifier ? pEffectSetting->GetPrimaryActorValue() : 0;
+  EffectSetting *psetting = apEffect->pEffectSetting;
+  bool bactorValueUsed = EffectArchetypes::IsFlagSet(psetting->data.eArchetype, 2);
+  ActorValueInfo *pinfo = bactorValueUsed ? psetting->GetPrimaryActorValue() : 0;
   CombatMagicEffectData *pEffectData;
-  if (BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager->GetAt(CombatMagicEffectKey(apEffect->IsHostile(), bSelf, pEffectSetting->data.eArchetype,
-                                                pPrimaryAV ? pPrimaryAV->iFormID : 0)
+  if (BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager->GetAt(CombatMagicEffectKey(apEffect->IsHostile(), bSelf, psetting->data.eArchetype,
+                                                pinfo ? pinfo->iFormID : 0)
                                .GetKey(),
                            pEffectData))
     AddEffect(apEffect, pEffectData, 1.0f);
-  if (bValueModifier && pEffectSetting->data.pSecondaryAV) {
+  if (bactorValueUsed && psetting->data.pSecondaryAV) {
     if (BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager->GetAt(CombatMagicEffectKey(apEffect->IsHostile(), bSelf,
-                                                  pEffectSetting->data.eArchetype,
-                                                  pEffectSetting->data.pSecondaryAV->iFormID)
+                                                  psetting->data.eArchetype,
+                                                  psetting->data.pSecondaryAV->iFormID)
                                  .GetKey(),
                              pEffectData))
       AddEffect(apEffect, pEffectData,
-                pEffectSetting->data.pSecondaryAV ? pEffectSetting->data.fSecondaryAVWeight : 0.0f);
+                psetting->data.pSecondaryAV ? psetting->data.fSecondaryAVWeight : 0.0f);
   }
   return BSContainer::kContinue;
 }
@@ -493,7 +493,7 @@ extern "C" int EffectItem_GetDuration(EffectItem* apEffect);
 // src: PC_PDB_2019 0x141054140
 void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData* apEffectData, float afWeight)
 {
-    float score = apEffectData->GetEffectMagnitude() * afWeight;
+    float feffectMagnitude = apEffectData->GetEffectMagnitude() * afWeight;
 
     float weight;
     if (bConcentration)
@@ -509,17 +509,17 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     MagicItem* setting = apEffect->pEffectSetting;
     if ((setting->flags & 0x600) == 0)
     {
-        float fC8 = setting->fC8;
-        if (fC8 > 0.0f)
+        float ftaperDuration = setting->fC8;
+        if (ftaperDuration > 0.0f)
         {
             MagicItem* settingAgain = apEffect->pEffectSetting;
             float listOfEffects_iAllocSize = 0.0f;
             if ((settingAgain->flags & 0x600) == 0)
                 listOfEffects_iAllocSize = settingAgain->listOfEffects_iAllocSize;
-            weight += listOfEffects_iAllocSize * fC8 * real_3f000000;
+            weight += listOfEffects_iAllocSize * ftaperDuration * real_3f000000;
         }
     }
-    weight *= score;
+    weight *= feffectMagnitude;
 
     float effectScore = apEffectData->GetEffectScore(this, apEffect, apEffectData, weight);
     effectScore *= apEffectData->fScoreMult;
@@ -944,10 +944,10 @@ struct CombatMagicItemSkillChecker : MagicItemTraversalFunctor {
 };
 
 BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* apEffect) {
-    EffectSetting* setting = apEffect->pEffectSetting;
-    void* f80 = setting->pField80;
+    EffectSetting* psetting = apEffect->pEffectSetting;
+    void* f80 = psetting->pField80;
     if (f80 != 0) {
-        int level = setting->skillLevel;
+        int level = psetting->skillLevel;
         float value = pCaster->source.GetValue(f80);
         bValid = value >= (float)level;
     }
@@ -2662,7 +2662,7 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
 {
     // Q14: one result local and one return; with an early return of the result and a separate return of false,
     // the release loads the virtual table into rdx instead of rax.
-    bool bResult = false;
+    bool bresult = false;
     // Cast only when the wait since the last cast is over, the cost can be paid, the spell is not already
     // working and the target is valid.
     if (apCombatController->pCombatBlackboard->GetValue<AITimer>(MagicRestoreRestrictionTimerKey).IsExpired() &&
@@ -2691,12 +2691,12 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
         // loads take other registers.
         const EffectSetting* pEffectSetting = pMagicItem->pEffect->pEffectSetting;
         // See whether the target needs the restore.
-        bResult = CheckRestoreTarget(apCombatController, pTarget, *pEffectSetting, pActorValue, false);
+        bresult = CheckRestoreTarget(apCombatController, pTarget, *pEffectSetting, pActorValue, false);
         // Drop the reference the lookup added.
         if (pLookedUp)
             pLookedUp->DecRefCount();
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckStartCast
 
@@ -2866,10 +2866,10 @@ extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, c
     void* rax = apMagicItem->pEffect;
     void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
     void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rdx) + 0xd8);
-    float xmm0 = CombatAIFormulas_CalcRestoreRestrictTime(rcx);
+    float frestrictTime = CombatAIFormulas_CalcRestoreRestrictTime(rcx);
     float buf[2];
     buf[0] = AITimer_fTimer;
-    buf[1] = xmm0;
+    buf[1] = frestrictTime;
     CombatBlackboard_Set_AITimer(self->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
 }
 }   // namespace ns_CombatMagicCasterRestore_Unequip
@@ -3222,15 +3222,15 @@ public:
 
 // src: PC_PDB_2019 0x141056d20
 bool CombatMagicCasterStagger::CheckStartCast(const CombatController* apCombatController) {
-    bool bResult = false;
+    bool bresult = false;
     if (apCombatController->pCombatBlackboard->GetValue(MagicStaggerRestrictionTimerKey).IsFinished() &&
         CheckCost(apCombatController) &&
         !CheckAlreadyCast(apCombatController)) {
         if (CombatMagicCaster_CheckTargetValid_lambda_f3c0c492(apCombatController, pMagicItem, StaggerTargetFilter())) {
-            bResult = true;
+            bresult = true;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterStagger_CheckStartCast
 
@@ -3672,14 +3672,14 @@ struct CombatMagicCasterCloak
 bool CombatMagicCasterCloak::CheckStopCast(CombatController const* apCombatController)
 {
     float factor = fMagicUnitsPerFoot_uValue_str;
-    bool bResult = false;
+    bool bresult = false;
     EffectItem* pEffect = spMagicItem->pEffect;
     float magnitude = pEffect->GetMagnitude();
     float scaled = magnitude * factor;
     float sum = fCombatMagicCloakDistanceMax_uValue_str + scaled;
     if (!(sum >= apCombatController->pCombatInventory->fEffectiveDistanceMin))
-        bResult = true;
-    return bResult;
+        bresult = true;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterCloak_CheckStopCast
 
@@ -3883,7 +3883,7 @@ public:
 bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatController,
                                              const CombatInventoryItemMagic *apMagicItem)
 {
-    bool bShouldEquip = false;
+    bool bresult = false;
     if (apCombatController->IsSearching() && !apCombatController->IsFleeing())
     {
         CombatHandleSource source(apCombatController->spCachedAttacker.m_pObject,
@@ -3911,14 +3911,14 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
             if (!CombatMagicCaster_CheckAlreadyCast_Actor(pActor, pMagic))
             {
                 if (Actor_CalculateDarkEnoughForTorch(pActor))
-                    bShouldEquip = true;
+                    bresult = true;
             }
         }
 
         if (pResolved != nullptr)
             pResolved->handleRefObject.DecRefHandle();
     }
-    return bShouldEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterLight_CheckShouldEquip
 
@@ -4394,7 +4394,7 @@ public:
 bool CombatMagicCasterBoundItem::CheckShouldEquip(
     const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem)
 {
-    bool shouldEquip = false;
+    bool bresult = false;
     if (!apCombatController->IsFleeing() && CheckCost(apCombatController, apMagicItem)) {
         CombatTargetPtr spattacker(apCombatController->GetAttackerHandle());
         Actor* attacker = spattacker.get();
@@ -4417,21 +4417,21 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
                     }
                 }
                 if (score - fCombatBoundWeaponDPSBonus_uValue_str > apCombatController->pCombatInventory->GetMaximumScore(CombatInventoryItem::Weapon)) {
-                    float range;
+                    float fmaxRange;
                     {
                         BGSObjectInstance instance(form);
-                        range = CombatUtilities::CalculateItemMaxRange(attacker, instance, ammo);
+                        fmaxRange = CombatUtilities::CalculateItemMaxRange(attacker, instance, ammo);
                         instance.Release();
                     }
-                    if (fCombatMagicBoundItemDistance_uValue_str + range > inventory->fMinimumWeaponRange
-                        && apCombatController->IsTargetReachable(range))
-                        shouldEquip = true;
+                    if (fCombatMagicBoundItemDistance_uValue_str + fmaxRange > inventory->fMinimumWeaponRange
+                        && apCombatController->IsTargetReachable(fmaxRange))
+                        bresult = true;
                 }
             }
         }
         spattacker.ownedActor.Release();
     }
-    return shouldEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip
 
@@ -4861,7 +4861,7 @@ bool CombatMagicCaster_CheckTargetValid_Actor(const CombatController *apControll
 bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apCombatController,
                                                      const CombatInventoryItemMagic *apMagicItem)
 {
-    bool bShouldEquip = false;
+    bool bresult = false;
 
     if (!apCombatController->IsFleeing())
     {
@@ -4897,7 +4897,7 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
             if (!CombatMagicCaster_CheckAlreadyCast_Actor(pActor, pCastedMagic))
             {
                 if (CombatMagicCaster_CheckTargetValid_Actor(apCombatController, pActor, apMagicItem))
-                    bShouldEquip = true;
+                    bresult = true;
             }
         }
 
@@ -4905,7 +4905,7 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
             pResolved->handleRefObject.DecRefHandle();
     }
 
-    return bShouldEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterTargetEffect_CheckShouldEquip
 

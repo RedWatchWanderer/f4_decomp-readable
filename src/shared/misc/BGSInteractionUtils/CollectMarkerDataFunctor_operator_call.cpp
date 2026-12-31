@@ -1060,8 +1060,8 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
     bool bQueryMarker = true;
     if (pFurniture)
     {
-        BGSKeyword* pKeyword = pFurniture->GetMarkerActorMustHaveKeyword(aiIndex);
-        if (pKeyword && !rInteractingRef.HasKeyword(pKeyword, (const TBO_InstanceData*)0))
+        BGSKeyword* pcheckMarkerKeyword = pFurniture->GetMarkerActorMustHaveKeyword(aiIndex);
+        if (pcheckMarkerKeyword && !rInteractingRef.HasKeyword(pcheckMarkerKeyword, (const TBO_InstanceData*)0))
         {
             bQueryMarker = false;
         }

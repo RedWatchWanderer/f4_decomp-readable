@@ -205,25 +205,25 @@ void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const BC6HEncod
     const uint8_t paletteSize = 1 << DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].indexPrecision;
     BC6HIntegerColor aPalette[2][16];
 
-    for (size_t partition = 0; partition <= partitions; ++partition) {
-        DirectX_D3DX_BC6H_GeneratePaletteQuantized(encoder, pEP, aEndPts[partition], aPalette[partition]);
-        aTotErr[partition] = 0.0f;
+    for (size_t p = 0; p <= partitions; ++p) {
+        DirectX_D3DX_BC6H_GeneratePaletteQuantized(encoder, pEP, aEndPts[p], aPalette[p]);
+        aTotErr[p] = 0.0f;
     }
 
     for (size_t i = 0; i < 16; ++i) {
         const uint8_t region = g_aPartitionTable[partitions][pEP->shape][i];
-        float bestError = ColorDistance(pEP->pixels[i], aPalette[region][0]);
+        float fBestErr = ColorDistance(pEP->pixels[i], aPalette[region][0]);
         aIndices[i] = 0;
-        for (uint8_t j = 1; j < paletteSize && bestError > 0.0f; ++j) {
-            const float error = ColorDistance(pEP->pixels[i], aPalette[region][j]);
-            if (error > bestError)
+        for (uint8_t j = 1; j < paletteSize && fBestErr > 0.0f; ++j) {
+            const float fErr = ColorDistance(pEP->pixels[i], aPalette[region][j]);
+            if (fErr > fBestErr)
                 break;
-            if (error < bestError) {
-                bestError = error;
+            if (fErr < fBestErr) {
+                fBestErr = fErr;
                 aIndices[i] = j;
             }
         }
-        aTotErr[region] += bestError;
+        aTotErr[region] += fBestErr;
     }
 }
 }   // namespace ns_DirectX_D3DX_BC6H_AssignIndices

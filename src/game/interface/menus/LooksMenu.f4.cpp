@@ -503,10 +503,10 @@ LooksMenu::LooksMenu(const UIMessage&)
     menuObj.SetMember("isFemale", Scaleform::GFx::Value(static_cast<unsigned int>(TESActorBase_GetSex(Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())) == 1)));
     menuObj.SetMember("editMode", Scaleform::GFx::Value(LooksMenuUtils_EditMode));
 
-    MotionBlurEffect* pMotionBlur = ImageSpaceManager_pInstance->pEffects->pMotionBlur;
-    MotionBlurActive = pMotionBlur && pMotionBlur->pVirtuals->IsActive(pMotionBlur);
+    MotionBlurEffect* peffect = ImageSpaceManager_pInstance->pEffects->pMotionBlur;
+    MotionBlurActive = peffect && peffect->pVirtuals->IsActive(peffect);
     if (MotionBlurActive)
-        pMotionBlur->bEnabled = false;
+        peffect->bEnabled = false;
     TextureManagerDoDetachedDegrades = false;
 }
 }   // namespace ns_LooksMenu_ctor
@@ -1630,14 +1630,14 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
                 BSGraphics_gRenderer.GetTextureDimensions(spfacePickMask->pRendererTexture, LooksMenuUtils_uiMaskWidth[i],
                                                    LooksMenuUtils_uiMaskHeight[i]);
                 NiTexture *spbuffer = Retain(NiTexture::CreateEmpty(BSFixedString("BufferedScreenshot"), false, false));
-                BSGraphics::Texture *ptexture = BSGraphics_gRenderer.CreateTextureFromBuffer(
+                BSGraphics::Texture *ptemprendertex = BSGraphics_gRenderer.CreateTextureFromBuffer(
                     LooksMenuUtils_uiMaskWidth[i], LooksMenuUtils_uiMaskHeight[i], 0, false, false, BSGraphics::kUsage_Staging,
                     BSGraphics::kFormat_R8, false);
-                BSGraphics_gRenderer.CopyTexture(spfacePickMask->pRendererTexture, ptexture, 0, 0, LooksMenuUtils_uiMaskWidth[i],
+                BSGraphics_gRenderer.CopyTexture(spfacePickMask->pRendererTexture, ptemprendertex, 0, 0, LooksMenuUtils_uiMaskWidth[i],
                                           LooksMenuUtils_uiMaskHeight[i]);
-                spbuffer->pRendererTexture = ptexture;
+                spbuffer->pRendererTexture = ptemprendertex;
                 BSGraphics::TextureAccess textureAccess;
-                BSGraphics_gRenderer.MapTexture(ptexture, BSGraphics::kMap_Read, textureAccess);
+                BSGraphics_gRenderer.MapTexture(ptemprendertex, BSGraphics::kMap_Read, textureAccess);
                 void *pdata = textureAccess.pData;
                 if (pdata) {
                     LooksMenuUtils_FaceRegionPickMask[i].SetSize(LooksMenuUtils_uiMaskWidth[i] * LooksMenuUtils_uiMaskHeight[i]);
@@ -2718,14 +2718,14 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 LooksMenuUtils_pChargenUtils[prevChar]->UnloadAllPresetTextures();
                 LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->PreLoadAllPresetTextures();
                 if (LooksMenu_uiSelectedCharacter == 1 && LooksMenuUtils_pSwapTarget != nullptr) {
-                    Actor* pSpouse = LooksMenuUtils_pSwapTarget->AsActor();
-                    if (pSpouse != nullptr && LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[1] != nullptr) {
-                        LooksMenuUtils_pChargenUtils[0]->CopyToActor(*pSpouse);
+                    Actor* pswapActor = LooksMenuUtils_pSwapTarget->AsActor();
+                    if (pswapActor != nullptr && LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[1] != nullptr) {
+                        LooksMenuUtils_pChargenUtils[0]->CopyToActor(*pswapActor);
                         NiPoint2 weight2;
                         BGSChargenUtils::ConvertWeightToTriangleCoord(weight2, LooksMenuUtils_pChargenUtils[0]->GetWeight());
-                        float morphOffset = BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(weight2);
-                        pSpouse->AnimGraphHolder.SetGraphVariable(FixedStrings_strBodyMorphOffset, morphOffset);
-                        pSpouse->Reset3D(true, 0, true, 0);
+                        float weight = BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(weight2);
+                        pswapActor->AnimGraphHolder.SetGraphVariable(FixedStrings_strBodyMorphOffset, weight);
+                        pswapActor->Reset3D(true, 0, true, 0);
                     }
                 }
             }
@@ -2794,11 +2794,11 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 7: {
-        uint32_t groupIndex = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationGroupIndexFromBoneRegion(uiCurrentRegionID);
-        if (groupIndex != 0xFFFFFFFFu) {
-            for (uint32_t i = 0; i < LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationEntryCount(groupIndex); ++i) {
+        uint32_t uicustomizationGroupIndex = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationGroupIndexFromBoneRegion(uiCurrentRegionID);
+        if (uicustomizationGroupIndex != 0xFFFFFFFFu) {
+            for (uint32_t i = 0; i < LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationEntryCount(uicustomizationGroupIndex); ++i) {
                 float val = (i == aParams.pArgs[1].GetUInt()) ? 1.0f : 0.0f;
-                LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetFacePartCustomizationEntryValue(groupIndex, i, val);
+                LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetFacePartCustomizationEntryValue(uicustomizationGroupIndex, i, val);
             }
         }
         LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetFacialMorphPresetValue(aParams.pArgs[0].GetUInt(), aParams.pArgs[1].GetUInt(), 1.0f);
@@ -3501,7 +3501,7 @@ void LooksMenu::InitializeBoneRegions()
                 const unsigned regionID = chargen->GetFacialBoneRegionID(regionIndex);
                 newObj.SetMember("name", Value(chargen->GetFacialBoneRegionName(regionID)));
                 newObj.SetMember("banterFlavor", Value(static_cast<unsigned>(chargen->GetBanterEventFromFacialRegion(regionID))));
-                const Group* morphGroup = chargen->GetMorphGroupFromBoneRegion(regionID);
+                const Group* pgroup = chargen->GetMorphGroupFromBoneRegion(regionID);
                 for (unsigned axisIndex = kTranslateX; axisIndex <= kScaleX; ++axisIndex) {
                     if (axisIndex == kRotateY || axisIndex == kRotateZ)
                         continue;
@@ -3531,13 +3531,13 @@ void LooksMenu::InitializeBoneRegions()
                         }
                     }
 
-                    const bool isSlider = chargen->GetValidBoneRegionSliderAxis(regionID, axis);
+                    const bool bvalidSliderAxis = chargen->GetValidBoneRegionSliderAxis(regionID, axis);
                     Value axisObj;
                     movie->CreateObject(&axisObj);
-                    if (isScalingAxis || isSlider) {
+                    if (isScalingAxis || bvalidSliderAxis) {
                         axisObj.SetMember("buttonMapping", Value(LooksMenuUtils_uiASButtonMappingA[axisIndex]));
                         axisObj.SetMember("axisIndex", Value(static_cast<unsigned>(scalingAxis)));
-                        if (isSlider) {
+                        if (bvalidSliderAxis) {
                             axisObj.SetMember("isSlider", Value(true));
                             axisObj.SetMember("axisSliderValue", Value(chargen->GetFacialBoneRegionSliderValue(regionID, scalingAxis)));
                         }
@@ -3551,7 +3551,7 @@ void LooksMenu::InitializeBoneRegions()
 
                 newObj.SetMember("axisArray", axisArray);
                 newObj.SetMember("regionID", Value(regionID));
-                if (morphGroup) {
+                if (pgroup) {
                     newObj.SetMember("presetCount", Value(chargen->GetFacialMorphPresetCount(regionID)));
                     unsigned uiactivePreset = 0;
                     float intensity = chargen->GetFacialMorphPresetValue(regionID, uiactivePreset);
@@ -3560,20 +3560,20 @@ void LooksMenu::InitializeBoneRegions()
                         intensity = -1.0f;
                     newObj.SetMember("presetIntensity", Value(intensity));
                     newObj.SetMember("presetsSupportIntensity", Value(chargen->GetFacialRegionSupportsIntensity(regionID)));
-                    newObj.SetMember("associatedPresetGroup", Value(morphGroup->name.QString()));
+                    newObj.SetMember("associatedPresetGroup", Value(pgroup->name.QString()));
                 } else {
-                    const unsigned groupIndex = chargen->GetFacePartCustomizationGroupIndexFromBoneRegion(regionID);
-                    if (groupIndex != static_cast<unsigned>(-1)) {
-                        newObj.SetMember("presetCount", Value(chargen->GetFacePartCustomizationEntryCount(groupIndex)));
-                        LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetActiveFacePartCustomizationEntry(groupIndex);
+                    const unsigned uicustomizationGroupIndex = chargen->GetFacePartCustomizationGroupIndexFromBoneRegion(regionID);
+                    if (uicustomizationGroupIndex != static_cast<unsigned>(-1)) {
+                        newObj.SetMember("presetCount", Value(chargen->GetFacePartCustomizationEntryCount(uicustomizationGroupIndex)));
+                        LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetActiveFacePartCustomizationEntry(uicustomizationGroupIndex);
                         newObj.SetMember("presetIntensity", Value(-1.0));
-                        newObj.SetMember("associatedPresetGroup", Value(chargen->GetFacePartCustomizationGroupName(groupIndex)));
+                        newObj.SetMember("associatedPresetGroup", Value(chargen->GetFacePartCustomizationGroupName(uicustomizationGroupIndex)));
                     }
                 }
 
-                const BGSHeadPart::HeadPartType headPart = chargen->GetHeadPartTypeFromFacialRegion(regionID);
-                if (headPart != BGSHeadPart::kTotal)
-                    newObj.SetMember("headPart", Value(static_cast<unsigned>(headPart)));
+                const BGSHeadPart::HeadPartType etype = chargen->GetHeadPartTypeFromFacialRegion(regionID);
+                if (etype != BGSHeadPart::kTotal)
+                    newObj.SetMember("headPart", Value(static_cast<unsigned>(etype)));
                 tmpArray.PushBack(newObj);
             }
             boneRegionsA.PushBack(tmpArray);

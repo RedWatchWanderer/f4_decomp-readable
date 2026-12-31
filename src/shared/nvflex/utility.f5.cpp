@@ -416,8 +416,8 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
         new (&vertexToIndexMap) VertexMap();
         atexit(atexit_NVFlex_convertCompressedMeshShape_vertexToIndexMap);
     }
-    bool weld = objectInfo.isStatic; // whether vertices weld through the static map
-    if (weld)
+    bool useVertexHashMap = objectInfo.isStatic; // whether vertices weld through the static map
+    if (useVertexHashMap)
     {
         vertexToIndexMap.Clear();
     }
@@ -542,12 +542,12 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
                             NiPoint3 hashVert(hkv.getComponent<0>(), hkv.getComponent<1>(), hkv.getComponent<2>());
                             // The game does separate existence and index lookups for welded vertices.
                             bool missing = true;
-                            if (weld)
+                            if (useVertexHashMap)
                                 missing = vertexToIndexMap.Find(hashVert) == 0;
                             if (missing)
                             {
                                 const unsigned int vertexIndex = vertices.size;
-                                if (weld)
+                                if (useVertexHashMap)
                                 {
                                     const unsigned int newIndex = vertexIndex;
                                     unsigned int crc;

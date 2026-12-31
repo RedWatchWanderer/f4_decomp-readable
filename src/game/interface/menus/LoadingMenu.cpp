@@ -259,11 +259,11 @@ UI_MESSAGE_RESULTS LoadingMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Update:
         if (!menuObj.IsUndefined() && arMessage.Menu == InterfaceStrings::QLoadingMenu()) {
             if (arMessage.QData()) {
-                LoadingMenuData* data = static_cast<LoadingMenuData*>(arMessage.QData());
-                if (data->eventName == InterfaceStrings::QLoadingMenuNewLocation() && !pLoadLocation && !LoadingMenu_bLoadingToNewGame_S
+                LoadingMenuData* ploadingData = static_cast<LoadingMenuData*>(arMessage.QData());
+                if (ploadingData->eventName == InterfaceStrings::QLoadingMenuNewLocation() && !pLoadLocation && !LoadingMenu_bLoadingToNewGame_S
                     && !bLoadScreenShown) {
-                    pLoadLocation = data->location;
-                    bLoadingIntoInterior = data->interior;
+                    pLoadLocation = ploadingData->location;
+                    bLoadingIntoInterior = ploadingData->interior;
                 }
                 if (!bLoadScreenShown) {
                     PopulateLoadScreens();
@@ -427,14 +427,14 @@ void LoadingMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     fFrameTimeDelta = afTimeDelta;
     ImageSpaceEffectModMenu_UsePowerArmorColor = false;
     if (pArtScreen) {
-        const BGSTransform *transform = pArtScreen->GetTransform();
-        NiPoint3 rotation = transform ? transform->Data.Rotation : NiPoint3_ZERO;
-        NiPoint3 translation = transform ? transform->Data.Position : NiPoint3_ZERO;
-        float scale = transform ? transform->Data.fScale : 1.0f;
+        const BGSTransform *ptransform = pArtScreen->GetTransform();
+        NiPoint3 rot = ptransform ? ptransform->Data.Rotation : NiPoint3_ZERO;
+        NiPoint3 offset = ptransform ? ptransform->Data.Position : NiPoint3_ZERO;
+        float scale = ptransform ? ptransform->Data.fScale : 1.0f;
         MinZoom = pArtScreen->GetMinZoom();
         MaxZoom = pArtScreen->GetMaxZoom();
         const char *model = pArtScreen->GetModelOverride() ? pArtScreen->GetModelOverride()->GetModel() : "";
-        SetForegroundModel(pArtScreen->GetLoadNIF(), scale, rotation, translation, model,
+        SetForegroundModel(pArtScreen->GetLoadNIF(), scale, rot, offset, model,
                            pArtScreen->GetMinRotation(), pArtScreen->GetMaxRotation());
         AllowRotation = pArtScreen->GetAllowRotation();
         fModelMinAggregateRotation = pArtScreen->GetMinRotation();
@@ -767,36 +767,36 @@ void LoadingMenu::Render() {
   BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
   BSGraphics_gRenderer.Flush();
   BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BeginRender();
-  Interface3D::Renderer *renderer = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
-  if (renderer) {
+  Interface3D::Renderer *plmr = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
+  if (plmr) {
     BSGraphics_gRenderer.ResetState();
-    renderer->bDefRenderMainScreen = bDefRenderLoadingMenu_uValue_str;
-    renderer->EnableAO = VatsEffectControl_Targets_iSize <= 0;
+    plmr->bDefRenderMainScreen = bDefRenderLoadingMenu_uValue_str;
+    plmr->EnableAO = VatsEffectControl_Targets_iSize <= 0;
     if (VatsEffectControl_Targets_iSize > 0) {
       BSShaderManager_St_cSceneGraph = 4;
-      BSGraphics_gState.SetCameraData(renderer->spCamera_NativeAspect, false, 0, 1);
+      BSGraphics_gState.SetCameraData(plmr->spCamera_NativeAspect, false, 0, 1);
       BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
       BSGraphics_gRenderer.Flush();
-      VatsEffectControl::RenderQueriesAndMask(renderer->spCamera_NativeAspect);
+      VatsEffectControl::RenderQueriesAndMask(plmr->spCamera_NativeAspect);
     }
     BSGraphics_gState.UpdateTemporalData();
-    renderer->Enable(false);
+    plmr->Enable(false);
     if (LoadingMenu_spModel && VatsEffectControl_Targets_iSize > 0) {
       LoadingMenu_spModel->methods->setHidden(LoadingMenu_spModel, true);
       Interface3D_Renderer_RenderPreAA(37);
       LoadingMenu_spModel->methods->setHidden(LoadingMenu_spModel, false);
     }
     Interface3D_Renderer_RenderPreAA(2);
-    renderer->Disable();
-    renderer->bDefRenderMainScreen = false;
-    renderer->EnableAO = false;
+    plmr->Disable();
+    plmr->bDefRenderMainScreen = false;
+    plmr->EnableAO = false;
   }
-  bool temporalAA = BSGraphics_gState.TaaState == ::BSGraphics::TAA_ENABLED;
+  bool renderAA = BSGraphics_gState.TaaState == ::BSGraphics::TAA_ENABLED;
   if (VatsEffectControl_Targets_iSize > 0) {
     ImageSpaceEffectModMenu_LoadingMenu = true;
     ImageSpaceEffectModMenu_bHighlightAll = true;
     ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_MOD_MENU, 26, 2, 0);
-    if (temporalAA) {
+    if (renderAA) {
       ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 1, 0);
       ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_TEMPORAL_AA, 1, 0, 0);
     } else {
@@ -804,7 +804,7 @@ void LoadingMenu::Render() {
     }
     ImageSpaceEffectModMenu_LoadingMenu = false;
   } else {
-    if (temporalAA) {
+    if (renderAA) {
       ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SHADER_GAMMA_CORRECT_LUT, 2, 1, 0);
       ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_TEMPORAL_AA, 1, 0, 0);
     } else {
@@ -1524,12 +1524,12 @@ void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAlloca
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
+            uint32_t pivotPosition = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, high);
+            if (pivotPosition != 0)
+                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, pivotPosition - 1);
+            if (pivotPosition >= sorter->count - 1)
                 break;
-            low = pivot + 1;
+            low = pivotPosition + 1;
         } while (low < high);
     }
 }
@@ -1541,14 +1541,14 @@ unsigned int ArrayPartitionRecursive_TESLoadScreen(SortedRange* range, void* ite
 void ArrayQuickSortRecursive_TESLoadScreen(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
-        unsigned int split = ArrayPartitionRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, aiHighIndex);
-        if (split != 0) {
-            ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, split - 1);
+        unsigned int pivotPosition = ArrayPartitionRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, aiHighIndex);
+        if (pivotPosition != 0) {
+            ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (split >= arArray->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        aiLowIndex = split + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESLoadScreen
@@ -1753,11 +1753,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
-            result = LoadingMenu_lambda_b09249c7_operator_call(visitor, leaf);
+        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+            result = LoadingMenu_lambda_b09249c7_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t icount = node->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];

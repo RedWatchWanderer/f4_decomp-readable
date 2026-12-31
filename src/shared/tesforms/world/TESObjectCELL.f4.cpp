@@ -1491,8 +1491,8 @@ public:
 // src: PC_PDB_2019 0x1403b39a0
 bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
 {
-    bool bResult = GetActorInLockList(arActor);
-    if (bResult) {
+    bool bresult = GetActorInLockList(arActor);
+    if (bresult) {
         BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spthisPathingCell;
         if (BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(this, spthisPathingCell) && spthisPathingCell.pPtr) {
             for (int i = (int)ReferencesA.size - 1; i >= 0; --i) {
@@ -1503,7 +1503,7 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
                     if (pActor && pActor != &arActor && GetActorInLockList(*pActor)) {
                         BSPathingLocation goal;
                         if (!Actor_GetCurrentPathfindingGoal_BSPathingLocation(pActor, goal) || spthisPathingCell->IsInSameSpace(goal.GetCell())) {
-                            bResult = false;
+                            bresult = false;
                             i = -1;
                         }
                     }
@@ -1511,7 +1511,7 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
             }
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_TESObjectCELL_IsLastLockListActorLeaving
 
@@ -4304,16 +4304,16 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
 {
     AutoMemContext kContext(static_cast<MEM_CONTEXT>(100), false, 0, 0);
 
-    NiNode* p3D = Load3D();
+    NiNode* pRoot = Load3D();
     if (tes_2->IsCellLoaded(this, false)) {
-        if (p3D) {
+        if (pRoot) {
             NiUpdateData UpdateData;
-            p3D->Update(UpdateData);
+            pRoot->Update(UpdateData);
         }
         UpdateReferences3DandProcess();
     } else {
         CellRefLockEnter();
-        IO_TASK_PRIORITY ePriority = tes_2->GetCellPriority(this, 0);
+        IO_TASK_PRIORITY epriority = tes_2->GetCellPriority(this, 0);
         // The first pass handles references to the three base objects above, the second pass all others.
         for (unsigned int uiPass = 0; uiPass < 2; ++uiPass) {
             for (int i = (int)ReferencesA.size - 1; i >= 0; --i) {
@@ -4331,7 +4331,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
                     }
                     if (CheckRefWants3D(this, spRef)) {
                         spRef->UnknownVirtual5C0();
-                        BSTSingletonSDMBase_pinstanceS_ModelLoader->QueueReference(spRef, ePriority, false);
+                        BSTSingletonSDMBase_pinstanceS_ModelLoader->QueueReference(spRef, epriority, false);
                         if (spRef->Get3D() && (!spRef->IsWater() || !TESObjectREFR_IsProceduralWater(spRef)))
                             AttachReference3D(spRef, false, false);
                     }
@@ -4649,9 +4649,9 @@ void TESObjectCELL::AssignPersistentRefsToCellsInWorld(TESWorldSpace* apWorld) {
             int32_t iX = FastFloor(spRef->dataLocation.x) >> 12;
             int32_t iY = FastFloor(spRef->dataLocation.y) >> 12;
             uint32_t uiKey = static_cast<uint16_t>(iY) | (static_cast<int16_t>(iX) << 16);
-            TESObjectCELL* pCell = apWorld->GetCellFromKey(uiKey);
-            if (pCell) {
-                pCell->AddReference(spRef, false);
+            TESObjectCELL* pparentcell = apWorld->GetCellFromKey(uiKey);
+            if (pparentcell) {
+                pparentcell->AddReference(spRef, false);
             }
         }
     }
@@ -5389,26 +5389,26 @@ void TESObjectCELL::HandleExpiredReferences() {
   bool bNeverAttached = false;
   unsigned uiDetachTime = ExtraDataList_GetDetachTime(spExtraList);
   if (uiDetachTime != 0 && !bSaving) {
-    BGSEncounterZone *pZone = GetEncounterZone();
-    if (pZone && pZone->uiAttachTime < uiCurrentTime)
-      BGSEncounterZone_SetAttachTime(pZone, uiCurrentTime);
-    bool bCellReset;
+    BGSEncounterZone *pcellzone = GetEncounterZone();
+    if (pcellzone && pcellzone->uiAttachTime < uiCurrentTime)
+      BGSEncounterZone_SetAttachTime(pcellzone, uiCurrentTime);
+    bool bcellresettime;
     bool bZoneReset;
-    if (uiDetachTime == 0xffffffff || (pZone && pZone->uiDetachTime == 0xffffffff)) {
+    if (uiDetachTime == 0xffffffff || (pcellzone && pcellzone->uiDetachTime == 0xffffffff)) {
       bZoneReset = true;
       bNeverAttached = true;
-      bCellReset = true;
+      bcellresettime = true;
     } else {
       BGSLocation *pLocation = TESObjectCELL_GetLocation(this);
-      bCellReset = TESObjectCELL_CheckShouldReset(uiCurrentTime, uiDetachTime,
+      bcellresettime = TESObjectCELL_CheckShouldReset(uiCurrentTime, uiDetachTime,
                                  pLocation ? pLocation->bCleared : false);
-      if (pZone) {
-        if (BGSEncounterZone_ShouldReset(pZone))
-          bZoneReset = BGSEncounterZone_ShouldCellRecalc(pZone, this);
+      if (pcellzone) {
+        if (BGSEncounterZone_ShouldReset(pcellzone))
+          bZoneReset = BGSEncounterZone_ShouldCellRecalc(pcellzone, this);
         else
           bZoneReset = false;
       } else
-        bZoneReset = bCellReset;
+        bZoneReset = bcellresettime;
     }
     TESObjectCELL_CellRefLockEnter(this);
     for (int i = ReferencesABase.size - 1; i >= 0; --i) {
@@ -5428,9 +5428,9 @@ void TESObjectCELL::HandleExpiredReferences() {
           Actor *pActor = pRef->cFormType == 0x41
                               ? static_cast<Actor *>(pRef)
                               : 0;
-          Hazard *pHazard = TESObjectREFR_IsHazard(pRef);
-          if (pHazard)
-            Hazard_HandleExpiredReference(pHazard);
+          Hazard *phazard = TESObjectREFR_IsHazard(pRef);
+          if (phazard)
+            Hazard_HandleExpiredReference(phazard);
           if (pActor) {
             if (Actor_ShouldActorReset(pActor, uiCurrentTime, true) ||
                 (bNeverAttached && uiCurrentTime != pActor->uiDeathTime)) {
@@ -5457,19 +5457,19 @@ void TESObjectCELL::HandleExpiredReferences() {
                    !TESObjectREFR_HasAliasedObject(spashpileactor)))
                 TESObjectREFR_MarkAsDeleted(pRef);
             }
-            if (bCellReset && ((pRef->iFormFlags >> 24) & 1)) {
-              BGSDestructibleObjectForm *pDestructible =
+            if (bcellresettime && ((pRef->iFormFlags >> 24) & 1)) {
+              BGSDestructibleObjectForm *pdestruct =
                   BGSDestructibleObjectForm_GetDestructionForm(pRef->pBaseObject);
-              if (pDestructible)
-                BGSDestructibleObjectForm_ApplyTerminalDamage(pDestructible, pRef);
+              if (pdestruct)
+                BGSDestructibleObjectForm_ApplyTerminalDamage(pdestruct, pRef);
               if (ExtraDataList_GetModelSwap(pRef->spExtraList))
                 TESForm_SetResetDestruct(pRef, true);
             }
-            BGSEncounterZone *pRefZone = TESObjectREFR_GetEncounterZone(pRef);
-            if (pRefZone && pRefZone == BGSEncounterZone_pNoZone)
-              pRefZone = 0;
-            if (pRefZone != pZone) {
-              if (pRefZone && !BGSEncounterZone_ShouldReset(pRefZone))
+            BGSEncounterZone *prefzone = TESObjectREFR_GetEncounterZone(pRef);
+            if (prefzone && prefzone == BGSEncounterZone_pNoZone)
+              prefzone = 0;
+            if (prefzone != pcellzone) {
+              if (prefzone && !BGSEncounterZone_ShouldReset(prefzone))
                 continue;
             } else if (!bZoneReset)
               continue;
@@ -5478,9 +5478,9 @@ void TESObjectCELL::HandleExpiredReferences() {
               ExtraDataList_RemoveSavedAnimation(pRef->spExtraList);
               ExtraDataList_RemoveSavedHavokData(pRef->spExtraList);
               BGSOpenCloseForm_SetOpenState(pRef, TESObjectREFR_GetOriginalOpenByDefaultState(pRef), true);
-              Projectile *pProjectile = pRef->AsProjectile();
-              if (pProjectile)
-                Projectile_Reset(pProjectile);
+              Projectile *pprojectile = pRef->AsProjectile();
+              if (pprojectile)
+                Projectile_Reset(pprojectile);
               switch (pRef->pBaseObject->GetFormType()) {
               case 0x1f:
                 pRef->ClearActorCause();
@@ -5876,13 +5876,13 @@ bool TESObjectCELL::LoadAllTempData() {
     paused = true;
   } else
     paused = false;
-  unsigned count = sourceFiles ? sourceFiles->uiNumElements : 0;
-  for (unsigned i = 0; i < count; i++) {
+  unsigned ifilecount = sourceFiles ? sourceFiles->uiNumElements : 0;
+  for (unsigned i = 0; i < ifilecount; i++) {
     TESFile *file = TESFile_GetThreadSafeFile(TESForm_GetFile(this, i), 0x4000);
     if (file && TESFile_GetMaster(file)) {
-      unsigned offset = TESFile_GetOptimizedFile(file) ? TESObjectCELL_GetTempDataOffset(this, file) : 0;
+      unsigned ioffset = TESFile_GetOptimizedFile(file) ? TESObjectCELL_GetTempDataOffset(this, file) : 0;
       bool found =
-          offset ? TESFile_SetOffset(file, offset) : TESFile_FindForm(file, this);
+          ioffset ? TESFile_SetOffset(file, ioffset) : TESFile_FindForm(file, this);
       if (found) {
         if (!TESObjectCELL_LoadTempDataFromFile(this, file))
           success = false;
@@ -6133,12 +6133,12 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
       // Unsupported records leave the loop through the shared state cleanup.
       goto recordsDone;
     }
-    unsigned id = apFile->m_currentform.formID;
-    if (TESFile::GetTempIDCanLoadFromFile(id, apFile)) {
-      TESForm *form = TESForm_GetFormByNumericID(id);
+    unsigned iid = apFile->m_currentform.formID;
+    if (TESFile::GetTempIDCanLoadFromFile(iid, apFile)) {
+      TESForm *form = TESForm_GetFormByNumericID(iid);
       bool moved = false;
       if (!pSaveLoadGame->GetFlag(1))
-        moved = pSaveLoadGame->HasReferenceChangedCells(id);
+        moved = pSaveLoadGame->HasReferenceChangedCells(iid);
       if (!form) {
         if (!moved && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(apFile, false, 0, false))
           ok = false;
@@ -6531,14 +6531,14 @@ void TESObjectCELL::LoadRenderFailureData(
   unsigned size = static_cast<unsigned>(apFile->methods->size(apFile));
   char *buffer = static_cast<char *>(operator_new_array(size));
   apFile->position += apFile->methods->read(apFile, buffer, size);
-  unsigned lineNumber = 0;
+  unsigned ilinenum = 0;
   unsigned used = 0;
   char *line = buffer;
   char *end = strchr(line, '\n');
   while (end) {
     *end = 0;
     unsigned length = static_cast<unsigned>(strlen(line));
-    if (lineNumber) {
+    if (ilinenum) {
       RENDER_FAILURE_DATA *record =
           new (AllocateRecord(sizeof(RENDER_FAILURE_DATA))) RENDER_FAILURE_DATA;
       unsigned icellID = 0;
@@ -6565,7 +6565,7 @@ void TESObjectCELL::LoadRenderFailureData(
         tail->m_item = record;
     }
     used += length;
-    ++lineNumber;
+    ++ilinenum;
     if (used >= size)
       break;
     line = end + 1;
@@ -7352,12 +7352,12 @@ void TESObjectCELL::AttachObjectToMultibounds(TESObjectREFR *apRef,
   MemoryContext context;
   if (!apRef)
     return;
-  NiAVObject *child = apRef->GetCurrent3D();
-  if (!child || !pLoadedData || apRef->HasFlag(14))
+  NiAVObject *p3D = apRef->GetCurrent3D();
+  if (!p3D || !pLoadedData || apRef->HasFlag(14))
     return;
   TESForm *object = apRef->pObjectReference;
   if (object == pPortalMarker || object == pRoomMarker ||
-      child->m_parent == DynamicNode())
+      p3D->m_parent == DynamicNode())
     return;
   bool testRooms = false;
   if (bUseMultibounds_uValue_str && !apRef->spExtraList->GetMultiBoundRef()) {
@@ -7378,13 +7378,13 @@ void TESObjectCELL::AttachObjectToMultibounds(TESObjectREFR *apRef,
     bool foundRoom = false;
     RoomSet multiboundsExamined;
     if (aMultipleRoomTest ||
-        !TESObjectCELL_AttemptNearbyRoomAttach(this, apRef, child, multiboundsExamined, foundRoom)) {
+        !TESObjectCELL_AttemptNearbyRoomAttach(this, apRef, p3D, multiboundsExamined, foundRoom)) {
       bool attached = AttemptMultiboundRefMapAttach(
-          apRef, child, testRooms, aForceRoomTest, aMultipleRoomTest,
+          apRef, p3D, testRooms, aForceRoomTest, aMultipleRoomTest,
           multiboundsExamined, foundRoom);
-      if (!attached && !foundRoom && !AttemptPortalListAttach(this, apRef, child) &&
+      if (!attached && !foundRoom && !AttemptPortalListAttach(this, apRef, p3D) &&
           !foundRoom)
-        AttachToStaticOrActorNode(this, apRef, child);
+        AttachToStaticOrActorNode(this, apRef, p3D);
     }
   }
   if (apRef->spExtraList->GetOcclusionShape() && object->cFormType != 34)
@@ -8992,8 +8992,8 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
         const NiPoint3 &pos = apRef3D->world;
         NiPoint3 center = pos;
         bool bOcc = false;
-        if (BSOcclusionShape *occ = ExtraDataList_GetOcclusionShape(apRef->extra)) {
-          center = occ->center;
+        if (BSOcclusionShape *pocclusionShape = ExtraDataList_GetOcclusionShape(apRef->extra)) {
+          center = pocclusionShape->center;
           bOcc = true;
         }
         if (room->Test(center) ||
@@ -9371,13 +9371,13 @@ class TESObjectCELL {
 bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
                                      TESObjectCELL *apCell) {
   MemoryContext context(0x33);
-  bool interior = apCell && apCell->IsInterior();
+  bool binterior = apCell && apCell->IsInterior();
   hknpWorldCinfo hkwInfo;
-  float broadPhaseSize = interior ? fIntHavokWorldSizeSC : 147456.0f;
+  float broadPhaseSize = binterior ? fIntHavokWorldSizeSC : 147456.0f;
   hkwInfo.setBroadPhaseSize(broadPhaseSize * fBS2HkScaleSC_TESObjectCELL);
   hkwInfo.m_leavingBroadPhaseBehavior = 0;
   bhkWorld *world;
-  if (interior) {
+  if (binterior) {
     world = new bhkWorld(hkwInfo);
   } else {
     float width = static_cast<float>(static_cast<int>(iNumCellWorldExtents_uValue_str << 11)) *
@@ -9398,7 +9398,7 @@ bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
                                                    hknpModifierManager::Normal);
   world->AddTrapListener(new TESTrapListener);
   BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->SubscribeToBodyRemoval(*world);
-  NiPoint3 havokOrigin(arCenter.x, arCenter.y, interior ? arCenter.z : 0);
+  NiPoint3 havokOrigin(arCenter.x, arCenter.y, binterior ? arCenter.z : 0);
   world->SetOrigin(havokOrigin);
   world->dispatch->Update(world, 0);
   world->bEnabled = !TES_bCollisionDisable;
@@ -9505,11 +9505,11 @@ public:
 void TESObjectCELL::DetachHavok()
 {
     if (IsInterior()) {
-        bhkWorld* world = GetbhkWorld();
-        if (world) world->bEnabled = false;
+        bhkWorld* pw = GetbhkWorld();
+        if (pw) pw->bEnabled = false;
     } else {
-        CellHfCollision* collision = ExtraDataList_GetCellHfCollision(spExtraList);
-        if (collision) CellHfCollision_Remove(collision);
+        CellHfCollision* pcm = ExtraDataList_GetCellHfCollision(spExtraList);
+        if (pcm) CellHfCollision_Remove(pcm);
         if (GetbhkWorld()) {
             if (pLoadedData && pLoadedData->spCell3D) {
                 NiAVObject* child = pLoadedData->spCell3D->GetChildAt(2);
@@ -10031,10 +10031,10 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
     MemoryContextScope kScope(0x67);
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spref);
-    BSFadeNode* pFadeNode = spref ? static_cast<BSFadeNode*>(spref->Get3D()) : 0;
+    BSFadeNode* pfn = spref ? static_cast<BSFadeNode*>(spref->Get3D()) : 0;
     int iDelay = 1;
-    if (pFadeNode && pFadeNode->GetBit3()) {
-        if (BSFadeNode_iFadeCounter - pFadeNode->iFadeFrame > 5) {
+    if (pfn && pfn->GetBit3()) {
+        if (BSFadeNode_iFadeCounter - pfn->iFadeFrame > 5) {
             NiPoint3A kCamera;
             kCamera = Main_WorldRootCamera()->kWorldTranslate;
             NiPoint3A kDiff = spref->kLocation - kCamera;
@@ -10043,20 +10043,20 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
                 iDelay = iDelay > iMaxAnimatedRefDelayFrames.uValue.i ? iMaxAnimatedRefDelayFrames.uValue.i : iMinAnimatedRefDelayFrames.uValue.i;
         }
         bool bAnimated = spref->pLoadedData ? ((spref->pLoadedData->ucFlags >> 7) & 1) != 0 : false;
-        if (bAnimated || ShouldUpdateAnimatedRef(*spref, *pFadeNode)) {
-            NiAVObject* p3D = spref->Get3D();
-            if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3D) {
-                BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)p3D);
+        if (bAnimated || ShouldUpdateAnimatedRef(*spref, *pfn)) {
+            NiAVObject* p3d = spref->Get3D();
+            if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3d) {
+                BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)p3d);
                 int iFlags = pFlags ? pFlags->iValue & 2 : 0;
                 if (iFlags || spref->pExtraList->GetAttachRefChildren())
                     iDelay = iMaxAnimatedRefPhysicsDelayFrames.uValue.i;
             }
-            if (!bAnimated && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pFadeNode))
-                pFadeNode = 0;
-            unsigned int uiJob = AddJobData(arParams.fElapsedTime, aHandle, pFadeNode, false);
+            if (!bAnimated && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pfn))
+                pfn = 0;
+            unsigned int uiJob = AddJobData(arParams.fElapsedTime, aHandle, pfn, false);
             arParams.pAnimJobList->AddJob(UpdateAnimationJob, (void*)(uintptr_t)uiJob, 0);
-            if (pFadeNode) {
-                pFadeNode->uiFlags &= ~0x2000000ull;
+            if (pfn) {
+                pfn->uiFlags &= ~0x2000000ull;
                 arParams.pPostRenderJobList->AddJob(PostRenderUpdateJob, (void*)(uintptr_t)uiJob, 0);
             }
         }
@@ -11125,8 +11125,8 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
         NiAVObject_Update(spref3D.ptr, &ud);
       }
     }
-    if (BGSMaterialSwap *swap = ExtraDataList_GetMaterialSwap(apRef->extra)) {
-      BGSModelMaterialSwap_Apply(spref3D.ptr, swap, real_7f7fffff, real_7f7fffff, 0);
+    if (BGSMaterialSwap *pmatSwap = ExtraDataList_GetMaterialSwap(apRef->extra)) {
+      BGSModelMaterialSwap_Apply(spref3D.ptr, pmatSwap, real_7f7fffff, real_7f7fffff, 0);
       if (BSExtraData *e = TESObjectREFR_GetExtraData(apRef, 0x9a))
         BSShaderUtil_SetEditorAlphaTestRef(spref3D.ptr, e->value);
     }

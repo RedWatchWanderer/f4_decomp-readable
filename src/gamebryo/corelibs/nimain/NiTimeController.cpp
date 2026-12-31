@@ -433,14 +433,14 @@ void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream&
 {
     NiObject_SaveBinary(thisObj, &kStream);
 
-    NiTimeController* i = thisObj->m_spNext;
-    while (i != nullptr)
+    NiTimeController* pkController = thisObj->m_spNext;
+    while (pkController != nullptr)
     {
-        if (((bool (*)(NiTimeController*))((void**)i->vtbl)[0x180 / 8])(i))
+        if (((bool (*)(NiTimeController*))((void**)pkController->vtbl)[0x180 / 8])(pkController))
             break;
-        i = i->m_spNext;
+        pkController = pkController->m_spNext;
     }
-    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, i);
+    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, pkController);
 
     NiBinaryStream* m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_uFlags, 2u);
@@ -801,27 +801,27 @@ extern void NiTimeController_StopAnimations_notifyChild(void* object);
 
 void NiTimeController_StopAnimations(Self_141ba6c40* self)
 {
-    Node_141ba6c40* node = self->chain;
-    while (node != 0) {
-        node->unk148();
-        node = node->next;
+    Node_141ba6c40* pkControl = self->chain;
+    while (pkControl != 0) {
+        pkControl->unk148();
+        pkControl = pkControl->next;
     }
 
-    Result_141ba6c40* result = self->unk40();
-    if (result != 0) {
-        SubObject_141ba6c40* first = result->sub138;
-        if (first != 0 && first->unk18 != 0)
-            NiTimeController_StopAnimations_notify138(first);
-        SubObject_141ba6c40* second = result->sub130;
-        if (second != 0 && second->unk18 != 0)
-            NiTimeController_StopAnimations_notify130(second);
+    Result_141ba6c40* pgeom = self->unk40();
+    if (pgeom != 0) {
+        SubObject_141ba6c40* pshadeprop = pgeom->sub138;
+        if (pshadeprop != 0 && pshadeprop->unk18 != 0)
+            NiTimeController_StopAnimations_notify138(pshadeprop);
+        SubObject_141ba6c40* palphaprop = pgeom->sub130;
+        if (palphaprop != 0 && palphaprop->unk18 != 0)
+            NiTimeController_StopAnimations_notify130(palphaprop);
     }
 
     if (self->unk20() != 0) {
         for (uint32_t i = 0; i < self->childCount; ++i) {
-            void* child = self->children[i];
-            if (child != 0)
-                NiTimeController_StopAnimations_notifyChild(child);
+            void* pkChild = self->children[i];
+            if (pkChild != 0)
+                NiTimeController_StopAnimations_notifyChild(pkChild);
         }
     }
 }

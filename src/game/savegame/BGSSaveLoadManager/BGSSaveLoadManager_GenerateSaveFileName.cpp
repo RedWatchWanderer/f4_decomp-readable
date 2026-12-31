@@ -308,21 +308,21 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     const char* playerName = TESObjectREFR_GetBaseFullName(pPlayer_2);
 
     const char* baseName = "Save";
-    unsigned int categoryNumber = iCurrentSaveGameNumber;
+    unsigned int saveNumber = iCurrentSaveGameNumber;
     if (aSaveCategory == kAutosaveFile)
     {
         baseName = "Autosave";
-        categoryNumber = uiCurrentAutoSaveNumber;
+        saveNumber = uiCurrentAutoSaveNumber;
     }
     else if (aSaveCategory == kQuicksaveFile)
     {
         baseName = "Quicksave";
-        categoryNumber = 0;
+        saveNumber = 0;
     }
     else if (aSaveCategory == kExitSaveFile)
     {
         baseName = "Exitsave";
-        categoryNumber = 0;
+        saveNumber = 0;
     }
 
     if (CurrentPlayerID != 0)
@@ -398,7 +398,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     }
 
     BSsprintf(apSaveFileName, 0x104, "%s%u_%s%s%s_%s_%s_%s_%u_%u",
-              baseName, categoryNumber, pplayerID, psuffix,
+              baseName, saveNumber, pplayerID, psuffix,
               encodedPlayerName.GetString(),
               editorID, pplayTimeString, pcreationTimeString, (unsigned int)Actor_GetLevel(pPlayer_2), 2);
 

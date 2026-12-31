@@ -138,13 +138,13 @@ bool ArchiveManager::OpenMasterArchives()
                 fgets(pPlugName, 0x104, pPlugins);
                 char first = pPlugName[0];
                 if (first != 0 && first != '\n' && first != '#') {
-                    char* ext = strstr(pPlugName, ".esp");
-                    if (!ext)
-                        ext = strstr(pPlugName, ".esl");
-                    if (!ext)
-                        ext = strstr(pPlugName, ".esm");
-                    if (ext) {
-                        strcpy_s(ext, pPlugName + sizeof(pPlugName) - ext, ".bsa");
+                    char* pext = strstr(pPlugName, ".esp");
+                    if (!pext)
+                        pext = strstr(pPlugName, ".esl");
+                    if (!pext)
+                        pext = strstr(pPlugName, ".esm");
+                    if (pext) {
+                        strcpy_s(pext, pPlugName + sizeof(pPlugName) - pext, ".bsa");
                         char pPlugArchivePath[0x104];
                         strcpy_s(pPlugArchivePath, 0x104, "Data\\");
                         strcat_s(pPlugArchivePath, 0x104, pPlugName);
@@ -645,9 +645,9 @@ void ArchiveManager::AddToFileList(BSSimpleList<char const *> *apFileNameList,
     char const *pbaseFileName = TrimFileName(apSearchName);
     char path[260];
     strcpy_s(path, 260, apBaseFilename);
-    char *slash = strrchr(path, '\\');
-    if (slash)
-      slash[1] = 0;
+    char *pslash = strrchr(path, '\\');
+    if (pslash)
+      pslash[1] = 0;
     if (aeArchiveType == ARCHIVE_ALL)
       aeArchiveType = GetArchiveTypeFromFileExtension(
           pbaseFileName + strlen(pbaseFileName) - 3);
@@ -832,10 +832,10 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
     unsigned index = BSRandom::UnsignedInt(directory->uiFiles);
     const char *name = found->GetFileString(uidirectoryIndex, index);
     strcpy_s(apFileName, 260, apDirectory);
-    char *slash = strrchr(apFileName, '\\');
+    char *pslash = strrchr(apFileName, '\\');
     // The missing separator path skips both the copy and the unlock.
-    if (slash) {
-      strcpy_s(slash + 1, 259 - (slash - apFileName), name);
+    if (pslash) {
+      strcpy_s(pslash + 1, 259 - (pslash - apFileName), name);
       if (useCriticalSection)
         LeaveCriticalSection(&found->ArchiveCriticalSection);
       result = true;
@@ -1011,10 +1011,10 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
 
         char* pFileString = spArchive->GetFileString(uidirectoryIndex, uiSmallestIndex);
         strcpy_s(apFileName, 260, pDirectoryName);
-        char* pSlash = strrchr(apFileName, '\\');
-        if (pSlash)
+        char* pslash = strrchr(apFileName, '\\');
+        if (pslash)
         {
-            strcpy_s(pSlash + 1, 260 - (pSlash + 1 - apFileName), pFileString);
+            strcpy_s(pslash + 1, 260 - (pslash + 1 - apFileName), pFileString);
             if (bLocked)
                 LeaveCriticalSection(&spArchive->ArchiveCriticalSection.CriticalSection);
             bResult = true;
@@ -1342,10 +1342,10 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 			{
 				if (!ArchiveManager_pInvalidateDirectoryHashes)
 					ArchiveManager_pInvalidateDirectoryHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
-				const char* pName = pstring;
+				const char* pstring2 = pstring;
 				if (pstring[0] == '\\')
-					pName = pstring + 1;
-				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pName, static_cast<BSHash::HASHPROCESS>(1)));
+					pstring2 = pstring + 1;
+				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(1)));
 			}
 			else
 			{

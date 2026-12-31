@@ -866,13 +866,13 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                                 pParam = params->GetParam(16, arContext.rParams.key);
                                 float fmax = pParam ? pParam->value : 0.0f;
                                 state.WaitEventTime = BSRandom::Float(fmin, fmax) + AITimer_fTimer;
-                                BGSAction* pAction = (ActionEscortWaitDO_SC_pForm && ActionEscortWaitDO_SC_pForm->formType == 6) ? reinterpret_cast<BGSAction*>(ActionEscortWaitDO_SC_pForm) : 0;
-                                if (pAction)
+                                BGSAction* pescortWaitAction = (ActionEscortWaitDO_SC_pForm && ActionEscortWaitDO_SC_pForm->formType == 6) ? reinterpret_cast<BGSAction*>(ActionEscortWaitDO_SC_pForm) : 0;
+                                if (pescortWaitAction)
                                 {
                                     ActionInput::Data data;
                                     data.fData = 0.0f;
                                     ActionInput::Data* ppData[1] = { &data };
-                                    TESActionData waitActionData((ActionInput::ACTIONPRIORITY)2, pActor, pAction, spescorted, *ppData[0]);
+                                    TESActionData waitActionData((ActionInput::ACTIONPRIORITY)2, pActor, pescortWaitAction, spescorted, *ppData[0]);
                                     BGSAnimationSystemUtils::RunActionOnActor(*pActor, waitActionData, false);
                                 }
                             }
@@ -985,24 +985,24 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     float frunDist = pParam ? pParam->value : 0.0f;
     bool bforceRun = bforceWalkForEscortedActor && frunDist > 0.0f && state.fDistEscortedToGoal - state.fDistEscorterToGoal > frunDist;
     float fspeed = state.pDestination ? state.pDestination->GetRadius() : 0.0f;
-    int moveMode = pProcess->CalculateMoveMode(pActor, 0.0f, fspeed, fspeed * real_40000000, false, false);
+    int emove = pProcess->CalculateMoveMode(pActor, 0.0f, fspeed, fspeed * real_40000000, false, false);
     if (bforceWalkEscorted)
-        moveMode = (moveMode & ~0x40) | 0x80;
+        emove = (emove & ~0x40) | 0x80;
     else if (bforceRun)
-        moveMode = (moveMode & ~0x80) | 0x40;
+        emove = (emove & ~0x80) | 0x40;
     else
     {
         if (pRunning && IsPackageFlagSet(pRunning, 13))
 
         {
-            moveMode = pActor->actorState.GetMoveModeForMaxSpeed(pRunning->ucPreferredSpeed);
+            emove = pActor->actorState.GetMoveModeForMaxSpeed(pRunning->ucPreferredSpeed);
         }
         else
         {
             bool bforceRunState = (pActor->actorState.uiFlags >> 29) & 1;
             if (bforceRunState)
-                moveMode = (moveMode & ~0x40) | 0x80;
+                emove = (emove & ~0x40) | 0x80;
         }
     }
-    pProcess->SetActorsAnimation(pActor, moveMode, false);
+    pProcess->SetActorsAnimation(pActor, emove, false);
 }

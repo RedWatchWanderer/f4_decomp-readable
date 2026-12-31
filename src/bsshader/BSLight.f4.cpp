@@ -224,9 +224,9 @@ public:
 void BSLight::RemoveAllObjects()
 {
     BSAutoLock<BSSpinLock> kAutoLock(FadeNodeListLock);
-    NiTListIterator kPos = lFadeNodeList.GetHeadPos();
-    while (kPos) {
-        BSFadeNode* pFadeNode = lFadeNodeList.GetNext(kPos);
+    NiTListIterator itobjectIter = lFadeNodeList.GetHeadPos();
+    while (itobjectIter) {
+        BSFadeNode* pFadeNode = lFadeNodeList.GetNext(itobjectIter);
         if (pFadeNode) {
             BSShaderPropertyLightData* pLightData = pFadeNode->GetLightData();
             if (pLightData)
@@ -262,11 +262,11 @@ public:
 // Clears the render passes of every node in the light's list under the lock, then forgets the list.
 void BSLight::ClearRenderPasses()
 {
-    Node* node = head;
+    Node* kiter = head;
     BSAutoLock<BSSpinLock> guard(lock);
-    while (node) {
-        void*& object = node->object;
-        node = node->next;
+    while (kiter) {
+        void*& object = kiter->object;
+        kiter = kiter->next;
         if (object) {
             BSShaderUtil_InvalidateRenderPasses(object);
         }
@@ -409,11 +409,11 @@ void BSLight::ParseObjectRemove(NiNode* apNode)
         }
     }
     for (unsigned int i = 0; i < apNode->m_usSize;) {
-        NiAVObject* pChild = apNode->m_pBase[i++];
-        if (pChild) {
-            NiNode* pNode = pChild->IsNode();
-            if (pNode)
-                ParseObjectRemove(pNode);
+        NiAVObject* child = apNode->m_pBase[i++];
+        if (child) {
+            NiNode* node = child->IsNode();
+            if (node)
+                ParseObjectRemove(node);
         }
     }
 }
@@ -569,8 +569,8 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
         lFadeNodeList.AddTail(static_cast<BSFadeNode*>(apObject));
     } else if (apObject->IsNode()) {
         NiNode* node = static_cast<NiNode*>(apObject);
-        unsigned int count = node->m_kChildren.m_usSize;
-        for (unsigned int i = 0; i < count; ++i) {
+        unsigned int uicnt = node->m_kChildren.m_usSize;
+        for (unsigned int i = 0; i < uicnt; ++i) {
             NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
             if (child)
                 UpdateGeometryForShadowLight_Recurse(child);

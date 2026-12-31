@@ -185,9 +185,9 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
     if (!NiPSysModifier_RegisterStreamables(modifier, kStream)) {
         return false;
     }
-    for (uint32_t i = 0; i < modifier->meshCount; ++i) {
-        if (modifier->meshes[i]) {
-            modifier->meshes[i]->Slot29(kStream);
+    for (uint32_t ui = 0; ui < modifier->meshCount; ++ui) {
+        if (modifier->meshes[ui]) {
+            modifier->meshes[ui]->Slot29(kStream);
         }
     }
     return true;
@@ -518,11 +518,11 @@ void NiMeshPSysData_FillPool(NiMeshPSysData* data, uint32_t index, NiAVObject* m
 void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
     NiObject_PostLinkObject(modifier, kStream);
-    NiMeshPSysData* data = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
-    if (data->m_bFillPoolsOnLoad) {
-        for (uint32_t i = 0; i < data->m_kPools_m_usSize; ++i) {
-            if (i < modifier->m_kMeshes_m_usMaxSize && modifier->meshes[i]) {
-                NiMeshPSysData_FillPool(data, i, modifier->meshes[i]);
+    NiMeshPSysData* pkMeshData = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
+    if (pkMeshData->m_bFillPoolsOnLoad) {
+        for (uint32_t uiGen = 0; uiGen < pkMeshData->m_kPools_m_usSize; ++uiGen) {
+            if (uiGen < modifier->m_kMeshes_m_usMaxSize && modifier->meshes[uiGen]) {
+                NiMeshPSysData_FillPool(pkMeshData, uiGen, modifier->meshes[uiGen]);
             }
         }
     }

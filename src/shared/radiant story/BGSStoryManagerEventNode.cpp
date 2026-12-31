@@ -167,10 +167,10 @@ void BGSStoryManagerEventNode::InitItemImpl()
         return;
     BGSStoryManagerNodeBase::InitItemImpl();
     uint32_t uiEventID = eventId;
-    uint32_t index = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventIndex(uiEventID);
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventIndex(uiEventID);
+    if (iindex != 0xFFFFFFFF)
     {
-        pEvent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(index);
+        pEvent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(iindex);
         BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddEventNode(pEvent, this);
     }
     else

@@ -188,13 +188,13 @@ public:
 
 // src: PC_PDB_2019 0x140044d90
 ExtraInitActions* ExtraInitActions::GetOrCreate(TESObjectREFR& arReference) {
-    ExtraInitActions* pExtra = static_cast<ExtraInitActions*>(arReference.spExtraList->GetByType(0x16));
-    if (!pExtra) {
-        pExtra = new ExtraInitActions();
-        arReference.spExtraList->AddExtra(pExtra);
+    ExtraInitActions* pextra = static_cast<ExtraInitActions*>(arReference.spExtraList->GetByType(0x16));
+    if (!pextra) {
+        pextra = new ExtraInitActions();
+        arReference.spExtraList->AddExtra(pextra);
         arReference.AddChange(0x80000000);
     }
-    return pExtra;
+    return pextra;
 }
 }   // namespace ns_ExtraInitActions_GetOrCreate
 

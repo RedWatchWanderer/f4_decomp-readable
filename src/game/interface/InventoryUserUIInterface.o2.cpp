@@ -134,18 +134,18 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
     if (abReturnDelta) {
       arfStatDelta -= InventoryUserUIUtils_ItemChangeComparator_fLeftHandDamage + InventoryUserUIUtils_ItemChangeComparator_fRightHandDamage;
       ariValueDelta -= InventoryUserUIUtils_ItemChangeComparator_iLeftHandValue + InventoryUserUIUtils_ItemChangeComparator_iRightHandValue;
-      TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(arItem.pObject);
-      TESObjectWEAP *current;
+      TESObjectWEAP *pweap = static_cast<TESObjectWEAP *>(arItem.pObject);
+      TESObjectWEAP *pplayerWeap;
       {
         BGSObjectInstanceT<TESObjectWEAP> equippedWeapon =
             pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        current = static_cast<TESObjectWEAP *>(equippedWeapon.pObject);
+        pplayerWeap = static_cast<TESObjectWEAP *>(equippedWeapon.pObject);
       }
-      if (current) {
-        if (current->WeaponData.eType == 7 && weapon->WeaponData.eType != 7)
+      if (pplayerWeap) {
+        if (pplayerWeap->WeaponData.eType == 7 && pweap->WeaponData.eType != 7)
           arfStatDelta -= InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage;
-        else if (current->WeaponData.eType != 7 &&
-                 weapon->WeaponData.eType == 7)
+        else if (pplayerWeap->WeaponData.eType != 7 &&
+                 pweap->WeaponData.eType == 7)
           arfStatDelta += InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage;
       }
     }

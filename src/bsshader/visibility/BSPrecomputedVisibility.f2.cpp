@@ -107,9 +107,9 @@ bool BSPrecomputedVisibility::MultiCellVisibilityData::IsPointInBounds(NiPoint3 
             Umbra_Tome_getBounds(pSingleCellUmbraTome, &aabbMin, &aabbMax);
     } else {
         if (spUmbraTomeCollection) {
-            Umbra::TomeCollection* collection = *(Umbra::TomeCollection**)((unsigned char*)spUmbraTomeCollection + 8);
-            if (collection)
-                collection->getBounds(aabbMin, aabbMax);
+            Umbra::TomeCollection* ptomeCollection = *(Umbra::TomeCollection**)((unsigned char*)spUmbraTomeCollection + 8);
+            if (ptomeCollection)
+                ptomeCollection->getBounds(aabbMin, aabbMax);
         }
     }
 
@@ -381,12 +381,12 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(const NiCamera* apCamera
         if (multiBoundNode && multiBoundNode->spMultiBound && multiBoundNode->spMultiBound->spShape
             && multiBoundNode->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
         {
-            const BSMultiBoundAABB* aabb = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
-            const NiPoint3A minPoint = aabb->Center - aabb->HalfExtents;
+            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
+            const NiPoint3A minPoint = pshape->Center - pshape->HalfExtents;
             umbraAABBMin.v[0] = minPoint.x;
             umbraAABBMin.v[1] = minPoint.y;
             umbraAABBMin.v[2] = minPoint.z;
-            const NiPoint3A maxPoint = aabb->Center + aabb->HalfExtents;
+            const NiPoint3A maxPoint = pshape->Center + pshape->HalfExtents;
             umbraAABBMax.v[0] = maxPoint.x;
             umbraAABBMax.v[1] = maxPoint.y;
             umbraAABBMax.v[2] = maxPoint.z;
@@ -681,8 +681,8 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
             } else {
                 NiNode* node = ap3D->IsNode();
                 if (node && node->childCount) {
-                    int n = node->childSize;
-                    for (int i = 0; i < n; ++i) {
+                    int childCount = node->childSize;
+                    for (int i = 0; i < childCount; ++i) {
                         NiAVObject* child = node->children[i];
                         if (child) {
                             bool r = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,
@@ -954,12 +954,12 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(const NiCamera* apCamera
         if (multiBoundNode && multiBoundNode->spMultiBound && multiBoundNode->spMultiBound->spShape
             && multiBoundNode->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
         {
-            const BSMultiBoundAABB* aabb = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
-            const NiPoint3A minPoint = aabb->Center - aabb->HalfExtents;
+            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
+            const NiPoint3A minPoint = pshape->Center - pshape->HalfExtents;
             umbraAABBMin.v[0] = minPoint.x;
             umbraAABBMin.v[1] = minPoint.y;
             umbraAABBMin.v[2] = minPoint.z;
-            const NiPoint3A maxPoint = aabb->Center + aabb->HalfExtents;
+            const NiPoint3A maxPoint = pshape->Center + pshape->HalfExtents;
             umbraAABBMax.v[0] = maxPoint.x;
             umbraAABBMax.v[1] = maxPoint.y;
             umbraAABBMax.v[2] = maxPoint.z;
@@ -1247,8 +1247,8 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
             } else {
                 NiNode* node = ap3D->IsNode();
                 if (node && node->childCount) {
-                    int n = node->childSize;
-                    for (int i = 0; i < n; ++i) {
+                    int childCount = node->childSize;
+                    for (int i = 0; i < childCount; ++i) {
                         NiAVObject* child = node->children[i];
                         if (child) {
                             bool r = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,

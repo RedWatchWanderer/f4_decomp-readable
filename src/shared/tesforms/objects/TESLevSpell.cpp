@@ -186,11 +186,11 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
         LEVELED_OBJECT* pLeveledList = pLeveledListA;
         if (pLeveledList != nullptr)
         {
-            for (unsigned char ucIndex = 0; ucIndex < ucBaseListCount; ++ucIndex)
+            for (unsigned char uc = 0; uc < ucBaseListCount; ++uc)
             {
-                    LEVELED_OBJECT* pEntry = &pLeveledList[ucIndex];
+                    LEVELED_OBJECT* obj = &pLeveledList[uc];
                     SpellItem* pSpell = nullptr;
-                    TESLevSpell* pSubList;
+                    TESLevSpell* plevSpell;
                     TESForm* pCurrentForm;
                     unsigned short usLevel;
 
@@ -211,7 +211,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
                         }
                     }
 
-                    pSpell = dynamic_cast<SpellItem*>(pEntry->pForm);
+                    pSpell = dynamic_cast<SpellItem*>(obj->pForm);
                     if (pSpell != nullptr)
                     {
                         if (pResult->m_item != nullptr)
@@ -241,11 +241,11 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
                     }
                     else
                     {
-                        pSubList = dynamic_cast<TESLevSpell*>(pEntry->pForm);
-                        if (pSubList != nullptr)
+                        plevSpell = dynamic_cast<TESLevSpell*>(obj->pForm);
+                        if (plevSpell != nullptr)
                         {
                             pCurrentForm = nullptr;
-                            pSubList->CalculateCurrentForm(aeSchool, (unsigned short)asLevel, pCurrentForm, usLevel, true);
+                            plevSpell->CalculateCurrentForm(aeSchool, (unsigned short)asLevel, pCurrentForm, usLevel, true);
                             if (pCurrentForm != nullptr)
                             {
                                 pSpell = dynamic_cast<SpellItem*>(pCurrentForm);
@@ -612,43 +612,43 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
                                        bool abRecurse) {
   apOutForm = 0;
   asOutCount = 0;
-  unsigned char chance = GetChanceNone();
-  if (chance && static_cast<int>(BSRandom_UnsignedInt_uint(-1) % 100) < chance)
+  unsigned char chancenone = GetChanceNone();
+  if (chancenone && static_cast<int>(BSRandom_UnsignedInt_uint(-1) % 100) < chancenone)
     return;
-  unsigned first = -1;
+  unsigned uifirstvalid = -1;
   unsigned short level = 0;
-  unsigned char choices = 1;
+  unsigned char ucvalidcount = 1;
   LEVELED_OBJECT *objects = entries;
-  for (unsigned i = 0; i < entryCount; ++i) {
-    LEVELED_OBJECT &entry = objects[i];
-    MagicItem *spell = dynamic_cast<MagicItem *>(entry.form);
-    unsigned short entryLevel = entry.level;
-    if (entryLevel > asLevel ||
-        (spell && MagicSystem_MagicSkillToSchool(spell->GetAssociatedSkill()) != aeSchool))
+  for (unsigned ui = 0; ui < entryCount; ++ui) {
+    LEVELED_OBJECT &obj = objects[ui];
+    MagicItem *pmagicItem = dynamic_cast<MagicItem *>(obj.form);
+    unsigned short usthislevel = obj.level;
+    if (usthislevel > asLevel ||
+        (pmagicItem && MagicSystem_MagicSkillToSchool(pmagicItem->GetAssociatedSkill()) != aeSchool))
       break;
-    if (entryLevel > level && (!level || !GetCalcAllBelow())) {
-      choices = 1;
-      first = i;
-      level = entryLevel;
+    if (usthislevel > level && (!level || !GetCalcAllBelow())) {
+      ucvalidcount = 1;
+      uifirstvalid = ui;
+      level = usthislevel;
     } else {
-      ++choices;
+      ++ucvalidcount;
     }
   }
-  if (first > 255)
+  if (uifirstvalid > 255)
     return;
-  LEVELED_OBJECT &choice = objects[first + BSRandom_UnsignedInt_uint(-1) % choices];
-  TESForm *result = choice.form;
+  LEVELED_OBJECT &choice = objects[uifirstvalid + BSRandom_UnsignedInt_uint(-1) % ucvalidcount];
+  TESForm *poutform = choice.form;
   unsigned short count = choice.count;
-  TESLevSpell *nested = dynamic_cast<TESLevSpell *>(result);
-  if (nested && abRecurse) {
+  TESLevSpell *plevlist = dynamic_cast<TESLevSpell *>(poutform);
+  if (plevlist && abRecurse) {
     TESForm *psubform = 0;
     unsigned short ussubcount = 0;
-    nested->CalculateCurrentForm(aeSchool, asLevel, psubform, ussubcount,
+    plevlist->CalculateCurrentForm(aeSchool, asLevel, psubform, ussubcount,
                                  abRecurse);
-    result = psubform;
+    poutform = psubform;
     count *= ussubcount;
   }
-  apOutForm = result;
+  apOutForm = poutform;
   asOutCount = count;
 }
 }   // namespace ns_TESLevSpell_CalculateCurrentForm

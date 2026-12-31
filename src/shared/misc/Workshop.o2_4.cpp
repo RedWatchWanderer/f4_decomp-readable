@@ -616,8 +616,8 @@ extern ValueContext* Workshop_WorkshopMissingFoodAVObject_pForm;
 int Workshop_GetFoodRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingFoodAVObject_pForm;
-    float value = context ? arWorkshop->source.GetValue(context) : 0.0f;
-    return value > 0.0f ? -1 : 0;
+    float rateValue = context ? arWorkshop->source.GetValue(context) : 0.0f;
+    return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetFoodRating
 
@@ -645,8 +645,8 @@ extern ValueContext* Workshop_WorkshopMissingWaterAVObject_pForm;
 int Workshop_GetWaterRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingWaterAVObject_pForm;
-    float value = context ? arWorkshop->source.GetValue(context) : 0.0f;
-    return value > 0.0f ? -1 : 0;
+    float rateValue = context ? arWorkshop->source.GetValue(context) : 0.0f;
+    return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetWaterRating
 
@@ -670,8 +670,8 @@ struct TESObjectREFR {
 // Returns -1 when the current value is positive, else 0.
 int32_t TESObjectREFR::Workshop_GetSafetyRating() {
     void* context = Workshop_WorkshopMissingSafetyAVObject_pForm;
-    float value = context ? source.GetValue(context) : 0.0f;
-    return value > 0.0f ? -1 : 0;
+    float rateValue = context ? source.GetValue(context) : 0.0f;
+    return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetSafetyRating
 
@@ -726,9 +726,9 @@ Actor* Workshop_IsTurret(Form* apItem)
 {
     if (apItem)
     {
-        Actor* actor = AsActor(apItem);
-        if (actor && Actor_IsImmobile(actor) && !HasExcludedKeyword(apItem))
-            return actor;
+        Actor* pactor = AsActor(apItem);
+        if (pactor && Actor_IsImmobile(pactor) && !HasExcludedKeyword(apItem))
+            return pactor;
     }
     return 0;
 }
@@ -756,13 +756,13 @@ bool Workshop_IsMannequin(Form* apItem)
 {
     if (apItem)
     {
-        Actor* actor = apItem->formType == 0x41 ? static_cast<Actor*>(apItem) : 0;
-        if (actor && Actor_IsImmobile(actor))
+        Actor* pactor = apItem->formType == 0x41 ? static_cast<Actor*>(apItem) : 0;
+        if (pactor && Actor_IsImmobile(pactor))
         {
             Form* keyword = WorkshopArmorRackKeyword_DO_pForm;
             if (!keyword || keyword->formType != 4)
                 keyword = 0;
-            if (actor->keywordQuery.HasKeyword(keyword, false))
+            if (pactor->keywordQuery.HasKeyword(keyword, false))
                 return true;
         }
     }
@@ -926,22 +926,22 @@ void Repair(TESObjectREFR &arRepairRef) {
       pActor->SetEssentialDown(false);
       pActor->UpdateAfterRevive();
       if (PowerUtils::ItemCanBePowered(*pActor)) {
-        bool bPowered = IsPowered(*pActor);
-        if (bPowered)
+        bool powered = IsPowered(*pActor);
+        if (powered)
           pActor->actorState.SetLifeStateBits(kUnconscious);
-        pActor->SetUnconscious(!bPowered);
+        pActor->SetUnconscious(!powered);
       }
       HandleTurretLifeStateChange(*pActor);
     }
   }
-  TESObjectREFR *pWorkshop = arRepairRef.pExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
-  if (pWorkshop)
-    QSource<ItemRepairedEvent>().Notify(ItemRepairedEvent(pWorkshop, &arRepairRef));
+  TESObjectREFR *pworkshop = arRepairRef.pExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
+  if (pworkshop)
+    QSource<ItemRepairedEvent>().Notify(ItemRepairedEvent(pworkshop, &arRepairRef));
   BSFixedString resetEvent("Reset");
   arRepairRef.animGraphHolder.NotifyAnimationGraph(resetEvent);
   PowerUtils::SetInitialState(arRepairRef);
-  if (pWorkshop && !((arRepairRef.formFlags >> 24) & 1))
-    QueueResourceRecalculation(*pWorkshop);
+  if (pworkshop && !((arRepairRef.formFlags >> 24) & 1))
+    QueueResourceRecalculation(*pworkshop);
 }
 } // namespace Workshop
 }   // namespace ns_Workshop_Repair
@@ -1274,9 +1274,9 @@ bool IsWorkshopItem(const TESObjectREFR& arRefr) {
         isWorkshop = !arRefr.IsDead(true);
     }
     if (isWorkshop) {
-        TESObjectREFR* linked = ExtraDataList_GetLinkedRef(arRefr.extraList, Workshop_WorkshopItemKeyword_pForm, true);
-        if (linked) {
-            isWorkshop = linked->HasKeyword(Workshop_WorkshopKeyword_pForm);
+        TESObjectREFR* plinkref = ExtraDataList_GetLinkedRef(arRefr.extraList, Workshop_WorkshopItemKeyword_pForm, true);
+        if (plinkref) {
+            isWorkshop = plinkref->HasKeyword(Workshop_WorkshopKeyword_pForm);
         } else {
             isWorkshop = false;
         }
@@ -1300,9 +1300,9 @@ struct TESObjectREFR {
 extern "C" bool Workshop_IsInventoryItem(TESObjectREFR* arRefr)
 {
     void* result = reinterpret_cast<void*(*)(TESObjectREFR*)>(arRefr->vtable[0x5a8 / 8])(arRefr);
-    bool flag = (result == nullptr);
+    bool projectileCheck = (result == nullptr);
     bool other = TESContainer_ContainerCanHoldForm(arRefr->data_pObjectReference);
-    if (other && flag) {
+    if (other && projectileCheck) {
         return true;
     }
     return false;
@@ -1933,13 +1933,13 @@ struct Host {
 // sub-object accepts the registration table.  src: reasoned name
 int* Workshop_GetMapMarkerFromWorkshop(int* result, Host* arRefr)
 {
-    void* object = TESObjectREFR_GetCurrentLocation(arRefr);
+    void* pworkshopLocation = TESObjectREFR_GetCurrentLocation(arRefr);
     *result = 0;
 
-    if (object != NULL && Workshop_WorkshopKeyword_pForm != NULL) {
+    if (pworkshopLocation != NULL && Workshop_WorkshopKeyword_pForm != NULL) {
         if (arRefr->sub.vtable->check(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
             int* slot = result;
-            BGSLocation_ForEachSpecialRef_lambda_420da21a(object, &slot);
+            BGSLocation_ForEachSpecialRef_lambda_420da21a(pworkshopLocation, &slot);
         }
     }
     return result;
@@ -3187,12 +3187,12 @@ bool ReleaseReference(RefTable* table, void* key)
     bool released = false;
     uint32_t index = Workshop_ExtraData_FindDeletedItem_TESObjectREFR(table, key);
     if (index != 0xFFFFFFFFu) {
-        RefEntry* entry = table->entries[index];
-        if (entry->refCount != 0) {
-            --entry->refCount;
+        RefEntry* pitem = table->entries[index];
+        if (pitem->refCount != 0) {
+            --pitem->refCount;
             released = true;
         }
-        if (entry->refCount == 0) {
+        if (pitem->refCount == 0) {
             uint32_t count = table->base.size;
             uint32_t moveCount = 1;
             uint32_t tail = count - index - 1;
@@ -5627,9 +5627,9 @@ void SplineUtils_DisconnectSpline(TESObjectREFR& reference)
     guard.Leave();
 
     reference.methods->MarkChanged(&reference, 0x200);
-    TESObjectREFR* related = ExtraDataList_GetLinkedRef(reference.spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
-    if (related)
-        related->methods->MarkChanged(related, 0x200);
+    TESObjectREFR* pworkshop = ExtraDataList_GetLinkedRef(reference.spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
+    if (pworkshop)
+        pworkshop->methods->MarkChanged(pworkshop, 0x200);
 }
 }   // namespace ns_SplineUtils_DisconnectSpline
 
@@ -6113,10 +6113,10 @@ float TESObjectREFR_GetModelBoundSize(TESObjectREFR* entity);
 bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& arCheck)
 {
     QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
-    float radius = arRadiator.unk58.ClearDataComponent(result->unk348);
-    if (radius > 0.0f) {
+    float fradius = arRadiator.unk58.ClearDataComponent(result->unk348);
+    if (fradius > 0.0f) {
         __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
-        float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + radius;
+        float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + fradius;
         float dy = delta.m128_f32[1];
         float dx = delta.m128_f32[0];
         float dz = delta.m128_f32[2];
@@ -8141,11 +8141,11 @@ public:
 };
 
 void LinkedRefHolder::SoundUtils_DisableAcousticSpaceForRef() {
-    BGSKeyword* keyword = AsKeyword(WorkshopAcousticSpaceKeyword_DO_pForm);
-    if (keyword) {
-        TESObjectREFR* linked = ExtraDataList_GetLinkedRefChild(extraList, keyword, 0);
-        if (linked)
-            linked->Disable();
+    BGSKeyword* pspaceKeyword = AsKeyword(WorkshopAcousticSpaceKeyword_DO_pForm);
+    if (pspaceKeyword) {
+        TESObjectREFR* pchildSpace = ExtraDataList_GetLinkedRefChild(extraList, pspaceKeyword, 0);
+        if (pchildSpace)
+            pchildSpace->Disable();
     }
 }
 }   // namespace ns_SoundUtils_DisableAcousticSpaceForRef
@@ -8196,17 +8196,17 @@ namespace SoundUtils
 // src: PC_PDB_2019 0x140203fe0
 void SoundUtils::EnableAcousticSpaceForRef(TESObjectREFR& arRef)
 {
-    BGSKeyword* keyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->formType == 4 ? (BGSKeyword*)WorkshopAcousticSpaceKeyword_DO_pForm : 0;
-    if (keyword)
+    BGSKeyword* pspaceKeyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->formType == 4 ? (BGSKeyword*)WorkshopAcousticSpaceKeyword_DO_pForm : 0;
+    if (pspaceKeyword)
     {
-        TESObjectREFR* linked = arRef.spExtraList->GetLinkedRefChild(keyword, 0);
-        if (linked && linked->IsDisabled())
+        TESObjectREFR* pchildSpace = arRef.spExtraList->GetLinkedRefChild(pspaceKeyword, 0);
+        if (pchildSpace && pchildSpace->IsDisabled())
         {
             NiPoint3 center;
             arRef.GetObjectCenter(center);
-            linked->SetLocationOnReference(center);
-            linked->SetAngleOnReference(arRef.angle);
-            linked->Enable(true);
+            pchildSpace->SetLocationOnReference(center);
+            pchildSpace->SetAngleOnReference(arRef.angle);
+            pchildSpace->Enable(true);
         }
     }
 }
@@ -8286,12 +8286,12 @@ namespace SoundUtils {
 // src: PC_PDB_2019 0x140204070
 void DestroyAcousticSpaceForRef(TESObjectREFR& arRef)
 {
-    BGSKeyword* pKeyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->cFormType == 4 ? static_cast<BGSKeyword*>(WorkshopAcousticSpaceKeyword_DO_pForm) : 0;
-    if (pKeyword) {
-        TESObjectREFR* pChild = arRef.spExtraList->GetLinkedRefChild(pKeyword, 0);
-        if (pChild) {
-            pChild->SetLinkedRef(0, pKeyword);
-            DeferredDeleter::Add(pChild->GetHandle());
+    BGSKeyword* pspaceKeyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->cFormType == 4 ? static_cast<BGSKeyword*>(WorkshopAcousticSpaceKeyword_DO_pForm) : 0;
+    if (pspaceKeyword) {
+        TESObjectREFR* pchildSpace = arRef.spExtraList->GetLinkedRefChild(pspaceKeyword, 0);
+        if (pchildSpace) {
+            pchildSpace->SetLinkedRef(0, pspaceKeyword);
+            DeferredDeleter::Add(pchildSpace->GetHandle());
         }
     }
 }
@@ -8477,8 +8477,8 @@ Result0* TESForm_GetFormComponent_2(unsigned __int64, unsigned int);
 
 unsigned char TerminalUtils_IsTerminalLink(const TESObjectREFR& arRefr)
 {
-	Result0* formComponent = TESForm_GetFormComponent_2(arRefr.data_pObjectReference, 0x52544e43);
-	Result0* v0 = formComponent;
+	Result0* pcomponent = TESForm_GetFormComponent_2(arRefr.data_pObjectReference, 0x52544e43);
+	Result0* v0 = pcomponent;
 	if (v0)
 	{
 	if (v0->u8)
@@ -8559,10 +8559,10 @@ void TESObjectREFR_SetLinkedRef(TESObjectREFR* source, TESObjectREFR* target, BG
 
 void TerminalUtils_LinkToTerminal(TESObjectREFR& arTerminal, TESObjectREFR& arTerminalLink)
 {
-    BGSKeyword* keyword = TerminalUtils_GetTerminalLinkKeyword(&arTerminalLink);
-    if (arTerminal.baseObject->cFormType == 0x37 && keyword)
+    BGSKeyword* pterminalLinkKeyword = TerminalUtils_GetTerminalLinkKeyword(&arTerminalLink);
+    if (arTerminal.baseObject->cFormType == 0x37 && pterminalLinkKeyword)
     {
-        TESObjectREFR_SetLinkedRef(&arTerminalLink, &arTerminal, keyword);
+        TESObjectREFR_SetLinkedRef(&arTerminalLink, &arTerminal, pterminalLinkKeyword);
     }
 }
 }   // namespace ns_TerminalUtils_LinkToTerminal
@@ -9388,11 +9388,11 @@ clearActor:
     pActor = nullptr;
 
 haveActor:
-    bool bStatic = pActor != nullptr;
+    bool turret = pActor != nullptr;
     float fLimit;
-    if (!bStatic)
+    if (!turret)
     {
-        if (!arItem->keywords.vtbl->HasKeyword(&arItem->keywords, Workshop_WorkshopUseMinimumBuildRadiusKW_pForm, bStatic))
+        if (!arItem->keywords.vtbl->HasKeyword(&arItem->keywords, Workshop_WorkshopUseMinimumBuildRadiusKW_pForm, turret))
         {
             if (arItem->baseForm->formType == 0x29)
                 fLimit = Workshop_fWorkshopRestrictedBuildMaxFloraRadius_uValue_str;
@@ -9629,10 +9629,10 @@ void Workshop_CollectLinkedWorkshopContainers(ContainerArray& arOutContainersA, 
     }
 
 FindLocation:
-    void* location = Workshop_FindLocation();
-    if (location != 0)
+    void* pcurrloc = Workshop_FindLocation();
+    if (pcurrloc != 0)
     {
-        Workshop_AddOtherContainers(&arOutContainersA, location, aSkipPlayer);
+        Workshop_AddOtherContainers(&arOutContainersA, pcurrloc, aSkipPlayer);
     }
     else if (!aSkipPlayer)
     {
@@ -10195,8 +10195,8 @@ void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *a
     void *target;
     {
         unsigned uicolumn = 0;
-        SelectionEntry *entry = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
-        target = entry && entry->owner ? entry->owner->target : 0;
+        SelectionEntry *pnode = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
+        target = pnode && pnode->owner ? pnode->owner->target : 0;
     }
     if (target == pSplineEndpointMarker) {
         HighlightMode mode = Wire;
@@ -10865,23 +10865,23 @@ bool ChangeFocusedRowSelection(bool aRight, const ContextData& arContext)
 {
     bool bChanged = false;
     unsigned int uiIndex = 0;
-    WorkshopMenuNode* pNode = GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiIndex);
-    if (pNode) {
-        if ((!aRight && uiIndex < pNode->pParent->uiChildCount - 1) || (aRight && 0 != uiIndex)) {
+    WorkshopMenuNode* pnode = GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uiIndex);
+    if (pnode) {
+        if ((!aRight && uiIndex < pnode->pParent->uiChildCount - 1) || (aRight && 0 != uiIndex)) {
             bChanged = true;
-            unsigned int uiNewIndex = uiIndex + (aRight ? -1 : 1);
-            pNode->bSelected = false;
-            pNode->pParent->pChildren[uiNewIndex]->bSelected = true;
+            unsigned int newColumn = uiIndex + (aRight ? -1 : 1);
+            pnode->bSelected = false;
+            pnode->pParent->pChildren[newColumn]->bSelected = true;
 
             Workshop_CurrentPlacementItemData.Clear();
 
             uiIndex = 0;
-            bool bHasAvailable = GetAvailableCount(uiIndex, Workshop_uiCurrentRow, uiNewIndex) && uiIndex > 0;
-            if (!Workshop_bEditMode && bHasAvailable) {
+            bool canBuild = GetAvailableCount(uiIndex, Workshop_uiCurrentRow, newColumn) && uiIndex > 0;
+            if (!Workshop_bEditMode && canBuild) {
                 CreateNewReference(arContext, false);
             }
 
-            if (Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull && (bHasAvailable || !CanScrapPlacementRef(true))) {
+            if (Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull && (canBuild || !CanScrapPlacementRef(true))) {
                 ChangeVATSShaderBasedOnNewSelection(arContext.pCell);
             }
         }
@@ -11154,18 +11154,18 @@ extern "C" void Workshop_SetFurnitureUsed(TESObjectREFR& arFurniture, bool aUsed
     TESObjectREFR_FreeUpAllMarkers(&arFurniture);
     uint32_t i = 0;
     void* resolved = (arFurniture.cFormType == 0x41) ? &arFurniture : nullptr;
-    Sub* sub;
+    Sub* pfurniture;
     if (resolved != nullptr) {
-        sub = static_cast<Sub*>(TESObjectREFR_GetOriginalObjectReference(&arFurniture));
+        pfurniture = static_cast<Sub*>(TESObjectREFR_GetOriginalObjectReference(&arFurniture));
     } else {
-        sub = static_cast<Sub*>(arFurniture.data_pObjectReference);
+        pfurniture = static_cast<Sub*>(arFurniture.data_pObjectReference);
     }
-    if (sub->unk198 > 0) {
+    if (pfurniture->unk198 > 0) {
         do {
             void* r8 = pPlayer_2;
             TESObjectREFR_SetMarkerUsed(&arFurniture, i, r8, aUsed, 1);
             ++i;
-        } while (i < sub->unk198);
+        } while (i < pfurniture->unk198);
     }
 }
 }   // namespace ns_Workshop_SetFurnitureUsed
@@ -11396,21 +11396,21 @@ void TESObjectREFR::Workshop_CreateSharedWorkshopContainer()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x110, 0x10, 1);
-    Object* value5;
+    Object* pcontainer;
     if (result2)
     {
-        value5 = (TESObjectREFR_ctor(result2));
+        pcontainer = (TESObjectREFR_ctor(result2));
     }
     else
     {
-        value5 = 0;
+        pcontainer = 0;
     }
-    TESForm_SetTemporary(value5);
-    value5->SetObjectReference(this->data_pObjectReference);
+    TESForm_SetTemporary(pcontainer);
+    pcontainer->SetObjectReference(this->data_pObjectReference);
     Object3* __restrict result6;
     {
         __int64 tmp;
-        result6 = (Object3*)(TESObjectREFR_GetHandle(value5, &tmp));
+        result6 = (Object3*)(TESObjectREFR_GetHandle(pcontainer, &tmp));
     }
     Workshop_hSharedWorkshopContainer = result6->m0;
     auto t1 = result6->m0;
@@ -12002,7 +12002,7 @@ extern void Workshop_DestroyItem(const Workshop::ContextData&, NiPointer<TESObje
 namespace Workshop {
 // src: PC_PDB_2019 0x14020ecf0
 void CommitMovingStackedItems(const ContextData& arContext, TESObjectREFR& arWorkshop) {
-  ExtraData* extra = static_cast<ExtraData*>(arWorkshop.spExtraList->GetByType(0xbf));
+  ExtraData* pextra = static_cast<ExtraData*>(arWorkshop.spExtraList->GetByType(0xbf));
   for (BSTArrayIterator<MovingStackedItem> cursor(Workshop_MovingStackedItemsA.begin()), end(Workshop_MovingStackedItemsA.end()); cursor != end; ++cursor) {
     MovingStackedItem& item = *cursor;
     NiPointer<TESObjectREFR> spitemRef;
@@ -12027,8 +12027,8 @@ void CommitMovingStackedItems(const ContextData& arContext, TESObjectREFR& arWor
         event.spItem.ReleaseHeld();
         event.spWorkshop.ReleaseHeld();
       }
-      if (extra)
-        PowerUtils::UpdateMovingWirelessItem(*spitemRef, *extra);
+      if (pextra)
+        PowerUtils::UpdateMovingWirelessItem(*spitemRef, *pextra);
       spitemRef.ReleaseHeld();
     }
   }
@@ -12158,13 +12158,13 @@ bool Workshop_HasEnoughBeds(TESObjectREFR* arWorkshop)
     float own = arWorkshop->consumer.rate(service->subject);
 
     if (WorkshopPopulation_DO_pForm != 0) {
-        float difference = arWorkshop->consumer.rate(WorkshopPopulation_DO_pForm);
+        float fpopulation = arWorkshop->consumer.rate(WorkshopPopulation_DO_pForm);
         if (WorkshopPopulationNoBed_DO_pForm != 0) {
-            difference -= arWorkshop->consumer.rate(WorkshopPopulationNoBed_DO_pForm);
+            fpopulation -= arWorkshop->consumer.rate(WorkshopPopulationNoBed_DO_pForm);
         }
 
-        if (difference > 0.0f) {
-            return own >= difference;
+        if (fpopulation > 0.0f) {
+            return own >= fpopulation;
         }
     }
     return true;
@@ -12896,10 +12896,10 @@ bool CanStoreRef(TESObjectREFR &arRef);
 // src: PC_PDB_2019 0x140213720
 bool Workshop::CanStoreRef(TESObjectREFR &arRef) {
   bool bExplosive = IsActiveExplosive(arRef);
-  BGSConstructibleObject *pRecipe = GetRecipe(GetObjectReference(arRef)->formID);
+  BGSConstructibleObject *precipe = GetRecipe(GetObjectReference(arRef)->formID);
   ConditionCheckParams params(pPlayer_2, pPlayer_2, 0);
-  bool bScrappable = !pRecipe || pRecipe->conditions.IsTrueForAllButFunction(params, 0x12b3) ||
-                     pRecipe->keywords.HasKeyword(WorkshopAlwaysShowIcon_pForm);
+  bool bScrappable = !precipe || precipe->conditions.IsTrueForAllButFunction(params, 0x12b3) ||
+                     precipe->keywords.HasKeyword(WorkshopAlwaysShowIcon_pForm);
   bool bDead = arRef.IsDestroyed() || arRef.IsDead(false);
   return !bExplosive && !bDead && bScrappable &&
          (IsInventoryItem(arRef) || Workshop_BuildableItemsMap.Contains(GetObjectReference(arRef)->formID) ||
@@ -13176,15 +13176,15 @@ BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5c
         if (fRequired >= fMin)
             fMin = fRequired;
         uint32_t uiRequired = (uint32_t)fMin;
-        uint32_t uiCount = 0;
+        uint32_t uihasCount = 0;
         if (apForm->IsBoundObject()) {
             const TESObjectREFR* pContainer = *ppContainer;
-            uiCount = pContainer->GetInventoryObjectCount(apForm);
+            uihasCount = pContainer->GetInventoryObjectCount(apForm);
         }
         if (apForm->formType == 8)
-            uiCount += (*ppContainer)->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
+            uihasCount += (*ppContainer)->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
         char cbuffer[256];
-        FormatTextBuffer(cbuffer, 256, str_s_u_u, TESFullName::GetFullName(apForm), uiCount, uiRequired);
+        FormatTextBuffer(cbuffer, 256, str_s_u_u, TESFullName::GetFullName(apForm), uihasCount, uiRequired);
         strcat_s(pText, 1024, cbuffer);
     }
     return BSContainer::kContinue;
@@ -13331,7 +13331,7 @@ bool Workshop_SkipHit(const hknpBSWorld& arWorld, const hknpCollisionResult& arH
     uint32_t typeA = *(const uint32_t*)(hitBytes + 0x34);
     uint32_t typeB = *(const uint32_t*)(hitBytes + 0x4c);
     TESObjectREFR** hitReferenceOut = apHitReference;
-    bool result = true;
+    bool bresult = true;
 
     if (!aHitActors)
     {
@@ -13355,21 +13355,21 @@ bool Workshop_SkipHit(const hknpBSWorld& arWorld, const hknpCollisionResult& arH
 
     {
         uint32_t bodyId = *(const uint32_t*)(hitBytes + 0x40);
-        TESObjectREFR* hitReference = TESHavokUtilities_FindBodyIdRef(arWorld, bodyId);
+        TESObjectREFR* pdetectRefr = TESHavokUtilities_FindBodyIdRef(arWorld, bodyId);
 
         if (hitReferenceOut != 0)
         {
-            *hitReferenceOut = hitReference;
+            *hitReferenceOut = pdetectRefr;
         }
 
-        if (hitReference != 0)
+        if (pdetectRefr != 0)
         {
-            TESForm* baseForm = *(TESForm**)((uint8_t*)hitReference + 0xe0);
+            TESForm* baseForm = *(TESForm**)((uint8_t*)pdetectRefr + 0xe0);
             uint32_t formType = baseForm->cFormType;
             {
                 uint32_t& formType_in1 = formType;
-                TESObjectREFR* hitReference_in1 = hitReference;
-                bool& result_in1 = result;
+                TESObjectREFR* hitReference_in1 = pdetectRefr;
+                bool& result_in1 = bresult;
                 formType_in1 += (uint32_t)-0x27;
 
                 if ((formType_in1 & 0xfffffffd) != 0)
@@ -13388,12 +13388,12 @@ bool Workshop_SkipHit(const hknpBSWorld& arWorld, const hknpCollisionResult& arH
         }
         else
         {
-            result = false;
+            bresult = false;
         }
     }
 
 Done:
-    return result;
+    return bresult;
 }
 }   // namespace ns_Workshop_SkipHit
 
@@ -13840,21 +13840,21 @@ __int64 Workshop_lambda_b5da8133_operator_call(void* apLambda, bhkNPCollisionObj
 
     bhkNPCollisionObject_ReleaseSystemInstance(*aspCol);
 
-    NiAVObject* sceneObject = (*aspCol)->m_pkSceneObject;
-    if (sceneObject != nullptr)
+    NiAVObject* psceneGraph = (*aspCol)->m_pkSceneObject;
+    if (psceneGraph != nullptr)
     {
-        NiCollisionObject* collisionObject = sceneObject->m_spCollisionObject;
+        NiCollisionObject* collisionObject = psceneGraph->m_spCollisionObject;
         if (collisionObject != nullptr)
         {
-            sceneObject->m_spCollisionObject = nullptr;
+            psceneGraph->m_spCollisionObject = nullptr;
             if (_InterlockedDecrement(&collisionObject->m_uiRefCount) == 0)
                 ((void (*)(NiCollisionObject*))collisionObject->vtable[1])(collisionObject);
         }
 
-        NiCollisionObject* currentCollision = sceneObject->m_spCollisionObject;
-        if (currentCollision != nullptr && currentCollision->m_pkSceneObject != sceneObject)
+        NiCollisionObject* currentCollision = psceneGraph->m_spCollisionObject;
+        if (currentCollision != nullptr && currentCollision->m_pkSceneObject != psceneGraph)
             ((void (*)(NiCollisionObject*, NiAVObject*))currentCollision->vtable[40])(currentCollision,
-                                                                                    sceneObject);
+                                                                                    psceneGraph);
 
         ((void (*)(bhkNPCollisionObject*, void*))(*aspCol)->vtable[40])(*aspCol, nullptr);
     }
@@ -14803,12 +14803,12 @@ unsigned int Workshop_lambda_420da21a_operator_call(Object* apThis, Arg1* arData
 	{
 	if (arData->u0 == v0)
 	{
-	Result0* r0 = TESForm_GetFormByNumericID(arData->u8);
-	if (r0)
+	Result0* pform = TESForm_GetFormByNumericID(arData->u8);
+	if (pform)
 	{
-	if (r0->u1a == 0x40)
+	if (pform->u1a == 0x40)
 	{
-	Result1* handle = TESObjectREFR_GetHandle(r0, &kLocal18);
+	Result1* handle = TESObjectREFR_GetHandle(pform, &kLocal18);
 	unsigned int v1 = handle->u0;
 	apThis->p0->u0 = v1;
 	}

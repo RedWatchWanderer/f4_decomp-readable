@@ -52,9 +52,9 @@ BSFixedString GameScript_st_Utility_GameTimeToString(BSScript::IVirtualMachine* 
 {
     Date kdate;
     Calendar::GetDateFromDaysPassed(kdate, arg1);
-    float fHour = Calendar::GetHourFromDaysPassed(arg1);
-    float fMinutes = Calendar::GetMinutesFromDaysPassed(arg1);
+    float fhour = Calendar::GetHourFromDaysPassed(arg1);
+    float fminutes = Calendar::GetMinutesFromDaysPassed(arg1);
     char sbuffer[120] = {0};
-    FormatTextBuffer(sbuffer, sizeof(sbuffer), "%02u/%02hu/%04hu %02u:%02u", kdate.GetMonth(), kdate.GetDay(), kdate.GetYear(), (unsigned int)floorf(fHour), (unsigned int)floorf(fMinutes));
+    FormatTextBuffer(sbuffer, sizeof(sbuffer), "%02u/%02hu/%04hu %02u:%02u", kdate.GetMonth(), kdate.GetDay(), kdate.GetYear(), (unsigned int)floorf(fhour), (unsigned int)floorf(fminutes));
     return BSFixedString(sbuffer);
 }

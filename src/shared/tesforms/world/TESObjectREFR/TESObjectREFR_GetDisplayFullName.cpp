@@ -213,10 +213,10 @@ const char *GetDisplayFullName(TESObjectREFR *self) {
             text = findTextData.text;
         }
     }
-    float health = 1.0f;
+    float fitemhealth = 1.0f;
     if (self->spExtraList.pPtr->HasType(0x25))
-        health = self->spExtraList.pPtr->GetHealthPerc();
-    if (!text && !AlmostEqual(health, 1.0f)) {
+        fitemhealth = self->spExtraList.pPtr->GetHealthPerc();
+    if (!text && !AlmostEqual(fitemhealth, 1.0f)) {
         text = new ExtraTextDisplayData;
         self->spExtraList.pPtr->AddExtra(text);
     }

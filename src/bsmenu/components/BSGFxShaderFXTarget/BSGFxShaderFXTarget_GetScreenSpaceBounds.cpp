@@ -132,13 +132,13 @@ class BSGFxShaderFXTarget : public BSGFxDisplayObject
 NiRect<float> BSGFxShaderFXTarget::GetScreenSpaceBounds() const
 {
     NiRect<float> boundsRect = GetBounds("root");
-    const Scaleform::GFx::Movie& movie = *displayValue.pObjectInterface->pMovie;
-    const Scaleform::Render::Rect<float> visibleFrameRect = movie.GetVisibleFrameRect();
+    const Scaleform::GFx::Movie& rgfxMovie = *displayValue.pObjectInterface->pMovie;
+    const Scaleform::Render::Rect<float> visibleFrameRect = rgfxMovie.GetVisibleFrameRect();
     const float frameWidth = visibleFrameRect.x2 - visibleFrameRect.x1;
     const float frameHeight = visibleFrameRect.y2 - visibleFrameRect.y1;
 
     Scaleform::Render::Viewport viewPort;
-    movie.GetViewport(&viewPort);
+    rgfxMovie.GetViewport(&viewPort);
 
     return boundsRect.OffsetAndScale(
             -visibleFrameRect.x1, -visibleFrameRect.y1,

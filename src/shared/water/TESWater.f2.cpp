@@ -89,19 +89,19 @@ void TESWaterSystem_UpdateWaterDisplacementGeometry(WaterSystem *water) {
     TESWaterDisplacement_vLastValidPosition = current;
   }
   for (unsigned i = 0; i < water->count; ++i) {
-    WaterSurface *surface = water->surfaces[i];
-    if (water->distance < 10.0f && (surface->flags & 1)) {
-      surface->node->methods->SetAppCulled(surface->node, false);
-      surface->flags &= 0xfe;
+    WaterSurface *pwaterdisp = water->surfaces[i];
+    if (water->distance < 10.0f && (pwaterdisp->flags & 1)) {
+      pwaterdisp->node->methods->SetAppCulled(pwaterdisp->node, false);
+      pwaterdisp->flags &= 0xfe;
     }
     if (moved) {
-      surface->node->translation =
-          WaterPosition(current.x, current.y, surface->elevation);
+      pwaterdisp->node->translation =
+          WaterPosition(current.x, current.y, pwaterdisp->elevation);
       WaterUpdateData update;
-      NiAVObject_Update(surface->node, update);
-      float halfWidth = TESWaterSystem_fWadingWaterQuadSize_uValue_str * 0.5f;
-      float minimum = -halfWidth;
-      float inverseWidth = 1.0f / (halfWidth - minimum);
+      NiAVObject_Update(pwaterdisp->node, update);
+      float fhalfSize = TESWaterSystem_fWadingWaterQuadSize_uValue_str * 0.5f;
+      float minimum = -fhalfSize;
+      float inverseWidth = 1.0f / (fhalfSize - minimum);
       WaterUV uv;
       // Texture V increases in the opposite direction from world Y.
       float normalizedV = ((current.y - previous.y) - minimum) * inverseWidth;

@@ -139,8 +139,8 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
     }
 
     const NiPoint3& listener = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
-    TESObjectCELL* cell = world->GetCellFromWorldCoord(listener);
-    TESWaterForm* water = cell ? cell->GetWaterType() : nullptr;
+    TESObjectCELL* pcurrentCell = world->GetCellFromWorldCoord(listener);
+    TESWaterForm* water = pcurrentCell ? pcurrentCell->GetWaterType() : nullptr;
     BGSSoundDescriptorForm* sound = water ? water->GetWaterSound() : nullptr;
     if (!sound)
         return;
@@ -158,15 +158,15 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
         samplePoint.y = listener.y + (offset + uiCurrYSample * step);
         samplePoint.z = FLT_MAX;
         waterLocation = NiPoint3::ZERO;
-        if (!cell->IsPointInCellExterior(samplePoint))
-            cell = world->GetCellFromWorldCoord(samplePoint);
+        if (!pcurrentCell->IsPointInCellExterior(samplePoint))
+            pcurrentCell = world->GetCellFromWorldCoord(samplePoint);
 
-        if (cell && cell->TestFlag(1)) {
-            TESObjectLAND* land = cell->GetLand();
+        if (pcurrentCell && pcurrentCell->TestFlag(1)) {
+            TESObjectLAND* pland = pcurrentCell->GetLand();
             COORD_DATA coord;
-            if (land && land->GetCoordData(&coord, samplePoint, 0) &&
-                land->GetLandHeight(coord.iBlockIndex, coord.iClosestVertex, samplePoint.z) &&
-                samplePoint.z <= cell->GetExteriorWaterHeight())
+            if (pland && pland->GetCoordData(&coord, samplePoint, 0) &&
+                pland->GetLandHeight(coord.iBlockIndex, coord.iClosestVertex, samplePoint.z) &&
+                samplePoint.z <= pcurrentCell->GetExteriorWaterHeight())
                 WaterPointsA.Add(samplePoint);
 
             if (pLastAutowaterSound != sound) {

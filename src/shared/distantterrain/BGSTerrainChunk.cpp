@@ -227,11 +227,11 @@ ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* apN
     streams->index2 = asCellY;
     streams->pNode = NULL;
     streams->second = NULL;
-    TESWorldSpace* named = apNode->pManager->pWorld;
+    TESWorldSpace* pworldSpace = apNode->pManager->pWorld;
     char name[0x104];
-    BGSTerrainUtils_BuildDiffuseTextureFileName(name, sizeof(name), named->GetFileName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils_BuildDiffuseTextureFileName(name, sizeof(name), pworldSpace->GetFileName(), asCellX, asCellY, aiLevel);
     BSTextureDB_Request_char(name, &streams->pNode, true, NULL, 3, 0, false, true, false);
-    BGSTerrainUtils_BuildNormalTextureFileName(name, sizeof(name), named->GetFileName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils_BuildNormalTextureFileName(name, sizeof(name), pworldSpace->GetFileName(), asCellX, asCellY, aiLevel);
     BSTextureDB_Request_char(name, &streams->second, true, NULL, 3, 0, false, false, false);
     return streams;
 }
@@ -1373,9 +1373,9 @@ void BGSTerrainChunk::Attach()
                 for (uint32_t slot = 0; slot < spWaterNode->unk134; ++slot)
                 {
                     void* waterObject = spWaterNode->unk128[slot]->IsTriShape();
-                    BSSubIndexTriShape* source = spWaterNode->unk128[slot]->IsSubIndexTriShape();
-                    if (source)
-                        BSGeometrySegmentData_EnableAllSegments(source->GetSegmentData());
+                    BSSubIndexTriShape* psegmentedWaterGeom = spWaterNode->unk128[slot]->IsSubIndexTriShape();
+                    if (psegmentedWaterGeom)
+                        BSGeometrySegmentData_EnableAllSegments(psegmentedWaterGeom->GetSegmentData());
                     TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, waterObject, pNode->pManager->pWorld,
                                   BGSTerrainManager_spWaterNode, spWaterNode, true);
                     NiAVObject_Update(BGSTerrainManager_spWaterNode, &upd);
@@ -3381,10 +3381,10 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 // src: reasoned name (acquires each loaded element, visits it, and counts the visits whose source object has the counter's key)
 void CountAcquiredStatefulObjects(StatefulObjectArray* objects, CountingVisitContext* arFunctor)
 {
-    for (uint32_t i = 0; i < objects->size; ++i) {
-        StatefulObject* object = objects->data[i];
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, objects->data[i]);
+            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, objects->data[ui]);
             KeyCounter* counter = arFunctor->counter;
             KeyedObjectHolder* holder = arFunctor->extra->source->holder;
             if (holder && holder->object && holder->object->key == counter->key)
@@ -3443,12 +3443,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
             result = BGSBtrDB_AttachWaterFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -3505,12 +3505,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
             result = BGSBtrDB_OutputModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -3567,12 +3567,12 @@ extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < objects->size; ++i) {
+    for (uint32_t ui = 0; ui < objects->size; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[i];
+        StatefulObject* object = objects->data[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[i];
+            StatefulObject* current = objects->data[ui];
             BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
             result = BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
         }
@@ -3606,8 +3606,8 @@ extern void BSResource_RHandleType_operator_assign_BGSTerrainChunk(StreamedResou
 // src: reasoned name
 void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 {
-    for (uint32_t i = 0; i < slotCount; ++i) {
-        StreamedResource* resource = slots[i];
+    for (uint32_t ui = 0; ui < slotCount; ++ui) {
+        StreamedResource* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_BGSTerrainChunk) {
             StreamedResource* acquired = 0;
             uint32_t flags = resource->stateFlags;
@@ -3622,7 +3622,7 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
                     break;
             }
             if (acquired)
-                BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->slots, slots[i]);
+                BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->slots, slots[ui]);
         }
     }
 }
@@ -3705,11 +3705,11 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
         index = ring->cursor;
     } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* bucket = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3718,12 +3718,12 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->head == 0) {
+            bucket->tail = &bucket->head;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&bucket->lock, 0);
         if (!found) {
             return;
         }
@@ -3760,30 +3760,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -3819,30 +3819,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -5060,9 +5060,9 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
         if (((value3 != 0 && value11->m22 != apThis->bAttach) && value11->m21 != 0) && value3->m134 != 0)
         {
             StackObj30 upd;
-            for (unsigned int cur = 0; cur < (unsigned int)value3->m134; cur++)
+            for (unsigned int i = 0; i < (unsigned int)value3->m134; i++)
             {
-                NiObject* sub = (NiObject*)(((void**)value3->m128)[cur]);
+                NiObject* sub = (NiObject*)(((void**)value3->m128)[i]);
                 void* result = sub->IsTriShape();
                 if (apThis->bAttach != 0)
                 {
@@ -5196,11 +5196,11 @@ inline void GeometryRefreshSetState(char* geometry, uint32_t state)
 uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(GeometryRefreshCapture* capture, void* unused, GeometryRefreshItem** aHandle)
 {
     NiPoint3 viewPoint(*reinterpret_cast<NiPoint3*>(capture->object + 0xA0));
-    GeometryRefreshNode* node = (*aHandle)->node;
-    if (node) {
-        char* first = node->first;
-        char* second = node->second;
-        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(node->owner)) {
+    GeometryRefreshNode* pchunk = (*aHandle)->node;
+    if (pchunk) {
+        char* first = pchunk->first;
+        char* second = pchunk->second;
+        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(pchunk->owner)) {
             if (first) {
                 GeometryRefreshSetState(first, 0);
                 ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, first, &viewPoint, capture->shader);
@@ -5598,26 +5598,26 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* apElement) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x3ff) == 0) {
+    long i;
+    for (i = writeHead; ; i = writeHead) {
+        if (((readTail ^ (i + 1)) & 0x3ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
             break;
         }
     }
-    items[head & 0x3ff] = apElement;
-    long tail = writeTail;
-    if (items[tail & 0x3ff]) {
+    items[i & 0x3ff] = apElement;
+    long j = writeTail;
+    if (items[j & 0x3ff]) {
         do {
             if (writeTail == writeHead) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
                 break;
             }
-            tail = writeTail;
-        } while (items[tail & 0x3ff]);
+            j = writeTail;
+        } while (items[j & 0x3ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk
@@ -5908,11 +5908,11 @@ struct Cache
 
 void BSResource_REntryCache_Clear_BGSTerrainChunk(Cache* apThis)
 {
-	BSSafeSleep kSleep;
-	kSleep.uiCount = 0;
-	apThis->AcquireWriteCtrl(kSleep);
-	for (unsigned int i = 0; i < apThis->uiCount; ++i)
-		apThis->ppEntries[i] = 0;
+	BSSafeSleep sleeper;
+	sleeper.uiCount = 0;
+	apThis->AcquireWriteCtrl(sleeper);
+	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
+		apThis->ppEntries[ui] = 0;
 	apThis->uiA = 0;
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
@@ -6324,23 +6324,23 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 // Finds or creates an entry and stores it through the output pointer.
 bool BSResource_EntryDBBase_GetEntry_BGSBtrDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
-    void* entry;
+    void* pentry;
     if (abCreateIfNotExist) {
-        entry = BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk);
+        pentry = BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB(&owner->table, arNameID, BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(&owner->table, arNameID);
-        if (!entry) {
+        pentry = BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(&owner->table, arNameID);
+        if (!pentry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
                 Handle* createStream = &handle;
-                entry = BSResource_REntryCache_Acquire_lambda_2694c30d(&owner->table, arNameID, &createStream);
+                pentry = BSResource_REntryCache_Acquire_lambda_2694c30d(&owner->table, arNameID, &createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = entry;
-    return entry != 0;
+    *output = pentry;
+    return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSBtrDB
 
@@ -6480,7 +6480,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -6490,11 +6490,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;
@@ -6696,11 +6696,11 @@ bool BSResource_EntryQueue_Pop_BGSTerrainChunk(LockedQueue* queue, QueueNode** a
     }
     _mm_mfence();
     bool popped;
-    QueueNode* node = queue->head;
-    if (node) {
-        *arpEntry = node;
-        queue->head = node->next;
-        node->next = 0;
+    QueueNode* pentry = queue->head;
+    if (pentry) {
+        *arpEntry = pentry;
+        queue->head = pentry->next;
+        pentry->next = 0;
         popped = true;
         if (queue->head == 0)
             queue->tail = &queue->head;
@@ -6797,11 +6797,11 @@ struct Owner {
 bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(uint32_t aPriority, bool abSkipIfBusy)
 {
     SearchState cargs;
-    Entry* entry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs);
-    bool found = entry != 0;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(entry, &cargs, abSkipIfBusy)) {
-        for (entry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs); entry; entry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs)) {
-            if (BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(entry, &cargs, abSkipIfBusy)) {
+    Entry* pentry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs);
+    bool found = pentry != 0;
+    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(pentry, &cargs, abSkipIfBusy)) {
+        for (pentry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs); pentry; pentry = entries.BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk(aPriority, &cargs)) {
+            if (BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(pentry, &cargs, abSkipIfBusy)) {
                 break;
             }
         }

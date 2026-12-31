@@ -65,12 +65,12 @@ public:
 NiObject* NiPSysBoxEmitter::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kParticle);
-    NiPSysBoxEmitter* clone = new NiPSysBoxEmitter;
-    CopyMembers(clone, kCloning);
-    clone->m_fEmitterWidth = m_fEmitterWidth;
-    clone->m_fEmitterHeight = m_fEmitterHeight;
-    clone->m_fEmitterDepth = m_fEmitterDepth;
-    return clone;
+    NiPSysBoxEmitter* pkObject = new NiPSysBoxEmitter;
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_fEmitterWidth = m_fEmitterWidth;
+    pkObject->m_fEmitterHeight = m_fEmitterHeight;
+    pkObject->m_fEmitterDepth = m_fEmitterDepth;
+    return pkObject;
 }
 }   // namespace ns_NiPSysBoxEmitter_CreateClone
 

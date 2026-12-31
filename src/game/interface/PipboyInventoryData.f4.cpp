@@ -180,10 +180,10 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
             if (!(reinterpret_cast<const uint8_t&>(equippedItemData.equipSlots) & InventoryEntry::kPrimarySlotMask))
                 return kAlternateWeaponSlot;
 
-            const BGSEquipType* equipType = BGSEquipType::GetFormAsEquipType(object);
-            const BGSEquipSlot* slot = equipType ? equipType->GetEquipSlot(equippedItemData.instance.instanceData) : 0;
-            if (slot) {
-                const bool hasMultipleSlots = slot->HasMultipleSlots();
+            const BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(object);
+            const BGSEquipSlot* pequipSlot = pequipType ? pequipType->GetEquipSlot(equippedItemData.instance.instanceData) : 0;
+            if (pequipSlot) {
+                const bool hasMultipleSlots = pequipSlot->HasMultipleSlots();
                 return static_cast<EQUIP_TYPE>(kPrimaryWeaponSlot + (hasMultipleSlots ? 1 : 0));
             }
             return kNotEquipped;
@@ -2229,12 +2229,12 @@ PipboyArray* PipboyInventoryData::RetrievePipboyArrayFromItem(const BGSInventory
 {
     char arrayKeyChar[10];
     FormatTextBuffer(arrayKeyChar, sizeof(arrayKeyChar), "%d", item->object->GetFormType());
-    const BSFixedString name(arrayKeyChar);
-    PipboyArray* array = inventory->GetMember<PipboyArray>(name);
+    const BSFixedString arrayKey(arrayKeyChar);
+    PipboyArray* array = inventory->GetMember<PipboyArray>(arrayKey);
     if (array == nullptr) {
         PipboyObject* parent = inventory;
         array = new PipboyArray(parent);
-        parent->AddMember(name, array);
+        parent->AddMember(arrayKey, array);
     }
     return array;
 }
@@ -2601,13 +2601,13 @@ void PipboyInventoryData::RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID)
         PipboyArray *indices = object->Get<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         unsigned stackID = static_cast<PipboyUInt *>(indices->data[0])->value;
         unsigned handle = handleValue->value;
-        const BGSInventoryItem *inventoryItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
-        if (inventoryItem && inventoryItem->stackData) {
-          StackPtr stack = BGSInventoryItem_GetStackAt(inventoryItem, stackID);
+        const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
+        if (pitem && pitem->stackData) {
+          StackPtr stack = BGSInventoryItem_GetStackAt(pitem, stackID);
           if (stack && !updatedItemCards.kernel.Contains(stack)) {
             PipboyObject_RemoveMember(object, PipboyInventoryData_ItemCardInfoKeySC);
             PipboyObject_RemoveMember(object, PipboyInventoryData_ComponentsKeySC);
-            PipboyInventoryData_PopulateItemCardInfo(this, inventoryItem, stack, object);
+            PipboyInventoryData_PopulateItemCardInfo(this, pitem, stack, object);
             updatedItemCards.kernel.Add(stack);
           }
         }
@@ -3752,15 +3752,15 @@ int lambda_4ac3eecd5200524db0fa507f046e3eae::operator()(const void *apForm,
                                                         unsigned aCount) const {
   const void *key = apForm;
   Entry *entry = self->components.Find(key);
-  PipboyObject *pcomponent = entry ? entry->value : 0;
-  if (pcomponent) {
+  PipboyObject *pcomponentEntry = entry ? entry->value : 0;
+  if (pcomponentEntry) {
     PipboyUInt *countValue =
-        (PipboyUInt *)PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pcomponent, PipboyInventoryData_CountKeySC);
+        (PipboyUInt *)PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pcomponentEntry, PipboyInventoryData_CountKeySC);
     countValue->Set(countValue->value - *count * aCount);
-    PipboyArray *components = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(pcomponent, PipboyInventoryData_ComponentOwnersKeySC);
+    PipboyArray *pcomponentOwners = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(pcomponentEntry, PipboyInventoryData_ComponentOwnersKeySC);
     bool removed = false;
-    for (unsigned i = 0; !removed && i < PipboyArray_GetSize(components); ++i) {
-      PipboyObject *component = static_cast<PipboyObject *>(components->data[i]);
+    for (unsigned i = 0; !removed && i < PipboyArray_GetSize(pcomponentOwners); ++i) {
+      PipboyObject *component = static_cast<PipboyObject *>(pcomponentOwners->data[i]);
       bool same;
       {
         BSFixedStringCS name;
@@ -3769,15 +3769,15 @@ int lambda_4ac3eecd5200524db0fa507f046e3eae::operator()(const void *apForm,
         same = label.BSFixedStringCS_ctor_char(BGSInventoryItem_GetDisplayFullName_uint(*item, 0))->data == name.data;
       }
       if (same) {
-        PipboyArray_RemoveElement(components, i);
+        PipboyArray_RemoveElement(pcomponentOwners, i);
         removed = true;
       }
     }
-    if (PipboyArray_GetSize(components) == 0) {
+    if (PipboyArray_GetSize(pcomponentOwners) == 0) {
       PipboyArray *array = self->root->Get<PipboyArray>(PipboyInventoryData_InventoryComponentsKeySC);
       bool done = false;
       for (unsigned i = 0; !done && i < PipboyArray_GetSize(array); ++i) {
-        if (pcomponent == array->data[i]) {
+        if (pcomponentEntry == array->data[i]) {
           PipboyArray_RemoveElement(array, i);
           done = true;
         }
@@ -3870,9 +3870,9 @@ PipboyObject* GetItemCardEntry(PipboyObject* apItemObj, const BSFixedStringCS& a
 {
     PipboyObject* pResult = 0;
     if (apItemObj) {
-        PipboyArray* pList = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(apItemObj, PipboyInventoryData_ItemCardInfoKeySC);
-        for (unsigned i = 0; !pResult && i < PipboyArray_GetSize(pList); ++i) {
-            PipboyObject* pEntry = static_cast<PipboyObject*>(pList->data[i]);
+        PipboyArray* pitemCardSection = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(apItemObj, PipboyInventoryData_ItemCardInfoKeySC);
+        for (unsigned i = 0; !pResult && i < PipboyArray_GetSize(pitemCardSection); ++i) {
+            PipboyObject* pEntry = static_cast<PipboyObject*>(pitemCardSection->data[i]);
             PipboyPrimitiveValue<BSFixedStringCS>* pValueID;
             if (pEntry && (pValueID = pEntry->GetMember<PipboyPrimitiveValue<BSFixedStringCS> >(PipboyInventoryData_TextKeySC)) != 0 &&
                 BSFixedStringCS(*pValueID) == aValueID)
@@ -4520,21 +4520,21 @@ int ItemEntrySorter::ItemEntrySorter_operator_call(PipboyObject* apP0, PipboyObj
             break;
         case 1:
             {
-                float dmg0 = 0.0f;
+                float totalItemDamage0 = 0.0f;
                 float dmg1 = 0.0f;
                 for (uint32_t i = 0; i < InventoryUserUIUtils::GetNumDamagePositions(); ++i) {
-                    PipboyObject* entry0 = GetItemCardDamageEntry(apP0, i + 1);
-                    if (entry0) {
-                        dmg0 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(entry0, PipboyInventoryData_ValueKeySC)->value;
+                    PipboyObject* pdamageEntry0 = GetItemCardDamageEntry(apP0, i + 1);
+                    if (pdamageEntry0) {
+                        totalItemDamage0 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pdamageEntry0, PipboyInventoryData_ValueKeySC)->value;
                     }
-                    PipboyObject* entry1 = GetItemCardDamageEntry(apP1, i + 1);
-                    if (entry1) {
-                        dmg1 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(entry1, PipboyInventoryData_ValueKeySC)->value;
+                    PipboyObject* pdamageEntry1 = GetItemCardDamageEntry(apP1, i + 1);
+                    if (pdamageEntry1) {
+                        dmg1 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pdamageEntry1, PipboyInventoryData_ValueKeySC)->value;
                     }
                 }
-                if (!(dmg0 >= dmg1)) {
+                if (!(totalItemDamage0 >= dmg1)) {
                     result = 1;
-                } else if (dmg0 > dmg1) {
+                } else if (totalItemDamage0 > dmg1) {
                     result = -1;
                 }
             }
@@ -4545,10 +4545,10 @@ int ItemEntrySorter::ItemEntrySorter_operator_call(PipboyObject* apP0, PipboyObj
 
         if (result == 0) {
             PipboyPrimitiveString* name0 = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(apP0, PipboyInventoryData_TextKeySC);
-            PipboyPrimitiveString* name1 = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(apP1, PipboyInventoryData_TextKeySC);
-            result = ComparePtrPresence(name0, name1);
-            if (name0 && name1) {
-                BSFixedStringCS s1 = name1->GetValue();
+            PipboyPrimitiveString* pName1 = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(apP1, PipboyInventoryData_TextKeySC);
+            result = ComparePtrPresence(name0, pName1);
+            if (name0 && pName1) {
+                BSFixedStringCS s1 = pName1->GetValue();
                 BSFixedStringCS s0 = name0->GetValue();
                 result = strcmp(BSFixedStringCS(static_cast<BSFixedStringCS&&>(s0)).QString(),
                                 BSFixedStringCS(static_cast<BSFixedStringCS&&>(s1)).QString());

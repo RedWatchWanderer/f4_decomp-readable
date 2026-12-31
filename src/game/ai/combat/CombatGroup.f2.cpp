@@ -573,18 +573,18 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	if (auiArg1)
 	{
 	unsigned __int64 actorHandle = Actor_GetActorHandle(auiArg1, &kLocal10);
-	Result1* bSUntypedPointerHandle = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
-	if (bSUntypedPointerHandle)
+	Result1* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
+	if (pcombatTarget)
 	{
-	if ((short)((unsigned short)bSUntypedPointerHandle->u10) > 0)
+	if ((short)((unsigned short)pcombatTarget->u10) > 0)
 	{
-	unsigned int v0 = bSUntypedPointerHandle->uc >> 0x11;
-	if (0.0f < bSUntypedPointerHandle->f14 || ((unsigned char)(v0) & 1))
+	unsigned int v0 = pcombatTarget->uc >> 0x11;
+	if (0.0f < pcombatTarget->f14 || ((unsigned char)(v0) & 1))
 	{
 	return 0;
 	}
 	}
-	return (short)((unsigned short)bSUntypedPointerHandle->u10);
+	return (short)((unsigned short)pcombatTarget->u10);
 	}
 	}
 	return 0xfffffc18;
@@ -659,16 +659,16 @@ public:
 bool CombatGroup::GetTargetDetectionData(Actor* apTarget, int& ariDetectionLevel, AITimeStamp& arfLastDetectedTimeStamp,
     bool& arbKnown, bool& arbLost, bool& arbSuspected, bool& arbInvestigated, bool& arbConfirmed) const
 {
-    const CombatTarget* target = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : 0;
-    if (target)
+    const CombatTarget* pcombatTarget = apTarget ? GetCombatTargetForActor(apTarget->GetActorHandle()) : 0;
+    if (pcombatTarget)
     {
-        ariDetectionLevel = target->GetDetectionLevel();
-        arfLastDetectedTimeStamp = target->lastDetectedTimeStamp;
-        arbKnown = (target->flags & 0x10000) != 0;
-        arbLost = (target->flags & 0x20000) != 0;
-        arbSuspected = (target->flags & 0x100000) != 0;
-        arbInvestigated = (target->flags & 0x400000) != 0;
-        arbConfirmed = (target->flags & 0x200000) != 0;
+        ariDetectionLevel = pcombatTarget->GetDetectionLevel();
+        arfLastDetectedTimeStamp = pcombatTarget->lastDetectedTimeStamp;
+        arbKnown = (pcombatTarget->flags & 0x10000) != 0;
+        arbLost = (pcombatTarget->flags & 0x20000) != 0;
+        arbSuspected = (pcombatTarget->flags & 0x100000) != 0;
+        arbInvestigated = (pcombatTarget->flags & 0x400000) != 0;
+        arbConfirmed = (pcombatTarget->flags & 0x200000) != 0;
     }
     else
     {
@@ -680,7 +680,7 @@ bool CombatGroup::GetTargetDetectionData(Actor* apTarget, int& ariDetectionLevel
         arbInvestigated = false;
         arbConfirmed = false;
     }
-    return target != 0;
+    return pcombatTarget != 0;
 }
 }   // namespace ns_CombatGroup_GetTargetDetectionData
 
@@ -709,8 +709,8 @@ bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
     if (source)
     {
         uint32_t tmp;
-        Entry* entry = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(source, &tmp));
-        if (entry && real_ff7fffff != entry->value)
+        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(source, &tmp));
+        if (pcombatTarget && real_ff7fffff != pcombatTarget->value)
             return true;
     }
     return false;
@@ -730,11 +730,11 @@ extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
     {
         void* out;
         void* r = Actor_GetActorHandle(arg, &out);
-        void* p = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
-        if (p == nullptr) {
+        void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
+        if (pcombatTarget == nullptr) {
             goto fail;
         }
-        if (real_ff7fffff == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(p) + 0xB4)) {
+        if (real_ff7fffff == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xB4)) {
             goto fail;
         }
     }
@@ -866,17 +866,17 @@ struct CombatGroup
 
 bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* apTarget, BGSWorldLocation& arLastSeenLocation, float afMaxTime)
 {
-    KnownPosition* known;
-    if (apTarget && (known = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(apTarget->Actor_GetActorHandle())) != 0 &&
-        AITimer_fTimer - known->timestamp < afMaxTime) {
-        arLastSeenLocation.Point_x = known->x;
-        arLastSeenLocation.Point_y = known->y;
-        arLastSeenLocation.Point_z = known->z;
-        arLastSeenLocation.pSpace = known->cell;
+    KnownPosition* pcombatTarget;
+    if (apTarget && (pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(apTarget->Actor_GetActorHandle())) != 0 &&
+        AITimer_fTimer - pcombatTarget->timestamp < afMaxTime) {
+        arLastSeenLocation.Point_x = pcombatTarget->x;
+        arLastSeenLocation.Point_y = pcombatTarget->y;
+        arLastSeenLocation.Point_z = pcombatTarget->z;
+        arLastSeenLocation.pSpace = pcombatTarget->cell;
     } else {
-        known = 0;
+        pcombatTarget = 0;
     }
-    return known != 0;
+    return pcombatTarget != 0;
 }
 }   // namespace ns_CombatGroup_GetTargetLastSeenLocation
 
@@ -1096,9 +1096,9 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
   NiPoint3 corners[8];
   ComputeTargetBoundingBox(corners, false);
   NiPoint3 center = (corners[0] + corners[7]) * 0.5f;
-  float fLengthSq = (corners[0] - corners[7]).SqrLength();
-  if (fLengthSq > 1048576.0f)
-    fRadius = sqrtf(fLengthSq);
+  float fboundingSphereRadiusSquared = (corners[0] - corners[7]).SqrLength();
+  if (fboundingSphereRadiusSquared > 1048576.0f)
+    fRadius = sqrtf(fboundingSphereRadiusSquared);
   BSPathingAvoidNodeArray *result = apExistingAvoidNodeArray;
   if (!result) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1889,11 +1889,11 @@ bool CombatGroup_CheckRemoveCombatTarget(CombatGroup* apGroup, const CombatTarge
 // src: PC_PDB_2019 0x141030c90
 void CombatGroup::UpdateTargets()
 {
-    uint32_t iSize = TargetArray.size;
-    for (uint32_t i = 0; i < iSize; ++i) {
+    uint32_t uitargetCount = TargetArray.size;
+    for (uint32_t i = 0; i < uitargetCount; ++i) {
         CombatTarget* target = static_cast<CombatTarget*>(TargetArray.data) + i;
         if (CombatGroup_CheckRemoveCombatTarget(this, target)) {
-            if (iSize == 1) {
+            if (uitargetCount == 1) {
                 CombatHandlePtr sptarget;
                 BGSWorldLocation result;
                 BGSWorldLocation targetLocation;
@@ -1923,7 +1923,7 @@ void CombatGroup::UpdateTargets()
                 }
             }
             CombatGroup_RemoveTarget_uint(this, i--);
-            --iSize;
+            --uitargetCount;
         }
     }
 }
@@ -2080,22 +2080,22 @@ void CombatGroup::UpdateStealthPoints() {
                              fCombatStealthPointLOSSoundValueThreshold.uValue.f)
               ? 0.0f
               : fCombatStealthPointSoundThreshold.uValue.f;
-      float drain = Max(visual * fCombatStealthPointDrainVisualMult.uValue.f,
+      float fstealthPointDrainRate = Max(visual * fCombatStealthPointDrainVisualMult.uValue.f,
                         pcombatTarget->DetectionLevel.sSoundLevel *
                             fCombatStealthPointDrainSoundMult.uValue.f);
       floor = Min(floor, pcombatTarget->fStealthPoints);
       pcombatTarget->fStealthPoints =
-          Max(pcombatTarget->fStealthPoints - drain * elapsed, floor);
+          Max(pcombatTarget->fStealthPoints - fstealthPointDrainRate * elapsed, floor);
     } else if (pcombatTarget->Flags.has(17) &&
                pcombatTarget->fStealthPoints <
                    fCombatStealthPointMax.uValue.f) {
       CombatActorPtr sptarget(ResolvedActor(pcombatTarget->hActor).actor);
       Actor *targetActor = sptarget.actor;
-      Actor *member = targetActor
+      Actor *pclosestMember = targetActor
                           ? FindClosestMemberToLocation(
                                 targetActor->GetWorldLocation(), 0, 1000000.0f)
                           : 0;
-      float attenuation = member ? AiFormulas_CalculateDetectionDistanceAttenuation(targetActor, member) : 0.0f;
+      float attenuation = pclosestMember ? AiFormulas_CalculateDetectionDistanceAttenuation(targetActor, pclosestMember) : 0.0f;
       CombatTarget &target = *pcombatTarget;
       const float detected = target.fLastDetectedTimeStamp;
       float factor = detected != -FLT_MAX
@@ -2118,23 +2118,23 @@ void CombatGroup::UpdateStealthPoints() {
                         : fCombatStealthPointRegenAlertDelayTime.uValue.f;
       float known = delay - Min(AITimer_fTimer - target.fLostTimeStamp,
                                 AITimer_fTimer - target.fLastKnownTimeStamp);
-      float attack = fCombatStealthPointRegenAttackedDelayTime.uValue.f -
+      float fattackRemainingDelayTime = fCombatStealthPointRegenAttackedDelayTime.uValue.f -
                      (AITimer_fTimer - target.fLastAttackTimeStamp);
       float event = fCombatStealthPointRegenDetectedEventDelayTime.uValue.f -
                     (AITimer_fTimer - target.fLastDetectedEventTimeStamp);
-      if (!(known > attack && known > event))
-        delay = event > attack
+      if (!(known > fattackRemainingDelayTime && known > event))
+        delay = event > fattackRemainingDelayTime
                     ? fCombatStealthPointRegenDetectedEventDelayTime.uValue.f
                     : fCombatStealthPointRegenAttackedDelayTime.uValue.f;
-      float age = delay - Max(Max(known, attack), event);
+      float felapsedDelayTime = delay - Max(Max(known, fattackRemainingDelayTime), event);
       float totalDelay =
           (searching ? fCombatStealthPointRegenSearchLocationDelayTime.uValue.f
                      : 0.0f) +
           delay;
-      if (age < totalDelay + regenTime) {
-        float b = (totalDelay - age) * rate + deficit;
+      if (felapsedDelayTime < totalDelay + regenTime) {
+        float b = (totalDelay - felapsedDelayTime) * rate + deficit;
         rate =
-            Max((sqrtf(4.0f * age * rate * deficit + b * b) - b) / (age * 2.0f),
+            Max((sqrtf(4.0f * felapsedDelayTime * rate * deficit + b * b) - b) / (felapsedDelayTime * 2.0f),
                 0.0f);
       }
       target.fStealthPoints = Min(current + rate * elapsed, maximum);

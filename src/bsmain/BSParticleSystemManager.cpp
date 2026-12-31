@@ -755,10 +755,10 @@ public:
 void BSParticleSystemManager::BSParticleSystemManager_UpdateChild(void* updateData, uint32_t auiIndex)
 {
     Item** slot = &items.data[auiIndex];
-    Item* item = *slot;
-    if (item)
+    Item* pmasterpsys = *slot;
+    if (pmasterpsys)
     {
-        if (item->active && item->state <= 2 && BSMasterParticleSystem_GetChildParticleCount(item) == 0)
+        if (pmasterpsys->active && pmasterpsys->state <= 2 && BSMasterParticleSystem_GetChildParticleCount(pmasterpsys) == 0)
         {
             Item* empty = 0;
             NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&items, auiIndex, &empty);
@@ -920,16 +920,16 @@ void BSParticleSystemManager::UpdateAll(void* updateData)
     BSReadWriteLock_LockForRead(&ParticleSystemManagerLock);
 
     uint16_t count = m_kChildren_m_usSize;
-    for (uint32_t index = 0; index < count; ++index)
+    for (uint32_t i = 0; i < count; ++i)
     {
-        Element* element = m_kChildren_m_pBase[index];
+        Element* element = m_kChildren_m_pBase[i];
         if (element == 0)
             continue;
 
         if (element->flag != 0 && element->type <= 2 && BSMasterParticleSystem_GetChildParticleCount(element) == 0)
         {
             uint64_t value = 0;
-            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&subObject, index, &value);
+            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&subObject, i, &value);
         }
         else
         {
@@ -1310,15 +1310,15 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int index;
-    unsigned int count;
+    unsigned int uichildIndex;
+    unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    index = 0;
-    count = m_kChildren_m_usSize;
-    if (count != 0)
+    uichildIndex = 0;
+    uichildCount = m_kChildren_m_usSize;
+    if (uichildCount != 0)
     {
         child = m_kChildren_m_pBase;
         do
@@ -1327,15 +1327,15 @@ unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
             {
                 goto found;
             }
-            ++index;
+            ++uichildIndex;
             child = (void**)((uint8_t*)child + 8);
-        } while (index < count);
+        } while (uichildIndex < uichildCount);
     }
-    index = 0xffffffff;
+    uichildIndex = 0xffffffff;
 
 found:
     BSReadWriteLock_UnlockRead(ParticleSystemManagerLock);
-    return index;
+    return uichildIndex;
 }
 }   // namespace ns_BSParticleSystemManager_FindChildIndex
 
@@ -1676,14 +1676,14 @@ bool BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* apObject, BSMaster
             return false;
 
         BSPSysMultiTargetEmitterCtlr* pEmitterCtlr = static_cast<BSPSysMultiTargetEmitterCtlr*>(pController);
-        NiPSysModifier* pModifier = pEmitterCtlr->m_pkModifier;
+        NiPSysModifier* pemitter = pEmitterCtlr->m_pkModifier;
 
         if (apMasterSystem != nullptr && pEmitterCtlr->pMasterParticleSystem != apMasterSystem)
             return false;
-        if (pModifier == nullptr)
+        if (pemitter == nullptr)
             return false;
 
-        const NiRTTI* pRTTI = pModifier->GetRTTI();
+        const NiRTTI* pRTTI = pemitter->GetRTTI();
         while (pRTTI != nullptr)
         {
             if (pRTTI == &NiPSysVolumeEmitter_ms_RTTI)

@@ -55,21 +55,21 @@ private:
 NiPoint3A Actor::GetUnderWaterLocationOnReference() const {
     NiPoint3A result(location);
     if (ShouldBeRagdolled() && pCurrentProcess) {
-        const bhkNPCollisionObject* poseBound = pCurrentProcess->GetPoseBound();
-        if (poseBound) {
+        const bhkNPCollisionObject* ppose = pCurrentProcess->GetPoseBound();
+        if (ppose) {
             hkAabb ragdollPoseAABB;
-            if (poseBound->GetAabb(ragdollPoseAABB)) {
-                hkVector4 center;
-                hkVector4 halfExtents;
-                ragdollPoseAABB.getCenter(center);
-                ragdollPoseAABB.getHalfExtents(halfExtents);
+            if (ppose->GetAabb(ragdollPoseAABB)) {
+                hkVector4 poseBoundCenter;
+                hkVector4 poseBoundHalf;
+                ragdollPoseAABB.getCenter(poseBoundCenter);
+                ragdollPoseAABB.getHalfExtents(poseBoundHalf);
                 hkSimdReal zero;
                 zero.setZero();
-                halfExtents.setComponent(0, zero);
-                halfExtents.setComponent(1, zero);
-                halfExtents.setComponent(3, zero);
-                center.sub(halfExtents);
-                result.SetFromHavok(center);
+                poseBoundHalf.setComponent(0, zero);
+                poseBoundHalf.setComponent(1, zero);
+                poseBoundHalf.setComponent(3, zero);
+                poseBoundCenter.sub(poseBoundHalf);
+                result.SetFromHavok(poseBoundCenter);
             }
         }
     }

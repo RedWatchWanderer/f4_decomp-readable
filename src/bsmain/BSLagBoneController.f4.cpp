@@ -78,9 +78,9 @@ private:
 NiObject* BSLagBoneController::CreateClone(NiCloningProcess& arCloneData)
 {
     AutoMemContext context(kAnimationController);
-    BSLagBoneController* clone = new BSLagBoneController;
-    CopyMembers(clone, arCloneData);
-    return clone;
+    BSLagBoneController* pobj = new BSLagBoneController;
+    CopyMembers(pobj, arCloneData);
+    return pobj;
 }
 }   // namespace ns_BSLagBoneController_CreateClone
 

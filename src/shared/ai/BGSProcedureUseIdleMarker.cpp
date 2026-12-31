@@ -251,12 +251,12 @@ public:
 
 void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) const
 {
-    BGSProcedureUseIdleMarkerExecState& rState = static_cast<BGSProcedureUseIdleMarkerExecState&>(arContext.rExecState);
-    if (!rState.hIdleMarker.IsValid()) {
+    BGSProcedureUseIdleMarkerExecState& rexecState = static_cast<BGSProcedureUseIdleMarkerExecState&>(arContext.rExecState);
+    if (!rexecState.hIdleMarker.IsValid()) {
         IAITarget* pTarget = GetParam<IAITarget>(arContext, 0);
         if (pTarget) {
             AITargetContext targContext(arContext.rParams.pActor, arContext.rParams.pPackageData);
-            rState.hIdleMarker = pTarget->GetTargetRef(targContext);
+            rexecState.hIdleMarker = pTarget->GetTargetRef(targContext);
         } else {
             arContext.SetNodeFailed();
         }
@@ -614,11 +614,11 @@ public:
 
 void BGSProcedureUseIdleMarkerExecState::Process(BGSProcessContext& arContext)
 {
-    Actor* actor = arContext.params->actor;
-    hActorRef = actor->GetHandle();
-    if (actor->process)
+    Actor* ractor = arContext.params->actor;
+    hActorRef = ractor->GetHandle();
+    if (ractor->process)
     {
-        switch (Actor_GetProcessLevel(actor))
+        switch (Actor_GetProcessLevel(ractor))
         {
         case 0:
         case 1:
@@ -640,13 +640,13 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, void** objPtr)
 {
-    void* obj = *objPtr;
-    void* handle = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300);
-    if (handle != nullptr) {
-        AIProcess_StopCurrentIdle(handle, obj, 0, 1);
+    void* ractor = *objPtr;
+    void* pproc = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ractor) + 0x300);
+    if (pproc != nullptr) {
+        AIProcess_StopCurrentIdle(pproc, ractor, 0, 1);
         uint32_t value = BSUntypedPointerHandle_21_5_hNull;
-        handle = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300);
-        AIProcess_SetIdleTarget(handle, &value);
+        pproc = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ractor) + 0x300);
+        AIProcess_SetIdleTarget(pproc, &value);
     }
 }
 
@@ -758,9 +758,9 @@ int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt,
                 TESObjectREFR* furniture = markerRef->cFormType == 0x41 ? markerRef : 0;
                 if (furniture)
                 {
-                    float delay = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;
+                    float idleMarkTimer = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;
                     std::atomic_signal_fence(std::memory_order_seq_cst);
-                    nextTime = (delay > 0.0f ? delay : real_bf800000) + gameTime;
+                    nextTime = (idleMarkTimer > 0.0f ? idleMarkTimer : real_bf800000) + gameTime;
                 }
             }
             pending = 0;
@@ -1352,24 +1352,24 @@ protected:
 // src: PC_PDB_2019 0x140709e50
 void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContext)
 {
-    Actor* pActor = arContext.pData->pActor;
-    pActor->uiFlags2d0 &= ~0x400000u;
+    Actor* ractor = arContext.pData->pActor;
+    ractor->uiFlags2d0 &= ~0x400000u;
     if (bNewPackage)
         bNewPackage = false;
-    AIProcess* pProcess = pActor->currentProcess;
-    if (!pProcess) {
+    AIProcess* pproc = ractor->currentProcess;
+    if (!pproc) {
         arContext.SetNodeFailed();
         return;
     }
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (sptarget.ptr && sptarget.ptr->pObjectReference && sptarget.ptr->pObjectReference->formType == 0x31) {
-        pProcess->SetTarget(pActor, hTarget);
+        pproc->SetTarget(ractor, hTarget);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
-        Actor_GetCurrentPathingRequest(pActor, spactorCurrentRequest);
+        Actor_GetCurrentPathingRequest(ractor, spactorCurrentRequest);
         if (spPathRequest.ptr != (void*)spactorCurrentRequest.ptr)
             spPathRequest.Reset();
-        if (spPathRequest.ptr && Actor_DidPathingFail(pActor) && PathingFailedCounter < 60) {
+        if (spPathRequest.ptr && Actor_DidPathingFail(ractor) && PathingFailedCounter < 60) {
             ++PathingFailedCounter;
             arContext.SetNodeFailed();
         } else {
@@ -1377,9 +1377,9 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContex
             if (bSkipMovement)
                 UpdateAtTarget(arContext);
             else if (spPathRequest.ptr) {
-                if (Actor_IsPathing(pActor))
+                if (Actor_IsPathing(ractor))
                     UpdateMovingToTarget(arContext);
-                else if (Actor_IsPathingComplete(pActor))
+                else if (Actor_IsPathingComplete(ractor))
                     UpdateAtTarget(arContext);
                 else
                     StartMoving(arContext);

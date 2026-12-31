@@ -144,16 +144,16 @@ void PowerArmorGeometry::UpdateRadsMeter()
 
     unsigned int uiSourceCount = pCount->bValid ? pCount->uiCount : 0;
     if (pRads->bValid) {
-        float fRads = pRads->fMagnitude * 0.1f;
-        if (fRads > 1.0f)
-            fRads = 1.0f;
-        else if (!(fRads >= 0.0f))
-            fRads = 0.0f;
+        float frads = pRads->fMagnitude * 0.1f;
+        if (frads > 1.0f)
+            frads = 1.0f;
+        else if (!(frads >= 0.0f))
+            frads = 0.0f;
 
         // Q14: static BSFixedString fHUD_RadsDialStr("fHUD_RadsDial");
         unsigned int uiGuard = S23_HUDMenu;
         float fSmoother = fRadiationSmoother * 9.0f;
-        fSmoother = fSmoother + fRads;
+        fSmoother = fSmoother + frads;
         fSmoother = fSmoother * 0.1f;
         fRadiationSmoother = fSmoother;
 

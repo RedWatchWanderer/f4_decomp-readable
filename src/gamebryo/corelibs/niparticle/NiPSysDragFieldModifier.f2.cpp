@@ -231,13 +231,13 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
         float delta = fTime - particle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
-        float strength = delta * modifier.magnitude;
-        if (strength == 0.0f)
+        float fReduction = delta * modifier.magnitude;
+        if (fReduction == 0.0f)
             continue;
         if (relative.translation.displacementTo(apVerts[i]).lengthSquared() <=
             modifier.maximumDistanceSquared) {
-            if (strength < 1.0f) {
-                float factor = 1.0f - strength;
+            if (fReduction < 1.0f) {
+                float factor = 1.0f - fReduction;
                 NiPoint3 slowed(particle.m_kVelocity.x * factor, particle.m_kVelocity.y * factor,
                                 particle.m_kVelocity.z * factor);
                 particle.m_kVelocity = slowed;

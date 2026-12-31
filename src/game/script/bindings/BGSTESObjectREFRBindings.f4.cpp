@@ -1131,11 +1131,11 @@ namespace GameScript
         bool RecursiveParentSearch(unsigned int auiFormIDTarget, TESObjectREFR* apCurChild)
         {
             bool bFound = false;
-            BSSimpleList<REF_ACTIVATE_DATA*>* pNode = apCurChild->spExtraList->GetActivateParentList();
-            while (pNode && !bFound) {
-                if (pNode->kItem) {
+            BSSimpleList<REF_ACTIVATE_DATA*>* pparents = apCurChild->spExtraList->GetActivateParentList();
+            while (pparents && !bFound) {
+                if (pparents->kItem) {
                     NiPointer<TESObjectREFR> spref;
-                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pNode->kItem->hParentRef, spref);
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pparents->kItem->hParentRef, spref);
                     if (spref) {
                         if (spref->iFormID == auiFormIDTarget)
                             bFound = true;
@@ -1143,7 +1143,7 @@ namespace GameScript
                             bFound = RecursiveParentSearch(auiFormIDTarget, spref);
                     }
                     if (!bFound)
-                        pNode = pNode->pNext;
+                        pparents = pparents->pNext;
                 }
             }
             if (!bFound && apCurChild->spExtraList->HasType(0xb3)) {
@@ -2959,8 +2959,8 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
 {
     NiPointer<TESObjectREFR> spobjToEnable;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spobjToEnable);
-    unsigned int uiFormID = spobjToEnable ? spobjToEnable->GetFormID() : 0;
-    bool bCancelled = uiFormID ? GameScript_GetFadeStatus(uiFormID) != 1 : false;
+    unsigned int formID = spobjToEnable ? spobjToEnable->GetFormID() : 0;
+    bool fadeOverridden = formID ? GameScript_GetFadeStatus(formID) != 1 : false;
     if (spobjToEnable && !spobjToEnable->IsDeleted())
     {
         if (!pPlayer_2->IsSleepingorResting())
@@ -2972,8 +2972,8 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
             else
             {
                 NiAVObject* p3D = spobjToEnable->Get3D();
-                BSFadeNode* pFadeNode;
-                if (!p3D || !p3D->GetFlag14() || !(pFadeNode = p3D->IsFadeNode()) || pFadeNode->IsFullyVisible()
+                BSFadeNode* pfade;
+                if (!p3D || !p3D->GetFlag14() || !(pfade = p3D->IsFadeNode()) || pfade->IsFullyVisible()
                     || appTimer_uiLastTime - uiStartTime > 5000)
                     bFadeIn = false;
                 if (bWaitFor3D)
@@ -2985,8 +2985,8 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
                         bWaitFor3D = false;
                 }
             }
-            if (!bWaitFor3D && !bFadeIn && !bCancelled)
-                GameScript_RemoveFadeStatus(uiFormID);
+            if (!bWaitFor3D && !bFadeIn && !fadeOverridden)
+                GameScript_RemoveFadeStatus(formID);
         }
     }
     else
@@ -2994,7 +2994,7 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
         bFadeIn = false;
         bWaitFor3D = false;
     }
-    if (bCancelled)
+    if (fadeOverridden)
     {
         bFadeIn = false;
         bWaitFor3D = false;
@@ -3312,15 +3312,15 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
 {
     NiPointer<TESObjectREFR> spRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
-    unsigned int uiFormID = spRef ? spRef->GetFormID() : 0;
-    bool bFading = uiFormID ? GameScript_GetFadeStatus(uiFormID) != 2 : false;
+    unsigned int formID = spRef ? spRef->GetFormID() : 0;
+    bool bFading = formID ? GameScript_GetFadeStatus(formID) != 2 : false;
     if (spRef && !bFading)
     {
         if (bFadeOut)
         {
-            NiAVObject* p3D = spRef->Get3D();
-            BSFadeNode* pFadeNode;
-            if (!p3D || !p3D->GetFlag14() || !(pFadeNode = p3D->IsFadeNode()) || !pFadeNode->IsVisible()
+            NiAVObject* pav = spRef->Get3D();
+            BSFadeNode* pfade;
+            if (!pav || !pav->GetFlag14() || !(pfade = pav->IsFadeNode()) || !pfade->IsVisible()
                 || appTimer_uiLastTime - uiStartTime > 5000)
                 bFadeOut = false;
         }
@@ -3330,12 +3330,12 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
             if (IsLatent())
                 bWaitForDisable = true;
             else
-                GameScript_RemoveFadeStatus(uiFormID);
+                GameScript_RemoveFadeStatus(formID);
         }
         if (bWaitForDisable && spRef->IsDisabled())
         {
             bWaitForDisable = false;
-            GameScript_RemoveFadeStatus(uiFormID);
+            GameScript_RemoveFadeStatus(formID);
         }
     }
     else
@@ -6831,12 +6831,12 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
                 {
                     if (abFade)
                     {
-                        NiAVObject* p3D = apSelf->Get3D();
-                        if (p3D && p3D->GetFadeFlag())
+                        NiAVObject* pav = apSelf->Get3D();
+                        if (pav && pav->GetFadeFlag())
                         {
-                            BSFadeNode* pFadeNode = p3D->IsFadeNode();
-                            if (pFadeNode)
-                                pFadeNode->cFadeType = 9;
+                            BSFadeNode* pfade = pav->IsFadeNode();
+                            if (pfade)
+                                pfade->cFadeType = 9;
                         }
                     }
                     else
@@ -7329,10 +7329,10 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
             {
                 if (!abFade)
                     apSelf->iFormFlags |= 0x8000000;
-                NiAVObject* p3D = apSelf->Get3D();
-                if (p3D && p3D->GetFadeFlag())
+                NiAVObject* pav = apSelf->Get3D();
+                if (pav && pav->GetFadeFlag())
                 {
-                    BSFadeNode* pFadeNode = p3D->IsFadeNode();
+                    BSFadeNode* pFadeNode = pav->IsFadeNode();
                     if (pFadeNode && pFadeNode->cFadeType == 9)
                         pFadeNode->cFadeType = static_cast<uint8_t>(TES::GetLODMult(static_cast<TESObject*>(apSelf->data.pObjectReference)));
                 }
@@ -10346,12 +10346,12 @@ namespace GameScript
         {
             bool bResult = true;
             bool bFailed = false;
-            TESObjectREFR* pRef = apSelf->pRef;
-            if (pRef)
+            TESObjectREFR* prefToMove = apSelf->pRef;
+            if (prefToMove)
             {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                bool bIsPlayer = pRef == TESObjectREFR_pPlayerRefr;
-                if (!pRef->CanBeMoved() || pRef->data.pObjectReference->cFormType == 0x5a)
+                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10671,12 +10671,12 @@ namespace GameScript
         {
             bool bResult = true;
             bool bFailed = false;
-            TESObjectREFR* pRef = apSelf->pRef;
-            if (pRef)
+            TESObjectREFR* prefToMove = apSelf->pRef;
+            if (prefToMove)
             {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                bool bIsPlayer = pRef == TESObjectREFR_pPlayerRefr;
-                if (!pRef->CanBeMoved() || pRef->data.pObjectReference->cFormType == 0x5a)
+                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10979,12 +10979,12 @@ namespace GameScript
         {
             bool bResult = true;
             bool bFailed = false;
-            TESObjectREFR* pRef = apSelf->pRef;
-            if (pRef)
+            TESObjectREFR* prefToMove = apSelf->pRef;
+            if (prefToMove)
             {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                bool bIsPlayer = pRef == TESObjectREFR_pPlayerRefr;
-                if (!pRef->CanBeMoved() || pRef->data.pObjectReference->cFormType == 0x5a)
+                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -11919,10 +11919,10 @@ Actor* mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine* apVM, unsig
         if (arg1->ActorData.GetUsesLeveledTemplate(0xffffffff))
             arg1->ActorData.CalcTemplateForRef(pActor, false);
 
-        TESObjectCELL* pInterior = spplaceatref->pParentCell;
-        if (pInterior && !pInterior->IsInterior())
-            pInterior = 0;
-        NEW_REFR_DATA refData(spplaceatref->data.Location, spplaceatref->data.Angle, pActor->data.pObjectReference, pInterior, spplaceatref->GetWorldspace(), pActor);
+        TESObjectCELL* pcell = spplaceatref->pParentCell;
+        if (pcell && !pcell->IsInterior())
+            pcell = 0;
+        NEW_REFR_DATA refData(spplaceatref->data.Location, spplaceatref->data.Angle, pActor->data.pObjectReference, pcell, spplaceatref->GetWorldspace(), pActor);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         pActor->iFormFlags &= ~0x200000;
         pResult = pActor;
@@ -12960,8 +12960,8 @@ namespace GameScript
     {
         if (arg1)
         {
-            AIProcess* process = arg1->pCurrentProcess;
-            if (process && Actor_GetProcessLevel(arg1) == 0)
+            AIProcess* pbaseProcess = arg1->pCurrentProcess;
+            if (pbaseProcess && Actor_GetProcessLevel(arg1) == 0)
             {
                 NiPointer<TESObjectREFR> spsourceRef = BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull).get();
                 if (apSelf->pRef)
@@ -12974,7 +12974,7 @@ namespace GameScript
                 {
                     spsourceRef = apSelf->pContainer;
                 }
-                process->KnockExplosion(arg1, spsourceRef->location, arg2);
+                pbaseProcess->KnockExplosion(arg1, spsourceRef->location, arg2);
             }
             else
             {
@@ -14636,38 +14636,38 @@ namespace GameScript
 void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Actor* apActor, TESObjectREFR* apTarget, bool abInsideHead)
 {
     BGSSoundOutput* pOutput = abInsideHead ? reinterpret_cast<BGSSoundOutput*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[193]) : 0;
-    Actor* pActor = (apSelf->cFormType == 0x41) ? static_cast<Actor*>(apSelf) : 0;
-    if (pActor)
+    Actor* pactor = (apSelf->cFormType == 0x41) ? static_cast<Actor*>(apSelf) : 0;
+    if (pactor)
     {
         if (apTopic)
         {
-            if (pActor->pCurrentProcess && !pActor->IsDead(true))
+            if (pactor->pCurrentProcess && !pactor->IsDead(true))
             {
-                pActor->StopCurrentDialogue(false);
-                pActor->fVoiceTimer = -1.0f;
-                pActor->pCurrentProcess->ClearLipAnim(pActor);
-                pActor->pCurrentProcess->ClearDialogTarget();
-                if (pActor->GetCurrentProcessType() == PROCESS_TYPE_HIGH)
+                pactor->StopCurrentDialogue(false);
+                pactor->fVoiceTimer = -1.0f;
+                pactor->pCurrentProcess->ClearLipAnim(pactor);
+                pactor->pCurrentProcess->ClearDialogTarget();
+                if (pactor->GetCurrentProcessType() == PROCESS_TYPE_HIGH)
                 {
                     NiPointer<TESObjectREFR> spcurrentScriptTarget =
-                        LookupRefByHandle(pActor->pCurrentProcess->GetCurrentHeadTrackTarget(AIProcess::HEAD_TRACK_TYPE_SCRIPT));
-                    pActor->pCurrentProcess->ClearScriptHeadTrackTarget(pActor);
-                    pActor->pCurrentProcess->SetActionHeadTrackTarget(pActor, spcurrentScriptTarget);
-                    pActor->pCurrentProcess->ClearGreetingInfoData();
+                        LookupRefByHandle(pactor->pCurrentProcess->GetCurrentHeadTrackTarget(AIProcess::HEAD_TRACK_TYPE_SCRIPT));
+                    pactor->pCurrentProcess->ClearScriptHeadTrackTarget(pactor);
+                    pactor->pCurrentProcess->SetActionHeadTrackTarget(pactor, spcurrentScriptTarget);
+                    pactor->pCurrentProcess->ClearGreetingInfoData();
                 }
                 else if (abInsideHead)
                 {
                     BSSoundHandle ksoundHandle;
-                    pActor->VoiceSoundFunctionEx(ksoundHandle, apTopic, pActor, pOutput, false, false, true);
-                    Actor::SayToCallBack(reinterpret_cast<void*>(static_cast<uintptr_t>(pActor->iFormID)), true);
-                    pActor->UpdateSoundCallBack(true);
+                    pactor->VoiceSoundFunctionEx(ksoundHandle, apTopic, pactor, pOutput, false, false, true);
+                    Actor::SayToCallBack(reinterpret_cast<void*>(static_cast<uintptr_t>(pactor->iFormID)), true);
+                    pactor->UpdateSoundCallBack(true);
                     return;
                 }
-                if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pActor) != 0
-                    || (pActor->GetEssential(true) && pActor->kActorState.nLifeState == 7 && !(static_cast<bool>((pActor->m_uFlags >> 26) & 1))))
+                if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactor) != 0
+                    || (pactor->GetEssential(true) && pactor->kActorState.nLifeState == 7 && !(static_cast<bool>((pactor->m_uFlags >> 26) & 1))))
                 {
                     DialogueItem voice;
-                    if (apTopic->InitDialogueItem(voice, pActor, apTarget, apInfo, 0, 0))
+                    if (apTopic->InitDialogueItem(voice, pactor, apTarget, apInfo, 0, 0))
                     {
                         voice.FirstResponse();
                         voice.RunResult(TOPIC_INFO_RESULT_SCRIPT_BEGIN, false);
@@ -14676,21 +14676,21 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
                 }
                 else
                 {
-                    pActor->pCurrentProcess->ProcessGreet(pActor, apTopic, apInfo, false, false, true, true);
+                    pactor->pCurrentProcess->ProcessGreet(pactor, apTopic, apInfo, false, false, true, true);
                 }
             }
-            else if (pActor->pCurrentProcess)
+            else if (pactor->pCurrentProcess)
             {
-                pActor->pCurrentProcess->SetDoingSayTo(false);
+                pactor->pCurrentProcess->SetDoingSayTo(false);
             }
         }
     }
     else if (apTopic)
     {
         TESObjectREFR_SetSayToTopic(apSelf, apTopic);
-        DialogueItem* pItem = apTopic->CreateDialogueItem(apActor ? apActor : apSelf, apTarget, 0, 0, 0);
-        if (pItem)
-            TESObjectREFR_SetSayToTopicInfo(apSelf, pItem, 0, 0);
+        DialogueItem* pvoice = apTopic->CreateDialogueItem(apActor ? apActor : apSelf, apTarget, 0, 0, 0);
+        if (pvoice)
+            TESObjectREFR_SetSayToTopicInfo(apSelf, pvoice, 0, 0);
         BSSoundHandle ksoundHandle;
         apSelf->VoiceSoundFunction(ksoundHandle, apTopic, apActor, pOutput, 0);
     }
@@ -14962,12 +14962,12 @@ namespace GameScript
         {
             bool bResult = true;
             bool bFailed = false;
-            TESObjectREFR* pRef = apSelf->pRef;
-            if (pRef)
+            TESObjectREFR* prefToMove = apSelf->pRef;
+            if (prefToMove)
             {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                bool bIsPlayer = pRef == TESObjectREFR_pPlayerRefr;
-                if (!pRef->CanBeMoved() || pRef->data.pObjectReference->cFormType == 0x5a)
+                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
                 {
                     LogFormError(*apSelf, "cannot be rotated", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -15428,12 +15428,12 @@ namespace GameScript
         {
             bool bResult = true;
             bool bFailed = false;
-            TESObjectREFR* pRef = apSelf->pRef;
-            if (pRef)
+            TESObjectREFR* prefToMove = apSelf->pRef;
+            if (prefToMove)
             {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
-                bool bIsPlayer = pRef == TESObjectREFR_pPlayerRefr;
-                if (!pRef->CanBeMoved() || pRef->data.pObjectReference->cFormType == 0x5a)
+                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -19775,9 +19775,9 @@ template<>
 void TESFurniture::ForEachEnabledMarkerIndex<GameScript::IsAnyMarkerUsedFunctor>(GameScript::IsAnyMarkerUsedFunctor& arFunc)
 {
     int keepGoing = 1;
-    for (unsigned int index = 0; keepGoing == 1 && index < 22; ++index) {
-        if (GetMarkerEnabled(index))
-            keepGoing = arFunc(index);
+    for (unsigned int i = 0; keepGoing == 1 && i < 22; ++i) {
+        if (GetMarkerEnabled(i))
+            keepGoing = arFunc(i);
     }
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_GameScript_IsAnyMarkerUsedFunctor
@@ -36434,8 +36434,8 @@ BSScript::Variable GameScript::SetMotionTypeFunctor::operator()()
         {
             if (spref->IsHavokInitialized())
             {
-                bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(pobj);
-                bhkWorldLock lock(pCollisionObject ? pCollisionObject->GetWorld() : 0, bhkWorldLock::kWrite);
+                bhkNPCollisionObject* pcolObj = bhkUtilFunctions::FindFirstCollisionObject(pobj);
+                bhkWorldLock lock(pcolObj ? pcolObj->GetWorld() : 0, bhkWorldLock::kWrite);
                 bhkWorld::SetMotion(pobj, eMotionType, true, false, bAllowActivate);
                 spref->AddChange(4);
             }
@@ -43060,12 +43060,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSEncounterZon
 	Return_1414334f0* (*apStub)(IVirtualMachine_1414334f0*, unsigned int, Self_1414334f0*), VirtualMachine_1414334f0* apVM,
 	unsigned int auiStackID, Variable_1414334f0& arRetValue)
 {
-	Self_1414334f0* pSelf = reinterpret_cast<Self_1414334f0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1414334f0* self = reinterpret_cast<Self_1414334f0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1414334f0 kResult;
-		BSScript_Internal_CreateVarFromValue_BGSEncounterZone(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414334f0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_BGSEncounterZone(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414334f0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -43128,12 +43128,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSLocation(Var
 	Return_141433590* (*apStub)(IVirtualMachine_141433590*, unsigned int, Self_141433590*), VirtualMachine_141433590* apVM,
 	unsigned int auiStackID, Variable_141433590& arRetValue)
 {
-	Self_141433590* pSelf = reinterpret_cast<Self_141433590*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141433590* self = reinterpret_cast<Self_141433590*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_141433590 kResult;
-		BSScript_Internal_CreateVarFromValue_BGSLocation_BGSTESObjectREFRBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433590*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_BGSLocation_BGSTESObjectREFRBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433590*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -43196,12 +43196,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSScene(Variab
 	Return_141433630* (*apStub)(IVirtualMachine_141433630*, unsigned int, Self_141433630*), VirtualMachine_141433630* apVM,
 	unsigned int auiStackID, Variable_141433630& arRetValue)
 {
-	Self_141433630* pSelf = reinterpret_cast<Self_141433630*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141433630* self = reinterpret_cast<Self_141433630*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_141433630 kResult;
-		BSScript_Internal_CreateVarFromValue_BGSScene(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433630*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_BGSScene(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433630*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -43264,12 +43264,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType(Variable_1414336
 	Return_1414336d0* (*apStub)(IVirtualMachine_1414336d0*, unsigned int, Self_1414336d0*), VirtualMachine_1414336d0* apVM,
 	unsigned int auiStackID, Variable_1414336d0& arRetValue)
 {
-	Self_1414336d0* pSelf = reinterpret_cast<Self_1414336d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1414336d0* self = reinterpret_cast<Self_1414336d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1414336d0 kResult;
-		BSScript_Internal_CreateVarFromValue_BGSVoiceType(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414336d0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_BGSVoiceType(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414336d0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -44233,12 +44233,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESKey(Variable_141433a10& ar
 	Return_141433a10* (*apStub)(IVirtualMachine_141433a10*, unsigned int, Self_141433a10*), VirtualMachine_141433a10* apVM,
 	unsigned int auiStackID, Variable_141433a10& arRetValue)
 {
-	Self_141433a10* pSelf = reinterpret_cast<Self_141433a10*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141433a10* self = reinterpret_cast<Self_141433a10*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_141433a10 kResult;
-		BSScript_Internal_CreateVarFromValue_TESKey(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433a10*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESKey(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433a10*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -44751,12 +44751,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL(V
 	Return_141433c00* (*apStub)(IVirtualMachine_141433c00*, unsigned int, Self_141433c00*), VirtualMachine_141433c00* apVM,
 	unsigned int auiStackID, Variable_141433c00& arRetValue)
 {
-	Self_141433c00* pSelf = reinterpret_cast<Self_141433c00*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_141433c00* self = reinterpret_cast<Self_141433c00*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_141433c00 kResult;
-		BSScript_Internal_CreateVarFromValue_TESObjectCELL(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433c00*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESObjectCELL(&kResult, apStub(reinterpret_cast<IVirtualMachine_141433c00*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -47063,12 +47063,12 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(Variable_141434
 	Return_1414341b0* (*apStub)(IVirtualMachine_1414341b0*, unsigned int, Self_1414341b0*), VirtualMachine_1414341b0* apVM,
 	unsigned int auiStackID, Variable_1414341b0& arRetValue)
 {
-	Self_1414341b0* pSelf = reinterpret_cast<Self_1414341b0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
+	Self_1414341b0* self = reinterpret_cast<Self_1414341b0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		Variable_1414341b0 kResult;
-		BSScript_Internal_CreateVarFromValue_TESWorldSpace(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414341b0*>(apVM), auiStackID, pSelf), apVM);
+		BSScript_Internal_CreateVarFromValue_TESWorldSpace(&kResult, apStub(reinterpret_cast<IVirtualMachine_1414341b0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -62452,23 +62452,23 @@ template<> bool NativeFunction5<TESObjectREFR, void, TESObjectREFR*, const BSFix
     Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID,
     Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    const unsigned int page = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-    TESObjectREFR* object = arStackFrame.uiSize > 0
+    const unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    TESObjectREFR* p1 = arStackFrame.uiSize > 0
         ? TypeTraits<TESObjectREFR*>::ExtractFromVariable(
-            arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, page), arVM) : nullptr;
-    const BSFixedString& string = arStackFrame.uiSize > 1
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, page).AsStringReference()
+            arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 0, uipageHint), arVM) : nullptr;
+    const BSFixedString& p2 = arStackFrame.uiSize > 1
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 1, uipageHint).AsStringReference()
         : BSFixedString::QEmptyString();
     const float first = arStackFrame.uiSize > 2
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, page).AsFloat() : 0.0f;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 2, uipageHint).AsFloat() : 0.0f;
     const float second = arStackFrame.uiSize > 3
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, page).AsFloat() : 0.0f;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 3, uipageHint).AsFloat() : 0.0f;
     const float third = arStackFrame.uiSize > 4
-        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, page).AsFloat() : 0.0f;
+        ? arStackFrame.rkParent.GetStackFrameVariable(&arStackFrame, 4, uipageHint).AsFloat() : 0.0f;
 
     typedef StubHandler<void, TESObjectREFR*, const BSFixedString&, float, float, float,
                         0, DummyStruct> Handler;
-    return Handler::CallStub(arSelf, callback, object, string, first, second, third,
+    return Handler::CallStub(arSelf, callback, p1, p2, first, second, third,
                              &arVM, auiStackID, arRetVal);
 }
 }
@@ -62707,13 +62707,13 @@ bool NativeFunction6<
     unsigned int auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const {
-    unsigned int uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-    const BSFixedString& arg0 = GetStringParam(arStackFrame, uiPage, 0);
-    float arg1 = GetFloatParam(arStackFrame, uiPage, 1);
-    float arg2 = GetFloatParam(arStackFrame, uiPage, 2);
-    float arg3 = GetFloatParam(arStackFrame, uiPage, 3);
-    float arg4 = GetFloatParam(arStackFrame, uiPage, 4);
-    bool arg5 = GetBoolParam(arStackFrame, uiPage, 5);
+    unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    const BSFixedString& p1 = GetStringParam(arStackFrame, uipageHint, 0);
+    float arg1 = GetFloatParam(arStackFrame, uipageHint, 1);
+    float arg2 = GetFloatParam(arStackFrame, uipageHint, 2);
+    float arg3 = GetFloatParam(arStackFrame, uipageHint, 3);
+    float arg4 = GetFloatParam(arStackFrame, uipageHint, 4);
+    bool arg5 = GetBoolParam(arStackFrame, uipageHint, 5);
     return StubHandler<
         void,
         const BSFixedString&,
@@ -62726,7 +62726,7 @@ bool NativeFunction6<
         DummyStruct>::CallStub(
         arSelf,
         pCallback,
-        arg0,
+        p1,
         arg1,
         arg2,
         arg3,
@@ -62973,13 +62973,13 @@ bool NativeFunction6<
     unsigned int auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const {
-    unsigned int uiPage = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
-    const BSFixedString& arg0 = GetStringParam(arStackFrame, uiPage, 0);
-    float arg1 = GetFloatParam(arStackFrame, uiPage, 1);
-    float arg2 = GetFloatParam(arStackFrame, uiPage, 2);
-    float arg3 = GetFloatParam(arStackFrame, uiPage, 3);
-    bool arg4 = GetBoolParam(arStackFrame, uiPage, 4);
-    bool arg5 = GetBoolParam(arStackFrame, uiPage, 5);
+    unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
+    const BSFixedString& p1 = GetStringParam(arStackFrame, uipageHint, 0);
+    float arg1 = GetFloatParam(arStackFrame, uipageHint, 1);
+    float arg2 = GetFloatParam(arStackFrame, uipageHint, 2);
+    float arg3 = GetFloatParam(arStackFrame, uipageHint, 3);
+    bool arg4 = GetBoolParam(arStackFrame, uipageHint, 4);
+    bool arg5 = GetBoolParam(arStackFrame, uipageHint, 5);
     return StubHandler<
         void,
         const BSFixedString&,
@@ -62992,7 +62992,7 @@ bool NativeFunction6<
         DummyStruct>::CallStub(
         arSelf,
         pCallback,
-        arg0,
+        p1,
         arg1,
         arg2,
         arg3,

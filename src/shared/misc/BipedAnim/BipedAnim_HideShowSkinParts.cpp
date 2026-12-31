@@ -131,30 +131,30 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
                                   bool abFirstPerson) {
   if (!apTri)
     return;
-  BSGeometrySegmentData *segments = apTri->dispatch->GetSegmentData(apTri);
+  BSGeometrySegmentData *pseg = apTri->dispatch->GetSegmentData(apTri);
   NiPointer<TESObjectREFR> spactorRef;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, spactorRef);
   TESObjectREFR *ref = spactorRef.ptr;
   TESRace *race = 0;
-  BIPED_OBJECT pipboy = BIPED_NONE;
+  BIPED_OBJECT epipboyObj = BIPED_NONE;
   bool hasPipboy = false;
   if (ref) {
     race = static_cast<TESNPC *>(ref->data.pObjectReference)->pRace;
-    pipboy = TESObjectREFR_GetPipboyObject(ref);
-    if (pipboy != BIPED_NONE &&
-        object[pipboy].pArmorAddon != object[pipboy].parentObject)
+    epipboyObj = TESObjectREFR_GetPipboyObject(ref);
+    if (epipboyObj != BIPED_NONE &&
+        object[epipboyObj].pArmorAddon != object[epipboyObj].parentObject)
       hasPipboy = true;
   }
 
-  if (segments) {
-    for (unsigned i = 0; i < BSGeometrySegmentData_GetNumSegments(segments); ++i) {
-      unsigned count = segments->GetSubSegmentCount(i);
+  if (pseg) {
+    for (unsigned i = 0; i < BSGeometrySegmentData_GetNumSegments(pseg); ++i) {
+      unsigned count = pseg->GetSubSegmentCount(i);
       for (unsigned j = 0; j < count; ++j) {
-        unsigned user = segments->GetUserIndex(i, j);
+        unsigned user = pseg->GetUserIndex(i, j);
         unsigned slot = user - 30;
         if (slot <= 31) {
           bool visible = false;
-          if (pipboy != BIPED_NONE && user == unsigned(pipboy + 30))
+          if (epipboyObj != BIPED_NONE && user == unsigned(epipboyObj + 30))
             visible = !hasPipboy;
           else if (abFirstPerson && race &&
                    !race->firstPersonSlots.FillsBipedSlot(
@@ -168,36 +168,36 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
               visible = true;
           }
 
-          Actor *actor = 0;
+          Actor *pactor = 0;
           if (ref)
-            actor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+            pactor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
           ExtraDismemberedLimbs *limbs =
-              actor ? ExtraDataList_GetDismembermentExtra(actor->spExtraList.pPtr) : 0;
+              pactor ? ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr) : 0;
           bool dismembered = false;
           if (limbs)
             dismembered = limbs->dismembered != 0;
           if (visible && dismembered &&
-              Actor_IsSkinnedToDismemberedLimb(actor, static_cast<unsigned char>(i)))
+              Actor_IsSkinnedToDismemberedLimb(pactor, static_cast<unsigned char>(i)))
             visible = false;
-          segments->SetSegmentDisableCount(i, j, 0);
+          pseg->SetSegmentDisableCount(i, j, 0);
           if (visible)
-            segments->EnableSegment(i, j, false);
+            pseg->EnableSegment(i, j, false);
           else
-            segments->DisableSegment(i, j, false);
+            pseg->DisableSegment(i, j, false);
         } else if (user >= 100 && user <= 102) {
-          segments->SetSegmentDisableCount(i, j, 0);
-          segments->DisableSegment(i, j, false);
+          pseg->SetSegmentDisableCount(i, j, 0);
+          pseg->DisableSegment(i, j, false);
         }
       }
 
-      if (pipboy != BIPED_NONE) {
-        unsigned sub = segments->GetSubSegmentIndex(i, pipboy + 130);
+      if (epipboyObj != BIPED_NONE) {
+        unsigned sub = pseg->GetSubSegmentIndex(i, epipboyObj + 130);
         if (sub != 255) {
-          segments->SetSegmentDisableCount(i, sub, 0);
+          pseg->SetSegmentDisableCount(i, sub, 0);
           if (hasPipboy)
-            segments->EnableSegment(i, sub, false);
+            pseg->EnableSegment(i, sub, false);
           else
-            segments->DisableSegment(i, sub, false);
+            pseg->DisableSegment(i, sub, false);
         }
       }
     }

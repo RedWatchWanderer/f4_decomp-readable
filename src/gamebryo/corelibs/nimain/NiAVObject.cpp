@@ -438,14 +438,14 @@ bool NiAVObject::IsEqual(NiObject* pkObject)
         return false;
     if (m_kLocal != pkObj->m_kLocal)
         return false;
-    NiCollisionObject* pkThisCol = m_spCollisionObject;
-    NiCollisionObject* pkOtherCol = pkObj->m_spCollisionObject;
-    if (pkThisCol && pkOtherCol)
+    NiCollisionObject* pkCO1 = m_spCollisionObject;
+    NiCollisionObject* pkCO2 = pkObj->m_spCollisionObject;
+    if (pkCO1 && pkCO2)
     {
-        if (!pkThisCol->IsEqual(pkOtherCol))
+        if (!pkCO1->IsEqual(pkCO2))
             return false;
     }
-    else if (pkThisCol != pkOtherCol)
+    else if (pkCO1 != pkCO2)
     {
         return false;
     }
@@ -968,14 +968,14 @@ struct NiAVObject
 
 void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& arData)
 {
-    const bool updateControllers = arData.UpdateControllers();
+    const bool boldUpdateValue = arData.UpdateControllers();
     arData.SetUpdateControllers(HasSelectiveControllerUpdate());
     if (arData.UpdateControllers())
     {
         for (NiTimeController* controller = controllers; controller; controller = controller->next)
             controller->Update(arData);
     }
-    arData.SetUpdateControllers(updateControllers);
+    arData.SetUpdateControllers(boldUpdateValue);
 
     if (!arData.SkipTransform() && HasSelectiveTransformUpdate())
     {
@@ -1083,7 +1083,7 @@ public:
 
 void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& arData, uint32_t uFlags)
 {
-    bool controllersFlag = (arData.flags & 1) != 0;
+    bool boldUpdateValue = (arData.flags & 1) != 0;
     if (TestFlag(3))
         arData.flags |= 1;
     else
@@ -1093,7 +1093,7 @@ void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& arData, uint32
         for (NiTimeController* controller = controllers; controller; controller = controller->next)
             controller->Update(arData);
     }
-    if (controllersFlag)
+    if (boldUpdateValue)
         arData.flags |= 1;
     else
         arData.flags &= ~1;
@@ -1685,9 +1685,9 @@ struct NiAVObject_AttachParent_Obj {
 
 extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void* value)
 {
-    NiAVObject_AttachParent_Sub* sub = self->unk28;
-    if (sub != nullptr) {
-        sub->NiAVObject_AttachParent_v1e8(self);
+    NiAVObject_AttachParent_Sub* pkOldParent = self->unk28;
+    if (pkOldParent != nullptr) {
+        pkOldParent->NiAVObject_AttachParent_v1e8(self);
     }
     self->unk28 = static_cast<NiAVObject_AttachParent_Sub*>(value);
 }
@@ -1981,14 +1981,14 @@ struct Node_141ba4990 {
 
 extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
 {
-    Node_141ba4990* node = self->next;
-    if (node != nullptr) {
+    Node_141ba4990* pkCtrl = self->next;
+    if (pkCtrl != nullptr) {
         do {
-            if (reinterpret_cast<bool (*)(Node_141ba4990*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node->vtable) + 0x160))(node)) {
+            if (reinterpret_cast<bool (*)(Node_141ba4990*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkCtrl->vtable) + 0x160))(pkCtrl)) {
                 return true;
             }
-            node = node->child;
-        } while (node != nullptr);
+            pkCtrl = pkCtrl->child;
+        } while (pkCtrl != nullptr);
     }
     return false;
 }

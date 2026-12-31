@@ -429,10 +429,10 @@ DebugText::~DebugText()
 {
 	DeleteAllDebugText();
 
-	NiTListIterator kPos = xFloatingTextList.GetHeadPos();
-	while (kPos)
+	NiTListIterator xelem = xFloatingTextList.GetHeadPos();
+	while (xelem)
 	{
-		DebugTextData* pData = xFloatingTextList.GetNext(kPos);
+		DebugTextData* pData = xFloatingTextList.GetNext(xelem);
 		if (pData->spTextNode->GetRefCount() > 2)
 		{
 			pData->spTextNode->GetParent()->DetachChild(pData->spTextNode);

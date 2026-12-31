@@ -193,7 +193,7 @@ struct BSNavmeshObstacleCutter::Plane {
 // src: PC_PDB_2019 0x14255d060
 bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short ausTriIndex,
                                            const Plane &arPlane) {
-    bool clipped = false;
+    bool btriangleWasClipped = false;
     BSNavmeshMath::OrientedBoundingBox obb;
     const NiMatrix3 &rotation = spObstacle->rotation;
     CopyRow(obb.transform.m_Rotate.m_pEntry[0], rotation.m_pEntry[0]);
@@ -223,9 +223,9 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short 
 
     if (behind != 3 && on != 2) {
         if (on == 3) {
-            clipped = true;
+            btriangleWasClipped = true;
         } else {
-            for (int i = 0; i < 3 && !clipped; ++i) {
+            for (int i = 0; i < 3 && !btriangleWasClipped; ++i) {
                 if (bisVertOnPlane[i])
                     continue;
                 int next = (i + 1) % 3;
@@ -238,13 +238,13 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short 
                     unsigned short index = arNavmesh.AddVertex(BSNavmeshVertex(intersection));
                     if (index != first && index != second && index != third) {
                         SplitEdge(arNavmesh, ausTriIndex, i, index);
-                        clipped = true;
+                        btriangleWasClipped = true;
                     }
                 }
             }
         }
     }
-    return clipped;
+    return btriangleWasClipped;
 }
 }   // namespace ns_BSNavmeshObstacleCutter_ClipTriangle
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -1387,10 +1387,10 @@ void nsWS_Caravan::ForEachValidWorkshop<lambda_830a8caa0c7b4d97ea59150812389743>
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hScriptRef, spscriptNPCRef);
 
     // Find the workshop location the reference is assigned to.
-    TESObjectREFR* pWorkshop = spscriptNPCRef ? Workshop::GetWorkshop(*spscriptNPCRef) : 0;
+    TESObjectREFR* pNPCAssignedWS = spscriptNPCRef ? Workshop::GetWorkshop(*spscriptNPCRef) : 0;
     BGSLocation* pNPCAssignedWSLoc = 0;
-    if (pWorkshop && pWorkshop->GetCurrentLocation())
-        pNPCAssignedWSLoc = pWorkshop->GetCurrentLocation()->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm);
+    if (pNPCAssignedWS && pNPCAssignedWS->GetCurrentLocation())
+        pNPCAssignedWSLoc = pNPCAssignedWS->GetCurrentLocation()->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm);
 
     lambda_48aeedab92ba05d92af2b3787a010dd6 lambda = { arData, pNPCAssignedWSLoc, arhComparisonWorkshop, arFunc,
         spscriptNPCRef };

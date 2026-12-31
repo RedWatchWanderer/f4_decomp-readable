@@ -322,12 +322,12 @@ void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > 
         }
         size = newMax;
     }
-    NiPointer<NiAVObject>* saved = base;
+    NiPointer<NiAVObject>* pSaveBase = base;
     maxSize = newMax;
     if (newMax) {
         base = NiTMallocInterface<NiPointer<NiAVObject> >::Allocate(maxSize);
         for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+            base[i] = pSaveBase[i];
         }
         for (uint16_t i = size; i < maxSize; i++) {
             base[i] = NiPointer<NiAVObject>(0);
@@ -335,6 +335,6 @@ void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > 
     } else {
         base = 0;
     }
-    NiTMallocInterface<NiPointer<NiAVObject> >::Deallocate(saved);
+    NiTMallocInterface<NiPointer<NiAVObject> >::Deallocate(pSaveBase);
 }
 }   // namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface

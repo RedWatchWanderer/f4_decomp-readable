@@ -893,21 +893,21 @@ void BuildModTree()
     NiPointer<TESObjectREFR> sprobot;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hrobot, sprobot);
 
-    BGSObjectInstanceExtra* pinstanceExtra;
+    BGSObjectInstanceExtra* pobjectInstanceExtra;
     {
         ExtraDataList* plist = sprobot->spExtraList;
         BSAutoReadLock locker(&plist->kExtraRWLock);
-        pinstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(0x35);
+        pobjectInstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(0x35);
     }
 
-    if (!BuildABot_pModRootNode && pinstanceExtra)
+    if (!BuildABot_pModRootNode && pobjectInstanceExtra)
     {
         ModAndIdxArray modAndIdxA;
         ModAndIdxArray* pmodAndIdxA = &modAndIdxA;
         bool bdummy = false;
         ModIndexCollector collector = { &bdummy, &pmodAndIdxA };
         ModIndexVisitor visitor = { &collector };
-        ((BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48_*)pinstanceExtra)->BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(visitor);
+        ((BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48_*)pobjectInstanceExtra)->BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(visitor);
 
         bool bswapped = false;
         if (RobotWorkBench_Codsworth_pForm && RobotWorkBench_Codsworth_pForm == sprobot->pObjectReference)
@@ -924,7 +924,7 @@ void BuildModTree()
             const BGSMod::Attachment::Mod* pmod = modAndIdxA[i].first;
             if (pmod && pmod->GetFlag7())
             {
-                pinstanceExtra->RemoveMod(pmod, modAndIdxA[i].second);
+                pobjectInstanceExtra->RemoveMod(pmod, modAndIdxA[i].second);
                 modAndIdxA.RemoveAt(i);
             }
         }
@@ -1026,7 +1026,7 @@ void BSReadWriteLock_UnlockWrite(void*);
 void ScrapHeap_Deallocate(void*, void*);
 
 void BuildABot_UpdateActorModEffects(Actor& arRobot) {
-    bool hadOrderHint = BuildABot_DoesEquipWeaponHaveOrderHint(arRobot);
+    bool hadWeapOrderHint = BuildABot_DoesEquipWeaponHaveOrderHint(arRobot);
     BuildABot_RemoveInstanceDataEffects(arRobot);
     arRobot.extra()->remove(0xba);
     ExtraDataList_CreateInstanceData(arRobot.extra(), arRobot.object(), true);
@@ -1052,7 +1052,7 @@ void BuildABot_UpdateActorModEffects(Actor& arRobot) {
         Actor* actor = &arRobot;
         BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c(&forcedInvItemA, &actor);
     }
-    if (hadOrderHint != BuildABot_DoesEquipWeaponHaveOrderHint(arRobot)) {
+    if (hadWeapOrderHint != BuildABot_DoesEquipWeaponHaveOrderHint(arRobot)) {
         BuildABot_bQueueAnimInit = 1;
         ScrapHeap_Deallocate(BuildABot_AnimLoadFormBuffer_Buffer_pScrapHeap, BuildABot_AnimLoadFormBuffer_Buffer_pBuffer);
         BuildABot_AnimLoadFormBuffer_Buffer_pBuffer = 0;

@@ -638,25 +638,25 @@ class HUDQuickContainerDataModel {
 
 // src: PC_PDB_2019 0x140a91cd0
 QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR& arContainer) const {
-    QuickContainerMode mode = kContainer;
-    const Actor* actor = GetAsActor_TESForm_2(&arContainer);
+    QuickContainerMode outMode = kContainer;
+    const Actor* pactor = GetAsActor_TESForm_2(&arContainer);
     if (Workshop::IsWorkshopActi(arContainer)) {
-        mode = kWorkshop;
+        outMode = kWorkshop;
     } else if (arContainer.IsFurniture()) {
-        const TESFurniture* furniture = static_cast<const TESFurniture*>(arContainer.data.objectReference);
-        if (furniture->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
+        const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.objectReference);
+        if (pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
             const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
-            mode = !owns ? kStealFurniture : kOwnedFurnitureContainer;
+            outMode = !owns ? kStealFurniture : kOwnedFurnitureContainer;
         } else {
-            mode = (furniture->IsWorkbench(nullptr) || furniture->workbenchType == TESFurniture::kPowerArmor)
+            outMode = (pfurn->IsWorkbench(nullptr) || pfurn->workbenchType == TESFurniture::kPowerArmor)
                 ? kWorkbench : kFurniture;
         }
-    } else if (actor) {
-        if (actor->IsPlayerTeammate())
-            mode = kTeammate;
+    } else if (pactor) {
+        if (pactor->IsPlayerTeammate())
+            outMode = kTeammate;
     } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.extraList->GetOwnedNoCrime()) {
-        mode = kSteal;
+        outMode = kSteal;
     }
-    return mode;
+    return outMode;
 }
 }   // namespace ns_HUDQuickContainerDataModel_CalculateMode

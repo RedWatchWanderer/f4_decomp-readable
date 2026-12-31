@@ -671,8 +671,8 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
 
-    if (Actor* pCommanded = pPlayer_2->GetActorDoingPlayerCommand())
-        pCommanded->SetCommandState(false, false);
+    if (Actor* pcommandedWNPC = pPlayer_2->GetActorDoingPlayerCommand())
+        pcommandedWNPC->SetCommandState(false, false);
 
     LastHappinessBarData_firstTime = true;
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(nsWorkshopMenu_spInputLayer, "Workshop Menu Input Layer");
@@ -1025,10 +1025,10 @@ public:
 // src: PC_PDB_2019 0x140bef1e0
 WorkshopMenu::~WorkshopMenu() {
     nsWorkshopMenu_spInputLayer.Reset();
-    Interface3D::Renderer *prenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
-    if (prenderer) {
-        prenderer->Disable();
-        prenderer->Release();
+    Interface3D::Renderer *p3DRenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
+    if (p3DRenderer) {
+        p3DRenderer->Disable();
+        p3DRenderer->Release();
     }
     SendHUDMessage_PopHudMode(HUDMode::QWorkshopMode());
     _3DModelManager.bUseBoundForScale = false;
@@ -1046,9 +1046,9 @@ WorkshopMenu::~WorkshopMenu() {
     if (bWorkshopAutoSaveOnExit_uValue_str && pPlayer_2->GetDifficultyLevel() != 6)
         pSaveLoadManager->QueueSaveLoadTask(static_cast<BGSSaveLoadManager::QUEUED_TASK>(1));
     UIUtils::PlayMenuSound("UIWorkshopModeExit");
-    Actor *pactor = pPlayer_2->GetActorDoingPlayerCommand();
-    if (pactor)
-        pactor->SetCommandState(false, false);
+    Actor *pcommandedWNPC = pPlayer_2->GetActorDoingPlayerCommand();
+    if (pcommandedWNPC)
+        pcommandedWNPC->SetCommandState(false, false);
     ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = bMotionBlurActive;
     BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(0x14));
     spDisplayGeometry.Reset();
@@ -1915,8 +1915,8 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
             UpDownGlassAnimationInterpolator.currentValue = 0.0f;
             UpDownGlassAnimationInterpolator.finished = false;
             if (IsMenuDisplayEnabled()) {
-                if (Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D)) {
-                    renderer->Enable(false);
+                if (Interface3D::Renderer* p3DRenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D)) {
+                    p3DRenderer->Enable(false);
                 }
             }
         }
@@ -2625,9 +2625,9 @@ void WorkshopMenu::UpdateDisplayName() {
         char tmpName[260] = "/0";
         unsigned int storedCount = 0;
         unsigned int count = (pnode && pnode->recipe) ? Workshop::GetBuildCount(*pnode, storedCount) : 0;
-        bool bhasName = pnode && ((pnode->recipe && Workshop::GetRecipeDisplayName(*pnode->recipe)) ||
+        bool hasValidName = pnode && ((pnode->recipe && Workshop::GetRecipeDisplayName(*pnode->recipe)) ||
                                   (pnode->form && TESFullName::GetFullName(pnode->form)));
-        if (count && bhasName) {
+        if (count && hasValidName) {
             BSsprintf(tmpName, 260, "%s (%u)",
                       (pnode->form && TESFullName::GetFullName(pnode->form) &&
                        strlen(TESFullName::GetFullName(pnode->form)))
@@ -2636,7 +2636,7 @@ void WorkshopMenu::UpdateDisplayName() {
                       count);
         } else if (spref) {
             strncpy_s(tmpName, 261, spref->GetDisplayFullName() ? spref->GetDisplayFullName() : "", 260);
-        } else if (bhasName) {
+        } else if (hasValidName) {
             strncpy_s(tmpName, 261,
                       (pnode->form && TESFullName::GetFullName(pnode->form) &&
                        strlen(TESFullName::GetFullName(pnode->form)))
@@ -3907,9 +3907,9 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         MenuObj.Invoke("HideRequirements");
     }
 
-    const bool bPreview = !spref && pNode->ChildrenA.size == 0 && pNode->pForm;
+    const bool btempItem = !spref && pNode->ChildrenA.size == 0 && pNode->pForm;
     NiPointer<TESObjectREFR> spPreview;
-    if (bPreview)
+    if (btempItem)
     {
         spPreview = new TESObjectREFR;
         spPreview->SetTemporary();
@@ -3960,7 +3960,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         {
             MenuObj.SetMember("showIconCard", obj);
             const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
-            const bool bWorkerWarning = !bPreview && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
+            const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
             if (bPowerRequired)
             {
                 pWorkshopMenuBase->pFirstIcon->SetToHUDColor(bPowerWarning);
@@ -4012,7 +4012,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     }
     MenuObj.Invoke("PositionItemCardInformation");
 
-    if (bPreview)
+    if (btempItem)
         RefHandleManager::Destroy(spPreview->GetHandle());
 }
 }   // namespace ns_WorkshopMenu_UpdateRequirements
@@ -4612,16 +4612,16 @@ public:
 void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
 {
     NiNode* pGlass = spdbGlass;
-    NiAVObject* pObject = pGlass->GetObjectByName(BSFixedString(apName));
-    if (pObject)
+    NiAVObject* pobj = pGlass->GetObjectByName(BSFixedString(apName));
+    if (pobj)
     {
-        BSGeometry* pGeom = pObject->IsNode() ? pObject->IsNode()->pChildren[0]->IsGeometry() : pObject->IsGeometry();
+        BSGeometry* pGeom = pobj->IsNode() ? pobj->IsNode()->pChildren[0]->IsGeometry() : pobj->IsGeometry();
         if (pGeom)
         {
-            BSEffectShaderProperty* pEffect = dynamic_cast<BSEffectShaderProperty*>(pGeom->pShaderProperty);
-            if (pEffect)
+            BSEffectShaderProperty* psp = dynamic_cast<BSEffectShaderProperty*>(pGeom->pShaderProperty);
+            if (psp)
             {
-                pEffect->pMaterial->fAlpha = afAlpha;
+                psp->pMaterial->fAlpha = afAlpha;
             }
         }
     }

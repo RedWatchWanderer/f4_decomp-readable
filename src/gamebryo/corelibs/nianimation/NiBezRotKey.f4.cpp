@@ -53,12 +53,12 @@ struct NiBezRotKey : NiRotKey
 
 NiBezRotKey* NiBezRotKey_CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiBezRotKey* pkKeys = new NiBezRotKey[uiNumKeys];
+    NiBezRotKey* pkBezRotKeys = new NiBezRotKey[uiNumKeys];
     for (unsigned int uiI = 0; uiI < uiNumKeys; ++uiI)
     {
-        pkKeys[uiI].LoadBinary(stream);
+        pkBezRotKeys[uiI].LoadBinary(stream);
     }
-    return pkKeys;
+    return pkBezRotKeys;
 }
 }   // namespace ns_NiBezRotKey_CreateFromStream
 

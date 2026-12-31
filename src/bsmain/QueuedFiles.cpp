@@ -90,10 +90,10 @@ void QueuedFile_CheckFinished(QueuedFile* file);  // src: PC_PDB_2019 QueuedFile
 
 // src: PC_PDB_2019 0x141ca7d50 (QueuedFile::QueueMe)
 void QueuedFile::QueuedFile_QueueMe() {
-    long current = uiState;
+    long uistateWitness = uiState;
     for (;;) {
         long expected;
-        switch (current) {
+        switch (uistateWitness) {
         case 0:
             expected = 0;
             break;
@@ -107,7 +107,7 @@ void QueuedFile::QueuedFile_QueueMe() {
         if (previous == expected) {
             break;
         }
-        current = previous;
+        uistateWitness = previous;
     }
     DoOnQueueMe();
     uiState = 3;

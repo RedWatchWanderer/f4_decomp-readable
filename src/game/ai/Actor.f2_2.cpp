@@ -79,8 +79,8 @@ inline float ClampAngle(float value, float low, float high) {
 // src: PC_PDB_2019 0x140d77fd0
 void Actor::ForceUpdateCCPitchAndRollUsingNavmesh() {
     if (!currentProcess) return;
-    bhkCharacterController *controller = currentProcess->GetCharController();
-    if (!controller || !(controller->iFlags & 0x6000000)) return;
+    bhkCharacterController *pcon = currentProcess->GetCharController();
+    if (!pcon || !(pcon->iFlags & 0x6000000)) return;
     BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this);
     NiPoint3 navmeshNorm;
     if (BSTSingletonSDMBase_pinstanceS_Pathing->GetNavmeshNormalForLocation(loc, navmeshNorm)) {
@@ -89,28 +89,28 @@ void Actor::ForceUpdateCCPitchAndRollUsingNavmesh() {
         navmeshNormHK(1) = navmeshNorm.y;
         navmeshNormHK(2) = navmeshNorm.z;
         navmeshNormHK(3) = 0.0f;
-        controller->hkSupportNorm = navmeshNormHK;
-        controller->fCalculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
+        pcon->hkSupportNorm = navmeshNormHK;
+        pcon->fCalculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
         hkTransformf transf;
-        controller->GetTransform(transf);
+        pcon->GetTransform(transf);
         float maxTilt = DEG_TO_RAD_Actor * bhkCharacterController_fMaxSlopeDefaultS;
         hkVector4f rotDir;
         hkVector4f_setRotatedInverseDir_hkMatrix3f(&rotDir, transf.getRotation(), navmeshNormHK);
-        if (controller->HasFlag(26)) {
+        if (pcon->HasFlag(26)) {
             float roll = -1.0f * rotDir.getComponent(0).getReal();
             float low = -maxTilt;
             if (roll > maxTilt) roll = maxTilt;
             else if (roll < low) roll = low;
-            controller->fRollAngle = roll;
+            pcon->fRollAngle = roll;
         }
-        if (controller->HasFlag(25))
-            controller->fPitchAngle = ClampAngle(rotDir.getComponent(1).getReal(), -maxTilt, maxTilt);
+        if (pcon->HasFlag(25))
+            pcon->fPitchAngle = ClampAngle(rotDir.getComponent(1).getReal(), -maxTilt, maxTilt);
         hkQuaternionf hkrot;
         hkQuaternionf_setAxisAngle_float(&hkrot, bhkCharacterController_UpVecSC, -data.Angle.z);
-        bool wasSet = controller->HasFlag(17);
-        controller->iFlags |= 1u << 17;
-        controller->ApplyRotation(hkrot, true);
-        if (!wasSet) controller->iFlags &= ~(1u << 17);
+        bool wasSet = pcon->HasFlag(17);
+        pcon->iFlags |= 1u << 17;
+        pcon->ApplyRotation(hkrot, true);
+        if (!wasSet) pcon->iFlags &= ~(1u << 17);
     }
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

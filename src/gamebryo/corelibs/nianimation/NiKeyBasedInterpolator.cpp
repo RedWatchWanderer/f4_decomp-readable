@@ -176,15 +176,15 @@ public:
 uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t usChannel) const
 {
     if (GetKeyType(usChannel) == 4) {
-        UnkKeyData* data = GetKeyArray(usChannel);
-        uint32_t size = 0;
-        if (data) {
-            size = 0x58;
+        UnkKeyData* pkEulerKey = GetKeyArray(usChannel);
+        uint32_t uiSize = 0;
+        if (pkEulerKey) {
+            uiSize = 0x58;
             for (uint8_t i = 0; i < 3; ++i) {
-                size += data->sizes[i] * data->counts[i];
+                uiSize += pkEulerKey->sizes[i] * pkEulerKey->counts[i];
             }
         }
-        return size;
+        return uiSize;
     }
     return GetKeyStride(usChannel) * GetKeyCount(usChannel);
 }
@@ -356,12 +356,12 @@ extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 
 int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t usChannel)
 {
-    int a = GetA(usChannel);
+    int uiNumKeys = GetA(usChannel);
     int b = GetB(usChannel);
-    uint8_t flag = GetFlag(usChannel);
-    void* p = GetPtr(usChannel);
+    uint8_t ucSize = GetFlag(usChannel);
+    void* pkKeys = GetPtr(usChannel);
     int c = GetC(usChannel);
-    return NiAnimationKey_ms_fillderived[b + (int64_t)c * 6](p, a, flag);
+    return NiAnimationKey_ms_fillderived[b + (int64_t)c * 6](pkKeys, uiNumKeys, ucSize);
 }
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues
 

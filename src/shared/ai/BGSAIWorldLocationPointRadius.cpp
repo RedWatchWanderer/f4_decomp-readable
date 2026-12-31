@@ -107,16 +107,16 @@ public:
 
 // src: PC_PDB_2019 0x140007e00
 float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const {
-    float distance = FLT_MAX;
+    float fdistance = FLT_MAX;
     if (IsInSameWorld(apThatRef)) {
         const NiPoint3& location = apThatRef->data.location;
         NiPoint3 delta = Point;
         delta.x -= location.x;
         delta.y -= location.y;
         delta.z -= location.z;
-        distance = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+        fdistance = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
     }
-    return distance;
+    return fdistance;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom
 
@@ -377,24 +377,24 @@ extern const float fAIDistanceRadiusMinLocation_uValue_str;
 
 // Queues an impact event.
 void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* arPoint, TESObjectREFR* apParentCell, void* apWorldSpace, float afRadius, float afOrientation) {
-    ImpactEvent* event = BGSAIWorldLocationPointRadius_LocFactory->Create();
-    bool clamped = afRadius < fAIDistanceRadiusForceToMinLocation_uValue_str;
-    event->position = *arPoint;
-    event->ref = apParentCell;
-    event->owner = apWorldSpace;
-    if (clamped) {
+    ImpactEvent* presult = BGSAIWorldLocationPointRadius_LocFactory->Create();
+    bool bpadRadius = afRadius < fAIDistanceRadiusForceToMinLocation_uValue_str;
+    presult->position = *arPoint;
+    presult->ref = apParentCell;
+    presult->owner = apWorldSpace;
+    if (bpadRadius) {
         afRadius = fAIDistanceRadiusMinLocation_uValue_str;
     }
-    event->strength = afRadius;
-    event->active = true;
-    event->clamped = clamped;
-    event->radius = afOrientation;
+    presult->strength = afRadius;
+    presult->active = true;
+    presult->clamped = bpadRadius;
+    presult->radius = afOrientation;
     if (apParentCell) {
         if (!apWorldSpace) {
             apWorldSpace = apParentCell->IsActor() ? 0 : apParentCell->parent;
         }
-        event->owner = apWorldSpace;
-        event->ref = apParentCell->IsActor() ? apParentCell : 0;
+        presult->owner = apWorldSpace;
+        presult->ref = apParentCell->IsActor() ? apParentCell : 0;
     }
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Allocate
@@ -465,19 +465,19 @@ public:
 BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Allocate(const NiPoint3& arPoint, TESObjectCELL* apParentCell,
                                                                        TESWorldSpace* apWorldSpace, float afRadius)
 {
-    BGSAIWorldLocationPointRadius* pLocation = (BGSAIWorldLocationPointRadius*)BGSAIWorldLocationPointRadius_LocFactory->Create();
-    bool bTooSmall = afRadius < 25.0f;
-    pLocation->Point = arPoint;
-    pLocation->pParentCell = apParentCell;
-    pLocation->pWorldSpace = apWorldSpace;
-    pLocation->fRadius = bTooSmall ? 100.0f : afRadius;
-    pLocation->bShouldOrient = false;
-    pLocation->bPreferSoftPathing = bTooSmall;
+    BGSAIWorldLocationPointRadius* presult = (BGSAIWorldLocationPointRadius*)BGSAIWorldLocationPointRadius_LocFactory->Create();
+    bool bpadRadius = afRadius < 25.0f;
+    presult->Point = arPoint;
+    presult->pParentCell = apParentCell;
+    presult->pWorldSpace = apWorldSpace;
+    presult->fRadius = bpadRadius ? 100.0f : afRadius;
+    presult->bShouldOrient = false;
+    presult->bPreferSoftPathing = bpadRadius;
     if (apParentCell) {
-        pLocation->pWorldSpace = apWorldSpace ? apWorldSpace : apParentCell->GetWorldSpace();
-        pLocation->pParentCell = apParentCell->IsInterior() ? apParentCell : 0;
+        presult->pWorldSpace = apWorldSpace ? apWorldSpace : apParentCell->GetWorldSpace();
+        presult->pParentCell = apParentCell->IsInterior() ? apParentCell : 0;
     }
-    return pLocation;
+    return presult;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Allocate_2
 

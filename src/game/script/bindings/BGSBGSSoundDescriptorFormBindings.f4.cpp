@@ -354,9 +354,9 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         {
             if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*apSelf, *arg1, 0))
             {
-                float fDistance = BSAudioManager_QInstance()->GetListenerDistance(arg1->kLocation);
+                float fdistance = BSAudioManager_QInstance()->GetListenerDistance(arg1->kLocation);
                 BSSoundHandle hsoundHandle;
-                BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *apSelf, fDistance, 0x10, 0);
+                BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *apSelf, fdistance, 0x10, 0);
                 hsoundHandle.SetObjectToFollow(p3D);
                 if (hsoundHandle.Play())
                     return hsoundHandle.uiSoundID;

@@ -105,13 +105,13 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
     COMMAND_TYPE result = CommandMove;
     bool workshop =
         apActor && apActor->pCurrentProcess && GetCommandWorkShopState(apActor->pCurrentProcess);
-    bool closeEnough = CloseEnoughForPlayerToActivate(apTarget);
+    bool playerShouldActivate = CloseEnoughForPlayerToActivate(apTarget);
     if (apTarget) {
         switch (apTarget->data.pObjectReference->cFormType) {
         case Activator:
         case Flora:
             if (!workshop) {
-                result = closeEnough ? NoCommand : CommandActivate;
+                result = playerShouldActivate ? NoCommand : CommandActivate;
                 break;
             }
             result = HasKeyword(*apTarget, workshopKeyword) ? CommandWorkshop : NoCommand;
@@ -138,7 +138,7 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
             if (workshop) {
                 if (HasKeyword(*apTarget, workshopKeyword))
                     result = CommandWorkshop;
-            } else if (closeEnough)
+            } else if (playerShouldActivate)
                 result = NoCommand;
             else {
                 BGSKeyword *keyword = GetPipboyLightOverrideKeyword();
@@ -146,41 +146,41 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
             }
             break;
         case NPC: {
-            Actor *target = apTarget->cFormType == 65 ? static_cast<Actor *>(apTarget) : 0;
+            Actor *pact = apTarget->cFormType == 65 ? static_cast<Actor *>(apTarget) : 0;
             if (workshop)
                 result = NoCommand;
-            else if (target) {
-                bool targetDown = IsDown(target);
+            else if (pact) {
+                bool targetDown = IsDown(pact);
                 bool actorDown = apActor && IsDown(apActor);
                 if (targetDown || actorDown) {
-                    if ((apActor == apTarget || !apActor) && PlayerCanCommandHealTarget(*target)) {
+                    if ((apActor == apTarget || !apActor) && PlayerCanCommandHealTarget(*pact)) {
                         selected = CommandHeal;
                         // Healing bypasses both command restrictions.
                         goto done;
                     }
                     result = NoCommand;
-                } else if (!apActor && GetCanDoFavor(target, false))
+                } else if (!apActor && GetCanDoFavor(pact, false))
                     result = CommandActor;
                 else if (apTarget == apActor) {
-                    if (!GetActorCommandWorkshopState(target))
+                    if (!GetActorCommandWorkshopState(pact))
                         result = CommandActor;
                     else {
                         ActorValueInfo *waiting = ActorValue::QInstance().pWAITING_FOR_PLAYER;
-                        if (target->GetActorValue(*waiting) < 1.0f &&
-                            (IsFollowing(target, playerCharacter) ||
-                             GetPackageSetAsPcurrent(target) ==
-                                 ComputePlayerOnElevatorOverridePackage(GetNPC(target), target)))
+                        if (pact->GetActorValue(*waiting) < 1.0f &&
+                            (IsFollowing(pact, playerCharacter) ||
+                             GetPackageSetAsPcurrent(pact) ==
+                                 ComputePlayerOnElevatorOverridePackage(GetNPC(pact), pact)))
                             result = CommandFollow;
                         else
                             result = CommandWait;
                     }
-                } else if (!apActor || closeEnough)
+                } else if (!apActor || playerShouldActivate)
                     result = NoCommand;
-                else if (IsDead(target))
+                else if (IsDead(pact))
                     result = CommandTake;
-                else if (GetShouldAttackActor(target, playerCharacter, -1))
+                else if (GetShouldAttackActor(pact, playerCharacter, -1))
                     result = CommandAttack;
-                else if (HasFlag(target, 1) && SeatAvailableOnMount(this, target))
+                else if (HasFlag(pact, 1) && SeatAvailableOnMount(this, pact))
                     result = CommandMount;
                 else
                     result = CommandActivate;

@@ -1115,8 +1115,8 @@ public:
 void CombatThreatMelee::Initialize(const CombatThreatData& arThreatData)
 {
     CombatThreat::Initialize(arThreatData);
-    Actor* actor = arThreatData.pThreat->AsActor();
-    target = actor && actor != TESObjectREFR_pPlayerRefr ? actor->GetCachedCombatTarget() : ActorHandle();
+    Actor* pthreatActor = arThreatData.pThreat->AsActor();
+    target = pthreatActor && pthreatActor != TESObjectREFR_pPlayerRefr ? pthreatActor->GetCachedCombatTarget() : ActorHandle();
 }
 }   // namespace ns_CombatThreatMelee_Initialize
 
@@ -2893,18 +2893,18 @@ extern float fCombatThreatExplosionMinimumRadius_uValue_str;
 
 float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apExplosion)
 {
-    const float value1 = *reinterpret_cast<const float*>(apExplosion + 0x120);
+    const float fdamage = *reinterpret_cast<const float*>(apExplosion + 0x120);
     const float value2 = fCombatThreatExplosionMinimumDamage_uValue_str;
-    if (!(value1 > value2)) {
+    if (!(fdamage > value2)) {
         const float value3 = real_bf800000;
         return value3;
     }
     const float value3 = *reinterpret_cast<const float*>(apExplosion + 0x128);
     const float value4 = *reinterpret_cast<const float*>(apExplosion + 0x124);
-    const float callResult1 = CombatFormulas_CalcExplosionDamageDistance(value4, value3, value1, value2);
+    const float fradius = CombatFormulas_CalcExplosionDamageDistance(value4, value3, fdamage, value2);
     const float value6 = fCombatThreatExplosionMinimumRadius_uValue_str;
-    if (callResult1 > value6) {
-        return callResult1;
+    if (fradius > value6) {
+        return fradius;
     }
     const float value7 = real_bf800000;
     return value7;
@@ -5101,15 +5101,15 @@ void HashMap::BSTScatterTableBase_KillTable_CombatThreat(void (*aFunctor)(HashMa
 {
 	if (m_entries)
 	{
-		HashMapEntry* entry = m_entries;
-		for (uint32_t count = m_capacity; count; ++entry)
+		HashMapEntry* pentry = m_entries;
+		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
-			--count;
-			if (entry->m_next)
+			--uisize;
+			if (pentry->m_next)
 			{
-				aFunctor(entry, &entry->m_value);
-				CombatThreat* object = entry->m_value.m_object;
-				entry->m_next = 0;
+				aFunctor(pentry, &pentry->m_value);
+				CombatThreat* object = pentry->m_value.m_object;
+				pentry->m_next = 0;
 				if (object)
 					object->DecRefCount();
 			}
@@ -8366,7 +8366,7 @@ struct BSTScatterTable {
 
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
     uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    ScatterEntry* poldTable = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
@@ -8388,19 +8388,19 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
         }
     }
 
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
+    if (poldTable) {
+        ScatterEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatThreat
@@ -8527,12 +8527,12 @@ ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_NiPointer_CombatT
             {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(hash, entry->key, 0);
-                ScatterEntry* previous = &entries[hash & (capacity - 1)];
-                if (previous != entry)
+                ScatterEntry* pprev = &entries[hash & (capacity - 1)];
+                if (pprev != entry)
                 {
-                    while (previous->next != entry)
-                        previous = previous->next;
-                    previous->next = sentinel;
+                    while (pprev->next != entry)
+                        pprev = pprev->next;
+                    pprev->next = sentinel;
                 }
                 removed = entry;
                 ++entry;
@@ -8594,29 +8594,29 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAlloc
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* bucket = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatThreat(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket) {
-                    home = home->next;
+                while (pcoll->next != phead) {
+                    pcoll = pcoll->next;
                 }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }

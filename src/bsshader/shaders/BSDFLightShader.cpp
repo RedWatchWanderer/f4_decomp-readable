@@ -312,9 +312,9 @@ bool BSShader_BeginTechnique(BSDFLightShader* shader, uint32_t vertexTechnique, 
 // src: RTTI (owning class); reasoned name from selecting shaders and recording the active technique.
 bool BSDFLightShader::SetupTechnique(uint32_t auiCurrentPass)
 {
-    const uint32_t vertexTechnique = BSDFLightShaderMacros_GetVertexShaderID(auiCurrentPass);
+    const uint32_t uivsid = BSDFLightShaderMacros_GetVertexShaderID(auiCurrentPass);
     const uint32_t pixelTechnique = BSDFLightShaderMacros_GetPixelShaderID(auiCurrentPass);
-    const bool configured = BSShader_BeginTechnique(this, vertexTechnique, 0, 0, pixelTechnique);
+    const bool configured = BSShader_BeginTechnique(this, uivsid, 0, 0, pixelTechnique);
     if (configured) {
         ActiveTechnique* activeTechnique = reinterpret_cast<ActiveTechnique*>(
             this + 0x118);
@@ -422,10 +422,10 @@ extern void BSDFLightShader_SetupPointLightTransforms(BSDFLightShader *, BSLight
 extern void BSGraphics_CheckCurrentThread();
 // src: PC_PDB_2019 0x1428c31a0
 bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
-    unsigned vs = BSDFLightShaderMacros_GetVertexShaderID(260);
-    unsigned ps = BSDFLightShaderMacros_GetPixelShaderID(260);
-    bool success = BSShader_BeginTechnique(this, vs, 0, 0, ps);
-    if (success) {
+    unsigned uivsid = BSDFLightShaderMacros_GetVertexShaderID(260);
+    unsigned uipsid = BSDFLightShaderMacros_GetPixelShaderID(260);
+    bool bok = BSShader_BeginTechnique(this, uivsid, 0, 0, uipsid);
+    if (bok) {
         ShadowState &raster = shadowState();
         if (raster.cullMode != 1) {
             raster.dirty |= 4;
@@ -446,23 +446,23 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
             blend.dirty |= 16;
             blend.alphaMode = 0;
         }
-        ConstantGroup *group = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer,BSShader_pCurrentVertexShader,BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-        BSDFLightShader_SetupPointLightTransforms(this, apLight, group);
+        ConstantGroup *pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer,BSShader_pCurrentVertexShader,BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+        BSDFLightShader_SetupPointLightTransforms(this, apLight, pvertexGroup);
         BSGraphics_CheckCurrentThread();
-        if (group->buffer)
-            BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->buffer, 0);
+        if (pvertexGroup->buffer)
+            BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->buffer, 0);
         BSGraphics_CheckCurrentThread();
         ShadowState &bindings = shadowState();
-        if (group->buffer != bindings.geometryConstantBuffer) {
-            BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &group->buffer);
-            bindings.geometryConstantBuffer = group->buffer;
+        if (pvertexGroup->buffer != bindings.geometryConstantBuffer) {
+            BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pvertexGroup->buffer);
+            bindings.geometryConstantBuffer = pvertexGroup->buffer;
         }
         shadowState().clearTexture(0);
         shadowState().clearTexture(2);
         shadowState().clearTexture(1);
         shadowState().clearTexture(3);
     }
-    return success;
+    return bok;
 }
 }   // namespace ns_BSDFLightShader_SetupPointLightGeometryStencil
 
@@ -622,17 +622,17 @@ void BSDFLightShader::SetupPointLightTransforms(BSLight* apLight, BSGraphics::Co
     BSDFLightShaderVertexConstants_GetSize(0);
     unsigned char slot = BSShader_pCurrentVertexShader->offsets[0x68];
     XMMATRIX& ktoview = slot != 255 ? *reinterpret_cast<XMMATRIX*>(apVertexGroup->pData + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
-    const __m128 origin = viewState().origin;
+    const __m128 kposadjust = viewState().origin;
     const NiTransform& transform = light.m_kWorld;
     const __m128 centerScale = packedPosition(transform);
     XMMATRIX kworld;
     if (apLight->kShape == ::BSLight::BSL_SHAPE_SPHERE)
     {
-        const __m128 size = _mm_set1_ps(light.m_kSpec.r);
-        kworld.r[0] = _mm_mul_ps(DirectX_g_XMIdentityR0, size);
-        kworld.r[1] = _mm_mul_ps(DirectX_g_XMIdentityR1, size);
-        kworld.r[2] = _mm_mul_ps(DirectX_g_XMIdentityR2, size);
-        kworld.r[3] = relativePosition(centerScale, origin);
+        const __m128 kradius = _mm_set1_ps(light.m_kSpec.r);
+        kworld.r[0] = _mm_mul_ps(DirectX_g_XMIdentityR0, kradius);
+        kworld.r[1] = _mm_mul_ps(DirectX_g_XMIdentityR1, kradius);
+        kworld.r[2] = _mm_mul_ps(DirectX_g_XMIdentityR2, kradius);
+        kworld.r[3] = relativePosition(centerScale, kposadjust);
     }
     else if (apLight->kShape == ::BSLight::BSL_SHAPE_HEMISPHERE)
     {
@@ -654,7 +654,7 @@ void BSDFLightShader::SetupPointLightTransforms(BSLight* apLight, BSGraphics::Co
         kworld.r[0] = _mm_mul_ps(axisX, _mm_shuffle_ps(extent, extent, 0));
         kworld.r[1] = _mm_mul_ps(axisY, _mm_shuffle_ps(extent, extent, 0x55));
         kworld.r[2] = _mm_mul_ps(axisZ, _mm_shuffle_ps(extent, extent, 0xaa));
-        kworld.r[3] = relativePosition(kworld.r[3], origin);
+        kworld.r[3] = relativePosition(kworld.r[3], kposadjust);
     }
     else
     {
@@ -928,9 +928,9 @@ __forceinline XMVECTOR &AsVector(float *p) {
 // src: PC_PDB_2019 0x1428c37a0
 bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int auiTechnique, bool abSetupState) {
     uiCurrentTechniqueID = auiTechnique;
-    unsigned int uiVertexShader = BSDFLightShaderMacros_GetVertexShaderID(auiTechnique);
-    unsigned int uiPixelShader = BSDFLightShaderMacros_GetPixelShaderID(auiTechnique);
-    bool bResult = BeginTechnique(uiVertexShader, 0, 0, uiPixelShader);
+    unsigned int uivsid = BSDFLightShaderMacros_GetVertexShaderID(auiTechnique);
+    unsigned int uipsid = BSDFLightShaderMacros_GetPixelShaderID(auiTechnique);
+    bool bResult = BeginTechnique(uivsid, 0, 0, uipsid);
     if (bResult) {
         if (abSetupState) {
             if (apLight->bStencilVolume) {
@@ -954,12 +954,12 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
         float *pPosition = PixelConstant(pPixelGroup, 1, auiTechnique);
         float *pColor = PixelConstant(pPixelGroup, 2, auiTechnique);
         XMVECTOR kPosAdjust = CurrentState().kPosAdjust;
-        XMVECTOR kPos = _mm_sub_ps(_mm_load_ps(pLight->kWorld.translate), kPosAdjust);
-        // Not PDB locals (kPosAdjust, kPos, vRadius, kview): the listing loads the radius at +0x3c2, before the
+        XMVECTOR klightLoc = _mm_sub_ps(_mm_load_ps(pLight->kWorld.translate), kPosAdjust);
+        // Not PDB locals (kPosAdjust, klightLoc, vRadius, kview): the listing loads the radius at +0x3c2, before the
         // subtract, and keeps the view rows in xmm12-xmm15 for the whole function.
         XMVECTOR vRadius = _mm_set_ss(pLight->fRadius);
         XMMATRIX kview = CurrentState().kViewMat;
-        AsVector(pPosition) = XMVectorInsertW(XMVector3TransformCoord(kPos, kview), vRadius);
+        AsVector(pPosition) = XMVectorInsertW(XMVector3TransformCoord(klightLoc, kview), vRadius);
         // Not a PDB local: the by-value copy is what brings the rbp frame of the listing (lea rbp at +0x0d).
         NiColor kDiffuse = pLight->kDiffuse;
         float fFade = apLight->fLODDimmer;
@@ -985,10 +985,10 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
             float *pRatio = PixelConstant(pPixelGroup, 15, auiTechnique);
             *reinterpret_cast<XMFLOAT4 *>(pRatio) = XMFLOAT4(fWidthRatio, fHeightRatio, 0.0f, 0.0f);
         }
-        float *pAttenuation = PixelConstant(pPixelGroup, 3, auiTechnique);
-        pAttenuation[0] = pLight->kAttenuation[0];
-        pAttenuation[1] = pLight->kAttenuation[1];
-        pAttenuation[2] = pLight->kAttenuation[2];
+        float *patten = PixelConstant(pPixelGroup, 3, auiTechnique);
+        patten[0] = pLight->kAttenuation[0];
+        patten[1] = pLight->kAttenuation[1];
+        patten[2] = pLight->kAttenuation[2];
         if (apLight->kShape == ::BSLight::BSL_SHAPE_CONE) {
             float *pSpotDirection = PixelConstant(pPixelGroup, 5, auiTechnique);
             XMVECTOR kDirection = XMVector3TransformCoord(pLight->kWorld.rotate[0], kview);

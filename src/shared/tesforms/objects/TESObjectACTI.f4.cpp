@@ -461,9 +461,9 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
   case CHUNK_EDID: {
     MemoryContext context(0x62);
     MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
-    char *buffer = scrap.pPtr;
-    apFile->GetChunkData(buffer, apFile->uiChunkSize);
-    SetFormEditorID(buffer);
+    char *pMessage = scrap.pPtr;
+    apFile->GetChunkData(pMessage, apFile->uiChunkSize);
+    SetFormEditorID(pMessage);
     break;
   }
   case CHUNK_FULL:
@@ -478,9 +478,9 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
   case CHUNK_OBTE:
   case CHUNK_OBML:
   case CHUNK_OBLT: {
-    BGSMod::Template::Items *pItems = GetObjectTemplate();
-    if (pItems)
-      pItems->Load(apFile);
+    BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+    if (ptemplate)
+      ptemplate->Load(apFile);
     break;
   }
   case CHUNK_ATTX:
@@ -597,11 +597,11 @@ bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSo
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
-    if (result) {
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    if (bres) {
         TESObjectACTIDefs_RadioReceiverData_LoadFrom(a_target, &buffer);
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x14032b300  shared/formcomponents/TESForm.h:231

@@ -443,17 +443,17 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
     hknpBSCharacterRigidBody* character = static_cast<hknpBSCharacterRigidBody*>(apCharacterRB);
     if (apCollideOut) {
         hknpBodyId charRbBodyId = GetBodyIdImpl();
-        const hknpBSWorld* world = static_cast<hknpBSWorld*>(apCharacterRB->m_world);
+        const hknpBSWorld* pphysicsWorld = static_cast<hknpBSWorld*>(apCharacterRB->m_world);
         for (ContactPointInfo& contact : character->DynamicBodyContactA) {
-            const hknpBody& body = world->getBody(contact.m_otherBodyId);
-            const hknpMotion& motion = world->getMotion(body.m_motionId);
+            const hknpBody& body = pphysicsWorld->getBody(contact.m_otherBodyId);
+            const hknpMotion& motion = pphysicsWorld->getMotion(body.m_motionId);
             bool constrain = true;
             if ((body.m_collisionFilterInfo & 0x7f) == 30) {
                 if (TestFlag(27))
                     continue;
                 if (iFlags & 0x10004000)
                     constrain = false;
-                bhkCharacterController* other = bhkCharacterController_GetCharController(world, contact.m_otherBodyId);
+                bhkCharacterController* other = bhkCharacterController_GetCharController(pphysicsWorld, contact.m_otherBodyId);
                 if (other) {
                     if (character->pDeferredCommands) {
                         HandleBumpedCharacterCmd cmd;
@@ -523,11 +523,11 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
             if (!bsupported || OutVelocity(2) <= 0.0f)
                 iFlags &= ~0x2000;
             else {
-                hkVector4f direction = velocity;
-                float length = direction.length<3>().getReal();
+                hkVector4f velocityDirection = velocity;
+                float length = velocityDirection.length<3>().getReal();
                 if (length > 0.0f && hkSupportNorm(2) >= fMaxSlope) {
-                    direction.m_quad = _mm_mul_ps(_mm_set1_ps(1.0f / length), direction.m_quad);
-                    if (direction.dot<3>(hkSupportNorm).getReal() <= 0.05f)
+                    velocityDirection.m_quad = _mm_mul_ps(_mm_set1_ps(1.0f / length), velocityDirection.m_quad);
+                    if (velocityDirection.dot<3>(hkSupportNorm).getReal() <= 0.05f)
                         iFlags &= ~0x2000;
                 }
             }
@@ -557,7 +557,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
     eSupportMaterial = 0;
     eSupportLayer = 0;
     hknpCharacterProxy::Contact contact;
-    hkVector4f normal = g_vectorfConstants_2_m128_f32_0;
+    hkVector4f avgSupportNorm = g_vectorfConstants_2_m128_f32_0;
     bool foundSupport = false;
     for (int i = 0; i < PointCollector.getNumHits(); ++i) {
         const hknpCollisionResult& hit = PointCollector.getHits()[i];
@@ -573,12 +573,12 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
             bhkCharacterController_SetSupportMaterial(this, contact);
             bhkCharacterController_SetSupportBody(this, bhkNPCollisionObject_Getbhk_bhkWorld(GetWorldImpl(), hit.m_hitBodyInfo.m_bodyId));
             foundSupport = true;
-            normal.add(hit.m_normal);
+            avgSupportNorm.add(hit.m_normal);
         }
     }
     if (foundSupport) {
-        normal.normalizeIfNotZero<3>();
-        hkSupportNorm = normal;
+        avgSupportNorm.normalizeIfNotZero<3>();
+        hkSupportNorm = avgSupportNorm;
     }
     if (TestFlag(4))
         iFlags |= 0x400;

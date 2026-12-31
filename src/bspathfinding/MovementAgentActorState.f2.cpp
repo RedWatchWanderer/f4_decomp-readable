@@ -36,14 +36,14 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
     CurrentFaceTarget.ComputeTargetAngle(*state,targetAngle);
     float heading=targetAngle.z;
     if(pRegisterInterface) {
-        PathQuery* source=pRegisterInterface->Query(IMovementQueryPathFollowing_TypeString);
-        if(source && source->methods->GetPathTangent(source,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) heading=pathTangent.GetZAngleFromVector();
+        PathQuery* pqueryPath=pRegisterInterface->Query(IMovementQueryPathFollowing_TypeString);
+        if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) heading=pathTangent.GetZAngleFromVector();
     }
-    float delta=heading-targetAngle.z;
-    if(delta>real_40490fdb) delta=fmodf(delta-real_c0490fdb,real_40c90fdb)-real_40490fdb;
-    else if(delta<real_c0490fdb) delta=fmodf(delta-real_c0490fdb,real_40c90fdb)+real_40490fdb;
+    float fpathAngleDelta=heading-targetAngle.z;
+    if(fpathAngleDelta>real_40490fdb) fpathAngleDelta=fmodf(fpathAngleDelta-real_c0490fdb,real_40c90fdb)-real_40490fdb;
+    else if(fpathAngleDelta<real_c0490fdb) fpathAngleDelta=fmodf(fpathAngleDelta-real_c0490fdb,real_40c90fdb)+real_40490fdb;
     float threshold=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
-    return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(delta)<threshold || !state->CanMoveBackwards()));
+    return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<threshold || !state->CanMoveBackwards()));
 }
 }   // namespace ns_MovementAgentActorState_CanIgnoreFaceTarget
 
@@ -200,17 +200,17 @@ void MovementAgentActorState::ComputeOutputAngle(const NiPoint3A& arTargetAngle_
     arOutputAngle_WS = arTargetAngle_WS;
     NiPoint3A lastFrameOrientation_WS = NiPoint3_ZERO;
     pMovementState->DoGetEulerAngles(lastFrameOrientation_WS);
-    float fDeltaAngle = BSAngleWrap(arTargetAngle_WS.z - lastFrameOrientation_WS.z);
+    float fdeltaAngle = BSAngleWrap(arTargetAngle_WS.z - lastFrameOrientation_WS.z);
 
     switch (eState) {
     case STATE_FACE_TARGET_MATCHED:
-        if (fDeltaAngle < -CurrentFaceTarget.fAngleToleranceCCW || fDeltaAngle > CurrentFaceTarget.fAngleToleranceCW)
+        if (fdeltaAngle < -CurrentFaceTarget.fAngleToleranceCCW || fdeltaAngle > CurrentFaceTarget.fAngleToleranceCW)
             eState = STATE_MATCHING_FACE_TARGET;
         else
             arOutputAngle_WS.z = lastFrameOrientation_WS.z;
         break;
     case STATE_MATCHING_FACE_TARGET:
-        if (fabsf(fDeltaAngle) <= fSmallAngleS_MovementAgentActorState)
+        if (fabsf(fdeltaAngle) <= fSmallAngleS_MovementAgentActorState)
             eState = STATE_FACE_TARGET_MATCHED;
         break;
     }

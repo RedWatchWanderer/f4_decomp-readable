@@ -252,13 +252,13 @@ void UpdateGrenadeTrajectory() {
             params.Color.g = ((iPerkGrenadeTrajectorySplineColor_uValue_str >> 8) & 0xff) * real_3b808081;
             params.Color.b = (static_cast<unsigned short>(iPerkGrenadeTrajectorySplineColor_uValue_str >> 16) & 0xff) * real_3b808081;
             BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve(node, params, trajectory, 0, true, false);
-            NiAlphaProperty *alpha = new NiAlphaProperty;
-            alpha->m_uFlags |= 0x200;
-            (&alpha->m_ucAlphaTestRef)[0] = 0xff;
-            node->AttachProperty(alpha);
-            BSLightingShaderProperty *lighting = BSLightingShaderProperty_FindPerPixelLighting(node);
-            if (lighting)
-                BSShaderProperty_SetFlag(lighting, 9, false);
+            NiAlphaProperty *palpha = new NiAlphaProperty;
+            palpha->m_uFlags |= 0x200;
+            (&palpha->m_ucAlphaTestRef)[0] = 0xff;
+            node->AttachProperty(palpha);
+            BSLightingShaderProperty *plightingShader = BSLightingShaderProperty_FindPerPixelLighting(node);
+            if (plightingShader)
+                BSShaderProperty_SetFlag(plightingShader, 9, false);
             NiPointer<NiNode> parent = Get3D(spgrenadeTrajectory)->AsNode();
             parent->SetAppCulled(false);
             NiAVObject *named = BSUtilities_GetObjectByName(parent, GrenadeTrajectoryNameC, true, true);

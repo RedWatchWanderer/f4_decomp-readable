@@ -510,14 +510,14 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     VF(void (*)(Actor*, bool), a, 0x280)(a, true);
     bhkWorld* world;
     if (a->pParentCell && (world = a->pParentCell->GetHavokWorld()) != 0) {
-        bool rag = a->pRace ? (bool)((a->pRace->uiFlags >> 18) & 1) : false;
+        bool bragdollInWorldRace = a->pRace ? (bool)((a->pRace->uiFlags >> 18) & 1) : false;
         bool pc = Actor_ShouldBeRagdolled(a);
-        TESPackage* q = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(a->pCurrentProcess) : 0;
-        bool big = (q && (bool)((q->usPackFlags >> 13) & 1)) ? true : false;
+        TESPackage* ppack = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(a->pCurrentProcess) : 0;
+        bool big = (ppack && (bool)((ppack->usPackFlags >> 13) & 1)) ? true : false;
         bool keyed = false;
         bool attach = true;
         bool moving = State(a) != 0;
-        if (moving || (a->actorState.uiState2 & 1) || (a->actorState.uiState1 & 0x1e00000) == 0xc00000 || big || (rag && !pc)) {
+        if (moving || (a->actorState.uiState2 & 1) || (a->actorState.uiState1 & 0x1e00000) == 0xc00000 || big || (bragdollInWorldRace && !pc)) {
             bool t = true;
             attach = t;
             keyed = t;
@@ -539,11 +539,11 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (obj) {
             bhkWorld* wfn = world;
             BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(obj, &wfn);
-            int layer = (State(a) != 0 || rag) ? 0x21 : 8;
+            int layer = (State(a) != 0 || bragdollInWorldRace) ? 0x21 : 8;
             if (pc) layer = !IsDead(a, true) ? 8 : 0x20;
             int motion = pc ? 1 : 2;
-            void* extra = TESObjectREFR_GetDismembered(a, BGSBodyPartDefs::LIMB_COUNT) ? BSUtilities_GetObjectByName(obj, &FixedStrings_strLimbNodeName, true, true) : 0;
-            BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(extra, EmptyLambda());
+            void* pseveredRoot = TESObjectREFR_GetDismembered(a, BGSBodyPartDefs::LIMB_COUNT) ? BSUtilities_GetObjectByName(obj, &FixedStrings_strLimbNodeName, true, true) : 0;
+            BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(pseveredRoot, EmptyLambda());
             uint32_t grp;
             if (!Actor_IsOnMount(a)) {
                 Ctrl* fc2 = (Ctrl*)GetController(a);
@@ -595,10 +595,10 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 uint8_t removeRagdollFunc = 0;
                 Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor>(&a->animGraphHolder, &removeRagdollFunc);
             }
-            if (extra) {
-                bhkWorld_AddObjects(a->pParentCell->GetHavokWorld(), extra, true, false, 0, true, 0);
-                bhkWorld_SetMotion(extra, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
-                bhkUtilFunctions_SetLayerAndSync(extra, L_DEADBIP, true);
+            if (pseveredRoot) {
+                bhkWorld_AddObjects(a->pParentCell->GetHavokWorld(), pseveredRoot, true, false, 0, true, 0);
+                bhkWorld_SetMotion(pseveredRoot, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
+                bhkUtilFunctions_SetLayerAndSync(pseveredRoot, L_DEADBIP, true);
             }
         }
         if (cc) bhkCharacterController_SetWorld(cc, attach ? world : 0);

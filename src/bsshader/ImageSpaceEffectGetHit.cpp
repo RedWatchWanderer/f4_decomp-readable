@@ -256,25 +256,25 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
-    ImageSpaceShaderParam* shader;
+    ImageSpaceShaderParam* pparam;
     if (memory)
-        shader = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
+        pparam = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
     else
-        shader = 0;
+        pparam = 0;
 
     CameraPrefix* camera = apManager->pEffectList_m_pBase->camera;
-    CameraBase* base = camera ? reinterpret_cast<CameraBase*>(camera - 1)
+    CameraBase* pshader = camera ? reinterpret_cast<CameraBase*>(camera - 1)
                                         : reinterpret_cast<CameraBase*>(0);
-    uint32_t first = base->first;
-    uint32_t second = base->second;
+    uint32_t first = pshader->first;
+    uint32_t second = pshader->second;
 
-    ImageSpaceShaderParam_ResizeConstantGroup(shader, static_cast<int>(first - 1), static_cast<int>(second));
+    ImageSpaceShaderParam_ResizeConstantGroup(pparam, static_cast<int>(first - 1), static_cast<int>(second));
 
-    SetInput(effect, 3, shader);
+    SetInput(effect, 3, pparam);
     ImageSpaceEffect_SetEffectInputs_2(effect, 3, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 
-    void* target = reinterpret_cast<CameraPrefix*>(base) + 1;
-    ImageSpaceEffect_SetEffect(effect, 3, target, shader, 0);
+    void* target = reinterpret_cast<CameraPrefix*>(pshader) + 1;
+    ImageSpaceEffect_SetEffect(effect, 3, target, pparam, 0);
 }
 }   // namespace ns_ImageSpaceEffectGetHit_Setup
 

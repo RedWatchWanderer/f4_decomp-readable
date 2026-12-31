@@ -142,10 +142,10 @@ inline void OffsetFrom(const NiPoint3& arPoint, const NiPoint3A& arCenter, NiPoi
 // src: PC_PDB_2019 0x14075bf80
 bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* apObstacle)
 {
-    bhkNPCollisionObject* pColObj = apObstacle->pColObj;
-    if (!pColObj || !pColObj->GetBodyId().isValid())
+    bhkNPCollisionObject* pcolObj = apObstacle->pColObj;
+    if (!pcolObj || !pcolObj->GetBodyId().isValid())
         return false;
-    const hknpBody* pBody = pColObj->GetBody();
+    const hknpBody* pBody = pcolObj->GetBody();
     if (!pBody)
         return false;
 

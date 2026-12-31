@@ -171,9 +171,9 @@ void Disable(TESObjectREFR *self) {
   if (!hasParent && !(self->sInGameFormFlags & 1))
     BGSLocation_SetRefMetaDataFlag(self->iFormID, 1, true);
   if (self->IsWater()) {
-    void *water = ExtraDataList_GetWater(self->spExtraList.pPtr);
-    if (water)
-      BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(water, true);
+    void *pwater = ExtraDataList_GetWater(self->spExtraList.pPtr);
+    if (pwater)
+      BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(pwater, true);
   }
   if (TESObjectREFR_IsFurniture(self) && self->data.pObjectReference &&
       reinterpret_cast<TESForm *>(self->data.pObjectReference)->cFormType == 0x2a &&
@@ -196,40 +196,40 @@ void Disable(TESObjectREFR *self) {
   self->SetAltered(true);
   TESForm_SetDisabled(self, true);
   TESObjectREFR_SetSceneDialogueActionsComplete(self);
-  Actor *actor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
-  if (actor && actor->pCurrentProcess) {
-    actor->uiMoreFlags &= ~0x400;
-    if (AIProcess_QPlayerActivationQueued(actor->pCurrentProcess) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued &&
+  Actor *pactor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
+  if (pactor && pactor->pCurrentProcess) {
+    pactor->uiMoreFlags &= ~0x400;
+    if (AIProcess_QPlayerActivationQueued(pactor->pCurrentProcess) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle == BSUntypedPointerHandle_21_5_hNull) {
       DialogueMenuUtils_CloseMenu();
       BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued = false;
     }
-    Actor_DispelPermanentMagic(actor, true, true, true, true, true);
-    MagicTarget_Dispel_bool(actor, false);
-    methods(actor)->stopCombat(actor);
-    if (actor->nLifeState == 1)
-      Actor_DoDeathStuff(actor);
+    Actor_DispelPermanentMagic(pactor, true, true, true, true, true);
+    MagicTarget_Dispel_bool(pactor, false);
+    methods(pactor)->stopCombat(pactor);
+    if (pactor->nLifeState == 1)
+      Actor_DoDeathStuff(pactor);
     ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    int type = Actor_GetCurrentProcessType(actor);
+    int type = Actor_GetCurrentProcessType(pactor);
     ActorHandle actorHandle;
-    ProcessLists_RemoveReference(processLists, *Actor_GetActorHandle(actor, &actorHandle), type);
+    ProcessLists_RemoveReference(processLists, *Actor_GetActorHandle(pactor, &actorHandle), type);
     if (self->iFormFlags & 0x40000)
       ProcessLists_NullOutTargetRef(BSTSingletonSDMBase_pinstanceS_ProcessLists, self, false);
-    if (actor->pCurrentProcess && actor->pCurrentProcess->CurrentPackage.pPackage) {
-      methods(actor)->endDialogue(actor);
-      Actor_EndInterruptPackage(actor, false);
+    if (pactor->pCurrentProcess && pactor->pCurrentProcess->CurrentPackage.pPackage) {
+      methods(pactor)->endDialogue(pactor);
+      Actor_EndInterruptPackage(pactor, false);
     }
     self->RemoveChange(0x100000);
     self->RemoveChange(0x200000);
-    if (actor->pCurrentProcess) {
-      Actor_RemoveFarSkinObject(actor);
+    if (pactor->pCurrentProcess) {
+      Actor_RemoveFarSkinObject(pactor);
       RefHandle interaction;
-      if (AIProcess_GetOccupiedFurniture(actor->pCurrentProcess, &interaction)->iBits != BSUntypedPointerHandle_21_5_hNull)
-        Actor_StopInteractingQuick(actor, true, true, true);
-      Actor_DeleteCurrentProcess(actor);
+      if (AIProcess_GetOccupiedFurniture(pactor->pCurrentProcess, &interaction)->iBits != BSUntypedPointerHandle_21_5_hNull)
+        Actor_StopInteractingQuick(pactor, true, true, true);
+      Actor_DeleteCurrentProcess(pactor);
     }
-    Actor_DestroyMovementController(actor);
-    Actor_ForceMovementControllerToNotHigh(actor);
+    Actor_DestroyMovementController(pactor);
+    Actor_ForceMovementControllerToNotHigh(pactor);
   }
   PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2, self);
   RefList *child = TESObjectREFR_GetEnableStateChildList(self);
@@ -251,10 +251,10 @@ void Disable(TESObjectREFR *self) {
     } else
       removeHead(child);
   }
-  RefList *dropped = ExtraDataList_GetDroppedItemList(self->spExtraList.pPtr);
-  while (dropped && !BSSimpleList_IsEmpty(dropped)) {
+  RefList *pdroplist = ExtraDataList_GetDroppedItemList(self->spExtraList.pPtr);
+  while (pdroplist && !BSSimpleList_IsEmpty(pdroplist)) {
     NiPointer<TESObjectREFR> spdropref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(dropped->m_item, spdropref);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pdroplist->m_item, spdropref);
     // Q14: Bind the resolved pointer by reference through the dropper reset.
     TESObjectREFR *const &ref = spdropref.m_pObject;
     if (ref) {
@@ -265,6 +265,6 @@ void Disable(TESObjectREFR *self) {
       ref->SetAltered(true);
       methods(ref)->set3D(ref, 0, true);
     }
-    removeHead(dropped);
+    removeHead(pdroplist);
   }
 }

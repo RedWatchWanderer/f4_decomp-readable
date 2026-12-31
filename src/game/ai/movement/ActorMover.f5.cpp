@@ -324,13 +324,13 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, float afAngleToleranc
 	deltaToTarget = aTargetPoint - pActor->Pos;
 	if (deltaToTarget.x != 0.0f || deltaToTarget.y != 0.0f)
 	{
-		float fDelta = pActor->GetHeading() - deltaToTarget.GetZAngleFromVector();
-		if (fDelta > 3.14159274f)
-			fDelta = fmodf(fDelta - -3.14159274f, 6.28318548f) - 3.14159274f;
-		else if (fDelta < -3.14159274f)
-			fDelta = fmodf(fDelta - -3.14159274f, 6.28318548f) + 3.14159274f;
+		float fdelta = pActor->GetHeading() - deltaToTarget.GetZAngleFromVector();
+		if (fdelta > 3.14159274f)
+			fdelta = fmodf(fdelta - -3.14159274f, 6.28318548f) - 3.14159274f;
+		else if (fdelta < -3.14159274f)
+			fdelta = fmodf(fdelta - -3.14159274f, 6.28318548f) + 3.14159274f;
 
-		if (fabsf(fDelta) > afAngleTolerance)
+		if (fabsf(fdelta) > afAngleTolerance)
 		{
 			AllocationTagScope tagScope(0x4a);
 			BSTSmartPointer<PathingRequestRotate> spRequest(new PathingRequestRotate);
@@ -345,9 +345,9 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, float afAngleToleranc
 			BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
 			if (spController)
 			{
-				IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->QueryMovementInterface(IMovementSetGoal::TypeString));
-				if (pSetGoal)
-					pSetGoal->SetGoal(spRequest);
+				IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->QueryMovementInterface(IMovementSetGoal::TypeString));
+				if (psetGoal)
+					psetGoal->SetGoal(spRequest);
 			}
 			bRetVal = true;
 		}

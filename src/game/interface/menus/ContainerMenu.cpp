@@ -329,9 +329,9 @@ void ContainerMenu::AddTempFusionCore()
     if (spcontainer != 0)
     {
         Object2* value2 = (Object2*)spcontainer;
-        void* result2 = PowerArmor_GetDefaultBatteryObject();
+        void* pfusionObject = PowerArmor_GetDefaultBatteryObject();
         void* value11 = 0;
-        if (result2 != 0)
+        if (pfusionObject != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -344,7 +344,7 @@ void ContainerMenu::AddTempFusionCore()
                 void* result5 = ExtraDataList_ctor(result4);
                 value7 = result5;
             }
-            BGSInventoryItem_ctor_ExtraDataList(newItem, result2, value7, 1);
+            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, value7, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, newItem);
             bAddedTempItems = 1;
             BGSInventoryItem_dtor(newItem);
@@ -534,20 +534,20 @@ struct ContainerMenu
 
 bool ContainerMenu::ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* arItem, uint32_t auiStackID)
 {
-    bool result = false;
-    Stack* form = BGSInventoryItem_GetStackAt(arItem, auiStackID);
-    if (eMode == 2 && form && form->IsBit5())
+    bool bresult = false;
+    Stack* pstack = BGSInventoryItem_GetStackAt(arItem, auiStackID);
+    if (eMode == 2 && pstack && pstack->IsBit5())
     {
         TESObjectWEAP* obj = arItem->pObject;
-        TESObjectWEAP* ref = obj->cFormType == 0x2b ? obj : 0;
-        if (ref && (uint8_t)(ref->WeaponData_eType - 10) <= 1)
+        TESObjectWEAP* pweapon = obj->cFormType == 0x2b ? obj : 0;
+        if (pweapon && (uint8_t)(pweapon->WeaponData_eType - 10) <= 1)
         {
-            BGSProjectile* r = TESObjectWEAP_GetProjectile(ref, ref->WeaponData_pAmmo, 0);
+            BGSProjectile* r = TESObjectWEAP_GetProjectile(pweapon, pweapon->WeaponData_pAmmo, 0);
             if (r && r->Data_pExplosionType)
-                result = true;
+                bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_ContainerMenu_IsPlantedExplosiveWeapon
 
@@ -763,9 +763,9 @@ struct MergeEntryFunctor
 BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_7c9e9ead_operator_call(const InventoryUserUIInterfaceEntry& arOldEntry) const
 {
     bool bFound = false;
-    for (uint32_t i = 0; !bFound && i < pEntries->size; ++i)
+    for (uint32_t uientryIndex = 0; !bFound && uientryIndex < pEntries->size; ++uientryIndex)
     {
-        InventoryUserUIInterfaceEntry& kExisting = (*pEntries)[i];
+        InventoryUserUIInterfaceEntry& kExisting = (*pEntries)[uientryIndex];
         if (arOldEntry.uiObjectID == kExisting.uiObjectID)
         {
             for (uint16_t usStackID : arOldEntry.StackIDs)
@@ -871,9 +871,9 @@ struct MergeEntryFunctor
 BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arOldEntry) const
 {
     bool bFound = false;
-    for (uint32_t i = 0; !bFound && i < pEntries->size; ++i)
+    for (uint32_t uientryIndex = 0; !bFound && uientryIndex < pEntries->size; ++uientryIndex)
     {
-        InventoryUserUIInterfaceEntry& kExisting = (*pEntries)[i];
+        InventoryUserUIInterfaceEntry& kExisting = (*pEntries)[uientryIndex];
         if (arOldEntry.uiObjectID == kExisting.uiObjectID)
         {
             for (uint16_t usStackID : arOldEntry.StackIDs)
@@ -1028,7 +1028,7 @@ struct ContainerMenu_lambda_93da2d36_operator_call
 // <lambda_93da2d36e23b39daac013e5d6cc4ebb1>::operator() in ContainerMenu.cpp
 BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator()(const InventoryUserUIInterfaceEntry& arEntry) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (pItem)
     {
@@ -1041,11 +1041,11 @@ BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator
                 reinterpret_cast<const ComponentArrayHeader*>(pMisc->pComponentDataA)->uiSize != 0)
             {
                 if (pThis->TransferItem(arEntry, 0xFFFFFFFF, false) == ContainerMenu::TR_FAILED)
-                    eResult = BSContainer::kStop;
+                    eresult = BSContainer::kStop;
             }
         }
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_ContainerMenu_lambda_93da2d36_operator_call
 
@@ -1622,10 +1622,10 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int aP0, unsi
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned int)aP0;
@@ -1633,7 +1633,7 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int aP0, unsi
 	v1->u10 = (unsigned int)aP2;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_nsContainerMenu
 
@@ -2104,13 +2104,13 @@ extern Registry* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owner, Source* arFunctor)
 {
     Owner* self = owner;
-    Collection* collection = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_RequestInventoryItem(owner);
-    if (collection)
+    Collection* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_RequestInventoryItem(owner);
+    if (apItem)
     {
         uint32_t first = 0;
         uint32_t uiitemStackID = 0;
         CountVisitor visitor = { self, &first, &uiitemStackID, arFunctor };
-        collection->BGSInventoryItem_ForEachStack_lambda_e684aac8(visitor);
+        apItem->BGSInventoryItem_ForEachStack_lambda_e684aac8(visitor);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa

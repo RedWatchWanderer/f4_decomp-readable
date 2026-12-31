@@ -682,9 +682,9 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
         arStream.WriteUnsigned32(0);
     }
     avoidance.Write(arStream);
-    const unsigned int count = optionalStarts.size;
-    arStream.WriteUnsigned32(count);
-    for (unsigned int index = 0; index < count; ++index)
+    const unsigned int inumOptionalStarts = optionalStarts.size;
+    arStream.WriteUnsigned32(inumOptionalStarts);
+    for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         optionalStarts[index].Write(arStream);
     arStream.WriteBool(useStartIdleCorrection);
     arStream.WriteBool(straightLinePath);
@@ -1950,19 +1950,19 @@ uint32_t BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest(Arra
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_pArray = pThis;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o8, 0x38);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o8, 0x38);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (idx != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         BSPathingStart* pElem = reinterpret_cast<BSPathingStart*>(
-            reinterpret_cast<uint8_t*>(pThis->m_o0) + static_cast<size_t>(idx) * 0x38);
+            reinterpret_cast<uint8_t*>(pThis->m_o0) + static_cast<size_t>(iindex) * 0x38);
         if (pElem != nullptr) {
             BSPathingLocation_ctor_2(pElem, aValue);
             pElem->Tangent = aValue->Tangent;
         }
     }
 
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest
 
@@ -2667,7 +2667,7 @@ typedef BSTArray<BSPathingStart, BSTArrayHeapAllocator> BSPathingStartArray;
 template <>
 bool BSPathingStartArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		BSPathingStart* pItems = static_cast<BSPathingStart*>(data);
 		if (pItems) {
@@ -2678,14 +2678,14 @@ bool BSPathingStartArray::SetSize(uint32_t aiNewSize)
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPathingStart));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPathingStart));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPathingStart));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPathingStart));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -2693,10 +2693,10 @@ bool BSPathingStartArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetSize
 

@@ -481,17 +481,17 @@ public:
 
 // src: PC_PDB_2019 0x140c4e860
 void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
-  Actor *ptarget = apTarget ? MagicTarget_GetTargetAsActor(apTarget) : 0;
+  Actor *ptargetActor = apTarget ? MagicTarget_GetTargetAsActor(apTarget) : 0;
   BGSObjectInstance spellInstance(reinterpret_cast<TESForm *>(pSpell), 0);
-  BGSObjectInstance targetInstance(ptarget, 0);
+  BGSObjectInstance targetInstance(ptargetActor, 0);
   if (apCaster) {
     BGSEntryPoint_HandleEntryPoint(0x1e, apCaster, &spellInstance, &targetInstance, &fDuration);
     BGSEntryPoint_HandleEntryPoint(0x1d, apCaster, &spellInstance, &targetInstance, &fMagnitude);
   }
-  if (ptarget) {
-    BGSEntryPoint_HandleEntryPoint(0x2a, ptarget, &spellInstance, &fDuration);
-    BGSEntryPoint_HandleEntryPoint(0x29, ptarget, &spellInstance, &fMagnitude);
-    if (ptarget == TESObjectREFR_pPlayerRefr &&
+  if (ptargetActor) {
+    BGSEntryPoint_HandleEntryPoint(0x2a, ptargetActor, &spellInstance, &fDuration);
+    BGSEntryPoint_HandleEntryPoint(0x29, ptargetActor, &spellInstance, &fMagnitude);
+    if (ptargetActor == TESObjectREFR_pPlayerRefr &&
         (pEffect->pEffectSetting->GetFlag(19) || pEffect->pEffectSetting->GetFlag(20))) {
       float magnitudeMult = 1.0f;
       float durationMult = 1.0f;
@@ -1095,18 +1095,18 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pDisplacementSpell, 0);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pSource, 0);
 
-    unsigned count = 0;
-    unsigned position = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    unsigned isaveGameCount = 0;
+    unsigned isaveGameBufferPos = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     for (EffectListIterator node(pHitEffects), end(0); node != end; ++node) {
-        ReferenceEffect *effect = *node;
-        if (effect) {
-            unsigned char chitEffectType = static_cast<unsigned char>(effect->methods->GetType(effect));
+        ReferenceEffect *phitEffect = *node;
+        if (phitEffect) {
+            unsigned char chitEffectType = static_cast<unsigned char>(phitEffect->methods->GetType(phitEffect));
             apSaveGameBuffer->SaveData(&chitEffectType, sizeof(chitEffectType));
-            effect->methods->SaveGame(effect, apSaveGameBuffer);
-            ++count;
+            phitEffect->methods->SaveGame(phitEffect, apSaveGameBuffer);
+            ++isaveGameCount;
         }
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, count, position);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, isaveGameCount, isaveGameBufferPos);
     apSaveGameBuffer->SaveDataEndian(&eConditionStatus, 4, 4, 0);
     apSaveGameBuffer->SaveData(&usUniqueID, sizeof(usUniqueID));
     HitEffectController.methods->SaveGame(&HitEffectController, apSaveGameBuffer);
@@ -1212,9 +1212,9 @@ void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* apLoadGa
     if ((uint8_t)(flags >> 0xc) & 1)
         ActiveEffect_StartSound(root, apLoadGameBuffer);
 
-    for (ListEntry* entry = root->pHitEffects; entry != 0; entry = entry->next)
+    for (ListEntry* plist = root->pHitEffects; plist != 0; plist = plist->next)
     {
-        BSTempEffect* node = entry->node;
+        BSTempEffect* node = plist->node;
         if (node != 0)
         {
             node->FinishLoadGame(apLoadGameBuffer);
@@ -1368,10 +1368,10 @@ void ActiveEffect::SaveActiveEffect(BGSSaveFormBuffer* apSaveGameBuffer) const
     unsigned char ceffectIndex = static_cast<unsigned char>(pSpell->GetEffectItemIndex(pEffect));
     apSaveGameBuffer->SaveData(&ceffectIndex, sizeof(ceffectIndex), 0);
     apSaveGameBuffer->SaveVariableSizedValue(pEffect->pEffectSetting->QEffectArchetype());
-    unsigned int sizePosition = apSaveGameBuffer->StartVariableSizedValue();
+    unsigned int isizePosition = apSaveGameBuffer->StartVariableSizedValue();
     unsigned int dataStart = apSaveGameBuffer->GetBufferPosition();
     SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - dataStart, sizePosition);
+    apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - dataStart, isizePosition);
 }
 }   // namespace ns_ActiveEffect_SaveActiveEffect
 
@@ -1428,20 +1428,20 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
     MagicItem* spell = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(formID));
     unsigned char ceffectIndex = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ceffectIndex, 1, 1);
-    unsigned savedArchetype = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    unsigned effectArchetypeID = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     EffectItem* effect = spell ? spell->GetEffectItemByIndex(ceffectIndex) : 0;
     int archetype = effect ? effect->pEffectSetting->archetype : -1;
     unsigned size = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     unsigned start = apLoadGameBuffer->currentOffset;
     ActiveEffect* result = 0;
-    if (static_cast<unsigned>(archetype) == savedArchetype) {
+    if (static_cast<unsigned>(archetype) == effectArchetypeID) {
         result = ActiveEffectFactory_Activate(0, MagicSystem::CASTING_SOURCE_COUNT, spell, effect, 0, false);
         result->methods->LoadGame(result, apLoadGameBuffer);
     }
     if (apLoadGameBuffer->currentOffset < start + size)
         apLoadGameBuffer->currentOffset = start + size;
     if (!result)
-        SaveGameWarning_char(str_Could_not_load_active_effect_with_effect, ceffectIndex, savedArchetype);
+        SaveGameWarning_char(str_Could_not_load_active_effect_with_effect, ceffectIndex, effectArchetypeID);
     return result;
 }
 }   // namespace ns_ActiveEffect_LoadActiveEffect
@@ -1560,19 +1560,19 @@ int ActiveEffect::Compare(ActiveEffect* apCompare)
 {
 	char		ucompare2[0x100];
 	char		ucompare1[0x100];
-	EffectItem*	pEffect;
+	EffectItem*	pitem;
 
-	pEffect = this->pEffect;
+	pitem = this->pEffect;
 	BSsprintf(ucompare1, 0x100, "%c%.30s%.1f%.1f", 'A',
-		pEffect->GetEffectName().QString(),
-		pEffect->pEffectSetting->IsNoMagnitude() ? 1000.0f : this->GetMagnitude(),
-		pEffect->pEffectSetting->IsNoDuration() ? 1000.0f : this->fDuration);
+		pitem->GetEffectName().QString(),
+		pitem->pEffectSetting->IsNoMagnitude() ? 1000.0f : this->GetMagnitude(),
+		pitem->pEffectSetting->IsNoDuration() ? 1000.0f : this->fDuration);
 
-	pEffect = apCompare->pEffect;
+	pitem = apCompare->pEffect;
 	BSsprintf(ucompare2, 0x100, "%c%.30s%.1f%.1f", 'A',
-		pEffect->GetEffectName().QString(),
-		pEffect->pEffectSetting->IsNoMagnitude() ? 1000.0f : apCompare->GetMagnitude(),
-		pEffect->pEffectSetting->IsNoDuration() ? 1000.0f : apCompare->fDuration);
+		pitem->GetEffectName().QString(),
+		pitem->pEffectSetting->IsNoMagnitude() ? 1000.0f : apCompare->GetMagnitude(),
+		pitem->pEffectSetting->IsNoDuration() ? 1000.0f : apCompare->fDuration);
 
 	return _stricmp(ucompare1, ucompare2);
 }
@@ -1908,14 +1908,14 @@ void ActiveEffect::StartSound() {
     BGSSoundDescriptorForm *sound = EffectSetting_GetSound(GetBaseObject(), MagicSystem::ESSID_HIT);
     if (sound && pTarget && pSpell->table->GetSpellType(pSpell) != 4) {
         BSSoundHandle soundHandle;
-        Actor *actor = MagicTarget_GetTargetAsActor(pTarget);
+        Actor *ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
         bool persistent = (GetBaseObject()->flags & 0x1000) != 0;
-        if (actor) {
-            soundHandle = actor->PlayASound(*sound, true);
-        } else if (TESObjectREFR *target = pTarget->table->GetTargetStatsObject(pTarget)) {
-            const NiPoint3 &position = target->data.Location;
-            float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), position);
-            BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHandle, sound->descriptor, distance, 0x10, 0);
+        if (ptargetActor) {
+            soundHandle = ptargetActor->PlayASound(*sound, true);
+        } else if (TESObjectREFR *ptargetObject = pTarget->table->GetTargetStatsObject(pTarget)) {
+            const NiPoint3 &position = ptargetObject->data.Location;
+            float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), position);
+            BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHandle, sound->descriptor, fdistance, 0x10, 0);
             BSSoundHandle_SetPosition(&soundHandle, position);
             BSSoundHandle_Play(&soundHandle);
         }
@@ -2678,17 +2678,17 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
                 }
             }
 
-            const char* pReplacement = arReplaceFunc(pTagStart + 1, pMember, pLabel);
-            if (pReplacement)
+            const char* pswaptext = arReplaceFunc(pTagStart + 1, pMember, pLabel);
+            if (pswaptext)
             {
                 *pTagStart = 0;
                 aInOutText += pText;
                 unsigned int uiStart = 0;
                 if (bCapitalize)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
-                aInOutText += pReplacement;
-                if (bCapitalize && *pReplacement && !isupper(static_cast<unsigned char>(*pReplacement)))
-                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pReplacement))));
+                aInOutText += pswaptext;
+                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                    aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
                 pText = pTagEnd + 1;
                 bReplaced = true;
             }
@@ -2969,19 +2969,19 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
         {
             if (!activeEffect->effect->setting->HidesMagnitude())
             {
-                float magnitude = activeEffect->GetMagnitude();
-                ActorValueInfo* actorValue = activeEffect->effect->setting->primaryActorValue;
-                if (actorValue)
+                float fmagnitude = activeEffect->GetMagnitude();
+                ActorValueInfo* pinfo = activeEffect->effect->setting->primaryActorValue;
+                if (pinfo)
                 {
-                    if (activeEffect->effect->setting->ShouldNegateMagnitude(*actorValue))
-                        magnitude = -magnitude;
-                    if (actorValue->IsPercentage())
-                        magnitude *= real_42c80000;
+                    if (activeEffect->effect->setting->ShouldNegateMagnitude(*pinfo))
+                        fmagnitude = -fmagnitude;
+                    if (pinfo->IsPercentage())
+                        fmagnitude *= real_42c80000;
                 }
-                if (ActorValue::QInstance().health == actorValue && activeEffect->effect->IsHostile() &&
+                if (ActorValue::QInstance().health == pinfo && activeEffect->effect->IsHostile() &&
                     !activeEffect->effect->setting->IsDetrimental())
-                    magnitude = pPlayer_2->DifficultyLevelAdjustHealthModifier(magnitude);
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(magnitude), suffix);
+                    fmagnitude = pPlayer_2->DifficultyLevelAdjustHealthModifier(fmagnitude);
+                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(fmagnitude), suffix);
             }
         }
         else if (!_stricmp(apTag, str_DUR))
@@ -2996,9 +2996,9 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
         }
         else if (!_stricmp(apTag, "GLOBAL"))
         {
-            TESForm* form = TESForm_GetFormByEditorID_char(apLabel);
-            if (form && form->formType == 0xb)
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(static_cast<TESGlobal*>(form)->value), suffix);
+            TESForm* pform = TESForm_GetFormByEditorID_char(apLabel);
+            if (pform && pform->formType == 0xb)
+                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(static_cast<TESGlobal*>(pform)->value), suffix);
         }
         else
         {
@@ -3329,10 +3329,10 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
+	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	if (ploc)
 	{
-	v1->u0 = (unsigned short)amValue->u0;
+	ploc->u0 = (unsigned short)amValue->u0;
 	}
 	return r0;
 }
@@ -3502,15 +3502,15 @@ uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
     uint16_t result = 0;
     uint16_t highest = 0;
 
-    for (uint32_t i = 0; i < kUsedIDs_iSize; ++i)
+    for (uint32_t uicurIndex = 0; uicurIndex < kUsedIDs_iSize; ++uicurIndex)
     {
         if (result != 0)
             break;
 
-        if (kUsedIDs_pBuffer[i] > highest + 1)
+        if (kUsedIDs_pBuffer[uicurIndex] > highest + 1)
             result = highest + 1;
         else
-            highest = kUsedIDs_pBuffer[i];
+            highest = kUsedIDs_pBuffer[uicurIndex];
     }
 
     if (result == 0 && highest < 0xffff)

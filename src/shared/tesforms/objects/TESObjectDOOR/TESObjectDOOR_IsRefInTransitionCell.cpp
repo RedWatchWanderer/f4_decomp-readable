@@ -114,20 +114,20 @@ inline TESObjectCELL* GetTransitionCell(const TESObjectREFR& arDoor)
 // src: PC_PDB_2019 0x14033e320
 bool TESObjectDOOR::IsRefInTransitionCell(const TESObjectREFR& arRef, const TESObjectREFR& arLinkedDoor)
 {
-    TESObjectCELL* cell = GetTransitionCell(arLinkedDoor);
-    if (cell)
+    TESObjectCELL* pcell = GetTransitionCell(arLinkedDoor);
+    if (pcell)
     {
-        TESObjectREFR* marker = cell->GetFirstRefr(TransitionCellBoundObject_pForm, true);
-        BGSPrimitive* primitive;
-        if (!marker || !(primitive = marker->spExtraList.pPtr->GetPrimitive()) || primitive->primitiveType != 1)
-            primitive = 0;
-        if (!marker || !primitive)
+        TESObjectREFR* pboundref = pcell->GetFirstRefr(TransitionCellBoundObject_pForm, true);
+        BGSPrimitive* pprim;
+        if (!pboundref || !(pprim = pboundref->spExtraList.pPtr->GetPrimitive()) || pprim->primitiveType != 1)
+            pprim = 0;
+        if (!pboundref || !pprim)
             return false;
 
         NiTransform deltatrans;
         deltatrans.m_fScale = 1.0f;
-        TESObjectREFR* destination = FindTransitionCellDeltaTransform(deltatrans, arLinkedDoor);
-        if (destination)
+        TESObjectREFR* ptransdoor = FindTransitionCellDeltaTransform(deltatrans, arLinkedDoor);
+        if (ptransdoor)
         {
             NiTransform inv;
             inv.m_fScale = 1.0f;
@@ -135,10 +135,10 @@ bool TESObjectDOOR::IsRefInTransitionCell(const TESObjectREFR& arRef, const TESO
             const XMVECTOR delta = XMVectorSubtract(LoadPoint(arRef.data.Location),
                                                     LoadPoint(arLinkedDoor.data.Location));
             const NiPoint3A relative(Rotate(delta, LoadMatrixRef(inv.m_Rotate)));
-            const XMVECTOR mapped = XMVectorAdd(LoadPoint(destination->data.Location), LoadPoint(relative));
+            const XMVECTOR mapped = XMVectorAdd(LoadPoint(ptransdoor->data.Location), LoadPoint(relative));
             NiPoint3 refloc;
             XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(&refloc), mapped);
-            return primitive->IsInside(refloc);
+            return pprim->IsInside(refloc);
         }
         return false;
     }

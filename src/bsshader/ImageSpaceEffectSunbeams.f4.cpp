@@ -98,27 +98,27 @@ void ImageSpaceEffectSunbeams::Setup(ImageSpaceManager* apManager, ImageSpaceEff
     ImageSpaceEffect_SetEffectCount(this, 2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 4);
     ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceTexture* depth = pTextures.data[2];
-    ImageSpaceTexture_SetTextureDepthBuffer(depth, 1);
-    ImageSpaceTexture_SetClampMode(depth, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+    ImageSpaceTexture* pdepth = pTextures.data[2];
+    ImageSpaceTexture_SetTextureDepthBuffer(pdepth, 1);
+    ImageSpaceTexture_SetClampMode(pdepth, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceTexture* renderTarget = pTextures.data[3];
-    ImageSpaceTexture_SetTextureRenderTarget(renderTarget, 19);
-    ImageSpaceTexture_SetClampMode(renderTarget, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+    ImageSpaceTexture* pswap1 = pTextures.data[3];
+    ImageSpaceTexture_SetTextureRenderTarget(pswap1, 19);
+    ImageSpaceTexture_SetClampMode(pswap1, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
-    ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
-    BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[72]);
-    shader->bIsActive = true;
-    param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
-    pEffectParamList.SetAt(0, param);
+    ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam;
+    BSImagespaceShader* pshader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[72]);
+    pshader->bIsActive = true;
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA.size - 1, pshader->PixelConstantNamesA.size);
+    pEffectParamList.SetAt(0, pparam);
     ImageSpaceEffect_SetEffectInputs(this, 0, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(this, 0, shader, param, 3);
+    ImageSpaceEffect_SetEffect(this, 0, pshader, pparam, 3);
 
-    param = new ImageSpaceShaderParam;
-    shader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[194]);
-    shader->bIsActive = true;
-    param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
-    pEffectParamList.SetAt(1, param);
+    pparam = new ImageSpaceShaderParam;
+    pshader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[194]);
+    pshader->bIsActive = true;
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA.size - 1, pshader->PixelConstantNamesA.size);
+    pEffectParamList.SetAt(1, pparam);
     ImageSpaceEffect_SetEffectInputs_2(this, 1, 1, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetEffect(this, 1, shader, param, 0);
+    ImageSpaceEffect_SetEffect(this, 1, pshader, pparam, 0);
 }

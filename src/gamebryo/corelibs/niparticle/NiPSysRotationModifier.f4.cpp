@@ -52,20 +52,20 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     if (MemoryManager_Instance_uiinitFence != 2u) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiPSysRotationModifier* modifier;
-    modifier = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
-    if (modifier) {
-        NiPSysModifier_ctor(modifier);
-        modifier->vtable = &NiPSysRotationModifier_vftable;
-        modifier->initialAxis = 0;
-        modifier->randomAxis = 0;
-        modifier->rotationSpeed = NiPoint3_UNIT_X;
-        (&modifier->rotationSpeedVariation)[0] = NiPoint3_UNIT_X_y;
-        modifier->rotationAngle = NiPoint3_UNIT_X_z;
-        (&modifier->randomInitialAxis)[0] = true;
-        modifier->hasInitialAxis = false;
+    NiPSysRotationModifier* pkObject;
+    pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
+    if (pkObject) {
+        NiPSysModifier_ctor(pkObject);
+        pkObject->vtable = &NiPSysRotationModifier_vftable;
+        pkObject->initialAxis = 0;
+        pkObject->randomAxis = 0;
+        pkObject->rotationSpeed = NiPoint3_UNIT_X;
+        (&pkObject->rotationSpeedVariation)[0] = NiPoint3_UNIT_X_y;
+        pkObject->rotationAngle = NiPoint3_UNIT_X_z;
+        (&pkObject->randomInitialAxis)[0] = true;
+        pkObject->hasInitialAxis = false;
     }
-    return modifier;
+    return pkObject;
 }
 
 }   // namespace ns_NiPSysRotationModifier_CreateObject

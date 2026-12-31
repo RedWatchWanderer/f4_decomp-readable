@@ -113,13 +113,13 @@ static __forceinline bool IsShown(const DisplayObject* apObj)
 // src: PC_PDB_2019 0x1420f1e90
 bool BSGFxShaderFXTarget::ShouldProvideQuads() const
 {
-    const DisplayObject* pObj = GetDisplayObject();
-    bool bResult = pObj && IsShown(pObj);
-    while (bResult && pObj)
+    const DisplayObject* pdisplayObject = GetDisplayObject();
+    bool bResult = pdisplayObject && IsShown(pdisplayObject);
+    while (bResult && pdisplayObject)
     {
-        pObj = pObj->pParent;
-        if (pObj)
-            bResult = IsShown(pObj);
+        pdisplayObject = pdisplayObject->pParent;
+        if (pdisplayObject)
+            bResult = IsShown(pdisplayObject);
     }
     return bResult;
 }

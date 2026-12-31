@@ -805,7 +805,7 @@ public:
 UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
 {
     AutoMemContext memContext(MC_UI_SYSTEM, false, __FILE__, __LINE__);
-    UI_MESSAGE_RESULTS eResult = UIMR_PASS_ON;
+    UI_MESSAGE_RESULTS eresult = UIMR_PASS_ON;
 
     if (bQueueHide || bHiding)
     {
@@ -822,12 +822,12 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
 
         case UIMT_SHOW:
         {
-            BSUIMessageData* pData = static_cast<BSUIMessageData*>(arMessage.QData());
-            if (pData)
+            BSUIMessageData* pdata = static_cast<BSUIMessageData*>(arMessage.QData());
+            if (pdata)
             {
-                InitParams* pParams = static_cast<InitParams*>(pData->pData);
-                if (pParams && pParams->hWorkbenchFurniture != BSUntypedPointerHandle_21_5_hNull)
-                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pParams->hWorkbenchFurniture, spWorkbenchRef);
+                InitParams* pparams = static_cast<InitParams*>(pdata->pData);
+                if (pparams && pparams->hWorkbenchFurniture != BSUntypedPointerHandle_21_5_hNull)
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pparams->hWorkbenchFurniture, spWorkbenchRef);
             }
             UpdateOptimizedAutoBuildInv();
 
@@ -891,7 +891,7 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
             break;
 
         case UIMT_SCALEFORM_EVENT:
-            eResult = GameMenuBase::ProcessMessage(arMessage);
+            eresult = GameMenuBase::ProcessMessage(arMessage);
             break;
 
         default:
@@ -900,7 +900,7 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
         }
     }
 
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_WorkbenchMenuBase_ProcessMessage
 

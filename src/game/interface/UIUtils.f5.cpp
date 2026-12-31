@@ -108,13 +108,13 @@ namespace UIUtils {
 // src: PC_PDB_2019 0x1412c1830
 bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
                 float aScreenThickness, float aRefractStrength) {
-  NiAVObject *root = UIUtils_pScreenTarget;
+  NiAVObject *pscreenTarget = UIUtils_pScreenTarget;
   UIUtils_bMouseOverScreen = false;
   UIUtils_fMouseScreenX.x = FLT_MIN;
   UIUtils_fMouseScreenX.y = FLT_MIN;
   UIUtils_fRefractionOffsetX = 0;
   UIUtils_fRefractionOffsetY = 0;
-  if (!root || !(BSTSingletonSDMBase_pinstanceS_MenuCursor->count > 0))
+  if (!pscreenTarget || !(BSTSingletonSDMBase_pinstanceS_MenuCursor->count > 0))
     return false;
   float fov = Main_spWorldRoot->fov;
   BSShaderUtil::SetCameraFOV(Main_spWorldRoot,
@@ -136,7 +136,7 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
     ktemppick.m_eSortType = 0;
     ktemppick.texture = ktemppick.normals = true;
     ktemppick.colors = ktemppick.smooth = false;
-    ktemppick.SetRoot(root);
+    ktemppick.SetRoot(pscreenTarget);
     ktemppick.PickObjects(cameraPoint, cursorDir, false);
     if (ktemppick.valid > 0) {
       UIUtils_bMouseOverScreen = true;

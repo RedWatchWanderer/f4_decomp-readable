@@ -259,9 +259,9 @@ void FixSpline(ExtraData& arExtra, TESObjectREFR& arWire, BSPointerHandle<TESObj
         return;
     if (!arWire.pParentCell)
         return;
-    bhkWorld* pBhkWorld = (&arWire.pParentCell)[0]->GetHavokWorld();
-    if (pBhkWorld) {
-      const hknpBSWorld* phkWorld = pBhkWorld->spWorldNP;
+    bhkWorld* pphysicsWorld = (&arWire.pParentCell)[0]->GetHavokWorld();
+    if (pphysicsWorld) {
+      const hknpBSWorld* phkWorld = pphysicsWorld->spWorldNP;
       if (!phkWorld)
           return;
 

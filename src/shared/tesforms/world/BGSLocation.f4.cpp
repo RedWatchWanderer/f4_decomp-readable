@@ -323,23 +323,23 @@ bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
         aOutArray.Deallocate();
         aOutArray.size = 0;
     }
-    TESFile *file = TESForm_GetFile(this, 0);
-    if (file && (file = TESFile_GetThreadSafeFile(file, 65536)) && TESFile_FindForm(file, this)) {
-        for (CHUNK_ID chunk = TESFile_GetTESChunk(file); chunk; chunk = TESFile_GetTESChunk(file)) {
+    TESFile *pfile = TESForm_GetFile(this, 0);
+    if (pfile && (pfile = TESFile_GetThreadSafeFile(pfile, 65536)) && TESFile_FindForm(pfile, this)) {
+        for (CHUNK_ID chunk = TESFile_GetTESChunk(pfile); chunk; chunk = TESFile_GetTESChunk(pfile)) {
             if (chunk == 'RPCL') {
-                unsigned count = file->uiChunkSize / sizeof(UnloadedRefData);
+                unsigned count = pfile->uiChunkSize / sizeof(UnloadedRefData);
                 if (count) {
                     UnloadedRefData *records = static_cast<UnloadedRefData *>(ScrapHeap_Allocate(
                         MemoryManager::Instance().GetThreadScrapHeap(), count * sizeof(UnloadedRefData), 8));
-                    TESFile_GetChunkData_uint(file, records, count * sizeof(UnloadedRefData));
+                    TESFile_GetChunkData_uint(pfile, records, count * sizeof(UnloadedRefData));
                     BSTArray_UnloadedRefData_BSTArrayHeapAllocator_SetSize(&aOutArray, count);
                     RemovedRefs *removed = 0;
                     if (pOverrideData)
                         removed = &pOverrideData->RemovedDataSet;
                     for (unsigned i = 0; i < count; ++i) {
                         UnloadedRefData &entry = records[i];
-                        TESForm_AddCompileIndex(entry.uiRefID, file);
-                        TESForm_AddCompileIndex(entry.uiParentSpaceID, file);
+                        TESForm_AddCompileIndex(entry.uiRefID, pfile);
+                        TESForm_AddCompileIndex(entry.uiParentSpaceID, pfile);
                         if (!removed || !BSTSetBase_GetIsElement_uint(removed, entry.uiRefID)) {
                             UnloadedRefData &dest = static_cast<UnloadedRefData *>(aOutArray.data)[i];
                             dest.uiRefID = records[i].uiRefID;
@@ -350,7 +350,7 @@ bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
                     ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), records);
                 }
             }
-            if (!TESFile_NextChunk(file))
+            if (!TESFile_NextChunk(pfile))
                 break;
         }
     }
@@ -2670,9 +2670,9 @@ public:
 };
 
 void TESObjectREFR::ForEachLocRefType(LocRefFunctor* arFunc) {
-    BGSLocationRefType* type = GetBaseLocationRefType();
-    if (type) {
-        unsigned int id = static_cast<unsigned int>(reinterpret_cast<unsigned long long>(type));
+    BGSLocationRefType* plrt = GetBaseLocationRefType();
+    if (plrt) {
+        unsigned int id = static_cast<unsigned int>(reinterpret_cast<unsigned long long>(plrt));
         TESFile* file = (*arFunc->ppForm)->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
         *arFunc->pStop = (id != *arFunc->pTargetID);
@@ -3148,10 +3148,10 @@ BSContainer::ForEachResult RefTypeFlagCheckCounter::operator()(const SpecialRefD
         if (!bdisabled) {
             SpecialRefMetaData metadata;
             if (GetMetaData(aData.RefData.iRefID, metadata)) {
-                bool bset = metadata.TestFlag(eSearchFlag);
-                if (bset && eSearchFlag == SpecialRefMetaData::FLAG_0)
-                    bset = IsRefMetaDataDead(aData.RefData.iRefID, metadata);
-                bmatches = bset == bSearchValue;
+                bool bval = metadata.TestFlag(eSearchFlag);
+                if (bval && eSearchFlag == SpecialRefMetaData::FLAG_0)
+                    bval = IsRefMetaDataDead(aData.RefData.iRefID, metadata);
+                bmatches = bval == bSearchValue;
             } else if (!bSearchValue)
                 bmatches = true;
 

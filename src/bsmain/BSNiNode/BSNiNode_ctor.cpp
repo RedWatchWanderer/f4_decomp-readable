@@ -216,7 +216,7 @@ extern const NiRTTI NiBillboardNode_ms_RTTI;
 
 // src: PC_PDB_2019 0x141cd4740
 BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
-  NiNode *parent = apNode->m_pkParent;
+  NiNode *pparent = apNode->m_pkParent;
   SetNodeName(this, static_cast<BSFixedString &&>(apNode->m_kName));
   if (abKeepChildren &&
       (apNode->m_spControllers || apNode->IsKindOf(&NiBillboardNode_ms_RTTI))) {
@@ -242,14 +242,14 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
     m_kLocal.rotate = apNode->m_kLocal.rotate;
     m_kLocal.scale = fabsf(apNode->m_kLocal.scale);
     MoveExtraDataFrom(*apNode);
-    if (parent) {
+    if (pparent) {
       NiPointer<NiAVObject> spDetachedChild;
       spDetachedChild.ptr = 0;
-      parent->DetachChild(apNode, spDetachedChild);
+      pparent->DetachChild(apNode, spDetachedChild);
     }
     BSNiNodeUtils::ReparentSkinInstances(this, this);
   }
-  if (parent)
-    parent->AttachChild(this, true);
+  if (pparent)
+    pparent->AttachChild(this, true);
   NiNode::UpdateWorldBound();
 }

@@ -684,22 +684,22 @@ void Actor::InitHavok() {
         return;
 
     bhkWorld *pw = pCell->GetHavokWorld();
-    NiAVObject *pRoot3D = GetRoot3D();
-    NiAVObject *p3D = TESObjectREFR::Get3D();
-    if (p3D != pRoot3D && p3D && pRoot3D) {
-        BSXFlags *pFlags3D = BSXFlags::Find(p3D);
-        BSXFlags *pFlagsRoot = BSXFlags::Find(pRoot3D);
-        if (pFlags3D && pFlags3D != pFlagsRoot) {
-            if (pFlagsRoot)
-                pRoot3D->RemoveExtraData(BSXFlags_TagS);
-            pRoot3D->AddExtraData(pFlags3D);
+    NiAVObject *pav = GetRoot3D();
+    NiAVObject *prefr3d = TESObjectREFR::Get3D();
+    if (prefr3d != pav && prefr3d && pav) {
+        BSXFlags *pflags = BSXFlags::Find(prefr3d);
+        BSXFlags *prootFlags = BSXFlags::Find(pav);
+        if (pflags && pflags != prootFlags) {
+            if (prootFlags)
+                pav->RemoveExtraData(BSXFlags_TagS);
+            pav->AddExtraData(pflags);
         }
     }
 
     if (GetEditorDead() && pw) {
         WorldLock kLock(pw);
-        if (p3D)
-            bhkCharacterController::RemoveCharConWorldObjFrom3D(*p3D);
+        if (prefr3d)
+            bhkCharacterController::RemoveCharConWorldObjFrom3D(*prefr3d);
         bool bFlag = pObjectReference && BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(pObjectReference->iFormID);
         hkVector4f initialVel;
         initialVel.set(0.0f, 0.0f, HavokToWorld(-1.0f), 0.0f);
@@ -707,8 +707,8 @@ void Actor::InitHavok() {
         NiUpdateData updateData;
         unsigned int uiGroup = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->GetNextSystemGroup();
         TESHavokUtilities::NotifyReferenceOfDynamicMovement(*this, true);
-        BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(pRoot3D, DeadHavokParams(pw, uiGroup, bFlag, &initialVel, &updateData));
-        InitModHavok(pRoot3D);
+        BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(pav, DeadHavokParams(pw, uiGroup, bFlag, &initialVel, &updateData));
+        InitModHavok(pav);
         if (pLoadedData)
             pLoadedData->iFlags |= 1;
         return;
@@ -730,11 +730,11 @@ void Actor::InitHavok() {
         eOldState = pCharCtrl->Context.getState();
     }
 
-    TESRace *pRaceLocal = pRace;
-    int edefaultLayer = (pRaceLocal && pRaceLocal->HasFlag(18)) ? 0x21 : 8;
+    TESRace *prace = pRace;
+    int edefaultLayer = (prace && prace->HasFlag(18)) ? 0x21 : 8;
 
     if (!pCharCtrl) {
-        if (this != TESObjectREFR_pPlayerRefr && bhkCharacterController_bUseCharacterRBS_uValue_str && (!pRaceLocal || !pRaceLocal->HasFlag(24)) &&
+        if (this != TESObjectREFR_pPlayerRefr && bhkCharacterController_bUseCharacterRBS_uValue_str && (!prace || !prace->HasFlag(24)) &&
             this != BSTSingletonSDMBase_pinstanceS_VATS->pTarget) {
             bhkCharRigidBodyControllerCinfo info;
             info.pWorld = pw;
@@ -746,8 +746,8 @@ void Actor::InitHavok() {
             pCharCtrl = new bhkCharProxyController(info);
         }
 
-        if (pRaceLocal && pObjectReference) {
-            if (pRaceLocal->HasFlag(10))
+        if (prace && pObjectReference) {
+            if (prace->HasFlag(10))
                 pCharCtrl->iFlags |= 0x10004000;
             else
                 pCharCtrl->iFlags &= ~0x10004000;
@@ -764,9 +764,9 @@ void Actor::InitHavok() {
         if (!PowerArmor::QActorInPowerArmor(*this))
             pCharCtrl->iFlags |= 0x200000;
 
-        hknpCharacterState::hknpCharacterStateType eWant = GetCCWantState(*this);
-        pCharCtrl->eWantState = eWant;
-        pCharCtrl->SetTrueState(eWant);
+        hknpCharacterState::hknpCharacterStateType einitialCharacterState = GetCCWantState(*this);
+        pCharCtrl->eWantState = einitialCharacterState;
+        pCharCtrl->SetTrueState(einitialCharacterState);
 
         if (!QMovable()) {
             WorldLock kLock(pw);
@@ -797,7 +797,7 @@ void Actor::InitHavok() {
         }
     }
 
-    InitModHavok(pRoot3D);
+    InitModHavok(pav);
 
     BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollDetection;
     if (!pCurrentProcess || !pCurrentProcess->GetRagdollPenetrationUtil(spragdollDetection)) {
@@ -831,8 +831,8 @@ void Actor::InitHavok() {
     }
 
     bool bIsDead = IsDead(true);
-    if (pOldNiObj != pRoot3D)
-        pCharCtrl->SetNiObject(pRoot3D);
+    if (pOldNiObj != pav)
+        pCharCtrl->SetNiObject(pav);
 
     Update3DPosition(false);
 
@@ -858,7 +858,7 @@ void Actor::InitHavok() {
         bool ragdollWithNoInitialPose =
             bShouldRagdoll && spExtraList->GetSavedHavokData().pBuffer == 0 && spExtraList->GetRagDollData() == 0;
         NiUpdateData updateData;
-        InitLiveHavok(pRoot3D, &motionPropId, &edefaultLayer, &defaultActorGroup, &ragdollWithNoInitialPose,
+        InitLiveHavok(pav, &motionPropId, &edefaultLayer, &defaultActorGroup, &ragdollWithNoInitialPose,
                       &updateData, &initialVel, &pw->spWorldNP->m_worldData);
     }
 
@@ -1648,12 +1648,12 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
 {
     NiPoint3 moveDelta(NiPoint3_ZERO);
     NiPoint3 angleDelta(NiPoint3_ZERO);
-    const bool transformFromGraph = GetTransformFromGraph();
+    const bool bgetTransformFromGraphC = GetTransformFromGraph();
     MovementHandlerOutputDataSmallDelta data;
     MovementTweenerOutputData tweenerOutput;
-    const bool isKnockedDown = GetKnockedDownMovementDelta(moveDelta);
+    const bool bknockDownDelta = GetKnockedDownMovementDelta(moveDelta);
 
-    if (!isKnockedDown && (!IsOnMount() || actorState.GetSitSleepState() != kSitting)) {
+    if (!bknockDownDelta && (!IsOnMount() || actorState.GetSitSleepState() != kSitting)) {
         BSTSmartPointer<BSAnimationGraphManager> spanimGraphManager;
         if (graphHolder.GetAnimationGraphManagerImpl(spanimGraphManager)) {
             bool bspeedSynced = false;
@@ -1689,14 +1689,14 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
         }
 
         MovementUtils::ComputeDirectionFromEulerAngles(data.movementAngles, moveDelta);
-        if (!transformFromGraph)
+        if (!bgetTransformFromGraphC)
             AdjustSpeedToSyncToFurnitureEntry(data.speed);
 
         const float distance = data.speed >= 5.0f ? data.speed * afTimeDelta : 0.0f;
         moveDelta *= distance;
         angleDelta = data.rotationSpeed * afTimeDelta;
 
-        if (!transformFromGraph) {
+        if (!bgetTransformFromGraphC) {
             if (pCurrentProcess)
                 pCurrentProcess->SetAnimationSpeed(data.speed);
             GetMovementVirtuals().ModifyMovementData(this, afTimeDelta, moveDelta, angleDelta);
@@ -1711,13 +1711,13 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
             moveData.additiveRotation = tweenerOutput.additiveRotation;
             pCurrentProcess->SetMovementOutputData(moveData);
         }
-    } else if (isKnockedDown) {
+    } else if (bknockDownDelta) {
         pCurrentProcess->SetMovementOutputData(ActorMovementData());
     }
 
-    if (!transformFromGraph)
+    if (!bgetTransformFromGraphC)
         GetMovementVirtuals().ApplyMovementData(this, afTimeDelta, NiPoint3A(moveDelta), angleDelta);
-    else if (isKnockedDown)
+    else if (bknockDownDelta)
         StoreMovementDeltaDerivedInfoOnProcess(this, afTimeDelta, moveDelta, angleDelta);
 }
 }   // namespace ns_Actor_UpdateMovement_Primary
@@ -1847,11 +1847,11 @@ public:
 // src: PC_PDB_2019 0x140d7d580
 void Actor::PotentiallyFixRagdollState() {
     if (GetFlag(11) && pCurrentProcess) {
-        NiAVObject *p3D = TESObjectREFR_Get3D(this);
-        if (p3D) {
+        NiAVObject *p3dObj = TESObjectREFR_Get3D(this);
+        if (p3dObj) {
             BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
             if (pCurrentProcess && AIProcess_GetRagdollPenetrationUtil(pCurrentProcess, spragdollPenUtil))
-                bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil.pObject, p3D, GetCollisionGroup());
+                bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil.pObject, p3dObj, GetCollisionGroup());
             vtable->SetLifeState(this, 1);
             bhkNPCollisionObject *controller = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
             if (controller)
@@ -2352,9 +2352,9 @@ void Actor::UpdateAnimationMovement(float afDelta)
         fDelta *= pVATS->GetUpdateMult(this);
     if (bCanMove && GetProcessLevel() == 0)
     {
-        bhkCharacterController* pController = currentProcess->AIProcess_GetCharController();
-        if (pController && pController->fFallDistance >= 0.0f &&
-            !(pController->fFallDistance > (pRace->eSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
+        bhkCharacterController* pcon = currentProcess->AIProcess_GetCharController();
+        if (pcon && pcon->fFallDistance >= 0.0f &&
+            !(pcon->fFallDistance > (pRace->eSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
             UpdateMovement(fDelta, false);
         else if (currentProcess->GetLookAt())
             currentProcess->DisableLookAt(this);
@@ -2495,13 +2495,13 @@ void SetDwordAtBA4To3F000000(unsigned int* player);
 // src: PC_PDB_2019 0x140db80d0
 bool Actor::SetSwimming(bool abTF)
 {
-    const bool wasSwimming = DoGetMoveModeBits(kSwimming);
+    const bool bswimming = DoGetMoveModeBits(kSwimming);
     if (abTF)
         DoSetMoveModeBits(kSwimming);
     else
         DoClearMoveModeBits(kSwimming);
 
-    if (wasSwimming != abTF) {
+    if (bswimming != abTF) {
         BGSAction* action;
         if (abTF) {
             action = ActionSwimStart_pForm;
@@ -3362,7 +3362,7 @@ VisitControl Actor_lambda_b643950f_operator_call(Closure* self, NiAVObject* pobj
         }
     } else if (*self->cripple && !manager) {
         NiCloningProcess cloneProcess;
-        NiAVObject* clone = (NiAVObject*)pobj->Clone(cloneProcess);
+        NiAVObject* pcloneSkin = (NiAVObject*)pobj->Clone(cloneProcess);
         BSClothUtils::RemoveClothFromWorld(*pobj);
 
         bhkWorld* world = 0;
@@ -3376,14 +3376,14 @@ VisitControl Actor_lambda_b643950f_operator_call(Closure* self, NiAVObject* pobj
         visitor.skeleton = *self->skeleton;
         visitor.cloneProcess = &cloneProcess;
         visitor.extra = self->extra;
-        BSVisit_TraverseScenegraphGeometries_lambda_dd887424(clone, visitor);
+        BSVisit_TraverseScenegraphGeometries_lambda_dd887424(pcloneSkin, visitor);
 
         BGSBodyPart_HideLimb((*self->part)->partType, pobj);
-        BGSBodyPart::ShowLimb((*self->part)->partType, clone);
-        BipedAnim::AddMissingBones(*self->skeleton, clone, *self->sourceRoot);
-        (*self->skeleton)->vtbl->AttachChild(*self->skeleton, clone, true);
-        BipedAnim::AttachToSkeleton(*self->skeleton, clone, *self->skeleton, false);
-        BGSBodyPart::HideShowMeatcap(clone, (*self->part)->partType, 0x64, false, false);
+        BGSBodyPart::ShowLimb((*self->part)->partType, pcloneSkin);
+        BipedAnim::AddMissingBones(*self->skeleton, pcloneSkin, *self->sourceRoot);
+        (*self->skeleton)->vtbl->AttachChild(*self->skeleton, pcloneSkin, true);
+        BipedAnim::AttachToSkeleton(*self->skeleton, pcloneSkin, *self->skeleton, false);
+        BGSBodyPart::HideShowMeatcap(pcloneSkin, (*self->part)->partType, 0x64, false, false);
         BGSBodyPart::HideShowMeatcap(pobj, (*self->part)->partType, 0x65, false, false);
     }
     return kVisitContinue;
@@ -3791,14 +3791,14 @@ BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisio
 {
     if (apData)
     {
-        NiAVObject* pObject = apData->spColObj ? apData->spColObj->pSceneObject : 0;
+        NiAVObject* pav = apData->spColObj ? apData->spColObj->pSceneObject : 0;
         NiPointer<TESObjectREFR> spRef;
         NiPointer<TESObjectREFR> spgrab;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
             pPlayer_2->QGrabbedRef(), spgrab);
-        if (pObject)
+        if (pav)
         {
-            spRef = TESObjectREFR::FindReferenceFor3D(pObject);
+            spRef = TESObjectREFR::FindReferenceFor3D(pav);
             if (spRef && spRef != spgrab)
             {
                 GrenadeProjectile* pGrenade = spRef->AsGrenadeProjectile();

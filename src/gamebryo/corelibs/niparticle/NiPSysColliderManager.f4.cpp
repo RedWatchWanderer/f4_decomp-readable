@@ -105,9 +105,9 @@ public:
 NiObject* NiPSysColliderManager::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3e);
-    NiPSysColliderManager* pClone = new NiPSysColliderManager;
-    NiPSysModifier_CopyMembers(pClone, kCloning);
+    NiPSysColliderManager* pkObject = new NiPSysColliderManager;
+    NiPSysModifier_CopyMembers(pkObject, kCloning);
     if (m_spColliders)
-        pClone->m_spColliders = (NiPSysCollider*)m_spColliders->CreateClone(kCloning);
-    return pClone;
+        pkObject->m_spColliders = (NiPSysCollider*)m_spColliders->CreateClone(kCloning);
+    return pkObject;
 }

@@ -562,15 +562,15 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                     else
                     {
                         const NiPoint3& kLeft = arNavmesh.Vertices[first.usStartVertex].Location;
-                        const NiPoint3& kRight = arNavmesh.Vertices[current.usEndVertex].Location;
+                        const NiPoint3& segmentRightVertex = arNavmesh.Vertices[current.usEndVertex].Location;
                         NiPoint3 kLeftClosest;
                         NiPoint3 kRightClosest;
                         boxSegments[i].GetClosestPoint(kLeft, kLeftClosest);
-                        boxSegments[i].GetClosestPoint(kRight, kRightClosest);
-                        float fRightZ = kRight.z;
+                        boxSegments[i].GetClosestPoint(segmentRightVertex, kRightClosest);
+                        float fRightZ = segmentRightVertex.z;
                         float fLeftZ = kLeft.z;
                         float fMaxZ = fLeftZ > fRightZ ? fLeftZ : fRightZ;
-                        float fRightHeight = kRightClosest.z - kRight.z;
+                        float fRightHeight = kRightClosest.z - segmentRightVertex.z;
                         float fLeftHeight = kLeftClosest.z - kLeft.z;
                         float fHeight = spObstacle->aabbMax.z - spObstacle->aabbMin.z - fMaxZ +
                                         (fLeftHeight < fRightHeight ? fLeftHeight : fRightHeight);

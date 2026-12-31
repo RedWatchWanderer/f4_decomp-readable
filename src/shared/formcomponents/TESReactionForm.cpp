@@ -188,13 +188,13 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
         ReactionNode* current = &source->reactions;
         while (current)
         {
-            GROUP_REACTION* original = current->reaction;
-            if (!original)
+            GROUP_REACTION* reaction = current->reaction;
+            if (!reaction)
                 break;
             GROUP_REACTION* copied = static_cast<GROUP_REACTION*>(AllocateReactionMemory(sizeof(GROUP_REACTION)));
-            copied->pForm = original->pForm;
-            copied->iReaction = original->iReaction;
-            copied->iFightReaction = original->iFightReaction;
+            copied->pForm = reaction->pForm;
+            copied->iReaction = reaction->iReaction;
+            copied->iFightReaction = reaction->iFightReaction;
 
             ReactionNode* tail = destination;
             while (tail->next)
@@ -281,11 +281,11 @@ inline void FreeMemory(void* apMemory)
 void TESReactionForm::InitComponent(TESForm* apOwner)
 {
     BSMemoryContext context(0x62);
-    BSSimpleList<GROUP_REACTION*>* pNode = &m_reactionList;
+    BSSimpleList<GROUP_REACTION*>* pList = &m_reactionList;
     TESFile* pFile = apOwner ? TESForm_GetFile(apOwner, -1) : 0;
-    while (pNode)
+    while (pList)
     {
-        GROUP_REACTION* pReaction = pNode->m_item;
+        GROUP_REACTION* pReaction = pList->m_item;
         if (!pReaction)
             break;
 
@@ -294,22 +294,22 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
         pReaction->form = TESForm_GetFormByNumericID(tempID);
         if (pReaction->form)
         {
-            pNode = pNode->m_pkNext;
+            pList = pList->m_pkNext;
             continue;
         }
 
-        BSSimpleList<GROUP_REACTION*>* pNext = pNode->m_pkNext;
+        BSSimpleList<GROUP_REACTION*>* pNext = pList->m_pkNext;
         if (pNext)
         {
-            pNode->m_pkNext = pNext->m_pkNext;
-            pNode->m_item = pNext->m_item;
+            pList->m_pkNext = pNext->m_pkNext;
+            pList->m_item = pNext->m_item;
             pNext->m_pkNext = 0;
             BSSimpleList_GROUP_REACTION_RemoveAll(pNext, 0, 0);
             FreeMemory(pNext);
         }
         else
         {
-            pNode->m_item = 0;
+            pList->m_item = 0;
         }
         FreeMemory(pReaction);
     }
@@ -1154,7 +1154,7 @@ void ListNode::BSSimpleList_GROUP_REACTION_RemoveAll(RemoveCallback apDeallocate
 {
     while (next)
     {
-        ListNode* following = next->next;
+        ListNode* pkSave = next->next;
         next->next = 0;
         if (apDeallocateFn)
         {
@@ -1164,7 +1164,7 @@ void ListNode::BSSimpleList_GROUP_REACTION_RemoveAll(RemoveCallback apDeallocate
         {
             delete next;
         }
-        next = following;
+        next = pkSave;
     }
     item = 0;
 }

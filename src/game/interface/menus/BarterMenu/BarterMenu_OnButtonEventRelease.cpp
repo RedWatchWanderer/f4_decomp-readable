@@ -211,8 +211,8 @@ bool BarterMenu::OnButtonEventRelease(const BSFixedString& arEventName) {
             ConfirmingTrade = true;
             NiPointer<TESObjectREFR> vendor = TESDataHandler_spBarterContainer;
             unsigned caps = vendor ? TESObjectREFR_GetGoldAmount(vendor) : 0;
-            int owed = GetCapsOwedByPlayer();
-            if (owed < 0 && caps < static_cast<unsigned>(-owed))
+            int capsOwedByPlayer = GetCapsOwedByPlayer();
+            if (capsOwedByPlayer < 0 && caps < static_cast<unsigned>(-capsOwedByPlayer))
                 Confirm("$VendorCapsTooLow", new VendorCapsTooLowCallback(this));
             else
                 Confirm("$ConfirmTrade", new ConfirmTradeCallback(this));

@@ -241,14 +241,14 @@ void CombatBehaviorChildSelector_RandomChanceChildSelector_Enter(uint8_t* self)
 {
     uint64_t t0;
     uint64_t t1;
-    uint32_t selectChild;
+    uint32_t uichildIndex;
     uint64_t t3;
     t0 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x138);
-    selectChild = RandomChanceChildSelector_SelectChild((self + 0x4), (uint8_t*)t1, 0xffffffffu);
+    uichildIndex = RandomChanceChildSelector_SelectChild((self + 0x4), (uint8_t*)t1, 0xffffffffu);
     t3 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
-    if ((selectChild != 0xffffffffu)) {
-        CombatBehaviorThread_Descend_uint((uint8_t*)t3, selectChild);
+    if ((uichildIndex != 0xffffffffu)) {
+        CombatBehaviorThread_Descend_uint((uint8_t*)t3, uichildIndex);
         return;
     } else {
         CombatBehaviorThread_SetFailed((uint8_t*)t3, true);
@@ -1710,10 +1710,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>:
     CombatBehaviorStack::ObjectPtr newContext = { &apThread->stack, apThread->lastObjectOffset - 1 };
     apThread->context = newContext;
     void* node = apThread->activeNode;
-    CombatBehaviorContextChargingMovement* context = apContextPtr.Get<CombatBehaviorContextChargingMovement>();
-    context->Enter();
+    CombatBehaviorContextChargingMovement* pcontext = apContextPtr.Get<CombatBehaviorContextChargingMovement>();
+    pcontext->Enter();
     if (node == apThread->activeNode) {
-        context->Update();
+        pcontext->Update();
         if (apThread->state != 1) {
             apThread->CombatBehaviorThread_Descend_uint(0);
         }
@@ -2596,9 +2596,9 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 // src: reasoned name (one instance of a template). Runs both steps on this thread's state object.
 void CombatBehaviorAccessors::Fail()
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(state, true);
-    CombatBehaviorThread_Ascend(state);
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(pthread, true);
+    CombatBehaviorThread_Ascend(pthread);
 }
 
 
@@ -7417,12 +7417,12 @@ bool BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(ScrapEntryArr
     bool added = BSTArrayBase_InsertUninitialized(&array->base, allocator, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(BSFastNavmeshEdgeHandle));
     if (added)
     {
-        BSFastNavmeshEdgeHandle* slot = (BSFastNavmeshEdgeHandle*)array->allocator.data + aiIndex;
-        if (slot)
+        BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)array->allocator.data + aiIndex;
+        if (ploc)
         {
-            slot->pNavMesh = amValue->pNavMesh;
-            slot->usTriangle = amValue->usTriangle;
-            slot->iEdgeIndex = amValue->iEdgeIndex;
+            ploc->pNavMesh = amValue->pNavMesh;
+            ploc->usTriangle = amValue->usTriangle;
+            ploc->iEdgeIndex = amValue->iEdgeIndex;
         }
     }
     return added;
@@ -8134,7 +8134,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(Object* apT
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k14, 4, 4);
 	AITimer_LoadGame(&apThis->k18, apLoadGameBuffer);
-	Type* v0 = CombatBehaviorController_pCurrentThread;
+	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8144,11 +8144,11 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(Object* apT
 	v1 = r4;
 	if (r4)
 	{
-	unsigned __int64 r5 = CombatBehaviorThread_ctor(r4, v0->u158, v0);
+	unsigned __int64 r5 = CombatBehaviorThread_ctor(r4, pcurrentThread->u158, pcurrentThread);
 	v1 = r5;
 	}
 	apThis->u8 = v1;
-	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, v0->u138);
+	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, pcurrentThread->u138);
 	CombatBehaviorThread_Load(apLoadGameBuffer, apThis->u8);
 }
 }   // namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame
@@ -10963,11 +10963,11 @@ template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_CombatObjectBase;
-    if (uiBarrier != 2)
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatObjectBase;
+    if (witness != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_CombatObjectBase, 1, 0);
-        if (uiBarrier == 1)
+        witness = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_CombatObjectBase, 1, 0);
+        if (witness == 1)
         {
             SpinCounter spin = { 0 };
             do
@@ -10981,8 +10981,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_CombatObjectBase;
-            } while (uiBarrier == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatObjectBase;
+            } while (witness == 1);
         }
     }
 
@@ -10993,7 +10993,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
         atexit(atexit_BSTSingletonImplicit_instance_CombatObjectBase);
     }
 
-    if (uiBarrier == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatObjectBase = 2;
@@ -11022,11 +11022,11 @@ int atexit_atonexit(void (*function)());          // atexit
 
 BSTArrayHeapAllocator* BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement()
 {
-    uint32_t state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement;
-    if (state != 2)
+    uint32_t witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement;
+    if (witness != 2)
     {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement), 1, 0);
-        if (state == 1)
+        witness = _InterlockedCompareExchange(reinterpret_cast<long*>(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement), 1, 0);
+        if (witness == 1)
         {
             uint32_t spinCount = 0;
             do
@@ -11042,8 +11042,8 @@ BSTArrayHeapAllocator* BSTSingletonImplicit_QInstance_CombatBehaviorContextClose
                     milliseconds = 1;
                 }
                 Sleep(milliseconds);
-                state = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement;
-            } while (state == 1);
+                witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement;
+            } while (witness == 1);
         }
     }
     if ((BSTSingletonImplicit_local_static_guard_CombatBehaviorContextCloseMovement & 1) == 0)
@@ -11053,7 +11053,7 @@ BSTArrayHeapAllocator* BSTSingletonImplicit_QInstance_CombatBehaviorContextClose
         BSTArrayBase_ctor(&instance_MemberArray_iSize);
         atexit_atonexit(atexit_BSTSingletonImplicit_instance_CombatBehaviorContextCloseMovement);
     }
-    if (state == 0)
+    if (witness == 0)
     {
         _mm_mfence();
         BSTSingletonImplicit_initBarrier_CombatBehaviorContextCloseMovement = 2;
@@ -11712,7 +11712,7 @@ struct RehashTable
 void BSTScatterTableBase_Rehash_CombatDelegateBase(RehashTable* table)
 {
     unsigned uiSize = table->uiSize;
-    RehashEntry* pTable = table->pTable;
+    RehashEntry* poldTable = table->pTable;
     unsigned newSize = uiSize ? 2 * uiSize : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -11735,22 +11735,22 @@ void BSTScatterTableBase_Rehash_CombatDelegateBase(RehashTable* table)
         } while (newSize != 0);
     }
 
-    if (pTable != nullptr)
+    if (poldTable != nullptr)
     {
-        for (RehashEntry* entry = pTable; uiSize != 0; ++entry)
+        for (RehashEntry* pentry = poldTable; uiSize != 0; ++pentry)
         {
             --uiSize;
-            if (entry->pNext != nullptr)
+            if (pentry->pNext != nullptr)
             {
                 unsigned crc;
-                BSCRC32_GenerateCRC_2(&crc, entry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator(table, table->pTable, crc, entry);
+                BSCRC32_GenerateCRC_2(&crc, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator(table, table->pTable, crc, pentry);
             }
         }
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pTable, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatDelegateBase
@@ -11843,9 +11843,9 @@ void BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocato
 
 void BSTScatterTableBase_Rehash_BSTTuple_uchar(Table_BSTScatterTableBase_Rehash_BSTTuple_uchar* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSTTuple_uchar* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSTTuple_uchar* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11864,23 +11864,23 @@ void BSTScatterTableBase_Rehash_BSTTuple_uchar(Table_BSTScatterTableBase_Rehash_
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSTTuple_uchar* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_BSTTuple_uchar* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTTuple_uchar
@@ -12227,22 +12227,22 @@ template <>
 void BSTObjectArena<AStarNodeCombatNavmeshSearchNodeBSFastNavmeshEdgeHandleItem, BSTObjectArenaHeapAlloc, 512>::RemoveHeadPage(bool abFreeMemory)
 {
     Page* page = head;
-    Page* next = page->next;
+    Page* pnext = page->next;
     if (page == last) {
         tail = &head;
         back = 0;
         front = 0;
         last = 0;
     } else {
-        front = next->items;
+        front = pnext->items;
     }
     if (abFreeMemory) {
         Deallocate(page);
-        head = next;
+        head = pnext;
     } else {
         page->next = freePages;
         freePages = head;
-        head = next;
+        head = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode

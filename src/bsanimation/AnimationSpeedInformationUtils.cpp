@@ -116,10 +116,10 @@ void CleanUpSubgraphFromSpeedInformation(hkbBehaviorGraph& arSubGraphRoot)
 {
     BShkbUtils::GraphTraverser traverser;
     BShkbUtils_GraphTraverser_ctor(&traverser, 4, (hkbNode*)&arSubGraphRoot);
-    for (hkbNode* node = BShkbUtils_GraphTraverser_Next(&traverser); node; node = BShkbUtils_GraphTraverser_Next(&traverser))
+    for (hkbNode* pcurr = BShkbUtils_GraphTraverser_Next(&traverser); pcurr; pcurr = BShkbUtils_GraphTraverser_Next(&traverser))
     {
-        if (node->m_type == 8)
-            node->m_flags &= ~4ULL;
+        if (pcurr->m_type == 8)
+            pcurr->m_flags &= ~4ULL;
     }
     BSTBTreePolicy_dtor_hkbNode(&traverser.visited);
     BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor(&traverser.arena);

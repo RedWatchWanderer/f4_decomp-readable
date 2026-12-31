@@ -366,8 +366,8 @@ void LoadedAreaBound::Update(TESObjectCELL *apCell, GridCellArray *apCellGrid) {
                 hkVector4f reflected = pWorld->getBodyLinearVelocity(bodyId);
                 reflected.mul(reflector);
                 pWorld->setBodyVelocity(bodyId, reflected, hkVector4f::getZero());
-                bhkNPCollisionObject *pCollisionObject = bhkNPCollisionObject::Getbhk(body);
-                if (pCollisionObject && (pCollisionObject->IsBodyConstrained() || pCollisionObject->IsCompoundBody())) {
+                bhkNPCollisionObject *pcol = bhkNPCollisionObject::Getbhk(body);
+                if (pcol && (pcol->IsBodyConstrained() || pcol->IsCompoundBody())) {
                   hkLocalArray<hknpBodyId> constrainedBodyIdA(50);
                   bhkUtilFunctions::GatherAttachedAndConstrainedSystemBodies(*pWorld, bodyId, constrainedBodyIdA);
                   for (hknpBodyId *it = constrainedBodyIdA.begin(), *itEnd = constrainedBodyIdA.end(); it != itEnd; ++it) {

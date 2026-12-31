@@ -80,26 +80,26 @@ struct FUNCTION_DATA
 // src: PC_PDB_2019 0x14072bb60
 FUNCTION_DATA::~FUNCTION_DATA() throw()
 {
-    unsigned int count = TESParameters::GetParamCount(*this);
-    if (count > 2)
-        count = 2;
-    unsigned int index = 0;
-    if (count != 0) {
+    unsigned int uiparams = TESParameters::GetParamCount(*this);
+    if (uiparams > 2)
+        uiparams = 2;
+    unsigned int i = 0;
+    if (uiparams != 0) {
         void** param = pParam;
         do {
-            if (*param && TESParameters::GetParamIsString(*this, index)) {
-                BSFixedString* value = (BSFixedString*)*param;
-                if (value) {
-                    value->~BSFixedString();
+            if (*param && TESParameters::GetParamIsString(*this, i)) {
+                BSFixedString* pstring = (BSFixedString*)*param;
+                if (pstring) {
+                    pstring->~BSFixedString();
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, value, 0);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pstring, 0);
                 }
                 *param = nullptr;
             }
-            ++index;
+            ++i;
             ++param;
-        } while (index < count);
+        } while (i < uiparams);
     }
 }
 }   // namespace ns_FUNCTION_DATA_dtor
@@ -219,14 +219,14 @@ struct CONDITION_ITEM_DATA
 // src: reasoned name
 BGSKeyword* CONDITION_ITEM_DATA::GetLinkedKeyword()
 {
-    BGSKeyword* result = NULL;
+    BGSKeyword* pkey = NULL;
     if (m_byte29 == 4)
     {
         BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(m_uField0c);
         if (candidate && candidate->cFormType == 4)
-            result = candidate;
+            pkey = candidate;
     }
-    return result;
+    return pkey;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_GetLinkedKeyword
 
@@ -378,8 +378,8 @@ void TESConditionItem::Load(TESFile* apFile)
     if (apFile->m_currentform.sFormVersion < 0x4e) {
         const SCRIPT_PARAMETER* pParams = scriptFunctions_2[Data.functionData.function].pParameters;
         if (pParams && pParams[0].eParamType == 5) {
-            const ActorValueInfo* pInfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.functionData.pParam[0]);
-            Data.functionData.pParam[0] = (void*)(uintptr_t)(pInfo ? pInfo->formID : 0);
+            const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.functionData.pParam[0]);
+            Data.functionData.pParam[0] = (void*)(uintptr_t)(pinfo ? pinfo->formID : 0);
         }
     }
 

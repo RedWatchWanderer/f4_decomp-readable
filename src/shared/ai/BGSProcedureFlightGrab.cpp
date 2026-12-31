@@ -443,20 +443,20 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
     void* value24 = tmp;
     if (tmp != 0)
     {
-        Actor* value5 = arContext->rParams->rProcessingActor;
+        Actor* ractor = arContext->rParams->rProcessingActor;
         Object6* value8 = (Object6*)tmp;
         elevatedPos.m0 = tmp->md0;
         elevatedPos.m4 = tmp->md4;
         elevatedPos.m8 = tmp->md8 + 1e+03f;
 
-        TESObjectREFR_SetLocationOnReference(value5, &elevatedPos);
-        void* value10 = value8->mb8;
-        void* result4 = TESObjectREFR_GetWorldSpace(value8);
+        TESObjectREFR_SetLocationOnReference(ractor, &elevatedPos);
+        void* pintcell = value8->mb8;
+        void* pworld = TESObjectREFR_GetWorldSpace(value8);
         void* value12 = TaskQueueInterface_pInstance;
-        float result5 = value5->GetHeading();
-        TaskQueueInterface_QueueActorSetPosition(value12, value5, value10, &elevatedPos, result5, 0, 0);
-        Actor_StartFlight(value5, FLY_STATE_CRUISING);
-        TESObjectREFR_MoveRefToNewSpace(value5, value10, result4);
+        float result5 = ractor->GetHeading();
+        TaskQueueInterface_QueueActorSetPosition(value12, ractor, pintcell, &elevatedPos, result5, 0, 0);
+        Actor_StartFlight(ractor, FLY_STATE_CRUISING);
+        TESObjectREFR_MoveRefToNewSpace(ractor, pintcell, pworld);
         union { Object6* value19; unsigned char pad_1[4]; }; value19 = value8;
         if (value->m10 != 0)
         {

@@ -91,10 +91,10 @@ template <>
 template <>
 void BSTArray<LoadedBehavior, BSScrapArrayAllocator>::ConstructItems<const LoadedBehavior&>(uint32_t index, uint32_t count, const LoadedBehavior& first)
 {
-    LoadedBehavior* item = static_cast<LoadedBehavior*>(data) + index;
+    LoadedBehavior* ploc = static_cast<LoadedBehavior*>(data) + index;
     for (uint32_t i = 0; i < count; ++i) {
-        new (item) LoadedBehavior(first);
-        ++item;
+        new (ploc) LoadedBehavior(first);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedBehavior_BSScrapArrayAllocator
@@ -512,12 +512,12 @@ uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavi
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(LoadedBehavior));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(LoadedBehavior));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<LoadedBehavior*>(data) + index) LoadedBehavior(aValue);
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<LoadedBehavior*>(data) + iindex) LoadedBehavior(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Add
 

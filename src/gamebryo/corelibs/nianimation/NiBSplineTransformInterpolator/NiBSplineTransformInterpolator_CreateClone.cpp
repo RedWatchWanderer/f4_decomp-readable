@@ -84,11 +84,11 @@ public:
 NiObject* NiBSplineTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x74), false, 0, 0);
-    NiBSplineTransformInterpolator* pkClone = new NiBSplineTransformInterpolator(0, 0xffff, 0xffff, 0xffff, 0);
-    CopyMembers(pkClone, kCloning);
-    pkClone->m_kTransformValue = m_kTransformValue;
-    pkClone->m_kTransCPHandle = m_kTransCPHandle;
-    pkClone->m_kRotCPHandle = m_kRotCPHandle;
-    pkClone->m_kScaleCPHandle = m_kScaleCPHandle;
-    return pkClone;
+    NiBSplineTransformInterpolator* pkObject = new NiBSplineTransformInterpolator(0, 0xffff, 0xffff, 0xffff, 0);
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_kTransformValue = m_kTransformValue;
+    pkObject->m_kTransCPHandle = m_kTransCPHandle;
+    pkObject->m_kRotCPHandle = m_kRotCPHandle;
+    pkObject->m_kScaleCPHandle = m_kScaleCPHandle;
+    return pkObject;
 }

@@ -190,14 +190,14 @@ void ValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float
 
     if (afMagnitude > 0.0f) {
         float fAdj = CheckAdjustNoNegativeMagnitude(-afMagnitude, apTarget);
-        float fDiff = fAdj + afMagnitude;
+        float fadjust = fAdj + afMagnitude;
         if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pHealth) {
-            if (!(apTarget->GetHealth() + fDiff > afMagnitude + 1.0f)) {
-                fDiff += 1.0f;
+            if (!(apTarget->GetHealth() + fadjust > afMagnitude + 1.0f)) {
+                fadjust += 1.0f;
             }
         }
-        if (fDiff != 0.0f) {
-            apTarget->ModActorValue(AVM_DAMAGE, *pWhichActorValue, fDiff, apCaster);
+        if (fadjust != 0.0f) {
+            apTarget->ModActorValue(AVM_DAMAGE, *pWhichActorValue, fadjust, apCaster);
         }
     }
 
@@ -208,10 +208,10 @@ void ValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float
         const ActorValueInfo* pHealth = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
         if (pHealth == pWhichActorValue) {
             const ActorValueInfo* pHealthAV = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-            float fHealth = apTarget->GetActorValue(*pHealthAV);
-            if (fHealth > 0.0f) {
+            float fhealthLeftover = apTarget->GetActorValue(*pHealthAV);
+            if (fhealthLeftover > 0.0f) {
                 const ActorValueInfo* pHealthAV2 = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-                apTarget->ModActorValue(AVM_DAMAGE, *pHealthAV2, -fHealth, nullptr);
+                apTarget->ModActorValue(AVM_DAMAGE, *pHealthAV2, -fhealthLeftover, nullptr);
             }
         }
     }

@@ -314,13 +314,13 @@ namespace BSFaceGenUtils {
 void AttachHeadHelper(const TESNPC* apNPC, BSFaceGenNiNode* apFaceNode, TESObjectREFR* apRef, Actor* apActor)
 {
     NiAVObject* pobjTemp = apRef->TESObjectREFR::Get3D();
-    NiNode* root;
+    NiNode* pnodeBase;
     NiNode* headBone;
     if (pobjTemp) {
-        root = pobjTemp->IsNode();
+        pnodeBase = pobjTemp->IsNode();
         headBone = ActorUtils::GetHeadNode(*apNPC, pobjTemp);
     } else {
-        root = nullptr;
+        pnodeBase = nullptr;
         headBone = nullptr;
     }
 
@@ -331,17 +331,17 @@ void AttachHeadHelper(const TESNPC* apNPC, BSFaceGenNiNode* apFaceNode, TESObjec
     apNPC->GenerateFlattenedHeadPartArray(flattenedHeadPartsA);
     VisitHeadParts(flattenedHeadPartsA, fn);
 
-    if (headBone && root) {
+    if (headBone && pnodeBase) {
         apFaceNode->faceFlags |= BSFaceGenNiNode::kUpdateMorphs;
         apFaceNode->faceFlags |= BSFaceGenNiNode::kHeadAttached;
         apFaceNode->local.translation = NiPoint3_ZERO;
-        root->AttachChild(apFaceNode, true);
-        apFaceNode->FixSkinInstances(root, true);
+        pnodeBase->AttachChild(apFaceNode, true);
+        apFaceNode->FixSkinInstances(pnodeBase, true);
         if (BSFaceGenAnimationData* animation = apFaceNode->animationData) {
             animation->ResetCurrentMorphs(0.0f);
         }
         NiUpdateData UpdateData;
-        ProcessForwardableRequest(root, &UpdateData);
+        ProcessForwardableRequest(pnodeBase, &UpdateData);
         if (apActor) {
             if (AIProcess* process = apActor->currentProcess) {
                 process->RefreshClothExtraDataCache(*apActor);

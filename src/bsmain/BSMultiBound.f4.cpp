@@ -65,10 +65,10 @@ public:
 // src: PC_PDB_2019 0x141caa510
 NiObject* BSMultiBound::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSMultiBound* pClone = new BSMultiBound;
-    CopyMembers(pClone, arCloneData);
-    pClone->spShape = static_cast<BSMultiBoundShape*>(spShape->CreateClone(arCloneData));
-    return pClone;
+    BSMultiBound* pobj = new BSMultiBound;
+    CopyMembers(pobj, arCloneData);
+    pobj->spShape = static_cast<BSMultiBoundShape*>(spShape->CreateClone(arCloneData));
+    return pobj;
 }
 }   // namespace ns_BSMultiBound_CreateClone
 

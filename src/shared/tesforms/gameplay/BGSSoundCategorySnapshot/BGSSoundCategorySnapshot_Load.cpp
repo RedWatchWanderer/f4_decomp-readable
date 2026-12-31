@@ -138,8 +138,8 @@ bool BGSSoundCategorySnapshot::Load(TESFile *apFile) {
     case 'ETBO':
     case 'LMBO':
     case 'TLBO':
-      if (BGSMod::Template::Items *items = GetObjectTemplate())
-        BGSMod_Template_Items_Load(items, apFile);
+      if (BGSMod::Template::Items *ptemplate = GetObjectTemplate())
+        BGSMod_Template_Items_Load(ptemplate, apFile);
       break;
     case 'MANC': {
       CategoryMapTESFileHelper helper = {0, 1.0f};

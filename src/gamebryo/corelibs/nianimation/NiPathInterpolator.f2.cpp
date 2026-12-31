@@ -195,14 +195,14 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
   unsigned char stride = percent->m_ucKeySize;
   if (!keys || !path || !path->m_pkKeys)
     return false;
-  float value = NiFloatKey_GenInterp(sampleTime, keys, type, count, lastIndex, stride);
+  float fPct = NiFloatKey_GenInterp(sampleTime, keys, type, count, lastIndex, stride);
   unsigned ui1, second;
   struct Sample {
     float fraction;
     NiPoint3 point;
   };
   Sample fNormTime;
-  GetLoc(value, ui1, second, fNormTime.fraction);
+  GetLoc(fPct, ui1, second, fNormTime.fraction);
   if (follow()) {
     NiMatrix3 kRefFrame;
     CalcRefFrame(ui1, second, fNormTime.fraction, kRefFrame);

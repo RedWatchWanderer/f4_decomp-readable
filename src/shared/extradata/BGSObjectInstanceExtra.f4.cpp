@@ -851,7 +851,7 @@ struct AttachModFunctor
 
 bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::Attachment::Mod& arNewMod, unsigned int uiAttachIndex, unsigned int auiRank)
 {
-    TESBoundObject* pbaseObject = arRef.pObjectReference;
+    TESBoundObject* pobj = arRef.pObjectReference;
     BGSObjectInstanceExtra* pinstanceExtra = (BGSObjectInstanceExtra*)arRef.spExtraList->GetByType(0x35);
     if (!pinstanceExtra)
     {
@@ -861,7 +861,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
     {
         BSAutoWriteLock lock(&arRef.spExtraList->ExtraReadWriteLock);
         pinstanceExtra->AddMod(arNewMod, (uint8_t)uiAttachIndex, (uint8_t)auiRank, true);
-        pinstanceExtra->RemoveInvalidMods(pbaseObject->GetFormComponent<BGSAttachParentArray>());
+        pinstanceExtra->RemoveInvalidMods(pobj->GetFormComponent<BGSAttachParentArray>());
     }
     bool battached = false;
     AttachModFunctor functor;
@@ -870,7 +870,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
     AttachModFunctor* pfunctor = &functor;
     pinstanceExtra->BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(&pfunctor);
     arRef.spExtraList->RemoveExtra(0xba);
-    arRef.spExtraList->CreateInstanceData(pbaseObject, true);
+    arRef.spExtraList->CreateInstanceData(pobj, true);
     Actor* pactor = arRef.cFormType == 0x41 ? (Actor*)&arRef : 0;
     if (pactor)
     {

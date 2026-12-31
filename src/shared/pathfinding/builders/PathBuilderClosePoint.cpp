@@ -57,10 +57,10 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
     int value = aP0->m8;
     tmp.m8 = aP0;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&aP0->m10, &tmp, value, 0x48);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&aP0->m10, &tmp, value, 0x48);
     tmp.m0 = BSTArrayBase_IAllocatorFunctor_vftable;
     void* value8 = apArg1;
-    if (result != -1)
+    if (iindex != -1)
     {
         float value3 = apArg1->m4;
         tmp3.m0 = apArg1->m0;
@@ -68,7 +68,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
         tmp3.m4 = value3;
         tmp3.m8 = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP1);
-        uint64_t idx = result;
+        uint64_t idx = iindex;
         void* target = (uint8_t*)aP0->m0 + idx * 72;
         if (target != 0)
         {
@@ -78,7 +78,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
         value8 = result2;
     }
     BSPathingLocation_dtor(aP1);
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPathingNode
 

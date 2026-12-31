@@ -347,28 +347,28 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
             TESWorldSpace *pWorld = pWorldSpace;
             pWorld->LargeRefData.HandleCellAttachDetach(this, false);
             if (!tes_2->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
-                BGSTerrainManager *pTerrain = pWorld->GetTerrainManager(false);
-                if (pTerrain->bInitialUpdateDone)
-                    pTerrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
+                BGSTerrainManager *pterrain = pWorld->GetTerrainManager(false);
+                if (pterrain->bInitialUpdateDone)
+                    pterrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
                                      false);
             }
         }
-        BSPortalGraph *pPortalGraph = GetPortalGraph();
-        if (pPortalGraph) {
-            pPortalGraph->DetachQAlwaysRenderChild(Get3DChild(0));
-            pPortalGraph->DetachQAlwaysRenderChild(Get3DChild(1));
-            pPortalGraph->DetachQAlwaysRenderChild(Get3DChild(4));
+        BSPortalGraph *pportalgraph = GetPortalGraph();
+        if (pportalgraph) {
+            pportalgraph->DetachQAlwaysRenderChild(Get3DChild(0));
+            pportalgraph->DetachQAlwaysRenderChild(Get3DChild(1));
+            pportalgraph->DetachQAlwaysRenderChild(Get3DChild(4));
             if (!IsInterior() && pWorldSpace && (pWorldSpace->cFlags & 0x40)) {
                 for (unsigned i = 0; i < 4; ++i) {
                     NiNode *pNode = static_cast<NiNode *>(Get3DChild(2));
-                    pPortalGraph->DetachQAlwaysRenderChild(pNode ? static_cast<NiAVObject*>(pNode->m_kChildren.m_pBase[i]) : 0);
+                    pportalgraph->DetachQAlwaysRenderChild(pNode ? static_cast<NiAVObject*>(pNode->m_kChildren.m_pBase[i]) : 0);
                 }
             }
-            pPortalGraph->RemoveUnboundNode(static_cast<NiNode *>(Get3DChild(3)));
+            pportalgraph->RemoveUnboundNode(static_cast<NiNode *>(Get3DChild(3)));
             if (pLoadedData) {
                 for (auto object : pLoadedData->AttachedTransitionCellA) {
                     if (object) {
-                        pPortalGraph->DetachQAlwaysRenderChild(object);
+                        pportalgraph->DetachQAlwaysRenderChild(object);
                         BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(object);
                     }
                 }

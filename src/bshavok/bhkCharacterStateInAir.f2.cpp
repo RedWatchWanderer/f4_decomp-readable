@@ -234,26 +234,26 @@ void bhkCharacterStateInAir::Update(bhkCharacterController& arInput)
                                       arInput.Direction.getComponent(0).getReal(), 0.f, 0.f);
         if (arInput.TestFlag(9))
         {
-            hkVector4f normal = arInput.hkSupportNorm;
-            if (normal.dot<3>(hkVector4f::getConstant<HK_QUADREAL_1100>()).notEqualZero().anyIsSet())
+            hkVector4f contactNormal = arInput.hkSupportNorm;
+            if (contactNormal.dot<3>(hkVector4f::getConstant<HK_QUADREAL_1100>()).notEqualZero().anyIsSet())
             {
                 hkMatrix3f characterRot, characterRotInv;
                 const hkVector4f forward = arInput.ForwardVec;
-                hkVector4f side, up;
-                side.setCross(arInput.ForwardVec, bhkCharacterController_UpVecSC);
-                up = Cross(arInput.ForwardVec, side);
-                characterRot.setCols(forward, side, up);
+                hkVector4f cross0, up;
+                cross0.setCross(arInput.ForwardVec, bhkCharacterController_UpVecSC);
+                up = Cross(arInput.ForwardVec, cross0);
+                characterRot.setCols(forward, cross0, up);
                 characterRotInv.setInverse(characterRot);
-                normal.zeroComponent<2>();
-                normal.normalize<3>();
+                contactNormal.zeroComponent<2>();
+                contactNormal.normalize<3>();
                 hkVector4f inputDir, inputDirWS;
                 inputDir.set((-arInput.Direction.getComponent<1>()).getReal(),
                              (-arInput.Direction.getComponent<0>()).getReal(), 0.f, 0.f);
                 inputDirWS.setRotatedDir(characterRot, inputDir);
-                hkVector4f tangent, projection, desiredVelMS;
-                tangent.setCross(normal, hkVector4f::getConstant<HK_QUADREAL_0010>());
-                tangent.normalize<3>();
-                projection.setMul(inputDirWS.dot<3>(tangent), tangent);
+                hkVector4f cross, projection, desiredVelMS;
+                cross.setCross(contactNormal, hkVector4f::getConstant<HK_QUADREAL_0010>());
+                cross.normalize<3>();
+                projection.setMul(inputDirWS.dot<3>(cross), cross);
                 desiredVelMS.setRotatedDir(characterRotInv, projection);
                 desiredVelMS.zeroComponent<2>();
                 muInput.m_desiredVelocity.setNeg<3>(desiredVelMS);
@@ -272,16 +272,16 @@ void bhkCharacterStateInAir::Update(bhkCharacterController& arInput)
         arInput.OutVelocity.addMul(muInput.m_currentVelocity.dot<3>(bhkCharacterController_UpVecSC), bhkCharacterController_UpVecSC);
     }
     float height = arInput.GetPosition().getComponent(2).getReal() * fHk2BSScaleSC_bhkCharacterStateInAir;
-    float gravityScale = 1.f;
+    float fgravityMult = 1.f;
     if (height > arInput.fFallStartHeight)
         arInput.fFallStartHeight = height;
     else
-        gravityScale = fInAirFallingCharGravityMult_uValue_str;
+        fgravityMult = fInAirFallingCharGravityMult_uValue_str;
     if (arInput.GetWorld())
     {
         const hkVector4f& gravity = arInput.GetWorld()->GetGravity();
         hkVector4f acceleration;
-        acceleration.setMul(hkSimdFloat32(gravityScale * arInput.fGravity), gravity);
+        acceleration.setMul(hkSimdFloat32(fgravityMult * arInput.fGravity), gravity);
         arInput.OutVelocity.addMul(hkSimdFloat32::fromFloat(arInput.StepInfo.m_deltaTime.ref()),
                                    acceleration);
     }

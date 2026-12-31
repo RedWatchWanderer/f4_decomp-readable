@@ -314,15 +314,15 @@ void PlaceAcousticSpaceAtRef(TESObjectREFR &);
 } // namespace SoundUtils
 // src: PC_PDB_2019 0x1402040e0
 void SoundUtils::PlaceAcousticSpaceAtRef(TESObjectREFR &arRef) {
-  BGSKeyword *keyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->cFormType == 4
+  BGSKeyword *pspaceKeyword = WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->cFormType == 4
                             ? static_cast<BGSKeyword *>(WorkshopAcousticSpaceKeyword_DO_pForm)
                             : 0;
-  BGSAcousticSpace *space = WorkshopAcousticSpace_DO_pForm && WorkshopAcousticSpace_DO_pForm->cFormType == 0x13
+  BGSAcousticSpace *pspaceToPlace = WorkshopAcousticSpace_DO_pForm && WorkshopAcousticSpace_DO_pForm->cFormType == 0x13
                                 ? static_cast<BGSAcousticSpace *>(WorkshopAcousticSpace_DO_pForm)
                                 : 0;
-  if (!keyword || !space || (arRef.sInGameFormFlags & 1))
+  if (!pspaceKeyword || !pspaceToPlace || (arRef.sInGameFormFlags & 1))
     return;
-  if (arRef.extraList->GetLinkedRefChild(keyword, 0)) {
+  if (arRef.extraList->GetLinkedRefChild(pspaceKeyword, 0)) {
     EnableAcousticSpaceForRef(arRef);
   } else {
     NiPoint3 center;
@@ -331,7 +331,7 @@ void SoundUtils::PlaceAcousticSpaceAtRef(TESObjectREFR &arRef) {
     NiColorA color(1.0f, 0.2f, 0.9f, 0.15f);
     BGSPrimitiveBox *box = BGSPrimitive::CreateBox(boundSize, color);
     TESObjectCELL *parent = arRef.pParentCell;
-    NEW_REFR_DATA refData(center, arRef.angle, space, parent,
+    NEW_REFR_DATA refData(center, arRef.angle, pspaceToPlace, parent,
                           arRef.GetWorldSpace(), box);
 
     ObjectRefHandle spaceRefHndl =
@@ -341,7 +341,7 @@ void SoundUtils::PlaceAcousticSpaceAtRef(TESObjectREFR &arRef) {
         TESObjectREFR, HandleManager>::GetSmartPointer(spaceRefHndl,
                                                        spspaceRef);
     if (spspaceRef) {
-      spspaceRef->SetLinkedRef(&arRef, keyword);
+      spspaceRef->SetLinkedRef(&arRef, pspaceKeyword);
       spspaceRef->AddChange(0x40000000);
     }
   }

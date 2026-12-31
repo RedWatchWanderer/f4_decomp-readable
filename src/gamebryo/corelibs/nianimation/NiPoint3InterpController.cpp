@@ -332,12 +332,12 @@ public:
 // Sets the pose of the point interpolator pkInterp to the controller's present target value.
 void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInterp, unsigned short usIndex)
 {
-    NiPoint3Interpolator* point3Interpolator =
+    NiPoint3Interpolator* pkPoint3Interp =
         static_cast<NiPoint3Interpolator*>(NiObject::DynamicCast(&NiPoint3Interpolator_ms_RTTI, pkInterp));
 
     NiPoint3 kValue;
     GetTargetPoint3Value(kValue);
-    point3Interpolator->SetPoseValue(kValue);
+    pkPoint3Interp->SetPoseValue(kValue);
 }
 }   // namespace ns_NiPoint3InterpController_SynchronizePoseInterpolator
 

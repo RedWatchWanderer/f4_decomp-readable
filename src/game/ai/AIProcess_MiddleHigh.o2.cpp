@@ -215,23 +215,23 @@ namespace BSVisit
     template <class Visitor>
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, const Visitor& visitor)
     {
-        BSVisitControl result = Continue;
+        BSVisitControl econtrol = Continue;
         if (apAVObject) {
-            result = visitor(apAVObject);
-            if (result == Continue) {
+            econtrol = visitor(apAVObject);
+            if (econtrol == Continue) {
                 if (NiNode* node = apAVObject->IsNode()) {
-                    const unsigned int childCount = node->m_kChildren.m_usSize;
-                    for (unsigned int child = 0; child < childCount; ++child) {
-                        if (result == Stop) {
+                    const unsigned int icount = node->m_kChildren.m_usSize;
+                    for (unsigned int i = 0; i < icount; ++i) {
+                        if (econtrol == Stop) {
                             break;
                         }
-                        NiAVObject* childObject = node->m_kChildren.m_pBase[child];
-                        result = TraverseScenegraphAVObjects(childObject, visitor);
+                        NiAVObject* childObject = node->m_kChildren.m_pBase[i];
+                        econtrol = TraverseScenegraphAVObjects(childObject, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphAVObjects(NiAVObject*, const CollectClothExtraData&);
@@ -263,21 +263,21 @@ int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(Context* context, Node* n
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* context)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, child);
+        Node* pcolObj = node->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = node->vtable->getOwner(node);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
                 }
             }

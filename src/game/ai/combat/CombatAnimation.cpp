@@ -1214,10 +1214,10 @@ extern "C" const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 0x140ffa940
 bool CombatMovementAnimation::FindAnimation(float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
-    const bool found = SelectAnimation(afMinDistance, afMaxDistance, afDirection, afDirectionThreshold);
-    destination = found ? actor->position + direction * GetDistance()
+    const bool bresult = SelectAnimation(afMinDistance, afMaxDistance, afDirection, afDirectionThreshold);
+    destination = bresult ? actor->position + direction * GetDistance()
                         : NiPoint3(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
-    return found;
+    return bresult;
 }
 }   // namespace ns_CombatMovementAnimation_FindAnimation
 
@@ -1691,15 +1691,15 @@ uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(A
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o18, &functor, a_this->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o18, &functor, a_this->m_o10, 0x20);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        uint8_t* elem = a_this->m_o08 + (static_cast<uint64_t>(idx) << 5);
+    if (iindex != 0xFFFFFFFF) {
+        uint8_t* elem = a_this->m_o08 + (static_cast<uint64_t>(iindex) << 5);
         if (elem) {
             AnimationSystemUtils_UtilsClipData_ctor(elem, aValue);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add
 

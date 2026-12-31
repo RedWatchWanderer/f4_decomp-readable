@@ -162,9 +162,9 @@ bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, 
 {
     const BSNavmeshTriangle* pTri = &arNavMesh.pTriangles[aiTri];
     if (!bCanFloat && pTri && (pTri->flags & 4)) {
-        float fDeltaZ = arLocation.z - arPointOnTri.z;
-        if ((fDeltaZ >= 0.0f && arLocation.z <= fWaterHeight) ||
-            (fDeltaZ < 0.0f && -fDeltaZ <= real_42800000)) {
+        float fzdiff = arLocation.z - arPointOnTri.z;
+        if ((fzdiff >= 0.0f && arLocation.z <= fWaterHeight) ||
+            (fzdiff < 0.0f && -fzdiff <= real_42800000)) {
             return true;
         }
         return false;

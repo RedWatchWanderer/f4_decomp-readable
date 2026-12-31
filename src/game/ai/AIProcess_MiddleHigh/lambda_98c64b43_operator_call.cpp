@@ -136,10 +136,10 @@ BSContainer::ForEachResult lambda_98c64b435ef062dc6877ba5f1b28b06c::operator()(c
         if (pRoot)
         {
             const TESRace* pRace = rActor.pRace;   // Q14: the race read into a local (an inline Actor::GetRace() gives the same bytes; reading rActor.pRace in the call puts it in rcx, 2 rows)
-            NiAVObject* pBone = BSUtilities::GetObjectByName(pRoot, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.equipIndex), true, true);
-            if (pBone && pBone->GetAppCulled() != rbHide)
+            NiAVObject* pweaponBone = BSUtilities::GetObjectByName(pRoot, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.equipIndex), true, true);
+            if (pweaponBone && pweaponBone->GetAppCulled() != rbHide)
             {
-                pBone->SetAppCulled(rbHide);
+                pweaponBone->SetAppCulled(rbHide);
                 rbChanged = true;
             }
         }

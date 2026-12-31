@@ -89,8 +89,8 @@ static_assert(sizeof(BSLines) == 368, "layout");
 NiObject* BSLines::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSLines* clone = new BSLines;
-    CopyMembers(clone, kCloning);
-    return clone;
+    BSLines* pkObject = new BSLines;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSLines_CreateClone

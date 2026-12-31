@@ -428,12 +428,12 @@ BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStrea
         if (spNode->GetName() == chunkname) {
             for (uint32_t i = 0; i < spNode->GetArrayCount(); ++i) {
                 BSGeometry* pGeometry = spNode->GetAt(i)->IsGeometry();
-                BSMultiBoundNode* pMultiBound = spNode->GetAt(i)->IsMultiBoundNode();
-                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pMultiBound->GetName();
+                BSMultiBoundNode* pnode = spNode->GetAt(i)->IsMultiBoundNode();
+                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pnode->GetName();
                 if (name == landname)
                     spLandMesh = pGeometry;
                 else if (name == watername)
-                    spWaterNode = pMultiBound;
+                    spWaterNode = pnode;
             }
         }
     }
@@ -839,14 +839,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue)) {
         _mm_mfence();
-        Entry* pEntry = pReq->pEntry;
+        Entry* pEntry = preq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(this, pReq);
-                uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3ff);
+                BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(this, preq);
+                uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3ff);
                 uint32_t slot = 0x400;
                 uint32_t probes = 0x400;
                 do {
@@ -862,14 +862,14 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                 } while (slot == 0x400);
                 bScheduled = true;
                 StreamRequest** ppSlot = &aTable[slot];
-                pReq->ppSlot = ppSlot;
-                *ppSlot = pReq;
+                preq->ppSlot = ppSlot;
+                *ppSlot = preq;
                 ++uiActiveCount;
                 continue;
             }
         }
-        pReq->pNextDead = *appDeadHead;
-        *appDeadHead = pReq;
+        preq->pNextDead = *appDeadHead;
+        *appDeadHead = preq;
     }
 
     return bScheduled;
@@ -970,9 +970,9 @@ template <>
 void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>>::EmptyLoadQueue() {
     typedef EntryDBTraits<BGSBtrDB::DBTraits, EntryDB<BGSBtrDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
-    while (EntryT* entry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(entry) == EntryDBBaseUtil::kAction1) {
-            loadQueue.Push(entry);
+    while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+            loadQueue.Push(pentry);
         }
     }
 }
@@ -1290,10 +1290,10 @@ bool BSResource::EntryDBBase<
     BSTSmartPointer<Stream> pcurr;
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
-    LoadFromQueueAction eAction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eAction == kRequeue) {
+    LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
+    if (eaction == kRequeue) {
         LoadQueue.Push(apEntry);
-    } else if (eAction == kLoad) {
+    } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
             pName = streamName.QString();
@@ -1536,7 +1536,7 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1407beff0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead);
@@ -1545,7 +1545,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
             AutoLightLock guard(kLock);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
-                pResult = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
+                pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
                 if (pReq == pBestNode) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1577,10 +1577,10 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

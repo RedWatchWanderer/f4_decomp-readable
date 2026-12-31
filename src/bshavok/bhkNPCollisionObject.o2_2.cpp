@@ -305,12 +305,12 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->m4;
-        if (count != 0)
+        uint32_t uisize = (uint32_t)apArg1->m4;
+        if (uisize != 0)
         {
             do
             {
-                --count;
+                --uisize;
                 if (pTable->m8 != zero)
                 {
                     ((void (*)(void*, void*))aFunctor)(pTable, pTable);
@@ -326,7 +326,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
                     }
                 }
                 pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory != 0)
         {

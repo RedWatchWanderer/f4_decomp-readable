@@ -156,7 +156,7 @@ static inline void ReleaseRef(BSPathingRequest* ref)
 
 bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
 {
-    bool changed = false;
+    bool bresult = false;
 
     if (bWaitingForPathResult)
     {
@@ -177,7 +177,7 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
                         old->unk00(1);
                 }
                 bWaitingForPathResult = 0;
-                changed = true;
+                bresult = true;
             }
         }
 
@@ -193,7 +193,7 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
         ReleaseRef(pathMessage.unk08);
     }
 
-    return changed;
+    return bresult;
 }
 }   // namespace ns_BGSDeferredPathHelper_CheckAndSetDeferredPath
 
@@ -460,30 +460,30 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->right;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateLeft(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->right;
+        ptemp = (*arpParent)->right;
     }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->right;
+    TreeNode* ptempChild0 = ptemp->left;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(arpTreeRoot, sibling);
-            sibling = (*arpParent)->right;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
+        if (ptemp->right)
+            ptemp->right->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -519,30 +519,30 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* sibling = (*arpParent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
+    TreeNode* ptemp = (*arpParent)->left;
+    if (ptemp->IsRed()) {
+        ptemp->SetBlack();
         (*arpParent)->SetRed();
         RotateRight(arpTreeRoot, *arpParent);
-        sibling = (*arpParent)->left;
+        ptemp = (*arpParent)->left;
     }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
+    TreeNode* outer = ptemp->left;
+    TreeNode* ptempChild0 = ptemp->right;
+    if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
+        ptemp->SetRed();
         *arpChild = *arpParent;
         *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(arpTreeRoot, sibling);
-            sibling = (*arpParent)->left;
+            ptempChild0->SetBlack();
+            ptemp->SetRed();
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        sibling->SetColor((*arpParent)->IsBlack());
+        ptemp->SetColor((*arpParent)->IsBlack());
         (*arpParent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
+        if (ptemp->left)
+            ptemp->left->SetBlack();
         BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(arpTreeRoot, *arpParent);
         done = true;
     }
@@ -1532,28 +1532,28 @@ public:
 // src: PC_PDB_2019 0x14000dc20
 void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add(BSResource::StreamRequest* apElement)
 {
-    long allocated = uiQueueEnd;
+    long i = uiQueueEnd;
     for (;;) {
-        if (((uiQueueStart ^ (allocated + 1)) & 0x1fff) == 0) {
+        if (((uiQueueStart ^ (i + 1)) & 0x1fff) == 0) {
             Sleep(0);
-            allocated = uiQueueEnd;
+            i = uiQueueEnd;
             continue;
         }
-        if (_InterlockedCompareExchange(&uiQueueEnd, allocated + 1, allocated) == allocated) {
+        if (_InterlockedCompareExchange(&uiQueueEnd, i + 1, i) == i) {
             break;
         }
-        allocated = uiQueueEnd;
+        i = uiQueueEnd;
     }
-    QueueA[allocated & 0x1fff] = apElement;
-    long fetched = uiQueueFetched;
-    while (QueueA[fetched & 0x1fff]) {
+    QueueA[i & 0x1fff] = apElement;
+    long j = uiQueueFetched;
+    while (QueueA[j & 0x1fff]) {
         if (uiQueueFetched == uiQueueEnd) {
             break;
         }
-        if (_InterlockedCompareExchange(&uiQueueFetched, fetched + 1, fetched) != fetched) {
+        if (_InterlockedCompareExchange(&uiQueueFetched, j + 1, j) != j) {
             break;
         }
-        fetched = uiQueueFetched;
+        j = uiQueueFetched;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiNode
@@ -1724,7 +1724,7 @@ void BSTIntrusiveRBTree<
     Traits::StreamRequest* pparent;
     Traits::StreamRequest* pcurrent = arpTreeRoot;
     const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
-    bool found = false;
+    bool bfound = false;
     do {
         pparent = pcurrent;
         const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
@@ -1734,11 +1734,11 @@ void BSTIntrusiveRBTree<
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
-            found = true;
+            bfound = true;
         }
-    } while (pcurrent && !found);
+    } while (pcurrent && !bfound);
 
-    if (!found) {
+    if (!bfound) {
         Traits::StreamRequest* cur = apInsertNode;
         Traits::StreamRequest* par = pparent;
         apInsertNode->pLeft = 0;

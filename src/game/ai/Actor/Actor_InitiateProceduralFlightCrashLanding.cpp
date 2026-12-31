@@ -234,23 +234,23 @@ __forceinline bool TestFlagBit32(uint32_t flags, int bit) {
 bool Actor::InitiateProceduralFlightCrashLanding()
 {
     bool result = false;
-    AIProcess_Access* process = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
-    if (process) {
-        TESPackage* context = AIProcess_GetPackageThatIsRunning_2(process);
-        if (process->processLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
+    AIProcess_Access* pprocess = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
+    if (pprocess) {
+        TESPackage* context = AIProcess_GetPackageThatIsRunning_2(pprocess);
+        if (pprocess->processLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
             result = true;
 
     NiPoint3 dest = pPlayer_2->pos;
-    TESObjectCELL* currentCell = TES_GetCurrentCell(tes_2);
-    if (currentCell)
-        TESObjectCELL_GetWorldXandY(currentCell, dest.x, dest.y);
+    TESObjectCELL* pcurrentCell = TES_GetCurrentCell(tes_2);
+    if (pcurrentCell)
+        TESObjectCELL_GetWorldXandY(pcurrentCell, dest.x, dest.y);
     TES_GetLandHeight(tes_2, dest, dest.z);
 
     typedef void (*ActorV800Fn)(Actor*);
     typedef void (*ActorV7D0Fn)(Actor*, TESPackage_Access*, bool, bool, bool);
     void** vtbl = *reinterpret_cast<void***>(this);
     reinterpret_cast<ActorV800Fn>(vtbl[0x800 / 8])(this);
-    AIProcess_SetIgnoringCombat(process, true);
+    AIProcess_SetIgnoringCombat(pprocess, true);
 
 
     ScopedMemContext memCtx(0x6d);

@@ -126,48 +126,48 @@ inline void TESActorBaseData::MarkActorBaseChanged()
 // src: PC_PDB_2019 0x140148280
 void TESActorBaseData::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESActorBaseData* source = dynamic_cast<TESActorBaseData*>(apCopyFC);
-    if (!source)
+    TESActorBaseData* pCopy = dynamic_cast<TESActorBaseData*>(apCopyFC);
+    if (!pCopy)
         return;
 
-    actorData.flags = source->actorData.flags;
+    actorData.flags = pCopy->actorData.flags;
     MarkActorBaseChanged();
-    actorData.xpValueOffset = source->actorData.xpValueOffset;
+    actorData.xpValueOffset = pCopy->actorData.xpValueOffset;
     MarkActorBaseChanged();
-    actorData.level = source->actorData.level;
+    actorData.level = pCopy->actorData.level;
     MarkActorBaseChanged();
-    actorData.calcLevelMin = source->actorData.calcLevelMin;
+    actorData.calcLevelMin = pCopy->actorData.calcLevelMin;
     MarkActorBaseChanged();
-    actorData.calcLevelMax = source->actorData.calcLevelMax;
+    actorData.calcLevelMax = pCopy->actorData.calcLevelMax;
     MarkActorBaseChanged();
-    actorData.dispositionBase = source->actorData.dispositionBase;
+    actorData.dispositionBase = pCopy->actorData.dispositionBase;
     MarkActorBaseChanged();
 
     {
         AutoMemContext context(kActorBaseDataContext);
         factions.Clear();
         etMemContextS = kActorBaseDataContext;
-        source->factions.CopyTo(factions);
+        pCopy->factions.CopyTo(factions);
     }
 
-    deathItem = source->deathItem;
-    voiceType = source->voiceType;
-    baseTemplateForm = source->baseTemplateForm;
-    actorData.templateUseFlags = source->actorData.templateUseFlags;
-    if (source->templateForms) {
+    deathItem = pCopy->deathItem;
+    voiceType = pCopy->voiceType;
+    baseTemplateForm = pCopy->baseTemplateForm;
+    actorData.templateUseFlags = pCopy->actorData.templateUseFlags;
+    if (pCopy->templateForms) {
         if (!templateForms) {
             templateForms = static_cast<TESForm**>(
                 MemoryManager::GetSingleton().Allocate(kTemplateCount * sizeof(TESForm*), 0, false));
         }
         for (unsigned int index = 0; index < kTemplateCount; ++index)
-            templateForms[index] = source->templateForms[index];
+            templateForms[index] = pCopy->templateForms[index];
     } else {
         ::operator delete[](templateForms);
         templateForms = 0;
     }
-    originalBaseTemplateForm = source->originalBaseTemplateForm;
-    legendaryTemplate = source->legendaryTemplate;
-    actorData.bleedoutOverride = source->actorData.bleedoutOverride;
+    originalBaseTemplateForm = pCopy->originalBaseTemplateForm;
+    legendaryTemplate = pCopy->legendaryTemplate;
+    actorData.bleedoutOverride = pCopy->actorData.bleedoutOverride;
 }
 }   // namespace ns_TESActorBaseData_CopyComponent
 

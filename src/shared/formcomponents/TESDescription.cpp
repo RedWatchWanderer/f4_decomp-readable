@@ -286,11 +286,11 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
       }
       if (eq)
         *eq = 0;
-      bool capitalize = false;
+      bool bforcecap = false;
       if (dot) {
         char *flag = strstr(dot, str_Cap);
         if (flag) {
-          capitalize = true;
+          bforcecap = true;
           *flag = 0;
         }
       }
@@ -298,10 +298,10 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
       *open = 0;
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
       unsigned pos = 0;
-      if (capitalize)
+      if (bforcecap)
         pos = (unsigned)aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_QLength();
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((const char *)text);
-      if (capitalize && *text && !isupper(*text))
+      if (bforcecap && *text && !isupper(*text))
         aInOutText.SetAt(pos, (char)toupper(*text));
       cursor = close + 1;
     } else {

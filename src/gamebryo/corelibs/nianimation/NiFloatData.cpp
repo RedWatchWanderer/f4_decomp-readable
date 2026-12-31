@@ -62,10 +62,10 @@ void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
     if (uiNumKeys > 0) {
         ReadBytes_141c1d250(&stream, &eType, 4);
         self->unk24 = NiAnimationKey_ms_keysizes[eType];
-        MakeFunc_141c1d250 make = NiAnimationKey_ms_loaders[eType];
-        void* data = make(&stream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eType](data, uiNumKeys, self->unk24);
-        NiFloatData_ReplaceAnim(self, data, uiNumKeys, eType);
+        MakeFunc_141c1d250 cf = NiAnimationKey_ms_loaders[eType];
+        void* pkKeys = cf(&stream, uiNumKeys);
+        NiAnimationKey_ms_fillderived[eType](pkKeys, uiNumKeys, self->unk24);
+        NiFloatData_ReplaceAnim(self, pkKeys, uiNumKeys, eType);
     }
 }
 }   // namespace ns_NiFloatData_LoadBinary

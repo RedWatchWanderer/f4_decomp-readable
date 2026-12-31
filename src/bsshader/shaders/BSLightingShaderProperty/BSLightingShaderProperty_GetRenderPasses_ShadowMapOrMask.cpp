@@ -230,11 +230,11 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
     }
 
     uint32_t uiLightIndex = apAccumulator->uiDepthPassIndex;
-    BSRenderPass* pPass = kDepthMapRenderPassListA[uiLightIndex].pPassList;
-    if (pPass)
+    BSRenderPass* ppass = kDepthMapRenderPassListA[uiLightIndex].pPassList;
+    if (ppass)
     {
-        uint32_t uiPassEnum = pPass->uiPassEnum;
-        pPass->ucShadowLightIndex = ucShadowLight;
+        uint32_t uiPassEnum = ppass->uiPassEnum;
+        ppass->ucShadowLightIndex = ucShadowLight;
         uiPassEnum &= 0xfffe1fff;
         if (auiRenderMode == 0xd)
         {
@@ -252,17 +252,17 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
             if (this->pEffectData && this->pEffectData->pPaletteTexture)
             {
                 uiPassEnum |= 0x10000000;
-                if (pPass->pCommandBuffer)
+                if (ppass->pCommandBuffer)
                 {
-                    BSGraphics_gRenderer.CleanupCommandBuffer(pPass->pCommandBuffer);
-                    delete[] pPass->pCommandBuffer;
+                    BSGraphics_gRenderer.CleanupCommandBuffer(ppass->pCommandBuffer);
+                    delete[] ppass->pCommandBuffer;
                 }
-                pPass->pCommandBuffer = nullptr;
+                ppass->pCommandBuffer = nullptr;
             }
         }
         if (this->ulFlags & 0x10000000000000ULL)
-            pPass->ucPassType = 0x15;
-        pPass->uiPassEnum = uiPassEnum;
+            ppass->ucPassType = 0x15;
+        ppass->uiPassEnum = uiPassEnum;
     }
     else
     {

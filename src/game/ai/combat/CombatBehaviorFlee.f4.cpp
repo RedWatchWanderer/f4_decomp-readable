@@ -3357,8 +3357,8 @@ inline float AddEps(float a) { static const float fEpsilon = 0.0001f; return a +
 void CombatBehaviorContextHide::Update()
 {
 	CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
-	CombatInventory* pInventory = pController->pInventory;
-	if (pInventory->fActorExtents + pInventory->fMaximumOptimalOffensiveRange > AddEps(pInventory->fMinimumRange))
+	CombatInventory* pinventory = pController->pInventory;
+	if (pinventory->fActorExtents + pinventory->fMaximumOptimalOffensiveRange > AddEps(pinventory->fMinimumRange))
 	{
 		ActorSmartPtr<Actor> spattacker(pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
@@ -3378,7 +3378,7 @@ void CombatBehaviorContextHide::Update()
 			if (bFail)
 				Fail();
 		}
-		else if (AddEps(fUnreachableTargetDistance) >= pInventory->fMaximumOptimalOffensiveRange)
+		else if (AddEps(fUnreachableTargetDistance) >= pinventory->fMaximumOptimalOffensiveRange)
 		{
 			UnreachableTargetWorldLoc = sptarget.pPointer->GetWorldLocation();
 		}
@@ -3466,11 +3466,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc_Actor(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_Actor(arCondition, true);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_Actor(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -3512,11 +3512,11 @@ void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* conte
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextFlee(Result* result, const char* apName, Creator* arCondition, Context* apNode)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextFlee(arCondition, 0);
+    Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextFlee(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), str_ConditionalNode_s, apName);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(node, apNode);
+    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }
@@ -4355,8 +4355,8 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFlee(Source* source, void* a
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlee
 

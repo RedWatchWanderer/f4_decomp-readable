@@ -472,12 +472,12 @@ static __forceinline void SetMulEqAligned(hkQsTransformf& a, const hkQsTransform
 void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext, BSAlignBoneModifier::CONTEXT aModifierContext, const char* apTargetBoneNameC, hkBool abMirrored, const hkQsTransformf& arWeapParentMSC, hkQsTransformf& arWeapMS, const hkQsTransformf& arWeapMirrorMSC, hkBool& arHasTarget, hkQsTransformf& arTargetMS)
 {
     arHasTarget = false;
-    hkbBehaviorGraph* pBehavior = arContext.m_rootBehavior;
-    if (!pBehavior)
-        pBehavior = arContext.m_character->m_behaviorGraph_m_pntr;
-    if (!pBehavior)
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior;
+    if (!prootBehavior)
+        prootBehavior = arContext.m_character->m_behaviorGraph_m_pntr;
+    if (!prootBehavior)
         return;
-    BehaviorGraphData* pData = pBehavior->m_userData;
+    BehaviorGraphData* pData = prootBehavior->m_userData;
     if (!pData)
         return;
     Actor* pActor = pData->unknown380;

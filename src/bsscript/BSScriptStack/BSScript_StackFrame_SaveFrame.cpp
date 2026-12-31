@@ -276,9 +276,9 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
     char serrorText[1024];
 
     bool bResult = arkStorage.WriteInl<unsigned int>(uiSize) == BSStorageDefs::kSuccess;
-    bool bIsStatic = pOwningFunction->GetIsStatic();
+    bool bisStatic = pOwningFunction->GetIsStatic();
     unsigned char ucFlags = 0;
-    if (bIsStatic)
+    if (bisStatic)
         ucFlags |= 1;
     if (bInstructionsValid)
         ucFlags |= 2;
@@ -290,7 +290,7 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
         && kTable.WriteString(arkStorage, pOwningFunction->GetObjectTypeName())
         && kTable.WriteString(arkStorage, pOwningFunction->GetName());
 
-    if (!bIsStatic && pOwningFunction->GetFunctionType() == IFunction::kNormal)
+    if (!bisStatic && pOwningFunction->GetFunctionType() == IFunction::kNormal)
         bResult = bResult && kTable.WriteString(arkStorage, pOwningFunction->GetStateName());
 
     if (bResult)

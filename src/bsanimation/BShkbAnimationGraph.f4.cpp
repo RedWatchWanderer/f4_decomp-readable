@@ -3487,16 +3487,16 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         {
             hkbVariableValueSet* current = pGraph->m_variableValueSet;
             hkbBehaviorGraphData* graphData = pGraph->m_data;
-            const hkbVariableValueSet* initial = pGraph->m_data->m_variableInitialValues;
-            if (initial)
+            const hkbVariableValueSet* rinitialValues = pGraph->m_data->m_variableInitialValues;
+            if (rinitialValues)
             {
-                for (int i = 0; i < initial->iCount; ++i)
+                for (int i = 0; i < rinitialValues->iCount; ++i)
                 {
                     const hkInt8 type = graphData->m_variableInfos[i].m_type;
                     if (type < static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
-                        current->pData[i] = initial->pData[i];
+                        current->pData[i] = rinitialValues->pData[i];
                     else if (type > static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
-                        current->pQuadValues[current->pData[i]] = initial->pQuadValues[initial->pData[i]];
+                        current->pQuadValues[current->pData[i]] = rinitialValues->pQuadValues[rinitialValues->pData[i]];
                 }
             }
         }
@@ -3621,11 +3621,11 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             arReadFrom.ReadCount(uinumBones);
             arReadFrom.ReadCount(uinumEyeBones);
             BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.eyeBones, uinumBones);
-            for (unsigned j = 0; j < uinumBones; ++j)
-                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBones.data) + j);
+            for (unsigned uj = 0; uj < uinumBones; ++uj)
+                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBones.data) + uj);
             BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bones, uinumEyeBones);
-            for (unsigned j = 0; j < uinumEyeBones; ++j)
-                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bones.data) + j);
+            for (unsigned uj = 0; uj < uinumEyeBones; ++uj)
+                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bones.data) + uj);
             BSTLAMEntry* pPrev = FindScrapEntry<BSTLAMEntry>(lookAtModifierData.t, readLAMName);
             if (pPrev)
             {
@@ -4241,45 +4241,45 @@ struct BodyState {
 
 // src: PC_PDB_2019 0x141626c80
 bool BShkbAnimationGraph::AddRagdollToPhysicsWorldImpl() {
-  hkbnpRagdollInterface *ragdoll = BSRagdollUtils::GetNPRagdollInterface(
+  hkbnpRagdollInterface *pragdollInterface = BSRagdollUtils::GetNPRagdollInterface(
       CharacterInstance.m_ragdollInterface);
-  if (pPhysicsWorld && ragdoll) {
+  if (pPhysicsWorld && pragdollInterface) {
     ResetGeneratingInternals();
     pOutput->m_tracks->headers[2].m_numData = 0;
     pOutput->m_tracks->headers[2].m_onFraction = 1.0f;
     hknpBSWorld *world = pPhysicsWorld->spWorldNP;
     WorldLock lock(pPhysicsWorld);
-    if (!ragdoll->isInWorld()) {
-      const hkArray<hknpBodyId> &bodies = ragdoll->m_ragdoll->m_bodyIds;
+    if (!pragdollInterface->isInWorld()) {
+      const hkArray<hknpBodyId> &bodies = pragdollInterface->m_ragdoll->m_bodyIds;
       int count = bodies.getSize();
       BodyState *saved = hkAllocateStack<BodyState>(count);
-      bool added = false;
-      int index = 0;
+      bool ragdollCachedForAdd = false;
+      int icachedIdx = 0;
       BodyState *nextState = saved;
       for (const hknpBodyId *it = bodies.begin(), *end = bodies.end();
            it != end; ++it) {
         hknpBodyId id = *it;
-        world->getBodyVelocity(id, saved[index].linearVelocity,
-                               saved[index].angularVelocity);
+        world->getBodyVelocity(id, saved[icachedIdx].linearVelocity,
+                               saved[icachedIdx].angularVelocity);
         const hkTransformf &trans = world->getBodyTransform(id);
         nextState->transform.setRotation(trans.getRotation());
         nextState->transform.setTranslation(trans.getTranslation());
         ++nextState;
-        ++index;
-        added = added || pPhysicsWorld->IsBodyAdded(id);
+        ++icachedIdx;
+        ragdollCachedForAdd = ragdollCachedForAdd || pPhysicsWorld->IsBodyAdded(id);
       }
       InitRagdollImpl();
-      index = 0;
+      icachedIdx = 0;
       for (const hknpBodyId *it = bodies.begin(), *end = bodies.end();
            it != end; ++it) {
         hknpBodyId id = *it;
-        const BodyState &state = saved[index];
+        const BodyState &state = saved[icachedIdx];
         world->setBodyVelocity(id, state.linearVelocity, state.angularVelocity);
         world->setBodyTransform(id, state.transform,
                                 hknpActivationBehavior::ACTIVATE);
-        ++index;
+        ++icachedIdx;
       }
-      if (!added) {
+      if (!ragdollCachedForAdd) {
         hkbContext context(
             &CharacterInstance,
             pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
@@ -4287,11 +4287,11 @@ bool BShkbAnimationGraph::AddRagdollToPhysicsWorldImpl() {
         hkbPhysicsInterface *physics = context.getPhysicsInterface();
         iface->addRagdollToWorld(physics);
       } else
-        ragdoll->setAddedToWorld(true);
+        pragdollInterface->setAddedToWorld(true);
       hkDeallocateStack(saved, count);
     }
   }
-  return ragdoll && ragdoll->isInWorld();
+  return pragdollInterface && pragdollInterface->isInWorld();
 }
 }   // namespace ns_BShkbAnimationGraph_AddRagdollToPhysicsWorldImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -5048,40 +5048,40 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     } else {
                         if (table.capacity - table.freeCount > 0) {
                             if (!pragdollSystem->HasObject(hkbnpRagdollSkeletonRemapDataClass_sInstance)) {
-                                auto *data = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
-                                pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(data);
-                                hkReferencedObject_removeReference(data);
+                                auto *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
+                                pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(premapData);
+                                hkReferencedObject_removeReference(premapData);
                             }
-                            auto *toAnimation = new hkaSkeletonMapper(mapper->m_mapping);
-                            toAnimation->m_mapping.m_skeletonA = pragdollSystem->GetSkeleton();
-                            for (auto &mapping : toAnimation->m_mapping.m_simpleMappings)
+                            auto *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
+                            pnewRagdollToAnimMap->m_mapping.m_skeletonA = pragdollSystem->GetSkeleton();
+                            for (auto &mapping : pnewRagdollToAnimMap->m_mapping.m_simpleMappings)
                                 table.Remap(mapping.m_boneA);
-                            for (auto &chain : toAnimation->m_mapping.m_chainMappings) {
+                            for (auto &chain : pnewRagdollToAnimMap->m_mapping.m_chainMappings) {
                                 table.Remap(chain.m_startBoneA);
                                 table.Remap(chain.m_endBoneA);
                             }
                             arCharacterInstance.m_setup->m_ragdollToAnimationSkeletonMapper
-                                .setAndDontIncrementRefCount(toAnimation);
-                            auto *toRagdoll = new hkaSkeletonMapper(
+                                .setAndDontIncrementRefCount(pnewRagdollToAnimMap);
+                            auto *pnewAnimToRagdollMap = new hkaSkeletonMapper(
                                 arCharacterInstance.m_setup->m_animationToRagdollSkeletonMapper->m_mapping);
-                            toRagdoll->m_mapping.m_skeletonB = pragdollSystem->GetSkeleton();
-                            for (auto &mapping : toRagdoll->m_mapping.m_simpleMappings)
+                            pnewAnimToRagdollMap->m_mapping.m_skeletonB = pragdollSystem->GetSkeleton();
+                            for (auto &mapping : pnewAnimToRagdollMap->m_mapping.m_simpleMappings)
                                 table.Remap(mapping.m_boneB);
-                            for (auto &chain : toRagdoll->m_mapping.m_chainMappings) {
+                            for (auto &chain : pnewAnimToRagdollMap->m_mapping.m_chainMappings) {
                                 table.Remap(chain.m_startBoneB);
                                 table.Remap(chain.m_endBoneB);
                             }
                             arCharacterInstance.m_setup->m_animationToRagdollSkeletonMapper
-                                .setAndDontIncrementRefCount(toRagdoll);
+                                .setAndDontIncrementRefCount(pnewAnimToRagdollMap);
                         }
                         if (!pragdollSystem->HasObject(hkbnpRagdollScaledSkeletonClass_sInstance)) {
-                            auto *scaled = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
-                            pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(scaled);
-                            scaled->removeReference();
-                            const hkaSkeleton *skeleton = pragdollSystem->GetSkeleton();
+                            auto *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
+                            pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(pscaledRagdollData);
+                            pscaledRagdollData->removeReference();
+                            const hkaSkeleton *pragdollSkel = pragdollSystem->GetSkeleton();
                             hkaSampleAndCombineUtils_scaleTranslations(fHk2BSScaleSC_BShkbAnimationGraph,
-                                          const_cast<hkQsTransformf *>(skeleton->m_referencePose.begin()),
-                                          skeleton->m_referencePose.getSize());
+                                          const_cast<hkQsTransformf *>(pragdollSkel->m_referencePose.begin()),
+                                          pragdollSkel->m_referencePose.getSize());
                         }
                         auto *replacement = pragdollSystem->CreateRagdollInterface();
                         SetRagdollInterfaceOnCharacter(arCharacterInstance, replacement);

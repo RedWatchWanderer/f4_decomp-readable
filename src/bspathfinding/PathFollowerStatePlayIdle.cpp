@@ -226,8 +226,8 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
         return 1;
     case 3:
         if (context->pRegisterInterface) {
-            PlayIdleInterface* idle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
-            if (idle && idle->IsPlaying()) {
+            PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
+            if (pselectIdle && pselectIdle->IsPlaying()) {
                 return 0;
             }
         }
@@ -249,13 +249,13 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 {
 
-  bool value1;
+  bool bhasIdleData;
 
-  value1 = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
+  bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
-  (*reinterpret_cast<const StoredCallback1*>((*arStream + 0x50)))((uint64_t)(arStream), (uint64_t)(value1));
+  (*reinterpret_cast<const StoredCallback1*>((*arStream + 0x50)))((uint64_t)(arStream), (uint64_t)(bhasIdleData));
 
-  if (value1) {
+  if (bhasIdleData) {
 
     (*reinterpret_cast<const StoredCallback2*>((*arStream + 0x58)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178)));
 

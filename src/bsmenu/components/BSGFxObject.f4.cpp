@@ -1021,8 +1021,8 @@ Scaleform::GFx::Value BSGFxObject_AcquireFlashObjectByMemberName(const Scaleform
     char szWritableBuffer[260];
     FormatTextBuffer(szWritableBuffer, 260, "%s.", apRelativePathToMember);
     char* pContext = 0;
-    for (char* token = strtok_s(szWritableBuffer, ".", &pContext); token; token = strtok_s(0, ".", &pContext)) {
-        Scaleform_GFx_Value_ObjectInterface_GetMember(gfxParent.objectInterface, gfxParent.value.data, token, &result, gfxParent.IsDisplayObject());
+    for (char* szTok = strtok_s(szWritableBuffer, ".", &pContext); szTok; szTok = strtok_s(0, ".", &pContext)) {
+        Scaleform_GFx_Value_ObjectInterface_GetMember(gfxParent.objectInterface, gfxParent.value.data, szTok, &result, gfxParent.IsDisplayObject());
         gfxParent = result;
     }
     return result;

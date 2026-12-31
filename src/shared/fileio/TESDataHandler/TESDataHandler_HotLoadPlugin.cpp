@@ -1823,11 +1823,11 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
             for (unsigned int pluginFormsIter : formIDsFromPlugin)
             {
                 TESForm_pAllForms->GetAt(pluginFormsIter, pForm);
-                if (TESFile* pMaster = static_cast<TESFormHelper*>(pForm)->TESForm_GetOwnerMaster())
+                if (TESFile* pmaster = static_cast<TESFormHelper*>(pForm)->TESForm_GetOwnerMaster())
                 {
-                    pMaster->OpenTES(NiFile::Read, false);
-                    if (pMaster->FindForm(pForm))
-                        ConstructObject(pMaster, false, pForm, false);
+                    pmaster->OpenTES(NiFile::Read, false);
+                    if (pmaster->FindForm(pForm))
+                        ConstructObject(pmaster, false, pForm, false);
                 }
                 else if (pForm->cFormType == 0x4c)
                 {
@@ -2012,13 +2012,13 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                 else if (pForm->cFormType == 0x4b)
                 {
                     TESObjectLAND* pLand = static_cast<TESObjectLAND*>(pForm);
-                    const bool bLoaded = tes->IsCellLoaded(pLand->pParentCell, false);
+                    const bool bloaded = tes->IsCellLoaded(pLand->pParentCell, false);
                     pLand->Detach3D();
-                    if (bLoaded)
+                    if (bloaded)
                         pLand->pParentCell->FreeCellHfCollision();
                     pLand->MarkLoaded(false);
-                    pLand->LoadVertices(bLoaded, bLoaded);
-                    if (bLoaded)
+                    pLand->LoadVertices(bloaded, bloaded);
+                    if (bloaded)
                         pLand->pParentCell->SetupCellHfCollision();
                 }
             }

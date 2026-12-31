@@ -267,31 +267,31 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
     hknpWorld_getBodyAabb(apPhysicsWorld, aBodyId, aabb);
     if (aabb.m_min(2) <= afWaterHeight) {
         if (!body.isStaticOrKeyframed() && body.isAddedToWorld()) {
-            bhkNPCollisionObject *pColObj = bhkNPCollisionObject::Getbhk(body);
+            bhkNPCollisionObject *pcol = bhkNPCollisionObject::Getbhk(body);
             hkAabb shapeAabb;
-            if (pColObj) {
-                hkPadSpu<const hknpShape *> pShape = pColObj->GetShape();
+            if (pcol) {
+                hkPadSpu<const hknpShape *> pShape = pcol->GetShape();
                 if (pShape)
                     pShape->calcAabb(hkTransformf::getIdentity(), shapeAabb);
             }
 
-            float fBuoyancy = TESHavokUtilities::GetTotalBuoyancy(body);
+            float fbuoyancy = TESHavokUtilities::GetTotalBuoyancy(body);
             bool bConstrained;
-            if (pColObj)
-                bConstrained = pColObj->IsBodyConstrained();
+            if (pcol)
+                bConstrained = pcol->IsBodyConstrained();
             else
                 bConstrained = false;
             bool bFree = !bConstrained;
 
             hkVector4f centerOfMass = apPhysicsWorld->getMotion(body.m_motionId).m_centerOfMass;
             float fSubmerged = (afWaterHeight - centerOfMass(2)) / (aabb.m_max(2) - centerOfMass(2));
-            if (fSubmerged <= fFloatingObjectStartBobAtSubmergedPercent.uValue.f && fBuoyancy > 0.0f)
-                fBuoyancy *= fFloatingObjectBobbingForceMultiplier.uValue.f;
+            if (fSubmerged <= fFloatingObjectStartBobAtSubmergedPercent.uValue.f && fbuoyancy > 0.0f)
+                fbuoyancy *= fFloatingObjectBobbingForceMultiplier.uValue.f;
 
             float fMass = apPhysicsWorld->getMotion(body.m_motionId).getMass().getReal();
             const hkVector4f &gravity = apPhysicsWorld->getGravity();
             hkVector4f force;
-            force.setMul(hkSimdFloat32(-(fMass * fBuoyancy)), gravity);
+            force.setMul(hkSimdFloat32(-(fMass * fbuoyancy)), gravity);
 
             hkVector4f dimensions;
             dimensions.setSub(shapeAabb.m_max, shapeAabb.m_min);
@@ -306,7 +306,7 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
                 float fMax = dimensions(iMax);
                 float fTolerance = fFloatingObjectFlattenedPrecisionMod.uValue.f * fMin;
                 if (fMax > fMin + fTolerance || fMax < fMin - fTolerance) {
-                    offset(iMin) = fFloatingObjectClampOffsetForceDistanceFromCenter.uValue.f * fMin * fMax * (fBuoyancy == 0.0f ? 0.0f : 1.0f);
+                    offset(iMin) = fFloatingObjectClampOffsetForceDistanceFromCenter.uValue.f * fMin * fMax * (fbuoyancy == 0.0f ? 0.0f : 1.0f);
                     hkVector4f_setRotatedDir_hkMatrix3f(&forceLocation, body.m_transform.getRotation(), offset);
                     forceLocation.add(centerOfMass);
                 } else {

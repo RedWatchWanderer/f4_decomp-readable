@@ -157,14 +157,14 @@ protected:
 // src: PC_PDB_2019 0x140c842d0
 void StaggerEffect::Start()
 {
-    Actor* targetActor = target->GetTargetAsActor();
-    if (targetActor)
+    Actor* pactor = target->GetTargetAsActor();
+    if (pactor)
     {
         BSPointerHandle<Actor> handle = casterHandle;
         NiPointer<Actor> spcaster;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spcaster);
-        targetActor->Stagger(
-            CombatFormulas::CalcStagger(spcaster, targetActor, static_cast<int>(GetMagnitude())),
+        pactor->Stagger(
+            CombatFormulas::CalcStagger(spcaster, pactor, static_cast<int>(GetMagnitude())),
             BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetObject<BGSAction>(
                 BGSDefaultObjectManager::kActionStaggerStart),
             0);

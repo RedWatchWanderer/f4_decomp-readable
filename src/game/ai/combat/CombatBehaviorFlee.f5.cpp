@@ -639,12 +639,12 @@ void CombatBehaviorHide::Update()
     {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorAccessors::GetAttacker());
         CombatHandlePtr<Actor> sptarget(CombatBehaviorAccessors::GetTarget());
-        CombatState* const pState = CombatBehaviorAccessors::GetCombatController()->pCombatState;
+        CombatState* const pcombatState = CombatBehaviorAccessors::GetCombatController()->pCombatState;
 
         bool bFailed = false;
         if (sptarget.pPointer)
         {
-            if (pState->bTargetLOS)
+            if (pcombatState->bTargetLOS)
             {
                 const float fDistance = CombatUtilities::CalculateAnticipatedDistanceSquared(
                     spattacker.pPointer, sptarget.pPointer, fCombatAnticipateTime.uValue.f);
@@ -673,17 +673,17 @@ void CombatBehaviorHide::Update()
             }
             if (!bFailed)
             {
-                if (pState->GetLastDamaged().GetTime() > HideTimer.fStartTime)
+                if (pcombatState->GetLastDamaged().GetTime() > HideTimer.fStartTime)
                 {
                     bFailed = true;
                 }
                 else
                 {
-                    if (pState->GetLastAttacked().GetTime() > HideTimer.fStartTime)
+                    if (pcombatState->GetLastAttacked().GetTime() > HideTimer.fStartTime)
                     {
                         if (!pCover
                             || !CombatCoverActorUtilities::CheckCoverSafe(spattacker.pPointer, pCover,
-                                                                          pState->GetTargetLocation()))
+                                                                          pcombatState->GetTargetLocation()))
                             bFailed = true;
                     }
                 }

@@ -282,16 +282,16 @@ struct Actor {
 
 void Actor_SetRefraction(Actor* self, bool abEnable, float afRefractionPower)
 {
-    float chosen = afRefractionPower;
+    float fpower = afRefractionPower;
     if (abEnable && !(afRefractionPower > 0.0f) && self->pCurrentProcess != 0)
-        chosen = ReadOptionalFloatAt8Offset44C(self->pCurrentProcess);
+        fpower = ReadOptionalFloatAt8Offset44C(self->pCurrentProcess);
 
     uint8_t useFlag = abEnable;
-    if (abEnable && !(chosen > 0.0f))
+    if (abEnable && !(fpower > 0.0f))
         useFlag = 0;
 
     void* target = self->getTarget460();
-    BSLightingShaderProperty_SetRefractionRecurse(target, useFlag, chosen, 0);
+    BSLightingShaderProperty_SetRefractionRecurse(target, useFlag, fpower, 0);
     ExtraDataList_SetRefractionPropertyExtra(self->spExtraList, useFlag, afRefractionPower);
 }
 }   // namespace ns_Actor_SetRefraction
@@ -657,16 +657,16 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
     AIProcess_SetMaxAlpha(self->pCurrentProcess, afNewAlpha);
 
     if (self == TESObjectREFR_pPlayerRefr) {
-        Float118* result = self->vtable->slot458(self, false);
-        if (result)
-            result->value = afNewAlpha;
-        result = self->vtable->slot458(self, true);
-        if (result)
-            result->value = afNewAlpha;
+        Float118* pav = self->vtable->slot458(self, false);
+        if (pav)
+            pav->value = afNewAlpha;
+        pav = self->vtable->slot458(self, true);
+        if (pav)
+            pav->value = afNewAlpha;
     } else {
-        Float118* result = self->vtable->slot460(self);
-        if (result)
-            result->value = afNewAlpha;
+        Float118* pav = self->vtable->slot460(self);
+        if (pav)
+            pav->value = afNewAlpha;
     }
 }
 }   // namespace ns_Actor_SetAlpha
@@ -946,14 +946,14 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             }
             else
                 a = one;
-            float b = one;
+            float feffectResistance = one;
             const ActorValueInfo* av2 = apEffect->pEffectSetting->GetResistanceVariable();
             if (av2)
             {
                 float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av2);
-                b = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
+                feffectResistance = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
             }
-            return b * a;
+            return feffectResistance * a;
         }
     }
     return real_3f800000;
@@ -1325,13 +1325,13 @@ void Actor::EffectAdded(ActiveEffect* apEffect)
     if (!apEffect || !currentProcess) {
         return;
     }
-    MagicSystem::FlareType flare = MagicSystem::CheckEffectFlares(apEffect->QEffectSetting());
-    if (flare && !currentProcess->ShouldCheckFlare(GetActiveEffectList(), flare)) {
+    MagicSystem::FlareType etype = MagicSystem::CheckEffectFlares(apEffect->QEffectSetting());
+    if (etype && !currentProcess->ShouldCheckFlare(GetActiveEffectList(), etype)) {
         currentProcess->SetRefreshFlareFlags();
     }
-    flare = MagicSystem::CheckEffectTriggersFlare(apEffect->QEffectSetting());
-    if (flare) {
-        currentProcess->ShouldCheckFlare(GetActiveEffectList(), flare);
+    etype = MagicSystem::CheckEffectTriggersFlare(apEffect->QEffectSetting());
+    if (etype) {
+        currentProcess->ShouldCheckFlare(GetActiveEffectList(), etype);
     }
     if (static_cast<uint8_t>(apEffect->effect->GetHostileFlag()) && apEffect->spell->GetSpellType() != 4 && !apEffect->QEffectSetting()->IsPainless()
         && !apEffect->spell->IsFood()) {
@@ -1476,19 +1476,19 @@ private:
 
 // src: PC_PDB_2019 0x140e11d30
 bool Actor::CheckAbsorb(Actor* apCaster, MagicItem*, const EffectItem* apEffectItem) {
-    const int roll = static_cast<int>(BSRandom::UnsignedInt(0xffffffff) % 100);
+    const int idieRoll = static_cast<int>(BSRandom::UnsignedInt(0xffffffff) % 100);
     const ActorValueInfo& absorbChance = *ActorValue::QInstance().absorbChance;
     const int chance = static_cast<int>(GetActorValue(absorbChance));
-    if (roll < chance) {
+    if (idieRoll < chance) {
         const ActorValueInfo& actionPoints = *ActorValue::QInstance().actionPoints;
         ModActorValue(kDamageModifier, actionPoints, GetAdjustedNonnegativeAmount(apEffectItem, 0));
         if (Actor_GetProcessLevel(this) == kHighProcess && !(currentProcess->GetAbsorbTimer() > 0.0f)) {
-            TESForm* form = BGSDefaultObjectManager::QInstance().absorbArt;
-            if (form && form->IsArtObject()) {
-                const float duration = fMagicAbsorbVisualTimer.uValue.f;
+            TESForm* pabsorbEffectForm = BGSDefaultObjectManager::QInstance().absorbArt;
+            if (pabsorbEffectForm && pabsorbEffectForm->IsArtObject()) {
+                const float ftime = fMagicAbsorbVisualTimer.uValue.f;
                 ReferenceEffect::InstantiateTransientHitEffect<BGSArtObject, ModelReferenceEffect>(
-                    this, static_cast<BGSArtObject*>(form), duration, apCaster, false, true, 0, false);
-                currentProcess->SetAbsorbTimer(duration);
+                    this, static_cast<BGSArtObject*>(pabsorbEffectForm), ftime, apCaster, false, true, 0, false);
+                currentProcess->SetAbsorbTimer(ftime);
                 return true;
             }
         }
@@ -1518,8 +1518,8 @@ struct Actor_IsInCastPowerList_Object
 bool Actor_IsInCastPowerList_Object::Actor_IsInCastPowerList(void* item) const
 {
     bool found = false;
-    for (const Actor_IsInCastPowerList_Node* node = list; node && !found; node = node->next)
-        found = node->item == item;
+    for (const Actor_IsInCastPowerList_Node* pcurr = list; pcurr && !found; pcurr = pcurr->next)
+        found = pcurr->item == item;
     return found;
 }
 
@@ -1898,8 +1898,8 @@ static inline void DescribeEffect(char (&text)[260], IngredientItem *food,
 }
 // src: PC_PDB_2019 0x140e12040
 void Actor::Eat(TESBoundObject *apFood, unsigned auiStackID) throw() {
-  bool canEat = apFood != 0;
-  if (canEat) {
+  bool bcontinue = apFood != 0;
+  if (bcontinue) {
     IsQuestObjectFunctor checkFoodForQuestObjectAlias = {apFood, auiStackID,
                                                          false};
     BGSInventoryList *list = pInventoryList;
@@ -1912,9 +1912,9 @@ void Actor::Eat(TESBoundObject *apFood, unsigned auiStackID) throw() {
       ItemVisitor callback = {&BGSInventoryItem_GetScratchItem(), &checkFoodForQuestObjectAlias};
       container->ForEachContainerObject(callback);
     }
-    canEat = !checkFoodForQuestObjectAlias.bResult;
+    bcontinue = !checkFoodForQuestObjectAlias.bResult;
   }
-  if (canEat) {
+  if (bcontinue) {
     float skillUse = 0;
     if (this == TESObjectREFR_pPlayerRefr && apFood->formType == 0x21) {
       IngredientItem *food = static_cast<IngredientItem *>(apFood);
@@ -2606,7 +2606,7 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
     return;
   if (this == TESObjectREFR_pPlayerRefr)
     pPlayer_2->ResetInsufficientChargeMessage(2);
-  ExtraDataList *pExtra = 0;
+  ExtraDataList *pextra = 0;
   if (arObject.object->IsBoundObject()) {
     FindEquippedExtraFunctor visitor(
         arObject,
@@ -2619,22 +2619,22 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
       ItemVisitor callback = {&BGSInventoryItem::GetScratchItem(), &visitor};
       container->ForEachContainerObject(callback);
     }
-    pExtra = visitor.pExtra;
+    pextra = visitor.pExtra;
   }
-  EnchantmentItem *pEnchantment =
-      TESEnchantableForm::GetFormEnchanting(arObject.object, pExtra);
-  if (pEnchantment && pEnchantment->methods->GetCastingType(pEnchantment)) {
+  EnchantmentItem *pench =
+      TESEnchantableForm::GetFormEnchanting(arObject.object, pextra);
+  if (pench && pench->methods->GetCastingType(pench)) {
     const ActorValueInfo *pResource = MagicUtilities::GetAssociatedResource(
-        pEnchantment, MagicSystem::kRightHand);
+        pench, MagicSystem::kRightHand);
     if (pResource) {
       DeleteModifiers(*pResource);
       float fCharge;
-      if (!pExtra || (fCharge = pExtra->GetCurrentCharge(),
-                      !pExtra->HasExtra(0x28)))
-        fCharge = TESEnchantableForm::GetFormBaseCharge(arObject.object, pExtra);
+      if (!pextra || (fCharge = pextra->GetCurrentCharge(),
+                      !pextra->HasExtra(0x28)))
+        fCharge = TESEnchantableForm::GetFormBaseCharge(arObject.object, pextra);
       SetActorValue(*pResource, fCharge);
     }
-    SetSelectedSpell(MagicSystem::kRightHand, pEnchantment);
+    SetSelectedSpell(MagicSystem::kRightHand, pench);
   }
 }
 }   // namespace ns_Actor_RefreshEquippedActorValueCharge
@@ -2808,23 +2808,23 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
             }
         }
 
-        TESRace* race = this->pRace;
-        if (race != nullptr && race->pSpellData != nullptr)
+        TESRace* prace = this->pRace;
+        if (prace != nullptr && prace->pSpellData != nullptr)
         {
-            unsigned int raceSpellCount = race->pSpellData->uiNumSpells;
+            unsigned int raceSpellCount = prace->pSpellData->uiNumSpells;
             for (unsigned int i = 0; i < raceSpellCount; ++i)
             {
-                if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, race->pSpellData->pSpellsA[i]) != 1)
+                if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, prace->pSpellData->pSpellsA[i]) != 1)
                     i = raceSpellCount;
             }
         }
 
-        ExtraAliasInstanceArray* aliases = ExtraDataList_GetExtraAliasInstanceArray(this->extraList);
-        if (aliases != nullptr)
+        ExtraAliasInstanceArray* paliasextra = ExtraDataList_GetExtraAliasInstanceArray(this->extraList);
+        if (paliasextra != nullptr)
         {
             visitor.vftable = (void*)CastAliasSpellVisitor_vftable;
             visitor.spellFunc = &castPermanentMagic;
-            ExtraAliasInstanceArray_ForEachAlias(aliases, &visitor);
+            ExtraAliasInstanceArray_ForEachAlias(paliasextra, &visitor);
         }
 
         MagicItem** begin = this->addedSpells.begin();
@@ -2839,10 +2839,10 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
         unsigned char shiftedFlags = static_cast<unsigned char>(globalFlags >> 1);
         if (this != TESObjectREFR_pPlayerRefr && (shiftedFlags & 1) == 0)
         {
-            InstanceData* instanceData = ExtraDataList_GetInstanceData(this->extraList);
-            if (instanceData != nullptr)
+            InstanceData* pinstdata = ExtraDataList_GetInstanceData(this->extraList);
+            if (pinstdata != nullptr)
             {
-                EnchantmentArray* enchantments = instanceData->vftable->getEnchantments(instanceData);
+                EnchantmentArray* enchantments = pinstdata->vftable->getEnchantments(pinstdata);
                 if (enchantments != nullptr)
                 {
                     TESBoundObject* psource = TESObjectREFR_GetOriginalObjectReference(this);
@@ -3061,9 +3061,9 @@ void Actor::UnloadPermanentMagic() throw() {
     if (pSelectedSpell[i])
       MagicItem_Unload(pSelectedSpell[i], true);
   }
-  if (TESRace *race = pRace) {
+  if (TESRace *prace = pRace) {
     for (unsigned i = 0;; ++i) {
-      SpellData *data = race->spellData;
+      SpellData *data = prace->spellData;
       SpellItem *spell = data ? data->GetSpell(i) : 0;
       if (!spell)
         break;
@@ -3536,14 +3536,14 @@ bool Actor::DualCastSpell(TESObjectREFR* apTarget)
         }
         MagicItem* widget = this->widget;
         void* a = ((void* (*)(Actor*, int))vtable[0x3e0 / 8])(this, 0);
-        bool result = MagicCaster_CastSpell(a, widget, apTarget, 0);
+        bool bresult = MagicCaster_CastSpell(a, widget, apTarget, 0);
         if (pCurrentProcess) {
             if (this->widget) {
                 if (!((bool (*)(MagicItem*))this->widget->vtable[0x398 / 8])(this->widget))
-                    AIProcess_SetDualCasting(pCurrentProcess, result);
+                    AIProcess_SetDualCasting(pCurrentProcess, bresult);
             }
         }
-        return result;
+        return bresult;
     }
     return false;
 }
@@ -3647,8 +3647,8 @@ void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSo
             AddSpell(apSpell);
             return;
         }
-        MagicCaster* pCaster = vtbl->GetMagicCaster(this, 3);
-        pCaster->vtbl->CastSpellImmediate(pCaster, apSpell, false, this, real_3f800000, false, 0.0f, 0);
+        MagicCaster* pcaster = vtbl->GetMagicCaster(this, 3);
+        pcaster->vtbl->CastSpellImmediate(pcaster, apSpell, false, this, real_3f800000, false, 0.0f, 0);
     }
 }
 }   // namespace ns_Actor_ApplySpell
@@ -3815,11 +3815,11 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     } else {
         obj = self->unk3e8[idx];
     }
-    void* r = BGSEquipType_GetFormAsEquipType(obj);
-    if (r != nullptr) {
-        void* r2 = reinterpret_cast<BGSEquipType*>(r)->GetEquipSlot(0);
-        if (r2 != nullptr) {
-            if ((*(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
+    void* pequipType = BGSEquipType_GetFormAsEquipType(obj);
+    if (pequipType != nullptr) {
+        void* pequipSlot = reinterpret_cast<BGSEquipType*>(pequipType)->GetEquipSlot(0);
+        if (pequipSlot != nullptr) {
+            if ((*(reinterpret_cast<uint8_t*>(pequipSlot) + 0x38) & 1) != 0) {
                 Actor_DoSetSelectedSpell(self, MagicSystem::LEFT_HAND, apSelectedSpell);
                 Actor_DoSetSelectedSpell(self, MagicSystem::RIGHT_HAND, apSelectedSpell);
                 return;
@@ -3860,20 +3860,20 @@ extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* apSpell)
     if (apSpell == 0)
         return;
 
-    bool found = false;
+    bool bfound = false;
     for (uint32_t i = 0; i < 4; ++i)
     {
         if (self->slots[i] == apSpell)
         {
-            found = true;
+            bfound = true;
             self->slots[i] = 0;
             Actor_ClearFromEquippedItems(self, apSpell);
 
             void** vtable = *(void***)self;
-            void* result = reinterpret_cast<void*(__fastcall*)(Actor*, uint32_t)>(
+            void* pcaster = reinterpret_cast<void*(__fastcall*)(Actor*, uint32_t)>(
                 vtable[0x3e0 / 8])(self, i);
-            if (result != 0)
-                MagicCaster_DeselectSpell(result);
+            if (pcaster != 0)
+                MagicCaster_DeselectSpell(pcaster);
         }
     }
 
@@ -3886,7 +3886,7 @@ extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* apSpell)
         self->pSelectedPower = 0;
         MagicItem_Unload(apSpell, true);
     }
-    else if (found)
+    else if (bfound)
     {
         MagicItem_Unload(apSpell, true);
     }
@@ -3934,14 +3934,14 @@ struct Obj {
 
 extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
 {
-    Obj* rbx = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(arDamageType) + 0x20);
-    if (rbx != nullptr) {
+    Obj* pinfo = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(arDamageType) + 0x20);
+    if (pinfo != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(&self->vtable58);
-        float result = reinterpret_cast<float(*)(void*, Obj*)>(vtbl[1])(&self->vtable58, rbx);
-        if (rbx->flags16f & 1) {
-            return result >= real_42c80000;
+        float fresistance = reinterpret_cast<float(*)(void*, Obj*)>(vtbl[1])(&self->vtable58, pinfo);
+        if (pinfo->flags16f & 1) {
+            return fresistance >= real_42c80000;
         }
-        return result >= MagicUtilities_GetImmunityThreshold();
+        return fresistance >= MagicUtilities_GetImmunityThreshold();
     }
     return 0;
 }
@@ -4110,12 +4110,12 @@ void Actor::ForEachSpell(ForEachSpellVisitor &arVisitor) {
     }
   }
   if (pCurrentProcess && this != TESObjectREFR_pPlayerRefr) {
-    BSSimpleList<SpellItem *> *plist =
+    BSSimpleList<SpellItem *> *pleveledSpells =
         pCurrentProcess->GetLeveledSpells(this, true);
-    for (; plist && (plist->m_pkNext || plist->m_item) && eResult == 1;
-         plist = plist->m_pkNext) {
-      if (plist->m_item)
-        eResult = arVisitor.Visit(plist->m_item);
+    for (; pleveledSpells && (pleveledSpells->m_pkNext || pleveledSpells->m_item) && eResult == 1;
+         pleveledSpells = pleveledSpells->m_pkNext) {
+      if (pleveledSpells->m_item)
+        eResult = arVisitor.Visit(pleveledSpells->m_item);
     }
   }
 }
@@ -4176,28 +4176,28 @@ extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int aeSource, bool 
         return;
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
-    void* rbx = reinterpret_cast<void*(*)(void*, int)>(vtbl2[0x7c])(self, aeSource);
-    if (rbx == nullptr) {
+    void* pcaster = reinterpret_cast<void*(*)(void*, int)>(vtbl2[0x7c])(self, aeSource);
+    if (pcaster == nullptr) {
         return;
     }
     if (abAttach != 0) {
-        void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3e8 + static_cast<int64_t>(aeSource) * 8);
-        if (rdi == nullptr) {
+        void* pspell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3e8 + static_cast<int64_t>(aeSource) * 8);
+        if (pspell == nullptr) {
             return;
         }
         if (abFresh != 0) {
-            void* rax = MagicItem_GetAVEffect(rdi);
+            void* rax = MagicItem_GetAVEffect(pspell);
             if (rax != nullptr) {
-                void* rax2 = MagicItem_GetAVEffect(rdi);
-                ActorMagicCaster_AttachCastingArt_BGSArtObject(rbx, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax2) + 0x100));
+                void* rax2 = MagicItem_GetAVEffect(pspell);
+                ActorMagicCaster_AttachCastingArt_BGSArtObject(pcaster, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax2) + 0x100));
             }
-            MagicCaster_PlaySound(rbx, nullptr);
+            MagicCaster_PlaySound(pcaster, nullptr);
         } else {
-            ActorMagicCaster_AttachCastingArt(rbx);
+            ActorMagicCaster_AttachCastingArt(pcaster);
         }
     } else {
-        ActorMagicCaster_DetachCastingArt(rbx, 1);
-        void* rax = MagicCaster_GetSoundHandle(rbx, nullptr);
+        ActorMagicCaster_DetachCastingArt(pcaster, 1);
+        void* rax = MagicCaster_GetSoundHandle(pcaster, nullptr);
         BSSoundHandle_Stop(rax);
     }
 }
@@ -5721,14 +5721,14 @@ void Actor::PostReanimate()
             {
                 void* value7 = pCurrentProcess;
                 pspell = 0;
-                void* result5 = AIProcess_GetReanimateCaster(value7);
+                void* pcaster = AIProcess_GetReanimateCaster(value7);
                 void* result6 = AIProcess_GetReanimateSpell(pCurrentProcess);
                 BGSObjectInstance_ctor_TESForm(&spellInstance, result6, 0);
                 BGSObjectInstance_ctor_TESForm(&targetInstance, this, 0);
-                BGSEntryPoint_HandleEntryPoint(0x35, result5, &spellInstance, &targetInstance, &pspell);
+                BGSEntryPoint_HandleEntryPoint(0x35, pcaster, &spellInstance, &targetInstance, &pspell);
                 if (pspell != 0)
                 {
-                    Actor_ApplySpell(this, pspell, result5, 0);
+                    Actor_ApplySpell(this, pspell, pcaster, 0);
                 }
                 AIProcess_InvalidateReanimateData(pCurrentProcess);
                 ResetHavokPhysics();
@@ -6090,11 +6090,11 @@ void Actor::Actor_DeleteCastPowers()
     MemoryScope scope(0x5c);
     while (pCastPowerItems)
     {
-        CastPowerItem* node = pCastPowerItems;
-        pCastPowerItems = node->pNext;
+        CastPowerItem* pcurr = pCastPowerItems;
+        pCastPowerItems = pcurr->pNext;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
+        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pcurr, false);
     }
 }
 }   // namespace ns_Actor_DeleteCastPowers
@@ -6185,7 +6185,7 @@ void Actor::DoSetSelectedSpell(MagicSystem::CastingSource aeWhichHand, MagicItem
         NiPointer<TESObjectREFR> reference(GetHandle());
         TESObjectREFR_Events::SendEquip(reference, formID, 0, 0, false);
     }
-    MagicCaster* caster = (*reinterpret_cast<ActorDispatch**>(this))->GetMagicCaster(this, aeWhichHand);
+    MagicCaster* pcaster = (*reinterpret_cast<ActorDispatch**>(this))->GetMagicCaster(this, aeWhichHand);
     if (selected) {
         bool usedElsewhere = false;
         for (int hand = 0; !usedElsewhere && hand < 4; ++hand)
@@ -6194,8 +6194,8 @@ void Actor::DoSetSelectedSpell(MagicSystem::CastingSource aeWhichHand, MagicItem
             StopStartEquipabilityFunctor stop(this, false);
             selected->Traverse(stop);
         }
-        if (caster)
-            caster->DeselectSpell();
+        if (pcaster)
+            pcaster->DeselectSpell();
         selected->Unload(true);
     }
     if (!apSelectedSpell)
@@ -6204,15 +6204,15 @@ void Actor::DoSetSelectedSpell(MagicSystem::CastingSource aeWhichHand, MagicItem
     if (apSelectedSpell) {
         StopStartEquipabilityFunctor start(this, true);
         apSelectedSpell->Traverse(start);
-        if (caster)
-            caster->SelectSpell();
+        if (pcaster)
+            pcaster->SelectSpell();
         selected->Preload();
         unsigned int formID = selected->iFormID;
         NiPointer<TESObjectREFR> reference(GetHandle());
         TESObjectREFR_Events::SendEquip(reference, formID, 0, 0, true);
     }
-    if (caster && apSelectedSpell)
-        caster->PrepareCastingSounds(apSelectedSpell);
+    if (pcaster && apSelectedSpell)
+        pcaster->PrepareCastingSounds(apSelectedSpell);
 }
 }   // namespace ns_Actor_DoSetSelectedSpell
 
@@ -6497,9 +6497,9 @@ extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* apEnch
         void* p = self->unk00;
         void* vtable = *reinterpret_cast<void**>(p);
         typedef void* (*Fn)(void*, int);
-        void* result = reinterpret_cast<Fn>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x3e0))(p, 3);
+        void* pcaster = reinterpret_cast<Fn>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x3e0))(p, 3);
         void* r8 = *reinterpret_cast<void**>(self->unk08);
-        MagicCaster_CastWornEnchantment(result, apEnch, r8, 0);
+        MagicCaster_CastWornEnchantment(pcaster, apEnch, r8, 0);
     }
     return BSContainer::Continue;
 }
@@ -10644,11 +10644,11 @@ struct CheckCastMagicCasterVisitor
 void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCastMagicCasterVisitor* visitor)
 {
     bool proceed = true;
-    for (uint32_t index = 0; index < 4; ++index)
+    for (uint32_t i = 0; i < 4; ++i)
     {
         if (!proceed)
             break;
-        ActorMagicCaster* handler = object->handlers[index];
+        ActorMagicCaster* handler = object->handlers[i];
         if (handler)
         {
             uint64_t value = visitor->pReason;
@@ -10971,13 +10971,13 @@ struct FindEquippedExtraFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->nextStack;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    Stack* pstack = stacks;
+    while (eresult == BSContainer::kContinue && pstack) {
+        eresult = functor(*pstack);
+        pstack = pstack->nextStack;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor
 
@@ -11010,14 +11010,14 @@ void* ExtraDataList_GetInstanceData(void* p);
 int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BGSInventoryItem* self, FindEquippedWeaponMagicItemFunctor* arFunctor)
 {
     int result = 1;
-    Stack* node = self->spStackData;
+    Stack* pstack = self->spStackData;
     do {
-        if (!node)
+        if (!pstack)
             break;
         void* target = arFunctor->Object_spInstanceData;
-        if (ExtraDataList_GetInstanceData(node->spExtra) == target && (node->usFlags & (1 << arFunctor->SlotIndex)))
-            arFunctor->pFoundMagic = arFunctor->fn(arFunctor, node);
-        node = node->spNextStack;
+        if (ExtraDataList_GetInstanceData(pstack->spExtra) == target && (pstack->usFlags & (1 << arFunctor->SlotIndex)))
+            arFunctor->pFoundMagic = arFunctor->fn(arFunctor, pstack);
+        pstack = pstack->spNextStack;
         result = arFunctor->pFoundMagic == 0;
     } while (result == 1);
     return result;
@@ -11894,9 +11894,9 @@ struct Closure {
 int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* item)
 {
     bool found = false;
-    void* other = ExtraDataList_GetInstanceData(item->node->key);
+    void* pinstdata = ExtraDataList_GetInstanceData(item->node->key);
     void* key = item->node->key;
-    TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(item->context, key, other, FlagRef(&found));
+    TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(item->context, key, pinstdata, FlagRef(&found));
     if (found)
         MagicTarget_Dispel_TESBoundObject(target, item->context, enable);
     return BSContainer::Continue;

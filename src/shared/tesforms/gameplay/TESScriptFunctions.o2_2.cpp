@@ -1261,21 +1261,21 @@ int TESScriptFunctions_lambda_059e7a10_operator_call(Context* context, Node* nod
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Context* visitor)
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, child);
+        Node* pcolObj = apAVObject->child;
+        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+            result = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
             Node* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                unsigned int icount = owner->itemCount;
+                for (; i < icount && result != 1; ++i) {
+                    Node* item = owner->items[i];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(item, visitor);
                 }
             }
@@ -2362,7 +2362,7 @@ private:
 // src: PC_PDB_2019 0x140516360
 BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataList& arExtra)
 {
-    const ExtraOutfitItem* extra =
+    const ExtraOutfitItem* pextraOutfit =
         reinterpret_cast<const ExtraOutfitItem*>(GetOutfitItemExtraData(&arExtra));
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
@@ -2372,8 +2372,8 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
     }
     const char* empty = BSFixedString_QEmptyString_empty.QString();
     OutfitString.Set(empty, 0);
-    if (extra) {
-        TESForm* outfit = TESForm::GetFormByNumericID(extra->outfitID);
+    if (pextraOutfit) {
+        TESForm* outfit = TESForm::GetFormByNumericID(pextraOutfit->outfitID);
         if (outfit) {
             TESForm::Dispatch* dispatch = outfit->dispatch;
             uint32_t id = outfit->formID;
@@ -2381,7 +2381,7 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
             FormatBSString(&OutfitString, " - Outfit '%s (%08X)'", name, id);
             return BSContainer::Continue;
         }
-        FormatBSString(&OutfitString, " - Outfit 'MISSING (%08X)'", extra->outfitID);
+        FormatBSString(&OutfitString, " - Outfit 'MISSING (%08X)'", pextraOutfit->outfitID);
     }
     return BSContainer::Continue;
 }

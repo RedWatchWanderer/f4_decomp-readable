@@ -193,20 +193,20 @@ bool CustomEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoa
     MemoryContextScope kContext(0x12);
     BSAutoLock<BSSpinLock> kLock(CustomEventLock);
     unsigned count = 0;
-    bool bSuccess = !aStorage.ReadValue(count);
+    bool retVal = !aStorage.ReadValue(count);
     BSTScatterTableBase_ReserveImpl_CustomEventRelay(&CustomEventRelays.kernel, count);
     unsigned long long objectID = 0;
     BSScript::ObjectPtr spobject;
-    for (unsigned i = 0; bSuccess && i < count; ++i) {
-        bSuccess = !aStorage.ReadValue(objectID);
-        if (bSuccess) {
+    for (unsigned i = 0; retVal && i < count; ++i) {
+        retVal = !aStorage.ReadValue(objectID);
+        if (retVal) {
             RelayPtr spnewRelay;
             bool relayValid = true;
-            bSuccess = Internal::CustomEventRelay::Load(aStorage, aSaveLoadInterface, *pVM.pPtr, relayValid, spnewRelay);
+            retVal = Internal::CustomEventRelay::Load(aStorage, aSaveLoadInterface, *pVM.pPtr, relayValid, spnewRelay);
             bool resolved = aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface, objectID, spobject);
             RelayPtr::Borrowed relay(spnewRelay.pPtr);
             if (resolved) {
-                if (bSuccess && relay && !relay->EventsMap.kernel.empty())
+                if (retVal && relay && !relay->EventsMap.kernel.empty())
                     CustomEventRelays.kernel.set(spobject, spnewRelay);
                 arDataValid = arDataValid && relayValid;
             } else {
@@ -219,6 +219,6 @@ bool CustomEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoa
             spnewRelay.Release(relay);
         }
     }
-    return bSuccess;
+    return retVal;
 }
 }

@@ -468,11 +468,11 @@ public:
 // src: PC_PDB_2019 0x141ce61d0
 unsigned int StaticTexture::LoadSlices(LoadDesc* apToLoadA, unsigned int auiLoadCount)
 {
-    unsigned int uiQueued = QueueSlices(apToLoadA, auiLoadCount);
+    unsigned int uiresult = QueueSlices(apToLoadA, auiLoadCount);
     SpinBackoff kBackoff;
     while (uiStreamLoadedCount + uiFailureCount + uiLooseLoadedCount != uiLoadCount)
         kBackoff.Yield();
-    return uiQueued;
+    return uiresult;
 }
 }
 }   // namespace ns_BSTextureArray_StaticTexture_LoadSlices
@@ -3266,7 +3266,7 @@ struct ResourceTree
 
 bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(ResourcePath& arCursor, const ResourceId& arKey)
 {
-    bool found = false;
+    bool bresult = false;
     uint32_t depth = 0;
     if (arCursor.levels[0].node != root.node)
     {
@@ -3293,13 +3293,13 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(ResourcePath& a
         }
         else
         {
-            found = BSBTreeFile_PGFSEDL_Search_MasterTextureDB(node, arKey, &arCursor.indices[level]);
+            bresult = BSBTreeFile_PGFSEDL_Search_MasterTextureDB(node, arKey, &arCursor.indices[level]);
             ++depth;
         }
     } while (depth < height);
 
     arCursor.depth = depth;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_MasterTextureDB
 
@@ -3351,7 +3351,7 @@ struct ResourceTree
 
 bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_MasterTexture(ResourcePath& arCursor, const ResourceId& arKey)
 {
-    bool found = false;
+    bool bresult = false;
     uint32_t depth = 0;
     if (arCursor.levels[0].node != root.node)
     {
@@ -3378,13 +3378,13 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_MasterTexture(ResourcePath& arC
         }
         else
         {
-            found = BSBTreeFile_PGFSEDL_Search_MasterTexture(node, arKey, &arCursor.indices[level]);
+            bresult = BSBTreeFile_PGFSEDL_Search_MasterTexture(node, arKey, &arCursor.indices[level]);
             ++depth;
         }
     } while (depth < height);
 
     arCursor.depth = depth;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_MasterTexture
 
@@ -3492,24 +3492,24 @@ namespace BSBTreeFile {
     {
         bool bResult = false;
         if (arCursor.uiDepth == uiDepth) {
-            unsigned int uiLevel = arCursor.uiDepth - 1;
-            PagePtr pPage = arCursor.PageA[uiLevel].pPage;
-            unsigned int uiPos = arCursor.uiPosA[uiLevel];
+            unsigned int uicurr = arCursor.uiDepth - 1;
+            PagePtr pleaf = arCursor.PageA[uicurr].pPage;
+            unsigned int uipos = arCursor.uiPosA[uicurr];
             if (abKeyFound) {
-                arPrevious = pPage.pLN->EntryA[uiPos];
-                pPage.pLN->EntryA[uiPos] = arEntry;
+                arPrevious = pleaf.pLN->EntryA[uipos];
+                pleaf.pLN->EntryA[uipos] = arEntry;
                 bResult = true;
             } else {
-                bResult = TryInsertAt(pPage.pLN, arEntry, uiPos);
+                bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
                 if (!bResult) {
-                    if (uiLevel) {
-                        bResult = CursorBalancedInsert(arCursor, pPage.pLN, arEntry, uiPos, uiLevel - 1, BSIntToType<1>());
+                    if (uicurr) {
+                        bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                     } else {
                         unsigned __int64 uinewPage = 0;
                         void* pnewPage = 0;
                         if (pFPol->AllocatePage(pnewPage, uinewPage)) {
                             Key keysplit;
-                            InsertSplit(static_cast<LeafNode*>(pnewPage), pPage.pLN, arEntry, uiPos, keysplit);
+                            InsertSplit(static_cast<LeafNode*>(pnewPage), pleaf.pLN, arEntry, uipos, keysplit);
                             NewRoot(keysplit, uinewPage);
                             bResult = true;
                         }
@@ -3653,23 +3653,23 @@ bool TextureTree::CursorInsertAt(Cursor& arCursor, const TextureEntry& arEntry, 
     bool bResult = false;
     if (arCursor.uiDepth == uiDepth)
     {
-        unsigned int uiLevel = arCursor.uiDepth - 1;
-        PagePtr pPage = arCursor.PageA[uiLevel].pPage;
-        unsigned int uiPos = arCursor.uiPosA[uiLevel];
+        unsigned int uicurr = arCursor.uiDepth - 1;
+        PagePtr pleaf = arCursor.PageA[uicurr].pPage;
+        unsigned int uipos = arCursor.uiPosA[uicurr];
         if (abKeyFound)
         {
-            arPrevious = pPage.pLN->EntryA[uiPos];
-            pPage.pLN->EntryA[uiPos] = arEntry;
+            arPrevious = pleaf.pLN->EntryA[uipos];
+            pleaf.pLN->EntryA[uipos] = arEntry;
             bResult = true;
         }
         else
         {
-            bResult = TryInsertAt(pPage.pLN, arEntry, uiPos);
+            bResult = TryInsertAt(pleaf.pLN, arEntry, uipos);
             if (!bResult)
             {
-                if (uiLevel)
+                if (uicurr)
                 {
-                    bResult = CursorBalancedInsert(arCursor, pPage.pLN, arEntry, uiPos, uiLevel - 1, BSIntToType<1>());
+                    bResult = CursorBalancedInsert(arCursor, pleaf.pLN, arEntry, uipos, uicurr - 1, BSIntToType<1>());
                 }
                 else
                 {
@@ -3678,7 +3678,7 @@ bool TextureTree::CursorInsertAt(Cursor& arCursor, const TextureEntry& arEntry, 
                     void* pNewPage = 0;
                     if (pFPol->AllocatePage(pNewPage, uinewPage))
                     {
-                        InsertSplit(static_cast<LeafNode*>(pNewPage), pPage.pLN, arEntry, uiPos, keysplit);
+                        InsertSplit(static_cast<LeafNode*>(pNewPage), pleaf.pLN, arEntry, uipos, keysplit);
                         NewRoot(keysplit, uinewPage);
                         bResult = true;
                     }
@@ -3912,17 +3912,17 @@ bool BSBTreeFile::BPTree<BSTextureArray::PagerType, TexturePageFormat, 7>::Curso
             {
                 if (auiParentIndex)
                 {
-                    InteriorNode* parent = arCursor.PageA[auiParentIndex - 1].pPage.pIN;
-                    const unsigned int parentPosition = arCursor.uiPosA[auiParentIndex - 1];
-                    if (parentPosition + 1 <= parent->uiCount &&
+                    InteriorNode* pparent = arCursor.PageA[auiParentIndex - 1].pPage.pIN;
+                    const unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex - 1];
+                    if (uiparentPos + 1 <= pparent->uiCount &&
                         TexturePageBasics::TryOverflowRight(
-                            reinterpret_cast<InteriorNode*>(parent->ChildA[parentPosition + 1]),
-                            page, keysplit, splitPage, position, parent, parentPosition))
+                            reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos + 1]),
+                            page, keysplit, splitPage, position, pparent, uiparentPos))
                         splitPending = 0;
-                    if (splitPending && parentPosition &&
+                    if (splitPending && uiparentPos &&
                         TexturePageBasics::TryOverflowLeft(
-                            reinterpret_cast<InteriorNode*>(parent->ChildA[parentPosition - 1]),
-                            page, keysplit, splitPage, position, parent, parentPosition))
+                            reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos - 1]),
+                            page, keysplit, splitPage, position, pparent, uiparentPos))
                         splitPending = 0;
                 }
                 if (splitPending)
@@ -4142,18 +4142,18 @@ namespace BSBTreeFile {
                 } else {
                     if (nodeIndex != 0) {
                         const unsigned int parentIndex = nodeIndex - 1;
-                        InteriorNode* parent = arCursor.PageA[parentIndex].pPage.pInterior;
-                        const unsigned int parentPos = arCursor.uiPosA[parentIndex];
-                        if (parentPos + 1 <= parent->uiCount &&
+                        InteriorNode* pparent = arCursor.PageA[parentIndex].pPage.pInterior;
+                        const unsigned int uiparentPos = arCursor.uiPosA[parentIndex];
+                        if (uiparentPos + 1 <= pparent->uiCount &&
                             Basics::TryOverflowRight(
-                                reinterpret_cast<InteriorNode*>(parent->ChildA[parentPos + 1]),
-                                node, keysplit, splitPage, pos, parent, parentPos)) {
+                                reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos + 1]),
+                                node, keysplit, splitPage, pos, pparent, uiparentPos)) {
                             pending = 0;
                         }
-                        if (pending && parentPos != 0 &&
+                        if (pending && uiparentPos != 0 &&
                             Basics::TryOverflowLeft(
-                                reinterpret_cast<InteriorNode*>(parent->ChildA[parentPos - 1]),
-                                node, keysplit, splitPage, pos, parent, parentPos)) {
+                                reinterpret_cast<InteriorNode*>(pparent->ChildA[uiparentPos - 1]),
+                                node, keysplit, splitPage, pos, pparent, uiparentPos)) {
                             pending = 0;
                         }
                     }
@@ -4683,12 +4683,12 @@ bool BPTree<BSTextureArray::PagerType, TexturePolicy, 7>::CursorTrySiblingOverfl
     LeafPage left;
     InteriorNode* parent = arCursor.PageA[auiParentIndex].pPage;
     LeafPage right;
-    unsigned pos = arCursor.uiPosA[auiParentIndex];
-    unsigned siblings = pos != 0 ? left.Read(parent->ChildA[pos - 1]) : false;
-    siblings += pos + 1 <= parent->uiCount ? right.Read(parent->ChildA[pos + 1]) : false;
+    unsigned uiparentPos = arCursor.uiPosA[auiParentIndex];
+    unsigned siblings = uiparentPos != 0 ? left.Read(parent->ChildA[uiparentPos - 1]) : false;
+    siblings += uiparentPos + 1 <= parent->uiCount ? right.Read(parent->ChildA[uiparentPos + 1]) : false;
     if (siblings) {
         unsigned uidirtyMask;
-        return BalancedInsert(left.pPage, right.pPage, apLeaf, arEntry, auiLeafPos, parent, pos, uidirtyMask);
+        return BalancedInsert(left.pPage, right.pPage, apLeaf, arEntry, auiLeafPos, parent, uiparentPos, uidirtyMask);
     }
     return false;
 }
@@ -4806,13 +4806,13 @@ bool BSBTreeFile::BPTree<
     InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
     PagePtr kLeft;
     PagePtr kRight;
-    unsigned int uiParentPos = arCursor.uiPosA[auiParentIndex];
+    unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex];
 
-    unsigned int uiSiblings = (uiParentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiParentPos - 1], true)
+    unsigned int uiSiblings = (uiparentPos != 0)
+        ? (kLeft.pPage = pParent->ChildA[uiparentPos - 1], true)
         : false;
-    uiSiblings += (uiParentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiParentPos + 1], true)
+    uiSiblings += (uiparentPos + 1 <= pParent->uiKeyCount)
+        ? (kRight.pPage = pParent->ChildA[uiparentPos + 1], true)
         : false;
     if (uiSiblings != 0)
     {
@@ -4824,7 +4824,7 @@ bool BSBTreeFile::BPTree<
             arEntry,
             auiLeafPos,
             pParent,
-            uiParentPos,
+            uiparentPos,
             uidirtyMask);
     }
 
@@ -7636,9 +7636,9 @@ void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftLeft(InteriorNode* apN
 // BSBTreeFile::PageBasics<BSTextureArray::Info,2048>::RemoveAt  // src: PDB 1.10.155
 void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_RemoveAt(InteriorNode* apNode, unsigned int auiPos)
 {
-    unsigned int newHeight = apNode->uiHeight - 1;
-    BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftLeft(apNode, auiPos - 1, newHeight);
-    apNode->uiHeight = newHeight;
+    unsigned int uinewActive = apNode->uiHeight - 1;
+    BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftLeft(apNode, auiPos - 1, uinewActive);
+    apNode->uiHeight = uinewActive;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_RemoveAt
 
@@ -7788,17 +7788,17 @@ void MasterTextureDB::RemoveAt(const Info& arInfo, MasterTexture* apTexture) {
     }
     MasterTexture** link = &LocalEntry.pValue;
     MasterTexture* texture = *link;
-    bool removed = false;
-    while (texture && !removed) {
+    bool bremoved = false;
+    while (texture && !bremoved) {
         if (texture == apTexture) {
             *link = texture->pNext;
-            removed = true;
+            bremoved = true;
         } else {
             link = &texture->pNext;
         }
         texture = *link;
     }
-    if (removed) {
+    if (bremoved) {
         --uiTotalTextures;
         if (LocalEntry.pValue) {
             if (cursor.uiDepth == tree.uiDepth) {
@@ -8605,12 +8605,12 @@ namespace BSBTreeFile
 	template <class Entry, class Key, unsigned int PAGE_SIZE>
 	bool PGFSEDL<Entry, Key, PAGE_SIZE>::TryInsertAt(LeafNode* apNode, const Entry& arEntry, unsigned int auiPos)
 	{
-		const uint32_t uiCount = PageWord(apNode) & ~LEAF_FLAG;
-		if (uiCount < LEAF_CAPACITY)
+		const uint32_t uiactive = PageWord(apNode) & ~LEAF_FLAG;
+		if (uiactive < LEAF_CAPACITY)
 		{
-			MoveEntries(&apNode->EntryA[auiPos] + 1, &apNode->EntryA[auiPos], uiCount - auiPos);
+			MoveEntries(&apNode->EntryA[auiPos] + 1, &apNode->EntryA[auiPos], uiactive - auiPos);
 			new (&apNode->EntryA[auiPos]) Entry(arEntry);
-			PageWord(apNode) = (uiCount + 1) | LEAF_FLAG;
+			PageWord(apNode) = (uiactive + 1) | LEAF_FLAG;
 			return true;
 		}
 		return false;
@@ -8677,15 +8677,15 @@ struct PathPoints {
 
 // Inserts a point and its object at the index while there is room.
 bool PathPoints::BSBTreeFile_PageBasics_BSResource_ID_2048_TryInsertAt(const NiPoint3& point, void* object, uint32_t index) {
-    uint32_t current = count;
-    bool hasRoom = current < 100;
-    if (hasRoom) {
-        BSBTreeFile_PageBasics_BSResource_ID_2048_ShiftRight(index, current);
+    uint32_t uiactive = count;
+    bool bresult = uiactive < 100;
+    if (bresult) {
+        BSBTreeFile_PageBasics_BSResource_ID_2048_ShiftRight(index, uiactive);
         new (&points[index]) NiPoint3(point);
         objects[index + 1] = object;
-        count = current + 1;
+        count = uiactive + 1;
     }
-    return hasRoom;
+    return bresult;
 }
 
 // @f4 0x141cee880  bssystem/BSTBTreeFile.h:403
@@ -9001,15 +9001,15 @@ public:
 namespace BSBTreeFile {
 template <>
 bool PageBasics<BSTextureArray::Info, 2048>::TryInsertAt(InteriorNode* apNode, const BSTextureArray::Info& arKey, uint64_t auiPageIndex, uint32_t auiPos) {
-    uint32_t count = GetInteriorCount(apNode);
-    bool ok = count < MaxInteriorKeys;
-    if (ok) {
-        ShiftRight(apNode, auiPos, count);
+    uint32_t uiactive = GetInteriorCount(apNode);
+    bool bresult = uiactive < MaxInteriorKeys;
+    if (bresult) {
+        ShiftRight(apNode, auiPos, uiactive);
         new (apNode->KeyA + auiPos) BSTextureArray::Info(arKey);
         apNode->uiPageIndexA[auiPos + 1] = auiPageIndex;
-        SetInteriorCount(apNode, count + 1);
+        SetInteriorCount(apNode, uiactive + 1);
     }
-    return ok;
+    return bresult;
 }
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryInsertAt
@@ -9050,45 +9050,45 @@ extern void BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(TreePage *, uns
 bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *apLeft, TreePage *apNode, const ID &arKey,
                    TreePage *auiPageIndex, unsigned auiPos, TreePage *apParent,
                    unsigned auiParentPos) {
-  const unsigned leftCount = apLeft->count;
-  bool fits = leftCount < 100;
-  if (fits) {
-    unsigned retained = (100 + leftCount) / 2;
+  const unsigned uisibused = apLeft->count;
+  bool bresult = uisibused < 100;
+  if (bresult) {
+    unsigned retained = (100 + uisibused) / 2;
     unsigned moved = 100 - retained;
-    unsigned pivot = moved - 1;
+    unsigned uitail = moved - 1;
     ID &separator = (apParent->keys + auiParentPos)[-1];
-    apLeft->keys[leftCount].copyFrom(separator);
-    apLeft->children[leftCount + 1] = apNode->children[0];
-    if (pivot < auiPos) {
-      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, leftCount + 1, apNode, 0, pivot);
-      separator.copyFrom(apNode->keys[pivot]);
-      apNode->children[0] = apNode->children[pivot + 1];
+    apLeft->keys[uisibused].copyFrom(separator);
+    apLeft->children[uisibused + 1] = apNode->children[0];
+    if (uitail < auiPos) {
+      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uisibused + 1, apNode, 0, uitail);
+      separator.copyFrom(apNode->keys[uitail]);
+      apNode->children[0] = apNode->children[uitail + 1];
       BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(apNode, 0, moved, auiPos - moved);
       apNode->construct(auiPos - moved, arKey, auiPageIndex);
       BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(apNode, (auiPos - moved) + 1, auiPos, 100 - auiPos);
       apNode->count = retained + 1;
-      apLeft->count = leftCount + moved;
-    } else if (pivot == auiPos) {
+      apLeft->count = uisibused + moved;
+    } else if (uitail == auiPos) {
       new ((apParent->keys + auiParentPos) - 1) ID(arKey);
       apNode->children[0] = auiPageIndex;
-      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, leftCount + 1, apNode, 0, pivot);
-      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(apNode, 0, pivot, 100 - pivot);
+      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uisibused + 1, apNode, 0, uitail);
+      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(apNode, 0, uitail, 100 - uitail);
       apNode->count = retained + 1;
-      apLeft->count = leftCount + moved;
+      apLeft->count = uisibused + moved;
     } else {
-      separator.copyFrom(apNode->keys[pivot]);
-      apNode->children[0] = apNode->children[pivot + 1];
-      unsigned position = leftCount + 1;
-      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, position, apNode, 0, auiPos);
-      position += auiPos;
-      apLeft->construct(position, arKey, auiPageIndex);
-      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, position + 1, apNode, auiPos, pivot - auiPos);
+      separator.copyFrom(apNode->keys[uitail]);
+      apNode->children[0] = apNode->children[uitail + 1];
+      unsigned uidest = uisibused + 1;
+      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uidest, apNode, 0, auiPos);
+      uidest += auiPos;
+      apLeft->construct(uidest, arKey, auiPageIndex);
+      BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uidest + 1, apNode, auiPos, uitail - auiPos);
       BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(apNode, 0, moved, retained);
       apNode->count = retained;
-      apLeft->count = leftCount + moved + 1;
+      apLeft->count = uisibused + moved + 1;
     }
   }
-  return fits;
+  return bresult;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft
 
@@ -9122,47 +9122,47 @@ extern void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(TreePage 
 bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *apLeft, TreePage *apNode, const Info &arKey,
                    TreePage *auiPageIndex, unsigned auiPos, TreePage *apParent,
                    unsigned auiParentPos) {
-  const unsigned leftCount = apLeft->count;
-  bool fits = leftCount < 84;
-  if (fits) {
-    unsigned retained = (84 + leftCount) / 2;
+  const unsigned uisibused = apLeft->count;
+  bool bresult = uisibused < 84;
+  if (bresult) {
+    unsigned retained = (84 + uisibused) / 2;
     unsigned moved = 84 - retained;
-    unsigned pivot = moved - 1;
+    unsigned uitail = moved - 1;
     Info &separator = (apParent->keys + auiParentPos)[-1];
-    apLeft->keys[leftCount].copyFrom(separator);
-    apLeft->children[leftCount + 1] = apNode->children[0];
-    if (pivot < auiPos) {
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, leftCount + 1, apNode, 0, pivot);
-      separator.copyFrom(apNode->keys[pivot]);
-      apNode->children[0] = apNode->children[pivot + 1];
+    apLeft->keys[uisibused].copyFrom(separator);
+    apLeft->children[uisibused + 1] = apNode->children[0];
+    if (uitail < auiPos) {
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uisibused + 1, apNode, 0, uitail);
+      separator.copyFrom(apNode->keys[uitail]);
+      apNode->children[0] = apNode->children[uitail + 1];
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(apNode, 0, moved, (auiPos - moved));
       new (apNode->keys + (auiPos - moved)) Info(arKey);
       apNode->children[(auiPos - moved) + 1] = auiPageIndex;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(apNode, (auiPos - moved) + 1, auiPos, 84 - auiPos);
       apNode->count = retained + 1;
-      apLeft->count = leftCount + moved;
-    } else if (pivot == auiPos) {
+      apLeft->count = uisibused + moved;
+    } else if (uitail == auiPos) {
       new (&separator) Info(arKey);
       apNode->children[0] = auiPageIndex;
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, leftCount + 1, apNode, 0, pivot);
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(apNode, 0, pivot, 84 - pivot);
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uisibused + 1, apNode, 0, uitail);
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(apNode, 0, uitail, 84 - uitail);
       apNode->count = retained + 1;
-      apLeft->count = leftCount + moved;
+      apLeft->count = uisibused + moved;
     } else {
-      separator.copyFrom(apNode->keys[pivot]);
-      apNode->children[0] = apNode->children[pivot + 1];
-      unsigned position = leftCount + 1;
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, position, apNode, 0, auiPos);
-      position += auiPos;
-      new (apLeft->keys + position) Info(arKey);
-      apLeft->children[position + 1] = auiPageIndex;
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, position + 1, apNode, auiPos, pivot - auiPos);
+      separator.copyFrom(apNode->keys[uitail]);
+      apNode->children[0] = apNode->children[uitail + 1];
+      unsigned uidest = uisibused + 1;
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uidest, apNode, 0, auiPos);
+      uidest += auiPos;
+      new (apLeft->keys + uidest) Info(arKey);
+      apLeft->children[uidest + 1] = auiPageIndex;
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uidest + 1, apNode, auiPos, uitail - auiPos);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(apNode, 0, moved, retained);
       apNode->count = retained;
-      apLeft->count = leftCount + moved + 1;
+      apLeft->count = uisibused + moved + 1;
     }
   }
-  return fits;
+  return bresult;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft
 
@@ -9223,45 +9223,45 @@ bool PageBasics<BSResource::ID, 2048>::TryOverflowRight(InteriorNode* __restrict
     typedef BSResource::ID Key;
     const unsigned int uiMaxKeys = 100;
     unsigned int uiRightCount = Count(apRight);
-    bool bRoom = uiRightCount < uiMaxKeys;
-    if (bRoom)
+    bool bresult = uiRightCount < uiMaxKeys;
+    if (bresult)
     {
         unsigned int uiMiddle = (uiRightCount + uiMaxKeys) / 2;
-        unsigned int uiShift = uiMaxKeys - uiMiddle;
-        unsigned int uiKeep = uiMiddle + 1;
-        MoveRight(apRight, 0, uiShift, uiRightCount);
-        apRight->uiPageIndexA[uiShift] = apRight->uiPageIndexA[0];
+        unsigned int uitomove = uiMaxKeys - uiMiddle;
+        unsigned int uitail = uiMiddle + 1;
+        MoveRight(apRight, 0, uitomove, uiRightCount);
+        apRight->uiPageIndexA[uitomove] = apRight->uiPageIndexA[0];
 
-        (apRight->KeyA + uiShift)[-1] = apParent->KeyA[auiParentPos];
-        if (auiPos < uiKeep)
+        (apRight->KeyA + uitomove)[-1] = apParent->KeyA[auiParentPos];
+        if (auiPos < uitail)
         {
-            MoveToNode(apRight, 0, apNode, uiKeep, uiShift - 1);
-            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uiKeep];
+            MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
+            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uitail];
             apParent->KeyA[auiParentPos] = apNode->KeyA[uiMiddle];
             ShiftRight(apNode, auiPos, uiMiddle);
             new (apNode->KeyA + auiPos) Key(arKey);
             apNode->uiPageIndexA[auiPos + 1] = auiPageIndex;
         }
-        else if (uiKeep == auiPos)
+        else if (uitail == auiPos)
         {
             new (apParent->KeyA + auiParentPos) Key(arKey);
-            MoveToNode(apRight, 0, apNode, uiKeep, uiShift - 1);
+            MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
             apRight->uiPageIndexA[0] = auiPageIndex;
         }
         else
         {
-            unsigned int uiSlot = auiPos - uiKeep - 1;
-            apParent->KeyA[auiParentPos] = apNode->KeyA[uiKeep];
-            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uiKeep + 1];
-            MoveToNode(apRight, 0, apNode, uiKeep + 1, uiSlot);
+            unsigned int uiSlot = auiPos - uitail - 1;
+            apParent->KeyA[auiParentPos] = apNode->KeyA[uitail];
+            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uitail + 1];
+            MoveToNode(apRight, 0, apNode, uitail + 1, uiSlot);
             new (apRight->KeyA + uiSlot) Key(arKey);
             apRight->uiPageIndexA[uiSlot + 1] = auiPageIndex;
             MoveToNode(apRight, uiSlot + 1, apNode, auiPos, uiMaxKeys - auiPos);
         }
         Count(apNode) = uiMiddle + 1;
-        Count(apRight) = uiShift + uiRightCount;
+        Count(apRight) = uitomove + uiRightCount;
     }
-    return bRoom;
+    return bresult;
 }
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowRight
@@ -9300,38 +9300,38 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage *
                    unsigned auiParentPos) {
   const unsigned capacity = 84;
   unsigned oldCount = apRight->count;
-  bool room = oldCount < capacity;
-  if (room) {
+  bool bresult = oldCount < capacity;
+  if (bresult) {
     unsigned middle = (oldCount + capacity) / 2;
-    unsigned transfer = capacity - middle;
-    unsigned retained = middle + 1;
-    BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveRight(apRight, 0, transfer, oldCount);
-    apRight->children[transfer] = apRight->children[0];
-    (apRight->keys + transfer)[-1].copyFrom(apParent->keys[auiParentPos]);
-    if (auiPos < retained) {
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, retained, transfer - 1);
-      apRight->children[0] = apNode->children[retained];
+    unsigned uitomove = capacity - middle;
+    unsigned uitail = middle + 1;
+    BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveRight(apRight, 0, uitomove, oldCount);
+    apRight->children[uitomove] = apRight->children[0];
+    (apRight->keys + uitomove)[-1].copyFrom(apParent->keys[auiParentPos]);
+    if (auiPos < uitail) {
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
+      apRight->children[0] = apNode->children[uitail];
       (apParent->keys + auiParentPos)->copyFrom(apNode->keys[middle]);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftRight(apNode, auiPos, middle);
       new (apNode->keys + auiPos) Info(arKey);
       apNode->children[auiPos + 1] = auiPageIndex;
-    } else if (retained == auiPos) {
+    } else if (uitail == auiPos) {
       new (apParent->keys + auiParentPos) Info(arKey);
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, retained, transfer - 1);
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
       apRight->children[0] = auiPageIndex;
     } else {
-      unsigned slot = auiPos - retained - 1;
-      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[retained]);
-      apRight->children[0] = apNode->children[retained + 1];
-      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, retained + 1, slot);
+      unsigned slot = auiPos - uitail - 1;
+      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[uitail]);
+      apRight->children[0] = apNode->children[uitail + 1];
+      BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, 0, apNode, uitail + 1, slot);
       new (apRight->keys + slot) Info(arKey);
       apRight->children[slot + 1] = auiPageIndex;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apRight, slot + 1, apNode, auiPos, capacity - auiPos);
     }
-    apNode->count = retained;
-    apRight->count = oldCount + transfer;
+    apNode->count = uitail;
+    apRight->count = oldCount + uitomove;
   }
-  return room;
+  return bresult;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight
 
@@ -9708,11 +9708,11 @@ TreePage* BSBTreeFile_PageBasics_BSResource_ID_2048_Underflow(TreePage* apLeft, 
         apNode->count = count + rightCount;
         retired = apRight;
     } else if (leftCount) {
-        unsigned dest = leftCount + 1;
+        unsigned uileftDest = leftCount + 1;
         apLeft->keys[leftCount].copyFrom((apParent->keys + auiParentPos)[-1]);
-        apLeft->children[dest] = apNode->children[0];
-        BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, dest, apNode, 0, index);
-        BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, dest + index, apNode, auiDelPos, count - auiDelPos);
+        apLeft->children[uileftDest] = apNode->children[0];
+        BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uileftDest, apNode, 0, index);
+        BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(apLeft, uileftDest + index, apNode, auiDelPos, count - auiDelPos);
         apLeft->count = leftCount + count;
         aruiDirtyMask = LeftSibling;
         retired = apNode;
@@ -9753,16 +9753,16 @@ TreePage* BSBTreeFile_PageBasics_BSTextureArray_Info_2048_Underflow(TreePage* ap
     unsigned leftCount = apLeft ? apLeft->count : 0;
     unsigned rightCount = apRight ? apRight->count : 0;
     unsigned count = apNode->count;
-    unsigned index = auiDelPos - 1;
+    unsigned uikeyDest = auiDelPos - 1;
     TreePage* retired = 0;
     if (rightCount > 42) {
         unsigned last = rightCount - 1;
-        unsigned tail = count - index - 1;
+        unsigned tail = count - uikeyDest - 1;
         if (tail) {
             unsigned keyBytes = tail * unsigned(sizeof(ArchiveKey16));
             unsigned childBytes = tail * unsigned(sizeof(TreePage*));
-            memmove_s(apNode->keys + index, keyBytes, apNode->keys + index + 1, keyBytes);
-            memmove_s(apNode->children + index + 1, childBytes, apNode->children + index + 2, childBytes);
+            memmove_s(apNode->keys + uikeyDest, keyBytes, apNode->keys + uikeyDest + 1, keyBytes);
+            memmove_s(apNode->children + uikeyDest + 1, childBytes, apNode->children + uikeyDest + 2, childBytes);
         }
         (apNode->keys + count)[-1].copyFrom(apParent->keys[auiParentPos]);
         apNode->children[count] = apRight->children[0];
@@ -9774,7 +9774,7 @@ TreePage* BSBTreeFile_PageBasics_BSTextureArray_Info_2048_Underflow(TreePage* ap
     } else if (leftCount > 42) {
         unsigned last = leftCount - 1;
         unsigned separator = auiParentPos - 1;
-        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftRight(apNode, 0, index);
+        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftRight(apNode, 0, uikeyDest);
         apNode->children[1] = apNode->children[0];
         apNode->keys[0].copyFrom(apParent->keys[separator]);
         apNode->children[0] = apLeft->children[leftCount];
@@ -9782,18 +9782,18 @@ TreePage* BSBTreeFile_PageBasics_BSTextureArray_Info_2048_Underflow(TreePage* ap
         apLeft->count = last;
         aruiDirtyMask = LeftSibling;
     } else if (rightCount) {
-        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftLeft(apNode, index, count - 1);
+        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftLeft(apNode, uikeyDest, count - 1);
         (apNode->keys + count)[-1].copyFrom(apParent->keys[auiParentPos]);
         apNode->children[count] = apRight->children[0];
         BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apNode, count, apRight, 0, rightCount);
         apNode->count = count + rightCount;
         retired = apRight;
     } else if (leftCount) {
-        unsigned dest = leftCount + 1;
+        unsigned uileftDest = leftCount + 1;
         apLeft->keys[leftCount].copyFrom((apParent->keys + auiParentPos)[-1]);
-        apLeft->children[dest] = apNode->children[0];
-        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, dest, apNode, 0, index);
-        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, dest + index, apNode, auiDelPos, count - auiDelPos);
+        apLeft->children[uileftDest] = apNode->children[0];
+        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uileftDest, apNode, 0, uikeyDest);
+        BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(apLeft, uileftDest + uikeyDest, apNode, auiDelPos, count - auiDelPos);
         apLeft->count = leftCount + count;
         aruiDirtyMask = LeftSibling;
         retired = apNode;

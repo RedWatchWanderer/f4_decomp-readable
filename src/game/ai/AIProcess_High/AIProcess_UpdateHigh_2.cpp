@@ -274,10 +274,10 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                     Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
         }
-        bool bNewPackage = AIProcess_CheckforNewPackage(self, apActor, true);
+        bool abnew = AIProcess_CheckforNewPackage(self, apActor, true);
         pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (pPackage) {
-            if (bNewPackage)
+            if (abnew)
                 self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pPackage);
             if (pPackage->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_NONE && AIProcess_CanProcessPackage(self, apActor, pPackage)) {
                 NiPointer<TESObjectREFR> spgeneric;
@@ -451,11 +451,11 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         bContinue = false;
                         break;
                     case 52:
-                        AIProcess_ProcessCustom(self, apActor, bNewPackage, false, afTimeDelta);
+                        AIProcess_ProcessCustom(self, apActor, abnew, false, afTimeDelta);
                         bContinue = false;
                         break;
                     case 55:
-                        AIProcess_ProcessCustom(self, apActor, bNewPackage, true, afTimeDelta);
+                        AIProcess_ProcessCustom(self, apActor, abnew, true, afTimeDelta);
                         bContinue = false;
                         break;
                     case 11:

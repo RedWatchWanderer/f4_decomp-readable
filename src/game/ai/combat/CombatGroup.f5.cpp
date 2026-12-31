@@ -473,8 +473,8 @@ Actor* CombatGroup::FindMemberNearLocation(const BGSWorldLocation& arWorldLoc, f
                                           Actor* apIgnoreMember) const
 {
     const float radiusSquared = afRadius * afRadius;
-    const uint32_t memberCount = MemberArray.size;
-    for (uint32_t index = 0; index < memberCount; ++index) {
+    const uint32_t uimemberCount = MemberArray.size;
+    for (uint32_t index = 0; index < uimemberCount; ++index) {
         CombatHandlePtr<Actor> spmember(MemberArray[index].handle);
         Actor* member = spmember.get();
         if (member && member != apIgnoreMember && member->IsInActiveCombat()) {
@@ -1617,22 +1617,22 @@ void CombatGroup::ComputeSearchArea()
         }
 
         for (unsigned int uiIndex = 0; uiIndex < SearchLocations.size;  ++uiIndex) {
-            const CombatSearchLocation& arLocation = SearchLocations[uiIndex];
-            if (arLocation.fScore <= -FLT_MAX)
+            const CombatSearchLocation& searchLocation = SearchLocations[uiIndex];
+            if (searchLocation.fScore <= -FLT_MAX)
                 continue;
-            if (arLocation.fScore >= fMaxTimeStamp)
+            if (searchLocation.fScore >= fMaxTimeStamp)
                 continue;
 
-            const int iPriority = arLocation.CalculatePriority();
+            const int iPriority = searchLocation.CalculatePriority();
             float fWeight;
             if (iPriority >= iMaxPriority) {
-                fWeight = arLocation.GetScore();
+                fWeight = searchLocation.GetScore();
                 if (fWeight < 0.0f)
                     continue;
             } else {
                 fWeight = 0.0f;
             }
-            searchLocationArray.Add(fWeight, arLocation.location);
+            searchLocationArray.Add(fWeight, searchLocation.location);
         }
 
         if (SearchCenter.pSpace)
@@ -2118,9 +2118,9 @@ static_assert(sizeof(CombatGroup) == 0x128, "CombatGroup size");
 // src: PC_PDB_2019 0x141030e60
 void CombatGroup::UpdateMembers()
 {
-    for (unsigned int uiMember = 0; uiMember < MemberArray.size; ++uiMember)
+    for (unsigned int i = 0; i < MemberArray.size; ++i)
     {
-        CombatHandlePtr<Actor> spmember(static_cast<CombatMember*>(MemberArray.data)[uiMember].hActor);
+        CombatHandlePtr<Actor> spmember(static_cast<CombatMember*>(MemberArray.data)[i].hActor);
         if (spmember && Actor_GetProcessLevel(spmember) != PROCESS_TYPE_HIGH)
         {
             for (unsigned int uiTarget = 0; uiTarget < TargetArray.size; ++uiTarget)

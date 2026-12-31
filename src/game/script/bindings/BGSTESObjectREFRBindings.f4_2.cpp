@@ -376,11 +376,11 @@ struct Unknown_CheckRedress {
 // Adds an item that is not a reference to the target's inventory.  src: PC_PDB_2019 0x1413fbbe0
 void GameScript_AddNonRefItem(TESObjectREFR* apTarget, TESForm* apItem, uint32_t auiCount, bool abSilent, uint32_t auiStackID, BSScript::IVirtualMachine* apVM)
 {
-    int16_t level = apTarget->GetCalcLevel();
+    int16_t uscalcLevel = apTarget->GetCalcLevel();
     BSScrapArray<CALCED_OBJECT> calcobjA(16);
     switch (apItem->GetFormType()) {
     case LVLI_ID:
-        static_cast<TESLevItem*>(apItem)->leveledList.CalculateCurrentFormList(level, static_cast<uint16_t>(auiCount), calcobjA, LLABF_NONE, true, nullptr, nullptr);
+        static_cast<TESLevItem*>(apItem)->leveledList.CalculateCurrentFormList(uscalcLevel, static_cast<uint16_t>(auiCount), calcobjA, LLABF_NONE, true, nullptr, nullptr);
         break;
     case FLST_ID:
         if (auiCount > 0) {
@@ -406,10 +406,10 @@ void GameScript_AddNonRefItem(TESObjectREFR* apTarget, TESForm* apItem, uint32_t
         break;
     }
     apTarget->AddCalcedObjectsToInventory(calcobjA, abSilent, nullptr);
-    Actor* actor = apTarget->GetFormType() == ACHR_ID ? static_cast<Actor*>(apTarget) : nullptr;
-    if (actor && apTarget != TESObjectREFR_pPlayerRefr) {
-        if (calcobjA.ForEach(Unknown_CheckRedress(actor)) == BSContainer::Stop) {
-            SetDoorMode(reinterpret_cast<DoorOwner*>(actor), false);
+    Actor* pactor = apTarget->GetFormType() == ACHR_ID ? static_cast<Actor*>(apTarget) : nullptr;
+    if (pactor && apTarget != TESObjectREFR_pPlayerRefr) {
+        if (calcobjA.ForEach(Unknown_CheckRedress(pactor)) == BSContainer::Stop) {
+            SetDoorMode(reinterpret_cast<DoorOwner*>(pactor), false);
         }
     }
     SendUIMessage::SendInventoryUpdateMessage(apTarget->GetHandle(), nullptr);

@@ -261,8 +261,8 @@ void bhkNPCollisionProxyObject::UpdateWorldData(NiUpdateData& __formal)
 		NiTransform bodyWorldTransf;
 		hkTransformf worldTransf;
 		unsigned int bodyIdStorage;
-		bhkPhysicsSystem* activeSystem = flaggedObject->spSystem.m_pObject;
-		if (activeSystem->getBhkWorld() != nullptr) {
+		bhkPhysicsSystem* psystem = flaggedObject->spSystem.m_pObject;
+		if (psystem->getBhkWorld() != nullptr) {
 			bhkNPCollisionObject* currentObject = spCollisionObject.m_pObject;
 			bhkPhysicsSystem* currentSystem = currentObject->spSystem.m_pObject;
 			unsigned int* bodyIdAddress; // Q14: the body-id slot address, kept for the bytes (403 B with it, 389 B without; the PDB lists no such local)
@@ -273,9 +273,9 @@ void bhkNPCollisionProxyObject::UpdateWorldData(NiUpdateData& __formal)
 				bodyIdAddress = &bodyIdStorage;
 			}
 			const unsigned int bodyId = *bodyIdAddress;
-			const float updateRemainder = bhkWorld_fPhysicsUpdateRemainderS;
-			void* world = bhkPhysicsSystem_getWorld(activeSystem);
-			hknpWorld_predictBodyTransform(world, static_cast<int>(bodyId), updateRemainder, &worldTransf);
+			const float ffutureDelta = bhkWorld_fPhysicsUpdateRemainderS;
+			void* world = bhkPhysicsSystem_getWorld(psystem);
+			hknpWorld_predictBodyTransform(world, static_cast<int>(bodyId), ffutureDelta, &worldTransf);
 
 			bodyWorldTransf.m_fScale = 1.0f;
 			_mm_store_ps(bodyWorldTransf.m_Rotate.m_pEntry[0].m_pt, DirectX::XMVectorAndInt(worldTransf.getRotation().getColumn(0).m_quad, DirectX::g_XMMask3));

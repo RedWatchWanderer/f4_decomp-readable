@@ -2114,11 +2114,11 @@ template <class T, class Allocator>
 uint32_t BSTArray<T, Allocator>::Add(const T& aValue)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<T*>(this->data) + index) T(aValue);
+    uint32_t iindex = AddUninitialized(functor, this->capacity, sizeof(T));
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<T*>(this->data) + iindex) T(aValue);
     }
-    return index;
+    return iindex;
 }
 
 template uint32_t BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add(const FlexExtForceField& item);

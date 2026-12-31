@@ -125,17 +125,17 @@ void NiSkinData::SaveBinary(NiStream& kStream)
     kStream.m_pkOstr->Write(bBoneVertData);
     for (unsigned int i = 0; i < m_uiBones; ++i)
     {
-        BoneData& bone = m_pkBoneData[i];
-        bone.skinToBone.SaveBinary(kStream);
-        bone.bound.SaveBinary(kStream);
-        kStream.m_pkOstr->Write(bone.vertexCount);
+        BoneData& pkBoneData = m_pkBoneData[i];
+        pkBoneData.skinToBone.SaveBinary(kStream);
+        pkBoneData.bound.SaveBinary(kStream);
+        kStream.m_pkOstr->Write(pkBoneData.vertexCount);
         if (bBoneVertData)
         {
-            for (unsigned int j = 0; j < bone.vertexCount; ++j)
+            for (unsigned int v = 0; v < pkBoneData.vertexCount; ++v)
             {
-                BoneVertData& vertex = bone.vertices[j];
-                kStream.m_pkOstr->Write(vertex.vertexIndex);
-                kStream.m_pkOstr->Write(vertex.weight);
+                BoneVertData& pkBoneVertData = pkBoneData.vertices[v];
+                kStream.m_pkOstr->Write(pkBoneVertData.vertexIndex);
+                kStream.m_pkOstr->Write(pkBoneVertData.weight);
             }
         }
     }

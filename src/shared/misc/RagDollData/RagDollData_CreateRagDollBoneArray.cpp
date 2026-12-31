@@ -70,19 +70,19 @@ void RagDollData::CreateRagDollBoneArray(TESObjectREFR* apRef) // src: PC_PDB_20
     if (apRef == nullptr || apRef->vtable->Get3D(apRef) == nullptr)
         return;
 
-    NiAVObject* model = apRef->vtable->Get3D(apRef);
-    NiNode* node;
-    if (model != nullptr)
-        node = model->vtable->IsNode_2(model);
+    NiAVObject* pav = apRef->vtable->Get3D(apRef);
+    NiNode* pnode;
+    if (pav != nullptr)
+        pnode = pav->vtable->IsNode_2(pav);
     else
-        node = nullptr;
+        pnode = nullptr;
 
-    unsigned char boneCount = RagDollData_CountRagDollBones(node);
+    unsigned char boneCount = RagDollData_CountRagDollBones(pnode);
     this->iBoneCount = boneCount;
     if (boneCount == 0)
         return;
 
     this->pBoneArray = new RagDollBone[boneCount];
     unsigned int ibone = 0;
-    RagDollData_UpdateRagDollDataFromNode(this, node, &ibone, true);
+    RagDollData_UpdateRagDollDataFromNode(this, pnode, &ibone, true);
 }

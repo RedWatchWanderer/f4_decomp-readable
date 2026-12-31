@@ -248,7 +248,7 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
 {
     using namespace BSGraphics;
     typedef NiAlphaProperty A;
-    AlphaBlendMode mode = BlendDisabled;
+    AlphaBlendMode eret = BlendDisabled;
     bool blending = false;
     bool hasFactors = false;
     if (apAlpha && apAlpha->Blends()) {
@@ -258,20 +258,20 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
     if (apShaderProperty->fAlpha < 1.0f || blending) {
         if (hasFactors) {
             if (apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::InvSrcAlpha)
-                mode = BlendStandard;
+                eret = BlendStandard;
             else if ((apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::One) || (apAlpha->Source() == A::One && apAlpha->Destination() == A::One))
-                mode = BlendAdditive;
+                eret = BlendAdditive;
             else if ((apAlpha->Source() == A::Zero && apAlpha->Destination() == A::SrcColor) || (apAlpha->Source() == A::DestColor && apAlpha->Destination() == A::Zero))
-                mode = BlendMultiply;
+                eret = BlendMultiply;
             else if (apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::InvDestAlpha)
-                mode = BlendAdditive;
+                eret = BlendAdditive;
             else if (apAlpha->Source() == A::One && apAlpha->Destination() == A::InvSrcAlpha)
-                mode = BlendPremultiplied;
+                eret = BlendPremultiplied;
         } else {
-            mode = BlendStandard;
+            eret = BlendStandard;
         }
     }
-    return mode;
+    return eret;
 }
 
 }   // namespace ns_BSShader_GetAlphaBlendMode
@@ -479,53 +479,53 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
       unsigned(sizeof(BSGraphics::CommandBufferTexture)) * aParam.uiTextureCount +
       unsigned(sizeof(BSGraphics::CommandBufferShaderResource)) * aParam.uiShaderResourceCount;
   size_t commandBytes = headerBytes + tableBytes;
-  DrawBuffer *buffer = static_cast<DrawBuffer *>(
+  DrawBuffer *pbuf = static_cast<DrawBuffer *>(
       MemoryManager::Instance().Allocate(static_cast<unsigned>(commandBytes), 0, false));
-  char *constants = reinterpret_cast<char *>(buffer + 1) + 2 * boneTransformBytes;
-  BSGraphics::CommandBufferTexture *textures =
-      reinterpret_cast<BSGraphics::CommandBufferTexture *>(constants + vertexBytes);
-  BSGraphics::CommandBufferShaderResource *shaderResources =
-      reinterpret_cast<BSGraphics::CommandBufferShaderResource *>(textures + aParam.uiTextureCount);
-  BSGraphics::CommandBufferPlatform *platform = reinterpret_cast<BSGraphics::CommandBufferPlatform *>(
-      shaderResources + aParam.uiShaderResourceCount);
+  char *pvcdata = reinterpret_cast<char *>(pbuf + 1) + 2 * boneTransformBytes;
+  BSGraphics::CommandBufferTexture *ptexdata =
+      reinterpret_cast<BSGraphics::CommandBufferTexture *>(pvcdata + vertexBytes);
+  BSGraphics::CommandBufferShaderResource *psrdata =
+      reinterpret_cast<BSGraphics::CommandBufferShaderResource *>(ptexdata + aParam.uiTextureCount);
+  BSGraphics::CommandBufferPlatform *pplatdata = reinterpret_cast<BSGraphics::CommandBufferPlatform *>(
+      psrdata + aParam.uiShaderResourceCount);
   BSTriShape *shape = aParam.pGeometry;
-  BSMergeInstancedTriShape *merge = shape->methods->IsBSMergeInstancedTriShape(shape);
-  buffer->dynamicShape = aParam.pGeometry->ucType == 4 ? aParam.pGeometry : 0;
-  buffer->boneBytes = boneTransformBytes * 2;
-  buffer->constantBytes = vertexBytes;
-  buffer->textureCount = static_cast<unsigned char>(aParam.uiTextureCount);
-  buffer->shaderResourceCount = static_cast<unsigned char>(aParam.uiShaderResourceCount);
-  buffer->valid = 1;
-  unsigned &rasterMode = buffer->rasterMode;
+  BSMergeInstancedTriShape *pmergeinstancedtrishape = shape->methods->IsBSMergeInstancedTriShape(shape);
+  pbuf->dynamicShape = aParam.pGeometry->ucType == 4 ? aParam.pGeometry : 0;
+  pbuf->boneBytes = boneTransformBytes * 2;
+  pbuf->constantBytes = vertexBytes;
+  pbuf->textureCount = static_cast<unsigned char>(aParam.uiTextureCount);
+  pbuf->shaderResourceCount = static_cast<unsigned char>(aParam.uiShaderResourceCount);
+  pbuf->valid = 1;
+  unsigned &rasterMode = pbuf->rasterMode;
   rasterMode = aParam.eRasterMode;
-  buffer->startIndex = 0;
-  if (merge) {
-    unsigned &count = buffer->indexCount;
-    count = aParam.pGeometry->ucType == 5 ? merge->GetNumPrimitivesAtLodMode(aParam.uiLODMode) * 3
+  pbuf->startIndex = 0;
+  if (pmergeinstancedtrishape) {
+    unsigned &count = pbuf->indexCount;
+    count = aParam.pGeometry->ucType == 5 ? pmergeinstancedtrishape->GetNumPrimitivesAtLodMode(aParam.uiLODMode) * 3
                                           : aParam.pGeometry->uiNumTriangles * 3;
   } else {
-    unsigned &count = buffer->indexCount;
+    unsigned &count = pbuf->indexCount;
     count = aParam.pGeometry->ucType == 5
                 ? static_cast<const BSMeshLODTriShape *>(shape)->GetNumPrimitivesAtLodMode(
                       aParam.uiLODMode) *
                       3
                 : aParam.pGeometry->uiNumTriangles * 3;
   }
-  buffer->instances = 0;
-  buffer->stencilRef = aParam.uiStencilRef;
-  buffer->worldOffset = aParam.uiWorldOffset;
-  buffer->previousWorldOffset = aParam.uiPreviousWorldOffset;
-  buffer->instanceCount = aParam.uiInstanceCount;
-  buffer->flags = static_cast<unsigned char>(aParam.uiFlags);
-  memcpy(constants, aParam.pVertexConstants, vertexBytes);
-  memcpy(textures, aParam.pTextures, aParam.uiTextureCount * sizeof(BSGraphics::CommandBufferTexture));
-  memcpy(shaderResources, aParam.pShaderResources,
+  pbuf->instances = 0;
+  pbuf->stencilRef = aParam.uiStencilRef;
+  pbuf->worldOffset = aParam.uiWorldOffset;
+  pbuf->previousWorldOffset = aParam.uiPreviousWorldOffset;
+  pbuf->instanceCount = aParam.uiInstanceCount;
+  pbuf->flags = static_cast<unsigned char>(aParam.uiFlags);
+  memcpy(pvcdata, aParam.pVertexConstants, vertexBytes);
+  memcpy(ptexdata, aParam.pTextures, aParam.uiTextureCount * sizeof(BSGraphics::CommandBufferTexture));
+  memcpy(psrdata, aParam.pShaderResources,
          aParam.uiShaderResourceCount * sizeof(BSGraphics::CommandBufferShaderResource));
-  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, platform, aParam.pVertexShader,
+  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, pplatdata, aParam.pVertexShader,
                                        aParam.eAlphaBlendMode, aParam.eWriteMode,
                                        aParam.pVertexConstants, aParam.uiVertexConstantCount * 16,
-                                       aParam.pPixelConstants, pixelBytes, buffer->boneBytes);
-  return buffer;
+                                       aParam.pPixelConstants, pixelBytes, pbuf->boneBytes);
+  return pbuf;
 }
 }   // namespace ns_BSShader_BuildCommandBuffer
 
@@ -1868,9 +1868,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				uint32_t* key = entry->key;
 				uint32_t value = *key;
@@ -1909,9 +1909,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 aFunctor(entry, entry->payload);
                 entry->handle = 0;
@@ -1948,9 +1948,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
+        uint32_t uisize = owner->count;
+        while (uisize != 0) {
+            uisize--;
             if (entry->handle != 0) {
                 release(entry, entry->payload);
                 entry->handle = 0;
@@ -2006,9 +2006,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				uint32_t* key = entry->key;
 				uint32_t value = *key;
@@ -2066,9 +2066,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				uint32_t* key = entry->key;
 				uint32_t value = *key;
@@ -2137,16 +2137,16 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
     ResourceEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        uint32_t uisize = table->capacity;
+        if (uisize)
         {
             do
             {
-                --remaining;
+                --uisize;
                 entry->Clear();
                 ++entry;
             }
-            while (remaining);
+            while (uisize);
         }
 
         if (abFreeMemory)
@@ -2203,9 +2203,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				BSGraphics_Renderer_DestroyShader_DomainShader(&BSGraphics_gRenderer, entry->value);
 				entry->next = 0;
@@ -2262,9 +2262,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				BSGraphics_Renderer_DestroyShader_HullShader(&BSGraphics_gRenderer, entry->value);
 				entry->next = 0;
@@ -2320,9 +2320,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, entry->key);
 				entry->next = 0;
@@ -2378,9 +2378,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		uint32_t uisize = table->count;
+		while (uisize != 0) {
+			--uisize;
 			if (entry->next != 0) {
 				BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, entry->key);
 				entry->next = 0;
@@ -2778,8 +2778,8 @@ struct BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphi
 
 void BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel_Table::BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel(const uint32_t* key, void* value, void* extra)
 {
-    uint32_t hash = *key;
-    while (!BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(entries, hash, key, value, extra))
+    uint32_t uihash = *key;
+    while (!BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(entries, uihash, key, value, extra))
         BSTScatterTableBase_Rehash_ComputeShader();
 }
 
@@ -2796,14 +2796,14 @@ void BSTScatterTableBase_Rehash_DomainShader(Table* table);
 
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel(Table* table, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
-    uint32_t hash = *aKey;
-    bool inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, hash, aKey, aValue, arPreviousValue);
-    while (!inserted)
+    uint32_t uihash = *aKey;
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, uihash, aKey, aValue, arPreviousValue);
+    while (!bresult)
     {
         BSTScatterTableBase_Rehash_DomainShader(table);
-        inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, hash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, uihash, aKey, aValue, arPreviousValue);
     }
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel
 
@@ -2820,13 +2820,13 @@ void BSTScatterTableBase_Rehash_HullShader(SearchTable* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int key = *aKey;
-    bool found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
-    while (!found) {
+    int uihash = *aKey;
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    while (!bresult) {
         BSTScatterTableBase_Rehash_HullShader(table);
-        found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel
 
@@ -2843,13 +2843,13 @@ void BSTScatterTableBase_Rehash_PixelShader(SearchTable* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int key = *aKey;
-    bool found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
-    while (!found) {
+    int uihash = *aKey;
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    while (!bresult) {
         BSTScatterTableBase_Rehash_PixelShader(table);
-        found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel
 
@@ -2866,13 +2866,13 @@ void BSTScatterTableBase_Rehash_VertexShader(SearchTable* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int key = *aKey;
-    bool found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
-    while (!found) {
+    int uihash = *aKey;
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    while (!bresult) {
         BSTScatterTableBase_Rehash_VertexShader(table);
-        found = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, key, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel
 
@@ -4384,11 +4384,11 @@ void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Compu
 // old table into the new one, then hands the old block back to the pool.
 void BSTScatterTableBase_Rehash_ComputeShader(HashMap* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    MapBucket* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    MapBucket* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -4415,21 +4415,21 @@ void BSTScatterTableBase_Rehash_ComputeShader(HashMap* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        MapBucket* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(self, self->buckets, s->entry->hash, s);
+    if (poldTable != NULL) {
+        MapBucket* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(self, self->buckets, pentry->entry->hash, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ComputeShader
@@ -4470,9 +4470,9 @@ void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Domain
 
 void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_DomainShader* table)
 {
-    unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_DomainShader* oldEntries = table->entries;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    unsigned int uioldsize = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_DomainShader* poldTable = table->entries;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4491,21 +4491,21 @@ void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_Do
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_DomainShader* e = oldEntries;
-        while (oldCapacity)
+        Entry_BSTScatterTableBase_Rehash_DomainShader* pentry = poldTable;
+        while (uioldsize)
         {
-            --oldCapacity;
-            if (e->next)
+            --uioldsize;
+            if (pentry->next)
             {
-                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(table, table->entries, e->key, e);
+                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(table, table->entries, pentry->key, pentry);
             }
-            ++e;
+            ++pentry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DomainShader
@@ -4555,7 +4555,7 @@ void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullSh
 void HashMap::BSTScatterTableBase_Rehash_HullShader()
 {
     uint32_t oldCapacity = capacity;
-    MapEntry* oldEntries = entries;
+    MapEntry* poldTable = entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     MapEntry* newEntries = (MapEntry*)GameHeapAllocate(sizeof(MapEntry) * newCapacity);
@@ -4572,18 +4572,18 @@ void HashMap::BSTScatterTableBase_Rehash_HullShader()
         }
     }
 
-    if (oldEntries)
+    if (poldTable)
     {
-        MapEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining)
+        MapEntry* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize)
         {
-            --remaining;
-            if (entry->next)
-                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(this, entries, entry->key, entry);
-            ++entry;
+            --uioldsize;
+            if (pentry->next)
+                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(this, entries, pentry->key, pentry);
+            ++pentry;
         }
-        GameHeapFree(oldEntries);
+        GameHeapFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_HullShader
@@ -4624,11 +4624,11 @@ void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Pixel
 // old table into the new one, then hands the old block back to the pool.
 void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    MapBucket* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    MapBucket* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -4655,21 +4655,21 @@ void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        MapBucket* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->buckets, s->entry->uiID, s);
+    if (poldTable != NULL) {
+        MapBucket* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->buckets, pentry->entry->uiID, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PixelShader
@@ -4710,11 +4710,11 @@ void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Verte
 // old table into the new one, then hands the old block back to the pool.
 void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
 {
-    unsigned int oldCount = self->bucketCount;
-    MapBucket* oldTable = self->buckets;
+    unsigned int uioldsize = self->bucketCount;
+    MapBucket* poldTable = self->buckets;
     unsigned int newCount;
-    if (oldCount != 0) {
-        newCount = oldCount + oldCount;
+    if (uioldsize != 0) {
+        newCount = uioldsize + uioldsize;
     } else {
         newCount = 8;
     }
@@ -4741,21 +4741,21 @@ void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
         } while (newCount != 0);
     }
 
-    if (oldTable != NULL) {
-        MapBucket* s = oldTable;
-        if (oldCount != 0) {
-            while (oldCount != 0) {
-                --oldCount;
-                if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->buckets, s->entry->uiID, s);
+    if (poldTable != NULL) {
+        MapBucket* pentry = poldTable;
+        if (uioldsize != 0) {
+            while (uioldsize != 0) {
+                --uioldsize;
+                if (pentry->next != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->buckets, pentry->entry->uiID, pentry);
                 }
-                ++s;
+                ++pentry;
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldTable, 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_VertexShader
@@ -4830,31 +4830,31 @@ bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphi
 {
     if (apTable)
     {
-        Entry* pBucket = &apTable[auiHashValue & (uiSize - 1)];
-        if (!pBucket->pNext)
+        Entry* phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext)
         {
-            memcpy_s(pBucket, sizeof(Entry), apEntry, sizeof(Entry));
-            pBucket->pNext = pEntryEnd;
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->pNext = pEntryEnd;
             --uiFree;
             return true;
         }
 
         Entry* pFree = GetFreeEntry(apTable);
-        Entry* pHome = &apTable[pBucket->GetKey() & (uiSize - 1)];
-        if (pBucket == pHome)
+        Entry* pcoll = &apTable[phead->GetKey() & (uiSize - 1)];
+        if (phead == pcoll)
         {
             memcpy_s(pFree, sizeof(Entry), apEntry, sizeof(Entry));
-            pFree->pNext = pBucket->pNext;
-            pBucket->pNext = pFree;
+            pFree->pNext = phead->pNext;
+            phead->pNext = pFree;
         }
         else
         {
-            while (pHome->pNext != pBucket)
-                pHome = pHome->pNext;
-            memcpy_s(pFree, sizeof(Entry), pBucket, sizeof(Entry));
-            pHome->pNext = pFree;
-            memcpy_s(pBucket, sizeof(Entry), apEntry, sizeof(Entry));
-            pBucket->pNext = pEntryEnd;
+            while (pcoll->pNext != phead)
+                pcoll = pcoll->pNext;
+            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+            pcoll->pNext = pFree;
+            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
+            phead->pNext = pEntryEnd;
         }
         return true;
     }
@@ -4887,26 +4887,26 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Domain
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* bucket = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DomainShader(table);
-            HashEntry* home = &apTable[size_t(bucket->key) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DomainShader(table);
+            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -4940,26 +4940,26 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullSh
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* bucket = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-            bucket->next = table->chainEnd;
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
+        if (!phead->next) {
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+            phead->next = table->chainEnd;
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HullShader(table);
-            HashEntry* home = &apTable[size_t(bucket->key) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_HullShader(table);
+            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            if (phead == pcoll) {
+                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
+                pentry->next = phead->next;
+                phead->next = pentry;
             } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), apEntry, sizeof(*apEntry));
-                bucket->next = table->chainEnd;
+                while (pcoll->next != phead)
+                    pcoll = pcoll->next;
+                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
+                pcoll->next = pentry;
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
+                phead->next = table->chainEnd;
             }
             inserted = true;
         }
@@ -4999,11 +4999,11 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
     if (apTable)
     {
         uint32_t mask = capacity - 1;
-        Entry* entry = &apTable[auiHashValue & mask];
-        if (!entry->next)
+        Entry* phead = &apTable[auiHashValue & mask];
+        if (!phead->next)
         {
-            memcpy_s(entry, 0x10, apEntry, 0x10);
-            entry->next = sentinel;
+            memcpy_s(phead, 0x10, apEntry, 0x10);
+            phead->next = sentinel;
             --freeCount;
             return true;
         }
@@ -5021,22 +5021,22 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
             --freeCount;
         }
 
-        Entry* home = &apTable[entry->key->uiID & mask];
-        if (entry == home)
+        Entry* home = &apTable[phead->key->uiID & mask];
+        if (phead == home)
         {
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
-            freeEntry->next = entry->next;
-            entry->next = freeEntry;
+            freeEntry->next = phead->next;
+            phead->next = freeEntry;
             goto tail_p2;
         }
 
         Entry* prev = home;
-        while (prev->next != entry)
+        while (prev->next != phead)
             prev = prev->next;
-        memcpy_s(freeEntry, 0x10, entry, 0x10);
+        memcpy_s(freeEntry, 0x10, phead, 0x10);
         prev->next = freeEntry;
-        memcpy_s(entry, 0x10, apEntry, 0x10);
-        entry->next = sentinel;
+        memcpy_s(phead, 0x10, apEntry, 0x10);
+        phead->next = sentinel;
         tail_p2:
         return true;
     }
@@ -5075,11 +5075,11 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
     if (apTable)
     {
         uint32_t mask = capacity - 1;
-        Entry* entry = &apTable[auiHashValue & mask];
-        if (!entry->next)
+        Entry* phead = &apTable[auiHashValue & mask];
+        if (!phead->next)
         {
-            memcpy_s(entry, 0x10, apEntry, 0x10);
-            entry->next = sentinel;
+            memcpy_s(phead, 0x10, apEntry, 0x10);
+            phead->next = sentinel;
             --freeCount;
             return true;
         }
@@ -5097,22 +5097,22 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
             --freeCount;
         }
 
-        Entry* home = &apTable[entry->key->uiID & mask];
-        if (entry == home)
+        Entry* home = &apTable[phead->key->uiID & mask];
+        if (phead == home)
         {
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
-            freeEntry->next = entry->next;
-            entry->next = freeEntry;
+            freeEntry->next = phead->next;
+            phead->next = freeEntry;
             goto tail_p2;
         }
 
         Entry* prev = home;
-        while (prev->next != entry)
+        while (prev->next != phead)
             prev = prev->next;
-        memcpy_s(freeEntry, 0x10, entry, 0x10);
+        memcpy_s(freeEntry, 0x10, phead, 0x10);
         prev->next = freeEntry;
-        memcpy_s(entry, 0x10, apEntry, 0x10);
-        entry->next = sentinel;
+        memcpy_s(phead, 0x10, apEntry, 0x10);
+        phead->next = sentinel;
         tail_p2:
         return true;
     }

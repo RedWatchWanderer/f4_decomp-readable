@@ -342,14 +342,14 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
 
     if (!effect->GetFlag(18))
     {
-        MagicTarget* target = effect->pTarget;
+        MagicTarget* ptarget = effect->pTarget;
         MagicItem* spell = effect->pSpell;
         TESObjectREFR* targetRef;
         Actor* targetActor;
-        if (target)
+        if (ptarget)
         {
-            targetRef = target->vtbl->GetTargetStatsObject(target);
-            targetActor = MagicTarget_GetTargetAsActor(target);
+            targetRef = ptarget->vtbl->GetTargetStatsObject(ptarget);
+            targetActor = MagicTarget_GetTargetAsActor(ptarget);
         }
         else
         {
@@ -390,8 +390,8 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                 }
             }
 
-            EffectSetting* setting = effect->pEffect->pEffectSetting;
-            if (targetActor && setting && TestBit(setting->iFormFlags, 22))
+            EffectSetting* peffectSetting = effect->pEffect->pEffectSetting;
+            if (targetActor && peffectSetting && TestBit(peffectSetting->iFormFlags, 22))
             {
                 effect->usUniqueID = ActiveEffect_FindNextUniqueID(effect);
                 if (effect->usUniqueID)

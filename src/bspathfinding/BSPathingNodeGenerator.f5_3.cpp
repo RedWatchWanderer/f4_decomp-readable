@@ -166,8 +166,8 @@ public:
 template <class FIND_MATCHING_EDGE, class TRAVERSE>
 bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVERSE& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool bResult = rStartLocation.pNavmesh != 0;
-    if (bResult) {
+    bool bres = rStartLocation.pNavmesh != 0;
+    if (bres) {
         NiPoint3 rayStart = rStartLocation.Location;
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
@@ -176,23 +176,23 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             hcurrentEdge.iEdge = hcurrentEdge.pNavmesh->FindExitEdge(hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdge == -1)
                 break;
-            bResult = ++uiSteps < 1000;
-            if (!bResult)
+            bres = ++uiSteps < 1000;
+            if (!bres)
                 break;
             const EDGE_EXTRA_INFO_TYPE eType = BSNavmesh::GetEdgeType(hcurrentEdge);
             BSFastNavmeshEdgeHandle hmatchingEdge;
             if (!arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge)) {
-                bResult = false;
+                bres = false;
                 break;
             }
-            bResult = arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
-            if (!bResult)
+            bres = arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
+            if (!bres)
                 break;
             if (eType != EDGE_EXTRA_INFO_TYPE_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                bResult = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert0, &edgeVert1);
-                if (!bResult)
+                bres = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert0, &edgeVert1);
+                if (!bres)
                     break;
                 float fsegmentParameter = 0.5f;
                 BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
@@ -213,7 +213,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
         } while (hcurrentEdge.iEdge != -1);
 
         arOutLocation = hcurrentEdge;
-        if (bResult) {
+        if (bres) {
             arOutLocation.iEdge = -1;
             float ftriZ = rayEnd.z;
             arOutLocation.pNavmesh->ComputeTriangleZForLocation(arOutLocation.usTriangle, rayEnd, ftriZ);
@@ -222,7 +222,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             arOutLocation.Location.z = ftriZ;
         }
     }
-    return bResult;
+    return bres;
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmootherAddNodeForLargeZDeltaFunctor>(FindMatchingEdgeFunctorUseHandles&, PathSmootherAddNodeForLargeZDeltaFunctor&, BSFastNavmeshEdgeLocation&);

@@ -570,11 +570,11 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
     apLoadGameBuffer->LoadFormID(pArtObject);
     LoadedDataSubBuffer.LoadGame(apLoadGameBuffer);
     if (pController) {
-        BGSArtObject* pArt = pController->unresolved_vfunc_12();
-        if (pArt && pArt->model.GetModel()) {
+        BGSArtObject* phitEffectArt = pController->unresolved_vfunc_12();
+        if (phitEffectArt && phitEffectArt->model.GetModel()) {
             ModelHandle handle;
             ModelArgs args;
-            BSModelDB_Request(pArt->model.GetModel(), &handle, &args, 1);
+            BSModelDB_Request(phitEffectArt->model.GetModel(), &handle, &args, 1);
         }
     }
     apLoadGameBuffer->LoadData(&uiFlags, 4);
@@ -807,14 +807,14 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
     struct ActorValue { Actor* value; };
     ActorValue actor;
     actor.value = GetTargetActor();
-    NiAVObject* pAttachRoot = 0;
+    NiAVObject* prootObject = 0;
     if (pController) {
-        pAttachRoot = pController->GetAttachRoot();
+        prootObject = pController->GetAttachRoot();
     }
-    if (!pAttachRoot && actor.value) {
-        pAttachRoot = actor.value->Get3D();
+    if (!prootObject && actor.value) {
+        prootObject = actor.value->Get3D();
     }
-    if (!pAttachRoot) {
+    if (!prootObject) {
         return false;
     }
 
@@ -837,9 +837,9 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
         pChild->DecRefCount();
     }
 
-    NiNode* pTargetNode = pAttachRoot->IsNode();
+    NiNode* pTargetNode = prootObject->IsNode();
     if (!pTargetNode) {
-        pTargetNode = pAttachRoot->pParent;
+        pTargetNode = prootObject->pParent;
     }
     HitEffectArtData.spAttachRoot = NiPointer<NiNode>(pTargetNode);
 

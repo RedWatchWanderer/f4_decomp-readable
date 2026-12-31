@@ -199,14 +199,14 @@ namespace
 // src: PC_PDB_2019 0x140682f50
 void ApplyWrinkleWeightsToGeometry(const WrinkleWeightData* apWrinkleData, float afModifierValue, float* apWeights, unsigned int auiNumVerts)
 {
-    unsigned int uiStart = apWrinkleData->uiStartVertex;
-    unsigned int uiEnd = uiStart + apWrinkleData->uiNumVerts;
+    unsigned int uistart = apWrinkleData->uiStartVertex;
+    unsigned int uiEnd = uistart + apWrinkleData->uiNumVerts;
     DirectX::XMVECTOR vOne = DirectX::g_XMOne;
-    float* pfDst = apWeights + uiStart;
+    float* pfDst = apWeights + uistart;
     const float* pfSrc = apWrinkleData->pfData;
     DirectX::XMVECTOR vMod = DirectX::XMVectorReplicate(afModifierValue);
 
-    unsigned int uiSimdCount = (uiEnd - uiStart) >> 2;
+    unsigned int uiSimdCount = (uiEnd - uistart) >> 2;
     for (unsigned int i = 0; i < uiSimdCount; ++i)
     {
         DirectX::XMVECTOR vSrc = _mm_loadu_ps(pfSrc + i * 4);
@@ -218,7 +218,7 @@ void ApplyWrinkleWeightsToGeometry(const WrinkleWeightData* apWrinkleData, float
     }
 
     unsigned int uiSrcIndex = uiSimdCount << 2;
-    unsigned int uiVertIndex = uiStart + uiSrcIndex;
+    unsigned int uiVertIndex = uistart + uiSrcIndex;
     for (; uiVertIndex < uiEnd; ++uiVertIndex, ++uiSrcIndex)
     {
         // Q14: the clamp as max then min of the stored weight (read again for the max, as an inline max/min expands):

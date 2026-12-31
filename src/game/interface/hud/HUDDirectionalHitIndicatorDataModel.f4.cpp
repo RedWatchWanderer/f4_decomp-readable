@@ -755,10 +755,10 @@ public:
 template <>
 bool BSTOptional<HUDDirectionalHitIndicatorDataArray>::SetValueIfDifferent(const HUDDirectionalHitIndicatorDataArray& arValue)
 {
-    bool bDifferent = !(*this == arValue);
-    if (bDifferent)
+    bool bisDifferent = !(*this == arValue);
+    if (bisDifferent)
         SetValue(arValue);
-    return bDifferent;
+    return bisDifferent;
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent
 

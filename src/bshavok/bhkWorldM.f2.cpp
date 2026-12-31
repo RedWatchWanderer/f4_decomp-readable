@@ -38,21 +38,21 @@ public:
 // src: PC_PDB_2019 0x141db5110
 bool bhkWorldM::CheckForMove(const hkVector4f& arPos)
 {
-    hkVector4f origin = hkOrigin;
+    hkVector4f oldPos = hkOrigin;
     hkVector4f diff;
-    diff.m_quad = _mm_sub_ps(arPos.m_quad, origin.m_quad);
+    diff.m_quad = _mm_sub_ps(arPos.m_quad, oldPos.m_quad);
     bool bMove = false;
-    for (uint32_t i = 0; i < 3; ++i)
+    for (uint32_t ui = 0; ui < 3; ++ui)
     {
         if (bMove)
             break;
-        bMove = fabsf(diff(i)) >= BorderSize(i);
+        bMove = fabsf(diff(ui)) >= BorderSize(ui);
     }
     if (bMove)
     {
         hkVector4f center = arPos;
         CalcNewCenter(center);
-        __m128 delta = _mm_sub_ps(center.m_quad, origin.m_quad);
+        __m128 delta = _mm_sub_ps(center.m_quad, oldPos.m_quad);
         __m128 absDelta = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(delta), 1), 1));
         bMove = (_mm_movemask_ps(_mm_cmple_ps(absDelta, xmm_3f0000003f0000003f0000003f000000)) & 7) != 7;
         if (bMove)

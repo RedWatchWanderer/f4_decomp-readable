@@ -666,36 +666,36 @@ void BSModelDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& arpStream,
     {
         // a stream holding one node gives that node
         NiObject* pTopObject = kstream.GetObjectCount() == 1 ? kstream.GetObjectAt(0) : 0;
-        NiNode* pNode = pTopObject ? pTopObject->IsNode() : 0;
-        if (pNode)
+        NiNode* pnode = pTopObject ? pTopObject->IsNode() : 0;
+        if (pnode)
         {
-            if (aArgs.bCreateFadeNode && !pNode->IsFadeNode())
-                pNode = new BSFadeNode(pNode);
+            if (aArgs.bCreateFadeNode && !pnode->IsFadeNode())
+                pnode = new BSFadeNode(pnode);
         }
         else
         {
             // gather every node and geometry under one new node
-            unsigned int uiChild = 0;
+            unsigned int ichild = 0;
             for (unsigned int i = 0; i < kstream.GetObjectCount(); ++i)
             {
                 NiObject* pObject = kstream.GetObjectAt(i);
                 if (pObject && (pObject->IsNode() || pObject->IsGeometry() || pObject->IsNiGeometry()))
                 {
-                    if (!pNode)
+                    if (!pnode)
                     {
                         if (aArgs.bCreateFadeNode)
-                            pNode = new BSFadeNode;
+                            pnode = new BSFadeNode;
                         else
-                            pNode = new NiNode(0);
+                            pnode = new NiNode(0);
                     }
-                    pNode->SetAt(uiChild++, static_cast<NiAVObject*>(pObject));
+                    pnode->SetAt(ichild++, static_cast<NiAVObject*>(pObject));
                 }
             }
         }
 
-        if (pNode)
+        if (pnode)
         {
-            arpNode = pNode;
+            arpNode = pnode;
             if (aArgs.bPerformProcess && BSTSingletonExplicit<BSModelProcessor>::QInitialized())
                 BSTSingletonExplicit<BSModelProcessor>::QInstance().PostCreate(aArgs, apNameText, arpNode, aruiFlags);
             if (aArgs.bFaceGenModel)

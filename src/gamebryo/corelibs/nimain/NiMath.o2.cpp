@@ -18,12 +18,12 @@ extern float s_fCosTableA[SinTableSize];
 void CreateSinTable()
 {
     const float angleStep = NI_TWO_PI_NiMath / SinTableSize;
-    float angle = 0.0f;
+    float fangle = 0.0f;
 
     for (unsigned int sample = 0; sample < SinTableSize; ++sample)
     {
-        s_fSinTableA[sample] = sinf(angle);
-        s_fCosTableA[sample] = cosf(angle);
-        angle += angleStep;
+        s_fSinTableA[sample] = sinf(fangle);
+        s_fCosTableA[sample] = cosf(fangle);
+        fangle += angleStep;
     }
 }

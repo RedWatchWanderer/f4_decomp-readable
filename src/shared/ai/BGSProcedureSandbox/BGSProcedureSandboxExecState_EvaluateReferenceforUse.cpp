@@ -474,7 +474,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
     TESQuest* pquest = pdata->pQuest;
     BGSProcedureSandboxExecState* pstate = pdata->pState;
     const IAIWorldLocation* pfilter = pdata->pFilter;
-    const PackageTarget* pallowed = pdata->pAllowedTargets;
+    const PackageTarget* pallowedTargets = pdata->pAllowedTargets;
     ENUM_FORM_ID eformType = GetFormType(GetBaseObject(apRef));
     if (!pstate || !pactor->data.pObjectReference)
         return false;
@@ -499,17 +499,17 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
         if (!ballowed)
             return false;
     }
-    if (pallowed) {
-        PACK_TARG_TYPE etargType = pallowed->GetTargType();
+    if (pallowedTargets) {
+        PACK_TARG_TYPE etargType = pallowedTargets->GetTargType();
         switch (etargType) {
         case 1: {
-            TESForm* pform = pallowed->GetTargObject();
-            if (pform)
-                ballowed = IsTargetRefAllowed(apRef, pform, true);
+            TESForm* pallowedObject = pallowedTargets->GetTargObject();
+            if (pallowedObject)
+                ballowed = IsTargetRefAllowed(apRef, pallowedObject, true);
             break;
         }
         case 2: {
-            PACKAGE_OBJECT_TYPE eobjectType = pallowed->GetTargObjectType();
+            PACKAGE_OBJECT_TYPE eobjectType = pallowedTargets->GetTargObjectType();
             if (eobjectType)
                 ballowed = TESPackage_FormMatchesPackageObjectType(apRef, eobjectType);
             break;
@@ -522,7 +522,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
         case 4:
         case 8: {
             AITargetContext targetContext(*pactor, pquest);
-            RefHandleSmartPointer spallowedTarget(pallowed->GetRef(targetContext));
+            RefHandleSmartPointer spallowedTarget(pallowedTargets->GetRef(targetContext));
             ballowed = apRef == spallowedTarget;
             break;
         }
@@ -535,8 +535,8 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
     case 0x37: {
         if (TESObjectREFR_GetLock(apRef) && (TESObjectREFR_GetLock(apRef)->cFlags & 1) != 0)
             return false;
-        TESFurniture* pfurniture = reinterpret_cast<TESFurniture*>(apRef->data.pObjectReference);
-        if (pfurniture->MarkersArray.size == 0)
+        TESFurniture* pfurn = reinterpret_cast<TESFurniture*>(apRef->data.pObjectReference);
+        if (pfurn->MarkersArray.size == 0)
             return false;
         if (!TESObjectACTI_GetCanInteract(*pactor, *apRef))
             return false;
@@ -548,12 +548,12 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
         EVENT_COLLECT_FILTER filter;
         BSScrapArray<InteractionUtils::InteractionData> interactionTempA(9);
         if (InteractionUtils_CollectInteractionData(*prace, Actor_GetAnimationSex(pactor), false, BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a, pactor, *apRef, &filter, interactionTempA)) {
-            if (pfurniture->CanSleepOn()) {
+            if (pfurn->CanSleepOn()) {
                 if (pstate->GetAllowSleep()) {
                     pstate->AddPotentialTarget(SandBoxTarget(href, 1, 1, pstate->GetNumPotentialFurnitures()));
                     pstate->SetHasBed(true);
                 }
-            } else if (pfurniture->IsSpecial()) {
+            } else if (pfurn->IsSpecial()) {
                 if (pstate->GetAllowSpecial())
                     pstate->AddPotentialTarget(SandBoxTarget(href, 6, 1, pstate->GetNumPotentialFurnitures()));
             } else {

@@ -269,15 +269,15 @@ uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t aP0, void* aP1, vo
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.alloc = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x18);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x18);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != 0xFFFFFFFF) {
-        char* slot = self->m_o0 + (uint64_t)idx * 0x18;
+    if (iindex != 0xFFFFFFFF) {
+        char* slot = self->m_o0 + (uint64_t)iindex * 0x18;
         if (slot) {
             BGSStoryEventMember_ctor(slot, aP0, aP1, aP2);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSStoryEventMember
 

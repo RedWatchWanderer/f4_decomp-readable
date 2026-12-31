@@ -44,8 +44,8 @@ private:
 // src: PC_PDB_2019 0x14026c160
 hkAabb* NVFlex::Simulation::computeBounds(hkAabb* bounds, hkAabb16& aabb)
 {
-    const hknpBSWorld* world = NVFlex_getHavokWorld();
-    if (!world)
+    const hknpBSWorld* havokWorld = NVFlex_getHavokWorld();
+    if (!havokWorld)
         return bounds;
 
     const float scale = fBS2HkScaleSC_Simulation;
@@ -65,7 +65,7 @@ hkAabb* NVFlex::Simulation::computeBounds(hkAabb* bounds, hkAabb16& aabb)
     bounds->m_min = aabbMin;
     bounds->m_max = aabbMax;
 
-    const hkIntSpaceUtil& intSpaceUtil = world->m_intSpaceUtil;
+    const hkIntSpaceUtil& intSpaceUtil = havokWorld->m_intSpaceUtil;
 
     hkVector4 mi;
     mi.setAdd(intSpaceUtil.m_bitOffsetLow, aabbMin);

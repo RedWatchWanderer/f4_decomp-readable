@@ -485,10 +485,10 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
   eState = STATE_START;
   StartCast();
   if (pCurrentSpell) {
-    Actor *pactor = GetCasterAsActor();
-    if (pactor && !pactor->IsInActiveCombat()) {
-      BGSCastMagicEvent castMagicEvent(pactor, apDesiredTarget,
-                                       pactor->GetCurrentLocation(), apSpell);
+    Actor *pcasterActor = GetCasterAsActor();
+    if (pcasterActor && !pcasterActor->IsInActiveCombat()) {
+      BGSCastMagicEvent castMagicEvent(pcasterActor, apDesiredTarget,
+                                       pcasterActor->GetCurrentLocation(), apSpell);
       BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSCastMagicEvent_uiIndex, &castMagicEvent);
     }
   }
@@ -1119,8 +1119,8 @@ typedef bool (*MagicItemFlagFunction)(MagicItem*);
 bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayReleaseSound)
 {
     bool success = true;
-    MagicItem* spell = this->pCurrentSpell;
-    if (spell == nullptr)
+    MagicItem* pcurrentSpell = this->pCurrentSpell;
+    if (pcurrentSpell == nullptr)
     {
         MagicCaster_FinishCast(reinterpret_cast<LocalMagicCaster*>(this));
         success = false;
@@ -1129,45 +1129,45 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
     {
         BSSoundHandle_Stop(static_cast<uint8_t*>(hSounds.data) + 0x10);
 
-        bool release = eState != FIND_TARGETS;
+        bool binitialRelease = eState != FIND_TARGETS;
         eState = RELEASE;
         MagicSystem::CannotCastReason ereason = MagicSystem::NOCAST_OK;
         float feffectStrength = 1.0f;
 
-        bool canCast = CheckCast(spell, GetIsDualCasting(), feffectStrength, ereason, false) ||
-            (!release && ereason == MagicSystem::NOCAST_SHOUTWHILERECOVERING);
+        bool canCast = CheckCast(pcurrentSpell, GetIsDualCasting(), feffectStrength, ereason, false) ||
+            (!binitialRelease && ereason == MagicSystem::NOCAST_SHOUTWHILERECOVERING);
         union { unsigned int uitargetCount; BSSoundHandle soundHandle; };
         uitargetCount = 0;
         if (canCast && MagicCaster_FindTargets_uint(this, feffectStrength, uitargetCount, apSource, false, false))
         {
-            if (release)
+            if (binitialRelease)
             {
-                SpellCast(true, uitargetCount, spell);
+                SpellCast(true, uitargetCount, pcurrentSpell);
                 if (abPlayReleaseSound)
-                    MagicCaster_PlayReleaseSound(this, spell);
+                    MagicCaster_PlayReleaseSound(this, pcurrentSpell);
                 float timer = fCastingTimer;
                 fNextTargetUpdate = timer + MagicSystem_GetMagicCasterTargetUpdateInterval();
             }
         }
         else
         {
-            Actor* caster = GetCasterAsActor();
-            Object6* effect = MagicItem_GetAVEffect(spell);
-            uint8_t* vtable = *reinterpret_cast<uint8_t**>(spell);
-            unsigned int spellType = (*reinterpret_cast<MagicItemSpellTypeFunction*>(vtable + 0x338))(spell);
+            Actor* pcasterActor = GetCasterAsActor();
+            Object6* effect = MagicItem_GetAVEffect(pcurrentSpell);
+            uint8_t* vtable = *reinterpret_cast<uint8_t**>(pcurrentSpell);
+            unsigned int spellType = (*reinterpret_cast<MagicItemSpellTypeFunction*>(vtable + 0x338))(pcurrentSpell);
             bool isShout = spellType == 8;
-            if (caster && effect && !isShout)
+            if (pcasterActor && effect && !isShout)
             {
                 TESForm* sound = MagicSystem_GetMagicFailureSound(spellType);
                 if (sound)
-                    Actor_PlayASound(caster, new (&soundHandle) BSSoundHandle, sound, true);
+                    Actor_PlayASound(pcasterActor, new (&soundHandle) BSSoundHandle, sound, true);
             }
-            const char* message = MagicSystem_GetCannotCastString(ereason);
-            if (caster && caster == TESObjectREFR_pPlayerRefr)
+            const char* pfailureReason = MagicSystem_GetCannotCastString(ereason);
+            if (pcasterActor && pcasterActor == TESObjectREFR_pPlayerRefr)
             {
                 if (!isShout || (*reinterpret_cast<MagicItemFlagFunction*>(
-                    *reinterpret_cast<uint8_t**>(spell) + 0x388))(spell))
-                    SendHUDMessage_ShowHUDMessage(message, nullptr, true, true);
+                    *reinterpret_cast<uint8_t**>(pcurrentSpell) + 0x388))(pcurrentSpell))
+                    SendHUDMessage_ShowHUDMessage(pfailureReason, nullptr, true, true);
             }
             MagicCaster_InterruptCast(reinterpret_cast<CastCaster*>(this), true);
             success = false;
@@ -1281,10 +1281,10 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
                 goto failure;
         }
         VTableObject* providerObject = (VTableObject*)provider;
-        void* candidate = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
-        if (candidate == 0)
+        void* pmagicTarget = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
+        if (pmagicTarget == 0)
             goto failure;
-        if (MagicTarget_IsSpellTarget(candidate, params->unk00))
+        if (MagicTarget_IsSpellTarget(pmagicTarget, params->unk00))
             goto failure;
         bool flag = params->unk24;
         void* data = params->unk10;
@@ -1803,10 +1803,10 @@ MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // t
 // Reasoned: value 4 of the current holder's target, or NULL.
 void* MagicCaster_GetMagicCasterByNumericID()
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* holder = TESForm_GetFormByNumericID();
-    if (holder)
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    if (pform)
     {
-        MagicCaster_GetMagicCasterByNumericID_Target* target = holder->GetTarget();
+        MagicCaster_GetMagicCasterByNumericID_Target* target = pform->GetTarget();
         if (target)
             return target->GetValue(4);
     }
@@ -2846,19 +2846,19 @@ public:
 
 void MagicCaster::PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell)
 {
-	MagicItem* pSpell = apSpell ? apSpell : pCurrentSpell;
-	EffectSetting* pEffect = pSpell ? pSpell->GetAVEffect() : NULL;
-	BGSSoundDescriptorForm* pSound = pEffect ? pEffect->GetSound(aeID) : NULL;
+	MagicItem* pspell = apSpell ? apSpell : pCurrentSpell;
+	EffectSetting* pavEffect = pspell ? pspell->GetAVEffect() : NULL;
+	BGSSoundDescriptorForm* pSound = pavEffect ? pavEffect->GetSound(aeID) : NULL;
 
-	BSSoundHandle& hSound = hSounds[aeID];
-	hSound.Release(true);
+	BSSoundHandle& handle = hSounds[aeID];
+	handle.Release(true);
 
-	TESObjectREFR* pRefr = GetCasterRefr();
-	if (pSound && pRefr)
+	TESObjectREFR* pcasterStatsObject = GetCasterRefr();
+	if (pSound && pcasterStatsObject)
 	{
-		float fDistance = BSAudioManager_QInstance()->GetListenerDistance(PositionOf(pRefr));
-		BSAudioManager_QInstance()->GetSoundHandle(hSound, *pSound, fDistance, 0, NULL);
-		hSound.SetObjectToFollow(pRefr->Get3D());
+		float fdist = BSAudioManager_QInstance()->GetListenerDistance(PositionOf(pcasterStatsObject));
+		BSAudioManager_QInstance()->GetSoundHandle(handle, *pSound, fdist, 0, NULL);
+		handle.SetObjectToFollow(pcasterStatsObject->Get3D());
 	}
 }
 }   // namespace ns_MagicCaster_PrepareSound
@@ -3388,8 +3388,8 @@ void MagicCaster::PlayReleaseSound(MagicItem* apSpell)
     bool playRelease = true;
     if (apSpell->GetCastingType() == MagicSystem::CONCENTRATION) {
         PlaySound(MagicSystem::ESSID_CAST_LOOP);
-        Actor* caster = GetCasterAsActor();
-        playRelease = caster && caster == TESObjectREFR_pPlayerRefr;
+        Actor* pcasterActor = GetCasterAsActor();
+        playRelease = pcasterActor && pcasterActor == TESObjectREFR_pPlayerRefr;
     }
     if (playRelease) {
         PlaySound(MagicSystem::ESSID_RELEASE);
@@ -4033,9 +4033,9 @@ struct Cls {
 
 extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uint32_t start, void* value)
 {
-    uint32_t count = self->count;
+    uint32_t isize = self->count;
     uint32_t idx = 0xFFFFFFFF;
-    for (uint32_t i = start; i < count && idx == 0xFFFFFFFF; ++i) {
+    for (uint32_t i = start; i < isize && idx == 0xFFFFFFFF; ++i) {
         if (Projectile_FindMatchingProjectileFunctor_operator_call(value, &self->data[i], key)) {
             idx = i;
         }

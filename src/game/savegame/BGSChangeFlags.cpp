@@ -245,7 +245,7 @@ struct ChangeFlags {
 bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) {
     int32_t ft = form->formType;
     uint32_t newFlags = 0;
-    bool keep = false;
+    bool bcreated = false;
     switch (ft) {
     case 0x40:
     case 0x41:
@@ -258,7 +258,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
     case 0x48:
     case 0x49:
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(form->formID)) {
-            keep = true;
+            bcreated = true;
         }
         if (ForwardObjectToGlobalManager(form)) {
             if (flagsPtr->HasBit(28)) {
@@ -283,7 +283,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
         break;
     }
     flagsPtr->bits = newFlags;
-    return (newFlags != 0 || keep);
+    return (newFlags != 0 || bcreated);
 }
 
 // @f4 0x140cd77d0  game/savegame/BGSChangeFlags.cpp:428

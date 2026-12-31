@@ -2541,11 +2541,11 @@ void TaskQueueInterface::QueueClearShaderReferenceEffect(ShaderReferenceEffect* 
     task.value = apHitEffect->value;
     task.first = apHitEffect->first;
     task.second = apHitEffect->second;
-    Counted* counted = apHitEffect->GetCounted();
-    if (counted) {
-        _InterlockedIncrement(&counted->refCount);
+    Counted* pattachRoot = apHitEffect->GetCounted();
+    if (pattachRoot) {
+        _InterlockedIncrement(&pattachRoot->refCount);
     }
-    task.counted = counted;
+    task.counted = pattachRoot;
     if (TaskQueueInterface_bActive) {
         const uint32_t owner = TaskQueueInterface_ThreadID;
         if (owner != GetCurrentThreadId()) {

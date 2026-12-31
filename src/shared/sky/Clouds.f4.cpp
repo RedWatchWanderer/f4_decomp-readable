@@ -213,8 +213,8 @@ void atexit_BSFixedString_QEmptyString_empty();
 // src: PC_PDB_2019 0x140646520
 void Clouds::RemoveTextures()
 {
-    for (int layer = 0; layer < usNumLayers; ++layer) {
-        BSGeometry* geometry = spClouds[layer];
+    for (int i = 0; i < usNumLayers; ++i) {
+        BSGeometry* geometry = spClouds[i];
         if (!geometry)
             continue;
         BSSkyShaderProperty* property = geometry->SkyProperty();

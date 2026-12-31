@@ -447,10 +447,10 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
     if (BSShader_pCurrentPixelShader)
         ppixelGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
 
-    unsigned int technique = uiCurrentTechniqueID;
-    bool blended = (technique & 0x10000000) && (technique & 0x8000000);
+    unsigned int uicurrentTechniqueIDC = uiCurrentTechniqueID;
+    bool blended = (uicurrentTechniqueIDC & 0x10000000) && (uicurrentTechniqueIDC & 0x8000000);
 
-    if (technique & 2) {
+    if (uicurrentTechniqueIDC & 2) {
         const BSLightingShaderMaterialBase* plighting = static_cast<const BSLightingShaderMaterialBase*>(apMaterial);
         if (apMaterial->QTexCoordOffset().x == 0.0f && apMaterial->QTexCoordOffset().y == 0.0f &&
             apMaterial->QTexCoordScale().x == 1.0f && apMaterial->QTexCoordScale().y == 1.0f) {
@@ -485,7 +485,7 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         BSGraphics_gRenderer.SetTextureMode(1, plighting->eTextureClampMode, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
         BSGraphics_gRenderer.SetTexture(2, QBSGraphicsTexture(plighting->QSmoothnessSpecMaskTexture()));
         BSGraphics_gRenderer.SetTextureMode(2, plighting->eTextureClampMode, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
-        if (technique & 0x4000000) {
+        if (uicurrentTechniqueIDC & 0x4000000) {
             BSGraphics_gRenderer.SetTexture(5, QBSGraphicsTexture(plighting->QLookupTexture()),
                                      BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
             BSGraphics_gRenderer.SetTextureMode(5, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
@@ -493,9 +493,9 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         }
     }
 
-    if (technique & 0x20) {
+    if (uicurrentTechniqueIDC & 0x20) {
         const BSLightingShaderMaterialLandscape* pland = static_cast<const BSLightingShaderMaterialLandscape*>(apMaterial);
-        if (blended || !(technique & 0x8000000)) {
+        if (blended || !(uicurrentTechniqueIDC & 0x8000000)) {
             BSGraphics_gRenderer.SetTexture(0, QBSGraphicsTexture(pland->QDiffuseTexture()));
             BSGraphics_gRenderer.SetTexture(4, QBSGraphicsTexture(pland->QNormalTexture()));
             BSGraphics_gRenderer.SetTexture(8, QBSGraphicsTexture(pland->QSmoothnessSpecMaskTexture()));
@@ -517,7 +517,7 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         BSGraphics_gRenderer.SetTextureFilterMode(15, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 
-    if (technique & 0x200) {
+    if (uicurrentTechniqueIDC & 0x200) {
         const BSLightingShaderMaterialLODLandscape* pdistant =
             static_cast<const BSLightingShaderMaterialLODLandscape*>(apMaterial);
         NiTexture* pnoise = pdistant->QLandscapeNoiseTexture();
@@ -527,14 +527,14 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         BSGraphics_gRenderer.SetTextureFilterMode(15, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 
-    if ((technique & 0x80000000) && apMaterial->GetFeature() == 4 && (technique & 0x40)) {
+    if ((uicurrentTechniqueIDC & 0x80000000) && apMaterial->GetFeature() == 4 && (uicurrentTechniqueIDC & 0x40)) {
         const BSLightingShaderMaterialFace* pface = static_cast<const BSLightingShaderMaterialFace*>(apMaterial);
         BSGraphics_gRenderer.SetTexture(8, QBSGraphicsTexture(pface->QWrinkleTexture()),
                                  BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         BSGraphics_gRenderer.SetTextureMode(8, pface->eTextureClampMode, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 
-    if (technique & 0x100000) {
+    if (uicurrentTechniqueIDC & 0x100000) {
         const BSLightingShaderMaterialParallaxOcc* pparallax =
             static_cast<const BSLightingShaderMaterialParallaxOcc*>(apMaterial);
         BSGraphics_gRenderer.SetDSTexture(7, QBSGraphicsTexture(pparallax->QHeightTexture()));

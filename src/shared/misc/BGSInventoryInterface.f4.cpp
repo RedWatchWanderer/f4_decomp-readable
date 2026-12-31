@@ -169,11 +169,11 @@ InventoryInterface::Handle::Handle(BSPointerHandle<TESObjectREFR, BSUntypedPoint
 {
     NiPointer<TESObjectREFR> spitemOwner;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahItemOwner, spitemOwner);
-    unsigned int uiItemIndex = 0xffffffff;
+    unsigned int uiitemIndex = 0xffffffff;
     if (spitemOwner) {
-        uiItemIndex = spitemOwner->FindInventoryItemIndex(apObject);
+        uiitemIndex = spitemOwner->FindInventoryItemIndex(apObject);
     }
-    ConstructHandle(ahItemOwner, uiItemIndex);
+    ConstructHandle(ahItemOwner, uiitemIndex);
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_TESBoundObject
 

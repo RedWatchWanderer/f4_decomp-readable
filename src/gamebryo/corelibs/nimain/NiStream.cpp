@@ -729,14 +729,14 @@ int NiStream_ReadMultipleLinkIDs(__int64 self)
     __int64 v1046;
     __int64 v1047;
     unsigned int v1048;
-    int v_lh0;
+    int uiNum;
     unsigned int v1049;
     unsigned int v1050;
     __int64 v1051;
     __int64 t9;
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 920));
     v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)((__int64)&v_lh0);
+    v1005 = (__int64)((__int64)&uiNum);
     v1006 = (__int64)(*(__int64*)((char*)(v1003)));
     v1007 = (unsigned int)((int)4);
     v1008 = (__int64)(v1003);
@@ -758,17 +758,17 @@ int NiStream_ReadMultipleLinkIDs(__int64 self)
         t9 = (__int64)(v1045 << (int)2);
         v1047 = (__int64)(v1046 + t9);
         if (v1047 != (__int64)0) {
-            v1048 = (unsigned int)(v_lh0);
+            v1048 = (unsigned int)(uiNum);
             *(int*)((char*)(v1047)) = (int)(v1048);
         }
     }
-    v1049 = (unsigned int)(v_lh0);
+    v1049 = (unsigned int)(uiNum);
     v1050 = (unsigned int)((unsigned int)0);
     if (v1049 != (unsigned int)0) {
         do {
             v1051 = (__int64)(v1004);
             NiStream_ReadLinkID((__int64)(v1051));
-            v1049 = (unsigned int)(v_lh0);
+            v1049 = (unsigned int)(uiNum);
             v1050 = (unsigned int)(v1050 + (unsigned int)1);
         } while (v1050 < v1049);
     }
@@ -1599,8 +1599,8 @@ bool NiStream::LoadStream()
         {
             LoadObjectGroups();
 
-            const uint32_t objectCount = m_kObjects.m_maxSize;
-            for (; m_uiLoad < objectCount; ++m_uiLoad)
+            const uint32_t uiObjects = m_kObjects.m_maxSize;
+            for (; m_uiLoad < uiObjects; ++m_uiLoad)
             {
                 NiObject* object = m_kObjects.m_pBase[m_uiLoad];
                 if (object)
@@ -1616,14 +1616,14 @@ bool NiStream::LoadStream()
 
             LoadTopLevelObjects();
 
-            for (; m_uiLink < objectCount; ++m_uiLink)
+            for (; m_uiLink < uiObjects; ++m_uiLink)
             {
                 NiObject* object = m_kObjects.m_pBase[m_uiLink];
                 if (object)
                     object->LinkObject(*this);
             }
 
-            for (; m_uiPostLink < objectCount; ++m_uiPostLink)
+            for (; m_uiPostLink < uiObjects; ++m_uiPostLink)
             {
                 NiObject* object = m_kObjects.m_pBase[m_uiPostLink];
                 if (object)
@@ -1639,9 +1639,9 @@ bool NiStream::LoadStream()
                     {
                         for (uint32_t callbackIndex = 0; callbackIndex < NiStream_ms_pkPostProcessFunctions->m_size; ++callbackIndex)
                         {
-                            PostProcessFunction callback = NiStream_ms_pkPostProcessFunctions->m_pBase[callbackIndex];
-                            if (callback)
-                                callback(*this, object);
+                            PostProcessFunction pfnFunc = NiStream_ms_pkPostProcessFunctions->m_pBase[callbackIndex];
+                            if (pfnFunc)
+                                pfnFunc(*this, object);
                         }
                     }
                 }
@@ -2544,7 +2544,7 @@ void NiStream::LoadObjectGroups()
     if (slot) {
         *slot = nullptr;
     }
-    for (uint32_t i = 1; i < uiNumGroups; ++i) {
+    for (uint32_t uiGroup = 1; uiGroup < uiNumGroups; ++uiGroup) {
         uint32_t uiSize;
         m_pkIstr->Read(&uiSize, 4);
         m_kGroups.Add(new (Unknown_Allocate(MemoryManager_Instance_cbuffer, kNiObjectGroupSize)) NiObjectGroup(uiSize));
@@ -4403,13 +4403,13 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(Array
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o28, &functor, self->m_o0 & 0x7FFFFFFF, 8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o28, &functor, self->m_o0 & 0x7FFFFFFF, 8);
     uint64_t* data = (self->m_o0 & 0x80000000) ? self->m_inline : self->m_o8;
-    uint64_t* elem = &data[idx];
+    uint64_t* elem = &data[iindex];
     if (elem) {
         *elem = *amValue;
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream
 

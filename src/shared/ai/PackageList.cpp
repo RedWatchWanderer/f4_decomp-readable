@@ -857,9 +857,9 @@ struct ClearListNode {
 void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*apDeallocateFn)(ClearListNode*, void*), void* apArg)
 {
     if (owner->next != nullptr) {
-        ClearListNode* nextNode;
+        ClearListNode* pkSave;
         do {
-            nextNode = owner->next->next;
+            pkSave = owner->next->next;
             owner->next->next = nullptr;
             if (apDeallocateFn) {
                 apDeallocateFn(owner->next, apArg);
@@ -869,8 +869,8 @@ void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*apDeallocate
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, nullptr);
             }
-            owner->next = nextNode;
-        } while (nextNode);
+            owner->next = pkSave;
+        } while (pkSave);
     }
     owner->first = nullptr;
 }

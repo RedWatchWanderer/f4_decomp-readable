@@ -332,19 +332,19 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
   TESObjectREFR_GetHandle(&arTransmitterRef, &htransRef);
   {
     WriteGuard guard(RadioStateLock);
-    TransmitterData *data;
+    TransmitterData *ptransData;
     if (TransmitterMap_2.get(htransRef.value,
-                          RadioMap<unsigned>::Hash(htransRef.value), data) &&
-        --data->users == 0) {
-      float foldTransFreq = data->frequency;
+                          RadioMap<unsigned>::Hash(htransRef.value), ptransData) &&
+        --ptransData->users == 0) {
+      float foldTransFreq = ptransData->frequency;
       Station *station;
       if (RepeaterMap_2.get(htransRef.value,
                             RadioMap<unsigned>::Hash(htransRef.value),
                             station)) {
         ForEachChild(*station, UnregisterChild());
-      } else if (data->parentHandle &&
-                 RepeaterMap_2.get(data->parentHandle,
-                                   RadioMap<unsigned>::Hash(data->parentHandle),
+      } else if (ptransData->parentHandle &&
+                 RepeaterMap_2.get(ptransData->parentHandle,
+                                   RadioMap<unsigned>::Hash(ptransData->parentHandle),
                                    station)) {
         RadioMap<unsigned> &table = station->transmitters;
 
@@ -376,20 +376,20 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
             } while (cursor != table.storage.sentinel);
           }
         }
-        RadioState *state;
+        RadioState *prangeInfo;
         RadioMap<RadioState *> *radio = pPipboyReceiver;
         if (radio &&
-            radio->get(data->parentHandle,
-                       RadioMap<unsigned>::Hash(data->parentHandle), state)) {
-          state->queued = 0;
-          state->current = 0;
+            radio->get(ptransData->parentHandle,
+                       RadioMap<unsigned>::Hash(ptransData->parentHandle), prangeInfo)) {
+          prangeInfo->queued = 0;
+          prangeInfo->current = 0;
         }
       }
-      if (data->detected)
-        RemoveDetectedTransmitter(*data);
+      if (ptransData->detected)
+        RemoveDetectedTransmitter(*ptransData);
       TransmitterMap_2.erase(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value));
-      StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache, data);
+      StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache, ptransData);
       BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(&ReceiverMap_at_8, FrequencyVisitor(foldTransFreq));
     }
   }
@@ -3768,26 +3768,26 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
             BSTSmartPointer<BSPathingRequest> spRequest(resultMsg.spRequest);
             if (resultMsg.eType == 0 && spRequest)
             {
-                float fDist = spRequest->Path.ComputeLength();
+                float telpathdistance = spRequest->Path.ComputeLength();
                 if (apReceiverDataC == pPipboyReceiver)
                 {
                     PipboyRadioManager* pMgr = pPlayer_2;
                     if (pMgr && pMgr->pHolder && (pMgr->pHolder->uiFlags & 1))
                     {
-                        if (apCurrRange->bPrevInRange && fDist > arRadioData.fMaxWeakSignalRange)
+                        if (apCurrRange->bPrevInRange && telpathdistance > arRadioData.fMaxWeakSignalRange)
                         {
-                            fDist = arRadioData.fMaxWeakSignalRange - real_3f800000;
+                            telpathdistance = arRadioData.fMaxWeakSignalRange - real_3f800000;
                         }
-                        else if (!apCurrRange->bPrevInRange && !(fDist > arRadioData.fMaxWeakSignalRange))
+                        else if (!apCurrRange->bPrevInRange && !(telpathdistance > arRadioData.fMaxWeakSignalRange))
                         {
-                            fDist = arRadioData.fMaxWeakSignalRange + real_3f800000;
+                            telpathdistance = arRadioData.fMaxWeakSignalRange + real_3f800000;
                         }
                     }
                 }
-                apCurrRange->fDistance = fDist;
-                apCurrRange->fSignalLevel = CalcSignalLevel(fDist, arRadioData.fMinWeakSignalRange, arRadioData.fMaxWeakSignalRange);
+                apCurrRange->fDistance = telpathdistance;
+                apCurrRange->fSignalLevel = CalcSignalLevel(telpathdistance, arRadioData.fMinWeakSignalRange, arRadioData.fMaxWeakSignalRange);
                 bResult = true;
-                apCurrRange->bInRange = !(fDist > arRadioData.fMaxWeakSignalRange);
+                apCurrRange->bInRange = !(telpathdistance > arRadioData.fMaxWeakSignalRange);
             }
             else
             {

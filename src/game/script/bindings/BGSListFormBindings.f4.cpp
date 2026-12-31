@@ -1560,12 +1560,12 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_TESForm_0_BGSList
 	Return* (*apStub)(Object*, unsigned int, Self*, unsigned int), unsigned int p1,
 	VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
 {
-	Self* pSelf = reinterpret_cast<Self*>(reinterpret_cast<Actor*>(BSScript_TypeTraits_BGSListForm_ExtractFromVariable(&(*reinterpret_cast<const LocalVariable*>(&arSelf)), &(*reinterpret_cast<LocalIVirtualMachine*>(apVM)))));
+	Self* self = reinterpret_cast<Self*>(reinterpret_cast<Actor*>(BSScript_TypeTraits_BGSListForm_ExtractFromVariable(&(*reinterpret_cast<const LocalVariable*>(&arSelf)), &(*reinterpret_cast<LocalIVirtualMachine*>(apVM)))));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
 		VariableCopy kResult;
-		reinterpret_cast<CreateVariable>(&BSScript_Internal_CreateVarFromValue_TESForm_BGSListFormBindings)(&kResult, apStub(reinterpret_cast<Object*>(apVM), auiStackID, pSelf, p1), apVM);
+		reinterpret_cast<CreateVariable>(&BSScript_Internal_CreateVarFromValue_TESForm_BGSListFormBindings)(&kResult, apStub(reinterpret_cast<Object*>(apVM), auiStackID, self, p1), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

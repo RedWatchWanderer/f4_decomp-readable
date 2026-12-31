@@ -285,21 +285,21 @@ ZoneEntry* BGSZoneTargetListener::AddZoneTargetPair(const hknpBSWorld& arWorld, 
 {
     NiPointer<TESObjectREFR> spHitRef = TESHavokUtilities::FindBodyIdRef(arWorld, arPoint.m_hitBodyInfo.m_bodyId);
     NiPointer<TESObjectREFR> spQueryRef = TESHavokUtilities::FindBodyIdRef(arWorld, arPoint.m_queryBodyInfo.m_bodyId);
-    ObjectRefHandle hHit = spHitRef ? spHitRef->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
-    ObjectRefHandle hQuery = spQueryRef ? spQueryRef->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+    ObjectRefHandle hrefA = spHitRef ? spHitRef->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+    ObjectRefHandle hrefB = spQueryRef ? spQueryRef->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
 
     hknpBodyId targetBodyId(hknpBodyId::INVALID);
     hknpBodyId zoneBodyId(hknpBodyId::INVALID);
-    if (hHit.iBits == ahZone.iBits)
+    if (hrefA.iBits == ahZone.iBits)
         zoneBodyId = arPoint.m_hitBodyInfo.m_bodyId;
-    else if (hQuery.iBits == ahZone.iBits)
+    else if (hrefB.iBits == ahZone.iBits)
         zoneBodyId = arPoint.m_queryBodyInfo.m_bodyId;
 
     unsigned int uiShapeKey = 0xffffffff;
-    if (hHit.iBits == ahTarget.iBits) {
+    if (hrefA.iBits == ahTarget.iBits) {
         targetBodyId = arPoint.m_hitBodyInfo.m_bodyId;
         uiShapeKey = arPoint.m_hitBodyInfo.m_shapeKey;
-    } else if (hQuery.iBits == ahTarget.iBits) {
+    } else if (hrefB.iBits == ahTarget.iBits) {
         targetBodyId = arPoint.m_queryBodyInfo.m_bodyId;
         uiShapeKey = arPoint.m_queryBodyInfo.m_shapeKey;
     }
@@ -307,24 +307,24 @@ ZoneEntry* BGSZoneTargetListener::AddZoneTargetPair(const hknpBSWorld& arWorld, 
     ZoneEntry* pZone = AddZone(ahZone, zoneBodyId);
     bool bwasAdded = false;
 
-    TargetEntry* pTarget;
+    TargetEntry* pt;
     if (abTrap)
-        pTarget = pZone->AddTrapTarget(ahTarget, targetBodyId, aiFlags, bwasAdded);
+        pt = pZone->AddTrapTarget(ahTarget, targetBodyId, aiFlags, bwasAdded);
     else
-        pTarget = pZone->AddTarget(ahTarget, targetBodyId, aiFlags, bwasAdded);
+        pt = pZone->AddTarget(ahTarget, targetBodyId, aiFlags, bwasAdded);
 
-    if (pTarget) {
-        pTarget->PositionAtHit = arPoint.m_position;
+    if (pt) {
+        pt->PositionAtHit = arPoint.m_position;
         const hknpBody& rZoneBody = arWorld.getBody(pZone->bodyId);
         hkVector4f kVelocity;
         if (!arWorld.getMaterialLibrary()->m_entries[rZoneBody.m_materialId].m_triggerType) {
             kVelocity = arWorld.getMotion(rZoneBody.m_motionId).m_linearVelocity;
-            pTarget->eMaterialAtHit = bhkUtilFunctions::GetMaterialForShape(arWorld.getBody(targetBodyId).m_shape, uiShapeKey);
+            pt->eMaterialAtHit = bhkUtilFunctions::GetMaterialForShape(arWorld.getBody(targetBodyId).m_shape, uiShapeKey);
         } else {
             kVelocity.setZero();
         }
-        pTarget->VelocityAtHit = kVelocity;
-        pTarget->DataSetupFinished(pZone, bwasAdded);
+        pt->VelocityAtHit = kVelocity;
+        pt->DataSetupFinished(pZone, bwasAdded);
     }
     return pZone;
 }

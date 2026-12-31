@@ -1529,7 +1529,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     case MSG_FADE_VOLUME:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             BSTSmartPointer<VolumeFadeDesc> spdesc;
-            float fcurrent = ptmpSound->fCurrentVolume;
+            float fstartVolume = ptmpSound->fCurrentVolume;
             uint16_t ustime = static_cast<uint16_t>(apMsg->iData);
             float msgVector[3];
             msgVector[0] = apMsg->vector3[0];
@@ -1539,12 +1539,12 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             uint16_t usfadeOut = static_cast<uint16_t>(msgVector[2]);
             if (VolumeFadeMap.GetAt(apMsg->QSoundID(), spdesc)) {
                 if (usfadeIn > 0) {
-                    spdesc->Reset(fcurrent, msgVector[0], ustime, usfadeIn, usfadeOut, spdesc->QLastVolume());
+                    spdesc->Reset(fstartVolume, msgVector[0], ustime, usfadeIn, usfadeOut, spdesc->QLastVolume());
                 } else {
-                    spdesc->Reset(fcurrent, msgVector[0], ustime, usfadeIn, usfadeOut, -1.0f);
+                    spdesc->Reset(fstartVolume, msgVector[0], ustime, usfadeIn, usfadeOut, -1.0f);
                 }
             } else {
-                spdesc = new VolumeFadeDesc(fcurrent, msgVector[0], ustime, usfadeIn, usfadeOut, -1.0f);
+                spdesc = new VolumeFadeDesc(fstartVolume, msgVector[0], ustime, usfadeIn, usfadeOut, -1.0f);
                 VolumeFadeMap.SetAt(apMsg->QSoundID(), spdesc);
             }
         }

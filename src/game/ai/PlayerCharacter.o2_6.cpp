@@ -956,9 +956,9 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
         ForEachResult r = pGridCellA->ForEachAttachedCell();
         result = r;
         if (r == BSContainer::kContinue) {
-            TESObjectCELL* sky = GetSkyCell();
-            if (sky && sky->cCellState == 8) {
-                VisitCell(sky);
+            TESObjectCELL* pskyCell = GetSkyCell();
+            if (pskyCell && pskyCell->cCellState == 8) {
+                VisitCell(pskyCell);
                 result = r;
             }
         }

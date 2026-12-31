@@ -353,22 +353,22 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
             // Q14: Copy the arc before taking the exit angle to preserve the order of the angle products.
             AngleSinCos exitAngle = AngleSinCosArc(arcToTangent).End;
             BSFastNavmeshEdgeLocation parentEntryLocation(parentLink.EntryLocation);
-            bool bValid = true;
+            bool bnodeIsValid = true;
             if (bStartNode) {
                 parentEntryLocation.Set(StartTriLocation);
             }
             BSFastNavmeshEdgeLocation exitLocation(parentEntryLocation);
             if (!bStartNode) {
-                bValid =
+                bnodeIsValid =
                     PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent, exitLocation);
                 if (pTracker)
-                    pTracker->AddArc(pParentPOV->Bound, arcToTangent, bValid);
-                bValid = bValid && rRayValidator.IsValidLocation(*pParentPOV, exitLocation);
+                    pTracker->AddArc(pParentPOV->Bound, arcToTangent, bnodeIsValid);
+                bnodeIsValid = bnodeIsValid && rRayValidator.IsValidLocation(*pParentPOV, exitLocation);
             }
             BSFastNavmeshEdgeLocation entryLocation;
             float fsegmentCost = 0.0f;
             float favoidNodeCost = 0.0f;
-            if (bValid) {
+            if (bnodeIsValid) {
                 const NiPoint3 &center = arPOV.Bound.Center;
                 NiPoint3 entryLoc(center);
                 AngleSinCos entryAngle(tangent.EntryAngle);
@@ -378,16 +378,16 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                     (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER) || (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL);
                 bool bIgnoreLeft = bHelper && tangent.eSide == 0;
                 bool bIgnoreRight = bHelper && tangent.eSide == 1;
-                bValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bStartNode, bGoalNode,
+                bnodeIsValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bStartNode, bGoalNode,
                                        bIgnoreLeft, bIgnoreRight, BSPathingRequest_GetLargeCreature(&rRequest), fsegmentCost);
                 if (pTracker)
-                    pTracker->AddSegment(exitLocation.Location, entryLoc, bValid);
-                if (bValid && rRayValidator.IsValidLocation(arPOV, entryLocation)) {
-                    bValid = bStartNode ||
+                    pTracker->AddSegment(exitLocation.Location, entryLoc, bnodeIsValid);
+                if (bnodeIsValid && rRayValidator.IsValidLocation(arPOV, entryLocation)) {
+                    bnodeIsValid = bStartNode ||
                              PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent);
                     if (pTracker)
-                        pTracker->AddArc(pParentPOV->Bound, arcToTangent, bValid);
-                    if (bValid && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, *apNode->NodeData.pPOV, arPOV, exitLocation.Location,
+                        pTracker->AddArc(pParentPOV->Bound, arcToTangent, bnodeIsValid);
+                    if (bnodeIsValid && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, *apNode->NodeData.pPOV, arPOV, exitLocation.Location,
                                                 entryLocation.Location, favoidNodeCost)) {
                         float fCost = apNode->fCost +
                                       arcToTangent.GetAngle() * pParentPOV->Bound.fRadius * pParentPOV->fCost +

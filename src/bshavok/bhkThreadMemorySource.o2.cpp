@@ -91,23 +91,23 @@ HeapBlock* bhkThreadMemorySource::ExtendUsedSpace(uint64_t ainBytes)
         start = pAllocEnd;
         bReuseLast = false;
     }
-    char* pOldCommitEnd = pCommitEnd;
+    char* pcommitEnd = pCommitEnd;
     char* pNewEnd = start + sizeof(HeapBlock) + ainBytes;
     HeapBlock* pBlock = reinterpret_cast<HeapBlock*>(start);
     HeapBlock* result;
 
     if (pNewEnd <= pBlockPageCommit) {
-        if (pNewEnd <= pOldCommitEnd) {
+        if (pNewEnd <= pcommitEnd) {
             pAllocEnd = pNewEnd;
             result = pBlock;
         } else {
-            char* pNewCommitEnd = pOldCommitEnd + (((int)(pNewEnd - pOldCommitEnd) + 0x3FFFF) & 0xFFFFFFFFFFFC0000);
+            char* pNewCommitEnd = pcommitEnd + (((int)(pNewEnd - pcommitEnd) + 0x3FFFF) & 0xFFFFFFFFFFFC0000);
             if (pNewCommitEnd > pAddressSpaceEnd) {
                 result = nullptr;
                 goto done;
             }
             AllocNameC_bhkThreadMemorySource.QString();
-            if (!VirtualAlloc(pOldCommitEnd, pNewCommitEnd - pOldCommitEnd, MEM_COMMIT, PAGE_READWRITE)) {
+            if (!VirtualAlloc(pcommitEnd, pNewCommitEnd - pcommitEnd, MEM_COMMIT, PAGE_READWRITE)) {
                 result = nullptr;
                 goto done;
             }

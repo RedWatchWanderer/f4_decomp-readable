@@ -551,7 +551,7 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
     returnPos.y = NiPoint3_INFINITY_POINT3_y;
     returnPos.z = NiPoint3_INFINITY_POINT3_z;
 
-    bool result = true;
+    bool bfoundPlayerPos = true;
 
     if (pPlayer->GetInterior())
     {
@@ -592,13 +592,13 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
     }
     else
     {
-        TESWorldSpace* playerWorldSpace = pPlayer->GetWorldspace();
-        if (!playerWorldSpace || !playerWorldSpace->GetHideMapMarkers())
+        TESWorldSpace* pplayerWorldSpace = pPlayer->GetWorldspace();
+        if (!pplayerWorldSpace || !pplayerWorldSpace->GetHideMapMarkers())
         {
             NiPoint3* sourcePos = apCameraRoot ? &apCameraRoot->m_kWorld.m_Translate : &pPlayer->data.Location;
             returnPos = *sourcePos;
-            if (playerWorldSpace)
-                playerWorldSpace->AdjustMapMarkerCoord(returnPos, false);
+            if (pplayerWorldSpace)
+                pplayerWorldSpace->AdjustMapMarkerCoord(returnPos, false);
         }
     }
 
@@ -607,18 +607,18 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
         NiPoint3 mapCenter = NiPoint3::ZERO;
         if (apWorldSpace)
         {
-            WORLD_MAP_DATA* worldMapData = apWorldSpace->GetWorldMapData();
-            if (worldMapData)
+            WORLD_MAP_DATA* pmapData = apWorldSpace->GetWorldMapData();
+            if (pmapData)
             {
-                mapCenter.x = ((float)(worldMapData->sSECellX << 12) + (float)(worldMapData->sNWCellX << 12)) * real_3f000000;
-                mapCenter.y = ((float)(worldMapData->sSECellY << 12) + (float)(worldMapData->sNWCellY << 12)) * real_3f000000;
+                mapCenter.x = ((float)(pmapData->sSECellX << 12) + (float)(pmapData->sNWCellX << 12)) * real_3f000000;
+                mapCenter.y = ((float)(pmapData->sSECellY << 12) + (float)(pmapData->sNWCellY << 12)) * real_3f000000;
             }
             float fmaxHeight = 0.0f;
             apWorldSpace->GetMaxHeightAtPoint(mapCenter, fmaxHeight);
             mapCenter.z = fmaxHeight;
         }
         returnPos = mapCenter;
-        result = false; // Q14: the result is cleared after the fallback position is stored.
+        bfoundPlayerPos = false; // Q14: the result is cleared after the fallback position is stored.
     }
 
     arPlayerPos = returnPos;
@@ -628,5 +628,5 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
     if (spplayerLoc)
         spplayerLoc->SetLocationOnReference(arPlayerPos);
 
-    return result;
+    return bfoundPlayerPos;
 }

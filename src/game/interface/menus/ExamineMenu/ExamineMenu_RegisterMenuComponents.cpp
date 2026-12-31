@@ -723,13 +723,13 @@ void ExamineMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::
 
     if (InspectingFeaturedItem && ShowFeaturedItemMessage)
     {
-        TESBoundObject* pItem = ModdedInventoryItem.pObject;
-        if (pItem)
+        TESBoundObject* pobj = ModdedInventoryItem.pObject;
+        if (pobj)
         {
-            TESObjectMISC* pMiscItem = pItem->cFormType == 35 ? static_cast<TESObjectMISC*>(pItem) : 0;  // 35: the miscellaneous item form type
+            TESObjectMISC* pMiscItem = pobj->cFormType == 35 ? static_cast<TESObjectMISC*>(pobj) : 0;  // 35: the miscellaneous item form type
 
             UIUtils::PlayMenuSound(pMiscItem && pMiscItem->HasKeyword(static_cast<BGSKeyword*>(UltraLegendaryObject_DO.QForm()), 0) ? "UILegendaryUltraItem" : "UILegendaryItem");
-            BGSMessage* pMessage = BGSFeaturedItemMessage::GetFeaturedItemMessage(pItem);
+            BGSMessage* pMessage = BGSFeaturedItemMessage::GetFeaturedItemMessage(pobj);
             if (pMessage && pMessage->SWFFile.QLength())
             {
                 static_cast<FXExamineMenu*>(pFilterHolder.get())->ShowFeaturedItemVaultBoy(pMessage->SWFFile);

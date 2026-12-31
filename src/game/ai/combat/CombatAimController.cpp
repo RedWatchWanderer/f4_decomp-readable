@@ -496,18 +496,18 @@ public:
 };
 // src: PC_PDB_2019 0x140fef5b0
 bool CombatAimController::HasTargetLOS() const {
-  bool los;
+  bool bresult;
   if (hTarget && !(pCombatController && pCombatController->hTarget == hTarget)) {
     ActorRef spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
     if (spattacker.actor && sptarget.ref && sptarget.pActor)
-      los = spattacker.actor->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = spattacker.actor->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
-      los = true;
+      bresult = true;
   } else {
-    los = pCombatController->pTargetInfo->bTarget360LOS;
+    bresult = pCombatController->pTargetInfo->bTarget360LOS;
   }
-  return los;
+  return bresult;
 }
 }   // namespace ns_CombatAimController_HasTargetLOS
 
@@ -1564,14 +1564,14 @@ bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, voi
     MeleeTargetData data;
     MeleeTarget sptarget;
     CombatTargetPtr_ctor(&sptarget, CombatAimController_GetTarget(controller, &data));
-    bool result;
+    bool bresult;
     if (sptarget.actor) {
-        result = controller->v08(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
+        bresult = controller->v08(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
     } else {
-        result = true;
+        bresult = true;
     }
     sptarget.Release();
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatMeleeAimController_CheckAim_CombatAimController
 
@@ -2121,9 +2121,9 @@ bool CombatProjectileAimController::CheckRange()
 {
     if (fTimeToUpdate < AITimer_fTimer)
         UpdateAim();
-    float radius = pActor->pData->fRadius;
-    float maxDist = radius + Range.fMax;
-    float minDist = radius + Range.fMin;
+    float factorExtents = pActor->pData->fRadius;
+    float maxDist = factorExtents + Range.fMax;
+    float minDist = factorExtents + Range.fMin;
     float distSq = AnticipatedLocation.GetSquaredDistance(TargetLocation);
     return distSq >= minDist * minDist && !(distSq > maxDist * maxDist);
 }
@@ -2424,11 +2424,11 @@ CombatProjectileAimController* CombatProjectileAimController_Clone(CombatProject
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
-    CombatProjectileAimController* copy = memory ? CombatProjectileAimController_ctor_CombatAimController(memory, controller) : 0;
-    if (copy->pCombatController) {
-        CombatController_AddAimController(copy->pCombatController, copy);
+    CombatProjectileAimController* paimController = memory ? CombatProjectileAimController_ctor_CombatAimController(memory, controller) : 0;
+    if (paimController->pCombatController) {
+        CombatController_AddAimController(paimController->pCombatController, paimController);
     }
-    return copy;
+    return paimController;
 }
 }   // namespace ns_CombatProjectileAimController_Clone
 

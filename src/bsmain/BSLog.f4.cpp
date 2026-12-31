@@ -152,12 +152,12 @@ public:
 // src: PC_PDB_2019 0x141cf3990
 void BSLog::CycleLog() {
     BSAutoLock<BSSpinLock> guard(kBufferLock);
-    bool cycled = false;
+    bool blogCycled = false;
     if (bFileOpen) {
         WriteEntry("Log cycled closed", true);
         kLog = BSSystemFile();
         bFileOpen = false;
-        cycled = true;
+        blogCycled = true;
     }
     if (!bFolderExists) {
         CreateFolderAndParents(sLogPath.QString());
@@ -170,7 +170,7 @@ void BSLog::CycleLog() {
         const char *path = sLogPath.QString();
         MakeLogFilename(path, name, uiLogsToKeep - 1, sdestFileAndPath);
         BSSystemFile_DeleteFileA(sdestFileAndPath.QString());
-        for (int i = uiLogsToKeep - 2; i >= 0; --i) {
+        for (int icurLog = uiLogsToKeep - 2; icurLog >= 0; --icurLog) {
             const char *name = sLogName.QString();
             const char *path = sLogPath.QString();
             bool separated = true;
@@ -180,7 +180,7 @@ void BSLog::CycleLog() {
             }
             char sep[2] = { separated ? '\0' : '\\', '\0' };
             char buf[260];
-            BSsprintf_char_uint64(buf, sizeof buf, "%s%s%s.%u.log", path, sep, name, i);
+            BSsprintf_char_uint64(buf, sizeof buf, "%s%s%s.%u.log", path, sep, name, icurLog);
             for (char *c = buf; c != buf + sizeof buf && *c; ++c) {
                 if (*c == '/') *c = '\\';
             }
@@ -195,7 +195,7 @@ void BSLog::CycleLog() {
     if (!(kLog.uiFlags & 0x3fffffff)) {
         bFileOpen = true;
         char smsg[260];
-        if (cycled) BSsprintf_char_uint64(smsg, sizeof smsg, "%s log cycled open (%s)", sLogName.QString(), "PC-64");
+        if (blogCycled) BSsprintf_char_uint64(smsg, sizeof smsg, "%s log cycled open (%s)", sLogName.QString(), "PC-64");
         else BSsprintf_char_uint64(smsg, sizeof smsg, "%s log opened (%s)", sLogName.QString(), "PC-64");
         WriteEntry(smsg, false);
     } else {
@@ -234,7 +234,7 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
     if (bFileOpen && asEntry) {
         unsigned length = static_cast<unsigned>(strlen(asEntry));
         bool addNewline = !length || asEntry[length - 1] != '\n';
-        unsigned bytes = length + (addNewline ? 1u : 0u);
+        unsigned uioutputSize = length + (addNewline ? 1u : 0u);
         char *buffer;
         if (bAddTimestamps) {
             time_t now;
@@ -243,16 +243,16 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
             localtime_s(&local, &now);
             char stimestamp[260];
             strftime(stimestamp, sizeof(stimestamp), "[%m/%d/%Y - %I:%M:%S%p]", &local);
-            bytes += static_cast<unsigned>(strlen(stimestamp)) + 1;
-            unsigned capacity = bytes + 1;
+            uioutputSize += static_cast<unsigned>(strlen(stimestamp)) + 1;
+            unsigned capacity = uioutputSize + 1;
             buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
             BSsprintf_char_uint64(buffer, capacity, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
         } else {
-            unsigned capacity = bytes + 1;
+            unsigned capacity = uioutputSize + 1;
             buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
             BSsprintf_char_uint64(buffer, capacity, "%s%s", asEntry, addNewline ? "\n" : "");
         }
-        BSLog_WriteData(this, buffer, bytes, abFlush);
+        BSLog_WriteData(this, buffer, uioutputSize, abFlush);
         ScrapHeap_Deallocate(GetThreadScrapHeap(), buffer);
     }
     return false;

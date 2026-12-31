@@ -334,18 +334,18 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
       {
           return;
       }
-      NiNode* pNode = apObj->IsNode();
-      if (!pNode)
+      NiNode* pnode = apObj->IsNode();
+      if (!pnode)
       {
       } else {
         NiPointer<NiAVObject> spobj;
-        pNode->DetachChildAt(0, spobj);
+        pnode->DetachChildAt(0, spobj);
         spobj = 0;
         BSTextureSet* pTexSet = pBase->m_pTextureSet
             ? static_cast<BSTextureSet*>(GetOptionalEmbeddedMember(pBase->m_pTextureSet))
             : 0;
-        BSProceduralGeometry::BendableSpline::CreateInstance(pNode, params, pTexSet, false, false);
-        pNode->m_local.m_Translate = data.Location;
+        BSProceduralGeometry::BendableSpline::CreateInstance(pnode, params, pTexSet, false, false);
+        pnode->m_local.m_Translate = data.Location;
         if (abCreatePhysics)
         {
             bhkWorld::RemoveObjects(apObj, true, true);
@@ -365,40 +365,40 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             midpointHK(3) = _mm_cvtss_f32(_mm_set1_ps(0.0f));
             hknpCapsuleShape* pCap1;
             pCap1 = hknpCapsuleShape::createCapsuleShape(start, midpointHK, (params.m_fThickness + params.m_fSlack) * fBS2HkScaleSC_TESObjectREFR);
-            hknpCapsuleShape* pCap2 = hknpCapsuleShape::createCapsuleShape(midpointHK, end, (params.m_fSlack + params.m_fThickness) * fBS2HkScaleSC_TESObjectREFR);
+            hknpCapsuleShape* pcapShape2 = hknpCapsuleShape::createCapsuleShape(midpointHK, end, (params.m_fSlack + params.m_fThickness) * fBS2HkScaleSC_TESObjectREFR);
             hkLocalArray<hknpShapeInstance> shapeInstanceA(2);
             shapeInstanceA.expandOne().setShape(pCap1);
             pCap1->removeReference();
-            shapeInstanceA.expandOne().setShape(pCap2);
-            pCap2->removeReference();
+            shapeInstanceA.expandOne().setShape(pcapShape2);
+            pcapShape2->removeReference();
             hknpCompoundShapeCinfo csInfo;
             csInfo.m_instances = shapeInstanceA.begin();
             csInfo.m_numInstances = shapeInstanceA.getSize();
             csInfo.m_capacity = shapeInstanceA.getSize();
-            hknpDynamicCompoundShape* pCompound = new hknpDynamicCompoundShape(csInfo);
+            hknpDynamicCompoundShape* pshape = new hknpDynamicCompoundShape(csInfo);
             hknpPhysicsSystemData* pSystemData = new hknpPhysicsSystemData();
-            hknpBodyCinfo& bodyInfo = pSystemData->m_bodyCinfos.expandOne();
-            bodyInfo.m_collisionFilterInfo = 0x30001;
-            bodyInfo.m_motionId = 0x7fffffff;
-            bodyInfo.m_shape = pCompound;
-            bodyInfo.m_materialId = hknpMaterialId(static_cast<uint16_t>(pSystemData->m_materials.getSize()));
-            bodyInfo.m_flags.orWith(0x100);
+            hknpBodyCinfo& bodyCinfo = pSystemData->m_bodyCinfos.expandOne();
+            bodyCinfo.m_collisionFilterInfo = 0x30001;
+            bodyCinfo.m_motionId = 0x7fffffff;
+            bodyCinfo.m_shape = pshape;
+            bodyCinfo.m_materialId = hknpMaterialId(static_cast<uint16_t>(pSystemData->m_materials.getSize()));
+            bodyCinfo.m_flags.orWith(0x100);
             hknpMaterial& mat = pSystemData->m_materials.expandOne();
             mat.m_triggerType = 2;
             mat.synchronizeFlags();
-            pSystemData->m_referencedObjects.pushBack(hkRefPtr<const hkReferencedObject>(pCompound));
-            pCompound->removeReference();
-            bhkPhysicsSystem* pPhysSys = new bhkPhysicsSystem(*pSystemData);
+            pSystemData->m_referencedObjects.pushBack(hkRefPtr<const hkReferencedObject>(pshape));
+            pshape->removeReference();
+            bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*pSystemData);
             pSystemData->removeReference();
             uint8_t bCreated;
             (NiObjectNET_GetOrCreateExtraData_lambda_be24b7a4(apObj, &BSXFlags_TagS, &bCreated))->flags |= 2;
             {
                 AllocationTagScope tagScope(0x41);
-                bhkNPCollisionObject* pCollision = new bhkNPCollisionObject(0, *pPhysSys);
+                bhkNPCollisionObject* pCollision = new bhkNPCollisionObject(0, *psystem);
                 pCollision->SetSceneObject(apObj);
                 {
                   NiUpdateData UpdateData;
-                  pNode->Update(UpdateData);
+                  pnode->Update(UpdateData);
                 }
                 if (pParentCell)
                 {
@@ -411,7 +411,7 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             }
         }
         NiUpdateData UpdateData;
-        pNode->Update(UpdateData);
+        pnode->Update(UpdateData);
       }
     } else {
         return;

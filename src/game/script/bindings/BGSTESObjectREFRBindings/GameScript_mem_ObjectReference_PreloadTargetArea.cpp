@@ -161,34 +161,34 @@ namespace GameScript {
 namespace {
 void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf) throw()
 {
-    DoorTeleportData* teleport = apSelf->GetTeleport();
-    TESObjectCELL* cell;
-    if (teleport) {
-        cell = teleport->GetTeleportCell();
+    DoorTeleportData* ptel = apSelf->GetTeleport();
+    TESObjectCELL* ppreloadint;
+    if (ptel) {
+        ppreloadint = ptel->GetTeleportCell();
     } else {
-        cell = apSelf->parentCell;
+        ppreloadint = apSelf->parentCell;
     }
-    if (cell && (cell->flags & 1)) {
-        tes_2->PreloadInterior(cell);
+    if (ppreloadint && (ppreloadint->flags & 1)) {
+        tes_2->PreloadInterior(ppreloadint);
         return;
     }
     if (tes_2->gridCells) {
-        TESWorldSpace* worldSpace = 0;
+        TESWorldSpace* pworld = 0;
         int x = 0;
         int y = 0;
-        if (teleport) {
-            worldSpace = teleport->GetTeleportWorldSpace();
+        if (ptel) {
+            pworld = ptel->GetTeleportWorldSpace();
         }
-        if (teleport && worldSpace) {
-            x = CellCoord(teleport->GetTeleportPosition().x);
-            y = CellCoord(teleport->GetTeleportPosition().y);
+        if (ptel && pworld) {
+            x = CellCoord(ptel->GetTeleportPosition().x);
+            y = CellCoord(ptel->GetTeleportPosition().y);
         } else {
-            worldSpace = apSelf->GetWorldspace();
+            pworld = apSelf->GetWorldspace();
             x = CellCoord(apSelf->location.x);
             y = CellCoord(apSelf->location.y);
         }
-        if (worldSpace) {
-            tes_2->PreloadWorld(worldSpace, x, y, false);
+        if (pworld) {
+            tes_2->PreloadWorld(pworld, x, y, false);
         } else {
             GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }

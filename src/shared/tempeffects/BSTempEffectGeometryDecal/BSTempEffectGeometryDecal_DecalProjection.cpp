@@ -514,14 +514,14 @@ void BSTempEffectGeometryDecal::DecalProjection() {
         unsigned int uitotalsize = uicurrindex * uistride;
         BSGraphics::VertexBuffer *pVB = BSGraphics::gRenderer.CreateVertexBuffer(
             uitotalsize, pdecalVerts, uistride, uiVertexDesc);
-        BSGraphics::TriShape *pTri = BSGraphics::gRenderer.CreateTriShape(
+        BSGraphics::TriShape *pbstri = BSGraphics::gRenderer.CreateTriShape(
             pVB, uiVertexDesc, pdecalIndices, uidecalindexcount);
         BSGraphics::gRenderer.DecRef(pVB);
 
         void *pMem = MemoryManager::Instance().Allocate(sizeof(BSSubIndexTriShape), 16, true);
         if (pMem) {
             pDecalShape = new (pMem) BSSubIndexTriShape(
-                pTri, uiVertexDesc, uicurrindex, uidecalindexcount / 3,
+                pbstri, uiVertexDesc, uicurrindex, uidecalindexcount / 3,
                 psegdata ? psegdata->GetNumSegmentsInline() : 1u);
         } else {
             pDecalShape = 0;

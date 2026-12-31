@@ -387,8 +387,8 @@ extern BGSAction* ActionLegsCritical_pForm;
 // src: PC_PDB_2019 0x140d9e520
 void Actor::ProcessNonLethalDismemberment(BGSBodyPart* apBodyPart)
 {
-    const ActorValueInfo* partValue = apBodyPart ? apBodyPart->GetActorValue() : nullptr;
-    if (!partValue)
+    const ActorValueInfo* pcondition = apBodyPart ? apBodyPart->GetActorValue() : nullptr;
+    if (!pcondition)
         return;
 
     if (IsDead(false))
@@ -396,8 +396,8 @@ void Actor::ProcessNonLethalDismemberment(BGSBodyPart* apBodyPart)
     if (IsDismembermentExempt())
         return;
 
-    if ((partValue == ActorValue::QInstance().pLegCondition ||
-         partValue == ActorValue::QInstance().pAlternateLegCondition) &&
+    if ((pcondition == ActorValue::QInstance().pLegCondition ||
+         pcondition == ActorValue::QInstance().pAlternateLegCondition) &&
         (actorState & kLifeStateMask) != kEssentialDown)
     {
         PerformAction(ActionLegsCritical_pForm, nullptr);
@@ -412,11 +412,11 @@ void Actor::ProcessNonLethalDismemberment(BGSBodyPart* apBodyPart)
         return;
     }
 
-    if (partValue == ActorValue::QInstance().pArmCondition ||
-        partValue == ActorValue::QInstance().pAlternateArmCondition)
+    if (pcondition == ActorValue::QInstance().pArmCondition ||
+        pcondition == ActorValue::QInstance().pAlternateArmCondition)
     {
-        if (partValue == ActorValue::QInstance().pAlternateArmCondition)
+        if (pcondition == ActorValue::QInstance().pAlternateArmCondition)
             DropAddOnObjects();
-        ActorUtils::UnequipItems(*this, *partValue);
+        ActorUtils::UnequipItems(*this, *pcondition);
     }
 }

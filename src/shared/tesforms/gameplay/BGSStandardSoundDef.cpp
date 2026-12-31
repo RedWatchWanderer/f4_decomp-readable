@@ -790,11 +790,11 @@ uint32_t BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add(IDArray* array, BSReso
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), iAllocSize,
         sizeof(BSResource::ID));
 
-    BSResource::ID* entry = static_cast<BSResource::ID*>(array->data) + result;
-    if (entry != nullptr) {
-        entry->uiFile = amValue->uiFile;
-        entry->uiExt = amValue->uiExt;
-        entry->uiDir = amValue->uiDir;
+    BSResource::ID* ploc = static_cast<BSResource::ID*>(array->data) + result;
+    if (ploc != nullptr) {
+        ploc->uiFile = amValue->uiFile;
+        ploc->uiExt = amValue->uiExt;
+        ploc->uiDir = amValue->uiDir;
     }
     return result;
 }
@@ -825,9 +825,9 @@ struct FormSmallArray : BSTSmallArrayHeapAllocator<0x18>, BSTArrayBase {
 // Appends form; returns its index.
 uint32_t FormSmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef(TESForm* const& amValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
-    uint32_t index = AddUninitialized(functor, capacityFlags & 0x7fffffff, sizeof(TESForm*));
-    new (&static_cast<TESForm**>(Data())[index]) TESForm*(amValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, capacityFlags & 0x7fffffff, sizeof(TESForm*));
+    new (&static_cast<TESForm**>(Data())[iindex]) TESForm*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef
 

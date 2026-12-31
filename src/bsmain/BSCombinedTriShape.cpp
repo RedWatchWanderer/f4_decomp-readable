@@ -538,11 +538,11 @@ void BSCombinedTriShape::UpdateMaterialData(TextureArrayInfo& arInfos)
     for (unsigned int i = 0; i < 5; ++i) {
         TextureArrayInfo& info = (&arInfos)[i];
         if (info.uiWidth) {
-            BSTextureArray::StaticTexture* pTexture = new BSTextureArray::StaticTexture(info.uiWidth, info.uiHeight, info.bFlag);
-            pTexture->Name = BSFixedString("[BSCombinedTriShape]");
-            if (info.pData && pTexture) {
-                pTexture->SetData(info.pData, info.uiWidth);
-                pStaticTextures[i] = pTexture;
+            BSTextureArray::StaticTexture* pcurTexture = new BSTextureArray::StaticTexture(info.uiWidth, info.uiHeight, info.bFlag);
+            pcurTexture->Name = BSFixedString("[BSCombinedTriShape]");
+            if (info.pData && pcurTexture) {
+                pcurTexture->SetData(info.pData, info.uiWidth);
+                pStaticTextures[i] = pcurTexture;
             }
         }
         for (unsigned int j = 0; j < uiNumObjects; ++j)
@@ -2078,7 +2078,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -2089,23 +2089,23 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::SetSize(uint32_t);

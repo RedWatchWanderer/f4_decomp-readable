@@ -183,30 +183,30 @@ protected:
 
 // src: PC_PDB_2019 0x141c31730
 bool NiBlendBoolInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTarget, bool& bValue) {
-    float totalValue = 0.0f;
-    float totalWeight = 1.0f;
-    bool modified = false;
-    for (unsigned char i = 0; i < m_ucArraySize; ++i) {
-        NiInterpolator* child = m_pkInterpArray[i].m_spInterpolator;
-        if (child && m_pkInterpArray[i].m_fNormalizedWeight > 0.0f) {
-            float updateTime = fTime;
-            if (!GetUpdateTimeForItem(i, updateTime)) {
-                totalWeight -= m_pkInterpArray[i].m_fNormalizedWeight;
+    float fBlendValue = 0.0f;
+    float fTotalNormalizedWeights = 1.0f;
+    bool bModifiedValue = false;
+    for (unsigned char uc = 0; uc < m_ucArraySize; ++uc) {
+        NiInterpolator* pkInterpolator = m_pkInterpArray[uc].m_spInterpolator;
+        if (pkInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > 0.0f) {
+            float fUpdateTime = fTime;
+            if (!GetUpdateTimeForItem(uc, fUpdateTime)) {
+                fTotalNormalizedWeights -= m_pkInterpArray[uc].m_fNormalizedWeight;
                 continue;
             }
             bool bvalue2;
-            if (child->methods->UpdateBool(child, updateTime, pkInterpTarget, bvalue2)) {
-                totalValue += (bvalue2 ? 1.0f : 0.0f) * m_pkInterpArray[i].m_fNormalizedWeight;
-                modified = true;
+            if (pkInterpolator->methods->UpdateBool(pkInterpolator, fUpdateTime, pkInterpTarget, bvalue2)) {
+                fBlendValue += (bvalue2 ? 1.0f : 0.0f) * m_pkInterpArray[uc].m_fNormalizedWeight;
+                bModifiedValue = true;
             } else {
-                totalWeight -= m_pkInterpArray[i].m_fNormalizedWeight;
+                fTotalNormalizedWeights -= m_pkInterpArray[uc].m_fNormalizedWeight;
             }
         }
     }
     bool result;
-    if (modified) {
+    if (bModifiedValue) {
         result = true;
-        float value = totalValue / totalWeight;
+        float value = fBlendValue / fTotalNormalizedWeights;
         if (value < 0.5f) {
             m_bBoolValue = false;
             bValue = false;

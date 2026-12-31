@@ -126,18 +126,18 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
+    uint32_t tempint;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self);
-    outputValue1 = value101;
+    tempint = value101;
     const uint64_t callResult281 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
-    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult281);
-    const uint32_t value461 = outputValue1;
+    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult281);
+    const uint32_t value461 = tempint;
     const uint64_t callResult501 = TESForm_GetFormByNumericID(value461);
     const uint64_t callResult821 = RTDynamicCast(callResult501, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESIdleForm_RTTI_Type_Descriptor), 0);
     if (!(callResult821 == 0)) {
         *reinterpret_cast<uint64_t*>(self) = callResult821;
     } else {
-        const uint32_t value971 = outputValue1;
+        const uint32_t value971 = tempint;
         if (!(value971 == 0)) {
             const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(apOwner);
             (*reinterpret_cast<const MemberCallback_6e*>(value1041 + 0x1c8))(apOwner);

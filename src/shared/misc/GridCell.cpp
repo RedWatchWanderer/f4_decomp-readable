@@ -239,9 +239,9 @@ struct Grid_1401d2df0
 
 bool Grid_1401d2df0::GridCellArray_HasAllCellsLoaded()
 {
-    uint32_t count = dimension * dimension;
+    uint32_t uicount = dimension * dimension;
     bool ready = true;
-    for (uint32_t i = 0; i < count && ready; ++i)
+    for (uint32_t i = 0; i < uicount && ready; ++i)
     {
         Cell_1401d2df0* cell = cells[i];
         if (!cell || cell->state != 4)
@@ -843,10 +843,10 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
             QueuedDetachA.RemoveAt(found);
         }
     }
-    for (uint32_t x = 0; x < uiDimension; ++x) {
+    for (uint32_t ix = 0; ix < uiDimension; ++ix) {
         for (uint32_t y = 0; y < uiDimension; ++y) {
-            if (GetCell(x, y)->pCell == pCell) {
-                ClearItem(x, y);
+            if (GetCell(ix, y)->pCell == pCell) {
+                ClearItem(ix, y);
             }
         }
     }
@@ -1547,13 +1547,13 @@ struct EntryArray {
 uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(EntryArray* array, const QueuedAttach* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    uint32_t index = array->base.AddUninitialized(allocator, array->heap.capacity, sizeof(QueuedAttach));
-    if (index != uint32_t(-1)) {
-        QueuedAttach* slot = static_cast<QueuedAttach*>(array->heap.data) + index;
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->heap.capacity, sizeof(QueuedAttach));
+    if (iindex != uint32_t(-1)) {
+        QueuedAttach* slot = static_cast<QueuedAttach*>(array->heap.data) + iindex;
         if (slot)
             *slot = *aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add
 
@@ -1575,10 +1575,10 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(PairEntryArray* array, const QueuedDetach& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<QueuedDetach*>(array->data) + index) QueuedDetach(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<QueuedDetach*>(array->data) + iindex) QueuedDetach(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add
 

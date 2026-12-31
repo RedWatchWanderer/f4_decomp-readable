@@ -102,8 +102,8 @@ BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, Dynamic
         if (cachedCategories.size != 0 && abUseCacheIfAvailable) {
             BSTArray_CopyTo_BSStringT(&cachedCategories, &arCategories);
         } else {
-            uint64_t reqId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arCategories));
-            pPlatform->FlushRequest(reqId);
+            uint64_t uirequestId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arCategories));
+            pPlatform->FlushRequest(uirequestId);
             ret = eresult;
         }
     } else {

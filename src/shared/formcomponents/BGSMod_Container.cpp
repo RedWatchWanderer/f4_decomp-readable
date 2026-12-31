@@ -1806,13 +1806,13 @@ public:
 template <>
 BSContainer::ForEachResult Container::ForEachAttachment<Container::InitFunctor>(const InitFunctor& arFunctor) {
     AttachmentEntry* pData;
-    uint32_t uiCount;
-    GetData(0, pData, uiCount);
+    uint32_t uicount;
+    GetData(0, pData, uicount);
 
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     uint32_t i = 0;
     do {
-        if (i >= uiCount) {
+        if (i >= uicount) {
             break;
         }
         eResult = arFunctor(pData[i]);
@@ -3451,11 +3451,11 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_BGSKeyword_unsigned
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[index]) BSTTupleBGSKeywordUint(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTupleBGSKeywordUint*>(data)[iindex]) BSTTupleBGSKeywordUint(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container
 
@@ -3478,11 +3478,11 @@ uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Instance));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<Instance*>(data)[index]) Instance(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Instance));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<Instance*>(data)[iindex]) Instance(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add
 
@@ -4112,13 +4112,13 @@ char* BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char 
     unsigned int offset;
     // The existing-ID lookup does not prevent allocation in the release build.
     FindBlock(aucID, offset);
-    Block* block = FindBlock(unused, offset);
+    Block* pb = FindBlock(unused, offset);
     char* result = 0;
-    if (block) {
+    if (pb) {
         result = pBuffer + offset;
         if (result + auiSize <= reinterpret_cast<char*>(Blocks())) {
-            block->size = auiSize;
-            block->id = aucID;
+            pb->size = auiSize;
+            pb->id = aucID;
         } else {
             result = 0;
         }

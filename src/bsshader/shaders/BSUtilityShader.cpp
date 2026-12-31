@@ -255,32 +255,32 @@ inline void bindPixel(RenderState &state, ConstantGroup *group, unsigned level) 
 }
 // src: PC_PDB_2019 0x1428ba230
 bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
-  unsigned vs = BSUtilityShaderMacros::GetVertexShaderID(auiCurrentPass);
-  unsigned ps = BSUtilityShaderMacros::GetPixelShaderID(auiCurrentPass);
-  bool success = BeginTechnique(vs, 0, 0, ps);
-  if (success) {
-    ConstantGroup *vertex = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Technique);
-    ConstantGroup *pixel = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::Technique);
+  unsigned uivsid = BSUtilityShaderMacros::GetVertexShaderID(auiCurrentPass);
+  unsigned uipsid = BSUtilityShaderMacros::GetPixelShaderID(auiCurrentPass);
+  bool bok = BeginTechnique(uivsid, 0, 0, uipsid);
+  if (bok) {
+    ConstantGroup *pvertexGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Technique);
+    ConstantGroup *ppixelGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::Technique);
     uiCurrentTechniqueID = auiCurrentPass;
     uiCurrentDecl = auiCurrentPass & 127;
     bool vertexID = (auiCurrentPass & (1 << 21)) && (auiCurrentPass & (1 << 23));
     changeState(&RenderState::UsesVertexIndexBuffer, !vertexID, 0x20);
     if (auiCurrentPass & (1 << 18)) {
-      ShadowLight *light = BSShaderManager_St->sun;
+      ShadowLight *plight = BSShaderManager_St->sun;
       float fsplitdistances[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-      unsigned count = light->numSplits > 4 ? 4 : light->numSplits;
-      for (unsigned i = 0; i < count; ++i)
-        fsplitdistances[i] = light->distances[i];
-      ShaderVector &splits = constant(pixel, BSShader_pCurrentPixelShader->offsets[8], BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
-      splits.x = fsplitdistances[0];
-      splits.y = fsplitdistances[1];
-      splits.z = fsplitdistances[2];
-      splits.w = fsplitdistances[3];
+      unsigned isplitcount = plight->numSplits > 4 ? 4 : plight->numSplits;
+      for (unsigned isplit = 0; isplit < isplitcount; ++isplit)
+        fsplitdistances[isplit] = plight->distances[isplit];
+      ShaderVector &psplitdist = constant(ppixelGroup, BSShader_pCurrentPixelShader->offsets[8], BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
+      psplitdist.x = fsplitdistances[0];
+      psplitdist.y = fsplitdistances[1];
+      psplitdist.z = fsplitdistances[2];
+      psplitdist.w = fsplitdistances[3];
     }
     if (auiCurrentPass & 0x1c000) {
       changeState(&RenderState::eAlphaBlendMode, 0u, 16);
       if (auiCurrentPass & (1 << 16)) {
-        ShaderVector &shadow = constant(vertex, BSShader_pCurrentVertexShader->offsets[20], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+        ShaderVector &shadow = constant(pvertexGroup, BSShader_pCurrentVertexShader->offsets[20], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
         shadow.x = 1.0f / BSShadowParabolicLight_fCurrentRenderRadius;
         shadow.y = BSShadowParabolicLight_fCurrentDir;
       }
@@ -294,7 +294,7 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     if ((auiCurrentPass & (1 << 8)) && BSShader_pCurrentVertexShader->offsets[29] != 255) {
       unsigned char offset = BSShader_pCurrentVertexShader->offsets[29];
       const NiPoint3 &adjustment = currentState().PosAdjust;
-      float *dest = vertex->data + offset;
+      float *dest = pvertexGroup->data + offset;
       const NiPoint3 center = BSShaderManager_St_ClipVolume_0_x.center - adjustment;
       ClipVolume adjustedClipVolume;
       adjustedClipVolume.center.z = center.z;
@@ -305,26 +305,26 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
       memcpy_s(dest + 4, sizeof(NiPoint3), &adjustedClipVolume.extents, sizeof(NiPoint3));
     }
     BSGraphics::CheckCurrentThread();
-    unmap(vertex);
-    unmap(pixel);
+    unmap(pvertexGroup);
+    unmap(ppixelGroup);
     BSGraphics::CheckCurrentThread();
     RenderState &state = currentState();
-    bindVertex(state, vertex, 0);
-    bindPixel(state, pixel, 0);
+    bindVertex(state, pvertexGroup, 0);
+    bindPixel(state, ppixelGroup, 0);
     if (BSShader_pCurrentVertexShader->offsets[17] != 255) {
       ConstantGroup *material = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Material);
-      ShaderVector &uv = constant(material, BSShader_pCurrentVertexShader->offsets[17], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
-      uv.x = 0;
-      uv.y = 0;
-      uv.z = 1;
-      uv.w = 1;
+      ShaderVector &ptextransform = constant(material, BSShader_pCurrentVertexShader->offsets[17], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+      ptextransform.x = 0;
+      ptextransform.y = 0;
+      ptextransform.z = 1;
+      ptextransform.w = 1;
       BSGraphics::CheckCurrentThread();
       unmap(material);
       BSGraphics::CheckCurrentThread();
       bindVertex(currentState(), material, 1);
     }
   }
-  return success;
+  return bok;
 }
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
@@ -771,21 +771,21 @@ __forceinline XMMATRIX ShadowXfer(FXMVECTOR P, CXMMATRIX M)
 void BSUtilityShader::GeometrySetupConstantShadowMap(BSRenderPass* apPass, unsigned int auiLightIndex, BSGraphics::ConstantGroup* apPixelGroup)
 {
     BSShadowLight* pLight = (BSShadowLight*)apPass->ppSceneLights[auiLightIndex];
-    XMVECTOR kPosAdjust = BSGraphics::GetShadowState()->PosAdjust;
+    XMVECTOR kposadjust = BSGraphics::GetShadowState()->PosAdjust;
     XMFLOAT4X4A kxfer;
     if (!pLight->IsFrustumLight() && !pLight->IsParabolicLight())
     {
         float* pOut = GetPSConstant(apPixelGroup, 3);
-        for (unsigned int i = 0; i < pLight->uiNumProjections; ++i)
+        for (unsigned int imap = 0; imap < pLight->uiNumProjections; ++imap)
         {
-            unsigned int uiOffset = i * 12;
-            if (apPass->ucExtraParam & (1 << i))
+            unsigned int uiOffset = imap * 12;
+            if (apPass->ucExtraParam & (1 << imap))
             {
                 XMVECTOR* pDst = (XMVECTOR*)(pOut + uiOffset);
-                pLight->GetProjection(i, kxfer);
+                pLight->GetProjection(imap, kxfer);
 XMMATRIX kT;
-if (apPass->pGeometry->spSkinInstance) kT = ShadowXfer(kPosAdjust, LoadXfer(kxfer));
-else kT = ShadowXfer(kPosAdjust, LoadXfer(kxfer));
+if (apPass->pGeometry->spSkinInstance) kT = ShadowXfer(kposadjust, LoadXfer(kxfer));
+else kT = ShadowXfer(kposadjust, LoadXfer(kxfer));
 pDst[0] = kT.r[0]; pDst[1] = kT.r[1]; pDst[2] = kT.r[2];
             }
         }
@@ -794,8 +794,8 @@ pDst[0] = kT.r[0]; pDst[1] = kT.r[1]; pDst[2] = kT.r[2];
     {
         XMMATRIX& kOut = *(XMMATRIX*)GetPSConstant(apPixelGroup, 3);
         pLight->GetProjection(0, kxfer);
-if (apPass->pGeometry->spSkinInstance) kOut = ShadowXfer(kPosAdjust, LoadXfer(kxfer));
-else kOut = ShadowXfer(kPosAdjust, LoadXfer(kxfer));
+if (apPass->pGeometry->spSkinInstance) kOut = ShadowXfer(kposadjust, LoadXfer(kxfer));
+else kOut = ShadowXfer(kposadjust, LoadXfer(kxfer));
     }
     float* pParams = GetPSConstant(apPixelGroup, 0);
     pParams[1] = pLight->fShadowBias * 0.00025f * BSShadowLight_fDepthBiasScale;

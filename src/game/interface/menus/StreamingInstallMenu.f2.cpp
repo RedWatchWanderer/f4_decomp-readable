@@ -271,10 +271,10 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
 
         StreamingInstallMenu_VideoToPlay.Set(RandomMoviePlaylistA[MoviePlayIndex].QString(), 0);
 
-        BSSysInfoSystemUtility::LANGUAGE language =
+        BSSysInfoSystemUtility::LANGUAGE languageC =
             BSSystemUtility::QInstance().QSystemInfoUtility().GetLanguage(sLanguage_uValue_str);
         StreamingInstallMenu_VideoToPlaySuffixToTry.Set(str_empty_15, 0);
-        StreamingInstallMenu_VideoToPlaySuffixToTry += BSSystemUtility::QInstance().QSystemInfoUtility().QLanguageStrings()[language];
+        StreamingInstallMenu_VideoToPlaySuffixToTry += BSSystemUtility::QInstance().QSystemInfoUtility().QLanguageStrings()[languageC];
 
         if (bLoadVideoAsync_uValue_str)
         {
@@ -283,7 +283,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
                 StreamingInstallMenu_VideoToPlay.QString(),
                 0x30,
                 StreamingInstallMenu_VideoToPlaySuffixToTry.QString(),
-                BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(language));
+                BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(languageC));
             pMoviePlayer->ThreadLoadMovieWithSettings(&StreamingInstallMenu_VideoToPlaySettings, &StreamingInstallMenu::OnThreadVideoLoaded);
         }
         else
@@ -293,7 +293,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
                 StreamingInstallMenu_VideoToPlay.QString(),
                 0x30,
                 StreamingInstallMenu_VideoToPlaySuffixToTry.QString(),
-                BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(language));
+                BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(languageC));
             settings.Options |= 4;
             pMoviePlayer->PlayBackground(settings);
             MenuObj.Invoke("HideBackground", 0, 0, 0);

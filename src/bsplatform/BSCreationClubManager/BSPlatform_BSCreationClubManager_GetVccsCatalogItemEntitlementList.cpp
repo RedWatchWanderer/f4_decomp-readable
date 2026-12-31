@@ -170,10 +170,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetVccsCatalogItemEnti
     arEntitlementIdListOut.Clear();
     if (pParent && pParent->bFlag0A)
     {
-        const uint64_t uiRequestID = GetVccsCatalogItemEntitlementListAsync(apCatalogItemId, EntitlementListLambda(eresult, arEntitlementIdListOut));
-        if (uiRequestID != (uint64_t)-1)
+        const uint64_t uirequestId = GetVccsCatalogItemEntitlementListAsync(apCatalogItemId, EntitlementListLambda(eresult, arEntitlementIdListOut));
+        if (uirequestId != (uint64_t)-1)
         {
-            pParent->FlushRequest(uiRequestID);
+            pParent->FlushRequest(uirequestId);
             return eresult;
         }
         return static_cast<BNetResult>(2);
